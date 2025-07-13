@@ -8,10 +8,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import { api } from '@/lib/api';
+import { authApi } from '@/lib/authApiClient'; // Changed from api to authApi
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { useAuth } from '@/contexts/AuthContext'; // Added auth context
 
 // Define type for advanced recommendations
 interface AdvancedRecommendation {
@@ -142,6 +143,7 @@ const TreeItem = ({
 };
 
 const SyllabusSelector = ({ onSelect }) => {
+  const { user, userProfile, loading: authLoading } = useAuth(); // Added auth context
   const [subjects, setSubjects] = useState([]);
   const [selectedSubject, setSelectedSubject] = useState('');
   const [syllabus, setSyllabus] = useState(null);
@@ -171,43 +173,84 @@ const SyllabusSelector = ({ onSelect }) => {
 
   useEffect(() => {
     const loadSubjects = async () => {
+      // Wait for auth to be ready
+      if (authLoading) {
+        console.log('🔍 Auth still loading, waiting...');
+        return;
+      }
+
+      if (!user) {
+        console.log('🔍 No user, cannot load subjects');
+        setError('Please log in to access subjects');
+        return;
+      }
+
       setLoading(true);
+      setError(null);
+      
       try {
-        const availableSubjects = await api.getSubjects();
+        console.log('🔍 COMPONENT: Fetching subjects with authApi...');
+        const availableSubjects = await authApi.getSubjects();
+        console.log('✅ COMPONENT: Subjects received:', availableSubjects);
         setSubjects(availableSubjects);
       } catch (err) {
-        setError('Failed to load subjects: ' + err.message);
+        console.error('❌ COMPONENT: Failed to fetch subjects:', err);
+        const errorMessage = err instanceof Error ? err.message : 'Failed to load subjects';
+        setError('Failed to load subjects: ' + errorMessage);
       } finally {
         setLoading(false);
       }
     };
 
     loadSubjects();
-  }, []);
+  }, [user, authLoading]); // Added dependencies
 
   useEffect(() => {
     const fetchSyllabusAndRecommendations = async () => {
       if (!selectedSubject) return;
 
+      // Check auth state
+      if (authLoading) {
+        console.log('🔍 Auth still loading, waiting...');
+        return;
+      }
+
+      if (!user) {
+        console.log('🔍 No user, cannot fetch syllabus');
+        setError('Please log in to access curriculum');
+        return;
+      }
+
       setLoading(true);
       setSyllabus(null);
+      setError(null);
       
       try {
+        console.log(`🔍 COMPONENT: Fetching curriculum for subject: ${selectedSubject} with authApi...`);
+        
         // First, load the curriculum data
-        const data = await api.getSubjectCurriculum(selectedSubject);
+        const data = await authApi.getSubjectCurriculum(selectedSubject);
+        console.log('✅ COMPONENT: Curriculum received:', data);
         setSyllabus(data);
         
         // Then, try to get the advanced recommendations
-        try {
-          const recs = await api.getAdvancedRecommendations({
-            student_id: 1, // You might want to make this configurable
-            subject: selectedSubject,
-            limit: 5
-          });
-          setRecommendations(recs);
-        } catch (recError) {
-          console.error('Failed to fetch advanced recommendations:', recError);
-          // Set empty recommendations if the API call fails
+        if (userProfile?.student_id) {
+          try {
+            console.log('🔍 COMPONENT: Fetching advanced recommendations...');
+            const recs = await authApi.getAdvancedRecommendations({
+              student_id: userProfile.student_id, // Use actual student_id from profile
+              subject: selectedSubject,
+              limit: 5
+            });
+            console.log('✅ COMPONENT: Recommendations received:', recs);
+            setRecommendations(recs);
+          } catch (recError) {
+            console.error('❌ Failed to fetch advanced recommendations:', recError);
+            // Set empty recommendations if the API call fails
+            setRecommendations([]);
+          }
+        } else {
+          console.warn('⚠️ No student_id in user profile, skipping recommendations');
           setRecommendations([]);
         }
         
@@ -218,7 +261,9 @@ const SyllabusSelector = ({ onSelect }) => {
           subskill: null
         });
       } catch (err) {
-        setError('Failed to load syllabus: ' + err.message);
+        console.error(`❌ COMPONENT: Failed to fetch curriculum for ${selectedSubject}:`, err);
+        const errorMessage = err instanceof Error ? err.message : 'Failed to load syllabus';
+        setError('Failed to load syllabus: ' + errorMessage);
       } finally {
         setLoading(false);
       }
@@ -226,28 +271,30 @@ const SyllabusSelector = ({ onSelect }) => {
 
     // Call the function that fetches both syllabus and recommendations
     fetchSyllabusAndRecommendations();
-  }, [selectedSubject]);
+  }, [selectedSubject, user, authLoading, userProfile]); // Added dependencies
 
   // Update recommendations when selection changes
   useEffect(() => {
     const updateRecommendations = async () => {
-      if (!selection.subject) return;
+      if (!selection.subject || !user || !userProfile?.student_id) return;
 
       try {
+        console.log('🔍 COMPONENT: Updating advanced recommendations...');
         // Update advanced recommendations
-        const advancedRecs = await api.getAdvancedRecommendations({
-          student_id: 1,
+        const advancedRecs = await authApi.getAdvancedRecommendations({
+          student_id: userProfile.student_id,
           subject: selection.subject,
           limit: 5
         });
+        console.log('✅ COMPONENT: Updated recommendations received:', advancedRecs);
         setRecommendations(advancedRecs);
       } catch (err) {
-        console.error('Failed to update recommendations:', err);
+        console.error('❌ Failed to update recommendations:', err);
       }
     };
 
     updateRecommendations();
-  }, [selection.skill, selection.subskill]);
+  }, [selection.skill, selection.subskill, user, userProfile]);
 
   const handleStartSession = () => {
     if (!selection.subject || !selection.unit) return;
@@ -359,6 +406,27 @@ const SyllabusSelector = ({ onSelect }) => {
 
   const recommendationMessage = getRecommendationMessage();
 
+  // Show loading while auth is initializing
+  if (authLoading) {
+    return (
+      <div className="p-6 border rounded-lg bg-gray-50 dark:bg-gray-900 dark:border-gray-800">
+        <div className="flex items-center space-x-3">
+          <div className="animate-spin h-5 w-5 border-2 border-primary rounded-full border-t-transparent"></div>
+          <span className="text-sm text-gray-600 dark:text-gray-400">Initializing authentication...</span>
+        </div>
+      </div>
+    );
+  }
+
+  // Show error if not authenticated
+  if (!user) {
+    return (
+      <div className="p-6 border rounded-lg bg-yellow-50 text-yellow-700 dark:bg-yellow-900/20 dark:text-yellow-400 dark:border-yellow-900/50">
+        <p className="text-sm">Please log in to access the curriculum selector.</p>
+      </div>
+    );
+  }
+
   if (loading && !syllabus) {
     return (
       <div className="p-6 border rounded-lg bg-gray-50 dark:bg-gray-900 dark:border-gray-800">
@@ -382,7 +450,12 @@ const SyllabusSelector = ({ onSelect }) => {
             setError(null);
             setSelectedSubject('');
             setSyllabus(null);
-            api.getSubjects().then(setSubjects);
+            if (user) {
+              authApi.getSubjects().then(setSubjects).catch(err => {
+                console.error('Retry failed:', err);
+                setError('Retry failed: ' + (err instanceof Error ? err.message : 'Unknown error'));
+              });
+            }
           }}
         >
           Retry
