@@ -10,7 +10,12 @@ import {
   Volume2, 
   VolumeX,
   MessageCircle,
-  RefreshCw
+  RefreshCw,
+  HelpCircle,
+  BookOpen,
+  CheckCircle2,
+  Settings,
+  ArrowLeftRight
 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -21,8 +26,9 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { useAuth } from '@/contexts/AuthContext';
 import { useAICoach } from '@/contexts/AICoachContext';
 
-// Same types as before...
+// Enhanced types for multi-endpoint support
 type AICoachMode = 'sidebar';
+type EndpointType = 'daily-planning' | 'practice-tutor';
 type ConnectionStatus = 'disconnected' | 'connecting' | 'connected' | 'error';
 
 interface Message {
@@ -36,6 +42,8 @@ interface LearningContext {
   title?: string;
   focus_area?: string;
   metadata?: any;
+  endpointType?: EndpointType;
+  endpointContext?: any;
 }
 
 interface AICoachState {
@@ -52,6 +60,8 @@ interface AICoachState {
   ui: {
     context: LearningContext | null;
     showAdvancedMode: boolean;
+    currentEndpoint: EndpointType;
+    showEndpointSwitcher: boolean;
   };
 }
 
@@ -63,12 +73,14 @@ type AICoachAction =
   | { type: 'SET_CONTEXT'; context: LearningContext }
   | { type: 'START_CONVERSATION' }
   | { type: 'TOGGLE_ADVANCED_MODE' }
+  | { type: 'SET_ENDPOINT'; endpoint: EndpointType }
+  | { type: 'TOGGLE_ENDPOINT_SWITCHER' }
   | { type: 'RESET' };
 
 const initialState: AICoachState = {
   conversation: { messages: [], isActive: false, isResponding: false },
   audio: { isListening: false, isPlaying: false, isMuted: false },
-  ui: { context: null, showAdvancedMode: false }
+  ui: { context: null, showAdvancedMode: false, currentEndpoint: 'daily-planning', showEndpointSwitcher: false }
 };
 
 function aiCoachReducer(state: AICoachState, action: AICoachAction): AICoachState {
@@ -111,6 +123,16 @@ function aiCoachReducer(state: AICoachState, action: AICoachAction): AICoachStat
         ...state,
         ui: { ...state.ui, showAdvancedMode: !state.ui.showAdvancedMode }
       };
+    case 'SET_ENDPOINT':
+      return {
+        ...state,
+        ui: { ...state.ui, currentEndpoint: action.endpoint }
+      };
+    case 'TOGGLE_ENDPOINT_SWITCHER':
+      return {
+        ...state,
+        ui: { ...state.ui, showEndpointSwitcher: !state.ui.showEndpointSwitcher }
+      };
     case 'RESET':
       return initialState;
     default:
@@ -122,22 +144,28 @@ interface AICoachProps {
   studentId?: number;
   mode?: AICoachMode;
   context?: LearningContext;
+  endpointType?: EndpointType;
+  endpointContext?: any;
   onClose?: () => void;
   className?: string;
   persistConnection?: boolean;
+  onPracticeModeAction?: (action: string, data?: any) => void;
 }
 
 const AICoach: React.FC<AICoachProps> = ({
   studentId,
   mode = 'sidebar',
   context,
+  endpointType = 'daily-planning',
+  endpointContext,
   onClose,
   className = '',
-  persistConnection = false
+  persistConnection = false,
+  onPracticeModeAction
 }) => {
   const [state, dispatch] = useReducer(aiCoachReducer, initialState);
   const { getAuthToken, userProfile } = useAuth();
-  const { connection, connectToAI, sendMessage, isAIConnected } = useAICoach();
+  const { connection, connectionPool, activeEndpoint, connectToAI, sendMessage, isAIConnected, switchEndpoint } = useAICoach();
   
   const effectiveStudentId = studentId || userProfile?.student_id;
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -155,17 +183,30 @@ const AICoach: React.FC<AICoachProps> = ({
   const BUFFER_GAP = 0.02;
   const MAX_BUFFER_QUEUE = 10;
 
+  // Initialize endpoint when provided
+  useEffect(() => {
+    if (endpointType && endpointType !== state.ui.currentEndpoint) {
+      dispatch({ type: 'SET_ENDPOINT', endpoint: endpointType });
+    }
+  }, [endpointType, state.ui.currentEndpoint]);
+
   // Set context when provided
   useEffect(() => {
     if (context) {
-      dispatch({ type: 'SET_CONTEXT', context });
+      // Enhance context with endpoint information
+      const enhancedContext = {
+        ...context,
+        endpointType: endpointType || context.endpointType || 'daily-planning',
+        endpointContext: endpointContext || context.endpointContext
+      };
+      dispatch({ type: 'SET_CONTEXT', context: enhancedContext });
       
       // Send context to AI if connected
       if (isAIConnected && connection.socket) {
-        sendContextToAI(context);
+        sendContextToAI(enhancedContext);
       }
     }
-  }, [context, isAIConnected]);
+  }, [context, endpointType, endpointContext, isAIConnected]);
 
   // Auto-scroll messages
   useEffect(() => {
@@ -453,7 +494,64 @@ const AICoach: React.FC<AICoachProps> = ({
     dispatch({ type: 'START_CONVERSATION' });
     
     if (!isAIConnected && effectiveStudentId) {
-      await connectToAI(effectiveStudentId, getAuthToken);
+      const targetEndpoint = state.ui.currentEndpoint;
+      await connectToAI(effectiveStudentId, getAuthToken, targetEndpoint, endpointContext);
+    }
+  };
+
+  // Handle endpoint switching
+  const handleEndpointSwitch = async (newEndpoint: EndpointType) => {
+    if (effectiveStudentId && newEndpoint !== state.ui.currentEndpoint) {
+      dispatch({ type: 'SET_ENDPOINT', endpoint: newEndpoint });
+      await switchEndpoint(newEndpoint, effectiveStudentId, getAuthToken, endpointContext);
+    }
+  };
+
+  // Practice mode specific actions
+  const handlePracticeAction = (action: string, data?: any) => {
+    if (state.ui.currentEndpoint === 'practice-tutor') {
+      let message = '';
+      
+      switch (action) {
+        case 'hint':
+          message = 'Can you give me a hint to help me think through this problem?';
+          break;
+        case 'walk-through':
+          message = 'Can you walk me through this problem step by step?';
+          break;
+        case 'explain':
+          message = 'Can you explain the main concept behind this problem?';
+          break;
+        case 'check-work':
+          message = 'Can you help me check if I\'m on the right track with my work?';
+          break;
+        default:
+          return;
+      }
+      
+      if (isAIConnected) {
+        sendMessage({
+          type: action === 'walk-through' ? 'concept_explanation' : 
+                action === 'check-work' ? 'check_work' : 
+                action === 'hint' ? 'hint_request' : 'concept_explanation',
+          content: message
+        }, 'practice-tutor');
+        
+        // Add message to local chat for visual feedback
+        dispatch({
+          type: 'ADD_MESSAGE',
+          message: {
+            role: 'user',
+            content: `Asked for ${action === 'walk-through' ? 'step-by-step guidance' : action}`,
+            timestamp: new Date()
+          }
+        });
+      }
+    }
+    
+    // Call external handler if provided
+    if (onPracticeModeAction) {
+      onPracticeModeAction(action, data);
     }
   };
 
@@ -476,6 +574,10 @@ const AICoach: React.FC<AICoachProps> = ({
   };
 
   const getContextDisplayName = (): string => {
+    if (state.ui.currentEndpoint === 'practice-tutor') {
+      return 'Practice Tutor';
+    }
+    
     if (!state.ui.context) return 'General Learning Support';
     
     switch (state.ui.context.type) {
@@ -492,6 +594,17 @@ const AICoach: React.FC<AICoachProps> = ({
     }
   };
 
+  const getEndpointDisplayName = (endpoint: EndpointType): string => {
+    switch (endpoint) {
+      case 'daily-planning':
+        return 'Daily Learning Plan';
+      case 'practice-tutor':
+        return 'Practice Tutor';
+      default:
+        return 'AI Coach';
+    }
+  };
+
   return (
     <div className={`flex flex-col h-full bg-white ${className}`}>
       {/* Header */}
@@ -503,6 +616,10 @@ const AICoach: React.FC<AICoachProps> = ({
             {isAIConnected && (
               <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
             )}
+            {/* Endpoint indicator */}
+            <Badge variant="secondary" className="text-xs bg-white/20 text-white border-white/30">
+              {getEndpointDisplayName(state.ui.currentEndpoint)}
+            </Badge>
           </div>
           {state.ui.context && (
             <div className="text-xs text-white/80 mt-1">
@@ -511,6 +628,16 @@ const AICoach: React.FC<AICoachProps> = ({
           )}
         </div>
         <div className="flex items-center space-x-2">
+          {/* Endpoint Switcher */}
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            className="h-8 w-8 text-white hover:bg-white/20"
+            onClick={() => dispatch({ type: 'TOGGLE_ENDPOINT_SWITCHER' })}
+            title="Switch AI Coach Mode"
+          >
+            <ArrowLeftRight className="h-4 w-4" />
+          </Button>
           <Button 
             variant="ghost" 
             size="icon" 
@@ -531,6 +658,39 @@ const AICoach: React.FC<AICoachProps> = ({
           )}
         </div>
       </div>
+      
+      {/* Endpoint Switcher Dropdown */}
+      {state.ui.showEndpointSwitcher && (
+        <div className="bg-white border-b shadow-sm p-3">
+          <div className="text-sm font-medium text-gray-700 mb-2">Choose AI Coach Mode:</div>
+          <div className="grid grid-cols-2 gap-2">
+            <Button
+              variant={state.ui.currentEndpoint === 'daily-planning' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => {
+                handleEndpointSwitch('daily-planning');
+                dispatch({ type: 'TOGGLE_ENDPOINT_SWITCHER' });
+              }}
+              className="flex items-center space-x-1"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>Daily Planning</span>
+            </Button>
+            <Button
+              variant={state.ui.currentEndpoint === 'practice-tutor' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => {
+                handleEndpointSwitch('practice-tutor');
+                dispatch({ type: 'TOGGLE_ENDPOINT_SWITCHER' });
+              }}
+              className="flex items-center space-x-1"
+            >
+              <BookOpen className="h-4 w-4" />
+              <span>Practice Tutor</span>
+            </Button>
+          </div>
+        </div>
+      )}
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col">
@@ -554,7 +714,9 @@ const AICoach: React.FC<AICoachProps> = ({
               disabled={!effectiveStudentId}
             >
               <Mic className="h-4 w-4 mr-2" />
-              {isAIConnected ? 'Start Conversation' : 'Connect & Start Chat'}
+              {isAIConnected ? 
+                (state.ui.currentEndpoint === 'practice-tutor' ? 'Start Practice Session' : 'Start Conversation') :
+                'Connect & Start Chat'}
             </Button>
           </div>
         ) : (
@@ -648,6 +810,55 @@ const AICoach: React.FC<AICoachProps> = ({
                 <div ref={messagesEndRef} />
               </div>
             </ScrollArea>
+
+            {/* Practice Mode Action Buttons */}
+            {state.ui.currentEndpoint === 'practice-tutor' && isAIConnected && (
+              <div className="mb-4">
+                <div className="text-xs text-gray-600 mb-2 text-center">Quick Actions:</div>
+                <div className="grid grid-cols-2 gap-2">
+                  <Button
+                    onClick={() => handlePracticeAction('hint')}
+                    variant="outline"
+                    size="sm"
+                    className="flex items-center space-x-1"
+                    disabled={state.conversation.isResponding}
+                  >
+                    <HelpCircle className="h-3 w-3" />
+                    <span>Hint</span>
+                  </Button>
+                  <Button
+                    onClick={() => handlePracticeAction('walk-through')}
+                    variant="outline"
+                    size="sm"
+                    className="flex items-center space-x-1"
+                    disabled={state.conversation.isResponding}
+                  >
+                    <BookOpen className="h-3 w-3" />
+                    <span>Walk me through</span>
+                  </Button>
+                  <Button
+                    onClick={() => handlePracticeAction('explain')}
+                    variant="outline"
+                    size="sm"
+                    className="flex items-center space-x-1"
+                    disabled={state.conversation.isResponding}
+                  >
+                    <MessageCircle className="h-3 w-3" />
+                    <span>Explain concept</span>
+                  </Button>
+                  <Button
+                    onClick={() => handlePracticeAction('check-work')}
+                    variant="outline"
+                    size="sm"
+                    className="flex items-center space-x-1"
+                    disabled={state.conversation.isResponding}
+                  >
+                    <CheckCircle2 className="h-3 w-3" />
+                    <span>Check my work</span>
+                  </Button>
+                </div>
+              </div>
+            )}
 
             {/* Microphone control */}
             <div className="flex flex-col items-center space-y-3">
