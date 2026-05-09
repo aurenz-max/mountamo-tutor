@@ -41,8 +41,6 @@ const EXAMPLE_TOPICS = [
   { label: 'Compound interest and exponential growth', subject: 'Finance' },
 ];
 
-const COUNT_OPTIONS = [1, 2, 3, 4];
-
 const STEP_TYPE_COLORS: Record<StepType, string> = {
   algebra: 'bg-blue-500/20 text-blue-300 border-blue-500/30',
   table: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
@@ -123,21 +121,6 @@ const StepManifestPanel: React.FC<{ data: RichAnnotatedExampleData }> = ({ data 
         <p className="text-xs text-slate-400 leading-relaxed">{data.solutionStrategy}</p>
       </div>
 
-      {data.tryProblems && data.tryProblems.length > 0 && (
-        <div className="pt-2 border-t border-slate-700/50">
-          <p className="text-[10px] text-slate-500 uppercase tracking-wider mb-1.5">
-            Bundled Try Problems ({data.tryProblems.length})
-          </p>
-          <ul className="space-y-1">
-            {data.tryProblems.map((tp, i) => (
-              <li key={i} className="text-xs text-slate-400 leading-relaxed">
-                <span className="text-slate-500 mr-1">{i + 1}.</span>
-                {tp.problem.statement}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </div>
   );
 };
@@ -170,7 +153,6 @@ const AnnotatedExampleTesterContent: React.FC<AnnotatedExampleTesterProps> = ({ 
   const [selectedGrade, setSelectedGrade] = useState<GradeLevel>('high-school');
   const [topic, setTopic] = useState('');
   const [intent, setIntent] = useState('');
-  const [count, setCount] = useState<number>(1);
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -195,7 +177,6 @@ const AnnotatedExampleTesterContent: React.FC<AnnotatedExampleTesterProps> = ({ 
           params: {
             topic: currentTopic,
             gradeContext: selectedGrade,
-            count,
             ...(intent ? { intent } : {}),
           },
         }),
@@ -267,28 +248,6 @@ const AnnotatedExampleTesterContent: React.FC<AnnotatedExampleTesterProps> = ({ 
                   </option>
                 ))}
               </select>
-            </div>
-
-            {/* Count */}
-            <div>
-              <label className="block text-xs font-medium text-slate-400 mb-2 uppercase tracking-wider">
-                Problems <span className="text-slate-600 font-normal">(1 watch + N-1 try)</span>
-              </label>
-              <div className="flex gap-1.5">
-                {COUNT_OPTIONS.map((n) => (
-                  <button
-                    key={n}
-                    onClick={() => setCount(n)}
-                    className={`flex-1 text-xs px-2 py-1.5 rounded-lg border transition-colors ${
-                      count === n
-                        ? 'bg-indigo-600 text-white border-indigo-500'
-                        : 'bg-slate-800/50 text-slate-300 border-slate-700 hover:bg-slate-800'
-                    }`}
-                  >
-                    {n}
-                  </button>
-                ))}
-              </div>
             </div>
 
             {/* Topic Input */}
@@ -369,7 +328,7 @@ const AnnotatedExampleTesterContent: React.FC<AnnotatedExampleTesterProps> = ({ 
                   Generating…
                 </span>
               ) : (
-                count === 1 ? 'Generate Example' : `Generate ${count}-Problem Set`
+                'Generate Example'
               )}
             </button>
 
