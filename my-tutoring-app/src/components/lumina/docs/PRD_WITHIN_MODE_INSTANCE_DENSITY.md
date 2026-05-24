@@ -1,7 +1,12 @@
 # PRD: Within-Mode Instance Density — From Demo Sessions to Mastery Sessions
 
-**Status:** Workstream 2 (factor-tree pilot) shipped. Workstream 3 entries #1 (bar-model), #2 (tape-diagram), #3 (place-value-chart), #4 (area-model), #6 (function-machine), #7 (ordinal-line), #8 (array-grid), and #9 (fraction-bar) shipped. Workstream 1 + Workstream 3 entry #5 (percent-bar / double-number-line) + remaining §3a entry (strategy-picker, Bucket B-single) pending. **2026-05-19 audit** (§3a) surfaced three additional unlisted primitives — array-grid (✅ §6h), fraction-bar (✅ §7 row), strategy-picker (pending) — plus re-confirmed the already-listed percent-bar / double-number-line.
-**Date:** 2026-05-12 (initial · pilot post-mortem · bar-model ship) · 2026-05-13 (tape-diagram ship) · 2026-05-15 (place-value-chart ship) · 2026-05-19 (area-model ship · AM-2 multiply render-overflow fix · function-machine ship · ordinal-line ship · §3a audit · array-grid ship)
+**Status (as of 2026-05-23):**
+- **Workstream 2** (factor-tree pilot, §6) — ✅ shipped.
+- **Workstream 3** (Bucket A schema refactors, §7) — 15 of 18 shipped: bar-model, tape-diagram, place-value-chart, area-model, function-machine, ordinal-line, array-grid, fraction-bar, function-sketch, balance-scale, measurement-tools, slope-triangle, matrix, **histogram (§6o, 2026-05-22)**, **systems-equations (§6p, 2026-05-23)**. **Pending:** percent-bar + double-number-line (K-3 adjacent, originally entry #5); two-way-table (last upper-grade Bucket A). Strategy-picker (Bucket B-single) re-verified 2026-05-23 — `challengeCount=4` for `guided`, structurally healthy; one component-side answer-leak issue (STP-6, `TallyViz` / `DoublesViz` printing the sum as a text label) surfaced and fixed in `StrategyPicker.tsx`.
+- **Workstream 1** (Bucket B prompt-floor sweep + §6n 3-point audit, §5) — 6 of ~18 generators have the prompt floor at 4-6; pattern-builder is the only one with the full §6n audit applied. Remaining: see §5 table.
+- **Audits feeding the backlog:** §3a (2026-05-19 runtime `validation.challengeCount`) and §3b (2026-05-20 full-folder static-scan) are both closed. Strategy-picker re-verification (§3a stale row) done — see status above.
+- **Latest lessons** (§6o-§6p, 2026-05-22 / 2026-05-23): pool-service variance scales hierarchically — from numeric values (factor-tree) to operation families (function-machine) to *distribution shapes* (histogram); the variance-enforcement loop generalizes unchanged (§6o #1). Mode-specific answer-leak gating is now a required audit step for any visualization-shaped refactor — labels, tooltips, stats panels, and frequency labels can be correct as defaults but assessment-defeating as challenges (§6o #2). Back-solving from the integer answer beats forward-search rejection sampling whenever the per-challenge data must satisfy a *constraint that depends on the answer* (§6p #1); dual-form representations let one canvas drive multiple display modes without parse-at-render foot-guns (§6p #2). Net-new evaluation wiring is now mechanical — 4 of the last 4 upper-grade entries needed it, and the 5-step checklist (§6p #3) is stable.
+
 **Priority:** High — affects every K-3 math primitive's ability to legitimately measure mastery
 **Audience:** Product, Engineering
 **Scope:** K-3 math (workstream-level); pattern generalizes to all math + science primitives
@@ -68,7 +73,20 @@ The generator's data type has no `challenges: ChallengeDef[]` field. The shape c
 | `area-model` | [gemini-area-model.ts](../service/math/gemini-area-model.ts) | needs verification — claims "6-10 number pairs for variety" in prompt but data shape unclear | 3-5 |
 | `function-machine` | [gemini-function-machine.ts](../service/math/gemini-function-machine.ts) | single rule with multiple inputs — borderline; processes N inputs per render but the "rule" is one problem | 3-7 |
 
-**K-3 scope from Bucket A:** `factor-tree` (loud, no), `tape-diagram` (loud), `bar-model` (loud), `place-value-chart` (loud), `area-model` (verify).
+**Additional Bucket A entries identified by §3b static-scan (2026-05-20):**
+
+| Primitive | Generator | Shape | Grade band |
+|-----------|-----------|-------|------------|
+| ~~`function-sketch`~~ ✅ SHIPPED 2026-05-20 (§6i) | ~~[gemini-function-sketch.ts:711](../service/math/gemini-function-sketch.ts#L711)~~ Orchestrator-same-mode fan-out | ~~Effective Bucket A~~ Fixed | 5-8 |
+| ~~`balance-scale`~~ ✅ SHIPPED 2026-05-21 (§6j) | ~~[gemini-balance-scale.ts:200](../service/math/gemini-balance-scale.ts#L200)~~ Pool-service per-mode builders | ~~Effective Bucket A — `challenges?` optional on interface; generator emits flat `leftSide`/`rightSide` from one Gemini call~~ Fixed | K-5+ |
+| ~~`measurement-tools`~~ ✅ SHIPPED 2026-05-21 (§6k) | ~~[gemini-measurement-tools.ts:150](../service/math/gemini-measurement-tools.ts#L150)~~ Pool-service per-mode width pools | ~~Singular tool-config; "Generate 3 to 5 shapes" is inside one rendered tool, not N pedagogical instances. Reclassified from §5.~~ Fixed | 3-5 |
+| `histogram` | [gemini-histogram.ts:9](../service/math/gemini-histogram.ts#L9) | `data: number[]`, `binWidth`, `binStart` — one histogram per session | 6-8 |
+| ~~`matrix`~~ ✅ SHIPPED 2026-05-22 (§6m) | ~~[gemini-matrix.ts:22](../service/math/gemini-matrix.ts#L22)~~ Pool-service per-operation builders | ~~`values: number[][]` — one matrix display~~ Fixed | 8-12 |
+| `slope-triangle` | [gemini-slope-triangle.ts:31](../service/math/gemini-slope-triangle.ts#L31) | `attachedLine` + `triangles[]` (visual triangles on one line, not pedagogical instances) | 8 |
+| `systems-equations` | [gemini-systems-equations.ts:30](../service/math/gemini-systems-equations.ts#L30) | `equations: SystemEquation[]` — one system | 8 |
+| `two-way-table` | [gemini-two-way-table.ts:9](../service/math/gemini-two-way-table.ts#L9) | `frequencies: number[][]` — one table | 7-8 |
+
+**K-3 scope from Bucket A:** `factor-tree` (loud, no), `tape-diagram` (loud), `bar-model` (loud), `place-value-chart` (loud), `area-model` (verify). Mid-elementary (3-5) additions from §3b: `function-sketch`, `balance-scale`, `measurement-tools`. Upper-grade additions (6+) from §3b are lower priority — see §3b "Sequencing implications" for the full ordering.
 
 ### Bucket B — Multi-Problem But Thin (schema supports an array; prompt says 2-3)
 
@@ -118,12 +136,12 @@ Tested 11 primitives flagged as suspect by the cross-codebase audit. Results bel
 | Primitive | Eval mode tested | `challengeCount` | Bucket | Status |
 |-----------|------------------|------------------|--------|--------|
 | `number-line` | `identify` | **4** | Healthy | ✅ Already passing |
-| `pattern-builder` | `extend` | **4** | Healthy | ✅ Already passing |
+| `pattern-builder` | `extend` | **4** | Healthy | ✅ Already passing — full 5-mode §6a re-audit shipped 2026-05-23 (§6n) |
 | `ratio-table` | `build_ratio` | **3** | Healthy | ✅ Already passing |
 | `hundreds-chart` | `highlight_sequence` | **5** | Healthy | ✅ Already passing |
 | `coordinate-graph` | `plot_point` | **5** | Healthy | ✅ Already passing |
 | `equation-workspace` | `guided-solve` | **5** | Healthy | ✅ Already passing |
-| `strategy-picker` | `guided` | **1** | **Bucket B-single** | ❌ Single-instance per mode — pending refactor |
+| `strategy-picker` | `guided` | **1** | **Bucket B-single** | ⚠️ Row may be stale per §3b (2026-05-20): code now has `if (allowedTypes.size === 1)` branch with `TARGET_INSTANCE_COUNT=4` at [gemini-strategy-picker.ts:946](../service/math/gemini-strategy-picker.ts#L946). Re-run `/eval-test strategy-picker --evalMode guided` to confirm — likely already ✅. |
 | `array-grid` | `build_array` | **0** | **Bucket A** | ✅ **Shipped 2026-05-19 (§6h)** — pool-service, default 4 challenges/session |
 | `fraction-bar` | `identify` | **0** | **Bucket A** | ✅ **Shipped 2026-05-19 (§7 row)** — pool-service, default 3 challenges/session |
 | `percent-bar` | `identify_percent` | **0** | **Bucket A** (re-confirmed) | ❌ Singular schema — pending (Workstream 3 entry #5) |
@@ -145,7 +163,7 @@ Tested 11 primitives flagged as suspect by the cross-codebase audit. Results bel
 | `double-number-line` | A | Orchestrator | Already in §7. Context coherence required — keep one ratio relationship per session, vary the scenario phrasing per challenge. |
 | `array-grid` ✅ **SHIPPED** | A | Pool-service (per-mode dimension generators) | Shipped 2026-05-19 (§6h). Pool-service with per-mode `dimensionRangeFor` switch (no `createOperandPairs` dep — see §6h #1). |
 | `fraction-bar` ✅ **SHIPPED** | A | Pool-service (per-mode operand generators) | Shipped 2026-05-19 (§7 row). All four modes (identify, build, compare, add_subtract) turned out value-only — single per-mode operand generator + local MC distractor builder; no per-mode UI dispatch needed. Same template as area-model / array-grid. |
-| `strategy-picker` | B-single | Pool-service (equations) | **New (§3a) — still pending.** `challengeCount=1` not 0 — schema already has `challenges[]`, generator just emits one. Could be a one-line prompt bump if the orchestration shape allows it, or a small refactor to pre-select N distinct equations per mode. Audit before scoping. |
+| `strategy-picker` | B-single | Pool-service (equations) | **§3a:** `challengeCount=1` not 0 — schema already has `challenges[]`, generator just emits one. **§3b update (2026-05-20):** code now has `if (allowedTypes.size === 1)` branch with `TARGET_INSTANCE_COUNT=4` at [gemini-strategy-picker.ts:946](../service/math/gemini-strategy-picker.ts#L946). Re-run `/eval-test strategy-picker --evalMode guided` — likely already shipped, just needs ✅ confirmation. |
 
 ### What this audit does NOT tell us
 
@@ -156,6 +174,86 @@ Tested 11 primitives flagged as suspect by the cross-codebase audit. Results bel
 ### Audit script
 
 The single-mode count check is cheap enough to run as CI. The full procedure used today: for each primitive, find one eval mode whose `challengeTypes` has length 1, request `/api/lumina/eval-test?componentId=<id>&evalMode=<mode>`, and assert `validation.challengeCount >= 3`. Add as a Workstream 1.5 deliverable so any future Bucket B-mixed regression fails CI immediately.
+
+---
+
+## 3b. 2026-05-20 Full-Math-Folder Static-Scan Audit — Beyond `validation.challengeCount`
+
+§3a's audit relied on `/eval-test` to measure runtime `challengeCount`. That caught the B-mixed bucket (§6g #1) but only covered primitives that already had eval-test wiring. A static-scan audit across **all 57 generators** in [my-tutoring-app/src/components/lumina/service/math/](../service/math/) surfaces three more failure shapes the earlier audit missed.
+
+### Method
+
+For each `gemini-*.ts` file (excluding `numberPoolService.ts`):
+1. Read the top-level data interface; check for `challenges: X[]` (or analogous plural array).
+2. If the interface declares `challenges?`, verify the generator function actually populates it with N≥1 distinct entries (not just `[oneThing]`).
+3. Read the public `generateXxx` export; check whether it branches on `allowedTypes.size === 1` or fans out a per-type orchestrator without one.
+4. Locate the in-prompt instance-count instruction (`Generate N challenges`, `count: N`, `DEFAULT_INSTANCE_COUNT`).
+
+### Results — three new failure shapes
+
+**Shape 1: Effective Bucket A** — schema declares `challenges[]` but the generator literally returns one. Worse than classic Bucket A because the type system advertises multi-instance, so any audit that stops at "does the interface have `challenges[]`?" returns a false positive.
+
+| Primitive | File:Line | Evidence |
+|---|---|---|
+| `function-sketch` | [gemini-function-sketch.ts:711](../service/math/gemini-function-sketch.ts#L711) | Returns `challenges: [result.challenge]` literally — exactly one challenge per session, every time. Per-mode sub-generators exist (`generateIdentifyFeatures`, `generateClassifyShape`, `generateSketchMatch`, `generateCompareFunctions`) but each emits a singular result that gets wrapped in a one-element array. |
+| ~~`balance-scale`~~ ✅ SHIPPED 2026-05-21 (§6j) | ~~[gemini-balance-scale.ts:200](../service/math/gemini-balance-scale.ts#L200)~~ Pool-service per-mode builders | ~~Data interface has `challenges?: BalanceScaleChallenge[]` (optional), but the generator never populates it~~ Fixed via per-mode builders + canonical-key dedup |
+
+**Shape 2: Upper-grade Bucket A** — classic singular schema, but in primitives the §3 K-3 scope didn't survey. PRD §11 Open Q #6 ("K-3 only, or all-math sweep?") explicitly flagged this. Resolving it here: yes, the same Bucket A pattern exists in upper grades and is just as pedagogically wasteful.
+
+| Primitive | File:Line | Grade band | Singular field(s) |
+|---|---|---|---|
+| `histogram` | [gemini-histogram.ts:9](../service/math/gemini-histogram.ts#L9) | 6-8 | `data: number[]`, `binWidth`, `binStart` — one histogram per session |
+| ~~`matrix`~~ ✅ SHIPPED 2026-05-22 (§6m) | ~~[gemini-matrix.ts:22](../service/math/gemini-matrix.ts#L22)~~ Pool-service per-operation builders | 8-12 | ~~`values: number[][]` — one matrix display~~ Fixed |
+| `slope-triangle` | [gemini-slope-triangle.ts:31](../service/math/gemini-slope-triangle.ts#L31) | 8 | `attachedLine`, `triangles: SlopeTriangleConfig[]` (visual triangles on one line, not pedagogical instances) |
+| `systems-equations` | [gemini-systems-equations.ts:30](../service/math/gemini-systems-equations.ts#L30) | 8 | `equations: SystemEquation[]` — one system per session |
+| `two-way-table` | [gemini-two-way-table.ts:9](../service/math/gemini-two-way-table.ts#L9) | 7-8 | `frequencies: number[][]` — one table |
+| ~~`measurement-tools`~~ ✅ SHIPPED 2026-05-21 (§6k) | ~~[gemini-measurement-tools.ts:150](../service/math/gemini-measurement-tools.ts#L150)~~ Pool-service per-mode width pools | 3-5 | ~~"Generate 3 to 5 shapes" — one tool config with N shapes inside, not N pedagogical instances. **Reclassified from §5 (Workstream 1) to Bucket A.** Bumping the shape count doesn't fix the structural issue that the session is one rendered tool.~~ Fixed via `selectMeasurementChallenges` pool service + `challenges: MeasurementToolsChallenge[]` per the canonical multi-instance pattern. |
+
+**Shape 3: §3a stale row** — code updated since the eval-test run.
+
+| Primitive | §3a row | Current code | Action |
+|---|---|---|---|
+| `strategy-picker` | "❌ challengeCount=1 — Bucket B-single, pending" | [gemini-strategy-picker.ts:946](../service/math/gemini-strategy-picker.ts#L946) has `if (allowedTypes.size === 1)` branch with `count = config?.challengeCount ?? TARGET_INSTANCE_COUNT` where `TARGET_INSTANCE_COUNT = 4` ([line 30](../service/math/gemini-strategy-picker.ts#L30)). | **Re-run `/eval-test strategy-picker --evalMode guided`** and update §3a row. Likely already healthy; mark ✅ once confirmed. |
+
+### Workstream 1 status — partially complete
+
+A line-by-line check of current code against the original §5 table:
+
+**Shipped (floor now 4-6):** `pattern-builder` ([line 316](../service/math/gemini-pattern-builder.ts#L316)), `base-ten-blocks` (all branches), `hundreds-chart` ([line 261](../service/math/gemini-hundreds-chart.ts#L261)), `number-line` (multiple lines), `comparison-builder` ([line 249](../service/math/gemini-comparison-builder.ts#L249)), `fraction-circles` ([line 235](../service/math/gemini-fraction-circles.ts#L235)).
+
+**Still stingy (floor 3-5 or 3-4):** `counting-board`, `length-lab`, `shape-builder`, `skip-counting-runner`, `3d-shape-explorer`, `ratio-table`, `parameter-explorer` (3-4), plus config-defaulted `equation-builder` and `number-bond` (default `3-5`).
+
+**Missing from §5 but stingy** (newly identified, see §5 update below): `ten-frame` ([gemini-ten-frame.ts:291](../service/math/gemini-ten-frame.ts#L291) — "Generate 3-5"), `regrouping-workbench` ([gemini-regrouping-workbench.ts:304](../service/math/gemini-regrouping-workbench.ts#L304) — "Generate 3-5").
+
+### Already-healthy (no PRD work needed)
+
+The audit confirmed these primitives produce ≥4 in single-mode without any refactor or prompt change since the PRD's last edit, beyond what's already shipped per §6/§7:
+
+`coordinate-graph` (5 per call), `equation-workspace` (`typePlan` of 5 same-type in single-mode), `sorting-station` (`isSingleMode ? 4 : 1`), `time-sequencer` (`ceil(5/allowedTypes.length)`), `spatial-scene` (3 per type subgenerator — meets §10 floor exactly), `coin-counter` (5-6 per type), `net-folder` (`Generate exactly N`), `shape-composer` (5-6 most modes; free-create at 3-4 is a known exception), `shape-sorter` (4-5), `shape-tracer` (4-6), `number-sequencer` (default 5), `number-tracer` (default 5), `compare-objects` (orchestrator-mixed-type with subgenerator counts), `dot-plot` (per-mode subgenerator dispatch).
+
+### Out-of-scope by design
+
+- **`practice-problem`** ([PracticeProblem.tsx:75](../primitives/visual-primitives/math/PracticeProblem.tsx#L75)) — single annotated worked-example primitive; one solution per session by design. Multi-instance doesn't apply here (this is the production-modality slot per [feedback_production-modality-roadmap.md](../../../../../../C:/Users/xbox3/.claude/projects/c--Users-xbox3-claude-web-tutor/memory/feedback_production-modality-roadmap.md)).
+- **`digit-evaluation`** ([gemini-digit-evaluation.ts:76](../service/math/gemini-digit-evaluation.ts#L76)) — LLM judge for student handwriting. Not a renderable primitive; scores artifacts produced elsewhere.
+
+### Sequencing implications
+
+Total Bucket A backlog grows from 2 (percent-bar, double-number-line per §3a) to **10** after this audit:
+
+| # | Primitive | Grade | Shape | Priority |
+|---|-----------|-------|-------|----------|
+| 1 | `percent-bar` | 5-8 | Classic Bucket A | K-3 adjacent (PRD-listed) |
+| 2 | `double-number-line` | 5-7 | Classic Bucket A | K-3 adjacent (PRD-listed) |
+| 3 | ~~`function-sketch`~~ ✅ SHIPPED 2026-05-20 (§6i) | 5-8 | ~~Effective Bucket A (`[result]` wrapper)~~ Fixed via orchestrator-same-mode | ~~Mid (5.OA / 6.EE function-sketching)~~ |
+| 4 | ~~`balance-scale`~~ ✅ SHIPPED 2026-05-21 (§6j) | K-5+ | ~~Effective Bucket A (optional `challenges?` never populated)~~ Fixed via pool-service per-mode builders | ~~Mid (equality / algebra prep)~~ |
+| 5 | ~~`measurement-tools`~~ ✅ SHIPPED 2026-05-21 (§6k) | 3-5 | ~~Singular tool-config~~ Fixed via pool-service per-mode width pools | ~~Mid (3.MD measurement)~~ |
+| 6 | ~~`histogram`~~ ✅ SHIPPED 2026-05-22 (§6o) | 6-8 | ~~Upper-grade singular~~ Fixed via pool-service with distribution-shape builders (symmetric / right-skewed / left-skewed / bimodal / uniform) + mode-specific answer-leak UI gating + continuous-tolerance scoring | ~~Low~~ |
+| 7 | ~~`matrix`~~ ✅ SHIPPED 2026-05-22 (§6m) | 8-12 | ~~Upper-grade singular~~ Fixed via per-operation pool-service builders + judgment loop | ~~Low~~ |
+| 8 | ~~`slope-triangle`~~ ✅ SHIPPED 2026-05-22 (§6l) | 8 | ~~Upper-grade singular~~ Fixed via pool-service per-mode slope+run pools, first net-new evalModes wiring (3 modes: identify_slope / calculate / draw_triangle) | ~~Low~~ |
+| 9 | ~~`systems-equations`~~ ✅ SHIPPED 2026-05-23 (§6p) | 8 | ~~Upper-grade singular~~ Fixed via pool-service with back-solving builders (slope-intercept + elimination) + dual-form representations + net-new evaluation wiring (3 modes: graph / substitution / elimination) | ~~Low~~ |
+| 10 | `two-way-table` | 7-8 | Upper-grade singular — last remaining upper-grade Bucket A. Pool-service per-mode; likely reuses `MatrixInput` from §6m #3 + mode-specific UI gating from §6o #2. | Low |
+
+K-3 priority remains entries #1-#2 (already in §7). Mid-elementary (entries #3-#5) join Workstream 3 ahead of upper-grade entries. Upper-grade Bucket A entries (#6-#10) are worth tracking but lower priority for the same reason the K-3 framing was used originally — content density compounds where the engine actually routes students today. Same pool-service / orchestrator decision rule from §6a #1 applies to all 10.
 
 ---
 
@@ -174,53 +272,92 @@ Workstream 1 should ship before 2 and 3 because:
 
 ---
 
-## 5. Workstream 1: Prompt-Floor Sweep
+## 5. Workstream 1: Bucket B Prompt-Floor Sweep + §6n 3-Point Audit
 
 ### Goal
 
-Every multi-instance generator produces **at least 4 instances** per single-mode session. Modes that justify higher counts (fluency, fact recall) can be higher; the floor is 4.
+Every multi-instance generator produces **at least 4 instances** per single-mode session, **and** is wired through the §6a multi-instance checklist (catalog context keys, evaluation barrel re-export, tester metrics breakdown). The original "1-line prompt edit" framing was incomplete — pattern-builder's audit on 2026-05-23 (§6n) showed every Bucket B primitive needs the same surgical 3-point audit on top of the prompt bump.
 
-### Per-file changes
+### What "shipping a Workstream 1 entry" now means
 
-| File | Current text | New text |
-|------|--------------|----------|
-| `gemini-pattern-builder.ts:316` | `Generate 2-3 challenges, ALL of type ...` | `Generate 4-6 challenges, ALL of type ...` |
-| `gemini-base-ten-blocks.ts:230` | `2-3 challenges max` (low range branch) | `4-6 challenges` |
-| `gemini-base-ten-blocks.ts:246` | `3-5 challenges` (mid/high range) | `4-6 challenges` |
-| `gemini-hundreds-chart.ts:253` | `Generate 3-4 challenges` | `Generate 4-6 challenges` |
-| `gemini-number-line.ts:380` | `Generate 3-4 challenges` | `Generate 4-6 challenges` |
-| `gemini-number-line.ts:453,512,563` | `Generate 3 challenges with increasing difficulty` | `Generate 4-6 challenges with increasing difficulty` |
-| `gemini-counting-board.ts:283` | `Generate 3-5 challenges` | `Generate 4-6 challenges` |
-| `gemini-skip-counting-runner.ts:298` | `Generate 3-5 challenges` | `Generate 4-6 challenges` |
-| `gemini-length-lab.ts:266` | `Generate 3-5 challenges` | `Generate 4-6 challenges` |
-| `gemini-shape-builder.ts:406` | `Generate 3-5 challenges` | `Generate 4-6 challenges` |
-| `gemini-3d-shape-explorer.ts:279` | `Generate 3-5 challenges` | `Generate 4-6 challenges` |
-| `gemini-ratio-table.ts:193` | `Generate 3-5 challenges that PROGRESS in difficulty` | `Generate 4-6 challenges that PROGRESS in difficulty` |
-| `gemini-hundreds-chart.ts:253` | `Generate 3-4 challenges` | `Generate 4-6 challenges` |
-| `gemini-parameter-explorer.ts:299` | `Generate 3-4 challenges` | `Generate 4-6 challenges` |
-| `gemini-measurement-tools.ts:150` | `Generate 3 to 5 shapes` | `Generate 4 to 6 shapes` |
+Per primitive, the work is **4 touches**:
 
-### Validation steps
+| # | Touch | File | What it does |
+|---|---|---|---|
+| 1 | Prompt floor bump | `service/math/gemini-<primitive>.ts` | `Generate 3-5 challenges` → `Generate 4-6 challenges` (single line) |
+| 2 | Catalog context keys (§6a #5) | `service/manifest/catalog/math.ts` | Add `currentChallengeIndex` and `totalChallenges` to `contextKeys`; template `{{totalChallenges}}` into `taskDescription` |
+| 3 | Metrics barrel re-export (§6a #9 step 2) | `evaluation/index.ts` | Add `<Primitive>Metrics` to the math-phase-2 export block; switch the component to import from the public barrel |
+| 4 | Tester metrics breakdown (§6a #10 step 5) | `components/MathPrimitivesTester.tsx` | Add `result.metrics.type === '<primitive>'` block to the results panel |
 
-For each modified generator:
-1. `npx tsc --noEmit` — pass
-2. `/eval-test <primitive>` — confirm generator still emits valid data
-3. Manual UI check — open the Lumina tester, pin to a single eval mode, render, count instances
-4. Token/cost sanity check — Gemini Flash Lite output size approximately doubles for some primitives; verify within budget
+Per-primitive effort: ~30 min coding + `/eval-test` per single-mode tier. See `pattern-builder-2026-05-23.md` and §6n for the canonical example.
+
+### Pending — primitives still needing both prompt-bump AND §6n audit
+
+Ordered by routing volume / grade-band impact (K-3 first, since the engine routes most heavily there today).
+
+| # | Primitive | Prompt site | Grade band | Notes |
+|---|---|---|---|---|
+| 1 | `ten-frame` | [gemini-ten-frame.ts:291](../service/math/gemini-ten-frame.ts#L291) — `Generate 3-5` | K-1 | Added in §3b; high-routing K-1 primitive |
+| 2 | `number-bond` | [gemini-number-bond.ts:287](../service/math/gemini-number-bond.ts#L287) — `'3-5'` config default | K-3 | Config-driven default — change default, not call sites |
+| 3 | `counting-board` | [gemini-counting-board.ts:283](../service/math/gemini-counting-board.ts#L283) — `Generate 3-5` | K-2 | — |
+| 4 | `regrouping-workbench` | [gemini-regrouping-workbench.ts:304](../service/math/gemini-regrouping-workbench.ts#L304) — `Generate 3-5` | 1-3 | Added in §3b |
+| 5 | `skip-counting-runner` | [gemini-skip-counting-runner.ts:298](../service/math/gemini-skip-counting-runner.ts#L298) — `Generate 3-5` | 1-3 | — |
+| 6 | `length-lab` | [gemini-length-lab.ts:266](../service/math/gemini-length-lab.ts#L266) — `Generate 3-5` | 3-5 | — |
+| 7 | `shape-builder` | [gemini-shape-builder.ts:406](../service/math/gemini-shape-builder.ts#L406) — `Generate 3-5` | 3-5 | — |
+| 8 | `3d-shape-explorer` | [gemini-3d-shape-explorer.ts:279](../service/math/gemini-3d-shape-explorer.ts#L279) — `Generate 3-5` | 3-5 | — |
+| 9 | `equation-builder` | [gemini-equation-builder.ts:967](../service/math/gemini-equation-builder.ts#L967) — `'3-5'` config default | 3+ | Config-driven default |
+| 10 | `ratio-table` | [gemini-ratio-table.ts:193](../service/math/gemini-ratio-table.ts#L193) — `Generate 3-5` | 3-5 | §3a tested at 3 — borderline; prompt bump should resolve |
+| 11 | `parameter-explorer` | [gemini-parameter-explorer.ts:299](../service/math/gemini-parameter-explorer.ts#L299) — `Generate 3-4` | 3-5+ | — |
+| 12 | `strategy-picker` | Bucket B-single per §3a; code already has `TARGET_INSTANCE_COUNT=4` at [gemini-strategy-picker.ts:30](../service/math/gemini-strategy-picker.ts#L30) | 3+ | **Prompt likely already shipped** — needs `/eval-test strategy-picker --evalMode guided` confirmation + §6n audit only |
+
+### Pending — primitives with prompt floor already at 4-6, needing only the §6n audit
+
+These were swept during the original §5 prompt-bump pass but never got the §6a checklist applied (same gap pattern-builder had before 2026-05-23). Each needs touches #2, #3, #4 above — but not #1.
+
+| Primitive | Prompt floor | Audit status |
+|---|---|---|
+| `base-ten-blocks` | 4-6 (all branches) | §6n audit pending |
+| `hundreds-chart` | 4-6 | §6n audit pending |
+| `number-line` | 4-6 (all sub-generators) | §6n audit pending |
+| `comparison-builder` | 4-6 | §6n audit pending |
+| `fraction-circles` | 4-6 | §6n audit pending |
+| `pattern-builder` | 4-6 | ✅ §6n audit shipped 2026-05-23 |
+
+### Shipped log (for reference)
+
+Prompt floor bumped from stingy → 4-6 in earlier passes: pattern-builder, base-ten-blocks, hundreds-chart, number-line (4 sub-generators), comparison-builder, fraction-circles. §6n full audit: pattern-builder.
+
+### Reclassified out of §5 (do not bump prompt — needs schema refactor)
+
+`measurement-tools` was originally in this sweep with "Generate 3 to 5 shapes." §3b reclassified it as Bucket A — bumping the shape count inside one rendered tool doesn't multiply pedagogical instances. Shipped via §6k schema refactor instead.
+
+### Validation per primitive
+
+1. `npx tsc --noEmit` clean for touched files.
+2. `/eval-test <primitive> --evalMode <each-single-mode-tier>` — assert `validation.challengeCount >= 4` for every eval mode whose `challengeTypes` length is 1.
+3. Manual UI render — confirm distinct per-challenge content (no surface-feature repetition across N instances).
+4. Token/cost sanity — Gemini Flash Lite output approximately doubles for some primitives; verify within budget.
 
 ### Out of scope for Workstream 1
 
-- Generators in Bucket A (those have no instance-count line to bump because the schema is singular)
-- Generators in Bucket C (already 4+)
-- Schema changes
-- Component changes
-- Backend registry changes
+- Generators in Bucket A (singular schema — need refactor, not a bump).
+- Generators in Bucket C (already 4+).
+- Schema changes, component changes, backend registry changes.
 
-### Estimated effort
+### Revised effort estimate
 
-- **Coding:** 1 hour (1-line edits × ~15 files)
-- **Validation:** 3-4 hours (`/eval-test` per primitive + manual inspection)
-- **Total:** 1 day
+- **Per primitive:** ~30 min (4 file touches + eval-test sweep).
+- **Pending Workstream 1 entries with prompt bump needed:** 12 primitives × 30 min ≈ 6 hours.
+- **Pending §6n-only audits (already-shipped prompt floor):** 5 primitives × 20 min ≈ 100 min.
+- **Total remaining Workstream 1:** ~1.5 days of focused work.
+
+### Suggested sequencing
+
+1. Re-verify strategy-picker (5 min — likely already passing, just confirm).
+2. K-3 batch: ten-frame, number-bond, counting-board, regrouping-workbench (highest engine routing volume).
+3. Mid-elementary batch: skip-counting-runner, length-lab, shape-builder, 3d-shape-explorer.
+4. Mid-grade batch: equation-builder, ratio-table, parameter-explorer.
+5. §6n-only audits on already-shipped Bucket B primitives (5 quick passes).
 
 ---
 
@@ -1137,6 +1274,845 @@ The old `ArrayGridMetrics.taskType` enum had six values: `'build' | 'count' | 'm
 
 ---
 
+## 6i. Function-sketch Post-Mortem (Workstream 3 entry #10) ✅ SHIPPED
+
+### Why function-sketch next
+
+§3b's full-folder static-scan audit (2026-05-20) flagged `function-sketch` as the lowest-friction Bucket A entry to refactor next, ahead of `balance-scale` and `measurement-tools`. The §3b row predicted: "the per-mode subgenerators already exist (`generateIdentifyFeatures`, `generateClassifyShape`, `generateSketchMatch`, `generateCompareFunctions`); each emits a singular result that just needs to be called N times in parallel and wrapped as `challenges[0..N-1]`. Same shape as bar-model's pilot refactor." This was confirmed in the file: the schema/component were already multi-instance-aware (`challenges: FunctionSketchChallenge[]`, `useChallengeProgress`, `usePhaseResults`, `PhaseSummaryPanel`, `usePrimitiveEvaluation`, `FunctionSketchMetrics`); only [gemini-function-sketch.ts:711](../service/math/gemini-function-sketch.ts#L711) was returning `challenges: [result.challenge]`.
+
+### What shipped (vs the §3b / §7 row)
+
+| Plan (§3b / §7 row) | What shipped | Why the deviation |
+|---|---|---|
+| Generation pattern: **Orchestrator-same-mode** (per §6a #7) — N parallel calls of the per-mode sub-generator | **Orchestrator-same-mode**, N=4 parallel calls of the selected sub-generator via `Promise.all`. Same shape as bar-model / tape-diagram. New `instanceCount` config (default 4, max 6). Orchestrator reassigns IDs to `fs-${challengeType}-${idx + 1}` to avoid `Date.now()` collisions in parallel calls. | No deviation. The sub-generators already returned `SubGeneratorResult { title, context, challenge }` — they only needed an orchestrator above them. |
+| `challenges: FunctionSketchChallenge[]` (default 3-6) | `challenges: FunctionSketchChallenge[]`, default **4**, max 6. No interface changes — the schema was already correct. | Per-challenge owns its own type, instruction, axes config, and mode-specific content. The session-level `title` + `context` come from the first sub-result. |
+| Stale-state guard per §6a #3 / §6a #8 | Handler-driven guard via `recordedRef`: set true on `recordResult`, reset to false in the per-challenge reset effect. Reset effect re-keyed from `currentIndex` to `challenge?.id` per §7 #5. | Submit is button-driven (no passive completion effect), so a single `recordedRef.current` check at the top of `handleCheck` is sufficient. No content-match predicate needed — the click is direct user intent, not derived from async state. |
+| Evaluation: §6a #9 eval-hook migration | **Skipped (already done)**: function-sketch had already migrated to `usePrimitiveEvaluation` + `FunctionSketchMetrics`. Only the metrics shape needed work. | Pre-existing prior-pass migration, same as tape-diagram / place-value-chart / area-model / function-machine / array-grid. |
+| Metrics: not explicitly scoped | **Flattened per §6a #11**: dropped 7 mode-specific within-challenge fields (`featuresCorrect`, `featuresTotal`, `sketchAccuracy`, `classificationCorrect`, `controlPointsPlaced`, `completionTime`, `totalAttempts`). New shape mirrors `BarModelMetrics` / `ArrayGridMetrics` / `FunctionMachineMetrics`. | The old metrics encoded ONE challenge's mode-specific state into session-level fields (`controlPointsPlaced` was literally the *current* sketch's point count when submit fired). After multi-instance, those fields measured the last challenge, not the session. |
+| Tester wiring | **Added** `onEvaluationSubmit` prop (was missing despite the eval-hook migration — silent gap that would have suppressed all metrics submission from the tester). **Added** new `result.metrics.type === 'function-sketch'` breakdown block (was absent). | Same shape as area-model / array-grid metrics-display. Discovered the missing `onEvaluationSubmit` while wiring the metrics block — would have been invisible in production except that the tester is where eval-test exercises the primitive. |
+| Catalog `taskDescription` / `contextKeys` | **Updated** to multi-instance template — `{{challengeType}}`, `{{totalChallenges}}`, `{{currentChallengeIndex}}` in `taskDescription`; `contextKeys` reshaped from `['title', 'context', 'challenges']` to `['title', 'context', 'challengeType', 'currentChallengeIndex', 'totalChallenges']`. **Added** `MULTI-FUNCTION PACING` aiDirective per the array-grid pattern. Description + constraints rewritten to reflect multi-function sessions. | Pre-refactor `contextKeys` exported `'challenges'` (the entire array) which would have flooded the tutor prompt with curve point data. Switched to scalar session-level keys + the standard pacing directive. |
+
+### Files changed
+
+- [gemini-function-sketch.ts](../service/math/gemini-function-sketch.ts) — added `DEFAULT_INSTANCE_COUNT = 4` / `MAX_INSTANCE_COUNT = 6` constants, `subGeneratorFor` dispatcher, and a `Promise.all` fan-out orchestrator at the bottom. Sub-generators unchanged. Orchestrator reassigns IDs to `fs-${challengeType}-${idx + 1}` so parallel calls don't collide on `Date.now()`.
+- [FunctionSketch.tsx](../primitives/visual-primitives/math/FunctionSketch.tsx) — re-keyed per-challenge reset effect from `[currentIndex]` to `[challenge?.id]` per §7 #5; added `recordedRef` stale-state guard at the top of `handleCheck` per §6a #8; rewrote `handleNext`'s `submitResult` payload to the flattened `FunctionSketchMetrics` shape; removed unused `controlPoints.length` from the metrics computation dependency list.
+- [evaluation/types.ts](../evaluation/types.ts) — `FunctionSketchMetrics` flattened from 8 fields to 9 (mode-specific → canonical aggregate). Mirrors `BarModelMetrics`.
+- [catalog/math.ts](../service/manifest/catalog/math.ts) — `description` rewritten to lead with "Multi-challenge…orchestrator-same-mode pattern"; `constraints` clarifies the manifest must NOT supply specific functions, expressions, curves, or features; `taskDescription` templates `{{challengeType}}` + `{{totalChallenges}}` + `{{currentChallengeIndex}}`; `contextKeys` shrunk to scalar session-level keys; new `MULTI-FUNCTION PACING` aiDirective.
+- [MathPrimitivesTester.tsx](../components/MathPrimitivesTester.tsx) — added `onEvaluationSubmit` prop to the render case (was silently missing); added `result.metrics.type === 'function-sketch'` metrics-breakdown block.
+
+### FunctionSketchMetrics shipped (post-flattening)
+
+```ts
+export interface FunctionSketchMetrics extends BasePrimitiveMetrics {
+  type: 'function-sketch';
+  challengeType: 'identify-features' | 'classify-shape' | 'sketch-match' | 'compare-functions';
+  totalChallenges: number;
+  correctCount: number;
+  attemptsCount: number;          // Total tries across all challenges
+  firstTryCount: number;          // attempts === 1 && correct
+  hintsViewed: number;            // attempts > 1 (saw a wrong-answer hint)
+  overallAccuracy: number;        // 0-100, decayed by attempts
+  averageAttemptsPerChallenge: number;
+}
+```
+
+### Lessons (additions to §6a)
+
+#### §6i #1. "Component already multi-instance, generator already same-mode-dispatched" is the cheapest refactor shape
+
+Function-sketch is the second primitive in Workstream 3 (after fraction-bar) where the heavy lifting — component rewrite, per-challenge reset effect, eval-hook migration, `FunctionSketchMetrics` interface — was already done in a prior pass. The audit ([§3b](#3b-2026-05-20-full-math-folder-static-scan-audit--beyond-validationchallengecount), [gemini-function-sketch.ts:711](../service/math/gemini-function-sketch.ts#L711)) caught a generator that *looked* multi-instance at the type level (`challenges: FunctionSketchChallenge[]`) but was returning a one-element array. The fix was ~30 lines of orchestrator at the bottom of the generator + 5 surgical edits across component / metrics / catalog / tester. Total effort ~45 min vs the §7 "~1.5 days per primitive" estimate.
+
+**Generalization:** the static-scan audit shape from §3b (read the public `generateXxx`, check whether it fans out N or returns `[oneThing]`) is a better predictor of refactor difficulty than the §3a `challengeCount` audit. A `challenges?` field on the interface is necessary but not sufficient — the generator can advertise multi-instance shape and still ship singleton sessions. **Audit hook:** for every primitive whose interface has `challenges[]`, grep the generator for `challenges: [` (literal one-element wrap) before assuming it's healthy.
+
+#### §6i #2. `Date.now()` IDs in sub-generators are a parallel-call hazard
+
+The pre-refactor sub-generators each assigned `id: '${type}-${Date.now()}'`. With `await` calls in serial this was fine (each `Date.now()` differed by the network round-trip). With `Promise.all` across the same tick, all N calls resolve in the same millisecond and collide. `useChallengeProgress` uses these IDs as React keys and for `getChallengeId`, so collisions would silently break the per-challenge reset effect (effect re-runs on `challenge?.id` change; two challenges with the same ID = no re-run = phantom state from challenge N-1).
+
+**Resolution applied:** the orchestrator reassigns IDs to `fs-${challengeType}-${idx + 1}` after `Promise.all` returns. This is the same fix bar-model used (`bm-${idx + 1}`, [gemini-bar-model.ts:705](../service/math/gemini-bar-model.ts#L705)).
+
+**Generalization (extension of §6a #7):** when refactoring a singleton sub-generator into a parallel orchestrator, audit any per-call uses of `Date.now()`, `Math.random()`, or other timing-derived identifiers and replace with index-derived IDs. The sub-generators don't need to know about the orchestrator's parallelism — the orchestrator owns ID assignment.
+
+#### §6i #3. The catalog `contextKeys: ['challenges']` smell
+
+The pre-refactor catalog entry exported `contextKeys: ['title', 'context', 'challenges']`. Including `'challenges'` in the tutor context would have serialized the entire challenges array (20 curve points × 4 challenges × multiple modes-worth of features = hundreds of numeric fields) into the AI tutor's prompt every turn. Even though `function-sketch` had only ever returned ONE challenge before this refactor, exporting the full array as a context key was always cost-wasteful at session level.
+
+**Resolution applied:** dropped `'challenges'`; added scalar session-level keys `'challengeType'`, `'currentChallengeIndex'`, `'totalChallenges'`. The tutor sees the *pacing* and *mode*, not the curve data — which it doesn't need anyway since the student is looking at the rendered canvas.
+
+**Generalization:** never put per-challenge array fields in `contextKeys`. Tutor context should be cheap scalars that describe *where the student is in the session* and *what shape of work they're doing*, not the work itself. The student sees the work; the tutor sees the pacing.
+
+### Validation status
+
+| Step | Status |
+|---|---|
+| `npx tsc --noEmit` on touched files | ✅ Clean (FunctionSketch, gemini-function-sketch, MathPrimitivesTester, evaluation/types, catalog/math all clean; pre-existing scratch-pad variance noise unrelated) |
+| `/eval-test function-sketch` across all 4 eval modes | ⏳ Owed |
+| Manual UI walk: pin `classify-shape`, finish 4 distinct curves, observe `PhaseSummaryPanel` + tester metrics breakdown | ⏳ Owed |
+| Manual UI walk: pin `identify-features`, verify 4 distinct curves with varying feature counts | ⏳ Owed |
+| Manual UI walk: pin `sketch-match`, verify per-challenge reset clears control points + reveal between challenges | ⏳ Owed |
+| Manual UI walk: pin `compare-functions`, verify two-curve render across 4 distinct comparison scenarios | ⏳ Owed |
+| Cost spot-check (4× per-session token spend — content-bearing variance per §6a #2) | ⏳ Owed |
+| Backend calibration | ✅ No changes needed (mode-level beta priors) |
+
+### Actual effort
+
+~45 min total: generator orchestrator ~10 min (lifted from bar-model template), component edits ~10 min (reset-effect rekey + `recordedRef` guard + `handleNext` rewrite), metrics flattening ~5 min, catalog tweaks ~10 min, tester wiring ~5 min, type-check + audit ~5 min. **Confirmed §3b's "same shape as bar-model's pilot refactor" prediction.** Faster than bar-model itself because the eval-hook migration was already complete from a prior pass — only the generator-tier fix + metrics-flattening + catalog/tester wiring remained.
+
+### Next steps (function-sketch + Workstream 3 carry-forward)
+
+| # | Item | Owner | Notes |
+|---|------|-------|-------|
+| 1 | **Manual UI walks for all 4 modes** | Eng | Per §6i validation table. Pin each mode in the tester, complete 4 distinct functions, confirm "Next Challenge" advances (not replays) and the summary panel aggregates correctly. |
+| 2 | **Cost spot-check** for function-sketch (4× per-session content-bearing Gemini cost) | Eng | Per §10 — orchestrator-same-mode primitives ~4× pre-refactor cost expected. Compare to bar-model / tape-diagram baselines. |
+| 3 | Workstream 3 entry #11: `balance-scale` refactor | Eng | Next §3b mid-elementary entry. Pool-service (value-only — `(leftSide, rightSide, variableValue)` tuples per eval mode). Same shape as factor-tree. |
+| 4 | Workstream 3 entry #12: `measurement-tools` refactor | Eng | Next §3b mid-elementary entry. Pool-service (value-only — `(shapeType, dimensions)` tuples per challenge). |
+| 5 | Workstream 3: `percent-bar` + `double-number-line` refactor | Eng | Still the *originally-listed* remaining Workstream 3 entries from §7. Both orchestrator-mixed-type. `double-number-line` needs context-coherence enforcement. |
+| 6 | Workstream 3: `strategy-picker` refactor | Eng | Bucket B-single (`challengeCount=1`). Audit before scoping. |
+| 7 | Workstream 1 (prompt-floor sweep) | Eng | Still pending. |
+
+---
+
+## 6j. Balance-scale Post-Mortem (Workstream 3 entry #11) ✅ SHIPPED
+
+### Why balance-scale next
+
+§3b sequenced balance-scale immediately after function-sketch as mid-elementary entry #11. The §3b row predicted: **pool-service** (value-only) — equations decompose into deterministic `(leftSide, rightSide, variableValue)` tuples per eval mode. Same shape as factor-tree. Confirmed in the audit: the component was already wired for multi-instance (`useChallengeProgress`, `usePhaseResults`, `PhaseSummaryPanel`, `usePrimitiveEvaluation`, `BalanceScaleMetrics`, advance/recordResult wiring, optional `challenges?: BalanceScaleChallenge[]` interface field) — only the generator and a few stale-state edges were Bucket A.
+
+### What shipped (vs the §3b / §7 row)
+
+| Plan (§3b / §7 row) | What shipped | Why the deviation |
+|---|---|---|
+| Generation pattern: **Pool service** (value-only — `(leftSide, rightSide, variableValue)` tuples per eval mode) | **Pool service** with **per-mode equation builders** — `buildEquality`, `buildEqualityHard`, `buildOneStep`, `buildOneStepHard`, `buildTwoStepIntro`, `buildTwoStep`. Each enforces mode-specific shape constraints (single-variable objects, multiple-x coefficient stacks, additive/subtractive direction) and emits one `EquationSpec`. `selectBalanceScaleChallenges` then runs the selected builder N times (default 4), deduping by canonical equation key, and orders easier-to-harder by right-side magnitude. | Same call as area-model (§6e #4) and array-grid (§6h #1) — per-mode constraint shapes diverge enough that a per-mode builder beats a shared `createOperandPairs`. The K-2 `equality_hard` mode and the `one_step_hard` mode in particular require fundamentally different object-array shapes (mystery-number additive form vs k copies of x), so a single shared helper would not have helped. |
+| `challenges: BalanceScaleChallenge[]` (3-6, required) | `challenges: BalanceScaleChallenge[]`, **default 4, max 6**. Per-challenge owns `type`, `instruction`, `leftSide`, `rightSide`, `variableValue`, `hint`. Session-level `leftSide`/`rightSide`/`variableValue` are populated from challenge #0 for backward compatibility with the legacy single-challenge data shape. | The interface already had `challenges?` (optional) but it was dead code — the generator never populated it. Flipping it to required would be a breaking change for any direct callers; instead, the generator always emits it and the component prefers it over the root-level fields. |
+| Stale-state guard per §6a #3 / §6a #8 | **Handler-driven** guard via `recordedRef.current` at the top of `handleVerify`. Also flipped back to `false` in the per-challenge reset useEffect on `currentChallengeId` change. | The verify-button click is direct user intent; no content-match predicate needed beyond "already recorded for this challenge." Similar to function-sketch's `recordedRef`-only guard (§6i). |
+| Evaluation: §6a #9 eval-hook migration | **Skipped (already done)**: balance-scale already used `usePrimitiveEvaluation` + `BalanceScaleMetrics`. Only the metrics shape needed work. | Pre-existing prior-pass migration, same as tape-diagram / place-value-chart / area-model / function-machine / array-grid / function-sketch. |
+| Metrics: not explicitly scoped | **Flattened per §6a #11**: dropped 10 within-challenge fields (`targetEquation`, `solutionFound`, `solutionValue`, `operationsPerformed`, `stepsToSolve`, `optimalSteps`, `efficiency`, `phaseProgression`, `balanceMaintained`, plus the legacy union-typed `evalMode`). New shape mirrors `BarModelMetrics` / `TapeDiagramMetrics` / `PlaceValueChartMetrics` / `AreaModelMetrics` / `FunctionMachineMetrics` / `ArrayGridMetrics` / `FunctionSketchMetrics`. | The old metrics encoded ONE equation's per-step solve trace into session-level fields. After multi-instance, `operationsPerformed` would have measured the LAST equation, `efficiency` would be tautological, `balanceMaintained` was always true under the existing click-to-remove-both-sides UI invariant. |
+| Tester wiring | **Updated**: render case previously only passed `data` (no evaluation props). Now passes `instanceId`/`skillId`/`subskillId`/`objectiveId`/`onEvaluationSubmit`. Added new `result.metrics.type === 'balance-scale'` breakdown block. | Per §6a #10: balance-scale was registered with the old shape (data-only render); the eval-hook migration was complete but the tester never picked up `onEvaluationSubmit`, so the tester would have shown no metrics breakdown despite the component computing them correctly. Silent gap identical to function-sketch's §6i row. |
+| Catalog `taskDescription` / `contextKeys` | **Updated** to multi-equation template — `{{challengeType}}`, `{{currentChallengeIndex}}`, `{{totalChallenges}}`, `{{currentEquation}}`, `{{phase}}`, `{{stepCount}}` in `taskDescription`. `contextKeys` reshaped: dropped per-challenge `leftSide`/`rightSide` arrays (per §6i #3 — never put per-challenge arrays in tutor context); added scalar session-level keys. Added `MULTI-EQUATION PACING` aiDirective. `constraints` clarifies the manifest must NOT supply specific numbers, sides, or solutions. Description rewritten. | Same shape as function-sketch / array-grid catalog updates. |
+
+### Files changed
+
+- [gemini-balance-scale.ts](../service/math/gemini-balance-scale.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/gradeBand/showTilt only). Six per-mode equation builders (`buildEquality`, `buildEqualityHard`, `buildOneStep`, `buildOneStepHard`, `buildTwoStepIntro`, `buildTwoStep`); `ALLOW_OPS_BY_TYPE` and `GRADE_BAND_BY_TYPE` lookup tables drive mode-derived defaults. `selectBalanceScaleChallenges` runs the selected builder N times with canonical-key dedup; falls back to accepting duplicates rather than blocking generation. Drops the legacy in-prompt `randomEquations` seed array + the post-Gemini balance-validation fallbacks (no longer needed because the pool service is mathematically deterministic and balanced by construction).
+- [BalanceScale.tsx](../primitives/visual-primitives/math/BalanceScale.tsx) — added `BalanceScaleChallengeType` (widened from 3 to 6 modes); extended `PHASE_TYPE_CONFIG` to all 6 modes; replaced the imperative per-challenge reset in `advanceChallenge` with a `useEffect` keyed on `currentChallengeId`; added `recordedRef` + `hintViewedRef` + `hintsViewedRef`; `handleVerify` now uses the standard §6a #11 score formula and stores `score` on `ChallengeResult`; new session-complete useEffect builds flattened metrics and calls `submitEvaluation` exactly once; `usePhaseResults` now passes a custom `getScore` that averages stored per-challenge scores; `aiPrimitiveData` rewritten to use `currentChallenge` (not `initialLeft`/`initialRight`); "Next Challenge" button relabelled to "Next Equation →" to match place-value-chart/area-model interstitial pattern.
+- [evaluation/types.ts](../evaluation/types.ts) — `BalanceScaleMetrics` flattened from 11 fields to 9 (mirrors `BarModelMetrics` / `TapeDiagramMetrics` / `PlaceValueChartMetrics` / `AreaModelMetrics` / `FunctionMachineMetrics` / `ArrayGridMetrics` / `FunctionSketchMetrics`).
+- [catalog/math.ts](../service/manifest/catalog/math.ts) — `description` rewritten to lead with "Multi-equation balance scale session (3-6 equations of the same difficulty tier)"; `constraints` clarifies the manifest must NOT supply specific numbers, sides, or solutions; `taskDescription` templates `{{challengeType}}` + `{{currentChallengeIndex}}` + `{{totalChallenges}}`; `contextKeys` dropped per-challenge array fields, added scalar session-level keys; new `MULTI-EQUATION PACING` aiDirective.
+- [MathPrimitivesTester.tsx](../components/MathPrimitivesTester.tsx) — render case now passes evaluation props; added `result.metrics.type === 'balance-scale'` metrics-breakdown block per §6a #10.
+
+### BalanceScaleMetrics shipped (post-flattening)
+
+```ts
+export interface BalanceScaleMetrics extends BasePrimitiveMetrics {
+  type: 'balance-scale';
+  challengeType: 'equality' | 'equality_hard' | 'one_step' | 'one_step_hard' | 'two_step_intro' | 'two_step';
+  totalChallenges: number;
+  correctCount: number;
+  attemptsCount: number;          // Total tries across all challenges
+  firstTryCount: number;          // Challenges scoring 100 (first-try correct)
+  hintsViewed: number;            // Challenges where student viewed the answer
+  overallAccuracy: number;        // 0-100, average per-challenge score
+  averageAttemptsPerChallenge: number;
+}
+```
+
+### Lessons (additions to §6a)
+
+#### §6j #1. The "interface advertises `challenges?` but the generator never populates it" anti-pattern
+
+Function-sketch (§6i) shipped `challenges: [result.challenge]` — a literal one-element wrap. Balance-scale was one degree worse: `challenges?: BalanceScaleChallenge[]` was declared as an *optional* field, and the generator simply never set it at all. The component then guarded on `challenges.length > 0`, so the entire multi-instance code path was dead under the live generator. The audit hook from §6i #1 (grep for `challenges: [`) doesn't catch this case — there's nothing to grep, the field literally does not appear in the generator. Stronger audit hook: for every interface with `challenges?: X[]`, search the corresponding `gemini-*.ts` for the substring `.challenges` (lowercase property access). If it never appears, the field is dead.
+
+This generalizes: optional `challenges?` fields are a smell. New primitives should declare `challenges` as required (and provide a generator that always populates it), so the type system enforces the multi-instance contract. The §8 canonical schema pattern already specifies "required" — but legacy primitives that grew the field optionally have this latent gap.
+
+#### §6j #2. "Replace imperative reset with useEffect" is its own micro-refactor
+
+The pre-refactor `advanceChallenge` ran an imperative block of state-resets after `advanceProgress()` returned true: `setCurrentLeft(next.leftSide)`, `setCurrentRight(next.rightSide)`, `setPhase('explore')`, etc. — eight setState calls inline. That worked but had two bugs hiding in it:
+
+1. When `advanceProgress()` returned `false` (last challenge), the resets were skipped — fine. But the function also did `sendText(...)` referencing `challenges[currentChallengeIndex + 1]?.instruction` which was undefined at session-end, sending a malformed AI message.
+2. If anything *other* than `advanceChallenge` ever advanced the index (e.g. a future "skip" button), the resets wouldn't fire. The effect-based reset (keyed on `currentChallengeId`) is self-correcting.
+
+**Generalization (extension of §6c "reset every per-challenge state slot"):** the reset should live in a `useEffect([currentChallengeId])`, not inline in the advance handler. The handler should only call `advanceProgress()` and emit a tutor "next item" message; the effect owns state reset. This makes the reset robust against future index-changing code paths.
+
+#### §6j #3. Mode-derived constants beat manifest config when the mode itself implies them
+
+Balance-scale's pre-refactor generator accepted manifest config for `allowOperations`, `stepHistory`, and `gradeBand`. After the refactor, these are derived from `challengeType` (`ALLOW_OPS_BY_TYPE[type]`, `GRADE_BAND_BY_TYPE[type]`). The manifest can still override `instanceCount` and `showTilt`, but it CANNOT override the operation set — because the operation set is intrinsic to the difficulty tier (`equality_hard` is `['add', 'subtract']` by definition; `one_step_hard` is `['multiply', 'divide']` by definition). Letting the manifest override that would produce nonsensical sessions like a "one_step_hard" tier that doesn't allow multiplication.
+
+**Generalization:** when a primitive has eval-mode-defined config (operation sets, allowed object kinds, scaffolding-level flags), derive it from the mode in the generator post-Gemini and ignore manifest overrides. The catalog `constraints` field should document this so authors don't try.
+
+#### §6j #4. Dropping the post-Gemini balance-validation fallback is a sign the refactor is correct
+
+The pre-refactor generator had a ~30-line block that detected an unbalanced equation in Gemini's output and tried to "fix" it by recomputing `variableValue` from the variable-coefficient differential. That block existed because Gemini's structured output occasionally returned `leftSide`/`rightSide`/`variableValue` triples that didn't satisfy the balance invariant — the prompt told Gemini to make them balance, but it wasn't always reliable. After the pool-service refactor, every equation is built by deterministic code from numeric primitives (`x + b = c` where `c = x + b` is computed locally), so the balance invariant is guaranteed by construction. The 30-line fixer is gone.
+
+**Generalization:** any "post-Gemini auto-correction" block in a generator is a smell that the prompt is asking Gemini to do something the type system or pool service should do. After moving from prompt-level constraints to in-code construction, those blocks become dead code and can be deleted. Audit hook: grep generators for `console.warn(...adjusting`, `console.warn(...not balanced`, `Math.abs(... > 0.01)`, etc. — these are usually post-hoc fixers covering for prompt unreliability.
+
+### Validation status
+
+| Step | Status |
+|---|---|
+| `npx tsc --noEmit` on touched files | ✅ Clean (BalanceScale joins the existing scratch-pad `PrimitiveRenderer` variance noise list per §6e — expected) |
+| `/eval-test balance-scale` across all 6 eval modes | ⏳ Owed |
+| Manual UI walk: pin `one_step`, finish 4 distinct equations, observe `PhaseSummaryPanel` + tester metrics breakdown | ⏳ Owed |
+| Manual UI walk: pin `equality_hard`, verify subtractive-form (□ - 3 = 5) rendering | ⏳ Owed |
+| Manual UI walk: pin `one_step_hard`, verify k-copies-of-x rendering for 3x = 12 | ⏳ Owed |
+| Manual UI walk: pin `two_step`, verify subtractive-form (2x - 3 = 7) rendering | ⏳ Owed |
+| Cost spot-check (1× per-session Gemini call — wrapper only, big savings vs orchestrator primitives) | ⏳ Owed |
+| Backend calibration | ✅ No changes needed (mode-level beta priors) |
+
+### Actual effort
+
+~1.5 hours total: generator refactor (per-mode equation builders + pool-service runner + dedup) ~40 min, component edits (per-challenge reset useEffect + recordedRef + flattened metrics + session-complete useEffect + custom getScore + aiPrimitiveData rewrite) ~30 min, metrics flattening ~5 min, catalog updates ~10 min, tester wiring ~5 min, type-check + audit ~5 min. Comparable to function-sketch (§6i) — the component was already multi-instance-aware from a prior pass, so most of the work was the generator and pulling reset logic into the canonical effect pattern.
+
+### Next steps (balance-scale + Workstream 3 carry-forward)
+
+| # | Item | Owner | Notes |
+|---|------|-------|-------|
+| 1 | **Manual UI walks for all 6 modes** | Eng | Per §6j validation table. Pin each mode in the tester, complete 4 distinct equations, confirm "Next Equation →" advances (not replays) and the summary panel aggregates correctly. |
+| 2 | **Cost spot-check** for balance-scale (wrapper-only Gemini call) | Eng | Per §10 — pool-service primitives should land within 2× pre-refactor cost. Compare to factor-tree / place-value-chart / area-model / function-machine / array-grid baselines. |
+| 3 | ~~Workstream 3 entry #12: `measurement-tools` refactor~~ ✅ **SHIPPED** | Eng | Shipped 2026-05-21. See §6k. |
+| 4 | Workstream 3: `percent-bar` + `double-number-line` refactor | Eng | Still the *originally-listed* remaining Workstream 3 entries from §7. Both orchestrator-mixed-type. `double-number-line` needs context-coherence enforcement. |
+| 5 | Workstream 3: `strategy-picker` refactor | Eng | Bucket B-single (`challengeCount=1`). Audit before scoping. |
+| 6 | Workstream 1 (prompt-floor sweep) | Eng | Still pending. |
+| 7 | Apply §6j #1 audit (grep `gemini-*.ts` for property access on `.challenges`) across remaining Bucket A candidates | Eng | Catches any other "optional `challenges?` interface field never populated by generator" gaps that §6i #1's `challenges: [` grep would miss. |
+
+---
+
+## 6k. Measurement-tools Post-Mortem (Workstream 3 entry #12) ✅ SHIPPED
+
+### Why measurement-tools next
+
+§3b sequenced measurement-tools immediately after balance-scale as mid-elementary entry #12. The §3b row predicted: **pool-service** (value-only — `(shapeType, dimensions)` tuples per challenge). Confirmed in the audit: the component was already wired for multi-instance walking (`useChallengeProgress`, `usePhaseResults`, `PhaseSummaryPanel`, `usePrimitiveEvaluation`, `MeasurementToolsMetrics`, advance/recordResult, per-shape progress dots and "Next shape!" tutoring messages) — the schema-level field was named `shapes: MeasurementShape[]` instead of `challenges: MeasurementToolsChallenge[]`, and Gemini owned generation of those shapes. So this was a "schema-renaming + per-challenge reset effect + pool-service generator" refactor, not a structural rewrite. Same shape as ordinal-line (§6g) where the component was already correctly wired.
+
+### What shipped (vs the §3b / §7 row)
+
+| Plan (§3b / §7 row) | What shipped | Why the deviation |
+|---|---|---|
+| Generation pattern: **Pool service** (value-only — `(shapeType, dimensions)` tuples per challenge) | **Pool service** with per-mode width pools — `poolConfigFor(mode, gradeBandHint)` returns `{widthCandidates, precisionStep, gradeBand}` per challengeType. `selectMeasurementChallenges` shuffles, dedups, and sorts; `pickShapeType(idx)` deterministically mixes 70% rectangles / 30% squares; colors cycle through a 6-entry pool; hints are pre-written strings sampled from a 6-entry pool. | Same call as area-model (§6e #4) / array-grid (§6h #1) / balance-scale (§6j) — per-mode constraint shapes diverge enough that a per-mode width-range table beats sharing `createOperandPairs`. The constraints are: `measure` whole 1-8 (K-2) / 2-10 (3-5); `compare` whole 2-8 / 3-9 (similar-but-distinct); `estimate` half-precision 2-10 excluding whole numbers (forces between-tick reading); `convert` clean inches→cm picks `[2, 3, 4, 5, 6, 8, 10]`. The `estimate` mode's "exclude whole-number widths" rule is what makes between-tick reading non-trivial — students never get a "freebie" 4.0-inch shape in estimate mode. |
+| `challenges: MeasurementChallenge[]` (default 3-6) | `challenges: MeasurementToolsChallenge[]`, default **4**, max 6. Per-challenge owns `id`, `shapeType`, `widthInches`, `heightInches`, `color`, `label`, `hint`. Session-level: `title`, `description`, `challengeType`, `rulerLengthInches`, `unit`, `precision`, `gradeBand`, `convertToUnit?`. | Renamed the field `type` → `shapeType` on the per-challenge interface to avoid colliding with the `type` discriminant on `MeasurementToolsMetrics`. The session-level `convertToUnit` is derived in the generator from `unit` (always the opposite) and stays at session level because every challenge in a convert-mode session uses the same unit pair. |
+| Stale-state guard per §6a #3 / §6a #8 | **Handler-driven** guard via `recordedRef.current` inside a shared `completeChallenge` helper, plus a `submittedRef` for the session-complete useEffect. `recordedRef` flips to `false` in the per-challenge reset useEffect on `currentChallengeId` change. | Submit is button-driven for every mode. The shared `completeChallenge` helper centralizes the result-recording for both single-step modes (measure / estimate) and the multi-step convert mode — same pattern as balance-scale (§6j) but with the added complexity of multi-step scoring (see §6k #2 below). |
+| Evaluation: §6a #9 eval-hook migration | **Skipped (already done)**: measurement-tools already used `usePrimitiveEvaluation` + `MeasurementToolsMetrics`. Only the metrics shape needed work. | Pre-existing prior-pass migration, same as nearly every Workstream 3 entry from tape-diagram onward. |
+| Metrics: not explicitly scoped | **Flattened per §6a #11**: dropped 6 mode-specific fields (`measureCorrect`, `measureTotal`, `compareCorrect`, `compareTotal`, `convertCorrect`, `convertTotal`). New shape mirrors `BarModelMetrics` / `BalanceScaleMetrics` — 9 canonical aggregate fields including `challengeType` as the discriminator. | The old metrics double-counted: `measureCorrect`/`measureTotal` were always populated (all modes measure), while `compareCorrect`/`convertCorrect` were only populated in their respective modes. After flattening, `correctCount` is the universal "challenges completed correctly" signal regardless of mode; compare-mode comparison correctness is rolled into `overallAccuracy` via the 60/40 blend rather than its own field. |
+| Tester wiring | **Replaced hardcoded mock fixture** with the canonical `{ ...(data as Parameters<typeof Component>[0]['data']), instanceId, skillId, subskillId, objectiveId, onEvaluationSubmit }` shape. **Added** new `result.metrics.type === 'measurement-tools'` breakdown block. | Pre-refactor the tester render case constructed a hardcoded `MeasurementToolsData` object with 3 fake shapes (Blue Rectangle 4", Pink Square 3", Green Rectangle 5.5") regardless of what the generator returned — a latent integration bug that would have masked all generator behavior in the tester preview. Also missing `onEvaluationSubmit`. Both fixed. |
+| Catalog `taskDescription` / `contextKeys` | **Updated** to multi-shape template — `{{challengeType}}`, `{{currentChallengeIndex}}`, `{{totalChallenges}}`, `{{currentShape}}`, `{{shapeWidth}}`, `{{unit}}`, `{{precision}}`, `{{isOnRuler}}` in `taskDescription`. `contextKeys` reshaped to scalar session-level + active-challenge keys (no per-challenge arrays per §6i #3). Added `MULTI-SHAPE PACING` aiDirective. `constraints` clarifies the manifest must NOT supply shape widths, colors, labels, or hints. Description rewritten to lead with "Multi-shape ruler measurement session". | Same shape as function-sketch / array-grid / balance-scale catalog updates. |
+
+### Files changed
+
+- [gemini-measurement-tools.ts](../service/math/gemini-measurement-tools.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/unit/gradeBand only — five fields, no shape data). `poolConfigFor(mode, gradeBandHint)` returns `{widthCandidates, precisionStep, gradeBand}` per challengeType. `selectMeasurementChallenges` shuffles, dedups, sorts widths; `pickShapeType(idx)` enforces deterministic rectangle/square mix; `COLOR_POOL` / `LABEL_PREFIX` / `HINT_POOL` cycle through pre-written content. `estimate` mode filters the width pool to exclude whole numbers (force between-tick reading). Dropped the ~120-line post-Gemini fallback shape-array, color/label/hint defaulting, and precision-alignment loops — pool service is deterministic so the fallbacks are no longer needed (per §6j #4).
+- [MeasurementTools.tsx](../primitives/visual-primitives/math/MeasurementTools.tsx) — full rewrite. New `MeasurementToolsChallenge` and `MeasurementToolsChallengeType` exported; `MeasurementToolsData` reshaped with `challenges[]` + session-level keys. Per-challenge reset useEffect resets twelve state slots (answerInput, feedback, showHint, measureAttempts, convertStep, convertInput, convertFeedback, measuredValue, convertAttempts, hintViewedRef, recordedRef, plus shape position re-initialization for the current challenge). Shared `completeChallenge` helper centralizes per-challenge result recording with mode-aware scoring (§6k #2 below). New `PHASE_CONFIG` covers all four modes (measure / compare / estimate / convert). New `submittedRef` prevents double-submission of the session-complete metrics — needed because compare mode's `isFullyComplete` depends on `comparisonDone` flipping, which can cause the effect to fire twice without a ref guard.
+- [evaluation/types.ts](../evaluation/types.ts) — `MeasurementToolsMetrics` flattened from 7 mode-specific fields to 9 canonical aggregate fields (mirrors `BarModelMetrics` / `BalanceScaleMetrics`).
+- [catalog/math.ts](../service/manifest/catalog/math.ts) — `description` rewritten to lead with "Multi-shape ruler measurement session (3-6 distinct shapes of the same challenge type)"; `constraints` clarifies the manifest must NOT supply shape widths, colors, labels, or hints; `taskDescription` templates `{{challengeType}}` + `{{currentChallengeIndex}}` + `{{totalChallenges}}` + active-challenge fields; `contextKeys` reshaped to scalar session-level + active-challenge keys; new `MULTI-SHAPE PACING` aiDirective.
+- [MathPrimitivesTester.tsx](../components/MathPrimitivesTester.tsx) — render case replaces the hardcoded 3-shape fixture with the canonical `...(data as Parameters<...>[0]['data'])` spread + evaluation props; added `result.metrics.type === 'measurement-tools'` metrics-breakdown block.
+
+### MeasurementToolsMetrics shipped (post-flattening)
+
+```ts
+export interface MeasurementToolsMetrics extends BasePrimitiveMetrics {
+  type: 'measurement-tools';
+  challengeType: 'measure' | 'compare' | 'estimate' | 'convert';
+  totalChallenges: number;
+  correctCount: number;
+  attemptsCount: number;          // Total tries across all challenges (+ compare attempts in compare mode)
+  firstTryCount: number;          // Challenges scoring 100 (first-try correct)
+  hintsViewed: number;            // Challenges where the student opened the hint panel
+  overallAccuracy: number;        // 0-100, average per-challenge score (60/40 blended with comparison in compare mode)
+  averageAttemptsPerChallenge: number;
+}
+```
+
+### Lessons (additions to §6a)
+
+#### §6k #1. The "component already iterates, generator owns the loop" anti-pattern
+
+Measurement-tools was the second primitive in Workstream 3 (after ordinal-line) where the component was ALREADY wired for multi-instance walking via `useChallengeProgress` + `usePhaseResults`, but the generator owned the multi-shape loop and the data interface called the array `shapes` rather than the canonical `challenges`. Functionally the session DID iterate, but:
+
+1. The naming difference made it invisible to the §3b "interface has `challenges[]`?" static-scan — `shapes` looks like a singular tool-config field even though it carries the same multi-instance semantics.
+2. Gemini owned per-shape generation, so structured-output convergence (§6a #2) applied: the same 3-5 shapes appeared every call within a mode, with the same widths and colors. Variance was prompt-controlled and unreliable.
+3. The post-Gemini sanitization layer (~120 lines: precision alignment, color defaulting, fallback shape array, ruler-length minimum, etc.) existed to cover for Gemini's unreliability. After moving to pool service, all of that is dead code per §6j #4.
+
+**Generalization:** when auditing a Bucket A candidate, don't trust the interface field name. Read the generator to see whether per-instance variance comes from a deterministic in-code source or from Gemini's per-call output. If the latter, the primitive is effectively Bucket A even if its data interface uses a plural field name. Rename the field to `challenges` during the refactor for consistency with the §8 canonical schema, even when the multi-instance walking is already structurally correct.
+
+#### §6k #2. Multi-step scoring in a multi-instance session: 50/50 by sub-step, not by attempt count
+
+§6e #3 introduced the 70/30 weighted formula for area-model's forward mode (per-cell × sum split). Convert mode's measure-then-convert flow is the same shape, just with a 50/50 split and only two sub-steps:
+
+```ts
+const mAttempts = Math.max(1, measureAttemptsRef.current);
+const cAttempts = Math.max(1, convertAttemptsRef.current);
+score = correct
+  ? Math.round(phaseScore(mAttempts) * 0.5 + phaseScore(cAttempts) * 0.5)
+  : 0;
+```
+
+Two `useRef`s track measure vs convert attempts separately so the formula has access to both counters. A single combined attempts counter would not work — a student who got measure right first try and convert right first try would have `attempts === 2`, which `phaseScore` would decay to 80, not the 100 they actually deserve.
+
+**Generalization:** when a challenge has within-step sub-phases (measure → convert; identify → value → build; per-cell → sum), track each sub-phase's attempts in its own ref. Average via `phaseScore` per sub-phase, then weight (50/50 for two equal-difficulty steps; 70/30 for unequal-difficulty steps). Store the resulting score on `ChallengeResult.score` and pass `getScore: (r) => r.score ?? 0` to `usePhaseResults` (already documented in §6d for place-value-chart).
+
+#### §6k #3. Session-level affordances (compare mode) blend into `overallAccuracy`, not per-challenge scores
+
+Compare mode is the only mode where post-measurement work happens at the session level (order all shapes shortest-to-longest). It would be tempting to model this as a "fifth challenge" or to stuff `compareAttempts` into a per-challenge result. Both are wrong:
+
+- Modeling as a fifth challenge inflates `totalChallenges` arbitrarily and breaks `averageAttemptsPerChallenge` semantics (one of the four is structurally different).
+- Stuffing into a per-challenge result attributes the ordering to whichever shape happens to be last, which is meaningless.
+
+**Resolution:** keep `totalChallenges === challenges.length`. Roll `compareAttempts` into `attemptsCount` so total work is accurately reflected. Compute `overallAccuracy` as a 60/40 blend of the per-challenge measurement-score average and the comparison score (the comparison score also uses `phaseScore(compareAttempts)`). This is the same shape as area-model's per-mode score-formula divergence (§6e #3): session-level structure differs by mode, but the canonical 9-field metrics interface stays stable.
+
+**Generalization:** session-level affordances that aren't per-challenge — comparison ordering in compare mode, optional verification steps in build-then-verify primitives, summative free-response writeups in future primitives — should fold into `attemptsCount` and `overallAccuracy` via a weighted blend, not into `totalChallenges` or per-challenge fields. The 9-field interface stays canonical; the blend formula is the mode-specific bit.
+
+#### §6k #4. Tester mock fixtures are a Bucket A tell of their own
+
+Pre-refactor the math tester's measurement-tools case constructed a hardcoded `MeasurementToolsData` object with three specific shapes:
+
+```ts
+case 'measurement-tools': {
+  const measurementData: MeasurementToolsData = {
+    title: 'Measure the Shapes',
+    shapes: [
+      { id: 'shape-1', type: 'rectangle', widthInches: 4, ... },
+      { id: 'shape-2', type: 'square', widthInches: 3, ... },
+      { id: 'shape-3', type: 'rectangle', widthInches: 5.5, ... },
+    ],
+    // ...
+  };
+  return <MeasurementTools data={measurementData} />;
+}
+```
+
+This means: **regardless of what the generator returned, the tester always rendered the same three shapes.** Generator changes were invisible in the tester preview. The user (and any audit) would have seen "Bucket A" behavior — same 3 shapes every time — but the cause wasn't the generator; it was the tester's hardcoded fixture.
+
+Every other multi-instance primitive in the math tester passes generator output through structural typing (`...(data as Parameters<typeof Component>[0]['data'])`). Mock fixtures inside the tester are a smell.
+
+**Audit hook for remaining Bucket A candidates:** before scoping a refactor, search [MathPrimitivesTester.tsx](../components/MathPrimitivesTester.tsx) for the primitive's render case. If the case constructs a hardcoded data object with literal field values rather than spreading the `data` prop, the tester has been masking generator changes — fix the tester first so the next iteration cycle gives accurate signal.
+
+### Validation status
+
+| Step | Status |
+|---|---|
+| `npx tsc --noEmit` on touched files | ✅ Clean (MeasurementTools, gemini-measurement-tools, MathPrimitivesTester, evaluation/types, catalog/math all clean; pre-existing scratch-pad `PrimitiveRenderer` variance noise unrelated and unchanged) |
+| `/eval-test measurement-tools` across all 4 eval modes | ⏳ Owed |
+| Manual UI walk: pin `measure`, finish 4 distinct shapes (K-2 widths 1-8), observe `PhaseSummaryPanel` + tester metrics breakdown | ⏳ Owed |
+| Manual UI walk: pin `estimate`, verify all 4 widths land on half-precision tick marks (no whole numbers) | ⏳ Owed |
+| Manual UI walk: pin `compare`, measure 4 shapes then verify the comparison phase + 60/40 blend in `overallAccuracy` | ⏳ Owed |
+| Manual UI walk: pin `convert`, verify per-challenge measure-then-convert two-step flow + 50/50 score blend | ⏳ Owed |
+| Cost spot-check (1× per-session Gemini call — wrapper only, big savings vs the pre-refactor full shape-array generation) | ⏳ Owed |
+| Backend calibration | ✅ No changes needed (mode-level beta priors) |
+
+### Actual effort
+
+~1.5 hours total: generator refactor (per-mode width pools + `selectMeasurementChallenges` + color/hint pools) ~30 min, component rewrite (renaming + per-challenge reset useEffect + `completeChallenge` helper + multi-step scoring refs + flattened metrics + new `submittedRef`) ~45 min, metrics flattening ~5 min, catalog updates ~10 min, tester wiring (replacing the hardcoded fixture + adding the metrics-breakdown block) ~5 min, type-check + audit ~5 min. Comparable to balance-scale (§6j) — the component was already multi-instance-aware, so the bulk of the work was generator and renaming.
+
+### Next steps (measurement-tools + Workstream 3 carry-forward)
+
+| # | Item | Owner | Notes |
+|---|------|-------|-------|
+| 1 | **Manual UI walks for all 4 modes** | Eng | Per §6k validation table. Pin each mode in the tester, complete 4 distinct shapes, confirm progress dots fill correctly and the summary panel aggregates correctly. The estimate mode walk is the most interesting — verify all widths land between tick marks. |
+| 2 | **Cost spot-check** for measurement-tools (wrapper-only Gemini call) | Eng | Per §10 — pool-service primitives should land within 2× pre-refactor cost. Expect significant savings vs pre-refactor since the wrapper schema dropped from ~12 fields with a nested shape array to 5 scalar fields. |
+| 3 | Workstream 3: `percent-bar` + `double-number-line` refactor | Eng | **Now the only remaining originally-listed Workstream 3 entry from §7.** Both orchestrator-mixed-type. `double-number-line` needs context-coherence enforcement (one ratio relationship per session). |
+| 4 | Workstream 3: `strategy-picker` refactor (or re-verification) | Eng | Bucket B-single (`challengeCount=1`) per §3a; §3b noted the code may already be healthy. Re-run `/eval-test strategy-picker --evalMode guided` first — likely already shipped, just needs confirmation. |
+| 5 | Workstream 1 (prompt-floor sweep) | Eng | Still pending. Fastest workstream by far — ~15 generator prompt edits, no schema changes. The K-3 mid-elementary Workstream 3 backlog is now clear; Workstream 1 should be next. |
+| 6 | Apply §6k #4 audit (search tester for hardcoded data fixtures) across remaining math primitives | Eng | Catches any other primitives where the tester is masking generator changes. Cheap one-pass grep on `MathPrimitivesTester.tsx`. |
+
+---
+
+## 6l. Slope-triangle Post-Mortem (Workstream 3 entry #15 / first upper-grade Bucket A) ✅ SHIPPED
+
+### Why slope-triangle next
+
+§3b sequenced slope-triangle as upper-grade entry #15 (low priority within Workstream 3, but the first upper-grade entry to clear). The §3b row predicted: classic Bucket A — `attachedLine` + `triangles[]` was structurally singular (one line, several visual triangles on it, no pedagogical instance count). Confirmed in the audit: pre-refactor the primitive had **zero eval-mode wiring** — no `evalModes` in the catalog, no `usePrimitiveEvaluation`, no `useChallengeProgress`, no `SlopeTriangleMetrics`. The previous "session" was a pure visualization (drag the triangle, watch the slope stay constant) with no challenge, no submission, and no score. This was the first §6/§7 entry where the multi-instance refactor coincided with **first-time evaluation wiring** end-to-end (eval modes added, metrics interface created, tester upgraded from pure render to evaluation-aware spread).
+
+### What shipped (vs the §3b / §7 row)
+
+| Plan (§3b / §7 row) | What shipped | Why the deviation |
+|---|---|---|
+| Generation pattern: **Pool service** (value-only — `(attachedLine, triangleConfig)` tuples per challenge) | **Pool service** with per-mode slope + run candidate pools — `SLOPE_POOL_BY_TYPE[challengeType]` returns `(rise, run)` integer pairs; `RUN_POOL_BY_TYPE[challengeType]` returns horizontal-leg sizes; `chooseYIntercept` snaps to integer intercepts that keep both base and top points inside the [-10, 10] viewport; `formatEquation` / `labelEquation` emit the canonical `y = m*x + b` form (with explicit `*` so the canvas evaluator parses it) plus a pretty-printed display label. `selectSlopeTriangleChallenges` shuffles, dedups by canonical `(slope, intercept, position, run, rise)` key, and sorts gentler-slopes-first by `|slope|`. | Same call as factor-tree / balance-scale / measurement-tools — per-mode slope ranges diverge enough (integer-only for `identify_slope`, mix of integer + fractional for `calculate`, integer-only clean slopes for `draw_triangle`) that a per-mode table beats sharing pool primitives. The `chooseYIntercept` helper is the slope-triangle-specific bit: most pool-service entries didn't need viewport-safety logic because their per-challenge data wasn't graphed on a fixed-bounds canvas. |
+| `challenges: SlopeTriangleChallenge[]` (default 3-6) | `challenges: SlopeTriangleChallenge[]`, default **4**, max 6. Per-challenge owns `id`, `type`, `attachedLine` (with `slope`, `yIntercept`, `equation`, `label`), `triangle`, `expectedRise`, `expectedRun`, `expectedSlope`, `instruction`, `hint`. Session-level: `title`, `description`, `xRange`, `yRange`, `gridSpacing`, `showAxes`, `showGrid`, `notation`, `gradeBand`. | Each challenge is a separate **line + question + correct answers**, not a separate viewport. Critically: `expectedSlope` / `expectedRise` / `expectedRun` live on the challenge, not derived at render time from a numerically-eval'd equation string, so submit-time scoring doesn't depend on the canvas evaluator. The structured `attachedLine.slope`/`yIntercept` numeric fields complement the legacy `equation` string field (kept for the canvas drawing path that already parses string equations). |
+| Stale-state guard per §6a #3 / §6a #8 | **Handler-driven** guard via `recordedRef.current` inside a shared `completeChallenge` helper that fires only when the submit handler reports correct. The reset useEffect on `currentChallenge?.id` flips `recordedRef.current = false` plus resets twelve state slots (trianglePos, riseInput, runInput, slopeInput, feedback, feedbackType, showHint, draggingHandle, plus the three submit-input strings). A separate `submittedRef` guards the session-complete useEffect. | Submit is button-driven for every mode (Check buttons in `identify_slope` / `calculate` / `draw_triangle`). Same pattern as balance-scale (§6j) / measurement-tools (§6k). Drag handles only appear in `draw_triangle` mode; the per-challenge reset re-seeds `trianglePos` from `currentChallenge.triangle` so any prior drag work doesn't leak into the next challenge. |
+| Evaluation: §6a #9 eval-hook migration | **Net-new wiring**: pre-refactor the component had no evaluation hook at all. Added `usePrimitiveEvaluation<SlopeTriangleMetrics>`, new `SlopeTriangleMetrics` interface (`evaluation/types.ts`), added to `AnyPrimitiveMetrics` union, re-exported from `evaluation/index.ts`. | First Workstream 3 entry to do the full eval-hook ground-up (every prior entry already had `usePrimitiveEvaluation` in place from a previous pass). Mirrors the 9-field canonical shape (`type`, `challengeType`, `totalChallenges`, `correctCount`, `attemptsCount`, `firstTryCount`, `hintsViewed`, `overallAccuracy`, `averageAttemptsPerChallenge`) without any mode-specific fields — same flattened shape as BalanceScale / MeasurementTools. |
+| Catalog wiring | **Net-new evalModes block**: pre-refactor the catalog entry had `tutoring` but no `evalModes` array. Added 3 modes (`identify_slope` β 3.5, `calculate` β 5.0, `draw_triangle` β 6.5) matching the PRD_EVAL_MODES_ROLLOUT §35 plan exactly. `taskDescription` rewritten to multi-challenge template (`{{challengeType}}` / `{{currentChallengeIndex}}` / `{{totalChallenges}}` / `{{equation}}` / `{{expectedSlope}}` / `{{expectedRise}}` / `{{expectedRun}}`). `contextKeys` reshaped to scalar session-level + active-challenge keys. `constraints` rewritten to explicitly state the manifest must NOT supply equations, slopes, or triangle dimensions. New `MULTI-LINE PACING` aiDirective; `SLOPE CONSTANCY DISCOVERY` rewritten for the multi-line case (slope constancy *within* a line, slope variance *across* lines). Added `supportsEvaluation: true`. | Same shape as the catalog updates for function-sketch (§6i) / balance-scale (§6j) / measurement-tools (§6k), but the evalModes block itself is net-new — slope-triangle had been in the catalog as a visualization-only primitive since the original ship per `PRD_EVAL_MODES_ROLLOUT` §35 (which flagged the rollout but it hadn't shipped). |
+| Tester wiring | Replaced the bare `<SlopeTriangle data={...} />` render case with the canonical `{ ...data, instanceId, skillId, subskillId, objectiveId, onEvaluationSubmit }` spread. Added `result.metrics.type === 'slope-triangle'` breakdown block. | Pre-refactor the tester rendered slope-triangle as a pure visualization with no evaluation routing. Same five-edit pattern as every other multi-instance ship; the bare render case had to become an evaluation-aware spread because the component now expects evaluation props. |
+
+### Files changed
+
+- [gemini-slope-triangle.ts](../service/math/gemini-slope-triangle.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/gradeBand only — four fields, no per-line/triangle data). `SLOPE_POOL_BY_TYPE` / `RUN_POOL_BY_TYPE` per challengeType. `chooseYIntercept` keeps the triangle inside [-10, 10]. `selectSlopeTriangleChallenges` shuffles, dedups via canonical key, and sorts by `|slope|` ascending. Old per-call Gemini-driven generation (300+ lines of prompt + post-processing for one line + 1-3 triangles) replaced with ~400 lines of pure pool-service plumbing.
+- [SlopeTriangle.tsx](../primitives/visual-primitives/math/SlopeTriangle.tsx) — full rewrite. New `SlopeTriangleChallenge` and `SlopeTriangleChallengeType` exported; `SlopeTriangleData` reshaped with `challenges[]` + session-level keys + evaluation props. Per-challenge reset useEffect resets twelve state slots. Shared `completeChallenge` helper centralizes per-challenge result recording. New mode-specific submit handlers (`handleSubmitIdentifySlope` / `handleSubmitCalculate` / `handleSubmitDrawTriangle`) — each parses input, scores against `expectedRise` / `expectedRun` / `expectedSlope`, runs the stale-state guard, and calls `completeChallenge(true)` on correct. Calculate mode accepts both decimal and fraction inputs (`2`, `2/3`). Drag handles render only in `draw_triangle` mode. New progress-dots row keyed on `challenges[].id`. Pre-refactor `useState` + 760 lines of canvas-only logic replaced with multi-instance shell + canvas (canvas drawing reduced from the old 300+ lines of multi-triangle rendering to ~100 lines for one triangle per challenge).
+- [evaluation/types.ts](../evaluation/types.ts) — added `SlopeTriangleMetrics` (9 canonical fields, same shape as BalanceScale/MeasurementTools); added to `AnyPrimitiveMetrics` union.
+- [evaluation/index.ts](../evaluation/index.ts) — re-exported `SlopeTriangleMetrics` next to the other math metrics.
+- [catalog/math.ts](../service/manifest/catalog/math.ts) — added 3-mode `evalModes` array, rewrote `description` to lead with "Multi-challenge slope triangle session", rewrote `constraints` to forbid the manifest supplying equations/slopes/positions, multi-challenge `taskDescription` + `contextKeys`, new `MULTI-LINE PACING` aiDirective, multi-line variant of `SLOPE CONSTANCY DISCOVERY`, `supportsEvaluation: true`.
+- [MathPrimitivesTester.tsx](../components/MathPrimitivesTester.tsx) — render case spreads evaluation props; added `result.metrics.type === 'slope-triangle'` metrics-breakdown block.
+
+### SlopeTriangleMetrics shipped
+
+```ts
+export interface SlopeTriangleMetrics extends BasePrimitiveMetrics {
+  type: 'slope-triangle';
+  challengeType: 'identify_slope' | 'calculate' | 'draw_triangle';
+  totalChallenges: number;
+  correctCount: number;
+  attemptsCount: number;
+  firstTryCount: number;
+  hintsViewed: number;
+  overallAccuracy: number;
+  averageAttemptsPerChallenge: number;
+}
+```
+
+### Lessons (additions to §6a)
+
+#### §6l #1. First-time evaluation wiring fits inside the multi-instance refactor
+
+Slope-triangle was the first Workstream 3 entry where the underlying primitive shipped originally as a pure visualization — no evaluation hook, no metrics interface, no eval modes in the catalog. The §3b audit listed it under "upper-grade Bucket A" alongside histogram / matrix / systems-equations / two-way-table, and the §6a #9 migration step assumed (correctly for K-3 / mid-elementary, less so for upper-grade entries) that prior passes had already added `usePrimitiveEvaluation`. For slope-triangle they hadn't.
+
+**Practical consequence:** the multi-instance refactor was also a "first time this primitive is interactive in an evaluable sense" refactor. That added ~15 minutes of net-new metrics interface + catalog-evalModes work, but **didn't change the shape** of the refactor — every other Workstream 3 step (pool service, useChallengeProgress, reset useEffect, stale-state guard, PhaseSummaryPanel, tester wiring) ran the same way.
+
+**Generalization for the remaining upper-grade Bucket A entries (#16-#17):** expect histogram / matrix / systems-equations / two-way-table to be in the same "evaluation hook is also net-new" state. Budget +15-20 min for the metrics interface + catalog-evalModes addition; the rest of the refactor follows the K-3 / mid-elementary template unchanged.
+
+#### §6l #2. Pure-visualization primitives become multi-challenge by adding a *question*, not by multiplying the visualization
+
+Pre-refactor the slope-triangle primitive was a sandbox — drag the triangle, resize it, watch the slope value update in real time. There was no question. Making it multi-instance required defining *what the student is being asked to do per challenge* — and the right answer wasn't "show 4 sandboxes," it was "ask 4 questions, each anchored to one line."
+
+This is the same call PRD §11 made for `function-machine` ("N rules per session, not N inputs of one rule"). The deeper pattern: when a Bucket A primitive is a sandbox, the §6 refactor isn't really "make the data structure plural" — it's "**give the student something to do**, then plural-ize that." Identify rise/run, calculate slope, construct triangle — three distinct asks, each with its own grading rule, each scaling to 3-6 instances per session.
+
+**Generalization:** the §6a #1 schema decision rule (pool vs orchestrator) implicitly assumed the primitive already had a question shape. For sandbox primitives, add an explicit zeroth step: **define 2-3 candidate eval-mode questions before scoping the schema**. Without that step the refactor will either land as "render 4 sandboxes" (still demo-shaped) or get stuck on what to put in `challenges[].expected*` fields.
+
+#### §6l #3. Numeric per-challenge fields beat parsing equation strings at submit time
+
+The pre-refactor component parsed `attachedLine.equation` (a string like `"y = 2*x + 1"`) at every triangle render to compute the slope numerically. That worked for visualization but is a foot-gun for scoring: if the equation string ever shifts format (locale-dependent decimal separators, accidental whitespace, `x` vs `*x` confusion), the numeric parse silently returns NaN and the student's correct answer reads as wrong.
+
+Adding `attachedLine.slope` and `attachedLine.yIntercept` as numeric fields alongside the `equation` string solved this — the canvas drawing path still parses the string (so future visualization tweaks don't need to change the data shape), but the submit handlers compare directly against `expectedSlope` / `expectedRise` / `expectedRun` numeric fields on the challenge object.
+
+**Generalization:** for any primitive where the per-challenge answer is computed from a string (equations, expressions, dimensional formulas), pre-compute the structured numeric answer at generation time and store it on the challenge. The canvas evaluator stays as a rendering utility; submit-time scoring never depends on it.
+
+#### §6l #4. Viewport-safe pool generation needs a "snap-and-clamp" helper
+
+Pool-service primitives that don't have a fixed canvas viewport (factor-tree, balance-scale equations) can pick values freely from their candidate set. Slope-triangle is different: every generated `(slope, run, position)` triple has to fit inside [-10, 10] x [-10, 10], or the line/triangle gets clipped. The pool generator picks slope + run + start-x freely, but then `chooseYIntercept` back-solves the intercept that keeps both base and top points inside the viewport, snapping to an integer y-intercept for clean equation display.
+
+**Generalization:** any pool-service primitive with a fixed-bounds canvas needs a small per-mode "fit-the-viewport" helper. For graphed-line primitives that's an intercept-snap. For other primitives (matrix scaling, histogram bin widths) it's whatever per-instance derived field needs to stay in a renderable range. The helper is small (~10 lines), runs after the random pick, and clamps before the canonical-key dedup check.
+
+### Validation status
+
+| Step | Status |
+|---|---|
+| `npx tsc --noEmit` on touched files | ✅ Clean (gemini-slope-triangle.ts, SlopeTriangle.tsx, evaluation/types.ts, evaluation/index.ts, catalog/math.ts, MathPrimitivesTester.tsx all clean; the lone `PrimitiveRenderer.tsx` "LazyExoticComponent" complaint on the slope-triangle row is a pre-existing widespread issue affecting all 22 primitives in that registry and is not new). |
+| `/eval-test slope-triangle` across all 3 eval modes | ⏳ Owed |
+| Manual UI walk: pin `identify_slope`, finish 4 distinct lines, observe `PhaseSummaryPanel` + tester metrics breakdown | ⏳ Owed |
+| Manual UI walk: pin `calculate`, verify fractional-slope input parses (`2/3` form) and the score scales by attempt count | ⏳ Owed |
+| Manual UI walk: pin `draw_triangle`, drag base and right handles to build a triangle with the target run, verify the Check button accepts it | ⏳ Owed |
+| Cost spot-check (1× per-session Gemini call — wrapper only, big savings vs the pre-refactor full schema generation) | ⏳ Owed |
+| Backend calibration | ✅ No changes needed (the new evalModes ship with sensible β + scaffolding defaults from PRD_EVAL_MODES_ROLLOUT §35; no new beta priors in `problem_type_registry.py` required because slope-triangle had no pre-existing calibration). |
+
+### Actual effort
+
+~2 hours total: audit + design decision (5 candidate question shapes, settled on the 3 from PRD_EVAL_MODES_ROLLOUT §35) ~20 min, generator rewrite (per-mode slope pools + `chooseYIntercept` + canonical-key dedup + wrapper schema) ~30 min, component rewrite (multi-challenge shell + 3 mode-specific submit handlers + canvas reduction to one triangle + reset useEffect + progress dots) ~50 min, metrics interface + AnyPrimitiveMetrics union + index re-export ~5 min, catalog evalModes + multi-challenge taskDescription + aiDirectives ~10 min, tester render-case spread + metrics-breakdown block ~5 min. The 50 min on the component is the longest single chunk because the canvas drawing had to be re-anchored from "many triangles on one line" to "one triangle on one line" and the reset useEffect has to play nicely with the canvas redraw effect.
+
+### Next steps (slope-triangle + Workstream 3 carry-forward)
+
+| # | Item | Owner | Notes |
+|---|------|-------|-------|
+| 1 | **Manual UI walks for all 3 modes** | Eng | Per §6l validation table. Calculate mode is the most interesting — verify the fraction parser handles `2/3`, `-2/3`, `0.667`, and rejects malformed input gracefully. Draw-triangle mode walk should verify drag handles work on touch as well as mouse. |
+| 2 | **Cost spot-check** for slope-triangle (wrapper-only Gemini call) | Eng | Per §10 — pool-service primitives should land within 2× pre-refactor cost. Expect significant savings vs pre-refactor since the wrapper schema dropped from ~10 fields with a nested triangles array to 4 scalar fields. |
+| 3 | Workstream 3: `histogram` / `systems-equations` / `two-way-table` refactors (~~`matrix`~~ ✅ shipped 2026-05-22, §6m) | Eng | Three remaining upper-grade Bucket A entries from §3b. Expect the same "evaluation hook is net-new" budget hit per §6l #1 / §6m #1. Pool-service for all three (per §3b sequencing table). |
+| 4 | Workstream 3: `percent-bar` + `double-number-line` + `strategy-picker` | Eng | Originally-listed §7 entries still pending. Both orchestrator-mixed-type. `double-number-line` needs context coherence (one ratio relationship per session). |
+| 5 | Workstream 1 (prompt-floor sweep) | Eng | Still pending. ~15 one-line generator edits per §5 table. |
+| 6 | Apply §6l #2 audit (look for sandbox-shape Bucket A primitives in other domains) | Eng | The "no question, just a sandbox" pattern almost certainly exists in physics / chemistry / biology primitives that were authored as exploration tools. Run the same `grep`/eyeball pass across non-math primitives before scoping multi-instance there. |
+
+---
+
+## 6m. Matrix-display Post-Mortem (Workstream 3 entry #14 / second upper-grade Bucket A) ✅ SHIPPED
+
+### Why matrix-display next
+
+§3b sequenced matrix-display as upper-grade entry #14 (immediately after slope-triangle / #15 — entries were ordered by file but #14 sits next to #15 in scope and grade band). The §3b row predicted: classic singular schema — `rows: number`, `columns: number`, `values: number[][]` plus optional `secondMatrix`. Recommended pattern: pool-service with per-mode `(rows, columns, values, operationType)` tuples. Confirmed in the audit: pre-refactor the primitive had **even less evaluation surface than slope-triangle**. Slope-triangle was an interactive visualization (drag, watch slope stay constant); matrix-display was a passive demo with click-to-reveal step-by-step Sarrus/multiplication SVG infographics. **Zero student work was ever judged.** No `usePrimitiveEvaluation`, no `MatrixDisplayMetrics`, no submit handlers, no Check / Next affordance. The catalog had `supportsEvaluation: true` and four `evalModes` declared, but those were never wired through to a scoring path.
+
+This is the most extreme version of §6l #1's "first-time evaluation wiring fits inside the multi-instance refactor" lesson: the refactor had to add the judgment loop itself, not just upgrade an existing one.
+
+### What shipped (vs the §3b / §7 row)
+
+| Plan (§3b / §7 row) | What shipped | Why the deviation |
+|---|---|---|
+| Generation pattern: **Pool service** (value-only — `(rows, columns, values, operationType)` tuples per challenge) | **Pool service** with per-operation builders — `buildTransposeChallenge`, `buildAddSubtractChallenge`, `buildMultiplyChallenge`, `buildDeterminantChallenge`, `buildInverseChallenge`. Each enforces operation-specific shape constraints (transpose alternates 2×3/3×2; add/subtract uses 2×2 or 2×3 same-shape; multiply alternates 2×2 × 2×2 and 2×3 × 3×2; determinant uses 2×2 (grade 7-8) or 2×2/3×3 (algebra2+); inverse always 2×2 with det = ±1). `selectMatrixChallenges` runs the selected builder N times with canonical-key dedup; falls back to accepting duplicates rather than blocking generation. Each builder pre-computes the **expected result** (`expectedScalar` for determinant; `expectedMatrix` for everything else) so submit-time scoring is deterministic and doesn't need to re-derive the answer in the component. | Same call as area-model (§6e #4) / array-grid (§6h #1) / balance-scale (§6j) / measurement-tools (§6k) / slope-triangle (§6l) — per-operation shape constraints diverge enough that a per-mode builder beats sharing `createOperandPairs`. The inverse-mode constraint that det ∈ {±1} is enforced by an integer-search loop in `buildInverseChallenge`: pick (a, b, c) freely; solve d = (targetDet + bc)/a; reject if d is non-integer or out of range. ~100 attempts is enough in practice; falls back to `[[2,1],[3,2]]` (det = 1) if every attempt fails. |
+| `challenges: MatrixDisplayChallenge[]` (default 3-6) | `challenges: MatrixDisplayChallenge[]`, default **3**, max 6. Per-challenge owns `id`, `challengeType`, `instruction`, `rows`, `columns`, `values`, optional `secondMatrix`, `expectedScalar?`, `expectedMatrix?`, `hint`. Session-level: `title`, `description`, `challengeType` (mirrors per-challenge `challengeType` since the session is single-mode), `educationalContext?`, `gradeBand?`. | Default 3 instead of 4 because multi-step operations (inverse, 3×3 determinant, multiply) take longer per challenge than the K-3 / mid-elementary primitives. Pilot at 3 mirrors place-value-chart's §6d "3 instances is the right answer when each challenge has multi-step interactions" rationale — here each challenge has multiple cell entries to fill in, not a single number. |
+| Stale-state guard per §6a #3 / §6a #8 | **Handler-driven** guard via `recordedRef.current` at the top of `handleCheck`, flipped back to `false` in the per-challenge reset useEffect on `currentChallenge?.id`. Also `submittedRef` for the session-complete useEffect (mirrors balance-scale / measurement-tools / slope-triangle pattern). | Submit is button-driven (Check Answer). No content-match predicate beyond `recordedRef` is needed because the click is direct user intent and the expected values are stored on the challenge — there's no async derived state to disagree with the active challenge. Same shape as function-sketch's §6i `recordedRef`-only guard. |
+| Evaluation: §6a #9 eval-hook migration | **Net-new wiring (deeper than slope-triangle)**: pre-refactor the component had no evaluation hook, no metrics interface, AND **no submit/check UI at all**. Added `usePrimitiveEvaluation<MatrixDisplayMetrics>`, new `MatrixDisplayMetrics` interface in `evaluation/types.ts`, added to `AnyPrimitiveMetrics` union, re-exported from `evaluation/index.ts`. **Also added the entire judgment-loop UI**: `MatrixInput` for editable result cells (with per-cell correctness coloring after submit), scalar input for determinant mode, Check Answer / Show steps / Next Matrix / Skip buttons, per-challenge feedback panel. | Slope-triangle (§6l) at least had drag interactions and Check buttons before its evaluation wiring. Matrix-display had clicks-that-reveal-infographics and nothing more. The judgment loop is a new pedagogy here — pre-refactor a student could "complete" a matrix session by clicking nothing or by skipping straight to Show Steps, which gave the answer away with zero student work. |
+| Catalog wiring | Pre-refactor the catalog had `evalModes` (4 modes: transpose, add_subtract, multiply, determinant_inverse) BUT no wired scoring. Refactor kept the 4 evalModes verbatim and rewrote `description` + `constraints` + `taskDescription` + `contextKeys` + `aiDirectives` to multi-challenge form. `contextKeys` reshaped from per-challenge `['rows', 'columns', 'operationType', 'values']` (which would have flooded tutor context with per-cell matrix data per §6i #3) to scalar session-level + active-challenge keys: `['title', 'challengeType', 'currentChallengeIndex', 'totalChallenges', 'gradeBand']`. New `MULTI-MATRIX PACING` aiDirective; `OPERATION-AWARE COACHING` rewritten to drop the dead row-operations branch and add inverse / transpose coaching that matches the actual shipped operations. | The catalog kept the evalModes-already-declared structure intact, so this was a wire-up + content rewrite, not an evalModes-block addition like slope-triangle's §6l. The `values` per-challenge array dropped from `contextKeys` per §6i #3 — even though the previous wiring never honored it, leaving it in would have been a future cost waste once the tutor context honored it. |
+| Tester wiring | Replaced the bare `<MatrixDisplay data={...} />` render case with the canonical `{ ...data, instanceId, skillId, subskillId, objectiveId, onEvaluationSubmit }` spread. Added `result.metrics.type === 'matrix-display'` breakdown block (same 9-field display shape as balance-scale / measurement-tools / slope-triangle). | Pre-refactor the tester rendered matrix-display as a pure visualization with no evaluation routing — same gap as slope-triangle's §6l row. |
+| Step-by-step visualizations (the 800+ lines of SVG infographics for 2×2 determinant Sarrus diagrams, multiplication row-by-column animations, etc.) | **Dropped from the active interaction**, replaced with a tighter `StepsReveal` component (~60 lines) gated behind the on-demand "Show steps" button. Reveal panel shows: 2×2 determinant `ad − bc = …` step trace; 3×3 cofactor formula; transpose / add / subtract / multiply / inverse formula + the correct result matrix. | The 800-line SVG infographics were *demo-shape content* — gorgeous but encouraged passive viewing, exactly the §1 "demo session" failure mode. The new gated-reveal preserves the most-useful explanatory content (the formula trace) while making it the student's choice rather than the default. If a future iteration wants the rich SVG visualizations back, they can be re-introduced as a *post-correct* reveal panel rather than the only thing rendered. |
+
+### Files changed
+
+- [gemini-matrix.ts](../service/math/gemini-matrix.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/educationalContext/gradeBand only — five fields, no per-matrix data). Per-operation builders (`buildTransposeChallenge`, `buildAddSubtractChallenge`, `buildMultiplyChallenge`, `buildDeterminantChallenge`, `buildInverseChallenge`) each construct one `MatrixDisplayChallenge` with values + pre-computed expected answer. `selectMatrixChallenges` shuffles, dedups via `canonKey`, and falls back to duplicates rather than blocking. `inferGradeBand` parses the gradeLevel string. Dropped the ~250-line pre-refactor Gemini-driven generation + validation block — pool service is deterministic so the post-Gemini fallbacks are no longer needed (§6j #4).
+- [MatrixDisplay.tsx](../primitives/visual-primitives/math/MatrixDisplay.tsx) — **full rewrite**, 1349 lines → ~570 lines. New `MatrixDisplayChallenge` and `MatrixChallengeType` exported; `MatrixDisplayData` reshaped with `challenges[]` + session-level keys + evaluation props. `MatrixRenderer` for read-only display, `MatrixInput` for editable result with per-cell correctness coloring, `StepsReveal` for the on-demand walkthrough. Per-challenge reset useEffect resets six state slots. Shared `handleCheck` does both scalar and matrix-input scoring against `expectedScalar` / `expectedMatrix`. `handleNext` records an unrecorded challenge as incorrect (covers the "Skip" path) before calling `advanceProgress`. Session-complete useEffect submits aggregate metrics exactly once. CLAUDE.md shadcn theming throughout (Card, Button, Badge).
+- [evaluation/types.ts](../evaluation/types.ts) — added `MatrixDisplayMetrics` (9 canonical fields, same shape as BalanceScale/MeasurementTools/SlopeTriangle); added to `AnyPrimitiveMetrics` union.
+- [evaluation/index.ts](../evaluation/index.ts) — re-exported `MatrixDisplayMetrics` next to the other math metrics (auto-resorted by the linter to sit between `HistogramMetrics` and `SlopeTriangleMetrics`).
+- [catalog/math.ts](../service/manifest/catalog/math.ts) — rewrote `description` to lead with "Multi-challenge matrix practice session", rewrote `constraints` to forbid the manifest supplying matrix values/dimensions/per-challenge content, multi-challenge `taskDescription` + `contextKeys` (scalar session-level only — per §6i #3), new `MULTI-MATRIX PACING` aiDirective, `OPERATION-AWARE COACHING` rewritten for the actual shipped operations.
+- [MathPrimitivesTester.tsx](../components/MathPrimitivesTester.tsx) — render case spreads evaluation props; added `result.metrics.type === 'matrix-display'` metrics-breakdown block.
+
+### MatrixDisplayMetrics shipped
+
+```ts
+export interface MatrixDisplayMetrics extends BasePrimitiveMetrics {
+  type: 'matrix-display';
+  challengeType: 'transpose' | 'add' | 'subtract' | 'multiply' | 'determinant' | 'inverse';
+  totalChallenges: number;
+  correctCount: number;
+  attemptsCount: number;          // Total tries across all challenges
+  firstTryCount: number;          // Challenges scoring 100 (first-try correct)
+  hintsViewed: number;            // Challenges where the student opened the steps panel
+  overallAccuracy: number;        // 0-100, average per-challenge score
+  averageAttemptsPerChallenge: number;
+}
+```
+
+### Lessons (additions to §6a)
+
+#### §6m #1. "Catalog declares supportsEvaluation, component implements nothing" is its own Bucket A failure mode
+
+Slope-triangle (§6l) had no `evalModes` at all in the catalog and no evaluation hook in the component — a self-consistent demo. Matrix-display had **four evalModes declared in the catalog** (`transpose`, `add_subtract`, `multiply`, `determinant_inverse`) plus `supportsEvaluation: true`, but the component shipped without `usePrimitiveEvaluation`, without a metrics interface, without any submit handler. The eval modes existed for the IRT calibration system to route students to a primitive that couldn't actually score them. Every session pinned to one of these modes terminated with no IRT update — worse than the §1 evidence (one binary signal) because there was *no* signal at all.
+
+**Audit hook (broader than §6l #1):** for every catalog entry with `supportsEvaluation: true`, grep the component for `usePrimitiveEvaluation`. If absent, the catalog claim is a lie and the IRT routing is collecting zero signal from that primitive. This is the inverse of §6l's discovery (catalog had no evalModes but the visualization existed) — both shapes need to be searched.
+
+#### §6m #2. Pre-computing expected answers in the generator beats re-deriving at submit time
+
+The pre-refactor component had a `calculateDeterminant()` helper inside the component that re-derived the answer at render time from the live `matrixValues` state. After the refactor, every challenge ships with `expectedScalar` / `expectedMatrix` pre-computed by the generator's builder. Submit-time scoring is a straight `parseFloat(input) === expected` (with 1e-6 tolerance for floats) — no re-derivation, no risk of the answer drifting if state mutates between render and submit.
+
+**Generalization:** for primitives whose challenges have deterministic correct answers (everything in the matrix pool — every operation is pure), pre-compute and store the answer on the challenge object. Don't make the component re-derive at submit. Re-derivation is a class of stale-state bug (§6a #3) that you avoid entirely by storing the answer upstream.
+
+#### §6m #3. Editable result cells with per-cell correctness coloring is reusable for any matrix / table primitive
+
+The new `MatrixInput` component (read-only label cells + editable text inputs in a grid, with optional `highlightCorrect: boolean[][]` for per-cell red/green borders after submit) is a small reusable surface for any primitive whose answer is a 2D number grid: matrix-display (this), but also two-way-table (entry #17 in §3b), and potentially future `gaussian-elimination` or `system-of-equations-solver` primitives. The pattern (`gridTemplateColumns`, `<input inputMode="numeric">` per cell, optional border-color state) is small enough to inline per-component rather than extracting now, but worth noting as the obvious shared component when the next 2D-grid-answer primitive lands.
+
+#### §6m #4. Demo-shape SVG content is a legitimate post-correct reveal, not a default render
+
+The 800+ lines of pre-refactor Sarrus / row-by-column / determinant SVG infographics are *good content* — visually rich and pedagogically clear. They were not the wrong thing to build; they were the wrong thing to render by default. After the refactor they're dropped (the compact `StepsReveal` shows formula + result matrix), but they're a candidate for a future *post-correct* reveal panel: after the student gets the answer right, show the full visualization as the "here's how to think about it" celebration. That keeps the student in the judgment loop until they commit AND preserves the explanatory content.
+
+**Audit hook for future upper-grade Bucket A refactors (histogram, systems-equations, two-way-table):** when the pre-refactor primitive has hundreds of lines of explanatory/visualization code, don't delete it outright — file it as a future post-correct reveal candidate. The refactor's job is to *put* the student in the judgment loop, not to *erase* good explanatory content.
+
+### Validation status
+
+| Step | Status |
+|---|---|
+| `npx tsc --noEmit` on touched files | ✅ Clean (no new errors in matrix-display, gemini-matrix, MathPrimitivesTester, evaluation/types, catalog/math; the pre-existing scratch-pad `PrimitiveRenderer` variance noise remains and is unrelated — MatrixDisplay joins the same list as BarModel / PlaceValueChart / TapeDiagram / FactorTree / AreaModel / FunctionMachine / ArrayGrid / FunctionSketch / BalanceScale / MeasurementTools / SlopeTriangle per §6e). |
+| `/eval-test matrix-display` across all 4 eval modes | ⏳ Owed |
+| Manual UI walk: pin `transpose`, finish 3 distinct matrices (alternating 2×3 / 3×2), observe `PhaseSummaryPanel` + tester metrics breakdown | ⏳ Owed |
+| Manual UI walk: pin `add_subtract`, verify per-cell red/green correctness coloring after a wrong submit | ⏳ Owed |
+| Manual UI walk: pin `multiply`, verify 2×3 × 3×2 result enters as 2×2 grid | ⏳ Owed |
+| Manual UI walk: pin `determinant_inverse`, verify det 2×2 scalar input AND inverse 2×2 matrix input both work | ⏳ Owed |
+| Cost spot-check (1× per-session Gemini call — wrapper only, big savings vs the pre-refactor multi-stage generation) | ⏳ Owed |
+| Backend calibration | ✅ No changes needed (mode-level beta priors). |
+
+### Actual effort
+
+~2 hours total: scope audit (component, catalog, tester, types) ~20 min, generator rewrite (per-operation builders + canonical-key dedup + inverse det = ±1 search) ~30 min, component rewrite (1349 → 570 lines including MatrixRenderer + MatrixInput + StepsReveal + judgment loop) ~50 min, metrics interface ~5 min, catalog updates ~10 min, tester wiring (render case + breakdown block) ~5 min, type-check ~5 min. Higher than slope-triangle (§6l) because the judgment-loop UI was net-new (slope-triangle already had Check buttons). Lower than estimated for a "first-time evaluation wiring + UI" entry because so much of the pre-refactor code (the SVG infographics) was *droppable* without losing essential function — the refactor's net-line-count went *down*, not up.
+
+### Next steps (matrix-display + Workstream 3 carry-forward)
+
+| # | Item | Owner | Notes |
+|---|------|-------|-------|
+| 1 | **Manual UI walks for all 4 modes** | Eng | Per §6m validation table. Pin each mode in the tester, complete 3 distinct matrices, confirm "Next Matrix →" advances and the summary panel aggregates correctly. The `determinant_inverse` walk is the most important — verify both the scalar-input determinant path and the matrix-input inverse path within the same session (the mode mixes the two challenge types). |
+| 2 | **Cost spot-check** for matrix-display (wrapper-only Gemini call — 5 scalar fields) | Eng | Per §10 — expect significant savings vs pre-refactor since the wrapper schema dropped from ~12 fields with nested per-matrix value arrays to 5 scalar fields. |
+| 3 | Workstream 3: `histogram` / `systems-equations` / `two-way-table` refactors | Eng | Three remaining upper-grade Bucket A entries from §3b. Expect the same judgment-loop-is-net-new budget hit per §6l #1 / §6m #1. Pool-service for all three. Two-way-table likely reuses the `MatrixInput` pattern from §6m #3. |
+| 4 | Apply §6m #1 audit (grep `supportsEvaluation: true` catalog entries for components without `usePrimitiveEvaluation`) | Eng | Cheap one-pass grep across the catalog + primitives directory. Catches any other primitives where the catalog claims evaluation support but the component doesn't honor it. |
+| 5 | Workstream 3: `percent-bar` + `double-number-line` + `strategy-picker` | Eng | Originally-listed §7 entries still pending. Both orchestrator-mixed-type. `double-number-line` needs context coherence. |
+| 6 | Workstream 1 (prompt-floor sweep) | Eng | Still pending. |
+
+---
+
+## 6n. Pattern-builder §6a Compliance Audit (Bucket B retrofit) ✅ SHIPPED 2026-05-23
+
+### Why this is a Bucket B retrofit, not a refactor
+
+`pattern-builder` was a Workstream 1 Bucket B primitive — schema already had
+`challenges: PatternBuilderChallenge[]`, generator already produced 4-6 per
+single-mode session (§5 row shipped, §3a confirmed). It was tagged ✅
+Healthy on 2026-05-19 because `challengeCount=4` for `extend`. But the §6a
+multi-instance checklist itself was authored during Workstream 2/3 for Bucket A
+*refactors* — Bucket B primitives never got run through it. This audit closes
+that gap retroactively. No schema, generator, or component logic changed.
+
+### Single-mode re-verification (all five tiers)
+
+| Eval mode | challengeCount | Variance check |
+|---|---|---|
+| `extend` | 4 | Per-challenge `sequence` differs across all 4; cores escalate AB → AAB → +N → longer-core |
+| `identify_core` | 4 | PASS |
+| `translate` | 4 | PASS |
+| `create` | 4 | PASS |
+| `find_rule` | 5 | PASS |
+
+Per-challenge override fields (`sequence`, `translationMapping`,
+`availableTokens`) are populated correctly for all single-mode generations,
+confirming the §6a #1 "value-only vs content-bearing" boundary doesn't apply
+here — pattern-builder's per-challenge data is content-bearing (token lists,
+sequences) and Gemini delivers distinct content via a single response schema.
+This is the **counterexample** to §6a #2: structured-output Gemini *can* produce
+variance for string-array fields when the schema makes per-challenge
+differentiation explicit (each challenge's `sequence` is a separate sub-object).
+
+### Gaps closed
+
+| # | §6a item | Status before | Action |
+|---|----------|---------------|--------|
+| 1 | §6a #5 — catalog `contextKeys` includes `currentChallengeIndex` and `totalChallenges` | Missing | Added to `catalog/math.ts` pattern-builder entry; `taskDescription` prefixed with `"{{totalChallenges}} pattern challenges (currently {{currentChallengeIndex}})"`. Component's `aiPrimitiveData` already supplied both keys. |
+| 2 | §6a #9 step 2 — metrics type re-exported from `evaluation/index.ts` | Missing | Added `PatternBuilderMetrics` to the math-phase-2 metrics block; switched the component import to the public barrel. |
+| 3 | §6a #10 step 5 — tester results panel has a metrics breakdown | Missing | Added a `result.metrics.type === 'pattern-builder'` block to `MathPrimitivesTester.tsx` rendering the existing domain-specific fields. |
+
+### Out of scope (deferred)
+
+- **§6a #11 — canonical-aggregate metrics shape.** Pattern-builder's metrics
+  predate the canonical `correctCount / totalChallenges / firstTryCount /
+  averageAttemptsPerChallenge` shape. Current fields are domain-specific
+  booleans (`coreIdentifiedCorrectly`, `ruleArticulated`, `patternCreated`,
+  `translationCorrect`) that degenerate to `correctCount > 0` in single-mode.
+  Migration is recommended but non-blocking — would touch backend evaluation
+  consumers. Left for a follow-up; tester panel renders the existing shape so
+  no visible regression.
+- **`patternTypesExplored` field.** Always reports `1` (initialized to a
+  one-element Set with no setter exposed). Drop when the metrics shape is
+  canonicalized.
+
+### Lesson — the Bucket B checklist gap
+
+This is the first time the §6a checklist has been applied to a Bucket B
+primitive (one that always had `challenges[]`). The audit surfaced three
+non-trivial gaps (catalog context keys, barrel re-export, tester breakdown) on
+a primitive previously tagged Healthy. **Implication for Workstream 1's
+remaining work:** when the §5 prompt-floor sweep lands on `counting-board`,
+`length-lab`, `shape-builder`, `skip-counting-runner`, `3d-shape-explorer`,
+`ratio-table`, `parameter-explorer`, `ten-frame`, `regrouping-workbench`,
+`equation-builder`, `number-bond`, each one needs the §6a #5 / #9 step 2 /
+#10 step 5 audit applied — not just the one-line prompt bump. Same template
+as pattern-builder's audit; same three files touched (catalog/math.ts,
+evaluation/index.ts, MathPrimitivesTester.tsx).
+
+### Files changed
+
+- `service/manifest/catalog/math.ts` — pattern-builder `tutoring.contextKeys`
+  and `taskDescription` updated.
+- `evaluation/index.ts` — `PatternBuilderMetrics` added to the math-phase-2
+  export block.
+- `primitives/visual-primitives/math/PatternBuilder.tsx` — metrics import
+  consolidated to the public barrel.
+- `components/MathPrimitivesTester.tsx` — added pattern-builder metrics
+  breakdown panel.
+
+### Validation
+
+- `npx tsc --noEmit` — no new errors in touched files. (Pre-existing
+  `ManifestViewer.tsx(12,7)` error unrelated to this work.)
+- `/eval-test pattern-builder` across all 5 single-mode tiers — all PASS,
+  `challengeCount` ∈ [4, 5].
+
+### Effort
+
+~30 min including the eval-test sweep. No code logic changed; only
+registration / catalog / tester surface edits.
+
+---
+
+## 6o. Histogram Post-Mortem (Workstream 3 entry #13 / upper-grade Bucket A) ✅ SHIPPED
+
+### Why histogram next
+
+§3b sequenced histogram as upper-grade entry #13. The §3b row predicted: classic singular schema — `data: number[]`, `binWidth`, `binStart` all flat on the data root. Confirmed in the audit: the pre-refactor primitive shipped ONE dataset per session with a single mode-specific prompt — sometimes correct (shape recognition is a 5-second judgment), but always one binary signal per session per §1 evidence. Like slope-triangle (§6l) and matrix-display (§6m) this was first-time multi-instance wiring; unlike them the per-challenge data isn't a value-pair, it's an entire dataset shaped to a target distribution. The pool-service decision rule from §6a #1 still applies — datasets are value-only — but the "value" is an array of 25-50 numbers sampled from a distribution, not a single scalar.
+
+### What shipped (vs the §3b / §7 row)
+
+| Plan (§3b / §7 row) | What shipped | Why the deviation |
+|---|---|---|
+| Generation pattern: **Pool service** (value-only — `(data, binWidth, binStart)` tuples per challenge) | **Pool service** with per-mode **distribution-shape builders** — `buildSymmetric`, `buildRightSkewed`, `buildLeftSkewed`, `buildBimodal`, `buildUniform` each emit a dataset with the named shape signature; per-mode builders (`buildIdentifyShape`, `buildFindModalBin`, `buildReadFrequency`, `buildEstimateCenter`) wrap the shape builders with mode-specific context (test scores, heights, temperatures, etc.), bin configs, and pre-computed expected answers. `selectHistogramChallenges` runs the selected mode builder N times with shape-rotation and context-rotation across the N challenges. | Earlier pool-service entries (factor-tree, place-value-chart, area-model) selected from numeric candidate sets. Histogram needs sampled arrays — the "candidate set" is a finite list of *distribution shapes* + a list of *real-world contexts*, and the per-challenge dataset is materialized by sampling from the chosen shape's PDF. Builders are deterministic-on-shape, stochastic-on-sample — every shape produces a structurally correct histogram, but the specific point cloud varies. |
+| `challenges: HistogramChallenge[]` (default 3-6) | `challenges: HistogramChallenge[]`, **default 4, max 6**. Per-challenge owns `data`, `binWidth`, `binStart`, `contextTitle`, `xAxisLabel`, `yAxisLabel`, `prompt`, `hint?`, plus mode-specific answer fields (`expectedShape`/`shapeOptions` for identify_shape; `expectedBinStart`/`expectedBinEnd` for find_modal_bin; `targetBinStart`/`targetBinEnd`/`targetFrequency` for read_frequency; `targetStatistic`/`targetAnswer`/`tolerance` for estimate_center). Session-level: `title`, `description`, `challengeType`, `gradeBand`, `showStatistics`. | Mode-specific answer fields on the challenge interface are wider than other primitives (4 distinct mode sub-shapes), but they're optional and only the active mode's fields are populated. Mode dispatch in the component reads `currentChallenge.challengeType` and uses the corresponding answer field set. |
+| Stale-state guard per §6a #3 / §6a #8 | **Handler-driven** guard via `recordedRef.current` inside a shared `completeChallenge` helper, with `submittedRef` for the session-complete useEffect. Per-challenge reset effect on `currentChallenge?.id` flips both refs and resets nine state slots (selectedBin, highlightedBin, userAnswer, feedback, feedbackType, attempts, hintViewed, selectedShape, sliderValue). | Submit is button-driven across all four modes — same `recordedRef`-only guard shape as function-sketch (§6i) and balance-scale (§6j). |
+| Evaluation: §6a #9 eval-hook migration | **Net-new wiring**: pre-refactor the component had no evaluation hook, no metrics interface, no eval modes wired (catalog had `evalModes` declared but with `supportsEvaluation` semantics not honored end-to-end). Added `usePrimitiveEvaluation<HistogramMetrics>`, new `HistogramMetrics` interface in `evaluation/types.ts`, added to `AnyPrimitiveMetrics` union, re-exported from `evaluation/index.ts`. Same shape as slope-triangle (§6l #1) and matrix-display (§6m #1). | Third Workstream 3 entry where the judgment loop itself was net-new. Same +15-20 min budget hit as slope-triangle predicted. |
+| Tester wiring | Render case spreads evaluation props; added `result.metrics.type === 'histogram'` breakdown block. Same 9-field display shape as balance-scale / measurement-tools / slope-triangle / matrix-display. | Per §6a #10. |
+| Catalog `taskDescription` / `contextKeys` / aiDirectives | Multi-histogram template — `{{challengeType}}`, `{{currentChallengeIndex}}`, `{{totalChallenges}}`, `{{contextTitle}}`, `{{prompt}}` in `taskDescription`. `contextKeys` includes scalar session-level + active-challenge keys (no per-challenge dataset arrays per §6i #3). New `MULTI-HISTOGRAM PACING` aiDirective covers all four modes. `constraints` clarifies the manifest must NOT supply specific data arrays, bin widths, bin starts, contexts, or answer keys. | Same shape as the catalog updates for slope-triangle (§6l) / matrix-display (§6m). |
+| Answer-revealing UI gates (not scoped in PRD) | **`showStatistics: false` for `estimate_center`** — the stats panel that displays mean / median / stdDev is auto-hidden in estimate-center mode so the student can't read the answer off the side panel. **Frequency labels hidden for `find_modal_bin` and `read_frequency`** — the per-bar height labels above each bar would give away the modal bin / target frequency directly. | This is the histogram-specific instance of CLAUDE.md's "never reveal answers in placeholder text, labels, or default UI state." The pre-refactor primitive showed the stats panel + frequency labels universally — for a sandbox demo that's fine; for an evaluable session it's assessment-defeating. See §6o #2 below. |
+
+### Files changed
+
+- [gemini-histogram.ts](../service/math/gemini-histogram.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/gradeBand only — four fields, no per-challenge data). Distribution-shape builders (`buildSymmetric`, `buildRightSkewed`, `buildLeftSkewed`, `buildBimodal`, `buildUniform`) emit datasets with named shape signatures. Per-mode builders (`buildIdentifyShape`, `buildFindModalBin`, `buildReadFrequency`, `buildEstimateCenter`) wrap shape builders with mode-specific context (test-score / height / temperature / etc. pools), bin configs, and pre-computed expected answers. `selectHistogramChallenges` runs N challenges with shape + context rotation. `snapToBin` helper rounds estimate-center input to the nearest bin midpoint for tolerance-based scoring. Old per-call Gemini-driven generation replaced.
+- [Histogram.tsx](../primitives/visual-primitives/math/Histogram.tsx) — full rewrite. New `HistogramChallenge` and `HistogramChallengeType` exported; `HistogramData` reshaped with `challenges[]` + session-level keys + evaluation props. Per-challenge reset useEffect resets nine state slots. Shared `completeChallenge` helper centralizes per-challenge result recording. Mode-specific submit handlers; `HistogramChart` subcomponent now reads `clickable` / `showFrequency` / `targetBin` / `selectedBinIndex` flags from the active mode. Stats panel auto-hides when `showStatistics === false`. Frequency labels hide for find_modal_bin / read_frequency. New `PHASE_CONFIG` covers all four modes.
+- [evaluation/types.ts](../evaluation/types.ts) — added `HistogramMetrics` (9 canonical fields, same shape as BalanceScale / MeasurementTools / SlopeTriangle / MatrixDisplay); added to `AnyPrimitiveMetrics` union.
+- [evaluation/index.ts](../evaluation/index.ts) — re-exported `HistogramMetrics`.
+- [catalog/math.ts](../service/manifest/catalog/math.ts) — rewrote `description` to lead with "Multi-histogram analysis session"; rewrote `constraints` to forbid the manifest supplying datasets / bin widths / contexts / answer keys; multi-challenge `taskDescription` + `contextKeys`; new `MULTI-HISTOGRAM PACING` aiDirective; mode-specific scaffolding levels.
+- [MathPrimitivesTester.tsx](../components/MathPrimitivesTester.tsx) — render case spreads evaluation props; added `result.metrics.type === 'histogram'` metrics-breakdown block.
+
+### HistogramMetrics shipped
+
+```ts
+export interface HistogramMetrics extends BasePrimitiveMetrics {
+  type: 'histogram';
+  challengeType: 'identify_shape' | 'find_modal_bin' | 'read_frequency' | 'estimate_center';
+  totalChallenges: number;
+  correctCount: number;
+  attemptsCount: number;
+  firstTryCount: number;
+  hintsViewed: number;
+  overallAccuracy: number;
+  averageAttemptsPerChallenge: number;
+}
+```
+
+### Lessons (additions to §6a)
+
+#### §6o #1. Pool-service variance can be at the *shape* level, not the *value* level
+
+Factor-tree (§6a #1) varied numeric values from a candidate set. Place-value-chart varied `targetNumber`. Function-machine (§6f #3) introduced operation-family variance. Histogram extends this to **distribution-shape variance**: the pool isn't `{2, 3, 5, 7, ...}` numbers, it's `{symmetric, right-skewed, left-skewed, bimodal, uniform}` shapes. Each "value" in the pool is a *function that samples a dataset* matching the named shape. The shape selector then enforces "≥1 of each shape category appears across the N challenges when N ≥ 5" — the histogram analog of factor-tree's "≥1 odd composite" guarantee.
+
+**Generalization (extension of §6f #3):** pool-service variance is hierarchical. Numeric-value pools (factor-tree, place-value-chart, area-model) live at the leaf. Operation-family pools (function-machine) live one level up. Shape / pattern pools (histogram, future stats primitives) live another level up — the "value" is a function that produces a different artifact each call. The variance-enforcement loop (`families.has(ruleFamily(rule))`-style) generalizes to "shape categories" without changing structure.
+
+#### §6o #2. Mode-specific answer-revealing UI must be gated, not just hidden
+
+Pre-refactor the histogram showed: per-bar frequency labels above each bar, a stats panel with mean / median / stdDev / skew, and a tooltip on hover showing the exact bin count. For a sandbox visualization that's a good UX; for an evaluable session it gives away the answer for `find_modal_bin` (visible bar heights make modal trivial), `read_frequency` (the number above each bar IS the answer), and `estimate_center` (the stats panel literally prints the mean).
+
+**Per-mode UI gating** — the active challenge's mode flips the visibility flags:
+
+| Mode | `showStatistics` | Frequency labels | Bars clickable |
+|---|---|---|---|
+| `identify_shape` | true | shown | no |
+| `find_modal_bin` | true | **hidden** | yes |
+| `read_frequency` | true | **hidden** | no |
+| `estimate_center` | **false** | shown | no |
+
+The gates are session-level (set on `HistogramData` at generation time) for `showStatistics`, and challenge-derived for the others. The component reads `currentChallenge.challengeType` and switches the relevant UI surface flags on render.
+
+**Generalization (extension of CLAUDE.md's "never reveal answers in placeholder text"):** when refactoring a sandbox-shaped primitive into a multi-instance evaluable session, audit every label, tooltip, panel, and default value in the rendered UI for what it discloses about the current challenge's correct answer. **A primitive's labels can be correct as defaults but wrong as challenges.** Same lesson as slope-triangle's `attachedLine.slope` exposed at render time (§6l #3), but generalized — anything the renderer shows must be okay to expose for the current mode.
+
+#### §6o #3. Continuous-tolerance scoring needs a snap-and-compare pattern
+
+`estimate_center` is the first eval mode in Workstream 3 where the answer is **continuous** — the student types a number like "32.5" or "41" and the correct answer is the dataset's mean (e.g. 32.7) or median. Strict equality is too brittle (32.5 vs 32.7 should both be "correct enough"); blanket float tolerance is too loose (28.0 should not pass when mean=32.7). The shipped pattern: pre-compute `targetAnswer` (the actual mean/median, 32.7) and `tolerance` (±1 bin width, e.g. ±2 for `binWidth = 2`) on the challenge object. Submit-time scoring: `Math.abs(snapToBin(studentAnswer, ...) - snapToBin(targetAnswer, ...)) <= tolerance`. Snapping both sides to the nearest bin midpoint normalizes "32 vs 32.7" to the same bin.
+
+**Generalization:** for continuous-answer modes, store both `targetAnswer` and `tolerance` on the challenge object. Score with `|snap(student) - snap(target)| <= tolerance`, not `Math.abs(student - target) <= tolerance` directly — the snap step is what makes the tolerance pedagogically meaningful (a student rounding to the bin should count the same as a student giving the exact value). This pattern will reappear in any future primitive whose answer is "estimate something visual" (estimate-position-on-numberline, estimate-area, etc.).
+
+### Validation status
+
+| Step | Status |
+|---|---|
+| `npx tsc --noEmit` on touched files | ✅ Clean (Histogram joins the existing scratch-pad `PrimitiveRenderer` variance noise list per §6e — expected). |
+| `/eval-test histogram` across all 4 eval modes | ✅ All 4 pass — see [histogram-2026-05-22.md](../../../../qa/eval-reports/histogram-2026-05-22.md). Bin frequencies match labeled shapes; modal bins line up with `expectedBinStart`/`expectedBinEnd`; bin filter counts match `targetFrequency`; estimate-center mean/median computations match `targetAnswer` after snap; `showStatistics: false` in estimate-center confirmed hiding the stats panel; frequency labels confirmed hidden in find_modal_bin / read_frequency. |
+| Manual UI walk: pin `identify_shape`, finish 4 distinct histograms (each a different shape), observe `PhaseSummaryPanel` + tester metrics breakdown | ⏳ Owed |
+| Manual UI walk: pin `find_modal_bin`, verify bar-click interaction + answer-leak prevention (no frequency labels) | ⏳ Owed |
+| Manual UI walk: pin `read_frequency`, verify highlighted target bin renders + numeric entry submits | ⏳ Owed |
+| Manual UI walk: pin `estimate_center`, verify stats panel hidden + tolerance scoring accepts within ±1 bin width | ⏳ Owed |
+| Cost spot-check (1× per-session Gemini call — wrapper only, big savings vs the pre-refactor full schema generation) | ⏳ Owed |
+| Backend calibration | ✅ No changes needed (mode-level beta priors). |
+
+### Actual effort
+
+~2 hours total: scope audit + answer-leak inventory ~20 min, generator rewrite (distribution-shape builders + per-mode wrappers + snapToBin) ~40 min, component rewrite (multi-challenge shell + mode-aware UI gating + per-mode submit handlers + reset useEffect) ~50 min, metrics interface + AnyPrimitiveMetrics union + index re-export ~5 min, catalog updates ~10 min, tester wiring ~5 min. The distribution-shape builders were the longest single chunk — five distribution shapes × small sampling helpers each. Less than slope-triangle (§6l) and matrix-display (§6m) on net because the pre-refactor component already had the histogram chart and stats panel components; the refactor only needed to gate them.
+
+### Next steps (histogram + Workstream 3 carry-forward)
+
+| # | Item | Owner | Notes |
+|---|------|-------|-------|
+| 1 | **Manual UI walks for all 4 modes** | Eng | Per §6o validation table. Identify-shape is the most interesting — verify shape rotation across 4 challenges (no four-in-a-row symmetrics). Estimate-center walk should verify stats panel stays hidden across all 4 challenges. |
+| 2 | **Cost spot-check** for histogram (wrapper-only Gemini call) | Eng | Per §10 — expect significant savings vs pre-refactor since the wrapper schema dropped from ~10 fields with nested per-bin arrays to 4 scalar fields. |
+| 3 | Apply §6o #2 audit (mode-specific answer-leak inventory) to remaining Bucket A candidates | Eng | Run before the next visualization-shaped primitive refactor. Two-way-table likely has the same exposure (frequency cells visible by default; conditional-probability mode needs them hidden). |
+| 4 | Workstream 3: `systems-equations` refactor | Eng | Next §3b upper-grade entry. Pool-service value-only — `(equationA, equationB, intersectionPoint)` tuples per challenge. |
+| 5 | Workstream 3: `two-way-table` refactor | Eng | Last §3b upper-grade entry. Pool-service value-only — `(rowCategories, columnCategories, frequencies)` tuples per challenge. Likely reuses the `MatrixInput`-style editable grid from §6m #3. |
+| 6 | Workstream 3: `percent-bar` + `double-number-line` + `strategy-picker` | Eng | Originally-listed §7 entries still pending. |
+| 7 | Workstream 1 (prompt-floor sweep) | Eng | Still pending. |
+
+---
+
+## 6p. Systems-equations Post-Mortem (Workstream 3 entry #16 / upper-grade Bucket A) ✅ SHIPPED
+
+### Why systems-equations next
+
+§3b sequenced systems-equations as upper-grade entry #16. The §3b row predicted: classic singular schema — `equations: SystemEquation[]` was a flat two-entry array (one system per session, two lines), with no pedagogical instance count. Confirmed in the audit: the pre-refactor primitive shipped ONE system per session — one binary signal per session per §1 evidence. Like slope-triangle (§6l) and matrix-display (§6m) and histogram (§6o), this was first-time multi-instance wiring AND first-time evaluation wiring end-to-end — pre-refactor the component shipped without `usePrimitiveEvaluation`, without a metrics interface, without a Check / Next affordance. Just a static visualization of two lines and their intersection.
+
+### What shipped (vs the §3b / §7 row)
+
+| Plan (§3b / §7 row) | What shipped | Why the deviation |
+|---|---|---|
+| Generation pattern: **Pool service** (value-only — `(equationA, equationB, systemType, intersectionPoint)` tuples per challenge) | **Pool service** with **two per-form builders** — `buildSlopeInterceptChallenge` for `graph` / `substitution` modes (equations rendered in y = m·x + b form) and `buildEliminationChallenge` for `elimination` mode (equations rendered in a·x + b·y = c form). Each builder uses the **back-solving pattern**: pick an integer solution `(x₀, y₀)` freely, then derive equation parameters so both lines pass through it. For slope-intercept: pick distinct slopes from `SLOPE_POOL_BY_TYPE`, derive `yIntercept = y₀ - slope * x₀`, reject if non-integer or out of viewport. For elimination: pick small-integer coefficients `(a, b)` from `ELIM_COEF_POOL`, compute `c = a*x₀ + b*y₀`, reject if `det == 0` (parallel) or `|c| > 18` (unreasonable arithmetic). `selectSystemsEquationsChallenges` runs the selected builder N times with canonical-key dedup; sorts gentler-systems first by `|x₀| + |y₀|`. | Two builders instead of one because the *display form* differs by mode — graph and substitution show `y = m*x + b`, elimination shows `a*x + b*y = c`. They share the back-solving structure but emit different `systemForm` and `equationA`/`equationB` fields. |
+| `challenges: SystemsEquationsChallenge[]` (default 3-6) | `challenges: SystemsEquationsChallenge[]`, **default 4, max 6**. Per-challenge owns `id`, `type`, `systemForm` (`'slope-intercept'` or `'standard'`), `equationA`, `equationB`, `expectedX`, `expectedY`, `instruction`, `hint`. The `SystemEquation` interface carries BOTH structured numeric fields (`slope`, `yIntercept`) AND optional standard-form fields (`a`, `b`, `c`) — slope/yIntercept are always present for canvas drawing; a/b/c populate only for elimination's standard form. The `display` string is the rendered equation for the student. | The dual-form representation is the systems-equations-specific design call. Canvas drawing path always reads `slope` + `yIntercept` (one render path for both forms); display label reads `display` (which is form-aware); submit scoring compares against pre-computed `expectedX` / `expectedY`. Same pattern slope-triangle (§6l #3) used to avoid string-equation parsing at submit time. |
+| Stale-state guard per §6a #3 / §6a #8 | **Handler-driven** guard via `recordedRef.current` inside `completeChallenge`. Per-challenge reset effect on `currentChallenge?.id` flips both refs and resets all per-challenge state (x-input, y-input, feedback, attempts, hint-state). | Submit is button-driven (Check Answer). Same `recordedRef`-only shape as function-sketch (§6i) / balance-scale (§6j) / histogram (§6o). |
+| Evaluation: §6a #9 eval-hook migration | **Net-new wiring**: pre-refactor the component had no evaluation hook, no metrics interface, no submit handler at all. Added `usePrimitiveEvaluation<SystemsEquationsMetrics>`, new `SystemsEquationsMetrics` interface in `evaluation/types.ts` (note `type: 'systems-equations-visualizer'` matches the catalog id, not a shorter slug), added to `AnyPrimitiveMetrics` union, re-exported from `evaluation/index.ts`. | Fourth Workstream 3 entry where the judgment loop itself was net-new. Same +15-20 min budget hit as slope-triangle / matrix-display / histogram predicted. |
+| Tester wiring | Render case spreads evaluation props; added `result.metrics.type === 'systems-equations-visualizer'` breakdown block. Same 9-field display shape as the other multi-instance metrics. | Per §6a #10. |
+| Catalog `taskDescription` / `contextKeys` / aiDirectives | Multi-system template — `{{challengeType}}`, `{{currentChallengeIndex}}`, `{{totalChallenges}}`, `{{equationA}}`, `{{equationB}}` in `taskDescription`. `contextKeys` includes scalar session-level + active-challenge equation display strings (per §6i #3: equation display strings ARE scalar, just per-challenge — fine for tutor context). New `MULTI-SYSTEM PACING` aiDirective; `METHOD-AWARE COACHING` covers graph / substitution / elimination separately. `constraints` clarifies the manifest must NOT supply specific equations, slopes, intercepts, or solutions. | Same shape as the catalog updates for slope-triangle (§6l) / matrix-display (§6m) / histogram (§6o). |
+
+### Files changed
+
+- [gemini-systems-equations.ts](../service/math/gemini-systems-equations.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/gradeBand only — four fields). `SLOPE_POOL_BY_TYPE` per challengeType; `ELIM_COEF_POOL` for elimination coefficients. `buildSlopeInterceptChallenge` back-solves y-intercepts from a chosen (x₀, y₀); `buildEliminationChallenge` back-solves c from chosen (a, b, x₀, y₀). Both use `inViewport()` to reject lines that wouldn't be drawable. `selectSystemsEquationsChallenges` shuffles, dedups via canonical key, sorts by `|x₀| + |y₀|`.
+- [SystemsEquationsVisualizer.tsx](../primitives/visual-primitives/math/SystemsEquationsVisualizer.tsx) — full rewrite. New `SystemsEquationsChallenge` and `SystemsEquationsChallengeType` exported; `SystemsEquationsVisualizerData` reshaped with `challenges[]` + session-level keys + evaluation props. Per-challenge reset useEffect resets all per-challenge state. Shared `completeChallenge` helper. New ordered (x, y) input pair with parse + scoring against `expectedX` / `expectedY`. Canvas drawing reads `slope` / `yIntercept` for both forms (one drawing path); equation display reads `display` (form-aware). New `PHASE_CONFIG_BY_TYPE` covers all three modes.
+- [evaluation/types.ts](../evaluation/types.ts) — added `SystemsEquationsMetrics` with `type: 'systems-equations-visualizer'` (matches catalog id, not a shorter slug); added to `AnyPrimitiveMetrics` union.
+- [evaluation/index.ts](../evaluation/index.ts) — re-exported `SystemsEquationsMetrics`.
+- [catalog/math.ts](../service/manifest/catalog/math.ts) — `description` rewritten to lead with "Multi-challenge systems-of-equations session"; `constraints` rewritten to forbid the manifest supplying equations / slopes / intercepts / solutions; multi-challenge `taskDescription` + `contextKeys`; new `MULTI-SYSTEM PACING` aiDirective; mode-specific scaffolding levels.
+- [MathPrimitivesTester.tsx](../components/MathPrimitivesTester.tsx) — render case spreads evaluation props; added `result.metrics.type === 'systems-equations-visualizer'` metrics-breakdown block.
+
+### SystemsEquationsMetrics shipped
+
+```ts
+export interface SystemsEquationsMetrics extends BasePrimitiveMetrics {
+  type: 'systems-equations-visualizer';
+  challengeType: 'graph' | 'substitution' | 'elimination';
+  totalChallenges: number;
+  correctCount: number;
+  attemptsCount: number;
+  firstTryCount: number;
+  hintsViewed: number;
+  overallAccuracy: number;
+  averageAttemptsPerChallenge: number;
+}
+```
+
+### Lessons (additions to §6a)
+
+#### §6p #1. Back-solving from the answer beats forward-search for integer-solution constraints
+
+The pre-refactor approach (and the naïve refactor draft) was to randomly pick equation parameters and then check whether the resulting solution `(x, y)` was an integer pair. For two equations in two unknowns, the integer-solution density is low — most random `(slope_A, yIntercept_A, slope_B, yIntercept_B)` quadruples produce a non-integer intersection. Even with rejection sampling the success rate was ~5%, requiring 20+ attempts per challenge.
+
+**Back-solving** inverts this: pick the integer solution `(x₀, y₀)` first, then derive equation parameters that make both lines pass through it. For slope-intercept: pick `slope_A`, `slope_B` freely (from a curated small-integer pool); derive `yIntercept = y₀ - slope * x₀`. Integer y-intercepts come for free as long as `slope * x₀` is integer — guaranteed when both are integer-from-pool. Success rate goes from ~5% to ~95% (only viewport-failure and parallel-line rejects remain).
+
+For elimination: pick `(a_A, b_A, a_B, b_B)` freely from the integer pool; compute `c = a*x₀ + b*y₀` (always integer when inputs are). Reject only when `det = a_A*b_B - a_B*b_A = 0` (parallel) or when `|c| > 18` (unreasonable RHS magnitude).
+
+**Generalization (extension of §6m #2 "pre-compute expected answers"):** when the per-challenge data must satisfy a *constraint that depends on the answer* (integer solution, balanced equation, clean-output rule, etc.), back-solve from the answer to the data. This is the same shape as §6m #2 ("pre-compute expected answers in the generator") but generalized to "*construct the question from the answer.*" Forward-search rejection sampling is the failure mode this avoids. Applies to: future primitives with integer-solution constraints (Diophantine equations, percent problems with whole-number answers, ratio problems with integer step sizes).
+
+#### §6p #2. Dual-form representations let one canvas drive multiple display modes
+
+Systems-equations renders the same canvas (two lines on a coordinate plane) for all three modes, but the equation *label* is form-aware: slope-intercept for graph / substitution; standard form for elimination. Encoding both forms on the `SystemEquation` interface (`slope` + `yIntercept` always; `a` + `b` + `c` for standard form) lets the canvas drawing code stay form-agnostic — it always reads `slope` + `yIntercept` — while the display label can be authored per form.
+
+The temptation is to convert at render time ("if standard form, parse a*x + b*y = c into m, b") — that's the same submit-time foot-gun slope-triangle (§6l #3) flagged for equation strings, just at render time instead. Pre-compute both forms at generation time and store them on the challenge.
+
+**Generalization (extension of §6l #3):** for any primitive whose challenge has multiple representations (slope-intercept vs standard form; expanded form vs scientific notation vs decimal; vertex form vs standard form vs factored form), store ALL representations on the challenge at generation time. Canvas drawing reads one; display label reads another; submit scoring reads a third (pre-computed numeric answer). Never convert at render or submit.
+
+#### §6p #3. Net-new evaluation wiring becomes a checklist, not a surprise
+
+Slope-triangle (§6l) was the first net-new evaluation entry — the lesson there (§6l #1) was "expect this to happen for upper-grade entries." Matrix-display (§6m) was the second; histogram (§6o) the third; systems-equations the fourth. The same five-step setup applies every time:
+
+1. Add `XxxMetrics` to `evaluation/types.ts` (9 canonical fields).
+2. Add to `AnyPrimitiveMetrics` union.
+3. Re-export from `evaluation/index.ts`.
+4. In the component: `usePrimitiveEvaluation<XxxMetrics>` + session-complete useEffect + `submitEvaluation(goalMet, score, metrics, { studentWork })`.
+5. In the tester: render-case spread of evaluation props + `result.metrics.type === 'xxx'` breakdown block.
+
+Plus the catalog: if `evalModes` aren't declared yet, add them (matrix-display had them; slope-triangle didn't; histogram had them but they were aspirational; systems-equations didn't). Add `supportsEvaluation: true`.
+
+**Audit hook (extension of §6m #1):** before scoping any remaining Bucket A refactor, grep the component for `usePrimitiveEvaluation`. If absent, budget +15-20 min for the net-new wiring. The pattern is now mechanical — no design decisions left.
+
+### Validation status
+
+| Step | Status |
+|---|---|
+| `npx tsc --noEmit` on touched files | ✅ Clean (SystemsEquationsVisualizer joins the existing scratch-pad `PrimitiveRenderer` variance noise list per §6e — expected). |
+| `/eval-test systems-equations-visualizer` across all 3 eval modes | ⏳ Owed |
+| Manual UI walk: pin `graph`, finish 4 distinct systems, observe `PhaseSummaryPanel` + tester metrics breakdown | ⏳ Owed |
+| Manual UI walk: pin `substitution`, verify (x, y) input pair parses, integer solutions enforced | ⏳ Owed |
+| Manual UI walk: pin `elimination`, verify standard-form display + integer-coefficient enforcement, no parallel lines | ⏳ Owed |
+| Cost spot-check (1× per-session Gemini call — wrapper only) | ⏳ Owed |
+| Backend calibration | ✅ No changes needed (mode-level beta priors). |
+
+### Actual effort
+
+~2 hours total: scope audit ~15 min, generator rewrite (back-solving builders + viewport check + canonical-key dedup) ~40 min, component rewrite (multi-challenge shell + dual-form canvas + (x, y) input pair + reset useEffect + session-complete metrics) ~50 min, metrics interface + AnyPrimitiveMetrics union + index re-export ~5 min, catalog updates ~10 min, tester wiring ~5 min, type-check + audit ~5 min. Same order of magnitude as histogram (§6o) and slope-triangle (§6l). The back-solving builders were the longest single chunk — designing them right took two iterations to land at the current shape (forward-search rejected, replaced with back-solving per §6p #1).
+
+### Next steps (systems-equations + Workstream 3 carry-forward)
+
+| # | Item | Owner | Notes |
+|---|------|-------|-------|
+| 1 | **`/eval-test systems-equations-visualizer`** | Eng | Per §6p validation table. Verify all 3 modes produce 4 distinct integer-solution systems with no parallel-line collisions. |
+| 2 | **Manual UI walks for all 3 modes** | Eng | Per §6p validation table. Elimination walk is the most interesting — verify the standard-form display (a*x + b*y = c) renders with correct sign-aware spacing, and that the coefficient pool stays within `{±1, ±2, ±3}` so the arithmetic is K-3-adjacent in difficulty even though the algebra is grade 8+. |
+| 3 | **Cost spot-check** for systems-equations (wrapper-only Gemini call) | Eng | Per §10 — expect significant savings vs pre-refactor since the wrapper schema dropped from a per-equation array to 4 scalar fields. |
+| 4 | Workstream 3: `two-way-table` refactor | Eng | **Now the only remaining upper-grade Bucket A entry.** Pool-service value-only — `(rowCategories, columnCategories, frequencies)` tuples per challenge. Likely reuses `MatrixInput`-style editable grid from §6m #3 + histogram's mode-specific UI gating from §6o #2 (conditional-probability mode hides cell totals). |
+| 5 | Workstream 3: `percent-bar` + `double-number-line` + `strategy-picker` | Eng | Originally-listed §7 entries still pending. Both orchestrator-mixed-type. `double-number-line` needs context coherence enforcement. |
+| 6 | Workstream 1 (prompt-floor sweep) | Eng | Still pending. |
+
+---
+
 ## 7. Workstream 3: Apply Template to Remaining Bucket A Primitives
 
 After `factor-tree` establishes the pattern, apply to:
@@ -1146,7 +2122,7 @@ After `factor-tree` establishes the pattern, apply to:
 | `tape-diagram` ✅ **SHIPPED** | ~~`wordProblem`, `part1/2/3Value/Label`~~ → `challenges: TapeDiagramChallenge[]` (default 4, max 6) | Shipped | **Orchestrator-same-mode** (per §6a #7) — N parallel calls of the per-mode sub-generator. See §6c for ship details. Pattern matched bar-model: internal per-mode dispatch existed, so same-mode reduction applied. |
 | `bar-model` ✅ **SHIPPED** | ~~`challenge?: BarModelChallenge`~~ → `challenges: BarModelChallenge[]` (default 4, max 6) | Shipped | **Orchestrator-same-mode** (per §6a #7) — N parallel calls of the per-mode sub-generator. See §6b for ship details. |
 | `place-value-chart` ✅ **SHIPPED** | ~~`targetNumber`~~ → `challenges: PlaceValueChartChallenge[]` (default 3, max 6 per §6d pilot decision) | Shipped | **Pool service** (value-only — leverages existing `createNumberPool` per [NUMBER_POOL_SERVICE.md](../service/math/NUMBER_POOL_SERVICE.md)) | Shipped. See §6d for ship details. Pilot at 3 instances. New within-challenge "challenge-done" phase with explicit "Next Number" affordance — candidate pattern for other multi-phase primitives. |
-| `percent-bar` | single `scenario`/`challengeType` | `challenges: PercentBarChallenge[]` | **Orchestrator** | Each challenge has its own scenario context (e.g. "tip on a meal", "discount on a jacket"). |
+| `percent-bar` | single `scenario`/`challengeType` + in-component `explore → practice → apply` phase walk on one problem | `challenges: PercentBarChallenge[]` | **Orchestrator-mixed-type OR pool-service** (audit pending) | Each challenge has its own scenario context (e.g. "tip on a meal", "discount on a jacket"). **2026-05-23 audit finding:** the pre-refactor `PercentBar.tsx` already uses `useChallengeProgress` + `usePrimitiveEvaluation`, BUT the challenges array is built from session-level fields (`exploreQuestion` / `exploreTargetPercent` + `practiceQuestions[]` + `mainQuestion` / `mainTargetPercent`) into an explore→practice→apply walk on ONE wholeValue/scenario context. This is the **§6f #1 in-component phase navigator anti-pattern** — eval-mode pinning makes the phase walk redundant (each phase is a different question shape but all on the same problem). Refactor must (a) drop the explore/practice/apply phase navigator, (b) make each of the 4 challenges an independent problem of the pinned eval mode, (c) decide pool-service vs orchestrator-mixed-type based on whether scenarios can be pre-authored from a fixed pool (pool-service) or require LLM-quality text per challenge (orchestrator). Scenarios like "8% sales tax on a $50 shirt" are templatable from `(rate, base, contextLabel)` tuples — pool-service is likely the right call. |
 | `double-number-line` | single `contextQuestion`/labels | `challenges: DoubleNumberLineChallenge[]` | **Orchestrator** | Each challenge gets its own ratio relationship + context. Keep `topLabel`/`bottomLabel` consistent within a session for coherence (e.g. all flour→cookies, not flour→cookies then cars→hours). |
 | `area-model` ✅ **SHIPPED** | ~~singular `factor1Parts`/`factor2Parts`~~ → `challenges: AreaModelChallenge[]` (default 3, max 6) | Shipped | **Pool service** (value-only — local per-mode operand generators in [gemini-area-model.ts](../service/math/gemini-area-model.ts)) | Shipped. See §6e for ship details. Audit resolved Open Q #5: was confirmed Bucket A (the "6-10 number pairs" was prompt-level seed for ONE call, not a multi-instance array). User-visible "Try Another Problem replays the same problem" bug fixed by replacing reset-local-state with `advance()`. |
 | `function-machine` ✅ **SHIPPED** | ~~single `rule` with multiple inputs~~ → `challenges: FunctionMachineChallenge[]` (default 3, max 6) | Shipped | **Pool service** (value-only — local `selectFunctionMachineRules` in [gemini-function-machine.ts](../service/math/gemini-function-machine.ts)) | Shipped. See §6f for ship details. Design Q resolved: N rules per session (not N inputs of one rule). Dropped the in-component 4-phase navigator — eval mode === interaction shape (§6f #1). Dropped orphan chaining feature (§6f #5). |
@@ -1188,6 +2164,20 @@ Two competing orderings — K-3 mastery impact vs refactor-friction. Original pl
 7. ~~`ordinal-line` — K-1 number sense. Discovered as Bucket B-mixed in production after the original §3 audit.~~ ✅ **SHIPPED 2026-05-19** — mixed-pattern primitive (pool-service for 4 modes, orchestrator for sequence-story). See §6g.
 8. ~~`array-grid` — K-2 multiplication intro. Newly identified via §3a re-audit; pool-service, value-only.~~ ✅ **SHIPPED 2026-05-19** — fourth pool-service entry in Workstream 3. See §6h.
 9. ~~`fraction-bar` — elementary fraction introduction (2-6). Newly identified via §3a re-audit; pool-service, value-only across all four modes.~~ ✅ **SHIPPED 2026-05-19** — fifth pool-service entry. Per-mode operand generators + local MC distractor builder; component refactored to walk N fractions sequentially via `useChallengeProgress`. `strategy-picker` remains on backlog.
+
+**§3b additions (2026-05-20):** the full-folder static-scan audit added **8 new Bucket A primitives** to the long-term backlog. K-3 priorities (#1-#2 above) unchanged; mid-elementary additions:
+
+10. ~~`function-sketch` — function-sketching (5.OA / 6.EE). Effective Bucket A (`challenges: [result.challenge]` wrapper). Recommended pattern: **orchestrator-same-mode** (per §6a #7) — the per-mode subgenerators already exist (`generateIdentifyFeatures`, `generateClassifyShape`, `generateSketchMatch`, `generateCompareFunctions`); each emits a singular result that just needs to be called N times in parallel and wrapped as `challenges[0..N-1]`. Same shape as bar-model's pilot refactor.~~ ✅ **SHIPPED 2026-05-20** — see §6i. Confirmed the §3b "same shape as bar-model's pilot refactor" prediction; ~45 min total because the eval-hook migration was already complete from a prior pass.
+11. ~~`balance-scale` — equality / algebra prep (K-5+). Effective Bucket A (`challenges?` declared but never populated). Recommended pattern: **pool-service** (value-only) — equations decompose into deterministic `(leftSide, rightSide, variableValue)` tuples per eval mode. Same shape as factor-tree.~~ ✅ **SHIPPED 2026-05-21** — see §6j. Per-mode equation builders + canonical-key dedup; component already multi-instance-aware so the refactor was generator-heavy (~1.5 hours total). Confirmed the §3b "same shape as factor-tree" prediction.
+12. ~~`measurement-tools` — 3.MD measurement. Reclassified from §5 to Bucket A. Recommended pattern: **pool-service** (value-only — `(shapeType, dimensions)` tuples per challenge).~~ ✅ **SHIPPED 2026-05-21** — see §6k. Confirmed the §3b "pool-service value-only" prediction; per-mode width pools (measure / compare / estimate / convert) + canonical-key dedup; component already had `useChallengeProgress` wiring so the rewrite was mostly schema-renaming + reset useEffect + flattened metrics (~1.5 hours total).
+
+Upper-grade Bucket A entries (#13-#17 below) are tracked but lower priority — the engine's content-density pressure compounds where students are routed most. Pick up only after K-3 + mid-elementary backlog is clear:
+
+13. ~~`histogram` (6-8) — `(data, binWidth, binStart)` tuples per challenge.~~ ✅ **SHIPPED 2026-05-22** — see §6o. Pool-service with distribution-shape builders (symmetric / right-skewed / left-skewed / bimodal / uniform) emitting datasets with named shape signatures; per-mode wrappers (`buildIdentifyShape`, `buildFindModalBin`, `buildReadFrequency`, `buildEstimateCenter`) attach mode-specific context, bin configs, and pre-computed expected answers. Introduced mode-specific answer-leak UI gating (§6o #2) and continuous-tolerance scoring with snap-to-bin (§6o #3). All 4 eval modes pass eval-test (see [histogram-2026-05-22.md](../../../../qa/eval-reports/histogram-2026-05-22.md)).
+14. ~~`matrix` (8-12) — `(rows, columns, values, operationType)` tuples per challenge.~~ ✅ **SHIPPED 2026-05-22** — see §6m. Pool-service with per-operation builders (`buildTransposeChallenge`, `buildAddSubtractChallenge`, `buildMultiplyChallenge`, `buildDeterminantChallenge`, `buildInverseChallenge`); inverse-mode enforces det = ±1 so A⁻¹ has integer entries; expected results pre-computed on the challenge. First Workstream 3 entry where the **judgment loop itself was net-new** (catalog claimed `supportsEvaluation: true` but the component had no submit / no scoring path — see §6m #1).
+15. ~~`slope-triangle` (8) — `(attachedLine, triangleConfig)` tuples per challenge.~~ ✅ **SHIPPED 2026-05-22** — see §6l. Confirmed the §3b "pool-service value-only" prediction; per-mode slope + run pools with viewport-safe intercept selection; net-new evaluation hook + SlopeTriangleMetrics + 3-mode evalModes block.
+16. ~~`systems-equations` (8) — `(equationA, equationB, systemType, intersectionPoint)` tuples per challenge.~~ ✅ **SHIPPED 2026-05-23** — see §6p. Pool-service with two per-form builders (`buildSlopeInterceptChallenge` for graph/substitution; `buildEliminationChallenge` for elimination); **back-solving** from the integer (x₀, y₀) solution to equation parameters guarantees integer-solution constraints with ~95% sample acceptance (vs ~5% for forward-search rejection sampling — see §6p #1). Dual-form representations (slope-intercept + standard form) on `SystemEquation` let the canvas draw form-agnostically while the display label stays form-aware (§6p #2). Net-new evaluation wiring + 3-mode evalModes block.
+17. `two-way-table` (7-8) — `(rowCategories, columnCategories, frequencies)` tuples per challenge. **Last remaining upper-grade Bucket A entry.** Pool-service per-mode; expected to reuse `MatrixInput`-style editable grid from §6m #3 + mode-specific UI gating from §6o #2 (conditional-probability mode hides cell totals to prevent answer leak).
 
 ---
 
@@ -1360,5 +2350,5 @@ This pattern is used by `TenFrame`, `CountingBoard`, `NumberLine`, `FunctionMach
 3. **Tester UI implications.** ~~The Lumina tester currently renders one configuration.~~ **Resolved by pilot:** the tester forwards generator output via structural typing and worked unchanged after factor-tree's shape change. Existing primitive-internal navigation (Next Challenge button + progress dots) is sufficient — no tester-side affordance needed.
 4. ~~**`function-machine`-specific design.** Is one rule with N inputs already a "multi-instance" session? Or should a single mode visit N rules? Discussion needed before refactor.~~ **Resolved (2026-05-19, §6f):** N rules per session of the SAME eval mode. "N inputs of one rule" was what the pre-refactor primitive already did — and that's what made it Bucket A. Dropped the in-component 4-phase navigator (eval mode === interaction shape) and the orphan chaining feature.
 5. ~~**`area-model` reality check.** Prompt at [gemini-area-model.ts:212](../service/math/gemini-area-model.ts#L212) mentions "6-10 number pairs for variety" — is this primitive already in Bucket B (just with weird wording), or is it generating 6-10 cells *within one* multiplication? Audit before scoping.~~ **Resolved (2026-05-19, §6e):** confirmed Bucket A. The "6-10 number pairs" was a prompt-level randomization seed for ONE Gemini call ([gemini-area-model.ts:212-220](../service/math/gemini-area-model.ts) pre-refactor) — Gemini still emitted one `factor1Parts`/`factor2Parts` pair per response. Component-side "Try Another Problem" reset local state without re-generating, replaying the same problem (user-observed bug). Refactored to pool-service multi-instance per §6e.
-6. **K-3 only, or all-math sweep?** This PRD scopes K-3 but the Workstream 1 fix applies trivially to all-math (it's just edit-the-floor). Recommendation: do Workstream 1 across all math; scope Workstreams 2-3 to K-3 explicitly.
+6. ~~**K-3 only, or all-math sweep?**~~ **Resolved (2026-05-20, §3b):** static-scan across all 57 math generators confirmed the Bucket A pattern persists in upper grades (histogram, matrix, slope-triangle, systems-equations, two-way-table) and mid-elementary (function-sketch, balance-scale, measurement-tools). Workstream 1 prompt-floor updates apply across all math (and §3b added ten-frame / regrouping-workbench / equation-builder / number-bond to the §5 table). Workstream 3 schema refactors are prioritized K-3 first, mid-elementary second, upper-grade last — see §3b sequencing table. The "K-3 only" framing was a useful initial scope; the pattern itself isn't grade-band-specific.
 7. **(New, from pilot)** Should `selectFactorTreeRootValues` be generalized into the shared `numberPoolService` as a `createCandidateSetPool({ candidates, count, varianceGuarantees })` helper? Workstream 3 has two more value-only primitives (`place-value-chart`, `area-model`) — if their selection logic looks similar, generalize after the second use, not before.
