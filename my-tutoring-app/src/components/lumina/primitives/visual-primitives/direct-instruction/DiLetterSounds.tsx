@@ -38,19 +38,22 @@ import {
   completeCue,
   itemCue,
   moveOnCue,
-  DI_LETTER_SOUNDS_TUTORING,
   type DiLetterSoundChallenge,
+  type DiLetterSoundChallengeType,
 } from './diLetterSoundsScript';
 
-export type { DiLetterSoundChallenge } from './diLetterSoundsScript';
+export type { DiLetterSoundChallenge, DiLetterSoundChallengeType } from './diLetterSoundsScript';
 
 export interface DiLetterSoundsData {
   title: string;
   description: string;
   /** 3-6 letter-sound items. REQUIRED. Built by the menu-scoped generator. */
   challenges: DiLetterSoundChallenge[];
-  /** Session core task identity — the field exists from day one. */
-  challengeType: 'letter_sound';
+  /** Session core task identity — the resolved/primary eval-mode skill. */
+  challengeType: DiLetterSoundChallengeType;
+  /** Flat "m, s, f" item-set summary, attached by the generator for the
+   *  tutoring scaffold's RUNTIME STATE (catalog contextKey `letters`). */
+  letters?: string;
   gradeLevel?: string;
 
   // Evaluation props (auto-injected by ManifestOrderRenderer)
@@ -68,11 +71,6 @@ export interface DiLetterSoundsData {
  *  Per-turn judging is permissive; a weak sound resurfaces through distributed
  *  review, not by drilling a frustrated five-year-old in place. */
 const MAX_CORRECTIONS_PER_ITEM = 2;
-
-/** Manual voice-activity mode: the engine's amplitude detector brackets every
- *  learner turn (Gemini's speech-likeness VAD is unusable for phoneme practice
- *  — run-3 ruling). Passed at connect time. */
-const DI_AUDIO_INPUT = { manual_activity: true };
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -159,8 +157,8 @@ export const DiLetterSounds: React.FC<DiLetterSoundsData> = (data) => {
       : 0;
     const metrics: DiLetterSoundsMetrics = {
       type: 'di-letter-sounds',
-      challengeType: 'letter_sound',
-      evalMode: 'letter_sound',
+      challengeType: data.challengeType,
+      evalMode: data.challengeType,
       totalChallenges: data.challenges.length,
       correctCount,
       attemptsCount,
@@ -180,7 +178,7 @@ export const DiLetterSounds: React.FC<DiLetterSoundsData> = (data) => {
     setRunning(false);
     setPhase('done');
     setStatusLine('Great work today!');
-  }, [data.challenges.length, evaluation]);
+  }, [data.challenges.length, data.challengeType, evaluation]);
 
   // ── DI progression over an engine verdict ────────────────────────
   const loopRef = useRef<ReturnType<typeof useJudgedSpeechLoop> | null>(null);
@@ -295,20 +293,23 @@ export const DiLetterSounds: React.FC<DiLetterSoundsData> = (data) => {
     setStatusLine('Getting ready…');
     try {
       // Only self-connect from a standalone/idle context. In a lesson the
-      // shared session owns the connection; DI needs that session opened with
-      // manual_activity + the DI tutoring block (follow-up: lesson-path wiring).
+      // shared session owns the connection and is already opened with the DI
+      // tutoring block + manual_activity — both resolved from the catalog entry
+      // (catalog/di.ts `tutoring` / `audioInput`), same as this fallback path.
       if (!connectedRef.current && ctx.sessionMode === 'idle') {
         weConnectedRef.current = true;
+        const first = data.challenges[0];
         await ctx.connect({
           primitive_type: 'di-letter-sounds',
           instance_id: resolvedInstanceId,
           primitive_data: {
             activity: 'live direct instruction letter sounds',
-            letters: data.challenges.map((c) => c.letter),
+            challengeType: data.challengeType,
+            letters: data.challenges.map((c) => c.letter).join(', '),
+            letter: first?.letter ?? '',
+            keyword: first?.keyword ?? '',
           },
           grade_level: data.gradeLevel || 'kindergarten',
-          tutoring: DI_LETTER_SOUNDS_TUTORING,
-          audio_input: DI_AUDIO_INPUT,
         });
         const started = performance.now();
         while (!connectedRef.current && performance.now() - started < 12_000) await sleep(100);
@@ -331,7 +332,23 @@ export const DiLetterSounds: React.FC<DiLetterSoundsData> = (data) => {
     }
     // startRun is stable via ref below; deps intentionally minimal.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ctx, data.challenges, data.gradeLevel, preparing, resolvedInstanceId]);
+  }, [ctx, data.challenges, data.challengeType, data.gradeLevel, preparing, resolvedInstanceId]);
+
+  // Keep the tutor's RUNTIME STATE truthful as items advance — the catalog
+  // contextKeys (challengeType / letter / keyword / letters) resolve against
+  // this bag. updateContext is the silent channel (no end-of-turn), so these
+  // never perturb the judged loop; the context provider dedupes by value.
+  useEffect(() => {
+    if (!ctx.isConnected || !currentChallenge) return;
+    ctx.updateContext({
+      challengeType: data.challengeType,
+      letter: currentChallenge.letter,
+      keyword: currentChallenge.keyword,
+      letters: data.challenges.map((c) => c.letter).join(', '),
+    });
+    // Context methods are stable; keyed on the current item + connection.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ctx.isConnected, currentChallenge, data.challengeType, data.challenges]);
 
   const startRun = useCallback(() => {
     const first = data.challenges[0];
@@ -386,15 +403,24 @@ export const DiLetterSounds: React.FC<DiLetterSoundsData> = (data) => {
           </div>
         )}
 
-        {/* The kid-facing stage: the big letter + its picture. */}
+        {/* The kid-facing stage. letter_sound / review show the big grapheme +
+            picture. first_sound_in_word isolates the onset of a spoken WORD, so
+            it shows the picture + the WORD (never the lone grapheme — that would
+            leak the answer the child is meant to hear out of the word). */}
         {!isComplete && currentChallenge && (
           <div className="mb-6 flex min-h-56 flex-col items-center justify-center rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-500/10 to-slate-900/50 p-8 text-center">
             <div className="text-8xl leading-none" aria-hidden="true">{currentChallenge.emoji}</div>
-            <div className="mt-4 text-7xl font-bold tracking-wide text-white">
-              {currentChallenge.letter}
-            </div>
+            {currentChallenge.challengeType === 'first_sound_in_word' ? (
+              <div className="mt-4 text-5xl font-bold lowercase tracking-wide text-white">
+                {currentChallenge.keyword}
+              </div>
+            ) : (
+              <div className="mt-4 text-7xl font-bold tracking-wide text-white">
+                {currentChallenge.letter}
+              </div>
+            )}
             <div className="mt-3 text-xs uppercase tracking-[0.25em] text-cyan-300">
-              {phase === 'judging' ? 'listening' : phase === 'affirmed' ? 'yes!' : phase === 'listening' ? 'your turn' : 'get ready'}
+              {phase === 'judging' ? 'listening' : phase === 'affirmed' ? 'yes!' : phase === 'listening' ? (currentChallenge.challengeType === 'first_sound_in_word' ? 'first sound?' : 'your turn') : 'get ready'}
             </div>
           </div>
         )}
