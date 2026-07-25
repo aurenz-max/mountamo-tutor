@@ -42,6 +42,7 @@ import {
   LuminaBadge,
   LuminaChallengeCounter,
   LuminaMicListener,
+  motion,
 } from '../../../ui';
 import { usePrimitiveEvaluation } from '../../../evaluation';
 import type { PrimitiveEvaluationResult } from '../../../evaluation/types';
@@ -53,7 +54,6 @@ import {
   completeCue,
   itemCue,
   moveOnCue,
-  DI_MATH_FACTS_TUTORING,
   type DiMathFactsChallenge,
   type DiMathFactsChallengeType,
 } from './diMathFactsScript';
@@ -65,8 +65,12 @@ export interface DiMathFactsData {
   description: string;
   /** 3-6 printed addition facts. REQUIRED. Built by the scoped fact pool. */
   challenges: DiMathFactsChallenge[];
-  /** Session core task identity — one mode at birth (`answer_fact`). */
+  /** Session core task identity — the resolved/primary eval-mode skill. */
   challengeType: DiMathFactsChallengeType;
+  /** Flat "2 + 1, 3 + 1" item-set summary (printed problems only, never the
+   *  answers), attached by the generator for the tutoring scaffold's RUNTIME
+   *  STATE (catalog contextKey `facts`). */
+  facts?: string;
   gradeLevel?: string;
 
   // Evaluation props (auto-injected by ManifestOrderRenderer)
@@ -90,6 +94,12 @@ const MAX_CORRECTIONS_PER_ITEM = 2;
  *  responses — bench run-3 ruling). Passed at connect time. */
 const DI_AUDIO_INPUT = { manual_activity: true };
 
+/** Floor for the completed-equation beat — a resolved fact stays on screen this
+ *  long even if the tutor's audio ends early, so the child always sees their
+ *  answer land. Ceiling releases the stage if the audio edge never arrives. */
+const REWARD_BEAT_MIN_MS = 900;
+const REWARD_BEAT_MAX_MS = 3000;
+
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 /** One resolved fact outcome, accumulated synchronously for metrics. */
@@ -111,6 +121,14 @@ export const DiMathFacts: React.FC<DiMathFactsData> = (data) => {
   const resolvedInstanceId = useMemo(
     () => data.instanceId || `di-math-facts-${Math.round(performance.now())}`,
     [data.instanceId],
+  );
+
+  /** RUNTIME STATE contextKey `facts` — the generator's flat summary, derived
+   *  here as a fallback so the tutor never reads "(not set)" for a session
+   *  built before the field existed. Printed problems only, never answers. */
+  const factsSummary = useMemo(
+    () => data.facts || data.challenges.map((c) => c.display).join(', '),
+    [data.facts, data.challenges],
   );
 
   const {
@@ -143,11 +161,11 @@ export const DiMathFacts: React.FC<DiMathFactsData> = (data) => {
   const [preparing, setPreparing] = useState(false);
   const [phase, setPhase] = useState<'idle' | 'ready' | 'listening' | 'judging' | 'affirmed' | 'done'>('idle');
   const [statusLine, setStatusLine] = useState('Tap the microphone to start.');
-  /** The fact JUST affirmed, VALUE-CAPTURED at verdict time — never derived
-   *  from currentChallenge, which advance() has already moved to the NEXT fact
-   *  by the time this renders (deriving it printed the next fact's sum before
-   *  the child answered — an answer leak, browser-caught 2026-07-24). Post-
-   *  answer reward only; cleared the moment the next attempt opens. */
+  /** The fact JUST affirmed, VALUE-CAPTURED at verdict time (never derived from
+   *  currentChallenge — that read printed the NEXT fact's sum before the child
+   *  answered, an answer leak browser-caught 2026-07-24). During the reward
+   *  beat it REPLACES the printed problem on the stage rather than stacking a
+   *  second chip under it, so only one fact is ever on screen. */
   const [reward, setReward] = useState<{ display: string; answer: number } | null>(null);
 
   // Progression authority is useChallengeProgress; mirror the index into a ref
@@ -169,9 +187,83 @@ export const DiMathFacts: React.FC<DiMathFactsData> = (data) => {
     [data.challenges],
   );
 
+  // ── The reward beat ──────────────────────────────────────────────
+  // A resolved fact does NOT advance the stage on the spot. The child answers,
+  // the tutor confirms, the equation completes in place ("3 - 2" → "3 - 2 = 1"),
+  // and only THEN does the next problem appear. Advancing at verdict time put
+  // the next problem and the last answer on screen together — two facts at once
+  // reads as overload to a five-year-old (user browser check 2026-07-25).
+  //
+  // The swap is edge-driven, not timed: the engine sends the next [DI_ITEM] cue
+  // 400ms after the tutor's audio falls (VERIFY_BEAT_MS), so the falling edge of
+  // that audio is the exact moment the tutor stops talking about THIS fact and
+  // starts modelling the NEXT one. The visual rides that edge. The timers below
+  // are only floors and failsafes, never the primary clock.
+  const pendingAdvanceRef = useRef(false);
+  const rewardStartedAtRef = useRef(0);
+  const advanceTimerRef = useRef<number | null>(null);
+  const tutorAudioRef = useRef(ctx.isAudioPlaying);
+
+  const clearAdvanceTimer = useCallback(() => {
+    if (advanceTimerRef.current != null) {
+      window.clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = null;
+    }
+  }, []);
+
+  /** End the reward beat and move the stage to the next fact. Idempotent. */
+  const commitAdvance = useCallback(() => {
+    if (!pendingAdvanceRef.current) return;
+    pendingAdvanceRef.current = false;
+    clearAdvanceTimer();
+    // Bump the index ref with the state, not a render later: emissions fire
+    // inside the loop's dispatch, so a verdict landing before React re-renders
+    // would otherwise resolve against the fact we just left. The render pass
+    // reassigns this from currentIndex to the same value.
+    idxRef.current = Math.min(idxRef.current + 1, data.challenges.length - 1);
+    setReward(null);
+    setPhase('listening');
+    setStatusLine('Listen, then say the answer.');
+    advance();
+  }, [advance, clearAdvanceTimer, data.challenges.length]);
+
+  /** Hold the resolved fact on screen; the audio-fall edge (or the cap) releases it. */
+  const scheduleAdvance = useCallback(() => {
+    pendingAdvanceRef.current = true;
+    rewardStartedAtRef.current = performance.now();
+    clearAdvanceTimer();
+    advanceTimerRef.current = window.setTimeout(() => {
+      advanceTimerRef.current = null;
+      commitAdvance();
+    }, REWARD_BEAT_MAX_MS);
+  }, [clearAdvanceTimer, commitAdvance]);
+
+  // The release edge: the tutor's line about THIS fact finished. Held to a floor
+  // so a clipped affirmation can't flash the completed equation past the child.
+  useEffect(() => {
+    const wasPlaying = tutorAudioRef.current;
+    tutorAudioRef.current = ctx.isAudioPlaying;
+    if (!wasPlaying || ctx.isAudioPlaying) return;
+    if (!pendingAdvanceRef.current) return;
+    const shown = performance.now() - rewardStartedAtRef.current;
+    if (shown >= REWARD_BEAT_MIN_MS) {
+      commitAdvance();
+      return;
+    }
+    clearAdvanceTimer();
+    advanceTimerRef.current = window.setTimeout(() => {
+      advanceTimerRef.current = null;
+      commitAdvance();
+    }, REWARD_BEAT_MIN_MS - shown);
+  }, [ctx.isAudioPlaying, clearAdvanceTimer, commitAdvance]);
+
+  useEffect(() => () => clearAdvanceTimer(), [clearAdvanceTimer]);
+
   const finishAndSubmit = useCallback(() => {
     if (submittedRef.current) return;
     submittedRef.current = true;
+    pendingAdvanceRef.current = false;
+    clearAdvanceTimer();
     const outcomes = outcomesRef.current;
     const correctCount = outcomes.filter((o) => o.correct).length;
     const firstTryCount = outcomes.filter((o) => o.correct && o.attempts === 1).length;
@@ -209,7 +301,7 @@ export const DiMathFacts: React.FC<DiMathFactsData> = (data) => {
     setRunning(false);
     setPhase('done');
     setStatusLine('Great work today!');
-  }, [data.challenges.length, data.challengeType, evaluation]);
+  }, [clearAdvanceTimer, data.challenges.length, data.challengeType, evaluation]);
 
   // ── DI progression over an engine verdict ────────────────────────
   const loopRef = useRef<ReturnType<typeof useJudgedSpeechLoop> | null>(null);
@@ -248,7 +340,10 @@ export const DiMathFacts: React.FC<DiMathFactsData> = (data) => {
         if (next) {
           setStatusLine('Good try. Let’s keep going.');
           loop.queueCue(moveOnCue(item, next));
-          advance();
+          // No reward to show (the fact went unanswered), but the stage still
+          // holds: the move-on cue CONTAINS the next fact's model line, so the
+          // swap belongs at the same audio edge, not before "Good try" is said.
+          scheduleAdvance();
         } else {
           loop.queueCue(moveOnCue(item));
           finishAndSubmit();
@@ -266,26 +361,30 @@ export const DiMathFacts: React.FC<DiMathFactsData> = (data) => {
       recordResult({ challengeId: item.id, correct: true, attempts, score });
       lastResponseMsRef.current = null;
       setPhase('affirmed');
-      // Post-answer reward only — the sum never precedes the answer.
-      setReward({ display: item.display, answer: item.answerNumeral });
+      // Post-answer reward only — the sum never precedes the answer. This
+      // REPLACES the printed problem for the beat rather than stacking under it.
+      setReward({ display: item.solvedDisplay, answer: item.answerNumeral });
       const next = data.challenges[idxRef.current + 1] ?? null;
       if (next) {
         setStatusLine('Yes! Quick thinking.');
         loop.queueCue(itemCue(next));
-        advance();
+        scheduleAdvance();
       } else {
         setStatusLine('You did it!');
         loop.queueCue(completeCue());
         finishAndSubmit();
       }
     },
-    [advance, currentOf, data.challenges, finishAndSubmit, recordResult],
+    [currentOf, data.challenges, finishAndSubmit, recordResult, scheduleAdvance],
   );
 
   const handleEmission = useCallback(
     (emission: LoopEmission) => {
       switch (emission.kind) {
         case 'attempt-open':
+          // The child got ahead of the beat — flush it FIRST so the stage can
+          // never show a resolved fact while they are answering the next one.
+          commitAdvance();
           setPhase('judging');
           setStatusLine('Listening…');
           setReward(null);
@@ -301,6 +400,12 @@ export const DiMathFacts: React.FC<DiMathFactsData> = (data) => {
           applyVerdict(emission.judgment);
           return;
         case 'resync':
+          // Mid-beat, the next fact's cue is ALREADY queued by applyVerdict —
+          // re-cueing here would fight it. Just settle the beat.
+          if (pendingAdvanceRef.current) {
+            commitAdvance();
+            return;
+          }
           setStatusLine('Let’s hear that one again.');
           if (loopRef.current) {
             const item = currentOf();
@@ -311,7 +416,7 @@ export const DiMathFacts: React.FC<DiMathFactsData> = (data) => {
           return;
       }
     },
-    [applyVerdict, currentOf],
+    [applyVerdict, commitAdvance, currentOf],
   );
 
   const loop = useJudgedSpeechLoop({
@@ -327,20 +432,24 @@ export const DiMathFacts: React.FC<DiMathFactsData> = (data) => {
     setStatusLine('Getting ready…');
     try {
       // Only self-connect from a standalone/idle context. In a lesson the
-      // shared session owns the connection; the family lesson-mode wiring
-      // (catalog audioInput scan in connectLesson) opens it with
-      // manual_activity, and the catalog tutoring move is this pack's L2.
+      // shared session owns the connection and is already opened with the DI
+      // tutoring block + manual_activity — both resolved from the catalog entry
+      // (catalog/di.ts `tutoring` / `audioInput`), same as this fallback path.
       if (!connectedRef.current && ctx.sessionMode === 'idle') {
         weConnectedRef.current = true;
+        const first = data.challenges[0];
         await ctx.connect({
           primitive_type: 'di-math-facts',
           instance_id: resolvedInstanceId,
           primitive_data: {
             activity: 'live direct instruction math facts',
-            facts: data.challenges.map((c) => c.display),
+            challengeType: data.challengeType,
+            // Stimulus side only — never solvedDisplay/answerWord (answer-leak rule).
+            facts: factsSummary,
+            display: first?.display ?? '',
+            problem: first?.problem ?? '',
           },
           grade_level: data.gradeLevel || 'kindergarten',
-          tutoring: DI_MATH_FACTS_TUTORING,
           audio_input: DI_AUDIO_INPUT,
         });
         const started = performance.now();
@@ -364,7 +473,25 @@ export const DiMathFacts: React.FC<DiMathFactsData> = (data) => {
     }
     // startRun is stable via ref below; deps intentionally minimal.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ctx, data.challenges, data.gradeLevel, preparing, resolvedInstanceId]);
+  }, [ctx, data.challenges, data.challengeType, data.gradeLevel, factsSummary, preparing, resolvedInstanceId]);
+
+  // Keep the tutor's RUNTIME STATE truthful as facts advance — the catalog
+  // contextKeys (challengeType / display / problem / facts) resolve against this
+  // bag. updateContext is the silent channel (no end-of-turn), so these never
+  // perturb the judged loop; the context provider dedupes by value. Stimulus
+  // side only: the answer reaches the tutor inside the [DI_ITEM] judging
+  // contract, never through RUNTIME STATE.
+  useEffect(() => {
+    if (!ctx.isConnected || !currentChallenge) return;
+    ctx.updateContext({
+      challengeType: data.challengeType,
+      display: currentChallenge.display,
+      problem: currentChallenge.problem,
+      facts: factsSummary,
+    });
+    // Context methods are stable; keyed on the current item + connection.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ctx.isConnected, currentChallenge, data.challengeType, factsSummary]);
 
   const startRun = useCallback(() => {
     const first = data.challenges[0];
@@ -373,6 +500,8 @@ export const DiMathFacts: React.FC<DiMathFactsData> = (data) => {
     outcomesRef.current = [];
     lastResponseMsRef.current = null;
     submittedRef.current = false;
+    pendingAdvanceRef.current = false;
+    clearAdvanceTimer();
     setReward(null);
     loop.reset();
     setRunning(true);
@@ -380,7 +509,7 @@ export const DiMathFacts: React.FC<DiMathFactsData> = (data) => {
     setStatusLine('Listen, then say the answer.');
     loop.sendCueNow(itemCue(first, true));
     loop.arm();
-  }, [data.challenges, loop]);
+  }, [clearAdvanceTimer, data.challenges, loop]);
 
   // Unmount cleanup — never leave Live holding the mic or an open turn.
   useEffect(() => () => {
@@ -420,19 +549,29 @@ export const DiMathFacts: React.FC<DiMathFactsData> = (data) => {
           </div>
         )}
 
-        {/* The kid-facing stage: the PRINTED PROBLEM ONLY, always the LIVE
-            challenge (advance() moves it right after an affirm). The completed
-            equation for the JUST-affirmed fact renders as a separate chip
-            below, from value-captured `reward` — never from currentChallenge,
-            whose sum belongs to the next, unanswered fact. No timer, ever. */}
+        {/* The kid-facing stage holds exactly ONE fact at a time. Before the
+            answer: the printed problem alone ("3 - 2"). After the tutor affirms:
+            the SAME fact completes in place ("3 - 2 = 1", emerald + pop) for the
+            reward beat, and only when that beat releases does the next problem
+            appear. Showing the next problem while the last answer was still up
+            put two facts on screen at once — overload at this age (user browser
+            check 2026-07-25). The completed form is value-captured `reward`,
+            never derived from currentChallenge. No timer, ever. */}
         {!isComplete && currentChallenge && (
           <div className="mb-6 flex min-h-56 flex-col items-center justify-center rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-500/10 to-slate-900/50 p-8 text-center">
-            <div className="text-7xl font-bold tracking-wide text-white">
-              {currentChallenge.display}
-            </div>
-            {reward && phase === 'affirmed' && (
-              <div className="mt-3 rounded-xl border border-emerald-400/40 bg-emerald-500/10 px-4 py-1.5 text-3xl font-bold text-emerald-300">
-                {reward.display} = {reward.answer}
+            {reward && phase === 'affirmed' ? (
+              <div
+                key={`solved-${reward.display}`}
+                className={`rounded-2xl border border-emerald-400/40 bg-emerald-500/10 px-6 py-2 text-7xl font-bold tracking-wide text-emerald-300 ${motion.pop}`}
+              >
+                {reward.display}
+              </div>
+            ) : (
+              <div
+                key={`problem-${currentChallenge.id}`}
+                className={`text-7xl font-bold tracking-wide text-white ${motion.reveal}`}
+              >
+                {currentChallenge.display}
               </div>
             )}
             <div className="mt-3 text-xs uppercase tracking-[0.25em] text-cyan-300">
@@ -458,7 +597,7 @@ export const DiMathFacts: React.FC<DiMathFactsData> = (data) => {
                     className={`flex flex-col items-center rounded-xl border px-4 py-2 ${ok ? 'border-emerald-400/40 bg-emerald-500/10' : 'border-amber-400/30 bg-amber-500/10'}`}
                   >
                     <span className="text-2xl font-bold text-white">
-                      {ok ? `${ch.display} = ${ch.answerNumeral}` : ch.display}
+                      {ok ? ch.solvedDisplay : ch.display}
                     </span>
                     <span className="text-lg" aria-hidden="true">{ok ? '✅' : '🔁'}</span>
                   </div>
