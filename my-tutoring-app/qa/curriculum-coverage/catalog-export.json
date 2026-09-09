@@ -286,15 +286,35 @@
   },
   {
     "id": "bar-model",
-    "description": "K-5 categorical-data graph: simple comparison bars (K-1), scaled bar graphs with step-2/5/10 axes (3.MD.B.3), and picture graphs where 1 icon = N items (2.MD.D.10). Single home for all bar/picture-graph instruction; not for histograms or numeric distributions.",
-    "constraints": "Multi-instance: a session walks the student through 3-6 challenges of the same eval mode, each with its own graph. The manifest MUST NOT supply specific bar values, scales, or datasets — the generator builds every challenge from the eval mode + topic. build_graph requires expectedDataset and expectedScaleStep — student picks the scale themselves.",
+    "description": "K-5 categorical-data graph. K one-to-one data (K.MD.B.3): record a pile of objects onto a sticker chart one sticker per object, read a graph where one picture stands for one thing, match a group of objects to the row that shows that many, and say which row has the most or the fewest. K-1 also has a two-bar which-is-taller comparison. Grades 2-5: scaled bar graphs with step-2/5/10 axes (3.MD.B.3) and picture graphs where 1 icon = N items (2.MD.D.10). Single home for all bar/picture-graph instruction, from tally-and-sticker recording to scaled construction; not for histograms or numeric distributions.",
+    "constraints": "Multi-instance: a session walks the student through 3-6 challenges of the same eval mode, each with its own graph. The manifest MUST NOT supply specific bar values, scales, or datasets — the generator builds every challenge from the eval mode + topic. K one-to-one modes (build_one_to_one, read_one_to_one, match_to_bar, most_least) show one picture per object with no axis to read, print no numbers on the graph, and keep every count within 1-10; each row carries its own emoji so a pre-reader can tell the rows apart. build_graph requires expectedDataset and expectedScaleStep — student picks the scale themselves.",
     "domain": "math",
     "supportsEvaluation": true,
     "modes": [
       {
+        "id": "read_one_to_one",
+        "description": "Count the pictures in the row the question names, where one picture = one thing. K.MD.B.3.",
+        "label": "Read a One-to-One Graph (K)"
+      },
+      {
+        "id": "most_least",
+        "description": "Say which of 3-4 one-to-one rows has the most or the fewest. K.MD.B.3.",
+        "label": "Most and Fewest (K)"
+      },
+      {
         "id": "compare_bars",
         "description": "Identify which of two bars is taller. K.MD.A.2.",
         "label": "Compare Bars (K-1)"
+      },
+      {
+        "id": "match_to_bar",
+        "description": "Count a group of objects, then pick the row that shows that many. K.MD.B.3.",
+        "label": "Match a Group to a Row (K)"
+      },
+      {
+        "id": "build_one_to_one",
+        "description": "Record a mixed pile of objects onto a chart, one sticker per object. K.MD.B.3.",
+        "label": "Build a Sticker Chart (K)"
       },
       {
         "id": "read_scale",
@@ -1114,8 +1134,8 @@
   },
   {
     "id": "ten-frame",
-    "description": "Live tutor-judged 2×5 grid manipulative for K-2 number sense (DI modality). The Live tutor asks with scripted lines, judges the child in-band, and its own affirmation advances the lesson. What the child produces depends on the skill: they SAY the answer out loud for subitizing (counters flash, then hide — say how many you saw), for make-ten at grades 1-2 (how many more fill the frame), and for addition and subtraction on the frame; they answer WITH THEIR HANDS for building a number (place exactly N counters), for DECOMPOSING a group (a group of counters arrives all red; turn some yellow to break it into two groups, and a different way each time), and for make-ten at Kindergarten (tap the empty cells until the frame is full), where working the counters IS the skill. Supports single frame (1-10) and double frame (1-20). The most foundational manipulative for early number sense. ESSENTIAL for grades K-2 number sense, subitizing, decomposing numbers into pairs (K.OA.3), make-ten strategy, addition, and subtraction.",
-    "constraints": "Best for grades K-2. A microphone is required for the SPOKEN modes (subitize, make-ten at grades 1-2, operate); the hands-only modes (build, decompose) are judged from what the child does on the frame and need no spoken answer. There is no Check button and no typed or stepper answer anywhere. Single frame for K, double frame for grades 1-2. Every spoken answer is a number word from 1 to 20 — challenges whose answer would be 0 (an empty frame, a subtraction down to nothing) or above 20 are discarded before the child sees them.",
+    "description": "Live tutor-judged 2×5 grid manipulative for K-2 number sense (DI modality). The Live tutor asks with scripted lines, judges the child in-band, and its own affirmation advances the lesson. What the child produces depends on the skill: they SAY the answer out loud for subitizing (counters flash, then hide — say how many you saw), for make-ten at grades 1-2 (how many more fill the frame), and for addition and subtraction on the frame; they answer WITH THEIR HANDS for building a number (place exactly N counters), for DECOMPOSING a group (a group of counters arrives all red; turn some yellow to break it into two groups, and a different way each time), and for make-ten at Kindergarten (tap the empty cells until the frame is full), and for TEEN NUMBERS at Kindergarten (place the ones beside a full frame of ten, or find the ten inside a scattered group of 11-19), where working the counters IS the skill. Supports single frame (1-10) and double frame (1-20). The most foundational manipulative for early number sense. ESSENTIAL for grades K-2 number sense, subitizing, decomposing numbers into pairs (K.OA.3), TEEN NUMBERS as ten ones and some further ones (K.NBT.1), make-ten strategy, addition, and subtraction.",
+    "constraints": "Best for grades K-2. A microphone is required for the SPOKEN modes (subitize, make-ten at grades 1-2, operate); the hands-only modes (build, decompose) are judged from what the child does on the frame and need no spoken answer. There is no Check button and no typed or stepper answer anywhere. Single frame for K, double frame for grades 1-2 — except the two teen-number modes, which use the double frame at every grade because a ten and some ones will not fit on one frame. Every spoken answer is a number word from 1 to 20 — challenges whose answer would be 0 (an empty frame, a subtraction down to nothing) or above 20 are discarded before the child sees them.",
     "domain": "math",
     "supportsEvaluation": true,
     "modes": [
@@ -1130,9 +1150,19 @@
         "label": "Decompose (Partition)"
       },
       {
+        "id": "build_teen",
+        "description": "A DOUBLE frame whose top half arrives full — that is one ten — and the child places the remaining ones to make a teen number 11-19. CCSS K.NBT.1 composition: 14 is ten and four more. Concrete manipulative; no microphone needed.",
+        "label": "Ten and Some More (Teen Numbers)"
+      },
+      {
         "id": "subitize",
         "description": "Counters flash and hide; the child says how many they saw. Pictorial recognition — one layer of abstraction above concrete.",
         "label": "Subitize (Pictorial)"
+      },
+      {
+        "id": "decompose_teen",
+        "description": "A teen group of 11-19 counters arrives SCATTERED across a double frame and the child turns exactly ten of them yellow, so the ten is FOUND rather than given. CCSS K.NBT.1 decomposition: 14 is ten and four more. Concrete manipulative; no microphone needed.",
+        "label": "Find the Ten (Teen Numbers)"
       },
       {
         "id": "make_ten",
@@ -1148,8 +1178,8 @@
   },
   {
     "id": "counting-board",
-    "description": "Live tutor-judged Pre-K to Grade 1 counting workspace (DI modality) with tappable objects (bears, apples, stars, fish, butterflies, blocks) in varied arrangements (scattered, line, groups, circle). The child counts by tapping and ANSWERS OUT LOUD: the Live tutor asks with scripted lines, judges the spoken number word from the audio in-band, corrects DISTAR-style, and its own affirmation advances the lesson. Modes: pre-numeric perceptual subitizing (Pre-K, tap the matching hand — fully number-free), count-all (tap each object, say how many), flash subitizing (K: objects flash then hide; say how many you saw), count-on (start from a known group), group counting (count by 2s/5s/10s), and compare (say how many in the group with more). Builds one-to-one correspondence, cardinality principle, and subitizing fluency from pre-numeric perception upward. ESSENTIAL for Pre-K through Grade 1 counting, number sense, and early addition foundations.",
-    "constraints": "Best for grades Pre-K to 1. Pre-K: perceptual subitize 1-3 objects with hand answers (no numerals anywhere in the item). K: count 1-20 objects, count_all and subitize. Grade 1: count to 30, count-on and group counting. Answers are spoken number words (or a hand tap at Pre-K) judged by the microphone-enabled Lumina tutor; there is no Check button and no typed answer.",
+    "description": "Live tutor-judged Pre-K to Grade 1 counting workspace (DI modality) with tappable objects (bears, apples, stars, fish, butterflies, blocks) in varied arrangements (scattered, line, groups, circle). The child counts by tapping and ANSWERS OUT LOUD: the Live tutor asks with scripted lines, judges the spoken number word from the audio in-band, corrects DISTAR-style, and its own affirmation advances the lesson. Modes: pre-numeric perceptual subitizing (Pre-K, tap the matching hand — fully number-free), count-all (tap each object, say how many), flash subitizing (K: objects flash then hide; say how many you saw), count-on (start from a known group — at K that group sits under a basket, so it must be counted on from rather than counted), group counting (count by 2s/5s/10s), and compare (say how many in the group with more). It also covers the K counting-OUT family: give-me-N (hand back a named number of objects from a pile), same-number-after-they-move (count a set, watch it rearrange, say how many now — conservation), take-away (take some off and say how many are left), and add-more (put more on and say how many altogether). Builds one-to-one correspondence, cardinality principle, conservation, and subitizing fluency from pre-numeric perception upward. ESSENTIAL for Pre-K through Grade 1 counting, number sense, and early addition foundations.",
+    "constraints": "Best for grades Pre-K to 1. Pre-K: perceptual subitize 1-3 objects with hand answers (no numerals anywhere in the item). K: count 1-20 objects; count_all, subitize, and the counting-out family (give_me_n, recount_moved, take_away, add_more), plus count_on with the started group hidden under a basket. Grade 1: count to 30, count-on and group counting. In take_away and add_more the bound the objective names is the number the child ENDS on; the app splits the board and chooses how many change. Answers are spoken number words (or a hand tap at Pre-K) judged by the microphone-enabled Lumina tutor; there is no Check button and no typed answer.",
     "domain": "math",
     "supportsEvaluation": true,
     "modes": [
@@ -1164,6 +1194,16 @@
         "label": "Count All (Concrete)"
       },
       {
+        "id": "give_me_n",
+        "description": "Count out a named number of objects from a bigger pile and hand them over. K.CC.B.5.",
+        "label": "Give Me N (Concrete)"
+      },
+      {
+        "id": "recount_moved",
+        "description": "Count a set, watch it rearrange, and say how many now — conservation. K.CC.B.4b.",
+        "label": "Same After They Move (Concrete)"
+      },
+      {
         "id": "subitize",
         "description": "Quickly recognize quantity without counting. Perceptual recognition of small groups.",
         "label": "Subitize (Perceptual)"
@@ -1174,8 +1214,18 @@
         "label": "Group Count (Pictorial)"
       },
       {
+        "id": "add_more",
+        "description": "Put more objects on the board and say how many altogether. K.OA.A.1 foundation.",
+        "label": "Add More (Pictorial)"
+      },
+      {
+        "id": "take_away",
+        "description": "Take objects off the board and say how many are left. K.OA.A.1 foundation.",
+        "label": "Take Away (Pictorial)"
+      },
+      {
         "id": "count_on",
-        "description": "Start from a known count and continue. Reduced scaffolding — student self-organizes.",
+        "description": "Start from a known count and continue. At K the started group is covered, so counting from one is not available; at Grade 1 it stays visible. Reduced scaffolding — student self-organizes.",
         "label": "Count On (Reduced Prompts)"
       },
       {
@@ -1217,7 +1267,7 @@
   {
     "id": "pattern-builder",
     "description": "Interactive pattern recognition, extension, and creation for K-3 algebraic thinking. Students build, extend, identify cores, translate, and create repeating patterns (AB, AAB, ABC), growing patterns (1,3,5,7), and number patterns. Supports color tokens, shape tokens, and numbers. Progressive phases: Copy → Identify → Create → Translate. Connects pattern skills to skip counting, multiplication foundations, and early algebra. ESSENTIAL for grades K-3 algebraic thinking, pattern recognition, and early algebra foundations.",
-    "constraints": "Best for grades K-3. K-1: repeating patterns with colors/shapes only (AB, AAB, ABB). Grades 2-3: growing and number patterns, translation and creation challenges.",
+    "constraints": "Best for grades K-3. K-1: repeating patterns with colors/shapes (AB, AAB, ABB), including creation when the objective asks the child to make their own pattern. Grades 2-3: growing and number patterns, translation, and creation over number tokens.",
     "domain": "math",
     "supportsEvaluation": true,
     "modes": [
@@ -1285,7 +1335,7 @@
   {
     "id": "hundreds-chart",
     "description": "Interactive number grid (10 numbers per row) for counting and skip-counting pattern discovery. The grid ceiling follows the lesson: a \"counting to 10\" lesson renders a 1-10 board and counting IN ORDER (by 1s), while an unbounded skip-counting lesson renders the full 1-100 chart. Students highlight sequences, complete partially shown patterns, identify visual column/row/diagonal relationships, and determine skip intervals. Connects number grid topology to multiplication foundations. Good for K counting-to-10/20 and ESSENTIAL for grades 1-3 skip counting, pattern recognition, and place value understanding.",
-    "constraints": "K: counting in order on a small board (1-10, 1-20), highlight mode. Grades 1-2: skip by 2s, 5s, 10s, highlight and complete modes. Grades 2-3: skip by 3s, 4s, identify and find_skip_value modes. State the ceiling in the topic or intent (\"to 10\", \"within 50\") — the grid sizes itself to it and defaults to 1-100 when the lesson names none. Skip intervals too coarse for a small board are dropped automatically.",
+    "constraints": "K: counting in order on a small board (1-10, 1-20), highlight mode; skip counting by 2s, 5s and 10s at K when the objective names it (the board sizes up to the ceiling the objective states). Grades 1-2: skip by 2s, 5s, 10s, highlight and complete modes. Grades 2-3: skip by 3s, 4s, identify and find_skip_value modes. State the ceiling in the topic or intent (\"to 10\", \"within 50\") — the grid sizes itself to it and defaults to 1-100 when the lesson names none. Skip intervals too coarse for a small board are dropped automatically.",
     "domain": "math",
     "supportsEvaluation": true,
     "modes": [
@@ -1376,6 +1426,35 @@
         "id": "fluency",
         "description": "Rapid fact recall under time pressure.",
         "label": "Fluency (Tier 6)"
+      }
+    ]
+  },
+  {
+    "id": "measure-lab",
+    "description": "Kindergarten weight-and-capacity bench where the child tests the answer instead of being told it (K.MD.A.1, K.MD.A.2). A pan balance TIPS under the objects the child puts on it, and containers FILL as the child pours non-standard cups into them. Four tasks: predict which of two objects is heavier and then weigh them; predict which of two differently-shaped containers holds more and then fill both; fill one container with cups and say how many it took; and put three identical jars in order from least to most. Weights and capacities are never shown as numbers — the tip of the beam and the level in the glass are the only evidence. ESSENTIAL for Kindergarten measurement: heavier/lighter, holds more/holds less, measuring with non-standard units, and ordering by amount.",
+    "constraints": "Best for Pre-K to Grade 1 and built for K. Multi-instance: a session walks 3-6 challenges of one task. The manifest MUST NOT supply objects, weights, capacities or counts — the generator picks the vocabulary and code owns every quantity. Counts of cups stay within 3-10 so a K child can count them. A prediction is always recorded before the test runs, and the score is the prediction, never the pouring. Not for standard units (grams, litres) or for reading a scale face — that is measurement-tools.",
+    "domain": "math",
+    "supportsEvaluation": true,
+    "modes": [
+      {
+        "id": "balance_predict",
+        "description": "Predict which object is heavier, then put both on a pan balance and watch it tip. K.MD.A.2.",
+        "label": "Heavier or Lighter (K)"
+      },
+      {
+        "id": "capacity_predict",
+        "description": "Predict which of two differently-shaped containers holds more, then fill both to test it. K.MD.A.2.",
+        "label": "Which Holds More (K)"
+      },
+      {
+        "id": "pour_count",
+        "description": "Fill a container with non-standard cups and say how many it took. K.MD.A.1.",
+        "label": "How Many Cups (K)"
+      },
+      {
+        "id": "order_capacity",
+        "description": "Put three identical containers in order from least to most. K.MD.A.2.",
+        "label": "Least to Most (K)"
       }
     ]
   },
@@ -1488,8 +1567,8 @@
   },
   {
     "id": "number-bond",
-    "description": "Live tutor-judged number bond practice (DI modality) on the classic circle-and-branch part-part-whole diagram. The Live tutor asks with scripted lines, judges the child in-band, and its own affirmation advances the lesson. What the child produces depends on the skill: they SAY the missing part OUT LOUD (missing-part, both grades); they answer WITH THEIR HANDS by splitting counters into the two part circles to find every pair (decompose — one judged turn per pair), by writing all four fact-family equations (fact-family), and by building a number sentence from tiles (build-equation) — in those three, constructing it IS the skill. Perfect for K-1 addition/subtraction fluency. ESSENTIAL for Kindergarten and Grade 1 number decomposition.",
-    "constraints": "Max number 5 for Kindergarten, 10 for Grade 1, so every spoken answer is a number word from 1 to 9. Requires a microphone: the missing-part answer is spoken and judged by the Live tutor, and there is no Check button, no stepper and no typed number answer anywhere. Kindergarten uses decompose and missing-part only; fact-family and build-equation are Grade 1. Known parts are never 0 and never the whole.",
+    "description": "Live tutor-judged number bond practice (DI modality) on the classic circle-and-branch part-part-whole diagram. The Live tutor asks with scripted lines, judges the child in-band, and its own affirmation advances the lesson. What the child produces depends on the skill: they SAY the missing part OUT LOUD (missing-part, both grades); they answer WITH THEIR HANDS by splitting counters into the two part circles to find every pair (decompose — one judged turn per pair), by breaking a TEEN number 11-19 into a full ten and the ones left over (ten-and-ones), by writing all four fact-family equations (fact-family), and by building a number sentence from tiles (build-equation) — in those four, constructing it IS the skill. Perfect for K-1 addition/subtraction fluency. ESSENTIAL for Kindergarten and Grade 1 number decomposition, and for teen numbers as ten ones and some further ones (K.NBT.1).",
+    "constraints": "Max number 5 for Kindergarten, 10 for Grade 1, so every spoken answer is a number word from 1 to 9. Requires a microphone: the missing-part answer is spoken and judged by the Live tutor, and there is no Check button, no stepper and no typed number answer anywhere. Kindergarten uses decompose, missing-part and ten-and-ones only; fact-family and build-equation are Grade 1. The ten-and-ones mode is the one exception to the max-number caps: its wholes are the teen numbers 11-19 at Kindergarten, because its answer is a placement rather than a spoken number. Known parts are never 0 and never the whole.",
     "domain": "math",
     "supportsEvaluation": true,
     "modes": [
@@ -1499,13 +1578,18 @@
         "label": "Decompose (Tier 1)"
       },
       {
+        "id": "ten_and_ones",
+        "description": "Break a teen number (11-19) into a full TEN and the ones left over by splitting counters into the two circles — the only accepted pair is ten and the rest, so a sum-correct split like 6 and 8 is corrected. CCSS K.NBT.1, \"compose and decompose numbers 11-19 into ten ones and some further ones\". Concrete manipulative; no microphone needed. Kindergarten.",
+        "label": "Ten and Ones (Teen Numbers)"
+      },
+      {
         "id": "missing_part",
         "description": "Find the unknown part and SAY it out loud — the tutor judges the spoken number. Unaided spoken production; no stepper and no menu.",
         "label": "Missing Part (Tier 2)"
       },
       {
         "id": "fact_family",
-        "description": "Write all 4 related equations in the boxes; the tutor judges the written family. Symbolic FORM is the skill, so the answer is written, not spoken. Grade 1.",
+        "description": "Write all 4 related equations in the boxes; the tutor judges the written family. Symbolic FORM is the skill, so the answer is written, not spoken. Grade 1 — and the floor HELD on the 2026-09-08 reader-fit re-audit (qa/reader-fit/k-band-floor-2026-09-08.md): writing four equations is typing, which the pre-reader band excludes by rule. Route K inverse-operation objectives (K OPS001-02-G, OPS001-03-F) to the spoken missing_part instead.",
         "label": "Fact Family (Tier 3)"
       },
       {
@@ -1581,7 +1665,7 @@
   {
     "id": "sorting-station",
     "description": "Live tutor-judged sorting and classifying (DI modality) on picture cards and labelled trays. The Live tutor asks with scripted lines ONE OBJECT AT A TIME, judges the child in-band, and its own affirmation advances the lesson — a challenge is no longer a screenful of objects committed at once, it is a sequence of single judged questions. Every answer is SPOKEN: the child says which group a thing belongs with (sort-by-one, sort-variety), says HOW the set should be sorted (sort-by-attribute), says which card does not belong (odd-one-out), says HOW MANY are in a group (count-and-compare, tally-record), says which group has more, and says YES or NO to whether one thing matches two criteria at once (two-attributes). Covers objective-relevant semantic categories (needs/wants, roles, living/nonliving, kinds) and visible attributes when those attributes are the taught concept. ESSENTIAL for Kindergarten and Grade 1 math and concept classification.",
-    "constraints": "Best for K-1. Requires a microphone: EVERY answer is spoken and judged by the Live tutor, and there is no Check button, no drag-to-bin, no attribute buttons, no number steppers and no odd-one-out tap anywhere. The objective category must remain the main modality across challenges; vary objects, not the taught sorting rule. Use color/size/shape as the primary axis only when the objective explicitly teaches it. Objects should be familiar and their names sayable in one or two words. Objects per challenge: 4-6 at Kindergarten, 5-8 at Grade 1. Bins: max 3 at Kindergarten, max 4 at Grade 1. Group counts run 1-20 so every spoken count is a single word, and a group that would be EMPTY is not asked (zero has no benched spoken form). A challenge whose tray labels cannot be told apart by ear, whose object IS one of the tray labels, or whose yes/no set has only one reachable verdict is discarded before the child ever sees it. BAND FLOOR (unchanged by the spoken port — moving it needs a reader-fit re-audit, not a catalog edit): at Kindergarten route only sort_one and odd_one_out. sort_attribute, sort_variety, count_compare, two_attributes and tally_record remain Grade 1+.",
+    "constraints": "Best for K-1. Requires a microphone: EVERY answer is spoken and judged by the Live tutor, and there is no Check button, no drag-to-bin, no attribute buttons, no number steppers and no odd-one-out tap anywhere. The objective category must remain the main modality across challenges; vary objects, not the taught sorting rule. Use color/size/shape as the primary axis only when the objective explicitly teaches it. Objects should be familiar and their names sayable in one or two words. Objects per challenge: 4-6 at Kindergarten, 5-8 at Grade 1. Bins: max 3 at Kindergarten, max 4 at Grade 1. Group counts run 1-20 so every spoken count is a single word, and a group that would be EMPTY is not asked (zero has no benched spoken form). A challenge whose tray labels cannot be told apart by ear, whose object IS one of the tray labels, or whose yes/no set has only one reachable verdict is discarded before the child ever sees it. BAND: all seven modes are Kindergarten-routable. The five Grade-1 floors came down on the 2026-09-08 reader-fit re-audit (qa/reader-fit/k-band-floor-2026-09-08.md): the port left no printed text on the child's path, and the script already forces the groups to be NAMED ALOUD at every tier when the band is Kindergarten, so the five modes were floored against a surface that no longer exists. The K caps that DO bind are the object and bin counts stated above.",
     "domain": "math",
     "supportsEvaluation": true,
     "modes": [
@@ -1592,17 +1676,17 @@
       },
       {
         "id": "sort_attribute",
-        "description": "Grade 1+ ONLY (the band floor is unchanged by the spoken port; moving it needs a reader-fit re-audit). Objects have several attributes: the child SAYS how the set should be sorted, then sorts it by that rule one thing at a time.",
+        "description": "Objects have several attributes: the child SAYS how the set should be sorted, then sorts it by that rule one thing at a time. Kindergarten-routable since the 2026-09-08 reader-fit re-audit — the metacognitive choice is spoken, not read.",
         "label": "Sort by Attribute (Tier 2)"
       },
       {
         "id": "sort_variety",
-        "description": "Grade 1+ ONLY for now (the K voiced-rule variant is the contract's G3 follow-up and needs a reader-fit re-audit, not a floor edit). FLEXIBLE CLASSIFICATION: re-sort the SAME set by a DIFFERENT rule each round, saying where each thing goes. Rule rotation IS the declared task — the sanctioned exemption to taught-rule stability, which still holds for every other mode.",
+        "description": "Kindergarten-routable since the 2026-09-08 reader-fit re-audit (the contract's G3 follow-up: the voiced rule is said, never read). FLEXIBLE CLASSIFICATION: re-sort the SAME set by a DIFFERENT rule each round, saying where each thing goes. Rule rotation IS the declared task — the sanctioned exemption to taught-rule stability, which still holds for every other mode.",
         "label": "Sort Again — Different Rule (Tier 2+)"
       },
       {
         "id": "count_compare",
-        "description": "Grade 1+ ONLY (the band floor is unchanged by the spoken port; K comparison routes to comparison-builder). SAY how many are in each group, then SAY which has more, fewer, or the same. Counts 1-20; an empty group is never asked.",
+        "description": "SAY how many are in each group, then SAY which has more, fewer, or the same. Kindergarten-routable since the 2026-09-08 reader-fit re-audit; K.MD.3 asks for counts per category, so route here for count-and-compare and to comparison-builder for number comparison. Counts 1-20; an empty group is never asked.",
         "label": "Count & Compare (Tier 3)"
       },
       {
@@ -1612,19 +1696,19 @@
       },
       {
         "id": "two_attributes",
-        "description": "Grade 1+ ONLY (the band floor is unchanged by the spoken port; unflooring is the contract's G2 re-audit, not a catalog edit). For each thing in turn, SAY YES or NO to whether it matches BOTH criteria at once; the primary criterion expresses the lesson objective.",
+        "description": "Kindergarten-routable since the 2026-09-08 reader-fit re-audit — the contract's G2 finding, that what exceeded a pre-reader was the MEDIUM and not the cognition, is what the spoken port fixed. For each thing in turn, SAY YES or NO to whether it matches BOTH criteria at once; the primary criterion expresses the lesson objective.",
         "label": "Two Attributes (Tier 4)"
       },
       {
         "id": "tally_record",
-        "description": "Grade 1+ ONLY (the band floor is unchanged by the spoken port). Sort, then SAY the count of each group aloud. Counts 1-20; an empty group is never asked.",
+        "description": "Sort, then SAY the count of each group aloud. Kindergarten-routable since the 2026-09-08 reader-fit re-audit. Counts 1-20; an empty group is never asked.",
         "label": "Tally & Record (Tier 4+)"
       }
     ]
   },
   {
     "id": "shape-sorter",
-    "description": "LIVE-JUDGED SPOKEN 2D geometry (Direct Instruction). The tutor points to one shape at a time and the student ANSWERS OUT LOUD — naming the shape, saying how many sides or corners it has, or naming the group it belongs with. The tutor judges the spoken answer from the audio, corrects by re-modelling, and its own affirmation advances the lesson. Nothing is tapped, dragged or typed. REQUIRES A MICROPHONE. Teaches Defining vs Non-Defining Attributes; correctness is derived in code from the geometry, never from the model. ESSENTIAL for Kindergarten and Grade 1 geometry.",
+    "description": "LIVE-JUDGED SPOKEN 2D geometry (Direct Instruction). The tutor points to one shape at a time and the student ANSWERS OUT LOUD — naming the shape, saying how many sides or corners it has, or naming the group it belongs with. The tutor judges the spoken answer from the audio, corrects by re-modelling, and its own affirmation advances the lesson. Nothing is tapped, dragged or typed. REQUIRES A MICROPHONE. Teaches Defining vs Non-Defining Attributes; correctness is derived in code from the geometry, never from the model. When the objective asks for shapes in REAL objects or everyday things, the naming pool is drawn as familiar objects instead of bare figures — a clock face, a door, a window, a slice of pizza — and the child names the shape they can see in each one. ESSENTIAL for Kindergarten and Grade 1 geometry.",
     "constraints": "REQUIRES A MICROPHONE — every answer is spoken; there is no tap, drag, stepper or button path. Shapes limited to: circle, square, triangle, rectangle, diamond, rhombus, hexagon, pentagon, oval. Grade K-1 only. NAMING items need one defensible name per drawing, so a square must be drawn close to upright (a square turned 45 degrees is a diamond), and diamond and rhombus are the same drawing so either name is accepted for either. COUNTING items are POLYGONS ONLY — a circle has no defensible side count, being arguable at zero and at one. SORTING is by sides, curved or color (never by shape, whose groups would just be the shape names) into 2-3 groups, and a sides sort holds polygons only.",
     "domain": "math",
     "supportsEvaluation": true,
@@ -1808,8 +1892,8 @@
   },
   {
     "id": "length-lab",
-    "description": "Interactive length measurement lab for Kindergarten. Students compare object lengths visually, tile non-standard units (cubes, paper clips) end-to-end to measure, arrange objects by length, and use indirect comparison via a reference. Perfect for K.MD.1 and K.MD.2 standards. ESSENTIAL for Kindergarten measurement.",
-    "constraints": "Objects limited to 1-12 unit lengths. K: compare + tile only. G1: order + indirect.",
+    "description": "Interactive length measurement lab for Kindergarten. Students compare object lengths visually, tile non-standard units end-to-end to measure, arrange objects by length, and use indirect comparison via a reference. The units can be classroom objects (cubes, paper clips, bears, erasers) or the body a child already has (hands, fingers, feet) when the objective asks them to measure with their hands. Two more K tasks: GUESS how many units it will take before any unit appears and then measure to find out, and measure the SAME object with two different-sized units and say which one was needed more of. Perfect for K.MD.1 and K.MD.2 standards. ESSENTIAL for Kindergarten measurement.",
+    "constraints": "Objects limited to 1-12 unit lengths. In estimate_then_tile the guess is recorded and never marked wrong — the measuring is what is scored. In two_unit_compare the app picks both units and both counts so the object is a whole number of each, and the bigger unit is drawn wider so \"fewer of them reach the end\" is visible rather than asserted. K: compare, tile and order. G1 adds indirect (transitive reasoning through a reference object). `order` came down to K on the 2026-09-08 reader-fit re-audit (qa/reader-fit/k-band-floor-2026-09-08.md): every object is drawn as a length bar and the picker chip carries the same colour, so the child matches a picture rather than reading a name. K.MD.2 asks for exactly this.",
     "domain": "math",
     "supportsEvaluation": true,
     "modes": [
@@ -1819,13 +1903,23 @@
         "label": "Compare (Tier 1)"
       },
       {
+        "id": "estimate_then_tile",
+        "description": "Estimate how many units it will take, then tile and count to find out. K.MD.1.",
+        "label": "Guess, Then Measure (K)"
+      },
+      {
+        "id": "two_unit_compare",
+        "description": "Measure one object with two different units and say which one you needed more of. K.MD.1.",
+        "label": "Two Units (K)"
+      },
+      {
         "id": "tile_and_count",
         "description": "Tile non-standard units end-to-end along an object and count them.",
         "label": "Tile & Count (Tier 2)"
       },
       {
         "id": "order",
-        "description": "Arrange three objects from shortest to longest.",
+        "description": "Arrange three objects from shortest to longest. Kindergarten and up.",
         "label": "Order (Tier 3)"
       },
       {
@@ -1837,11 +1931,26 @@
   },
   {
     "id": "analog-clock",
-    "description": "Interactive analog clock with draggable hands, digital display sync, and timeline scrubber. Students read clock faces, set times by dragging hands, match analog to digital, and measure elapsed time with a stopwatch. Perfect for K-5 time-telling standards. ESSENTIAL for K.MD and 1.MD.3.",
-    "constraints": "K: hour and half-hour only (:00/:30). G1-2: quarter-hour (:15 intervals). G3-5: 5-minute intervals. Maximum 6 challenges per session.",
+    "description": "Interactive analog clock with draggable hands, digital display sync, and timeline scrubber. Students read clock faces, set times by dragging hands, match analog to digital, and measure elapsed time with a stopwatch. It also teaches the parts of the clock at Kindergarten, before any time is read: point at the hand that tells the hour or the minutes, count the numbers 1 to 12 all the way round the face, and hear a whole-hour time and pick the clock face that shows it. Perfect for K-5 time-telling standards. ESSENTIAL for K.MD and 1.MD.3.",
+    "constraints": "K clock parts (hand_name, count_face, hear_time) need no time-telling at all — the child points, counts round the face, or matches a spoken hour to a face. K: hour and half-hour only (:00/:30). G1-2: quarter-hour (:15 intervals). G3-5: 5-minute intervals. Maximum 6 challenges per session.",
     "domain": "math",
     "supportsEvaluation": true,
     "modes": [
+      {
+        "id": "hand_name",
+        "description": "Point at the hand that tells the hour, or the one that tells the minutes. K.MD.",
+        "label": "Which Hand (K)"
+      },
+      {
+        "id": "count_face",
+        "description": "Tap the numbers 1 to 12 in order all the way round the clock face. K.CC.A.1 on the dial.",
+        "label": "Count the Face (K)"
+      },
+      {
+        "id": "hear_time",
+        "description": "Hear a whole-hour time and pick the clock face that shows it. K.MD / 1.MD.3 foundation.",
+        "label": "Hear the Time (K)"
+      },
       {
         "id": "read",
         "description": "Read analog clock face and pick correct time from 4 options",
@@ -1911,7 +2020,7 @@
   {
     "id": "time-sequencer",
     "description": "Event sequencer and time concepts for grades K-2. Students order daily events, match activities to time of day (morning/afternoon/night), reason about before/after relationships, compare durations, and read simple schedules. Progressive difficulty from 3-event sequencing through clock-time schedule reading. Bridges to AnalogClock for formal time-telling. ESSENTIAL for K-2 time and daily routine concepts.",
-    "constraints": "Best for grades K-2. K: 3-event sequences and time-of-day matching only. Grades 1-2: 5-event sequences, before/after reasoning, duration comparison, and schedule reading.",
+    "constraints": "Best for grades K-2. K: 3- and 5-event sequences, time-of-day matching, before/after reasoning and duration comparison. Grades 1-2 add schedule reading. At Kindergarten NOTHING on screen prints a clock time: the easy tier's perception anchor is a sun-position picture the generator derives from each event's typicalTime, and instructions, hints and the tutor are all barred from naming a time or a clock. sequence-5, before-after and duration-compare came down to K on the 2026-09-08 reader-fit re-audit (qa/reader-fit/k-band-floor-2026-09-08.md); read-schedule stays Grade 1-2 because reading printed clock times off a schedule IS its task.",
     "domain": "math",
     "supportsEvaluation": true,
     "modes": [
@@ -1927,22 +2036,22 @@
       },
       {
         "id": "sequence-5",
-        "description": "Order 5 daily events",
+        "description": "Order 5 daily events. Kindergarten and up (K PTRN001-03-F arranges 4-5 picture cards).",
         "label": "Sequence 5 Events (Scaffold 2)"
       },
       {
         "id": "before-after",
-        "description": "What happens before/after X?",
+        "description": "What happens before/after X? Kindergarten and up — the options are picture cards and the relation word is spoken.",
         "label": "Before/After (Scaffold 2)"
       },
       {
         "id": "duration-compare",
-        "description": "Which takes longer?",
+        "description": "Which takes longer? Kindergarten and up (K MEAS001-07-C compares activity durations); no clock time appears at any band.",
         "label": "Duration Compare (Scaffold 2)"
       },
       {
         "id": "read-schedule",
-        "description": "Read a simple daily schedule with clock times",
+        "description": "Read a simple daily schedule with clock times. Grade 1-2 ONLY — printed clock times ARE the task, so the floor HELD on the 2026-09-08 reader-fit re-audit.",
         "label": "Read Schedule (Scaffold 3)"
       }
     ]
@@ -2096,7 +2205,7 @@
   {
     "id": "compare-objects",
     "description": "Live tutor-judged measurement comparison (DI modality) on drawings of real-world objects. The Live tutor asks with scripted lines, judges the child in-band, and its own affirmation advances the lesson. What the child produces depends on the skill: they SAY OUT LOUD what the picture lets us measure — how long, how tall, how heavy, or how much it holds (identify-attribute, both grades); they SAY THE NAME of the object that is longer, taller, heavier or holds more (compare-two, both grades); they SAY THE COUNT of non-standard units laid along an object (non-standard, Grade 1); and they answer WITH THEIR HANDS by touching three objects in order (order-three, Grade 1) — there the arrangement IS the answer. Builds the measurement vocabulary K.MD.1 asks children to SPEAK. ESSENTIAL for Kindergarten and Grade 1 measurement and data (K.MD.1-2).",
-    "constraints": "Best for grades K-1. Requires a microphone: three of the four answers are spoken and judged by the Live tutor, and there is no Check button, no attribute chips, no object buttons and no typed number anywhere. Kindergarten uses identify-attribute and compare-two only; order-three and non-standard are Grade 1. Unit counts run 1-20, so every spoken number is a single word. A comparison whose drawing disagrees with its answer, whose two object names cannot be told apart by ear, or whose attribute menu offers both length and height is discarded before the child ever sees it.",
+    "constraints": "Best for grades K-1. Requires a microphone: three of the four answers are spoken and judged by the Live tutor, and there is no Check button, no attribute chips, no object buttons and no typed number anywhere. Kindergarten uses identify-attribute, compare-two and order-three; non-standard is Grade 1. order-three came down to K on the 2026-09-08 reader-fit re-audit (qa/reader-fit/k-band-floor-2026-09-08.md): the objects are drawings scaled by visualSize and the answer is the order the child touches them in, so nothing on that path is read. Unit counts run 1-20, so every spoken number is a single word. A comparison whose drawing disagrees with its answer, whose two object names cannot be told apart by ear, or whose attribute menu offers both length and height is discarded before the child ever sees it.",
     "domain": "math",
     "supportsEvaluation": true,
     "modes": [
@@ -2112,7 +2221,7 @@
       },
       {
         "id": "order_three",
-        "description": "Put 3 objects in order by a measurable attribute, touching them one at a time; the tutor judges the committed order. The arrangement IS the answer, so this one is answered with hands. Grade 1.",
+        "description": "Put 3 objects in order by a measurable attribute, touching them one at a time; the tutor judges the committed order. The arrangement IS the answer, so this one is answered with hands. Kindergarten and Grade 1 (K.MD.2 orders 3 objects by one attribute).",
         "label": "Order Three (Tier 2)"
       },
       {
@@ -3433,6 +3542,91 @@
     ]
   },
   {
+    "id": "you-and-me",
+    "description": "Kindergarten Language Arts spoken sentence production with the personal subject pronouns I and you. Children describe familiar partner routines from the CURRENT NAMED SPEAKER'S perspective. Personal-pronoun mode uses I/you; independent-action mode uses myself/yourself with the same actor. Across paired scenes the actor and action stay the same while the speaker switches, so the required subject pronoun changes. A live tutor prompts and judges each spoken sentence, with correction and retry.",
+    "constraints": "Requires a microphone and live tutor. Use short, familiar past-tense actions and two clearly named participants per scene. The child speaks AS the named speaker, addressing the other partner. I identifies the speaker as actor; you identifies the listening partner as actor. Preserve each scene's participants, actor, action and object across its two turns while swapping the speaker. The scripted runner owns the opening and turn prompts. describe_action assesses I/you; describe_independent_action also requires correctly bound myself/yourself for an action completed without help. Six turns per pinned mode; blends/mixed contain four turns per mode. Do not assign possessives, third-person/object reflexives, independent writing, or transfer to real conversations.",
+    "domain": "literacy",
+    "supportsEvaluation": true,
+    "modes": [
+      {
+        "id": "describe_action",
+        "description": "Use I or you as the subject when describing a partner routine from the named speaker perspective. No self form is required.",
+        "label": "Describe the action (I / you)"
+      },
+      {
+        "id": "describe_independent_action",
+        "description": "Use myself or yourself in guided speaking to express doing an action without help, binding the self form to the same actor as I or you. Assess both referents together.",
+        "label": "Did it independently (myself / yourself)"
+      }
+    ]
+  },
+  {
+    "id": "story-bridge",
+    "description": "Kindergarten Language Arts comparing texts: match similar characters across TWO different stories. The live tutor reads two short stories aloud, names one character, and the child taps the character in the other story who is alike by what they did or felt (lost and scared, helped a friend). Matching is by behavior evidence from both stories, never by looks. ESSENTIAL for K RL comparing characters, settings and experiences across stories (LA006-04 Comparing Texts).",
+    "constraints": "Requires a microphone and live tutor. Each session holds one story pair (two 5-sentence read-aloud stories with three characters each) and three match_character challenges; the anchor side alternates. Story text is audio-only before a verdict; evidence sentences print on the affirm. The scripted runner owns the opening, the asks and the verdict lines. The manifest must NOT supply stories, names or pairs — the generator builds the pair and code assembles the stories. Do not assign setting matching, spoken alike/different statements, Venn diagrams or event sequencing — those are later eval modes.",
+    "domain": "literacy",
+    "supportsEvaluation": true,
+    "modes": []
+  },
+  {
+    "id": "story-ribbon",
+    "description": "Kindergarten Language Arts oral storytelling: arrange three pictorial event cues and tell one connected account of what happened from beginning to end. Children produce an original spoken retelling that covers all three events in chronological order; they are not choosing a sentence or repeating a visible script. ESSENTIAL for K speaking and listening, guided storytelling, temporal sequence, and connected oral language. Mode-specific tasks also assess present/past/future tense control or an explained story-to-experience connection.",
+    "constraints": "Requires a microphone and live tutor. Use exactly three familiar, concrete, safely picturable events per story. Picture labels are short time-neutral noun phrases; full model sentences remain hidden until a verdict. The manifest must NOT supply story events or model sentences — the Fork B orchestrator generates and validates them. The base mode scores event coverage, connection, and chronological order without requiring a tense or the literal words first/next/last. Tense modes score consistent present, future, or past time without demanding exact model verbs. Within each retell mode, difficulty changes narrative structure from a familiar routine to a direct problem-solution arc to a failed-attempt/adapted-solution arc; event count and time requirements stay fixed. Story-to-experience accepts personal, familiar, observed, heard-about, or imagined examples; never require private disclosure or grade the truth or emotional value of a memory. Its structural axis intentionally saturates because the current response contract permits a connection to any one event.",
+    "domain": "literacy",
+    "supportsEvaluation": true,
+    "modes": [
+      {
+        "id": "tell_connected_account",
+        "description": "Arrange three pictured events and tell one connected chronological account; any consistent tense is accepted.",
+        "label": "Connected account"
+      },
+      {
+        "id": "tell_present_account",
+        "description": "Tell all three pictured events consistently in present time, as if they are happening today.",
+        "label": "Present-time account"
+      },
+      {
+        "id": "tell_future_account",
+        "description": "Tell all three pictured events consistently in future time, as if they will happen tomorrow.",
+        "label": "Future-time account"
+      },
+      {
+        "id": "tell_past_account",
+        "description": "Tell all three pictured events consistently in past time, as if they happened yesterday.",
+        "label": "Past-time account"
+      },
+      {
+        "id": "story_to_experience",
+        "description": "Identify one story event and explain its connection to a personal, familiar, observed, heard-about, or imagined experience.",
+        "label": "Story-to-world connection"
+      }
+    ]
+  },
+  {
+    "id": "letter-workshop",
+    "description": "Letter formation practice: trace guided strokes, copy a separate model onto blank writing lines, or write from an audible letter name and case. All 26 letters in both cases, with cumulative Groups 1-4 and 3-6 challenges.",
+    "constraints": "Code owns letter templates and scope. difficulty easy/medium/hard withdraws support and selects low/middle/high available form complexity within each allowed case, widening to the neighbouring complexity band so every item in a session is a different letter; only a narrow scope saturates. Use letters, letterCase, letterGroup (1-4), and count (3-6). Trace is assisted path following. Copy/write use provisional geometric feedback retained locally, excluded from adaptive updates pending calibration. Independent write hides the target until submission and requires audio playback. Mixed write after a model is practice, not an unaided baseline.",
+    "domain": "literacy",
+    "supportsEvaluation": true,
+    "modes": [
+      {
+        "id": "trace",
+        "description": "Follow visible letter paths with numbered starts and direction arrows.",
+        "label": "Assisted tracing"
+      },
+      {
+        "id": "copy",
+        "description": "Reproduce a separate visible letter model on blank writing lines. Provisional practice feedback.",
+        "label": "Copy beside a model"
+      },
+      {
+        "id": "write",
+        "description": "Produce a letter from its spoken name and case without a visible model. Provisional practice feedback.",
+        "label": "Write from listening"
+      }
+    ]
+  },
+  {
     "id": "sentence-analyzer",
     "description": "Live Direct Instruction GRAMMAR with a spoken tutor. The tutor names one word of a printed sentence, waits, judges what it hears, and its own confirmation moves the lesson on. The child SAYS the grammar label out loud — \"adjective\", \"subject\", \"predicate\", \"declarative\" — with a printed word wall of the vocabulary in scope beside them for reference. Nothing is tapped, there are no multiple-choice options anywhere, and no label appears on screen before the tutor confirms it. Four progressive tasks from naming one word's part of speech to walking a whole sentence and parsing its structure. Requires a microphone. Ideal for grades 2-8 grammar and language arts.",
     "constraints": "Requires the live tutor and a microphone. Grades 2-8. The sentence is PRINTED (and read aloud at grade 2), so the child must be able to follow written text at their grade. Sentences containing grammar vocabulary are excluded — the tutor reads the sentence aloud, and a sentence containing the word \"noun\" says an answer before it is asked. The answer is SPOKEN, so pick this for objectives about NAMING grammatical structure, not for editing or writing objectives — those need a written surface.",
@@ -4672,6 +4866,30 @@
         "id": "subtract_regroup",
         "description": "At least one column must regroup; the child says the move (borrow / trade / regroup and both new numbers), then each difference.",
         "label": "With Regrouping"
+      }
+    ]
+  },
+  {
+    "id": "di-deduction",
+    "description": "Live-judged Direct Instruction DEDUCTIONS: a RULE card (\"All insects have six legs.\") and a CASE card (\"A beetle is an insect.\" / \"A spider does not have six legs.\" / \"This animal has six legs.\"), and the child SAYS what the rule tells them and how they know — \"so a beetle has six legs\", \"no, not an insect, because all insects have six legs and it doesn't\", \"can't tell, other things have six legs too\". Three case shapes: conclude (apply the rule to a member), deny (rule a thing out), cannot_tell (recognize that having the property does not make it a member — the reasoning standard where \"yes, because it has six legs\" is the error). The conclusion is written under the cards only after the child says it; a wrong deduction is corrected on THAT case. The child never types or taps. Use for objectives about reasoning from a rule or generalization, using evidence to draw conclusions, classification rules in science (all mammals…, all insects…), rules in social studies, or if-then / inference reasoning in reading. ESSENTIAL for G3-G5 objectives that want the child to EXPLAIN a conclusion from a stated rule.",
+    "constraints": "Requires microphone + live audio tutor. ONE-RULE DEDUCTIONS ONLY — no two-rule chains or syllogisms with a middle term, no written justification, no probability (\"most\", \"some\"): every rule is a universal \"All A have P\" the code prints. The manifest must NOT supply rules or cases: the generator scopes a category, a property and short entity lists from the objective, code builds every case and answer, and a truth review drops any rule that is false in the world. Three to nine cases per block over up to four rules. Prefer di-spoken-practice for a one-word answer and a reading primitive when the child must find the rule in a text first.",
+    "domain": "di",
+    "supportsEvaluation": true,
+    "modes": [
+      {
+        "id": "conclude",
+        "description": "The case names a member of the rule's category; the child says what the rule tells them about it (affirm the antecedent).",
+        "label": "What Follows"
+      },
+      {
+        "id": "deny",
+        "description": "The case names a thing that lacks the property; the child rules it out and says why (deny the consequent).",
+        "label": "Rule It Out"
+      },
+      {
+        "id": "cannot_tell",
+        "description": "The case names only the property of an unnamed thing; the child says the rule cannot tell whether it is a member, and why — the confident yes is the signature error.",
+        "label": "Can't Tell"
       }
     ]
   },
