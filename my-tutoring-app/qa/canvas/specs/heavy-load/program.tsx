@@ -1,0 +1,130 @@
+function Display({ params, lumina }) {
+  // One or two dump trucks, each beside a pile of one material. A truck has two limits: the spaces in its bed and
+  // the weight it can carry. A scoop of a heavy material uses up the weight before the bed is full; a scoop of a
+  // light one fills the bed first.
+  // params.loads: the material each truck hauls, one or two of 'leaves' | 'dirt' | 'gravel' | 'sand'.
+  // params.slots: spaces in the bed (4-8).
+  // params.limit: the weight the truck can carry, in blocks.
+  // params.scale: true draws a scale whose needle shows the load's weight (a support); false prints the limit only.
+  const WEIGHT = { leaves: 1, dirt: 2, gravel: 3, sand: 4 };
+  const FILL = { leaves: '#84cc16', dirt: '#b45309', gravel: '#9ca3af', sand: '#fcd34d' };
+  const EDGE = { leaves: '#3f6212', dirt: '#78350f', gravel: '#4b5563', sand: '#b45309' };
+  const loads = (Array.isArray(params.loads) && params.loads.length ? params.loads : ['gravel'])
+    .filter(m => WEIGHT[m]).slice(0, 2);
+  const slots = Math.max(4, Math.min(8, params.slots ?? 6));
+  const limit = Math.max(4, Math.min(16, params.limit ?? 12));
+  const scale = loads.length === 1 && (params.scale ?? false);
+
+  const [inBed, setInBed] = useState(() => loads.map(() => 0));
+  const safeMost = m => Math.min(slots, Math.floor(limit / WEIGHT[m]));
+  const goalMet = loads.every((m, i) => inBed[i] === safeMost(m));
+
+  useEffect(() => {
+    if (loads.length !== 1) return;
+    const m = loads[0], key = safeMost(m), byWeight = Math.floor(limit / WEIGHT[m]);
+    const misrules = [
+      byWeight < slots ? { says: slots, because: 'filled every space in the bed and did not count the weight' } : null,
+      byWeight > slots ? { says: byWeight, because: 'shared the weight limit among the scoops and did not count the spaces in the bed' } : null,
+      { says: limit, because: 'gave the weight limit as the number of scoops' },
+    ].filter((r, i, all) => r && r.says !== key && all.findIndex(x => x && x.says === r.says) === i);
+    lumina.answer(key, misrules);
+  }, []);
+
+  useEffect(() => {
+    lumina.goal(goalMet);
+    lumina.scene({
+      trucks: loads.map((m, i) => {
+        const t = { hauls: m, oneScoopWeighsBlocks: WEIGHT[m], spacesInBed: slots, scoopsInBed: inBed[i], canCarryBlocks: limit };
+        if (scale) t.scaleReadsBlocks = inBed[i] * WEIGHT[m];
+        return t;
+      }),
+    });
+  }, [inBed.join(',')]);
+
+  const add = i => setInBed(b => b.map((n, k) => (k === i && n < slots ? n + 1 : n)));
+  const takeOut = i => setInBed(b => b.map((n, k) => (k === i && n > 0 ? n - 1 : n)));
+
+  // ---------- the drawing ----------
+  const W = 720, ROW = 148, H = loads.length * ROW + 4;
+  const scoop = (x, y, m, key) => (
+    <g key={key}>
+      <circle cx={x} cy={y} r="11" fill={FILL[m]} stroke={EDGE[m]} strokeWidth="2" />
+      <circle cx={x - 3} cy={y - 3} r="2.5" fill="rgba(255,255,255,0.35)" />
+    </g>
+  );
+  const blocks = (x, y, n, key) => Array.from({ length: n }, (_, k) => (
+    <rect key={key + k} x={x + k * 17} y={y} width="13" height="13" rx="2" fill="#818cf8" stroke="#c7d2fe" strokeWidth="1" />
+  ));
+
+  const row = i => {
+    const m = loads[i], w = WEIGHT[m], G = i * ROW + 104; // G: the ground line of this row
+    const pileN = slots + 2 - inBed[i];
+    const bedW = slots * 26 + 10, cabW = 46, tx = scale ? 236 : 300;
+    const dial = () => {
+      const cx = 622, cy = G - 18, r = 60, top = Math.round(limit * 1.5);
+      const at = (v, rad) => {
+        const a = Math.PI * (1 - Math.min(v, top) / top);
+        return [cx + rad * Math.cos(a), cy - rad * Math.sin(a)];
+      };
+      const arc = (from, to) => {
+        const [x1, y1] = at(from, r), [x2, y2] = at(to, r);
+        return 'M ' + x1 + ' ' + y1 + ' A ' + r + ' ' + r + ' 0 0 1 ' + x2 + ' ' + y2;
+      };
+      const [nx, ny] = at(inBed[i] * w, r - 12), [lx, ly] = at(limit, r + 16);
+      return (
+        <g id="scale">
+          <path d={arc(0, limit)} fill="none" stroke="#64748b" strokeWidth="8" />
+          <path d={arc(limit, top)} fill="none" stroke="#fb7185" strokeWidth="8" />
+          {Array.from({ length: top + 1 }, (_, v) => {
+            const [a, b] = at(v, r - 5), [c, d] = at(v, r + 5);
+            return <line key={'tk' + v} x1={a} y1={b} x2={c} y2={d} stroke="#e2e8f0" strokeWidth={v === limit ? 3 : 1.5} />;
+          })}
+          <text x={lx} y={ly + 5} textAnchor="middle" fontSize="16" fontWeight="700" fill="#e2e8f0">{limit}</text>
+          <text x={cx - r - 4} y={cy + 20} textAnchor="middle" fontSize="14" fill="#cbd5e1">0</text>
+          <line x1={cx} y1={cy} x2={nx} y2={ny} stroke="#fbbf24" strokeWidth="4" strokeLinecap="round" />
+          <circle cx={cx} cy={cy} r="6" fill="#fbbf24" />
+          <rect x={tx - 10} y={G - 3} width={bedW + cabW + 20} height="6" rx="3" fill="#64748b" />
+        </g>
+      );
+    };
+    return (
+      <g key={'row' + i}>
+        <rect x="0" y={G} width={W} height="40" fill="#44403c" />
+        <g id={'pile-' + i} onClick={() => add(i)} style={{ cursor: 'pointer' }}>
+          <rect x="14" y={G - 84} width="150" height="84" fill="transparent" />
+          {Array.from({ length: pileN }, (_, k) => scoop(34 + (k % 5) * 26, G - 13 - Math.floor(k / 5) * 24, m, 'p' + i + '-' + k))}
+        </g>
+        <text x="16" y={G + 26} fontSize="15" fill="#e2e8f0">{'1 scoop of ' + m + ' ='}</text>
+        {blocks(m === 'leaves' ? 152 : m === 'gravel' ? 154 : m === 'dirt' ? 136 : 146, G + 14, w, 'w' + i)}
+        <g id={'truck-' + i} onClick={() => takeOut(i)} style={{ cursor: 'pointer' }}>
+          <rect x={tx - 4} y={G - 74} width={bedW + cabW + 8} height="74" fill="transparent" />
+          <rect x={tx} y={G - 52} width={bedW} height="34" rx="4" fill="#f59e0b" stroke="#b45309" strokeWidth="2" />
+          {Array.from({ length: slots }, (_, k) => (
+            k < inBed[i]
+              ? scoop(tx + 18 + k * 26, G - 35, m, 'b' + i + '-' + k)
+              : <circle key={'b' + i + '-' + k} cx={tx + 18 + k * 26} cy={G - 35} r="10.5" fill="rgba(15,23,42,0.35)" stroke="#78350f" strokeWidth="1.5" strokeDasharray="3 3" />
+          ))}
+          <rect x={tx + bedW} y={G - 66} width={cabW} height="48" rx="6" fill="#2563eb" stroke="#1e3a8a" strokeWidth="2" />
+          <rect x={tx + bedW + 18} y={G - 59} width="21" height="17" rx="3" fill="#bae6fd" />
+          <circle cx={tx + 20} cy={G - 11} r="10" fill="#111827" stroke="#6b7280" strokeWidth="2" />
+          <circle cx={tx + bedW + 24} cy={G - 11} r="10" fill="#111827" stroke="#6b7280" strokeWidth="2" />
+        </g>
+        {scale ? dial() : (
+          <g id={'plate-' + i}>
+            <text x={tx + 30} y={G + 26} fontSize="15" fill="#e2e8f0">{'truck can carry ' + limit}</text>
+            {blocks(tx + (limit > 9 ? 157 : 148), G + 14, 1, 'l' + i)}
+          </g>
+        )}
+      </g>
+    );
+  };
+
+  return (
+    <Panel title="Heavy Load" caption="Tap a pile to load a scoop. Tap the truck to take a scoop out.">
+      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
+        <rect width={W} height={H} fill="#0f172a" />
+        {loads.map((_, i) => row(i))}
+      </svg>
+    </Panel>
+  );
+}
