@@ -1,0 +1,263 @@
+function Display({ params, lumina }) {
+  // One or two oil lifts, seen from the side. Each lift: a hand pump with a tank holding some cups of oil (one block
+  // per cup), a hose along the floor, and a platform on two posts that carries a load. The child drags a glass
+  // cylinder from the tray under the platform. A cup of oil is the same amount in every cylinder: it stands 4 marks
+  // tall in the thin one, 2 in the middle one and 1 in the wide one. A wider cylinder pushes up harder (its area is
+  // its lift) and raises the platform less far per cup.
+  // params.lifts: [{ load: 'crate' | 'toolbox' | 'boulder', cups: 1-4, shelf: 0 | marks above the platform }]
+  // params.tray: cylinder keys ('thin' | 'mid' | 'wide'). params.testPump: a tap on a fitted cylinder pumps the oil.
+  const LOADS = {
+    crate: { weight: 1, name: 'a light crate of feathers' },
+    toolbox: { weight: 2, name: 'a toolbox' },
+    boulder: { weight: 4, name: 'a heavy boulder' },
+  };
+  const CYLS = {
+    thin: { area: 1, name: 'thin cylinder' },
+    mid: { area: 2, name: 'middle cylinder' },
+    wide: { area: 4, name: 'wide cylinder' },
+  };
+  const MARK = 12, UNIT = 16, MAX_MARKS = 8;
+
+  const lifts = (Array.isArray(params.lifts) && params.lifts.length ? params.lifts : [{ load: 'boulder', cups: 4 }])
+    .slice(0, 2)
+    .map(l => ({
+      load: l && LOADS[l.load] ? l.load : 'boulder',
+      cups: Math.max(1, Math.min(4, Number(l && l.cups) || 4)),
+      shelf: Math.max(0, Math.min(MAX_MARKS, Number(l && l.shelf) || 0)),
+    }));
+  const single = lifts.length === 1;
+  const tray = (Array.isArray(params.tray) ? params.tray : ['thin', 'mid', 'wide']).filter(k => CYLS[k]).slice(0, 3);
+  const testPump = params.testPump === true;
+
+  const [fitted, setFitted] = useState(() => lifts.map(() => null));
+  const [drag, setDrag] = useState(null); // { key, x, y }
+  const dragRef = useRef(null); // { key, sx, sy, moved }
+  const [tries, setTries] = useState(() => lifts.map(() => null)); // { up, n } per lift, test pump only
+  const svgRef = useRef(null);
+
+  const strong = i => !!fitted[i] && CYLS[fitted[i]].area >= LOADS[lifts[i].load].weight;
+  const riseMarks = i => (fitted[i] ? (lifts[i].cups * 4) / CYLS[fitted[i]].area : 0);
+  const done = i => strong(i) && riseMarks(i) >= lifts[i].shelf;
+  const goalMet = lifts.every((_, i) => done(i));
+  const liftName = i => (single ? 'the lift' : ['left lift', 'right lift'][i]);
+
+  useEffect(() => {
+    lumina.goal(goalMet);
+    lumina.scene({
+      lifts: lifts.map((l, i) => ({
+        lift: liftName(i),
+        load: LOADS[l.load].name,
+        cupsOfOilInTank: l.cups,
+        shelf: l.shelf ? 'a shelf ' + l.shelf + ' marks above the platform' : 'no shelf',
+        cylinderUnderPlatform: fitted[i] ? CYLS[fitted[i]].name : 'nothing',
+      })),
+      tray: tray.filter(k => !fitted.includes(k)).map(k => CYLS[k].name),
+      tryPump: testPump ? 'tapping a cylinder under a platform pumps the oil into it' : 'no try pump',
+    });
+  }, [goalMet, fitted]);
+
+  // ---------- layout ----------
+  const W = 680, LANE_H = 330, TRAY_Y = 336, TRAY_H = 158, H = TRAY_Y + TRAY_H;
+  const LANE_W = single ? W : W / 2;
+  const FLOOR = 300, PLACE_X = 178, CYL_TOP = 120, PLAT_TOP = FLOOR - CYL_TOP - 6;
+  const shift = single ? 170 : 0;
+  const laneX = i => (single ? 0 : i * LANE_W);
+  const placeAt = i => ({ x: laneX(i) + shift + PLACE_X, y: FLOOR });
+  const slot = i => ({ x: (W / (tray.length + 1)) * (i + 1), y: TRAY_Y + 138 });
+
+  const where = key => {
+    if (drag && drag.key === key && drag.x !== undefined) return { x: drag.x, y: drag.y + 60 };
+    const a = fitted.indexOf(key);
+    return a >= 0 ? placeAt(a) : slot(tray.indexOf(key));
+  };
+
+  const onDown = (key, e) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const pt = svgRef.current ? svgPoint(svgRef.current, e) : { x: 0, y: 0 };
+    dragRef.current = { key, sx: pt.x, sy: pt.y, moved: false };
+    setDrag({ key });
+  };
+  const onMove = e => {
+    const d = dragRef.current;
+    if (!d || !svgRef.current) return;
+    const pt = svgPoint(svgRef.current, e);
+    if (Math.hypot(pt.x - d.sx, pt.y - d.sy) > 6) d.moved = true;
+    if (d.moved) setDrag({ key: d.key, x: pt.x, y: pt.y });
+  };
+  const onUp = e => {
+    const d = dragRef.current;
+    dragRef.current = null;
+    if (!d || !svgRef.current) { setDrag(null); return; }
+    if (!d.moved) {
+      // A tap. On a cylinder under a platform, with a try pump allowed, the oil is pumped.
+      const a = fitted.indexOf(d.key);
+      if (testPump && a >= 0) {
+        const up = strong(a);
+        setTries(prev => prev.map((t, i) => (i === a ? { up, n: (t ? t.n : 0) + 1 } : t)));
+      }
+      setDrag(null);
+      return;
+    }
+    const pt = svgPoint(svgRef.current, e);
+    let target = -1, best = 110;
+    lifts.forEach((_, i) => {
+      const p = placeAt(i);
+      const dist = Math.hypot(p.x - pt.x, p.y - 60 - pt.y);
+      if (dist < best) { best = dist; target = i; }
+    });
+    const next = fitted.map(k => (k === d.key ? null : k));
+    if (target >= 0) next[target] = d.key;
+    setFitted(next);
+    // A lift whose cylinder changed goes back to its first state: oil in the tank, platform down.
+    setTries(prev => prev.map((t, i) => (next[i] === fitted[i] ? t : null)));
+    setDrag(null);
+  };
+
+  const MOVE = 'transform 1.4s linear';
+  const risePx = i => {
+    const t = tries[i];
+    return t && t.up ? Math.min(riseMarks(i), MAX_MARKS) * MARK : 0;
+  };
+
+  // ---------- pictures ----------
+  const oilBlock = (x, y, w, h, key) =>
+    <rect key={key} x={x} y={y} width={w} height={h} fill="#f59e0b" stroke="#92400e" strokeWidth="1.5" />;
+
+  // A cylinder is drawn with the middle of its foot at (0, 0). The piston starts at the bottom; its rod reaches the platform.
+  const cylPic = (key, cups, px) => {
+    const iw = CYLS[key].area * UNIT;
+    const bh = (4 * MARK) / CYLS[key].area;
+    return (
+      <g>
+        <clipPath id={`in-${key}`}><rect x={-iw / 2} y={-112} width={iw} height="108" /></clipPath>
+        <rect x={-iw / 2 - 3} y="-112" width={iw + 6} height="108" rx="3" fill="rgba(186,230,253,0.10)" stroke="#bae6fd" strokeWidth="2.5" />
+        <g clipPath={`url(#in-${key})`}>
+          <g style={{ transform: `translateY(${px > 0 ? 0 : cups * bh}px)`, transition: px > 0 ? MOVE : 'none' }}>
+            {px > 0 && Array.from({ length: cups }, (_, c) => oilBlock(-iw / 2, -4 - bh * (c + 1), iw, bh, c))}
+          </g>
+        </g>
+        <g style={{ transform: `translateY(${-px}px)`, transition: px > 0 ? MOVE : 'none' }}>
+          <rect x="-3" y={-CYL_TOP + 2} width="6" height={CYL_TOP - 10} fill="#94a3b8" />
+          <rect x="-11" y={-CYL_TOP} width="22" height="4" rx="2" fill="#cbd5e1" />
+          <rect x={-iw / 2} y="-10" width={iw} height="6" fill="#e2e8f0" stroke="#64748b" strokeWidth="1" />
+        </g>
+        <rect x={-iw / 2 - 7} y="-4" width={iw + 14} height="4" fill="#64748b" />
+      </g>
+    );
+  };
+
+  // Loads are drawn standing on (0, 0).
+  const loadPic = kind => {
+    if (kind === 'crate') return (
+      <g>
+        <rect x="-22" y="-30" width="44" height="30" rx="3" fill="#d6a36a" stroke="#92400e" strokeWidth="2" />
+        <line x1="-22" y1="-15" x2="22" y2="-15" stroke="#92400e" strokeWidth="1.5" />
+        <g transform="translate(2, -38) rotate(-35)">
+          <ellipse rx="18" ry="6" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.5" />
+          <line x1="-22" y1="0" x2="16" y2="0" stroke="#94a3b8" strokeWidth="1.5" />
+        </g>
+      </g>
+    );
+    if (kind === 'toolbox') return (
+      <g>
+        <path d="M -12 -32 L -12 -42 L 12 -42 L 12 -32" fill="none" stroke="#cbd5e1" strokeWidth="4" strokeLinejoin="round" />
+        <rect x="-30" y="-34" width="60" height="34" rx="4" fill="#dc2626" stroke="#7f1d1d" strokeWidth="2" />
+        <rect x="-30" y="-24" width="60" height="5" fill="#7f1d1d" />
+        <rect x="-6" y="-27" width="12" height="11" rx="2" fill="#fbbf24" stroke="#7f1d1d" strokeWidth="1.5" />
+      </g>
+    );
+    return (
+      <g>
+        <path d="M -40 0 L -42 -22 L -28 -44 L -4 -52 L 24 -46 L 40 -26 L 40 0 Z" fill="#78716c" stroke="#d6d3d1" strokeWidth="2.5" strokeLinejoin="round" />
+        <path d="M -26 -20 L -12 -34 M 6 -40 L 20 -28 M -6 -12 L 14 -14" stroke="#44403c" strokeWidth="3" strokeLinecap="round" />
+      </g>
+    );
+  };
+
+  const lane = (l, i) => {
+    const t = tries[i];
+    const k = fitted[i];
+    const px = risePx(i);
+    const inTank = px > 0 ? 0 : l.cups;
+    const shelfY = PLAT_TOP - l.shelf * MARK;
+    return (
+      <g key={i} transform={`translate(${laneX(i)}, 0)`}>
+        <clipPath id={`lane-${i}`}><rect x="0" y="0" width={LANE_W - 6} height={LANE_H - 6} rx="12" /></clipPath>
+        <g clipPath={`url(#lane-${i})`}>
+          <rect x="0" y="0" width={LANE_W} height={LANE_H} fill="#0b1224" />
+          <rect x="0" y={FLOOR} width={LANE_W} height={LANE_H - FLOOR} fill="#334155" />
+        </g>
+        <g transform={`translate(${shift}, 0)`}>
+          {/* the hose, from the tank along the floor to the lift */}
+          <path d={`M 40 ${FLOOR - 2} L 40 ${FLOOR + 12} L ${PLACE_X} ${FLOOR + 12} L ${PLACE_X} ${FLOOR}`} fill="none" stroke="#0f172a" strokeWidth="9" strokeLinejoin="round" />
+          <path d={`M 40 ${FLOOR - 2} L 40 ${FLOOR + 12} L ${PLACE_X} ${FLOOR + 12} L ${PLACE_X} ${FLOOR}`} fill="none" stroke="#f59e0b" strokeWidth="4" strokeLinejoin="round" />
+          {/* the tank and its cups of oil */}
+          <rect x="18" y={FLOOR - 104} width="44" height="104" rx="4" fill="rgba(186,230,253,0.10)" stroke="#bae6fd" strokeWidth="2.5" />
+          {Array.from({ length: inTank }, (_, c) => oilBlock(24, FLOOR - 4 - 24 * (c + 1), 32, 24, c))}
+          {/* the pump handle */}
+          <g key={t ? t.n : 0} transform={`translate(40, ${FLOOR - 104})`}>
+            <g>
+              {t && <animateTransform attributeName="transform" type="rotate" values="0;22;0;22;0" dur="1s" fill="freeze" />}
+              <line x1="0" y1="0" x2="40" y2="-26" stroke="#94a3b8" strokeWidth="6" strokeLinecap="round" />
+              <circle cx="40" cy="-26" r="8" fill="#fb7185" stroke="#9f1239" strokeWidth="2" />
+            </g>
+            <circle r="6" fill="#64748b" stroke="#cbd5e1" strokeWidth="2" />
+          </g>
+          {/* the marks on the wall, one per mark of height, and the shelf */}
+          {Array.from({ length: MAX_MARKS + 1 }, (_, m) =>
+            <line key={m} x1="238" y1={PLAT_TOP - m * MARK} x2={m % 2 ? 248 : 254} y2={PLAT_TOP - m * MARK} stroke="#94a3b8" strokeWidth="2" />)}
+          <line x1="238" y1={PLAT_TOP - MAX_MARKS * MARK} x2="238" y2={FLOOR} stroke="#94a3b8" strokeWidth="2" />
+          {l.shelf > 0 && (
+            <g>
+              <rect x="240" y={shelfY} width="88" height="8" rx="2" fill="#b45309" stroke="#fbbf24" strokeWidth="1.5" />
+              <path d={`M 322 ${shelfY + 8} L 322 ${shelfY + 30} L 300 ${shelfY + 8}`} fill="none" stroke="#b45309" strokeWidth="3" />
+            </g>
+          )}
+          {/* the posts the platform rests on, and the place for a cylinder */}
+          {[-50, 50].map(dx => <rect key={dx} x={PLACE_X + dx - 4} y={PLAT_TOP + 6} width="8" height={FLOOR - PLAT_TOP - 6} fill="#475569" stroke="#64748b" strokeWidth="1" />)}
+          {!k && <rect x={PLACE_X - 22} y={FLOOR - 112} width="44" height="110" rx="6" fill="none" stroke="#fbbf24" strokeWidth="2" strokeDasharray="6 5" />}
+          <circle id={`lift-${i + 1}`} cx={PLACE_X} cy={FLOOR - 60} r="6" fill="transparent" style={{ pointerEvents: 'none' }} />
+          {/* the platform and its load */}
+          <g style={{ transform: `translateY(${-px}px)`, transition: px > 0 ? MOVE : 'none' }}>
+            <rect x={PLACE_X - 58} y={PLAT_TOP} width="116" height="6" rx="2" fill="#cbd5e1" stroke="#64748b" strokeWidth="1.5" />
+            <g transform={`translate(${PLACE_X}, ${PLAT_TOP})`}>{loadPic(l.load)}</g>
+          </g>
+        </g>
+      </g>
+    );
+  };
+
+  const item = key => {
+    const at = where(key);
+    const hw = Math.max((CYLS[key].area * UNIT) / 2 + 7, 24);
+    const a = fitted.indexOf(key);
+    const t = a >= 0 ? tries[a] : null;
+    return (
+      <g key={key} id={`cyl-${key}`} transform={`translate(${at.x}, ${at.y})`} style={{ cursor: 'grab', touchAction: 'none' }}
+        onPointerDown={e => onDown(key, e)} onPointerCancel={() => { dragRef.current = null; setDrag(null); }}>
+        <g key={t ? t.n : 0}>
+          {t && !t.up && <animateTransform attributeName="transform" type="translate" values="0 0;-3 0;3 0;-3 0;0 0" dur="0.8s" fill="freeze" />}
+          <rect x={-hw} y={-CYL_TOP - 2} width={hw * 2} height={CYL_TOP + 2} fill="transparent" />
+          {cylPic(key, a >= 0 ? lifts[a].cups : 0, a >= 0 ? risePx(a) : 0)}
+        </g>
+      </g>
+    );
+  };
+
+  const dragging = drag && drag.x !== undefined ? drag.key : null;
+  return (
+    <Panel title="Oil Lift" caption={testPump ? 'Drag a cylinder under a platform. Tap it there to pump the oil in.' : 'Drag a cylinder under a platform, or back to the tray.'}>
+      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp}
+        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <rect width={W} height={H} fill="#0f172a" />
+        {lifts.map(lane)}
+        <rect x="3" y={TRAY_Y} width={W - 6} height={TRAY_H - 6} rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+        {tray.map((k, i) => fitted.includes(k) || dragging === k
+          ? <rect key={`slot-${k}`} x={slot(i).x - (CYLS[k].area * UNIT) / 2 - 3} y={slot(i).y - 112} width={CYLS[k].area * UNIT + 6} height="110" rx="3"
+              fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
+          : null)}
+        {tray.map(k => item(k))}
+      </svg>
+    </Panel>
+  );
+}
