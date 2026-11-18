@@ -55,6 +55,7 @@ class UnitBase(BaseModel):
     unit_title: str
     unit_order: Optional[int] = None
     description: Optional[str] = None
+    strand: Optional[str] = None  # cross-grade theme id (app/models/strands.py)
 
 
 class UnitCreate(UnitBase):
@@ -67,6 +68,7 @@ class UnitUpdate(BaseModel):
     unit_title: Optional[str] = None
     unit_order: Optional[int] = None
     description: Optional[str] = None
+    strand: Optional[str] = None
 
 
 class Unit(UnitBase):

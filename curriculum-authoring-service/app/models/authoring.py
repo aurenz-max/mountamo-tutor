@@ -102,6 +102,7 @@ class AuthorUnitRequest(BaseModel):
     unit_title: str
     unit_description: str
     unit_order: int = 1
+    strand: Optional[str] = None          # Cross-grade theme id from app/models/strands.py (e.g. "FRACTIONS")
     prd_context: str                      # The PRD's skill/primitive mapping table
     custom_instructions: Optional[str] = None  # Your notes to Gemini (iterate, adjust, focus areas)
     num_skills: Optional[int] = None      # Hint for skill count

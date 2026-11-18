@@ -24,7 +24,7 @@ import {
   type ProgressReportResponse,
   type ProgressReportSkillRow,
 } from '@/lib/studentAnalyticsAPI';
-import { AccuracyChart, GATE_LEGEND, GradeMap, MinutesChart } from './ProgressReportCharts';
+import { AccuracyChart, GATE_LEGEND, GradeMap, MinutesChart, StrandMap } from './ProgressReportCharts';
 import { buildReportText, gradeName, isAboveGrade, LEARNING_BAND } from './reportText';
 
 export interface ProgressReportProps {
@@ -245,6 +245,15 @@ export default function ProgressReport({ studentId, displayName }: ProgressRepor
           ))}
         </div>
       </Question>
+
+      {(r.strand_map ?? []).length > 0 && (
+        <Question eyebrow="Where are they across the grades?" title="Skills by strand, from Kindergarten up"
+          lede="Each box is one strand in one grade: skills mastered or shown, out of the skills that grade teaches. The bar uses the same colors as the map above. A dash means the grade does not teach that strand.">
+          {r.strand_map!.map((s) => (
+            <Panel key={s.subject} title={s.name}><StrandMap subject={s} grade={r.grade} /></Panel>
+          ))}
+        </Question>
+      )}
 
       <Question eyebrow="Where are they doing well?" title="Recently mastered"
         lede="Mastered means the skill passed all four checks over time, not only that one answer was right.">

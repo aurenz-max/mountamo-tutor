@@ -9,7 +9,9 @@
 
 import React, { useRef, useState } from 'react';
 import { surface } from '../../ui/tokens';
-import type { ProgressReportCell, ProgressReportSubject, ProgressReportWeek } from '@/lib/studentAnalyticsAPI';
+import type {
+  ProgressReportCell, ProgressReportStrandCell, ProgressReportStrandSubject, ProgressReportSubject, ProgressReportWeek,
+} from '@/lib/studentAnalyticsAPI';
 
 const shortDate = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -255,6 +257,69 @@ export function GradeMap({ subjects }: { subjects: ProgressReportSubject[] }) {
           </div>
         );
       })}
+    </div>
+  );
+}
+
+const STRAND_STATES = ['mastered', 'shown', 'learning', 'tried'] as const;
+const gradeShort = (g: string) => (g === 'K' || g === 'PK' ? g : `G${g}`);
+const gradeLong = (g: string) => (g === 'K' ? 'Kindergarten' : g === 'PK' ? 'Pre-K' : `grade ${g}`);
+const strandCellLabel = (strand: string, grade: string, c: ProgressReportStrandCell) =>
+  `${strand}, ${gradeLong(grade)}: ${c.mastered} mastered, ${c.shown} shown, ${c.learning} learning, ${c.tried} tried, of ${c.total} skills. Units: ${c.units.join('; ')}.`;
+
+/**
+ * Strand map: one row per strand (a cross-grade theme set on curriculum units), one
+ * column per grade. Each cell counts that grade's skills in the strand by the same
+ * demonstration states as the grade map: the number is mastered + shown of the total,
+ * the bar splits the total by state. A dash means the grade has no unit in the strand.
+ */
+export function StrandMap({ subject, grade }: { subject: ProgressReportStrandSubject; grade: string }) {
+  const cols = { gridTemplateColumns: `minmax(6.5rem,1.4fr) repeat(${subject.grades.length}, minmax(3rem,1fr))` };
+  return (
+    <div className="overflow-x-auto pb-1 [scrollbar-width:thin] [scrollbar-color:rgb(71_85_105)_transparent]">
+      <div role="table" aria-label={`${subject.name} by strand and grade`}
+        style={{ minWidth: `${6.5 + subject.grades.length * 3.4}rem` }} className="space-y-1.5">
+        <div role="row" className="grid items-end gap-1.5" style={cols}>
+          <span role="columnheader" className="text-[11px] font-bold uppercase tracking-widest text-slate-500">Strand</span>
+          {subject.grades.map((g) => (
+            <span key={g} role="columnheader"
+              className={`text-center text-xs font-semibold tabular-nums ${g === grade ? 'text-emerald-300' : 'text-slate-400'}`}>
+              {gradeShort(g)}{g === grade && <span className="sr-only"> (their grade)</span>}
+            </span>
+          ))}
+        </div>
+        {subject.strands.map((s) => (
+          <div key={s.id} role="row" className="grid items-stretch gap-1.5" style={cols}>
+            <span role="rowheader" className="self-center text-sm text-slate-300">{s.name}</span>
+            {subject.grades.map((g) => {
+              const c = s.cells[g];
+              if (!c) {
+                return (
+                  <span key={g} role="cell" aria-label={`${s.name}, ${gradeLong(g)}: not taught in this grade`}
+                    className="flex items-center justify-center rounded-md bg-white/[0.02] text-xs text-slate-600">—</span>
+                );
+              }
+              const done = c.mastered + c.shown;
+              const active = done + c.learning + c.tried > 0;
+              const label = strandCellLabel(s.name, g, c);
+              return (
+                <span key={g} role="cell" tabIndex={0} title={label} aria-label={label}
+                  className={`space-y-1.5 rounded-md px-1.5 py-1.5 outline-none focus-visible:ring-1 focus-visible:ring-white/60 ${
+                    g === grade ? 'bg-white/[0.07]' : 'bg-white/[0.035]'}`}>
+                  <span className={`block text-center text-xs tabular-nums ${active ? 'text-slate-100' : 'text-slate-600'}`}>
+                    <span className="font-semibold">{done}</span>/{c.total}
+                  </span>
+                  <span className="flex h-1.5 overflow-hidden rounded-full bg-slate-700/50">
+                    {STRAND_STATES.map((k) => c[k] > 0 && (
+                      <i key={k} className={`block h-full ${cellClass(k)}`} style={{ width: `${(c[k] / Math.max(1, c.total)) * 100}%` }} />
+                    ))}
+                  </span>
+                </span>
+              );
+            })}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

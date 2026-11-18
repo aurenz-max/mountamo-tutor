@@ -604,6 +604,27 @@ export interface ProgressReportSubject {
   }>;
 }
 
+/** Subskill counts for one strand in one grade, by demonstration state (as ProgressReportCell). */
+export interface ProgressReportStrandCell {
+  total: number;
+  mastered: number;
+  shown: number;
+  learning: number;
+  tried: number;
+  /** Titles of the units this cell counts. */
+  units: string[];
+}
+
+/** One subject's strands (cross-grade themes, set on curriculum units) by grade. */
+export interface ProgressReportStrandSubject {
+  subject: string;
+  name: string;
+  /** Grade codes in order ("K", "1".."5") that have at least one unit with a strand. */
+  grades: string[];
+  /** A grade missing from `cells` has no unit in that strand. */
+  strands: Array<{ id: string; name: string; cells: Record<string, ProgressReportStrandCell> }>;
+}
+
 export interface ProgressReportResponse {
   student_id: number;
   grade: string;
@@ -616,6 +637,8 @@ export interface ProgressReportResponse {
   typical_session_minutes: number | null;
   weeks: ProgressReportWeek[];
   grade_map: ProgressReportSubject[];
+  /** Strand x grade counts for subjects whose units name a strand (math first). */
+  strand_map?: ProgressReportStrandSubject[];
   /** subskill_id -> evidence (burst-excluded answers, lifecycle gate, lessons), for subskills with any. */
   subskill_stats: Record<string, ProgressReportSubskillStats>;
   recent_mastered: ProgressReportSkillRow[];

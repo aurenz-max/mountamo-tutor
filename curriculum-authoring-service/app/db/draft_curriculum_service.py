@@ -194,6 +194,8 @@ class DraftCurriculumService:
             "description": unit.get("description"),
             "skills": [],
         }
+        if unit.get("strand"):
+            unit_entry["strand"] = unit["strand"]
 
         doc["curriculum"].append(unit_entry)
         self._recompute_stats(doc)
@@ -445,6 +447,8 @@ class DraftCurriculumService:
             "description": unit.get("description"),
             "skills": skills,
         }
+        if unit.get("strand"):
+            unit_entry["strand"] = unit["strand"]
 
         # Copy authoring metadata if present
         for field in AUTHORING_METADATA_FIELDS:
@@ -650,6 +654,17 @@ class DraftCurriculumService:
             for u in published.get("curriculum", [])
             if _is_accepted(u)
         ]
+
+        # Strands (cross-grade themes): a unit may name one from its subject's list.
+        # The list rides on the published doc so readers need no second source.
+        from app.models.strands import strand_errors, strands_for
+        bad = strand_errors(subject_id, published["curriculum"])
+        if bad:
+            raise ValueError("Pre-publish blocked: " + "; ".join(bad))
+        if any(u.get("strand") for u in published["curriculum"]):
+            published["strands"] = strands_for(subject_id)
+        else:
+            published.pop("strands", None)
 
         # Rebuild index and stats on the filtered copy
         self._rebuild_subskill_index(published)

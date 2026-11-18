@@ -126,15 +126,23 @@ class ProgressReportService:
         # the one nearest the student's grade.
         index: Dict[str, List[Dict[str, Any]]] = {}
         trees: Dict[str, Dict[str, List[Dict[str, Any]]]] = defaultdict(dict)
+        # Strands (cross-grade themes) per subject key. Publish copies one list onto every
+        # grade doc of a subject; the newest deploy wins if they ever differ.
+        strands: Dict[str, Dict[str, Any]] = {}
         for g in self.fs.client.collection("curriculum_published").stream():
             for s in g.reference.collection("subjects").stream():
                 d = s.to_dict() or {}
+                if d.get("strands"):
+                    at = str(d.get("deployed_at") or "")
+                    if at >= strands.get(_subject_key(s.id), {}).get("at", ""):
+                        strands[_subject_key(s.id)] = {"at": at, "list": d["strands"]}
                 for sid, meta in (d.get("subskill_index") or {}).items():
                     index.setdefault(sid, []).append({**meta, "subject_id": s.id, "grade_doc": g.id})
                 trees[g.id][s.id] = [
                     {
                         "unit_id": u.get("unit_id"),
                         "title": u.get("unit_title"),
+                        "strand": u.get("strand"),
                         "skills": [
                             {"skill_id": sk.get("skill_id"), "description": sk.get("skill_description"),
                              "subskills": [ss.get("subskill_id") for ss in sk.get("subskills", [])]}
@@ -143,7 +151,8 @@ class ProgressReportService:
                     }
                     for u in d.get("curriculum") or []
                 ]
-        _CURRICULUM_CACHE.update(at=now, index=index, trees=dict(trees))
+        _CURRICULUM_CACHE.update(at=now, index=index, trees=dict(trees),
+                                 strands={k: v["list"] for k, v in strands.items()})
         return index, _CURRICULUM_CACHE["trees"]
 
     def _attempts(self, student_id: int) -> List[Dict[str, Any]]:
@@ -271,13 +280,15 @@ class ProgressReportService:
                 logger.warning(f"[PROGRESS_REPORT] demonstration read failed for {student_id} {subj_id}: {e}")
                 demo[subj_id] = None
 
-        def cell(subj_id: str, sid: str) -> Dict[str, Any]:
-            """{state, gate, via} for one grid subskill. Without a learner graph the
-            subskill's own lifecycle gate decides, as before."""
+        def cell(subj_id: str, sid: str, gdoc: str = grade_doc) -> Dict[str, Any]:
+            """{state, gate, via} for one grid subskill of grade doc `gdoc`. Without a
+            learner graph the subskill's own lifecycle gate decides, as before. Subskill
+            ids repeat across grades, so a lifecycle doc counts only for the grade it
+            resolves to (pick)."""
             d = demo.get(subj_id)
-            own = state[sid]["gate"] if sid in state else None
+            own = state[sid]["gate"] if sid in state and pick(sid).get("grade_doc") == gdoc else None
             if d:
-                key = lsv._resolve_key(d["lg"], sid, grade_doc)
+                key = lsv._resolve_key(d["lg"], sid, gdoc)
                 st = d["states"].get(key) if key else None
                 if st:
                     via = st["via"]
@@ -320,6 +331,44 @@ class ProgressReportService:
                             }
                 S["units"].append(U)
             subjects_out.append(S)
+
+        # 5b. the strand map: strand x grade for each subject whose units name a strand.
+        # Same demonstration states as the grade map, counted per (strand, grade).
+        grade_docs = sorted(trees, key=lambda k: -1 if _grade_code(k) in ("PK", "K") else _n(_grade_code(k)))
+        strand_map = []
+        for key, slist in (_CURRICULUM_CACHE.get("strands") or {}).items():
+            rows = {s["id"]: {"id": s["id"], "name": s["name"], "cells": {}}
+                    for s in sorted(slist, key=lambda s: s.get("order", 0))}
+            grades_used = []
+            for gdoc in grade_docs:
+                for subj_id, units in trees[gdoc].items():
+                    if _subject_key(subj_id) != key:
+                        continue
+                    if subj_id not in demo:
+                        try:
+                            demo[subj_id] = await lsv.demonstration(student_id, key)
+                        except Exception as e:
+                            logger.warning(f"[PROGRESS_REPORT] demonstration read failed for {student_id} {subj_id}: {e}")
+                            demo[subj_id] = None
+                    for u in units:
+                        r = rows.get(u.get("strand"))
+                        if r is None:
+                            continue
+                        code = _grade_code(gdoc)
+                        if code not in grades_used:
+                            grades_used.append(code)
+                        c = r["cells"].setdefault(code, {"total": 0, "mastered": 0, "shown": 0, "learning": 0,
+                                                         "tried": 0, "units": []})
+                        c["units"].append(u["title"])
+                        for sk in u["skills"]:
+                            for sid in sk["subskills"]:
+                                c["total"] += 1
+                                st = cell(subj_id, sid, gdoc)["state"]
+                                if st:
+                                    c[st] += 1
+            if grades_used:
+                strand_map.append({"subject": key, "name": _SUBJECT_NAMES.get(key, key.replace("_", " ").title()),
+                                   "grades": grades_used, "strands": list(rows.values())})
 
         # 6. strengths, current work, struggles
         def row(s):
@@ -409,6 +458,7 @@ class ProgressReportService:
                        "checks_passed": w["checks_passed"], "mastered": w["mastered"]}
                       for d, w in weeks.items()],
             "grade_map": subjects_out,
+            "strand_map": strand_map,
             "subskill_stats": subskill_stats,
             "recent_mastered": recent_mastered,
             "in_progress": in_progress,

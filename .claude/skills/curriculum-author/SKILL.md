@@ -59,7 +59,11 @@ Create, review, and manage curriculum content (subjects, units, skills, subskill
 ### Key Models
 
 ```
-AuthorUnitRequest: {subject_id, grade, unit_id, unit_title, unit_description, unit_order, prd_context, custom_instructions, num_skills, num_subskills_per_skill}
+AuthorUnitRequest: {subject_id, grade, unit_id, unit_title, unit_description, unit_order, strand, prd_context, custom_instructions, num_skills, num_subskills_per_skill}
+  # strand: the unit's cross-grade theme id (e.g. "FRACTIONS"), from the subject's list in
+  # curriculum-authoring-service/app/models/strands.py. One strand per unit. Publish refuses an id
+  # that is not in the list and copies the list onto the published doc as `strands`. A subject with
+  # no list yet (everything but math, 2026-11-17) publishes without strands.
 ConnectSkillsRequest: {source_skill_id, source_subject_id, source_grade, target_skill_id, target_subject_id, target_grade, relationship_types}
   # NOTE: source_grade AND target_grade are REQUIRED (grade-scoping refactor). Omitting either → HTTP 422.
 AcceptScopedSuggestionsRequest: {suggestion_ids, subject_id}
@@ -235,6 +239,14 @@ Spot-check 3-5 subskills per unit:
 Check that key standards are covered:
 - List all unique `standards_alignment` values
 - Flag any null/missing standards
+
+#### 7. Strands
+
+For a subject with a strand list (`app/models/strands.py`), check:
+- Every accepted unit has a `strand` from the list (the student profile's strand grid leaves out a unit without one)
+- A strand that skips a grade between two grades that teach it is flagged for a decision, not auto-fixed
+
+`python scripts/backfill_strands.py --subject X` (dry run) prints each unit's current and proposed strand and whether the draft matches what is published. A new subject needs its list added to `strands.py` and a rule in the script first.
 
 ### Acting on Review Findings
 
