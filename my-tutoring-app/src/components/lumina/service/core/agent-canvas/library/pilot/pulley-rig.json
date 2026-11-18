@@ -1,0 +1,452 @@
+{
+ "id": "pulley-rig",
+ "title": "Crane Yard",
+ "serves": {
+  "grades": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "summary": "The learner builds a pulley rig by putting pulleys on a beam and on a crate, then pulls, which shows that a fixed pulley changes the direction of the pull and that pulleys riding on the load share its weight over more rope strands at the cost of pulling more rope."
+ },
+ "request": {
+  "topic": "Pulleys: fixed pulleys turn the pull, crate pulleys share the load",
+  "grade": "grade 3",
+  "objective": "Build a pulley system so a person on the ground can lift a load: a fixed pulley changes the direction of the pull, each pulley that rides with the load adds rope strands that share the weight, and more strands mean more rope to pull"
+ },
+ "source": "function Display({ params, lumina }) {\r\n  // A worker on the ground lifts a crate of bricks with a rope. The child builds the rig: drag pulleys from the tray\r\n  // onto the hooks under the beam (fixed pulleys) or onto the crate (pulleys that ride with the crate), then tap\r\n  // Pull. The rope is threaded by code: tied to the beam, down under each crate pulley and up over a beam pulley in\r\n  // turn, and from the last beam pulley down to the worker's hands. The crate hangs on 2 rope strands for each crate\r\n  // pulley (1 with none), so the worker's pull is the bricks shared out over the strands, and the rope pulled is the\r\n  // lift times the strands. A beam pulley past what the rope needs only turns the rope; it does not help.\r\n  // params.load: bricks in the crate; params.strength: bricks' worth the worker can pull; params.pulleys: pulleys\r\n  // in the tray (1-4); params.liftM: metres to lift; params.ropeM: metres of rope the worker has (0 = plenty);\r\n  // params.pulls: Pull taps allowed (0 = any number); params.showMetres: show the lift and rope lengths.\r\n  const load = Number.isInteger(params?.load) ? params.load : 2;\r\n  const strength = Number.isInteger(params?.strength) ? params.strength : 2;\r\n  const count = Math.max(1, Math.min(4, Number.isInteger(params?.pulleys) ? params.pulleys : 2));\r\n  const liftM = typeof params?.liftM === 'number' ? params.liftM : 4;\r\n  const ropeM = typeof params?.ropeM === 'number' ? params.ropeM : 0;\r\n  const pulls = Number.isInteger(params?.pulls) ? params.pulls : 0;\r\n  const showMetres = params?.showMetres === true || ropeM > 0;\r\n\r\n  const W = 680, H = 540, GROUND = 500, CRATE_W = 124, CRATE_H = 84, CX = 330, R = 22, LIFT_PX = 196;\r\n  const SLOTS = {\r\n    f0: { x: 250, y: 104, top: true }, f1: { x: 330, y: 104, top: true }, f2: { x: 410, y: 104, top: true },\r\n    m0: { x: 296, top: false }, m1: { x: 364, top: false },\r\n  };\r\n  const TRAY = { x: 28, y: 286, w: 104, h: 214 };\r\n  const trayAt = (i) => ({ x: TRAY.x + TRAY.w / 2, y: TRAY.y + 34 + i * 50 });\r\n\r\n  const [where, setWhere] = useState(() => Array.from({ length: count }, () => null));\r\n  const [dragging, setDragging] = useState(null); // { i, x, y }\r\n  const [risen, setRisen] = useState(0); // px the crate has risen\r\n  const [pulled, setPulled] = useState(0); // metres of rope pulled\r\n  const [straining, setStraining] = useState(false);\r\n  const [used, setUsed] = useState(0);\r\n  const [running, setRunning] = useState(false);\r\n\r\n  const fixed = Object.keys(SLOTS).filter((k) => k[0] === 'f' && where.includes(k)).sort((a, b) => SLOTS[a].x - SLOTS[b].x);\r\n  const riding = Object.keys(SLOTS).filter((k) => k[0] === 'm' && where.includes(k)).sort((a, b) => SLOTS[a].x - SLOTS[b].x);\r\n  const threaded = fixed.length >= 1 && fixed.length >= riding.length;\r\n  const strands = riding.length === 0 ? 1 : riding.length * 2;\r\n  const needPull = load / strands;\r\n  const lifted = risen >= LIFT_PX - 0.5;\r\n  const pullsLeft = pulls > 0 ? Math.max(0, pulls - used) : null;\r\n  const canPull = !running && (pullsLeft === null || pullsLeft > 0);\r\n\r\n  const crateTop = GROUND - CRATE_H - risen;\r\n  const slotAt = (k) => (SLOTS[k].top ? { x: SLOTS[k].x, y: SLOTS[k].y } : { x: SLOTS[k].x, y: crateTop - 30 });\r\n\r\n  const reset = () => { setRisen(0); setPulled(0); setStraining(false); };\r\n\r\n  const place = (i, p) => {\r\n    let best = null, bestD = 54;\r\n    Object.keys(SLOTS).forEach((k) => {\r\n      const s = slotAt(k);\r\n      const d = Math.hypot(p.x - s.x, p.y - s.y);\r\n      if (d < bestD && (where[i] === k || !where.includes(k))) { best = k; bestD = d; }\r\n    });\r\n    setWhere((w) => w.map((v, j) => (j === i ? best : v)));\r\n    setDragging(null);\r\n    reset();\r\n  };\r\n\r\n  const pull = () => {\r\n    if (!canPull) return;\r\n    setUsed((u) => u + 1);\r\n    reset();\r\n    if (!threaded || needPull > strength) {\r\n      setStraining(true);\r\n      return;\r\n    }\r\n    const maxRise = ropeM > 0 ? Math.min(LIFT_PX, ((ropeM / strands) / liftM) * LIFT_PX) : LIFT_PX;\r\n    setRunning(true);\r\n    let t = 0;\r\n    const id = setInterval(() => {\r\n      t = Math.min(1, t + 0.08);\r\n      setRisen(maxRise * t);\r\n      setPulled(((maxRise * t) / LIFT_PX) * liftM * strands);\r\n      if (t >= 1) { clearInterval(id); setRunning(false); }\r\n    }, 40);\r\n  };\r\n\r\n  useEffect(() => {\r\n    lumina.goal(lifted);\r\n    const s = {\r\n      view: 'a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys',\r\n      bricksInCrate: load,\r\n      workerCanPull: strength + ' bricks\\' worth',\r\n      pulleysOnBeam: fixed.length,\r\n      pulleysOnCrate: riding.length,\r\n      pulleysInTray: where.filter((w) => w === null).length,\r\n      rope: threaded ? 'reaches the worker; ' + strands + ' strand' + (strands > 1 ? 's' : '') + ' hold the crate' : (fixed.length === 0 ? 'has no pulley on the beam to go over, so the worker cannot pull it up from the ground' : 'needs one more pulley on the beam to come back down to the worker'),\r\n      crate: risen === 0 ? (straining ? 'did not move: the worker could not pull it' : 'on the ground') : (lifted ? 'up at the flag' : 'stopped part way up'),\r\n    };\r\n    if (showMetres) { s.liftToFlag = liftM + ' m'; s.ropePulled = Math.round(pulled * 10) / 10 + ' m'; }\r\n    if (ropeM > 0) s.ropeTheWorkerHas = ropeM + ' m';\r\n    if (pullsLeft !== null) s.pullsLeft = pullsLeft;\r\n    lumina.scene(s);\r\n  }, [where, risen, straining, used]);\r\n\r\n  // The rope as a list of points: tied to the beam, down under each crate pulley, up over a beam pulley, and on.\r\n  const ropePoints = () => {\r\n    const pts = [];\r\n    const hands = { x: 590, y: 420 };\r\n    if (fixed.length === 0) {\r\n      const c = { x: CX, y: crateTop };\r\n      return [c, { x: CX + 20, y: crateTop - 40 }, { x: 470, y: GROUND - 10 }, hands];\r\n    }\r\n    if (riding.length === 0) {\r\n      const f = slotAt(fixed[0]);\r\n      pts.push({ x: f.x - R, y: crateTop }, { x: f.x - R, y: f.y }, { x: f.x, y: f.y - R });\r\n      fixed.slice(1).forEach((k) => { const g = slotAt(k); pts.push({ x: g.x, y: g.y - R }); });\r\n      const last = slotAt(fixed[fixed.length - 1]);\r\n      pts.push({ x: last.x + R, y: last.y }, hands);\r\n      return pts;\r\n    }\r\n    const firstM = slotAt(riding[0]);\r\n    pts.push({ x: firstM.x - R, y: 64 });\r\n    riding.forEach((k, n) => {\r\n      const m = slotAt(k);\r\n      pts.push({ x: m.x - R, y: m.y }, { x: m.x, y: m.y + R }, { x: m.x + R, y: m.y });\r\n      const fk = fixed[n];\r\n      if (!fk) { pts.push({ x: m.x + R + 6, y: 70 }); return; }\r\n      const f = slotAt(fk);\r\n      pts.push({ x: f.x - R, y: f.y }, { x: f.x, y: f.y - R });\r\n      const next = riding[n + 1];\r\n      if (!next) {\r\n        fixed.slice(n + 1).forEach((ek) => { const g = slotAt(ek); pts.push({ x: g.x, y: g.y - R }); });\r\n        const last = slotAt(fixed[fixed.length - 1]);\r\n        pts.push({ x: last.x + R, y: last.y }, hands);\r\n      } else {\r\n        pts.push({ x: f.x + R, y: f.y });\r\n      }\r\n    });\r\n    return pts;\r\n  };\r\n  const rope = ropePoints().map((p) => p.x + ',' + p.y).join(' ');\r\n\r\n  const wheel = (key) => (\r\n    <g key={key}>\r\n      <circle cx=\"0\" cy=\"0\" r={R} fill=\"#334155\" stroke=\"#94a3b8\" strokeWidth=\"3\" />\r\n      <circle cx=\"0\" cy=\"0\" r={R - 8} fill=\"none\" stroke=\"#64748b\" strokeWidth=\"2\" />\r\n      <circle cx=\"0\" cy=\"0\" r=\"4\" fill=\"#cbd5e1\" />\r\n    </g>\r\n  );\r\n\r\n  const bricks = (n, x, y, per, size) => Array.from({ length: n }, (_, k) => (\r\n    <text key={k} x={x + (k % per) * (size + 4)} y={y + Math.floor(k / per) * (size + 6)} fontSize={size} textAnchor=\"middle\" dominantBaseline=\"middle\">🧱</text>\r\n  ));\r\n\r\n  const flagY = GROUND - CRATE_H - LIFT_PX;\r\n  const shake = straining ? 'translate(3, 0)' : '';\r\n\r\n  return (\r\n    <Panel title=\"Crane Yard\" caption=\"Drag a pulley onto a hook or onto the crate. Tap Pull.\">\r\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}\r\n        onPointerMove={(e) => { if (dragging) { const p = svgPoint(e.currentTarget, e); setDragging({ ...dragging, x: p.x, y: p.y }); } }}>\r\n        <rect width={W} height={H} fill=\"#0f172a\" />\r\n        <rect x=\"0\" y={GROUND} width={W} height={H - GROUND} fill=\"#3f3a2e\" />\r\n\r\n        <rect x=\"170\" y=\"40\" width=\"330\" height=\"24\" rx=\"4\" fill=\"#64748b\" />\r\n        <rect x=\"486\" y=\"40\" width=\"20\" height={GROUND - 40} fill=\"#475569\" />\r\n        {['f0', 'f1', 'f2'].map((k) => (\r\n          <g key={k}>\r\n            <line x1={SLOTS[k].x} y1=\"64\" x2={SLOTS[k].x} y2={SLOTS[k].y - R} stroke=\"#94a3b8\" strokeWidth=\"3\" />\r\n            <circle id={'slot-' + k} cx={SLOTS[k].x} cy={SLOTS[k].y} r={R + 4} fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\r\n          </g>\r\n        ))}\r\n\r\n        <line x1=\"200\" y1={GROUND} x2=\"200\" y2={flagY - 6} stroke=\"#94a3b8\" strokeWidth=\"3\" />\r\n        <path d={'M 200 ' + (flagY - 6) + ' l 30 10 l -30 10 Z'} fill=\"#f472b6\" />\r\n        <line x1=\"200\" y1={flagY} x2=\"238\" y2={flagY} stroke=\"#f472b6\" strokeWidth=\"2\" strokeDasharray=\"4 4\" />\r\n        {showMetres && <text x=\"190\" y={(GROUND + flagY) / 2} fill=\"#cbd5e1\" fontSize=\"16\" fontWeight=\"600\" textAnchor=\"end\">{liftM} m</text>}\r\n\r\n        <g>\r\n          <rect x={CX - CRATE_W / 2} y={crateTop} width={CRATE_W} height={CRATE_H} rx=\"6\" fill=\"#92400e\" stroke=\"#78350f\" strokeWidth=\"3\" />\r\n          {bricks(load, CX - 40, crateTop + 24, 3, 26)}\r\n          {['m0', 'm1'].map((k) => (\r\n            <g key={k}>\r\n              <line x1={SLOTS[k].x} y1={crateTop - 30 + R} x2={SLOTS[k].x} y2={crateTop} stroke=\"#94a3b8\" strokeWidth=\"3\" strokeOpacity={where.includes(k) ? 1 : 0} />\r\n              <circle id={'slot-' + k} cx={SLOTS[k].x} cy={crateTop - 30} r={R + 4} fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\r\n            </g>\r\n          ))}\r\n        </g>\r\n\r\n        <polyline points={rope} fill=\"none\" stroke=\"#fbbf24\" strokeWidth=\"3.5\" strokeLinejoin=\"round\" />\r\n\r\n        <rect x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\r\n\r\n        <g transform={shake}>\r\n          <text x=\"600\" y=\"470\" fontSize=\"54\" textAnchor=\"middle\">🧑‍🔧</text>\r\n        </g>\r\n        <rect x=\"544\" y=\"176\" width=\"124\" height=\"82\" rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\r\n        <text x=\"606\" y=\"202\" fill=\"#cbd5e1\" fontSize=\"15\" fontWeight=\"600\" textAnchor=\"middle\">can pull</text>\r\n        {bricks(strength, 606 - ((Math.min(strength, 3) - 1) * 28) / 2, 234, 3, 24)}\r\n        {Array.from({ length: Math.round(pulled) }, (_, k) => (\r\n          <ellipse key={k} cx=\"644\" cy={GROUND - 6 - k * 6} rx=\"18\" ry=\"4\" fill=\"none\" stroke=\"#fbbf24\" strokeWidth=\"2.5\" />\r\n        ))}\r\n        {ropeM > 0 && (\r\n          <g>\r\n            <circle cx=\"644\" cy=\"350\" r=\"22\" fill=\"#334155\" stroke=\"#94a3b8\" strokeWidth=\"3\" />\r\n            <circle cx=\"644\" cy=\"350\" r={Math.max(5, 18 * (1 - pulled / ropeM))} fill=\"#b45309\" />\r\n            <text x=\"644\" y=\"392\" fill=\"#e2e8f0\" fontSize=\"15\" fontWeight=\"600\" textAnchor=\"middle\">{ropeM} m rope</text>\r\n          </g>\r\n        )}\r\n\r\n        <g id=\"pull\" onClick={pull} style={{ cursor: canPull ? 'pointer' : 'default' }} opacity={canPull ? 1 : 0.35}>\r\n          <rect x=\"552\" y=\"92\" width=\"108\" height=\"48\" rx=\"12\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\r\n          <text x=\"606\" y=\"122\" fill=\"#e2e8f0\" fontSize=\"18\" fontWeight=\"700\" textAnchor=\"middle\">Pull</text>\r\n        </g>\r\n        {pullsLeft !== null && <text x=\"606\" y=\"162\" fill=\"#94a3b8\" fontSize=\"14\" textAnchor=\"middle\">{pullsLeft === 1 ? '1 pull' : pullsLeft + ' pulls'}</text>}\r\n\r\n        {where.map((w, i) => {\r\n          const p = dragging && dragging.i === i && dragging.x !== undefined ? dragging : (w ? slotAt(w) : trayAt(i));\r\n          return (\r\n            <g key={i} id={'pulley-' + i} transform={'translate(' + p.x + ', ' + p.y + ')'} style={{ cursor: 'grab', touchAction: 'none' }}\r\n              onPointerDown={(e) => { if (running) return; e.currentTarget.setPointerCapture(e.pointerId); setDragging({ i }); }}\r\n              onPointerUp={(e) => { if (dragging && dragging.i === i) place(i, svgPoint(e.currentTarget.ownerSVGElement, e)); }}>\r\n              <circle r={R + 8} fill=\"transparent\" />\r\n              {wheel('w')}\r\n            </g>\r\n          );\r\n        })}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "load": 2,
+    "strength": 2,
+    "pulleys": 2
+   },
+   "ask": "Help the worker on the ground lift the crate up to the flag.",
+   "goal": "A pulley hangs on the beam, so the rope goes up over it and the worker pulls down to lift the crate to the flag.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pulley-0",
+     "to": "#slot-f1"
+    },
+    {
+     "do": "click",
+     "target": "#pull"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pulley-0",
+     "to": "#slot-m0"
+    },
+    {
+     "do": "click",
+     "target": "#pull"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "scene": {
+    "view": "a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys",
+    "bricksInCrate": 2,
+    "workerCanPull": "2 bricks' worth",
+    "pulleysOnBeam": 0,
+    "pulleysOnCrate": 0,
+    "pulleysInTray": 2,
+    "rope": "has no pulley on the beam to go over, so the worker cannot pull it up from the ground",
+    "crate": "on the ground"
+   },
+   "proofScene": {
+    "view": "a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys",
+    "bricksInCrate": 2,
+    "workerCanPull": "2 bricks' worth",
+    "pulleysOnBeam": 1,
+    "pulleysOnCrate": 0,
+    "pulleysInTray": 1,
+    "rope": "reaches the worker; 1 strand hold the crate",
+    "crate": "up at the flag"
+   },
+   "missScene": {
+    "view": "a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys",
+    "bricksInCrate": 2,
+    "workerCanPull": "2 bricks' worth",
+    "pulleysOnBeam": 0,
+    "pulleysOnCrate": 1,
+    "pulleysInTray": 1,
+    "rope": "has no pulley on the beam to go over, so the worker cannot pull it up from the ground",
+    "crate": "did not move: the worker could not pull it"
+   }
+  },
+  {
+   "params": {
+    "load": 4,
+    "strength": 2,
+    "pulleys": 3
+   },
+   "ask": "This crate is too heavy for the worker to lift alone. Help the worker lift it up to the flag.",
+   "goal": "One pulley rides on the crate and one hangs on the beam: two strands hold the crate, so the worker pulls 2 bricks' worth for 4 bricks.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pulley-0",
+     "to": "#slot-f1"
+    },
+    {
+     "do": "drag",
+     "target": "#pulley-1",
+     "to": "#slot-m0"
+    },
+    {
+     "do": "click",
+     "target": "#pull"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pulley-0",
+     "to": "#slot-f0"
+    },
+    {
+     "do": "drag",
+     "target": "#pulley-1",
+     "to": "#slot-f1"
+    },
+    {
+     "do": "click",
+     "target": "#pull"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "scene": {
+    "view": "a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys",
+    "bricksInCrate": 4,
+    "workerCanPull": "2 bricks' worth",
+    "pulleysOnBeam": 0,
+    "pulleysOnCrate": 0,
+    "pulleysInTray": 3,
+    "rope": "has no pulley on the beam to go over, so the worker cannot pull it up from the ground",
+    "crate": "on the ground"
+   },
+   "proofScene": {
+    "view": "a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys",
+    "bricksInCrate": 4,
+    "workerCanPull": "2 bricks' worth",
+    "pulleysOnBeam": 1,
+    "pulleysOnCrate": 1,
+    "pulleysInTray": 1,
+    "rope": "reaches the worker; 2 strands hold the crate",
+    "crate": "up at the flag"
+   },
+   "missScene": {
+    "view": "a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys",
+    "bricksInCrate": 4,
+    "workerCanPull": "2 bricks' worth",
+    "pulleysOnBeam": 2,
+    "pulleysOnCrate": 0,
+    "pulleysInTray": 1,
+    "rope": "reaches the worker; 1 strand hold the crate",
+    "crate": "did not move: the worker could not pull it"
+   }
+  },
+  {
+   "params": {
+    "load": 4,
+    "strength": 1,
+    "pulleys": 4
+   },
+   "ask": "This worker can pull only one brick's worth. Help the worker lift the crate up to the flag.",
+   "goal": "Two pulleys ride on the crate and two hang on the beam: four strands share 4 bricks, 1 brick's worth each.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pulley-0",
+     "to": "#slot-f1"
+    },
+    {
+     "do": "drag",
+     "target": "#pulley-1",
+     "to": "#slot-f2"
+    },
+    {
+     "do": "drag",
+     "target": "#pulley-2",
+     "to": "#slot-m0"
+    },
+    {
+     "do": "drag",
+     "target": "#pulley-3",
+     "to": "#slot-m1"
+    },
+    {
+     "do": "click",
+     "target": "#pull"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pulley-0",
+     "to": "#slot-f1"
+    },
+    {
+     "do": "drag",
+     "target": "#pulley-1",
+     "to": "#slot-m0"
+    },
+    {
+     "do": "click",
+     "target": "#pull"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "scene": {
+    "view": "a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys",
+    "bricksInCrate": 4,
+    "workerCanPull": "1 bricks' worth",
+    "pulleysOnBeam": 0,
+    "pulleysOnCrate": 0,
+    "pulleysInTray": 4,
+    "rope": "has no pulley on the beam to go over, so the worker cannot pull it up from the ground",
+    "crate": "on the ground"
+   },
+   "proofScene": {
+    "view": "a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys",
+    "bricksInCrate": 4,
+    "workerCanPull": "1 bricks' worth",
+    "pulleysOnBeam": 2,
+    "pulleysOnCrate": 2,
+    "pulleysInTray": 0,
+    "rope": "reaches the worker; 4 strands hold the crate",
+    "crate": "up at the flag"
+   },
+   "missScene": {
+    "view": "a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys",
+    "bricksInCrate": 4,
+    "workerCanPull": "1 bricks' worth",
+    "pulleysOnBeam": 1,
+    "pulleysOnCrate": 1,
+    "pulleysInTray": 2,
+    "rope": "reaches the worker; 2 strands hold the crate",
+    "crate": "did not move: the worker could not pull it"
+   }
+  },
+  {
+   "params": {
+    "load": 4,
+    "strength": 2,
+    "pulleys": 4,
+    "liftM": 4,
+    "ropeM": 10
+   },
+   "ask": "The worker has only 10 m of rope. Lift the crate up to the flag.",
+   "goal": "Two strands hold the crate: 2 bricks' worth of pull and 2 x 4 = 8 m of rope, which fits in 10 m. Four strands would need 16 m.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pulley-0",
+     "to": "#slot-f1"
+    },
+    {
+     "do": "drag",
+     "target": "#pulley-1",
+     "to": "#slot-m0"
+    },
+    {
+     "do": "click",
+     "target": "#pull"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pulley-0",
+     "to": "#slot-f1"
+    },
+    {
+     "do": "drag",
+     "target": "#pulley-1",
+     "to": "#slot-f2"
+    },
+    {
+     "do": "drag",
+     "target": "#pulley-2",
+     "to": "#slot-m0"
+    },
+    {
+     "do": "drag",
+     "target": "#pulley-3",
+     "to": "#slot-m1"
+    },
+    {
+     "do": "click",
+     "target": "#pull"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "scene": {
+    "view": "a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys",
+    "bricksInCrate": 4,
+    "workerCanPull": "2 bricks' worth",
+    "pulleysOnBeam": 0,
+    "pulleysOnCrate": 0,
+    "pulleysInTray": 4,
+    "rope": "has no pulley on the beam to go over, so the worker cannot pull it up from the ground",
+    "crate": "on the ground",
+    "liftToFlag": "4 m",
+    "ropePulled": "0 m",
+    "ropeTheWorkerHas": "10 m"
+   },
+   "proofScene": {
+    "view": "a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys",
+    "bricksInCrate": 4,
+    "workerCanPull": "2 bricks' worth",
+    "pulleysOnBeam": 1,
+    "pulleysOnCrate": 1,
+    "pulleysInTray": 2,
+    "rope": "reaches the worker; 2 strands hold the crate",
+    "crate": "up at the flag",
+    "liftToFlag": "4 m",
+    "ropePulled": "8 m",
+    "ropeTheWorkerHas": "10 m"
+   },
+   "missScene": {
+    "view": "a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys",
+    "bricksInCrate": 4,
+    "workerCanPull": "2 bricks' worth",
+    "pulleysOnBeam": 2,
+    "pulleysOnCrate": 2,
+    "pulleysInTray": 0,
+    "rope": "reaches the worker; 4 strands hold the crate",
+    "crate": "stopped part way up",
+    "liftToFlag": "4 m",
+    "ropePulled": "10 m",
+    "ropeTheWorkerHas": "10 m"
+   }
+  },
+  {
+   "params": {
+    "load": 6,
+    "strength": 2,
+    "pulleys": 4,
+    "pulls": 1
+   },
+   "ask": "You get one pull. Build the crane so the worker lifts the crate up to the flag.",
+   "goal": "Four strands share 6 bricks, 1.5 bricks' worth each, which the worker can pull; two strands would need 3.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pulley-0",
+     "to": "#slot-f1"
+    },
+    {
+     "do": "drag",
+     "target": "#pulley-1",
+     "to": "#slot-f2"
+    },
+    {
+     "do": "drag",
+     "target": "#pulley-2",
+     "to": "#slot-m0"
+    },
+    {
+     "do": "drag",
+     "target": "#pulley-3",
+     "to": "#slot-m1"
+    },
+    {
+     "do": "click",
+     "target": "#pull"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pulley-0",
+     "to": "#slot-f1"
+    },
+    {
+     "do": "drag",
+     "target": "#pulley-1",
+     "to": "#slot-m0"
+    },
+    {
+     "do": "click",
+     "target": "#pull"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "scene": {
+    "view": "a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys",
+    "bricksInCrate": 6,
+    "workerCanPull": "2 bricks' worth",
+    "pulleysOnBeam": 0,
+    "pulleysOnCrate": 0,
+    "pulleysInTray": 4,
+    "rope": "has no pulley on the beam to go over, so the worker cannot pull it up from the ground",
+    "crate": "on the ground",
+    "pullsLeft": 1
+   },
+   "proofScene": {
+    "view": "a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys",
+    "bricksInCrate": 6,
+    "workerCanPull": "2 bricks' worth",
+    "pulleysOnBeam": 2,
+    "pulleysOnCrate": 2,
+    "pulleysInTray": 0,
+    "rope": "reaches the worker; 4 strands hold the crate",
+    "crate": "up at the flag",
+    "pullsLeft": 0
+   },
+   "missScene": {
+    "view": "a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys",
+    "bricksInCrate": 6,
+    "workerCanPull": "2 bricks' worth",
+    "pulleysOnBeam": 1,
+    "pulleysOnCrate": 1,
+    "pulleysInTray": 2,
+    "rope": "reaches the worker; 2 strands hold the crate",
+    "crate": "did not move: the worker could not pull it",
+    "pullsLeft": 0
+   }
+  }
+ ]
+}
