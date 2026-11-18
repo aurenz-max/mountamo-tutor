@@ -14,7 +14,7 @@
   "grade": "grade 3",
   "objective": "Use a pattern in an object's motion to predict its future motion: from where a thing was at equal times, tell whether it moves steadily, speeds up, slows down or swings back and forth, and where it will be next (SCI001-04 Patterns in Motion, grade 3)"
  },
- "source": "function Display({ params, lumina }) {\r\n  // A flash photo: a camera flashed at equal times and caught a moving thing at each flash, so the picture shows\r\n  // where it was at flash 1, 2, 3 and on. The child drags the see-through copy to where the thing will be at the\r\n  // asked flash. Positions are whole marks on a ruler (0-20). In 'swing' mode the thing is a pendulum bob and the\r\n  // marks run along its arc.\r\n  // params.mode: 'track' | 'swing'; params.thing: emoji; params.seen: positions at flashes 1..n;\r\n  // params.at: the flash number asked for; params.showNumbers: number the ruler marks.\r\n  const mode = params?.mode === 'swing' ? 'swing' : 'track';\r\n  const thing = typeof params?.thing === 'string' ? params.thing : '⚽';\r\n  const seen = Array.isArray(params?.seen) && params.seen.length ? params.seen : [0, 3, 6, 9];\r\n  const at = Number.isInteger(params?.at) ? params.at : seen.length + 1;\r\n  // Where the thing will be at the asked flash, worked out from the pattern in the photo. Track: the gap between\r\n  // flashes changes by the same amount each time (0 for steady speed). Swing: the positions repeat; find the\r\n  // shortest repeat and read the asked flash from it.\r\n  const extend = () => {\r\n    if (mode === 'swing') {\r\n      let period = seen.length;\r\n      for (let q = 1; q < seen.length; q++) if (seen.every((u, i) => i < q || u === seen[i - q])) { period = q; break; }\r\n      return seen[(at - 1) % period];\r\n    }\r\n    const xs = seen.slice();\r\n    while (xs.length < at) {\r\n      const n = xs.length, d1 = xs[n - 1] - xs[n - 2], d0 = n > 2 ? xs[n - 2] - xs[n - 3] : d1;\r\n      xs.push(xs[n - 1] + d1 + (d1 - d0));\r\n    }\r\n    return xs[at - 1];\r\n  };\r\n  const want = extend();\r\n  const showNumbers = params?.showNumbers !== false;\r\n\r\n  const W = 680, H = mode === 'swing' ? 470 : 360;\r\n  const X0 = 50, PER = 29, TRACK_Y = 230;\r\n  const PIV = { x: 340, y: 70 }, LEN = 300, SWING = 42;\r\n  const place = (u) => {\r\n    if (mode === 'track') return { x: X0 + u * PER, y: TRACK_Y };\r\n    const a = ((u - 10) / 10) * SWING * (Math.PI / 180);\r\n    return { x: PIV.x + LEN * Math.sin(a), y: PIV.y + LEN * Math.cos(a) };\r\n  };\r\n  const toMark = (p) => {\r\n    if (mode === 'track') return Math.max(0, Math.min(20, Math.round((p.x - X0) / PER)));\r\n    const a = Math.atan2(p.x - PIV.x, p.y - PIV.y) * (180 / Math.PI);\r\n    return Math.max(0, Math.min(20, Math.round((a / SWING) * 10 + 10)));\r\n  };\r\n\r\n  const TRAY = { x: 600, y: mode === 'swing' ? 90 : 90 };\r\n  const [ghost, setGhost] = useState(null); // a mark, or null while it sits in the tray\r\n  const [drag, setDrag] = useState(null);\r\n\r\n  useEffect(() => {\r\n    lumina.goal(ghost === want);\r\n    const s = {\r\n      view: 'a flash photo: the camera flashed at equal times and caught the ' + (mode === 'swing' ? 'swinging bob' : 'moving ' + thing) + ' at each flash, on a ruler of marks 0 to 20' + (mode === 'swing' ? ' that runs along the swing' : ''),\r\n      flashes: seen.map((u, i) => ({ flash: i + 1, atMark: u })),\r\n      askedFlash: at,\r\n      seeThroughCopy: ghost === null ? 'in its tray, not placed' : 'at mark ' + ghost,\r\n    };\r\n    if (!showNumbers) s.ruler = 'marks are not numbered';\r\n    lumina.scene(s);\r\n  }, [ghost]);\r\n\r\n  useEffect(() => {\r\n    if (!showNumbers) return;\r\n    // The two wrong rules a child brings to a flash photo: the last gap repeats (no change in speed), and the\r\n    // next flash is the one asked for (counting one step when the ask is further on).\r\n    const mis = [];\r\n    const n = seen.length, last = seen[n - 1], gap = last - seen[n - 2];\r\n    if (mode === 'track' && at === n + 1 && last + gap !== want && last + gap >= 0 && last + gap <= 20) mis.push({ says: last + gap, because: 'repeats the last gap, as if the speed never changes' });\r\n    lumina.answer(want, mis);\r\n  }, []);\r\n\r\n  const ghostAt = drag ? drag : ghost === null ? TRAY : place(ghost);\r\n\r\n  // Group flashes that landed on the same mark so their numbers share one label.\r\n  const byMark = {};\r\n  seen.forEach((u, i) => { (byMark[u] = byMark[u] || []).push(i + 1); });\r\n\r\n  const ticks = Array.from({ length: 21 }, (_, u) => u);\r\n  const tickEnd = (u, k) => {\r\n    const p = place(u);\r\n    if (mode === 'track') return { x1: p.x, y1: TRACK_Y + 26, x2: p.x, y2: TRACK_Y + 26 + k };\r\n    const q = { x: PIV.x + (LEN + 26) * Math.sin(((u - 10) / 10) * SWING * Math.PI / 180), y: PIV.y + (LEN + 26) * Math.cos(((u - 10) / 10) * SWING * Math.PI / 180) };\r\n    const r = { x: PIV.x + (LEN + 26 + k) * Math.sin(((u - 10) / 10) * SWING * Math.PI / 180), y: PIV.y + (LEN + 26 + k) * Math.cos(((u - 10) / 10) * SWING * Math.PI / 180) };\r\n    return { x1: q.x, y1: q.y, x2: r.x, y2: r.y };\r\n  };\r\n\r\n  return (\r\n    <Panel title=\"Flash Photo\" caption=\"Drag the see-through copy onto the ruler.\">\r\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}\r\n        onPointerMove={(e) => { if (drag) { const p = svgPoint(e.currentTarget, e); setDrag(p); } }}\r\n        onPointerUp={(e) => { if (!drag) return; const p = svgPoint(e.currentTarget, e); setDrag(null); setGhost(Math.hypot(p.x - TRAY.x, p.y - TRAY.y) < 40 ? null : toMark(p)); }}>\r\n        <rect width={W} height={H} fill=\"#0f172a\" />\r\n        <text x=\"24\" y=\"40\" fontSize=\"30\">📷</text>\r\n\r\n        {mode === 'track' && <rect x={X0 - 20} y={TRACK_Y + 22} width={20 * PER + 40} height=\"6\" rx=\"3\" fill=\"#475569\" />}\r\n        {mode === 'swing' && (\r\n          <g>\r\n            <rect x={PIV.x - 70} y={PIV.y - 14} width=\"140\" height=\"12\" rx=\"4\" fill=\"#64748b\" />\r\n            <path d={(() => { const a = place(0), b = place(20); return 'M ' + a.x + ' ' + a.y + ' A ' + LEN + ' ' + LEN + ' 0 0 0 ' + b.x + ' ' + b.y; })()} fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 8\" />\r\n          </g>\r\n        )}\r\n        {ticks.map((u) => {\r\n          const t = tickEnd(u, u % 5 === 0 ? 14 : 8);\r\n          const lab = mode === 'track' ? { x: t.x2, y: t.y2 + 16 } : { x: t.x2 + (t.x2 - PIV.x) * 0.06, y: t.y2 + 16 };\r\n          return (\r\n            <g key={u}>\r\n              <line {...t} stroke=\"#94a3b8\" strokeWidth={u % 5 === 0 ? 2.5 : 1.5} />\r\n              {showNumbers && <text x={lab.x} y={lab.y} fill=\"#94a3b8\" fontSize=\"12\" textAnchor=\"middle\">{u}</text>}\r\n            </g>\r\n          );\r\n        })}\r\n\r\n        {Object.keys(byMark).map((k) => {\r\n          const u = Number(k), p = place(u);\r\n          return (\r\n            <g key={'f' + k}>\r\n              {mode === 'swing' && <line x1={PIV.x} y1={PIV.y} x2={p.x} y2={p.y} stroke=\"#64748b\" strokeWidth=\"1.5\" strokeOpacity=\"0.6\" />}\r\n              <text x={p.x} y={p.y + 11} fontSize=\"30\" textAnchor=\"middle\">{thing}</text>\r\n              <text x={p.x} y={p.y - 24} fill=\"#e2e8f0\" fontSize=\"14\" fontWeight=\"700\" textAnchor=\"middle\">{byMark[k].join(', ')}</text>\r\n            </g>\r\n          );\r\n        })}\r\n\r\n        <rect x={TRAY.x - 34} y={TRAY.y - 34} width=\"68\" height=\"68\" rx=\"12\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\r\n        {mode === 'swing' && ghost !== null && !drag && <line x1={PIV.x} y1={PIV.y} x2={ghostAt.x} y2={ghostAt.y} stroke=\"#22d3ee\" strokeWidth=\"1.5\" strokeOpacity=\"0.6\" />}\r\n        <g id=\"copy\" style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={(e) => { e.preventDefault(); const p = svgPoint(e.currentTarget.ownerSVGElement, e); setDrag(p); }}>\r\n          <circle cx={ghostAt.x} cy={ghostAt.y} r=\"26\" fill=\"#1e293b\" fillOpacity=\"0.4\" stroke=\"#22d3ee\" strokeWidth=\"2\" strokeDasharray=\"4 4\" />\r\n          <text x={ghostAt.x} y={ghostAt.y + 11} fontSize=\"30\" textAnchor=\"middle\" opacity=\"0.45\">{thing}</text>\r\n          <text x={ghostAt.x} y={ghostAt.y - (ghost !== null && !drag && byMark[ghost] ? 46 : 30)} fill=\"#22d3ee\" fontSize=\"14\" fontWeight=\"700\" textAnchor=\"middle\">{at}</text>\r\n        </g>\r\n        {Array.from({ length: 21 }, (_, u) => { const p = place(u); return <circle key={'m' + u} id={'mark-' + u} cx={p.x} cy={p.y} r=\"1\" fill=\"transparent\" pointerEvents=\"none\" />; })}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "source": "function Display({ params, lumina }) {\r\n  // A flash photo: a camera flashed at equal times and caught a moving thing at each flash, so the picture shows\r\n  // where it was at flash 1, 2, 3 and on. The child drags the see-through copy to where the thing will be at the\r\n  // asked flash. Positions are whole marks on a ruler (0-20). In 'swing' mode the thing is a pendulum bob and the\r\n  // marks run along its arc.\r\n  // params.mode: 'track' | 'swing'; params.thing: emoji; params.seen: positions at flashes 1..n;\r\n  // params.at: the flash number asked for; params.showNumbers: number the ruler marks.\r\n  const mode = params?.mode === 'swing' ? 'swing' : 'track';\r\n  const thing = typeof params?.thing === 'string' ? params.thing : '⚽';\r\n  const seen = Array.isArray(params?.seen) && params.seen.length ? params.seen : [0, 3, 6, 9];\r\n  const at = Number.isInteger(params?.at) ? params.at : seen.length + 1;\r\n  // Where the thing will be at the asked flash, worked out from the pattern in the photo. Track: the gap between\r\n  // flashes changes by the same amount each time (0 for steady speed). Swing: the positions repeat; find the\r\n  // shortest repeat and read the asked flash from it.\r\n  const extend = () => {\r\n    if (mode === 'swing') {\r\n      let period = seen.length;\r\n      for (let q = 1; q < seen.length; q++) if (seen.every((u, i) => i < q || u === seen[i - q])) { period = q; break; }\r\n      return seen[(at - 1) % period];\r\n    }\r\n    const xs = seen.slice();\r\n    while (xs.length < at) {\r\n      const n = xs.length, d1 = xs[n - 1] - xs[n - 2], d0 = n > 2 ? xs[n - 2] - xs[n - 3] : d1;\r\n      xs.push(xs[n - 1] + d1 + (d1 - d0));\r\n    }\r\n    return xs[at - 1];\r\n  };\r\n  const want = extend();\r\n  const showNumbers = params?.showNumbers !== false;\r\n\r\n  const W = 680, H = mode === 'swing' ? 470 : 360;\r\n  const X0 = 50, PER = 29, TRACK_Y = 230;\r\n  const PIV = { x: 340, y: 70 }, LEN = 300, SWING = 42;\r\n  const place = (u) => {\r\n    if (mode === 'track') return { x: X0 + u * PER, y: TRACK_Y };\r\n    const a = ((u - 10) / 10) * SWING * (Math.PI / 180);\r\n    return { x: PIV.x + LEN * Math.sin(a), y: PIV.y + LEN * Math.cos(a) };\r\n  };\r\n  const toMark = (p) => {\r\n    if (mode === 'track') return Math.max(0, Math.min(20, Math.round((p.x - X0) / PER)));\r\n    const a = Math.atan2(p.x - PIV.x, p.y - PIV.y) * (180 / Math.PI);\r\n    return Math.max(0, Math.min(20, Math.round((a / SWING) * 10 + 10)));\r\n  };\r\n\r\n  const TRAY = { x: 600, y: mode === 'swing' ? 90 : 90 };\r\n  const [ghost, setGhost] = useState(null); // a mark, or null while it sits in the tray\r\n  const [drag, setDrag] = useState(null);\r\n\r\n  useEffect(() => {\r\n    // On the swing a bob's place along the arc is hard to set to one exact mark, and the idea is which end (or the\r\n    // bottom) it swings to, so one mark either side counts. On the track the misses are one mark off (the last gap\r\n    // repeated), so the mark must be exact.\r\n    lumina.goal(ghost !== null && (mode === 'swing' ? Math.abs(ghost - want) <= 1 : ghost === want));\r\n    const s = {\r\n      view: 'a flash photo: the camera flashed at equal times and caught the ' + (mode === 'swing' ? 'swinging bob' : 'moving ' + thing) + ' at each flash, on a ruler of marks 0 to 20' + (mode === 'swing' ? ' that runs along the swing' : ''),\r\n      flashes: seen.map((u, i) => ({ flash: i + 1, atMark: u })),\r\n      askedFlash: at,\r\n      seeThroughCopy: ghost === null ? 'in its tray, not placed' : 'at mark ' + ghost,\r\n    };\r\n    if (!showNumbers) s.ruler = 'marks are not numbered';\r\n    lumina.scene(s);\r\n  }, [ghost]);\r\n\r\n  useEffect(() => {\r\n    if (!showNumbers) return;\r\n    // The two wrong rules a child brings to a flash photo: the last gap repeats (no change in speed), and the\r\n    // next flash is the one asked for (counting one step when the ask is further on).\r\n    const mis = [];\r\n    const n = seen.length, last = seen[n - 1], gap = last - seen[n - 2];\r\n    if (mode === 'track' && at === n + 1 && last + gap !== want && last + gap >= 0 && last + gap <= 20) mis.push({ says: last + gap, because: 'repeats the last gap, as if the speed never changes' });\r\n    lumina.answer(want, mis);\r\n  }, []);\r\n\r\n  const ghostAt = drag ? drag : ghost === null ? TRAY : place(ghost);\r\n\r\n  // Group flashes that landed on the same mark so their numbers share one label.\r\n  const byMark = {};\r\n  seen.forEach((u, i) => { (byMark[u] = byMark[u] || []).push(i + 1); });\r\n\r\n  const ticks = Array.from({ length: 21 }, (_, u) => u);\r\n  const tickEnd = (u, k) => {\r\n    const p = place(u);\r\n    if (mode === 'track') return { x1: p.x, y1: TRACK_Y + 26, x2: p.x, y2: TRACK_Y + 26 + k };\r\n    const q = { x: PIV.x + (LEN + 26) * Math.sin(((u - 10) / 10) * SWING * Math.PI / 180), y: PIV.y + (LEN + 26) * Math.cos(((u - 10) / 10) * SWING * Math.PI / 180) };\r\n    const r = { x: PIV.x + (LEN + 26 + k) * Math.sin(((u - 10) / 10) * SWING * Math.PI / 180), y: PIV.y + (LEN + 26 + k) * Math.cos(((u - 10) / 10) * SWING * Math.PI / 180) };\r\n    return { x1: q.x, y1: q.y, x2: r.x, y2: r.y };\r\n  };\r\n\r\n  return (\r\n    <Panel title=\"Flash Photo\" caption=\"Drag the see-through copy onto the ruler.\">\r\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}\r\n        onPointerMove={(e) => { if (drag) { const p = svgPoint(e.currentTarget, e); setDrag(p); } }}\r\n        onPointerUp={(e) => { if (!drag) return; const p = svgPoint(e.currentTarget, e); setDrag(null); setGhost(Math.hypot(p.x - TRAY.x, p.y - TRAY.y) < 40 ? null : toMark(p)); }}>\r\n        <rect width={W} height={H} fill=\"#0f172a\" />\r\n        <text x=\"24\" y=\"40\" fontSize=\"30\">📷</text>\r\n\r\n        {mode === 'track' && <rect x={X0 - 20} y={TRACK_Y + 22} width={20 * PER + 40} height=\"6\" rx=\"3\" fill=\"#475569\" />}\r\n        {mode === 'swing' && (\r\n          <g>\r\n            <rect x={PIV.x - 70} y={PIV.y - 14} width=\"140\" height=\"12\" rx=\"4\" fill=\"#64748b\" />\r\n            <path d={(() => { const a = place(0), b = place(20); return 'M ' + a.x + ' ' + a.y + ' A ' + LEN + ' ' + LEN + ' 0 0 0 ' + b.x + ' ' + b.y; })()} fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 8\" />\r\n          </g>\r\n        )}\r\n        {ticks.map((u) => {\r\n          const t = tickEnd(u, u % 5 === 0 ? 14 : 8);\r\n          const lab = mode === 'track' ? { x: t.x2, y: t.y2 + 16 } : { x: t.x2 + (t.x2 - PIV.x) * 0.06, y: t.y2 + 16 };\r\n          return (\r\n            <g key={u}>\r\n              <line {...t} stroke=\"#94a3b8\" strokeWidth={u % 5 === 0 ? 2.5 : 1.5} />\r\n              {showNumbers && <text x={lab.x} y={lab.y} fill=\"#94a3b8\" fontSize=\"12\" textAnchor=\"middle\">{u}</text>}\r\n            </g>\r\n          );\r\n        })}\r\n\r\n        {Object.keys(byMark).map((k) => {\r\n          const u = Number(k), p = place(u);\r\n          return (\r\n            <g key={'f' + k}>\r\n              {mode === 'swing' && <line x1={PIV.x} y1={PIV.y} x2={p.x} y2={p.y} stroke=\"#64748b\" strokeWidth=\"1.5\" strokeOpacity=\"0.6\" />}\r\n              <text x={p.x} y={p.y + 11} fontSize=\"30\" textAnchor=\"middle\">{thing}</text>\r\n              <text x={p.x} y={p.y - 24} fill=\"#e2e8f0\" fontSize=\"14\" fontWeight=\"700\" textAnchor=\"middle\">{byMark[k].join(', ')}</text>\r\n            </g>\r\n          );\r\n        })}\r\n\r\n        <rect x={TRAY.x - 34} y={TRAY.y - 34} width=\"68\" height=\"68\" rx=\"12\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\r\n        {mode === 'swing' && ghost !== null && !drag && <line x1={PIV.x} y1={PIV.y} x2={ghostAt.x} y2={ghostAt.y} stroke=\"#22d3ee\" strokeWidth=\"1.5\" strokeOpacity=\"0.6\" />}\r\n        <g id=\"copy\" style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={(e) => { e.preventDefault(); const p = svgPoint(e.currentTarget.ownerSVGElement, e); setDrag(p); }}>\r\n          <circle cx={ghostAt.x} cy={ghostAt.y} r=\"26\" fill=\"#1e293b\" fillOpacity=\"0.4\" stroke=\"#22d3ee\" strokeWidth=\"2\" strokeDasharray=\"4 4\" />\r\n          <text x={ghostAt.x} y={ghostAt.y + 11} fontSize=\"30\" textAnchor=\"middle\" opacity=\"0.45\">{thing}</text>\r\n          <text x={ghostAt.x} y={ghostAt.y - (ghost !== null && !drag && byMark[ghost] ? 46 : 30)} fill=\"#22d3ee\" fontSize=\"14\" fontWeight=\"700\" textAnchor=\"middle\">{at}</text>\r\n        </g>\r\n        {Array.from({ length: 21 }, (_, u) => { const p = place(u); return <circle key={'m' + u} id={'mark-' + u} cx={p.x} cy={p.y} r=\"1\" fill=\"transparent\" pointerEvents=\"none\" />; })}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
  "problems": [
   {
    "params": {
@@ -337,27 +337,27 @@
     "thing": "🔴",
     "seen": [
      2,
-     8,
-     14,
-     8,
+     10,
+     18,
+     10,
      2
     ],
     "at": 7
    },
    "ask": "The camera flashed 5 times as the pendulum swung. Put the copy where the bob will be at flash 7.",
-   "goal": "The swing repeats every 4 flashes (2, 8, 14, 8), so flash 6 is at 8 and flash 7 at 14, the far end.",
+   "goal": "A pendulum swings evenly about its lowest point (mark 10): 2, 10, 18, 10 and again, so flash 6 is at the bottom and flash 7 at the right end, mark 18 (one mark either side counts).",
    "proof": [
     {
      "do": "drag",
      "target": "#copy",
-     "to": "#mark-14"
+     "to": "#mark-18"
     }
    ],
    "miss": [
     {
      "do": "drag",
      "target": "#copy",
-     "to": "#mark-8"
+     "to": "#mark-10"
     }
    ],
    "scene": {
@@ -369,15 +369,15 @@
      },
      {
       "flash": 2,
-      "atMark": 8
+      "atMark": 10
      },
      {
       "flash": 3,
-      "atMark": 14
+      "atMark": 18
      },
      {
       "flash": 4,
-      "atMark": 8
+      "atMark": 10
      },
      {
       "flash": 5,
@@ -396,15 +396,15 @@
      },
      {
       "flash": 2,
-      "atMark": 8
+      "atMark": 10
      },
      {
       "flash": 3,
-      "atMark": 14
+      "atMark": 18
      },
      {
       "flash": 4,
-      "atMark": 8
+      "atMark": 10
      },
      {
       "flash": 5,
@@ -412,7 +412,7 @@
      }
     ],
     "askedFlash": 7,
-    "seeThroughCopy": "at mark 14"
+    "seeThroughCopy": "at mark 18"
    },
    "missScene": {
     "view": "a flash photo: the camera flashed at equal times and caught the swinging bob at each flash, on a ruler of marks 0 to 20 that runs along the swing",
@@ -423,15 +423,15 @@
      },
      {
       "flash": 2,
-      "atMark": 8
+      "atMark": 10
      },
      {
       "flash": 3,
-      "atMark": 14
+      "atMark": 18
      },
      {
       "flash": 4,
-      "atMark": 8
+      "atMark": 10
      },
      {
       "flash": 5,
@@ -439,10 +439,10 @@
      }
     ],
     "askedFlash": 7,
-    "seeThroughCopy": "at mark 8"
+    "seeThroughCopy": "at mark 10"
    },
    "spoken": {
-    "answer": 14
+    "answer": 18
    }
   },
   {

@@ -47,7 +47,10 @@ function Display({ params, lumina }) {
   const [drag, setDrag] = useState(null);
 
   useEffect(() => {
-    lumina.goal(ghost === want);
+    // On the swing a bob's place along the arc is hard to set to one exact mark, and the idea is which end (or the
+    // bottom) it swings to, so one mark either side counts. On the track the misses are one mark off (the last gap
+    // repeated), so the mark must be exact.
+    lumina.goal(ghost !== null && (mode === 'swing' ? Math.abs(ghost - want) <= 1 : ghost === want));
     const s = {
       view: 'a flash photo: the camera flashed at equal times and caught the ' + (mode === 'swing' ? 'swinging bob' : 'moving ' + thing) + ' at each flash, on a ruler of marks 0 to 20' + (mode === 'swing' ? ' that runs along the swing' : ''),
       flashes: seen.map((u, i) => ({ flash: i + 1, atMark: u })),
