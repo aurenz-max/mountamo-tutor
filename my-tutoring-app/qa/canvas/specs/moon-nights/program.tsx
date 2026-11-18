@@ -7,16 +7,19 @@ function Display({ params, lumina }) {
   // params.tonight: tonight's look (0-7); params.before: looks of earlier nights, oldest first (may be empty);
   // params.steps: how many looks ahead the child must set (1 = the next look, 2 = about a week);
   // params.laterLabel: the name on the last card; params.showLook: false hides the last card's Moon (the child
-  // places the Moon from the picture above); params.showWay: true draws the arrow for the way the Moon goes.
+  // places the Moon from the picture above); params.showWay: false hides the arrow for the way the Moon goes.
+  // The space view marks the half of the Moon that faces Earth (dashed outline) and a sight line from Earth: the
+  // bright part inside that outline is the shape on the night card. Week marks sit every quarter of the path from
+  // tonight's place (the Moon goes round in about 4 weeks).
   const tonight = Number.isInteger(params?.tonight) ? ((params.tonight % 8) + 8) % 8 : 3;
   const before = Array.isArray(params?.before) ? params.before.slice(-3).map((n) => ((n % 8) + 8) % 8) : [];
   const steps = Number.isInteger(params?.steps) && params.steps > 0 ? params.steps : 1;
   const laterLabel = typeof params?.laterLabel === 'string' ? params.laterLabel : 'next';
   const showLook = params?.showLook !== false;
-  const showWay = params?.showWay === true;
+  const showWay = params?.showWay !== false;
 
-  const W = 680, H = 480;
-  const EX = 380, EY = 330, ORBIT = 112, MOON_R = 18;
+  const W = 680, H = 500;
+  const EX = 380, EY = 330, ORBIT = 112, MOON_R = 22;
   const want = (tonight + steps) % 8;
 
   // Position on the path, in degrees counterclockwise from the Sun side (left). Look p sits at p * 45.
@@ -51,6 +54,8 @@ function Display({ params, lumina }) {
     };
     s.lastCardMoon = showLook && moved ? LOOK_WORDS[look] : 'a question mark';
     if (showWay) s.arrow = 'the Moon goes round Earth the way the arrow points';
+    s.moonOutline = 'a dashed outline on the Moon marks the half that faces Earth';
+    s.weekMarks = 'marks on the path at 1, 2 and 3 weeks on from where the Moon is tonight, going the way the Moon goes';
     lumina.scene(s);
   }, [deg, moved]);
 
@@ -95,7 +100,9 @@ function Display({ params, lumina }) {
 
   // The lit half faces the Sun (left): the right half of each body is dark.
   const half = (r) => 'M 0 ' + -r + ' A ' + r + ' ' + r + ' 0 0 0 0 ' + r + ' Z';
-  const arrowAt = at(300, ORBIT + 22), arrowTo = at(325, ORBIT + 22);
+  const arrowAt = at(tonight * 45 + 20, ORBIT - 40), arrowTo = at(tonight * 45 + 50, ORBIT - 40);
+  const weeks = [1, 2, 3].map((k) => ({ k, a: tonight * 45 + k * 90 }));
+  const toEarth = (Math.atan2(EY - moon.y, EX - moon.x) * 180) / Math.PI;
 
   return (
     <Panel title="Moon Nights" caption="Drag the Moon along its path around Earth.">
@@ -126,6 +133,16 @@ function Display({ params, lumina }) {
         </g>
 
         <circle cx={EX} cy={EY} r={ORBIT} fill="none" stroke="#475569" strokeWidth="2.5" strokeDasharray="6 8" />
+        {weeks.map((w) => {
+          const a = at(w.a, ORBIT - 10), b = at(w.a, ORBIT + 10), lab = at(w.a, ORBIT + 32);
+          return (
+            <g key={w.k} pointerEvents="none">
+              <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#fbbf24" strokeWidth="3" />
+              <text x={lab.x} y={lab.y + 5} fill="#fbbf24" fontSize="13" fontWeight="600" textAnchor={lab.x > EX + 20 ? 'start' : lab.x < EX - 20 ? 'end' : 'middle'}>{w.k === 1 ? '1 week' : w.k + ' weeks'}</text>
+            </g>
+          );
+        })}
+        <line x1={EX} y1={EY} x2={moon.x} y2={moon.y} stroke="#22d3ee" strokeOpacity="0.4" strokeWidth="2" strokeDasharray="4 6" pointerEvents="none" />
         {showWay && (
           <line id="way-arrow" x1={arrowAt.x} y1={arrowAt.y} x2={arrowTo.x} y2={arrowTo.y} stroke="#22d3ee" strokeWidth="3" markerEnd="url(#arrow-head)" />
         )}
@@ -149,8 +166,10 @@ function Display({ params, lumina }) {
         <Handle id="moon" x={moon.x} y={moon.y} r={26} onDrag={drag} onDrop={drop}>
           <circle cx="0" cy="0" r={MOON_R} fill="#1f2937" stroke="#cbd5e1" strokeWidth="2" />
           <path d={half(MOON_R)} fill="#f1f5f9" />
+          <g transform={'rotate(' + toEarth + ')'}>
+            <path d={'M 0 ' + -(MOON_R + 5) + ' A ' + (MOON_R + 5) + ' ' + (MOON_R + 5) + ' 0 0 1 0 ' + (MOON_R + 5) + ' Z'} fill="#22d3ee" fillOpacity="0.14" stroke="#22d3ee" strokeWidth="2" strokeDasharray="4 3" />
+          </g>
         </Handle>
-        <text x={moon.x} y={moon.y - 30} fill="#cbd5e1" fontSize="15" fontWeight="600" textAnchor="middle" pointerEvents="none">Moon</text>
       </svg>
     </Panel>
   );
