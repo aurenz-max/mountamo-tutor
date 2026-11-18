@@ -279,6 +279,7 @@ class AuthoringService:
                     "unit_title": request.unit_title,
                     "unit_order": request.unit_order,
                     "description": request.unit_description,
+                    "strand": request.strand,
                     # Authoring metadata
                     "preview_id": preview_id,
                     "status": "pending",
