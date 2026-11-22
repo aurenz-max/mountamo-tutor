@@ -1,0 +1,855 @@
+[
+ {
+  "id": "bead-rack",
+  "title": "Bead Rack",
+  "modality": "manipulate",
+  "subject": "math",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "idea": "Numbers to 20 are built from fives and tens, so a number can be shown in one push instead of counted one by one.",
+  "hands": "Slide beads across a two-row, 20-bead rack (5 red then 5 white per row) to show a number, using as few pushes as possible.",
+  "draws": "Nearest is ten-frame / counting-board, which place counters one at a time. The rack counts pushes, so grabbing 7 as 5-and-2 in one push is visible work; counting by ones is a different, longer record.",
+  "ladder": [
+   "Show 7 in one push (top row)",
+   "Show 13 in two pushes (10 and 3)",
+   "Show 8 and 7 on two rows, then make the total readable as 10 + 5 by moving beads",
+   "Rack hidden after a 2-second flash: build what was shown"
+  ],
+  "miss": "Pushes beads one at a time (7 pushes) or pushes 7 from the wrong end so the five-group is split.",
+  "goal": "Beads on the left equal the target and pushes <= the problem's limit.",
+  "nearest": "ten-frame, counting-board, dot-cards",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='14' y='30' width='212' height='100' rx='8' stroke='#a16207' stroke-width='4'/><path d='M14 62 h212 M14 98 h212' stroke='#94a3b8' stroke-width='2'/><g stroke='none'><g fill='#ef4444'><circle cx='30' cy='62' r='8'/><circle cx='47' cy='62' r='8'/><circle cx='64' cy='62' r='8'/><circle cx='81' cy='62' r='8'/><circle cx='98' cy='62' r='8'/></g><g fill='#f8fafc'><circle cx='115' cy='62' r='8'/><circle cx='132' cy='62' r='8'/><circle cx='176' cy='62' r='8'/><circle cx='193' cy='62' r='8'/><circle cx='210' cy='62' r='8'/></g><g fill='#ef4444'><circle cx='142' cy='98' r='8'/><circle cx='159' cy='98' r='8'/><circle cx='176' cy='98' r='8'/><circle cx='193' cy='98' r='8'/><circle cx='210' cy='98' r='8'/></g></g><circle cx='132' cy='62' r='11' stroke='#38bdf8' stroke-width='2.5'/><path d='M150 62 h-8 m4-4 l-4 4 l4 4' stroke='#38bdf8'/><rect x='14' y='138' width='60' height='16' rx='4' fill='#0b1220' stroke='#475569'/><text x='20' y='150' fill='#e2e8f0' stroke='none' font-size='9'>pushes: 1</text></svg>"
+ },
+ {
+  "id": "jug-pour",
+  "title": "Two Jugs",
+  "modality": "pour-weigh",
+  "subject": "math",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "Addition and subtraction as composing and taking apart measures: 5 cups and 3 cups make 8, and 5 take away 3 leaves 2.",
+  "hands": "Fill, pour and empty a 5-cup and a 3-cup jug at a tap to put exactly the target amount in a pot.",
+  "draws": "Nearest is a number bond with numbers. Here the child must find the action that leaves the amount (pour the 5 into the 3, keep what is left), so subtraction is a physical remainder in a jug.",
+  "ladder": [
+   "Put 8 cups in the pot (5 then 3)",
+   "Put 2 cups in the pot (5 minus 3)",
+   "Put 1 cup (3+3 into 5 leaves 1)",
+   "Put 4 cups with a 7 and a 3 jug, jug marks hidden"
+  ],
+  "miss": "Fills the 5-cup jug and pours it into the pot for a target of 4 (close enough), or pours both jugs for 2.",
+  "goal": "Pot holds exactly the target and both jugs' water came from the tap (no free water).",
+  "nearest": "number-bond, measure-lab",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M20 20 h30 v12' stroke='#94a3b8' stroke-width='5'/><path d='M50 36 q-4 8 0 12 q4-4 0-12z' fill='#38bdf8' stroke='none'/><path d='M30 60 v80 h44 v-80' stroke='#e2e8f0' stroke-width='2'/><rect x='32' y='92' width='40' height='46' fill='#38bdf8' stroke='none' opacity='.7'/><g stroke='#94a3b8'><path d='M74 124 h6 M74 108 h6 M74 92 h6 M74 76 h6 M74 60 h6'/></g><text x='44' y='156' fill='#94a3b8' stroke='none' font-size='9'>5</text><path d='M106 92 v48 h36 v-48' stroke='#e2e8f0' stroke-width='2'/><g stroke='#94a3b8'><path d='M142 124 h6 M142 108 h6 M142 92 h6'/></g><text x='120' y='156' fill='#94a3b8' stroke='none' font-size='9'>3</text><path d='M78 70 q20-20 34 16' stroke='#38bdf8' stroke-dasharray='4 3'/><circle cx='78' cy='70' r='6' fill='#38bdf8' stroke='none'/><path d='M176 100 q0 40 24 40 q24 0 24-40z' fill='#57534e' stroke='none'/><path d='M170 100 h60' stroke='#a8a29e' stroke-width='3'/><rect x='176' y='60' width='48' height='24' rx='5' fill='#0b1220' stroke='#475569'/><text x='182' y='76' fill='#e2e8f0' stroke='none' font-size='9'>needs 4</text></svg>"
+ },
+ {
+  "id": "rod-trains",
+  "title": "Rod Trains",
+  "modality": "manipulate",
+  "subject": "math",
+  "grades": [
+   "1",
+   "2"
+  ],
+  "idea": "Number as length: two rods end to end make a train as long as one rod, and every number has several ways to be made.",
+  "hands": "Drag coloured rods (lengths 1-10, no numerals on later problems) into a track to make a train exactly as long as a given rod.",
+  "draws": "Nearest is number-bond. Rods show the parts as lengths that line up against the whole, so 'too long' and 'too short' are seen, not computed.",
+  "ladder": [
+   "Build a staircase 1 to 5 (each step one longer)",
+   "Make a train as long as the orange 10 rod with two rods",
+   "Fill four tracks under the 10 with four different pairs",
+   "Same with rods unlabelled and the whole a 7"
+  ],
+  "miss": "Uses the same pair twice (3+7 and 7+3 as different) or picks two rods that look close but overhang.",
+  "goal": "Each track's rod lengths sum to the whole; on the ways problem all pairs are distinct.",
+  "nearest": "number-bond, bar-model",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='20' y='24' width='160' height='20' fill='#f97316' stroke='none'/><path d='M20 52 v8 M180 52 v8' stroke='#94a3b8'/><rect x='20' y='66' width='160' height='20' stroke='#e2e8f0' stroke-dasharray='4 3'/><rect x='20' y='66' width='80' height='20' fill='#fde047' stroke='none'/><rect x='100' y='66' width='48' height='20' fill='#22c55e' stroke='none'/><circle cx='148' cy='76' r='6' fill='#38bdf8' stroke='none'/><rect x='8' y='108' width='224' height='44' rx='6' fill='#1e293b' stroke='#334155'/><g stroke='none'><rect x='16' y='118' width='16' height='14' fill='#f8fafc'/><rect x='38' y='118' width='32' height='14' fill='#ef4444'/><rect x='76' y='118' width='48' height='14' fill='#22c55e'/><rect x='130' y='118' width='64' height='14' fill='#a855f7'/><rect x='16' y='136' width='80' height='12' fill='#fde047'/><rect x='102' y='136' width='96' height='12' fill='#15803d'/></g></svg>"
+ },
+ {
+  "id": "robot-track",
+  "title": "Robot Track",
+  "modality": "program",
+  "subject": "math",
+  "grades": [
+   "1",
+   "2"
+  ],
+  "idea": "Adding and taking away are moves with a direction, and a sequence of moves can be planned and undone.",
+  "hands": "Put move cards (+3, -2, +10) into the robot's program slots, press Run, and watch it walk a numbered track.",
+  "draws": "Nearest is number-line hops. Here the plan is written before the run, so the child predicts the end; cards can be reordered to show order does not change the end.",
+  "ladder": [
+   "From 4 to 9 with one card",
+   "From 4 to 9 with exactly two cards",
+   "From 15 to 8 (needs a minus)",
+   "From 23 to 47 with three cards, using a +10"
+  ],
+  "miss": "Uses +5 to go from 15 to 8 (direction ignored) or counts the starting square as a step (off by one).",
+  "goal": "Program's sum lands on the target and the card count matches the slot count.",
+  "nearest": "number-line, skip-counting-runner",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><line x1='10' y1='70' x2='230' y2='70' stroke='#94a3b8' stroke-width='3'/><g stroke='#94a3b8'><path d='M20 64 v12 M40 64 v12 M60 64 v12 M80 64 v12 M100 64 v12 M120 64 v12 M140 64 v12 M160 64 v12 M180 64 v12 M200 64 v12 M220 64 v12'/></g><g fill='#94a3b8' stroke='none' font-size='8'><text x='17' y='90'>0</text><text x='116' y='90'>5</text><text x='214' y='90'>10</text></g><rect x='30' y='40' width='20' height='22' rx='4' fill='#38bdf8' stroke='none'/><circle cx='36' cy='48' r='2.5' fill='#0f172a' stroke='none'/><circle cx='44' cy='48' r='2.5' fill='#0f172a' stroke='none'/><path d='M180 64 v-28 l14 6 l-14 6' stroke='#e2e8f0' fill='#22c55e'/><g stroke='#e2e8f0' stroke-dasharray='4 3'><rect x='10' y='104' width='36' height='22' rx='4'/><rect x='52' y='104' width='36' height='22' rx='4'/><rect x='94' y='104' width='36' height='22' rx='4'/></g><g><rect x='10' y='134' width='36' height='20' rx='4' fill='#334155'/><rect x='52' y='134' width='36' height='20' rx='4' fill='#334155'/><rect x='94' y='134' width='36' height='20' rx='4' fill='#334155'/></g><g fill='#e2e8f0' stroke='none' font-size='10'><text x='20' y='148'>+3</text><text x='63' y='148'>-2</text><text x='102' y='148'>+10</text></g><rect x='190' y='116' width='42' height='24' rx='6' fill='#334155'/><text x='201' y='132' fill='#e2e8f0' stroke='none' font-size='10'>Run</text></svg>"
+ },
+ {
+  "id": "take-away-stones",
+  "title": "Last Stone",
+  "modality": "game",
+  "subject": "math",
+  "grades": [
+   "3",
+   "4"
+  ],
+  "idea": "A remainder controls the game: taking 1-3 stones, the player who leaves a multiple of 4 wins.",
+  "hands": "Play against a fixed computer player, taking 1, 2 or 3 stones from a pile; whoever takes the last stone wins.",
+  "draws": "Nearest is a remainder worksheet. The game makes multiples of 4 matter before they are named; later problems ask for the winning first move.",
+  "ladder": [
+   "Pile of 5: make your move (take 1)",
+   "Pile of 9: make your move",
+   "Pile of 14: win the whole game",
+   "Take 1-4 stones, pile 17 (now multiples of 5)"
+  ],
+  "miss": "Takes the most stones every turn (3), which leaves 2 on a pile of 5.",
+  "goal": "After the child's move the pile is a multiple of (max take + 1); on the full-game problem the child took the last stone.",
+  "nearest": "remainder-depot, frog-pond",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><g fill='#a8a29e' stroke='none'><ellipse cx='60' cy='70' rx='12' ry='9'/><ellipse cx='88' cy='66' rx='12' ry='9'/><ellipse cx='116' cy='72' rx='12' ry='9'/><ellipse cx='144' cy='66' rx='12' ry='9'/><ellipse cx='172' cy='70' rx='12' ry='9'/><ellipse cx='74' cy='92' rx='12' ry='9'/><ellipse cx='102' cy='94' rx='12' ry='9'/><ellipse cx='130' cy='92' rx='12' ry='9'/><ellipse cx='158' cy='94' rx='12' ry='9'/></g><ellipse cx='172' cy='70' rx='15' ry='12' stroke='#38bdf8' stroke-width='2.5'/><ellipse cx='158' cy='94' rx='15' ry='12' stroke='#38bdf8' stroke-width='2.5'/><g><rect x='20' y='124' width='50' height='26' rx='6' fill='#334155'/><rect x='76' y='124' width='50' height='26' rx='6' fill='#334155'/><rect x='132' y='124' width='50' height='26' rx='6' fill='#334155'/></g><g fill='#e2e8f0' stroke='none' font-size='9'><text x='30' y='140'>take 1</text><text x='86' y='140'>take 2</text><text x='142' y='140'>take 3</text></g><rect x='20' y='14' width='90' height='26' rx='5' fill='#0b1220' stroke='#475569'/><text x='28' y='31' fill='#e2e8f0' stroke='none' font-size='9'>your turn: 9 left</text><rect x='196' y='14' width='30' height='30' rx='6' fill='#475569' stroke='none'/><circle cx='205' cy='26' r='2.5' fill='#e2e8f0' stroke='none'/><circle cx='217' cy='26' r='2.5' fill='#e2e8f0' stroke='none'/></svg>"
+ },
+ {
+  "id": "gear-train",
+  "title": "Gear Train",
+  "modality": "machine",
+  "subject": "math",
+  "grades": [
+   "4",
+   "5"
+  ],
+  "idea": "Multiplicative relationships: a 36-tooth gear turning once turns a 12-tooth gear 3 times; turns times teeth stay equal.",
+  "hands": "Choose gears from a tray and mesh them, then crank the big gear to see how many times the small one turns.",
+  "draws": "Nearest is ratio-table. The teeth pass one by one, so 'times as many turns' is something the child counts on the gear's mark.",
+  "ladder": [
+   "Make the small gear turn 2 times for 1 crank",
+   "Make it turn 3 times",
+   "Make it turn 4 times with a middle gear (idler does not change it)",
+   "Make the output turn 2/3 of a turn per crank"
+  ],
+  "miss": "Picks a gear 3 teeth smaller instead of 3 times smaller (additive for multiplicative).",
+  "goal": "Input teeth / output teeth equals the target ratio, gears meshed in a chain.",
+  "nearest": "ratio-table, double-number-line, stretch-ribbon",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><circle cx='80' cy='70' r='40' fill='#475569' stroke='#94a3b8' stroke-width='5' stroke-dasharray='6 5'/><circle cx='80' cy='70' r='5' fill='#0f172a' stroke='none'/><circle cx='140' cy='70' r='20' fill='#64748b' stroke='#94a3b8' stroke-width='5' stroke-dasharray='6 5'/><circle cx='140' cy='70' r='4' fill='#0f172a' stroke='none'/><path d='M80 70 L104 40' stroke='#e2e8f0' stroke-width='4'/><circle cx='104' cy='40' r='7' fill='#38bdf8' stroke='none'/><path d='M140 70 v-18' stroke='#fde047' stroke-width='2'/><circle cx='190' cy='70' r='14' stroke='#e2e8f0' stroke-dasharray='4 3'/><rect x='8' y='120' width='150' height='34' rx='6' fill='#1e293b' stroke='#334155'/><g stroke='#94a3b8' stroke-width='3' stroke-dasharray='4 4'><circle cx='30' cy='137' r='10'/><circle cx='66' cy='137' r='13'/><circle cx='106' cy='137' r='8'/></g><rect x='170' y='122' width='62' height='30' rx='5' fill='#0b1220' stroke='#475569'/><text x='176' y='141' fill='#e2e8f0' stroke='none' font-size='9'>turns: 0</text></svg>"
+ },
+ {
+  "id": "fold-and-punch",
+  "title": "Fold and Punch",
+  "modality": "make",
+  "subject": "math",
+  "grades": [
+   "3",
+   "4"
+  ],
+  "idea": "Reflection across a fold line: a hole punched in folded paper appears mirrored on each side.",
+  "hands": "Fold a paper along a line, punch holes on the folded part, then unfold to compare with a target pattern.",
+  "draws": "Nearest is transformation-lab (reflect a shape on a grid). Punching through a fold makes the mirror happen, so the child plans one hole for two.",
+  "ladder": [
+   "One vertical fold, match two holes",
+   "One horizontal fold, match a row of holes",
+   "Two folds (quarters), match four holes",
+   "Diagonal fold, match a pattern"
+  ],
+  "miss": "Punches the hole where it appears on the target's far side (copies instead of mirrors).",
+  "goal": "Unfolded hole set equals the target set.",
+  "nearest": "transformation-lab",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='16' y='20' width='110' height='110' fill='#f8fafc' stroke='none'/><path d='M71 14 v122' stroke='#38bdf8' stroke-dasharray='6 4' stroke-width='2'/><path d='M96 10 q-30-12 -50 0 m8-6 l-8 6 l8 4' stroke='#94a3b8'/><g fill='#0f172a' stroke='none'><circle cx='96' cy='50' r='6'/><circle cx='106' cy='96' r='6'/></g><g stroke='#94a3b8' stroke-dasharray='3 3'><circle cx='46' cy='50' r='6'/></g><rect x='150' y='20' width='76' height='76' fill='#f8fafc' stroke='none'/><g fill='#0f172a' stroke='none'><circle cx='170' cy='42' r='4'/><circle cx='206' cy='42' r='4'/><circle cx='164' cy='74' r='4'/><circle cx='212' cy='74' r='4'/></g><text x='164' y='110' fill='#94a3b8' stroke='none' font-size='8'>make this</text><circle cx='30' cy='146' r='7' fill='#475569' stroke='#e2e8f0'/><text x='44' y='150' fill='#94a3b8' stroke='none' font-size='8'>punch</text><rect x='170' y='126' width='56' height='24' rx='6' fill='#334155'/><text x='180' y='142' fill='#e2e8f0' stroke='none' font-size='10'>Unfold</text></svg>"
+ },
+ {
+  "id": "measuring-cups",
+  "title": "Measuring Cups",
+  "modality": "pour-weigh",
+  "subject": "math",
+  "grades": [
+   "3",
+   "4"
+  ],
+  "idea": "Fractions add as measures: 1/2 cup and 1/4 cup make 3/4 cup, and two 1/4 cups fill a 1/2.",
+  "hands": "Scoop flour with 1/2, 1/4 and 1/3 cups into a recipe bowl to match the recipe card.",
+  "draws": "Nearest is fraction-bar. The bowl fills with flour, and a full cup cannot hold 1 1/4, so mixed numbers need a second fill.",
+  "ladder": [
+   "Make 3/4 cup",
+   "Make 3/4 cup using only the 1/4 cup",
+   "Make 1 1/4 cups",
+   "Make 2/3 cup with no 1/3-cup marks on the bowl"
+  ],
+  "miss": "Uses a 1/3 and a 1/4 for 3/4 (adds the bottoms: 'two fourths... three fourths').",
+  "goal": "Scooped amount equals the recipe amount as a fraction; on the only-1/4 problem only that cup was used.",
+  "nearest": "fraction-bar, fraction-circles, measure-lab",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M90 70 q0 60 50 60 q50 0 50-60z' fill='#475569' stroke='none'/><path d='M84 70 h112' stroke='#94a3b8' stroke-width='3'/><path d='M104 100 q36 16 72 0 q-6 26 -36 26 q-30 0 -36-26z' fill='#fef3c7' stroke='none'/><g><path d='M12 30 h30 v24 h-30z' fill='#e2e8f0' stroke='none'/><path d='M12 70 h22 v18 h-22z' fill='#e2e8f0' stroke='none'/><path d='M12 104 h26 v20 h-26z' fill='#e2e8f0' stroke='none'/></g><g stroke='#e2e8f0' stroke-width='3'><path d='M42 36 h16 M34 76 h16 M38 110 h16'/></g><g fill='#0f172a' stroke='none' font-size='10'><text x='18' y='47'>1/2</text><text x='14' y='84'>1/4</text><text x='16' y='119'>1/3</text></g><circle cx='60' cy='36' r='6' fill='#38bdf8' stroke='none'/><rect x='170' y='8' width='62' height='48' rx='5' fill='#fef9c3' stroke='none'/><g fill='#0f172a' stroke='none' font-size='9'><text x='176' y='24'>Recipe</text><text x='176' y='40'>flour 3/4</text></g></svg>"
+ },
+ {
+  "id": "bead-bracelet",
+  "title": "Bead Bracelet",
+  "modality": "make",
+  "subject": "math",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "A repeating pattern closes on a loop only when the bracelet's length is a multiple of the unit.",
+  "hands": "String beads on a loop of a given length so a repeating unit goes all the way round with no break where the ends meet.",
+  "draws": "Nearest is pattern-builder (a line). The loop makes the seam visible: 10 beads in ABC breaks at the clasp.",
+  "ladder": [
+   "12 beads, pattern AB",
+   "12 beads, pattern ABC",
+   "Choose the bracelet length (10, 12, 14) that fits ABBC",
+   "Make your own unit that closes on 15 beads"
+  ],
+  "miss": "Strings ABC on 10 beads, so the seam reads ...BCA|ABC.",
+  "goal": "Bracelet full and the pattern repeats with period = unit across the seam.",
+  "nearest": "pattern-builder",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><circle cx='90' cy='80' r='54' stroke='#a8a29e' stroke-width='2'/><g stroke='none'><circle cx='90' cy='26' r='9' fill='#ef4444'/><circle cx='117' cy='33' r='9' fill='#3b82f6'/><circle cx='137' cy='53' r='9' fill='#3b82f6'/><circle cx='144' cy='80' r='9' fill='#ef4444'/><circle cx='137' cy='107' r='9' fill='#3b82f6'/><circle cx='117' cy='127' r='9' fill='#3b82f6'/></g><g stroke='#e2e8f0' stroke-dasharray='3 3'><circle cx='90' cy='134' r='9'/><circle cx='63' cy='127' r='9'/><circle cx='43' cy='107' r='9'/><circle cx='36' cy='80' r='9'/><circle cx='43' cy='53' r='9'/><circle cx='63' cy='33' r='9'/></g><rect x='172' y='20' width='60' height='120' rx='6' fill='#1e293b' stroke='#334155'/><g stroke='none'><circle cx='190' cy='44' r='9' fill='#ef4444'/><circle cx='214' cy='44' r='9' fill='#3b82f6'/><circle cx='190' cy='74' r='9' fill='#fde047'/><circle cx='214' cy='74' r='9' fill='#22c55e'/></g><circle cx='190' cy='44' r='12' stroke='#38bdf8' stroke-width='2'/></svg>"
+ },
+ {
+  "id": "exchange-machine",
+  "title": "Exchange Machine",
+  "modality": "machine",
+  "subject": "math",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "Place value is a trading rule: in a 1-for-10 machine, ten dots in a box explode into one dot in the next box. A 1-for-5 machine shows the rule is the point, not the digit 10.",
+  "hands": "Drop dots into the right-hand box, and trade a full set for one dot in the box to its left until no box can trade.",
+  "draws": "Nearest is base-ten-blocks and zero-machine. Changing the machine's rule (5, 3, 10) shows why the code for a number depends on the trade, which fixed base-ten blocks cannot.",
+  "ladder": [
+   "1-for-3 machine: put in 7 dots, trade until done",
+   "1-for-5 machine: put in 13",
+   "1-for-10 machine: put in 34",
+   "1-for-10: the code reads 2|0|3, put in the dots"
+  ],
+  "miss": "Stops trading with a box still holding a full set, or trades 10 in a 1-for-5 machine.",
+  "goal": "Every box holds fewer dots than the rule and the total value equals the target.",
+  "nearest": "base-ten-blocks, place-value-chart, zero-machine",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><g stroke='#94a3b8' stroke-width='2'><rect x='14' y='40' width='64' height='70' rx='4'/><rect x='88' y='40' width='64' height='70' rx='4'/><rect x='162' y='40' width='64' height='70' rx='4'/></g><g fill='#fde047' stroke='none'><circle cx='180' cy='58' r='6'/><circle cx='196' cy='58' r='6'/><circle cx='212' cy='58' r='6'/><circle cx='180' cy='76' r='6'/><circle cx='196' cy='76' r='6'/><circle cx='212' cy='76' r='6'/><circle cx='180' cy='94' r='6'/><circle cx='110' cy='60' r='6'/><circle cx='128' cy='60' r='6'/></g><path d='M162 30 q-10-16 -30 0 m8-8 l-8 8 l10 2' stroke='#38bdf8' stroke-width='2'/><rect x='170' y='116' width='48' height='18' rx='5' fill='#334155'/><text x='180' y='129' fill='#e2e8f0' stroke='none' font-size='9'>trade</text><g fill='#fde047' stroke='none'><circle cx='24' cy='146' r='6'/><circle cx='42' cy='146' r='6'/><circle cx='60' cy='146' r='6'/></g><circle cx='24' cy='146' r='9' stroke='#38bdf8' stroke-width='2'/><text x='80' y='150' fill='#94a3b8' stroke='none' font-size='8'>drop dots in the right box</text></svg>"
+ },
+ {
+  "id": "garden-fence",
+  "title": "Garden Fence",
+  "modality": "manipulate",
+  "subject": "math",
+  "grades": [
+   "3",
+   "4"
+  ],
+  "idea": "Area and perimeter are different: the same 16 metres of fence can hold 7 or 16 square metres of garden.",
+  "hands": "Place fence pieces around a rectangle on a grid, then plant one seedling per square inside.",
+  "draws": "Nearest is area-build-grid. The fence count is fixed and the planted count changes, so the two measures pull apart in front of the child.",
+  "ladder": [
+   "Fence 12 pieces into any rectangle",
+   "With 12 pieces, fit the most plants",
+   "Make 12 plants with the fewest fence pieces",
+   "Fence 16 around a garden of exactly 15 plants"
+  ],
+  "miss": "Assumes the same fence always gives the same garden, and builds a 1 by 5 for 'most plants'.",
+  "goal": "Fence closed, a rectangle, fence count and plant count meet the problem's targets.",
+  "nearest": "area-build-grid, polygon-area-builder, patio-pavers",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "spinner-maker",
+  "title": "Spinner Maker",
+  "modality": "make",
+  "subject": "math",
+  "grades": [
+   "3",
+   "5",
+   "7"
+  ],
+  "idea": "Chance follows area: a spinner with more red lands on red more often, and a fair spinner gives each colour an equal part.",
+  "hands": "Paint the sectors of a spinner, spin it 20 times, and read the tally.",
+  "draws": "Nearest is a probability statement. The child sets the area and then sees spins vary around it, so 'more likely' and 'certain' are both drawn.",
+  "ladder": [
+   "Make red more likely than blue",
+   "Make a fair spinner for 3 colours",
+   "Make red certain, green impossible",
+   "Make red land about 1 in 4 spins"
+  ],
+  "miss": "Makes red more likely by adding many thin red sectors with less total area.",
+  "goal": "Painted area fractions meet the condition (computed from sectors, not from the random spins).",
+  "nearest": "none in catalog",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "elevator-floors",
+  "title": "Hotel Elevator",
+  "modality": "manipulate",
+  "subject": "math",
+  "grades": [
+   "6"
+  ],
+  "idea": "Integers as positions above and below ground, and the change between floors as a signed distance.",
+  "hands": "Ride the elevator to drop guests at their floors, including basements, and count the floors travelled.",
+  "draws": "Nearest is number-line with negatives. Vertical floors with a ground floor make 'below zero' a place, and the ride's distance across zero is counted.",
+  "ladder": [
+   "Take a guest from floor 3 to floor -2",
+   "Ride from -4 to 2: how many floors?",
+   "Order three guests' floors from lowest",
+   "Plan a ride that ends 5 below where it started"
+  ],
+  "miss": "Counts 3 to -2 as 1 floor (subtracts the absolute values).",
+  "goal": "Guests on their floors and the entered distance equals the signed change.",
+  "nearest": "number-line",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "stamp-arrays",
+  "title": "Stamp Pad",
+  "modality": "make",
+  "subject": "math",
+  "grades": [
+   "3"
+  ],
+  "idea": "Multiplication splits: a 4 by 6 rectangle is a 4 by 5 and a 4 by 1, so 4 x 6 = 20 + 4.",
+  "hands": "Choose rubber stamps (rectangles of dots: 2x3, 4x5, 1x4) and stamp them onto a frame until it is covered with no overlap.",
+  "draws": "Nearest is array-grid, where the array is drawn whole. Stamping the big array from smaller ones is the distributive property done by hand, and each stamp keeps its own colour.",
+  "ladder": [
+   "Cover a 3 by 4 frame with two stamps",
+   "Cover a 4 by 7 frame starting with a 4x5",
+   "Cover 6 by 8 with exactly three stamps",
+   "Frame sides hidden: only the total 36 and one side of 4 shown"
+  ],
+  "miss": "Uses a 4x5 and a 2x2 for 4x7 (adds to both sides) and leaves gaps.",
+  "goal": "Every frame cell covered once, no overlap, stamp count within the limit.",
+  "nearest": "array-grid, area-model",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "egg-cartons",
+  "title": "Egg Cartons",
+  "modality": "manipulate",
+  "subject": "math",
+  "grades": [
+   "3"
+  ],
+  "idea": "A fraction of a set: 1/3 of 12 eggs is 4 eggs, because the 12 split into 3 equal groups.",
+  "hands": "Fill a carton with eggs and paint the eggs that are the fraction asked for; later cartons change size.",
+  "draws": "Nearest is fraction-bar (a fraction of an area). Separate eggs force splitting a count into equal groups, which a bar hides.",
+  "ladder": [
+   "Paint 1/2 of a 12-egg carton",
+   "Paint 1/3 of 12",
+   "Paint 2/3 of a 6-egg carton",
+   "Paint 3/4 of an 8-egg carton"
+  ],
+  "miss": "Paints 3 eggs for 1/3 (uses the bottom number as the count).",
+  "goal": "Painted eggs = fraction x carton size.",
+  "nearest": "fraction-bar, fraction-circles",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "bus-stops",
+  "title": "Bus Route",
+  "modality": "world-sim",
+  "subject": "math",
+  "grades": [
+   "1",
+   "2"
+  ],
+  "idea": "Start unknown: if 5 got off and 8 are left, there were 13 at the start.",
+  "hands": "Load passengers at the depot so that after the stops (people get on and off) the bus arrives with the number shown.",
+  "draws": "Nearest is addition-subtraction-scene. The bus runs the story forward, so the child works backward from the end and sees the guess play out.",
+  "ladder": [
+   "Arrive with 7 after 3 get on",
+   "Arrive with 4 after 5 get off",
+   "Arrive with 10 after 2 off then 6 on",
+   "Load so the bus is exactly full (12 seats) at the last stop"
+  ],
+  "miss": "Loads 2 for 'arrive with 7 after 5 get off' (sees 'off' and subtracts).",
+  "goal": "Count after running every stop equals the target.",
+  "nearest": "addition-subtraction-scene, bar-model",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "broken-ruler",
+  "title": "Broken Ruler",
+  "modality": "pour-weigh",
+  "subject": "math",
+  "grades": [
+   "2"
+  ],
+  "idea": "Length is the count of units between the ends, not the number at the end: a crayon from 3 to 8 is 5 long.",
+  "hands": "Measure a crayon, a pencil and a ribbon with a ruler snapped off at the start, and tag each with its length.",
+  "draws": "Nearest is measurement-tools with a whole ruler. The broken ruler breaks the read-the-end shortcut on purpose.",
+  "ladder": [
+   "Crayon at 0 on a whole ruler",
+   "Crayon starting at 2 on a broken ruler",
+   "A ribbon that must be slid to fit",
+   "Two objects: tag how much longer one is"
+  ],
+  "miss": "Tags the crayon 8 (reads the end mark).",
+  "goal": "Tag equals end minus start; comparison problems tag the difference.",
+  "nearest": "measurement-tools, length-lab, fair-measure",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "dance-partners",
+  "title": "Dance Partners",
+  "modality": "manipulate",
+  "subject": "math",
+  "grades": [
+   "2"
+  ],
+  "idea": "Even and odd: a group is even when everyone can have a partner with no one left over.",
+  "hands": "Drag children onto the dance floor in pairs, then send each group to the even line or the odd line.",
+  "draws": "Nearest is skip-counting-runner. Pairing makes the one left over visible before any number rule is said.",
+  "ladder": [
+   "Pair 6 children",
+   "Pair 9 children",
+   "Sort groups of 7, 10 and 13",
+   "Two odd groups join: sort the new group"
+  ],
+  "miss": "Calls 9 even because it splits into 4 and 5.",
+  "goal": "Pairs formed and each group in the right line.",
+  "nearest": "skip-counting-runner",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "geoboard",
+  "title": "Geoboard",
+  "modality": "make",
+  "subject": "math",
+  "grades": [
+   "2",
+   "3",
+   "4"
+  ],
+  "idea": "Shapes are defined by sides and angles, and area can be counted in squares, half squares included.",
+  "hands": "Stretch a rubber band around pegs to make a shape with the properties on the card.",
+  "draws": "Nearest is shape-builder. Pegs put every corner on a lattice point, so right angles and half-squares are counted, not eyeballed.",
+  "ladder": [
+   "A four-sided shape with no right angle",
+   "A triangle with area 2",
+   "A rectangle with area 6 that is not 2 by 3",
+   "Two different shapes with area 4"
+  ],
+  "miss": "Makes a square for 'no right angle', or counts a cut square as whole.",
+  "goal": "Band shape meets every property; area by the shoelace formula.",
+  "nearest": "shape-builder, polygon-area-builder",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "train-timetable",
+  "title": "Train Timetable",
+  "modality": "world-sim",
+  "subject": "math",
+  "grades": [
+   "3"
+  ],
+  "idea": "Elapsed time across the hour: from 9:40 to 10:15 is 35 minutes.",
+  "hands": "Set departure and arrival clocks so each train fits its trip length, then run the trains along a track that is also a time line.",
+  "draws": "Nearest is analog-clock. The track is a time line, so crossing the hour is a distance the train covers.",
+  "ladder": [
+   "A 20-minute trip leaving 9:10",
+   "A 35-minute trip leaving 9:40",
+   "When to leave to arrive at 11:05 after 50 minutes",
+   "Two trains: one must arrive before the other leaves"
+  ],
+  "miss": "Sets 9:75 for 9:40 plus 35 minutes, or 10:75.",
+  "goal": "Set times differ by the trip length on a 60-minute hour.",
+  "nearest": "analog-clock, time-sequencer",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "paint-mixer",
+  "title": "Paint Mixer",
+  "modality": "pour-weigh",
+  "subject": "math",
+  "grades": [
+   "6"
+  ],
+  "idea": "Equivalent ratios keep the colour: 2 blue to 3 yellow is the same green as 4 to 6, not 3 to 4.",
+  "hands": "Pump cans of blue and yellow into a bucket to match a swatch when making a bigger batch.",
+  "draws": "Nearest is ratio-table. The mixed colour is the ratio, so adding the same amount to both visibly changes it.",
+  "ladder": [
+   "The 2:3 green with 4 blue",
+   "Double the batch",
+   "15 cans in all of the same green",
+   "Match a swatch from its recipe card only"
+  ],
+  "miss": "Adds one of each (3 blue, 4 yellow) to make more.",
+  "goal": "Bucket blue:yellow equals the target ratio and the size target is met.",
+  "nearest": "ratio-table, double-number-line",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "cube-city",
+  "title": "Cube City",
+  "modality": "make",
+  "subject": "math",
+  "grades": [
+   "4",
+   "5"
+  ],
+  "idea": "Views of a solid: a top view and a front view together limit how many cubes are where.",
+  "hands": "Stack cubes on a grid so the building matches a given top view and front view.",
+  "draws": "Nearest is three-d-shape-explorer and cube-crate. Matching two views at once makes the hidden cubes the problem.",
+  "ladder": [
+   "Match a top view only",
+   "Match top and front",
+   "Fewest cubes that match both",
+   "Most cubes that match both"
+  ],
+  "miss": "Builds the front view as a flat wall and ignores the top view.",
+  "goal": "The stacks' projections equal both views; cube count meets the limit.",
+  "nearest": "three-d-shape-explorer, cube-crate",
+  "size": "L",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "hanging-mobile",
+  "title": "Hanging Mobile",
+  "modality": "machine",
+  "subject": "math",
+  "grades": [
+   "3",
+   "6"
+  ],
+  "idea": "Equality with unknowns: a level arm means both sides weigh the same, so shapes can be worked out one at a time.",
+  "hands": "Hang weights on a two-level mobile so every arm is level, and tag each shape with its weight.",
+  "draws": "Nearest is balance-scale (one beam). A mobile chains equations, so the bottom arm is solved before the top.",
+  "ladder": [
+   "One arm: find the circle",
+   "Two arms: circle then square",
+   "Three shapes, one known",
+   "Add a shape so the top arm stays level"
+  ],
+  "miss": "Counts only one hanger of the lower arm when balancing the top.",
+  "goal": "Every arm level (equal arm lengths, equal hanging weight) and tags correct.",
+  "nearest": "balance-scale, equation-workspace",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "number-lock",
+  "title": "Number Lock",
+  "modality": "game",
+  "subject": "math",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "Place value as clues: a digit's place gives its value, so 'the tens digit is 3 more than the ones' narrows the code.",
+  "hands": "Turn the dials of a three-digit lock to a code that fits every clue card, then pull the shackle.",
+  "draws": "Nearest is place-value-chart. Clues about digits in places make the child reason about each place apart from the number's size.",
+  "ladder": [
+   "Two dials, two clues",
+   "Three dials, one clue uses 'more than'",
+   "Clues where one rules out a near answer (greater than 450)",
+   "Find the only code among the clues; one clue is about the whole number"
+  ],
+  "miss": "Puts 3 on the ones dial for 'the tens digit is 3' (swaps places).",
+  "goal": "Dial code is the unique code that meets every clue (code computes the set).",
+  "nearest": "place-value-chart, hundreds-chart",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "pocket-money",
+  "title": "Two Offers",
+  "modality": "world-sim",
+  "subject": "math",
+  "grades": [
+   "5",
+   "6"
+  ],
+  "idea": "Adding the same amount each day grows slowly at first but steadily; doubling starts tiny and passes it.",
+  "hands": "Pick a pocket-money offer for a given number of days, run the calendar, and watch both jars fill.",
+  "draws": "Nearest is a table of values. The jars fill day by day, so the crossing day is seen, and short runs favour the adding offer.",
+  "ladder": [
+   "7 days: $10 a day or 1 cent doubling",
+   "20 days, same offers",
+   "Find the first day doubling wins",
+   "A third offer: $5 a day plus a $50 start"
+  ],
+  "miss": "Picks doubling for 7 days (it 'always wins').",
+  "goal": "Chosen offer has the larger total for the given days; the crossing-day problem enters the computed day.",
+  "nearest": "function-sketch, ratio-table",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "shelf-stocker",
+  "title": "Shelf Stocker",
+  "modality": "manipulate",
+  "subject": "math",
+  "grades": [
+   "3"
+  ],
+  "idea": "Division has two meanings: share 24 cans onto 4 shelves (how many on each) or pack 24 cans 6 to a shelf (how many shelves).",
+  "hands": "Drag cans from a delivery cart onto shelves, adding shelves as needed, to follow the order slip.",
+  "draws": "Nearest is remainder-depot. Here both meanings use one picture, so the child sees the same 24 / 4 / 6 answer two ways.",
+  "ladder": [
+   "Share 12 cans onto 3 shelves",
+   "Pack 12 cans 4 to a shelf",
+   "Share 20 onto 4, then pack 20 by 4s",
+   "Pack 26 by 6s: where do the last cans go"
+  ],
+  "miss": "Puts 3 cans on each shelf for 'share 12 onto 3 shelves' (uses the shelf count as the group size).",
+  "goal": "Shelf counts and cans per shelf match the slip; leftovers on the cart where the slip allows.",
+  "nearest": "remainder-depot, array-grid",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "map-scale",
+  "title": "Hiking Map",
+  "modality": "world-sim",
+  "subject": "math",
+  "grades": [
+   "4",
+   "5"
+  ],
+  "idea": "A map scale is a ratio: 1 cm on the map is 2 km on the ground, so 3.5 cm is 7 km.",
+  "hands": "Lay a ruler along trails on a map, read the scale bar, and plan a hike that is the length the hikers want.",
+  "draws": "Nearest is map-explorer and measurement-tools. Here the map distance and real distance are different numbers joined by the scale bar.",
+  "ladder": [
+   "Measure one straight trail, scale 1 cm = 1 km",
+   "Scale 1 cm = 2 km",
+   "A bent trail measured in pieces",
+   "Plan a loop of 12 km on a 1 cm = 3 km map"
+  ],
+  "miss": "Reports the map centimetres as kilometres.",
+  "goal": "Entered distance equals map length x scale; the planned loop's computed length equals the target.",
+  "nearest": "map-explorer, measurement-tools",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "cup-pyramid",
+  "title": "Cup Pyramid",
+  "modality": "make",
+  "subject": "math",
+  "grades": [
+   "4",
+   "5"
+  ],
+  "idea": "A growing pattern has a rule: each new row adds one more cup, so 5 rows need 1+2+3+4+5 = 15 cups.",
+  "hands": "Stack cups into a pyramid row by row, then order exactly enough cups for a taller one before building.",
+  "draws": "Nearest is pattern-builder (repeating patterns). This is a growing pattern, and ordering before building makes the rule the work.",
+  "ladder": [
+   "Build 3 rows",
+   "Order cups for 5 rows, then build",
+   "A pyramid 2 cups deep at every spot",
+   "How many rows does 28 cups make"
+  ],
+  "miss": "Orders 10 cups for 5 rows (adds 2 per row, or multiplies rows by 2).",
+  "goal": "Ordered count equals the pattern's total for the row count.",
+  "nearest": "pattern-builder",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "two-taps",
+  "title": "Two Taps",
+  "modality": "pour-weigh",
+  "subject": "math",
+  "grades": [
+   "6"
+  ],
+  "idea": "Unit rate: a tap that fills 12 litres in 3 minutes fills 4 litres a minute, and rates can be compared and added.",
+  "hands": "Open taps for a set time with a timer and watch tanks fill, to work out each tap's rate and fill a tank to the line.",
+  "draws": "Nearest is double-number-line. The tank and timer are the two quantities, and the rate is read off a run the child chooses.",
+  "ladder": [
+   "Fill a 12 L tank with a 4 L/min tap: set the minutes",
+   "Find which of two taps is faster from short runs",
+   "Both taps together: set minutes to fill 30 L",
+   "Fill to 3/4 of a 40 L tank"
+  ],
+  "miss": "Picks the tap that filled more in a longer run as the faster one.",
+  "goal": "Set minutes x rate equals the target volume.",
+  "nearest": "double-number-line, ratio-table",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "fair-teams",
+  "title": "Fair Teams",
+  "modality": "game",
+  "subject": "math",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "Equal sums: split players with strength numbers into two teams with the same total.",
+  "hands": "Drag players into two team boxes, then pull the tug-of-war rope.",
+  "draws": "Nearest is number-bond. The rope pulls toward the bigger total, so an unequal split is felt; the totals are not shown on later problems.",
+  "ladder": [
+   "Four players, totals shown",
+   "Six players, totals shown",
+   "Six players, totals hidden",
+   "Five players: a fair split needs one player to sit out"
+  ],
+  "miss": "Puts the two strongest on one team, or equal head-counts with unequal totals.",
+  "goal": "The two team totals are equal.",
+  "nearest": "number-bond, balance-scale",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "tile-floor",
+  "title": "Tile Floor",
+  "modality": "make",
+  "subject": "math",
+  "grades": [
+   "4"
+  ],
+  "idea": "Shapes tile a plane when the angles meeting at a point add to 360 degrees.",
+  "hands": "Lay copies of a tile around a point and across a floor to cover it with no gaps or overlaps.",
+  "draws": "Nearest is shape-composer and angle-workshop. Tiling makes the 360 at a point the reason a shape fits or leaves a gap.",
+  "ladder": [
+   "Tile with squares",
+   "Tile with equilateral triangles",
+   "Try pentagons: find where it fails",
+   "Mix octagons and squares"
+  ],
+  "miss": "Says pentagons tile because they nearly close around a point.",
+  "goal": "Floor covered with no gap or overlap; the 'fails' problem marks the gap point.",
+  "nearest": "shape-composer, angle-workshop",
+  "size": "L",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "lemonade-stand",
+  "title": "Lemonade Stand",
+  "modality": "shop-post",
+  "subject": "math",
+  "grades": [
+   "3",
+   "4"
+  ],
+  "idea": "Multi-step money: profit is money in minus money spent, and price and cost per cup decide it.",
+  "hands": "Buy lemons and cups, set a price, run a sales day, and count the cash box.",
+  "draws": "Nearest is coin-counter and market-stall (supply and demand). The day runs, and spending shows as money that has to come back before any profit.",
+  "ladder": [
+   "Make $5 profit selling 10 cups",
+   "Set a price that covers the cost of 20 cups",
+   "Make the most profit when fewer buy at higher prices",
+   "Cost goes up: change the price to keep the profit"
+  ],
+  "miss": "Counts all the sales money as profit.",
+  "goal": "Computed profit (sales minus costs) meets the target.",
+  "nearest": "coin-counter, market-stall",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "odometer",
+  "title": "Odometer",
+  "modality": "machine",
+  "subject": "math",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "Counting across a place: after 199 comes 200, because every wheel to the right rolls over.",
+  "hands": "Drive the car one kilometre at a time or in jumps, and set the odometer to where it will read at the end of a trip.",
+  "draws": "Nearest is zero-machine and hundreds-chart. Rolling wheels show the carry happening across several places at once.",
+  "ladder": [
+   "From 46, drive 4",
+   "From 97, drive 5",
+   "From 199, drive 1",
+   "From 395, drive 20"
+  ],
+  "miss": "Sets 1910 for 199 + 1, or 3915 for 395 + 20.",
+  "goal": "Set reading equals start + trip.",
+  "nearest": "zero-machine, hundreds-chart, base-ten-blocks",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "number-pyramid",
+  "title": "Number Pyramid",
+  "modality": "machine",
+  "subject": "math",
+  "grades": [
+   "1",
+   "2",
+   "3"
+  ],
+  "idea": "Each brick is the sum of the two below it, so a missing brick is found by adding or by subtracting.",
+  "hands": "Drag number bricks into empty spots of a pyramid wall so every brick is the sum of the two it sits on.",
+  "draws": "Nearest is number-bond. A pyramid chains bonds, so a top-down gap needs subtraction and the child chooses where to start.",
+  "ladder": [
+   "Three rows, bottom given",
+   "Bottom has a gap, top given",
+   "Two gaps that must be done in order",
+   "Four rows with the top and two bottom bricks given"
+  ],
+  "miss": "Adds the top and a bottom brick to fill a gap below (adds where it must subtract).",
+  "goal": "Every brick equals the sum of its two supports.",
+  "nearest": "number-bond",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ }
+]

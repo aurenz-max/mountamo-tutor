@@ -105,6 +105,11 @@ my-tutoring-app/qa/**/*.gif
 my-tutoring-app/qa/**/*.webm
 my-tutoring-app/qa/**/*.wav
 my-tutoring-app/qa/**/*.html
+# Exception (user 2026-11-22): the canvas hopper is a hand-grown backlog, not run output.
+# Its config, entries and page template are tracked; the generated hopper.html stays local.
+!my-tutoring-app/qa/canvas/hopper/hopper.json
+!my-tutoring-app/qa/canvas/hopper/entries/*.json
+!my-tutoring-app/qa/canvas/hopper/template.html
 
 # Daily Gemini spend ledger (spendMeter.ts)
 .gemini-spend/
