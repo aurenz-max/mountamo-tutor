@@ -163,6 +163,35 @@ const GRADE_CONFIGURATIONS: Record<string, { numPlanets: number; guidance: strin
 };
 
 // ============================================================================
+// PLANET SET FROM THE TOPIC — a topic that names a set of planets gets every
+// planet in it. GRADE_CONFIGURATIONS.numPlanets is the count only for a topic
+// that names no set (USER 2026-11-22: lift the 3-planet cap; "all the planets"
+// at K-2 used to visit 3).
+// ============================================================================
+
+const PLANETS_FROM_SUN = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'] as const;
+
+/** The planets the topic asks for, in order from the Sun, or null when it names no set. */
+export const planetSetFromTopic = (topic?: string): string[] | null => {
+  const t = (topic ?? '').toLowerCase();
+  const named = PLANETS_FROM_SUN.filter((p) => new RegExp('\\b' + p + '\\b').test(t));
+  if (
+    /\b(all|every|each)( about)?( of)?( the)?( our)?( eight| 8)? planets?\b/.test(t)
+    || /\b(eight|8) planets\b/.test(t)
+    || /\bthe planets (in|of) (our|the) solar system\b/.test(t)
+    || /\bsolar system'?s planets\b/.test(t)
+    || /^\s*(the )?planets\s*$/.test(t)
+  ) return [...PLANETS_FROM_SUN];
+  const set = new Set<string>(named.length >= 2 ? named : []);
+  if (/\b(inner|rocky|terrestrial) planets?\b/.test(t)) ['mercury', 'venus', 'earth', 'mars'].forEach((p) => set.add(p));
+  if (/\b(outer|giant) planets?\b/.test(t)) ['jupiter', 'saturn', 'uranus', 'neptune'].forEach((p) => set.add(p));
+  if (/\bgas giants?\b/.test(t)) ['jupiter', 'saturn'].forEach((p) => set.add(p));
+  if (/\bice giants?\b/.test(t)) ['uranus', 'neptune'].forEach((p) => set.add(p));
+  if (set.size < 2) return null;
+  return PLANETS_FROM_SUN.filter((p) => set.has(p));
+};
+
+// ============================================================================
 // GEMINI SCHEMA — planets as array, stats/questions flattened within each planet
 // ============================================================================
 
@@ -351,7 +380,7 @@ const planetaryExplorerResponseSchema: Schema = {
           'q1Question', 'q1Type', 'q1Option0', 'q1Option1', 'q1CorrectIndex', 'q1Explanation', 'q1Difficulty',
         ],
       },
-      description: 'Array of 3-5 planet stops. Order by relevance to the topic, NOT by distance from Sun.',
+      description: 'Array of planet stops, one per planet the prompt asks for (3 to 8).',
     },
     // Flat quiz question fields for identify mode (top-level)
     ...buildFlatQuizQuestionProperties(),
@@ -389,7 +418,7 @@ function reconstructStats(raw: any): PlanetStat[] {
  * Validates correctIndex bounds, option counts, and true-false constraints.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function reconstructQuestions(raw: any): PlanetQuestion[] {
+function reconstructQuestions(raw: any, minOptions = 4): PlanetQuestion[] {
   const questions: PlanetQuestion[] = [];
   for (let i = 0; i < 3; i++) {
     const questionText = raw[`q${i}Question`];
@@ -411,11 +440,15 @@ function reconstructQuestions(raw: any): PlanetQuestion[] {
       // Force canonical true-false options regardless of what Gemini sent
       options = ['True', 'False'];
     } else {
-      // MC and compare need 4 options
-      const option2 = raw[`q${i}Option2`];
-      const option3 = raw[`q${i}Option3`];
-      if (!option2 || !option3) continue; // Reject MC/compare with < 4 options
-      options = [option0, option1, option2, option3];
+      // MC and compare need 4 options, except at the pre-reader rung, where a spoken
+      // "Grey or blue?" with 2-3 picture-able options is the right question (probed 11-22:
+      // a K all-planets journey wrote 2-option questions for all 8 planets and every one was dropped).
+      const extra = [raw[`q${i}Option2`], raw[`q${i}Option3`]];
+      if (extra[0] && !extra[1] && minOptions <= 3) options = [option0, option1, extra[0]];
+      else if (extra[0] && extra[1]) options = [option0, option1, extra[0], extra[1]];
+      else if (!extra[0] && !extra[1] && minOptions <= 2) options = [option0, option1];
+      else continue; // Reject MC/compare with fewer options than the rung allows
+      if (new Set(options.map((o) => String(o).trim().toLowerCase())).size < options.length) continue;
     }
 
     // Validate correctIndex is in bounds
@@ -742,14 +775,28 @@ This child CANNOT READ. Every string is spoken aloud by a tutor, so it must work
   // since the type fields are per-question flat fields, not a single array path.
   // The schema enum on q*Type fields already lists all types; prompt guidance
   // steers Gemini to the correct subset.
-  const activeSchema = planetaryExplorerResponseSchema;
+  // Identify mode: the post-journey quiz is the assessment, so quiz0-quiz3 are required in the schema,
+  // not only in the prompt (probed 11-22: an 8-planet journey wrote quiz0Question and nothing else).
+  const QUIZ_CORE = ['Question', 'CorrectPlanet', 'Option0', 'Option1', 'Option2', 'Option3', 'CorrectIndex', 'Explanation', 'Difficulty'];
+  const activeSchema: Schema = config?.targetEvalMode === 'identify'
+    ? {
+      ...planetaryExplorerResponseSchema,
+      required: [
+        ...(planetaryExplorerResponseSchema.required ?? []),
+        ...[0, 1, 2, 3].flatMap((i) => QUIZ_CORE.map((f) => `quiz${i}${f}`)),
+      ],
+    }
+    : planetaryExplorerResponseSchema;
 
   // ── Build prompt ──
   const challengeTypeSection = buildChallengeTypePromptSection(evalConstraint, CHALLENGE_TYPE_DOCS);
 
-  // Build planet ID list for identify mode prompt
-  const validPlanetPool = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
-  const planetIdsList = validPlanetPool.slice(0, gradeConfig.numPlanets).join(', ');
+  // The topic's planet set, when it names one, sets the journey; otherwise the grade's count.
+  const planetSet = planetSetFromTopic(topic);
+  const numPlanets = planetSet ? planetSet.length : gradeConfig.numPlanets;
+  // Identify-mode quiz options: the journey's planets (the old list was the first N planets from the Sun,
+  // which did not match the planets a K journey picks).
+  const planetIdsList = planetSet ? planetSet.join(', ') : 'the planets you chose for this journey';
   const evalModeGuidance = getEvalModeGuidance(config?.targetEvalMode, planetIdsList);
 
   const isIdentifyMode = config?.targetEvalMode === 'identify';
@@ -776,9 +823,12 @@ ${scopeSection}
 ${readerFitSection}
 
 **Journey Structure:**
-- Pick ${gradeConfig.numPlanets} planets from our solar system that are MOST RELEVANT to the topic "${topic}".
+${planetSet
+    ? `- Visit exactly these ${numPlanets} planets, one stop each, in this order (out from the Sun): ${planetSet.join(', ')}.
+- Every one of them gets its own stop; do not skip or add a planet.`
+    : `- Pick ${numPlanets} planets from our solar system that are MOST RELEVANT to the topic "${topic}".
 - Order planets by relevance to the topic, NOT by distance from the Sun.
-- Do NOT always start with Mercury. Let the topic guide the selection.
+- Do NOT always start with Mercury. Let the topic guide the selection.`}
 - Each planet is a "stop" on the journey with stats, a fun fact, and 2-3 questions.
 
 **Planet Stop Requirements:**
@@ -798,7 +848,7 @@ For each planet, provide:
 **Questions (MANDATORY — at least 2 per planet):**
 - Use flat fields: q0Question, q0Type, q0Option0-q0Option3, q0CorrectIndex, q0Explanation, q0Difficulty. Same for q1 and optionally q2.
 - q0 and q1 are REQUIRED. q2 is optional.
-- For 'mc' and 'compare' types: provide ALL 4 options (q*Option0 through q*Option3).
+${isPreReaderRung ? "- For 'mc' and 'compare' types: provide 2 to 4 short options (q*Option0, q*Option1, then q*Option2 and q*Option3 if used)." : "- For 'mc' and 'compare' types: provide ALL 4 options (q*Option0 through q*Option3)."}
 - For 'true-false' type: provide exactly 2 options. q*Option0 = "True", q*Option1 = "False". q*CorrectIndex must be 0 or 1.
 - correctIndex is 0-based and MUST be less than the number of options.
 - NEVER include the answer in the question text, planet description, or fun fact.
@@ -906,7 +956,7 @@ Generate a complete, pedagogically sound planetary exploration journey.
       }
 
       // Reconstruct questions
-      let questions = reconstructQuestions(rawPlanet);
+      let questions = reconstructQuestions(rawPlanet, isPreReaderRung ? 2 : 4);
 
       // ── Post-filter: drop question types not allowed by the eval mode ──
       if (evalConstraint) {
@@ -966,6 +1016,16 @@ Generate a complete, pedagogically sound planetary exploration journey.
       return true;
     });
 
+    // A topic that named a set: keep only its planets, in its order, and say which are missing.
+    if (planetSet) {
+      const kept = planetSet
+        .map((id) => dedupedPlanets.find((p) => p.planetId === id))
+        .filter((p): p is PlanetStop => !!p);
+      const missing = planetSet.filter((id) => !kept.some((p) => p.planetId === id));
+      if (missing.length) console.warn(`[PlanetaryExplorer] Topic set ${planetSet.join(',')}: model left out ${missing.join(', ')}.`);
+      if (kept.length >= 2) dedupedPlanets.splice(0, dedupedPlanets.length, ...kept);
+    }
+
     // Ensure minimum 2 planets (fallback if only 1)
     if (dedupedPlanets.length < 2) {
       console.warn('[PlanetaryExplorer] Fewer than 2 unique planets. Using fallback.');
@@ -1024,12 +1084,19 @@ function buildFallbackQuizQuestions(planets: PlanetStop[]): PlanetQuestion[] {
     else break;
   }
 
+  const cap = (id: string) => id.charAt(0).toUpperCase() + id.slice(1);
+  const valueOf = (p: PlanetStop, label: string) =>
+    p.keyStats.find((s) => s.label.toLowerCase() === label.toLowerCase())?.value?.trim().toLowerCase();
+
   for (const planet of planets) {
-    const name = planet.planetId.charAt(0).toUpperCase() + planet.planetId.slice(1);
-    const stat = planet.keyStats[0];
+    const name = cap(planet.planetId);
+    // A stat no other planet in the journey shares, so the question has one answer
+    // (probed 11-22: "Which planet has a size of Medium?" fit both Venus and Earth).
+    const stat = planet.keyStats.find((s) =>
+      planets.every((o) => o === planet || valueOf(o, s.label) !== s.value.trim().toLowerCase()));
     if (!stat) continue;
 
-    // Shuffle options with correct answer at a random position
+    // Distractors: planets whose value for that stat differs (all of them, by the check above).
     const otherNames = planetNames.filter((n) => n !== name);
     const options = [name, ...otherNames.slice(0, 3)];
     // Simple deterministic shuffle based on planet name length
