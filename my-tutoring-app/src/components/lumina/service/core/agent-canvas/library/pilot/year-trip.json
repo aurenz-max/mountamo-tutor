@@ -1,0 +1,299 @@
+{
+ "id": "year-trip",
+ "title": "Around the Sun",
+ "serves": {
+  "grades": [
+   "1",
+   "2",
+   "3"
+  ],
+  "summary": "The learner drags Earth around the Sun to show one year and half a year, then moves Mars and Jupiter to where they get in one Earth year, which shows that planets orbit the Sun, that one trip of Earth around the Sun is a year, and that planets farther from the Sun take longer to go around."
+ },
+ "request": {
+  "topic": "Planets orbit the Sun; one trip around is a year",
+  "grade": "grade 2",
+  "objective": "Show that Earth goes around the Sun and that one whole trip is one year (half a trip is half a year), and that planets farther from the Sun take longer to go around: in one Earth year Mars gets only about half way around and Jupiter only a little way"
+ },
+ "source": "function Display({ params, lumina }) {\r\n  // The solar system seen from above: the Sun in the middle and the planets' round paths. Every planet goes around\r\n  // the Sun the same way (the arrow by Earth). One trip of Earth all the way around is one year; a planet farther out\r\n  // goes slower on a longer path, so in one Earth year Mars gets about half way around and Jupiter only a little way.\r\n  // Angles: degrees counter-clockwise from the right of the picture; every planet starts at params.start (default the\r\n  // bottom, 270).\r\n  // params.move: the planets the child drags; params.earthDone: Earth has already made one trip (drawn, not movable);\r\n  // params.want: 'year' | 'half' (Earth) or 'oneEarthYear' (each moved planet where it gets to in one Earth year).\r\n  const ALL = ['Earth', 'Mars', 'Jupiter'];\r\n  const move = (Array.isArray(params?.move) && params.move.length ? params.move : ['Earth']).filter((n) => ALL.includes(n));\r\n  const earthDone = params?.earthDone === true;\r\n  const want = params?.want === 'half' || params?.want === 'oneEarthYear' ? params.want : 'year';\r\n  const shown = ALL.filter((n) => n === 'Earth' || move.includes(n));\r\n\r\n  const W = 680, H = 540, CX = 340, CY = 266;\r\n  const START = typeof params?.start === 'number' ? params.start : 270;\r\n  const ORBIT = { Earth: shown.length === 1 ? 165 : 105, Mars: 170, Jupiter: 245 };\r\n  const LOOK = { Earth: { r: 15, fill: '#3b82f6' }, Mars: { r: 12, fill: '#ef4444' }, Jupiter: { r: 26, fill: '#d6a46b' } };\r\n  // How far each planet goes around in one Earth year (degrees), for the record only.\r\n  const FAIR = { Mars: [90, 270], Jupiter: [8, 80] };\r\n\r\n  const [gone, setGone] = useState({ Earth: 0, Mars: 0, Jupiter: 0 });\r\n  const rad = (d) => (d * Math.PI) / 180;\r\n  const pt = (n, a) => ({ x: CX + ORBIT[n] * Math.cos(rad(a)), y: CY - ORBIT[n] * Math.sin(rad(a)) });\r\n  const at = (n) => START + (n === 'Earth' && earthDone ? 360 : gone[n]);\r\n\r\n  const howFar = (d) => {\r\n    if (d < -10) return 'moved backward, against the arrow';\r\n    if (d < 20) return 'still at its start';\r\n    if (d < 70) return 'a little way around';\r\n    if (d < 115) return 'about a quarter of the way around';\r\n    if (d < 155) return 'more than a quarter of the way around';\r\n    if (d < 205) return 'about half way around';\r\n    if (d < 250) return 'more than half way around';\r\n    if (d < 295) return 'about three quarters of the way around';\r\n    if (d < 335) return 'almost all the way around';\r\n    if (d < 385) return 'all the way around once, back at its start';\r\n    return 'more than once around';\r\n  };\r\n\r\n  useEffect(() => {\r\n    const e = earthDone ? 360 : gone.Earth;\r\n    let met = false;\r\n    if (want === 'year') met = e >= 330 && e <= 390;\r\n    else if (want === 'half') met = e >= 150 && e <= 210;\r\n    else met = move.every((n) => gone[n] >= FAIR[n][0] && gone[n] <= FAIR[n][1]) && (!move.includes('Jupiter') || !move.includes('Mars') || gone.Jupiter < gone.Mars);\r\n    lumina.goal(met);\r\n    const trips = {};\r\n    shown.forEach((n) => { trips[n] = howFar(n === 'Earth' ? e : gone[n]); });\r\n    lumina.scene({\r\n      view: 'from above: the Sun in the middle and ' + shown.join(', ') + ' on round paths around it, farther ones on bigger paths; an arrow shows the way the planets go; a dashed ring marks where each planet started',\r\n      planets: trips,\r\n      startRing: 'the dashed rings are ' + (['to the right of', 'above', 'to the left of', 'below'][Math.round((((START % 360) + 360) % 360) / 90) % 4]) + ' the Sun',\r\n      earthTrail: earthDone ? 'Earth has made one whole trip around the Sun, drawn as a line' : undefined,\r\n    });\r\n  }, [gone]);\r\n\r\n  const drag = (n) => (p) => {\r\n    if (Math.abs(Math.hypot(p.x - CX, p.y - CY) - ORBIT[n]) > 55) return;\r\n    const a = (Math.atan2(CY - p.y, p.x - CX) * 180) / Math.PI;\r\n    setGone((g) => {\r\n      const now = START + g[n];\r\n      let d = (((a - now) % 360) + 540) % 360 - 180;\r\n      return { ...g, [n]: Math.max(-90, Math.min(420, g[n] + d)) };\r\n    });\r\n  };\r\n\r\n  const trail = (n, d) => {\r\n    if (Math.abs(d) < 2) return null;\r\n    const pts = [];\r\n    const steps = Math.max(2, Math.ceil(Math.abs(d) / 4));\r\n    for (let i = 0; i <= steps; i++) { const q = pt(n, START + (d * i) / steps); pts.push(q.x.toFixed(1) + ' ' + q.y.toFixed(1)); }\r\n    return 'M ' + pts.join(' L ');\r\n  };\r\n\r\n  const drawPlanet = (n) => {\r\n    const L = LOOK[n];\r\n    return (\r\n      <g>\r\n        <circle cx=\"0\" cy=\"0\" r={L.r} fill={L.fill} stroke=\"#0f172a\" strokeWidth=\"1.5\" />\r\n        {n === 'Earth' && <path d=\"M -5 -9 q 8 2 7 10 q -6 3 -9 -2 Z\" fill=\"#4ade80\" />}\r\n        {n === 'Jupiter' && <line x1={-L.r + 3} y1=\"-6\" x2={L.r - 3} y2=\"-6\" stroke=\"#92400e\" strokeWidth=\"3\" />}\r\n        {n === 'Jupiter' && <line x1={-L.r + 2} y1=\"6\" x2={L.r - 2} y2=\"6\" stroke=\"#b45309\" strokeWidth=\"3\" />}\r\n      </g>\r\n    );\r\n  };\r\n\r\n  const spots = [];\r\n  shown.forEach((n) => { for (let a = 0; a < 360; a += 30) spots.push({ id: n.toLowerCase() + '-at-' + a, ...pt(n, a) }); });\r\n  const arrowAt = pt('Earth', START + 28), arrowTo = pt('Earth', START + 48);\r\n  const TRAIL = { Earth: '#22d3ee', Mars: '#f472b6', Jupiter: '#fbbf24' };\r\n\r\n  return (\r\n    <Panel title=\"Around the Sun\" caption=\"Drag a planet along its path.\">\r\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>\r\n        <rect width={W} height={H} fill=\"#0f172a\" />\r\n        {[[40, 40], [620, 60], [90, 500], [600, 480], [560, 200], [120, 220], [480, 30], [200, 520]].map(([x, y], k) => (\r\n          <circle key={k} cx={x} cy={y} r=\"1.6\" fill=\"#e2e8f0\" opacity=\"0.6\" />\r\n        ))}\r\n        {shown.map((n) => (\r\n          <circle key={'o' + n} cx={CX} cy={CY} r={ORBIT[n]} fill=\"none\" stroke=\"#64748b\" strokeOpacity=\"0.8\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" />\r\n        ))}\r\n        <circle cx={CX} cy={CY} r=\"42\" fill=\"#fbbf24\" stroke=\"#fde68a\" strokeWidth=\"3\" />\r\n        <text x={CX} y={CY + 6} fill=\"#78350f\" fontSize=\"17\" fontWeight=\"700\" textAnchor=\"middle\">Sun</text>\r\n\r\n        <path d={'M ' + arrowAt.x + ' ' + arrowAt.y + ' A ' + ORBIT.Earth + ' ' + ORBIT.Earth + ' 0 0 0 ' + arrowTo.x + ' ' + arrowTo.y} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" />\r\n        <g transform={'translate(' + arrowTo.x + ' ' + arrowTo.y + ') rotate(' + (-(START + 48) - 90) + ')'}>\r\n          <path d=\"M 0 0 L -12 -6 L -12 6 Z\" fill=\"#cbd5e1\" />\r\n        </g>\r\n\r\n        {shown.map((n) => {\r\n          const s = pt(n, START);\r\n          return <circle key={'start' + n} cx={s.x} cy={s.y} r={LOOK[n].r + 7} fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />;\r\n        })}\r\n        {shown.map((n) => {\r\n          const d = n === 'Earth' && earthDone ? 360 : gone[n];\r\n          const path = trail(n, d);\r\n          return path && <path key={'t' + n} d={path} fill=\"none\" stroke={TRAIL[n]} strokeOpacity=\"0.85\" strokeWidth=\"4\" strokeLinecap=\"round\" />;\r\n        })}\r\n        {spots.map((s) => <circle key={s.id} id={s.id} cx={s.x} cy={s.y} r=\"1\" fill=\"transparent\" pointerEvents=\"none\" />)}\r\n\r\n        {shown.map((n) => {\r\n          const p = pt(n, at(n));\r\n          const label = <text x={p.x} y={p.y - LOOK[n].r - 8} fill=\"#e2e8f0\" fontSize=\"15\" fontWeight=\"600\" textAnchor=\"middle\" pointerEvents=\"none\">{n}</text>;\r\n          if (!move.includes(n)) return <g key={n}><g transform={'translate(' + p.x + ' ' + p.y + ')'}>{drawPlanet(n)}</g>{label}</g>;\r\n          return (\r\n            <g key={n}>\r\n              <Handle id={n.toLowerCase()} x={p.x} y={p.y} r={Math.max(LOOK[n].r, 24)} onDrag={drag(n)} onDrop={drag(n)}>{drawPlanet(n)}</Handle>\r\n              {label}\r\n            </g>\r\n          );\r\n        })}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "move": [
+     "Earth"
+    ],
+    "want": "year"
+   },
+   "ask": "Earth is at the dashed ring on your birthday. Move Earth to where it is on your next birthday.",
+   "goal": "Earth has gone the way of the arrow all the way around the Sun once (330-390 degrees) and is back at its start: one year is one trip around the Sun.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-0"
+    },
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-90"
+    },
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-180"
+    },
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-270"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-0"
+    },
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-90"
+    }
+   ],
+   "scene": {
+    "view": "from above: the Sun in the middle and Earth on round paths around it, farther ones on bigger paths; an arrow shows the way the planets go; a dashed ring marks where each planet started",
+    "planets": {
+     "Earth": "still at its start"
+    },
+    "startRing": "the dashed rings are below the Sun"
+   },
+   "proofScene": {
+    "view": "from above: the Sun in the middle and Earth on round paths around it, farther ones on bigger paths; an arrow shows the way the planets go; a dashed ring marks where each planet started",
+    "planets": {
+     "Earth": "all the way around once, back at its start"
+    },
+    "startRing": "the dashed rings are below the Sun"
+   },
+   "missScene": {
+    "view": "from above: the Sun in the middle and Earth on round paths around it, farther ones on bigger paths; an arrow shows the way the planets go; a dashed ring marks where each planet started",
+    "planets": {
+     "Earth": "about half way around"
+    },
+    "startRing": "the dashed rings are below the Sun"
+   }
+  },
+  {
+   "params": {
+    "move": [
+     "Earth"
+    ],
+    "want": "half",
+    "start": 0
+   },
+   "ask": "Summer starts with Earth at the dashed ring. Move Earth to where it is half a year later.",
+   "goal": "Earth has gone half way around the Sun (150-210 degrees), to the far side of the Sun, not all the way around.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-90"
+    },
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-180"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-90"
+    },
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-180"
+    },
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-270"
+    },
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-0"
+    }
+   ],
+   "scene": {
+    "view": "from above: the Sun in the middle and Earth on round paths around it, farther ones on bigger paths; an arrow shows the way the planets go; a dashed ring marks where each planet started",
+    "planets": {
+     "Earth": "still at its start"
+    },
+    "startRing": "the dashed rings are to the right of the Sun"
+   },
+   "proofScene": {
+    "view": "from above: the Sun in the middle and Earth on round paths around it, farther ones on bigger paths; an arrow shows the way the planets go; a dashed ring marks where each planet started",
+    "planets": {
+     "Earth": "about half way around"
+    },
+    "startRing": "the dashed rings are to the right of the Sun"
+   },
+   "missScene": {
+    "view": "from above: the Sun in the middle and Earth on round paths around it, farther ones on bigger paths; an arrow shows the way the planets go; a dashed ring marks where each planet started",
+    "planets": {
+     "Earth": "all the way around once, back at its start"
+    },
+    "startRing": "the dashed rings are to the right of the Sun"
+   }
+  },
+  {
+   "params": {
+    "move": [
+     "Mars"
+    ],
+    "earthDone": true,
+    "want": "oneEarthYear"
+   },
+   "ask": "Earth went all the way around the Sun once. Mars is farther out and goes slower. Move Mars to where it got to in that time.",
+   "goal": "Mars has gone about half way around (90-270 degrees): a farther planet goes slower on a longer path, so it does not get all the way around in one Earth year.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-0"
+    },
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-90"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-0"
+    },
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-90"
+    },
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-180"
+    },
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-270"
+    }
+   ],
+   "scene": {
+    "view": "from above: the Sun in the middle and Earth, Mars on round paths around it, farther ones on bigger paths; an arrow shows the way the planets go; a dashed ring marks where each planet started",
+    "planets": {
+     "Earth": "all the way around once, back at its start",
+     "Mars": "still at its start"
+    },
+    "startRing": "the dashed rings are below the Sun",
+    "earthTrail": "Earth has made one whole trip around the Sun, drawn as a line"
+   },
+   "proofScene": {
+    "view": "from above: the Sun in the middle and Earth, Mars on round paths around it, farther ones on bigger paths; an arrow shows the way the planets go; a dashed ring marks where each planet started",
+    "planets": {
+     "Earth": "all the way around once, back at its start",
+     "Mars": "about half way around"
+    },
+    "startRing": "the dashed rings are below the Sun",
+    "earthTrail": "Earth has made one whole trip around the Sun, drawn as a line"
+   },
+   "missScene": {
+    "view": "from above: the Sun in the middle and Earth, Mars on round paths around it, farther ones on bigger paths; an arrow shows the way the planets go; a dashed ring marks where each planet started",
+    "planets": {
+     "Earth": "all the way around once, back at its start",
+     "Mars": "all the way around once, back at its start"
+    },
+    "startRing": "the dashed rings are below the Sun",
+    "earthTrail": "Earth has made one whole trip around the Sun, drawn as a line"
+   }
+  },
+  {
+   "params": {
+    "move": [
+     "Mars",
+     "Jupiter"
+    ],
+    "earthDone": true,
+    "want": "oneEarthYear"
+   },
+   "ask": "Earth went all the way around the Sun once. Move Mars and Jupiter to where they got to in that time.",
+   "goal": "Mars about half way around (90-270 degrees) and Jupiter only a little way (8-80 degrees), less than Mars: the farther out, the slower, not the bigger, the faster.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-0"
+    },
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-90"
+    },
+    {
+     "do": "drag",
+     "target": "#jupiter",
+     "to": "#jupiter-at-300"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-300"
+    },
+    {
+     "do": "drag",
+     "target": "#jupiter",
+     "to": "#jupiter-at-0"
+    },
+    {
+     "do": "drag",
+     "target": "#jupiter",
+     "to": "#jupiter-at-90"
+    }
+   ],
+   "scene": {
+    "view": "from above: the Sun in the middle and Earth, Mars, Jupiter on round paths around it, farther ones on bigger paths; an arrow shows the way the planets go; a dashed ring marks where each planet started",
+    "planets": {
+     "Earth": "all the way around once, back at its start",
+     "Mars": "still at its start",
+     "Jupiter": "still at its start"
+    },
+    "startRing": "the dashed rings are below the Sun",
+    "earthTrail": "Earth has made one whole trip around the Sun, drawn as a line"
+   },
+   "proofScene": {
+    "view": "from above: the Sun in the middle and Earth, Mars, Jupiter on round paths around it, farther ones on bigger paths; an arrow shows the way the planets go; a dashed ring marks where each planet started",
+    "planets": {
+     "Earth": "all the way around once, back at its start",
+     "Mars": "about half way around",
+     "Jupiter": "a little way around"
+    },
+    "startRing": "the dashed rings are below the Sun",
+    "earthTrail": "Earth has made one whole trip around the Sun, drawn as a line"
+   },
+   "missScene": {
+    "view": "from above: the Sun in the middle and Earth, Mars, Jupiter on round paths around it, farther ones on bigger paths; an arrow shows the way the planets go; a dashed ring marks where each planet started",
+    "planets": {
+     "Earth": "all the way around once, back at its start",
+     "Mars": "a little way around",
+     "Jupiter": "about half way around"
+    },
+    "startRing": "the dashed rings are below the Sun",
+    "earthTrail": "Earth has made one whole trip around the Sun, drawn as a line"
+   }
+  }
+ ]
+}

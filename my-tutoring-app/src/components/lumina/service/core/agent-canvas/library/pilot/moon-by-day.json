@@ -1,0 +1,162 @@
+{
+ "id": "moon-by-day",
+ "title": "Sun and Moon Sky",
+ "serves": {
+  "grades": [
+   "K",
+   "1",
+   "2"
+  ],
+  "summary": "The learner moves the Sun and the Moon along their path to make a day sky with the Moon in it, or a dark sky with the Moon and the stars, which shows that the Moon can be seen in the daytime as well as at night while the stars show only when the Sun is down."
+ },
+ "request": {
+  "topic": "The Moon in the day sky",
+  "grade": "grade 1",
+  "objective": "Show that the Moon can be seen in the daytime sky as well as at night, while the stars show only when the sky is dark (SCI003-02-b, SCI003-04-a)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A hill under the sky, East on the left and West on the right. The Sun and the Moon each sit on the same path:\n  // up over the sky, and down past either edge of the ground (drawn faint under the grass). The Sun alone makes the\n  // sky bright or dark. The stars are always there but only show in a dark sky; the Moon is bright enough to be seen\n  // in a day sky too, whenever it is above the ground.\n  // Path angle: 0 = East edge, 90 = top, 180 = West edge; below 0 or above 180 is under the ground.\n  // params.sunAt, params.moonAt: start places; params.want: 'dayMoon' (day sky with the Moon up) or\n  // 'nightMoon' (dark sky with the Moon and the stars).\n  const want = params?.want === 'nightMoon' ? 'nightMoon' : 'dayMoon';\n  const [sunAt, setSunAt] = useState(typeof params?.sunAt === 'number' ? params.sunAt : -15);\n  const [moonAt, setMoonAt] = useState(typeof params?.moonAt === 'number' ? params.moonAt : 120);\n\n  const W = 680, H = 500, CX = 340, GY = 340, R = 250;\n  const rad = (d) => (d * Math.PI) / 180;\n  const pathPt = (a) => ({ x: CX - R * Math.cos(rad(a)), y: GY - R * Math.sin(rad(a)) });\n  const elevOf = (a) => (a >= 0 && a <= 180 ? Math.min(a, 180 - a) : a < 0 ? a : 180 - a);\n  const sunE = elevOf(sunAt), moonE = elevOf(moonAt);\n  const t = Math.max(0, Math.min(1, (sunE + 5) / 13));\n  const mix = (a, b) => Math.round(a + (b - a) * t);\n  const sky = 'rgb(' + mix(2, 56) + ',' + mix(6, 189) + ',' + mix(23, 248) + ')';\n  const starAlpha = 1 - t;\n\n  const where = (e, a) => (e < 0 ? 'under the ground' : e < 8 ? 'right at the edge of the ground' : (e < 35 ? 'low in the sky on the ' : 'high in the sky on the ') + (a < 90 ? 'East side' : a > 90 ? 'West side' : 'top'));\n\n  useEffect(() => {\n    const met = want === 'dayMoon' ? sunE >= 8 && moonE >= 8 : sunE <= -5 && moonE >= 8;\n    lumina.goal(met);\n    lumina.scene({\n      view: 'a hill under the sky; East on the left, West on the right; the Sun and the Moon move along one path over the sky and under the ground',\n      sun: where(sunE, sunAt),\n      moon: where(moonE, moonAt),\n      sky: sunE < 0 ? 'dark' : sunE >= 8 ? 'bright blue' : 'getting light',\n      stars: starAlpha > 0.4 ? 'showing' : 'not showing',\n    });\n  }, [sunAt, moonAt]);\n\n  const mover = (set) => (p) => {\n    if (Math.abs(Math.hypot(p.x - CX, p.y - GY) - R) > 80) return;\n    let a = (Math.atan2(GY - p.y, CX - p.x) * 180) / Math.PI;\n    if (a < -90) a += 360;\n    set(Math.max(-25, Math.min(205, a)));\n  };\n\n  const spots = [];\n  for (let a = -25; a <= 205; a += 5) spots.push({ a, ...pathPt(a) });\n  const sunP = pathPt(sunAt), moonP = pathPt(moonAt);\n\n  return (\n    <Panel title=\"Sun and Moon Sky\" caption=\"Drag the Sun or the Moon along its path.\">\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect x=\"0\" y=\"0\" width={W} height={GY + 30} fill={sky} />\n        {starAlpha > 0.02 && [[90, 90], [210, 40], [300, 170], [640, 110], [500, 60], [240, 270], [430, 240], [140, 200], [580, 210], [380, 110]].map(([x, y], k) => (\n          <circle key={k} cx={x} cy={y} r=\"3\" fill=\"#fef9c3\" opacity={starAlpha} pointerEvents=\"none\" />\n        ))}\n        <text x=\"22\" y=\"36\" fill={t > 0.5 ? '#0f172a' : '#e2e8f0'} fontSize=\"20\" fontWeight=\"700\">East</text>\n        <text x={W - 22} y=\"36\" fill={t > 0.5 ? '#0f172a' : '#e2e8f0'} fontSize=\"20\" fontWeight=\"700\" textAnchor=\"end\">West</text>\n\n        <path d={'M 0 ' + GY + ' Q 170 ' + (GY - 30) + ' 340 ' + (GY - 6) + ' T 680 ' + (GY - 2) + ' L 680 ' + H + ' L 0 ' + H + ' Z'} fill=\"#166534\" />\n        <path d={'M ' + pathPt(-25).x + ' ' + pathPt(-25).y + ' A ' + R + ' ' + R + ' 0 1 1 ' + pathPt(205).x + ' ' + pathPt(205).y} fill=\"none\" stroke={t > 0.5 ? '#0f172a' : '#64748b'} strokeOpacity=\"0.45\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" pointerEvents=\"none\" />\n        {spots.map((s) => <circle key={s.a} id={'spot-' + s.a} cx={s.x} cy={s.y} r=\"1\" fill=\"transparent\" pointerEvents=\"none\" />)}\n\n        <Handle id=\"moon\" x={moonP.x} y={moonP.y} r={28} onDrag={mover(setMoonAt)} onDrop={mover(setMoonAt)}>\n          <g opacity={moonE < 0 ? 0.5 : 1}>\n            <circle cx=\"0\" cy=\"0\" r=\"28\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\" strokeWidth=\"2.5\" strokeDasharray={moonE < 0 ? '6 5' : undefined} />\n            <circle cx=\"-8\" cy=\"-6\" r=\"6\" fill=\"#cbd5e1\" />\n            <circle cx=\"10\" cy=\"8\" r=\"4\" fill=\"#cbd5e1\" />\n          </g>\n        </Handle>\n        <Handle id=\"sun\" x={sunP.x} y={sunP.y} r={30} onDrag={mover(setSunAt)} onDrop={mover(setSunAt)}>\n          <g opacity={sunE < 0 ? 0.55 : 1}>\n            <circle cx=\"0\" cy=\"0\" r=\"40\" fill=\"#fbbf24\" fillOpacity=\"0.2\" />\n            <circle cx=\"0\" cy=\"0\" r=\"30\" fill=\"#fbbf24\" stroke=\"#fde68a\" strokeWidth=\"3\" strokeDasharray={sunE < 0 ? '6 5' : undefined} />\n          </g>\n        </Handle>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "sunAt": -15,
+    "moonAt": 120,
+    "want": "dayMoon"
+   },
+   "ask": "It is night and the Moon is up. Make it daytime, with the Moon still in the sky.",
+   "goal": "The Sun is up (8 degrees or more above the edge) and the Moon is still above the ground: the Moon does not have to go away in the day.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#spot-40"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#spot-40"
+    },
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-200"
+    }
+   ],
+   "scene": {
+    "view": "a hill under the sky; East on the left, West on the right; the Sun and the Moon move along one path over the sky and under the ground",
+    "sun": "under the ground",
+    "moon": "high in the sky on the West side",
+    "sky": "dark",
+    "stars": "showing"
+   },
+   "proofScene": {
+    "view": "a hill under the sky; East on the left, West on the right; the Sun and the Moon move along one path over the sky and under the ground",
+    "sun": "high in the sky on the East side",
+    "moon": "high in the sky on the West side",
+    "sky": "bright blue",
+    "stars": "not showing"
+   },
+   "missScene": {
+    "view": "a hill under the sky; East on the left, West on the right; the Sun and the Moon move along one path over the sky and under the ground",
+    "sun": "high in the sky on the East side",
+    "moon": "under the ground",
+    "sky": "bright blue",
+    "stars": "not showing"
+   }
+  },
+  {
+   "params": {
+    "sunAt": 90,
+    "moonAt": 200,
+    "want": "dayMoon"
+   },
+   "ask": "It is the middle of the day. Put the Moon where you could see it today.",
+   "goal": "The Moon is above the ground while the Sun is still up: a day sky with the Moon in it.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-140"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#spot--15"
+    },
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-140"
+    }
+   ],
+   "scene": {
+    "view": "a hill under the sky; East on the left, West on the right; the Sun and the Moon move along one path over the sky and under the ground",
+    "sun": "high in the sky on the top",
+    "moon": "under the ground",
+    "sky": "bright blue",
+    "stars": "not showing"
+   },
+   "proofScene": {
+    "view": "a hill under the sky; East on the left, West on the right; the Sun and the Moon move along one path over the sky and under the ground",
+    "sun": "high in the sky on the top",
+    "moon": "high in the sky on the West side",
+    "sky": "bright blue",
+    "stars": "not showing"
+   },
+   "missScene": {
+    "view": "a hill under the sky; East on the left, West on the right; the Sun and the Moon move along one path over the sky and under the ground",
+    "sun": "under the ground",
+    "moon": "high in the sky on the West side",
+    "sky": "dark",
+    "stars": "showing"
+   }
+  },
+  {
+   "params": {
+    "sunAt": 90,
+    "moonAt": 50,
+    "want": "nightMoon"
+   },
+   "ask": "The Moon is in the day sky. Make the sky show the Moon and the stars together.",
+   "goal": "The Sun is under the ground (5 degrees or more), so the sky is dark and the stars show, and the Moon is still up.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#spot-200"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#spot-170"
+    }
+   ],
+   "scene": {
+    "view": "a hill under the sky; East on the left, West on the right; the Sun and the Moon move along one path over the sky and under the ground",
+    "sun": "high in the sky on the top",
+    "moon": "high in the sky on the East side",
+    "sky": "bright blue",
+    "stars": "not showing"
+   },
+   "proofScene": {
+    "view": "a hill under the sky; East on the left, West on the right; the Sun and the Moon move along one path over the sky and under the ground",
+    "sun": "under the ground",
+    "moon": "high in the sky on the East side",
+    "sky": "dark",
+    "stars": "showing"
+   },
+   "missScene": {
+    "view": "a hill under the sky; East on the left, West on the right; the Sun and the Moon move along one path over the sky and under the ground",
+    "sun": "low in the sky on the West side",
+    "moon": "high in the sky on the East side",
+    "sky": "bright blue",
+    "stars": "not showing"
+   }
+  }
+ ]
+}
