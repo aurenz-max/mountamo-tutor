@@ -38,6 +38,7 @@ import {
   generatePlanetaryExplorer,
   planetaryGradeFromGrade,
   planetaryGradeFromProse,
+  planetSetFromTopic,
 } from './gemini-planetary-explorer';
 import type { GenerationContext } from '../generation/generationContext';
 
@@ -48,11 +49,12 @@ const G4_PROSE = 'grade 4 students (ages 9-10) - Use grade-appropriate language'
 /** A reply that omits every grade-shaped field, forcing the degrade path. */
 const bareReply = () => ({ text: JSON.stringify({ title: 'Space', planets: [] }) });
 
-const ctx = (grade: string | undefined, prose: string): GenerationContext =>
+// A topic that names no set of planets, so the grade's count applies.
+const ctx = (grade: string | undefined, prose: string, topic = 'what makes a planet hot or cold'): GenerationContext =>
   ({
     componentId: 'planetary-explorer',
     instanceId: 'pe-1',
-    topic: 'the planets in our solar system',
+    topic,
     gradeLevel: grade === 'K' ? 'kindergarten' : 'elementary',
     gradeContext: prose,
     grade,
@@ -175,5 +177,45 @@ describe('planetary-explorer — the pre-reader content bound', () => {
     for (const [g, prose] of [['2', 'grade 2 students'], ['5', 'grade 5 students']] as const) {
       expect(await promptFor(ctx(g, prose))).not.toMatch(/PRE-READER RULES/);
     }
+  });
+});
+
+describe('planetary-explorer — a topic that names a set visits every planet in it (USER 11-22)', () => {
+  it('reads all-planet, group and named-planet topics', () => {
+    const ALL = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
+    for (const t of ['the planets in our solar system', 'All about the planets', 'the eight planets', 'Learn about every planet', 'Planets'])
+      expect(planetSetFromTopic(t), t).toEqual(ALL);
+    expect(planetSetFromTopic('The rocky planets')).toEqual(['mercury', 'venus', 'earth', 'mars']);
+    expect(planetSetFromTopic('the gas giants')).toEqual(['jupiter', 'saturn']);
+    expect(planetSetFromTopic('Jupiter and Saturn, the rings and the moons')).toEqual(['jupiter', 'saturn']);
+  });
+
+  it('names no set for a single planet or a property topic', () => {
+    expect(planetSetFromTopic('All about Jupiter')).toBeNull();
+    expect(planetSetFromTopic('what makes a planet hot or cold')).toBeNull();
+    expect(planetSetFromTopic('dinner on Mars')).toBeNull();
+  });
+
+  it('a K lesson on all the planets visits all eight, not three', async () => {
+    const p = await promptFor(ctx('K', K_PROSE, 'All about the planets'));
+    expect(p).toContain('Visit exactly these 8 planets');
+    expect(p).toContain('mercury, venus, earth, mars, jupiter, saturn, uranus, neptune');
+    expect(p).not.toContain('Pick 3 planets');
+  });
+
+  it('keeps only the set, in order from the Sun, when the model adds or reorders', async () => {
+    const stop = (planetId: string) => ({
+      planetId, focusTheme: 'size', description: 'A planet.', funFact: 'Fun.', transition: '',
+      stat0Label: 'Size', stat0Value: 'Big', stat1Label: 'Colour', stat1Value: 'Tan',
+      stat2Label: 'Moons', stat2Value: '2', stat3Label: 'Rings', stat3Value: 'Yes',
+      q0Question: 'Is it big?', q0Type: 'true-false', q0Option0: 'True', q0Option1: 'False', q0CorrectIndex: 0, q0Explanation: 'It is.', q0Difficulty: 'easy',
+      q1Question: 'Has rings?', q1Type: 'true-false', q1Option0: 'True', q1Option1: 'False', q1CorrectIndex: 0, q1Explanation: 'It does.', q1Difficulty: 'easy',
+    });
+    generateContentMock.mockResolvedValue({ text: JSON.stringify({
+      title: 'Giants', description: 'd', introduction: 'i', celebration: 'c',
+      planets: [stop('saturn'), stop('earth'), stop('jupiter')],
+    }) });
+    const out = await generatePlanetaryExplorer(ctx('2', 'grade 2 students', 'the gas giants'));
+    expect(out.planets.map((p) => p.planetId)).toEqual(['jupiter', 'saturn']);
   });
 });
