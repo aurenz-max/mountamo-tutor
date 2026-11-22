@@ -2,6 +2,11 @@
  "id": "picture-web",
  "title": "Picture Web",
  "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "grouping words by category",
   "grades": [
    "K"
   ],

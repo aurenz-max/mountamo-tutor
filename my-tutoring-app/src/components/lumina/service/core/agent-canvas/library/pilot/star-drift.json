@@ -2,6 +2,12 @@
  "id": "star-drift",
  "title": "Night Sky Path",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "place",
+   "predict"
+  ],
+  "mechanism": "sky objects move east to west",
   "grades": [
    "K",
    "1",

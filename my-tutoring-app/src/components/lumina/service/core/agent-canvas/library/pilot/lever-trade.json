@@ -2,6 +2,11 @@
  "id": "lever-trade",
  "title": "Levers and the Force-Distance Trade",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "build"
+  ],
+  "mechanism": "lever trades force for distance",
   "grades": [
    "4"
   ],

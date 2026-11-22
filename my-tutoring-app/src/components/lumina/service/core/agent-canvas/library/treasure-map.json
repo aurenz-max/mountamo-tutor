@@ -2,6 +2,11 @@
  "id": "treasure-map",
  "title": "Treasure Map",
  "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "position words in spoken directions",
   "grades": [
    "K"
   ],

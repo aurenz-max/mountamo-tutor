@@ -2,6 +2,11 @@
  "id": "pizza-share",
  "title": "Pizza Party",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "a fraction as division",
   "grades": [
    "5"
   ],

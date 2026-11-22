@@ -2,6 +2,11 @@
  "id": "stretch-ribbon",
  "title": "Stretch and Shrink",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "multiplying by a fraction as scaling",
   "grades": [
    "5"
   ],

@@ -2,6 +2,11 @@
  "id": "block-towers",
  "title": "Block Towers",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "times as many versus more than",
   "grades": [
    "4"
   ],

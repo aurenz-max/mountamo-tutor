@@ -2,6 +2,11 @@
  "id": "jupiter-moons",
  "title": "Jupiter's Moons",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "moons orbit a planet",
   "grades": [
    "2",
    "3",

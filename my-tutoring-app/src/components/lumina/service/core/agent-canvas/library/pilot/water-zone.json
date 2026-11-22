@@ -2,6 +2,11 @@
  "id": "water-zone",
  "title": "Near and Far",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "experiment"
+  ],
+  "mechanism": "distance from a star and liquid water",
   "grades": [
    "1",
    "2",

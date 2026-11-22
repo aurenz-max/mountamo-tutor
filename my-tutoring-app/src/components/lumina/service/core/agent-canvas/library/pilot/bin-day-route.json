@@ -1,0 +1,681 @@
+{
+ "id": "bin-day-route",
+ "title": "Bin Day Route",
+ "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "path length on a grid",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "summary": "The learner drives a garbage truck corner by corner through a street grid to empty every bin and end at the dump on a set number of blocks, which shows counting the length of a path and choosing the order of stops that makes it shortest."
+ },
+ "request": {
+  "topic": "Garbage trucks: planning the collection route",
+  "grade": "grade 2",
+  "objective": "Plan a route on a street grid that reaches every stop and the end within a set number of blocks, by counting blocks and choosing the order of stops."
+ },
+ "source": "function Display({ params, lumina }) {\n  // A small town of streets. The garbage truck drives one block each time the child taps the next corner. Driving\n  // onto a corner with a bin empties it. Every block uses one fuel can, and the truck stops when the cans run out.\n  // params.start, params.dump: [column, row] of the truck's first corner and of the dump (columns 0-4, rows 0-2).\n  // params.bins: corners with a bin, each [column, row].\n  // params.fuel: blocks the truck can drive (1-10).\n  // params.closed: streets that are closed, each [column, row, column, row] for its two ends.\n  const COLS = 5, ROWS = 3;\n  const pt = (v, d) => (Array.isArray(v) && v.length >= 2 ? [Math.max(0, Math.min(COLS - 1, v[0] | 0)), Math.max(0, Math.min(ROWS - 1, v[1] | 0))] : d);\n  const start = pt(params.start, [0, 1]);\n  const dump = pt(params.dump, [4, 1]);\n  const bins = (Array.isArray(params.bins) ? params.bins : [[1, 1], [3, 0]]).map(b => pt(b, [1, 1]));\n  const fuel = Math.max(1, Math.min(10, Number(params.fuel) || 8));\n  const closed = (Array.isArray(params.closed) ? params.closed : []).filter(s => Array.isArray(s) && s.length >= 4);\n\n  const key = p => p[0] + '-' + p[1];\n  const edge = (a, b) => (key(a) < key(b) ? key(a) + '_' + key(b) : key(b) + '_' + key(a));\n  const closedSet = closed.map(s => edge([s[0], s[1]], [s[2], s[3]]));\n\n  const [path, setPath] = useState([start]);\n  const pos = path[path.length - 1];\n  const used = path.length - 1;\n  const left = fuel - used;\n  const visited = path.map(key);\n  const emptied = bins.map(b => visited.includes(key(b)));\n  const atDump = key(pos) === key(dump);\n\n  const canDrive = n => left > 0 && Math.abs(n[0] - pos[0]) + Math.abs(n[1] - pos[1]) === 1 && !closedSet.includes(edge(n, pos));\n  const drive = n => { if (canDrive(n)) setPath(p => p.concat([n])); };\n\n  useEffect(() => {\n    lumina.goal(atDump && emptied.every(Boolean));\n    lumina.scene({\n      truckAt: { column: pos[0] + 1, row: pos[1] + 1 },\n      dumpAt: { column: dump[0] + 1, row: dump[1] + 1 },\n      bins: bins.map((b, i) => ({ column: b[0] + 1, row: b[1] + 1, emptied: emptied[i] })),\n      fuelCansLeft: left,\n      blocksDriven: used,\n      closedStreets: closed.length,\n    });\n  }, [visited.join('|')]);\n\n  // ---------- the drawing ----------\n  const W = 680, H = 356;\n  const X = c => 80 + c * 130, Y = r => 112 + r * 100;\n  const nodes = [];\n  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) nodes.push([c, r]);\n  const streets = [];\n  for (const n of nodes) {\n    if (n[0] < COLS - 1) streets.push([n, [n[0] + 1, n[1]]]);\n    if (n[1] < ROWS - 1) streets.push([n, [n[0], n[1] + 1]]);\n  }\n  const street = (s, i) => {\n    const shut = closedSet.includes(edge(s[0], s[1]));\n    const mx = (X(s[0][0]) + X(s[1][0])) / 2, my = (Y(s[0][1]) + Y(s[1][1])) / 2;\n    return (\n      <g key={'s' + i}>\n        <line x1={X(s[0][0])} y1={Y(s[0][1])} x2={X(s[1][0])} y2={Y(s[1][1])} stroke=\"#334155\" strokeWidth=\"20\" strokeLinecap=\"round\" />\n        {shut ? <text x={mx} y={my + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"32\">🚧</text> : null}\n      </g>\n    );\n  };\n  const driven = path.slice(1).map((n, i) => (\n    <line key={'d' + i} x1={X(path[i][0])} y1={Y(path[i][1])} x2={X(n[0])} y2={Y(n[1])} stroke=\"#22d3ee\" strokeWidth=\"5\" strokeLinecap=\"round\" />\n  ));\n  const corner = n => {\n    const here = key(n) === key(pos), can = canDrive(n);\n    const b = bins.findIndex(x => key(x) === key(n));\n    const isDump = key(n) === key(dump);\n    return (\n      <g key={'n' + key(n)} id={'n-' + key(n)} onClick={() => drive(n)} style={{ cursor: can ? 'pointer' : 'default' }}>\n        <circle cx={X(n[0])} cy={Y(n[1])} r=\"26\" fill=\"transparent\" />\n        {can ? <circle cx={X(n[0])} cy={Y(n[1])} r=\"22\" fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" /> : null}\n        {isDump ? <text x={X(n[0])} y={Y(n[1]) - 30} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"36\">🏭</text> : null}\n        {isDump ? <text x={X(n[0])} y={Y(n[1]) + 42} textAnchor=\"middle\" fontSize=\"15\" fill=\"#cbd5e1\">dump</text> : null}\n        {b >= 0 ? <text x={X(n[0]) - 30} y={Y(n[1]) - 30} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\">🏠</text> : null}\n        {b >= 0 ? <text x={X(n[0]) + 4} y={Y(n[1]) - 32} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\" opacity={emptied[b] ? 0.25 : 1}>🗑️</text> : null}\n        {here ? <text x={X(n[0])} y={Y(n[1]) + 4} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"38\">🚛</text> : null}\n      </g>\n    );\n  };\n  const can = i => (\n    <g key={'f' + i}>\n      <rect x={26 + i * 30} y=\"14\" width=\"20\" height=\"28\" rx=\"4\" fill={i < left ? '#fbbf24' : 'none'} stroke={i < left ? '#b45309' : '#475569'} strokeWidth=\"2\" strokeDasharray={i < left ? undefined : '4 3'} />\n      <rect x={31 + i * 30} y=\"9\" width=\"10\" height=\"6\" rx=\"2\" fill={i < left ? '#b45309' : '#475569'} />\n    </g>\n  );\n\n  return (\n    <Panel title=\"Bin Day Route\" caption=\"Tap the next corner to drive one block. Each block uses one fuel can.\">\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <g id=\"fuel\">{Array.from({ length: fuel }, (_, i) => can(i))}</g>\n        <text x={36 + fuel * 30} y=\"34\" fontSize=\"15\" fill=\"#cbd5e1\">fuel</text>\n        {streets.map(street)}\n        {driven}\n        {nodes.map(corner)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "start": [
+     0,
+     1
+    ],
+    "dump": [
+     4,
+     1
+    ],
+    "bins": [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "fuel": 8,
+    "closed": []
+   },
+   "ask": "Drive the truck to empty every bin, then finish at the dump.",
+   "goal": "The truck has driven over both bin corners and stands on the dump corner.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#n-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-3-0",
+     "shot": "second-bin"
+    },
+    {
+     "do": "click",
+     "target": "#n-4-0"
+    },
+    {
+     "do": "click",
+     "target": "#n-4-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#n-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-4-1"
+    }
+   ],
+   "scene": {
+    "truckAt": {
+     "column": 1,
+     "row": 2
+    },
+    "dumpAt": {
+     "column": 5,
+     "row": 2
+    },
+    "bins": [
+     {
+      "column": 2,
+      "row": 2,
+      "emptied": false
+     },
+     {
+      "column": 4,
+      "row": 1,
+      "emptied": false
+     }
+    ],
+    "fuelCansLeft": 8,
+    "blocksDriven": 0,
+    "closedStreets": 0
+   },
+   "proofScene": {
+    "truckAt": {
+     "column": 5,
+     "row": 2
+    },
+    "dumpAt": {
+     "column": 5,
+     "row": 2
+    },
+    "bins": [
+     {
+      "column": 2,
+      "row": 2,
+      "emptied": true
+     },
+     {
+      "column": 4,
+      "row": 1,
+      "emptied": true
+     }
+    ],
+    "fuelCansLeft": 2,
+    "blocksDriven": 6,
+    "closedStreets": 0
+   },
+   "missScene": {
+    "truckAt": {
+     "column": 5,
+     "row": 2
+    },
+    "dumpAt": {
+     "column": 5,
+     "row": 2
+    },
+    "bins": [
+     {
+      "column": 2,
+      "row": 2,
+      "emptied": true
+     },
+     {
+      "column": 4,
+      "row": 1,
+      "emptied": false
+     }
+    ],
+    "fuelCansLeft": 4,
+    "blocksDriven": 4,
+    "closedStreets": 0
+   }
+  },
+  {
+   "params": {
+    "start": [
+     1,
+     1
+    ],
+    "dump": [
+     4,
+     1
+    ],
+    "bins": [
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "fuel": 5,
+    "closed": []
+   },
+   "ask": "Less fuel today. Empty both bins and get to the dump before the fuel runs out.",
+   "goal": "Both bins emptied and the truck at the dump on 5 blocks: the bin behind the truck is collected first.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#n-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-4-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#n-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-0-1"
+    }
+   ],
+   "scene": {
+    "truckAt": {
+     "column": 2,
+     "row": 2
+    },
+    "dumpAt": {
+     "column": 5,
+     "row": 2
+    },
+    "bins": [
+     {
+      "column": 1,
+      "row": 2,
+      "emptied": false
+     },
+     {
+      "column": 4,
+      "row": 2,
+      "emptied": false
+     }
+    ],
+    "fuelCansLeft": 5,
+    "blocksDriven": 0,
+    "closedStreets": 0
+   },
+   "proofScene": {
+    "truckAt": {
+     "column": 5,
+     "row": 2
+    },
+    "dumpAt": {
+     "column": 5,
+     "row": 2
+    },
+    "bins": [
+     {
+      "column": 1,
+      "row": 2,
+      "emptied": true
+     },
+     {
+      "column": 4,
+      "row": 2,
+      "emptied": true
+     }
+    ],
+    "fuelCansLeft": 0,
+    "blocksDriven": 5,
+    "closedStreets": 0
+   },
+   "missScene": {
+    "truckAt": {
+     "column": 1,
+     "row": 2
+    },
+    "dumpAt": {
+     "column": 5,
+     "row": 2
+    },
+    "bins": [
+     {
+      "column": 1,
+      "row": 2,
+      "emptied": true
+     },
+     {
+      "column": 4,
+      "row": 2,
+      "emptied": true
+     }
+    ],
+    "fuelCansLeft": 0,
+    "blocksDriven": 5,
+    "closedStreets": 0
+   }
+  },
+  {
+   "params": {
+    "start": [
+     0,
+     1
+    ],
+    "dump": [
+     4,
+     1
+    ],
+    "bins": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "fuel": 8,
+    "closed": [
+     [
+      1,
+      1,
+      2,
+      1
+     ]
+    ]
+   },
+   "ask": "One street is closed for road work. Empty every bin and still reach the dump.",
+   "goal": "Both bins emptied and the truck at the dump in 8 blocks, going round the closed street by the short way.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#n-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#n-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#n-2-1",
+     "shot": "round-the-road-work"
+    },
+    {
+     "do": "click",
+     "target": "#n-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-3-0"
+    },
+    {
+     "do": "click",
+     "target": "#n-4-0"
+    },
+    {
+     "do": "click",
+     "target": "#n-4-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#n-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#n-2-2"
+    },
+    {
+     "do": "click",
+     "target": "#n-3-2"
+    },
+    {
+     "do": "click",
+     "target": "#n-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-3-0"
+    }
+   ],
+   "scene": {
+    "truckAt": {
+     "column": 1,
+     "row": 2
+    },
+    "dumpAt": {
+     "column": 5,
+     "row": 2
+    },
+    "bins": [
+     {
+      "column": 3,
+      "row": 2,
+      "emptied": false
+     },
+     {
+      "column": 4,
+      "row": 1,
+      "emptied": false
+     }
+    ],
+    "fuelCansLeft": 8,
+    "blocksDriven": 0,
+    "closedStreets": 1
+   },
+   "proofScene": {
+    "truckAt": {
+     "column": 5,
+     "row": 2
+    },
+    "dumpAt": {
+     "column": 5,
+     "row": 2
+    },
+    "bins": [
+     {
+      "column": 3,
+      "row": 2,
+      "emptied": true
+     },
+     {
+      "column": 4,
+      "row": 1,
+      "emptied": true
+     }
+    ],
+    "fuelCansLeft": 0,
+    "blocksDriven": 8,
+    "closedStreets": 1
+   },
+   "missScene": {
+    "truckAt": {
+     "column": 4,
+     "row": 1
+    },
+    "dumpAt": {
+     "column": 5,
+     "row": 2
+    },
+    "bins": [
+     {
+      "column": 3,
+      "row": 2,
+      "emptied": true
+     },
+     {
+      "column": 4,
+      "row": 1,
+      "emptied": true
+     }
+    ],
+    "fuelCansLeft": 0,
+    "blocksDriven": 8,
+    "closedStreets": 1
+   }
+  },
+  {
+   "params": {
+    "start": [
+     2,
+     1
+    ],
+    "dump": [
+     4,
+     1
+    ],
+    "bins": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "fuel": 8,
+    "closed": []
+   },
+   "ask": "Three bins all around the truck, and just enough fuel. Empty them all and end at the dump.",
+   "goal": "All three bins emptied and the truck at the dump in 8 blocks: the bins away from the dump come first.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#n-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#n-2-0",
+     "shot": "two-bins-done"
+    },
+    {
+     "do": "click",
+     "target": "#n-3-0"
+    },
+    {
+     "do": "click",
+     "target": "#n-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-3-2"
+    },
+    {
+     "do": "click",
+     "target": "#n-4-2"
+    },
+    {
+     "do": "click",
+     "target": "#n-4-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#n-2-2"
+    },
+    {
+     "do": "click",
+     "target": "#n-3-2"
+    },
+    {
+     "do": "click",
+     "target": "#n-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-3-0"
+    },
+    {
+     "do": "click",
+     "target": "#n-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#n-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#n-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#n-2-1"
+    }
+   ],
+   "scene": {
+    "truckAt": {
+     "column": 3,
+     "row": 2
+    },
+    "dumpAt": {
+     "column": 5,
+     "row": 2
+    },
+    "bins": [
+     {
+      "column": 2,
+      "row": 2,
+      "emptied": false
+     },
+     {
+      "column": 3,
+      "row": 1,
+      "emptied": false
+     },
+     {
+      "column": 4,
+      "row": 3,
+      "emptied": false
+     }
+    ],
+    "fuelCansLeft": 8,
+    "blocksDriven": 0,
+    "closedStreets": 0
+   },
+   "proofScene": {
+    "truckAt": {
+     "column": 5,
+     "row": 2
+    },
+    "dumpAt": {
+     "column": 5,
+     "row": 2
+    },
+    "bins": [
+     {
+      "column": 2,
+      "row": 2,
+      "emptied": true
+     },
+     {
+      "column": 3,
+      "row": 1,
+      "emptied": true
+     },
+     {
+      "column": 4,
+      "row": 3,
+      "emptied": true
+     }
+    ],
+    "fuelCansLeft": 0,
+    "blocksDriven": 8,
+    "closedStreets": 0
+   },
+   "missScene": {
+    "truckAt": {
+     "column": 3,
+     "row": 2
+    },
+    "dumpAt": {
+     "column": 5,
+     "row": 2
+    },
+    "bins": [
+     {
+      "column": 2,
+      "row": 2,
+      "emptied": true
+     },
+     {
+      "column": 3,
+      "row": 1,
+      "emptied": true
+     },
+     {
+      "column": 4,
+      "row": 3,
+      "emptied": true
+     }
+    ],
+    "fuelCansLeft": 0,
+    "blocksDriven": 8,
+    "closedStreets": 0
+   }
+  }
+ ]
+}

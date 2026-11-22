@@ -2,6 +2,11 @@
  "id": "tool-table",
  "title": "Tool Table",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "choosing a tool for a job",
   "grades": [
    "K"
   ],

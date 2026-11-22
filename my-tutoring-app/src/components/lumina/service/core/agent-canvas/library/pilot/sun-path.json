@@ -2,6 +2,11 @@
  "id": "sun-path",
  "title": "Sun Over the Park",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "the Sun's daily path and shadows",
   "grades": [
    "K",
    "1",

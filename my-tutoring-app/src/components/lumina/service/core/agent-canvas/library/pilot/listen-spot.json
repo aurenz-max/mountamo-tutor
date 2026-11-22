@@ -2,6 +2,11 @@
  "id": "listen-spot",
  "title": "Where to Listen",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "sound travels through materials",
   "grades": [
    "1"
   ],

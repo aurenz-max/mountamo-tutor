@@ -64,7 +64,8 @@ function Display({ params, lumina }) {
 
   useEffect(() => {
     const design = lots.every((_, i) => holds(i) && (want !== 'smallest' || reachesRock(i) || widths[i] === smallest(i)));
-    const met = design && (tests === 0 ? true : !!built && built.every((s) => s === 0));
+    // The build is judged, not the test run: a child sure of the build can Check without testing (USER 11-18).
+    const met = design && (tests <= 0 || !!built || buildsLeft > 0);
     lumina.goal(met);
     const s = {
       view: 'side view: ' + (lots.length > 1 ? 'two houses' : 'a house') + ' on concrete footings in the ground' + (piles ? ', with piles that can be pushed down toward rock' : ''),

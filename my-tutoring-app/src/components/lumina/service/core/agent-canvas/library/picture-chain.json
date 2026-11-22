@@ -2,6 +2,11 @@
  "id": "picture-chain",
  "title": "Picture Chain",
  "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "order"
+  ],
+  "mechanism": "shades of meaning and linked ideas",
   "grades": [
    "K"
   ],

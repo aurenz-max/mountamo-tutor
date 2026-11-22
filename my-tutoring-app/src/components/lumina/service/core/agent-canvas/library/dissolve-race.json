@@ -1,0 +1,466 @@
+{
+ "id": "dissolve-race",
+ "title": "Dissolve Race",
+ "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "experiment"
+  ],
+  "mechanism": "dissolving rate and fair tests",
+  "grades": [
+   "4",
+   "5"
+  ],
+  "summary": "The learner sets the heat, a stirrer and cube or loose sugar on one glass and races it against another, which shows that heat, stirring and crushing each make sugar dissolve faster and how to test one of them fairly."
+ },
+ "request": {
+  "topic": "Dissolving: what makes a solid dissolve faster",
+  "grade": "grade 5",
+  "objective": "Find by testing that sugar dissolves faster in hotter water, in stirred water and when it is crushed, and set up a fair test of one of these (5-PS1, 3-5-ETS1-3)."
+ },
+ "source": "// Dissolve race (5-PS1): the same sugar is gone sooner in hotter water, in stirred water, and when it is crushed.\n// Two glasses. Glass A is set up already. The child sets up glass B (heat knob, a stirrer to put in or take out, a\n// sugar cube or loose sugar) and taps Drop: the same amount of sugar falls into both and each clock stops when its\n// sugar is gone. The speed is heat x stirring x form, so two different setups can tie, which is what the later\n// problems ask for. Check judges glass B's setup, not the run.\nfunction Display({ params, lumina }) {\n  const HEATS = ['cold', 'warm', 'hot'];\n  const HEAT = { cold: 1, warm: 2, hot: 4 };\n  const fix = (g, d) => ({ heat: HEATS.includes(g?.heat) ? g.heat : d.heat, stir: g?.stir === undefined ? d.stir : g.stir === true, form: g?.form === 'cube' || g?.form === 'loose' ? g.form : d.form });\n  const A = fix(params?.a, { heat: 'cold', stir: false, form: 'loose' });\n  const startB = fix(params?.b, A);\n  const lock = Array.isArray(params?.lock) ? params.lock : [];\n  const task = ['faster', 'same', 'fair'].includes(params?.task) ? params.task : 'faster';\n  const test = ['heat', 'stir', 'form'].includes(params?.test) ? params.test : 'form';\n  const clocks = params?.clocks !== false; // false: the child watches the sugar, with no numbers to match\n  const TOTAL = 32;\n  const speed = g => HEAT[g.heat] * (g.stir ? 2 : 1) * (g.form === 'loose' ? 2 : 1);\n\n  const [B, setB] = useState(startB);\n  const [run, setRun] = useState(null); // sim seconds since Drop, or null\n  const [held, setHeld] = useState(null);\n  const [spin, setSpin] = useState(0);\n  const change = patch => { setB(b => ({ ...b, ...patch })); setRun(null); };\n\n  const timeA = TOTAL / speed(A), timeB = TOTAL / speed(B);\n  // With no clocks the race is slower and stops the moment the first glass is empty, so the sugar still left in the\n  // other glass stays on screen: the child sees who was first, or two empty glasses for a tie, with no numbers.\n  const stopAt = clocks ? Math.max(timeA, timeB) : Math.min(timeA, timeB);\n  const shown = run === null ? null : Math.min(run, stopAt);\n  const done = run !== null && run >= stopAt;\n\n  useEffect(() => {\n    let raf = 0, last = performance.now();\n    const step = now => {\n      const dt = Math.min(0.05, (now - last) / 1000);\n      last = now;\n      setSpin(s => (s + dt * 7) % 1000);\n      setRun(r => (r === null ? r : Math.min(r + dt * (clocks ? 6 : 2.5), 40)));\n      raf = requestAnimationFrame(step);\n    };\n    raf = requestAnimationFrame(step);\n    return () => cancelAnimationFrame(raf);\n  }, []);\n\n  useEffect(() => {\n    const sA = speed(A), sB = speed(B);\n    const differs = { heat: A.heat !== B.heat, stir: A.stir !== B.stir, form: A.form !== B.form };\n    const met = task === 'faster' ? sB > sA\n      : task === 'same' ? sB === sA\n      : differs[test] && Object.keys(differs).every(k => k === test || !differs[k]);\n    lumina.goal(met);\n    const say = g => ({ water: g.heat, stirrer: g.stir ? 'in, turning' : 'none', sugar: g.form === 'cube' ? 'one cube' : 'loose grains' });\n    lumina.scene({\n      glassA: say(A),\n      glassB: say(B),\n      childCanChangeOnB: ['heat', 'stir', 'form'].filter(k => !lock.includes(k)).map(k => ({ heat: 'the heat knob', stir: 'the stirrer', form: 'cube or loose sugar' }[k])),\n      lastDrop: run === null ? 'not dropped since the last change' : !done ? 'the sugar is dissolving' : !clocks ? (timeA === timeB ? 'both glasses were empty at the same moment' : timeA < timeB ? 'glass A was empty first; glass B still has sugar' : 'glass B was empty first; glass A still has sugar') : { glassA: 'gone after ' + Math.round(timeA) + ' seconds', glassB: 'gone after ' + Math.round(timeB) + ' seconds' },\n    });\n  }, [B, run === null, done]);\n\n  const GX = { A: 270, B: 510 }, WT = 132, FLOOR = 292, HALF = 82;\n  const KNOB = { cold: GX.B - 60, warm: GX.B, hot: GX.B + 60 };\n  const snapHeat = x => HEATS.reduce((best, h) => (Math.abs(KNOB[h] - x) < Math.abs(KNOB[best] - x) ? h : best), 'cold');\n  const inB = p => Math.abs(p.x - GX.B) < HALF + 14 && p.y > 30 && p.y < FLOOR + 14;\n  const HOME = { paddle: { x: 80, y: 120 }, cube: { x: 80, y: 248 }, loose: { x: 80, y: 330 } };\n  const at = (id, rest) => (held && held.id === id ? held : rest);\n\n  const cubeShape = (x, y, side) => <rect x={x - side / 2} y={y - side} width={side} height={side} rx=\"3\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" strokeWidth=\"1.5\" />;\n  const looseShape = (x, y, r, wide, sway) => Array.from({ length: 12 }).map((_, k) => {\n    const a = Math.sin(k * 12.9) * 43758.5, f = a - Math.floor(a);\n    return <circle key={k} cx={x + (f - 0.5) * wide + sway * Math.sin(spin + k)} cy={y - 3 - (k % 3) * 5 - sway * 0.6 * (1 + Math.cos(spin * 1.3 + k))} r={r} fill=\"#f8fafc\" />;\n  });\n  const paddleShape = (x, turning) => (\n    <g>\n      <rect x={x - 4} y={WT - 62} width=\"8\" height={FLOOR - WT + 30} rx=\"4\" fill=\"#cbd5e1\" stroke=\"#64748b\" strokeWidth=\"1.5\" />\n      <rect x={x - 26} y={WT - 74} width=\"52\" height=\"16\" rx=\"6\" fill=\"#818cf8\" stroke=\"#e2e8f0\" strokeWidth=\"1.5\" />\n      <ellipse cx={x} cy={FLOOR - 40} rx={turning ? 6 + 20 * Math.abs(Math.cos(spin)) : 26} ry=\"9\" fill=\"#94a3b8\" stroke=\"#e2e8f0\" strokeWidth=\"1.5\" />\n    </g>\n  );\n\n  const glass = (name, g, time) => {\n    const x = GX[name];\n    const rem = shown === null ? 1 : Math.max(0, 1 - shown / time);\n    const size = Math.cbrt(rem);\n    const flames = { cold: 0, warm: 2, hot: 4 }[g.heat];\n    const dropped = run !== null;\n    const sway = dropped && g.stir && rem > 0 ? 14 : 0;\n    return (\n      <g key={name}>\n        <text x={x - HALF} y=\"34\" fontSize=\"22\" fontWeight=\"700\" fill=\"#e2e8f0\">{name}</text>\n        <rect x={x - 80} y=\"76\" width=\"68\" height=\"6\" rx=\"3\" fill=\"#475569\" />\n        <g opacity={dropped ? 0.4 : 1}>{g.form === 'cube' ? cubeShape(x - 46, 76, 26) : looseShape(x - 46, 76, 3.6, 44, 0)}</g>\n        <rect x={x - HALF} y={WT} width={HALF * 2} height={FLOOR - WT} fill=\"#38bdf8\" fillOpacity=\"0.4\" />\n        {dropped && rem > 0 && (g.form === 'cube' ? cubeShape(x - 46 + sway * Math.sin(spin), FLOOR - 2, 26 * size) : looseShape(x, FLOOR, 3.6 * size, 90, sway))}\n        {g.stir && name === 'A' && paddleShape(x, true)}\n        <path d={`M ${x - HALF - 3} 96 L ${x - HALF - 3} ${FLOOR - 8} Q ${x - HALF - 3} ${FLOOR + 3} ${x - HALF + 8} ${FLOOR + 3} L ${x + HALF - 8} ${FLOOR + 3} Q ${x + HALF + 3} ${FLOOR + 3} ${x + HALF + 3} ${FLOOR - 8} L ${x + HALF + 3} 96`} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" strokeLinejoin=\"round\" />\n        <rect x={x - 66} y=\"316\" width=\"132\" height=\"14\" rx=\"6\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n        {Array.from({ length: flames }).map((_, i) => {\n          const fx = x + (i - (flames - 1) / 2) * 30;\n          return <path key={i} d={`M ${fx - 8} 316 Q ${fx - 11} 306 ${fx} 299 Q ${fx + 11} 306 ${fx + 8} 316 Z`} fill=\"#fb923c\" stroke=\"#fde68a\" strokeWidth=\"1.5\" />;\n        })}\n        <text x={x} y=\"352\" textAnchor=\"middle\" fontSize=\"16\" fill=\"#e2e8f0\">{g.heat} water</text>\n        {dropped && clocks && <text x={x + HALF} y=\"34\" textAnchor=\"end\" fontSize=\"20\" fill=\"#fbbf24\" fontFamily=\"monospace\">{Math.round(Math.min(run, time))} s</text>}\n      </g>\n    );\n  };\n\n  const canStir = !lock.includes('stir'), canForm = !lock.includes('form'), canHeat = !lock.includes('heat');\n  const paddleAt = at('paddle', B.stir ? { x: GX.B, y: 150 } : HOME.paddle);\n\n  return (\n    <Panel title=\"Dissolve Race\" caption=\"Drag the stirrer or a sugar onto glass B and slide the heat knob. Drop puts the same amount of sugar in both glasses.\">\n      <svg viewBox=\"0 0 680 420\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"420\" fill=\"#0f172a\" />\n        <rect x=\"16\" y=\"20\" width=\"130\" height=\"384\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <rect id=\"glass-b\" x={GX.B - HALF} y=\"96\" width={HALF * 2} height={FLOOR - 96} fill=\"transparent\" pointerEvents=\"none\" />\n        {glass('A', A, timeA)}\n        {glass('B', B, timeB)}\n        {!canStir && B.stir && paddleShape(GX.B, true)}\n\n        {canHeat && (\n          <g>\n            <line x1={KNOB.cold} y1=\"378\" x2={KNOB.hot} y2=\"378\" stroke=\"#475569\" strokeWidth=\"4\" strokeLinecap=\"round\" />\n            {HEATS.map(h => <circle key={h} cx={KNOB[h]} cy=\"378\" r=\"4\" fill=\"#64748b\" />)}\n            <text x={KNOB.cold} y=\"410\" textAnchor=\"middle\" fontSize=\"14\" fill=\"#cbd5e1\">cold</text>\n            <text x={KNOB.warm} y=\"410\" textAnchor=\"middle\" fontSize=\"14\" fill=\"#cbd5e1\">warm</text>\n            <text x={KNOB.hot} y=\"410\" textAnchor=\"middle\" fontSize=\"14\" fill=\"#cbd5e1\">hot</text>\n            <Handle id=\"heat-knob\" x={KNOB[B.heat]} y={378} r={14} color=\"amber\" onDrag={p => { const h = snapHeat(p.x); if (h !== B.heat) change({ heat: h }); }} onDrop={p => { const h = snapHeat(p.x); if (h !== B.heat) change({ heat: h }); }} />\n          </g>\n        )}\n\n        {canForm && ['cube', 'loose'].map(f => {\n          const p = at(f, HOME[f]);\n          return (\n            <Handle key={f} id={f === 'cube' ? 'sugar-cube' : 'sugar-loose'} x={p.x} y={p.y} r={24} onDrag={q => setHeld({ id: f, x: q.x, y: q.y })}\n              onDrop={q => { setHeld(null); if (inB(q) && B.form !== f) change({ form: f }); }}>\n              <g>\n                <ellipse cx=\"0\" cy=\"12\" rx=\"34\" ry=\"10\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n                {f === 'cube' ? cubeShape(0, 10, 26) : looseShape(0, 10, 3.6, 44, 0)}\n                <text y=\"40\" textAnchor=\"middle\" fontSize=\"14\" fill=\"#cbd5e1\">{f === 'cube' ? 'cube' : 'loose'}</text>\n              </g>\n            </Handle>\n          );\n        })}\n\n        {canStir && (\n          <Handle id=\"paddle\" x={paddleAt.x} y={paddleAt.y} r={26} onDrag={q => setHeld({ id: 'paddle', x: q.x, y: q.y })}\n            onDrop={q => { setHeld(null); const on = inB(q); if (on !== B.stir) change({ stir: on }); }}>\n            {B.stir && !(held && held.id === 'paddle')\n              ? <g transform={`translate(${-GX.B} -150)`}>{paddleShape(GX.B, true)}</g>\n              : <g>\n                  <rect x=\"-4\" y=\"-50\" width=\"8\" height=\"100\" rx=\"4\" fill=\"#cbd5e1\" stroke=\"#64748b\" strokeWidth=\"1.5\" />\n                  <rect x=\"-26\" y=\"-62\" width=\"52\" height=\"16\" rx=\"6\" fill=\"#818cf8\" stroke=\"#e2e8f0\" strokeWidth=\"1.5\" />\n                  <ellipse cx=\"0\" cy=\"44\" rx=\"26\" ry=\"9\" fill=\"#94a3b8\" stroke=\"#e2e8f0\" strokeWidth=\"1.5\" />\n                  <text y=\"76\" textAnchor=\"middle\" fontSize=\"14\" fill=\"#cbd5e1\">stirrer</text>\n                </g>}\n          </Handle>\n        )}\n\n        <g id=\"drop\" onClick={() => setRun(0)} style={{ cursor: 'pointer' }}>\n          <rect x=\"210\" y=\"366\" width=\"120\" height=\"46\" rx=\"12\" fill=\"#0c4a6e\" stroke=\"#38bdf8\" strokeWidth=\"2\" />\n          <text x=\"270\" y=\"396\" textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#f0f9ff\">Drop</text>\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "a": {
+     "heat": "cold",
+     "stir": false,
+     "form": "loose"
+    },
+    "task": "faster"
+   },
+   "ask": "Make the sugar in glass B be gone before the sugar in glass A.",
+   "goal": "Glass B dissolves faster than glass A: hotter water or a stirrer, with the sugar still loose.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#paddle",
+     "to": "#glass-b"
+    },
+    {
+     "do": "click",
+     "target": "#drop"
+    },
+    {
+     "do": "wait",
+     "ms": 3500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sugar-cube",
+     "to": "#glass-b"
+    },
+    {
+     "do": "click",
+     "target": "#drop"
+    },
+    {
+     "do": "wait",
+     "ms": 6000
+    }
+   ],
+   "scene": {
+    "glassA": {
+     "water": "cold",
+     "stirrer": "none",
+     "sugar": "loose grains"
+    },
+    "glassB": {
+     "water": "cold",
+     "stirrer": "none",
+     "sugar": "loose grains"
+    },
+    "childCanChangeOnB": [
+     "the heat knob",
+     "the stirrer",
+     "cube or loose sugar"
+    ],
+    "lastDrop": "not dropped since the last change"
+   },
+   "proofScene": {
+    "glassA": {
+     "water": "cold",
+     "stirrer": "none",
+     "sugar": "loose grains"
+    },
+    "glassB": {
+     "water": "cold",
+     "stirrer": "in, turning",
+     "sugar": "loose grains"
+    },
+    "childCanChangeOnB": [
+     "the heat knob",
+     "the stirrer",
+     "cube or loose sugar"
+    ],
+    "lastDrop": {
+     "glassA": "gone after 16 seconds",
+     "glassB": "gone after 8 seconds"
+    }
+   },
+   "missScene": {
+    "glassA": {
+     "water": "cold",
+     "stirrer": "none",
+     "sugar": "loose grains"
+    },
+    "glassB": {
+     "water": "cold",
+     "stirrer": "none",
+     "sugar": "one cube"
+    },
+    "childCanChangeOnB": [
+     "the heat knob",
+     "the stirrer",
+     "cube or loose sugar"
+    ],
+    "lastDrop": {
+     "glassA": "gone after 16 seconds",
+     "glassB": "gone after 32 seconds"
+    }
+   }
+  },
+  {
+   "params": {
+    "a": {
+     "heat": "warm",
+     "stir": false,
+     "form": "cube"
+    },
+    "b": {
+     "heat": "cold",
+     "stir": false,
+     "form": "cube"
+    },
+    "lock": [
+     "heat"
+    ],
+    "task": "same"
+   },
+   "ask": "Glass B has to stay cold. Make its sugar be gone at the same time as the sugar in glass A.",
+   "goal": "Glass B is as fast as glass A: cold water made up for by one thing, a stirrer or loose sugar, not both.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#paddle",
+     "to": "#glass-b"
+    },
+    {
+     "do": "click",
+     "target": "#drop"
+    },
+    {
+     "do": "wait",
+     "ms": 3500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#paddle",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#sugar-loose",
+     "to": "#glass-b"
+    },
+    {
+     "do": "click",
+     "target": "#drop"
+    },
+    {
+     "do": "wait",
+     "ms": 3500
+    }
+   ],
+   "scene": {
+    "glassA": {
+     "water": "warm",
+     "stirrer": "none",
+     "sugar": "one cube"
+    },
+    "glassB": {
+     "water": "cold",
+     "stirrer": "none",
+     "sugar": "one cube"
+    },
+    "childCanChangeOnB": [
+     "the stirrer",
+     "cube or loose sugar"
+    ],
+    "lastDrop": "not dropped since the last change"
+   },
+   "proofScene": {
+    "glassA": {
+     "water": "warm",
+     "stirrer": "none",
+     "sugar": "one cube"
+    },
+    "glassB": {
+     "water": "cold",
+     "stirrer": "in, turning",
+     "sugar": "one cube"
+    },
+    "childCanChangeOnB": [
+     "the stirrer",
+     "cube or loose sugar"
+    ],
+    "lastDrop": {
+     "glassA": "gone after 16 seconds",
+     "glassB": "gone after 16 seconds"
+    }
+   },
+   "missScene": {
+    "glassA": {
+     "water": "warm",
+     "stirrer": "none",
+     "sugar": "one cube"
+    },
+    "glassB": {
+     "water": "cold",
+     "stirrer": "in, turning",
+     "sugar": "loose grains"
+    },
+    "childCanChangeOnB": [
+     "the stirrer",
+     "cube or loose sugar"
+    ],
+    "lastDrop": {
+     "glassA": "gone after 16 seconds",
+     "glassB": "gone after 8 seconds"
+    }
+   }
+  },
+  {
+   "params": {
+    "a": {
+     "heat": "cold",
+     "stir": false,
+     "form": "cube"
+    },
+    "b": {
+     "heat": "cold",
+     "stir": false,
+     "form": "cube"
+    },
+    "task": "fair",
+    "test": "form"
+   },
+   "ask": "Set up glass B to find out if loose sugar is gone sooner than a cube. Nothing else may help glass B.",
+   "goal": "Glass B has loose sugar and everything else the same as glass A: cold water, no stirrer.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sugar-loose",
+     "to": "#glass-b"
+    },
+    {
+     "do": "click",
+     "target": "#drop"
+    },
+    {
+     "do": "wait",
+     "ms": 6000
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sugar-loose",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#heat-knob",
+     "dx": 130,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#paddle",
+     "to": "#glass-b"
+    },
+    {
+     "do": "click",
+     "target": "#drop"
+    },
+    {
+     "do": "wait",
+     "ms": 6000
+    }
+   ],
+   "scene": {
+    "glassA": {
+     "water": "cold",
+     "stirrer": "none",
+     "sugar": "one cube"
+    },
+    "glassB": {
+     "water": "cold",
+     "stirrer": "none",
+     "sugar": "one cube"
+    },
+    "childCanChangeOnB": [
+     "the heat knob",
+     "the stirrer",
+     "cube or loose sugar"
+    ],
+    "lastDrop": "not dropped since the last change"
+   },
+   "proofScene": {
+    "glassA": {
+     "water": "cold",
+     "stirrer": "none",
+     "sugar": "one cube"
+    },
+    "glassB": {
+     "water": "cold",
+     "stirrer": "none",
+     "sugar": "loose grains"
+    },
+    "childCanChangeOnB": [
+     "the heat knob",
+     "the stirrer",
+     "cube or loose sugar"
+    ],
+    "lastDrop": {
+     "glassA": "gone after 32 seconds",
+     "glassB": "gone after 16 seconds"
+    }
+   },
+   "missScene": {
+    "glassA": {
+     "water": "cold",
+     "stirrer": "none",
+     "sugar": "one cube"
+    },
+    "glassB": {
+     "water": "hot",
+     "stirrer": "in, turning",
+     "sugar": "loose grains"
+    },
+    "childCanChangeOnB": [
+     "the heat knob",
+     "the stirrer",
+     "cube or loose sugar"
+    ],
+    "lastDrop": {
+     "glassA": "gone after 32 seconds",
+     "glassB": "gone after 2 seconds"
+    }
+   }
+  },
+  {
+   "params": {
+    "a": {
+     "heat": "hot",
+     "stir": true,
+     "form": "cube"
+    },
+    "b": {
+     "heat": "cold",
+     "stir": false,
+     "form": "cube"
+    },
+    "lock": [
+     "stir"
+    ],
+    "task": "same",
+    "clocks": false
+   },
+   "ask": "Glass B has no stirrer. Make its sugar be gone at the same time as the sugar in glass A.",
+   "goal": "Glass B is as fast as glass A with no stirrer: hot water and loose sugar.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#heat-knob",
+     "dx": 130,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#sugar-loose",
+     "to": "#glass-b"
+    },
+    {
+     "do": "click",
+     "target": "#drop"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#heat-knob",
+     "dx": 130,
+     "dy": 0
+    },
+    {
+     "do": "click",
+     "target": "#drop"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "scene": {
+    "glassA": {
+     "water": "hot",
+     "stirrer": "in, turning",
+     "sugar": "one cube"
+    },
+    "glassB": {
+     "water": "cold",
+     "stirrer": "none",
+     "sugar": "one cube"
+    },
+    "childCanChangeOnB": [
+     "the heat knob",
+     "cube or loose sugar"
+    ],
+    "lastDrop": "not dropped since the last change"
+   },
+   "proofScene": {
+    "glassA": {
+     "water": "hot",
+     "stirrer": "in, turning",
+     "sugar": "one cube"
+    },
+    "glassB": {
+     "water": "hot",
+     "stirrer": "none",
+     "sugar": "loose grains"
+    },
+    "childCanChangeOnB": [
+     "the heat knob",
+     "cube or loose sugar"
+    ],
+    "lastDrop": "both glasses were empty at the same moment"
+   },
+   "missScene": {
+    "glassA": {
+     "water": "hot",
+     "stirrer": "in, turning",
+     "sugar": "one cube"
+    },
+    "glassB": {
+     "water": "hot",
+     "stirrer": "none",
+     "sugar": "one cube"
+    },
+    "childCanChangeOnB": [
+     "the heat knob",
+     "cube or loose sugar"
+    ],
+    "lastDrop": "glass A was empty first; glass B still has sugar"
+   }
+  }
+ ]
+}

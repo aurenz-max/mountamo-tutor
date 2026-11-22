@@ -2,6 +2,11 @@
  "id": "what-goes-around",
  "title": "Who Goes Around",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "what orbits what",
   "grades": [
    "K",
    "1",

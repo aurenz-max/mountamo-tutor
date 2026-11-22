@@ -2,6 +2,11 @@
  "id": "two-ways",
  "title": "Two Ways",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "associative property of addition",
   "grades": [
    "1"
   ],

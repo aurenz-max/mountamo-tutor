@@ -2,6 +2,12 @@
  "id": "decimal-garden",
  "title": "Decimal Garden",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "order"
+  ],
+  "mechanism": "tenths and hundredths",
   "grades": [
    "4"
   ],

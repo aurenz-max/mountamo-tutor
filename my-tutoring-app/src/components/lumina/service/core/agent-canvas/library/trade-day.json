@@ -2,6 +2,11 @@
  "id": "trade-day",
  "title": "Trade Day",
  "serves": {
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "build"
+  ],
+  "mechanism": "trading and sharing to meet needs",
   "grades": [
    "K"
   ],

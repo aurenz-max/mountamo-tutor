@@ -2,6 +2,11 @@
  "id": "earths-across",
  "title": "How Big Is It?",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "measure"
+  ],
+  "mechanism": "relative size of planets and the Sun",
   "grades": [
    "1",
    "2",

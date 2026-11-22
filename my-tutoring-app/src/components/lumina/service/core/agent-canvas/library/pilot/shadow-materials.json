@@ -2,6 +2,11 @@
  "id": "shadow-materials",
  "title": "Shadow Maker",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "experiment"
+  ],
+  "mechanism": "materials block light differently",
   "grades": [
    "1"
   ],

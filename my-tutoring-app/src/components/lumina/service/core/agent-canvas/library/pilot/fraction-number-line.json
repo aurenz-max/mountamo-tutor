@@ -2,6 +2,11 @@
  "id": "fraction-number-line",
  "title": "Fractions on a Number Line",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "fractions on a number line",
   "grades": [
    "3"
   ],

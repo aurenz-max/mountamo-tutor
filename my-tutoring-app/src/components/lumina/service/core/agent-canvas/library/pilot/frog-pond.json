@@ -2,6 +2,11 @@
  "id": "frog-pond",
  "title": "Lily Pad Pond",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "multiples and common multiples",
   "grades": [
    "4"
   ],

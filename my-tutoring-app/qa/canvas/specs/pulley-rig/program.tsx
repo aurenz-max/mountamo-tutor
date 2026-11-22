@@ -78,7 +78,10 @@ function Display({ params, lumina }) {
   };
 
   useEffect(() => {
-    lumina.goal(lifted);
+    // The rig is judged, not the pull: a child sure of the rig can Check without pulling. A rig built after the
+    // last allowed pull was spent on another rig does not count.
+    const wouldLift = threaded && needPull <= strength && (ropeM <= 0 || ropeM / strands >= liftM);
+    lumina.goal(wouldLift && (lifted || pullsLeft === null || pullsLeft > 0));
     const s = {
       view: 'a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys',
       bricksInCrate: load,
@@ -100,8 +103,9 @@ function Display({ params, lumina }) {
     const pts = [];
     const hands = { x: 590, y: 420 };
     if (fixed.length === 0) {
-      const c = { x: CX, y: crateTop };
-      return [c, { x: CX + 20, y: crateTop - 40 }, { x: 470, y: GROUND - 10 }, hands];
+      // No beam pulley: the rope is tied to the crate and lies slack along the ground to the worker.
+      const edge = CX + CRATE_W / 2;
+      return [{ x: CX, y: crateTop }, { x: edge, y: crateTop }, { x: edge + 10, y: GROUND - 4 }, { x: 556, y: GROUND - 4 }, hands];
     }
     if (riding.length === 0) {
       const f = slotAt(fixed[0]);
@@ -135,7 +139,7 @@ function Display({ params, lumina }) {
 
   const wheel = (key) => (
     <g key={key}>
-      <circle cx="0" cy="0" r={R} fill="#334155" stroke="#94a3b8" strokeWidth="3" />
+      <circle cx="0" cy="0" r={R} fill="#334155" stroke="#7dd3fc" strokeWidth="3" />
       <circle cx="0" cy="0" r={R - 8} fill="none" stroke="#64748b" strokeWidth="2" />
       <circle cx="0" cy="0" r="4" fill="#cbd5e1" />
     </g>
@@ -182,7 +186,8 @@ function Display({ params, lumina }) {
 
         <polyline points={rope} fill="none" stroke="#fbbf24" strokeWidth="3.5" strokeLinejoin="round" />
 
-        <rect x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+        <rect x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx="14" fill="#1e293b" stroke="#7dd3fc" strokeWidth="2.5" />
+        <text x={TRAY.x + TRAY.w / 2} y={TRAY.y - 12} fill="#e2e8f0" fontSize="16" fontWeight="700" textAnchor="middle">pulleys</text>
 
         <g transform={shake}>
           <text x="600" y="470" fontSize="54" textAnchor="middle">🧑‍🔧</text>

@@ -2,6 +2,11 @@
  "id": "patio-pavers",
  "title": "Patio Paver Delivery",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "area by tiling and multiplying",
   "grades": [
    "3"
   ],

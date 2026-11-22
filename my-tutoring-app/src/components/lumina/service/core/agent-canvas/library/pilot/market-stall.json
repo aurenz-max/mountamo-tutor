@@ -2,6 +2,11 @@
  "id": "market-stall",
  "title": "Market Stall",
  "serves": {
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "supply, demand and price",
   "grades": [
    "K"
   ],

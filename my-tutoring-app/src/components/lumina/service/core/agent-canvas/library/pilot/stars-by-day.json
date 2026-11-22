@@ -2,6 +2,11 @@
  "id": "stars-by-day",
  "title": "Day and Night Sky",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "daylight hides the stars",
   "grades": [
    "K",
    "1",

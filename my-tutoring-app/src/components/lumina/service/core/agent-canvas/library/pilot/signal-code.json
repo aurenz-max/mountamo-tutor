@@ -2,6 +2,11 @@
  "id": "signal-code",
  "title": "Signal Code",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "build"
+  ],
+  "mechanism": "information coded in patterns",
   "grades": [
    "4"
   ],

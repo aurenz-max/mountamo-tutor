@@ -2,6 +2,11 @@
  "id": "do-two-things",
  "title": "Listen and Do",
  "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "following multi-step spoken directions",
   "grades": [
    "K"
   ],

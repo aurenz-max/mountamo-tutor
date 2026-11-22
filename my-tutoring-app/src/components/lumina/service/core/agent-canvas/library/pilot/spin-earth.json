@@ -2,6 +2,11 @@
  "id": "spin-earth",
  "title": "Spinning Earth",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "day and night from Earth turning",
   "grades": [
    "K",
    "1",

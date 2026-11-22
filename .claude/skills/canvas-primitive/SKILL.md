@@ -95,6 +95,10 @@ Read by the author from the screenshots in `specs/<id>/plays/` (not code-checkab
 9. **Each quantity once, one phase at a time.** Never draw the same pile, number or equation in two places (a picture
    plus a work area plus a text record of it). A task with steps shows only the current step; a finished step
    shrinks to a small marker; side-by-side comparison comes at the end.
+11. **Check judges the build, not the test run (USER 11-18).** When the canvas has a test button (Pull, Push, Run),
+    `lumina.goal` is computed from what the child built, so a child sure of the build can Check without testing and
+    be right. Never make the goal depend on the test having been tapped. A limit on tests (`pulls: 1`) still counts:
+    a build made after the last test was spent is not met.
 10. **A control shows only when it can act.** A keypad while the child is choosing, or a button that does nothing in
     this step, is dimmed or hidden.
 
@@ -164,8 +168,12 @@ promotion gate. A tutor replay on it is the user's to run.
 
 ### 8. Put it in the lesson library
 
-Add `serves` to `spec.json`: `{ "grades": ["7", "8"], "summary": "<what the learner does and the skill it shows>" }`.
-The summary is what selection reads. Before the manifest call, `canvasCandidates.ts` filters the pool by grade in code
+Add `serves` to `spec.json`: `{ "grades": ["7", "8"], "subject": "MATHEMATICS", "action": ["build"], "mechanism": "slope as rise over run", "summary": "<what the learner does and the skill it shows>" }`.
+`subject` is one of MATHEMATICS, LANGUAGE_ARTS, SCIENCE, SOCIAL_STUDIES. `action` is one or two of build, experiment,
+place, sort, order, count, measure, predict, choose: what the child does. `mechanism` is the idea the world models, in
+2-8 words. They are facts about the canvas, never a curriculum id. The gate refuses a `serves` without them;
+`canvas-check.mjs --reindex` copies an edited `serves` into the tier entry and both indexes without a browser.
+The summary and tags are what selection reads. Before the manifest call, `canvasCandidates.ts` filters the pool by grade in code
 and one flash-lite call matches summaries to the lesson's objectives (at most 2 per objective). Each match is shown to
 the curator as its own catalog entry, `canvas:<id>`, in place of the generic `agent-canvas` line; the curator's pick
 becomes `agent-canvas` with `config.canvasId`, and the generator serves that canvas without choosing again. Write the
@@ -218,8 +226,10 @@ returns the lesson for a matching objective and an error naming the library for 
 - **Storing the page.** The spec stores the program and the problems; the page is rebuilt from source
   (`canvasLesson`), so every canvas picks up fixes to the page shell.
 - **Rails in the host.** No per-canvas branch, menu or check in `AgentCanvas.tsx`, the card or the boss.
-- **A canvas where a primitive exists.** A specialist primitive with a code-computed key beats a canvas. Check the
-  catalog first.
+- **A canvas where a model-filled primitive exists.** A specialist whose content a model writes per topic, or one
+  with an item space and a code-computed key, beats a canvas. A hand-written sim does not (USER 11-22, substitution
+  queue R3): build the canvas. The backlog (`/canvas-backlog`, `qa/canvas/hopper/`) lists ideas whatever the catalog
+  holds, with what exists named in each entry's `nearest`.
 - **Calling it verified from the check alone.** The check proves the goal logic on the plays given. The bar's seven
   reads and the user's play are separate.
 

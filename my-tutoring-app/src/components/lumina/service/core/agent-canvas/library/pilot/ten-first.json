@@ -2,6 +2,11 @@
  "id": "ten-first",
  "title": "Ten First",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "make a ten with three addends",
   "grades": [
    "1"
   ],

@@ -2,6 +2,11 @@
  "id": "mitochondria-turbine",
  "title": "Mitochondrion Power Plant",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "experiment"
+  ],
+  "mechanism": "proton gradient makes ATP",
   "grades": [
    "6",
    "7"

@@ -2,6 +2,11 @@
  "id": "moon-by-day",
  "title": "Sun and Moon Sky",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "the Moon is visible by day",
   "grades": [
    "K",
    "1",

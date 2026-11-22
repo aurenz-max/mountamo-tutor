@@ -2,6 +2,11 @@
  "id": "sound-sort",
  "title": "Sound Sort",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "pitch versus volume",
   "grades": [
    "1"
   ],

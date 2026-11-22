@@ -2,6 +2,11 @@
  "id": "ring-the-tens",
  "title": "Ring the Tens",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "count"
+  ],
+  "mechanism": "grouping by tens to 120",
   "grades": [
    "1"
   ],

@@ -39,7 +39,8 @@ function Display({ params, lumina }) {
   useEffect(() => {
     // The backwards machine is right when it undoes the forward machine for every number, not only this one.
     const undoes = allSet && Array.from({ length: 21 }, (_, x) => x).every(x => Math.abs(back(rev, fwd(x))[0] - x) < 1e-9);
-    lumina.goal(ran && undoes);
+    // The build is judged, not the test run: a child sure of the build can Check without testing (USER 11-18).
+    lumina.goal(undoes);
     lumina.scene({
       machineSteps: stages.map(s => label(s.op, s.n)), numberThatCameOut: out, numberThatWentIn: 'hidden',
       backwardsSteps: rev.map(r => (r.op ? label(r.op, r.amt) : 'not set')),
