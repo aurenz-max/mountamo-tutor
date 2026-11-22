@@ -1,15 +1,115 @@
-// Builds hopper.html from hopper.json + template.html. Run: node qa/canvas/hopper/build.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
-const dir = new URL('.', import.meta.url);
-const data = JSON.parse(readFileSync(new URL('hopper.json', dir), 'utf8'));
-const ids = new Set();
-for (const e of data.entries) {
-  if (ids.has(e.id)) throw new Error(`duplicate id ${e.id}`);
-  ids.add(e.id);
-  if (!data.modalities[e.modality]) throw new Error(`${e.id}: unknown modality ${e.modality}`);
-  if (e.ladder.length < 3 || e.ladder.length > 5) throw new Error(`${e.id}: ladder must have 3-5 problems`);
+// Builds hopper.html from hopper.json (config) + entries/*.json + template.html, and reports coverage.
+//   node qa/canvas/hopper/build.mjs                    validate, build, print the next cell to fill
+//   node qa/canvas/hopper/build.mjs --have=science:2-3 list what exists for a curriculum cell (subject:band)
+//   node qa/canvas/hopper/build.mjs --have=dinosaurs   list what exists for an interest topic
+// Status is derived from the spec folders and the library, never stored in an entry.
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+
+const dir = fileURLToPath(new URL('.', import.meta.url));
+const canvasDir = join(dir, '..');
+const libDir = join(dir, '../../../src/components/lumina/service/core/agent-canvas/library');
+const cfg = JSON.parse(readFileSync(join(dir, 'hopper.json'), 'utf8'));
+const have = (process.argv.find(a => a.startsWith('--have=')) || '').slice(7);
+
+const REQUIRED = ['id', 'title', 'lane', 'subject', 'grades', 'modality', 'idea', 'hands', 'draws', 'ladder', 'miss', 'goal', 'nearest', 'size'];
+const GRADES = Object.values(cfg.bands).flat();
+const errors = [];
+const entries = [];
+const ids = new Map();
+const titles = new Map();
+
+for (const file of readdirSync(join(dir, 'entries')).filter(f => f.endsWith('.json')).sort()) {
+  let list;
+  try { list = JSON.parse(readFileSync(join(dir, 'entries', file), 'utf8')); }
+  catch (e) { errors.push(`${file}: ${e.message}`); continue; }
+  for (const e of list) {
+    const at = `${file} ${e.id}`;
+    const bad = m => errors.push(`${at}: ${m}`);
+    for (const k of REQUIRED) if (e[k] === undefined || e[k] === '') bad(`missing ${k}`);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.id || '')) bad('id must be kebab-case');
+    if (ids.has(e.id)) bad(`duplicate id (also in ${ids.get(e.id)})`);
+    ids.set(e.id, file);
+    const t = (e.title || '').toLowerCase();
+    if (titles.has(t)) bad(`title repeats ${titles.get(t)}`);
+    titles.set(t, e.id);
+    if (!cfg.subjects[e.subject]) bad(`unknown subject ${e.subject}`);
+    if (!cfg.modalities[e.modality]) bad(`unknown modality ${e.modality} (add it to hopper.json first)`);
+    if (!['curriculum', 'interest'].includes(e.lane)) bad(`unknown lane ${e.lane}`);
+    if (e.lane === 'interest') {
+      if (!cfg.topics[e.topic]) bad(`unknown topic ${e.topic} (add it to hopper.json first)`);
+      if (!e.hook) bad('an interest entry needs hook: the question a child would ask');
+    }
+    if (!Array.isArray(e.grades) || !e.grades.length || e.grades.some(g => !GRADES.includes(g))) bad(`grades must be from ${GRADES.join(' ')}`);
+    if (!Array.isArray(e.ladder) || e.ladder.length < 3 || e.ladder.length > 5) bad('ladder must have 3-5 problems');
+    if (!['S', 'M', 'L'].includes(e.size)) bad('size must be S, M or L');
+    if (e.sketch !== undefined) {
+      const s = e.sketch;
+      if (!/^<svg[^>]*viewBox=["']0 0 240 160["']/.test(s) || !/<\/svg>$/.test(s)) bad("sketch must be one <svg viewBox='0 0 240 160'>...</svg>");
+      if (s.length > 2500) bad(`sketch is ${s.length} chars (limit 2500)`);
+      if (/<script|foreignObject|href|<image|<style|\son\w+=|url\(/i.test(s)) bad('sketch may hold shapes and text only');
+    } else if (e.added && e.added >= '2026-11-22') bad('missing sketch');
+    entries.push(e);
+  }
 }
+
+// Status from what exists on disk.
+const specIds = existsSync(join(canvasDir, 'specs')) ? readdirSync(join(canvasDir, 'specs')) : [];
+const has = (d, id) => existsSync(join(d, `${id}.json`));
+for (const e of entries) {
+  e.status = has(libDir, e.id) ? 'library'
+    : has(join(libDir, 'pilot'), e.id) ? 'pilot'
+    : has(canvasDir, e.id) ? 'checked'
+    : specIds.includes(e.id) ? 'spec' : 'idea';
+}
+
+// Coverage: a curriculum entry counts in every band its grades touch; an interest entry counts in its topic.
+const bandsOf = e => Object.entries(cfg.bands).filter(([, gs]) => e.grades.some(g => gs.includes(g))).map(([b]) => b);
+const cells = [];
+for (const s of Object.keys(cfg.subjects)) for (const b of Object.keys(cfg.bands)) {
+  cells.push({ kind: 'curriculum', key: `${s}:${b}`, target: cfg.target.cell,
+    n: entries.filter(e => e.lane === 'curriculum' && e.subject === s && bandsOf(e).includes(b)).length });
+}
+for (const t of Object.keys(cfg.topics)) {
+  cells.push({ kind: 'interest', key: t, target: cfg.target.topic, n: entries.filter(e => e.lane === 'interest' && e.topic === t).length });
+}
+
+if (errors.length) { console.error(errors.join('\n')); console.error(`\n${errors.length} problem(s). hopper.html not written.`); process.exit(1); }
+
+if (have) {
+  const cell = cells.find(c => c.key === have);
+  if (!cell) { console.error(`no cell ${have}. Cells: ${cells.map(c => c.key).join(' ')}`); process.exit(1); }
+  const [s, b] = have.split(':');
+  const inCell = entries.filter(e => cell.kind === 'interest' ? e.lane === 'interest' && e.topic === have
+    : e.lane === 'curriculum' && e.subject === s && bandsOf(e).includes(b));
+  console.log(`${have}: ${cell.n}/${cell.target}\n\nIn the hopper for this cell:`);
+  for (const e of inCell) console.log(`  ${e.id} [${e.status}] ${e.title}: ${e.idea}`);
+  console.log('\nEvery hopper id and title (an id or title may not repeat):');
+  console.log('  ' + entries.map(e => e.id).join(' '));
+  console.log('\nBuilt canvases not in the hopper (do not re-propose the same idea; a different idea on the topic is fine):');
+  for (const id of specIds.filter(i => !ids.has(i))) {
+    try {
+      const sp = JSON.parse(readFileSync(join(canvasDir, 'specs', id, 'spec.json'), 'utf8'));
+      console.log(`  ${id}: ${sp.title || ''}${sp.serves ? ` (G${sp.serves.grades.join(',')})` : ''}${sp.request?.topic ? ` · ${sp.request.topic}` : ''}`);
+    } catch { console.log(`  ${id}`); }
+  }
+  process.exit(0);
+}
+
+const data = { ...cfg, entries, cells, built: new Date().toISOString().slice(0, 10) };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
-const html = readFileSync(new URL('template.html', dir), 'utf8').replace('/*HOPPER*/null', json);
-writeFileSync(new URL('hopper.html', dir), html);
-console.log(`${data.entries.length} entries`);
+writeFileSync(join(dir, 'hopper.html'), readFileSync(join(dir, 'template.html'), 'utf8').replace('/*HOPPER*/null', json));
+
+// Next cell: the lane with the lower fill, then its emptiest cell (listed order breaks ties).
+const fill = k => { const cs = cells.filter(c => c.kind === k); return cs.reduce((a, c) => a + Math.min(c.n, c.target), 0) / cs.reduce((a, c) => a + c.target, 0); };
+const kind = fill('interest') < fill('curriculum') ? 'interest' : 'curriculum';
+// Bands in cfg.deferBands (no published curriculum yet) are filled only after every other cell of the lane.
+const late = c => (cfg.deferBands || []).some(d => c.key.endsWith(':' + d)) ? 1 : 0;
+const open = cells.filter(c => c.kind === kind && c.n < c.target).sort((a, b) => late(a) - late(b) || a.n / a.target - b.n / b.target);
+const anyOpen = cells.filter(c => c.n < c.target).sort((a, b) => a.n / a.target - b.n / b.target);
+const next = open[0] || anyOpen[0];
+const count = k => entries.filter(e => e.lane === k).length;
+console.log(`${entries.length} entries (${count('curriculum')} curriculum, ${count('interest')} interest), ${entries.filter(e => e.status !== 'idea').length} past idea, ${entries.filter(e => !e.sketch).length} without a sketch`);
+console.log(`cells full: ${cells.filter(c => c.n >= c.target).length}/${cells.length}`);
+console.log(next ? `NEXT: ${next.key} (${next.kind}, ${next.n}/${next.target})` : 'NEXT: none. Every cell is at its target: add topics or raise target in hopper.json.');

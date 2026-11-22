@@ -1,0 +1,677 @@
+[
+ {
+  "id": "type-case",
+  "title": "Type Case",
+  "modality": "make",
+  "subject": "literacy",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "idea": "Letters have a fixed orientation: b, d, p and q are one shape turned, and only one way reads right.",
+  "hands": "Pick metal type from a case, set it in a composing stick, ink it, and press a print of a pictured word.",
+  "draws": "Nearest is letter-spotter. Type is set mirror-wise, so the child must think about the letter's direction to get the print right.",
+  "ladder": [
+   "Print 'bed' (b and d look-alikes)",
+   "Print 'pig' (p and q in the case)",
+   "Print 'dog' with type face-up shown mirrored",
+   "Print a two-word label 'big dog'"
+  ],
+  "miss": "Sets a d where the b belongs because it looks right in the stick.",
+  "goal": "The printed impression equals the target word.",
+  "nearest": "letter-spotter, letter-build",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "compound-workshop",
+  "title": "Word Workshop",
+  "modality": "make",
+  "subject": "literacy",
+  "grades": [
+   "1",
+   "2"
+  ],
+  "idea": "Compound words are made of two words, and the parts carry meaning (a sunflower is a flower; a goldfish is a fish).",
+  "hands": "Glue two picture-word blocks together to make the thing on the order slip, then saw a compound apart.",
+  "draws": "Nearest is word-build-affix (prefix + base). Two picture blocks make the meaning visible: rain + bow makes the picture of a rainbow.",
+  "ladder": [
+   "Make 'sunflower' from sun, flower, fish",
+   "Make 'snowman' with a distractor 'man' + 'rain'",
+   "Saw 'cupcake' into its two words",
+   "Make the thing in the picture with no word shown"
+  ],
+  "miss": "Puts the parts in the wrong order (flowersun), or picks a block that rhymes.",
+  "goal": "Joined block equals the target compound in order; on a saw problem the cut falls between the two words.",
+  "nearest": "word-build-affix, picture-pair",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "post-office",
+  "title": "Post Office",
+  "modality": "shop-post",
+  "subject": "literacy",
+  "grades": [
+   "1",
+   "2"
+  ],
+  "idea": "Alphabetical order goes past the first letter: when two names start the same, the second letter decides.",
+  "hands": "Sort letters (envelopes with names) into a row of mail slots in alphabetical order.",
+  "draws": "Nearest is alphabet-sequence (letters only). Names that share a first letter force second-letter comparison.",
+  "ladder": [
+   "Four names with different first letters",
+   "Two names that share a first letter",
+   "Three that share a first letter",
+   "Five names, two that share two letters (Sam, Sal)"
+  ],
+  "miss": "Sees the shared S, stops comparing, and leaves Sam before Sal in the order the mail arrived.",
+  "goal": "Slots hold the names in alphabetical order.",
+  "nearest": "alphabet-sequence",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "comic-talk",
+  "title": "Comic Strip",
+  "modality": "make",
+  "subject": "literacy",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "Quotation marks show who is speaking: the words inside them are what a character says.",
+  "hands": "Read a short story with dialogue, then drag each spoken line into the speech bubble of the character who says it.",
+  "draws": "Nearest is story-map. The bubble is the meaning of the quotation marks: the child moves only the quoted words and leaves the narration.",
+  "ladder": [
+   "Two characters, two lines",
+   "A line with 'said Mom' after it",
+   "A line with the speaker named before it",
+   "Three characters and one narration line that is not spoken"
+  ],
+  "miss": "Puts the narration ('Max ran home.') in a bubble, or gives a line to the character named inside it rather than the speaker.",
+  "goal": "Each bubble holds the quoted line its character speaks; the narration line is in no bubble.",
+  "nearest": "story-map, character-web",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "recipe-card",
+  "title": "Read and Build",
+  "modality": "build-read",
+  "subject": "literacy",
+  "grades": [
+   "1",
+   "2"
+  ],
+  "idea": "Reading for directions: a written procedure says what to do, in what order, and where (first, then, on top, beside).",
+  "hands": "Read a written card ('First put the bread down. Then put cheese on the bread. Last put the tomato on top.') and build it.",
+  "draws": "Nearest is do-two-things (spoken). The words are print, and order and position words decide the build.",
+  "ladder": [
+   "Two steps, a snowman",
+   "Three steps with first/then/last",
+   "A step that says 'under' or 'beside'",
+   "Four steps written out of order with numbers 1-4"
+  ],
+  "miss": "Builds in the order the things appear in the picture tray, not the order on the card.",
+  "goal": "Built stack and positions equal the card's, step order recorded matches.",
+  "nearest": "do-two-things, sentence-analyzer",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "fact-page",
+  "title": "Fact Page",
+  "modality": "make",
+  "subject": "literacy",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "Nonfiction text features each do one job: a title names the topic, a heading names a section, a caption tells about a picture, a label names a part.",
+  "hands": "Lay out a fact page about an animal by placing a title, headings, a caption and labels where each belongs.",
+  "draws": "Nearest is text-structure-analyzer (reads a page). Building the page shows what each feature is for.",
+  "ladder": [
+   "Title and one caption",
+   "Labels on a diagram's parts",
+   "Two headings over the right paragraphs",
+   "A full page with one feature that belongs nowhere"
+  ],
+  "miss": "Puts the caption on the diagram as a label, or the title over one paragraph as a heading.",
+  "goal": "Each feature sits in its slot (computed from the feature's job and the paragraph topic).",
+  "nearest": "text-structure-analyzer, genre-explorer",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "word-thermometer",
+  "title": "Word Thermometer",
+  "modality": "manipulate",
+  "subject": "literacy",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "Shades of meaning: words for one idea differ in strength (cool, cold, freezing; nibble, eat, gobble).",
+  "hands": "Hang word tags on a thermometer or meter in order of strength.",
+  "draws": "Nearest is picture-chain (orders pictures). Here only the words carry the difference, so the child reads them.",
+  "ladder": [
+   "Three temperature words",
+   "Four eating words",
+   "Five size words with one that belongs to another idea",
+   "Place a new word between two that are hung"
+  ],
+  "miss": "Orders by word length or by how often the word is seen.",
+  "goal": "Tags in the target order (the extra word left off).",
+  "nearest": "picture-chain, word-sorter",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "headline-desk",
+  "title": "Newsroom",
+  "modality": "shop-post",
+  "subject": "literacy",
+  "grades": [
+   "1",
+   "2"
+  ],
+  "idea": "Capital letters start a sentence and a name, and the word I; other words take small letters.",
+  "hands": "Tap letters in a headline and a short story to switch them between capital and small, then send it to print.",
+  "draws": "Nearest is revision-workshop. The toggle is per letter, so the child fixes only the letters that need it.",
+  "ladder": [
+   "Fix the first letter of a sentence",
+   "Fix a name in the middle",
+   "Fix 'i' and a name",
+   "A story with a capital in the middle of a word to make small"
+  ],
+  "miss": "Capitalises every noun (Dog, Park), or every word of the sentence.",
+  "goal": "Case of every letter matches the conventions for that sentence.",
+  "nearest": "revision-workshop, sentence-analyzer",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "end-marks",
+  "title": "Sign Painter",
+  "modality": "shop-post",
+  "subject": "literacy",
+  "grades": [
+   "1",
+   "2"
+  ],
+  "idea": "End marks match the kind of sentence: telling gets a period, asking a question mark, a strong feeling an exclamation mark.",
+  "hands": "Paint the end mark on each sign the characters hold in a scene.",
+  "draws": "Nearest is sentence-builder. The scene shows who asks and who shouts, so the mark comes from meaning, not from a first word like 'Can'.",
+  "ladder": [
+   "Two signs: telling and asking",
+   "An asking sign with no question word",
+   "A strong-feeling sign",
+   "A sign that starts with 'What' and is a strong feeling"
+  ],
+  "miss": "Puts a question mark on 'What a big dog'.",
+  "goal": "Each sign ends with the mark its sentence type needs.",
+  "nearest": "sentence-builder, sentence-analyzer",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "contraction-press",
+  "title": "Word Press",
+  "modality": "machine",
+  "subject": "literacy",
+  "grades": [
+   "1",
+   "2"
+  ],
+  "idea": "A contraction is two words pressed into one, and the apostrophe sits where letters came out.",
+  "hands": "Put two word blocks into a press, pick which letters pop out, and set the apostrophe in their place.",
+  "draws": "Nearest is word-build-affix. The press shows letters leaving, so the apostrophe is a mark for missing letters.",
+  "ladder": [
+   "do not to don't",
+   "I am to I'm",
+   "she will to she'll (two letters out)",
+   "Split won't back into its two words"
+  ],
+  "miss": "Puts the apostrophe between the words (do'nt).",
+  "goal": "Pressed string equals the contraction.",
+  "nearest": "word-build-affix",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "root-tree",
+  "title": "Word Tree",
+  "modality": "make",
+  "subject": "literacy",
+  "grades": [
+   "3",
+   "4"
+  ],
+  "idea": "A root carries one meaning across many words: port (carry) in transport, portable, export.",
+  "hands": "Graft prefix and suffix leaves onto one root so each branch makes a word that matches its clue card.",
+  "draws": "Nearest is word-build-affix (one word at a time). The tree keeps the root fixed and shows a family sharing a meaning.",
+  "ladder": [
+   "Root play: player, replay",
+   "Root port with three clue cards",
+   "Root graph with a clue that needs two affixes",
+   "Pick the root that belongs to four given words"
+  ],
+  "miss": "Puts 'sport' on the port tree (same letters, different meaning).",
+  "goal": "Each branch word is in the param list and matches its clue card.",
+  "nearest": "word-build-affix, spelling-pattern-explorer",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "envelope",
+  "title": "Address the Letter",
+  "modality": "shop-post",
+  "subject": "literacy",
+  "grades": [
+   "1",
+   "2"
+  ],
+  "idea": "An address is written in a set order: name, street, then town, each line starting with a capital.",
+  "hands": "Drag address lines onto an envelope and the return address to its corner, then send the mail van.",
+  "draws": "Nearest is print-page. The van follows the address, so a wrong order sends it to the wrong house.",
+  "ladder": [
+   "Three lines for one person",
+   "Address plus return address",
+   "Two letters, two people, lines mixed",
+   "Fix an address with town and street swapped"
+  ],
+  "miss": "Puts the street on top and the name last.",
+  "goal": "Lines in the right order in the right box.",
+  "nearest": "print-page",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "homophone-bakery",
+  "title": "Bakery Orders",
+  "modality": "shop-post",
+  "subject": "literacy",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "Homophones sound alike but are spelled apart, and the spelling says which meaning: flour or flower, pear or pair.",
+  "hands": "Read written order slips and put the right thing in each bag.",
+  "draws": "Nearest is two-meanings (one spelling, two meanings, spoken). Here spelling is the only clue, which needs print.",
+  "ladder": [
+   "flour vs flower",
+   "pair vs pear",
+   "A slip with two homophones",
+   "Pick the spelling for a pictured order"
+  ],
+  "miss": "Bags a flower for 'a bag of flour'.",
+  "goal": "Each bag holds the item its slip spells.",
+  "nearest": "two-meanings, context-clues-detective",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "guide-words",
+  "title": "Dictionary Page",
+  "modality": "manipulate",
+  "subject": "literacy",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "Guide words at the top of a dictionary page say which words fall between them in alphabetical order.",
+  "hands": "Flip to the right page of a picture dictionary for each word, using only the guide words.",
+  "draws": "Nearest is post-office (this hopper) and alphabet-sequence. Guide words make alphabetical order a test with two ends.",
+  "ladder": [
+   "Three pages, first letters differ",
+   "Words that share first letters with a guide word",
+   "A word on no page shown",
+   "Choose guide words for a page"
+  ],
+  "miss": "Puts 'bat' on the page 'ball to bark' (compares first letters only).",
+  "goal": "Each word sits on the page whose guide words bracket it.",
+  "nearest": "alphabet-sequence",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "setting-map",
+  "title": "Story Map Maker",
+  "modality": "build-read",
+  "subject": "literacy",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "Close reading of a setting: where things are is in the words (the well is behind the barn).",
+  "hands": "Read a short description of a farm or town and place each thing on the map where the text puts it.",
+  "draws": "Nearest is treasure-map (spoken clues, a route) and map-maker. Here the clues are prose, not a list.",
+  "ladder": [
+   "Two places, one clue each",
+   "Four places with clues that depend on each other",
+   "A sentence with 'between'",
+   "A thing the text does not place: leave it in the tray"
+  ],
+  "miss": "Places things in the order they are named, ignoring position words.",
+  "goal": "Each thing in its zone, computed from the clue relations.",
+  "nearest": "treasure-map, map-maker",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "town-signs",
+  "title": "Sign Town",
+  "modality": "build-read",
+  "subject": "literacy",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "idea": "Print in the world: STOP, EXIT, OPEN, CLOSED, PUSH and PULL tell people what to do.",
+  "hands": "Hang signs on places in a small town, then run the town and watch people follow them.",
+  "draws": "Nearest is print-page. Running the town shows what a wrong sign does (people walk into a closed shop).",
+  "ladder": [
+   "STOP and GO at a crossing",
+   "OPEN and CLOSED on two shops",
+   "PUSH and PULL on doors",
+   "EXIT and IN at a park gate"
+  ],
+  "miss": "Hangs OPEN on the shop with its lights off.",
+  "goal": "Each sign on its place.",
+  "nearest": "print-page",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "crossword-build",
+  "title": "Crossword",
+  "modality": "game",
+  "subject": "literacy",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "Spelling is fixed: a word must use the exact letters in order, and words that cross share a letter.",
+  "hands": "Drag picture-clued words, letter by letter, into a small crossword grid where across and down words share letters.",
+  "draws": "Nearest is cvc-speller. The crossing letters check each spelling against another, which a single word cannot.",
+  "ladder": [
+   "Two words that cross",
+   "Four words, one shared vowel",
+   "A word with a double letter",
+   "A word with a silent letter"
+  ],
+  "miss": "Spells 'cak' for cake, so the crossing word cannot fit.",
+  "goal": "Every slot holds its word's letters.",
+  "nearest": "cvc-speller, spelling-pattern-explorer",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "grocery-commas",
+  "title": "Shopping List",
+  "modality": "world-sim",
+  "subject": "literacy",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "Commas in a list separate the items: 'cheese, bread and eggs' is three things; 'cheese bread and eggs' is two.",
+  "hands": "Put commas into a written list, then send the shopper, who buys exactly what the list says.",
+  "draws": "Nearest is sentence-analyzer. The shopper reads the list literally, so a missing comma brings home cheese bread.",
+  "ladder": [
+   "Three items, two commas",
+   "Four items",
+   "An item that is two words (ice cream)",
+   "Fix a list with a comma that splits one item"
+  ],
+  "miss": "Puts a comma after 'and', or splits 'ice, cream'.",
+  "goal": "Comma positions split the list into exactly the target items.",
+  "nearest": "sentence-analyzer",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "action-theater",
+  "title": "Word Theater",
+  "modality": "world-sim",
+  "subject": "literacy",
+  "grades": [
+   "1",
+   "2"
+  ],
+  "idea": "Naming words (nouns) are people and things; action words (verbs) are what they do.",
+  "hands": "Drop word cards on the stage: naming words bring actors and props on, action words make them act. Make the scene on the poster.",
+  "draws": "Nearest is sentence-analyzer (labels parts of speech). On stage each kind of word does its own job, so a verb dropped as a prop does nothing.",
+  "ladder": [
+   "A dog that runs",
+   "Two actors, one action",
+   "A word that is both (fish, swim)",
+   "Pick the cards that make the poster scene from six"
+  ],
+  "miss": "Puts 'jump' in the prop spot.",
+  "goal": "Stage holds the poster's actors and actions.",
+  "nearest": "sentence-analyzer, sentence-builder",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "wanted-poster",
+  "title": "Lost Pet Poster",
+  "modality": "make",
+  "subject": "literacy",
+  "grades": [
+   "1",
+   "2"
+  ],
+  "idea": "Describing words pick one thing out of many: 'small, spotted, long-eared' finds one dog among four.",
+  "hands": "Make a lost-pet poster from describing-word cards so the shelter worker brings back the right pet.",
+  "draws": "Nearest is picture-vocabulary. The worker brings every pet that fits, so a too-vague poster brings back two.",
+  "ladder": [
+   "Two pets, one word needed",
+   "Four pets, two words needed",
+   "Fewest words that find one pet",
+   "A word that matches no pet"
+  ],
+  "miss": "Uses a word all the pets share ('furry').",
+  "goal": "Exactly the target pet fits all poster words.",
+  "nearest": "picture-vocabulary, picture-web",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "domino-story",
+  "title": "Domino Story",
+  "modality": "world-sim",
+  "subject": "literacy",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "Cause and effect: one event makes the next happen, and 'because' and 'so' join them.",
+  "hands": "Stand event cards up as dominoes in cause-to-effect order, then tip the first.",
+  "draws": "Nearest is story-ribbon (sequence). The dominoes fall only in a chain of causes, which differs from time order.",
+  "ladder": [
+   "Two events",
+   "Three events in a chain",
+   "An event that happened but caused nothing",
+   "Join two cards with 'because' or 'so'"
+  ],
+  "miss": "Orders by the time the events were told, putting the effect before its cause.",
+  "goal": "Card order matches the cause chain; the unrelated card is out.",
+  "nearest": "story-ribbon, story-map",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "contents-page",
+  "title": "Contents Page",
+  "modality": "build-read",
+  "subject": "literacy",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "A table of contents lists chapters with page numbers, so a reader jumps to a topic without reading the whole book.",
+  "hands": "Use a book's contents page to find where a fact would be, then flip to that page.",
+  "draws": "Nearest is text-structure-analyzer. The child uses the feature for its job, finding a page, instead of naming it.",
+  "ladder": [
+   "Find 'What sharks eat'",
+   "A topic whose words differ from the chapter title",
+   "A topic inside a page range",
+   "Write the page number for a new chapter"
+  ],
+  "miss": "Turns to the page whose number is listed next to the wrong chapter by matching one word.",
+  "goal": "Opened page is inside the right chapter's range.",
+  "nearest": "text-structure-analyzer",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "said-swap",
+  "title": "Better Words",
+  "modality": "shop-post",
+  "subject": "literacy",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "Word choice: a precise verb tells how something was done (whispered, shouted, muttered instead of said).",
+  "hands": "Replace each 'said' or 'went' in a story with a word card that matches its picture panel.",
+  "draws": "Nearest is revision-workshop. The panels show how each line was spoken or done, so the right word is in the picture.",
+  "ladder": [
+   "Two lines: whisper and shout",
+   "Three lines with 'went'",
+   "A word that is strong but wrong for the panel",
+   "Pick from six cards for four lines"
+  ],
+  "miss": "Puts 'shouted' on the sleeping-baby panel.",
+  "goal": "Each line holds the word its panel shows.",
+  "nearest": "revision-workshop, figurative-language-finder",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "dress-character",
+  "title": "Costume Closet",
+  "modality": "build-read",
+  "subject": "literacy",
+  "grades": [
+   "1",
+   "2"
+  ],
+  "idea": "Reading for details: every describing word in a character sentence says something to show.",
+  "hands": "Read a character description and dress the puppet: hat, colours, shoes, what they hold.",
+  "draws": "Nearest is recipe-card (this hopper, order). Here every detail in a sentence must be found, with no order to help.",
+  "ladder": [
+   "Two details",
+   "Four details in two sentences",
+   "A detail said with 'not' (not a hat)",
+   "A detail the text gives only once, inside a longer sentence"
+  ],
+  "miss": "Dresses with the first item of each kind seen, missing a colour word.",
+  "goal": "Puppet's items equal the described set.",
+  "nearest": "picture-vocabulary",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "question-desk",
+  "title": "Interview Desk",
+  "modality": "shop-post",
+  "subject": "literacy",
+  "grades": [
+   "1",
+   "2"
+  ],
+  "idea": "Question words ask for different things: who asks for a person, where for a place, when for a time, what for a thing.",
+  "hands": "Clip each answer card to the reporter's question it answers, about a pictured event.",
+  "draws": "Nearest is story-map. The answer's kind must fit the question word, which the child sees across several questions on one event.",
+  "ladder": [
+   "Who and where",
+   "Who, where and when",
+   "What and why",
+   "A question the picture cannot answer"
+  ],
+  "miss": "Answers 'where' with a time ('after lunch').",
+  "goal": "Each question has the answer card of its kind.",
+  "nearest": "story-map, evidence-finder",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "sentence-telescope",
+  "title": "Sentence Telescope",
+  "modality": "make",
+  "subject": "literacy",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "idea": "A short sentence grows with parts that say when, where and how: 'The dog ran' becomes 'The dog ran across the park after lunch'.",
+  "hands": "Pull out the telescope's sections and slot phrase cards into them so the sentence matches the picture.",
+  "draws": "Nearest is sentence-builder. The kernel stays fixed and each section is a question it answers, so expansion is the whole task.",
+  "ladder": [
+   "Add where",
+   "Add where and when",
+   "Add how",
+   "Choose phrases that match the picture from six"
+  ],
+  "miss": "Adds a 'where' phrase that the picture does not show (in the house, when it is the park).",
+  "goal": "Expanded sentence holds the phrases the picture shows, in a readable order.",
+  "nearest": "sentence-builder, oral-sentence-studio",
+  "size": "S",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ },
+ {
+  "id": "menu-order",
+  "title": "Cafe Menu",
+  "modality": "shop-post",
+  "subject": "literacy",
+  "grades": [
+   "3",
+   "4"
+  ],
+  "idea": "Reading to meet conditions: a menu's descriptions and prices must be read closely to order for a guest with needs.",
+  "hands": "Read a cafe menu and fill each guest's tray with an order that fits their card (no nuts, under $6, hot food).",
+  "draws": "Nearest is evidence-finder. The conditions come from the guest and the facts from the menu text, so the child reads for the deciding detail.",
+  "ladder": [
+   "One condition",
+   "Two conditions",
+   "A dish whose description holds the deciding word",
+   "Two guests, one budget to share"
+  ],
+  "miss": "Picks the Granola Bar because its name has no nut word, though its description lists almonds.",
+  "goal": "Each tray meets every condition on its guest card.",
+  "nearest": "evidence-finder",
+  "size": "M",
+  "lane": "curriculum",
+  "added": "2026-11-14"
+ }
+]

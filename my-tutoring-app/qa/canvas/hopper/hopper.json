@@ -1,0 +1,218 @@
+{
+ "about": "Canvas hopper: the backlog of canvases to build. Each entry is a design seed for /canvas-primitive, not a spec: the idea, what the child's hands do, a sketch of the first screen, what it draws that the nearest activity cannot, a 3-5 problem ladder (one structural change per step), the wrong attempt the miss play encodes, and the goal code checks. Two lanes: curriculum (subject by grade band) and interest (learn about a topic a child asks for). Grown by /canvas-backlog; status is read from the spec folders and the library.",
+ "constraints": [
+  "A concept in the primitive catalog still gets an entry (USER 11-22). Catalog presence is recorded in nearest, never used to skip. The test is where quality comes from (substitution queue R3): a hand-written sim stays at the quality of the day it was written, and a canvas is rewritten by the current model.",
+  "Canvas runs sandboxed: no mic, no word library, no network, no images. Literacy canvases work in print, pictures (emoji and drawn shapes) and morphology; phoneme work and open speech stay native.",
+  "Values come from params picked by the author, keyed by lumina.goal in code. No verdict on screen; no readout beside its target.",
+  "One idea per entry. New values are steps of the ladder, never a second entry.",
+  "An interest entry is still a canvas: the child changes something and code can check the result. A fact to read is not an entry."
+ ],
+ "target": {
+  "cell": 20,
+  "topic": 6
+ },
+ "subjects": {
+  "math": "Math",
+  "literacy": "Literacy",
+  "science": "Science",
+  "social-studies": "Social studies"
+ },
+ "bands": {
+  "K-1": [
+   "K",
+   "1"
+  ],
+  "2-3": [
+   "2",
+   "3"
+  ],
+  "4-5": [
+   "4",
+   "5"
+  ],
+  "6-8": [
+   "6",
+   "7",
+   "8"
+  ]
+ },
+ "modalities": {
+  "manipulate": "Slide, stack and trade physical math objects whose structure is the idea",
+  "pour-weigh": "Physical quantities: pour, fill, weigh, cut, with the measure as the thing",
+  "machine": "A device with a rule: gears, exchange machines, conveyors; test inputs, set the rule",
+  "make": "Craft and fabricate: fold, punch, weave, stamp, print, bake",
+  "program": "Write a short sequence of moves for a robot or a car, then run it",
+  "game": "A two-player strategy game where the winning move is the math",
+  "shop-post": "Run a real place: a post office, print shop, newsroom, sign shop",
+  "build-read": "Read a written card and build what it says",
+  "world-sim": "A small world runs on its own; the child sets it up or reads it so it ends the right way",
+  "experiment": "Change one thing, run it, compare: a fair test where the result is the evidence",
+  "place": "Put things where they belong on a map, a timeline, a body or a scale",
+  "take-apart": "Open something up and put its parts back so it works"
+ },
+ "topics": {
+  "dinosaurs": {
+   "title": "Dinosaurs",
+   "ask": "How big were they, what did they eat, how do we know?"
+  },
+  "volcanoes": {
+   "title": "Volcanoes",
+   "ask": "Why do mountains explode?"
+  },
+  "solar-system": {
+   "title": "Planets and moons",
+   "ask": "What is out there past the Moon?"
+  },
+  "black-holes-stars": {
+   "title": "Stars and black holes",
+   "ask": "What is a star, and what happens when one dies?"
+  },
+  "rockets": {
+   "title": "Rockets and space travel",
+   "ask": "How do you get to space and back?"
+  },
+  "sharks": {
+   "title": "Sharks and the deep sea",
+   "ask": "What lives down where it is dark?"
+  },
+  "bugs": {
+   "title": "Bugs and spiders",
+   "ask": "How do ants, bees and spiders live?"
+  },
+  "human-body": {
+   "title": "The human body",
+   "ask": "What is inside me and what does it do?"
+  },
+  "weather": {
+   "title": "Storms and weather",
+   "ask": "Where do thunder, tornadoes and snow come from?"
+  },
+  "trains": {
+   "title": "Trains",
+   "ask": "How does a train stay on the track and get up a hill?"
+  },
+  "cars-engines": {
+   "title": "Cars and engines",
+   "ask": "What makes a car go?"
+  },
+  "airplanes": {
+   "title": "Airplanes",
+   "ask": "How does something that heavy fly?"
+  },
+  "robots": {
+   "title": "Robots",
+   "ask": "How does a robot know what to do?"
+  },
+  "coding": {
+   "title": "Coding and computers",
+   "ask": "How does a computer follow instructions?"
+  },
+  "video-games": {
+   "title": "How video games work",
+   "ask": "How does the game know I jumped?"
+  },
+  "castles": {
+   "title": "Castles and knights",
+   "ask": "How do you build a castle nobody can get into?"
+  },
+  "egypt": {
+   "title": "Ancient Egypt",
+   "ask": "How did they build the pyramids?"
+  },
+  "pirates": {
+   "title": "Ships and pirates",
+   "ask": "How does a sailing ship go where it wants?"
+  },
+  "money": {
+   "title": "Money",
+   "ask": "Where does money come from and why do things cost what they cost?"
+  },
+  "cooking": {
+   "title": "Cooking and baking",
+   "ask": "Why does bread rise and an egg go hard?"
+  },
+  "music": {
+   "title": "Music and sound",
+   "ask": "Why do instruments sound different?"
+  },
+  "animals": {
+   "title": "Animals of the world",
+   "ask": "Why does each animal live where it lives?"
+  },
+  "pets": {
+   "title": "Dogs, cats and pets",
+   "ask": "What does my pet need and why does it do that?"
+  },
+  "oceans": {
+   "title": "Oceans, waves and tides",
+   "ask": "Why is the sea salty and why does it go in and out?"
+  },
+  "rocks": {
+   "title": "Rocks, gems and fossils",
+   "ask": "Where do crystals and fossils come from?"
+  },
+  "electricity": {
+   "title": "Electricity and magnets",
+   "ask": "What is electricity?"
+  },
+  "light": {
+   "title": "Light, colour and rainbows",
+   "ask": "Why is the sky blue?"
+  },
+  "maps": {
+   "title": "Maps and exploring",
+   "ask": "How do you find your way?"
+  },
+  "sports": {
+   "title": "Sports",
+   "ask": "Why does a ball curve, and what do the scores mean?"
+  },
+  "building": {
+   "title": "Bridges and skyscrapers",
+   "ask": "Why do tall things not fall down?"
+  },
+  "plants": {
+   "title": "Plants and gardens",
+   "ask": "How does a seed know which way is up?"
+  },
+  "inventions": {
+   "title": "Inventions",
+   "ask": "Who thought of that, and how does it work?"
+  },
+  "time": {
+   "title": "Time and calendars",
+   "ask": "Why are there 24 hours and 12 months?"
+  },
+  "germs": {
+   "title": "Germs and medicine",
+   "ask": "Why do I get sick and how do I get better?"
+  },
+  "art": {
+   "title": "Drawing and art",
+   "ask": "How do you make a flat picture look deep?"
+  },
+  "codes": {
+   "title": "Secret codes and puzzles",
+   "ask": "How do you write a message only a friend can read?"
+  },
+  "ice-age": {
+   "title": "Ice age and early people",
+   "ask": "How did people live with mammoths?"
+  },
+  "farms": {
+   "title": "Farms and food",
+   "ask": "Where does my food come from?"
+  },
+  "recycling": {
+   "title": "Trash, recycling and the planet",
+   "ask": "Where does it go when I throw it away?"
+  },
+  "big-machines": {
+   "title": "Diggers, cranes and big machines",
+   "ask": "How does a crane lift that?"
+  }
+ },
+ "deferBands": [
+  "6-8"
+ ]
+}
