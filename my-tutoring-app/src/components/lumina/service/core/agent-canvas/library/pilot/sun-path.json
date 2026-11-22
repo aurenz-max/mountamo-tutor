@@ -1,0 +1,210 @@
+{
+ "id": "sun-path",
+ "title": "Sun Over the Park",
+ "serves": {
+  "grades": [
+   "K",
+   "1",
+   "2"
+  ],
+  "summary": "The learner drags the Sun along its path across the sky to where it is in the morning, in the evening, or when a tree casts a given shadow, which shows that the Sun is low in the East in the morning, high in the middle of the day and low in the West in the evening, and that a shadow points away from the Sun and is short when the Sun is high."
+ },
+ "request": {
+  "topic": "The Sun's path across the sky in a day",
+  "grade": "grade 1",
+  "objective": "Predict where the Sun is in the sky at different times of day: low in the East in the morning, high in the middle of the day, low in the West in the evening, with a shadow that points away from the Sun (SCI003-01-c, SCI003-01-d)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A park seen from the side: a tree on the ground, East on the left, West on the right, and the sky above. The Sun\n  // moves only along its path across the sky (a half circle from the East edge of the ground to the West edge).\n  // Path angle `a`: 0 = on the ground at the East edge, 90 = top of the sky, 180 = on the ground at the West edge.\n  // The tree's shadow falls on the ground on the side away from the Sun, long when the Sun is low, short when high.\n  // params.sunAt: where the Sun starts on its path (omit to start with the Sun in the box, off the sky);\n  // params.want: 'shadow' (put the Sun where it casts the shadow drawn at params.shadowAt), 'morning', 'noon', 'evening';\n  // params.liveShadow: the tree casts its shadow as the Sun moves (false: only the photo shadow is drawn).\n  const want = typeof params?.want === 'string' ? params.want : 'morning';\n  const startAt = typeof params?.sunAt === 'number' ? params.sunAt : null;\n  const shadowAt = typeof params?.shadowAt === 'number' ? params.shadowAt : 140;\n  const liveShadow = params?.liveShadow !== false;\n\n  const W = 680, H = 500, CX = 340, GY = 380, R = 290, TREE = 130;\n  const [sunAt, setSunAt] = useState(startAt);\n  const rad = (d) => (d * Math.PI) / 180;\n  const pathPt = (a) => ({ x: CX - R * Math.cos(rad(a)), y: GY - R * Math.sin(rad(a)) });\n  const clampA = (a) => Math.max(8, Math.min(172, a));\n\n  // Shadow on the ground: from the tree's foot to a tip, away from the Sun. Drawn as a flat wedge just below the\n  // horizon line so it reads as lying on the grass.\n  const shadowLen = (a) => {\n    const elev = Math.min(a, 180 - a);\n    return Math.min(300, TREE / Math.tan(rad(Math.max(elev, 1))));\n  };\n  const shadowPath = (a) => {\n    const L = Math.max(14, shadowLen(a));\n    const dir = a < 90 ? 1 : a > 90 ? -1 : 0;\n    if (dir === 0) return 'M ' + (CX - 22) + ' ' + (GY + 14) + ' Q ' + CX + ' ' + (GY + 30) + ' ' + (CX + 22) + ' ' + (GY + 14) + ' Q ' + CX + ' ' + (GY + 4) + ' ' + (CX - 22) + ' ' + (GY + 14) + ' Z';\n    const tip = CX + dir * L;\n    return 'M ' + (CX - dir * 10) + ' ' + (GY + 3) + ' L ' + tip + ' ' + (GY + 12) + ' L ' + tip + ' ' + (GY + 34) + ' L ' + (CX - dir * 10) + ' ' + (GY + 24) + ' Z';\n  };\n\n  const sideWord = (a) => (a < 80 ? 'the East side' : a > 100 ? 'the West side' : 'the middle');\n  const heightWord = (a) => { const e = Math.min(a, 180 - a); return e < 30 ? 'low, near the ground' : e < 62 ? 'part way up' : 'high'; };\n  const sunWords = (a) => (a === null ? 'in the box, not in the sky yet' : Math.abs(a - 90) <= 10 ? 'at the top of the sky' : heightWord(a) + ' in the sky on ' + sideWord(a));\n  const shadowWords = (a) => {\n    if (Math.abs(a - 90) <= 4) return 'a tiny shadow right under the tree';\n    const L = shadowLen(a);\n    return (L > 160 ? 'a long' : L > 70 ? 'a middle-sized' : 'a short') + ' shadow pointing ' + (a < 90 ? 'West' : 'East');\n  };\n\n  useEffect(() => {\n    let met = false;\n    if (sunAt !== null) {\n      if (want === 'shadow') met = Math.abs(sunAt - shadowAt) <= 15;\n      else if (want === 'morning') met = sunAt <= 55;\n      else if (want === 'noon') met = Math.abs(sunAt - 90) <= 18;\n      else if (want === 'evening') met = sunAt >= 125;\n    }\n    lumina.goal(met);\n    lumina.scene({\n      view: 'a park from the side: a tree on the grass, East on the left, West on the right, the Sun path across the sky',\n      sun: sunWords(sunAt),\n      treeShadow: liveShadow && sunAt !== null ? shadowWords(sunAt) : undefined,\n      photoShadow: want === 'shadow' ? (liveShadow ? 'a dashed outline on the grass: ' : 'the shadow in the photo: ') + shadowWords(shadowAt) : undefined,\n    });\n  }, [sunAt]);\n\n  const moveSun = (p) => {\n    // Only a point near the path moves the Sun: a tap on the Sun in its box leaves it in the box.\n    if (Math.abs(Math.hypot(p.x - CX, p.y - GY) - R) > 70) return;\n    const a = (Math.atan2(GY - p.y, CX - p.x) * 180) / Math.PI;\n    setSunAt(clampA(a < -90 ? 180 : a < 0 ? 0 : a));\n  };\n\n  const spots = [];\n  for (let a = 10; a <= 170; a += 5) spots.push({ a, ...pathPt(a) });\n  const sunP = sunAt === null ? { x: 70, y: 66 } : pathPt(sunAt);\n  const pathD = 'M ' + (CX - R) + ' ' + GY + ' A ' + R + ' ' + R + ' 0 0 1 ' + (CX + R) + ' ' + GY;\n\n  return (\n    <Panel title=\"Sun Over the Park\" caption=\"Drag the Sun along its path in the sky.\">\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect x=\"0\" y=\"0\" width={W} height={GY} fill=\"#1e3a5f\" fillOpacity=\"0.55\" />\n        <path d={pathD} fill=\"none\" stroke=\"#475569\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" />\n\n        <rect x=\"0\" y={GY} width={W} height={H - GY} fill=\"#166534\" />\n        <line x1=\"0\" y1={GY} x2={W} y2={GY} stroke=\"#4ade80\" strokeWidth=\"3\" />\n        <text x=\"24\" y={GY + 74} fill=\"#e2e8f0\" fontSize=\"22\" fontWeight=\"700\">East</text>\n        <text x={W - 24} y={GY + 74} fill=\"#e2e8f0\" fontSize=\"22\" fontWeight=\"700\" textAnchor=\"end\">West</text>\n\n        {want === 'shadow' && (\n          <path id=\"photo-shadow\" d={shadowPath(shadowAt)} fill={liveShadow ? 'none' : '#052e16'} fillOpacity={liveShadow ? 0 : 0.85}\n            stroke={liveShadow ? '#e2e8f0' : '#052e16'} strokeWidth=\"2.5\" strokeDasharray={liveShadow ? '6 5' : undefined} />\n        )}\n        {liveShadow && sunAt !== null && <path id=\"tree-shadow\" d={shadowPath(sunAt)} fill=\"#052e16\" fillOpacity=\"0.85\" />}\n\n        <rect x={CX - 9} y={GY - 70} width=\"18\" height=\"72\" rx=\"4\" fill=\"#92400e\" />\n        <circle cx={CX} cy={GY - 92} r=\"44\" fill=\"#22c55e\" stroke=\"#15803d\" strokeWidth=\"3\" />\n        <circle cx={CX - 26} cy={GY - 70} r=\"26\" fill=\"#22c55e\" stroke=\"#15803d\" strokeWidth=\"3\" />\n        <circle cx={CX + 26} cy={GY - 70} r=\"26\" fill=\"#22c55e\" stroke=\"#15803d\" strokeWidth=\"3\" />\n\n        {startAt === null && (\n          <rect x=\"22\" y=\"18\" width=\"96\" height=\"96\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray={sunAt === null ? undefined : '6 5'} />\n        )}\n\n        {spots.map((s) => <circle key={s.a} id={'spot-' + s.a} cx={s.x} cy={s.y} r=\"1\" fill=\"transparent\" pointerEvents=\"none\" />)}\n\n        <Handle id=\"sun\" x={sunP.x} y={sunP.y} r={30} onDrag={moveSun} onDrop={moveSun}>\n          <circle cx=\"0\" cy=\"0\" r=\"40\" fill=\"#fbbf24\" fillOpacity=\"0.18\" />\n          <circle cx=\"0\" cy=\"0\" r=\"30\" fill=\"#fbbf24\" stroke=\"#fde68a\" strokeWidth=\"3\" />\n        </Handle>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "sunAt": 90,
+    "want": "shadow",
+    "shadowAt": 140,
+    "liveShadow": true
+   },
+   "ask": "Move the Sun so the tree's shadow lands on the dashed shape.",
+   "goal": "The Sun sits part way up on the West side (within 15 degrees of the path point that casts the dashed shadow), so the shadow falls on the East side, away from the Sun.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#spot-140"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#spot-40"
+    }
+   ],
+   "scene": {
+    "view": "a park from the side: a tree on the grass, East on the left, West on the right, the Sun path across the sky",
+    "sun": "at the top of the sky",
+    "treeShadow": "a tiny shadow right under the tree",
+    "photoShadow": "a dashed outline on the grass: a middle-sized shadow pointing East"
+   },
+   "proofScene": {
+    "view": "a park from the side: a tree on the grass, East on the left, West on the right, the Sun path across the sky",
+    "sun": "part way up in the sky on the West side",
+    "treeShadow": "a middle-sized shadow pointing East",
+    "photoShadow": "a dashed outline on the grass: a middle-sized shadow pointing East"
+   },
+   "missScene": {
+    "view": "a park from the side: a tree on the grass, East on the left, West on the right, the Sun path across the sky",
+    "sun": "part way up in the sky on the East side",
+    "treeShadow": "a middle-sized shadow pointing West",
+    "photoShadow": "a dashed outline on the grass: a middle-sized shadow pointing East"
+   }
+  },
+  {
+   "params": {
+    "want": "morning"
+   },
+   "ask": "It is early morning. Put the Sun where it is in the sky.",
+   "goal": "The Sun is low on the East side of its path (55 degrees or less from the East edge), where it comes up.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#spot-25"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#spot-90"
+    }
+   ],
+   "scene": {
+    "view": "a park from the side: a tree on the grass, East on the left, West on the right, the Sun path across the sky",
+    "sun": "in the box, not in the sky yet"
+   },
+   "proofScene": {
+    "view": "a park from the side: a tree on the grass, East on the left, West on the right, the Sun path across the sky",
+    "sun": "low, near the ground in the sky on the East side",
+    "treeShadow": "a long shadow pointing West"
+   },
+   "missScene": {
+    "view": "a park from the side: a tree on the grass, East on the left, West on the right, the Sun path across the sky",
+    "sun": "at the top of the sky",
+    "treeShadow": "a tiny shadow right under the tree"
+   }
+  },
+  {
+   "params": {
+    "sunAt": 90,
+    "want": "evening"
+   },
+   "ask": "Here is the Sun at lunchtime. Move it to where it will be in the evening.",
+   "goal": "The Sun has moved on to low on the West side of its path (125 degrees or more), where it goes down, not back to the East where it came up.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#spot-155"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#spot-25"
+    }
+   ],
+   "scene": {
+    "view": "a park from the side: a tree on the grass, East on the left, West on the right, the Sun path across the sky",
+    "sun": "at the top of the sky",
+    "treeShadow": "a tiny shadow right under the tree"
+   },
+   "proofScene": {
+    "view": "a park from the side: a tree on the grass, East on the left, West on the right, the Sun path across the sky",
+    "sun": "low, near the ground in the sky on the West side",
+    "treeShadow": "a long shadow pointing East"
+   },
+   "missScene": {
+    "view": "a park from the side: a tree on the grass, East on the left, West on the right, the Sun path across the sky",
+    "sun": "low, near the ground in the sky on the East side",
+    "treeShadow": "a long shadow pointing West"
+   }
+  },
+  {
+   "params": {
+    "want": "shadow",
+    "shadowAt": 40,
+    "liveShadow": false
+   },
+   "ask": "This photo shows the tree's shadow. Put the Sun where it was when the photo was taken.",
+   "goal": "The Sun sits part way up on the East side (within 15 degrees of 40), opposite the shadow, which points West.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#spot-40"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#spot-140"
+    }
+   ],
+   "scene": {
+    "view": "a park from the side: a tree on the grass, East on the left, West on the right, the Sun path across the sky",
+    "sun": "in the box, not in the sky yet",
+    "photoShadow": "the shadow in the photo: a middle-sized shadow pointing West"
+   },
+   "proofScene": {
+    "view": "a park from the side: a tree on the grass, East on the left, West on the right, the Sun path across the sky",
+    "sun": "part way up in the sky on the East side",
+    "photoShadow": "the shadow in the photo: a middle-sized shadow pointing West"
+   },
+   "missScene": {
+    "view": "a park from the side: a tree on the grass, East on the left, West on the right, the Sun path across the sky",
+    "sun": "part way up in the sky on the West side",
+    "photoShadow": "the shadow in the photo: a middle-sized shadow pointing West"
+   }
+  },
+  {
+   "params": {
+    "want": "shadow",
+    "shadowAt": 110,
+    "liveShadow": false
+   },
+   "ask": "This photo shows the tree's shadow at a different time. Put the Sun where it was.",
+   "goal": "The Sun sits high, a little to the West (within 15 degrees of 110): the shadow is short, so the Sun was high, and it points East, so the Sun was on the West side.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#spot-110"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#spot-160"
+    }
+   ],
+   "scene": {
+    "view": "a park from the side: a tree on the grass, East on the left, West on the right, the Sun path across the sky",
+    "sun": "in the box, not in the sky yet",
+    "photoShadow": "the shadow in the photo: a short shadow pointing East"
+   },
+   "proofScene": {
+    "view": "a park from the side: a tree on the grass, East on the left, West on the right, the Sun path across the sky",
+    "sun": "high in the sky on the West side",
+    "photoShadow": "the shadow in the photo: a short shadow pointing East"
+   },
+   "missScene": {
+    "view": "a park from the side: a tree on the grass, East on the left, West on the right, the Sun path across the sky",
+    "sun": "low, near the ground in the sky on the West side",
+    "photoShadow": "the shadow in the photo: a short shadow pointing East"
+   }
+  }
+ ]
+}

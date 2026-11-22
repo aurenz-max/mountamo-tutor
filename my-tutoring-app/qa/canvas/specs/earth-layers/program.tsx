@@ -1,0 +1,81 @@
+function Display({ params, lumina }) {
+  // Earth cut open, drawn to size except the crust (thickened so it can be seen). From the outside in: the crust we
+  // live on (thin rock), the mantle (very hot rock that moves slowly), the outer core (liquid metal), the inner core
+  // (solid metal, the hottest part). The child drags a drill down from the surface toward the middle.
+  // params.colors: draw the layers' colours on the cut (false: plain rock, seen only inside the drill hole);
+  // params.names: show each layer's name beside the hole once the drill has reached it; params.want: the layer
+  // the drill tip must end in ('mantle' | 'outerCore' | 'innerCore'); params.start: how far down the drill starts (px).
+  const colors = params?.colors !== false;
+  const names = params?.names !== false;
+  const want = ['mantle', 'outerCore', 'innerCore'].includes(params?.want) ? params.want : 'mantle';
+  const [d, setD] = useState(typeof params?.start === 'number' ? params.start : 0);
+
+  const W = 680, H = 520, CX = 340, TOP = 48, R = 228, CY = TOP + R; // R before d's start is clamped below
+  const LAYERS = [
+    { key: 'crust', name: 'crust: the rock we live on', to: 12, fill: '#92400e' },
+    { key: 'mantle', name: 'mantle: hot rock that flows slowly', to: R * 0.45, fill: '#c2410c' },
+    { key: 'outerCore', name: 'outer core: hot liquid metal', to: R * 0.81, fill: '#f59e0b' },
+    { key: 'innerCore', name: 'inner core: solid metal, hottest', to: R, fill: '#fef3c7' },
+  ];
+  const layerAt = (v) => LAYERS.find((l) => v <= l.to) || LAYERS[3];
+  const tipLayer = d < 2 ? null : layerAt(d);
+
+  useEffect(() => {
+    lumina.goal(want === 'innerCore' ? d >= R - 16 : !!tipLayer && tipLayer.key === want);
+    const reached = LAYERS.filter((l, i) => d > (i === 0 ? 1 : LAYERS[i - 1].to)).map((l) => l.key);
+    lumina.scene({
+      view: 'Earth cut open like a peach, with a drill going straight down from the surface toward the middle',
+      cut: colors ? 'the layers show as rings of colour on the cut' : 'the cut is plain rock colour; layers show only inside the drill hole',
+      drill: d < 2 ? 'at the surface, not dug yet' : 'about ' + Math.round((d / R) * 10) + ' tenths of the way to the middle',
+      layersShownBesideHole: names ? reached.map((k) => LAYERS.find((l) => l.key === k).name) : undefined,
+    });
+  }, [d]);
+
+  const dig = (p) => setD(Math.max(0, Math.min(R, p.y - TOP)));
+
+  const shaft = [];
+  let from = 0;
+  LAYERS.forEach((l) => {
+    const a = from, b = Math.min(d, l.to);
+    if (b > a) shaft.push({ key: l.key, y: TOP + a, h: b - a, fill: l.fill });
+    from = l.to;
+  });
+  const labels = names ? LAYERS.map((l, i) => ({ l, top: i === 0 ? 0 : LAYERS[i - 1].to })).filter(({ top }) => d > top + 1) : [];
+
+  const marks = [];
+  for (let k = 0; k <= R; k += 6) marks.push(k);
+
+  return (
+    <Panel title="Dig to the Middle" caption="Drag the drill down or back up.">
+      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
+        <rect width={W} height={H} fill="#0f172a" />
+        {colors
+          ? LAYERS.map((l, i) => <circle key={l.key} cx={CX} cy={CY} r={R - (i === 0 ? 0 : LAYERS[i - 1].to)} fill={l.fill} />)
+          : <circle cx={CX} cy={CY} r={R} fill="#57534e" />}
+        <circle cx={CX} cy={CY} r={R} fill="none" stroke="#166534" strokeWidth="6" />
+        <circle cx={CX} cy={CY} r={R + 3} fill="none" stroke="#2563eb" strokeWidth="3" strokeDasharray="40 30" />
+        <text x={CX - 70} y={TOP - 14} fontSize="26" textAnchor="middle">🏠</text>
+        <text x={CX + 60} y={TOP - 12} fontSize="24" textAnchor="middle">🌳</text>
+
+        {shaft.map((s) => <rect key={s.key} x={CX - 10} y={s.y} width="20" height={s.h} fill={s.fill} stroke="#0f172a" strokeWidth="1" />)}
+        {labels.map(({ l, top }) => {
+          const y = TOP + Math.min(d, l.to) - Math.min(d - top, l.to - top) / 2 + 5;
+          return (
+            <g key={'n' + l.key}>
+              <line x1={CX + 14} y1={y - 5} x2={CX + R * 0.0 + 40} y2={y - 5} stroke="#e2e8f0" strokeWidth="1.5" />
+              <rect x={CX + 42} y={y - 19} width={l.name.length * 7.6 + 16} height="26" rx="8" fill="#1e293b" stroke="#475569" strokeWidth="1.5" />
+              <text x={CX + 50} y={y - 1} fill="#e2e8f0" fontSize="14">{l.name}</text>
+            </g>
+          );
+        })}
+        {marks.map((k) => <circle key={k} id={'depth-' + k} cx={CX} cy={TOP + k} r="1" fill="transparent" pointerEvents="none" />)}
+
+        <Handle id="drill" x={CX} y={TOP + d} r={24} onDrag={dig} onDrop={dig}>
+          <rect x="-7" y="-46" width="14" height="34" rx="3" fill="#94a3b8" stroke="#0f172a" strokeWidth="1.5" />
+          <path d="M -12 -14 L 12 -14 L 0 6 Z" fill="#cbd5e1" stroke="#0f172a" strokeWidth="1.5" />
+          <rect x="-16" y="-58" width="32" height="14" rx="4" fill="#22d3ee" />
+        </Handle>
+      </svg>
+    </Panel>
+  );
+}
