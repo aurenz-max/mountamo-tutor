@@ -2,6 +2,11 @@
  "id": "circuit-lab",
  "title": "Electric Circuit Lab",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "build"
+  ],
+  "mechanism": "complete circuit with a switch",
   "grades": [
    "4"
   ],

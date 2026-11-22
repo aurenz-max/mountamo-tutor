@@ -2,6 +2,11 @@
  "id": "two-meanings",
  "title": "Two Meanings",
  "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "words with two meanings",
   "grades": [
    "K"
   ],

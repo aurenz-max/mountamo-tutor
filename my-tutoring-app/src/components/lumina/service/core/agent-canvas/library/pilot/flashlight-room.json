@@ -2,6 +2,11 @@
  "id": "flashlight-room",
  "title": "Lights Out",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "predict"
+  ],
+  "mechanism": "light is needed to see",
   "grades": [
    "1"
   ],

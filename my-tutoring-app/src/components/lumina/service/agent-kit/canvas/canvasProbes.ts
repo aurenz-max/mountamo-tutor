@@ -278,6 +278,64 @@ export async function shortcuts(stage: CanvasStage, html: string, interactive: s
   return { tapAll, monkeyRuns: canPlay ? runs : 0, monkeyMet: met, errors: Array.from(new Set(errors)).slice(0, 4) };
 }
 
+/**
+ * Age fit (USER 2026-11-22: most play feedback is "this is very hard for the age"). What a child of a grade band can
+ * be asked to read, hold and do, written as numbers so every canvas is measured the same way. The numbers are a first
+ * setting: move them when the user's "too hard" votes disagree with what they pass.
+ */
+export type AgeBand = 'K-1' | '2-3' | '4-5';
+export const AGE_BUDGET: Record<AgeBand, { phases: number; moves: number; askWords: number; kinds: number; jitter: number }> = {
+  'K-1': { phases: 3, moves: 2, askWords: 18, kinds: 3, jitter: 20 },
+  '2-3': { phases: 5, moves: 3, askWords: 24, kinds: 4, jitter: 16 },
+  '4-5': { phases: 7, moves: 4, askWords: 32, kinds: 6, jitter: 12 },
+};
+
+/** The band of the youngest grade a canvas serves: the hardest child to fit. */
+export function bandOf(grades: readonly string[]): AgeBand {
+  const n = grades.map(g => (/k/i.test(g) ? 0 : parseInt(String(g).replace(/\D/g, ''), 10))).filter(v => Number.isFinite(v));
+  const low = n.length ? Math.min(...n) : 4;
+  return low <= 1 ? 'K-1' : low <= 3 ? '2-3' : '4-5';
+}
+
+/** Load findings from the spec and the rest screen: how much the child reads, how many steps and kinds of move the known solution takes, how many kinds of control are on screen. */
+export function ageFitFindings(band: AgeBand, problem: { ask?: string; proof?: readonly PlayStep[] }, interactive: readonly string[]): Finding[] {
+  const b = AGE_BUDGET[band], f: Finding[] = [];
+  const over = (value: number, budget: number, probe: string, detail: string) => {
+    // Minor until calibrated: on 11-22 three canvases the user had approved (apple-orchard, class-vote, picture-chain)
+    // went over these budgets, so the numbers inform the judge and do not send a canvas to heal on their own.
+    if (value > budget) f.push({ severity: 'minor', probe, detail: `${detail} (${value}; the ${band} budget is ${budget})` });
+  };
+  // Ten apples dragged to one tree is one kind of move done ten times, and one phase: a number at the end of an id
+  // names a copy, not a new thing to work out. A phase ends when the child switches to a different kind of move.
+  const kind = (s: PlayStep) => `${s.do} ${(s.target ?? s.label ?? '').replace(/[-_]?\d+\b/g, '')} ${(s.to ?? '').replace(/[-_]?\d+\b/g, '')}`;
+  const acts = (problem.proof ?? []).filter(s => s.do !== 'wait').map(kind);
+  over(acts.filter((k, i) => k !== acts[i - 1]).length, b.phases, 'age-phases', 'the known solution switches between kinds of move this many times: each switch is a step to plan');
+  over(new Set(acts).size, b.moves, 'age-moves', 'the known solution uses this many different kinds of move, each one a thing to work out');
+  over((problem.ask ?? '').split(/\s+/).filter(Boolean).length, b.askWords, 'age-ask', 'the ask is this many words to hold in mind');
+  over(new Set(interactive.map(id => id.replace(/[-_]?\d+$/, ''))).size, b.kinds, 'age-controls', 'this many kinds of control are on the first screen');
+  return f;
+}
+
+/**
+ * Precision: replay the proof with every drag ending a little off its mark, the way a young hand lands. A proof that
+ * fails then asks for an aim the child does not have: widen the drop zone or snap to the nearest place.
+ */
+export async function precision(stage: CanvasStage, html: string, proof: readonly PlayStep[], jitter: number, runs = 4, seed = 11): Promise<{ runs: number; met: number }> {
+  // Only a drag onto a named place has a mark to miss. A drag by pixels sets an amount by its length, which is not aim.
+  const aimed = (s: PlayStep) => s.do === 'drag' && !!s.to;
+  if (!proof.some(aimed)) return { runs: 0, met: 0 };
+  const results = await Promise.all(Array.from({ length: runs }, (_, k) => {
+    const rand = rng(seed + k * 37);
+    return stage.play(html, proof.map(s => (aimed(s) ? { ...s, ox: Math.round((rand() * 2 - 1) * jitter), oy: Math.round((rand() * 2 - 1) * jitter) } : s)));
+  }));
+  return { runs, met: results.filter(r => r.after.goal === true).length };
+}
+
+export function precisionFindings(p: { runs: number; met: number }, jitter: number): Finding[] {
+  if (!p.runs || p.met === p.runs) return [];
+  return [{ severity: 'minor', probe: 'age-precision', detail: `drags that end up to ${jitter}px off their mark solve it in ${p.met} of ${p.runs} runs: the drop zones are too exact for this age` }];
+}
+
 export function shortcutFindings(s: ShortcutResult): Finding[] {
   const f: Finding[] = [];
   if (s.errors.length) f.push({ severity: 'blocking', probe: 'monkey-errors', detail: `random play throws: ${s.errors.slice(0, 2).join('; ')}` });

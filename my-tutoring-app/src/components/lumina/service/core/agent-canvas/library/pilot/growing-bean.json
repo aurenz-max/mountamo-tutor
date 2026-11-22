@@ -2,6 +2,11 @@
  "id": "growing-bean",
  "title": "Growing Bean",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "measure"
+  ],
+  "mechanism": "measuring growth and reading a chart",
   "grades": [
    "K"
   ],

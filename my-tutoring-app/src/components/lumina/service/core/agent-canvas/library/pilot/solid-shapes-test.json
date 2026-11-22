@@ -2,6 +2,12 @@
  "id": "solid-shapes-test",
  "title": "Shape Test",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "experiment",
+   "sort"
+  ],
+  "mechanism": "faces of solid shapes",
   "grades": [
    "K"
   ],

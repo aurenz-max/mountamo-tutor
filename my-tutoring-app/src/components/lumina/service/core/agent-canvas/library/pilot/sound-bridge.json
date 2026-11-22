@@ -2,6 +2,11 @@
  "id": "sound-bridge",
  "title": "Tap Bridge",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "build"
+  ],
+  "mechanism": "solids carry sound",
   "grades": [
    "1"
   ],

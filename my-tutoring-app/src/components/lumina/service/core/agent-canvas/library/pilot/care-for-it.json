@@ -2,6 +2,11 @@
  "id": "care-for-it",
  "title": "Care For It",
  "serves": {
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "caring for shared places",
   "grades": [
    "K"
   ],

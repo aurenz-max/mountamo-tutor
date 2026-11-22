@@ -2,6 +2,11 @@
  "id": "circuit-loop",
  "title": "Electric Circuit: Complete Loop",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "build"
+  ],
+  "mechanism": "complete circuit",
   "grades": [
    "4"
   ],

@@ -2,6 +2,11 @@
  "id": "bead-rack",
  "title": "Bead Rack",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "groups of five and ten",
   "grades": [
    "K",
    "1"

@@ -2,6 +2,11 @@
  "id": "cube-crate",
  "title": "Cube Crate",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "volume as layers of unit cubes",
   "grades": [
    "5"
   ],

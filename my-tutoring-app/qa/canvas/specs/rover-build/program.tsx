@@ -70,7 +70,8 @@ function Display({ params, lumina }) {
   };
 
   useEffect(() => {
-    lumina.goal(!!run && run.end >= course.length && carried === crates && (coins === 0 || cost <= coins));
+    // The build is judged, not the test run: a child sure of the build can Check without testing (USER 11-18).
+    lumina.goal(simulate().end >= course.length && carried === crates && (coins === 0 || cost <= coins));
     const s = {
       view: 'top: the course from start to flag; bottom: the rover and cards of parts to fit',
       course: course.join(', '),

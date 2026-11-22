@@ -2,6 +2,11 @@
  "id": "backhoe-jobs",
  "title": "Backhoe Jobs",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "machine part and its function",
   "grades": [
    "1"
   ],

@@ -75,16 +75,20 @@ function Display({ params, lumina }) {
   const flagAt = layerOrder ? (marks[0]?.at ?? 4) - 1 : -1;
   const layers = run && layerOrder ? run.perDay.flatMap(rest => grains.filter(g => rest[g] === flagAt)) : [];
 
+  // The build is judged, not the test run: a child sure of the build can Check without testing (USER 11-18).
   const met = useMemo(() => {
-    if (!run) return false;
-    if (layerOrder) return layers.length === layerOrder.length && layers.every((g, k) => g === layerOrder[k]);
-    const rest = run.perDay[0];
+    const perDay = flows.map(flow => { const r = {}; grains.forEach(g => { r[g] = restOf(g, flow); }); return r; });
+    if (layerOrder) {
+      const would = perDay.flatMap(r => grains.filter(g => r[g] === flagAt));
+      return would.length === layerOrder.length && would.every((g, k) => g === layerOrder[k]);
+    }
+    const rest = perDay[0];
     const named = marks.filter(m => m.grain);
     if (!named.every(m => rest[m.grain] === m.at - 1)) return false;
     const open = marks.filter(m => !m.grain).map(m => m.at - 1).sort();
     const left = grains.filter(g => !named.some(m => m.grain === g)).map(g => rest[g]).sort();
     return open.length === left.length && open.every((v, k) => v === left[k]);
-  }, [run, layers]);
+  }, [widths, flows]);
 
   const settled = run && progress >= days;
   const placeName = i => (i >= N ? 'the lake' : `stretch ${i + 1}`);

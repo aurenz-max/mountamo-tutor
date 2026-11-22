@@ -31,6 +31,9 @@ interface Usage {
 const PRICES: Array<[RegExp, number, number]> = [
   [/gemini-decision/, 0.1, 0],
   [/gemini-4-hydrogen/, 1.5, 7.5],
+  [/gemini-4-neon/, 3, 15],
+  // Carbon intro rate through 2026-11-30; $4 / $20 from 12-01.
+  [/gemini-4-carbon/, 2, 10],
   [/image/, 0.3, 30],
   [/2\.5-flash-lite/, 0.1, 0.4],
   [/flash-lite/, 0.3, 2.5],

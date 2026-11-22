@@ -39,6 +39,7 @@ describe('canvas entries in the manifest', () => {
     const shown = withCanvasOffers(UNIVERSAL_CATALOG, offers, [{ id: 'obj1' }, { id: 'obj2' }]);
     const line = shown.find(c => c.id === `canvas:${entry.id}`);
     expect(line?.description).toContain(entry.summary);
+    expect(line?.description).toContain(`models ${entry.mechanism}`);
     expect(line?.description).toContain('Matched to objective 2.');
     expect(shown.some(c => c.id === 'agent-canvas')).toBe(false);
   });

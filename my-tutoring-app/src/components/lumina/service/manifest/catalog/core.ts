@@ -599,8 +599,9 @@ export const CORE_CATALOG: ComponentDefinition[] = [
       + 'An author agent draws the pictures or uses code-drawn bar graphs, number lines and tables, and short texts, picks wrong options '
       + 'from real misconceptions, and looks at each item as the learner will see it, fixing anything a child could guess. '
       + 'ESSENTIAL for the K-5 Apply step of an objective, on any subject: identifying parts and jobs, cause and effect, comparing, reading a graph, placing '
-      + 'fractions, sorting by a property, sequencing events or stages, and explaining why or how to a confused friend. The most closely fitted practice in the catalog; use it '
-      + 'rather than a general quiz inside an objective, and for an explain objective in preference to a spoken drill.',
+      + 'fractions, sorting by a property, sequencing events or stages, and explaining why or how to a confused friend. Written for the lesson, so it fits any topic; use it '
+      + 'rather than a general quiz inside an objective, and for an explain objective in preference to a spoken drill. '
+      + 'An objective with a matched hands-on canvas practises on the canvas instead.',
     constraints:
       'Grades K-5. Items are answered on screen (choose, sort, order, tray, change a picture, tap a part) or, on a teach item, out loud to the tutor: '
       + 'not for answers a learner must write, draw or measure. '
@@ -631,8 +632,8 @@ export const CORE_CATALOG: ComponentDefinition[] = [
       'Hands-on practice in a small world the learner operates (drag points, place parts, set and run) that responds as they '
       + 'act, with 3-5 problems that get harder and remove support as they go. Every problem was played to its goal and through a '
       + 'wrong attempt in a browser before it shipped. Each canvas practises one specific skill; a lesson is offered the ones '
-      + 'that match its objectives. Pairs well with practice-studio in the same lesson: the learner builds the answer here and '
-      + 'chooses or sorts there.',
+      + 'that match its objectives. The Apply step of an objective it matches, ahead of practice-studio, which practises '
+      + 'the objectives no canvas matches.',
     constraints: 'Only for an objective a canvas was matched to. At most one per objective. The manifest must NOT supply the canvas, its values or its goal.',
     affordances: { representation: 'concrete', reader: 'emerging', answers: ['tap', 'manipulate', 'spoken'], role: ['apply'], minutes: 6 },
     evalModes: [

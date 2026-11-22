@@ -2,6 +2,11 @@
  "id": "year-trip",
  "title": "Around the Sun",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "a year is one orbit",
   "grades": [
    "1",
    "2",

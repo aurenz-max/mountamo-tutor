@@ -2,6 +2,11 @@
  "id": "brownie-pans",
  "title": "Brownie Bake Sale",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "division with unit fractions",
   "grades": [
    "5"
   ],

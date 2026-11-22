@@ -2,6 +2,11 @@
  "id": "saturn-rings",
  "title": "Saturn's Rings",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "experiment"
+  ],
+  "mechanism": "a flat ring seen from different slants",
   "grades": [
    "1",
    "2",

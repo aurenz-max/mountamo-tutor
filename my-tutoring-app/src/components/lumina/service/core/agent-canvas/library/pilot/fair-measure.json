@@ -2,6 +2,11 @@
  "id": "fair-measure",
  "title": "Fair Measure",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "measure"
+  ],
+  "mechanism": "equal units with no gaps or overlaps",
   "grades": [
    "1"
   ],

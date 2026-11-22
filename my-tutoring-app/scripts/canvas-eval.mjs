@@ -13,6 +13,10 @@
 //   node scripts/canvas-eval.mjs --read=<id> --verdict=ready|heal|reject --notes="..."   record the agent's screenshot read
 //   node scripts/canvas-eval.mjs --heal=<id> --notes="..."                               record a heal (one line per change)
 //   node scripts/canvas-eval.mjs --play=<id> --problem=2 --steps='[{"do":"click","target":"#a"}]'   one play: goal, scene, boxes, screenshot
+//   node scripts/canvas-eval.mjs --blind=<id> --problem=2 [--steps='[...]'] [--check]   blind play: the ask, the screen and what can be touched; never the goal, scene, proof or program. --check gives the verdict the child would get
+//   node scripts/canvas-eval.mjs --blind-result=<id> --json='{"problems":[{"n":1,"solved":true,"actions":4,"wrongTries":0,"fit":"right","note":""}],"notes":""}'   record a blind player's run (fit: easy | right | hard | too-hard)
+//   node scripts/canvas-eval.mjs --judge=<id> --verdict=ready|heal|reject --fit=right|hard|too-hard --notes="..."   record the independent judge's read
+//   node scripts/canvas-eval.mjs --promote-cleared [--yes]     list (or, with --yes, promote to the library) every cleared canvas
 //   add --no-gate to skip canvas-check (probes only), --runs=N for random plays per problem (default 8)
 //
 // Writes qa/canvas/eval/ledger.json (one row per canvas), qa/canvas/eval/runs/<id>.json (the findings) and
@@ -38,7 +42,7 @@ const ledger = readLedger();
 const saveRow = (id) => {
   const disk = readLedger();
   const keep = disk[id] ?? {};
-  disk[id] = { ...ledger[id], ...(keep.read && !ledger[id].read ? { read: keep.read } : {}), ...(keep.heals && !ledger[id].heals ? { heals: keep.heals } : {}) };
+  disk[id] = { ...ledger[id], ...(keep.read && !ledger[id].read ? { read: keep.read } : {}), ...(keep.heals && !ledger[id].heals ? { heals: keep.heals } : {}), ...(keep.blind && !ledger[id].blind ? { blind: keep.blind } : {}), ...(keep.judge && !ledger[id].judge ? { judge: keep.judge } : {}) };
   disk[id].status = statusOf(disk[id]);
   Object.assign(ledger, disk);
   writeFileSync(ledgerPath, JSON.stringify(Object.fromEntries(Object.entries(disk).sort()), null, 2));
@@ -67,12 +71,51 @@ function statusOf(row) {
   if (row.gate === 'fail' || row.counts?.blocking) return 'blocked';
   // A read on this hash outranks a major probe finding: the reader judged the finding (a monkey hit on a 3-zone control,
   // a world colour as the first rect) and says why in the notes. It never outranks a blocking one.
-  if (row.read?.hash === row.hash) return row.read.verdict === 'ready' ? 'ready' : row.read.verdict === 'reject' ? 'reject' : 'heal';
+  if (row.read?.hash === row.hash) {
+    if (row.read.verdict !== 'ready') return row.read.verdict === 'reject' ? 'reject' : 'heal';
+    // Cleared (USER 11-22): a blind player solved every problem from the screen alone and a judge who did not write
+    // the canvas read it ready and not too hard for its age, both on this hash. A fail from either sends it to heal.
+    const blind = row.blind?.hash === row.hash ? row.blind : null, judge = row.judge?.hash === row.hash ? row.judge : null;
+    if ((blind && !blind.pass) || (judge && (judge.verdict !== 'ready' || judge.fit === 'too-hard'))) return judge?.verdict === 'reject' ? 'reject' : 'heal';
+    return blind && judge ? 'cleared' : 'ready';
+  }
   if (row.counts?.major) return 'heal';
   return 'read';
 }
 
 // ── Record a read or a heal (no browser) ──
+if (arg('blind-result') || arg('judge')) {
+  const id = arg('blind-result') ?? arg('judge');
+  const row = ledger[id];
+  if (!row) throw new Error(`${id} has no sweep yet: run --spec=${id} first`);
+  if (row.hash !== hashOf(id)) throw new Error(`${id} changed since its sweep: run --spec=${id} again`);
+  if (arg('judge')) {
+    const verdict = arg('verdict'), fit = arg('fit');
+    if (!['ready', 'heal', 'reject'].includes(verdict)) throw new Error('--verdict must be ready, heal or reject');
+    if (!['right', 'hard', 'too-hard'].includes(fit)) throw new Error('--fit must be right, hard or too-hard');
+    row.judge = { verdict, fit, notes: arg('notes') ?? '', hash: row.hash, at: now() };
+  } else {
+    const r = JSON.parse(arg('json') ?? (arg('file') ? readFileSync(arg('file'), 'utf8') : '{}'));
+    const problems = Array.isArray(r.problems) ? r.problems : [];
+    if (problems.length !== row.problems) throw new Error(`${id} has ${row.problems} problems; the result has ${problems.length}`);
+    const pass = problems.every(p => p.solved === true && p.fit !== 'too-hard');
+    row.blind = { pass, problems, notes: r.notes ?? '', hash: row.hash, at: now() };
+  }
+  saveRow(id); buildSheet();
+  console.log(`${id}: ${ledger[id].status}`);
+  process.exit(0);
+}
+if (flag('promote-cleared')) {
+  const cleared = allIds.filter(id => ledger[id] && ledger[id].hash === hashOf(id) && statusOf(ledger[id]) === 'cleared' && tierOf(id) !== 'library');
+  if (!flag('yes')) { console.log(`cleared, not in the library (${cleared.length}): ${cleared.join(', ') || 'none'}\nadd --yes to promote them`); process.exit(0); }
+  for (const id of cleared) {
+    const g = spawnSync(process.execPath, ['scripts/canvas-check.mjs', `--spec=${id}`, '--promote'], { cwd: root, encoding: 'utf8', timeout: 300000 });
+    console.log(`${id}: ${g.status === 0 ? 'promoted' : 'NOT promoted'}`);
+    if (g.status === 0) { ledger[id].tier = tierOf(id); saveRow(id); }
+  }
+  buildSheet();
+  process.exit(0);
+}
 if (arg('read') || arg('heal')) {
   const id = arg('read') ?? arg('heal');
   const row = ledger[id];
@@ -92,8 +135,9 @@ if (arg('read') || arg('heal')) {
 if (flag('sheet')) { buildSheet(); process.exit(0); }
 
 // ── One ad-hoc play: try an alternative solution or aim a drag while healing ──
-if (arg('play')) {
-  const id = arg('play'), n = Number(arg('problem')) || 1;
+if (arg('play') || arg('blind')) {
+  const blind = !!arg('blind');
+  const id = arg('play') ?? arg('blind'), n = Number(arg('problem')) || 1;
   const spec = JSON.parse(readFileSync(resolve(specsDir, id, 'spec.json'), 'utf8'));
   const steps = arg('steps') ? JSON.parse(arg('steps')) : [];
   const server = await vite.createServer({ root, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } } });
@@ -107,8 +151,14 @@ if (arg('play')) {
     const stage = new CanvasStage();
     try {
       const r = await stage.play(displayDocument(compiled.js, spec.problems[n - 1].params ?? {}), steps);
-      const png = resolve(runsDir, `${id}-play.png`);
+      const png = resolve(runsDir, `${id}-${blind ? `blind-p${n}` : 'play'}.png`);
       writeFileSync(png, r.png);
+      if (blind) {
+        // Only what a child has: the grade, the ask, the words on screen and what can be touched. --check is the lesson's Check.
+        console.log(JSON.stringify({ grades: spec.serves?.grades ?? spec.request?.grade, problem: n, of: spec.problems.length, ask: spec.problems[n - 1].ask, onScreen: r.after.text.slice(0, 600), canTouch: r.boxes, stepErrors: r.stepErrors, ...(flag('check') ? { check: r.after.goal === true ? 'right' : 'not yet' } : {}) }, null, 1));
+        console.log(`screenshot: ${png}`);
+        process.exit(0);
+      }
       console.log(JSON.stringify({ goal: r.after.goal, scene: r.after.scene, stepErrors: r.stepErrors, errors: r.after.errors, text: r.after.text.slice(0, 300), boxes: r.boxes }, null, 1));
       console.log(`screenshot: ${png}`);
     } finally { await stage.close(); }
@@ -142,6 +192,7 @@ try {
     const spec = JSON.parse(readFileSync(resolve(specsDir, id, 'spec.json'), 'utf8'));
     const source = readFileSync(resolve(specsDir, id, spec.program ?? 'program.tsx'), 'utf8');
     const run = { id, hash, at: now(), gate: null, gateLog: '', problems: [] };
+    const band = probes.bandOf(spec.serves?.grades ?? [String(spec.request?.grade ?? '')]);
 
     // 1. The gate, unchanged. It also refreshes the canvas's tier entry on a pass, which releases a canvas the user
     // voted down. So a canvas whose last down vote is newer than its last edit is probed but not gated: it stays held.
@@ -173,6 +224,9 @@ try {
         const len = Math.max(4, Math.min(24, 2 * (p.proof ?? []).length));
         const sc = await probes.shortcuts(stage, html, rest.inspected.interactive, named, len, runs, 7 + n);
         findings.push(...probes.shortcutFindings(sc));
+        findings.push(...probes.ageFitFindings(band, p, rest.inspected.interactive));
+        const aim = await probes.precision(stage, html, p.proof ?? [], probes.AGE_BUDGET[band].jitter);
+        findings.push(...probes.precisionFindings(aim, probes.AGE_BUDGET[band].jitter));
         run.problems.push({ n, params: p.params ?? {}, findings, shortcuts: sc, layout: { rootW: rest.inspected.rootW, rootH: rest.inspected.rootH, interactive: rest.inspected.interactive.length } });
       }
     } finally {
@@ -184,9 +238,9 @@ try {
     writeFileSync(resolve(runsDir, `${id}.json`), JSON.stringify(run, null, 2));
     const prev = ledger[id] ?? {};
     ledger[id] = {
-      id, title: spec.title, grades: spec.serves?.grades ?? [], tier: tierOf(id), problems: spec.problems.length, hash, sweptAt: run.at,
+      id, title: spec.title, grades: spec.serves?.grades ?? [], band, tier: tierOf(id), problems: spec.problems.length, hash, sweptAt: run.at,
       gate: run.gate ?? prev.gate ?? null, held: run.held, counts, top: all.filter(f => f.severity !== 'minor').slice(0, 6).map(f => `p${f.problem} ${f.probe}: ${f.detail}`),
-      ...(prev.read ? { read: prev.read } : {}), ...(prev.heals ? { heals: prev.heals } : {}),
+      ...(prev.read ? { read: prev.read } : {}), ...(prev.heals ? { heals: prev.heals } : {}), ...(prev.blind ? { blind: prev.blind } : {}), ...(prev.judge ? { judge: prev.judge } : {}),
     };
     saveRow(id);
     if (ledger[id].status === 'blocked') anyBlocked = true;
@@ -201,8 +255,8 @@ if (anyBlocked) process.exitCode = 1;
 // ── Contact sheet ──
 function buildSheet() {
   const v = votes();
-  const order = ['blocked', 'heal', 'read', 'ready', 'held', 'reject', 'new'];
-  const label = { blocked: 'Blocked: gate or a blocking probe fails', heal: 'Heal: probe or read findings to fix', read: 'Probes clean: screenshots not yet read', ready: 'Ready for you to play', held: 'Held by your thumbs-down: heal the vote reasons, then re-sweep', reject: 'Rejected by the read', new: 'Never swept' };
+  const order = ['blocked', 'heal', 'read', 'ready', 'cleared', 'held', 'reject', 'new'];
+  const label = { blocked: 'Blocked: gate or a blocking probe fails', heal: 'Heal: probe or read findings to fix', read: 'Probes clean: screenshots not yet read', ready: 'Author read it ready: blind play and the judge still to run', cleared: 'Cleared: solved blind and judged ready and age-fit; play only a sample', held: 'Held by your thumbs-down: heal the vote reasons, then re-sweep', reject: 'Rejected by the read', new: 'Never swept' };
   const rows = allIds.map(id => ledger[id] ? { ...ledger[id], status: ledger[id].hash === hashOf(id) ? statusOf(ledger[id]) : 'stale' } : { id, status: 'new', title: id });
   const groups = [...order, 'stale'].map(s => [s, rows.filter(r => r.status === s)]).filter(([, r]) => r.length);
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -211,12 +265,12 @@ function buildSheet() {
     const shots = existsSync(plays) ? readdirSync(plays).filter(f => /^\d+-(rest|proof|miss)\.png$/.test(f)).sort((a, b) => parseInt(a) - parseInt(b) || ['rest', 'proof', 'miss'].indexOf(a.split('-')[1].replace('.png', '')) - ['rest', 'proof', 'miss'].indexOf(b.split('-')[1].replace('.png', ''))) : [];
     const vs = (v[r.id] ?? []).map(x => `${x.vote === 'up' ? '👍' : '👎'} ${esc((x.reasons ?? []).join(', '))} ${esc(x.note ?? '')}`).join('<br>');
     return `<section class="card ${r.status}"><header><h3>${esc(r.title)} <code>${esc(r.id)}</code></h3><span class="pill">${esc(r.status)}</span><span class="meta">${esc(r.tier ?? '')} · grades ${esc((r.grades ?? []).join(', '))} · ${r.problems ?? '?'} problems · gate ${esc(r.gate ?? '-')}${r.counts ? ` · ${r.counts.blocking}/${r.counts.major}/${r.counts.minor} b/M/m` : ''}</span></header>
-${r.top?.length ? `<ul class="find">${r.top.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${r.read ? `<p class="read"><b>read ${esc(r.read.verdict)}</b> ${esc(r.read.notes)}</p>` : ''}${r.heals?.length ? `<p class="heal"><b>heals</b> ${r.heals.map(h => esc(h.notes)).join(' · ')}</p>` : ''}${vs ? `<p class="votes">${vs}</p>` : ''}
+${r.top?.length ? `<ul class="find">${r.top.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${r.read ? `<p class="read"><b>read ${esc(r.read.verdict)}</b> ${esc(r.read.notes)}</p>` : ''}${r.blind ? `<p class="read"><b>blind ${r.blind.pass ? 'pass' : 'fail'}</b> ${r.blind.problems.map(p => `p${p.n} ${p.solved ? 'solved' : 'stuck'} in ${p.actions} (${esc(p.fit)})${p.note ? ' ' + esc(p.note) : ''}`).join(' · ')} ${esc(r.blind.notes)}</p>` : ''}${r.judge ? `<p class="read"><b>judge ${esc(r.judge.verdict)}, fit ${esc(r.judge.fit)}</b> ${esc(r.judge.notes)}</p>` : ''}${r.heals?.length ? `<p class="heal"><b>heals</b> ${r.heals.map(h => esc(h.notes)).join(' · ')}</p>` : ''}${vs ? `<p class="votes">${vs}</p>` : ''}
 <div class="shots">${shots.map(f => `<figure><a href="../specs/${r.id}/plays/${f}" target="_blank"><img loading="lazy" src="../specs/${r.id}/plays/${f}"></a><figcaption>${f.replace('.png', '')}</figcaption></figure>`).join('')}</div></section>`;
   };
   const html = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canvas QA sheet</title>
 <style>:root{--bg:#0b1020;--card:#151c2f;--line:#2a3550;--text:#e2e8f0;--muted:#94a3b8}body{margin:0;padding:16px;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,sans-serif}h1{font-size:20px}h2{font-size:16px;margin:28px 0 8px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.card.blocked{border-left-color:#fb7185}.card.heal{border-left-color:#fbbf24}.card.read{border-left-color:#818cf8}.card.ready{border-left-color:#34d399}.card.stale{border-left-color:#94a3b8}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.card.blocked{border-left-color:#fb7185}.card.heal{border-left-color:#fbbf24}.card.read{border-left-color:#818cf8}.card.ready{border-left-color:#22d3ee}.card.cleared{border-left-color:#34d399}.card.stale{border-left-color:#94a3b8}
 header{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}h3{margin:0;font-size:15px}code{color:var(--muted);font-size:12px}.pill{font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line)}.meta{color:var(--muted);font-size:12px}
 .find{margin:8px 0;padding-left:18px;color:#fcd34d;font-size:13px}.read,.heal,.votes{margin:6px 0;font-size:13px;color:var(--muted)}.shots{display:flex;gap:8px;overflow-x:auto;padding-top:8px}figure{margin:0;flex:0 0 auto}img{width:220px;border:1px solid var(--line);border-radius:6px;display:block}figcaption{font-size:11px;color:var(--muted);text-align:center}
 nav a{color:var(--muted);margin-right:12px}</style>

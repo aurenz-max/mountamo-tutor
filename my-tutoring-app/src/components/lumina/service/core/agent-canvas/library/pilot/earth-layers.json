@@ -2,6 +2,11 @@
  "id": "earth-layers",
  "title": "Dig to the Middle",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "Earth's layers",
   "grades": [
    "1",
    "2",

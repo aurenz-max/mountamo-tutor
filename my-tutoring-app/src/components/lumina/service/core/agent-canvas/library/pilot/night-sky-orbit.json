@@ -2,6 +2,11 @@
  "id": "night-sky-orbit",
  "title": "Night Sky",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "seasonal stars from Earth's orbit",
   "grades": [
    "1"
   ],

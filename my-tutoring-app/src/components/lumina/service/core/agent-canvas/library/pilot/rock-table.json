@@ -2,6 +2,11 @@
  "id": "rock-table",
  "title": "Rock Table",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "classifying by an observable property",
   "grades": [
    "K"
   ],

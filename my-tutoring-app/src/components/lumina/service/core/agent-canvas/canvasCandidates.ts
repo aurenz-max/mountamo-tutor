@@ -57,6 +57,10 @@ export function canvasPool(studentId?: string | null): Array<{ entry: CanvasLibr
   return pool;
 }
 
+/** One canvas as a line a selecting model reads: its grades and tags, then the summary. */
+export const canvasLine = (c: CanvasLibraryEntry): string =>
+  `- ${c.id} (grades ${c.grades.join(', ')}; ${c.subject.toLowerCase().replace('_', ' ')}; the learner will ${c.action.join(' and ')}; models ${c.mechanism}): ${c.summary}`;
+
 /** Find a library or pilot canvas by id, for the generator. Pilot entries are found for any student: the gate is the offer. */
 export function findCanvas(id: string): { entry: CanvasLibraryEntry; pilot: boolean } | null {
   const lib = CANVAS_LIBRARY.find(c => c.id === id);
@@ -107,7 +111,7 @@ Objectives:
 ${objectives.map((o, i) => `${i + 1}. ${o.text}${o.grade ? ` (grade ${o.grade})` : ''}`).join('\n')}
 
 Canvases:
-${union.map(p => `- ${p.entry.id} (grades ${p.entry.grades.join(', ')}): ${p.entry.summary}`).join('\n')}`;
+${union.map(p => canvasLine(p.entry)).join('\n')}`;
 
   try {
     const call = ai.models.generateContent({ model: 'gemini-flash-lite-latest', contents: prompt, config: { responseMimeType: 'application/json', responseSchema: schema } });

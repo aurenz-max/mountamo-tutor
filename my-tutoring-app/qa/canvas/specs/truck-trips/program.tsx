@@ -53,8 +53,11 @@ function Display({ params, lumina }) {
   const along = !current || f < 0.2 ? 0 : f < 0.55 ? (f - 0.2) / 0.35 : f < 0.7 ? 1 : 1 - (f - 0.7) / 0.3;
 
   const settled = runs.length > 0 && !moving;
-  const goalMet = settled && sum(runs) === pile && runs.every(r => r.load > 0)
-    && (mode !== 'truck' || holds === Math.ceil(pile / fixedTrips));
+  const truckFits = mode !== 'truck' || holds === Math.ceil(pile / fixedTrips);
+  // The build is judged, not the test run: a child sure of the build can Check without testing (USER 11-18).
+  // Booked trips that clear the pile with no empty trip are right before the truck is sent.
+  const planRight = book && runs.length === 0 && holds != null && booked >= 1 && booked === Math.ceil(pile / holds) && truckFits;
+  const goalMet = planRight || (settled && sum(runs) === pile && runs.every(r => r.load > 0) && truckFits);
 
   const facts = JSON.stringify({ remaining, dumped, carrying, driven, emptyTrips, moving, booked, holds, goalMet });
   useEffect(() => {

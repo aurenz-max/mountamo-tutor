@@ -93,7 +93,8 @@ function Display({ params, lumina }) {
   }, []);
 
   const shadowAt = (l, s) => shadowOf(l.h, stopX(s.lamp), stopX(s.obj));
-  const goalMet = on && (said === 'match' && lanes.length > 1
+  // The build is judged, not the test run: a child sure of the build can Check without testing (USER 11-18).
+  const goalMet = (said === 'match' && lanes.length > 1
     ? Math.abs(shadowAt(lanes[0], spots[0]) - shadowAt(lanes[1], spots[1])) < 0.5
     : lanes.every((l, i) => l.target === null || (l.moves === 'lamp' ? spots[i].lamp : spots[i].obj) === l.target));
 

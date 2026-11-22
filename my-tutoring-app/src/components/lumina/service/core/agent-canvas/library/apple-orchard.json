@@ -2,6 +2,11 @@
  "id": "apple-orchard",
  "title": "Apple Orchard",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "count"
+  ],
+  "mechanism": "grouping by tens to 120",
   "grades": [
    "1"
   ],

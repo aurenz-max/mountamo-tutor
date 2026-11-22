@@ -2,6 +2,11 @@
  "id": "air-blanket",
  "title": "Air Blanket",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "experiment"
+  ],
+  "mechanism": "atmosphere holds heat",
   "grades": [
    "1",
    "2",

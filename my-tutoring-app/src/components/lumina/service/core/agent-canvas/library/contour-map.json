@@ -2,6 +2,11 @@
  "id": "contour-map",
  "title": "Contour Map",
  "serves": {
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "place"
+  ],
+  "mechanism": "contour lines show height and slope",
   "grades": [
    "4",
    "5"

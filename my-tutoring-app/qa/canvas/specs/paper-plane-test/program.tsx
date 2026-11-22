@@ -47,9 +47,11 @@ function Display({ params, lumina }) {
 
   useEffect(() => {
     let met;
-    if (fair) met = sameBut(fair) && !!shot;
-    else if (throws === 0) met = inBox(d);
-    else met = !!shot && inBox(shot.d);
+    // The build is judged, not the test run: a child sure of the build can Check without testing (USER 11-18).
+    // A plane built after the last allowed throw was spent on another plane does not count.
+    const canTest = throws <= 0 || !!shot || left > 0;
+    if (fair) met = sameBut(fair) && canTest;
+    else met = inBox(d) && canTest;
     lumina.goal(met);
     const s = {
       view: 'top: a hallway seen from the side with metre marks 0 to 10' + (box ? ' and a box on the floor from ' + box[0] + ' to ' + box[1] + ' m' : '') + '; bottom: the paper plane seen from above',

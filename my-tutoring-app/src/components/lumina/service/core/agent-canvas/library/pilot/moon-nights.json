@@ -2,6 +2,12 @@
  "id": "moon-nights",
  "title": "Moon Nights",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "place",
+   "predict"
+  ],
+  "mechanism": "Moon phases from its orbit",
   "grades": [
    "1",
    "2",

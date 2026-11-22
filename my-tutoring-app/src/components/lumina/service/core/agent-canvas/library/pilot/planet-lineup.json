@@ -2,6 +2,11 @@
  "id": "planet-lineup",
  "title": "Planets Around the Sun",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "order"
+  ],
+  "mechanism": "order of the planets",
   "grades": [
    "K",
    "1",

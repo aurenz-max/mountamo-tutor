@@ -2,6 +2,11 @@
  "id": "coin-basket",
  "title": "Coin Basket",
  "serves": {
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "needs before wants on a budget",
   "grades": [
    "K"
   ],

@@ -25,6 +25,8 @@ export interface PlayStep {
   to?: string;
   /** ...or as pixels moved from where it starts. */
   dx?: number; dy?: number;
+  /** drag: pixels the end lands off its mark, for the precision probe (a young hand lands near, not on). */
+  ox?: number; oy?: number;
   /** set: a kit control's label and its new value. */
   label?: string; value?: unknown;
   key?: string;
@@ -158,7 +160,8 @@ export class CanvasStage {
     if (!step.target) throw new Error('needs a target');
     const from = await center(step.target);
     if (step.do === 'click') { await page.mouse.click(from.x, from.y); return; }
-    const to = step.to ? await center(step.to) : { x: from.x + (Number(step.dx) || 0), y: from.y + (Number(step.dy) || 0) };
+    const end = step.to ? await center(step.to) : { x: from.x + (Number(step.dx) || 0), y: from.y + (Number(step.dy) || 0) };
+    const to = { x: end.x + (Number(step.ox) || 0), y: end.y + (Number(step.oy) || 0) };
     await page.mouse.move(from.x, from.y);
     await page.mouse.down();
     await page.mouse.move(to.x, to.y, { steps: 12 });

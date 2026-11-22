@@ -2,6 +2,11 @@
  "id": "feeling-faces",
  "title": "Feeling Faces",
  "serves": {
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "naming feelings from a situation",
   "grades": [
    "K"
   ],

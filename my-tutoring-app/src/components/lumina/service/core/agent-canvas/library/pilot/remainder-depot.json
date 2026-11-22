@@ -2,6 +2,11 @@
  "id": "remainder-depot",
  "title": "Remainder Depot",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "what a remainder means",
   "grades": [
    "4"
   ],

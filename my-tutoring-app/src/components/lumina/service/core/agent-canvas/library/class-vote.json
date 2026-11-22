@@ -2,6 +2,12 @@
  "id": "class-vote",
  "title": "Class Vote",
  "serves": {
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "sort",
+   "count"
+  ],
+  "mechanism": "majority vote and fair turns",
   "grades": [
    "K"
   ],

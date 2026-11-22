@@ -1,0 +1,446 @@
+{
+ "id": "get-it-back",
+ "title": "Separation Bench",
+ "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "experiment"
+  ],
+  "mechanism": "separating a mixture by properties",
+  "grades": [
+   "4",
+   "5"
+  ],
+  "summary": "The learner takes a mixture of sand, salt, iron filings and water apart with a paper filter, a burner, a magnet and added water, which shows that each part can be separated by what it does: dissolve, stay a grain, or stick to a magnet."
+ },
+ "request": {
+  "topic": "Mixtures: taking a mixture apart",
+  "grade": "grade 5",
+  "objective": "Separate a mixture by what each part does: a filter holds back grains but not what is dissolved, boiling the water away leaves what was dissolved, a magnet lifts only iron, and adding water lets salt be washed out of a dry mix (5-PS1)."
+ },
+ "source": "// Get it back (5-PS1, 2-PS1): a mixture can be taken apart by what each part does. A jar holds a mix of sand, salt,\n// iron filings and water (params.mix). The child drags the jar to a paper filter (grains stay in the paper, water and\n// whatever is dissolved in it runs through into the beaker) or onto a burner (the water boils away and leaves what was\n// in it), drags a magnet to the jar or the filter (it lifts only the iron), and on later problems pours water into a\n// dry mix so the salt dissolves and can pass the filter. Each container is a set of what is in it, and every action\n// moves parts between sets by rule, so a wrong order gives a real result: boil first and the sand and salt dry\n// together. Dissolved salt is never drawn: the child sees it again only when the water is boiled away.\nfunction Display({ params, lumina }) {\n  const SOLIDS = ['sand', 'salt', 'iron'];\n  const mix = Array.isArray(params?.mix) ? params.mix : ['sand', 'water'];\n  const get = Array.isArray(params?.get) ? params.get : ['sand', 'water'];\n  const hasJug = params?.jug === true;\n  const usesMagnet = params?.magnet === true || mix.includes('iron');\n  const none = () => ({ sand: false, salt: false, iron: false, water: false });\n  const start = () => { const c = none(); mix.forEach(m => { c[m] = true; }); return c; };\n\n  const [C, setC] = useState(() => ({ jar: start(), paper: none(), beaker: none(), magnet: none() }));\n  const [onBurner, setOnBurner] = useState(null);\n  const [boil, setBoil] = useState(null); // { who, t }\n  const [pour, setPour] = useState(0); // seconds of stream left\n  const [held, setHeld] = useState(null);\n  const [clock, setClock] = useState(0);\n\n  useEffect(() => {\n    let raf = 0, last = performance.now();\n    const step = now => {\n      const dt = Math.min(0.05, (now - last) / 1000);\n      last = now;\n      setClock(c => (c + dt) % 1000);\n      setPour(p => (p > 0 ? Math.max(0, p - dt) : p));\n      setBoil(b => (b ? { ...b, t: b.t + dt / 1.6 } : b));\n      raf = requestAnimationFrame(step);\n    };\n    raf = requestAnimationFrame(step);\n    return () => cancelAnimationFrame(raf);\n  }, []);\n  useEffect(() => {\n    if (boil && boil.t >= 1) {\n      setC(c => ({ ...c, [boil.who]: { ...c[boil.who], water: false } }));\n      setBoil(null);\n    }\n  }, [boil]);\n\n  const looks = c => {\n    const dry = SOLIDS.filter(s => c[s] && !(s === 'salt' && c.water)).map(s => (s === 'iron' ? 'iron filings' : s === 'salt' ? 'white salt crystals' : 'sand'));\n    if (c.water) return 'clear liquid' + (dry.length ? ' with ' + dry.join(' and ') + ' at the bottom' : '');\n    return dry.length ? dry.join(' and ') + (dry.length > 1 ? ' mixed together' : '') + ', dry' : 'empty';\n  };\n\n  useEffect(() => {\n    const all = [C.jar, C.paper, C.beaker, C.magnet];\n    const alone = t => all.some(c => (t === 'water' ? c.water && !c.sand && !c.iron : c[t] && !c.water && SOLIDS.every(s => s === t || !c[s])));\n    lumina.goal(get.every(alone));\n    lumina.scene({\n      jarLabel: mix.map(m => (m === 'iron' ? 'iron filings' : m)).join(' + '),\n      jar: looks(C.jar) + (onBurner === 'jar' ? ', on the burner' : ''),\n      filterPaper: looks(C.paper),\n      beakerUnderFilter: looks(C.beaker) + (onBurner === 'beaker' ? ', on the burner' : ''),\n      ...(usesMagnet ? { magnet: C.magnet.iron ? 'iron filings stuck to it' : 'nothing on it' } : {}),\n      ...(hasJug ? { waterJug: 'on the shelf' } : {}),\n      boilingNow: boil ? 'the ' + boil.who + ' is boiling' : 'nothing',\n    });\n  }, [C, onBurner, !!boil]);\n\n  const HOME = { jar: { x: 110, y: 290 }, beaker: { x: 330, y: 330 }, magnet: { x: 80, y: 70 }, jug: { x: 200, y: 74 } };\n  const BURN = { x: 560, y: 268 }, FUNNEL = { x: 330, y: 170 };\n  const rest = id => (onBurner === id ? { x: BURN.x, y: id === 'jar' ? 260 : 282 } : HOME[id]);\n  const at = id => (held && held.id === id ? held : rest(id));\n  const near = (p, q, rx, ry) => Math.abs(p.x - q.x) < rx && Math.abs(p.y - q.y) < ry;\n  const drag = id => q => setHeld({ id, x: q.x, y: q.y });\n  const heat = (who, c) => { setOnBurner(who); if (c.water) setBoil({ who, t: 0 }); };\n\n  const dropVessel = who => q => {\n    setHeld(null);\n    if (boil) return;\n    const c = C[who];\n    if (who === 'jar' && near(q, FUNNEL, 80, 90)) {\n      if (onBurner === 'jar') setOnBurner(null);\n      if (!SOLIDS.some(s => c[s]) && !c.water) return;\n      if (c.water) setPour(0.9);\n      setC(o => {\n        const paper = { ...o.paper }, beaker = { ...o.beaker };\n        if (c.water) { paper.sand = paper.sand || c.sand; paper.iron = paper.iron || c.iron; beaker.water = true; beaker.salt = beaker.salt || c.salt || paper.salt; paper.salt = false; }\n        else SOLIDS.forEach(s => { paper[s] = paper[s] || c[s]; });\n        return { ...o, jar: none(), paper, beaker };\n      });\n    } else if (near(q, BURN, 90, 110)) heat(who, c);\n    else if (onBurner === who) setOnBurner(null);\n  };\n  const dropMagnet = q => {\n    setHeld(null);\n    const from = near(q, at('jar'), 70, 90) ? 'jar' : near(q, FUNNEL, 70, 70) ? 'paper' : null;\n    if (from && C[from].iron) setC(o => ({ ...o, [from]: { ...o[from], iron: false }, magnet: { ...o.magnet, iron: true } }));\n  };\n  const dropJug = q => {\n    setHeld(null);\n    if (boil || !near(q, at('jar'), 70, 100) || C.jar.water) return;\n    setC(o => ({ ...o, jar: { ...o.jar, water: true } }));\n    if (onBurner === 'jar') setBoil({ who: 'jar', t: 0 });\n  };\n\n  const rnd = (a, b) => { const v = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return v - Math.floor(v); };\n  const bits = (c, w, baseY, key) => {\n    const out = [];\n    const kinds = SOLIDS.filter(s => c[s] && !(s === 'salt' && c.water));\n    kinds.forEach((s, si) => {\n      for (let k = 0; k < 14; k++) {\n        const x = (rnd(si + 1, k) - 0.5) * w, y = baseY - 3 - rnd(k, si + 7) * (8 + kinds.length * 5);\n        out.push(s === 'sand' ? <circle key={key + s + k} cx={x} cy={y} r=\"3.2\" fill=\"#d6a85c\" />\n          : s === 'salt' ? <rect key={key + s + k} x={x - 3} y={y - 3} width=\"6\" height=\"6\" fill=\"#f8fafc\" />\n          : <rect key={key + s + k} x={x - 4} y={y - 1.5} width=\"10\" height=\"4\" fill=\"#9ca3af\" stroke=\"#f1f5f9\" strokeWidth=\"1\" transform={`rotate(${rnd(k, 3) * 180} ${x} ${y})`} />);\n      }\n    });\n    return out;\n  };\n  const vessel = (who, w, h) => {\n    const c = C[who];\n    const boiling = boil && boil.who === who;\n    const level = c.water ? (boiling ? 1 - boil.t : 1) * h * 0.62 : 0;\n    return (\n      <g>\n        <rect x={-w / 2 - 8} y={-h / 2 - 8} width={w + 16} height={h + 16} fill=\"transparent\" />\n        {level > 0 && <rect x={-w / 2} y={h / 2 - level} width={w} height={level} fill=\"#38bdf8\" fillOpacity=\"0.4\" />}\n        {boiling && [0, 1, 2, 3].map(k => <circle key={k} cx={(rnd(k, 5) - 0.5) * (w - 16)} cy={h / 2 - 6 - ((clock * 60 + k * 17) % Math.max(8, level))} r=\"3\" fill=\"none\" stroke=\"#e0f2fe\" strokeWidth=\"1.5\" />)}\n        {boiling && [-18, 0, 18].map(k => <path key={k} d={`M ${k} ${-h / 2 - 6} q 8 -10 0 -20 q -8 -10 0 -20`} fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"2.5\" strokeLinecap=\"round\" opacity={0.4 + 0.4 * Math.abs(Math.sin(clock * 4 + k))} />)}\n        {bits(c, w - 18, h / 2, who)}\n        <path d={`M ${-w / 2 - 2} ${-h / 2} L ${-w / 2 - 2} ${h / 2 - 8} Q ${-w / 2 - 2} ${h / 2 + 2} ${-w / 2 + 8} ${h / 2 + 2} L ${w / 2 - 8} ${h / 2 + 2} Q ${w / 2 + 2} ${h / 2 + 2} ${w / 2 + 2} ${h / 2 - 8} L ${w / 2 + 2} ${-h / 2}`} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" strokeLinejoin=\"round\" />\n      </g>\n    );\n  };\n  const j = at('jar'), b = at('beaker'), m = at('magnet'), g = at('jug');\n  const label = mix.map(x => (x === 'iron' ? 'iron filings' : x)).join(' + ');\n\n  return (\n    <Panel title=\"Separation Bench\" caption={'Drag the jar to the filter or the burner. The beaker can go on the burner too.' + (usesMagnet ? ' Drag the magnet to the jar or the filter.' : '') + (hasJug ? ' Drag the water jug to the jar to pour water in.' : '')}>\n      <svg viewBox=\"0 0 680 430\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"430\" fill=\"#0f172a\" />\n        {(usesMagnet || hasJug) && <rect x=\"20\" y=\"24\" width={hasJug ? 250 : 130} height=\"110\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />}\n        <rect x=\"24\" y=\"380\" width=\"632\" height=\"10\" rx=\"5\" fill=\"#334155\" />\n        {mix.every(x => C.jar[x]) && !held && onBurner !== 'jar' && <text x=\"110\" y=\"414\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#e2e8f0\">{label}</text>}\n\n        <text x={FUNNEL.x} y=\"96\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#cbd5e1\">paper filter</text>\n        <line x1={FUNNEL.x + 74} y1=\"150\" x2={FUNNEL.x + 74} y2=\"380\" stroke=\"#64748b\" strokeWidth=\"5\" />\n        <line x1={FUNNEL.x + 74} y1=\"150\" x2={FUNNEL.x + 30} y2=\"150\" stroke=\"#64748b\" strokeWidth=\"5\" strokeLinecap=\"round\" />\n        <path d={`M ${FUNNEL.x - 54} 118 L ${FUNNEL.x + 54} 118 L ${FUNNEL.x + 7} 196 L ${FUNNEL.x + 7} 230 L ${FUNNEL.x - 7} 230 L ${FUNNEL.x - 7} 196 Z`} fill=\"#0b1220\" stroke=\"#cbd5e1\" strokeWidth=\"3\" strokeLinejoin=\"round\" />\n        <path d={`M ${FUNNEL.x - 44} 124 L ${FUNNEL.x + 44} 124 L ${FUNNEL.x} 192 Z`} fill=\"#f1f5f9\" fillOpacity=\"0.16\" stroke=\"#e2e8f0\" strokeWidth=\"1.5\" strokeDasharray=\"4 3\" />\n        <g transform={`translate(${FUNNEL.x} 0)`}>{bits(C.paper, 34, 176, 'paper')}</g>\n        <rect id=\"funnel\" x={FUNNEL.x - 54} y=\"118\" width=\"108\" height=\"80\" fill=\"transparent\" pointerEvents=\"none\" />\n        {pour > 0 && <line x1={FUNNEL.x} y1=\"230\" x2={FUNNEL.x} y2={HOME.beaker.y + 40} stroke=\"#38bdf8\" strokeWidth=\"5\" strokeOpacity=\"0.7\" strokeDasharray=\"10 6\" strokeDashoffset={-clock * 120} />}\n\n        <text x={BURN.x} y=\"414\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#cbd5e1\">burner</text>\n        <rect x={BURN.x - 76} y=\"352\" width=\"152\" height=\"26\" rx=\"8\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n        {[0, 1, 2, 3].map(i => { const fx = BURN.x + (i - 1.5) * 32; return <path key={i} d={`M ${fx - 9} 352 Q ${fx - 12} 341 ${fx} 334 Q ${fx + 12} 341 ${fx + 9} 352 Z`} fill=\"#fb923c\" stroke=\"#fde68a\" strokeWidth=\"1.5\" />; })}\n        <rect id=\"burner\" x={BURN.x - 76} y=\"210\" width=\"152\" height=\"140\" rx=\"10\" fill=\"none\" stroke={onBurner ? 'none' : '#475569'} strokeWidth=\"2\" strokeDasharray=\"6 5\" pointerEvents=\"none\" />\n\n        <Handle id=\"beaker\" x={b.x} y={b.y} r={30} onDrag={drag('beaker')} onDrop={dropVessel('beaker')}>{vessel('beaker', 100, 90)}</Handle>\n        <Handle id=\"jar\" x={j.x} y={j.y} r={30} onDrag={drag('jar')} onDrop={dropVessel('jar')}>{vessel('jar', 110, 130)}</Handle>\n\n        {usesMagnet && (\n          <Handle id=\"magnet\" x={m.x} y={m.y} r={26} onDrag={drag('magnet')} onDrop={dropMagnet}>\n            <g>\n              <path d=\"M -24 -22 L -24 6 A 24 24 0 0 0 24 6 L 24 -22 L 10 -22 L 10 6 A 10 10 0 0 1 -10 6 L -10 -22 Z\" fill=\"#ef4444\" stroke=\"#fecaca\" strokeWidth=\"1.5\" />\n              <rect x=\"-24\" y=\"-22\" width=\"14\" height=\"10\" fill=\"#e5e7eb\" />\n              <rect x=\"10\" y=\"-22\" width=\"14\" height=\"10\" fill=\"#e5e7eb\" />\n              {C.magnet.iron && Array.from({ length: 12 }).map((_, k) => <rect key={k} x={(k < 6 ? -24 : 10) + rnd(k, 2) * 10} y={-34 + rnd(k, 9) * 10} width=\"10\" height=\"4\" fill=\"#9ca3af\" stroke=\"#f1f5f9\" strokeWidth=\"1\" transform={`rotate(${rnd(k, 4) * 180} ${(k < 6 ? -20 : 14) + rnd(k, 2) * 10} ${-32 + rnd(k, 9) * 10})`} />)}\n              <text y=\"46\" textAnchor=\"middle\" fontSize=\"14\" fill=\"#cbd5e1\">magnet</text>\n            </g>\n          </Handle>\n        )}\n        {hasJug && (\n          <Handle id=\"jug\" x={g.x} y={g.y} r={26} onDrag={drag('jug')} onDrop={dropJug}>\n            <g>\n              <path d=\"M -22 -30 L 22 -30 L 18 26 L -18 26 Z\" fill=\"#0b1220\" stroke=\"#cbd5e1\" strokeWidth=\"2.5\" strokeLinejoin=\"round\" />\n              <path d=\"M -19.5 -8 L 19.5 -8 L 17 24 L -17 24 Z\" fill=\"#38bdf8\" fillOpacity=\"0.55\" />\n              <path d=\"M 22 -20 q 18 0 16 18 q -2 14 -19 12\" fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"2.5\" />\n              <text y=\"42\" textAnchor=\"middle\" fontSize=\"14\" fill=\"#cbd5e1\">water</text>\n            </g>\n          </Handle>\n        )}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "mix": [
+     "sand",
+     "water"
+    ],
+    "get": [
+     "sand",
+     "water"
+    ]
+   },
+   "ask": "Get the sand in one place and the water in another.",
+   "goal": "The jar poured through the filter: sand in the paper, water in the beaker.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#jar",
+     "to": "#funnel"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#jar",
+     "to": "#burner"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "scene": {
+    "jarLabel": "sand + water",
+    "jar": "clear liquid with sand at the bottom",
+    "filterPaper": "empty",
+    "beakerUnderFilter": "empty",
+    "boilingNow": "nothing"
+   },
+   "proofScene": {
+    "jarLabel": "sand + water",
+    "jar": "empty",
+    "filterPaper": "sand, dry",
+    "beakerUnderFilter": "clear liquid",
+    "boilingNow": "nothing"
+   },
+   "missScene": {
+    "jarLabel": "sand + water",
+    "jar": "sand, dry, on the burner",
+    "filterPaper": "empty",
+    "beakerUnderFilter": "empty",
+    "boilingNow": "nothing"
+   }
+  },
+  {
+   "params": {
+    "mix": [
+     "salt",
+     "water"
+    ],
+    "get": [
+     "salt"
+    ]
+   },
+   "ask": "Salt is dissolved in this water. Get the salt back.",
+   "goal": "The water boiled away on the burner: dry salt crystals are left.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#jar",
+     "to": "#burner"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#jar",
+     "to": "#funnel"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "scene": {
+    "jarLabel": "salt + water",
+    "jar": "clear liquid",
+    "filterPaper": "empty",
+    "beakerUnderFilter": "empty",
+    "boilingNow": "nothing"
+   },
+   "proofScene": {
+    "jarLabel": "salt + water",
+    "jar": "white salt crystals, dry, on the burner",
+    "filterPaper": "empty",
+    "beakerUnderFilter": "empty",
+    "boilingNow": "nothing"
+   },
+   "missScene": {
+    "jarLabel": "salt + water",
+    "jar": "empty",
+    "filterPaper": "empty",
+    "beakerUnderFilter": "clear liquid",
+    "boilingNow": "nothing"
+   }
+  },
+  {
+   "params": {
+    "mix": [
+     "sand",
+     "salt",
+     "water"
+    ],
+    "get": [
+     "sand",
+     "salt"
+    ],
+    "jug": true
+   },
+   "ask": "Get the sand in one place and the salt in another.",
+   "goal": "Filtered first (sand in the paper), then the beaker boiled dry (salt crystals in the beaker).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#jar",
+     "to": "#funnel"
+    },
+    {
+     "do": "wait",
+     "ms": 1200,
+     "shot": "filtered"
+    },
+    {
+     "do": "drag",
+     "target": "#beaker",
+     "to": "#burner"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#jar",
+     "to": "#burner"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "scene": {
+    "jarLabel": "sand + salt + water",
+    "jar": "clear liquid with sand at the bottom",
+    "filterPaper": "empty",
+    "beakerUnderFilter": "empty",
+    "waterJug": "on the shelf",
+    "boilingNow": "nothing"
+   },
+   "proofScene": {
+    "jarLabel": "sand + salt + water",
+    "jar": "empty",
+    "filterPaper": "sand, dry",
+    "beakerUnderFilter": "white salt crystals, dry, on the burner",
+    "waterJug": "on the shelf",
+    "boilingNow": "nothing"
+   },
+   "missScene": {
+    "jarLabel": "sand + salt + water",
+    "jar": "sand and white salt crystals mixed together, dry, on the burner",
+    "filterPaper": "empty",
+    "beakerUnderFilter": "empty",
+    "waterJug": "on the shelf",
+    "boilingNow": "nothing"
+   }
+  },
+  {
+   "params": {
+    "mix": [
+     "iron",
+     "sand"
+    ],
+    "get": [
+     "iron",
+     "sand"
+    ]
+   },
+   "ask": "Get the iron filings in one place and the sand in another.",
+   "goal": "The magnet lifted the iron filings out of the dry mix: sand is left in the jar.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#magnet",
+     "to": "#jar"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#jar",
+     "to": "#funnel"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "jarLabel": "iron filings + sand",
+    "jar": "sand and iron filings mixed together, dry",
+    "filterPaper": "empty",
+    "beakerUnderFilter": "empty",
+    "magnet": "nothing on it",
+    "boilingNow": "nothing"
+   },
+   "proofScene": {
+    "jarLabel": "iron filings + sand",
+    "jar": "sand, dry",
+    "filterPaper": "empty",
+    "beakerUnderFilter": "empty",
+    "magnet": "iron filings stuck to it",
+    "boilingNow": "nothing"
+   },
+   "missScene": {
+    "jarLabel": "iron filings + sand",
+    "jar": "empty",
+    "filterPaper": "sand and iron filings mixed together, dry",
+    "beakerUnderFilter": "empty",
+    "magnet": "nothing on it",
+    "boilingNow": "nothing"
+   }
+  },
+  {
+   "params": {
+    "mix": [
+     "sand",
+     "salt"
+    ],
+    "get": [
+     "sand",
+     "salt"
+    ],
+    "jug": true
+   },
+   "ask": "This sand and salt are dry. Get the sand in one place and the salt in another.",
+   "goal": "Water added so the salt dissolves; filtered (sand in the paper); the beaker boiled dry (salt crystals).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#jug",
+     "to": "#jar"
+    },
+    {
+     "do": "wait",
+     "ms": 400,
+     "shot": "water-added"
+    },
+    {
+     "do": "drag",
+     "target": "#jar",
+     "to": "#funnel"
+    },
+    {
+     "do": "wait",
+     "ms": 1200,
+     "shot": "filtered"
+    },
+    {
+     "do": "drag",
+     "target": "#beaker",
+     "to": "#burner"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#jar",
+     "to": "#funnel"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "jarLabel": "sand + salt",
+    "jar": "sand and white salt crystals mixed together, dry",
+    "filterPaper": "empty",
+    "beakerUnderFilter": "empty",
+    "waterJug": "on the shelf",
+    "boilingNow": "nothing"
+   },
+   "proofScene": {
+    "jarLabel": "sand + salt",
+    "jar": "empty",
+    "filterPaper": "sand, dry",
+    "beakerUnderFilter": "white salt crystals, dry, on the burner",
+    "waterJug": "on the shelf",
+    "boilingNow": "nothing"
+   },
+   "missScene": {
+    "jarLabel": "sand + salt",
+    "jar": "empty",
+    "filterPaper": "sand and white salt crystals mixed together, dry",
+    "beakerUnderFilter": "empty",
+    "waterJug": "on the shelf",
+    "boilingNow": "nothing"
+   }
+  },
+  {
+   "params": {
+    "mix": [
+     "iron",
+     "sand",
+     "salt"
+    ],
+    "get": [
+     "iron",
+     "sand",
+     "salt"
+    ],
+    "jug": true
+   },
+   "ask": "Get the iron filings, the sand and the salt each in its own place.",
+   "goal": "Iron on the magnet; water added so the salt dissolves; filtered (sand in the paper); the beaker boiled dry (salt crystals).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#magnet",
+     "to": "#jar"
+    },
+    {
+     "do": "drag",
+     "target": "#jug",
+     "to": "#jar"
+    },
+    {
+     "do": "wait",
+     "ms": 400,
+     "shot": "water-added"
+    },
+    {
+     "do": "drag",
+     "target": "#jar",
+     "to": "#funnel"
+    },
+    {
+     "do": "wait",
+     "ms": 1200,
+     "shot": "filtered"
+    },
+    {
+     "do": "drag",
+     "target": "#beaker",
+     "to": "#burner"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#magnet",
+     "to": "#jar"
+    },
+    {
+     "do": "drag",
+     "target": "#jar",
+     "to": "#funnel"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "jarLabel": "iron filings + sand + salt",
+    "jar": "sand and white salt crystals and iron filings mixed together, dry",
+    "filterPaper": "empty",
+    "beakerUnderFilter": "empty",
+    "magnet": "nothing on it",
+    "waterJug": "on the shelf",
+    "boilingNow": "nothing"
+   },
+   "proofScene": {
+    "jarLabel": "iron filings + sand + salt",
+    "jar": "empty",
+    "filterPaper": "sand, dry",
+    "beakerUnderFilter": "white salt crystals, dry, on the burner",
+    "magnet": "iron filings stuck to it",
+    "waterJug": "on the shelf",
+    "boilingNow": "nothing"
+   },
+   "missScene": {
+    "jarLabel": "iron filings + sand + salt",
+    "jar": "empty",
+    "filterPaper": "sand and white salt crystals mixed together, dry",
+    "beakerUnderFilter": "empty",
+    "magnet": "iron filings stuck to it",
+    "waterJug": "on the shelf",
+    "boilingNow": "nothing"
+   }
+  }
+ ]
+}

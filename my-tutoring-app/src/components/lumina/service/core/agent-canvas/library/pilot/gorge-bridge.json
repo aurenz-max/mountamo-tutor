@@ -2,6 +2,12 @@
  "id": "gorge-bridge",
  "title": "Supply Gorge Crossing",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "build",
+   "experiment"
+  ],
+  "mechanism": "design to a requirement and a budget",
   "grades": [
    "4"
   ],

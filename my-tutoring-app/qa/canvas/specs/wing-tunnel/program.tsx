@@ -66,7 +66,8 @@ function Display({ params, lumina }) {
   };
 
   useEffect(() => {
-    const met = tests === 0 ? rises : !!run && run.rose;
+    // The build is judged, not the test run: a child sure of the build can Check without testing (USER 11-18).
+    const met = rises && (tests <= 0 || !!run || left > 0);
     lumina.goal(met);
     const s = {
       view: 'a wing seen from the side in a wind tunnel, wind blowing from the left, a basket of blocks hanging under the wing, the wing on an up-and-down rail',

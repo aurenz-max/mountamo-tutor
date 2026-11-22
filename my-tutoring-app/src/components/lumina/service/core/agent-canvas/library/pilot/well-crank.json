@@ -2,6 +2,11 @@
  "id": "well-crank",
  "title": "Well Crank",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "experiment"
+  ],
+  "mechanism": "wheel and axle",
   "grades": [
    "1"
   ],

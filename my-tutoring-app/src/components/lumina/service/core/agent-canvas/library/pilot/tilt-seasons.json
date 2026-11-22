@@ -2,6 +2,11 @@
  "id": "tilt-seasons",
  "title": "Earth's Year",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "seasons from Earth's tilt",
   "grades": [
    "3",
    "4",

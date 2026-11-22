@@ -13,7 +13,7 @@ import type { GenerationContext } from '../../generation/generationContext';
 import type { AgentCanvasData } from '../../../primitives/visual-primitives/core/agent-canvas/AgentCanvas';
 import { canvasLesson, type CanvasProblem } from './canvasLesson';
 import { CANVAS_LIBRARY, type CanvasLibraryEntry } from './library';
-import { findCanvas } from './canvasCandidates';
+import { canvasLine, findCanvas } from './canvasCandidates';
 
 /** A lesson shows at most this many problems of one canvas, in the spec's order (its progression). */
 const MAX_PROBLEMS = 5;
@@ -40,7 +40,7 @@ Grade: ${ask.grade}
 Objective: ${ask.objective || '(none given: use the topic)'}
 
 Canvases:
-${library.map(c => `- ${c.id} (grades ${c.grades.join(', ')}): ${c.summary}`).join('\n')}`;
+${library.map(canvasLine).join('\n')}`;
   const response = await ai.models.generateContent({ model: 'gemini-flash-lite-latest', contents: prompt, config: { responseMimeType: 'application/json', responseSchema: schema } });
   const picked = JSON.parse(response.text ?? '{}') as { canvas?: string; why?: string };
   console.log(`[AgentCanvas] library pick for "${ask.topic}": ${picked.canvas} (${picked.why ?? ''})`);

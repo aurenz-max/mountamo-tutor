@@ -2,6 +2,11 @@
  "id": "thermometer-zones",
  "title": "Thermometer",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "measure"
+  ],
+  "mechanism": "reading a thermometer",
   "grades": [
    "K"
   ],

@@ -2,6 +2,11 @@
  "id": "signal-scene",
  "title": "Signal Across",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "light and sound signals over distance",
   "grades": [
    "1"
   ],

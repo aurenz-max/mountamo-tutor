@@ -2,6 +2,11 @@
  "id": "next-flash",
  "title": "Flash Photo",
  "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "predict"
+  ],
+  "mechanism": "patterns in motion",
   "grades": [
    "3",
    "4",

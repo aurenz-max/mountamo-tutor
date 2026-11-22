@@ -28,7 +28,8 @@ function Display({ params, lumina }) {
   }, []);
 
   useEffect(() => {
-    lumina.goal(stirred && added > 0 && added * a === b * A);
+    // The build is judged, not the test run: a child sure of the build can Check without testing (USER 11-18).
+    lumina.goal(added > 0 && added * a === b * A);
     lumina.scene({
       sampleRecipe: a + ' cups of ' + c1.name + ' and ' + b + ' cups of ' + c2.name,
       sampleColour: 'a swatch of the sample paint on the recipe card',

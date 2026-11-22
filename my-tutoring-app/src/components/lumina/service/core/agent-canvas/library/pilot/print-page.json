@@ -2,6 +2,12 @@
  "id": "print-page",
  "title": "Print Page",
  "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "order",
+   "count"
+  ],
+  "mechanism": "reading order and word spaces",
   "grades": [
    "K"
   ],

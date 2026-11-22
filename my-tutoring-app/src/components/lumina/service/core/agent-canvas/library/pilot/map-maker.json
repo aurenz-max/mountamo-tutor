@@ -2,6 +2,11 @@
  "id": "map-maker",
  "title": "Map Maker",
  "serves": {
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "place"
+  ],
+  "mechanism": "map symbols and a view from above",
   "grades": [
    "K"
   ],

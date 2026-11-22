@@ -347,7 +347,7 @@ export const withCanvasOffers = (
     return {
       ...host,
       id: `${CANVAS_ENTRY_PREFIX}${o.entry.id}`,
-      description: `Hands-on canvas "${o.entry.title}" (Apply): ${o.entry.summary} The learner operates it through ${o.entry.problems} problems that get harder and remove support; each was played to its goal and through a wrong attempt in a browser before it shipped.${matched.length ? ` Matched to objective ${matched.join(' and ')}.` : ''}`,
+      description: `Hands-on canvas "${o.entry.title}" (Apply; the learner will ${o.entry.action.join(' and ')}; models ${o.entry.mechanism}): ${o.entry.summary} The learner operates it through ${o.entry.problems} problems that get harder and remove support; each was played to its goal and through a wrong attempt in a browser before it shipped.${matched.length ? ` Matched to objective ${matched.join(' and ')}.` : ''}`,
       constraints: `Grades ${o.entry.grades.join(', ')}. The Apply step of the objective it practises, at most one canvas per objective. The manifest must NOT supply the canvas, its values or its goal.`,
       // Not a registered component id: `applyCanvasPicks` maps it back to 'agent-canvas' before anything else reads it.
     } as unknown as (typeof UNIVERSAL_CATALOG)[number];
@@ -500,7 +500,7 @@ ${objectives.map((obj, i) => `${i + 1}. ${obj.text} [${obj.verb}]${obj.grade ? `
 
     // The canvases offered to this lesson (`withCanvasOffers` lists each one in the catalog). Explained beside deep-dive
     // and practice-studio so the curator learns what job a canvas does.
-    const canvasBlock = !canvasOffers.length ? '' : `CANVASES (catalog ids starting '${CANVAS_ENTRY_PREFIX}', Apply) — hands-on canvases matched to this lesson's objectives: the student operates a small world (drags, places, sets, runs) through 3-5 problems that get harder. Every problem was played to its goal and through a wrong attempt in a browser before it shipped, so they are among the most reliable practice in the catalog. Each canvas entry names the skill it practises and the objective it matched. When a canvas practises an objective, use it for that objective's Apply step: the student builds the answer with their hands. It works beside 'practice-studio' in the same lesson (choosing and sorting there, building here), and a specialist manipulative can still be the Visualize step of the same objective. At most one canvas per objective. Use the catalog id exactly as listed (for example '${CANVAS_ENTRY_PREFIX}${canvasOffers[0].entry.id}') and write the intent as the skill the student practises.
+    const canvasBlock = !canvasOffers.length ? '' : `CANVASES (catalog ids starting '${CANVAS_ENTRY_PREFIX}', Apply) — hands-on canvases matched to this lesson's objectives: the student operates a small world (drags, places, sets, runs) through 3-5 problems that get harder. Every problem was played to its goal and through a wrong attempt in a browser before it shipped, so they are among the most reliable practice in the catalog. Each canvas entry names the skill it practises and the objective it matched. A canvas matched to an objective is that objective's Apply step, ahead of 'practice-studio': the student builds the answer with their hands. Use 'practice-studio' for the Apply step of the objectives no canvas matched. A specialist manipulative can still be the Visualize step of the same objective. At most one canvas per objective. Use the catalog id exactly as listed (for example '${CANVAS_ENTRY_PREFIX}${canvasOffers[0].entry.id}') and write the intent as the skill the student practises.
 
 `;
     const prompt = `You are the Lead Curator designing an educational exhibit using an OBJECTIVE-CENTRIC approach.
@@ -528,7 +528,7 @@ These two are written for this lesson by an author agent and are among the stron
 
 'deep-dive' (Introduce) — a full illustrated article with graded questions through it. Use it, usually once per lesson, on the objective that introduces the topic or builds background knowledge, including when a fact card, profile or explainer exists for the topic ('machine-profile', 'species-profile', 'how-it-works', 'fast-fact', 'feature-exhibit', 'generative-table'): it does what they do and also checks understanding. Do not use it where the student must move something to learn the idea ('fraction-circles', 'slope-triangle', 'lever-lab'); those stay the Visualize step.
 
-'practice-studio' (Apply, grades K-5) — items written for this objective and topic. Use it for the Apply step of an objective when the answer can be chosen, sorted or ordered, in preference to a general quiz. A specialist manipulative still comes first when the practice itself is moving or building something.
+'practice-studio' (Apply, grades K-5) — items written for this objective and topic. Use it for the Apply step of an objective when the answer can be chosen, sorted or ordered, in preference to a general quiz. A canvas matched to the objective, or a specialist manipulative, comes first when the practice itself is moving or building something.
 
 ${canvasBlock}The final assessment stays 'knowledge-check' or 'flashcard-deck'.
 

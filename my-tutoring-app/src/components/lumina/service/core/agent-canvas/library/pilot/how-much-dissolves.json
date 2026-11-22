@@ -1,0 +1,853 @@
+{
+ "id": "how-much-dissolves",
+ "title": "Dissolving Glass",
+ "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "experiment"
+  ],
+  "mechanism": "saturation and temperature",
+  "grades": [
+   "4",
+   "5"
+  ],
+  "summary": "The learner stirs spoonfuls of sugar or sand into cold or hot water and watches the grains to find how much dissolves, which shows that water takes in only so much, hot water takes in more, sand does not dissolve, and sugar comes back out when water cools."
+ },
+ "request": {
+  "topic": "Dissolving: how much of a solid water takes in",
+  "grade": "grade 5",
+  "objective": "Find by testing that water takes in only so much of a solid, that hot water takes in more sugar than cold water, that sand does not dissolve, and that sugar comes back out of water that cools (5-PS1)."
+ },
+ "source": "// How much dissolves (5-PS1): water takes in only so much of a solid, hot water takes in more sugar than cold, sand\n// does not dissolve at all, and sugar comes back out of water that cools. A glass of water on a burner, a tray of\n// spoonfuls, a stirring rod and a thermometer. Every grain is simulated: it falls, rests on the bottom, lifts when the\n// child stirs, and shrinks while the water still has room for it (faster when stirred, faster when hot). When the\n// water is full the grains stop shrinking however long the child stirs; when full water cools, crystals grow back.\n// Nothing on screen counts the spoonfuls or says the water is full: the child reads the grains.\nfunction Display({ params, lumina }) {\n  const HEATS = ['cold', 'warm', 'hot'];\n  const material = ['sugar', 'salt', 'sand'].includes(params?.material) ? params.material : 'sugar';\n  const holds = { cold: 3, warm: 4, hot: 5, ...(params?.holds || {}) };\n  const startHeat = HEATS.includes(params?.heat) ? params.heat : 'cold';\n  const canHeat = params?.canHeat === true;\n  const want = Number(params?.want) || 0; // dissolve this many with none left: the child picks the heat\n  const backOut = Number(params?.backOut) || 0; // dissolve hot, cool, and this many must come back out\n  const MAX = 8, PER = 10;\n  const GL = 320, GR = 540, WT = 104, FLOOR = 298;\n  const SPEED = { cold: 1, warm: 1.6, hot: 2.3 };\n\n  const [added, setAdded] = useState(0);\n  const [heat, setHeat] = useState(startHeat);\n  const [stirX, setStirX] = useState(430);\n  const [spoon, setSpoon] = useState(null);\n  const [bottom, setBottom] = useState('no grains');\n  const [peak, setPeak] = useState(0);\n  const [stirred, setStirred] = useState(false);\n  const [, setTick] = useState(0);\n  const grains = useRef([]);\n  const dissolved = useRef(0);\n  const stir = useRef(0);\n  const dir = useRef(1);\n  const heatRef = useRef(startHeat);\n  heatRef.current = heat;\n\n  const bottomWord = left => (left < 0.04 ? 'no grains' : left < 0.45 ? 'a few grains' : left < 0.8 ? 'some grains' : 'about ' + Math.round(left) + (Math.round(left) === 1 ? ' spoonful' : ' spoonfuls') + ' of grains');\n\n  useEffect(() => {\n    let raf = 0, last = performance.now(), word = 'no grains', top = 0;\n    const step = now => {\n      const dt = Math.min(0.05, (now - last) / 1000);\n      last = now;\n      const g = grains.current, h = heatRef.current;\n      stir.current *= Math.pow(0.1, dt);\n      const s = Math.min(1, stir.current);\n      let room = holds[h] * PER - dissolved.current;\n      const rate = (0.4 + 1.8 * s) * SPEED[h];\n      for (const p of g) {\n        p.vy += 520 * dt;\n        if (s > 0.05 && p.wet) { p.vy -= s * 1100 * dt * p.k; p.vx += (dir.current * 260 * s + (p.k - 0.5) * 420 * s) * dt; }\n        p.vx *= 0.9; p.vy *= p.wet ? 0.96 : 0.99;\n        p.x += p.vx * dt; p.y += p.vy * dt;\n        if (p.x < GL + 9) { p.x = GL + 9; p.vx = Math.abs(p.vx); }\n        if (p.x > GR - 9) { p.x = GR - 9; p.vx = -Math.abs(p.vx); }\n        if (p.y > WT) p.wet = true;\n        if (p.wet && p.y < WT + 8) { p.y = WT + 8; p.vy = Math.abs(p.vy) * 0.3; }\n        if (p.y > p.rest) { p.y = p.rest; p.vy = 0; }\n        if (p.wet && !p.grow && p.s > 0 && room > 0) {\n          const ds = Math.min(p.s, room, rate * dt * (0.3 + 0.7 * Math.min(1, room / PER)));\n          p.s -= ds; dissolved.current += ds; room -= ds;\n        }\n      }\n      if (room < -0.01) {\n        // The water cooled and holds less: crystals grow on the bottom until it is back to what it can hold.\n        let out = -room, growing = g.filter(p => p.grow && p.s < 1);\n        if (growing.length < 4) {\n          const p = { x: GL + 20 + Math.random() * (GR - GL - 40), y: FLOOR - 4 - Math.random() * 14, vx: 0, vy: 0, s: 0, k: Math.random(), wet: true, grow: true, rest: 0 };\n          p.rest = p.y; g.push(p); growing = growing.concat(p);\n        }\n        for (const p of growing) {\n          const ds = Math.min(1 - p.s, out, 0.9 * dt);\n          p.s += ds; dissolved.current -= ds; out -= ds;\n          if (p.s >= 1) p.grow = false;\n        }\n      } else for (const p of g) if (p.grow) p.grow = false;\n      grains.current = g.filter(p => p.s > 0.002 || p.grow);\n      const left = grains.current.reduce((a, p) => a + p.s, 0) / PER;\n      const w = bottomWord(left);\n      if (w !== word) { word = w; setBottom(w); }\n      const t = Math.floor(dissolved.current / PER + 0.03);\n      if (t > top) { top = t; setPeak(t); }\n      setTick(n => (n + 1) % 1000000);\n      raf = requestAnimationFrame(step);\n    };\n    raf = requestAnimationFrame(step);\n    return () => cancelAnimationFrame(raf);\n  }, []);\n\n  useEffect(() => {\n    if (backOut) return; // shown only: more than one build is right\n    if (want) {\n      const need = HEATS.find(h => holds[h] >= want) || 'hot';\n      lumina.answer(need, need === 'cold' ? [] : [{ says: 'cold', because: 'thought stirring longer makes any water take in more ' + material }], HEATS);\n    } else {\n      const key = holds[startHeat];\n      const mis = key === 0\n        ? [{ says: 1, because: 'thought stirring ' + material + ' into water is dissolving it' }]\n        : [{ says: key + 1, because: 'counted the spoonful that stayed at the bottom' }];\n      if (key > 0 && startHeat !== 'cold' && holds.cold !== key && holds.cold !== key + 1) mis.push({ says: holds.cold, because: 'thought ' + startHeat + ' water takes in the same amount as cold water' });\n      lumina.answer(key, mis);\n    }\n  }, []);\n\n  useEffect(() => {\n    // The build is judged: how much went in and how hot the water is. Only the cooling problem needs the world to\n    // have run, because \"it all dissolved first\" is a fact of the glass, not of the controls.\n    const met = backOut ? added > 0 && peak >= added && added - holds[heat] >= backOut\n      : want ? added === want && holds[heat] >= want\n      : added === holds[heat] + 1;\n    lumina.goal(met);\n    lumina.scene({\n      mixingIn: material,\n      waterIs: heat,\n      burner: canHeat ? 'the knob can be set to cold, warm or hot' : 'no knob: the water stays ' + heat,\n      spoonfulsPutIn: added,\n      spoonfulsLeftOnTray: MAX - added,\n      atTheBottomOfTheGlass: bottom,\n      stirredYet: stirred ? 'yes' : 'no',\n    });\n  }, [added, heat, bottom, peak, stirred]);\n\n  const addSpoonful = x => {\n    if (added >= MAX) return;\n    const cx = Math.max(GL + 30, Math.min(GR - 30, x));\n    for (let k = 0; k < PER; k++) {\n      grains.current.push({ x: cx + (Math.random() - 0.5) * 36, y: 70 - Math.random() * 24, vx: (Math.random() - 0.5) * 60, vy: 0, s: 1, k: Math.random(), wet: false, grow: false, rest: FLOOR - 4 - Math.random() * Math.min(34, 8 + grains.current.length * 0.3) });\n    }\n    setAdded(a => a + 1);\n  };\n  const stirTo = p => {\n    const x = Math.max(GL + 24, Math.min(GR - 24, p.x));\n    const d = x - stirX;\n    if (Math.abs(d) > 0.5) { stir.current = Math.min(1.6, stir.current + Math.abs(d) / 45); dir.current = d > 0 ? 1 : -1; if (!stirred && grains.current.length) setStirred(true); }\n    setStirX(x);\n  };\n  const KNOB = { cold: 370, warm: 430, hot: 490 };\n  const snapHeat = x => HEATS.reduce((best, h) => (Math.abs(KNOB[h] - x) < Math.abs(KNOB[best] - x) ? h : best), 'cold');\n\n  const LOOK = { sugar: { fill: '#f8fafc', edge: '#cbd5e1' }, salt: { fill: '#e5e7eb', edge: '#9ca3af' }, sand: { fill: '#d6a85c', edge: '#a16207' } }[material];\n  const mound = (cx, cy, w, key) => <path key={key} d={`M ${cx - w} ${cy} Q ${cx} ${cy - w * 1.1} ${cx + w} ${cy} Z`} fill={LOOK.fill} stroke={LOOK.edge} strokeWidth=\"1.5\" />;\n  const slot = i => ({ x: 70 + (i % 4) * 46, y: 120 + Math.floor(i / 4) * 62 });\n  const flames = { cold: 0, warm: 2, hot: 4 }[heat];\n  const level = { cold: 0.2, warm: 0.55, hot: 0.92 }[heat];\n  const cloudy = material === 'sand' && grains.current.length ? Math.min(0.4, stir.current * 0.4) : 0;\n  const sp = spoon || { x: 137, y: 300 };\n\n  return (\n    <Panel title=\"Dissolving Glass\" caption={'Drag the spoon to the glass to tip a spoonful in. Drag the rod side to side to stir.' + (canHeat ? ' Slide the knob to heat or cool the water.' : '')}>\n      <svg viewBox=\"0 0 680 410\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"410\" fill=\"#0f172a\" />\n        <rect x=\"24\" y=\"30\" width=\"226\" height=\"350\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <text x=\"137\" y=\"64\" textAnchor=\"middle\" fontSize=\"18\" fill=\"#e2e8f0\">{material}</text>\n        {Array.from({ length: MAX }).map((_, i) => {\n          const q = slot(i);\n          return i < MAX - added\n            ? <g key={i}><ellipse cx={q.x} cy={q.y + 3} rx=\"19\" ry=\"6\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"1.5\" />{mound(q.x, q.y + 1, 13, 'm')}</g>\n            : <ellipse key={i} cx={q.x} cy={q.y + 3} rx=\"19\" ry=\"6\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"1.5\" strokeDasharray=\"6 5\" />;\n        })}\n\n        <rect x={GL} y={WT} width={GR - GL} height={FLOOR - WT} fill=\"#38bdf8\" fillOpacity=\"0.4\" />\n        {cloudy > 0 && <rect x={GL} y={WT} width={GR - GL} height={FLOOR - WT} fill=\"#d6a85c\" fillOpacity={cloudy} />}\n        {grains.current.map((p, i) => (material === 'sugar'\n          ? <circle key={i} cx={p.x} cy={p.y} r={1.5 + 3 * p.s} fill={LOOK.fill} />\n          : <rect key={i} x={p.x - (1.2 + 2.6 * p.s)} y={p.y - (1.2 + 2.6 * p.s)} width={2.4 + 5.2 * p.s} height={2.4 + 5.2 * p.s} fill={LOOK.fill} />))}\n        <path d={`M ${GL - 3} 50 L ${GL - 3} ${FLOOR - 8} Q ${GL - 3} ${FLOOR + 3} ${GL + 8} ${FLOOR + 3} L ${GR - 8} ${FLOOR + 3} Q ${GR + 3} ${FLOOR + 3} ${GR + 3} ${FLOOR - 8} L ${GR + 3} 50`} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" strokeLinejoin=\"round\" />\n        <rect id=\"glass\" x={GL} y=\"50\" width={GR - GL} height={FLOOR - 50} fill=\"transparent\" pointerEvents=\"none\" />\n\n        <rect x=\"346\" y=\"322\" width=\"168\" height=\"16\" rx=\"6\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n        {Array.from({ length: flames }).map((_, i) => {\n          const fx = 430 + (i - (flames - 1) / 2) * 38;\n          return <path key={i} d={`M ${fx - 9} 322 Q ${fx - 12} 310 ${fx} 303 Q ${fx + 12} 310 ${fx + 9} 322 Z`} fill=\"#fb923c\" stroke=\"#fde68a\" strokeWidth=\"1.5\" />;\n        })}\n        {canHeat && (\n          <g>\n            <line x1={KNOB.cold} y1=\"366\" x2={KNOB.hot} y2=\"366\" stroke=\"#475569\" strokeWidth=\"4\" strokeLinecap=\"round\" />\n            {HEATS.map(h => <text key={h} x={KNOB[h]} y=\"400\" textAnchor=\"middle\" fontSize=\"14\" fill=\"#cbd5e1\">{h}</text>)}\n            <Handle id=\"heat-knob\" x={KNOB[heat]} y={366} r={14} color=\"amber\" onDrag={p => setHeat(snapHeat(p.x))} onDrop={p => setHeat(snapHeat(p.x))} />\n          </g>\n        )}\n\n        <rect x=\"590\" y=\"80\" width=\"16\" height=\"200\" rx=\"8\" fill=\"#0b1220\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n        <rect x=\"594\" y={276 - 190 * level} width=\"8\" height={190 * level + 6} rx=\"4\" fill=\"#fb7185\" />\n        <circle cx=\"598\" cy=\"290\" r=\"13\" fill=\"#fb7185\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n        <text x=\"598\" y=\"330\" textAnchor=\"middle\" fontSize=\"16\" fill=\"#e2e8f0\">{heat}</text>\n\n        <Handle id=\"stirrer\" x={stirX} y={150} r={16} onDrag={stirTo} onDrop={stirTo}>\n          <g>\n            <rect x=\"-5\" y=\"-116\" width=\"10\" height=\"244\" rx=\"5\" fill=\"#cbd5e1\" stroke=\"#64748b\" strokeWidth=\"1.5\" />\n            <circle cy=\"-116\" r=\"12\" fill=\"#818cf8\" stroke=\"#e2e8f0\" strokeWidth=\"2\" />\n          </g>\n        </Handle>\n\n        <Handle id=\"spoon\" x={sp.x} y={sp.y} r={22} onDrag={p => setSpoon(p)}\n          onDrop={p => { setSpoon(null); if (p.x > GL - 10 && p.x < GR + 10 && p.y > 20 && p.y < FLOOR + 10) addSpoonful(p.x); }}>\n          <g>\n            <rect x=\"-62\" y=\"-5\" width=\"50\" height=\"10\" rx=\"5\" fill=\"#cbd5e1\" stroke=\"#64748b\" strokeWidth=\"1.5\" />\n            <ellipse cx=\"6\" cy=\"2\" rx=\"24\" ry=\"11\" fill=\"#64748b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n            {added < MAX && mound(6, 0, 15, 'on-spoon')}\n          </g>\n        </Handle>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "material": "sugar",
+    "heat": "cold"
+   },
+   "ask": "Put sugar in the cold water until a spoonful stays at the bottom however much you stir. How many spoonfuls dissolved?",
+   "goal": "4 spoonfuls put in: the cold water takes in 3 and the fourth stays at the bottom.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 2500,
+     "shot": "three-gone"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "scene": {
+    "mixingIn": "sugar",
+    "waterIs": "cold",
+    "burner": "no knob: the water stays cold",
+    "spoonfulsPutIn": 0,
+    "spoonfulsLeftOnTray": 8,
+    "atTheBottomOfTheGlass": "no grains",
+    "stirredYet": "no"
+   },
+   "proofScene": {
+    "mixingIn": "sugar",
+    "waterIs": "cold",
+    "burner": "no knob: the water stays cold",
+    "spoonfulsPutIn": 4,
+    "spoonfulsLeftOnTray": 4,
+    "atTheBottomOfTheGlass": "about 1 spoonful of grains",
+    "stirredYet": "yes"
+   },
+   "missScene": {
+    "mixingIn": "sugar",
+    "waterIs": "cold",
+    "burner": "no knob: the water stays cold",
+    "spoonfulsPutIn": 3,
+    "spoonfulsLeftOnTray": 5,
+    "atTheBottomOfTheGlass": "no grains",
+    "stirredYet": "yes"
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 4,
+      "because": "counted the spoonful that stayed at the bottom"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "material": "sugar",
+    "heat": "hot"
+   },
+   "ask": "This water is hot. Put in sugar until a spoonful stays at the bottom however much you stir. How many spoonfuls dissolved?",
+   "goal": "6 spoonfuls put in: the hot water takes in 5 and the sixth stays at the bottom.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "scene": {
+    "mixingIn": "sugar",
+    "waterIs": "hot",
+    "burner": "no knob: the water stays hot",
+    "spoonfulsPutIn": 0,
+    "spoonfulsLeftOnTray": 8,
+    "atTheBottomOfTheGlass": "no grains",
+    "stirredYet": "no"
+   },
+   "proofScene": {
+    "mixingIn": "sugar",
+    "waterIs": "hot",
+    "burner": "no knob: the water stays hot",
+    "spoonfulsPutIn": 6,
+    "spoonfulsLeftOnTray": 2,
+    "atTheBottomOfTheGlass": "about 1 spoonful of grains",
+    "stirredYet": "yes"
+   },
+   "missScene": {
+    "mixingIn": "sugar",
+    "waterIs": "hot",
+    "burner": "no knob: the water stays hot",
+    "spoonfulsPutIn": 4,
+    "spoonfulsLeftOnTray": 4,
+    "atTheBottomOfTheGlass": "no grains",
+    "stirredYet": "yes"
+   },
+   "spoken": {
+    "answer": 5,
+    "misrules": [
+     {
+      "says": 6,
+      "because": "counted the spoonful that stayed at the bottom"
+     },
+     {
+      "says": 3,
+      "because": "thought hot water takes in the same amount as cold water"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "material": "sand",
+    "heat": "cold",
+    "holds": {
+     "cold": 0,
+     "warm": 0,
+     "hot": 0
+    }
+   },
+   "ask": "This is sand. Put sand in the water until a spoonful stays at the bottom however much you stir. How many spoonfuls dissolved?",
+   "goal": "1 spoonful put in: none of the sand dissolves, so the first spoonful stays.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "scene": {
+    "mixingIn": "sand",
+    "waterIs": "cold",
+    "burner": "no knob: the water stays cold",
+    "spoonfulsPutIn": 0,
+    "spoonfulsLeftOnTray": 8,
+    "atTheBottomOfTheGlass": "no grains",
+    "stirredYet": "no"
+   },
+   "proofScene": {
+    "mixingIn": "sand",
+    "waterIs": "cold",
+    "burner": "no knob: the water stays cold",
+    "spoonfulsPutIn": 1,
+    "spoonfulsLeftOnTray": 7,
+    "atTheBottomOfTheGlass": "about 1 spoonful of grains",
+    "stirredYet": "yes"
+   },
+   "missScene": {
+    "mixingIn": "sand",
+    "waterIs": "cold",
+    "burner": "no knob: the water stays cold",
+    "spoonfulsPutIn": 3,
+    "spoonfulsLeftOnTray": 5,
+    "atTheBottomOfTheGlass": "about 3 spoonfuls of grains",
+    "stirredYet": "yes"
+   },
+   "spoken": {
+    "answer": 0,
+    "misrules": [
+     {
+      "says": 1,
+      "because": "thought stirring sand into water is dissolving it"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "material": "sugar",
+    "heat": "cold",
+    "canHeat": true,
+    "want": 5
+   },
+   "ask": "Get 5 spoonfuls of sugar to dissolve with none left at the bottom. Does the water have to be cold, warm or hot?",
+   "goal": "5 spoonfuls put in and the water hot, the only heat that takes in 5.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#heat-knob",
+     "dx": 130,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "scene": {
+    "mixingIn": "sugar",
+    "waterIs": "cold",
+    "burner": "the knob can be set to cold, warm or hot",
+    "spoonfulsPutIn": 0,
+    "spoonfulsLeftOnTray": 8,
+    "atTheBottomOfTheGlass": "no grains",
+    "stirredYet": "no"
+   },
+   "proofScene": {
+    "mixingIn": "sugar",
+    "waterIs": "hot",
+    "burner": "the knob can be set to cold, warm or hot",
+    "spoonfulsPutIn": 5,
+    "spoonfulsLeftOnTray": 3,
+    "atTheBottomOfTheGlass": "no grains",
+    "stirredYet": "yes"
+   },
+   "missScene": {
+    "mixingIn": "sugar",
+    "waterIs": "cold",
+    "burner": "the knob can be set to cold, warm or hot",
+    "spoonfulsPutIn": 5,
+    "spoonfulsLeftOnTray": 3,
+    "atTheBottomOfTheGlass": "about 2 spoonfuls of grains",
+    "stirredYet": "yes"
+   },
+   "spoken": {
+    "answer": "hot",
+    "misrules": [
+     {
+      "says": "cold",
+      "because": "thought stirring longer makes any water take in more sugar"
+     }
+    ],
+    "choices": [
+     "cold",
+     "warm",
+     "hot"
+    ]
+   }
+  },
+  {
+   "params": {
+    "material": "sugar",
+    "heat": "hot",
+    "canHeat": true,
+    "backOut": 1
+   },
+   "ask": "Dissolve sugar in the hot water until none is left at the bottom. Then make sugar come back out of the water.",
+   "goal": "All the sugar dissolved first, then the water cooled until it holds less than was put in, so crystals grow at the bottom.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 2500,
+     "shot": "all-dissolved"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    },
+    {
+     "do": "drag",
+     "target": "#heat-knob",
+     "dx": -130,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#glass"
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": 70,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#stirrer",
+     "dx": -70,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    },
+    {
+     "do": "drag",
+     "target": "#heat-knob",
+     "dx": -130,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    }
+   ],
+   "scene": {
+    "mixingIn": "sugar",
+    "waterIs": "hot",
+    "burner": "the knob can be set to cold, warm or hot",
+    "spoonfulsPutIn": 0,
+    "spoonfulsLeftOnTray": 8,
+    "atTheBottomOfTheGlass": "no grains",
+    "stirredYet": "no"
+   },
+   "proofScene": {
+    "mixingIn": "sugar",
+    "waterIs": "cold",
+    "burner": "the knob can be set to cold, warm or hot",
+    "spoonfulsPutIn": 4,
+    "spoonfulsLeftOnTray": 4,
+    "atTheBottomOfTheGlass": "about 1 spoonful of grains",
+    "stirredYet": "yes"
+   },
+   "missScene": {
+    "mixingIn": "sugar",
+    "waterIs": "cold",
+    "burner": "the knob can be set to cold, warm or hot",
+    "spoonfulsPutIn": 1,
+    "spoonfulsLeftOnTray": 7,
+    "atTheBottomOfTheGlass": "no grains",
+    "stirredYet": "yes"
+   }
+  }
+ ]
+}

@@ -2,6 +2,11 @@
  "id": "zero-machine",
  "title": "Mystery Machine",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "experiment"
+  ],
+  "mechanism": "adding zero",
   "grades": [
    "1"
   ],

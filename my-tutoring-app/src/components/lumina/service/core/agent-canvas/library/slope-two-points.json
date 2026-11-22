@@ -2,6 +2,12 @@
  "id": "slope-two-points",
  "title": "Slope as Rise over Run",
  "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "measure",
+   "build"
+  ],
+  "mechanism": "slope as rise over run",
   "grades": [
    "7",
    "8"

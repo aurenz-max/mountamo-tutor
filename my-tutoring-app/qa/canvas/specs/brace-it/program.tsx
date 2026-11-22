@@ -99,8 +99,8 @@ function Display({ params, lumina }) {
   };
 
   useEffect(() => {
-    const met = test ? !!result && result.every((r) => r === 'held') : rigid.every(Boolean);
-    lumina.goal(met);
+    // The build is judged, not the push: a child sure of the frames can Check without testing.
+    lumina.goal(rigid.every(Boolean));
     const s = {
       view: 'frames of sticks joined by pins standing on the ground' + (test ? ', a Push button that drops a heavy block on every frame' : ''),
       frames: frames.map((fr, f) => ({
