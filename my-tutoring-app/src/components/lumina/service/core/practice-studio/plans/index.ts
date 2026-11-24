@@ -6,7 +6,11 @@ import truckTrips from './truck-trips.json';
 import saveForIt from './save-for-it.json';
 import patternSteps from './pattern-steps.json';
 import rainGraph from './rain-graph.json';
+import busStop from './bus-stop.json';
+import snackJar from './snack-jar.json';
+import stickerCompare from './sticker-compare.json';
+import tenMoreBlocks from './ten-more-blocks.json';
 
-export const STUDIO_PLANS: readonly StudioPlan[] = [leverLift, streamSettle, truckTrips, saveForIt, patternSteps, rainGraph] as unknown as StudioPlan[];
+export const STUDIO_PLANS: readonly StudioPlan[] = [leverLift, streamSettle, truckTrips, saveForIt, patternSteps, rainGraph, busStop, snackJar, stickerCompare, tenMoreBlocks] as unknown as StudioPlan[];
 
 export const studioPlan = (id: string) => STUDIO_PLANS.find(p => p.id === id);
