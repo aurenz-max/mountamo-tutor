@@ -30,7 +30,7 @@
         "prompt": "The rock weighs {{rock}}. Use the lever to lift it.",
         "board": { "$use": "lever" },
         "goal": { "lifts": true },
-        "help": { "says": "Each side turns the plank: how hard times how far from the middle. Make your side turn at least as much as the rock's side.", "add_stimulus": [{ "kind": "text", "text": "Turning = how hard × how far from the middle" }] },
+        "help": { "says": "Look at the model worked out: each side's turning is how hard times how far from the middle. Your side has to turn at least as much as the rock's.", "add_stimulus": [{ "$use": "lever", "run": true }] },
         "simplify": { "says": "I set your push to 6. Now find where to push.", "board": { "$use": "lever", "parts": { "push": { "value": 6 } } } },
         "why": "The child finds that a small push can lift a heavier rock, and that how hard and how far both count."
       }
@@ -49,7 +49,7 @@
           { "id": "c", "label": "{{oc}} blocks out", "value": "{{oc}}" },
           { "id": "d", "label": "{{od}} blocks out", "value": "{{od}}" }
         ],
-        "help": { "says": "Work out the rock's turning first: its weight times its distance from the middle.", "add_stimulus": [{ "kind": "text", "text": "Rock's turning = {{rock}} × {{rock_arm}}" }] },
+        "help": { "says": "Here is the lever worked out. Look at the rock's turning, then at how far out your push must go to match it.", "add_stimulus": [{ "$use": "lever", "parts": {"push": {"value": "{{p_push}}", "min": null, "max": null}, "push_arm": {"value": 1, "min": null, "max": null}}, "run": true }] },
         "simplify": { "says": "One of these spots is out.", "remove_options": ["{{drop}}"] },
         "why": "The child predicts from the rule before running it: the least distance at which push times distance reaches the rock's turning."
       }
@@ -62,7 +62,7 @@
         "prompt": "Test your answer. Your push stays at {{p_push}}. Make the rock lift.",
         "board": { "$use": "lever", "parts": { "push": { "value": "{{p_push}}", "min": null, "max": null }, "push_arm": { "value": 1 } } },
         "goal": { "lifts": true },
-        "help": { "says": "Your turning has to be at least the rock's turning.", "add_stimulus": [{ "kind": "text", "text": "Your turning = {{p_push}} × push distance" }] },
+        "help": { "says": "Look at the turning numbers on the worked-out lever. Your side has to reach the rock's.", "add_stimulus": [{ "$use": "lever", "parts": {"push": {"value": "{{p_push}}", "min": null, "max": null}, "push_arm": {"value": 1}}, "run": true }] },
         "simplify": { "says": "I moved your hand part of the way out.", "board": { "$use": "lever", "parts": { "push": { "value": "{{p_push}}", "min": null, "max": null }, "push_arm": { "value": "{{s3_simple}}" } } } },
         "why": "The child tests the prediction on the same lever and sees the result: with the push held, only distance can make up the difference."
       }
@@ -75,7 +75,7 @@
         "prompt": "A heavier rock: it weighs {{rock2}}, and your push can only go up to {{push_max}}. Lift it.",
         "board": { "$use": "lever", "parts": { "push": { "max": "{{push_max}}" }, "rock": { "value": "{{rock2}}" }, "rock_arm": { "value": "{{ra2_start}}", "min": 1, "max": 3 } } },
         "goal": { "lifts": true },
-        "help": { "says": "Your side is as far out as it goes. Look at the rock's side of the plank.", "add_stimulus": [{ "kind": "text", "text": "Rock's turning = rock weight × rock distance" }] },
+        "help": { "says": "Here it is worked out with your hand as far out as it goes. Look at the rock's side of the plank.", "add_stimulus": [{ "$use": "lever", "parts": {"push": {"max": "{{push_max}}"}, "rock": {"value": "{{rock2}}"}, "rock_arm": {"value": "{{ra2_start}}", "min": 1, "max": 3}}, "run": true }] },
         "simplify": { "says": "I slid the rock right next to the middle and moved your hand out.", "board": { "$use": "lever", "parts": { "push": { "max": "{{push_max}}" }, "push_arm": { "value": 4 }, "rock": { "value": "{{rock2}}" }, "rock_arm": { "value": 1, "min": 1, "max": 3 } } } },
         "why": "Moving the load closer to the middle is the other half of the lever trade, and the only way left to lift this rock."
       }

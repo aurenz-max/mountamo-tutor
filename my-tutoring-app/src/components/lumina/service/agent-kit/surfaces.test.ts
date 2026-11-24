@@ -9,7 +9,7 @@ const base = { stimulus: [], tier: 'medium' as const, difficulty: { band: 'easy'
 const graph = { kind: 'bar_graph' as const, title: 'Pets', labels: ['Cat', 'Dog', 'Fish'], values: [4, 7, 2] };
 
 const choose: SurfaceItem = { ...base, id: 'c', surface: 'choose', prompt: 'How many more chose Dog than Cat?', stimulus: [graph],
-  options: [{ id: 'a', label: '3' }, { id: 'b', label: '11' }, { id: 'c', label: '7' }], key: 'a',
+  options: [{ id: 'a', label: '3' }, { id: 'b', label: '11' }, { id: 'c', label: '7' }], key: 'a', asks: { op: 'difference', of: ['Dog', 'Cat'] },
   misconceptions: { b: 'You added the two bars. "How many more" asks for the difference.', c: 'That is the Dog bar alone.' } };
 const order: SurfaceItem = { ...base, id: 'o', surface: 'order', prompt: 'Put the frog\'s life in order.',
   options: [{ id: 'egg', label: 'egg' }, { id: 'tad', label: 'tadpole' }, { id: 'frog', label: 'frog' }], key: ['egg', 'tad', 'frog'] };
@@ -32,8 +32,8 @@ describe('reading a graph', () => {
     expect(shortcutChecks(ask(plant, ['3 weeks', '2 weeks', '1 week'])).join()).not.toMatch(/too close/);
   });
 
-  it('holds on a plain bar graph too', () => {
-    expect(shortcutChecks(ask({ kind: 'bar_graph', labels: ['a', 'b'], values: [14, 20] }, ['14', '13', '20'])).join()).toMatch(/too close/);
+  it('holds on a plain bar graph too, where no scale of 12 lines or fewer puts every bar on a line', () => {
+    expect(shortcutChecks(ask({ kind: 'bar_graph', labels: ['a', 'b'], values: [13, 47] }, ['13', '12', '47'])).join()).toMatch(/too close/);
   });
 });
 

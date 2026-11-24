@@ -28,7 +28,7 @@
         "prompt": "The truck carries the same load every trip. Set the trips so the whole pile is hauled away, with no extra trip.",
         "board": { "$use": "haul" },
         "goal": { "hauled": { "min": "{{pile1}}", "max": "{{p1_max}}" } },
-        "help": { "says": "Each trip takes one full load. Count on by the truck load for every trip.", "add_stimulus": [{ "kind": "text", "text": "Every trip hauls {{holds}} scoops." }] },
+        "help": { "says": "Here is one trip worked out. Each trip hauls one full load.", "add_stimulus": [{ "$use": "haul", "parts": {"trips": {"value": 1}}, "run": true }] },
         "simplify": { "says": "I set some of the trips for you.", "board": { "$use": "haul", "parts": { "trips": { "value": "{{s1_simple}}" } } } },
         "why": "The child counts a pile in truck loads, not scoops, on a pile that is an exact number of loads."
       }
@@ -47,7 +47,7 @@
           { "id": "c", "label": "{{oc}} trips", "value": "{{oc}}" },
           { "id": "d", "label": "{{od}} trips", "value": "{{od}}" }
         ],
-        "help": { "says": "Count by the truck load until you reach the pile or go past it. A little dirt left over still needs a trip.", "add_stimulus": [{ "kind": "text", "text": "Every trip hauls {{holds}} scoops." }] },
+        "help": { "says": "Here is one trip worked out. Count on by the load until you reach the pile or go past it; a little left over still needs a trip.", "add_stimulus": [{ "$use": "haul", "parts": {"pile": {"value": "{{pile2}}"}, "trips": {"value": 1}}, "run": true }] },
         "simplify": { "says": "One of these is out.", "remove_options": ["{{drop}}"] },
         "why": "The child commits a trip count before hauling; this pile leaves a part load, so the last trip is the one children miss."
       }
@@ -60,7 +60,7 @@
         "prompt": "Now haul it. Set the trips for the pile of {{pile2}}, with no extra trip.",
         "board": { "$use": "haul", "parts": { "pile": { "value": "{{pile2}}" } } },
         "goal": { "hauled": { "min": "{{pile2}}", "max": "{{p2_max}}" } },
-        "help": { "says": "After the full loads, look at what is left in the pile. Does it need one more trip?", "add_stimulus": [{ "kind": "text", "text": "Every trip hauls {{holds}} scoops." }] },
+        "help": { "says": "Here is one trip worked out. After the full loads, does what is left need one more trip?", "add_stimulus": [{ "$use": "haul", "parts": {"pile": {"value": "{{pile2}}"}, "trips": {"value": 1}}, "run": true }] },
         "simplify": { "says": "I set the trips for all the full loads. Run it and look at the pile.", "board": { "$use": "haul", "parts": { "pile": { "value": "{{pile2}}" }, "trips": { "value": "{{s3_simple}}" } } } },
         "why": "The prediction played out on the same truck: the run shows the dirt left after the full loads, the misconception's own result."
       }
@@ -73,7 +73,7 @@
         "prompt": "A pile of {{pile3}} scoops and only {{t4}} trips before dark. Change the truck instead: use the smallest truck load that clears the pile in {{t4}} trips.",
         "board": { "$use": "haul", "parts": { "pile": { "value": "{{pile3}}" }, "trips": { "value": "{{t4}}", "min": null, "max": null }, "holds": { "value": 1, "min": 1, "max": 8 } } },
         "goal": { "hauled": { "min": "{{pile3}}", "max": "{{h4_max}}" } },
-        "help": { "says": "With the trips fixed, a bigger load means more dirt each trip. Count by the load {{t4}} times.", "add_stimulus": [{ "kind": "text", "text": "Dirt hauled = the load, {{t4}} times" }] },
+        "help": { "says": "Here it is worked out with the smallest truck. Each trip hauls one load, so the trips times the load must reach the pile.", "add_stimulus": [{ "$use": "haul", "parts": {"pile": {"value": "{{pile3}}"}, "trips": {"value": "{{t4}}", "min": null, "max": null}, "holds": {"value": 1, "min": 1, "max": 8}}, "run": true }] },
         "simplify": { "says": "I made the truck bigger part of the way.", "board": { "$use": "haul", "parts": { "pile": { "value": "{{pile3}}" }, "trips": { "value": "{{t4}}", "min": null, "max": null }, "holds": { "value": "{{h4_simple}}", "min": 1, "max": 8 } } } },
         "why": "The other side of the same model: when the trips are fixed, the load size has to change, and a bigger load means fewer trips."
       }

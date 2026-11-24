@@ -28,7 +28,7 @@ for free. The live author stays for objectives no plan covers.
 - **One gate.** `studioPlan.test.ts` fills every problem of every plan: no problem found, both levers on every item.
 - **One host.** `agent-practice-studio.ts` serves `config.plan` (and `config.problem`) with no model call.
 
-Lessons do not get plans yet: only the tester serves them. Do not route plans into lessons without a user ruling.
+Plans serve lessons the way canvases do (USER 2026-11-23): the canvas candidate call (`agent-canvas/canvasCandidates.ts`, `practiceCandidates`) matches plans to objectives by grade and one flash-lite call, the curator sees each match as `plan:<id>`, and `applyCanvasPicks` turns the pick into practice-studio with `config.plan`. A canvas matched to the same objective wins. Check a new plan reaches its objective with `node scripts/canvas-manifest-bench.mjs --extra=plans`.
 
 ## The plan format
 
@@ -70,9 +70,10 @@ Read by the author in the tester (not code-checkable, so do it every time):
    blocks), and a child who memorised problem 1 should not pass problem 2.
 5. **No answer in the words.** The prompt, labels, option text, help and the default board never show the key or the
    goal state. The board starts with the goal unmet (the shortcut check catches most; read the first screen too).
-6. **Levers change the screen.** Help adds what the representation shows (a rule in words, a reading); simplify is the
-   same task one step simpler (a part fixed, an option removed, the board moved part way). A lever that only adds
-   text where the screen could do more is low-yield.
+6. **Levers change the screen.** Help draws more: the same model run (`"run": true`) so its results show as a worked
+   first step, a highlight, or a reading on a display. A help that only adds a text display is refused by the gate, and
+   so is a help or simplify whose words state the answer (`statesAnswer`, 11-23). Simplify is the same task one step
+   simpler (a part fixed, an option removed, the board moved part way) and must be easier by the computed difficulty.
 7. **Hands on the model.** On a system board the controls sit on the model: ◀ ▶ in each changeable part's row, and the
    scene piece bound to a part with `data-move` or `data-turn` can be dragged. Bind the piece each changeable part
    moves, so the child can drag it; a part with no drawn piece is still stepped in its row.
@@ -81,10 +82,16 @@ Read by the author in the tester (not code-checkable, so do it every time):
 
 ### 1. Pick the objective and the model
 
-Name the objective, the grade, and the one idea. Pick the kit display that is the model (`displays.ts`: `system` for
-cause and effect, `number_line`, `array`, `shares`, `clock`, `base_ten`, `ten_frame`, `bar_graph` and more). If no
-display draws the model, the objective is a canvas (/canvas-primitive) or a new kit display (/agent-primitive), not a
-plan.
+Name the objective, the grade, and the one idea. First check no canvas already practises it: a canvas matched to the
+same objective wins the lesson, so a plan there never plays (11-23: `lever-lift` lost to the `lever-trade` canvas).
+List the library (`service/core/agent-canvas/library/`, `pilot/`) for the grade, and confirm with the bench in stage 5.
+
+Pick the kit display that is the model (`displays.ts`: `system` for cause and effect, `number_line`, `array`,
+`shares`, `clock`, `base_ten`, `ten_frame`, `bar_graph` and more). A set board is a `system`, `clock` or `shares`
+(they bring their own controls), or any display with `controls` on its number fields (`"values[1]"`, `"tens"`). A
+choose item over a bar graph, picture graph or chart gives `asks {op, of}` and code works out its key, as `keyFrom`
+does for a system. If no display draws the model, the objective is a canvas (/canvas-primitive) or a new kit display
+(/agent-primitive), not a plan.
 
 ### 2. Write the plan
 
@@ -108,9 +115,14 @@ step: one right path, one wrong try (it must show the result and offer help), an
 `project_headless-chrome-drive-recipe` in memory; drag a system handle with `page.mouse` along its `data-move` vector
 (user units × rendered width / viewBox width).
 
-### 5. The user plays it
+### 5. Check it reaches its objective
 
-The user's play is the gate for anything past the tester.
+```bash
+cd "<abs>/my-tutoring-app" && node scripts/canvas-manifest-bench.mjs --extra=plans --student=0
+```
+
+It runs every plan in `plans/`: one flash-lite match and one manifest call each (metered; report the spend). A plan must be offered and placed on its own objective; one that loses to a canvas
+is in the wrong place (stage 1). A plan that passes the gate and the bench serves lessons; the user's play is an audit.
 
 ## What is built, and what is next
 
@@ -118,8 +130,8 @@ The user's play is the gate for anything past the tester.
 |---|---|
 | Plan format, fill, `keyFrom`, gate, tester panel | Built 11-14 (`studioPlan.ts`, `plans/`, `studioPlan.test.ts`) |
 | Controls on the system model (row ◀ ▶, drag the bound scene piece) | Built 11-14 (`system.ts` `controls`, `SurfaceBoard.tsx`), kit-wide for every set board on a system |
-| Plans | `lever-lift` (G4, 4 problems) |
+| Plans | `lever-lift` (G4, shadowed by the `lever-trade` canvas), `stream-settle` (G4), `truck-trips` (G1), `save-for-it` (G3 two-step money), `pattern-steps` (G4 number pattern), `rain-graph` (G3 bar graph, keys from `asks`) |
 | Difficulty a plan can state or prove | NOT built: the kit rates set items by taps (capped at 6) plus model load, so every lever-lift step reads medium and the harder step's new idea is invisible |
 | Reveal after Check on a choose stimulus | NOT built: only set boards reveal results |
 | Flash filling a plan's values for a lesson | NOT built (bench needs the Google monthly cap raised) |
-| Plans served to lessons | NOT built; needs a user ruling |
+| Plans served to lessons | BUILT 11-23: same candidate call as canvases, `plan:<id>` entries |

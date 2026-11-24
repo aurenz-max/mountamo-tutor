@@ -37,5 +37,9 @@ describe('studio plans (the gate every plan passes)', () => {
     };
     expect(keysOf('stream-settle')).toEqual(['Speed 5', 'Speed 7', 'Speed 4', 'Speed 6']);
     expect(keysOf('truck-trips')).toEqual(['3 trips', '4 trips', '5 trips', '6 trips']);
+    // 11-23 plans: keys worked out by code (keyFrom on the model; `asks` on the rain graph), different on every problem.
+    expect(keysOf('save-for-it')).toEqual(['5 weeks', '3 weeks', '6 weeks', '4 weeks']);
+    expect(keysOf('pattern-steps')).toEqual(['Step 6', 'Step 7', 'Step 5', 'Step 3']);
+    expect(keysOf('rain-graph')).toEqual(['7 inches', '9 inches', '4 inches', '8 inches']);
   });
 });

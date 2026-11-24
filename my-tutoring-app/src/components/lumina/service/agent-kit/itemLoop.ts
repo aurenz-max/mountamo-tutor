@@ -17,15 +17,15 @@ import type { Content, Part } from '@google/genai';
 import { ai } from '../geminiClient';
 import { priceCall } from '../spend/spendMeter';
 import { startTrace, tallyDisplays, type KitTrace, type RunRecord } from './trace';
-import { ALL_DISPLAYS, displayMenu, displayPrompt, readDisplay, sameState, withHighlight, type Display } from './displays';
+import { ALL_DISPLAYS, displayMenu, displayPrompt, displayText, readDisplay, sameState, withHighlight, type Display } from './displays';
 import { SET_PROMPT, type Clause, type ControlSpec, type Derive, type SetGoal } from './setting';
 import { evidencePlanAsk, evidencePrompt, readEvidence, unsupportedAct, type EvidenceRecord, type EvidenceSpec } from './evidence';
 import { slotLevers, type DraftLever } from './levers';
 import { Looker, lookAt, type Look } from './look';
 import { FULL_REVIEW_ID, KIT_MODEL, REVIEW_VARIANTS, reviewVariant, type ReviewVariant } from './reviewVariants';
 import {
-  SURFACES, TIERS, difficultyOf, itemErrors, makeSolutions, shortcutChecks, shownOrder,
-  type MakeGoal, type Surface, type SurfaceItem, type SurfaceOption, type Tier,
+  DATA_OPS, SURFACES, TIERS, difficultyOf, itemErrors, makeSolutions, shortcutChecks, shownOrder, statesAnswer,
+  type DataAsk, type MakeGoal, type Surface, type SurfaceItem, type SurfaceOption, type Tier,
 } from './surfaces';
 import { readTeach } from './teachSurface';
 
@@ -70,6 +70,7 @@ AN ITEM: {
   goal: {total, count}  (make only) what the tray must come to: the pieces' values add to total, there are exactly count pieces, or both. A piece's value is what its display shows (coins in cents, base ten, a ten frame) or the number in its "value",
   board, controls, goal, derive: (set only) see A SET ITEM above,
   board: (point only) one display with at least 3 named parts and no highlight; no options,
+  asks: {op: "value"|"difference"|"sum"|"most"|"least", of: [part names as the display labels them]}  (choose only, when the answer is worked out from a bar graph, picture graph or chart above the cards: code works the answer out and checks your key card says it),
   key: point: the name of the right part, as its display names it | choose: option id | order: [option ids in order] | categorize: {optionId: category name} | make: none, code works out every set that meets the goal | set: none | teach: none, the idea is the key,
   misconceptions: {optionId (point: the name of a wrong part): "the wrong idea that leads a child to this option, said as a hint to look again; it never describes the right option"},
   help: {says: "what the tutor says", add_stimulus: [displays that show more: an example, a worked first step, or the same display again with its highlight set, which replaces it], highlight_cards: "a highlight value applied the same way to every card's display (optional)"},
@@ -82,7 +83,8 @@ RULES:
 - Wrong options come from real misconceptions. Facts are true. Words suit the grade.
 - Pictures must let a child tell the options apart by the feature that matters, at a glance.
 - Difficulty comes from structure (closer wrong options, a misconception trap, more steps, a less familiar case), never from more reading.
-- A help draws something new on screen (not only words). A simplify keeps the right answer and the task.
+- A help draws something new on screen (not only words: a text display does not count) and never says the answer or does the last step for the child. A simplify keeps the right answer and the task.
+- Every item has a help and a simplify. A misconception hint names the wrong idea and never the right answer.
 - A make item says its goal in the prompt (the total, and the number of pieces when there is one), gives more pieces than a right set needs, and includes pieces that tempt a wrong set. One card is one piece.
 - A set item's prompt says what to make in the words of the lesson ("Cut the circle into 3 equal shares"). Its board starts short of the goal and never shows it, and nothing above the board shows a finished answer.
 - A system board uses a real rule of the topic, and the item asks for a result ("Make the arm lift the rock"), never for a part's number. The prompt and the labels do not say which part to change or by how much.
@@ -117,6 +119,9 @@ export function readDraft(raw: unknown, id: string, seed: number): SurfaceDraft 
   const paths = (v: unknown) => (Array.isArray(v) ? v.map(String) : undefined);
   const derive: Derive = Object.fromEntries(Object.entries((a.derive ?? {}) as Args).map(([k, v]) => [k, { ...(paths((v as Args)?.sum) ? { sum: paths((v as Args).sum) } : {}), ...(paths((v as Args)?.diff) ? { diff: paths((v as Args).diff) } : {}) }]));
   const teach = surface === 'teach' ? readTeach(a.teach) : undefined;
+  const ask = (a.asks ?? {}) as Args;
+  const asks: DataAsk | undefined = surface === 'choose' && (DATA_OPS as readonly string[]).includes(str(ask.op))
+    ? { op: str(ask.op) as DataAsk['op'], of: (Array.isArray(ask.of) ? ask.of : []).map(String).filter(x => x.trim()) } : undefined;
   const key = surface === 'make' ? [] : surface === 'set' ? '' : surface === 'teach' ? (teach?.idea ?? '')
     : surface === 'order' ? (Array.isArray(a.key) ? a.key.map(String) : [])
     : surface === 'categorize' ? Object.fromEntries(Object.entries((a.key ?? {}) as Args).map(([k, v]) => [k, String(v)]))
@@ -129,7 +134,7 @@ export function readDraft(raw: unknown, id: string, seed: number): SurfaceDraft 
     ...(surface === 'set' ? { ...(board ? { board } : {}), ...(controls.length ? { controls } : {}), ...(Object.keys(derive).length ? { derive } : {}), setGoal } : {}),
     ...(surface === 'point' && board ? { board } : {}),
     ...(surface === 'teach' && teach ? { teach } : {}),
-    key, ...(Object.keys(misconceptions).length ? { misconceptions } : {}),
+    key, ...(Object.keys(misconceptions).length ? { misconceptions } : {}), ...(asks ? { asks } : {}),
     tier: (TIERS as readonly string[]).includes(str(a.tier)) ? str(a.tier) as Tier : 'medium',
     difficulty: { band: 'easy', score: 0, reasons: [] },
   };
@@ -171,11 +176,16 @@ function applyHelp(item: SurfaceItem, help: NonNullable<SurfaceDraft['help']>): 
 export function buildSurfaceLevers(d: SurfaceDraft, seed: number): { levers: DraftLever<SurfaceItem>[]; refused: string[] } {
   const { item } = d;
   const levers: DraftLever<SurfaceItem>[] = [], refused: string[] = [];
+  if (!d.help) refused.push('help: none written. Every item has a help that draws something new');
+  if (!d.simplify) refused.push('simplify: none written. Every item has a simplify: the same task, one step simpler');
   if (d.help) {
     const helped = applyHelp(item, d.help);
     const extra = shortcutChecks(helped).filter(f => !shortcutChecks(item).includes(f));
-    const screen = (x: SurfaceItem) => JSON.stringify([x.stimulus, x.options.map(o => o.display), x.board]);
-    if (screen(helped) === screen(item)) refused.push('help: it adds nothing to the screen');
+    // A text display is words, not a drawing (review 11-08: 4 of 8 helps only added text, and 3 of those gave the key).
+    const screen = (x: SurfaceItem) => JSON.stringify([x.stimulus.filter(s => s.kind !== 'text'), x.options.map(o => o.display), x.board]);
+    const leak = statesAnswer(item, [d.help.says, ...d.help.add.map(displayText)].join(' . '));
+    if (leak) refused.push(`help: ${leak}. A help shows more of the picture; the child still does the last step`);
+    else if (screen(helped) === screen(item)) refused.push(d.help.add.some(s => s.kind === 'text') ? 'help: it only adds words; draw something (a display, a highlight, a worked first step)' : 'help: it adds nothing to the screen');
     else if (itemErrors(helped).length) refused.push(`help: ${itemErrors(helped)[0]}`);
     else if (extra.length) refused.push(`help: ${extra[0]}`);
     else levers.push({ kind: 'help', when: 'the learner misses once or is stuck', says: d.help.says, item: { ...helped, difficulty: difficultyOf(helped) } });
@@ -200,6 +210,7 @@ export function buildSurfaceLevers(d: SurfaceDraft, seed: number): { levers: Dra
     else if (itemErrors(simpler).length) refused.push(`simplify: ${itemErrors(simpler)[0]}`);
     else if (simpler.difficulty.score >= item.difficulty.score) refused.push('simplify: it is not easier by the computed difficulty');
     else if (item.surface === 'make' && shortcutChecks(simpler).some(f => !shortcutChecks(item).includes(f))) refused.push(`simplify: ${shortcutChecks(simpler).find(f => !shortcutChecks(item).includes(f))}`);
+    else if (statesAnswer(item, d.simplify.says)) refused.push(`simplify: what the tutor says ${statesAnswer(item, d.simplify.says)!.replace(/^it /, '')}`);
     else levers.push({ kind: 'simplify', when: 'the learner misses twice', says: d.simplify.says, item: simpler });
   }
   return { levers, refused };
@@ -252,7 +263,18 @@ async function gen(contents: Content[], trace: KitTrace): Promise<Generated> {
 }
 
 // An evidence gap outweighs two other notes: between two clean versions, keep the one whose right answer earns credit.
-const rank = (l: Look) => l.blocking.length * 10 + l.advisory.length + (l.advisory.some(a => a.startsWith('evidence: ')) ? 2 : 0);
+const rank = (l: Look, notes: readonly string[] = []) => l.blocking.length * 10 + l.advisory.length + notes.length + (l.advisory.some(a => a.startsWith('evidence: ')) ? 2 : 0);
+
+/**
+ * What code sends back besides the look (review 11-08 items 2 and 3): levers it refused, and a computed band off the tier
+ * asked for. Both go to the author while rounds and time last; neither drops an item (I6: a tier miss never stops a lesson).
+ */
+export function draftNotes(d: SurfaceDraft, aim: Tier, seed: number): string[] {
+  const { refused } = buildSurfaceLevers(d, seed);
+  const { band, score, reasons } = d.item.difficulty;
+  const tier = band === aim ? [] : [`tier: you were asked for ${aim}; code scores this item ${band} (${score}: ${reasons.join(', ') || 'nothing adds difficulty'}). ${band === 'easy' || (band === 'medium' && aim === 'hard') ? 'Make it harder through structure: closer wrong options, a misconception trap, one more step, a less familiar case' : 'Make it easier through structure: fewer or plainer options, one step, a familiar case'}; never through more reading.`];
+  return [...refused.map(r => `lever: ${r}`), ...tier];
+}
 const messageOf = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 /** One look in a sentence: what ran, what the solver did, how many problems and the first of them. */
@@ -325,7 +347,7 @@ async function reviewItems({ spec, written, variant, trace, looker, started, pre
   const tooLate = () => Date.now() - started >= hardMs - 60_000;
   const problemsOf = (l: Look) => [...l.blocking, ...l.advisory];
 
-  const runOne = async (raw: Args, n: number): Promise<LoopItem & { blocking: string[]; seconds: number; costUsd: number; changed: boolean }> => {
+  const runOne = async (raw: Args, n: number): Promise<LoopItem & { blocking: string[]; seconds: number; costUsd: number; changed: boolean; tierMiss: boolean }> => {
     const id = `${spec.idPrefix}-${n + 1}`;
     const itemNo = n + 1;
     const itemStarted = Date.now();
@@ -338,19 +360,23 @@ async function reviewItems({ spec, written, variant, trace, looker, started, pre
       say('look', lookLine(seen), { item: itemNo, level: seen.blocking.length || seen.solved.error ? 'warn' : 'info' });
       return seen;
     };
-    let draft = readDraft({ ...raw, tier: raw.tier ?? spec.tiers[n] }, id, spec.seed + n * 31);
+    // The tier is the lesson's, never the author's label: a draft that relabels itself still answers to the tier asked for.
+    const aim = spec.tiers[n] ?? 'medium';
+    const leverSeed = spec.seed + n * 31;
+    let draft = readDraft({ ...raw, tier: aim }, id, spec.seed + n * 31);
     const firstDraft = draft;
     let look = await lookNow(draft.item, 'first look');
-    let best = { draft, look };
+    let notes = draftNotes(draft, aim, leverSeed);
+    let best = { draft, look, notes };
     let used = 0;
     let selfReviewOwed = variant.selfReview;
     const branch: Content[] = [...written.history];
     // A revise round (one author call, one look) takes 30-60 s: start one only while it can finish inside the budget.
     // An item that cannot run gets one round even past the budget: a slow first write (4 drawn models took 219 s on
     // 11-09) otherwise drops every item for a fault one revision fixes.
-    while (variant.revise && used < rounds && (problemsOf(look).length || selfReviewOwed) && (!tooLate() || (used === 0 && look.blocking.length > 0))) {
+    while (variant.revise && used < rounds && (problemsOf(look).length + notes.length || selfReviewOwed) && (!tooLate() || (used === 0 && look.blocking.length > 0))) {
       used++;
-      const problems = problemsOf(look);
+      const problems = [...problemsOf(look), ...notes];
       const parts: Part[] = [{ text: selfReviewOwed
         ? selfReviewAsk(itemNo, draft.item.tier, spec.grade, problems)
         : `Here is item ${itemNo} as the child sees it, with what the checks found:\n${problems.map(p => `- ${p}`).join('\n')}\nRevise this one item so every problem is gone. Keep its tier (${draft.item.tier}). Return JSON: one item.` }];
@@ -370,20 +396,21 @@ async function reviewItems({ spec, written, variant, trace, looker, started, pre
       }
       branch.push(next.content);
       const raw2 = (next.json.items ? arr(next.json.items)[0] : next.json) ?? {};
-      draft = readDraft({ ...raw2, tier: raw2.tier ?? draft.item.tier }, id, spec.seed + n * 31 + used * 101);
+      draft = readDraft({ ...raw2, tier: aim }, id, spec.seed + n * 31 + used * 101);
       say('revise', `round ${used} written in ${next.seconds}s`, { item: itemNo });
       look = await lookNow(draft.item, `look after round ${used}`);
-      if (rank(look) <= rank(best.look)) best = { draft, look };
+      notes = draftNotes(draft, aim, leverSeed);
+      if (rank(look, notes) <= rank(best.look, best.notes)) best = { draft, look, notes };
     }
-    if (variant.revise && used < rounds && (problemsOf(look).length || selfReviewOwed) && tooLate()) {
+    if (variant.revise && used < rounds && (problemsOf(look).length + notes.length || selfReviewOwed) && tooLate()) {
       say('revise', `stopped after ${used} round(s): no time left for another inside the ${Math.round(hardMs / 1000)}s budget`, { item: itemNo, level: 'warn' });
     }
-    const { levers, refused } = buildSurfaceLevers(best.draft, spec.seed + n * 31);
+    const { levers, refused } = buildSurfaceLevers(best.draft, leverSeed);
     const { png: _png, ...seen } = best.look;
     const itemSeconds = Math.round((Date.now() - itemStarted) / 1000);
     if (best.look.blocking.length) say('item', `dropped after ${used} round(s): ${best.look.blocking[0]}`, { item: itemNo, level: 'error' });
     else say('item', `kept after ${used} round(s), ${levers.length} lever(s), ${best.look.advisory.length} advisory note(s) left, ${itemSeconds}s`, { item: itemNo });
-    return { item: best.draft.item, levers, why: best.draft.why, look: seen, rounds: used, refusedLevers: refused, blocking: best.look.blocking, seconds: itemSeconds, costUsd: itemCost, changed: best.draft !== firstDraft };
+    return { item: best.draft.item, levers, why: best.draft.why, look: seen, rounds: used, refusedLevers: refused, blocking: best.look.blocking, seconds: itemSeconds, costUsd: itemCost, changed: best.draft !== firstDraft, tierMiss: best.draft.item.difficulty.band !== aim };
   };
 
   const all = await Promise.all(written.drafts.map((d, n) => runOne(d, n)));
@@ -397,7 +424,7 @@ async function reviewItems({ spec, written, variant, trace, looker, started, pre
   say('run', `kept ${kept.length} of ${all.length} items in ${seconds}s, about $${costUsd.toFixed(2)}`);
   const run: RunRecord = {
     author: spec.tag, loop: 'item', seconds, costUsd: +costUsd.toFixed(4), items: kept.length, rounds: all.reduce((n, x) => n + x.rounds, 0),
-    look: { ran: true, looked: all.length, unread: 0, screenshots: all.filter(x => x.look.shotSeconds > 0).length, problems: kept.reduce((n, x) => n + x.look.advisory.length, 0) },
+    look: { ran: true, looked: all.length, unread: all.filter(x => x.look.solved.error).length, screenshots: all.filter(x => x.look.shotSeconds > 0).length, problems: kept.reduce((n, x) => n + x.look.advisory.length, 0) },
     displays: {
       offered: displayMenu(ALL_DISPLAYS).filter(k => !spec.hiddenDisplays?.includes(k)),
       used: tallyDisplays(kept.flatMap(x => [...x.item.stimulus, ...x.item.options.map(o => o.display), x.item.board])),
@@ -414,7 +441,7 @@ async function reviewItems({ spec, written, variant, trace, looker, started, pre
     model: { requested: MODEL, served: written.served },
     seconds,
     costUsd: +costUsd.toFixed(4),
-    items: all.map(x => ({ id: x.item.id, surface: x.item.surface, tier: x.item.tier, computed: x.item.difficulty.band, solver: x.look.solved.difficulty,
+    items: all.map(x => ({ id: x.item.id, surface: x.item.surface, tier: x.item.tier, computed: x.item.difficulty.band, tierMiss: x.tierMiss, solver: x.look.solved.difficulty,
       rounds: x.rounds, changed: x.changed, kept: !x.blocking.length, blocking: x.blocking, advisory: x.look.advisory, ...(x.look.evidenceGap !== undefined ? { evidenceGap: x.look.evidenceGap } : {}), refusedLevers: x.refusedLevers, drawnByHand: drawnByHand(x.item),
       seconds: x.seconds, costUsd: +x.costUsd.toFixed(4), ...(x.look.solved.error ? { solverError: x.look.solved.error } : {}) })),
     events: prefix ? trace.events.filter(e => e.text.startsWith(prefix)) : trace.events,

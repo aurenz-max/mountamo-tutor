@@ -77,7 +77,7 @@ describe('make: a goal over the pieces on the tray', () => {
     const pieces: Array<[string, string]> = [['a', 'dime'], ['b', 'dime'], ['c', 'dime'], ['d', 'nickel'], ['e', 'nickel'], ['f', 'nickel'], ['g', 'quarter']];
     const d = (remove: string[]) => buildSurfaceLevers(tray('Make 35¢ with exactly 5 coins.', { total: 35, count: 5 }, pieces, { simplify: { says: 'Fewer coins to choose from.', remove_options: remove } }), 3);
     const ok = d(['g']);
-    expect(ok.refused).toEqual([]);
+    expect(ok.refused.filter(r => r.startsWith('simplify'))).toEqual([]);
     expect(gradeAnswer(ok.levers[0].item, rightAnswer(ok.levers[0].item)).correct).toBe(true);
     expect(d(['d', 'e']).refused.join()).toMatch(/no set of these pieces/);
     expect(d(['c', 'g']).refused.join()).toMatch(/every piece/);

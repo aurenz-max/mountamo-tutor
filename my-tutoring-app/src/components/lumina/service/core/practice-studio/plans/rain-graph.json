@@ -1,0 +1,92 @@
+{
+  "id": "rain-graph",
+  "title": "Rain Graph",
+  "idea": "A bar shows an amount by how high it reaches on the scale, so how many more is the gap between two bar tops, and in all is the two bars put together.",
+  "serves": { "grades": ["3"], "objective": "Draw and read a bar graph of data, and solve one- and two-step how many more and how many in all problems using the information in the graph" },
+  "world": {
+    "rain": {
+      "kind": "bar_graph",
+      "title": "Rain each month",
+      "y_label": "Inches of rain",
+      "labels": ["March", "April", "May", "June"],
+      "values": ["{{m}}", "{{a}}", "{{y}}", "{{j}}"]
+    }
+  },
+  "steps": [
+    {
+      "role": "setup",
+      "draft": {
+        "tier": "easy",
+        "surface": "set",
+        "prompt": "June had {{j}} inches of rain. Make the June bar show it.",
+        "board": { "$use": "rain", "values": ["{{m}}", "{{a}}", "{{y}}", 0] },
+        "controls": [{ "field": "values[3]", "label": "June", "min": 0, "max": 12, "step": 1 }],
+        "goal": { "values[3]": "{{j}}" },
+        "help": { "says": "Here are the other months with their numbers on the bars. Each bar stops at its number on the scale.", "add_stimulus": [{ "kind": "chart", "chart_type": "bar", "title": "Rain each month", "show_values": true, "points": [{ "label": "March", "value": "{{m}}" }, { "label": "April", "value": "{{a}}" }, { "label": "May", "value": "{{y}}" }] }] },
+        "simplify": { "says": "I started the June bar for you.", "board": { "$use": "rain", "values": ["{{m}}", "{{a}}", "{{y}}", "{{js}}"] } },
+        "why": "The child draws one bar from a number and sees that its height is read on the scale."
+      }
+    },
+    {
+      "role": "predict",
+      "draft": {
+        "tier": "medium",
+        "surface": "choose",
+        "prompt": "How many more inches of rain fell in {{big}} than in {{small}}?",
+        "stimulus": [{ "$use": "rain" }],
+        "asks": { "op": "difference", "of": ["{{big}}", "{{small}}"] },
+        "options": [
+          { "id": "a", "label": "{{oa}} inches" },
+          { "id": "b", "label": "{{ob}} inches" },
+          { "id": "c", "label": "{{oc}} inches" },
+          { "id": "d", "label": "{{od}} inches" }
+        ],
+        "key": "a",
+        "misconceptions": {
+          "b": "You added the two bars. How many more asks how far apart their tops are.",
+          "c": "That is the taller bar by itself. Take away the shorter one.",
+          "d": "Count the spaces between the two bar tops again."
+        },
+        "help": { "says": "Here is the graph with the number on every bar. Find the two months, then the gap between them.", "add_stimulus": [{ "kind": "chart", "chart_type": "bar", "title": "Rain each month", "show_values": true, "points": [{ "label": "March", "value": "{{m}}" }, { "label": "April", "value": "{{a}}" }, { "label": "May", "value": "{{y}}" }, { "label": "June", "value": "{{j}}" }] }] },
+        "simplify": { "says": "One of these is out.", "remove_options": ["c"] },
+        "why": "A one-step how many more problem read off the graph; the wrong answers are the sum, one bar alone, and an off-by-one count."
+      }
+    },
+    {
+      "role": "test",
+      "draft": {
+        "tier": "medium",
+        "surface": "set",
+        "prompt": "Change the June bar so June had {{d3}} more inches of rain than {{small3}}.",
+        "board": { "$use": "rain" },
+        "controls": [{ "field": "values[3]", "label": "June", "min": 0, "max": 12, "step": 1 }],
+        "derive": { "more": { "diff": ["values[3]", "values[{{i3}}]"] } },
+        "goal": { "more": "{{d3}}" },
+        "help": { "says": "Here is the graph with the number on every bar. Start at {{small3}} and count up.", "add_stimulus": [{ "kind": "chart", "chart_type": "bar", "title": "Rain each month", "show_values": true, "points": [{ "label": "March", "value": "{{m}}" }, { "label": "April", "value": "{{a}}" }, { "label": "May", "value": "{{y}}" }, { "label": "June", "value": "{{j}}" }] }] },
+        "simplify": { "says": "I moved the June bar most of the way.", "board": { "$use": "rain", "values": ["{{m}}", "{{a}}", "{{y}}", "{{j3s}}"] } },
+        "why": "How many more turned around: the child makes the gap instead of reading it, on the same graph."
+      }
+    },
+    {
+      "role": "harder",
+      "draft": {
+        "tier": "hard",
+        "surface": "set",
+        "prompt": "{{hl}} and June together had {{tot}} inches of rain. Make the June bar show how much fell in June.",
+        "board": { "$use": "rain", "values": ["{{m}}", "{{a}}", "{{y}}", 0] },
+        "controls": [{ "field": "values[3]", "label": "June", "min": 0, "max": 12, "step": 1 }],
+        "derive": { "all": { "sum": ["values[{{hi}}]", "values[3]"] } },
+        "goal": { "all": "{{tot}}" },
+        "help": { "says": "Here are the other months with their numbers. Find {{hl}}, then how much more it takes to make the total.", "add_stimulus": [{ "kind": "chart", "chart_type": "bar", "title": "Rain each month", "show_values": true, "points": [{ "label": "March", "value": "{{m}}" }, { "label": "April", "value": "{{a}}" }, { "label": "May", "value": "{{y}}" }] }] },
+        "simplify": { "says": "I started the June bar for you.", "board": { "$use": "rain", "values": ["{{m}}", "{{a}}", "{{y}}", "{{j4s}}"] } },
+        "why": "Two steps: read one bar, then find the missing part of a total, the in-all problem run backwards."
+      }
+    }
+  ],
+  "problems": [
+    { "m": 9, "a": 4, "y": 11, "j": 6, "js": 3, "big": "May", "small": "April", "oa": 7, "ob": 15, "oc": 11, "od": 8, "i3": 1, "small3": "April", "d3": 5, "j3s": 8, "hl": "May", "hi": 2, "tot": 19, "j4s": 6 },
+    { "m": 2, "a": 11, "y": 5, "j": 7, "js": 4, "big": "April", "small": "March", "oa": 9, "ob": 13, "oc": 11, "od": 10, "i3": 2, "small3": "May", "d3": 4, "j3s": 8, "hl": "March", "hi": 0, "tot": 12, "j4s": 8 },
+    { "m": 12, "a": 6, "y": 8, "j": 3, "js": 1, "big": "March", "small": "May", "oa": 4, "ob": 20, "oc": 12, "od": 5, "i3": 1, "small3": "April", "d3": 2, "j3s": 7, "hl": "April", "hi": 1, "tot": 15, "j4s": 7 },
+    { "m": 4, "a": 9, "y": 12, "j": 5, "js": 2, "big": "May", "small": "March", "oa": 8, "ob": 16, "oc": 12, "od": 9, "i3": 0, "small3": "March", "d3": 6, "j3s": 9, "hl": "March", "hi": 0, "tot": 11, "j4s": 5 }
+  ]
+}

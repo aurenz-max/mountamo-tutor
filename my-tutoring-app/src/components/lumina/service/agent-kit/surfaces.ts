@@ -44,6 +44,13 @@ export type Surface = typeof SURFACES[number];
 export type Tier = 'easy' | 'medium' | 'hard';
 export const TIERS: readonly Tier[] = ['easy', 'medium', 'hard'];
 
+/**
+ * What a choose item asks of a data display (bar graph, picture graph, chart) when the answer is worked out from it
+ * (review 11-08 item 5: "how many more" prompts were exempt from every key check). Code computes the answer from the
+ * display's values and checks the key card states it, so the author never says which card is right on its own word.
+ */
+export const DATA_OPS = ['value', 'difference', 'sum', 'most', 'least'] as const;
+export interface DataAsk { op: typeof DATA_OPS[number]; /** The parts it names, as the display labels them (none: every part, for sum, most and least). */ of: string[] }
 /** A card the child picks, sorts, orders or puts on the tray: a label, a display, or both. `value` is a make piece's worth when no display states it. */
 export interface SurfaceOption { id: string; label?: string; display?: Display; value?: number }
 
@@ -77,6 +84,8 @@ export interface SurfaceItem {
   key: string | string[] | Record<string, string>;
   /** The wrong idea that picks each wrong option (choose), or puts a card in the wrong place; shown as a hint after a miss. */
   misconceptions?: Record<string, string>;
+  /** choose only: what a data display above is asked for (a bar's value, a difference, a sum, the most or least), so code works out the key (I4). */
+  asks?: DataAsk;
   /** The tier the author aimed at. */
   tier: Tier;
   difficulty: Difficulty;
@@ -379,8 +388,94 @@ export function shortcutChecks(item: SurfaceItem): string[] {
     if (marks.length > 1 && marks.every(c => c.kind === 'toggle' && c.on)) flags.push('the goal needs every mark turned on, so the child can tap them all without working anything out. Give the board more marks than the answer uses');
     if (item.board.kind === 'system') flags.push(...systemShortcuts(item.board, Object.keys(item.setGoal ?? {})));
   }
-  flags.push(...readingChecks(item), ...patternChecks(item));
+  flags.push(...readingChecks(item), ...patternChecks(item), ...dataChecks(item), ...hintChecks(item));
   return flags;
+}
+
+// ── Keys worked out from a data display (I4) ────────────────────────────────
+
+// A dot stays only inside a number (2.5), so "is 3." still says 3.
+const plain = (s: unknown) => String(s ?? '').toLowerCase().replace(/(?<!\d)\.|\.(?!\d)/g, ' ').replace(/[^a-z0-9.]+/g, ' ').trim();
+/** True when `text` says `phrase` as whole words ("7" in "3 + 4 = 7", not in "17"). */
+export const says = (text: string, phrase: string) => { const p = plain(phrase); return !!p && ` ${plain(text)} `.includes(` ${p} `); };
+
+/** The named values of a data display, or null for a display that has none. */
+export function dataParts(d: Display | undefined): Array<{ name: string; value: number }> | null {
+  if (d?.kind === 'bar_graph' || d?.kind === 'pictograph') return d.labels.map((name, i) => ({ name, value: d.values[i] }));
+  if (d?.kind === 'chart') return d.points.map(p => ({ name: p.group ? `${p.group} ${p.label}` : p.label, value: p.value }));
+  return null;
+}
+
+/** The answer `asks` gives on the item's data display: a number, a part's name, or why it cannot be worked out. */
+export function askedAnswer(item: SurfaceItem): { value: number } | { part: string } | { error: string } | null {
+  const a = item.asks;
+  if (!a) return null;
+  const parts = item.stimulus.map(dataParts).find(Boolean);
+  if (!parts) return { error: 'asks needs a bar graph, picture graph or chart above the cards' };
+  const missing = a.of.filter(n => !parts.some(p => plain(p.name) === plain(n)));
+  if (missing.length) return { error: `asks names ${missing.map(m => `"${m}"`).join(', ')}, which the display does not label (it has ${parts.map(p => `"${p.name}"`).join(', ')})` };
+  const named = a.of.length ? a.of.map(n => parts.find(p => plain(p.name) === plain(n))!) : parts;
+  if (a.op === 'value') return named.length === 1 ? { value: named[0].value } : { error: 'asks value names exactly one part' };
+  if (a.op === 'difference') return named.length === 2 ? { value: Math.abs(named[0].value - named[1].value) } : { error: 'asks difference names exactly two parts' };
+  if (a.op === 'sum') return named.length >= 2 ? { value: named.reduce((s, p) => s + p.value, 0) } : { error: 'asks sum names two or more parts, or none for all of them' };
+  const best = a.op === 'most' ? Math.max(...named.map(p => p.value)) : Math.min(...named.map(p => p.value));
+  const top = named.filter(p => sameValue(p.value, best));
+  return top.length === 1 ? { part: top[0].name } : { error: `${top.map(p => `"${p.name}"`).join(' and ')} tie for the ${a.op}, so two cards are right` };
+}
+
+const ASKS_DATA = /\b(more|fewer|less|most|least|difference|total|altogether|in all|together|combined|than|\w+est)\b/i;
+
+/** A choose item that reads a data display has its key worked out by code: from `asks`, which a worked-out prompt must give. */
+function dataChecks(item: SurfaceItem): string[] {
+  if (item.surface !== 'choose' || !item.stimulus.some(d => dataParts(d))) return [];
+  const got = askedAnswer(item);
+  if (!got) return ASKS_DATA.test(item.prompt) ? ['the prompt asks for something worked out from the graph; give asks {op, of} so code can check the key'] : [];
+  if ('error' in got) return [got.error];
+  const states = (o: SurfaceOption) => ('value' in got
+    ? statedValues(o.label, 'count').some(v => sameValue(v, got.value)) || (displayReading(o.display)?.value !== undefined && sameValue(displayReading(o.display)!.value, got.value))
+    : plain(o.label) === plain(got.part));
+  const right = item.options.find(o => o.id === item.key), fits = item.options.filter(states);
+  const answer = 'value' in got ? String(got.value) : `"${got.part}"`;
+  if (!right || !states(right)) return [`the graph gives ${answer} for what the prompt asks, but the key card does not say ${answer}`];
+  return fits.length > 1 ? [`more than one card says ${answer} (${fits.map(o => o.id).join(', ')})`] : [];
+}
+
+/** The right answer in words, where code can name it: the key card's label, the part, or a value worked out from a display. */
+export function answerWords(item: SurfaceItem): string[] {
+  const out: string[] = [];
+  const labelOf = (id: string) => item.options.find(o => o.id === id)?.label;
+  const distinct = (label: string | undefined) => label && !/^[a-z]$/i.test(label.trim()) && !item.options.some(o => o.label && o.label !== label && says(o.label, label));
+  if (item.surface === 'choose' && typeof item.key === 'string') {
+    const label = labelOf(item.key);
+    if (distinct(label)) out.push(label!);
+    const right = item.options.find(o => o.id === item.key);
+    const shown = displayReading(right?.display);
+    if (shown?.unit === 'count' && !item.options.some(o => o !== right && displayReading(o.display)?.value === shown.value)) out.push(String(shown.value));
+  }
+  if (item.surface === 'point' && typeof item.key === 'string') out.push(item.key);
+  const got = askedAnswer(item);
+  if (got && 'value' in got) out.push(String(got.value));
+  if (got && 'part' in got) out.push(got.part);
+  return Array.from(new Set(out.filter(Boolean)));
+}
+
+/** Words that give the answer away: they name it, or give an order item's whole order. A lever's `says` and a hint go through it. */
+export function statesAnswer(item: SurfaceItem, text: string): string | null {
+  const hit = answerWords(item).find(w => says(text, w));
+  if (hit) return `it says "${hit}", the answer`;
+  if (item.surface === 'order' && Array.isArray(item.key) && item.key.length >= 3) {
+    const at = (item.key as string[]).map(id => item.options.find(o => o.id === id)?.label).map(l => (l ? ` ${plain(text)} `.indexOf(` ${plain(l)} `) : -1));
+    if (at.every(i => i >= 0) && at.every((v, i) => !i || v > at[i - 1])) return 'it lists every card in the right order';
+  }
+  return null;
+}
+
+/** A miss hint is shown after a wrong pick, so one that names the right answer makes the retry a copy. */
+function hintChecks(item: SurfaceItem): string[] {
+  return Object.entries(item.misconceptions ?? {}).flatMap(([id, hint]) => {
+    const leak = id !== item.key ? statesAnswer(item, hint) : null;
+    return leak ? [`the hint for a wrong "${id}" ${leak.replace(/^it /, '')}: a hint names the wrong idea, never the right answer`] : [];
+  });
 }
 
 /** make: the child must have a set to work out. Code runs the solver and reads what the prompt says. */
@@ -519,6 +614,8 @@ export function difficultyOf(item: SurfaceItem): Difficulty {
     if ((item.categories?.length ?? 0) >= 3) add(0.5, '3 categories');
   }
   if (item.surface === 'teach' && item.teach) for (const part of teachDifficulty(item.teach)) add(part.score, part.why);
+  // Reading one bar is a step; a difference or a sum reads two and works with them (review 11-08: every bar-graph item scored the same).
+  if (item.asks) add({ value: 0, most: 0.2, least: 0.2, difference: 0.6, sum: 0.4 + 0.2 * Math.max(0, item.asks.of.length - 2) }[item.asks.op], `asks for the ${item.asks.op}${item.asks.op === 'value' ? '' : ' worked out from the graph'}`);
   const wrongIds = new Set(item.surface === 'point' ? displayParts(item.board).filter(p => p !== item.key)
     : item.surface === 'choose' ? item.options.filter(o => o.id !== item.key).map(o => o.id) : item.options.map(o => o.id));
   const traps = item.surface === 'make' ? 0 : Object.keys(item.misconceptions ?? {}).filter(id => wrongIds.has(id)).length;

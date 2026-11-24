@@ -3,8 +3,9 @@
 // reports what was offered and what the curator placed. Calls Gemini (one flash-lite match + the manifest + eval-mode
 // resolution per run, metered by the shared client).
 //
-// Usage: node scripts/canvas-manifest-bench.mjs --ids=ten-first,sound-sort [--student=1004] [--extra=slope]
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+// Usage: node scripts/canvas-manifest-bench.mjs --ids=ten-first,sound-sort [--student=1004] [--extra=slope|negative|plans]
+// --extra=plans adds one case per studio plan (practice-studio/plans), expecting `plan:<id>`; --ids may then be empty.
+import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
 
@@ -31,6 +32,12 @@ if (arg('extra') === 'negative') cases.push(
   { expect: null, topic: 'Butterfly life cycle', grade: '2', objective: 'Put the stages of a butterfly life cycle in order: egg, larva, pupa, adult' },
   { expect: null, topic: 'Measuring length with a ruler', grade: '2', objective: 'Measure the length of an object to the nearest inch with a ruler' },
 );
+// Studio plans ride the same candidate call (11-23): each plan's own objective should be offered and placed as `plan:<id>`.
+const PLANS = resolve(root, 'src/components/lumina/service/core/practice-studio/plans');
+if (arg('extra') === 'plans') for (const f of readdirSync(PLANS).filter(f => f.endsWith('.json'))) {
+  const p = JSON.parse(readFileSync(resolve(PLANS, f), 'utf8'));
+  cases.push({ expect: `plan:${p.id}`, topic: p.title, grade: String(p.serves.grades[0]), objective: p.serves.objective });
+}
 if (!cases.length) throw new Error('need --ids=<spec ids>');
 const band = (g) => (g === 'K' ? 'kindergarten' : Number(g) <= 5 ? 'elementary' : Number(g) <= 8 ? 'middle-school' : 'high-school');
 
@@ -39,15 +46,16 @@ const rows = [];
 try {
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
   const { generateExhibitManifestStreaming } = await runner.import('/src/components/lumina/service/manifest/gemini-manifest.ts');
-  const { canvasCandidates } = await runner.import('/src/components/lumina/service/core/agent-canvas/canvasCandidates.ts');
+  const { practiceCandidates } = await runner.import('/src/components/lumina/service/core/agent-canvas/canvasCandidates.ts');
   for (const c of cases) {
     const objectives = [{ id: 'obj1', text: c.objective, verb: 'apply', icon: '', grade: c.grade }];
     const t0 = Date.now();
-    const offers = await canvasCandidates({ topic: c.topic, gradeLevel: band(c.grade), objectives, studentId });
-    const manifest = await generateExhibitManifestStreaming(c.topic, band(c.grade), objectives, null, {}, { studentId, canvasOffers: offers });
-    const comps = (manifest.objectiveBlocks ?? []).flatMap(b => b.components.map(x => x.componentId === 'agent-canvas' ? `agent-canvas[${x.config?.canvasId ?? '?'}]` : x.componentId));
-    const placed = (manifest.objectiveBlocks ?? []).flatMap(b => b.components).filter(x => x.componentId === 'agent-canvas').map(x => x.config?.canvasId);
-    const row = { expect: c.expect, offered: offers.map(o => o.entry.id), placed, components: comps, ms: Date.now() - t0 };
+    const found = await practiceCandidates({ topic: c.topic, gradeLevel: band(c.grade), objectives, studentId });
+    const offers = found.canvases;
+    const manifest = await generateExhibitManifestStreaming(c.topic, band(c.grade), objectives, null, {}, { studentId, canvasOffers: offers, planOffers: found.plans });
+    const comps = (manifest.objectiveBlocks ?? []).flatMap(b => b.components.map(x => x.componentId === 'agent-canvas' ? `agent-canvas[${x.config?.canvasId ?? '?'}]` : x.componentId === 'practice-studio' && x.config?.plan ? `practice-studio[plan:${x.config.plan}]` : x.componentId));
+    const placed = (manifest.objectiveBlocks ?? []).flatMap(b => b.components).flatMap(x => (x.componentId === 'agent-canvas' ? [x.config?.canvasId] : x.componentId === 'practice-studio' && x.config?.plan ? [`plan:${x.config.plan}`] : []));
+    const row = { expect: c.expect, offered: [...offers.map(o => o.entry.id), ...found.plans.map(o => `plan:${o.plan.id}`)], placed, components: comps, ms: Date.now() - t0 };
     rows.push(row);
     console.log(`${c.expect}: offered [${row.offered.join(', ')}] placed [${placed.join(', ')}] | ${comps.join(' > ')} (${Math.round(row.ms / 1000)} s)`);
   }

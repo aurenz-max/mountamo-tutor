@@ -100,7 +100,7 @@ export class Looker {
 
 // ── The blind solve ─────────────────────────────────────────────────────────
 
-export interface Solved { answer?: unknown; difficulty?: Tier; shortcut: string | null; issues: string | null; evidenceGap?: string | null; error?: string; skipped?: boolean }
+export interface Solved { answer?: unknown; difficulty?: Tier; shortcut: string | null; issues: string | null; /** Something on screen that is not true; it blocks (review 11-08 item 4). */ falseFact?: string | null; evidenceGap?: string | null; error?: string; skipped?: boolean }
 export interface Look {
   /** The screenshot the author is shown; null on a host with no browser. */
   png: Buffer | null;
@@ -133,7 +133,7 @@ export function solverPrompt(item: SurfaceItem, grade: string, seen: boolean, ev
   return `You are checking a learning item for a ${grade} child. ${seen ? 'The image shows exactly what the child sees.' : 'The item is described below.'} The tutor says: "${item.prompt}"
 ${item.surface === 'set' ? setAsk(item) : item.surface === 'point' ? 'There are no cards. The child taps one part of the picture.' : item.surface === 'teach' && item.teach ? `There are no cards. ${teachWords(item.teach).join(' ')}` : `The option cards are Card ${n.join(', Card ')}.`}
 ${item.surface === 'make' ? 'The child taps cards to put them on the tray; more than one set of cards can be right.\n' : ''}${ev ? ev.context : ''}Solve it${seen ? ' from the image' : ''}. Then judge it.
-Return JSON: {${how}, "difficulty_for_grade": "easy"|"medium"|"hard", "shortcut": "how a child could get it right WITHOUT the skill (position, odd one out, one picture more detailed, the words give it away), or null", "issues": "anything wrong: false facts, ambiguous pictures, two right answers, an unreadable drawing, words that do not match the pictures, or null"${ev ? `, ${ev.field}` : ''}}`;
+Return JSON: {${how}, "difficulty_for_grade": "easy"|"medium"|"hard", "shortcut": "how a child could get it right WITHOUT the skill (position, odd one out, one picture more detailed, the words give it away), or null", "issues": "anything wrong: ambiguous pictures, two right answers, an unreadable drawing, words that do not match the pictures, or null", "false_fact": "a statement or picture on screen that is not true (quote it and say what is true), or null. Only a real error of fact, never a simplification right for the grade"${ev ? `, ${ev.field}` : ''}}`;
 }
 
 /** A set item for the reader: the board as data and what the child can change on it. It never says the goal. */
@@ -332,18 +332,21 @@ export async function lookAt(item: SurfaceItem, opts: { grade: string; looker: L
       shotSeconds: Math.round((solveStarted - shotStarted) / 100) / 10, solveSeconds: 0 };
   }
   let costUsd = 0;
-  let solved: Solved;
-  try {
-    const parts = png
-      ? [{ inlineData: { mimeType: 'image/png', data: png.toString('base64') } }, { text: solverPrompt(item, opts.grade, true, opts.evidence) }]
-      : [{ text: `${solverPrompt(item, opts.grade, false, opts.evidence)}\n\n${itemWords(item)}` }];
-    const res = await ai.models.generateContent({ model: SOLVER_MODEL, contents: [{ role: 'user', parts }], config: { responseMimeType: 'application/json' } });
-    costUsd = priceCall(SOLVER_MODEL, res.usageMetadata);
-    const j = JSON.parse(res.text ?? '{}') as Record<string, unknown>;
-    const tier = String(j.difficulty_for_grade ?? '');
-    solved = { answer: j.answer, ...(['easy', 'medium', 'hard'].includes(tier) ? { difficulty: tier as Tier } : {}), shortcut: nil(j.shortcut), issues: nil(j.issues), ...(opts.evidence ? { evidenceGap: nil(j.evidence_gap) } : {}) };
-  } catch (e) {
-    solved = { shortcut: null, issues: null, error: (e as Error).message };
+  let solved: Solved = { shortcut: null, issues: null, error: 'not run' };
+  const parts = png
+    ? [{ inlineData: { mimeType: 'image/png', data: png.toString('base64') } }, { text: solverPrompt(item, opts.grade, true, opts.evidence) }]
+    : [{ text: `${solverPrompt(item, opts.grade, false, opts.evidence)}\n\n${itemWords(item)}` }];
+  // One retry: a failed solve leaves the item with no independent check (review 11-08 item 4).
+  for (let attempt = 0; attempt < 2 && solved.error; attempt++) {
+    try {
+      const res = await ai.models.generateContent({ model: SOLVER_MODEL, contents: [{ role: 'user', parts }], config: { responseMimeType: 'application/json' } });
+      costUsd += priceCall(SOLVER_MODEL, res.usageMetadata);
+      const j = JSON.parse(res.text ?? '{}') as Record<string, unknown>;
+      const tier = String(j.difficulty_for_grade ?? '');
+      solved = { answer: j.answer, ...(['easy', 'medium', 'hard'].includes(tier) ? { difficulty: tier as Tier } : {}), shortcut: nil(j.shortcut), issues: nil(j.issues), falseFact: nil(j.false_fact), ...(opts.evidence ? { evidenceGap: nil(j.evidence_gap) } : {}) };
+    } catch (e) {
+      solved = { shortcut: null, issues: null, error: (e as Error).message };
+    }
   }
   // teach: the reader's explanation is judged on meaning, as the tutor judges the child's; a word count would send back a paraphrase.
   const meaning = !solved.error && item.surface === 'teach' && item.teach ? await teachAgrees(item.teach, toAnswer(item, solved.answer).said ?? '') : null;
@@ -357,6 +360,9 @@ export async function lookAt(item: SurfaceItem, opts: { grade: string; looker: L
       : item.surface === 'make'
       ? `a careful solver who saw only the screen put ${JSON.stringify(toAnswer(item, solved.answer).made)} on the tray, which does not meet your goal ${JSON.stringify(item.goal)}. The prompt may not say the goal clearly, or a piece's value cannot be read.`
       : `a careful solver who saw only the screen answered ${JSON.stringify(toAnswer(item, solved.answer))}, but your key is ${JSON.stringify(item.key)}. The screen may not show the feature that decides it, or two answers fit.`);
+  if (solved.falseFact) blocking.push(`not true: ${solved.falseFact}`);
+  // A key the author wrote (a card, an order, a sort, a part) has no check but this reader; make and set are solved by code, teach by meaning.
+  if (solved.error && !['make', 'set', 'teach'].includes(item.surface)) blocking.push(`no independent check: the blind solve failed twice (${solved.error}), so only the author says the key is right`);
   // Code's reading of the gap comes first: a surface that cannot collect the act needs no model to say so.
   const evidenceGap = opts.evidence ? surfaceGap(opts.evidence, item.surface) ?? solved.evidenceGap ?? null : undefined;
   // A gap the kit cannot close (no surface for the act) is recorded and never sent back: a revise round cannot fix it.

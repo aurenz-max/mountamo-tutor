@@ -109,7 +109,7 @@ describe('set: the child changes a board until a goal holds', () => {
   it('simplifies by starting the board part done, and refuses a board that is finished or missing', () => {
     const lever = (simplify: Record<string, unknown>) => buildSurfaceLevers(set('Cut the circle into 3 equal shares.', circle([]), { parts: 3, equal: true }, { simplify }), 3);
     const ok = lever({ says: 'Two cuts are made. Where does the last one go?', board: circle([0, 4]) });
-    expect(ok.refused).toEqual([]);
+    expect(ok.refused.filter(r => r.startsWith('simplify'))).toEqual([]);
     expect(ok.levers[0].item.difficulty.score).toBeLessThan(thirds().item.difficulty.score);
     expect(gradeAnswer(ok.levers[0].item, rightAnswer(ok.levers[0].item)).correct).toBe(true);
     expect(lever({ says: 'Here.', board: circle([0, 4, 8]) }).refused.join()).toMatch(/already meets the goal/);
