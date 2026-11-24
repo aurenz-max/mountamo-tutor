@@ -1,0 +1,97 @@
+{
+  "id": "save-for-it",
+  "title": "Save Up for It",
+  "idea": "Money in all is what you start with plus what you keep each week times the weeks, so you need the start, the weekly amount and the weeks together.",
+  "serves": { "grades": ["3"], "objective": "Solve two-step word problems with money: start with an amount, add the same amount each week, and find how many weeks until there is enough to buy something" },
+  "world": {
+    "bank": {
+      "kind": "system",
+      "title": "Saving up",
+      "parts": [
+        { "id": "have", "label": "Money you start with", "icon": "💵", "value": "{{have}}", "unit": "dollars" },
+        { "id": "save", "label": "Saved each week", "icon": "🐷", "value": "{{save}}", "unit": "dollars" },
+        { "id": "spend", "label": "Spent on snacks each week", "icon": "🍪", "value": 0, "unit": "dollars" },
+        { "id": "weeks", "label": "Weeks", "icon": "🗓️", "value": 0, "min": 0, "max": 10 },
+        { "id": "cost", "label": "Price", "icon": "🚲", "value": "{{cost}}", "unit": "dollars" }
+      ],
+      "rules": [
+        { "id": "net", "label": "Kept each week", "unit": "dollars", "op": "subtract", "of": ["save", "spend"] },
+        { "id": "kept", "label": "Kept over the weeks", "unit": "dollars", "op": "multiply", "of": ["weeks", "net"] },
+        { "id": "total", "label": "Money in all", "unit": "dollars", "op": "add", "of": ["have", "kept"] },
+        { "id": "enough", "label": "Enough to buy it", "op": "at_least", "of": ["total", "cost"] }
+      ],
+      "scene": "<svg viewBox='0 0 320 90' xmlns='http://www.w3.org/2000/svg'><rect x='10' y='62' width='300' height='4' rx='2' fill='#475569'/><text x='14' y='58' font-size='24'>🐷</text><g data-bind='weeks' data-move='26,0'><text x='44' y='84' font-size='14'>🗓️</text></g><text x='282' y='58' font-size='24'>🚲</text><g data-bind='enough' data-show='yes'><text x='160' y='20' fill='#34d399' font-size='13' text-anchor='middle'>Enough to buy it!</text></g><g data-bind='enough' data-show='no'><text x='160' y='20' fill='#f87171' font-size='13' text-anchor='middle'>Not enough yet</text></g></svg>"
+    }
+  },
+  "steps": [
+    {
+      "role": "setup",
+      "draft": {
+        "tier": "easy",
+        "surface": "set",
+        "prompt": "You have {{have}} dollars and save {{save}} dollars each week. The bike costs {{cost}} dollars. Set the weeks so you can buy it, with no extra week.",
+        "board": { "$use": "bank" },
+        "goal": { "total": { "min": "{{cost}}", "max": "{{c1max}}" } },
+        "help": { "says": "Here is one week worked out: the money you start with, plus one week of saving.", "add_stimulus": [{ "$use": "bank", "parts": { "weeks": { "value": 1 } }, "run": true }] },
+        "simplify": { "says": "I set some of the weeks for you.", "board": { "$use": "bank", "parts": { "weeks": { "value": "{{s1}}" } } } },
+        "why": "The child adds the weekly amount on top of the money already there, on a price an exact number of weeks away."
+      }
+    },
+    {
+      "role": "predict",
+      "keyFrom": { "part": "weeks", "rule": "enough" },
+      "draft": {
+        "tier": "medium",
+        "surface": "choose",
+        "prompt": "Now a scooter costs {{cost2}} dollars. You still start with {{have}} dollars and save {{save}} each week. Before you set it: what is the fewest weeks until you have enough?",
+        "stimulus": [{ "$use": "bank", "parts": { "cost": { "value": "{{cost2}}" }, "weeks": { "value": 0, "min": null, "max": null } } }],
+        "options": [
+          { "id": "a", "label": "{{oa}} weeks", "value": "{{oa}}" },
+          { "id": "b", "label": "{{ob}} weeks", "value": "{{ob}}" },
+          { "id": "c", "label": "{{oc}} weeks", "value": "{{oc}}" },
+          { "id": "d", "label": "{{od}} weeks", "value": "{{od}}" }
+        ],
+        "misconceptions": {
+          "a": "That leaves you a little short. Check that the money in all reaches the price.",
+          "b": "That counts the weeks as if you started with nothing. You already have some money.",
+          "d": "That is more weeks than you need. Look for the first week with enough."
+        },
+        "help": { "says": "Here is one week worked out. Keep adding a week of saving until you reach the price.", "add_stimulus": [{ "$use": "bank", "parts": { "cost": { "value": "{{cost2}}" }, "weeks": { "value": 1 } }, "run": true }] },
+        "simplify": { "says": "One of these is out.", "remove_options": ["b"] },
+        "why": "Two steps before any run: take away what you have, then count weeks of saving, and a part week still needs a whole week."
+      }
+    },
+    {
+      "role": "test",
+      "draft": {
+        "tier": "medium",
+        "surface": "set",
+        "prompt": "Test it. Set the weeks for the scooter that costs {{cost2}} dollars, with no extra week.",
+        "board": { "$use": "bank", "parts": { "cost": { "value": "{{cost2}}" } } },
+        "goal": { "total": { "min": "{{cost2}}", "max": "{{c2max}}" } },
+        "help": { "says": "Here is one week worked out. After each week, is the money in all at the price yet?", "add_stimulus": [{ "$use": "bank", "parts": { "cost": { "value": "{{cost2}}" }, "weeks": { "value": 1 } }, "run": true }] },
+        "simplify": { "says": "I set the weeks to just before. Run it and look at the money in all.", "board": { "$use": "bank", "parts": { "cost": { "value": "{{cost2}}" }, "weeks": { "value": "{{s3}}" } } } },
+        "why": "The prediction played out on the same bank: one week short shows the money just under the price."
+      }
+    },
+    {
+      "role": "harder",
+      "draft": {
+        "tier": "hard",
+        "surface": "set",
+        "prompt": "Now you spend {{spend}} of your weekly dollars on snacks. A helmet costs {{cost3}} dollars. Set the weeks so you can buy it, with no extra week.",
+        "board": { "$use": "bank", "parts": { "spend": { "value": "{{spend}}" }, "cost": { "value": "{{cost3}}" } } },
+        "goal": { "total": { "min": "{{cost3}}", "max": "{{c3max}}" } },
+        "help": { "says": "Here is one week worked out with the snacks. Each week you keep less than you save.", "add_stimulus": [{ "$use": "bank", "parts": { "spend": { "value": "{{spend}}" }, "cost": { "value": "{{cost3}}" }, "weeks": { "value": 1 } }, "run": true }] },
+        "simplify": { "says": "I set some of the weeks for you.", "board": { "$use": "bank", "parts": { "spend": { "value": "{{spend}}" }, "cost": { "value": "{{cost3}}" }, "weeks": { "value": "{{s4}}" } } } },
+        "why": "A new step in the same model: what you keep each week is what you save minus what you spend, so the weeks change."
+      }
+    }
+  ],
+  "problems": [
+    { "have": 6, "save": 4, "cost": 18, "c1max": 21, "s1": 2, "cost2": 25, "c2max": 28, "oa": 4, "ob": 7, "oc": 5, "od": 6, "s3": 4, "spend": 1, "cost3": 26, "c3max": 28, "s4": 5 },
+    { "have": 10, "save": 3, "cost": 22, "c1max": 24, "s1": 3, "cost2": 18, "c2max": 20, "oa": 2, "ob": 6, "oc": 3, "od": 4, "s3": 2, "spend": 1, "cost3": 19, "c3max": 20, "s4": 3 },
+    { "have": 12, "save": 5, "cost": 22, "c1max": 26, "s1": 1, "cost2": 40, "c2max": 44, "oa": 5, "ob": 8, "oc": 6, "od": 7, "s3": 5, "spend": 2, "cost3": 23, "c3max": 25, "s4": 2 },
+    { "have": 9, "save": 6, "cost": 27, "c1max": 32, "s1": 2, "cost2": 31, "c2max": 36, "oa": 3, "ob": 6, "oc": 4, "od": 5, "s3": 3, "spend": 2, "cost3": 32, "c3max": 35, "s4": 4 }
+  ]
+}

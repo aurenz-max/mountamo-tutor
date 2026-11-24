@@ -1,4 +1,5 @@
-﻿import { canvasCandidates, findCanvas, type CanvasOffer } from '../core/agent-canvas/canvasCandidates';
+﻿import { PLAN_PREFIX, practiceCandidates, findCanvas, type CanvasOffer, type PlanOffer } from '../core/agent-canvas/canvasCandidates';
+import { studioPlan } from '../core/practice-studio/plans';
 import { Type, Schema, ThinkingLevel } from "@google/genai";
 
 import {
@@ -324,6 +325,8 @@ export interface ManifestPromptOptions {
   studentId?: string | null;
   /** Canvas offers to use instead of retrieval (a bench arm; `[]` turns canvases off). */
   canvasOffers?: CanvasOffer[];
+  /** Studio plan offers to use with `canvasOffers` (a bench arm; left out with `canvasOffers` given, no plan is offered). */
+  planOffers?: PlanOffer[];
 }
 
 /** The catalog id the curator sees for one canvas. The manifest's pick is mapped back by `applyCanvasPicks`. */
@@ -337,12 +340,25 @@ export const withCanvasOffers = (
   catalog: typeof UNIVERSAL_CATALOG,
   offers: readonly CanvasOffer[],
   objectives?: Array<{ id: string }>,
+  plans: readonly PlanOffer[] = [],
 ): typeof UNIVERSAL_CATALOG => {
   const host = catalog.find(c => c.id === 'agent-canvas');
+  const studio = catalog.find(c => c.id === 'practice-studio');
   const rest = catalog.filter(c => c.id !== 'agent-canvas');
-  if (!host || !offers.length) return rest;
   const number = (id: string) => { const i = objectives?.findIndex(o => o.id === id) ?? -1; return i >= 0 ? String(i + 1) : null; };
-  return [...rest, ...offers.map(o => {
+  // A studio plan: a practice-studio session written and checked offline, shown like a canvas (`plan:<id>`).
+  const planEntries = !studio ? [] : plans.map(o => {
+    const matched = o.objectiveIds.map(number).filter(Boolean);
+    return {
+      ...studio,
+      id: `${PLAN_PREFIX}${o.plan.id}`,
+      description: `Practice session "${o.plan.title}" (Apply): ${o.plan.serves.objective}. The learner works one model through ${o.plan.steps.length} steps (${o.plan.steps.map(st => st.role).join(', ')}): ${o.plan.idea} Written and checked before it shipped.${matched.length ? ` Matched to objective ${matched.join(' and ')}.` : ''}`,
+      constraints: `Grades ${o.plan.serves.grades.join(', ')}. The Apply step of the objective it practises, in place of 'practice-studio'. The manifest must NOT supply its items or values.`,
+      // Not a registered component id: `applyCanvasPicks` maps it back to 'practice-studio' before anything else reads it.
+    } as unknown as (typeof UNIVERSAL_CATALOG)[number];
+  });
+  if (!host || !offers.length) return [...rest, ...planEntries];
+  return [...rest, ...planEntries, ...offers.map(o => {
     const matched = o.objectiveIds.map(number).filter(Boolean);
     return {
       ...host,
@@ -363,6 +379,14 @@ export const applyCanvasPicks = (manifest: ExhibitManifest, studentId?: string |
   const placed: string[] = [];
   for (const block of manifest.objectiveBlocks ?? []) {
     for (const c of block.components ?? []) {
+      // A `plan:<id>` pick is practice-studio filling that plan; an unknown id keeps practice-studio's live author.
+      if (c.componentId?.startsWith(PLAN_PREFIX)) {
+        const id = c.componentId.slice(PLAN_PREFIX.length);
+        (c as { componentId: string }).componentId = 'practice-studio';
+        if (studioPlan(id)) { c.config = { ...(c.config ?? {}), plan: id }; placed.push(`${PLAN_PREFIX}${id}`); }
+        else console.warn(`[manifest] curator picked unknown studio plan "${id}"; the live author writes the session`);
+        continue;
+      }
       if (!c.componentId?.startsWith(CANVAS_ENTRY_PREFIX)) continue;
       const id = c.componentId.slice(CANVAS_ENTRY_PREFIX.length);
       (c as { componentId: string }).componentId = 'agent-canvas';
@@ -452,11 +476,14 @@ export const generateExhibitManifestStreaming = async (
     // Canvases: retrieved per objective (code filters by grade, one flash-lite call matches skills) and shown as their
     // own catalog entries. Never blocks the lesson: any failure offers none.
     let canvasOffers = promptOptions?.canvasOffers;
+    let planOffers = promptOptions?.planOffers ?? [];
     if (canvasOffers === undefined) {
       callbacks?.onProgress?.('🧩 Matching hands-on canvases to objectives…');
-      canvasOffers = await canvasCandidates({ topic, gradeLevel, objectives, studentId: promptOptions?.studentId });
+      const found = await practiceCandidates({ topic, gradeLevel, objectives, studentId: promptOptions?.studentId });
+      canvasOffers = found.canvases;
+      planOffers = promptOptions?.planOffers ?? found.plans;
     }
-    const { catalogContext, affordanceLegend } = buildCatalogContext(affordanceTags, withCanvasOffers(UNIVERSAL_CATALOG, canvasOffers, objectives));
+    const { catalogContext, affordanceLegend } = buildCatalogContext(affordanceTags, withCanvasOffers(UNIVERSAL_CATALOG, canvasOffers, objectives, planOffers));
 
     // Within-block ordering rule: the Introduce / Visualize / Apply phase ladder.
     //
@@ -500,9 +527,12 @@ ${objectives.map((obj, i) => `${i + 1}. ${obj.text} [${obj.verb}]${obj.grade ? `
 
     // The canvases offered to this lesson (`withCanvasOffers` lists each one in the catalog). Explained beside deep-dive
     // and practice-studio so the curator learns what job a canvas does.
-    const canvasBlock = !canvasOffers.length ? '' : `CANVASES (catalog ids starting '${CANVAS_ENTRY_PREFIX}', Apply) — hands-on canvases matched to this lesson's objectives: the student operates a small world (drags, places, sets, runs) through 3-5 problems that get harder. Every problem was played to its goal and through a wrong attempt in a browser before it shipped, so they are among the most reliable practice in the catalog. Each canvas entry names the skill it practises and the objective it matched. A canvas matched to an objective is that objective's Apply step, ahead of 'practice-studio': the student builds the answer with their hands. Use 'practice-studio' for the Apply step of the objectives no canvas matched. A specialist manipulative can still be the Visualize step of the same objective. At most one canvas per objective. Use the catalog id exactly as listed (for example '${CANVAS_ENTRY_PREFIX}${canvasOffers[0].entry.id}') and write the intent as the skill the student practises.
+    const planBlock = !planOffers.length ? '' : `PRACTICE SESSIONS (catalog ids starting '${PLAN_PREFIX}', Apply) — practice-studio sessions written and checked before they shipped, matched to this lesson's objectives. A session matched to an objective is that objective's Apply step in place of 'practice-studio', unless a canvas matched the same objective. Use the catalog id exactly as listed (for example '${PLAN_PREFIX}${planOffers[0].plan.id}').
 
 `;
+    const canvasBlock = planBlock + (!canvasOffers.length ? '' : `CANVASES (catalog ids starting '${CANVAS_ENTRY_PREFIX}', Apply) — hands-on canvases matched to this lesson's objectives: the student operates a small world (drags, places, sets, runs) through 3-5 problems that get harder. Every problem was played to its goal and through a wrong attempt in a browser before it shipped, so they are among the most reliable practice in the catalog. Each canvas entry names the skill it practises and the objective it matched. A canvas matched to an objective is that objective's Apply step, ahead of 'practice-studio': the student builds the answer with their hands. Use 'practice-studio' for the Apply step of the objectives no canvas matched. A specialist manipulative can still be the Visualize step of the same objective. At most one canvas per objective. Use the catalog id exactly as listed (for example '${CANVAS_ENTRY_PREFIX}${canvasOffers[0].entry.id}') and write the intent as the skill the student practises.
+
+`);
     const prompt = `You are the Lead Curator designing an educational exhibit using an OBJECTIVE-CENTRIC approach.
 
 ASSIGNMENT: Create a manifest (blueprint) for: "${topic}"
@@ -658,7 +688,7 @@ Return ONLY valid JSON matching the schema.`;
 
     // A `canvas:<id>` pick becomes the host primitive with that canvas, before eval modes resolve against the catalog.
     const placedCanvases = applyCanvasPicks(rawManifest, promptOptions?.studentId);
-    if (canvasOffers.length) console.log(`[manifest] canvases offered ${canvasOffers.map(o => o.entry.id).join(', ')}; placed ${placedCanvases.join(', ') || 'none'}`);
+    if (canvasOffers.length || planOffers.length) console.log(`[manifest] offered ${[...canvasOffers.map(o => o.entry.id), ...planOffers.map(o => `${PLAN_PREFIX}${o.plan.id}`)].join(', ')}; placed ${placedCanvases.join(', ') || 'none'}`);
 
     // Dedicated eval-mode resolution stage — the authoritative selector. Runs one
     // batched call to pick the best mode per multi-mode component (the inline

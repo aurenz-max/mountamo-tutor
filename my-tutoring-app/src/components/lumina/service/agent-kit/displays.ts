@@ -159,7 +159,16 @@ const svgOpen = (w: number, h: number, label: string, maxWidth = w) =>
 
 // ── The first displays ──────────────────────────────────────────────────────
 
-const barStep = (values: number[]) => { const max = Math.max(1, ...values); return max > 50 ? 10 : max > 10 ? 5 : 1; };
+/**
+ * The scale's step: the largest that puts every bar top on a line, with at most 12 lines; else the smallest that fits
+ * 12 lines. 11-23 (rain-graph plan): a step of 5 for every graph from 11 to 50 left bars at 6 and 8 between lines,
+ * so a grade 3 child could not read them off the scale.
+ */
+const barStep = (values: number[]) => {
+  const max = Math.max(1, ...values), lines = (s: number) => Math.ceil(max / s) <= 12;
+  const exact = [100, 50, 20, 10, 5, 2, 1].find(s => lines(s) && values.every(v => Number.isInteger(v / s)));
+  return exact ?? [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(lines) ?? 1000;
+};
 
 function barGraph(d: Of<'bar_graph'>): string {
   const max = Math.max(1, ...d.values);

@@ -1,0 +1,97 @@
+{
+  "id": "pattern-steps",
+  "title": "Tower Pattern",
+  "idea": "In a pattern that adds the same amount each step, step n is the start plus the amount added n - 1 times, because nothing is added before step 1.",
+  "serves": { "grades": ["4"], "objective": "Generate a number pattern that follows a given rule (start at a number, add the same amount each step) and use the rule to find a later step" },
+  "world": {
+    "tower": {
+      "kind": "system",
+      "title": "Build the tower",
+      "parts": [
+        { "id": "start", "label": "Blocks at step 1", "icon": "🧱", "value": "{{st}}" },
+        { "id": "grow", "label": "Blocks added each step", "icon": "➕", "value": "{{ad}}" },
+        { "id": "step", "label": "Step", "icon": "👣", "value": 1, "min": 1, "max": 12 },
+        { "id": "target", "label": "Blocks to reach", "icon": "🎯", "value": "{{tS}}" }
+      ],
+      "rules": [
+        { "id": "jumps", "label": "Steps after step 1", "op": "subtract", "of": ["step", 1] },
+        { "id": "grown", "label": "Blocks added so far", "op": "multiply", "of": ["jumps", "grow"] },
+        { "id": "term", "label": "Blocks at this step", "op": "add", "of": ["start", "grown"] },
+        { "id": "reached", "label": "Reaches the target", "op": "at_least", "of": ["term", "target"] }
+      ],
+      "scene": "<svg viewBox='0 0 320 110' xmlns='http://www.w3.org/2000/svg'><rect x='0' y='100' width='320' height='10' fill='#475569'/><rect x='140' y='26' width='40' height='74' fill='none' stroke='#94a3b8' stroke-dasharray='3 3'/><rect x='140' y='80' width='40' height='20' fill='#b45309'/><g data-bind='step' data-move='0,-6'><rect x='140' y='74' width='40' height='6' fill='#f59e0b'/><text x='196' y='80' font-size='12' fill='#334155'>👣 step</text></g><rect x='60' y='96' width='24' height='4' fill='#64748b'/><g data-bind='grow' data-move='0,-6'><rect x='60' y='90' width='24' height='6' fill='#38bdf8'/><text x='88' y='96' font-size='11' fill='#334155'>➕ each step</text></g><g data-bind='reached' data-show='yes'><text x='160' y='16' fill='#34d399' font-size='13' text-anchor='middle'>The tower reaches the target!</text></g><g data-bind='reached' data-show='no'><text x='160' y='16' fill='#f87171' font-size='13' text-anchor='middle'>Not tall enough yet</text></g></svg>"
+    }
+  },
+  "steps": [
+    {
+      "role": "setup",
+      "draft": {
+        "tier": "easy",
+        "surface": "set",
+        "prompt": "The tower starts with {{st}} blocks and adds {{ad}} blocks each step. Set the first step where it has {{tS}} blocks or more.",
+        "board": { "$use": "tower" },
+        "goal": { "term": { "min": "{{tS}}", "max": "{{tSmax}}" } },
+        "help": { "says": "Here is step 2 worked out: the start, plus one step of blocks.", "add_stimulus": [{ "$use": "tower", "parts": { "step": { "value": 2 } }, "run": true }] },
+        "simplify": { "says": "I moved the tower part of the way.", "board": { "$use": "tower", "parts": { "step": { "value": "{{s1}}" } } } },
+        "why": "The child runs the rule step by step and sees the tower grow by the same amount each time."
+      }
+    },
+    {
+      "role": "predict",
+      "keyFrom": { "part": "step", "rule": "reached" },
+      "draft": {
+        "tier": "medium",
+        "surface": "choose",
+        "prompt": "A new target: {{t}} blocks. Before you build it: which is the first step with {{t}} blocks or more?",
+        "stimulus": [{ "$use": "tower", "parts": { "target": { "value": "{{t}}" }, "step": { "value": 1, "min": null, "max": null } } }],
+        "options": [
+          { "id": "a", "label": "Step {{oa}}", "value": "{{oa}}" },
+          { "id": "b", "label": "Step {{ob}}", "value": "{{ob}}" },
+          { "id": "c", "label": "Step {{oc}}", "value": "{{oc}}" },
+          { "id": "d", "label": "Step {{od}}", "value": "{{od}}" }
+        ],
+        "misconceptions": {
+          "a": "That counts the times blocks are added, not the steps. Step 1 already has blocks before anything is added.",
+          "b": "Look again: is an earlier step already tall enough?",
+          "c": "That is past the first step that reaches the target.",
+          "d": "That forgets the blocks the tower starts with."
+        },
+        "help": { "says": "Here is step 2 worked out. Each step adds the same blocks to the step before.", "add_stimulus": [{ "$use": "tower", "parts": { "target": { "value": "{{t}}" }, "step": { "value": 2 } }, "run": true }] },
+        "simplify": { "says": "One of these is out.", "remove_options": ["d"] },
+        "why": "The child uses the rule to find a later step without building every step; the classic slip counts additions instead of steps."
+      }
+    },
+    {
+      "role": "test",
+      "draft": {
+        "tier": "medium",
+        "surface": "set",
+        "prompt": "Test it. Set the first step where the tower has {{t}} blocks or more.",
+        "board": { "$use": "tower", "parts": { "target": { "value": "{{t}}" } } },
+        "goal": { "term": { "min": "{{t}}", "max": "{{tmax}}" } },
+        "help": { "says": "Here is step 2 worked out. Count on by the blocks added each step.", "add_stimulus": [{ "$use": "tower", "parts": { "target": { "value": "{{t}}" }, "step": { "value": 2 } }, "run": true }] },
+        "simplify": { "says": "I moved the tower to a step just short. Run it and look.", "board": { "$use": "tower", "parts": { "target": { "value": "{{t}}" }, "step": { "value": "{{s3}}" } } } },
+        "why": "The prediction played out on the same tower: one step short shows the blocks just under the target."
+      }
+    },
+    {
+      "role": "harder",
+      "draft": {
+        "tier": "hard",
+        "surface": "set",
+        "prompt": "Change the rule instead. The tower still starts with {{st}} blocks. How many blocks must be added each step so that step {{n4}} has exactly {{t4}} blocks?",
+        "board": { "$use": "tower", "parts": { "grow": { "value": 1, "min": 1, "max": 9 }, "step": { "value": "{{n4}}", "min": null, "max": null }, "target": { "value": "{{t4}}" } } },
+        "goal": { "term": "{{t4}}" },
+        "help": { "says": "Here is the rule with 1 block each step, worked out. Step {{n4}} adds the blocks {{j4}} times.", "add_stimulus": [{ "$use": "tower", "parts": { "grow": { "value": 1, "min": 1, "max": 9 }, "step": { "value": "{{n4}}", "min": null, "max": null }, "target": { "value": "{{t4}}" } }, "run": true }] },
+        "simplify": { "says": "I made the rule bigger part of the way.", "board": { "$use": "tower", "parts": { "grow": { "value": "{{g4s}}", "min": 1, "max": 9 }, "step": { "value": "{{n4}}", "min": null, "max": null }, "target": { "value": "{{t4}}" } } } },
+        "why": "The rule run backwards: the step and the total are fixed, so the amount added each step is what has to change."
+      }
+    }
+  ],
+  "problems": [
+    { "st": 7, "ad": 3, "tS": 16, "tSmax": 18, "s1": 2, "t": 22, "tmax": 24, "oa": 5, "ob": 6, "oc": 7, "od": 8, "s3": 5, "n4": 5, "j4": 4, "t4": 27, "g4s": 3 },
+    { "st": 9, "ad": 2, "tS": 15, "tSmax": 16, "s1": 2, "t": 21, "tmax": 22, "oa": 6, "ob": 7, "oc": 8, "od": 11, "s3": 6, "n4": 6, "j4": 5, "t4": 29, "g4s": 2 },
+    { "st": 13, "ad": 4, "tS": 21, "tSmax": 24, "s1": 2, "t": 27, "tmax": 30, "oa": 4, "ob": 5, "oc": 6, "od": 7, "s3": 4, "n4": 4, "j4": 3, "t4": 31, "g4s": 4 },
+    { "st": 20, "ad": 6, "tS": 38, "tSmax": 43, "s1": 2, "t": 30, "tmax": 35, "oa": 2, "ob": 3, "oc": 4, "od": 5, "s3": 2, "n4": 5, "j4": 4, "t4": 32, "g4s": 2 }
+  ]
+}

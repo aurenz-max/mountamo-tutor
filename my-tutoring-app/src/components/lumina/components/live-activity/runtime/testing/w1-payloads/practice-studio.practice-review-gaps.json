@@ -1,0 +1,996 @@
+{
+ "source": "qa/tutor-reports/practice-studio-runtime-practice-review-gaps-payload-2026-11-23.json",
+ "primitiveId": "practice-studio",
+ "evalMode": "practice",
+ "data": {
+  "title": "Bar Graph Compare and Total",
+  "description": "Use bar heights to find the difference between categories or combine them into a total.",
+  "gradeBand": "grade 2",
+  "challengeType": "practice",
+  "challenges": [
+   {
+    "id": "studio-1",
+    "surface": "set",
+    "prompt": "Set the last bar to show how many more votes Apples got than Oranges.",
+    "stimulus": [],
+    "options": [],
+    "board": {
+     "kind": "bar_graph",
+     "title": "Favorite Fruits",
+     "y_label": "Votes",
+     "labels": [
+      "Apples",
+      "Oranges",
+      "How Many More"
+     ],
+     "values": [
+      7,
+      4,
+      0
+     ]
+    },
+    "controls": [
+     {
+      "field": "values[2]",
+      "label": "How Many More",
+      "min": 0,
+      "max": 10,
+      "step": 1
+     }
+    ],
+    "setGoal": {
+     "values[2]": 3
+    },
+    "key": "",
+    "tier": "easy",
+    "difficulty": {
+     "band": "easy",
+     "score": 1.15,
+     "reasons": [
+      "3 changes to make +0.75",
+      "reading a graph, number line or table +0.4"
+     ]
+    },
+    "levers": [
+     {
+      "id": "help_1",
+      "kind": "help",
+      "when": "the learner misses once or is stuck",
+      "says": "Apples has 7 and Oranges has 4. Count up from 4 to 7 to find how many more.",
+      "item": {
+       "id": "studio-1-help_1",
+       "surface": "set",
+       "prompt": "Set the last bar to show how many more votes Apples got than Oranges.",
+       "stimulus": [
+        {
+         "kind": "number_line",
+         "min": 0,
+         "max": 8,
+         "step": 1,
+         "marks": [
+          {
+           "value": 4,
+           "label": "Oranges: 4"
+          },
+          {
+           "value": 7,
+           "label": "Apples: 7"
+          }
+         ]
+        }
+       ],
+       "options": [],
+       "board": {
+        "kind": "bar_graph",
+        "title": "Favorite Fruits",
+        "y_label": "Votes",
+        "labels": [
+         "Apples",
+         "Oranges",
+         "How Many More"
+        ],
+        "values": [
+         7,
+         4,
+         0
+        ]
+       },
+       "controls": [
+        {
+         "field": "values[2]",
+         "label": "How Many More",
+         "min": 0,
+         "max": 10,
+         "step": 1
+        }
+       ],
+       "setGoal": {
+        "values[2]": 3
+       },
+       "key": "",
+       "tier": "easy",
+       "difficulty": {
+        "band": "medium",
+        "score": 1.55,
+        "reasons": [
+         "3 changes to make +0.75",
+         "reading a graph, number line or table +0.4",
+         "reading a graph, number line or table +0.4"
+        ]
+       }
+      }
+     },
+     {
+      "id": "simpler_1",
+      "kind": "simplify",
+      "when": "the learner misses twice",
+      "says": "Start at 2. Tap up once more to reach the difference.",
+      "item": {
+       "id": "studio-1-simpler_1",
+       "surface": "set",
+       "prompt": "Set the last bar to show how many more votes Apples got than Oranges.",
+       "stimulus": [],
+       "options": [],
+       "board": {
+        "kind": "bar_graph",
+        "title": "Favorite Fruits",
+        "y_label": "Votes",
+        "labels": [
+         "Apples",
+         "Oranges",
+         "How Many More"
+        ],
+        "values": [
+         7,
+         4,
+         2
+        ]
+       },
+       "controls": [
+        {
+         "field": "values[2]",
+         "label": "How Many More",
+         "min": 0,
+         "max": 10,
+         "step": 1
+        }
+       ],
+       "setGoal": {
+        "values[2]": 3
+       },
+       "key": "",
+       "tier": "easy",
+       "difficulty": {
+        "band": "easy",
+        "score": 0.65,
+        "reasons": [
+         "1 change to make +0.25",
+         "reading a graph, number line or table +0.4"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "studio-2",
+    "surface": "set",
+    "prompt": "Move the slider to show how many soccer balls and basketballs there are in all.",
+    "stimulus": [
+     {
+      "kind": "bar_graph",
+      "title": "Gym Balls",
+      "y_label": "Count",
+      "labels": [
+       "Soccer",
+       "Basketball"
+      ],
+      "values": [
+       6,
+       5
+      ]
+     }
+    ],
+    "options": [],
+    "board": {
+     "kind": "number_line",
+     "min": 0,
+     "max": 15,
+     "step": 1,
+     "marks": [
+      {
+       "value": 0,
+       "label": "Total"
+      }
+     ]
+    },
+    "controls": [
+     {
+      "field": "marks[0].value",
+      "label": "Total",
+      "min": 0,
+      "max": 15,
+      "step": 1
+     }
+    ],
+    "setGoal": {
+     "marks[0].value": 11
+    },
+    "key": "",
+    "tier": "medium",
+    "difficulty": {
+     "band": "medium",
+     "score": 2.3,
+     "reasons": [
+      "11 changes to make +1.5",
+      "reading a graph, number line or table +0.4",
+      "reading a graph, number line or table +0.4"
+     ]
+    },
+    "levers": [
+     {
+      "id": "help_1",
+      "kind": "help",
+      "when": "the learner misses once or is stuck",
+      "says": "Soccer has 6 and Basketball has 5. Add 6 and 5 to find how many in all.",
+      "item": {
+       "id": "studio-2-help_1",
+       "surface": "set",
+       "prompt": "Move the slider to show how many soccer balls and basketballs there are in all.",
+       "stimulus": [
+        {
+         "kind": "bar_graph",
+         "title": "Gym Balls",
+         "y_label": "Count",
+         "labels": [
+          "Soccer",
+          "Basketball"
+         ],
+         "values": [
+          6,
+          5
+         ]
+        },
+        {
+         "kind": "ten_frame",
+         "filled": 11,
+         "frames": 2,
+         "second": 5
+        }
+       ],
+       "options": [],
+       "board": {
+        "kind": "number_line",
+        "min": 0,
+        "max": 15,
+        "step": 1,
+        "marks": [
+         {
+          "value": 0,
+          "label": "Total"
+         }
+        ]
+       },
+       "controls": [
+        {
+         "field": "marks[0].value",
+         "label": "Total",
+         "min": 0,
+         "max": 15,
+         "step": 1
+        }
+       ],
+       "setGoal": {
+        "marks[0].value": 11
+       },
+       "key": "",
+       "tier": "medium",
+       "difficulty": {
+        "band": "medium",
+        "score": 2.3,
+        "reasons": [
+         "11 changes to make +1.5",
+         "reading a graph, number line or table +0.4",
+         "reading a graph, number line or table +0.4"
+        ]
+       }
+      }
+     },
+     {
+      "id": "simpler_1",
+      "kind": "simplify",
+      "when": "the learner misses twice",
+      "says": "Here is 6 for Soccer. Move 5 more steps to add Basketball.",
+      "item": {
+       "id": "studio-2-simpler_1",
+       "surface": "set",
+       "prompt": "Move the slider to show how many soccer balls and basketballs there are in all.",
+       "stimulus": [
+        {
+         "kind": "bar_graph",
+         "title": "Gym Balls",
+         "y_label": "Count",
+         "labels": [
+          "Soccer",
+          "Basketball"
+         ],
+         "values": [
+          6,
+          5
+         ]
+        }
+       ],
+       "options": [],
+       "board": {
+        "kind": "number_line",
+        "min": 0,
+        "max": 15,
+        "step": 1,
+        "marks": [
+         {
+          "value": 6,
+          "label": "Total"
+         }
+        ]
+       },
+       "controls": [
+        {
+         "field": "marks[0].value",
+         "label": "Total",
+         "min": 0,
+         "max": 15,
+         "step": 1
+        }
+       ],
+       "setGoal": {
+        "marks[0].value": 11
+       },
+       "key": "",
+       "tier": "medium",
+       "difficulty": {
+        "band": "medium",
+        "score": 2.05,
+        "reasons": [
+         "5 changes to make +1.25",
+         "reading a graph, number line or table +0.4",
+         "reading a graph, number line or table +0.4"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "studio-3",
+    "surface": "set",
+    "prompt": "Set the last bar to show how many more books Leo read than Sam.",
+    "stimulus": [],
+    "options": [],
+    "board": {
+     "kind": "bar_graph",
+     "title": "Books Read This Week",
+     "y_label": "Books",
+     "labels": [
+      "Leo",
+      "Maya",
+      "Sam",
+      "How Many More"
+     ],
+     "values": [
+      8,
+      3,
+      6,
+      0
+     ]
+    },
+    "controls": [
+     {
+      "field": "values[3]",
+      "label": "How Many More",
+      "min": 0,
+      "max": 10,
+      "step": 1
+     }
+    ],
+    "setGoal": {
+     "values[3]": 2
+    },
+    "key": "",
+    "tier": "medium",
+    "difficulty": {
+     "band": "easy",
+     "score": 0.9,
+     "reasons": [
+      "2 changes to make +0.5",
+      "reading a graph, number line or table +0.4"
+     ]
+    },
+    "levers": [
+     {
+      "id": "help_1",
+      "kind": "help",
+      "when": "the learner misses once or is stuck",
+      "says": "Find Leo's bar at 8 and Sam's bar at 6. Subtract 6 from 8 to find how many more.",
+      "item": {
+       "id": "studio-3-help_1",
+       "surface": "set",
+       "prompt": "Set the last bar to show how many more books Leo read than Sam.",
+       "stimulus": [
+        {
+         "kind": "number_line",
+         "min": 0,
+         "max": 10,
+         "step": 1,
+         "marks": [
+          {
+           "value": 6,
+           "label": "Sam: 6"
+          },
+          {
+           "value": 8,
+           "label": "Leo: 8"
+          }
+         ]
+        }
+       ],
+       "options": [],
+       "board": {
+        "kind": "bar_graph",
+        "title": "Books Read This Week",
+        "y_label": "Books",
+        "labels": [
+         "Leo",
+         "Maya",
+         "Sam",
+         "How Many More"
+        ],
+        "values": [
+         8,
+         3,
+         6,
+         0
+        ]
+       },
+       "controls": [
+        {
+         "field": "values[3]",
+         "label": "How Many More",
+         "min": 0,
+         "max": 10,
+         "step": 1
+        }
+       ],
+       "setGoal": {
+        "values[3]": 2
+       },
+       "key": "",
+       "tier": "medium",
+       "difficulty": {
+        "band": "easy",
+        "score": 1.3,
+        "reasons": [
+         "2 changes to make +0.5",
+         "reading a graph, number line or table +0.4",
+         "reading a graph, number line or table +0.4"
+        ]
+       }
+      }
+     },
+     {
+      "id": "simpler_1",
+      "kind": "simplify",
+      "when": "the learner misses twice",
+      "says": "Start at 1. Tap up once more to reach the difference between 8 and 6.",
+      "item": {
+       "id": "studio-3-simpler_1",
+       "surface": "set",
+       "prompt": "Set the last bar to show how many more books Leo read than Sam.",
+       "stimulus": [],
+       "options": [],
+       "board": {
+        "kind": "bar_graph",
+        "title": "Books Read This Week",
+        "y_label": "Books",
+        "labels": [
+         "Leo",
+         "Maya",
+         "Sam",
+         "How Many More"
+        ],
+        "values": [
+         8,
+         3,
+         6,
+         1
+        ]
+       },
+       "controls": [
+        {
+         "field": "values[3]",
+         "label": "How Many More",
+         "min": 0,
+         "max": 10,
+         "step": 1
+        }
+       ],
+       "setGoal": {
+        "values[3]": 2
+       },
+       "key": "",
+       "tier": "medium",
+       "difficulty": {
+        "band": "easy",
+        "score": 0.65,
+        "reasons": [
+         "1 change to make +0.25",
+         "reading a graph, number line or table +0.4"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "studio-4",
+    "surface": "set",
+    "prompt": "Move the slider to show how many Oak, Pine, and Maple trees were planted in all.",
+    "stimulus": [
+     {
+      "kind": "bar_graph",
+      "title": "Trees Planted in Park",
+      "y_label": "Trees",
+      "labels": [
+       "Oak",
+       "Pine",
+       "Maple",
+       "Birch"
+      ],
+      "values": [
+       6,
+       5,
+       7,
+       3
+      ]
+     }
+    ],
+    "options": [],
+    "board": {
+     "kind": "number_line",
+     "min": 0,
+     "max": 22,
+     "step": 1,
+     "marks": [
+      {
+       "value": 0,
+       "label": "Total"
+      }
+     ]
+    },
+    "controls": [
+     {
+      "field": "marks[0].value",
+      "label": "Total",
+      "min": 0,
+      "max": 22,
+      "step": 1
+     }
+    ],
+    "setGoal": {
+     "marks[0].value": 18
+    },
+    "key": "",
+    "tier": "hard",
+    "difficulty": {
+     "band": "medium",
+     "score": 2.3,
+     "reasons": [
+      "18 changes to make +1.5",
+      "reading a graph, number line or table +0.4",
+      "reading a graph, number line or table +0.4"
+     ]
+    },
+    "levers": [
+     {
+      "id": "help_1",
+      "kind": "help",
+      "when": "the learner misses once or is stuck",
+      "says": "Look at Oak (6), Pine (5), and Maple (7). Add those three categories together.",
+      "item": {
+       "id": "studio-4-help_1",
+       "surface": "set",
+       "prompt": "Move the slider to show how many Oak, Pine, and Maple trees were planted in all.",
+       "stimulus": [
+        {
+         "kind": "bar_graph",
+         "title": "Trees Planted in Park",
+         "y_label": "Trees",
+         "labels": [
+          "Oak",
+          "Pine",
+          "Maple",
+          "Birch"
+         ],
+         "values": [
+          6,
+          5,
+          7,
+          3
+         ]
+        },
+        {
+         "kind": "table",
+         "headers": [
+          "Tree",
+          "Count"
+         ],
+         "rows": [
+          [
+           "Oak",
+           "6"
+          ],
+          [
+           "Pine",
+           "5"
+          ],
+          [
+           "Maple",
+           "7"
+          ]
+         ]
+        }
+       ],
+       "options": [],
+       "board": {
+        "kind": "number_line",
+        "min": 0,
+        "max": 22,
+        "step": 1,
+        "marks": [
+         {
+          "value": 0,
+          "label": "Total"
+         }
+        ]
+       },
+       "controls": [
+        {
+         "field": "marks[0].value",
+         "label": "Total",
+         "min": 0,
+         "max": 22,
+         "step": 1
+        }
+       ],
+       "setGoal": {
+        "marks[0].value": 18
+       },
+       "key": "",
+       "tier": "hard",
+       "difficulty": {
+        "band": "medium",
+        "score": 2.3,
+        "reasons": [
+         "18 changes to make +1.5",
+         "reading a graph, number line or table +0.4",
+         "reading a graph, number line or table +0.4"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "agentDebug": {
+   "run": {
+    "author": "PracticeStudio",
+    "loop": "item",
+    "seconds": 138,
+    "costUsd": 0.0731,
+    "items": 4,
+    "rounds": 0,
+    "look": {
+     "ran": true,
+     "looked": 4,
+     "unread": 0,
+     "screenshots": 4,
+     "problems": 3
+    },
+    "displays": {
+     "offered": [
+      "svg",
+      "bar_graph",
+      "chart",
+      "number_line",
+      "table",
+      "text",
+      "passage",
+      "clock",
+      "base_ten",
+      "pattern_blocks",
+      "ten_frame",
+      "array",
+      "coins",
+      "shares",
+      "pictograph",
+      "timeline",
+      "flow",
+      "map",
+      "cell",
+      "zoom",
+      "food_web",
+      "system"
+     ],
+     "used": {
+      "bar_graph": 4,
+      "number_line": 2
+     }
+    }
+   },
+   "evidence": {
+    "spec": {
+     "act": "set",
+     "on": "a comparison bar or total-quantity slider alongside the given bar graph",
+     "credit": "the bar or slider is adjusted to the exact difference ('how many more') or sum ('how many in all') of the specified graph categories",
+     "notCredit": "the value matches only a single category's height or an incorrect calculation from the graph data",
+     "observed": true
+    },
+    "items": 4,
+    "met": 4,
+    "gaps": [],
+    "unsupported": null
+   },
+   "variant": "full",
+   "model": {
+    "requested": "gemini-flash-latest",
+    "served": "gemini-3.8-flash"
+   },
+   "seconds": 138,
+   "costUsd": 0.0731,
+   "items": [
+    {
+     "id": "studio-1",
+     "surface": "set",
+     "tier": "easy",
+     "computed": "easy",
+     "tierMiss": false,
+     "solver": "easy",
+     "rounds": 0,
+     "changed": false,
+     "kept": true,
+     "blocking": [],
+     "advisory": [],
+     "evidenceGap": null,
+     "refusedLevers": [],
+     "drawnByHand": [],
+     "seconds": 6,
+     "costUsd": 0.0025
+    },
+    {
+     "id": "studio-2",
+     "surface": "set",
+     "tier": "medium",
+     "computed": "medium",
+     "tierMiss": false,
+     "solver": "easy",
+     "rounds": 0,
+     "changed": false,
+     "kept": true,
+     "blocking": [],
+     "advisory": [
+      "you aimed at medium; a solver rated it easy for this grade. Reach medium through structure (closer wrong options, a misconception trap, more steps), not more reading."
+     ],
+     "evidenceGap": null,
+     "refusedLevers": [],
+     "drawnByHand": [],
+     "seconds": 9,
+     "costUsd": 0.0033
+    },
+    {
+     "id": "studio-3",
+     "surface": "set",
+     "tier": "medium",
+     "computed": "easy",
+     "tierMiss": true,
+     "solver": "easy",
+     "rounds": 0,
+     "changed": false,
+     "kept": true,
+     "blocking": [],
+     "advisory": [
+      "you aimed at medium; a solver rated it easy for this grade. Reach medium through structure (closer wrong options, a misconception trap, more steps), not more reading."
+     ],
+     "evidenceGap": null,
+     "refusedLevers": [],
+     "drawnByHand": [],
+     "seconds": 7,
+     "costUsd": 0.0029
+    },
+    {
+     "id": "studio-4",
+     "surface": "set",
+     "tier": "hard",
+     "computed": "medium",
+     "tierMiss": true,
+     "solver": "medium",
+     "rounds": 0,
+     "changed": false,
+     "kept": true,
+     "blocking": [],
+     "advisory": [
+      "you aimed at hard; a solver rated it medium for this grade. Reach hard through structure (closer wrong options, a misconception trap, more steps), not more reading."
+     ],
+     "evidenceGap": null,
+     "refusedLevers": [
+      "simplify: it is not easier by the computed difficulty"
+     ],
+     "drawnByHand": [],
+     "seconds": 8,
+     "costUsd": 0.0038
+    }
+   ],
+   "events": [
+    {
+     "seconds": 10,
+     "stage": "write",
+     "level": "info",
+     "text": "evidence planned from the objective: set, credit when the bar or slider is adjusted to the exact difference ('how many more') or sum ('how many in all') of the specified graph categories",
+     "costUsd": 0.0035
+    },
+    {
+     "seconds": 10,
+     "stage": "write",
+     "level": "info",
+     "text": "the author is writing 4 items (easy, medium, medium, hard)",
+     "costUsd": 0.0035
+    },
+    {
+     "seconds": 130,
+     "stage": "write",
+     "level": "info",
+     "text": "wrote 4 items in 120s (20472 tokens: 2089 output, 12966 thinking)",
+     "costUsd": 0.064
+    },
+    {
+     "seconds": 130,
+     "stage": "look",
+     "level": "info",
+     "text": "first look (set, easy)",
+     "costUsd": 0.064,
+     "item": 1
+    },
+    {
+     "seconds": 130,
+     "stage": "look",
+     "level": "info",
+     "text": "first look (set, medium)",
+     "costUsd": 0.064,
+     "item": 2
+    },
+    {
+     "seconds": 130,
+     "stage": "look",
+     "level": "info",
+     "text": "first look (set, medium)",
+     "costUsd": 0.064,
+     "item": 3
+    },
+    {
+     "seconds": 130,
+     "stage": "look",
+     "level": "info",
+     "text": "first look (set, hard)",
+     "costUsd": 0.064,
+     "item": 4
+    },
+    {
+     "seconds": 136,
+     "stage": "look",
+     "level": "info",
+     "text": "screenshot 1.2s, solve 5.1s. solver agreed with the key. No problems.",
+     "costUsd": 0.0665,
+     "item": 1
+    },
+    {
+     "seconds": 136,
+     "stage": "item",
+     "level": "info",
+     "text": "kept after 0 round(s), 2 lever(s), 0 advisory note(s) left, 6s",
+     "costUsd": 0.0665,
+     "item": 1
+    },
+    {
+     "seconds": 136,
+     "stage": "look",
+     "level": "info",
+     "text": "screenshot 1.3s, solve 5.4s. solver agreed with the key. 0 blocking, 1 advisory. First: you aimed at medium; a solver rated it easy for this grade. Reach medium through structure (closer wrong options, a misconception trap, more steps), not\u2026",
+     "costUsd": 0.0694,
+     "item": 3
+    },
+    {
+     "seconds": 136,
+     "stage": "revise",
+     "level": "warn",
+     "text": "stopped after 0 round(s): no time left for another inside the 140s budget",
+     "costUsd": 0.0694,
+     "item": 3
+    },
+    {
+     "seconds": 136,
+     "stage": "item",
+     "level": "info",
+     "text": "kept after 0 round(s), 2 lever(s), 1 advisory note(s) left, 7s",
+     "costUsd": 0.0694,
+     "item": 3
+    },
+    {
+     "seconds": 137,
+     "stage": "look",
+     "level": "info",
+     "text": "screenshot 1.3s, solve 6.5s. solver agreed with the key. 0 blocking, 1 advisory. First: you aimed at hard; a solver rated it medium for this grade. Reach hard through structure (closer wrong options, a misconception trap, more steps), not m\u2026",
+     "costUsd": 0.0732,
+     "item": 4
+    },
+    {
+     "seconds": 137,
+     "stage": "revise",
+     "level": "warn",
+     "text": "stopped after 0 round(s): no time left for another inside the 140s budget",
+     "costUsd": 0.0732,
+     "item": 4
+    },
+    {
+     "seconds": 137,
+     "stage": "item",
+     "level": "info",
+     "text": "kept after 0 round(s), 1 lever(s), 1 advisory note(s) left, 8s",
+     "costUsd": 0.0732,
+     "item": 4
+    },
+    {
+     "seconds": 138,
+     "stage": "look",
+     "level": "info",
+     "text": "screenshot 1.3s, solve 7.4s. solver agreed with the key. 0 blocking, 1 advisory. First: you aimed at medium; a solver rated it easy for this grade. Reach medium through structure (closer wrong options, a misconception trap, more steps), not\u2026",
+     "costUsd": 0.0765,
+     "item": 2
+    },
+    {
+     "seconds": 138,
+     "stage": "revise",
+     "level": "warn",
+     "text": "stopped after 0 round(s): no time left for another inside the 140s budget",
+     "costUsd": 0.0765,
+     "item": 2
+    },
+    {
+     "seconds": 138,
+     "stage": "item",
+     "level": "info",
+     "text": "kept after 0 round(s), 2 lever(s), 1 advisory note(s) left, 9s",
+     "costUsd": 0.0765,
+     "item": 2
+    },
+    {
+     "seconds": 138,
+     "stage": "run",
+     "level": "info",
+     "text": "kept 4 of 4 items in 138s, about $0.07",
+     "costUsd": 0.0765
+    },
+    {
+     "seconds": 138,
+     "stage": "run",
+     "level": "info",
+     "text": "evidence: 4 of 4 items collect it",
+     "costUsd": 0.0765
+    }
+   ],
+   "tiers": [
+    "easy",
+    "medium",
+    "medium",
+    "hard"
+   ]
+  }
+ }
+}

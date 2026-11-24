@@ -39,14 +39,15 @@ ${evidence ? `${evidencePrompt(evidence)}\n` : ''}Every item practises this obje
 
 export async function generatePracticeStudio(gctx: GenerationContext): Promise<PracticeStudioData> {
   const raw = (gctx.raw ?? {}) as { seed?: number; reviewBench?: unknown; withoutDisplays?: unknown; evidence?: unknown; plan?: unknown; problem?: unknown };
-  // Tester only (PROTOTYPE): a studio plan written offline, filled by code with no model call.
-  if (typeof raw.plan === 'string') {
-    const plan = studioPlan(raw.plan);
-    if (!plan) throw new Error(`Practice studio: no studio plan "${raw.plan}"`);
+  // A studio plan (USER 11-23): the curator picked a `plan:<id>` the lesson's candidate call matched (`canvasCandidates.ts`),
+  // or the tester named one. Code fills it with no author call. A plan that fails its checks falls back to the live author.
+  const plan = typeof raw.plan === 'string' ? studioPlan(raw.plan) : undefined;
+  if (typeof raw.plan === 'string' && !plan) throw new Error(`Practice studio: no studio plan "${raw.plan}"`);
+  if (plan) {
     const problem = Number.isInteger(raw.problem) ? Number(raw.problem) : Math.floor(Math.random() * plan.problems.length);
     const filled = fillPlan(plan, problem, Number(raw.seed) || Math.floor(Math.random() * 2 ** 31));
-    if (filled.problems.length) throw new Error(`Studio plan ${plan.id} problem ${problem + 1} fails its checks: ${filled.problems.join('; ')}`);
-    return filled.data;
+    if (!filled.problems.length) return { ...filled.data, agentDebug: { ...filled.data.agentDebug, servedBy: 'plan' } };
+    console.warn(`[PracticeStudio] plan ${plan.id} problem ${problem + 1} fails its checks, the live author writes the session: ${filled.problems.join('; ')}`);
   }
   // The lesson's spec (written per objective by the curator brief, stamped by the manifest flatten) wins; a tester
   // still sends one on the item's config.

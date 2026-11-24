@@ -1,0 +1,1432 @@
+{
+ "source": "qa/tutor-reports/practice-studio-runtime-practice-plan-route-payload-2026-11-23.json",
+ "primitiveId": "practice-studio",
+ "evalMode": "practice",
+ "data": {
+  "title": "Lift the Rock",
+  "description": "A lever trades distance for force: a push further from the middle, or a load closer to it, lifts more.",
+  "gradeBand": "4",
+  "challengeType": "practice",
+  "challenges": [
+   {
+    "id": "plan-1",
+    "surface": "set",
+    "prompt": "The rock weighs 10. Use the lever to lift it.",
+    "stimulus": [],
+    "options": [],
+    "board": {
+     "kind": "system",
+     "title": "Lift the rock",
+     "parts": [
+      {
+       "id": "push",
+       "label": "Your push",
+       "icon": "\u270b",
+       "value": 3,
+       "min": 1,
+       "max": 6
+      },
+      {
+       "id": "push_arm",
+       "label": "Push distance",
+       "value": 3,
+       "unit": "blocks",
+       "min": 1,
+       "max": 6
+      },
+      {
+       "id": "rock",
+       "label": "Rock weight",
+       "icon": "\ud83e\udea8",
+       "value": 10
+      },
+      {
+       "id": "rock_arm",
+       "label": "Rock distance",
+       "value": 2,
+       "unit": "blocks"
+      }
+     ],
+     "rules": [
+      {
+       "id": "push_turn",
+       "label": "Turning from your push",
+       "op": "multiply",
+       "of": [
+        "push",
+        "push_arm"
+       ]
+      },
+      {
+       "id": "rock_turn",
+       "label": "Turning from the rock",
+       "op": "multiply",
+       "of": [
+        "rock",
+        "rock_arm"
+       ]
+      },
+      {
+       "id": "lifts",
+       "label": "The rock lifts",
+       "op": "at_least",
+       "of": [
+        "push_turn",
+        "rock_turn"
+       ]
+      }
+     ],
+     "scene": "<svg viewBox='0 0 320 110' xmlns='http://www.w3.org/2000/svg'><polygon points='160,80 146,102 174,102' fill='#94a3b8'/><rect x='24' y='74' width='272' height='6' rx='3' fill='#b45309'/><g data-bind='rock_arm' data-move='-22,0'><circle cx='160' cy='60' r='14' fill='#64748b'/></g><g data-bind='push_arm' data-move='22,0'><text x='160' y='68' font-size='22' text-anchor='middle'>\u270b</text></g><g data-bind='lifts' data-show='yes'><text x='160' y='22' fill='#34d399' font-size='14' text-anchor='middle'>The rock lifts!</text></g><g data-bind='lifts' data-show='no'><text x='160' y='22' fill='#f87171' font-size='14' text-anchor='middle'>The rock stays down</text></g></svg>"
+    },
+    "setGoal": {
+     "lifts": true
+    },
+    "key": "",
+    "tier": "easy",
+    "difficulty": {
+     "band": "medium",
+     "score": 1.85,
+     "reasons": [
+      "3 changes to make +0.75",
+      "working out 3 results of a model from its parts +1.1"
+     ]
+    },
+    "levers": [
+     {
+      "id": "help_1",
+      "kind": "help",
+      "when": "the learner misses once or is stuck",
+      "says": "Look at the model worked out: each side's turning is how hard times how far from the middle. Your side has to turn at least as much as the rock's.",
+      "item": {
+       "id": "plan-1-help_1",
+       "surface": "set",
+       "prompt": "The rock weighs 10. Use the lever to lift it.",
+       "stimulus": [
+        {
+         "kind": "system",
+         "title": "Lift the rock",
+         "parts": [
+          {
+           "id": "push",
+           "label": "Your push",
+           "icon": "\u270b",
+           "value": 3,
+           "min": 1,
+           "max": 6
+          },
+          {
+           "id": "push_arm",
+           "label": "Push distance",
+           "value": 3,
+           "unit": "blocks",
+           "min": 1,
+           "max": 6
+          },
+          {
+           "id": "rock",
+           "label": "Rock weight",
+           "icon": "\ud83e\udea8",
+           "value": 10
+          },
+          {
+           "id": "rock_arm",
+           "label": "Rock distance",
+           "value": 2,
+           "unit": "blocks"
+          }
+         ],
+         "rules": [
+          {
+           "id": "push_turn",
+           "label": "Turning from your push",
+           "op": "multiply",
+           "of": [
+            "push",
+            "push_arm"
+           ]
+          },
+          {
+           "id": "rock_turn",
+           "label": "Turning from the rock",
+           "op": "multiply",
+           "of": [
+            "rock",
+            "rock_arm"
+           ]
+          },
+          {
+           "id": "lifts",
+           "label": "The rock lifts",
+           "op": "at_least",
+           "of": [
+            "push_turn",
+            "rock_turn"
+           ]
+          }
+         ],
+         "scene": "<svg viewBox='0 0 320 110' xmlns='http://www.w3.org/2000/svg'><polygon points='160,80 146,102 174,102' fill='#94a3b8'/><rect x='24' y='74' width='272' height='6' rx='3' fill='#b45309'/><g data-bind='rock_arm' data-move='-22,0'><circle cx='160' cy='60' r='14' fill='#64748b'/></g><g data-bind='push_arm' data-move='22,0'><text x='160' y='68' font-size='22' text-anchor='middle'>\u270b</text></g><g data-bind='lifts' data-show='yes'><text x='160' y='22' fill='#34d399' font-size='14' text-anchor='middle'>The rock lifts!</text></g><g data-bind='lifts' data-show='no'><text x='160' y='22' fill='#f87171' font-size='14' text-anchor='middle'>The rock stays down</text></g></svg>",
+         "run": true
+        }
+       ],
+       "options": [],
+       "board": {
+        "kind": "system",
+        "title": "Lift the rock",
+        "parts": [
+         {
+          "id": "push",
+          "label": "Your push",
+          "icon": "\u270b",
+          "value": 3,
+          "min": 1,
+          "max": 6
+         },
+         {
+          "id": "push_arm",
+          "label": "Push distance",
+          "value": 3,
+          "unit": "blocks",
+          "min": 1,
+          "max": 6
+         },
+         {
+          "id": "rock",
+          "label": "Rock weight",
+          "icon": "\ud83e\udea8",
+          "value": 10
+         },
+         {
+          "id": "rock_arm",
+          "label": "Rock distance",
+          "value": 2,
+          "unit": "blocks"
+         }
+        ],
+        "rules": [
+         {
+          "id": "push_turn",
+          "label": "Turning from your push",
+          "op": "multiply",
+          "of": [
+           "push",
+           "push_arm"
+          ]
+         },
+         {
+          "id": "rock_turn",
+          "label": "Turning from the rock",
+          "op": "multiply",
+          "of": [
+           "rock",
+           "rock_arm"
+          ]
+         },
+         {
+          "id": "lifts",
+          "label": "The rock lifts",
+          "op": "at_least",
+          "of": [
+           "push_turn",
+           "rock_turn"
+          ]
+         }
+        ],
+        "scene": "<svg viewBox='0 0 320 110' xmlns='http://www.w3.org/2000/svg'><polygon points='160,80 146,102 174,102' fill='#94a3b8'/><rect x='24' y='74' width='272' height='6' rx='3' fill='#b45309'/><g data-bind='rock_arm' data-move='-22,0'><circle cx='160' cy='60' r='14' fill='#64748b'/></g><g data-bind='push_arm' data-move='22,0'><text x='160' y='68' font-size='22' text-anchor='middle'>\u270b</text></g><g data-bind='lifts' data-show='yes'><text x='160' y='22' fill='#34d399' font-size='14' text-anchor='middle'>The rock lifts!</text></g><g data-bind='lifts' data-show='no'><text x='160' y='22' fill='#f87171' font-size='14' text-anchor='middle'>The rock stays down</text></g></svg>"
+       },
+       "setGoal": {
+        "lifts": true
+       },
+       "key": "",
+       "tier": "easy",
+       "difficulty": {
+        "band": "hard",
+        "score": 2.95,
+        "reasons": [
+         "3 changes to make +0.75",
+         "working out 3 results of a model from its parts +1.1",
+         "working out 3 results of a model from its parts +1.1"
+        ]
+       }
+      }
+     },
+     {
+      "id": "simpler_1",
+      "kind": "simplify",
+      "when": "the learner misses twice",
+      "says": "I set your push to 6. Now find where to push.",
+      "item": {
+       "id": "plan-1-simpler_1",
+       "surface": "set",
+       "prompt": "The rock weighs 10. Use the lever to lift it.",
+       "stimulus": [],
+       "options": [],
+       "board": {
+        "kind": "system",
+        "title": "Lift the rock",
+        "parts": [
+         {
+          "id": "push",
+          "label": "Your push",
+          "icon": "\u270b",
+          "value": 6,
+          "min": 1,
+          "max": 6
+         },
+         {
+          "id": "push_arm",
+          "label": "Push distance",
+          "value": 3,
+          "unit": "blocks",
+          "min": 1,
+          "max": 6
+         },
+         {
+          "id": "rock",
+          "label": "Rock weight",
+          "icon": "\ud83e\udea8",
+          "value": 10
+         },
+         {
+          "id": "rock_arm",
+          "label": "Rock distance",
+          "value": 2,
+          "unit": "blocks"
+         }
+        ],
+        "rules": [
+         {
+          "id": "push_turn",
+          "label": "Turning from your push",
+          "op": "multiply",
+          "of": [
+           "push",
+           "push_arm"
+          ]
+         },
+         {
+          "id": "rock_turn",
+          "label": "Turning from the rock",
+          "op": "multiply",
+          "of": [
+           "rock",
+           "rock_arm"
+          ]
+         },
+         {
+          "id": "lifts",
+          "label": "The rock lifts",
+          "op": "at_least",
+          "of": [
+           "push_turn",
+           "rock_turn"
+          ]
+         }
+        ],
+        "scene": "<svg viewBox='0 0 320 110' xmlns='http://www.w3.org/2000/svg'><polygon points='160,80 146,102 174,102' fill='#94a3b8'/><rect x='24' y='74' width='272' height='6' rx='3' fill='#b45309'/><g data-bind='rock_arm' data-move='-22,0'><circle cx='160' cy='60' r='14' fill='#64748b'/></g><g data-bind='push_arm' data-move='22,0'><text x='160' y='68' font-size='22' text-anchor='middle'>\u270b</text></g><g data-bind='lifts' data-show='yes'><text x='160' y='22' fill='#34d399' font-size='14' text-anchor='middle'>The rock lifts!</text></g><g data-bind='lifts' data-show='no'><text x='160' y='22' fill='#f87171' font-size='14' text-anchor='middle'>The rock stays down</text></g></svg>"
+       },
+       "setGoal": {
+        "lifts": true
+       },
+       "key": "",
+       "tier": "easy",
+       "difficulty": {
+        "band": "easy",
+        "score": 1.35,
+        "reasons": [
+         "1 change to make +0.25",
+         "working out 3 results of a model from its parts +1.1"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "plan-2",
+    "surface": "choose",
+    "prompt": "Your push is 4. What is the closest spot to the middle where your push still lifts the rock?",
+    "stimulus": [
+     {
+      "kind": "system",
+      "title": "Lift the rock",
+      "parts": [
+       {
+        "id": "push",
+        "label": "Your push",
+        "icon": "\u270b",
+        "value": 4
+       },
+       {
+        "id": "push_arm",
+        "label": "Push distance",
+        "value": 1,
+        "unit": "blocks"
+       },
+       {
+        "id": "rock",
+        "label": "Rock weight",
+        "icon": "\ud83e\udea8",
+        "value": 10
+       },
+       {
+        "id": "rock_arm",
+        "label": "Rock distance",
+        "value": 2,
+        "unit": "blocks"
+       }
+      ],
+      "rules": [
+       {
+        "id": "push_turn",
+        "label": "Turning from your push",
+        "op": "multiply",
+        "of": [
+         "push",
+         "push_arm"
+        ]
+       },
+       {
+        "id": "rock_turn",
+        "label": "Turning from the rock",
+        "op": "multiply",
+        "of": [
+         "rock",
+         "rock_arm"
+        ]
+       },
+       {
+        "id": "lifts",
+        "label": "The rock lifts",
+        "op": "at_least",
+        "of": [
+         "push_turn",
+         "rock_turn"
+        ]
+       }
+      ],
+      "scene": "<svg viewBox='0 0 320 110' xmlns='http://www.w3.org/2000/svg'><polygon points='160,80 146,102 174,102' fill='#94a3b8'/><rect x='24' y='74' width='272' height='6' rx='3' fill='#b45309'/><g data-bind='rock_arm' data-move='-22,0'><circle cx='160' cy='60' r='14' fill='#64748b'/></g><g data-bind='push_arm' data-move='22,0'><text x='160' y='68' font-size='22' text-anchor='middle'>\u270b</text></g><g data-bind='lifts' data-show='yes'><text x='160' y='22' fill='#34d399' font-size='14' text-anchor='middle'>The rock lifts!</text></g><g data-bind='lifts' data-show='no'><text x='160' y='22' fill='#f87171' font-size='14' text-anchor='middle'>The rock stays down</text></g></svg>"
+     }
+    ],
+    "options": [
+     {
+      "id": "a",
+      "label": "3 blocks out",
+      "value": 3
+     },
+     {
+      "id": "b",
+      "label": "4 blocks out",
+      "value": 4
+     },
+     {
+      "id": "d",
+      "label": "6 blocks out",
+      "value": 6
+     },
+     {
+      "id": "c",
+      "label": "5 blocks out",
+      "value": 5
+     }
+    ],
+    "key": "c",
+    "tier": "medium",
+    "difficulty": {
+     "band": "medium",
+     "score": 2.3,
+     "reasons": [
+      "4 options +1.2",
+      "working out 3 results of a model from its parts +1.1"
+     ]
+    },
+    "levers": [
+     {
+      "id": "help_1",
+      "kind": "help",
+      "when": "the learner misses once or is stuck",
+      "says": "Here is the lever worked out. Look at the rock's turning, then at how far out your push must go to match it.",
+      "item": {
+       "id": "plan-2-help_1",
+       "surface": "choose",
+       "prompt": "Your push is 4. What is the closest spot to the middle where your push still lifts the rock?",
+       "stimulus": [
+        {
+         "kind": "system",
+         "title": "Lift the rock",
+         "parts": [
+          {
+           "id": "push",
+           "label": "Your push",
+           "icon": "\u270b",
+           "value": 4
+          },
+          {
+           "id": "push_arm",
+           "label": "Push distance",
+           "value": 1,
+           "unit": "blocks"
+          },
+          {
+           "id": "rock",
+           "label": "Rock weight",
+           "icon": "\ud83e\udea8",
+           "value": 10
+          },
+          {
+           "id": "rock_arm",
+           "label": "Rock distance",
+           "value": 2,
+           "unit": "blocks"
+          }
+         ],
+         "rules": [
+          {
+           "id": "push_turn",
+           "label": "Turning from your push",
+           "op": "multiply",
+           "of": [
+            "push",
+            "push_arm"
+           ]
+          },
+          {
+           "id": "rock_turn",
+           "label": "Turning from the rock",
+           "op": "multiply",
+           "of": [
+            "rock",
+            "rock_arm"
+           ]
+          },
+          {
+           "id": "lifts",
+           "label": "The rock lifts",
+           "op": "at_least",
+           "of": [
+            "push_turn",
+            "rock_turn"
+           ]
+          }
+         ],
+         "scene": "<svg viewBox='0 0 320 110' xmlns='http://www.w3.org/2000/svg'><polygon points='160,80 146,102 174,102' fill='#94a3b8'/><rect x='24' y='74' width='272' height='6' rx='3' fill='#b45309'/><g data-bind='rock_arm' data-move='-22,0'><circle cx='160' cy='60' r='14' fill='#64748b'/></g><g data-bind='push_arm' data-move='22,0'><text x='160' y='68' font-size='22' text-anchor='middle'>\u270b</text></g><g data-bind='lifts' data-show='yes'><text x='160' y='22' fill='#34d399' font-size='14' text-anchor='middle'>The rock lifts!</text></g><g data-bind='lifts' data-show='no'><text x='160' y='22' fill='#f87171' font-size='14' text-anchor='middle'>The rock stays down</text></g></svg>"
+        },
+        {
+         "kind": "system",
+         "title": "Lift the rock",
+         "parts": [
+          {
+           "id": "push",
+           "label": "Your push",
+           "icon": "\u270b",
+           "value": 4
+          },
+          {
+           "id": "push_arm",
+           "label": "Push distance",
+           "value": 1,
+           "unit": "blocks"
+          },
+          {
+           "id": "rock",
+           "label": "Rock weight",
+           "icon": "\ud83e\udea8",
+           "value": 10
+          },
+          {
+           "id": "rock_arm",
+           "label": "Rock distance",
+           "value": 2,
+           "unit": "blocks"
+          }
+         ],
+         "rules": [
+          {
+           "id": "push_turn",
+           "label": "Turning from your push",
+           "op": "multiply",
+           "of": [
+            "push",
+            "push_arm"
+           ]
+          },
+          {
+           "id": "rock_turn",
+           "label": "Turning from the rock",
+           "op": "multiply",
+           "of": [
+            "rock",
+            "rock_arm"
+           ]
+          },
+          {
+           "id": "lifts",
+           "label": "The rock lifts",
+           "op": "at_least",
+           "of": [
+            "push_turn",
+            "rock_turn"
+           ]
+          }
+         ],
+         "scene": "<svg viewBox='0 0 320 110' xmlns='http://www.w3.org/2000/svg'><polygon points='160,80 146,102 174,102' fill='#94a3b8'/><rect x='24' y='74' width='272' height='6' rx='3' fill='#b45309'/><g data-bind='rock_arm' data-move='-22,0'><circle cx='160' cy='60' r='14' fill='#64748b'/></g><g data-bind='push_arm' data-move='22,0'><text x='160' y='68' font-size='22' text-anchor='middle'>\u270b</text></g><g data-bind='lifts' data-show='yes'><text x='160' y='22' fill='#34d399' font-size='14' text-anchor='middle'>The rock lifts!</text></g><g data-bind='lifts' data-show='no'><text x='160' y='22' fill='#f87171' font-size='14' text-anchor='middle'>The rock stays down</text></g></svg>",
+         "run": true
+        }
+       ],
+       "options": [
+        {
+         "id": "a",
+         "label": "3 blocks out",
+         "value": 3
+        },
+        {
+         "id": "b",
+         "label": "4 blocks out",
+         "value": 4
+        },
+        {
+         "id": "d",
+         "label": "6 blocks out",
+         "value": 6
+        },
+        {
+         "id": "c",
+         "label": "5 blocks out",
+         "value": 5
+        }
+       ],
+       "key": "c",
+       "tier": "medium",
+       "difficulty": {
+        "band": "medium",
+        "score": 2.3,
+        "reasons": [
+         "4 options +1.2",
+         "working out 3 results of a model from its parts +1.1"
+        ]
+       }
+      }
+     },
+     {
+      "id": "simpler_1",
+      "kind": "simplify",
+      "when": "the learner misses twice",
+      "says": "One of these spots is out.",
+      "item": {
+       "id": "plan-2-simpler_1",
+       "surface": "choose",
+       "prompt": "Your push is 4. What is the closest spot to the middle where your push still lifts the rock?",
+       "stimulus": [
+        {
+         "kind": "system",
+         "title": "Lift the rock",
+         "parts": [
+          {
+           "id": "push",
+           "label": "Your push",
+           "icon": "\u270b",
+           "value": 4
+          },
+          {
+           "id": "push_arm",
+           "label": "Push distance",
+           "value": 1,
+           "unit": "blocks"
+          },
+          {
+           "id": "rock",
+           "label": "Rock weight",
+           "icon": "\ud83e\udea8",
+           "value": 10
+          },
+          {
+           "id": "rock_arm",
+           "label": "Rock distance",
+           "value": 2,
+           "unit": "blocks"
+          }
+         ],
+         "rules": [
+          {
+           "id": "push_turn",
+           "label": "Turning from your push",
+           "op": "multiply",
+           "of": [
+            "push",
+            "push_arm"
+           ]
+          },
+          {
+           "id": "rock_turn",
+           "label": "Turning from the rock",
+           "op": "multiply",
+           "of": [
+            "rock",
+            "rock_arm"
+           ]
+          },
+          {
+           "id": "lifts",
+           "label": "The rock lifts",
+           "op": "at_least",
+           "of": [
+            "push_turn",
+            "rock_turn"
+           ]
+          }
+         ],
+         "scene": "<svg viewBox='0 0 320 110' xmlns='http://www.w3.org/2000/svg'><polygon points='160,80 146,102 174,102' fill='#94a3b8'/><rect x='24' y='74' width='272' height='6' rx='3' fill='#b45309'/><g data-bind='rock_arm' data-move='-22,0'><circle cx='160' cy='60' r='14' fill='#64748b'/></g><g data-bind='push_arm' data-move='22,0'><text x='160' y='68' font-size='22' text-anchor='middle'>\u270b</text></g><g data-bind='lifts' data-show='yes'><text x='160' y='22' fill='#34d399' font-size='14' text-anchor='middle'>The rock lifts!</text></g><g data-bind='lifts' data-show='no'><text x='160' y='22' fill='#f87171' font-size='14' text-anchor='middle'>The rock stays down</text></g></svg>"
+        }
+       ],
+       "options": [
+        {
+         "id": "d",
+         "label": "6 blocks out",
+         "value": 6
+        },
+        {
+         "id": "c",
+         "label": "5 blocks out",
+         "value": 5
+        },
+        {
+         "id": "b",
+         "label": "4 blocks out",
+         "value": 4
+        }
+       ],
+       "key": "c",
+       "tier": "medium",
+       "difficulty": {
+        "band": "medium",
+        "score": 1.9,
+        "reasons": [
+         "3 options +0.8",
+         "working out 3 results of a model from its parts +1.1"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "plan-3",
+    "surface": "set",
+    "prompt": "Test your answer. Your push stays at 4. Make the rock lift.",
+    "stimulus": [],
+    "options": [],
+    "board": {
+     "kind": "system",
+     "title": "Lift the rock",
+     "parts": [
+      {
+       "id": "push",
+       "label": "Your push",
+       "icon": "\u270b",
+       "value": 4
+      },
+      {
+       "id": "push_arm",
+       "label": "Push distance",
+       "value": 1,
+       "unit": "blocks",
+       "min": 1,
+       "max": 6
+      },
+      {
+       "id": "rock",
+       "label": "Rock weight",
+       "icon": "\ud83e\udea8",
+       "value": 10
+      },
+      {
+       "id": "rock_arm",
+       "label": "Rock distance",
+       "value": 2,
+       "unit": "blocks"
+      }
+     ],
+     "rules": [
+      {
+       "id": "push_turn",
+       "label": "Turning from your push",
+       "op": "multiply",
+       "of": [
+        "push",
+        "push_arm"
+       ]
+      },
+      {
+       "id": "rock_turn",
+       "label": "Turning from the rock",
+       "op": "multiply",
+       "of": [
+        "rock",
+        "rock_arm"
+       ]
+      },
+      {
+       "id": "lifts",
+       "label": "The rock lifts",
+       "op": "at_least",
+       "of": [
+        "push_turn",
+        "rock_turn"
+       ]
+      }
+     ],
+     "scene": "<svg viewBox='0 0 320 110' xmlns='http://www.w3.org/2000/svg'><polygon points='160,80 146,102 174,102' fill='#94a3b8'/><rect x='24' y='74' width='272' height='6' rx='3' fill='#b45309'/><g data-bind='rock_arm' data-move='-22,0'><circle cx='160' cy='60' r='14' fill='#64748b'/></g><g data-bind='push_arm' data-move='22,0'><text x='160' y='68' font-size='22' text-anchor='middle'>\u270b</text></g><g data-bind='lifts' data-show='yes'><text x='160' y='22' fill='#34d399' font-size='14' text-anchor='middle'>The rock lifts!</text></g><g data-bind='lifts' data-show='no'><text x='160' y='22' fill='#f87171' font-size='14' text-anchor='middle'>The rock stays down</text></g></svg>"
+    },
+    "setGoal": {
+     "lifts": true
+    },
+    "key": "",
+    "tier": "medium",
+    "difficulty": {
+     "band": "medium",
+     "score": 2.1,
+     "reasons": [
+      "4 changes to make +1",
+      "working out 3 results of a model from its parts +1.1"
+     ]
+    },
+    "levers": [
+     {
+      "id": "help_1",
+      "kind": "help",
+      "when": "the learner misses once or is stuck",
+      "says": "Look at the turning numbers on the worked-out lever. Your side has to reach the rock's.",
+      "item": {
+       "id": "plan-3-help_1",
+       "surface": "set",
+       "prompt": "Test your answer. Your push stays at 4. Make the rock lift.",
+       "stimulus": [
+        {
+         "kind": "system",
+         "title": "Lift the rock",
+         "parts": [
+          {
+           "id": "push",
+           "label": "Your push",
+           "icon": "\u270b",
+           "value": 4
+          },
+          {
+           "id": "push_arm",
+           "label": "Push distance",
+           "value": 1,
+           "unit": "blocks",
+           "min": 1,
+           "max": 6
+          },
+          {
+           "id": "rock",
+           "label": "Rock weight",
+           "icon": "\ud83e\udea8",
+           "value": 10
+          },
+          {
+           "id": "rock_arm",
+           "label": "Rock distance",
+           "value": 2,
+           "unit": "blocks"
+          }
+         ],
+         "rules": [
+          {
+           "id": "push_turn",
+           "label": "Turning from your push",
+           "op": "multiply",
+           "of": [
+            "push",
+            "push_arm"
+           ]
+          },
+          {
+           "id": "rock_turn",
+           "label": "Turning from the rock",
+           "op": "multiply",
+           "of": [
+            "rock",
+            "rock_arm"
+           ]
+          },
+          {
+           "id": "lifts",
+           "label": "The rock lifts",
+           "op": "at_least",
+           "of": [
+            "push_turn",
+            "rock_turn"
+           ]
+          }
+         ],
+         "scene": "<svg viewBox='0 0 320 110' xmlns='http://www.w3.org/2000/svg'><polygon points='160,80 146,102 174,102' fill='#94a3b8'/><rect x='24' y='74' width='272' height='6' rx='3' fill='#b45309'/><g data-bind='rock_arm' data-move='-22,0'><circle cx='160' cy='60' r='14' fill='#64748b'/></g><g data-bind='push_arm' data-move='22,0'><text x='160' y='68' font-size='22' text-anchor='middle'>\u270b</text></g><g data-bind='lifts' data-show='yes'><text x='160' y='22' fill='#34d399' font-size='14' text-anchor='middle'>The rock lifts!</text></g><g data-bind='lifts' data-show='no'><text x='160' y='22' fill='#f87171' font-size='14' text-anchor='middle'>The rock stays down</text></g></svg>",
+         "run": true
+        }
+       ],
+       "options": [],
+       "board": {
+        "kind": "system",
+        "title": "Lift the rock",
+        "parts": [
+         {
+          "id": "push",
+          "label": "Your push",
+          "icon": "\u270b",
+          "value": 4
+         },
+         {
+          "id": "push_arm",
+          "label": "Push distance",
+          "value": 1,
+          "unit": "blocks",
+          "min": 1,
+          "max": 6
+         },
+         {
+          "id": "rock",
+          "label": "Rock weight",
+          "icon": "\ud83e\udea8",
+          "value": 10
+         },
+         {
+          "id": "rock_arm",
+          "label": "Rock distance",
+          "value": 2,
+          "unit": "blocks"
+         }
+        ],
+        "rules": [
+         {
+          "id": "push_turn",
+          "label": "Turning from your push",
+          "op": "multiply",
+          "of": [
+           "push",
+           "push_arm"
+          ]
+         },
+         {
+          "id": "rock_turn",
+          "label": "Turning from the rock",
+          "op": "multiply",
+          "of": [
+           "rock",
+           "rock_arm"
+          ]
+         },
+         {
+          "id": "lifts",
+          "label": "The rock lifts",
+          "op": "at_least",
+          "of": [
+           "push_turn",
+           "rock_turn"
+          ]
+         }
+        ],
+        "scene": "<svg viewBox='0 0 320 110' xmlns='http://www.w3.org/2000/svg'><polygon points='160,80 146,102 174,102' fill='#94a3b8'/><rect x='24' y='74' width='272' height='6' rx='3' fill='#b45309'/><g data-bind='rock_arm' data-move='-22,0'><circle cx='160' cy='60' r='14' fill='#64748b'/></g><g data-bind='push_arm' data-move='22,0'><text x='160' y='68' font-size='22' text-anchor='middle'>\u270b</text></g><g data-bind='lifts' data-show='yes'><text x='160' y='22' fill='#34d399' font-size='14' text-anchor='middle'>The rock lifts!</text></g><g data-bind='lifts' data-show='no'><text x='160' y='22' fill='#f87171' font-size='14' text-anchor='middle'>The rock stays down</text></g></svg>"
+       },
+       "setGoal": {
+        "lifts": true
+       },
+       "key": "",
+       "tier": "medium",
+       "difficulty": {
+        "band": "hard",
+        "score": 3.2,
+        "reasons": [
+         "4 changes to make +1",
+         "working out 3 results of a model from its parts +1.1",
+         "working out 3 results of a model from its parts +1.1"
+        ]
+       }
+      }
+     },
+     {
+      "id": "simpler_1",
+      "kind": "simplify",
+      "when": "the learner misses twice",
+      "says": "I moved your hand part of the way out.",
+      "item": {
+       "id": "plan-3-simpler_1",
+       "surface": "set",
+       "prompt": "Test your answer. Your push stays at 4. Make the rock lift.",
+       "stimulus": [],
+       "options": [],
+       "board": {
+        "kind": "system",
+        "title": "Lift the rock",
+        "parts": [
+         {
+          "id": "push",
+          "label": "Your push",
+          "icon": "\u270b",
+          "value": 4
+         },
+         {
+          "id": "push_arm",
+          "label": "Push distance",
+          "value": 4,
+          "unit": "blocks",
+          "min": 1,
+          "max": 6
+         },
+         {
+          "id": "rock",
+          "label": "Rock weight",
+          "icon": "\ud83e\udea8",
+          "value": 10
+         },
+         {
+          "id": "rock_arm",
+          "label": "Rock distance",
+          "value": 2,
+          "unit": "blocks"
+         }
+        ],
+        "rules": [
+         {
+          "id": "push_turn",
+          "label": "Turning from your push",
+          "op": "multiply",
+          "of": [
+           "push",
+           "push_arm"
+          ]
+         },
+         {
+          "id": "rock_turn",
+          "label": "Turning from the rock",
+          "op": "multiply",
+          "of": [
+           "rock",
+           "rock_arm"
+          ]
+         },
+         {
+          "id": "lifts",
+          "label": "The rock lifts",
+          "op": "at_least",
+          "of": [
+           "push_turn",
+           "rock_turn"
+          ]
+         }
+        ],
+        "scene": "<svg viewBox='0 0 320 110' xmlns='http://www.w3.org/2000/svg'><polygon points='160,80 146,102 174,102' fill='#94a3b8'/><rect x='24' y='74' width='272' height='6' rx='3' fill='#b45309'/><g data-bind='rock_arm' data-move='-22,0'><circle cx='160' cy='60' r='14' fill='#64748b'/></g><g data-bind='push_arm' data-move='22,0'><text x='160' y='68' font-size='22' text-anchor='middle'>\u270b</text></g><g data-bind='lifts' data-show='yes'><text x='160' y='22' fill='#34d399' font-size='14' text-anchor='middle'>The rock lifts!</text></g><g data-bind='lifts' data-show='no'><text x='160' y='22' fill='#f87171' font-size='14' text-anchor='middle'>The rock stays down</text></g></svg>"
+       },
+       "setGoal": {
+        "lifts": true
+       },
+       "key": "",
+       "tier": "medium",
+       "difficulty": {
+        "band": "easy",
+        "score": 1.35,
+        "reasons": [
+         "1 change to make +0.25",
+         "working out 3 results of a model from its parts +1.1"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "plan-4",
+    "surface": "set",
+    "prompt": "A heavier rock: it weighs 16, and your push can only go up to 4. Lift it.",
+    "stimulus": [],
+    "options": [],
+    "board": {
+     "kind": "system",
+     "title": "Lift the rock",
+     "parts": [
+      {
+       "id": "push",
+       "label": "Your push",
+       "icon": "\u270b",
+       "value": 3,
+       "min": 1,
+       "max": 4
+      },
+      {
+       "id": "push_arm",
+       "label": "Push distance",
+       "value": 3,
+       "unit": "blocks",
+       "min": 1,
+       "max": 6
+      },
+      {
+       "id": "rock",
+       "label": "Rock weight",
+       "icon": "\ud83e\udea8",
+       "value": 16
+      },
+      {
+       "id": "rock_arm",
+       "label": "Rock distance",
+       "value": 3,
+       "unit": "blocks",
+       "min": 1,
+       "max": 3
+      }
+     ],
+     "rules": [
+      {
+       "id": "push_turn",
+       "label": "Turning from your push",
+       "op": "multiply",
+       "of": [
+        "push",
+        "push_arm"
+       ]
+      },
+      {
+       "id": "rock_turn",
+       "label": "Turning from the rock",
+       "op": "multiply",
+       "of": [
+        "rock",
+        "rock_arm"
+       ]
+      },
+      {
+       "id": "lifts",
+       "label": "The rock lifts",
+       "op": "at_least",
+       "of": [
+        "push_turn",
+        "rock_turn"
+       ]
+      }
+     ],
+     "scene": "<svg viewBox='0 0 320 110' xmlns='http://www.w3.org/2000/svg'><polygon points='160,80 146,102 174,102' fill='#94a3b8'/><rect x='24' y='74' width='272' height='6' rx='3' fill='#b45309'/><g data-bind='rock_arm' data-move='-22,0'><circle cx='160' cy='60' r='14' fill='#64748b'/></g><g data-bind='push_arm' data-move='22,0'><text x='160' y='68' font-size='22' text-anchor='middle'>\u270b</text></g><g data-bind='lifts' data-show='yes'><text x='160' y='22' fill='#34d399' font-size='14' text-anchor='middle'>The rock lifts!</text></g><g data-bind='lifts' data-show='no'><text x='160' y='22' fill='#f87171' font-size='14' text-anchor='middle'>The rock stays down</text></g></svg>"
+    },
+    "setGoal": {
+     "lifts": true
+    },
+    "key": "",
+    "tier": "hard",
+    "difficulty": {
+     "band": "medium",
+     "score": 2.1,
+     "reasons": [
+      "4 changes to make +1",
+      "working out 3 results of a model from its parts +1.1"
+     ]
+    },
+    "levers": [
+     {
+      "id": "help_1",
+      "kind": "help",
+      "when": "the learner misses once or is stuck",
+      "says": "Here it is worked out with your hand as far out as it goes. Look at the rock's side of the plank.",
+      "item": {
+       "id": "plan-4-help_1",
+       "surface": "set",
+       "prompt": "A heavier rock: it weighs 16, and your push can only go up to 4. Lift it.",
+       "stimulus": [
+        {
+         "kind": "system",
+         "title": "Lift the rock",
+         "parts": [
+          {
+           "id": "push",
+           "label": "Your push",
+           "icon": "\u270b",
+           "value": 3,
+           "min": 1,
+           "max": 4
+          },
+          {
+           "id": "push_arm",
+           "label": "Push distance",
+           "value": 3,
+           "unit": "blocks",
+           "min": 1,
+           "max": 6
+          },
+          {
+           "id": "rock",
+           "label": "Rock weight",
+           "icon": "\ud83e\udea8",
+           "value": 16
+          },
+          {
+           "id": "rock_arm",
+           "label": "Rock distance",
+           "value": 3,
+           "unit": "blocks",
+           "min": 1,
+           "max": 3
+          }
+         ],
+         "rules": [
+          {
+           "id": "push_turn",
+           "label": "Turning from your push",
+           "op": "multiply",
+           "of": [
+            "push",
+            "push_arm"
+           ]
+          },
+          {
+           "id": "rock_turn",
+           "label": "Turning from the rock",
+           "op": "multiply",
+           "of": [
+            "rock",
+            "rock_arm"
+           ]
+          },
+          {
+           "id": "lifts",
+           "label": "The rock lifts",
+           "op": "at_least",
+           "of": [
+            "push_turn",
+            "rock_turn"
+           ]
+          }
+         ],
+         "scene": "<svg viewBox='0 0 320 110' xmlns='http://www.w3.org/2000/svg'><polygon points='160,80 146,102 174,102' fill='#94a3b8'/><rect x='24' y='74' width='272' height='6' rx='3' fill='#b45309'/><g data-bind='rock_arm' data-move='-22,0'><circle cx='160' cy='60' r='14' fill='#64748b'/></g><g data-bind='push_arm' data-move='22,0'><text x='160' y='68' font-size='22' text-anchor='middle'>\u270b</text></g><g data-bind='lifts' data-show='yes'><text x='160' y='22' fill='#34d399' font-size='14' text-anchor='middle'>The rock lifts!</text></g><g data-bind='lifts' data-show='no'><text x='160' y='22' fill='#f87171' font-size='14' text-anchor='middle'>The rock stays down</text></g></svg>",
+         "run": true
+        }
+       ],
+       "options": [],
+       "board": {
+        "kind": "system",
+        "title": "Lift the rock",
+        "parts": [
+         {
+          "id": "push",
+          "label": "Your push",
+          "icon": "\u270b",
+          "value": 3,
+          "min": 1,
+          "max": 4
+         },
+         {
+          "id": "push_arm",
+          "label": "Push distance",
+          "value": 3,
+          "unit": "blocks",
+          "min": 1,
+          "max": 6
+         },
+         {
+          "id": "rock",
+          "label": "Rock weight",
+          "icon": "\ud83e\udea8",
+          "value": 16
+         },
+         {
+          "id": "rock_arm",
+          "label": "Rock distance",
+          "value": 3,
+          "unit": "blocks",
+          "min": 1,
+          "max": 3
+         }
+        ],
+        "rules": [
+         {
+          "id": "push_turn",
+          "label": "Turning from your push",
+          "op": "multiply",
+          "of": [
+           "push",
+           "push_arm"
+          ]
+         },
+         {
+          "id": "rock_turn",
+          "label": "Turning from the rock",
+          "op": "multiply",
+          "of": [
+           "rock",
+           "rock_arm"
+          ]
+         },
+         {
+          "id": "lifts",
+          "label": "The rock lifts",
+          "op": "at_least",
+          "of": [
+           "push_turn",
+           "rock_turn"
+          ]
+         }
+        ],
+        "scene": "<svg viewBox='0 0 320 110' xmlns='http://www.w3.org/2000/svg'><polygon points='160,80 146,102 174,102' fill='#94a3b8'/><rect x='24' y='74' width='272' height='6' rx='3' fill='#b45309'/><g data-bind='rock_arm' data-move='-22,0'><circle cx='160' cy='60' r='14' fill='#64748b'/></g><g data-bind='push_arm' data-move='22,0'><text x='160' y='68' font-size='22' text-anchor='middle'>\u270b</text></g><g data-bind='lifts' data-show='yes'><text x='160' y='22' fill='#34d399' font-size='14' text-anchor='middle'>The rock lifts!</text></g><g data-bind='lifts' data-show='no'><text x='160' y='22' fill='#f87171' font-size='14' text-anchor='middle'>The rock stays down</text></g></svg>"
+       },
+       "setGoal": {
+        "lifts": true
+       },
+       "key": "",
+       "tier": "hard",
+       "difficulty": {
+        "band": "hard",
+        "score": 3.2,
+        "reasons": [
+         "4 changes to make +1",
+         "working out 3 results of a model from its parts +1.1",
+         "working out 3 results of a model from its parts +1.1"
+        ]
+       }
+      }
+     },
+     {
+      "id": "simpler_1",
+      "kind": "simplify",
+      "when": "the learner misses twice",
+      "says": "I slid the rock right next to the middle and moved your hand out.",
+      "item": {
+       "id": "plan-4-simpler_1",
+       "surface": "set",
+       "prompt": "A heavier rock: it weighs 16, and your push can only go up to 4. Lift it.",
+       "stimulus": [],
+       "options": [],
+       "board": {
+        "kind": "system",
+        "title": "Lift the rock",
+        "parts": [
+         {
+          "id": "push",
+          "label": "Your push",
+          "icon": "\u270b",
+          "value": 3,
+          "min": 1,
+          "max": 4
+         },
+         {
+          "id": "push_arm",
+          "label": "Push distance",
+          "value": 4,
+          "unit": "blocks",
+          "min": 1,
+          "max": 6
+         },
+         {
+          "id": "rock",
+          "label": "Rock weight",
+          "icon": "\ud83e\udea8",
+          "value": 16
+         },
+         {
+          "id": "rock_arm",
+          "label": "Rock distance",
+          "value": 1,
+          "unit": "blocks",
+          "min": 1,
+          "max": 3
+         }
+        ],
+        "rules": [
+         {
+          "id": "push_turn",
+          "label": "Turning from your push",
+          "op": "multiply",
+          "of": [
+           "push",
+           "push_arm"
+          ]
+         },
+         {
+          "id": "rock_turn",
+          "label": "Turning from the rock",
+          "op": "multiply",
+          "of": [
+           "rock",
+           "rock_arm"
+          ]
+         },
+         {
+          "id": "lifts",
+          "label": "The rock lifts",
+          "op": "at_least",
+          "of": [
+           "push_turn",
+           "rock_turn"
+          ]
+         }
+        ],
+        "scene": "<svg viewBox='0 0 320 110' xmlns='http://www.w3.org/2000/svg'><polygon points='160,80 146,102 174,102' fill='#94a3b8'/><rect x='24' y='74' width='272' height='6' rx='3' fill='#b45309'/><g data-bind='rock_arm' data-move='-22,0'><circle cx='160' cy='60' r='14' fill='#64748b'/></g><g data-bind='push_arm' data-move='22,0'><text x='160' y='68' font-size='22' text-anchor='middle'>\u270b</text></g><g data-bind='lifts' data-show='yes'><text x='160' y='22' fill='#34d399' font-size='14' text-anchor='middle'>The rock lifts!</text></g><g data-bind='lifts' data-show='no'><text x='160' y='22' fill='#f87171' font-size='14' text-anchor='middle'>The rock stays down</text></g></svg>"
+       },
+       "setGoal": {
+        "lifts": true
+       },
+       "key": "",
+       "tier": "hard",
+       "difficulty": {
+        "band": "easy",
+        "score": 1.35,
+        "reasons": [
+         "1 change to make +0.25",
+         "working out 3 results of a model from its parts +1.1"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "agentDebug": {
+   "plan": "lever-lift",
+   "problem": 4,
+   "seconds": 0,
+   "costUsd": 0,
+   "model": {
+    "requested": "none: a studio plan filled by code"
+   },
+   "items": [
+    {
+     "id": "plan-1",
+     "tier": "easy",
+     "computed": "medium (1.85)",
+     "rounds": 0,
+     "advisory": [
+      "setup: The child finds that a small push can lift a heavier rock, and that how hard and how far both count."
+     ],
+     "refusedLevers": []
+    },
+    {
+     "id": "plan-2",
+     "tier": "medium",
+     "computed": "medium (2.3)",
+     "rounds": 0,
+     "advisory": [
+      "predict: The child predicts from the rule before running it: the least distance at which push times distance reaches the rock's turning."
+     ],
+     "refusedLevers": []
+    },
+    {
+     "id": "plan-3",
+     "tier": "medium",
+     "computed": "medium (2.1)",
+     "rounds": 0,
+     "advisory": [
+      "test: The child tests the prediction on the same lever and sees the result: with the push held, only distance can make up the difference."
+     ],
+     "refusedLevers": []
+    },
+    {
+     "id": "plan-4",
+     "tier": "hard",
+     "computed": "medium (2.1)",
+     "rounds": 0,
+     "advisory": [
+      "harder: Moving the load closer to the middle is the other half of the lever trade, and the only way left to lift this rock."
+     ],
+     "refusedLevers": []
+    }
+   ],
+   "servedBy": "plan",
+   "why": "The session matches the grade 4 lesson objective on using a lever to lift a heavy load by trading force for distance."
+  }
+ }
+}

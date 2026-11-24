@@ -31,7 +31,7 @@
         "prompt": "Rain sets how fast the stream runs. Set the stream so the pebbles stay in the hills and the sand settles on the flat.",
         "board": { "$use": "stream" },
         "goal": { "pebble_hills": false, "sand_hills": true, "sand_lake": false },
-        "help": { "says": "Water drops a grain where it gets too slow to move it, and the water slows down on the flat.", "add_stimulus": [{ "kind": "text", "text": "A grain keeps moving while the water is at least as fast as the speed that moves it." }] },
+        "help": { "says": "Here is the stream worked out. The water slows on the flat; a grain keeps moving while the water is at least as fast as the speed that moves it.", "add_stimulus": [{ "$use": "stream", "run": true }] },
         "simplify": { "says": "I slowed the stream part of the way.", "board": { "$use": "stream", "parts": { "speed": { "value": "{{s1_simple}}" } } } },
         "why": "The child finds a speed window: fast enough to carry sand, too slow for pebbles, and slow enough on the flat for the sand to drop there."
       }
@@ -50,7 +50,7 @@
           { "id": "c", "label": "Speed {{oc}}", "value": "{{oc}}" },
           { "id": "d", "label": "Speed {{od}}", "value": "{{od}}" }
         ],
-        "help": { "says": "The sand has to keep moving on the flat, and the water there is slower than in the hills.", "add_stimulus": [{ "kind": "text", "text": "Speed on the flat = speed in the hills − {{slow}}" }] },
+        "help": { "says": "Here is a stream worked out. Look at how the speed on the flat comes from the speed in the hills and the slowing.", "add_stimulus": [{ "$use": "stream", "parts": {"speed": {"value": 9}}, "run": true }] },
         "simplify": { "says": "One of these speeds is out.", "remove_options": ["{{drop}}"] },
         "why": "The child predicts from the rule before running it: the sand reaches the lake only if it is still fast enough after the flat slows it."
       }
@@ -63,7 +63,7 @@
         "prompt": "Test your answer. Make the sand reach the lake, but keep the pebbles in the hills.",
         "board": { "$use": "stream", "parts": { "speed": { "value": 1 } } },
         "goal": { "sand_lake": true, "pebble_hills": false },
-        "help": { "says": "Work out the speed on the flat: the sand needs to still be moving there.", "add_stimulus": [{ "kind": "text", "text": "Speed on the flat = speed in the hills − {{slow}}" }] },
+        "help": { "says": "Look at the worked-out stream: the sand needs to still be moving on the flat.", "add_stimulus": [{ "$use": "stream", "parts": {"speed": {"value": 1}}, "run": true }] },
         "simplify": { "says": "I sped the stream up part of the way.", "board": { "$use": "stream", "parts": { "speed": { "value": "{{s3_simple}}" } } } },
         "why": "The child runs the prediction on the same stream and sees where the sand lands; the pebbles stay put, so the window has a top as well as a bottom."
       }
@@ -76,7 +76,7 @@
         "prompt": "A flood: the stream runs at {{flood}} and the rain will not stop. Change the land instead: make the sand settle on the flat and not wash into the lake.",
         "board": { "$use": "stream", "parts": { "speed": { "value": "{{flood}}", "min": null, "max": null }, "slowing": { "value": "{{h_start}}", "min": 1, "max": 8 } } },
         "goal": { "sand_hills": true, "sand_lake": false },
-        "help": { "says": "The water drops sand where it gets slower than the speed that moves sand. A wider, flatter stretch slows it more.", "add_stimulus": [{ "kind": "text", "text": "Speed on the flat = {{flood}} − slowing" }] },
+        "help": { "says": "Here it is worked out at flood speed. A wider, flatter stretch slows the water more.", "add_stimulus": [{ "$use": "stream", "parts": {"speed": {"value": "{{flood}}", "min": null, "max": null}, "slowing": {"value": "{{h_start}}", "min": 1, "max": 8}}, "run": true }] },
         "simplify": { "says": "I widened the flat part of the way.", "board": { "$use": "stream", "parts": { "speed": { "value": "{{flood}}", "min": null, "max": null }, "slowing": { "value": "{{h_simple}}", "min": 1, "max": 8 } } } },
         "why": "The other half of deposition: when the flow cannot change, changing where the water slows (the land) decides where the sediment drops."
       }
