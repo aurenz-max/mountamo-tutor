@@ -3,8 +3,9 @@
 // the far half flips over the line and lies on the near half, so the child sees whether the halves match. After a
 // fold the child may keep the crease or unfold. The rule: a line of symmetry folds the shape exactly onto itself.
 // The misrule: any line that cuts the shape in half counts, so a rectangle has "four".
-// Say and show: the number of lines of symmetry is one sayable number. Check judges that the child folded along every
-// line the paper can be turned to and kept the crease of exactly the lines that fold the shape onto itself. Folding
+// Say and show: the number of lines of symmetry is one sayable number. Check judges the kept creases: exactly the lines
+// that fold the shape onto itself (testing every stop is not required). A shape with no line has nothing to keep, so
+// there the child shows "none" by folding at every stop and keeping no crease (a None button let tap-all pass). Folding
 // never keeps a crease by itself, and nothing on screen marks a line as right: only the folded paper shows the match.
 function Display({ params, lumina }) {
   const num = (v, d) => (v === undefined || v === null || v === '' || isNaN(Number(v)) ? d : Number(v));
@@ -73,7 +74,8 @@ function Display({ params, lumina }) {
   }, []);
 
   useEffect(() => {
-    const met = angs.every((_, i) => tried.includes(i)) && angs.every((_, i) => kept.includes(i) === truth[i]);
+    const key = truth.filter(Boolean).length;
+    const met = angs.every((_, i) => kept.includes(i) === truth[i]) && (key > 0 || angs.every((_, i) => tried.includes(i)));
     lumina.goal(met);
     const a = angs[at];
     const dir = Math.abs(a) < 0.5 ? 'straight across' : Math.abs(a - 90) < 0.5 ? 'straight up and down' : a < 90 ? 'slanted, down to the right' : 'slanted, up to the right';
@@ -110,15 +112,15 @@ function Display({ params, lumina }) {
       <text x={x} y={y + 11} textAnchor="middle" fontSize="32" fill="#e2e8f0">{glyph}</text>
     </g>
   );
-  const wideBtn = (id, y, label, act) => (
+  const wideBtn = (id, y, label, act, on) => (
     <g id={id} onClick={act} style={{ cursor: 'pointer' }}>
-      <rect x="486" y={y} width="168" height="58" rx="14" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
+      <rect x="486" y={y} width="168" height="58" rx="14" fill="#1e293b" stroke={on ? "#22d3ee" : "#64748b"} strokeWidth={on ? 4 : 2} />
       <text x="570" y={y + 37} textAnchor="middle" fontSize="20" fill="#e2e8f0">{label}</text>
     </g>
   );
 
   return (
-    <Panel title="Paper Folding" caption="Tap an arrow to turn the line. Tap Fold to fold the paper along it.">
+    <Panel title="Paper Folding" caption="Tap an arrow to turn the line. Tap Fold to fold the paper along it. Keep the crease of a line that matches.">
       <svg viewBox="0 0 680 430" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect width="680" height="430" fill="#0f172a" />
         <defs>

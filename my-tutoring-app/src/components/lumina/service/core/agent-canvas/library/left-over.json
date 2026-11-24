@@ -1,0 +1,878 @@
+{
+ "id": "left-over",
+ "title": "Apple Packing",
+ "serves": {
+  "grades": [
+   "3"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "a remainder cannot make a full group",
+  "summary": "The learner packs apples into baskets of a set size, which shows that the leftover apples are fewer than one full group."
+ },
+ "request": {
+  "topic": "Remainders",
+  "grade": "grade 3",
+  "objective": "Divide a set into equal groups of a given size and find the remainder: the things left over are fewer than one full group, so they cannot make another group (3.OA, 4.OA.A.3)."
+ },
+ "source": "// Left over (3.OA, 4.OA.A.3). A pile of apples (or children) and a row of empty baskets (or cars), each with seats\n// for one group. The child taps a basket to put one more in it and taps one in a basket to take it out, so a short\n// group can be built. The rule: the remainder is what cannot make another full group. Apples: every basket used is\n// full and fewer than a basket's worth stay loose; the child says how many are left over. Cars (transfer): everyone\n// rides, in the fewest cars; the child says how many cars, and the left-over children force one more car.\n// Say and show: one sayable number per problem, computed from params; Check judges the build.\nfunction Display({ params, lumina }) {\n  const cars = params.story === 'cars';\n  const N = Math.max(1, Math.min(30, Number(params.items) || 13));\n  const d = Math.max(2, Math.min(6, Number(params.per) || 4));\n  const B = Math.max(2, Math.min(6, Number(params.groups) || 5)); // a fixed count, more than the build needs\n  const LOOK = cars\n    ? { item: '🧒', box: '🚗', title: 'Car Park', caption: 'Tap a car to seat a child in it. Tap a child in a car to send them back.' }\n    : { item: '🍎', box: '🧺', title: 'Apple Packing', caption: 'Tap a basket to put an apple in it. Tap an apple in a basket to take it out.' };\n\n  const [inBox, setInBox] = useState(() => Array(B).fill(0));\n  const placed = inBox.reduce((a, b) => a + b, 0);\n  const loose = N - placed;\n\n  useEffect(() => {\n    const full = Math.floor(N / d), r = N % d;\n    const answer = cars ? full + (r ? 1 : 0) : r;\n    const misrules = (cars\n      ? [\n        { says: r, because: 'gave the children left over, not the cars they need' },\n        { says: full, because: 'counted only the full cars and left the last children behind' },\n      ]\n      : [\n        r ? { says: 0, because: 'put the left-over apples in a short last basket and said none were left over' } : null,\n        { says: full, because: 'gave the number of full baskets, not the apples left over' },\n      ]\n    ).filter((m, i, all) => m && m.says !== answer && all.findIndex(x => x && x.says === m.says) === i);\n    lumina.answer(answer, misrules);\n  }, []);\n\n  useEffect(() => {\n    const used = inBox.filter(c => c > 0).length;\n    const met = cars\n      ? loose === 0 && used === Math.ceil(N / d)\n      : inBox.every(c => c === 0 || c === d) && loose < d;\n    lumina.goal(met);\n    lumina.scene(cars\n      ? { children: N, seatsInEachCar: d, carsOnScreen: B, childrenInEachCar: inBox, childrenStillWaiting: loose }\n      : { apples: N, seatsInEachBasket: d, basketsOnScreen: B, applesInEachBasket: inBox, applesNotInABasket: loose });\n  }, [inBox]);\n\n  const add = b => setInBox(s => (s.reduce((a, c) => a + c, 0) < N && s[b] < d ? s.map((c, i) => (i === b ? c + 1 : c)) : s));\n  const take = (b, e) => { e.stopPropagation(); setInBox(s => s.map((c, i) => (i === b && c > 0 ? c - 1 : c))); };\n\n  const W = 680, SEAT = 44, PAD = 7, BAND = 50, GAP = 10;\n  const rows = Math.ceil(d / 2);\n  const BW = 2 * SEAT + 2 * PAD, BH = rows * SEAT + 2 * PAD + BAND;\n  const perRow = Math.max(1, Math.floor((W - 16 + GAP) / (BW + GAP)));\n  const IT = 40, perLine = 15;\n  const PILE_Y = 16, PILE_H = Math.max(2, Math.ceil(N / perLine)) * IT + 20;\n  const BOX_Y = PILE_Y + PILE_H + 22;\n  const boxRows = Math.ceil(B / perRow);\n  const H = BOX_Y + boxRows * (BH + 12) + 6;\n\n  // The loose ones in reading order, centred on the tray.\n  const lineW = Math.min(N, perLine) * IT;\n  const pile = Array.from({ length: loose }, (_, k) => (\n    <text key={'p' + k} x={(W - lineW) / 2 + (k % perLine) * IT + IT / 2} y={PILE_Y + 10 + Math.floor(k / perLine) * IT + 31}\n      textAnchor=\"middle\" fontSize=\"30\">{LOOK.item}</text>\n  ));\n\n  const boxOf = b => {\n    const inRow = Math.min(perRow, B - Math.floor(b / perRow) * perRow);\n    const rowW = inRow * BW + (inRow - 1) * GAP;\n    const x = (W - rowW) / 2 + (b % perRow) * (BW + GAP), y = BOX_Y + Math.floor(b / perRow) * (BH + 12);\n    return (\n      <g key={'box' + b}>\n        <rect x={x} y={y} width={BW} height={BH} rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {Array.from({ length: d }, (_, s) => {\n          const sx = x + PAD + (s % 2) * SEAT, sy = y + PAD + Math.floor(s / 2) * SEAT;\n          const here = s < inBox[b];\n          return (\n            <g key={s}>\n              <rect x={sx + 2} y={sy + 2} width={SEAT - 4} height={SEAT - 4} rx=\"8\" fill=\"#0f172a\" stroke=\"#475569\" strokeWidth=\"1.5\" strokeDasharray=\"6 5\" />\n              {here && (\n                <g id={'item-' + b + '-' + s} onClick={e => take(b, e)} style={{ cursor: 'pointer' }}>\n                  <rect x={sx} y={sy} width={SEAT} height={SEAT} fill=\"transparent\" />\n                  <text x={sx + SEAT / 2} y={sy + SEAT / 2 + 11} textAnchor=\"middle\" fontSize=\"30\" pointerEvents=\"none\">{LOOK.item}</text>\n                </g>\n              )}\n            </g>\n          );\n        })}\n        <g id={'box-' + b} onClick={() => add(b)} style={{ cursor: 'pointer' }}>\n          <rect x={x + 4} y={y + BH - BAND} width={BW - 8} height={BAND - 4} rx=\"10\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          <text x={x + BW / 2} y={y + BH - BAND + 34} textAnchor=\"middle\" fontSize=\"30\" pointerEvents=\"none\">{LOOK.box}</text>\n        </g>\n      </g>\n    );\n  };\n\n  return (\n    <Panel title={LOOK.title} caption={LOOK.caption}>\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'manipulation' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect x=\"16\" y={PILE_Y} width={W - 32} height={PILE_H} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {pile}\n        {Array.from({ length: B }, (_, b) => boxOf(b))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "items": 13,
+    "per": 4,
+    "groups": 5
+   },
+   "ask": "Pack 13 apples into baskets of 4. How many apples are left over?",
+   "goal": "Three full baskets; the last apple cannot fill another basket, so 1 is left over.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1",
+     "shot": "two-full"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    }
+   ],
+   "scene": {
+    "apples": 13,
+    "seatsInEachBasket": 4,
+    "basketsOnScreen": 5,
+    "applesInEachBasket": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "applesNotInABasket": 13
+   },
+   "proofScene": {
+    "apples": 13,
+    "seatsInEachBasket": 4,
+    "basketsOnScreen": 5,
+    "applesInEachBasket": [
+     4,
+     4,
+     4,
+     0,
+     0
+    ],
+    "applesNotInABasket": 1
+   },
+   "missScene": {
+    "apples": 13,
+    "seatsInEachBasket": 4,
+    "basketsOnScreen": 5,
+    "applesInEachBasket": [
+     4,
+     4,
+     4,
+     1,
+     0
+    ],
+    "applesNotInABasket": 0
+   },
+   "spoken": {
+    "answer": 1,
+    "misrules": [
+     {
+      "says": 0,
+      "because": "put the left-over apples in a short last basket and said none were left over"
+     },
+     {
+      "says": 3,
+      "because": "gave the number of full baskets, not the apples left over"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "items": 14,
+    "per": 4,
+    "groups": 5
+   },
+   "ask": "Pack 14 apples into baskets of 4. How many apples are left over?",
+   "goal": "Three full baskets; the 2 apples left cannot fill another basket.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2",
+     "shot": "three-full"
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "click",
+     "target": "#item-3-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    }
+   ],
+   "scene": {
+    "apples": 14,
+    "seatsInEachBasket": 4,
+    "basketsOnScreen": 5,
+    "applesInEachBasket": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "applesNotInABasket": 14
+   },
+   "proofScene": {
+    "apples": 14,
+    "seatsInEachBasket": 4,
+    "basketsOnScreen": 5,
+    "applesInEachBasket": [
+     4,
+     4,
+     4,
+     0,
+     0
+    ],
+    "applesNotInABasket": 2
+   },
+   "missScene": {
+    "apples": 14,
+    "seatsInEachBasket": 4,
+    "basketsOnScreen": 5,
+    "applesInEachBasket": [
+     4,
+     4,
+     4,
+     2,
+     0
+    ],
+    "applesNotInABasket": 0
+   },
+   "spoken": {
+    "answer": 2,
+    "misrules": [
+     {
+      "says": 0,
+      "because": "put the left-over apples in a short last basket and said none were left over"
+     },
+     {
+      "says": 3,
+      "because": "gave the number of full baskets, not the apples left over"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "items": 12,
+    "per": 4,
+    "groups": 5
+   },
+   "ask": "Pack 12 apples into baskets of 4. How many apples are left over?",
+   "goal": "Three full baskets use every apple: none are left over.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2",
+     "shot": "two-full"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    }
+   ],
+   "scene": {
+    "apples": 12,
+    "seatsInEachBasket": 4,
+    "basketsOnScreen": 5,
+    "applesInEachBasket": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "applesNotInABasket": 12
+   },
+   "proofScene": {
+    "apples": 12,
+    "seatsInEachBasket": 4,
+    "basketsOnScreen": 5,
+    "applesInEachBasket": [
+     4,
+     0,
+     4,
+     0,
+     4
+    ],
+    "applesNotInABasket": 0
+   },
+   "missScene": {
+    "apples": 12,
+    "seatsInEachBasket": 4,
+    "basketsOnScreen": 5,
+    "applesInEachBasket": [
+     4,
+     4,
+     0,
+     0,
+     0
+    ],
+    "applesNotInABasket": 4
+   },
+   "spoken": {
+    "answer": 0,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "gave the number of full baskets, not the apples left over"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "items": 14,
+    "per": 5,
+    "groups": 5
+   },
+   "ask": "Pack 14 apples into baskets of 5. How many apples are left over?",
+   "goal": "Two full baskets; the 4 apples left cannot fill another basket of 5.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0",
+     "shot": "one-full"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    }
+   ],
+   "scene": {
+    "apples": 14,
+    "seatsInEachBasket": 5,
+    "basketsOnScreen": 5,
+    "applesInEachBasket": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "applesNotInABasket": 14
+   },
+   "proofScene": {
+    "apples": 14,
+    "seatsInEachBasket": 5,
+    "basketsOnScreen": 5,
+    "applesInEachBasket": [
+     5,
+     5,
+     0,
+     0,
+     0
+    ],
+    "applesNotInABasket": 4
+   },
+   "missScene": {
+    "apples": 14,
+    "seatsInEachBasket": 5,
+    "basketsOnScreen": 5,
+    "applesInEachBasket": [
+     5,
+     5,
+     4,
+     0,
+     0
+    ],
+    "applesNotInABasket": 0
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 0,
+      "because": "put the left-over apples in a short last basket and said none were left over"
+     },
+     {
+      "says": 2,
+      "because": "gave the number of full baskets, not the apples left over"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "story": "cars",
+    "items": 18,
+    "per": 4,
+    "groups": 6
+   },
+   "ask": "18 children are going to the park. Each car has seats for 4 children. How many cars do they need?",
+   "goal": "Every child rides in the fewest cars: 4 full cars leave 2 children, who need a fifth car.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1",
+     "shot": "two-cars"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "click",
+     "target": "#box-3",
+     "shot": "four-cars"
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-0"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    }
+   ],
+   "scene": {
+    "children": 18,
+    "seatsInEachCar": 4,
+    "carsOnScreen": 6,
+    "childrenInEachCar": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "childrenStillWaiting": 18
+   },
+   "proofScene": {
+    "children": 18,
+    "seatsInEachCar": 4,
+    "carsOnScreen": 6,
+    "childrenInEachCar": [
+     4,
+     4,
+     4,
+     4,
+     2,
+     0
+    ],
+    "childrenStillWaiting": 0
+   },
+   "missScene": {
+    "children": 18,
+    "seatsInEachCar": 4,
+    "carsOnScreen": 6,
+    "childrenInEachCar": [
+     4,
+     4,
+     4,
+     4,
+     0,
+     0
+    ],
+    "childrenStillWaiting": 2
+   },
+   "spoken": {
+    "answer": 5,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "gave the children left over, not the cars they need"
+     },
+     {
+      "says": 4,
+      "because": "counted only the full cars and left the last children behind"
+     }
+    ]
+   }
+  }
+ ]
+}

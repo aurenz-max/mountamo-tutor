@@ -1,0 +1,373 @@
+{
+ "id": "parts-and-whole",
+ "title": "Cup and Counters",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "place",
+   "count"
+  ],
+  "mechanism": "a whole splits into two parts",
+  "summary": "The learner puts some counters out and the rest under a cup, which shows how a number up to 10 breaks into two parts and finds the missing part."
+ },
+ "request": {
+  "topic": "Parts of a whole number",
+  "grade": "kindergarten",
+  "objective": "Break a number up to 10 into two parts in more than one way and find the missing part: with the whole and one part known, say how many are in the other part (K.OA.A.3, 1.OA.B.4)."
+ },
+ "source": "// Parts and whole (K.OA.A.3, 1.OA.B.4). A number bond the child works with real counters: the whole is printed on\n// top, the part to leave out on the left, a cup on the right. Tapping a counter hides it under the cup; tapping the\n// cup takes one back out. No counter is ever made or lost, so the whole stays while the parts trade. The child makes\n// the left part, then says how many are under the cup. Nothing shows that number: the tray packs its counters with no\n// cells (an empty cell would count the hidden ones) and the cup looks the same full or empty.\nfunction Display({ params, lumina }) {\n  const whole = Number(params.whole) || 5;\n  const part = Number.isFinite(Number(params.part)) ? Number(params.part) : 4;\n  const startOut = Number.isFinite(Number(params.startOut)) ? Number(params.startOut) : whole;\n  const ids = Array.from({ length: whole }, (_, i) => i);\n  // Counters outside the cup, in tray order; the rest are under the cup, last hidden on top.\n  const [out, setOut] = useState(() => ids.slice(0, startOut));\n  const [under, setUnder] = useState(() => ids.slice(startOut));\n\n  const answer = whole - part;\n  useEffect(() => {\n    const startUnder = whole - startOut;\n    const candidates = [\n      { says: whole, because: 'said how many in all, not how many are under the cup' },\n      { says: part, because: 'said how many can be seen, not how many are under the cup' },\n      ...(startUnder > 0 ? [{ says: startUnder, because: 'kept the number under the cup from the start: when the seen part changes, the hidden part changes by the same amount' }] : []),\n    ];\n    const misrules = candidates.filter((m, i) => m.says !== answer && candidates.findIndex(c => c.says === m.says) === i);\n    lumina.answer(answer, misrules);\n  }, []);\n  useEffect(() => {\n    lumina.goal(out.length === part);\n    lumina.scene({ countersInAll: whole, numberOnTheLeft: part, countersYouCanSee: out.length, cup: 'covers the rest of the counters' });\n  }, [out]);\n\n  const hide = id => {\n    if (!out.includes(id)) return;\n    setOut(o => o.filter(x => x !== id));\n    setUnder(u => [...u, id]);\n  };\n  const takeOut = () => {\n    if (!under.length) return;\n    const id = under[under.length - 1];\n    setUnder(u => u.slice(0, -1));\n    setOut(o => [...o, id]);\n  };\n\n  const TRAY = { x: 30, y: 188, w: 340, h: 136 };\n  const CUP = { cx: 515, top: 196, bottom: 318 };\n  const at = id => {\n    const k = out.indexOf(id);\n    if (k < 0) return { x: CUP.cx, y: 280 };\n    return { x: TRAY.x + 50 + (k % 5) * 60, y: TRAY.y + 38 + Math.floor(k / 5) * 60 };\n  };\n  const bondNode = (x, y, r, text, size) => (\n    <g>\n      <circle cx={x} cy={y} r={r} fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"3\" />\n      <text x={x} y={y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={size} fontWeight=\"800\" fill=\"#e2e8f0\">{text}</text>\n    </g>\n  );\n\n  return (\n    <Panel title=\"Cup and Counters\" caption=\"Tap a counter to hide it under the cup. Tap the cup to take one out.\">\n      <svg viewBox=\"0 0 680 340\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"340\" fill=\"#0f172a\" />\n        <line x1=\"340\" y1=\"60\" x2=\"200\" y2=\"130\" stroke=\"#64748b\" strokeWidth=\"4\" />\n        <line x1=\"340\" y1=\"60\" x2=\"515\" y2=\"130\" stroke=\"#64748b\" strokeWidth=\"4\" />\n        {bondNode(340, 56, 42, whole, 44)}\n        {bondNode(200, 140, 34, part, 36)}\n        {bondNode(515, 140, 34, '?', 36)}\n        <rect x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {ids.map(id => {\n          const p = at(id), isOut = out.includes(id);\n          return (\n            <g key={id} id={isOut ? 'counter-' + id : undefined} onPointerDown={() => hide(id)}\n              style={{ transform: 'translate(' + p.x + 'px, ' + p.y + 'px)', transition: 'transform 320ms ease', cursor: isOut ? 'pointer' : 'default', pointerEvents: isOut ? 'auto' : 'none' }}>\n              <circle r=\"25\" fill=\"#fb7185\" stroke=\"#fecdd3\" strokeWidth=\"3\" />\n            </g>\n          );\n        })}\n        <g id=\"cup\" onPointerDown={takeOut} style={{ cursor: 'pointer' }}>\n          <path d={'M ' + (CUP.cx - 62) + ' ' + CUP.top + ' L ' + (CUP.cx + 62) + ' ' + CUP.top + ' L ' + (CUP.cx + 92) + ' ' + CUP.bottom + ' L ' + (CUP.cx - 92) + ' ' + CUP.bottom + ' Z'}\n            fill=\"#818cf8\" stroke=\"#c7d2fe\" strokeWidth=\"3\" strokeLinejoin=\"round\" />\n          <rect x={CUP.cx - 98} y={CUP.bottom - 8} width=\"196\" height=\"16\" rx=\"8\" fill=\"#a5b4fc\" stroke=\"#c7d2fe\" strokeWidth=\"2\" />\n          <rect x={CUP.cx - 22} y={CUP.top - 18} width=\"44\" height=\"20\" rx=\"8\" fill=\"#a5b4fc\" stroke=\"#c7d2fe\" strokeWidth=\"2\" />\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "whole": 5,
+    "part": 4,
+    "startOut": 5
+   },
+   "ask": "Make 5 as 4 out here and the rest under the cup. How many are under the cup?",
+   "goal": "4 counters are out; 1 is under the cup.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#counter-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#counter-4"
+    },
+    {
+     "do": "click",
+     "target": "#counter-3"
+    },
+    {
+     "do": "click",
+     "target": "#counter-2"
+    },
+    {
+     "do": "click",
+     "target": "#counter-1"
+    }
+   ],
+   "scene": {
+    "countersInAll": 5,
+    "numberOnTheLeft": 4,
+    "countersYouCanSee": 5,
+    "cup": "covers the rest of the counters"
+   },
+   "proofScene": {
+    "countersInAll": 5,
+    "numberOnTheLeft": 4,
+    "countersYouCanSee": 4,
+    "cup": "covers the rest of the counters"
+   },
+   "missScene": {
+    "countersInAll": 5,
+    "numberOnTheLeft": 4,
+    "countersYouCanSee": 1,
+    "cup": "covers the rest of the counters"
+   },
+   "spoken": {
+    "answer": 1,
+    "misrules": [
+     {
+      "says": 5,
+      "because": "said how many in all, not how many are under the cup"
+     },
+     {
+      "says": 4,
+      "because": "said how many can be seen, not how many are under the cup"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "whole": 7,
+    "part": 2,
+    "startOut": 7
+   },
+   "ask": "Make 7 as 2 out here and the rest under the cup. How many are under the cup?",
+   "goal": "2 counters are out; 5 are under the cup.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#counter-6"
+    },
+    {
+     "do": "click",
+     "target": "#counter-5"
+    },
+    {
+     "do": "click",
+     "target": "#counter-4",
+     "shot": "three-hidden"
+    },
+    {
+     "do": "click",
+     "target": "#counter-3"
+    },
+    {
+     "do": "click",
+     "target": "#counter-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#counter-6"
+    },
+    {
+     "do": "click",
+     "target": "#counter-5"
+    }
+   ],
+   "scene": {
+    "countersInAll": 7,
+    "numberOnTheLeft": 2,
+    "countersYouCanSee": 7,
+    "cup": "covers the rest of the counters"
+   },
+   "proofScene": {
+    "countersInAll": 7,
+    "numberOnTheLeft": 2,
+    "countersYouCanSee": 2,
+    "cup": "covers the rest of the counters"
+   },
+   "missScene": {
+    "countersInAll": 7,
+    "numberOnTheLeft": 2,
+    "countersYouCanSee": 5,
+    "cup": "covers the rest of the counters"
+   },
+   "spoken": {
+    "answer": 5,
+    "misrules": [
+     {
+      "says": 7,
+      "because": "said how many in all, not how many are under the cup"
+     },
+     {
+      "says": 2,
+      "because": "said how many can be seen, not how many are under the cup"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "whole": 7,
+    "part": 3,
+    "startOut": 2
+   },
+   "ask": "Now make 7 as 3 out here and the rest under the cup. How many are under the cup now?",
+   "goal": "3 counters are out; 4 are under the cup.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cup"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#counter-1"
+    }
+   ],
+   "scene": {
+    "countersInAll": 7,
+    "numberOnTheLeft": 3,
+    "countersYouCanSee": 2,
+    "cup": "covers the rest of the counters"
+   },
+   "proofScene": {
+    "countersInAll": 7,
+    "numberOnTheLeft": 3,
+    "countersYouCanSee": 3,
+    "cup": "covers the rest of the counters"
+   },
+   "missScene": {
+    "countersInAll": 7,
+    "numberOnTheLeft": 3,
+    "countersYouCanSee": 1,
+    "cup": "covers the rest of the counters"
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 7,
+      "because": "said how many in all, not how many are under the cup"
+     },
+     {
+      "says": 3,
+      "because": "said how many can be seen, not how many are under the cup"
+     },
+     {
+      "says": 5,
+      "because": "kept the number under the cup from the start: when the seen part changes, the hidden part changes by the same amount"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "whole": 10,
+    "part": 6,
+    "startOut": 10
+   },
+   "ask": "Make 10 as 6 out here and the rest under the cup. How many are under the cup?",
+   "goal": "6 counters are out; 4 are under the cup.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#counter-9"
+    },
+    {
+     "do": "click",
+     "target": "#counter-8"
+    },
+    {
+     "do": "click",
+     "target": "#counter-7"
+    },
+    {
+     "do": "click",
+     "target": "#counter-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#counter-9"
+    },
+    {
+     "do": "click",
+     "target": "#counter-8"
+    },
+    {
+     "do": "click",
+     "target": "#counter-7"
+    },
+    {
+     "do": "click",
+     "target": "#counter-6"
+    },
+    {
+     "do": "click",
+     "target": "#counter-5"
+    },
+    {
+     "do": "click",
+     "target": "#counter-4"
+    }
+   ],
+   "scene": {
+    "countersInAll": 10,
+    "numberOnTheLeft": 6,
+    "countersYouCanSee": 10,
+    "cup": "covers the rest of the counters"
+   },
+   "proofScene": {
+    "countersInAll": 10,
+    "numberOnTheLeft": 6,
+    "countersYouCanSee": 6,
+    "cup": "covers the rest of the counters"
+   },
+   "missScene": {
+    "countersInAll": 10,
+    "numberOnTheLeft": 6,
+    "countersYouCanSee": 4,
+    "cup": "covers the rest of the counters"
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "said how many in all, not how many are under the cup"
+     },
+     {
+      "says": 6,
+      "because": "said how many can be seen, not how many are under the cup"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "whole": 10,
+    "part": 10,
+    "startOut": 6
+   },
+   "ask": "Make 10 as 10 out here and the rest under the cup. How many are under the cup?",
+   "goal": "All 10 counters are out; none are under the cup.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cup"
+    },
+    {
+     "do": "click",
+     "target": "#cup"
+    },
+    {
+     "do": "click",
+     "target": "#cup"
+    },
+    {
+     "do": "click",
+     "target": "#cup"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cup"
+    },
+    {
+     "do": "click",
+     "target": "#cup"
+    },
+    {
+     "do": "click",
+     "target": "#cup"
+    }
+   ],
+   "scene": {
+    "countersInAll": 10,
+    "numberOnTheLeft": 10,
+    "countersYouCanSee": 6,
+    "cup": "covers the rest of the counters"
+   },
+   "proofScene": {
+    "countersInAll": 10,
+    "numberOnTheLeft": 10,
+    "countersYouCanSee": 10,
+    "cup": "covers the rest of the counters"
+   },
+   "missScene": {
+    "countersInAll": 10,
+    "numberOnTheLeft": 10,
+    "countersYouCanSee": 9,
+    "cup": "covers the rest of the counters"
+   },
+   "spoken": {
+    "answer": 0,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "said how many in all, not how many are under the cup"
+     },
+     {
+      "says": 4,
+      "because": "kept the number under the cup from the start: when the seen part changes, the hidden part changes by the same amount"
+     }
+    ]
+   }
+  }
+ ]
+}

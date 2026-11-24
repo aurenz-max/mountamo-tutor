@@ -1,0 +1,413 @@
+{
+ "id": "fair-measure",
+ "title": "Fair Measure",
+ "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "measure"
+  ],
+  "mechanism": "equal units with no gaps or overlaps",
+  "grades": [
+   "1"
+  ],
+  "summary": "The learner fixes a row of units under a ribbon so they are the same size, end to end, with no gaps or overlaps, then types the length, which shows they can measure length fairly with same-sized units."
+ },
+ "request": {
+  "topic": "Measuring length fairly with same-sized units",
+  "grade": "grade 1",
+  "objective": "Measure a length with same-sized units laid end to end, with no gaps or overlaps, and say why mixed units give a wrong count."
+ },
+ "source": "function Display({ params, lumina }) {\r\n  const ribbon = params?.ribbon ?? 480;\r\n  const laid = params?.laid ?? [];\r\n  const tray = params?.tray ?? ['block'];\r\n  const WIDTH = { block: 120, clip: 60 };\r\n  const NAME = { block: 'block', clip: 'clip' };\r\n  const SNAP = 24;\r\n  const ORIGIN = 24;\r\n\r\n  const [units, setUnits] = useState(() => laid.map((u, i) => ({ id: 'unit-' + i, kind: u.kind, x: u.x })));\r\n  const nextId = useRef(laid.length);\r\n  const [typed, setTyped] = useState('');\r\n  const drag = useRef(null);\r\n\r\n  const widthOf = (u) => WIDTH[u.kind];\r\n\r\n  useEffect(() => {\r\n    const row = units.slice().sort((a, b) => a.x - b.x);\r\n    const oneKind = row.length > 0 && row.every((u) => u.kind === row[0].kind);\r\n    const touching = row.every((u, i) => (i === 0 ? u.x === 0 : u.x === row[i - 1].x + widthOf(row[i - 1])));\r\n    const last = row[row.length - 1];\r\n    const reaches = !!last && last.x + widthOf(last) === ribbon;\r\n    lumina.goal(oneKind && touching && reaches && typed === String(row.length));\r\n    lumina.scene({ ribbonLengthInPixels: ribbon, unitsOnTheRibbonLeftToRight: row.map((u) => NAME[u.kind]), trayOffers: tray.map((k) => NAME[k]), numberTyped: typed });\r\n  }, [units, typed, ribbon]);\r\n\r\n  const add = (kind) => {\r\n    setUnits((list) => {\r\n      const w = WIDTH[kind];\r\n      const row = list.slice().sort((a, b) => a.x - b.x);\r\n      let x = 0;\r\n      for (const u of row) {\r\n        if (u.x - x >= w) break;\r\n        x = Math.max(x, u.x + widthOf(u));\r\n      }\r\n      const id = 'unit-' + nextId.current;\r\n      nextId.current += 1;\r\n      return list.concat({ id, kind, x });\r\n    });\r\n  };\r\n\r\n  const settle = (id, rawX) => {\r\n    setUnits((list) => {\r\n      const me = list.find((u) => u.id === id);\r\n      const w = widthOf(me);\r\n      let best = Math.max(0, Math.round(rawX / 10) * 10);\r\n      let bestDist = SNAP + 1;\r\n      const edges = [0];\r\n      list.forEach((u) => {\r\n        if (u.id === id) return;\r\n        edges.push(u.x + widthOf(u));\r\n        edges.push(u.x - w);\r\n      });\r\n      edges.forEach((e) => {\r\n        const d = Math.abs(e - rawX);\r\n        if (e >= 0 && d <= SNAP && d < bestDist) { best = e; bestDist = d; }\r\n      });\r\n      return list.map((u) => (u.id === id ? { ...u, x: best } : u));\r\n    });\r\n  };\r\n\r\n  const onDown = (e, u) => {\r\n    e.currentTarget.setPointerCapture(e.pointerId);\r\n    drag.current = { id: u.id, startClient: e.clientX, startX: u.x, moved: false };\r\n  };\r\n  const onMove = (e) => {\r\n    const d = drag.current;\r\n    if (!d) return;\r\n    const dx = e.clientX - d.startClient;\r\n    if (Math.abs(dx) > 5) d.moved = true;\r\n    if (!d.moved) return;\r\n    const x = Math.max(0, d.startX + dx);\r\n    setUnits((list) => list.map((u) => (u.id === d.id ? { ...u, x } : u)));\r\n  };\r\n  const onUp = (e) => {\r\n    const d = drag.current;\r\n    drag.current = null;\r\n    if (!d) return;\r\n    if (!d.moved) {\r\n      setUnits((list) => list.filter((u) => u.id !== d.id));\r\n      return;\r\n    }\r\n    settle(d.id, Math.max(0, d.startX + (e.clientX - d.startClient)));\r\n  };\r\n\r\n  const pressDigit = (c) => setTyped((t) => (t.length < 2 ? t + c : t));\r\n  const erase = () => setTyped((t) => t.slice(0, -1));\r\n\r\n  const Unit = ({ kind, h, scale = 1 }) => {\r\n    const w = WIDTH[kind] * scale;\r\n    if (kind === 'block') {\r\n      return <div style={{ width: w - 2, height: h, boxSizing: 'border-box', borderRadius: 7, background: '#3b82f6', border: '2px solid #bfdbfe' }} />;\r\n    }\r\n    return (\r\n      <div style={{ width: w - 2, height: h, boxSizing: 'border-box', borderRadius: 7, background: '#f59e0b', border: '2px solid #fde68a', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>\r\n        <div style={{ width: w - 18, height: h - 18, borderRadius: 8, border: '2px solid #78350f' }} />\r\n      </div>\r\n    );\r\n  };\r\n\r\n  const line = (x) => ({ position: 'absolute', left: ORIGIN + x - 1, top: 0, width: 2, height: 112, background: '#94a3b8' });\r\n  const keyStyle = { width: 50, height: 46, borderRadius: 10, border: '1px solid #475569', background: '#1e293b', color: '#f1f5f9', fontSize: 21, fontWeight: 700, cursor: 'pointer' };\r\n\r\n  return (\r\n    <Panel title=\"Fair Measure\" caption=\"Drag a unit to slide it. Tap a unit to take it away. Tap the tray to add one.\">\r\n      <Stack gap={14}>\r\n        <div id=\"track\" style={{ position: 'relative', height: 116, width: 660, touchAction: 'none', userSelect: 'none', overflow: 'hidden' }}>\r\n          <div style={line(0)} />\r\n          <div style={line(ribbon)} />\r\n          <div id=\"ribbon\" style={{ position: 'absolute', left: ORIGIN, top: 10, width: ribbon, height: 26, borderRadius: 5, background: '#ec4899' }} />\r\n          {units.map((u) => (\r\n            <div\r\n              key={u.id}\r\n              id={u.id}\r\n              onPointerDown={(e) => onDown(e, u)}\r\n              onPointerMove={onMove}\r\n              onPointerUp={onUp}\r\n              onPointerCancel={() => { drag.current = null; }}\r\n              style={{ position: 'absolute', left: ORIGIN + u.x + 1, top: 56, cursor: 'grab', touchAction: 'none' }}\r\n            >\r\n              <Unit kind={u.kind} h={46} />\r\n            </div>\r\n          ))}\r\n        </div>\r\n\r\n        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 22 }}>\r\n          <div style={{ display: 'flex', gap: 10 }}>\r\n            {tray.map((kind) => (\r\n              <button key={kind} id={'add-' + kind} type=\"button\" onClick={() => add(kind)} style={{ width: 116, height: 76, borderRadius: 12, border: '1px solid #475569', background: '#1e293b', color: '#cbd5e1', fontSize: 15, fontWeight: 600, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4, cursor: 'pointer' }}>\r\n                <Unit kind={kind} h={32} scale={0.66} />\r\n                <span>Add a {NAME[kind]}</span>\r\n              </button>\r\n            ))}\r\n          </div>\r\n          <div>\r\n            <div style={{ color: '#94a3b8', fontSize: 15, marginBottom: 4, textAlign: 'center' }}>How long is the ribbon?</div>\r\n            <div id=\"typed\" style={{ width: 150, height: 54, borderRadius: 12, border: '2px solid #475569', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 30, fontWeight: 800, color: '#f1f5f9' }}>{typed}</div>\r\n          </div>\r\n        </div>\r\n\r\n        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 50px)', gap: 5, justifyContent: 'center' }}>\r\n          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d) => (\r\n            <button key={d} id={'key-' + d} type=\"button\" style={keyStyle} onClick={() => pressDigit(String(d))}>{d}</button>\r\n          ))}\r\n          <button id=\"key-erase\" type=\"button\" style={{ ...keyStyle, gridColumn: 'span 2', width: 105, fontSize: 15 }} onClick={erase}>Erase</button>\r\n        </div>\r\n      </Stack>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "ribbon": 480,
+    "tray": [
+     "block"
+    ],
+    "laid": [
+     {
+      "kind": "block",
+      "x": 0
+     },
+     {
+      "kind": "block",
+      "x": 120
+     },
+     {
+      "kind": "block",
+      "x": 300
+     }
+    ]
+   },
+   "ask": "Someone tried to measure this ribbon with blocks, but it is not a fair measure yet. Fix it, then type how many blocks long the ribbon is.",
+   "goal": "Four blocks end to end from the start line to the end line, and 4 typed. The laid blocks have a gap.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#unit-2",
+     "dx": -60,
+     "dy": 0
+    },
+    {
+     "do": "click",
+     "target": "#add-block"
+    },
+    {
+     "do": "click",
+     "target": "#key-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#key-3"
+    }
+   ],
+   "scene": {
+    "ribbonLengthInPixels": 480,
+    "unitsOnTheRibbonLeftToRight": [
+     "block",
+     "block",
+     "block"
+    ],
+    "trayOffers": [
+     "block"
+    ],
+    "numberTyped": ""
+   },
+   "proofScene": {
+    "ribbonLengthInPixels": 480,
+    "unitsOnTheRibbonLeftToRight": [
+     "block",
+     "block",
+     "block",
+     "block"
+    ],
+    "trayOffers": [
+     "block"
+    ],
+    "numberTyped": "4"
+   },
+   "missScene": {
+    "ribbonLengthInPixels": 480,
+    "unitsOnTheRibbonLeftToRight": [
+     "block",
+     "block",
+     "block"
+    ],
+    "trayOffers": [
+     "block"
+    ],
+    "numberTyped": "3"
+   }
+  },
+  {
+   "params": {
+    "ribbon": 360,
+    "tray": [
+     "clip"
+    ],
+    "laid": [
+     {
+      "kind": "clip",
+      "x": 0
+     },
+     {
+      "kind": "clip",
+      "x": 60
+     },
+     {
+      "kind": "clip",
+      "x": 120
+     },
+     {
+      "kind": "clip",
+      "x": 180
+     },
+     {
+      "kind": "clip",
+      "x": 240
+     },
+     {
+      "kind": "clip",
+      "x": 300
+     },
+     {
+      "kind": "clip",
+      "x": 90
+     }
+    ]
+   },
+   "ask": "These clips do not make a fair measure yet. Fix them, then type how many clips long the ribbon is.",
+   "goal": "Six clips end to end across the ribbon, and 6 typed. Seven clips are laid, one lying over two others, so counting the laid clips gives 7.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#unit-6"
+    },
+    {
+     "do": "click",
+     "target": "#key-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#key-7"
+    }
+   ],
+   "scene": {
+    "ribbonLengthInPixels": 360,
+    "unitsOnTheRibbonLeftToRight": [
+     "clip",
+     "clip",
+     "clip",
+     "clip",
+     "clip",
+     "clip",
+     "clip"
+    ],
+    "trayOffers": [
+     "clip"
+    ],
+    "numberTyped": ""
+   },
+   "proofScene": {
+    "ribbonLengthInPixels": 360,
+    "unitsOnTheRibbonLeftToRight": [
+     "clip",
+     "clip",
+     "clip",
+     "clip",
+     "clip",
+     "clip"
+    ],
+    "trayOffers": [
+     "clip"
+    ],
+    "numberTyped": "6"
+   },
+   "missScene": {
+    "ribbonLengthInPixels": 360,
+    "unitsOnTheRibbonLeftToRight": [
+     "clip",
+     "clip",
+     "clip",
+     "clip",
+     "clip",
+     "clip",
+     "clip"
+    ],
+    "trayOffers": [
+     "clip"
+    ],
+    "numberTyped": "7"
+   }
+  },
+  {
+   "params": {
+    "ribbon": 480,
+    "tray": [
+     "block",
+     "clip"
+    ],
+    "laid": [
+     {
+      "kind": "block",
+      "x": 0
+     },
+     {
+      "kind": "clip",
+      "x": 120
+     },
+     {
+      "kind": "clip",
+      "x": 180
+     },
+     {
+      "kind": "block",
+      "x": 240
+     },
+     {
+      "kind": "block",
+      "x": 360
+     }
+    ]
+   },
+   "ask": "This row reaches the end of the ribbon, but it is not a fair measure. Fix it, then type how long the ribbon is.",
+   "goal": "One kind of unit end to end across the ribbon, and that number typed. The laid row mixes blocks and clips and has no gaps.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#unit-1"
+    },
+    {
+     "do": "click",
+     "target": "#unit-2"
+    },
+    {
+     "do": "click",
+     "target": "#add-block"
+    },
+    {
+     "do": "click",
+     "target": "#key-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#key-5"
+    }
+   ],
+   "scene": {
+    "ribbonLengthInPixels": 480,
+    "unitsOnTheRibbonLeftToRight": [
+     "block",
+     "clip",
+     "clip",
+     "block",
+     "block"
+    ],
+    "trayOffers": [
+     "block",
+     "clip"
+    ],
+    "numberTyped": ""
+   },
+   "proofScene": {
+    "ribbonLengthInPixels": 480,
+    "unitsOnTheRibbonLeftToRight": [
+     "block",
+     "block",
+     "block",
+     "block"
+    ],
+    "trayOffers": [
+     "block",
+     "clip"
+    ],
+    "numberTyped": "4"
+   },
+   "missScene": {
+    "ribbonLengthInPixels": 480,
+    "unitsOnTheRibbonLeftToRight": [
+     "block",
+     "clip",
+     "clip",
+     "block",
+     "block"
+    ],
+    "trayOffers": [
+     "block",
+     "clip"
+    ],
+    "numberTyped": "5"
+   }
+  },
+  {
+   "params": {
+    "ribbon": 480,
+    "tray": [
+     "block",
+     "clip"
+    ],
+    "laid": []
+   },
+   "ask": "Measure this ribbon fairly with the units in the tray, then type how long it is.",
+   "goal": "Four blocks or eight clips end to end, and that number typed. Mixed units do not count.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#add-block"
+    },
+    {
+     "do": "click",
+     "target": "#add-block"
+    },
+    {
+     "do": "click",
+     "target": "#add-block"
+    },
+    {
+     "do": "click",
+     "target": "#add-block"
+    },
+    {
+     "do": "click",
+     "target": "#key-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#add-block"
+    },
+    {
+     "do": "click",
+     "target": "#add-block"
+    },
+    {
+     "do": "click",
+     "target": "#add-clip"
+    },
+    {
+     "do": "click",
+     "target": "#add-clip"
+    },
+    {
+     "do": "click",
+     "target": "#add-clip"
+    },
+    {
+     "do": "click",
+     "target": "#add-clip"
+    },
+    {
+     "do": "click",
+     "target": "#key-6"
+    }
+   ],
+   "scene": {
+    "ribbonLengthInPixels": 480,
+    "unitsOnTheRibbonLeftToRight": [],
+    "trayOffers": [
+     "block",
+     "clip"
+    ],
+    "numberTyped": ""
+   },
+   "proofScene": {
+    "ribbonLengthInPixels": 480,
+    "unitsOnTheRibbonLeftToRight": [
+     "block",
+     "block",
+     "block",
+     "block"
+    ],
+    "trayOffers": [
+     "block",
+     "clip"
+    ],
+    "numberTyped": "4"
+   },
+   "missScene": {
+    "ribbonLengthInPixels": 480,
+    "unitsOnTheRibbonLeftToRight": [
+     "block",
+     "block",
+     "clip",
+     "clip",
+     "clip",
+     "clip"
+    ],
+    "trayOffers": [
+     "block",
+     "clip"
+    ],
+    "numberTyped": "6"
+   }
+  }
+ ]
+}

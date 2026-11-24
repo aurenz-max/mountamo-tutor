@@ -1,0 +1,428 @@
+{
+ "id": "oil-push",
+ "title": "Oil Lift",
+ "serves": {
+  "grades": [
+   "2"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose",
+   "experiment"
+  ],
+  "mechanism": "wide cylinder lifts more, rises less",
+  "summary": "The learner fits a thin, middle or wide cylinder under a platform and pumps oil into it, which shows that oil carries a push and a wider cylinder lifts more but less far."
+ },
+ "request": {
+  "topic": "Hydraulics: oil carries a push; a wide cylinder lifts more but less far",
+  "grade": "grade 2",
+  "objective": "Oil carries a push through a hose. The same oil pushed into a wide cylinder lifts a heavier load but raises it less far than in a thin cylinder."
+ },
+ "source": "function Display({ params, lumina }) {\n  // One or two oil lifts, seen from the side. Each lift: a hand pump with a tank holding some cups of oil (one block\n  // per cup), a hose along the floor, and a platform on two posts that carries a load. The child drags a glass\n  // cylinder from the tray under the platform. A cup of oil is the same amount in every cylinder: it stands 4 marks\n  // tall in the thin one, 2 in the middle one and 1 in the wide one. A wider cylinder pushes up harder (its area is\n  // its lift) and raises the platform less far per cup.\n  // params.lifts: [{ load: 'crate' | 'toolbox' | 'boulder', cups: 1-4, shelf: 0 | marks above the platform }]\n  // params.tray: cylinder keys ('thin' | 'mid' | 'wide'). params.testPump: a tap on a fitted cylinder pumps the oil.\n  const LOADS = {\n    crate: { weight: 1, name: 'a light crate of feathers' },\n    toolbox: { weight: 2, name: 'a toolbox' },\n    boulder: { weight: 4, name: 'a heavy boulder' },\n  };\n  const CYLS = {\n    thin: { area: 1, name: 'thin cylinder' },\n    mid: { area: 2, name: 'middle cylinder' },\n    wide: { area: 4, name: 'wide cylinder' },\n  };\n  const MARK = 12, UNIT = 16, MAX_MARKS = 8;\n\n  const lifts = (Array.isArray(params.lifts) && params.lifts.length ? params.lifts : [{ load: 'boulder', cups: 4 }])\n    .slice(0, 2)\n    .map(l => ({\n      load: l && LOADS[l.load] ? l.load : 'boulder',\n      cups: Math.max(1, Math.min(4, Number(l && l.cups) || 4)),\n      shelf: Math.max(0, Math.min(MAX_MARKS, Number(l && l.shelf) || 0)),\n    }));\n  const single = lifts.length === 1;\n  const tray = (Array.isArray(params.tray) ? params.tray : ['thin', 'mid', 'wide']).filter(k => CYLS[k]).slice(0, 3);\n  const testPump = params.testPump === true;\n\n  const [fitted, setFitted] = useState(() => lifts.map(() => null));\n  const [drag, setDrag] = useState(null); // { key, x, y }\n  const dragRef = useRef(null); // { key, sx, sy, moved }\n  const [tries, setTries] = useState(() => lifts.map(() => null)); // { up, n } per lift, test pump only\n  const svgRef = useRef(null);\n\n  const strong = i => !!fitted[i] && CYLS[fitted[i]].area >= LOADS[lifts[i].load].weight;\n  const riseMarks = i => (fitted[i] ? (lifts[i].cups * 4) / CYLS[fitted[i]].area : 0);\n  const done = i => strong(i) && riseMarks(i) >= lifts[i].shelf;\n  const goalMet = lifts.every((_, i) => done(i));\n  const liftName = i => (single ? 'the lift' : ['left lift', 'right lift'][i]);\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      lifts: lifts.map((l, i) => ({\n        lift: liftName(i),\n        load: LOADS[l.load].name,\n        cupsOfOilInTank: l.cups,\n        shelf: l.shelf ? 'a shelf ' + l.shelf + ' marks above the platform' : 'no shelf',\n        cylinderUnderPlatform: fitted[i] ? CYLS[fitted[i]].name : 'nothing',\n      })),\n      tray: tray.filter(k => !fitted.includes(k)).map(k => CYLS[k].name),\n      tryPump: testPump ? 'tapping a cylinder under a platform pumps the oil into it' : 'no try pump',\n    });\n  }, [goalMet, fitted]);\n\n  // ---------- layout ----------\n  const W = 680, LANE_H = 330, TRAY_Y = 336, TRAY_H = 158, H = TRAY_Y + TRAY_H;\n  const LANE_W = single ? W : W / 2;\n  const FLOOR = 300, PLACE_X = 178, CYL_TOP = 120, PLAT_TOP = FLOOR - CYL_TOP - 6;\n  const shift = single ? 170 : 0;\n  const laneX = i => (single ? 0 : i * LANE_W);\n  const placeAt = i => ({ x: laneX(i) + shift + PLACE_X, y: FLOOR });\n  const slot = i => ({ x: (W / (tray.length + 1)) * (i + 1), y: TRAY_Y + 138 });\n\n  const where = key => {\n    if (drag && drag.key === key && drag.x !== undefined) return { x: drag.x, y: drag.y + 60 };\n    const a = fitted.indexOf(key);\n    return a >= 0 ? placeAt(a) : slot(tray.indexOf(key));\n  };\n\n  const onDown = (key, e) => {\n    e.currentTarget.setPointerCapture(e.pointerId);\n    const pt = svgRef.current ? svgPoint(svgRef.current, e) : { x: 0, y: 0 };\n    dragRef.current = { key, sx: pt.x, sy: pt.y, moved: false };\n    setDrag({ key });\n  };\n  const onMove = e => {\n    const d = dragRef.current;\n    if (!d || !svgRef.current) return;\n    const pt = svgPoint(svgRef.current, e);\n    if (Math.hypot(pt.x - d.sx, pt.y - d.sy) > 6) d.moved = true;\n    if (d.moved) setDrag({ key: d.key, x: pt.x, y: pt.y });\n  };\n  const onUp = e => {\n    const d = dragRef.current;\n    dragRef.current = null;\n    if (!d || !svgRef.current) { setDrag(null); return; }\n    if (!d.moved) {\n      // A tap. On a cylinder under a platform, with a try pump allowed, the oil is pumped.\n      const a = fitted.indexOf(d.key);\n      if (testPump && a >= 0) {\n        const up = strong(a);\n        setTries(prev => prev.map((t, i) => (i === a ? { up, n: (t ? t.n : 0) + 1 } : t)));\n      }\n      setDrag(null);\n      return;\n    }\n    const pt = svgPoint(svgRef.current, e);\n    let target = -1, best = 110;\n    lifts.forEach((_, i) => {\n      const p = placeAt(i);\n      const dist = Math.hypot(p.x - pt.x, p.y - 60 - pt.y);\n      if (dist < best) { best = dist; target = i; }\n    });\n    const next = fitted.map(k => (k === d.key ? null : k));\n    if (target >= 0) next[target] = d.key;\n    setFitted(next);\n    // A lift whose cylinder changed goes back to its first state: oil in the tank, platform down.\n    setTries(prev => prev.map((t, i) => (next[i] === fitted[i] ? t : null)));\n    setDrag(null);\n  };\n\n  const MOVE = 'transform 1.4s linear';\n  const risePx = i => {\n    const t = tries[i];\n    return t && t.up ? Math.min(riseMarks(i), MAX_MARKS) * MARK : 0;\n  };\n\n  // ---------- pictures ----------\n  const oilBlock = (x, y, w, h, key) =>\n    <rect key={key} x={x} y={y} width={w} height={h} fill=\"#f59e0b\" stroke=\"#92400e\" strokeWidth=\"1.5\" />;\n\n  // A cylinder is drawn with the middle of its foot at (0, 0). The piston starts at the bottom; its rod reaches the platform.\n  const cylPic = (key, cups, px) => {\n    const iw = CYLS[key].area * UNIT;\n    const bh = (4 * MARK) / CYLS[key].area;\n    return (\n      <g>\n        <clipPath id={`in-${key}`}><rect x={-iw / 2} y={-112} width={iw} height=\"108\" /></clipPath>\n        <rect x={-iw / 2 - 3} y=\"-112\" width={iw + 6} height=\"108\" rx=\"3\" fill=\"rgba(186,230,253,0.10)\" stroke=\"#bae6fd\" strokeWidth=\"2.5\" />\n        <g clipPath={`url(#in-${key})`}>\n          <g style={{ transform: `translateY(${px > 0 ? 0 : cups * bh}px)`, transition: px > 0 ? MOVE : 'none' }}>\n            {px > 0 && Array.from({ length: cups }, (_, c) => oilBlock(-iw / 2, -4 - bh * (c + 1), iw, bh, c))}\n          </g>\n        </g>\n        <g style={{ transform: `translateY(${-px}px)`, transition: px > 0 ? MOVE : 'none' }}>\n          <rect x=\"-3\" y={-CYL_TOP + 2} width=\"6\" height={CYL_TOP - 10} fill=\"#94a3b8\" />\n          <rect x=\"-11\" y={-CYL_TOP} width=\"22\" height=\"4\" rx=\"2\" fill=\"#cbd5e1\" />\n          <rect x={-iw / 2} y=\"-10\" width={iw} height=\"6\" fill=\"#e2e8f0\" stroke=\"#64748b\" strokeWidth=\"1\" />\n        </g>\n        <rect x={-iw / 2 - 7} y=\"-4\" width={iw + 14} height=\"4\" fill=\"#64748b\" />\n      </g>\n    );\n  };\n\n  // Loads are drawn standing on (0, 0).\n  const loadPic = kind => {\n    if (kind === 'crate') return (\n      <g>\n        <rect x=\"-22\" y=\"-30\" width=\"44\" height=\"30\" rx=\"3\" fill=\"#d6a36a\" stroke=\"#92400e\" strokeWidth=\"2\" />\n        <line x1=\"-22\" y1=\"-15\" x2=\"22\" y2=\"-15\" stroke=\"#92400e\" strokeWidth=\"1.5\" />\n        <g transform=\"translate(2, -38) rotate(-35)\">\n          <ellipse rx=\"18\" ry=\"6\" fill=\"#f8fafc\" stroke=\"#94a3b8\" strokeWidth=\"1.5\" />\n          <line x1=\"-22\" y1=\"0\" x2=\"16\" y2=\"0\" stroke=\"#94a3b8\" strokeWidth=\"1.5\" />\n        </g>\n      </g>\n    );\n    if (kind === 'toolbox') return (\n      <g>\n        <path d=\"M -12 -32 L -12 -42 L 12 -42 L 12 -32\" fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"4\" strokeLinejoin=\"round\" />\n        <rect x=\"-30\" y=\"-34\" width=\"60\" height=\"34\" rx=\"4\" fill=\"#dc2626\" stroke=\"#7f1d1d\" strokeWidth=\"2\" />\n        <rect x=\"-30\" y=\"-24\" width=\"60\" height=\"5\" fill=\"#7f1d1d\" />\n        <rect x=\"-6\" y=\"-27\" width=\"12\" height=\"11\" rx=\"2\" fill=\"#fbbf24\" stroke=\"#7f1d1d\" strokeWidth=\"1.5\" />\n      </g>\n    );\n    return (\n      <g>\n        <path d=\"M -40 0 L -42 -22 L -28 -44 L -4 -52 L 24 -46 L 40 -26 L 40 0 Z\" fill=\"#78716c\" stroke=\"#d6d3d1\" strokeWidth=\"2.5\" strokeLinejoin=\"round\" />\n        <path d=\"M -26 -20 L -12 -34 M 6 -40 L 20 -28 M -6 -12 L 14 -14\" stroke=\"#44403c\" strokeWidth=\"3\" strokeLinecap=\"round\" />\n      </g>\n    );\n  };\n\n  const lane = (l, i) => {\n    const t = tries[i];\n    const k = fitted[i];\n    const px = risePx(i);\n    const inTank = px > 0 ? 0 : l.cups;\n    const shelfY = PLAT_TOP - l.shelf * MARK;\n    return (\n      <g key={i} transform={`translate(${laneX(i)}, 0)`}>\n        <clipPath id={`lane-${i}`}><rect x=\"0\" y=\"0\" width={LANE_W - 6} height={LANE_H - 6} rx=\"12\" /></clipPath>\n        <g clipPath={`url(#lane-${i})`}>\n          <rect x=\"0\" y=\"0\" width={LANE_W} height={LANE_H} fill=\"#0b1224\" />\n          <rect x=\"0\" y={FLOOR} width={LANE_W} height={LANE_H - FLOOR} fill=\"#334155\" />\n        </g>\n        <g transform={`translate(${shift}, 0)`}>\n          {/* the hose, from the tank along the floor to the lift */}\n          <path d={`M 40 ${FLOOR - 2} L 40 ${FLOOR + 12} L ${PLACE_X} ${FLOOR + 12} L ${PLACE_X} ${FLOOR}`} fill=\"none\" stroke=\"#0f172a\" strokeWidth=\"9\" strokeLinejoin=\"round\" />\n          <path d={`M 40 ${FLOOR - 2} L 40 ${FLOOR + 12} L ${PLACE_X} ${FLOOR + 12} L ${PLACE_X} ${FLOOR}`} fill=\"none\" stroke=\"#f59e0b\" strokeWidth=\"4\" strokeLinejoin=\"round\" />\n          {/* the tank and its cups of oil */}\n          <rect x=\"18\" y={FLOOR - 104} width=\"44\" height=\"104\" rx=\"4\" fill=\"rgba(186,230,253,0.10)\" stroke=\"#bae6fd\" strokeWidth=\"2.5\" />\n          {Array.from({ length: inTank }, (_, c) => oilBlock(24, FLOOR - 4 - 24 * (c + 1), 32, 24, c))}\n          {/* the pump handle */}\n          <g key={t ? t.n : 0} transform={`translate(40, ${FLOOR - 104})`}>\n            <g>\n              {t && <animateTransform attributeName=\"transform\" type=\"rotate\" values=\"0;22;0;22;0\" dur=\"1s\" fill=\"freeze\" />}\n              <line x1=\"0\" y1=\"0\" x2=\"40\" y2=\"-26\" stroke=\"#94a3b8\" strokeWidth=\"6\" strokeLinecap=\"round\" />\n              <circle cx=\"40\" cy=\"-26\" r=\"8\" fill=\"#fb7185\" stroke=\"#9f1239\" strokeWidth=\"2\" />\n            </g>\n            <circle r=\"6\" fill=\"#64748b\" stroke=\"#cbd5e1\" strokeWidth=\"2\" />\n          </g>\n          {/* the marks on the wall, one per mark of height, and the shelf */}\n          {Array.from({ length: MAX_MARKS + 1 }, (_, m) =>\n            <line key={m} x1=\"238\" y1={PLAT_TOP - m * MARK} x2={m % 2 ? 248 : 254} y2={PLAT_TOP - m * MARK} stroke=\"#94a3b8\" strokeWidth=\"2\" />)}\n          <line x1=\"238\" y1={PLAT_TOP - MAX_MARKS * MARK} x2=\"238\" y2={FLOOR} stroke=\"#94a3b8\" strokeWidth=\"2\" />\n          {l.shelf > 0 && (\n            <g>\n              <rect x=\"240\" y={shelfY} width=\"88\" height=\"8\" rx=\"2\" fill=\"#b45309\" stroke=\"#fbbf24\" strokeWidth=\"1.5\" />\n              <path d={`M 322 ${shelfY + 8} L 322 ${shelfY + 30} L 300 ${shelfY + 8}`} fill=\"none\" stroke=\"#b45309\" strokeWidth=\"3\" />\n            </g>\n          )}\n          {/* the posts the platform rests on, and the place for a cylinder */}\n          {[-50, 50].map(dx => <rect key={dx} x={PLACE_X + dx - 4} y={PLAT_TOP + 6} width=\"8\" height={FLOOR - PLAT_TOP - 6} fill=\"#475569\" stroke=\"#64748b\" strokeWidth=\"1\" />)}\n          {!k && <rect x={PLACE_X - 22} y={FLOOR - 112} width=\"44\" height=\"110\" rx=\"6\" fill=\"none\" stroke=\"#fbbf24\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />}\n          <circle id={`lift-${i + 1}`} cx={PLACE_X} cy={FLOOR - 60} r=\"6\" fill=\"transparent\" style={{ pointerEvents: 'none' }} />\n          {/* the platform and its load */}\n          <g style={{ transform: `translateY(${-px}px)`, transition: px > 0 ? MOVE : 'none' }}>\n            <rect x={PLACE_X - 58} y={PLAT_TOP} width=\"116\" height=\"6\" rx=\"2\" fill=\"#cbd5e1\" stroke=\"#64748b\" strokeWidth=\"1.5\" />\n            <g transform={`translate(${PLACE_X}, ${PLAT_TOP})`}>{loadPic(l.load)}</g>\n          </g>\n        </g>\n      </g>\n    );\n  };\n\n  const item = key => {\n    const at = where(key);\n    const hw = Math.max((CYLS[key].area * UNIT) / 2 + 7, 24);\n    const a = fitted.indexOf(key);\n    const t = a >= 0 ? tries[a] : null;\n    return (\n      <g key={key} id={`cyl-${key}`} transform={`translate(${at.x}, ${at.y})`} style={{ cursor: 'grab', touchAction: 'none' }}\n        onPointerDown={e => onDown(key, e)} onPointerCancel={() => { dragRef.current = null; setDrag(null); }}>\n        <g key={t ? t.n : 0}>\n          {t && !t.up && <animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;-3 0;3 0;-3 0;0 0\" dur=\"0.8s\" fill=\"freeze\" />}\n          <rect x={-hw} y={-CYL_TOP - 2} width={hw * 2} height={CYL_TOP + 2} fill=\"transparent\" />\n          {cylPic(key, a >= 0 ? lifts[a].cups : 0, a >= 0 ? risePx(a) : 0)}\n        </g>\n      </g>\n    );\n  };\n\n  const dragging = drag && drag.x !== undefined ? drag.key : null;\n  return (\n    <Panel title=\"Oil Lift\" caption={testPump ? 'Drag a cylinder under a platform. Tap it there to pump the oil in.' : 'Drag a cylinder under a platform, or back to the tray.'}>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {lifts.map(lane)}\n        <rect x=\"3\" y={TRAY_Y} width={W - 6} height={TRAY_H - 6} rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {tray.map((k, i) => fitted.includes(k) || dragging === k\n          ? <rect key={`slot-${k}`} x={slot(i).x - (CYLS[k].area * UNIT) / 2 - 3} y={slot(i).y - 112} width={CYLS[k].area * UNIT + 6} height=\"110\" rx=\"3\"\n              fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n          : null)}\n        {tray.map(k => item(k))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "lifts": [
+     {
+      "load": "boulder",
+      "cups": 4,
+      "shelf": 0
+     }
+    ],
+    "tray": [
+     "thin",
+     "mid",
+     "wide"
+    ],
+    "testPump": true
+   },
+   "ask": "Put a cylinder under the platform that can lift the boulder. Tap the cylinder to pump the oil.",
+   "goal": "The wide cylinder is under the platform: its lift (4) is at least the boulder's weight (4). The thin (1) and middle (2) cylinders cannot push the boulder up, however much oil is in the tank.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cyl-wide",
+     "to": "#lift-1"
+    },
+    {
+     "do": "click",
+     "target": "#cyl-wide"
+    },
+    {
+     "do": "wait",
+     "ms": 1800
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cyl-thin",
+     "to": "#lift-1"
+    },
+    {
+     "do": "click",
+     "target": "#cyl-thin"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "scene": {
+    "lifts": [
+     {
+      "lift": "the lift",
+      "load": "a heavy boulder",
+      "cupsOfOilInTank": 4,
+      "shelf": "no shelf",
+      "cylinderUnderPlatform": "nothing"
+     }
+    ],
+    "tray": [
+     "thin cylinder",
+     "middle cylinder",
+     "wide cylinder"
+    ],
+    "tryPump": "tapping a cylinder under a platform pumps the oil into it"
+   },
+   "proofScene": {
+    "lifts": [
+     {
+      "lift": "the lift",
+      "load": "a heavy boulder",
+      "cupsOfOilInTank": 4,
+      "shelf": "no shelf",
+      "cylinderUnderPlatform": "wide cylinder"
+     }
+    ],
+    "tray": [
+     "thin cylinder",
+     "middle cylinder"
+    ],
+    "tryPump": "tapping a cylinder under a platform pumps the oil into it"
+   },
+   "missScene": {
+    "lifts": [
+     {
+      "lift": "the lift",
+      "load": "a heavy boulder",
+      "cupsOfOilInTank": 4,
+      "shelf": "no shelf",
+      "cylinderUnderPlatform": "thin cylinder"
+     }
+    ],
+    "tray": [
+     "middle cylinder",
+     "wide cylinder"
+    ],
+    "tryPump": "tapping a cylinder under a platform pumps the oil into it"
+   }
+  },
+  {
+   "params": {
+    "lifts": [
+     {
+      "load": "crate",
+      "cups": 2,
+      "shelf": 8
+     }
+    ],
+    "tray": [
+     "thin",
+     "mid",
+     "wide"
+    ],
+    "testPump": true
+   },
+   "ask": "Lift the crate of feathers up to the shelf. Tap the cylinder to pump the oil.",
+   "goal": "The thin cylinder is under the platform: 2 cups of oil stand 8 marks tall in it, level with the shelf, and its lift (1) is enough for the light crate. The same 2 cups raise the middle cylinder 4 marks and the wide one 2.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cyl-thin",
+     "to": "#lift-1"
+    },
+    {
+     "do": "click",
+     "target": "#cyl-thin"
+    },
+    {
+     "do": "wait",
+     "ms": 1800
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cyl-wide",
+     "to": "#lift-1"
+    },
+    {
+     "do": "click",
+     "target": "#cyl-wide"
+    },
+    {
+     "do": "wait",
+     "ms": 1800
+    }
+   ],
+   "scene": {
+    "lifts": [
+     {
+      "lift": "the lift",
+      "load": "a light crate of feathers",
+      "cupsOfOilInTank": 2,
+      "shelf": "a shelf 8 marks above the platform",
+      "cylinderUnderPlatform": "nothing"
+     }
+    ],
+    "tray": [
+     "thin cylinder",
+     "middle cylinder",
+     "wide cylinder"
+    ],
+    "tryPump": "tapping a cylinder under a platform pumps the oil into it"
+   },
+   "proofScene": {
+    "lifts": [
+     {
+      "lift": "the lift",
+      "load": "a light crate of feathers",
+      "cupsOfOilInTank": 2,
+      "shelf": "a shelf 8 marks above the platform",
+      "cylinderUnderPlatform": "thin cylinder"
+     }
+    ],
+    "tray": [
+     "middle cylinder",
+     "wide cylinder"
+    ],
+    "tryPump": "tapping a cylinder under a platform pumps the oil into it"
+   },
+   "missScene": {
+    "lifts": [
+     {
+      "lift": "the lift",
+      "load": "a light crate of feathers",
+      "cupsOfOilInTank": 2,
+      "shelf": "a shelf 8 marks above the platform",
+      "cylinderUnderPlatform": "wide cylinder"
+     }
+    ],
+    "tray": [
+     "thin cylinder",
+     "middle cylinder"
+    ],
+    "tryPump": "tapping a cylinder under a platform pumps the oil into it"
+   }
+  },
+  {
+   "params": {
+    "lifts": [
+     {
+      "load": "toolbox",
+      "cups": 3,
+      "shelf": 6
+     }
+    ],
+    "tray": [
+     "thin",
+     "mid",
+     "wide"
+    ],
+    "testPump": true
+   },
+   "ask": "Lift the toolbox up to the shelf. Tap the cylinder to pump the oil.",
+   "goal": "The middle cylinder is under the platform: its lift (2) holds the toolbox (2) and 3 cups raise it 6 marks, level with the shelf. The wide cylinder is strong enough but rises only 3 marks; the thin one cannot lift the toolbox.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cyl-mid",
+     "to": "#lift-1"
+    },
+    {
+     "do": "click",
+     "target": "#cyl-mid"
+    },
+    {
+     "do": "wait",
+     "ms": 1800
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cyl-wide",
+     "to": "#lift-1"
+    },
+    {
+     "do": "click",
+     "target": "#cyl-wide"
+    },
+    {
+     "do": "wait",
+     "ms": 1800
+    }
+   ],
+   "scene": {
+    "lifts": [
+     {
+      "lift": "the lift",
+      "load": "a toolbox",
+      "cupsOfOilInTank": 3,
+      "shelf": "a shelf 6 marks above the platform",
+      "cylinderUnderPlatform": "nothing"
+     }
+    ],
+    "tray": [
+     "thin cylinder",
+     "middle cylinder",
+     "wide cylinder"
+    ],
+    "tryPump": "tapping a cylinder under a platform pumps the oil into it"
+   },
+   "proofScene": {
+    "lifts": [
+     {
+      "lift": "the lift",
+      "load": "a toolbox",
+      "cupsOfOilInTank": 3,
+      "shelf": "a shelf 6 marks above the platform",
+      "cylinderUnderPlatform": "middle cylinder"
+     }
+    ],
+    "tray": [
+     "thin cylinder",
+     "wide cylinder"
+    ],
+    "tryPump": "tapping a cylinder under a platform pumps the oil into it"
+   },
+   "missScene": {
+    "lifts": [
+     {
+      "lift": "the lift",
+      "load": "a toolbox",
+      "cupsOfOilInTank": 3,
+      "shelf": "a shelf 6 marks above the platform",
+      "cylinderUnderPlatform": "wide cylinder"
+     }
+    ],
+    "tray": [
+     "thin cylinder",
+     "middle cylinder"
+    ],
+    "tryPump": "tapping a cylinder under a platform pumps the oil into it"
+   }
+  },
+  {
+   "params": {
+    "lifts": [
+     {
+      "load": "boulder",
+      "cups": 4,
+      "shelf": 4
+     },
+     {
+      "load": "crate",
+      "cups": 2,
+      "shelf": 8
+     }
+    ],
+    "tray": [
+     "thin",
+     "wide"
+    ],
+    "testPump": false
+   },
+   "ask": "Two lifts, two shelves. Give each lift the cylinder that will raise its load to its shelf.",
+   "goal": "The wide cylinder is under the boulder (lift 4, and 4 cups raise it 4 marks) and the thin one under the crate (2 cups raise it 8 marks). Swapped, the thin cylinder cannot move the boulder and the wide one raises the crate only 2 marks.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cyl-wide",
+     "to": "#lift-1"
+    },
+    {
+     "do": "drag",
+     "target": "#cyl-thin",
+     "to": "#lift-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cyl-thin",
+     "to": "#lift-1"
+    },
+    {
+     "do": "drag",
+     "target": "#cyl-wide",
+     "to": "#lift-2"
+    }
+   ],
+   "scene": {
+    "lifts": [
+     {
+      "lift": "left lift",
+      "load": "a heavy boulder",
+      "cupsOfOilInTank": 4,
+      "shelf": "a shelf 4 marks above the platform",
+      "cylinderUnderPlatform": "nothing"
+     },
+     {
+      "lift": "right lift",
+      "load": "a light crate of feathers",
+      "cupsOfOilInTank": 2,
+      "shelf": "a shelf 8 marks above the platform",
+      "cylinderUnderPlatform": "nothing"
+     }
+    ],
+    "tray": [
+     "thin cylinder",
+     "wide cylinder"
+    ],
+    "tryPump": "no try pump"
+   },
+   "proofScene": {
+    "lifts": [
+     {
+      "lift": "left lift",
+      "load": "a heavy boulder",
+      "cupsOfOilInTank": 4,
+      "shelf": "a shelf 4 marks above the platform",
+      "cylinderUnderPlatform": "wide cylinder"
+     },
+     {
+      "lift": "right lift",
+      "load": "a light crate of feathers",
+      "cupsOfOilInTank": 2,
+      "shelf": "a shelf 8 marks above the platform",
+      "cylinderUnderPlatform": "thin cylinder"
+     }
+    ],
+    "tray": [],
+    "tryPump": "no try pump"
+   },
+   "missScene": {
+    "lifts": [
+     {
+      "lift": "left lift",
+      "load": "a heavy boulder",
+      "cupsOfOilInTank": 4,
+      "shelf": "a shelf 4 marks above the platform",
+      "cylinderUnderPlatform": "thin cylinder"
+     },
+     {
+      "lift": "right lift",
+      "load": "a light crate of feathers",
+      "cupsOfOilInTank": 2,
+      "shelf": "a shelf 8 marks above the platform",
+      "cylinderUnderPlatform": "wide cylinder"
+     }
+    ],
+    "tray": [],
+    "tryPump": "no try pump"
+   }
+  }
+ ]
+}

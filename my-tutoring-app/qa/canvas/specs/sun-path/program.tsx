@@ -10,6 +10,9 @@ function Display({ params, lumina }) {
   const startAt = typeof params?.sunAt === 'number' ? params.sunAt : null;
   const shadowAt = typeof params?.shadowAt === 'number' ? params.shadowAt : 140;
   const liveShadow = params?.liveShadow !== false;
+  // params.match (shadow problems): 'near' (default, within 15 degrees of the shadow's Sun), 'side' (the Sun anywhere on the
+  // side opposite the shadow), 'sideHigh' (opposite side and above halfway: a short shadow means a high Sun).
+  const match = params?.match === 'side' || params?.match === 'sideHigh' ? params.match : 'near';
 
   const W = 680, H = 500, CX = 340, GY = 380, R = 290, TREE = 130;
   const [sunAt, setSunAt] = useState(startAt);
@@ -43,7 +46,11 @@ function Display({ params, lumina }) {
   useEffect(() => {
     let met = false;
     if (sunAt !== null) {
-      if (want === 'shadow') met = Math.abs(sunAt - shadowAt) <= 15;
+      if (want === 'shadow') {
+        const sameSide = shadowAt < 90 ? sunAt <= 75 : sunAt >= 105;
+        const elev = Math.min(sunAt, 180 - sunAt);
+        met = match === 'side' ? sameSide : match === 'sideHigh' ? sameSide && elev >= 45 : Math.abs(sunAt - shadowAt) <= 15;
+      }
       else if (want === 'morning') met = sunAt <= 55;
       else if (want === 'noon') met = Math.abs(sunAt - 90) <= 18;
       else if (want === 'evening') met = sunAt >= 125;

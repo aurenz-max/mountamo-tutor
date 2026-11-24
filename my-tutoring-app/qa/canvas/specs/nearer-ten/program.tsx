@@ -21,10 +21,10 @@ function Display({ params, lumina }) {
     lumina.answer(answer, misrules);
   }, []);
   useEffect(() => {
-    // On the hundreds line one step is under 6px, too fine for a finger: a drop within 4 steps of the number counts,
+    // On the hundreds line one step is under 6px, too fine for a finger: a drop within 8 steps of the number counts (for 349, anywhere in 341-349),
     // but only on the number's own side of halfway, so 350 (the round-twice miss) is still refused for 349.
     const nearest = (v, p) => Math.floor((v + p / 2) / p) * p;
-    const tol = place === 100 ? 4 : 0;
+    const tol = place === 100 ? 8 : 0;
     lumina.goal(placed !== null && Math.abs(placed - n) <= tol && nearest(placed, place) === nearest(n, place));
     lumina.scene({ lineLeftEnd: lo, lineRightEnd: hi, equalStepsBetweenEnds: place, numberOnCard: n,
       cardOnLine: placed !== null, ...(placed !== null ? { cardOnTickFor: placed } : {}) });

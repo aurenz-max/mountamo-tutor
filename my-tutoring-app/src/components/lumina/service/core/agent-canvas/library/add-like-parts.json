@@ -1,0 +1,807 @@
+{
+ "id": "add-like-parts",
+ "title": "Join the Pieces",
+ "serves": {
+  "grades": [
+   "4"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "same-size parts join; only count changes",
+  "summary": "The learner moves shaded pieces from two bars into one bar, which shows that adding like fractions keeps the part size and adds the count."
+ },
+ "request": {
+  "topic": "Adding fractions with like denominators",
+  "grade": "grade 4",
+  "objective": "Understand addition of fractions as joining parts referring to the same whole: join the shaded parts of two same-size bars cut into the same equal parts and name the sum, seeing that the part size stays the same and only the count changes (4.NF.B.3a)."
+ },
+ "source": "// Add like parts (4.NF.B.3a). Two bars of the same length, each cut into the same equal parts, some shaded. Below them\n// an empty bar starts uncut; the child cuts it with plus and minus and taps each shaded piece to move it into the next\n// part of the bottom bar. A moved piece fills one part of the bottom bar, so it keeps its size only when the bottom bar\n// is cut like the top bars: cut into twice as many parts (the add-the-bottoms misrule), the pieces shrink against\n// their dashed places above and fill 3/8, not 3/4. A sum past one whole spills into a second bottom bar, cut the same.\n// Say and show: the filled amount is one fraction; Check judges every piece moved and the bottom bar cut like the top.\nfunction Display({ params, lumina }) {\n  const parts = Number(params.parts) || 4, a = Number(params.a) || 1, b = Number(params.b) || 2;\n  const total = a + b, sumBars = total > parts ? 2 : 1;\n  const MAX_CUT = 16; // the same on every problem, so where the plus dims tells nothing about the answer's cut\n  const [moved, setMoved] = useState([]); // piece ids in the order they reached the bottom bar(s)\n  const [cut, setCut] = useState(1); // the bottom bars start uncut, never at the answer's cut\n  const room = cut * sumBars;\n\n  useEffect(() => {\n    const frac = (n, d) => n + '/' + d, said = frac(total, parts);\n    const misrules = [{ says: frac(total, 2 * parts), because: 'added the top numbers and added the bottom numbers' }]\n      .filter(m => m.says !== said);\n    lumina.answer(said, misrules);\n  }, []);\n  useEffect(() => {\n    const left = p => Array.from({ length: p === 'a' ? a : b }, (_, i) => p + '-' + i).filter(id => !moved.includes(id)).length;\n    lumina.goal(moved.length === total && cut === parts);\n    lumina.scene({ equalPartsInEachTopBar: parts, shadedPiecesLeftOnFirstBar: left('a'), shadedPiecesLeftOnSecondBar: left('b'),\n      bottomBars: sumBars, bottomBarCutInto: cut, piecesInFirstBottomBar: Math.min(moved.length, cut), piecesInSecondBottomBar: Math.max(0, moved.length - cut) });\n  }, [moved, cut]);\n\n  const X0 = 60, W = 560, H = 48, w = W / parts, cw = W / cut;\n  const TOP_A = 32, TOP_B = 110, TOP_S = [192, 256];\n  const STEP_Y = TOP_S[sumBars - 1] + H + 52;\n  const height = STEP_Y + 40;\n  const colour = id => (id[0] === 'a' ? '#fbbf24' : '#22d3ee');\n  const take = id => setMoved(m => (m.includes(id) || m.length >= room ? m : [...m, id]));\n  const sendBack = () => setMoved(m => m.slice(0, -1));\n  // A coarser cut has fewer parts: pieces past the new room go back to their bars.\n  const recut = d => {\n    const c = Math.max(1, Math.min(MAX_CUT, cut + d));\n    setCut(c);\n    setMoved(m => m.slice(0, c * sumBars));\n  };\n\n  const addend = (p, y, shaded) => Array.from({ length: parts }, (_, i) => {\n    const id = p + '-' + i, here = i < shaded && !moved.includes(id);\n    if (here) return (\n      <rect key={id} id={id} x={X0 + i * w} y={y} width={w} height={H} fill={colour(id)} stroke=\"#0f172a\" strokeWidth=\"2\"\n        onPointerDown={() => take(id)} style={{ cursor: 'pointer' }} />\n    );\n    if (i < shaded) return (\n      <rect key={id} x={X0 + i * w + 4} y={y + 4} width={w - 8} height={H - 8} rx=\"4\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n    );\n    return <rect key={id} x={X0 + i * w} y={y} width={w} height={H} fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />;\n  });\n  const sumBar = k => Array.from({ length: cut }, (_, i) => {\n    const place = k * cut + i, piece = moved[place];\n    return piece ? (\n      <rect key={place} id={'sum-' + place} x={X0 + i * cw} y={TOP_S[k]} width={cw} height={H} fill={colour(piece)} stroke=\"#0f172a\" strokeWidth=\"2\"\n        onPointerDown={sendBack} style={{ cursor: 'pointer' }} />\n    ) : (\n      <g key={place} id={'sum-' + place}>\n        <rect x={X0 + i * cw} y={TOP_S[k]} width={cw} height={H} fill=\"#0f172a\" stroke=\"#64748b\" strokeWidth=\"2\" />\n        {cw > 16 ? <rect x={X0 + i * cw + 4} y={TOP_S[k] + 4} width={cw - 8} height={H - 8} rx=\"4\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" /> : null}\n      </g>\n    );\n  });\n  const outline = y => <rect x={X0} y={y} width={W} height={H} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" pointerEvents=\"none\" />;\n  const step = (id, x, sign, d, can) => (\n    <g id={id} onPointerDown={() => can && recut(d)} style={{ cursor: can ? 'pointer' : 'default' }} opacity={can ? 1 : 0.35}>\n      <circle cx={x} cy={STEP_Y} r=\"24\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n      <text x={x} y={STEP_Y + 10} textAnchor=\"middle\" fontSize=\"28\" fill=\"#e2e8f0\">{sign}</text>\n    </g>\n  );\n\n  return (\n    <Panel title=\"Join the Pieces\" caption=\"Tap plus or minus to cut the bottom bar. Tap a shaded piece to move it down; tap the bottom bar to send the last piece back.\">\n      <svg viewBox={'0 0 680 ' + height} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height={height} fill=\"#0f172a\" />\n        <text x={X0} y={TOP_A - 9} fontSize=\"15\" fill=\"#cbd5e1\">First bar</text>\n        {addend('a', TOP_A, a)}\n        {outline(TOP_A)}\n        <text x={X0} y={TOP_B - 9} fontSize=\"15\" fill=\"#cbd5e1\">Second bar</text>\n        {addend('b', TOP_B, b)}\n        {outline(TOP_B)}\n        <text x={X0} y={TOP_S[0] - 9} fontSize=\"15\" fill=\"#cbd5e1\">{sumBars === 2 ? 'Bottom bars' : 'Bottom bar'}</text>\n        {Array.from({ length: sumBars }, (_, k) => (\n          <g key={k}>\n            {sumBar(k)}\n            {outline(TOP_S[k])}\n          </g>\n        ))}\n        {step('cut-minus', 340 - 70, '−', -1, cut > 1)}\n        <text x=\"340\" y={STEP_Y + 6} textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\">cut</text>\n        {step('cut-plus', 340 + 70, '+', 1, cut < MAX_CUT)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "parts": 4,
+    "a": 1,
+    "b": 2
+   },
+   "ask": "Move all the shaded pieces into the bottom bar. What fraction of a bar is filled?",
+   "goal": "The bottom bar is cut into fourths like the top bars and holds every shaded piece: 3/4, one fourth and two fourths are three pieces of the same size. Cut into eighths, the pieces shrink and fill 3/8.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus",
+     "shot": "cut"
+    },
+    {
+     "do": "click",
+     "target": "#a-0"
+    },
+    {
+     "do": "click",
+     "target": "#b-0"
+    },
+    {
+     "do": "click",
+     "target": "#b-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#a-0"
+    },
+    {
+     "do": "click",
+     "target": "#b-0"
+    },
+    {
+     "do": "click",
+     "target": "#b-1",
+     "shot": "misrule-built"
+    }
+   ],
+   "scene": {
+    "equalPartsInEachTopBar": 4,
+    "shadedPiecesLeftOnFirstBar": 1,
+    "shadedPiecesLeftOnSecondBar": 2,
+    "bottomBars": 1,
+    "bottomBarCutInto": 1,
+    "piecesInFirstBottomBar": 0,
+    "piecesInSecondBottomBar": 0
+   },
+   "proofScene": {
+    "equalPartsInEachTopBar": 4,
+    "shadedPiecesLeftOnFirstBar": 0,
+    "shadedPiecesLeftOnSecondBar": 0,
+    "bottomBars": 1,
+    "bottomBarCutInto": 4,
+    "piecesInFirstBottomBar": 3,
+    "piecesInSecondBottomBar": 0
+   },
+   "missScene": {
+    "equalPartsInEachTopBar": 4,
+    "shadedPiecesLeftOnFirstBar": 0,
+    "shadedPiecesLeftOnSecondBar": 0,
+    "bottomBars": 1,
+    "bottomBarCutInto": 8,
+    "piecesInFirstBottomBar": 3,
+    "piecesInSecondBottomBar": 0
+   },
+   "spoken": {
+    "answer": "3/4",
+    "misrules": [
+     {
+      "says": "3/8",
+      "because": "added the top numbers and added the bottom numbers"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "parts": 6,
+    "a": 2,
+    "b": 3
+   },
+   "ask": "These bars are cut into smaller pieces. Join all the shaded pieces in the bottom bar. What fraction of the bar is filled now?",
+   "goal": "The bottom bar is cut into sixths like the top bars and holds every shaded piece: 5/6, the pieces are still sixths and there are five of them.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus",
+     "shot": "cut"
+    },
+    {
+     "do": "click",
+     "target": "#a-0"
+    },
+    {
+     "do": "click",
+     "target": "#a-1"
+    },
+    {
+     "do": "click",
+     "target": "#b-0"
+    },
+    {
+     "do": "click",
+     "target": "#b-1"
+    },
+    {
+     "do": "click",
+     "target": "#b-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#a-0"
+    },
+    {
+     "do": "click",
+     "target": "#a-1"
+    },
+    {
+     "do": "click",
+     "target": "#b-0"
+    },
+    {
+     "do": "click",
+     "target": "#b-1"
+    },
+    {
+     "do": "click",
+     "target": "#b-2",
+     "shot": "misrule-built"
+    }
+   ],
+   "scene": {
+    "equalPartsInEachTopBar": 6,
+    "shadedPiecesLeftOnFirstBar": 2,
+    "shadedPiecesLeftOnSecondBar": 3,
+    "bottomBars": 1,
+    "bottomBarCutInto": 1,
+    "piecesInFirstBottomBar": 0,
+    "piecesInSecondBottomBar": 0
+   },
+   "proofScene": {
+    "equalPartsInEachTopBar": 6,
+    "shadedPiecesLeftOnFirstBar": 0,
+    "shadedPiecesLeftOnSecondBar": 0,
+    "bottomBars": 1,
+    "bottomBarCutInto": 6,
+    "piecesInFirstBottomBar": 5,
+    "piecesInSecondBottomBar": 0
+   },
+   "missScene": {
+    "equalPartsInEachTopBar": 6,
+    "shadedPiecesLeftOnFirstBar": 0,
+    "shadedPiecesLeftOnSecondBar": 0,
+    "bottomBars": 1,
+    "bottomBarCutInto": 12,
+    "piecesInFirstBottomBar": 5,
+    "piecesInSecondBottomBar": 0
+   },
+   "spoken": {
+    "answer": "5/6",
+    "misrules": [
+     {
+      "says": "5/12",
+      "because": "added the top numbers and added the bottom numbers"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "parts": 8,
+    "a": 3,
+    "b": 3
+   },
+   "ask": "Put every shaded piece from the top two bars into the bottom bar. How much of the bottom bar is shaded?",
+   "goal": "The bottom bar is cut into eighths like the top bars and holds every shaded piece: 6/8, six eighths, the pieces did not change size.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus",
+     "shot": "cut"
+    },
+    {
+     "do": "click",
+     "target": "#a-0"
+    },
+    {
+     "do": "click",
+     "target": "#a-1"
+    },
+    {
+     "do": "click",
+     "target": "#a-2"
+    },
+    {
+     "do": "click",
+     "target": "#b-0"
+    },
+    {
+     "do": "click",
+     "target": "#b-1"
+    },
+    {
+     "do": "click",
+     "target": "#b-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#a-0"
+    },
+    {
+     "do": "click",
+     "target": "#a-1"
+    },
+    {
+     "do": "click",
+     "target": "#a-2"
+    },
+    {
+     "do": "click",
+     "target": "#b-0"
+    },
+    {
+     "do": "click",
+     "target": "#b-1"
+    },
+    {
+     "do": "click",
+     "target": "#b-2",
+     "shot": "misrule-built"
+    }
+   ],
+   "scene": {
+    "equalPartsInEachTopBar": 8,
+    "shadedPiecesLeftOnFirstBar": 3,
+    "shadedPiecesLeftOnSecondBar": 3,
+    "bottomBars": 1,
+    "bottomBarCutInto": 1,
+    "piecesInFirstBottomBar": 0,
+    "piecesInSecondBottomBar": 0
+   },
+   "proofScene": {
+    "equalPartsInEachTopBar": 8,
+    "shadedPiecesLeftOnFirstBar": 0,
+    "shadedPiecesLeftOnSecondBar": 0,
+    "bottomBars": 1,
+    "bottomBarCutInto": 8,
+    "piecesInFirstBottomBar": 6,
+    "piecesInSecondBottomBar": 0
+   },
+   "missScene": {
+    "equalPartsInEachTopBar": 8,
+    "shadedPiecesLeftOnFirstBar": 0,
+    "shadedPiecesLeftOnSecondBar": 0,
+    "bottomBars": 1,
+    "bottomBarCutInto": 16,
+    "piecesInFirstBottomBar": 6,
+    "piecesInSecondBottomBar": 0
+   },
+   "spoken": {
+    "answer": "6/8",
+    "misrules": [
+     {
+      "says": "6/16",
+      "because": "added the top numbers and added the bottom numbers"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "parts": 8,
+    "a": 3,
+    "b": 4
+   },
+   "ask": "The second bar has one more shaded piece this time. Move all the shaded pieces down. What fraction of the bottom bar do they fill?",
+   "goal": "The bottom bar is cut into eighths like the top bars and holds every shaded piece: 7/8, one more eighth of the same size.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus",
+     "shot": "cut"
+    },
+    {
+     "do": "click",
+     "target": "#a-0"
+    },
+    {
+     "do": "click",
+     "target": "#a-1"
+    },
+    {
+     "do": "click",
+     "target": "#a-2",
+     "shot": "first-bar-moved"
+    },
+    {
+     "do": "click",
+     "target": "#b-0"
+    },
+    {
+     "do": "click",
+     "target": "#b-1"
+    },
+    {
+     "do": "click",
+     "target": "#b-2"
+    },
+    {
+     "do": "click",
+     "target": "#b-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#a-0"
+    },
+    {
+     "do": "click",
+     "target": "#a-1"
+    },
+    {
+     "do": "click",
+     "target": "#a-2"
+    },
+    {
+     "do": "click",
+     "target": "#b-0"
+    },
+    {
+     "do": "click",
+     "target": "#b-1"
+    },
+    {
+     "do": "click",
+     "target": "#b-2"
+    },
+    {
+     "do": "click",
+     "target": "#b-3",
+     "shot": "misrule-built"
+    }
+   ],
+   "scene": {
+    "equalPartsInEachTopBar": 8,
+    "shadedPiecesLeftOnFirstBar": 3,
+    "shadedPiecesLeftOnSecondBar": 4,
+    "bottomBars": 1,
+    "bottomBarCutInto": 1,
+    "piecesInFirstBottomBar": 0,
+    "piecesInSecondBottomBar": 0
+   },
+   "proofScene": {
+    "equalPartsInEachTopBar": 8,
+    "shadedPiecesLeftOnFirstBar": 0,
+    "shadedPiecesLeftOnSecondBar": 0,
+    "bottomBars": 1,
+    "bottomBarCutInto": 8,
+    "piecesInFirstBottomBar": 7,
+    "piecesInSecondBottomBar": 0
+   },
+   "missScene": {
+    "equalPartsInEachTopBar": 8,
+    "shadedPiecesLeftOnFirstBar": 0,
+    "shadedPiecesLeftOnSecondBar": 0,
+    "bottomBars": 1,
+    "bottomBarCutInto": 16,
+    "piecesInFirstBottomBar": 7,
+    "piecesInSecondBottomBar": 0
+   },
+   "spoken": {
+    "answer": "7/8",
+    "misrules": [
+     {
+      "says": "7/16",
+      "because": "added the top numbers and added the bottom numbers"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "parts": 4,
+    "a": 3,
+    "b": 2
+   },
+   "ask": "There are two bottom bars now. Move every shaded piece down. How many bars' worth is filled? Say it as a fraction of one bar.",
+   "goal": "The bottom bars are cut into fourths like the top bars and hold every shaded piece: 5/4, one whole bar and one more fourth.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus",
+     "shot": "cut"
+    },
+    {
+     "do": "click",
+     "target": "#a-0"
+    },
+    {
+     "do": "click",
+     "target": "#a-1"
+    },
+    {
+     "do": "click",
+     "target": "#a-2"
+    },
+    {
+     "do": "click",
+     "target": "#b-0"
+    },
+    {
+     "do": "click",
+     "target": "#b-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus"
+    },
+    {
+     "do": "click",
+     "target": "#a-0"
+    },
+    {
+     "do": "click",
+     "target": "#a-1"
+    },
+    {
+     "do": "click",
+     "target": "#a-2"
+    },
+    {
+     "do": "click",
+     "target": "#b-0"
+    },
+    {
+     "do": "click",
+     "target": "#b-1",
+     "shot": "misrule-built"
+    }
+   ],
+   "scene": {
+    "equalPartsInEachTopBar": 4,
+    "shadedPiecesLeftOnFirstBar": 3,
+    "shadedPiecesLeftOnSecondBar": 2,
+    "bottomBars": 2,
+    "bottomBarCutInto": 1,
+    "piecesInFirstBottomBar": 0,
+    "piecesInSecondBottomBar": 0
+   },
+   "proofScene": {
+    "equalPartsInEachTopBar": 4,
+    "shadedPiecesLeftOnFirstBar": 0,
+    "shadedPiecesLeftOnSecondBar": 0,
+    "bottomBars": 2,
+    "bottomBarCutInto": 4,
+    "piecesInFirstBottomBar": 4,
+    "piecesInSecondBottomBar": 1
+   },
+   "missScene": {
+    "equalPartsInEachTopBar": 4,
+    "shadedPiecesLeftOnFirstBar": 0,
+    "shadedPiecesLeftOnSecondBar": 0,
+    "bottomBars": 2,
+    "bottomBarCutInto": 8,
+    "piecesInFirstBottomBar": 5,
+    "piecesInSecondBottomBar": 0
+   },
+   "spoken": {
+    "answer": "5/4",
+    "misrules": [
+     {
+      "says": "5/8",
+      "because": "added the top numbers and added the bottom numbers"
+     }
+    ]
+   }
+  }
+ ]
+}

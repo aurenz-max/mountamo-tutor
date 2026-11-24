@@ -1,0 +1,377 @@
+{
+ "id": "thermometer-zones",
+ "title": "Thermometer",
+ "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "measure"
+  ],
+  "mechanism": "reading a thermometer",
+  "grades": [
+   "K"
+  ],
+  "summary": "Kindergarten: the child reads a picture thermometer's red liquid as hot, warm or cold by hanging it at the window of its day, moves the liquid to match a pictured day, and picks the warmer of two days by comparing liquid heights."
+ },
+ "request": {
+  "topic": "Reading a picture thermometer: hot, warm and cold",
+  "grade": "kindergarten",
+  "objective": "Read a picture thermometer as hot, warm or cold, and set the thermometer to match a pictured day."
+ },
+ "source": "function Display({ params, lumina }) {\n  const mode = params?.mode ?? 'read';\n  const zones = params?.zones ?? 2;\n  const levels = params?.levels ?? [18];\n  const days = params?.days ?? ['cold', 'hot'];\n  const target = params?.target ?? 'cold';\n  const start = params?.start ?? 50;\n  const showPictures = params?.showPictures ?? true;\n\n  const W = 670;\n  const H = 440;\n  const TUBE_TOP = 10;\n  const TUBE_ZERO = 280;\n  const PER = (TUBE_ZERO - TUBE_TOP) / 100;\n  const yOf = (level) => TUBE_ZERO - level * PER;\n  const zoneOf = (level) => (zones === 2 ? (level >= 50 ? 'hot' : 'cold') : level < 34 ? 'cold' : level < 67 ? 'warm' : 'hot');\n  const DAY_WORDS = { cold: 'a snowy day', warm: 'a spring day with flowers', hot: 'a sunny day at the beach' };\n  const marksOf = (level) => Math.round(level / 10);\n\n  const [hung, setHung] = useState(() => levels.map(() => null));\n  const [level, setLevel] = useState(start);\n  const [sunOn, setSunOn] = useState(null);\n  const [drag, setDrag] = useState(null);\n  const dragRef = useRef(null);\n  const svgRef = useRef(null);\n\n  useEffect(() => {\n    let met = false;\n    if (mode === 'read') met = levels.every((lv, i) => hung[i] === zoneOf(lv));\n    else if (mode === 'set') met = zoneOf(level) === target;\n    else met = sunOn != null && levels.every((lv, i) => i === sunOn || lv < levels[sunOn]);\n    lumina.goal(met);\n    const zoneFacts = { zoneLines: zones === 2 ? 'one line across the middle of the thermometer' : 'two lines that cut the thermometer into three parts', zonePicturesBesideThermometer: showPictures ? (zones === 2 ? 'a sun at the top, a snowflake at the bottom' : 'a sun at the top, a flower in the middle, a snowflake at the bottom') : 'none' };\n    if (mode === 'read') {\n      lumina.scene({ task: 'hang each thermometer by the window of its day', windows: days.map((d) => DAY_WORDS[d]), thermometers: levels.map((lv, i) => ({ redLiquidUpTo: 'about ' + marksOf(lv) + ' of 10 marks', hungBy: hung[i] ? DAY_WORDS[hung[i]] : 'not hung yet' })), ...zoneFacts });\n    } else if (mode === 'set') {\n      lumina.scene({ task: 'move the red liquid to show the day in the window', window: DAY_WORDS[target], redLiquidUpTo: 'about ' + marksOf(level) + ' of 10 marks', ...zoneFacts });\n    } else {\n      lumina.scene({ task: 'put the sun on the warmer day', windows: days.map((d, i) => 'day ' + (i + 1) + ': ' + DAY_WORDS[d]), thermometers: levels.map((lv, i) => ({ day: i + 1, redLiquidUpTo: 'about ' + marksOf(lv) + ' of 10 marks' })), sunIsOn: sunOn == null ? 'not placed yet' : 'day ' + (sunOn + 1), ...zoneFacts });\n    }\n  }, [hung, level, sunOn]);\n\n  // ---- layout ----\n  const nWin = days.length;\n  const WIN_W = nWin === 3 ? 130 : 180;\n  const WIN_GAP = nWin === 3 ? 12 : 24;\n  const WIN_X0 = W - 16 - (nWin * WIN_W + (nWin - 1) * WIN_GAP);\n  const winX = (j) => WIN_X0 + j * (WIN_W + WIN_GAP);\n  const WIN_Y = 24;\n  const WIN_H = 120;\n  const homeX = (i) => 70 + i * 110;\n  const SET_X = 170;\n  const SET_TOP = 60;\n  // Compare: each day is one framed unit, its picture above its thermometer and its name under it.\n  const CMP_U = levels.length >= 3 ? [95, 275, 455] : [170, 400];\n  const UNIT_HALF = levels.length >= 3 ? 85 : 90;\n  const SUN_HOME = { x: levels.length >= 3 ? 615 : 600, y: 330 };\n\n  const local = (e) => {\n    const box = svgRef.current.getBoundingClientRect();\n    return { x: e.clientX - box.left, y: e.clientY - box.top };\n  };\n  const begin = (e, what, from) => {\n    e.stopPropagation();\n    svgRef.current.setPointerCapture(e.pointerId);\n    const p = local(e);\n    const d = { what, p, off: { x: from.x - p.x, y: from.y - p.y }, startLevel: level, startY: p.y };\n    dragRef.current = d;\n    setDrag(d);\n  };\n  // The liquid moves by how far the child drags, so a tap on the thermometer leaves it where it is.\n  const levelAt = (d, p) => Math.round(Math.max(0, Math.min(100, d.startLevel + (d.startY - p.y) / PER)));\n  const onMove = (e) => {\n    const d = dragRef.current;\n    if (!d) return;\n    const p = local(e);\n    const next = { ...d, p };\n    dragRef.current = next;\n    setDrag(next);\n    if (d.what === 'level') setLevel(levelAt(d, p));\n  };\n  const onUp = (e) => {\n    const d = dragRef.current;\n    dragRef.current = null;\n    setDrag(null);\n    if (!d) return;\n    const p = local(e);\n    if (typeof d.what === 'number') {\n      let to = null;\n      for (let j = 0; j < nWin; j += 1) if (p.x >= winX(j) - 6 && p.x <= winX(j) + WIN_W + 6) to = days[j];\n      setHung((h) => h.map((v, i) => (i === d.what ? to : v)));\n    } else if (d.what === 'sun') {\n      const k = CMP_U.findIndex((u) => Math.abs(p.x - u) <= UNIT_HALF && p.y >= 8 && p.y <= 432);\n      setSunOn(k >= 0 ? k : null);\n    }\n  };\n\n  // ---- drawing ----\n  const sunIcon = (x, y, r) => (\n    <g transform={`translate(${x} ${y})`}>\n      {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <line key={a} x1={0} y1={-r - 3} x2={0} y2={-r - 9} stroke=\"#facc15\" strokeWidth={3} strokeLinecap=\"round\" transform={`rotate(${a})`} />)}\n      <circle r={r} fill=\"#facc15\" />\n    </g>\n  );\n  const flakeIcon = (x, y, r) => (\n    <g transform={`translate(${x} ${y})`} stroke=\"#e0f2fe\" strokeWidth={3} strokeLinecap=\"round\">\n      {[0, 60, 120].map((a) => <line key={a} x1={0} y1={-r} x2={0} y2={r} transform={`rotate(${a})`} />)}\n    </g>\n  );\n  const flowerIcon = (x, y, r) => (\n    <g transform={`translate(${x} ${y})`}>\n      <line x1={0} y1={r * 0.4} x2={0} y2={r * 1.6} stroke=\"#4ade80\" strokeWidth={3} />\n      {[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={0} cy={-r * 0.55} r={r * 0.45} fill=\"#f9a8d4\" transform={`rotate(${a})`} />)}\n      <circle r={r * 0.35} fill=\"#fde047\" />\n    </g>\n  );\n\n  // A thermometer whose tube top is at (x, top); the bulb hangs below. Nothing on it changes colour with the answer.\n  const thermo = (key, x, top, lv, scale, extra) => {\n    const bounds = zones === 2 ? [50] : [34, 67];\n    const centres = zones === 2 ? { hot: 75, cold: 25 } : { hot: 84, warm: 50, cold: 17 };\n    return (\n      <g key={key} transform={`translate(${x} ${top}) scale(${scale})`}>\n        <rect x={-34} y={-6} width={110} height={TUBE_ZERO + 50} rx={14} fill=\"#1e293b\" stroke=\"#475569\" strokeWidth={1.5} />\n        {Array.from({ length: 11 }, (_, k) => <line key={'t' + k} x1={-24} y1={yOf(k * 10)} x2={-14} y2={yOf(k * 10)} stroke=\"#94a3b8\" strokeWidth={2} />)}\n        <rect x={-12} y={TUBE_TOP - 6} width={24} height={TUBE_ZERO - TUBE_TOP + 20} rx={12} fill=\"#0f172a\" stroke=\"#cbd5e1\" strokeWidth={2} />\n        <rect x={-6} y={yOf(lv)} width={12} height={TUBE_ZERO + 14 - yOf(lv)} fill=\"#ef4444\" />\n        <circle cx={0} cy={TUBE_ZERO + 22} r={20} fill=\"#ef4444\" stroke=\"#cbd5e1\" strokeWidth={2} />\n        {bounds.map((b) => <line key={'z' + b} x1={-28} y1={yOf(b)} x2={30} y2={yOf(b)} stroke=\"#e2e8f0\" strokeWidth={2.5} strokeDasharray=\"6 4\" />)}\n        {showPictures ? (\n          <g>\n            {sunIcon(50, yOf(centres.hot), 9)}\n            {zones === 3 ? flowerIcon(50, yOf(centres.warm) - 6, 10) : null}\n            {flakeIcon(50, yOf(centres.cold), 11)}\n          </g>\n        ) : null}\n        {extra}\n      </g>\n    );\n  };\n\n  const scenePic = (kind, x, y, w, h, id) => {\n    const sky = kind === 'cold' ? '#94a3b8' : kind === 'warm' ? '#7dd3fc' : '#fdba74';\n    const ground = kind === 'cold' ? '#f8fafc' : kind === 'warm' ? '#4ade80' : '#fde68a';\n    const g = y + h * 0.68;\n    const parts = [];\n    if (kind === 'cold') {\n      for (let k = 0; k < 14; k += 1) parts.push(<circle key={'s' + k} cx={x + 6 + ((k * 0.618 + 0.1) % 1) * (w - 12)} cy={y + 8 + ((k * 0.414 + 0.2) % 1) * (h * 0.58)} r={2.6} fill=\"#fff\" />);\n      parts.push(<circle key=\"m1\" cx={x + w * 0.72} cy={g - 12} r={13} fill=\"#fff\" />, <circle key=\"m2\" cx={x + w * 0.72} cy={g - 32} r={9} fill=\"#fff\" />, <circle key=\"m3\" cx={x + w * 0.72 + 3} cy={g - 34} r={1.6} fill=\"#0f172a\" />);\n    } else if (kind === 'warm') {\n      parts.push(<circle key=\"sun\" cx={x + w * 0.2} cy={y + 24} r={11} fill=\"#fde047\" />, <ellipse key=\"c1\" cx={x + w * 0.62} cy={y + 30} rx={24} ry={10} fill=\"#f8fafc\" />, <ellipse key=\"c2\" cx={x + w * 0.54} cy={y + 24} rx={14} ry={9} fill=\"#f8fafc\" />);\n      for (let k = 0; k < 4; k += 1) parts.push(<g key={'f' + k}>{flowerIcon(x + 18 + k * (w - 36) / 3, g + 10, 6)}</g>);\n    } else {\n      parts.push(<g key=\"sun\">{sunIcon(x + w * 0.75, y + 28, 15)}</g>, <rect key=\"sea\" x={x} y={g - 14} width={w} height={14} fill=\"#38bdf8\" />);\n      parts.push(<path key=\"um\" d={`M ${x + w * 0.22 - 22} ${g + 4} Q ${x + w * 0.22} ${g - 26} ${x + w * 0.22 + 22} ${g + 4} Z`} fill=\"#f43f5e\" />, <line key=\"pole\" x1={x + w * 0.22} y1={g + 4} x2={x + w * 0.22} y2={g + 26} stroke=\"#78350f\" strokeWidth={3} />);\n    }\n    return (\n      <g key={id} id={id}>\n        <rect x={x} y={y} width={w} height={h} rx={10} fill={sky} />\n        <rect x={x} y={g} width={w} height={y + h - g} fill={ground} />\n        {parts}\n        <rect x={x} y={y} width={w} height={h} rx={10} fill=\"none\" stroke=\"#e2e8f0\" strokeWidth={4} />\n        <line x1={x + w / 2} y1={y} x2={x + w / 2} y2={y + h} stroke=\"#e2e8f0\" strokeWidth={3} />\n      </g>\n    );\n  };\n\n  const caption = mode === 'read' ? 'Drag a thermometer to hang it under a window.' : mode === 'set' ? 'Drag the handle up or down to move the red liquid.' : 'Drag the sun onto one of the days.';\n  let body = null;\n\n  if (mode === 'read') {\n    const drawn = levels.map((lv, i) => {\n      const isDrag = drag && drag.what === i;\n      if (isDrag) return null;\n      let x = homeX(i);\n      let top = 60;\n      let scale = 1;\n      if (hung[i]) {\n        const j = days.indexOf(hung[i]);\n        const mates = levels.map((_, k) => k).filter((k) => hung[k] === hung[i]);\n        const m = mates.indexOf(i);\n        x = winX(j) + WIN_W / 2 - 8 + (m - (mates.length - 1) / 2) * 44;\n        top = WIN_Y + WIN_H + 26;\n        scale = 0.68;\n      }\n      return (\n        <g key={'th' + i} id={'thermo-' + i} style={{ cursor: 'grab' }} onPointerDown={(e) => begin(e, i, { x, y: top })}>\n          {thermo('t', x, top, lv, scale, null)}\n        </g>\n      );\n    });\n    const dragged = drag && typeof drag.what === 'number' ? thermo('drag', drag.p.x + drag.off.x, drag.p.y + drag.off.y, levels[drag.what], 0.85, null) : null;\n    body = (\n      <g>\n        {days.map((d, j) => (\n          <g key={d}>\n            {scenePic(d, winX(j), WIN_Y, WIN_W, WIN_H, 'day-' + d)}\n            <line x1={winX(j) + WIN_W / 2} y1={WIN_Y + WIN_H} x2={winX(j) + WIN_W / 2} y2={WIN_Y + WIN_H + 16} stroke=\"#94a3b8\" strokeWidth={3} />\n            <circle cx={winX(j) + WIN_W / 2} cy={WIN_Y + WIN_H + 18} r={5} fill=\"none\" stroke=\"#94a3b8\" strokeWidth={3} />\n          </g>\n        ))}\n        {drawn}\n        {dragged}\n      </g>\n    );\n  } else if (mode === 'set') {\n    const hy = SET_TOP + yOf(level);\n    body = (\n      <g>\n        <g id=\"thermo-set\" onPointerDown={(e) => begin(e, 'level', { x: SET_X, y: hy })} style={{ cursor: 'grab' }}>\n          {thermo('t', SET_X, SET_TOP, level, 1, null)}\n        </g>\n        <g id=\"level-handle\" onPointerDown={(e) => begin(e, 'level', { x: SET_X, y: hy })} style={{ cursor: 'grab' }} transform={`translate(${SET_X - 70} ${hy})`}>\n          <rect x={-26} y={-24} width={52} height={48} fill=\"transparent\" />\n          <polygon points=\"-20,-16 12,0 -20,16\" fill=\"#f8fafc\" stroke=\"#0f172a\" strokeWidth={2} />\n          <line x1={12} y1={0} x2={44} y2={0} stroke=\"#f8fafc\" strokeWidth={2} />\n        </g>\n        {scenePic(target, 300, 40, 330, 210, 'day-' + target)}\n      </g>\n    );\n  } else {\n    const sunPos = drag && drag.what === 'sun' ? { x: drag.p.x + drag.off.x, y: drag.p.y + drag.off.y } : sunOn != null ? { x: CMP_U[sunOn] + 55, y: 400 } : SUN_HOME;\n    body = (\n      <g>\n        {levels.map((lv, i) => (\n          <g key={'c' + i}>\n            <rect id={'unit-' + i} x={CMP_U[i] - UNIT_HALF} y={8} width={UNIT_HALF * 2} height={424} rx={16} fill=\"#111c33\" stroke=\"#334155\" strokeWidth={2} />\n            {scenePic(days[i] ?? 'warm', CMP_U[i] - 60, 18, 120, 86, 'day-' + (i + 1))}\n            <g id={'thermo-' + i}>{thermo('t', CMP_U[i] - 17, 120, lv, 0.8, null)}</g>\n            <text x={CMP_U[i]} y={414} textAnchor=\"middle\" fill=\"#f1f5f9\" fontSize={18} fontWeight={700}>{'Day ' + (i + 1)}</text>\n          </g>\n        ))}\n        <g id=\"sun\" style={{ cursor: 'grab' }} onPointerDown={(e) => begin(e, 'sun', sunPos)}>\n          <circle cx={sunPos.x} cy={sunPos.y} r={30} fill=\"transparent\" />\n          {sunIcon(sunPos.x, sunPos.y, 18)}\n        </g>\n      </g>\n    );\n  }\n\n  return (\n    <Panel title=\"Thermometer\" caption={caption}>\n      <svg ref={svgRef} id=\"world\" width={W} height={H} style={{ display: 'block', touchAction: 'none', userSelect: 'none' }} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { dragRef.current = null; setDrag(null); }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {body}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "mode": "read",
+    "zones": 2,
+    "levels": [
+     18
+    ],
+    "days": [
+     "cold",
+     "hot"
+    ],
+    "showPictures": true
+   },
+   "ask": "Look at the thermometer. Is it a hot day or a cold day?",
+   "goal": "The thermometer (liquid low, below the middle line) hung under the snowy window. Every thermometer has a red bulb, so red does not mean hot.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thermo-0",
+     "to": "#day-cold"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thermo-0",
+     "to": "#day-hot"
+    }
+   ],
+   "scene": {
+    "task": "hang each thermometer by the window of its day",
+    "windows": [
+     "a snowy day",
+     "a sunny day at the beach"
+    ],
+    "thermometers": [
+     {
+      "redLiquidUpTo": "about 2 of 10 marks",
+      "hungBy": "not hung yet"
+     }
+    ],
+    "zoneLines": "one line across the middle of the thermometer",
+    "zonePicturesBesideThermometer": "a sun at the top, a snowflake at the bottom"
+   },
+   "proofScene": {
+    "task": "hang each thermometer by the window of its day",
+    "windows": [
+     "a snowy day",
+     "a sunny day at the beach"
+    ],
+    "thermometers": [
+     {
+      "redLiquidUpTo": "about 2 of 10 marks",
+      "hungBy": "a snowy day"
+     }
+    ],
+    "zoneLines": "one line across the middle of the thermometer",
+    "zonePicturesBesideThermometer": "a sun at the top, a snowflake at the bottom"
+   },
+   "missScene": {
+    "task": "hang each thermometer by the window of its day",
+    "windows": [
+     "a snowy day",
+     "a sunny day at the beach"
+    ],
+    "thermometers": [
+     {
+      "redLiquidUpTo": "about 2 of 10 marks",
+      "hungBy": "a sunny day at the beach"
+     }
+    ],
+    "zoneLines": "one line across the middle of the thermometer",
+    "zonePicturesBesideThermometer": "a sun at the top, a snowflake at the bottom"
+   }
+  },
+  {
+   "params": {
+    "mode": "read",
+    "zones": 3,
+    "levels": [
+     52
+    ],
+    "days": [
+     "cold",
+     "warm",
+     "hot"
+    ],
+    "showPictures": true
+   },
+   "ask": "Look at the thermometer. Is this day hot, warm or cold?",
+   "goal": "The thermometer (liquid in the middle part) hung under the spring window: the middle part is warm, not hot.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thermo-0",
+     "to": "#day-warm"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thermo-0",
+     "to": "#day-hot"
+    }
+   ],
+   "scene": {
+    "task": "hang each thermometer by the window of its day",
+    "windows": [
+     "a snowy day",
+     "a spring day with flowers",
+     "a sunny day at the beach"
+    ],
+    "thermometers": [
+     {
+      "redLiquidUpTo": "about 5 of 10 marks",
+      "hungBy": "not hung yet"
+     }
+    ],
+    "zoneLines": "two lines that cut the thermometer into three parts",
+    "zonePicturesBesideThermometer": "a sun at the top, a flower in the middle, a snowflake at the bottom"
+   },
+   "proofScene": {
+    "task": "hang each thermometer by the window of its day",
+    "windows": [
+     "a snowy day",
+     "a spring day with flowers",
+     "a sunny day at the beach"
+    ],
+    "thermometers": [
+     {
+      "redLiquidUpTo": "about 5 of 10 marks",
+      "hungBy": "a spring day with flowers"
+     }
+    ],
+    "zoneLines": "two lines that cut the thermometer into three parts",
+    "zonePicturesBesideThermometer": "a sun at the top, a flower in the middle, a snowflake at the bottom"
+   },
+   "missScene": {
+    "task": "hang each thermometer by the window of its day",
+    "windows": [
+     "a snowy day",
+     "a spring day with flowers",
+     "a sunny day at the beach"
+    ],
+    "thermometers": [
+     {
+      "redLiquidUpTo": "about 5 of 10 marks",
+      "hungBy": "a sunny day at the beach"
+     }
+    ],
+    "zoneLines": "two lines that cut the thermometer into three parts",
+    "zonePicturesBesideThermometer": "a sun at the top, a flower in the middle, a snowflake at the bottom"
+   }
+  },
+  {
+   "params": {
+    "mode": "set",
+    "zones": 3,
+    "target": "cold",
+    "start": 50,
+    "showPictures": true
+   },
+   "ask": "Make the thermometer show the day in the window.",
+   "goal": "Liquid moved down into the bottom part for the snowy day.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#level-handle",
+     "dy": 103
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#level-handle",
+     "dy": -113
+    }
+   ],
+   "scene": {
+    "task": "move the red liquid to show the day in the window",
+    "window": "a snowy day",
+    "redLiquidUpTo": "about 5 of 10 marks",
+    "zoneLines": "two lines that cut the thermometer into three parts",
+    "zonePicturesBesideThermometer": "a sun at the top, a flower in the middle, a snowflake at the bottom"
+   },
+   "proofScene": {
+    "task": "move the red liquid to show the day in the window",
+    "window": "a snowy day",
+    "redLiquidUpTo": "about 1 of 10 marks",
+    "zoneLines": "two lines that cut the thermometer into three parts",
+    "zonePicturesBesideThermometer": "a sun at the top, a flower in the middle, a snowflake at the bottom"
+   },
+   "missScene": {
+    "task": "move the red liquid to show the day in the window",
+    "window": "a snowy day",
+    "redLiquidUpTo": "about 9 of 10 marks",
+    "zoneLines": "two lines that cut the thermometer into three parts",
+    "zonePicturesBesideThermometer": "a sun at the top, a flower in the middle, a snowflake at the bottom"
+   }
+  },
+  {
+   "params": {
+    "mode": "set",
+    "zones": 3,
+    "target": "warm",
+    "start": 8,
+    "showPictures": false
+   },
+   "ask": "Make the thermometer show this day.",
+   "goal": "Liquid moved up into the middle part for the spring day, with no sun, flower or snowflake beside the thermometer.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#level-handle",
+     "dy": -113
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#level-handle",
+     "dy": -226
+    }
+   ],
+   "scene": {
+    "task": "move the red liquid to show the day in the window",
+    "window": "a spring day with flowers",
+    "redLiquidUpTo": "about 1 of 10 marks",
+    "zoneLines": "two lines that cut the thermometer into three parts",
+    "zonePicturesBesideThermometer": "none"
+   },
+   "proofScene": {
+    "task": "move the red liquid to show the day in the window",
+    "window": "a spring day with flowers",
+    "redLiquidUpTo": "about 5 of 10 marks",
+    "zoneLines": "two lines that cut the thermometer into three parts",
+    "zonePicturesBesideThermometer": "none"
+   },
+   "missScene": {
+    "task": "move the red liquid to show the day in the window",
+    "window": "a spring day with flowers",
+    "redLiquidUpTo": "about 9 of 10 marks",
+    "zoneLines": "two lines that cut the thermometer into three parts",
+    "zonePicturesBesideThermometer": "none"
+   }
+  },
+  {
+   "params": {
+    "mode": "compare",
+    "zones": 3,
+    "levels": [
+     52,
+     40,
+     61
+    ],
+    "days": [
+     "warm",
+     "warm",
+     "warm"
+    ],
+    "showPictures": false
+   },
+   "ask": "Which day was warmest?",
+   "goal": "Sun on Day 3, whose liquid is highest. All three are in the middle part, so only the heights tell them apart.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#thermo-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#thermo-1"
+    }
+   ],
+   "scene": {
+    "task": "put the sun on the warmer day",
+    "windows": [
+     "day 1: a spring day with flowers",
+     "day 2: a spring day with flowers",
+     "day 3: a spring day with flowers"
+    ],
+    "thermometers": [
+     {
+      "day": 1,
+      "redLiquidUpTo": "about 5 of 10 marks"
+     },
+     {
+      "day": 2,
+      "redLiquidUpTo": "about 4 of 10 marks"
+     },
+     {
+      "day": 3,
+      "redLiquidUpTo": "about 6 of 10 marks"
+     }
+    ],
+    "sunIsOn": "not placed yet",
+    "zoneLines": "two lines that cut the thermometer into three parts",
+    "zonePicturesBesideThermometer": "none"
+   },
+   "proofScene": {
+    "task": "put the sun on the warmer day",
+    "windows": [
+     "day 1: a spring day with flowers",
+     "day 2: a spring day with flowers",
+     "day 3: a spring day with flowers"
+    ],
+    "thermometers": [
+     {
+      "day": 1,
+      "redLiquidUpTo": "about 5 of 10 marks"
+     },
+     {
+      "day": 2,
+      "redLiquidUpTo": "about 4 of 10 marks"
+     },
+     {
+      "day": 3,
+      "redLiquidUpTo": "about 6 of 10 marks"
+     }
+    ],
+    "sunIsOn": "day 3",
+    "zoneLines": "two lines that cut the thermometer into three parts",
+    "zonePicturesBesideThermometer": "none"
+   },
+   "missScene": {
+    "task": "put the sun on the warmer day",
+    "windows": [
+     "day 1: a spring day with flowers",
+     "day 2: a spring day with flowers",
+     "day 3: a spring day with flowers"
+    ],
+    "thermometers": [
+     {
+      "day": 1,
+      "redLiquidUpTo": "about 5 of 10 marks"
+     },
+     {
+      "day": 2,
+      "redLiquidUpTo": "about 4 of 10 marks"
+     },
+     {
+      "day": 3,
+      "redLiquidUpTo": "about 6 of 10 marks"
+     }
+    ],
+    "sunIsOn": "day 2",
+    "zoneLines": "two lines that cut the thermometer into three parts",
+    "zonePicturesBesideThermometer": "none"
+   }
+  }
+ ]
+}

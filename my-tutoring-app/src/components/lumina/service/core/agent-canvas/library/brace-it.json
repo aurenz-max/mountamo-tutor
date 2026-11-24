@@ -1,0 +1,496 @@
+{
+ "id": "brace-it",
+ "title": "Frame Yard",
+ "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "build",
+   "experiment"
+  ],
+  "mechanism": "triangles make a frame rigid",
+  "grades": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "summary": "The learner adds sticks between the pins of square, five-sided, six-sided and tower frames and pushes a heavy block on them, which shows that a frame keeps its shape only when sticks split it into triangles (bracing)."
+ },
+ "request": {
+  "topic": "Triangles make strong frames",
+  "grade": "grade 2",
+  "objective": "Explain why triangles are used in structures: a frame of sticks with pinned corners keeps its shape only when it is made of triangles, so a square or other shape needs sticks corner to corner (bracing)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Frames of sticks joined by pins stand on the ground. The child adds a stick between two pins (tap one pin, then\n  // another pin of the same frame) and taps a stick to take it off. Push drops a heavy block on every frame: a frame\n  // that can change shape squishes, a frame that cannot holds. Code works out which by the frame's own geometry: it\n  // pins the frame's bottom two joints and looks for any way the other joints can move without changing a stick's\n  // length (the null space of the stick-length equations). No such motion means the frame is rigid.\n  // params.frames: list of shape names ('triangle', 'square', 'pentagon', 'hexagon', 'tower2', 'tower3');\n  // params.sticks: sticks in the pile; params.test: false hides Push (the child decides with no test).\n  const names = Array.isArray(params?.frames) && params.frames.length ? params.frames.slice(0, 3) : ['square'];\n  const pile = Number.isInteger(params?.sticks) ? params.sticks : 3;\n  const test = params?.test !== false;\n\n  const W = 680, H = 500, GROUND = 440;\n  const S = 110;\n  const SHAPES = {\n    triangle: { pts: [[0, 0], [S, 0], [S / 2, S * 0.9]] },\n    square: { pts: [[0, 0], [S, 0], [S, S], [0, S]] },\n    pentagon: { pts: [[0, 0], [S, 0], [S * 1.2, S * 0.75], [S / 2, S * 1.3], [-S * 0.2, S * 0.75]] },\n    hexagon: { pts: [[0, 0], [S * 0.8, 0], [S * 1.2, S * 0.65], [S * 0.8, S * 1.3], [0, S * 1.3], [-S * 0.4, S * 0.65]] },\n    tower2: { pts: [[0, 0], [S * 0.9, 0], [S * 0.9, S * 0.9], [0, S * 0.9], [S * 0.9, S * 1.8], [0, S * 1.8]], sides: [[0, 1], [1, 2], [2, 3], [3, 0], [2, 4], [4, 5], [5, 3]] },\n    tower3: { pts: [[0, 0], [S * 0.8, 0], [S * 0.8, S * 0.8], [0, S * 0.8], [S * 0.8, S * 1.6], [0, S * 1.6], [S * 0.8, S * 2.4], [0, S * 2.4]], sides: [[0, 1], [1, 2], [2, 3], [3, 0], [2, 4], [4, 5], [5, 3], [4, 6], [6, 7], [7, 5]] },\n  };\n  const ring = (n) => Array.from({ length: n }, (_, i) => [i, (i + 1) % n]);\n\n  // Frames laid side by side on the ground, in screen coordinates (y down).\n  const frames = names.map((name, f) => {\n    const shape = SHAPES[name] || SHAPES.square;\n    const xs = shape.pts.map((p) => p[0]);\n    const width = Math.max(...xs) - Math.min(...xs);\n    const slot = W / names.length;\n    const left = slot * f + slot / 2 - width / 2 - Math.min(...xs);\n    return {\n      name,\n      pts: shape.pts.map(([x, y]) => ({ x: left + x, y: GROUND - y })),\n      sides: shape.sides || ring(shape.pts.length),\n    };\n  });\n\n  const [braces, setBraces] = useState(() => frames.map(() => []));\n  const [picked, setPicked] = useState(null); // { f, i }\n  const [result, setResult] = useState(null); // per frame: 'held' | 'squished'\n  const [t, setT] = useState(0);\n\n  const used = braces.reduce((n, b) => n + b.length, 0);\n  const left = pile - used;\n\n  // Ways the frame can move with its bottom two joints pinned and every stick's length kept.\n  const flex = (fr, br) => {\n    const n = fr.pts.length;\n    const edges = fr.sides.concat(br);\n    const rows = edges.map(([a, b]) => {\n      const r = new Array(2 * n).fill(0);\n      const dx = fr.pts[a].x - fr.pts[b].x, dy = fr.pts[a].y - fr.pts[b].y;\n      r[2 * a] = dx; r[2 * a + 1] = dy; r[2 * b] = -dx; r[2 * b + 1] = -dy;\n      return r;\n    });\n    const order = fr.pts.map((p, i) => i).sort((a, b) => fr.pts[b].y - fr.pts[a].y || fr.pts[a].x - fr.pts[b].x);\n    order.slice(0, 2).forEach((j) => [0, 1].forEach((k) => { const r = new Array(2 * n).fill(0); r[2 * j + k] = 1; rows.push(r); }));\n    const m = rows.map((r) => r.slice());\n    const pivots = [];\n    let row = 0;\n    for (let c = 0; c < 2 * n && row < m.length; c++) {\n      let best = row;\n      for (let r = row; r < m.length; r++) if (Math.abs(m[r][c]) > Math.abs(m[best][c])) best = r;\n      if (Math.abs(m[best][c]) < 1e-6) continue;\n      [m[row], m[best]] = [m[best], m[row]];\n      const p = m[row][c];\n      for (let k = 0; k < 2 * n; k++) m[row][k] /= p;\n      for (let r = 0; r < m.length; r++) if (r !== row && Math.abs(m[r][c]) > 1e-12) { const q = m[r][c]; for (let k = 0; k < 2 * n; k++) m[r][k] -= q * m[row][k]; }\n      pivots.push(c);\n      row++;\n    }\n    const free = [];\n    for (let c = 0; c < 2 * n; c++) if (!pivots.includes(c)) free.push(c);\n    if (!free.length) return null;\n    // Sum the free directions so every loose part moves, then scale to a 34 px lean.\n    const v = new Array(2 * n).fill(0);\n    free.forEach((fc) => { v[fc] += 1; pivots.forEach((pc, r) => { v[pc] -= m[r][fc]; }); });\n    const big = Math.max(...v.map(Math.abs)) || 1;\n    return v.map((x) => (x / big) * 34);\n  };\n\n  const rigid = frames.map((fr, f) => flex(fr, braces[f]) === null);\n\n  const tap = (f, i) => {\n    setResult(null); setT(0);\n    if (!picked || picked.f !== f) { setPicked({ f, i }); return; }\n    if (picked.i === i) { setPicked(null); return; }\n    if (left > 0) setBraces((bs) => bs.map((b, k) => (k === f ? b.concat([[picked.i, i]]) : b)));\n    setPicked(null);\n  };\n  const unbrace = (f, k) => { setResult(null); setT(0); setBraces((bs) => bs.map((b, j) => (j === f ? b.filter((_, x) => x !== k) : b))); };\n\n  const push = () => {\n    setPicked(null);\n    setResult(frames.map((fr, f) => (rigid[f] ? 'held' : 'squished')));\n    let s = 0;\n    const id = setInterval(() => { s = Math.min(1, s + 0.1); setT(s); if (s >= 1) clearInterval(id); }, 40);\n  };\n\n  useEffect(() => {\n    // The build is judged, not the push: a child sure of the frames can Check without testing.\n    lumina.goal(rigid.every(Boolean));\n    const s = {\n      view: 'frames of sticks joined by pins standing on the ground' + (test ? ', a Push button that drops a heavy block on every frame' : ''),\n      frames: frames.map((fr, f) => ({\n        shape: { triangle: 'triangle', square: 'square', pentagon: 'five-sided', hexagon: 'six-sided', tower2: 'tower of 2 squares', tower3: 'tower of 3 squares' }[fr.name] || fr.name,\n        pins: fr.pts.length,\n        sides: fr.sides.length,\n        addedSticks: braces[f].map(([a, b]) => 'pin ' + (a + 1) + ' to pin ' + (b + 1)),\n        lastPush: result ? (result[f] === 'held' ? 'kept its shape' : 'squished over') : 'not pushed since the last change',\n      })),\n      sticksLeftInPile: left,\n    };\n    lumina.scene(s);\n  }, [braces, result]);\n\n  const shown = (fr, f) => {\n    if (!result || result[f] !== 'squished') return fr.pts;\n    const v = flex(fr, braces[f]);\n    if (!v) return fr.pts;\n    const k = t;\n    // Lean the loose joints sideways the way the flex goes, mostly to the right.\n    const sign = v.reduce((a, x, i) => a + (i % 2 === 0 ? x : 0), 0) >= 0 ? 1 : -1;\n    return fr.pts.map((p, i) => ({ x: p.x + sign * v[2 * i] * k, y: p.y + sign * v[2 * i + 1] * k }));\n  };\n\n  // True when pins a-b lie on one line with a side or an earlier stick and overlap it (a doubled side, or a stick along\n  // a tower's edge through a middle pin).\n  const alongLine = (fr, earlier, a, b) => {\n    const p = fr.pts, A = p[a], B = p[b], dx = B.x - A.x, dy = B.y - A.y, L2 = dx * dx + dy * dy || 1;\n    const cross = (q) => Math.abs(dx * (q.y - A.y) - dy * (q.x - A.x)) / Math.sqrt(L2);\n    const along = (q) => (dx * (q.x - A.x) + dy * (q.y - A.y)) / L2;\n    return fr.sides.concat(earlier).some(([c, d]) => {\n      const C = p[c], D = p[d];\n      if (cross(C) > 0.5 || cross(D) > 0.5) return false;\n      const lo = Math.min(along(C), along(D)), hi = Math.max(along(C), along(D));\n      return hi > 0.01 && lo < 0.99;\n    });\n  };\n  const stick = (a, b, color, w, key, extra) => <line key={key} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeWidth={w} strokeLinecap=\"round\" {...extra} />;\n\n  return (\n    <Panel title=\"Frame Yard\" caption={'Tap a pin, then another pin, to add a stick. Tap a stick to take it off.' + (test ? ' Tap Push.' : '')}>\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect x=\"0\" y={GROUND} width={W} height={H - GROUND} fill=\"#3f3a2e\" />\n\n        <rect x=\"18\" y=\"16\" width=\"250\" height=\"64\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <text x=\"34\" y=\"42\" fill=\"#cbd5e1\" fontSize=\"15\" fontWeight=\"600\">sticks</text>\n        {Array.from({ length: Math.max(0, left) }, (_, k) => (\n          <line key={k} x1={36 + k * 26} y1=\"68\" x2={52 + k * 26} y2=\"50\" stroke=\"#d97706\" strokeWidth=\"6\" strokeLinecap=\"round\" />\n        ))}\n\n        {test && (\n          <g id=\"push\" onClick={push} style={{ cursor: 'pointer' }}>\n            <rect x=\"552\" y=\"22\" width=\"108\" height=\"48\" rx=\"12\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n            <text x=\"606\" y=\"52\" fill=\"#e2e8f0\" fontSize=\"18\" fontWeight=\"700\" textAnchor=\"middle\">Push</text>\n          </g>\n        )}\n\n        {frames.map((fr, f) => {\n          const P = shown(fr, f);\n          const top = Math.min(...P.map((p) => p.y));\n          const topPts = P.filter((p) => p.y <= top + 1);\n          const cx = topPts.reduce((a, p) => a + p.x, 0) / topPts.length;\n          const dropY = result ? top - 6 - (1 - t) * 60 : null;\n          return (\n            <g key={f} id={'frame-' + f}>\n              {fr.sides.map(([a, b], k) => stick(P[a], P[b], '#b45309', 9, 's' + k))}\n              {braces[f].map(([a, b], k) => {\n                // A stick laid along a side (or over an earlier stick) is drawn beside it, away from the frame's middle,\n                // so the child sees a spent stick and can tap it off, not a highlighted side.\n                const on = alongLine(fr, braces[f].slice(0, k), a, b);\n                let A = P[a], B = P[b];\n                if (on) {\n                  const dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy) || 1;\n                  let nx = -dy / L, ny = dx / L;\n                  const mx = P.reduce((s, q) => s + q.x, 0) / P.length, my = P.reduce((s, q) => s + q.y, 0) / P.length;\n                  if (nx * ((A.x + B.x) / 2 - mx) + ny * ((A.y + B.y) / 2 - my) < 0) { nx = -nx; ny = -ny; }\n                  A = { x: A.x + nx * 14, y: A.y + ny * 14 }; B = { x: B.x + nx * 14, y: B.y + ny * 14 };\n                }\n                return (\n                  <g key={'b' + k} id={'brace-' + f + '-' + k} onClick={() => unbrace(f, k)} style={{ cursor: 'pointer' }}>\n                    {stick(A, B, 'transparent', 44, 'hit')}\n                    {on && stick(P[a], A, '#d97706', 3, 'ta')}\n                    {on && stick(P[b], B, '#d97706', 3, 'tb')}\n                    {stick(A, B, '#d97706', 7, 'line', { strokeDasharray: undefined })}\n                  </g>\n                );\n              })}\n              {P.map((p, i) => {\n                const on = picked && picked.f === f && picked.i === i;\n                return (\n                  <g key={i} id={'j-' + f + '-' + i} onClick={() => tap(f, i)} style={{ cursor: 'pointer' }}>\n                    <circle cx={p.x} cy={p.y} r=\"22\" fill=\"transparent\" />\n                    <circle cx={p.x} cy={p.y} r={on ? 12 : 9} fill={on ? '#22d3ee' : '#cbd5e1'} stroke=\"#0f172a\" strokeWidth=\"2\" />\n                  </g>\n                );\n              })}\n              {dropY !== null && (\n                <g>\n                  <rect x={cx - 34} y={dropY - 34} width=\"68\" height=\"34\" rx=\"6\" fill=\"#64748b\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n                  <text x={cx} y={dropY - 12} fill=\"#0f172a\" fontSize=\"14\" fontWeight=\"700\" textAnchor=\"middle\">heavy</text>\n                </g>\n              )}\n            </g>\n          );\n        })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "frames": [
+     "triangle",
+     "square"
+    ],
+    "sticks": 2
+   },
+   "ask": "Push drops a heavy block on both frames. Make both frames keep their shape.",
+   "goal": "The square has a stick corner to corner, so it is two triangles; the triangle needed nothing. Both keep their shape under the block.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#j-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#j-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#j-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#j-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "scene": {
+    "view": "frames of sticks joined by pins standing on the ground, a Push button that drops a heavy block on every frame",
+    "frames": [
+     {
+      "shape": "triangle",
+      "pins": 3,
+      "sides": 3,
+      "addedSticks": [],
+      "lastPush": "not pushed since the last change"
+     },
+     {
+      "shape": "square",
+      "pins": 4,
+      "sides": 4,
+      "addedSticks": [],
+      "lastPush": "not pushed since the last change"
+     }
+    ],
+    "sticksLeftInPile": 2
+   },
+   "proofScene": {
+    "view": "frames of sticks joined by pins standing on the ground, a Push button that drops a heavy block on every frame",
+    "frames": [
+     {
+      "shape": "triangle",
+      "pins": 3,
+      "sides": 3,
+      "addedSticks": [],
+      "lastPush": "kept its shape"
+     },
+     {
+      "shape": "square",
+      "pins": 4,
+      "sides": 4,
+      "addedSticks": [
+       "pin 1 to pin 3"
+      ],
+      "lastPush": "kept its shape"
+     }
+    ],
+    "sticksLeftInPile": 1
+   },
+   "missScene": {
+    "view": "frames of sticks joined by pins standing on the ground, a Push button that drops a heavy block on every frame",
+    "frames": [
+     {
+      "shape": "triangle",
+      "pins": 3,
+      "sides": 3,
+      "addedSticks": [],
+      "lastPush": "kept its shape"
+     },
+     {
+      "shape": "square",
+      "pins": 4,
+      "sides": 4,
+      "addedSticks": [
+       "pin 1 to pin 2"
+      ],
+      "lastPush": "squished over"
+     }
+    ],
+    "sticksLeftInPile": 1
+   }
+  },
+  {
+   "params": {
+    "frames": [
+     "pentagon"
+    ],
+    "sticks": 3
+   },
+   "ask": "Make the five-sided frame keep its shape when the block drops.",
+   "goal": "Two sticks split the five-sided frame into three triangles, so no joint can move.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#j-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#j-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "scene": {
+    "view": "frames of sticks joined by pins standing on the ground, a Push button that drops a heavy block on every frame",
+    "frames": [
+     {
+      "shape": "five-sided",
+      "pins": 5,
+      "sides": 5,
+      "addedSticks": [],
+      "lastPush": "not pushed since the last change"
+     }
+    ],
+    "sticksLeftInPile": 3
+   },
+   "proofScene": {
+    "view": "frames of sticks joined by pins standing on the ground, a Push button that drops a heavy block on every frame",
+    "frames": [
+     {
+      "shape": "five-sided",
+      "pins": 5,
+      "sides": 5,
+      "addedSticks": [
+       "pin 1 to pin 3",
+       "pin 1 to pin 4"
+      ],
+      "lastPush": "kept its shape"
+     }
+    ],
+    "sticksLeftInPile": 1
+   },
+   "missScene": {
+    "view": "frames of sticks joined by pins standing on the ground, a Push button that drops a heavy block on every frame",
+    "frames": [
+     {
+      "shape": "five-sided",
+      "pins": 5,
+      "sides": 5,
+      "addedSticks": [
+       "pin 1 to pin 3"
+      ],
+      "lastPush": "squished over"
+     }
+    ],
+    "sticksLeftInPile": 2
+   }
+  },
+  {
+   "params": {
+    "frames": [
+     "hexagon",
+     "square"
+    ],
+    "sticks": 4
+   },
+   "ask": "You have 4 sticks. Make both frames keep their shape when the block drops.",
+   "goal": "Three sticks make the six-sided frame four triangles and one makes the square two: 4 sticks, none to spare.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#j-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-4",
+     "shot": "hexagon-braced"
+    },
+    {
+     "do": "click",
+     "target": "#j-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#j-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#j-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#j-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#j-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "scene": {
+    "view": "frames of sticks joined by pins standing on the ground, a Push button that drops a heavy block on every frame",
+    "frames": [
+     {
+      "shape": "six-sided",
+      "pins": 6,
+      "sides": 6,
+      "addedSticks": [],
+      "lastPush": "not pushed since the last change"
+     },
+     {
+      "shape": "square",
+      "pins": 4,
+      "sides": 4,
+      "addedSticks": [],
+      "lastPush": "not pushed since the last change"
+     }
+    ],
+    "sticksLeftInPile": 4
+   },
+   "proofScene": {
+    "view": "frames of sticks joined by pins standing on the ground, a Push button that drops a heavy block on every frame",
+    "frames": [
+     {
+      "shape": "six-sided",
+      "pins": 6,
+      "sides": 6,
+      "addedSticks": [
+       "pin 1 to pin 3",
+       "pin 1 to pin 4",
+       "pin 1 to pin 5"
+      ],
+      "lastPush": "kept its shape"
+     },
+     {
+      "shape": "square",
+      "pins": 4,
+      "sides": 4,
+      "addedSticks": [
+       "pin 1 to pin 3"
+      ],
+      "lastPush": "kept its shape"
+     }
+    ],
+    "sticksLeftInPile": 0
+   },
+   "missScene": {
+    "view": "frames of sticks joined by pins standing on the ground, a Push button that drops a heavy block on every frame",
+    "frames": [
+     {
+      "shape": "six-sided",
+      "pins": 6,
+      "sides": 6,
+      "addedSticks": [
+       "pin 1 to pin 4",
+       "pin 2 to pin 5"
+      ],
+      "lastPush": "squished over"
+     },
+     {
+      "shape": "square",
+      "pins": 4,
+      "sides": 4,
+      "addedSticks": [
+       "pin 1 to pin 3"
+      ],
+      "lastPush": "kept its shape"
+     }
+    ],
+    "sticksLeftInPile": 1
+   }
+  },
+  {
+   "params": {
+    "frames": [
+     "tower3"
+    ],
+    "sticks": 4,
+    "test": false
+   },
+   "ask": "No test push this time. Add sticks so the tower will keep its shape under a heavy block.",
+   "goal": "Each of the three squares of the tower has a stick corner to corner; a square left open lets the tower lean over.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#j-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-5"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#j-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-5"
+    },
+    {
+     "do": "click",
+     "target": "#j-0-6"
+    }
+   ],
+   "scene": {
+    "view": "frames of sticks joined by pins standing on the ground",
+    "frames": [
+     {
+      "shape": "tower of 3 squares",
+      "pins": 8,
+      "sides": 10,
+      "addedSticks": [],
+      "lastPush": "not pushed since the last change"
+     }
+    ],
+    "sticksLeftInPile": 4
+   },
+   "proofScene": {
+    "view": "frames of sticks joined by pins standing on the ground",
+    "frames": [
+     {
+      "shape": "tower of 3 squares",
+      "pins": 8,
+      "sides": 10,
+      "addedSticks": [
+       "pin 1 to pin 3",
+       "pin 4 to pin 5",
+       "pin 6 to pin 7"
+      ],
+      "lastPush": "not pushed since the last change"
+     }
+    ],
+    "sticksLeftInPile": 1
+   },
+   "missScene": {
+    "view": "frames of sticks joined by pins standing on the ground",
+    "frames": [
+     {
+      "shape": "tower of 3 squares",
+      "pins": 8,
+      "sides": 10,
+      "addedSticks": [
+       "pin 1 to pin 3",
+       "pin 6 to pin 7"
+      ],
+      "lastPush": "not pushed since the last change"
+     }
+    ],
+    "sticksLeftInPile": 2
+   }
+  }
+ ]
+}

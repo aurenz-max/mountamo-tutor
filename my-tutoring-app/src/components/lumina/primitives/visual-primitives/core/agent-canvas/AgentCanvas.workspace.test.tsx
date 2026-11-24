@@ -161,3 +161,57 @@ it('several problems share one page: each frame gets the page with its own param
   expect(doc).toContain('\u003c/script>');
   h.close();
 });
+
+// ── Practice (2026-11-23): levers and explain items ─────────────────────────────
+
+const SHARED = PAGE.replace('/* lumina-display */', '/* lumina-display */ var params = {"__LUMINA_PARAMS__":true};');
+const onPage = (id: string, ask: string, params: Record<string, unknown>): CanvasChallenge => { const { html: _html, ...rest } = canvas(id, ask); return { ...rest, params }; };
+const offered = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => [l.id, l.kind, l.pulled]);
+
+it('a problem with levers offers them; a help shows the same problem with more on screen and the next attempt records it', () => {
+  const base = onPage('canvas-1', 'Pack the order.', { order: 14, frames: false });
+  const withLevers: CanvasChallenge = { ...base, levers: [
+    { id: 'help_1', kind: 'help', when: 'the learner swaps the digits', says: 'The cartons now show ten spaces each.', item: onPage('canvas-1-help_1', 'Pack the order.', { order: 14, frames: true }) },
+    { id: 'simpler_1', kind: 'simplify', when: 'the help did not land', says: 'Try a smaller order first.', item: onPage('canvas-1-simpler_1', 'Pack this order.', { order: 12, frames: true }) },
+  ] };
+  const data: AgentCanvasData = { ...DATA, page: SHARED, challenges: [withLevers, onPage('canvas-2', 'Pack this order too.', { order: 41 })] };
+  expect(validateAgentCanvasData(data).challenges[0].levers).toHaveLength(2);
+  const h = mountWorkspace({ primitiveId: 'agent-canvas', evalMode: 'canvas', instanceId: 'agent-canvas', data: data as never });
+  h.settle(1000);
+  expect(offered(h)).toEqual([['help_1', 'help', false], ['simpler_1', 'simplify', false]]);
+  post(h, 'goal', false);
+  expect(check(h).disabled).toBe(false);
+  expect(h.dispatch('pull_lever', { lever: 'help_1' }).status).toBe('committed');
+  h.confirmVisible();
+  expect(offered(h)[0]).toEqual(['help_1', 'help', true]);
+  expect(JSON.stringify(h.state().task!.workspace)).toContain('ten spaces each');
+  // The program mounts fresh with the help's params: nothing the old screen reported holds.
+  expect(check(h).disabled).toBe(true);
+  post(h, 'goal', true);
+  h.press('Check');
+  expect(last(h)).toMatchObject({ correct: true, levers: ['help_1'] });
+  h.dispatch('advance'); h.confirmVisible();
+  // The next problem has none of its own.
+  expect(offered(h)).toEqual([]);
+  h.close();
+});
+
+it('an explain item is said to a character: the tutor gets the idea as a meaning key, the screen shows the wrong idea and no Check', () => {
+  const explain: CanvasChallenge = { ...onPage('canvas-2', 'Tell Mo what the 1 in 14 means.', { order: 14, frames: true }), proof: [], miss: [],
+    teach: { character: 'Mo', holds: 'fourteen is one egg and four eggs', idea: 'the one stands for one full carton of ten', presses: ['But it is only a one.'] } };
+  const data: AgentCanvasData = { ...DATA, page: SHARED, challenges: [explain, onPage('canvas-3', 'Pack the order.', { order: 41 })] };
+  const h = mountWorkspace({ primitiveId: 'agent-canvas', evalMode: 'canvas', instanceId: 'agent-canvas', data: data as never });
+  h.settle(1000);
+  expect(demand(h).response).toBe('speech');
+  expect(h.state().task!.workspace!.expectedAnswer).toContain('one full carton of ten');
+  expect(agentCanvasBoss.assignment(explain).misses?.map(m => m.id)).toContain('agreed_with_character');
+  expect(h.view.container.textContent).toContain('fourteen is one egg and four eggs');
+  expect(h.view.container.textContent).not.toContain('full carton');
+  expect(check(h)).toBeUndefined();
+  expect(JSON.stringify(h.packet())).toContain("you play Mo");
+  h.say('the one means one whole carton of ten eggs'); h.feedback('correct', 'advance'); h.confirmVisible(); h.settle();
+  expect(h.state().task!.itemId).toBe('canvas-3');
+  h.close();
+  // Words that give the idea away never launch.
+  expect(() => validateAgentCanvasData({ ...data, challenges: [{ ...explain, ask: 'Say that the one stands for one full carton of ten.' }, data.challenges[1]] })).toThrow(/says the idea/);
+});

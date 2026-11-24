@@ -74,10 +74,15 @@ function Display({ params, lumina }) {
   }, [facts]);
 
   // ---------- what the child does ----------
+  // A tap while the truck is out books the next trip after this one, so no tap is lost (up to MAX_TRIPS trips).
   const driveOne = () => {
-    if (book || moving || holds == null) return;
+    if (book || holds == null) return;
     const t = performance.now();
-    setRuns(prev => prev.concat([{ t0: t, load: Math.min(holds, pile - sum(prev)) }]));
+    setRuns(prev => {
+      if (prev.length >= MAX_TRIPS) return prev;
+      const t0 = prev.length ? Math.max(t, prev[prev.length - 1].t0 + T) : t;
+      return prev.concat([{ t0, load: Math.min(holds, pile - sum(prev)) }]);
+    });
     setNow(t);
   };
   const go = () => {
@@ -127,7 +132,7 @@ function Display({ params, lumina }) {
   const bedW = slots * 24 + 10, cabW = 42, truckW = bedW + cabW;
   const tx = 214 + along * (548 - truckW - 214);
   const truck = (
-    <g id="truck" onClick={driveOne} style={{ cursor: !book && !moving ? 'pointer' : 'default' }}>
+    <g id="truck" onClick={driveOne} style={{ cursor: !book ? 'pointer' : 'default' }}>
       <rect x={tx - 4} y={GROUND - 72} width={truckW + 8} height="72" fill="transparent" />
       <rect x={tx} y={GROUND - 48} width={bedW} height="32" rx="4" fill="#f59e0b" stroke="#b45309" strokeWidth="2" />
       {Array.from({ length: slots }, (_, i) => (
@@ -181,9 +186,9 @@ function Display({ params, lumina }) {
   };
 
   return (
-    <Panel>
+    <Panel title="How Many Trips?" caption={mode === 'truck' ? 'Pick a truck, then press Go.' : book ? 'Book the trips with + and −, then press Go.' : 'Tap the truck to drive one trip.'}>
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={GROUND} rx="12" fill="#0b1224" />
+        <rect x="0" y="0" width={W} height={GROUND} rx="12" fill="#0f172a" />
         <rect x="0" y={GROUND} width={W} height={H - GROUND} fill="#44403c" />
         <g id="trip-board">{Array.from({ length: boardN }, (_, i) => tripMark(i))}</g>
         <g id="pile">

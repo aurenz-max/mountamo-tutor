@@ -47,7 +47,9 @@ Status is computed, never typed: `blocked` (gate fails or a blocking probe) → 
 read said heal) → `read` (probes clean, screenshots not read for this hash) → `ready` / `reject` (your read) →
 `cleared` (a blind player solved every problem and an independent judge read it ready and not too hard, both on this
 hash). A blind fail or a judge heal sends a `ready` canvas back to `heal`. Any edit to program or spec changes the
-hash and the canvas falls back to the probes and needs a new read, blind play and judge.
+hash and the canvas falls back to the probes and needs a new read, blind play and judge, except `serves` (USER 11-23):
+the hash leaves it out, because it is lesson metadata the child never sees, so tagging a cleared canvas keeps it cleared.
+A canvas without `serves` cannot be promoted; tag it at the grade it was tested at.
 
 ## Who tests (USER 2026-11-22)
 

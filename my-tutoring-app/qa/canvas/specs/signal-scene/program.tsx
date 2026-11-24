@@ -14,8 +14,10 @@ function Display({ params, lumina }) {
     lantern: { kind: 'light', power: 2, label: 'Lantern' },
     lamp: { kind: 'light', power: 3, label: 'Big lamp' },
     flag: { kind: 'seen', power: 3, label: 'Flag' },
-    whistle: { kind: 'sound', power: 1, label: 'Whistle' },
-    drum: { kind: 'sound', power: 2, label: 'Drum' },
+    sign: { kind: 'seen', power: 3, label: 'Sign' },
+    // Every sound carries the same: only noise stops it, since the picture never shows how loud a thing is.
+    whistle: { kind: 'sound', power: 3, label: 'Whistle' },
+    drum: { kind: 'sound', power: 3, label: 'Drum' },
     horn: { kind: 'sound', power: 3, label: 'Horn' },
   };
   const FOG_CUT = 5, NOISE_CUT = 3, DARK_BOOST = 2;
@@ -122,9 +124,10 @@ function Display({ params, lumina }) {
     );
     if (kind === 'waterfall') return (
       <g>
-        <path d={`M 300 ${g} L 312 ${top + 14} L 418 ${top + 14} L 430 ${g} Z`} fill="#57534e" />
-        <rect x="336" y={top + 14} width="58" height={g - top - 14} fill="#7dd3fc" />
-        {[346, 360, 374, 386].map((x, i) => <line key={i} x1={x} y1={top + 18 + i * 6} x2={x} y2={g - 6} stroke="#f0f9ff" strokeWidth="3" opacity="0.8" />)}
+        {/* A low cliff: the line of sight stays open, so only the noise stops a signal here (a hill blocks light). */}
+        <path d={`M 300 ${g} L 312 ${top + 112} L 418 ${top + 112} L 430 ${g} Z`} fill="#57534e" />
+        <rect x="336" y={top + 112} width="58" height={g - top - 112} fill="#7dd3fc" />
+        {[346, 360, 374, 386].map((x, i) => <line key={i} x1={x} y1={top + 116 + i * 4} x2={x} y2={g - 6} stroke="#f0f9ff" strokeWidth="3" opacity="0.8" />)}
         <ellipse cx="365" cy={g} rx="62" ry="12" fill="#e0f2fe" />
         {zig(250, top + 60, 'z1')}{zig(250, top + 96, 'z2')}{zig(448, top + 60, 'z3')}{zig(448, top + 96, 'z4')}
       </g>
@@ -193,6 +196,14 @@ function Display({ params, lumina }) {
       <g>
         <line x1="-10" y1="-26" x2="-10" y2="24" stroke="#d6d3d1" strokeWidth="4" strokeLinecap="round" />
         <path d="M -8 -24 L 20 -16 L -8 -6 Z" fill="#ef4444" />
+      </g>
+    );
+    if (key === 'sign') return (
+      <g>
+        <line x1="0" y1="-4" x2="0" y2="24" stroke="#a16207" strokeWidth="4" strokeLinecap="round" />
+        <rect x="-18" y="-26" width="36" height="24" rx="3" fill="#f8fafc" stroke="#a16207" strokeWidth="2" />
+        <line x1="-11" y1="-18" x2="11" y2="-18" stroke="#334155" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="-11" y1="-10" x2="6" y2="-10" stroke="#334155" strokeWidth="2.5" strokeLinecap="round" />
       </g>
     );
     if (key === 'whistle') return (

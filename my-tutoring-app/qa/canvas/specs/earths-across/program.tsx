@@ -6,7 +6,7 @@ function Display({ params, lumina }) {
   // params.misrules: wrong counts with the rule behind each.
   const BIG = {
     jupiter: { name: 'Jupiter', across: 11.2, unitPx: 30 },
-    saturn: { name: "Saturn's rings", across: 21.4, unitPx: 26 },
+    saturn: { name: "Saturn's rings", across: 21.0, unitPx: 26 },
     sun: { name: 'the Sun', across: 9.73, unitPx: 55 },
   };
   const big = BIG[params?.big] ? params.big : 'jupiter';
@@ -64,9 +64,9 @@ function Display({ params, lumina }) {
         {big === 'jupiter' && <g transform={'translate(' + CX + ' ' + CY + ')'}>{jupiter(D / 2, true)}</g>}
         {big === 'saturn' && (
           <g transform={'translate(' + CX + ' ' + CY + ')'}>
-            <ellipse cx="0" cy="0" rx={D / 2} ry={D * 0.11} fill="none" stroke="#d6c08a" strokeWidth={D * 0.07} strokeOpacity="0.8" />
+            <ellipse cx="0" cy="0" rx={D / 2 - D * 0.035} ry={D * 0.11} fill="none" stroke="#d6c08a" strokeWidth={D * 0.07} strokeOpacity="0.8" />
             <circle cx="0" cy="0" r={(9.45 * d) / 2} fill="#eab308" stroke="#0f172a" strokeWidth="1.5" />
-            <path d={'M ' + -D / 2 + ' 0 A ' + D / 2 + ' ' + D * 0.11 + ' 0 0 0 ' + D / 2 + ' 0'} fill="none" stroke="#d6c08a" strokeWidth={D * 0.07} strokeOpacity="0.9" />
+            <path d={'M ' + -(D / 2 - D * 0.035) + ' 0 A ' + (D / 2 - D * 0.035) + ' ' + D * 0.11 + ' 0 0 0 ' + (D / 2 - D * 0.035) + ' 0'} fill="none" stroke="#d6c08a" strokeWidth={D * 0.07} strokeOpacity="0.9" />
           </g>
         )}
         {big === 'sun' && (

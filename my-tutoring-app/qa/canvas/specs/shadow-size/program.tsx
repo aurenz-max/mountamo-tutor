@@ -5,7 +5,7 @@
 // Goal: the light is on and the moving thing stands where the shadow fills the dashed frame on the wall (or, on the
 // two-stage problem, where the two shadows are the same height).
 // Said answer: what the shadow does under the move the ask names, worked out by the program from the same formula.
-// params.lanes: 1-2 of { kind: 'bunny'|'tree'|'house'|'duck', h, lamp, obj (stop indices 0-14), moves:
+// params.lanes: 1-2 of { kind: 'bunny'|'tree'|'house'|'duck', h, lamp, obj (stop indices 0-9), moves:
 // 'object'|'lamp'|'none', target (the mover's stop where the shadow fills the frame; omit for no frame) }.
 // params.live: true keeps the light on while something moves (the shadow grows and shrinks as you drag); false turns
 // the light off when anything moves, so where to stop is a prediction tested with the switch.
@@ -18,13 +18,13 @@ function Display({ params, lumina }) {
     house: { name: 'house', aspect: 0.7 },
     duck: { name: 'duck', aspect: 0.78 },
   };
-  const LAST = 14;
+  const LAST = 9; // ten stops, 46px apart, so a 6-year-old can aim at one and see each step change the shadow
   const lanesIn = Array.isArray(params.lanes) && params.lanes.length ? params.lanes.slice(0, 2) : [
-    { kind: 'bunny', h: 60, lamp: 0, obj: 13, moves: 'object', target: 5 },
+    { kind: 'bunny', h: 60, lamp: 0, obj: 9, moves: 'object', target: 3 },
   ];
   const lanes = lanesIn.map(l => {
     const lamp = Math.max(0, Math.min(LAST - 1, Number(l.lamp) || 0));
-    const obj = Math.max(lamp + 1, Math.min(LAST, Number(l.obj) || 10));
+    const obj = Math.max(lamp + 1, Math.min(LAST, Number(l.obj) || 7));
     return {
       kind: KINDS[l.kind] ? l.kind : 'bunny',
       h: Number(l.h) || 60,
@@ -40,7 +40,8 @@ function Display({ params, lumina }) {
   const LANE_H = lanes.length === 1 ? 392 : 236;
   const H = LANE_H * lanes.length;
   const WALL_X = 520, WALL_R = 668;
-  const stopX = k => 60 + 30 * k;
+  const STEP = 46;
+  const stopX = k => 60 + STEP * k;
   const top = i => i * LANE_H;
   const floorY = i => top(i) + LANE_H - 34;
   const lampY = i => top(i) + (LANE_H - 34) / 2 + 8;
@@ -51,24 +52,26 @@ function Display({ params, lumina }) {
   // On a prediction problem (live false) the switch does nothing until something has been slid: lit at rest, the
   // start shadow beside the frame would show whether the shadow must grow or shrink, which is the said answer.
   const [slid, setSlid] = useState(false);
-  const canSwitch = live || slid;
+  // On the match problem both shadows may be lit at rest: the question is which way to slide, read off the two shadows.
+  const canSwitch = live || slid || said === 'match';
   const [drag, setDrag] = useState(null); // { lane, what, x, moved }
   const svgRef = useRef(null);
 
   // The key, from the same formula the picture uses.
   useEffect(() => {
     const cmp = (a, b) => (Math.abs(a - b) < 0.5 ? 'same' : a > b ? 'bigger' : 'smaller');
-    let key, misrules;
+    let key, misrules, choices = ['bigger', 'smaller', 'same'];
     if (said === 'match' && lanes.length > 1) {
+      // Which way the second object must slide: a shadow too tall shrinks as its object moves toward the wall.
       const a = lanes[0], b = lanes[1];
       const want = shadowOf(a.h, stopX(a.lamp), stopX(a.obj));
       const now = shadowOf(b.h, stopX(b.lamp), stopX(b.obj));
-      key = cmp(want, now);
-      const bySize = b.h < a.h ? 'bigger' : b.h > a.h ? 'smaller' : 'same';
+      key = now > want ? 'wall' : 'lamp';
+      const other = key === 'wall' ? 'lamp' : 'wall';
       misrules = [
-        { says: bySize, because: `thinks each shadow is the size of its object, so the ${KINDS[b.kind].name}'s shadow must match the ${KINDS[a.kind].name}'s by size alone` },
-        { says: 'same', because: 'thinks a shadow is always the size of its object, so it cannot change' },
+        { says: other, because: key === 'wall' ? 'thinks moving toward the light makes a shadow smaller' : 'thinks moving toward the wall makes a shadow bigger' },
       ];
+      choices = ['lamp', 'wall'];
     } else {
       const l = lanes[0];
       const thing = said.thing === 'lamp' ? 'lamp' : 'object';
@@ -89,7 +92,7 @@ function Display({ params, lumina }) {
         ];
     }
     misrules = misrules.filter((m, i, all) => m.says !== key && all.findIndex(x => x.says === m.says) === i);
-    lumina.answer(key, misrules, ['bigger', 'smaller', 'same']);
+    lumina.answer(key, misrules, choices);
   }, []);
 
   const shadowAt = (l, s) => shadowOf(l.h, stopX(s.lamp), stopX(s.obj));
@@ -139,7 +142,7 @@ function Display({ params, lumina }) {
     if (!drag || !svgRef.current) return;
     const p = svgPoint(svgRef.current, e);
     const x = clampX(drag.lane, drag.what, p.x);
-    const k = Math.round((x - 60) / 30);
+    const k = Math.round((x - 60) / STEP);
     const { lane, what, moved } = drag;
     setDrag(null);
     if (!moved && Math.abs(x - stopX(spots[lane][what])) <= 4) return;
@@ -205,8 +208,12 @@ function Display({ params, lumina }) {
         {/* floor and track */}
         <rect x="16" y={fy} width={WALL_R - 16} height="6" rx="3" fill="#334155" />
         {Array.from({ length: LAST + 1 }, (_, k) => (
-          <rect key={k} id={`stop-${i}-${k}`} x={stopX(k) - 1.5} y={fy - 7} width="3" height="7" fill="#64748b" pointerEvents="none" />
+          <circle key={k} id={`stop-${i}-${k}`} cx={stopX(k)} cy={fy + 3} r="6" fill="#475569" stroke="#94a3b8" strokeWidth="1.5" pointerEvents="none" />
         ))}
+        {/* On the match problem, a ring keeps the mover's start in view: the said answer is the way from there. */}
+        {said === 'match' && l.moves === 'object' && (
+          <circle cx={stopX(l.obj)} cy={fy + 3} r="11" fill="none" stroke="#facc15" strokeWidth="2" strokeDasharray="4 3" pointerEvents="none" />
+        )}
         {/* the wall, face-on */}
         <rect x={WALL_X} y={t + 10} width={WALL_R - WALL_X} height={fy - t - 10} rx="4" fill={on ? '#fef3c7' : '#44403c'} stroke="#78716c" strokeWidth="2" />
         <text x={wallMid} y={fy + 24} textAnchor="middle" fontSize="15" fill="#cbd5e1">wall</text>

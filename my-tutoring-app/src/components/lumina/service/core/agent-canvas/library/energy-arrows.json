@@ -1,0 +1,1110 @@
+{
+ "id": "energy-arrows",
+ "title": "Food Chain",
+ "serves": {
+  "grades": [
+   "5"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "build"
+  ],
+  "mechanism": "arrows point to the eater",
+  "summary": "The learner sets the arrows in a food chain, which shows that each arrow points to the living thing that gets the energy."
+ },
+ "request": {
+  "topic": "Food chains: which way the energy arrows point",
+  "grade": "grade 5",
+  "objective": "Draw the arrows in a food chain or web so each one points to the living thing that gets the energy (the eater), not to its food, and say who gets the energy along a link or who loses energy when one living thing is gone. NGSS 5-LS2-1."
+ },
+ "source": "// Energy arrows (5-LS2-1). A food chain or web drawn as living things (and the sun) joined by arrows. Every arrow\n// starts pointing one way or the other, mixed: some toward the one that gets the energy, some toward its food. The\n// child taps an arrow to turn it around. Check is met when every arrow points to the one that gets the energy (the\n// eater, or the plant from the sun). All arrows are drawn the same colour in either direction: no arrow shows a verdict.\n// The said answer names a living thing: who gets the energy between two of them (`about`), or who loses energy when one\n// is gone (`removed`, with `choices`).\n// Params: at ({ name: [x, y] }, the sun included), links ([food, eater, fact?] pairs), wrong (indexes of links that\n// start pointing to the food), about ([a, b]) or removed (a name) with choices (names).\nfunction Display({ params, lumina }) {\n  const EMOJI = {\n    sun: '☀️', grass: '🌿', rabbit: '🐇', fox: '🦊', grasshopper: '🦗', frog: '🐸', snake: '🐍', hawk: '🦅',\n    'oak tree': '🌳', caterpillar: '🐛', bird: '🐦', mushroom: '🍄', mouse: '🐭', owl: '🦉',\n  };\n  const at = params.at && typeof params.at === 'object' ? params.at : { sun: [110, 100], grass: [340, 100], rabbit: [570, 100] };\n  const names = Object.keys(at);\n  const links = (Array.isArray(params.links) ? params.links : [['sun', 'grass'], ['grass', 'rabbit']])\n    .filter(l => Array.isArray(l) && at[l[0]] && at[l[1]])\n    .map(l => ({ food: l[0], eater: l[1], fact: l[2] || (l[0] === 'sun' ? `the ${l[1]} grows in sunlight` : `the ${l[1]} eats the ${l[0]}`) }));\n  const wrong = Array.isArray(params.wrong) ? params.wrong : [1];\n\n  // The said answer, from params only.\n  useEffect(() => {\n    if (params.removed) {\n      const gone = String(params.removed);\n      const choices = Array.isArray(params.choices) ? params.choices.map(String) : [];\n      const key = (links.find(l => l.food === gone && choices.includes(l.eater)) || {}).eater || '';\n      const food = (links.find(l => l.eater === gone && choices.includes(l.food)) || {}).food;\n      const misrules = [{ says: food, because: `reads each arrow as pointing from the eater to its food, so follows the ${gone}'s arrow to its food` }]\n        .filter(m => m.says && m.says !== key);\n      lumina.answer(key, misrules, choices);\n    } else {\n      const about = Array.isArray(params.about) ? params.about.map(String) : ['grass', 'rabbit'];\n      const l = links.find(k => about.includes(k.food) && about.includes(k.eater));\n      if (!l) return;\n      const misrules = [{ says: l.food, because: 'thinks the arrow points from the eater to what it eats, so names the food' }]\n        .filter(m => m.says !== l.eater);\n      lumina.answer(l.eater, misrules, about);\n    }\n  }, []);\n\n  // true: the arrow points to the eater (the one that gets the energy).\n  const [toEater, setToEater] = useState(() => links.map((_, i) => !wrong.includes(i)));\n  const met = toEater.every(Boolean);\n\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({\n      livingThings: names.filter(n => n !== 'sun'),\n      ...(names.includes('sun') ? { alsoDrawn: 'the sun' } : {}),\n      whoEatsWhat: links.map(l => l.fact),\n      arrows: links.map((l, i) => ({ between: `the ${l.food} and the ${l.eater}`, pointsTo: `the ${toEater[i] ? l.eater : l.food}` })),\n      ...(params.removed ? { question: `what happens if every ${params.removed} were gone` } : {}),\n    });\n  }, [toEater]);\n\n  const flip = i => setToEater(s => s.map((v, j) => (j === i ? !v : v)));\n\n  // ---------- layout ----------\n  const R = 38;\n  const W = 680;\n  const ys = names.map(n => at[n][1]);\n  const twoRows = Math.min(...ys) < Math.max(...ys);\n  const Y0 = Math.min(...ys) - (twoRows ? 80 : 52);\n  const H = Math.max(...ys) + 78 - Y0;\n  // On a picture with more than one row, the top row's names sit above it, clear of the slanted arrows.\n  const labelAbove = n => twoRows && at[n][1] === Math.min(...ys);\n\n  const arrowView = (l, i) => {\n    const [x1, y1] = at[l.food], [x2, y2] = at[l.eater];\n    const dx = x2 - x1, dy = y2 - y1, d = Math.hypot(dx, dy);\n    const L = d - 2 * (R + 10);\n    const deg = (Math.atan2(dy, dx) * 180) / Math.PI + (toEater[i] ? 0 : 180);\n    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;\n    return (\n      <g key={'a' + i} id={`arrow-${i + 1}`} onClick={() => flip(i)}\n        style={{ cursor: 'pointer', transform: `translate(${mx}px, ${my}px) rotate(${deg}deg)`, transition: 'transform 0.3s ease-out' }}>\n        <rect x={-L / 2} y={-28} width={L} height={56} fill=\"transparent\" />\n        <line x1={-L / 2} y1={0} x2={L / 2 - 16} y2={0} stroke=\"#fbbf24\" strokeWidth=\"6\" strokeLinecap=\"round\" />\n        <path d={`M ${L / 2} 0 L ${L / 2 - 22} -13 L ${L / 2 - 22} 13 Z`} fill=\"#fbbf24\" stroke=\"#fbbf24\" strokeWidth=\"2\" strokeLinejoin=\"round\" />\n      </g>\n    );\n  };\n\n  const nodeView = n => {\n    const [x, y] = at[n];\n    const sun = n === 'sun';\n    return (\n      <g key={n} id={`thing-${n.replace(/\\s+/g, '-')}`}>\n        <circle cx={x} cy={y} r={R} fill={sun ? '#422006' : '#1e293b'} stroke={sun ? '#f59e0b' : '#475569'} strokeWidth=\"2\" />\n        <text x={x} y={y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"38\">{EMOJI[n] || '🌱'}</text>\n        {n === 'mushroom' && <text x={x + 30} y={y + 26} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"24\">🍂</text>}\n        <text x={x} y={labelAbove(n) ? y - R - 12 : y + R + 22} textAnchor=\"middle\" fontSize=\"17\" fill=\"#e2e8f0\">{n}</text>\n      </g>\n    );\n  };\n\n  return (\n    <Panel title=\"Food Chain\" caption=\"Tap an arrow to turn it around.\">\n      <svg viewBox={`0 ${Y0} ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect y={Y0} width={W} height={H} fill=\"#0f172a\" />\n        {names.map(nodeView)}\n        {links.map(arrowView)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "at": {
+     "sun": [
+      110,
+      100
+     ],
+     "grass": [
+      340,
+      100
+     ],
+     "rabbit": [
+      570,
+      100
+     ]
+    },
+    "links": [
+     [
+      "sun",
+      "grass"
+     ],
+     [
+      "grass",
+      "rabbit"
+     ]
+    ],
+    "wrong": [
+     1
+    ],
+    "about": [
+     "grass",
+     "rabbit"
+    ]
+   },
+   "ask": "Set the arrows in this food chain. Between the grass and the rabbit, who gets the energy?",
+   "goal": "The arrows point from the sun to the grass and from the grass to the rabbit.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#arrow-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#arrow-1"
+    }
+   ],
+   "scene": {
+    "livingThings": [
+     "grass",
+     "rabbit"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the grass grows in sunlight",
+     "the rabbit eats the grass"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the grass",
+      "pointsTo": "the grass"
+     },
+     {
+      "between": "the grass and the rabbit",
+      "pointsTo": "the grass"
+     }
+    ]
+   },
+   "proofScene": {
+    "livingThings": [
+     "grass",
+     "rabbit"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the grass grows in sunlight",
+     "the rabbit eats the grass"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the grass",
+      "pointsTo": "the grass"
+     },
+     {
+      "between": "the grass and the rabbit",
+      "pointsTo": "the rabbit"
+     }
+    ]
+   },
+   "missScene": {
+    "livingThings": [
+     "grass",
+     "rabbit"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the grass grows in sunlight",
+     "the rabbit eats the grass"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the grass",
+      "pointsTo": "the sun"
+     },
+     {
+      "between": "the grass and the rabbit",
+      "pointsTo": "the grass"
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "rabbit",
+    "misrules": [
+     {
+      "says": "grass",
+      "because": "thinks the arrow points from the eater to what it eats, so names the food"
+     }
+    ],
+    "choices": [
+     "grass",
+     "rabbit"
+    ]
+   }
+  },
+  {
+   "params": {
+    "at": {
+     "sun": [
+      590,
+      100
+     ],
+     "grass": [
+      427,
+      100
+     ],
+     "rabbit": [
+      263,
+      100
+     ],
+     "fox": [
+      100,
+      100
+     ]
+    },
+    "links": [
+     [
+      "sun",
+      "grass"
+     ],
+     [
+      "grass",
+      "rabbit"
+     ],
+     [
+      "rabbit",
+      "fox"
+     ]
+    ],
+    "wrong": [
+     0,
+     2
+    ],
+    "about": [
+     "rabbit",
+     "fox"
+    ]
+   },
+   "ask": "Set the arrows in this food chain. Between the rabbit and the fox, who gets the energy?",
+   "goal": "The arrows point sun to grass, grass to rabbit, rabbit to fox.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#arrow-1"
+    },
+    {
+     "do": "click",
+     "target": "#arrow-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#arrow-2"
+    }
+   ],
+   "scene": {
+    "livingThings": [
+     "grass",
+     "rabbit",
+     "fox"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the grass grows in sunlight",
+     "the rabbit eats the grass",
+     "the fox eats the rabbit"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the grass",
+      "pointsTo": "the sun"
+     },
+     {
+      "between": "the grass and the rabbit",
+      "pointsTo": "the rabbit"
+     },
+     {
+      "between": "the rabbit and the fox",
+      "pointsTo": "the rabbit"
+     }
+    ]
+   },
+   "proofScene": {
+    "livingThings": [
+     "grass",
+     "rabbit",
+     "fox"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the grass grows in sunlight",
+     "the rabbit eats the grass",
+     "the fox eats the rabbit"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the grass",
+      "pointsTo": "the grass"
+     },
+     {
+      "between": "the grass and the rabbit",
+      "pointsTo": "the rabbit"
+     },
+     {
+      "between": "the rabbit and the fox",
+      "pointsTo": "the fox"
+     }
+    ]
+   },
+   "missScene": {
+    "livingThings": [
+     "grass",
+     "rabbit",
+     "fox"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the grass grows in sunlight",
+     "the rabbit eats the grass",
+     "the fox eats the rabbit"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the grass",
+      "pointsTo": "the sun"
+     },
+     {
+      "between": "the grass and the rabbit",
+      "pointsTo": "the grass"
+     },
+     {
+      "between": "the rabbit and the fox",
+      "pointsTo": "the rabbit"
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "fox",
+    "misrules": [
+     {
+      "says": "rabbit",
+      "because": "thinks the arrow points from the eater to what it eats, so names the food"
+     }
+    ],
+    "choices": [
+     "rabbit",
+     "fox"
+    ]
+   }
+  },
+  {
+   "params": {
+    "at": {
+     "sun": [
+      80,
+      100
+     ],
+     "grass": [
+      220,
+      230
+     ],
+     "grasshopper": [
+      360,
+      100
+     ],
+     "frog": [
+      500,
+      230
+     ],
+     "snake": [
+      620,
+      100
+     ]
+    },
+    "links": [
+     [
+      "sun",
+      "grass"
+     ],
+     [
+      "grass",
+      "grasshopper"
+     ],
+     [
+      "grasshopper",
+      "frog"
+     ],
+     [
+      "frog",
+      "snake"
+     ]
+    ],
+    "wrong": [
+     1,
+     2
+    ],
+    "about": [
+     "grasshopper",
+     "frog"
+    ]
+   },
+   "ask": "Set the arrows in this longer food chain. Between the grasshopper and the frog, who gets the energy?",
+   "goal": "The arrows point sun to grass, grass to grasshopper, grasshopper to frog, frog to snake.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#arrow-2"
+    },
+    {
+     "do": "click",
+     "target": "#arrow-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#arrow-1"
+    },
+    {
+     "do": "click",
+     "target": "#arrow-4"
+    }
+   ],
+   "scene": {
+    "livingThings": [
+     "grass",
+     "grasshopper",
+     "frog",
+     "snake"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the grass grows in sunlight",
+     "the grasshopper eats the grass",
+     "the frog eats the grasshopper",
+     "the snake eats the frog"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the grass",
+      "pointsTo": "the grass"
+     },
+     {
+      "between": "the grass and the grasshopper",
+      "pointsTo": "the grass"
+     },
+     {
+      "between": "the grasshopper and the frog",
+      "pointsTo": "the grasshopper"
+     },
+     {
+      "between": "the frog and the snake",
+      "pointsTo": "the snake"
+     }
+    ]
+   },
+   "proofScene": {
+    "livingThings": [
+     "grass",
+     "grasshopper",
+     "frog",
+     "snake"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the grass grows in sunlight",
+     "the grasshopper eats the grass",
+     "the frog eats the grasshopper",
+     "the snake eats the frog"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the grass",
+      "pointsTo": "the grass"
+     },
+     {
+      "between": "the grass and the grasshopper",
+      "pointsTo": "the grasshopper"
+     },
+     {
+      "between": "the grasshopper and the frog",
+      "pointsTo": "the frog"
+     },
+     {
+      "between": "the frog and the snake",
+      "pointsTo": "the snake"
+     }
+    ]
+   },
+   "missScene": {
+    "livingThings": [
+     "grass",
+     "grasshopper",
+     "frog",
+     "snake"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the grass grows in sunlight",
+     "the grasshopper eats the grass",
+     "the frog eats the grasshopper",
+     "the snake eats the frog"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the grass",
+      "pointsTo": "the sun"
+     },
+     {
+      "between": "the grass and the grasshopper",
+      "pointsTo": "the grass"
+     },
+     {
+      "between": "the grasshopper and the frog",
+      "pointsTo": "the grasshopper"
+     },
+     {
+      "between": "the frog and the snake",
+      "pointsTo": "the frog"
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "frog",
+    "misrules": [
+     {
+      "says": "grasshopper",
+      "because": "thinks the arrow points from the eater to what it eats, so names the food"
+     }
+    ],
+    "choices": [
+     "grasshopper",
+     "frog"
+    ]
+   }
+  },
+  {
+   "params": {
+    "at": {
+     "sun": [
+      80,
+      100
+     ],
+     "grass": [
+      220,
+      230
+     ],
+     "grasshopper": [
+      360,
+      100
+     ],
+     "frog": [
+      500,
+      230
+     ],
+     "snake": [
+      620,
+      100
+     ]
+    },
+    "links": [
+     [
+      "sun",
+      "grass"
+     ],
+     [
+      "grass",
+      "grasshopper"
+     ],
+     [
+      "grasshopper",
+      "frog"
+     ],
+     [
+      "frog",
+      "snake"
+     ]
+    ],
+    "wrong": [
+     0,
+     3
+    ],
+    "about": [
+     "frog",
+     "snake"
+    ]
+   },
+   "ask": "Set the arrows in the same food chain again. This time, between the frog and the snake, who gets the energy?",
+   "goal": "The arrows point sun to grass, grass to grasshopper, grasshopper to frog, frog to snake.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#arrow-1"
+    },
+    {
+     "do": "click",
+     "target": "#arrow-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#arrow-2"
+    },
+    {
+     "do": "click",
+     "target": "#arrow-3"
+    }
+   ],
+   "scene": {
+    "livingThings": [
+     "grass",
+     "grasshopper",
+     "frog",
+     "snake"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the grass grows in sunlight",
+     "the grasshopper eats the grass",
+     "the frog eats the grasshopper",
+     "the snake eats the frog"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the grass",
+      "pointsTo": "the sun"
+     },
+     {
+      "between": "the grass and the grasshopper",
+      "pointsTo": "the grasshopper"
+     },
+     {
+      "between": "the grasshopper and the frog",
+      "pointsTo": "the frog"
+     },
+     {
+      "between": "the frog and the snake",
+      "pointsTo": "the frog"
+     }
+    ]
+   },
+   "proofScene": {
+    "livingThings": [
+     "grass",
+     "grasshopper",
+     "frog",
+     "snake"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the grass grows in sunlight",
+     "the grasshopper eats the grass",
+     "the frog eats the grasshopper",
+     "the snake eats the frog"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the grass",
+      "pointsTo": "the grass"
+     },
+     {
+      "between": "the grass and the grasshopper",
+      "pointsTo": "the grasshopper"
+     },
+     {
+      "between": "the grasshopper and the frog",
+      "pointsTo": "the frog"
+     },
+     {
+      "between": "the frog and the snake",
+      "pointsTo": "the snake"
+     }
+    ]
+   },
+   "missScene": {
+    "livingThings": [
+     "grass",
+     "grasshopper",
+     "frog",
+     "snake"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the grass grows in sunlight",
+     "the grasshopper eats the grass",
+     "the frog eats the grasshopper",
+     "the snake eats the frog"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the grass",
+      "pointsTo": "the sun"
+     },
+     {
+      "between": "the grass and the grasshopper",
+      "pointsTo": "the grass"
+     },
+     {
+      "between": "the grasshopper and the frog",
+      "pointsTo": "the grasshopper"
+     },
+     {
+      "between": "the frog and the snake",
+      "pointsTo": "the frog"
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "snake",
+    "misrules": [
+     {
+      "says": "frog",
+      "because": "thinks the arrow points from the eater to what it eats, so names the food"
+     }
+    ],
+    "choices": [
+     "frog",
+     "snake"
+    ]
+   }
+  },
+  {
+   "params": {
+    "at": {
+     "sun": [
+      590,
+      100
+     ],
+     "oak tree": [
+      420,
+      100
+     ],
+     "caterpillar": [
+      250,
+      100
+     ],
+     "bird": [
+      80,
+      100
+     ],
+     "mushroom": [
+      250,
+      270
+     ]
+    },
+    "links": [
+     [
+      "sun",
+      "oak tree"
+     ],
+     [
+      "oak tree",
+      "caterpillar"
+     ],
+     [
+      "caterpillar",
+      "bird"
+     ],
+     [
+      "oak tree",
+      "mushroom",
+      "the mushroom feeds on the oak tree's fallen leaves"
+     ],
+     [
+      "bird",
+      "mushroom",
+      "the mushroom feeds on a dead bird"
+     ]
+    ],
+    "wrong": [
+     0,
+     3
+    ],
+    "about": [
+     "oak tree",
+     "mushroom"
+    ]
+   },
+   "ask": "A mushroom feeds on fallen leaves and dead animals. Set the arrows. Between the oak tree and the mushroom, who gets the energy?",
+   "goal": "The arrows point sun to oak tree, oak tree to caterpillar, caterpillar to bird, oak tree to mushroom and bird to mushroom.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#arrow-1"
+    },
+    {
+     "do": "click",
+     "target": "#arrow-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#arrow-2"
+    },
+    {
+     "do": "click",
+     "target": "#arrow-3"
+    },
+    {
+     "do": "click",
+     "target": "#arrow-5"
+    }
+   ],
+   "scene": {
+    "livingThings": [
+     "oak tree",
+     "caterpillar",
+     "bird",
+     "mushroom"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the oak tree grows in sunlight",
+     "the caterpillar eats the oak tree",
+     "the bird eats the caterpillar",
+     "the mushroom feeds on the oak tree's fallen leaves",
+     "the mushroom feeds on a dead bird"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the oak tree",
+      "pointsTo": "the sun"
+     },
+     {
+      "between": "the oak tree and the caterpillar",
+      "pointsTo": "the caterpillar"
+     },
+     {
+      "between": "the caterpillar and the bird",
+      "pointsTo": "the bird"
+     },
+     {
+      "between": "the oak tree and the mushroom",
+      "pointsTo": "the oak tree"
+     },
+     {
+      "between": "the bird and the mushroom",
+      "pointsTo": "the mushroom"
+     }
+    ]
+   },
+   "proofScene": {
+    "livingThings": [
+     "oak tree",
+     "caterpillar",
+     "bird",
+     "mushroom"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the oak tree grows in sunlight",
+     "the caterpillar eats the oak tree",
+     "the bird eats the caterpillar",
+     "the mushroom feeds on the oak tree's fallen leaves",
+     "the mushroom feeds on a dead bird"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the oak tree",
+      "pointsTo": "the oak tree"
+     },
+     {
+      "between": "the oak tree and the caterpillar",
+      "pointsTo": "the caterpillar"
+     },
+     {
+      "between": "the caterpillar and the bird",
+      "pointsTo": "the bird"
+     },
+     {
+      "between": "the oak tree and the mushroom",
+      "pointsTo": "the mushroom"
+     },
+     {
+      "between": "the bird and the mushroom",
+      "pointsTo": "the mushroom"
+     }
+    ]
+   },
+   "missScene": {
+    "livingThings": [
+     "oak tree",
+     "caterpillar",
+     "bird",
+     "mushroom"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the oak tree grows in sunlight",
+     "the caterpillar eats the oak tree",
+     "the bird eats the caterpillar",
+     "the mushroom feeds on the oak tree's fallen leaves",
+     "the mushroom feeds on a dead bird"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the oak tree",
+      "pointsTo": "the sun"
+     },
+     {
+      "between": "the oak tree and the caterpillar",
+      "pointsTo": "the oak tree"
+     },
+     {
+      "between": "the caterpillar and the bird",
+      "pointsTo": "the caterpillar"
+     },
+     {
+      "between": "the oak tree and the mushroom",
+      "pointsTo": "the oak tree"
+     },
+     {
+      "between": "the bird and the mushroom",
+      "pointsTo": "the bird"
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "mushroom",
+    "misrules": [
+     {
+      "says": "oak tree",
+      "because": "thinks the arrow points from the eater to what it eats, so names the food"
+     }
+    ],
+    "choices": [
+     "oak tree",
+     "mushroom"
+    ]
+   }
+  },
+  {
+   "params": {
+    "at": {
+     "sun": [
+      620,
+      180
+     ],
+     "grass": [
+      455,
+      180
+     ],
+     "rabbit": [
+      290,
+      80
+     ],
+     "mouse": [
+      290,
+      280
+     ],
+     "fox": [
+      90,
+      80
+     ],
+     "owl": [
+      90,
+      280
+     ]
+    },
+    "links": [
+     [
+      "sun",
+      "grass"
+     ],
+     [
+      "grass",
+      "rabbit"
+     ],
+     [
+      "grass",
+      "mouse"
+     ],
+     [
+      "rabbit",
+      "fox"
+     ],
+     [
+      "mouse",
+      "owl"
+     ]
+    ],
+    "wrong": [
+     1,
+     3,
+     4
+    ],
+    "removed": "rabbit",
+    "choices": [
+     "grass",
+     "fox",
+     "owl"
+    ]
+   },
+   "ask": "Set the arrows in this food web. If every rabbit were gone, who would lose energy: the grass, the fox or the owl?",
+   "goal": "The arrows point sun to grass, grass to rabbit, grass to mouse, rabbit to fox, mouse to owl.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#arrow-2"
+    },
+    {
+     "do": "click",
+     "target": "#arrow-4"
+    },
+    {
+     "do": "click",
+     "target": "#arrow-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#arrow-1"
+    },
+    {
+     "do": "click",
+     "target": "#arrow-3"
+    }
+   ],
+   "scene": {
+    "livingThings": [
+     "grass",
+     "rabbit",
+     "mouse",
+     "fox",
+     "owl"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the grass grows in sunlight",
+     "the rabbit eats the grass",
+     "the mouse eats the grass",
+     "the fox eats the rabbit",
+     "the owl eats the mouse"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the grass",
+      "pointsTo": "the grass"
+     },
+     {
+      "between": "the grass and the rabbit",
+      "pointsTo": "the grass"
+     },
+     {
+      "between": "the grass and the mouse",
+      "pointsTo": "the mouse"
+     },
+     {
+      "between": "the rabbit and the fox",
+      "pointsTo": "the rabbit"
+     },
+     {
+      "between": "the mouse and the owl",
+      "pointsTo": "the mouse"
+     }
+    ],
+    "question": "what happens if every rabbit were gone"
+   },
+   "proofScene": {
+    "livingThings": [
+     "grass",
+     "rabbit",
+     "mouse",
+     "fox",
+     "owl"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the grass grows in sunlight",
+     "the rabbit eats the grass",
+     "the mouse eats the grass",
+     "the fox eats the rabbit",
+     "the owl eats the mouse"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the grass",
+      "pointsTo": "the grass"
+     },
+     {
+      "between": "the grass and the rabbit",
+      "pointsTo": "the rabbit"
+     },
+     {
+      "between": "the grass and the mouse",
+      "pointsTo": "the mouse"
+     },
+     {
+      "between": "the rabbit and the fox",
+      "pointsTo": "the fox"
+     },
+     {
+      "between": "the mouse and the owl",
+      "pointsTo": "the owl"
+     }
+    ],
+    "question": "what happens if every rabbit were gone"
+   },
+   "missScene": {
+    "livingThings": [
+     "grass",
+     "rabbit",
+     "mouse",
+     "fox",
+     "owl"
+    ],
+    "alsoDrawn": "the sun",
+    "whoEatsWhat": [
+     "the grass grows in sunlight",
+     "the rabbit eats the grass",
+     "the mouse eats the grass",
+     "the fox eats the rabbit",
+     "the owl eats the mouse"
+    ],
+    "arrows": [
+     {
+      "between": "the sun and the grass",
+      "pointsTo": "the sun"
+     },
+     {
+      "between": "the grass and the rabbit",
+      "pointsTo": "the grass"
+     },
+     {
+      "between": "the grass and the mouse",
+      "pointsTo": "the grass"
+     },
+     {
+      "between": "the rabbit and the fox",
+      "pointsTo": "the rabbit"
+     },
+     {
+      "between": "the mouse and the owl",
+      "pointsTo": "the mouse"
+     }
+    ],
+    "question": "what happens if every rabbit were gone"
+   },
+   "spoken": {
+    "answer": "fox",
+    "misrules": [
+     {
+      "says": "grass",
+      "because": "reads each arrow as pointing from the eater to its food, so follows the rabbit's arrow to its food"
+     }
+    ],
+    "choices": [
+     "grass",
+     "fox",
+     "owl"
+    ]
+   }
+  }
+ ]
+}

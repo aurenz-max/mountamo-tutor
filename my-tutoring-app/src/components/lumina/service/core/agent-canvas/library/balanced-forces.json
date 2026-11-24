@@ -1,0 +1,784 @@
+{
+ "id": "balanced-forces",
+ "title": "Push the Crate",
+ "serves": {
+  "grades": [
+   "3"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "predict"
+  ],
+  "mechanism": "balanced pushes do not change motion",
+  "summary": "The learner sets two pushes on a crate on ice and predicts its motion, which shows that balanced forces leave motion unchanged."
+ },
+ "request": {
+  "topic": "Balanced and unbalanced forces: pushes on a crate",
+  "grade": "grade 3",
+  "objective": "Set the pushes on a crate and predict its motion, knowing that balanced pushes do not change motion (a still crate stays still, a sliding crate keeps sliding at the same speed) and unbalanced pushes change it toward the stronger push, whoever is bigger (3-PS2-1)."
+ },
+ "source": "// Push the Crate (3-PS2-1). A crate sits on smooth ice, still or already sliding. Pushers stand at its two sides:\n// a pusher on the left pushes it to the right, a pusher on the right pushes it to the left. The pushers differ in\n// body size (a mouse, a kid, a robot, a bear), and body size is not how hard they push. Above the crate each pusher\n// has a push arrow on a track marked 1 to 8; the child drags the arrow's end to set how hard that pusher pushes.\n// The rule: balanced pushes do not change the crate's motion (still stays still, sliding keeps sliding at the same\n// speed); unbalanced pushes change it toward the stronger side. Nothing moves on screen: the child commits from the\n// rule, then says what happens. Check judges the pushes set; the tutor judges the said motion.\n// Named misrules, computed per problem: a moving thing needs a push to keep moving (a sliding crate with balanced\n// pushes \"stops\"), and the bigger pusher always wins (the direction the biggest body pushes).\nfunction Display({ params, lumina }) {\n  const KINDS = {\n    mouse: { emoji: '🐭', size: 44, rank: 1, body: 'small' },\n    kid: { emoji: '🧒', size: 56, rank: 2, body: 'medium' },\n    robot: { emoji: '🤖', size: 66, rank: 3, body: 'large' },\n    bear: { emoji: '🐻', size: 92, rank: 4, body: 'very large' },\n  };\n  const MAX = 8;\n  const sliding = ['left', 'right'].includes(params.sliding) ? params.sliding : 'none';\n  const pushers = (Array.isArray(params.pushers) ? params.pushers : [\n    { id: 'bear', side: 'left', push: 3 }, { id: 'kid', side: 'right', push: 3 },\n  ]).filter(p => KINDS[p.kind || p.id] && (p.side === 'left' || p.side === 'right')).map(p => ({\n    id: p.id, kind: p.kind || p.id, side: p.side, push: Math.max(0, Math.min(MAX, Number(p.push) || 0)), fixed: !!p.fixed,\n  }));\n  const say = params.say !== false;\n\n  const [L, setL] = useState(() => Object.fromEntries(pushers.map(p => [p.id, p.fixed ? p.push : 0])));\n  const [held, setHeld] = useState(null);\n  const svgRef = useRef(null);\n\n  // A pusher on the left pushes to the right.\n  const dirOf = p => (p.side === 'left' ? 'right' : 'left');\n  useEffect(() => {\n    if (!say) return;\n    const net = pushers.reduce((s, p) => s + (p.side === 'left' ? p.push : -p.push), 0);\n    // A sliding crate: the net push along the slide speeds it up, against the slide slows it down.\n    const along = sliding === 'right' ? net : -net;\n    const moveWord = dir => (sliding === 'none' ? dir : dir === sliding ? 'faster' : 'slower');\n    const key = sliding === 'none'\n      ? (net > 0 ? 'right' : net < 0 ? 'left' : 'stays the same')\n      : (along > 0 ? 'faster' : along < 0 ? 'slower' : 'stays the same');\n    const top = Math.max(...pushers.map(p => KINDS[p.kind].rank));\n    const biggest = pushers.filter(p => KINDS[p.kind].rank === top);\n    const bigDir = biggest.every(p => dirOf(p) === dirOf(biggest[0])) ? dirOf(biggest[0]) : null;\n    // A moving thing needs a push to keep moving: with no net push along the slide, the sliding crate stops.\n    const needsPush = sliding === 'none' ? null : along > 0 ? 'faster' : 'stops';\n    const misrules = [\n      needsPush ? { says: needsPush, because: 'thinks a moving thing needs a push to keep moving, so with no push left along the slide the crate stops' } : null,\n      bigDir ? { says: moveWord(bigDir), because: 'thinks the bigger pusher always wins, so the crate goes the way the ' + biggest[0].kind + ' pushes' } : null,\n    ].filter((m, i, all) => m && m.says !== key && all.findIndex(x => x && x.says === m.says) === i);\n    const choices = sliding !== 'none' ? ['faster', 'slower', 'stays the same', 'stops'] : ['left', 'right', 'stays the same'];\n    lumina.answer(key, misrules, choices);\n  }, []);\n\n  useEffect(() => {\n    lumina.goal(pushers.every(p => L[p.id] === p.push));\n    lumina.scene({\n      floor: 'smooth ice',\n      crate: sliding === 'none' ? 'still' : 'already sliding to the ' + sliding,\n      pushers: pushers.map(p => ({\n        who: p.kind, bodySize: KINDS[p.kind].body, standsOn: 'the ' + p.side + ' side',\n        pushesToward: dirOf(p), pushStrength: L[p.id], setBy: p.fixed ? 'already set' : 'the child',\n      })),\n    });\n  }, [L]);\n\n  // Layout: push lanes above, the crate on the ice below. Arrow heads end on the crate's edges (BL, BR).\n  const U = 27, BL = 290, BR = 390, TOP = 16, GAP = 74;\n  const lanesOf = side => pushers.filter(p => p.side === side);\n  const nLanes = Math.max(1, lanesOf('left').length, lanesOf('right').length);\n  const laneY = i => TOP + 30 + i * GAP;\n  const boxTop = laneY(nLanes - 1) + 70, BOX_H = 96, floorY = boxTop + BOX_H;\n  const H = floorY + (sliding === 'none' ? 34 : 70);\n\n  const setFrom = e => {\n    if (!held) return;\n    const p = pushers.find(q => q.id === held);\n    const pt = svgPoint(svgRef.current, e);\n    const raw = p.side === 'left' ? (BL - pt.x) / U : (pt.x - BR) / U;\n    const v = Math.max(0, Math.min(MAX, Math.round(raw)));\n    if (v !== L[p.id]) setL(s => ({ ...s, [p.id]: v }));\n  };\n  const grab = (p, e) => { if (p.fixed) return; e.currentTarget.setPointerCapture(e.pointerId); setHeld(p.id); };\n  const release = e => { if (held) { setFrom(e); setHeld(null); } };\n\n  const lane = (p, i) => {\n    const y = laneY(i), left = p.side === 'left', edge = left ? BL : BR, s = left ? -1 : 1;\n    const len = L[p.id] * U, tail = edge + s * len, end = edge + s * MAX * U;\n    const col = p.fixed ? '#cbd5e1' : '#fbbf24';\n    const ticks = [];\n    for (let k = 1; k <= MAX; k++) {\n      const x = edge + s * k * U;\n      ticks.push(\n        <g key={k}>\n          <line id={i === 0 ? 'tick-' + p.side + '-' + k : undefined} x1={x} y1={y - 6} x2={x} y2={y + 6} stroke=\"#64748b\" strokeWidth=\"2\" />\n          <text x={x} y={y + 44} textAnchor=\"middle\" fontSize=\"15\" fill=\"#94a3b8\">{k}</text>\n        </g>\n      );\n    }\n    return (\n      <g key={p.id}>\n        <line x1={edge} y1={y} x2={end} y2={y} stroke=\"#475569\" strokeWidth=\"3\" strokeLinecap=\"round\" />\n        {ticks}\n        <text x={left ? 30 : 650} y={y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"32\">{KINDS[p.kind].emoji}</text>\n        {len > 0 ? (\n          <g pointerEvents=\"none\">\n            <line x1={tail} y1={y} x2={edge - s * 14} y2={y} stroke={col} strokeWidth=\"9\" strokeLinecap=\"round\" />\n            <path d={`M ${edge} ${y} L ${edge - s * 20} ${y - 13} L ${edge - s * 20} ${y + 13} Z`} fill={col} />\n          </g>\n        ) : null}\n        {p.fixed ? null : (\n          <g id={'push-' + p.id} onPointerDown={e => grab(p, e)} style={{ cursor: 'grab', touchAction: 'none' }}>\n            <circle cx={tail} cy={y} r=\"23\" fill={held === p.id ? '#334155' : '#1e293b'} stroke=\"#64748b\" strokeWidth=\"2.5\" />\n            <path d={`M ${tail - 7} ${y - 8} L ${tail - 7} ${y + 8} M ${tail} ${y - 8} L ${tail} ${y + 8} M ${tail + 7} ${y - 8} L ${tail + 7} ${y + 8}`} stroke=\"#e2e8f0\" strokeWidth=\"2.5\" strokeLinecap=\"round\" />\n          </g>\n        )}\n      </g>\n    );\n  };\n\n  // Pushers stand on the ice against the crate, the first one touching it.\n  const bodies = side => {\n    let edge = side === 'left' ? BL : BR;\n    return lanesOf(side).map(p => {\n      const k = KINDS[p.kind], w = k.size * 1.02;\n      const cx = side === 'left' ? edge - w / 2 - 2 : edge + w / 2 + 2;\n      edge = side === 'left' ? edge - w : edge + w;\n      return <text key={'body-' + p.id} x={cx} y={floorY - k.size * 0.1} textAnchor=\"middle\" fontSize={k.size}>{k.emoji}</text>;\n    });\n  };\n\n  const chev = sliding === 'right' ? '›' : '‹';\n  return (\n    <Panel title=\"Push the Crate\" caption=\"Drag the end of a push arrow to make that push longer or shorter.\">\n      <svg ref={svgRef} viewBox={`0 0 680 ${H}`} onPointerMove={setFrom} onPointerUp={release} onPointerCancel={release}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height={H} fill=\"#0f172a\" />\n\n        <line x1={BL} y1={TOP} x2={BL} y2={boxTop} stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n        <line x1={BR} y1={TOP} x2={BR} y2={boxTop} stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n\n        <rect x=\"0\" y={floorY} width=\"680\" height=\"26\" fill=\"#bae6fd\" opacity=\"0.85\" />\n        <path d={`M 40 ${floorY + 9} l 30 0 M 160 ${floorY + 16} l 44 0 M 470 ${floorY + 10} l 36 0 M 590 ${floorY + 17} l 28 0`} stroke=\"#f0f9ff\" strokeWidth=\"2.5\" strokeLinecap=\"round\" />\n\n        <g>\n          <rect x={BL} y={boxTop} width={BR - BL} height={BOX_H} rx=\"4\" fill=\"#a16207\" stroke=\"#713f12\" strokeWidth=\"3\" />\n          <rect x={BL + 8} y={boxTop + 8} width={BR - BL - 16} height={BOX_H - 16} fill=\"none\" stroke=\"#713f12\" strokeWidth=\"2.5\" />\n          <line x1={BL + 8} y1={boxTop + 8} x2={BR - 8} y2={boxTop + BOX_H - 8} stroke=\"#713f12\" strokeWidth=\"3\" />\n          <line x1={BR - 8} y1={boxTop + 8} x2={BL + 8} y2={boxTop + BOX_H - 8} stroke=\"#713f12\" strokeWidth=\"3\" />\n        </g>\n        {bodies('left')}\n        {bodies('right')}\n\n        {lanesOf('left').map((p, i) => lane(p, i))}\n        {lanesOf('right').map((p, i) => lane(p, i))}\n\n        {sliding !== 'none' ? (\n          <text x=\"340\" y={floorY + 52} textAnchor=\"middle\" fontSize=\"17\" fill=\"#e2e8f0\">\n            {sliding === 'left' ? chev + chev + chev + '  Already sliding to the left' : 'Already sliding to the right  ' + chev + chev + chev}\n          </text>\n        ) : null}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "sliding": "none",
+    "pushers": [
+     {
+      "id": "bear",
+      "side": "left",
+      "push": 3
+     },
+     {
+      "id": "kid",
+      "side": "right",
+      "push": 3
+     }
+    ]
+   },
+   "ask": "The crate sits still on the ice. Set the bear's push to 3 and the kid's push to 3. Then say what happens to the crate's motion: \"left\", \"right\" or \"stays the same\".",
+   "goal": "Both pushes are 3. They are balanced, so the still crate stays still: its motion stays the same, though the bear is far bigger.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#push-bear",
+     "to": "#tick-left-3"
+    },
+    {
+     "do": "drag",
+     "target": "#push-kid",
+     "to": "#tick-right-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#push-bear",
+     "to": "#tick-left-3"
+    },
+    {
+     "do": "drag",
+     "target": "#push-kid",
+     "to": "#tick-right-1"
+    }
+   ],
+   "scene": {
+    "floor": "smooth ice",
+    "crate": "still",
+    "pushers": [
+     {
+      "who": "bear",
+      "bodySize": "very large",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 0,
+      "setBy": "the child"
+     },
+     {
+      "who": "kid",
+      "bodySize": "medium",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 0,
+      "setBy": "the child"
+     }
+    ]
+   },
+   "proofScene": {
+    "floor": "smooth ice",
+    "crate": "still",
+    "pushers": [
+     {
+      "who": "bear",
+      "bodySize": "very large",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 3,
+      "setBy": "the child"
+     },
+     {
+      "who": "kid",
+      "bodySize": "medium",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 3,
+      "setBy": "the child"
+     }
+    ]
+   },
+   "missScene": {
+    "floor": "smooth ice",
+    "crate": "still",
+    "pushers": [
+     {
+      "who": "bear",
+      "bodySize": "very large",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 3,
+      "setBy": "the child"
+     },
+     {
+      "who": "kid",
+      "bodySize": "medium",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 1,
+      "setBy": "the child"
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "stays the same",
+    "misrules": [
+     {
+      "says": "right",
+      "because": "thinks the bigger pusher always wins, so the crate goes the way the bear pushes"
+     }
+    ],
+    "choices": [
+     "left",
+     "right",
+     "stays the same"
+    ]
+   }
+  },
+  {
+   "params": {
+    "sliding": "right",
+    "pushers": [
+     {
+      "id": "bear",
+      "side": "left",
+      "push": 3
+     },
+     {
+      "id": "kid",
+      "side": "right",
+      "push": 3
+     }
+    ]
+   },
+   "ask": "Now the crate is already sliding to the right on the ice. Set the bear's push to 3 and the kid's push to 3. Then say what happens to the crate's motion: \"faster\", \"slower\", \"stays the same\" or \"stops\".",
+   "goal": "Both pushes are 3. They are balanced, so the sliding crate keeps sliding to the right at the same speed: its motion stays the same. It does not stop.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#push-kid",
+     "to": "#tick-right-3"
+    },
+    {
+     "do": "drag",
+     "target": "#push-bear",
+     "to": "#tick-left-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#push-bear",
+     "to": "#tick-left-5"
+    },
+    {
+     "do": "drag",
+     "target": "#push-kid",
+     "to": "#tick-right-3"
+    }
+   ],
+   "scene": {
+    "floor": "smooth ice",
+    "crate": "already sliding to the right",
+    "pushers": [
+     {
+      "who": "bear",
+      "bodySize": "very large",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 0,
+      "setBy": "the child"
+     },
+     {
+      "who": "kid",
+      "bodySize": "medium",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 0,
+      "setBy": "the child"
+     }
+    ]
+   },
+   "proofScene": {
+    "floor": "smooth ice",
+    "crate": "already sliding to the right",
+    "pushers": [
+     {
+      "who": "bear",
+      "bodySize": "very large",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 3,
+      "setBy": "the child"
+     },
+     {
+      "who": "kid",
+      "bodySize": "medium",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 3,
+      "setBy": "the child"
+     }
+    ]
+   },
+   "missScene": {
+    "floor": "smooth ice",
+    "crate": "already sliding to the right",
+    "pushers": [
+     {
+      "who": "bear",
+      "bodySize": "very large",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 5,
+      "setBy": "the child"
+     },
+     {
+      "who": "kid",
+      "bodySize": "medium",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 3,
+      "setBy": "the child"
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "stays the same",
+    "misrules": [
+     {
+      "says": "stops",
+      "because": "thinks a moving thing needs a push to keep moving, so with no push left along the slide the crate stops"
+     },
+     {
+      "says": "faster",
+      "because": "thinks the bigger pusher always wins, so the crate goes the way the bear pushes"
+     }
+    ],
+    "choices": [
+     "faster",
+     "slower",
+     "stays the same",
+     "stops"
+    ]
+   }
+  },
+  {
+   "params": {
+    "sliding": "right",
+    "pushers": [
+     {
+      "id": "bear",
+      "side": "left",
+      "push": 2
+     },
+     {
+      "id": "robot",
+      "side": "right",
+      "push": 5
+     }
+    ]
+   },
+   "ask": "This crate is already sliding to the right on the ice. Set the bear's push to 2 and the robot's push to 5. Then say what happens to the crate's motion: \"faster\", \"slower\", \"stays the same\" or \"stops\".",
+   "goal": "The bear pushes 2 along the slide and the robot pushes 5 against it. The pushes are not balanced and the stronger push is against the slide, so the crate keeps sliding to the right but slows down, though the bear is bigger.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#push-robot",
+     "to": "#tick-right-5"
+    },
+    {
+     "do": "drag",
+     "target": "#push-bear",
+     "to": "#tick-left-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#push-bear",
+     "to": "#tick-left-5"
+    },
+    {
+     "do": "drag",
+     "target": "#push-robot",
+     "to": "#tick-right-2"
+    }
+   ],
+   "scene": {
+    "floor": "smooth ice",
+    "crate": "already sliding to the right",
+    "pushers": [
+     {
+      "who": "bear",
+      "bodySize": "very large",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 0,
+      "setBy": "the child"
+     },
+     {
+      "who": "robot",
+      "bodySize": "large",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 0,
+      "setBy": "the child"
+     }
+    ]
+   },
+   "proofScene": {
+    "floor": "smooth ice",
+    "crate": "already sliding to the right",
+    "pushers": [
+     {
+      "who": "bear",
+      "bodySize": "very large",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 2,
+      "setBy": "the child"
+     },
+     {
+      "who": "robot",
+      "bodySize": "large",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 5,
+      "setBy": "the child"
+     }
+    ]
+   },
+   "missScene": {
+    "floor": "smooth ice",
+    "crate": "already sliding to the right",
+    "pushers": [
+     {
+      "who": "bear",
+      "bodySize": "very large",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 5,
+      "setBy": "the child"
+     },
+     {
+      "who": "robot",
+      "bodySize": "large",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 2,
+      "setBy": "the child"
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "slower",
+    "misrules": [
+     {
+      "says": "stops",
+      "because": "thinks a moving thing needs a push to keep moving, so with no push left along the slide the crate stops"
+     },
+     {
+      "says": "faster",
+      "because": "thinks the bigger pusher always wins, so the crate goes the way the bear pushes"
+     }
+    ],
+    "choices": [
+     "faster",
+     "slower",
+     "stays the same",
+     "stops"
+    ]
+   }
+  },
+  {
+   "params": {
+    "sliding": "none",
+    "pushers": [
+     {
+      "id": "mouse",
+      "side": "left",
+      "push": 5
+     },
+     {
+      "id": "bear",
+      "side": "right",
+      "push": 3
+     }
+    ]
+   },
+   "ask": "The crate sits still on the ice. Set the mouse's push to 5 and the bear's push to 3. Then say what happens to the crate's motion: \"left\", \"right\" or \"stays the same\".",
+   "goal": "The mouse pushes 5 to the right and the bear 3 to the left. The pushes are not balanced, so the crate starts moving toward the stronger push, to the right, though the bear is bigger.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#push-mouse",
+     "to": "#tick-left-5"
+    },
+    {
+     "do": "drag",
+     "target": "#push-bear",
+     "to": "#tick-right-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#push-mouse",
+     "to": "#tick-left-3"
+    },
+    {
+     "do": "drag",
+     "target": "#push-bear",
+     "to": "#tick-right-5"
+    }
+   ],
+   "scene": {
+    "floor": "smooth ice",
+    "crate": "still",
+    "pushers": [
+     {
+      "who": "mouse",
+      "bodySize": "small",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 0,
+      "setBy": "the child"
+     },
+     {
+      "who": "bear",
+      "bodySize": "very large",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 0,
+      "setBy": "the child"
+     }
+    ]
+   },
+   "proofScene": {
+    "floor": "smooth ice",
+    "crate": "still",
+    "pushers": [
+     {
+      "who": "mouse",
+      "bodySize": "small",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 5,
+      "setBy": "the child"
+     },
+     {
+      "who": "bear",
+      "bodySize": "very large",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 3,
+      "setBy": "the child"
+     }
+    ]
+   },
+   "missScene": {
+    "floor": "smooth ice",
+    "crate": "still",
+    "pushers": [
+     {
+      "who": "mouse",
+      "bodySize": "small",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 3,
+      "setBy": "the child"
+     },
+     {
+      "who": "bear",
+      "bodySize": "very large",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 5,
+      "setBy": "the child"
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "right",
+    "misrules": [
+     {
+      "says": "left",
+      "because": "thinks the bigger pusher always wins, so the crate goes the way the bear pushes"
+     }
+    ],
+    "choices": [
+     "left",
+     "right",
+     "stays the same"
+    ]
+   }
+  },
+  {
+   "params": {
+    "sliding": "none",
+    "pushers": [
+     {
+      "id": "bear",
+      "side": "left",
+      "push": 4
+     },
+     {
+      "id": "kid",
+      "side": "right",
+      "push": 3
+     },
+     {
+      "id": "mouse",
+      "side": "right",
+      "push": 2
+     }
+    ]
+   },
+   "ask": "Three pushers this time, and the crate sits still on the ice. Set the bear's push to 4, the kid's push to 3 and the mouse's push to 2. Then say what happens to the crate's motion: \"left\", \"right\" or \"stays the same\".",
+   "goal": "The bear pushes 4 to the right; the kid and the mouse together push 3 and 2 to the left, more than the bear. The pushes are not balanced, so the crate starts moving to the left.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#push-bear",
+     "to": "#tick-left-4"
+    },
+    {
+     "do": "drag",
+     "target": "#push-kid",
+     "to": "#tick-right-3"
+    },
+    {
+     "do": "drag",
+     "target": "#push-mouse",
+     "to": "#tick-right-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#push-bear",
+     "to": "#tick-left-4"
+    },
+    {
+     "do": "drag",
+     "target": "#push-kid",
+     "to": "#tick-right-3"
+    }
+   ],
+   "scene": {
+    "floor": "smooth ice",
+    "crate": "still",
+    "pushers": [
+     {
+      "who": "bear",
+      "bodySize": "very large",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 0,
+      "setBy": "the child"
+     },
+     {
+      "who": "kid",
+      "bodySize": "medium",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 0,
+      "setBy": "the child"
+     },
+     {
+      "who": "mouse",
+      "bodySize": "small",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 0,
+      "setBy": "the child"
+     }
+    ]
+   },
+   "proofScene": {
+    "floor": "smooth ice",
+    "crate": "still",
+    "pushers": [
+     {
+      "who": "bear",
+      "bodySize": "very large",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 4,
+      "setBy": "the child"
+     },
+     {
+      "who": "kid",
+      "bodySize": "medium",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 3,
+      "setBy": "the child"
+     },
+     {
+      "who": "mouse",
+      "bodySize": "small",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 2,
+      "setBy": "the child"
+     }
+    ]
+   },
+   "missScene": {
+    "floor": "smooth ice",
+    "crate": "still",
+    "pushers": [
+     {
+      "who": "bear",
+      "bodySize": "very large",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 4,
+      "setBy": "the child"
+     },
+     {
+      "who": "kid",
+      "bodySize": "medium",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 3,
+      "setBy": "the child"
+     },
+     {
+      "who": "mouse",
+      "bodySize": "small",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 0,
+      "setBy": "the child"
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "left",
+    "misrules": [
+     {
+      "says": "right",
+      "because": "thinks the bigger pusher always wins, so the crate goes the way the bear pushes"
+     }
+    ],
+    "choices": [
+     "left",
+     "right",
+     "stays the same"
+    ]
+   }
+  },
+  {
+   "params": {
+    "sliding": "right",
+    "say": false,
+    "pushers": [
+     {
+      "id": "mouse",
+      "side": "left",
+      "push": 6
+     },
+     {
+      "id": "robot",
+      "side": "right",
+      "push": 6,
+      "fixed": true
+     }
+    ]
+   },
+   "ask": "The crate is sliding on the ice and the robot already pushes against it. Set the mouse's push so the crate keeps sliding at exactly the same speed.",
+   "goal": "The mouse pushes 6 to the right, as hard as the robot pushes to the left. Balanced pushes do not change motion, so the crate keeps sliding to the right at the same speed. A bigger push from the mouse would speed it up.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#push-mouse",
+     "to": "#tick-left-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#push-mouse",
+     "to": "#tick-left-8"
+    }
+   ],
+   "scene": {
+    "floor": "smooth ice",
+    "crate": "already sliding to the right",
+    "pushers": [
+     {
+      "who": "mouse",
+      "bodySize": "small",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 0,
+      "setBy": "the child"
+     },
+     {
+      "who": "robot",
+      "bodySize": "large",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 6,
+      "setBy": "already set"
+     }
+    ]
+   },
+   "proofScene": {
+    "floor": "smooth ice",
+    "crate": "already sliding to the right",
+    "pushers": [
+     {
+      "who": "mouse",
+      "bodySize": "small",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 6,
+      "setBy": "the child"
+     },
+     {
+      "who": "robot",
+      "bodySize": "large",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 6,
+      "setBy": "already set"
+     }
+    ]
+   },
+   "missScene": {
+    "floor": "smooth ice",
+    "crate": "already sliding to the right",
+    "pushers": [
+     {
+      "who": "mouse",
+      "bodySize": "small",
+      "standsOn": "the left side",
+      "pushesToward": "right",
+      "pushStrength": 8,
+      "setBy": "the child"
+     },
+     {
+      "who": "robot",
+      "bodySize": "large",
+      "standsOn": "the right side",
+      "pushesToward": "left",
+      "pushStrength": 6,
+      "setBy": "already set"
+     }
+    ]
+   }
+  }
+ ]
+}

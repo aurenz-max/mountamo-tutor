@@ -13,7 +13,7 @@ function Display({ params, lumina }) {
   const layerOrder = Array.isArray(params?.layerOrder) ? params.layerOrder : null;
 
   const WIDTHS = ['narrow', 'middle', 'wide'];
-  const HALF = { narrow: 14, middle: 28, wide: 48 };
+  const HALF = { narrow: 12, middle: 32, wide: 54 };
   const WIDTH_PUSH = { narrow: 2, middle: 1, wide: 0 };
   const GROUND_PUSH = { steep: 2, gentle: 1 };
   const FLOWS = ['low', 'normal', 'high', 'flood'];
@@ -30,6 +30,7 @@ function Display({ params, lumina }) {
   const [flows, setFlows] = useState(() => Array.from({ length: days }, () => 'normal'));
   const [run, setRun] = useState(null);
   const [progress, setProgress] = useState(0);
+  const [lastDay, setLastDay] = useState(0); // the day whose dot was dragged last: its water shows before a run
 
   const speedAt = (i, flow) => GROUND_PUSH[terrain[i] === 'steep' ? 'steep' : 'gentle'] + WIDTH_PUSH[widths[i]] + FLOW_PUSH[flow];
   const restOf = (grain, flow) => {
@@ -67,6 +68,7 @@ function Display({ params, lumina }) {
     setRun(null);
   };
   const changeFlow = (d, f) => {
+    setLastDay(d);
     if (f === flows[d]) return;
     setFlows(prev => prev.map((v, j) => (j === d ? f : v)));
     setRun(null);
@@ -164,8 +166,8 @@ function Display({ params, lumina }) {
     });
   }
 
-  // The arrows show the water of the day that is running, or of day 1 before a run.
-  const flowNow = run && progress < days ? flows[Math.min(days - 1, Math.floor(progress))] : flows[0];
+  // The arrows show the water of the day that is running, or before a run the day whose dot was dragged last.
+  const flowNow = run && progress < days ? flows[Math.min(days - 1, Math.floor(progress))] : flows[Math.min(days - 1, lastDay)];
   const chevrons = [];
   for (let i = 0; i < N; i++) {
     const s = Math.max(1, speedAt(i, flowNow));
@@ -190,8 +192,9 @@ function Display({ params, lumina }) {
   const dayX = d => 150 + d * 110;
   const snapFlow = y => FLOWS.reduce((best, f) => (Math.abs(LEVEL_Y[f] - y) < Math.abs(LEVEL_Y[best] - y) ? f : best), 'normal');
   const snapWidth = (i, y) => {
+    // Snap to the nearest of the three drawn stops (notches beside each bank).
     const half = CY - y;
-    return half < 21 ? 'narrow' : half < 38 ? 'middle' : 'wide';
+    return half < (HALF.narrow + HALF.middle) / 2 ? 'narrow' : half < (HALF.middle + HALF.wide) / 2 ? 'middle' : 'wide';
   };
 
   const shownLayers = run && layerOrder ? run.perDay.slice(0, Math.floor(progress + 1e-6)).flatMap(rest => grains.filter(g => rest[g] === flagAt)) : [];
@@ -227,6 +230,13 @@ function Display({ params, lumina }) {
             );
           })}
           {grainDots}
+          {!banksFixed && widths.map((w, i) => (
+            <g key={`stops-${i}`}>
+              {WIDTHS.map(st => (
+                <line key={st} x1={midX(i) - 46} x2={midX(i) - 34} y1={CY - HALF[st]} y2={CY - HALF[st]} stroke="#fef3c7" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+              ))}
+            </g>
+          ))}
           {!banksFixed && widths.map((w, i) => (
             <Handle key={`bank-${i}`} id={`bank-${i + 1}`} x={midX(i) - 18} y={CY - halfOf(i)} r={13}
               onDrag={p => changeWidth(i, snapWidth(i, p.y))} onDrop={p => changeWidth(i, snapWidth(i, p.y))}>

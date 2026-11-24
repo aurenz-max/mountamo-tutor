@@ -82,7 +82,6 @@ function Display({ params, lumina }) {
       <rect x={HX - 6} y={HB} width={hopW + 92} height="10" rx="4" fill="#334155" />
       <rect x={cabX + 4} y={HB - 72} width="78" height="72" rx="10" fill="#2563eb" stroke="#1e3a8a" strokeWidth="2" />
       <rect x={cabX + 40} y={HB - 64} width="34" height="24" rx="5" fill="#bae6fd" />
-      <text id="truck-holds" x={cabX + 43} y={HB - 12} textAnchor="middle" fontSize="26" fontWeight="800" fill="#f8fafc">{holds}</text>
       <circle cx={HX + 20} cy={HB + 22} r="15" fill="#111827" stroke="#6b7280" strokeWidth="3" />
       <circle cx={cabX + 52} cy={HB + 22} r="15" fill="#111827" stroke="#6b7280" strokeWidth="3" />
       <text x={HX + (hopW + 86) / 2} y={GROUND + 28} textAnchor="middle" fontSize="15" fill="#cbd5e1">holds {holds} bags</text>

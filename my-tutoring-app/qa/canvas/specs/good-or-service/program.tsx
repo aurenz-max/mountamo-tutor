@@ -22,7 +22,7 @@ function Display({ params, lumina }) {
     // services: a worker doing a job for someone
     haircut: { good: false, big: '💇', small: '✂️', says: 'a barber cutting a child’s hair with scissors' },
     carwash: { good: false, big: '🚗', small: '🧽', who: '🧑', says: 'a worker washing a car with a sponge' },
-    busride: { good: false, big: '🚌', small: '🧒', says: 'a bus driver giving a child a ride' },
+    busride: { good: false, big: '🚌', small: '🧒', who: '🧑', says: 'a bus driver beside the bus, giving a child a ride' },
     shoerepair: { good: false, big: '👞', small: '🔨', who: '🧑‍🔧', says: 'a worker fixing a shoe with a hammer' },
     painter: { good: false, big: '🏠', small: '🖌️', who: '🧑‍🎨', says: 'a painter painting a house with a paintbrush' },
     delivery: { good: false, big: '🛵', small: '🍕', who: '🧑', says: 'a scooter rider bringing a pizza to someone' },

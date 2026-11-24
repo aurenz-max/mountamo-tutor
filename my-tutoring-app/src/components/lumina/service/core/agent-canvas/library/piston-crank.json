@@ -1,0 +1,428 @@
+{
+ "id": "piston-crank",
+ "title": "Engine Shed",
+ "serves": {
+  "grades": [
+   "2"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose",
+   "experiment"
+  ],
+  "mechanism": "off-centre crank turns a wheel",
+  "summary": "The learner joins a piston rod to a hole on a flywheel and fires the engine, which shows that a push joined off the centre turns the wheel and farther out turns a heavier load."
+ },
+ "request": {
+  "topic": "Engines: a piston's push, joined to a wheel off its centre, makes the wheel turn",
+  "grade": "grade 2",
+  "objective": "An engine's piston pushes back and forth. Joined to a wheel away from its centre the push turns the wheel; joined at the centre it turns nothing; joined farther out it turns a heavier load, but the piston must travel farther."
+ },
+ "source": "function Display({ params, lumina }) {\n  // One or two engines, each in its own row, seen from the side. An engine: a cylinder with a piston, a rod from the\n  // piston whose free end carries a pin, a flywheel with holes along one spoke, and a belt from the wheel to a machine\n  // (the load). The child drags the pin into a hole. A hole's distance from the centre is how hard the piston's push\n  // turns the wheel; the piston must travel twice that distance, and the cylinder's length limits its travel.\n  // Done when distance >= the machine's load and 2 x distance <= the cylinder's travel.\n  // params.engines: [{ machine: 'fan' | 'saw' | 'crusher', cylinder: 'short' | 'mid' | 'long' }], 1-2 of them.\n  // params.holes: hole keys ('centre' | 'near' | 'far' | 'rim'). params.testRun: a tap on a piston fires that engine.\n  const MACHINES = {\n    fan: { load: 1, name: 'a light fan', label: 'fan', r: 40 },\n    saw: { load: 2, name: 'a saw', label: 'saw', r: 40 },\n    crusher: { load: 3, name: 'a heavy rock crusher', label: 'rock crusher', r: 52 },\n  };\n  const CYLINDERS = {\n    short: { travel: 2, name: 'short cylinder' },\n    mid: { travel: 4, name: 'middle-length cylinder' },\n    long: { travel: 6, name: 'long cylinder' },\n  };\n  const HOLES = {\n    centre: { d: 0, name: 'the hole at the centre of the wheel' },\n    near: { d: 1, name: 'the hole nearest the centre' },\n    far: { d: 2, name: 'the hole halfway out' },\n    rim: { d: 3, name: 'the hole at the rim' },\n  };\n\n  const engines = (Array.isArray(params.engines) && params.engines.length ? params.engines : [{ machine: 'fan', cylinder: 'long' }])\n    .slice(0, 2)\n    .map(e => ({\n      machine: e && MACHINES[e.machine] ? e.machine : 'fan',\n      cylinder: e && CYLINDERS[e.cylinder] ? e.cylinder : 'long',\n    }));\n  const holes = (Array.isArray(params.holes) ? params.holes : ['centre', 'near', 'rim']).filter(k => HOLES[k]).slice(0, 4);\n  const testRun = params.testRun === true;\n\n  const [pinIn, setPinIn] = useState(() => engines.map(() => null));\n  const [theta, setTheta] = useState(() => engines.map(() => 0)); // wheel angle in degrees, clockwise\n  const [shove, setShove] = useState(() => engines.map(() => 0)); // piston shudder when the wheel cannot turn\n  const [drag, setDrag] = useState(null); // { i, x, y } in row coordinates\n  const dragRef = useRef(null);\n  const rafRef = useRef({});\n  const svgRef = useRef(null);\n\n  const works = i => {\n    const k = pinIn[i];\n    if (!k) return false;\n    return HOLES[k].d >= MACHINES[engines[i].machine].load && 2 * HOLES[k].d <= CYLINDERS[engines[i].cylinder].travel;\n  };\n  const goalMet = engines.every((_, i) => works(i));\n  const engineName = i => (engines.length === 1 ? 'the engine' : ['top engine', 'bottom engine'][i]);\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      engines: engines.map((e, i) => ({\n        engine: engineName(i),\n        cylinder: CYLINDERS[e.cylinder].name,\n        machine: MACHINES[e.machine].name,\n        rodPinIn: pinIn[i] ? HOLES[pinIn[i]].name : 'no hole',\n      })),\n      holesInEachWheel: holes.map(k => HOLES[k].name),\n      testRun: testRun ? 'tapping a piston fires that engine' : 'no test run',\n    });\n  }, [goalMet, pinIn]);\n  useEffect(() => () => { Object.values(rafRef.current).forEach(id => cancelAnimationFrame(id)); }, []);\n\n  // ---------- layout (row coordinates) ----------\n  const W = 680, RH = 246, H = engines.length * RH + 4;\n  const C = { x: 350, y: 112 }, U = 30, WHEEL_R = 104, ROD = 230, MID = C.x - ROD; // MID: the piston at half stroke\n  const M = { x: 582, y: C.y };\n  const REST = { x: C.x - 40, y: C.y + 112 };\n  const bounds = i => {\n    const half = CYLINDERS[engines[i].cylinder].travel * (U / 2);\n    return { min: MID - half, max: MID + half };\n  };\n  const holeAt = (k, deg) => {\n    const a = (deg * Math.PI) / 180, r = HOLES[k].d * U;\n    return { x: C.x + r * Math.sin(a), y: C.y - r * Math.cos(a) };\n  };\n  const pistonFor = p => p.x - Math.sqrt(Math.max(ROD * ROD - (p.y - C.y) * (p.y - C.y), 0));\n  // Where the pin and the piston are: the pin in its hole, at rest under the wheel, or held by the child. A held pin\n  // stays one rod length from the piston, and the piston stays inside its cylinder.\n  const pose = i => {\n    if (drag && drag.i === i && drag.x !== undefined) {\n      const b = bounds(i);\n      const px = Math.min(b.max, Math.max(b.min, pistonFor(drag)));\n      const vx = drag.x - px, vy = drag.y - C.y, len = Math.hypot(vx, vy) || 1;\n      return { pin: { x: px + (vx * ROD) / len, y: C.y + (vy * ROD) / len }, px };\n    }\n    const pin = pinIn[i] ? holeAt(pinIn[i], theta[i]) : REST;\n    return { pin, px: pistonFor(pin) + shove[i] };\n  };\n\n  // ---------- the engine runs ----------\n  const stop = i => {\n    if (rafRef.current[i]) cancelAnimationFrame(rafRef.current[i]);\n    rafRef.current[i] = 0;\n    setTheta(prev => prev.map((t, j) => (j === i ? 0 : t)));\n    setShove(prev => prev.map((s, j) => (j === i ? 0 : s)));\n  };\n  const fire = i => {\n    stop(i);\n    const k = pinIn[i], d = k ? HOLES[k].d : 0;\n    const kind = d === 0 ? 'shove' : d < MACHINES[engines[i].machine].load ? 'rock' : 2 * d > CYLINDERS[engines[i].cylinder].travel ? 'jam' : 'turn';\n    const b = bounds(i);\n    const t0 = performance.now();\n    const step = now => {\n      const t = (now - t0) / 1000;\n      let th = 0, sh = 0, more = true;\n      if (kind === 'turn') {\n        const u = Math.min(t / 2.6, 1);\n        th = 720 * (u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u));\n        if (u >= 1) { th = 0; more = false; }\n      } else if (kind === 'rock') {\n        const u = Math.min(t / 1.2, 1);\n        th = 16 * Math.sin(u * Math.PI * 4) * (1 - u);\n        if (u >= 1) { th = 0; more = false; }\n      } else if (kind === 'jam') {\n        th = t * 120;\n        // The wheel turns until the piston reaches the end of its cylinder, and stays there.\n        while (th > 0 && pistonFor(holeAt(k, th)) > b.max) th -= 0.5;\n        if (th < t * 120) more = false;\n      } else {\n        const u = Math.min(t / 0.9, 1);\n        sh = 4 * Math.sin(u * Math.PI * 6) * (1 - u);\n        if (u >= 1) { sh = 0; more = false; }\n      }\n      setTheta(prev => prev.map((x, j) => (j === i ? th : x)));\n      setShove(prev => prev.map((x, j) => (j === i ? sh : x)));\n      rafRef.current[i] = more ? requestAnimationFrame(step) : 0;\n    };\n    rafRef.current[i] = requestAnimationFrame(step);\n  };\n\n  // ---------- dragging the pin ----------\n  const rowPoint = (i, e) => {\n    const pt = svgPoint(svgRef.current, e);\n    return { x: pt.x, y: pt.y - i * RH };\n  };\n  const onDown = (i, e) => {\n    e.currentTarget.setPointerCapture(e.pointerId);\n    stop(i);\n    const pt = rowPoint(i, e);\n    dragRef.current = { i, sx: pt.x, sy: pt.y, moved: false };\n    setDrag({ i });\n  };\n  const onMove = e => {\n    const d = dragRef.current;\n    if (!d || !svgRef.current) return;\n    const pt = rowPoint(d.i, e);\n    if (Math.hypot(pt.x - d.sx, pt.y - d.sy) > 6) d.moved = true;\n    if (d.moved) setDrag({ i: d.i, x: pt.x, y: pt.y });\n  };\n  const onUp = e => {\n    const d = dragRef.current;\n    dragRef.current = null;\n    setDrag(null);\n    if (!d || !d.moved || !svgRef.current) return;\n    const pt = rowPoint(d.i, e);\n    let key = null, best = 40;\n    holes.forEach(k => {\n      const h = holeAt(k, 0);\n      const dist = Math.hypot(h.x - pt.x, h.y - pt.y);\n      if (dist < best) { best = dist; key = k; }\n    });\n    setPinIn(prev => prev.map((k, j) => (j === d.i ? key : k)));\n  };\n\n  // ---------- pictures ----------\n  const machinePic = (kind, deg) => {\n    const r = MACHINES[kind].r;\n    if (kind === 'fan') return (\n      <g transform={`rotate(${deg})`}>\n        {[0, 120, 240].map(a => <ellipse key={a} cx=\"0\" cy={-r / 2 - 4} rx=\"10\" ry={r / 2} fill=\"#7dd3fc\" stroke=\"#0369a1\" strokeWidth=\"2\" transform={`rotate(${a})`} />)}\n      </g>\n    );\n    if (kind === 'saw') return (\n      <g transform={`rotate(${deg})`}>\n        {Array.from({ length: 12 }, (_, s) => <path key={s} d={`M -7 ${-r + 4} L 0 ${-r - 7} L 7 ${-r + 4} Z`} fill=\"#e2e8f0\" transform={`rotate(${s * 30})`} />)}\n        <circle r={r - 2} fill=\"#cbd5e1\" stroke=\"#64748b\" strokeWidth=\"2\" />\n        <line x1=\"0\" y1={-r + 8} x2=\"0\" y2={r - 8} stroke=\"#94a3b8\" strokeWidth=\"3\" />\n      </g>\n    );\n    return (\n      <g transform={`rotate(${deg})`}>\n        <circle r={r} fill=\"#57534e\" stroke=\"#a8a29e\" strokeWidth=\"5\" />\n        {[0, 60, 120, 180, 240, 300].map(a => <circle key={a} cx=\"0\" cy={-r + 15} r=\"8\" fill=\"#d6d3d1\" stroke=\"#292524\" strokeWidth=\"2\" transform={`rotate(${a})`} />)}\n      </g>\n    );\n  };\n\n  const row = (e, i) => {\n    const m = MACHINES[e.machine];\n    const b = bounds(i);\n    const { pin, px } = pose(i);\n    const held = drag && drag.i === i;\n    return (\n      <g key={i} transform={`translate(0, ${i * RH})`}>\n        <rect x=\"3\" y=\"3\" width={W - 6} height={RH - 6} rx=\"12\" fill=\"#0b1224\" />\n        {/* the machine and its belt */}\n        <g transform={`translate(${M.x}, ${M.y})`}>{machinePic(e.machine, theta[i] * 2)}</g>\n        <line x1={C.x} y1={C.y - WHEEL_R + 2} x2={M.x} y2={M.y - 15} stroke=\"#a16207\" strokeWidth=\"5\" />\n        <line x1={C.x} y1={C.y + WHEEL_R - 2} x2={M.x} y2={M.y + 15} stroke=\"#a16207\" strokeWidth=\"5\" />\n        <circle cx={M.x} cy={M.y} r=\"16\" fill=\"#334155\" stroke=\"#a16207\" strokeWidth=\"4\" />\n        <rect x={M.x - 66} y={RH - 62} width=\"132\" height=\"30\" rx=\"15\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"1.5\" />\n        <text x={M.x} y={RH - 42} textAnchor=\"middle\" fontSize=\"16\" fill=\"#e2e8f0\">{m.label}</text>\n        {/* the flywheel: its holes sit along one spoke and turn with it */}\n        <g transform={`rotate(${theta[i]}, ${C.x}, ${C.y})`}>\n          <circle cx={C.x} cy={C.y} r={WHEEL_R} fill=\"#334155\" stroke=\"#94a3b8\" strokeWidth=\"4\" />\n          {[60, 120, 180, 240, 300].map(a => <line key={a} x1={C.x} y1={C.y} x2={C.x} y2={C.y - WHEEL_R + 4} stroke=\"#475569\" strokeWidth=\"5\" transform={`rotate(${a}, ${C.x}, ${C.y})`} />)}\n          <line x1={C.x} y1={C.y} x2={C.x} y2={C.y - WHEEL_R + 4} stroke=\"#64748b\" strokeWidth=\"9\" strokeLinecap=\"round\" />\n          {holes.map(k => {\n            const h = holeAt(k, 0);\n            return <circle key={k} id={`hole-${i + 1}-${k}`} cx={h.x} cy={h.y} r=\"10\" fill=\"#0f172a\" stroke=\"#cbd5e1\" strokeWidth=\"2\" strokeDasharray=\"4 3\" />;\n          })}\n        </g>\n        {/* the cylinder, drawn to the length of travel it allows, and its piston */}\n        <rect x={b.min - 16} y={C.y - 26} width={b.max - b.min + 32} height=\"52\" rx=\"6\" fill=\"#1e293b\" stroke=\"#94a3b8\" strokeWidth=\"3\" />\n        <rect x={b.min - 30} y={C.y - 34} width=\"14\" height=\"68\" rx=\"4\" fill=\"#475569\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n        <rect x={b.min - 22} y={C.y + 26} width=\"12\" height=\"74\" fill=\"#475569\" />\n        <rect x={b.max + 6} y={C.y + 26} width=\"12\" height=\"74\" fill=\"#475569\" />\n        <g id={`piston-${i + 1}`} onClick={() => { if (testRun) fire(i); }} style={{ cursor: testRun ? 'pointer' : 'default' }}>\n          <rect x={px - 24} y={C.y - 24} width=\"48\" height=\"48\" fill=\"transparent\" />\n          <rect x={px - 12} y={C.y - 21} width=\"24\" height=\"42\" rx=\"4\" fill=\"#f59e0b\" stroke=\"#b45309\" strokeWidth=\"2\" />\n        </g>\n        <line x1={px} y1={C.y} x2={pin.x} y2={pin.y} stroke=\"#cbd5e1\" strokeWidth=\"8\" strokeLinecap=\"round\" style={{ pointerEvents: 'none' }} />\n        <circle cx={px} cy={C.y} r=\"5\" fill=\"#64748b\" style={{ pointerEvents: 'none' }} />\n        <g id={`pin-${i + 1}`} transform={`translate(${pin.x}, ${pin.y})`} style={{ cursor: 'grab', touchAction: 'none' }}\n          onPointerDown={ev => onDown(i, ev)} onPointerCancel={() => { dragRef.current = null; setDrag(null); }}>\n          <circle r=\"24\" fill=\"transparent\" />\n          <circle r=\"12\" fill={held ? '#67e8f9' : '#22d3ee'} stroke=\"#0e7490\" strokeWidth=\"3\" />\n        </g>\n      </g>\n    );\n  };\n\n  return (\n    <Panel title=\"Engine Shed\" caption={testRun ? 'Drag the pin on the end of the rod into a hole in the wheel. Tap the piston to fire the engine.' : 'Drag the pin on the end of a rod into a hole in its wheel.'}>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {engines.map(row)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "engines": [
+     {
+      "machine": "fan",
+      "cylinder": "long"
+     }
+    ],
+    "holes": [
+     "centre",
+     "near",
+     "rim"
+    ],
+    "testRun": true
+   },
+   "ask": "Join the rod to the wheel so the engine turns the fan. Tap the piston to fire the engine.",
+   "goal": "The pin is in the hole nearest the centre or the hole at the rim: a push off the centre turns the wheel, and the fan (load 1) needs distance 1 or more. At the centre (distance 0) the push turns nothing.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pin-1",
+     "to": "#hole-1-near"
+    },
+    {
+     "do": "click",
+     "target": "#piston-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pin-1",
+     "to": "#hole-1-centre"
+    },
+    {
+     "do": "click",
+     "target": "#piston-1"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "scene": {
+    "engines": [
+     {
+      "engine": "the engine",
+      "cylinder": "long cylinder",
+      "machine": "a light fan",
+      "rodPinIn": "no hole"
+     }
+    ],
+    "holesInEachWheel": [
+     "the hole at the centre of the wheel",
+     "the hole nearest the centre",
+     "the hole at the rim"
+    ],
+    "testRun": "tapping a piston fires that engine"
+   },
+   "proofScene": {
+    "engines": [
+     {
+      "engine": "the engine",
+      "cylinder": "long cylinder",
+      "machine": "a light fan",
+      "rodPinIn": "the hole nearest the centre"
+     }
+    ],
+    "holesInEachWheel": [
+     "the hole at the centre of the wheel",
+     "the hole nearest the centre",
+     "the hole at the rim"
+    ],
+    "testRun": "tapping a piston fires that engine"
+   },
+   "missScene": {
+    "engines": [
+     {
+      "engine": "the engine",
+      "cylinder": "long cylinder",
+      "machine": "a light fan",
+      "rodPinIn": "the hole at the centre of the wheel"
+     }
+    ],
+    "holesInEachWheel": [
+     "the hole at the centre of the wheel",
+     "the hole nearest the centre",
+     "the hole at the rim"
+    ],
+    "testRun": "tapping a piston fires that engine"
+   }
+  },
+  {
+   "params": {
+    "engines": [
+     {
+      "machine": "crusher",
+      "cylinder": "long"
+     }
+    ],
+    "holes": [
+     "centre",
+     "near",
+     "far",
+     "rim"
+    ],
+    "testRun": true
+   },
+   "ask": "This engine has a heavy rock crusher to turn. Join the rod where the engine can turn it.",
+   "goal": "The pin is in the hole at the rim: the rock crusher (load 3) needs distance 3, and the long cylinder allows the travel of 6 that needs. Near the centre (distance 1) the wheel only rocks.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pin-1",
+     "to": "#hole-1-rim"
+    },
+    {
+     "do": "click",
+     "target": "#piston-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pin-1",
+     "to": "#hole-1-near"
+    },
+    {
+     "do": "click",
+     "target": "#piston-1"
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    }
+   ],
+   "scene": {
+    "engines": [
+     {
+      "engine": "the engine",
+      "cylinder": "long cylinder",
+      "machine": "a heavy rock crusher",
+      "rodPinIn": "no hole"
+     }
+    ],
+    "holesInEachWheel": [
+     "the hole at the centre of the wheel",
+     "the hole nearest the centre",
+     "the hole halfway out",
+     "the hole at the rim"
+    ],
+    "testRun": "tapping a piston fires that engine"
+   },
+   "proofScene": {
+    "engines": [
+     {
+      "engine": "the engine",
+      "cylinder": "long cylinder",
+      "machine": "a heavy rock crusher",
+      "rodPinIn": "the hole at the rim"
+     }
+    ],
+    "holesInEachWheel": [
+     "the hole at the centre of the wheel",
+     "the hole nearest the centre",
+     "the hole halfway out",
+     "the hole at the rim"
+    ],
+    "testRun": "tapping a piston fires that engine"
+   },
+   "missScene": {
+    "engines": [
+     {
+      "engine": "the engine",
+      "cylinder": "long cylinder",
+      "machine": "a heavy rock crusher",
+      "rodPinIn": "the hole nearest the centre"
+     }
+    ],
+    "holesInEachWheel": [
+     "the hole at the centre of the wheel",
+     "the hole nearest the centre",
+     "the hole halfway out",
+     "the hole at the rim"
+    ],
+    "testRun": "tapping a piston fires that engine"
+   }
+  },
+  {
+   "params": {
+    "engines": [
+     {
+      "machine": "saw",
+      "cylinder": "mid"
+     }
+    ],
+    "holes": [
+     "near",
+     "far",
+     "rim"
+    ],
+    "testRun": true
+   },
+   "ask": "A new engine and a saw. Join the rod so the engine turns the saw.",
+   "goal": "The pin is in the hole halfway out: the saw (load 2) needs distance 2, which takes a piston travel of 4, all this cylinder allows. At the rim the piston would need to travel 6 and hits the end of the cylinder; nearest the centre is too weak.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pin-1",
+     "to": "#hole-1-far"
+    },
+    {
+     "do": "click",
+     "target": "#piston-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pin-1",
+     "to": "#hole-1-rim"
+    },
+    {
+     "do": "click",
+     "target": "#piston-1"
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    }
+   ],
+   "scene": {
+    "engines": [
+     {
+      "engine": "the engine",
+      "cylinder": "middle-length cylinder",
+      "machine": "a saw",
+      "rodPinIn": "no hole"
+     }
+    ],
+    "holesInEachWheel": [
+     "the hole nearest the centre",
+     "the hole halfway out",
+     "the hole at the rim"
+    ],
+    "testRun": "tapping a piston fires that engine"
+   },
+   "proofScene": {
+    "engines": [
+     {
+      "engine": "the engine",
+      "cylinder": "middle-length cylinder",
+      "machine": "a saw",
+      "rodPinIn": "the hole halfway out"
+     }
+    ],
+    "holesInEachWheel": [
+     "the hole nearest the centre",
+     "the hole halfway out",
+     "the hole at the rim"
+    ],
+    "testRun": "tapping a piston fires that engine"
+   },
+   "missScene": {
+    "engines": [
+     {
+      "engine": "the engine",
+      "cylinder": "middle-length cylinder",
+      "machine": "a saw",
+      "rodPinIn": "the hole at the rim"
+     }
+    ],
+    "holesInEachWheel": [
+     "the hole nearest the centre",
+     "the hole halfway out",
+     "the hole at the rim"
+    ],
+    "testRun": "tapping a piston fires that engine"
+   }
+  },
+  {
+   "params": {
+    "engines": [
+     {
+      "machine": "crusher",
+      "cylinder": "long"
+     },
+     {
+      "machine": "fan",
+      "cylinder": "mid"
+     }
+    ],
+    "holes": [
+     "near",
+     "far",
+     "rim"
+    ],
+    "testRun": false
+   },
+   "ask": "No test run this time. Join each rod so both engines turn their machines.",
+   "goal": "The top pin is at the rim (the crusher needs distance 3; the long cylinder allows travel 6) and the bottom pin is nearest the centre or halfway out (the fan needs distance 1; the middle-length cylinder, the one that jammed at the rim in problem 3, allows travel 4). The rim is not the best hole for every engine.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pin-1",
+     "to": "#hole-1-rim"
+    },
+    {
+     "do": "drag",
+     "target": "#pin-2",
+     "to": "#hole-2-near"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pin-1",
+     "to": "#hole-1-rim"
+    },
+    {
+     "do": "drag",
+     "target": "#pin-2",
+     "to": "#hole-2-rim"
+    }
+   ],
+   "scene": {
+    "engines": [
+     {
+      "engine": "top engine",
+      "cylinder": "long cylinder",
+      "machine": "a heavy rock crusher",
+      "rodPinIn": "no hole"
+     },
+     {
+      "engine": "bottom engine",
+      "cylinder": "middle-length cylinder",
+      "machine": "a light fan",
+      "rodPinIn": "no hole"
+     }
+    ],
+    "holesInEachWheel": [
+     "the hole nearest the centre",
+     "the hole halfway out",
+     "the hole at the rim"
+    ],
+    "testRun": "no test run"
+   },
+   "proofScene": {
+    "engines": [
+     {
+      "engine": "top engine",
+      "cylinder": "long cylinder",
+      "machine": "a heavy rock crusher",
+      "rodPinIn": "the hole at the rim"
+     },
+     {
+      "engine": "bottom engine",
+      "cylinder": "middle-length cylinder",
+      "machine": "a light fan",
+      "rodPinIn": "the hole nearest the centre"
+     }
+    ],
+    "holesInEachWheel": [
+     "the hole nearest the centre",
+     "the hole halfway out",
+     "the hole at the rim"
+    ],
+    "testRun": "no test run"
+   },
+   "missScene": {
+    "engines": [
+     {
+      "engine": "top engine",
+      "cylinder": "long cylinder",
+      "machine": "a heavy rock crusher",
+      "rodPinIn": "the hole at the rim"
+     },
+     {
+      "engine": "bottom engine",
+      "cylinder": "middle-length cylinder",
+      "machine": "a light fan",
+      "rodPinIn": "the hole at the rim"
+     }
+    ],
+    "holesInEachWheel": [
+     "the hole nearest the centre",
+     "the hole halfway out",
+     "the hole at the rim"
+    ],
+    "testRun": "no test run"
+   }
+  }
+ ]
+}

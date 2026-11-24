@@ -1,0 +1,454 @@
+{
+ "id": "past-one",
+ "title": "Pie Shop",
+ "serves": {
+  "grades": [
+   "3"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "fractions can be more than one whole",
+  "summary": "The learner shades parts across several same-size pies, which shows that a fraction can be more than one whole while its bottom number is the parts in one pie."
+ },
+ "request": {
+  "topic": "Fractions greater than one whole",
+  "grade": "grade 3",
+  "objective": "Understand that a fraction can be more than one whole and that its denominator is the number of equal parts in one whole: shade an amount past one whole across several same-size pies and name it as a fraction of one pie (3.NF.A.2b, 4.NF.B.3)."
+ },
+ "source": "// Past one whole (3.NF.A.2b, 4.NF.B.3). Two or three same-size pies, each cut into the same number of equal slices,\n// none shaded. The child shades slices for an amount named in words (one whole pie and one fourth of the next) and\n// says the fraction of ONE pie that is shaded. The bottom number stays the slices in one pie, even past one whole.\n// Say and show: the improper fraction is one sayable value; Check judges the number of shaded slices and that the\n// whole pies the ask names are full (one whole pie is a full pie, not four slices spread over three pies).\nfunction Display({ params, lumina }) {\n  const num = (v, d) => Number(v) || d;\n  const parts = num(params.parts, 4), numerator = num(params.numerator, 5), pies = num(params.pies, 2);\n  const [shaded, setShaded] = useState([]);\n\n  useEffect(() => {\n    const frac = (a, b) => a + '/' + b, answer = frac(numerator, parts);\n    const misrules = [\n      { says: frac(numerator, parts * pies), because: 'counted the slices of all the pies as the whole, not the slices of one pie' },\n      numerator > parts ? { says: frac(parts, parts), because: 'stopped at one whole pie: thinks a fraction cannot be more than one whole' } : null,\n    ].filter((m, i, all) => m && m.says !== answer && all.findIndex(x => x && x.says === m.says) === i);\n    lumina.answer(answer, misrules);\n  }, []);\n  useEffect(() => {\n    const perPie = Array.from({ length: pies }, (_, p) => shaded.filter(k => k.startsWith(p + '-')).length);\n    // The amount, made the way the ask names it: as many full pies as the whole number in it (any pie, any slices).\n    lumina.goal(shaded.length === numerator && perPie.filter(n => n === parts).length >= Math.floor(numerator / parts));\n    lumina.scene({ pies, equalSlicesInEachPie: parts, shadedSlicesInEachPie: perPie, shadedSlicesInAll: shaded.length });\n  }, [shaded]);\n\n  const W = 680, H = 290, CY = 150;\n  const R = pies >= 4 ? 72 : pies === 3 ? 96 : 110;\n  const gap = (W - pies * 2 * R) / (pies + 1);\n  const cx = p => gap + R + p * (2 * R + gap);\n  const toggle = k => setShaded(s => (s.includes(k) ? s.filter(x => x !== k) : [...s, k]));\n  // Slice i of a pie runs clockwise from the top.\n  const wedge = (x, i) => {\n    const a0 = -Math.PI / 2 + (2 * Math.PI * i) / parts, a1 = -Math.PI / 2 + (2 * Math.PI * (i + 1)) / parts;\n    const p = a => (x + R * Math.cos(a)).toFixed(2) + ' ' + (CY + R * Math.sin(a)).toFixed(2);\n    return 'M ' + x + ' ' + CY + ' L ' + p(a0) + ' A ' + R + ' ' + R + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + p(a1) + ' Z';\n  };\n  const pie = p => (\n    <g key={p}>\n      {Array.from({ length: parts }, (_, i) => {\n        const k = p + '-' + i;\n        return (\n          <path key={k} id={'slice-' + k} d={wedge(cx(p), i)} onPointerDown={() => toggle(k)}\n            fill={shaded.includes(k) ? '#fbbf24' : '#1e293b'} stroke=\"#64748b\" strokeWidth=\"2.5\" strokeLinejoin=\"round\" style={{ cursor: 'pointer' }} />\n        );\n      })}\n      <circle cx={cx(p)} cy={CY} r={R} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" pointerEvents=\"none\" />\n    </g>\n  );\n\n  return (\n    <Panel title=\"Pie Shop\" caption=\"Tap a slice to shade it. Tap it again to clear it.\">\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {Array.from({ length: pies }, (_, p) => pie(p))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "parts": 4,
+    "numerator": 4,
+    "pies": 3
+   },
+   "ask": "Shade one whole pie. What fraction of a pie is shaded?",
+   "goal": "4 slices are shaded: one whole pie is 4/4.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#slice-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#slice-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#slice-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#slice-0-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#slice-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#slice-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#slice-0-2"
+    }
+   ],
+   "scene": {
+    "pies": 3,
+    "equalSlicesInEachPie": 4,
+    "shadedSlicesInEachPie": [
+     0,
+     0,
+     0
+    ],
+    "shadedSlicesInAll": 0
+   },
+   "proofScene": {
+    "pies": 3,
+    "equalSlicesInEachPie": 4,
+    "shadedSlicesInEachPie": [
+     4,
+     0,
+     0
+    ],
+    "shadedSlicesInAll": 4
+   },
+   "missScene": {
+    "pies": 3,
+    "equalSlicesInEachPie": 4,
+    "shadedSlicesInEachPie": [
+     3,
+     0,
+     0
+    ],
+    "shadedSlicesInAll": 3
+   },
+   "spoken": {
+    "answer": "4/4",
+    "misrules": [
+     {
+      "says": "4/12",
+      "because": "counted the slices of all the pies as the whole, not the slices of one pie"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "parts": 4,
+    "numerator": 5,
+    "pies": 2
+   },
+   "ask": "Shade one whole pie and one fourth of the next pie. What fraction of a pie is shaded?",
+   "goal": "5 slices are shaded: one whole pie and one more fourth is 5/4.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#slice-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#slice-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#slice-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#slice-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#slice-1-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#slice-1-0"
+    }
+   ],
+   "scene": {
+    "pies": 2,
+    "equalSlicesInEachPie": 4,
+    "shadedSlicesInEachPie": [
+     0,
+     0
+    ],
+    "shadedSlicesInAll": 0
+   },
+   "proofScene": {
+    "pies": 2,
+    "equalSlicesInEachPie": 4,
+    "shadedSlicesInEachPie": [
+     4,
+     1
+    ],
+    "shadedSlicesInAll": 5
+   },
+   "missScene": {
+    "pies": 2,
+    "equalSlicesInEachPie": 4,
+    "shadedSlicesInEachPie": [
+     0,
+     1
+    ],
+    "shadedSlicesInAll": 1
+   },
+   "spoken": {
+    "answer": "5/4",
+    "misrules": [
+     {
+      "says": "5/8",
+      "because": "counted the slices of all the pies as the whole, not the slices of one pie"
+     },
+     {
+      "says": "4/4",
+      "because": "stopped at one whole pie: thinks a fraction cannot be more than one whole"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "parts": 2,
+    "numerator": 3,
+    "pies": 2
+   },
+   "ask": "Shade one whole pie and one half of the next pie. What fraction of a pie is shaded?",
+   "goal": "3 slices are shaded: one whole pie and one more half is 3/2.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#slice-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#slice-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#slice-1-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#slice-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#slice-0-1"
+    }
+   ],
+   "scene": {
+    "pies": 2,
+    "equalSlicesInEachPie": 2,
+    "shadedSlicesInEachPie": [
+     0,
+     0
+    ],
+    "shadedSlicesInAll": 0
+   },
+   "proofScene": {
+    "pies": 2,
+    "equalSlicesInEachPie": 2,
+    "shadedSlicesInEachPie": [
+     2,
+     1
+    ],
+    "shadedSlicesInAll": 3
+   },
+   "missScene": {
+    "pies": 2,
+    "equalSlicesInEachPie": 2,
+    "shadedSlicesInEachPie": [
+     2,
+     0
+    ],
+    "shadedSlicesInAll": 2
+   },
+   "spoken": {
+    "answer": "3/2",
+    "misrules": [
+     {
+      "says": "3/4",
+      "because": "counted the slices of all the pies as the whole, not the slices of one pie"
+     },
+     {
+      "says": "2/2",
+      "because": "stopped at one whole pie: thinks a fraction cannot be more than one whole"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "parts": 4,
+    "numerator": 7,
+    "pies": 4
+   },
+   "ask": "Shade one whole pie and three fourths of the next pie. What fraction of a pie is shaded?",
+   "goal": "7 slices are shaded: one whole pie and three more fourths is 7/4.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#slice-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#slice-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#slice-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#slice-0-3",
+     "shot": "one-whole"
+    },
+    {
+     "do": "click",
+     "target": "#slice-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#slice-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#slice-1-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#slice-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#slice-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#slice-1-2"
+    }
+   ],
+   "scene": {
+    "pies": 4,
+    "equalSlicesInEachPie": 4,
+    "shadedSlicesInEachPie": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "shadedSlicesInAll": 0
+   },
+   "proofScene": {
+    "pies": 4,
+    "equalSlicesInEachPie": 4,
+    "shadedSlicesInEachPie": [
+     4,
+     3,
+     0,
+     0
+    ],
+    "shadedSlicesInAll": 7
+   },
+   "missScene": {
+    "pies": 4,
+    "equalSlicesInEachPie": 4,
+    "shadedSlicesInEachPie": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "shadedSlicesInAll": 3
+   },
+   "spoken": {
+    "answer": "7/4",
+    "misrules": [
+     {
+      "says": "7/16",
+      "because": "counted the slices of all the pies as the whole, not the slices of one pie"
+     },
+     {
+      "says": "4/4",
+      "because": "stopped at one whole pie: thinks a fraction cannot be more than one whole"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "parts": 3,
+    "numerator": 7,
+    "pies": 3
+   },
+   "ask": "Shade two whole pies and one third of the next pie. What fraction of a pie is shaded?",
+   "goal": "7 slices are shaded: two whole pies and one more third is 7/3.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#slice-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#slice-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#slice-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#slice-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#slice-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#slice-1-2",
+     "shot": "two-wholes"
+    },
+    {
+     "do": "click",
+     "target": "#slice-2-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#slice-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#slice-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#slice-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#slice-1-0"
+    }
+   ],
+   "scene": {
+    "pies": 3,
+    "equalSlicesInEachPie": 3,
+    "shadedSlicesInEachPie": [
+     0,
+     0,
+     0
+    ],
+    "shadedSlicesInAll": 0
+   },
+   "proofScene": {
+    "pies": 3,
+    "equalSlicesInEachPie": 3,
+    "shadedSlicesInEachPie": [
+     3,
+     3,
+     1
+    ],
+    "shadedSlicesInAll": 7
+   },
+   "missScene": {
+    "pies": 3,
+    "equalSlicesInEachPie": 3,
+    "shadedSlicesInEachPie": [
+     3,
+     1,
+     0
+    ],
+    "shadedSlicesInAll": 4
+   },
+   "spoken": {
+    "answer": "7/3",
+    "misrules": [
+     {
+      "says": "7/9",
+      "because": "counted the slices of all the pies as the whole, not the slices of one pie"
+     },
+     {
+      "says": "3/3",
+      "because": "stopped at one whole pie: thinks a fraction cannot be more than one whole"
+     }
+    ]
+   }
+  }
+ ]
+}

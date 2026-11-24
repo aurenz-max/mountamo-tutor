@@ -33,7 +33,23 @@ function Display({ params, lumina }) {
   }, []);
 
   const dur = lanes.map((l) => l.ms ?? 3000);
-  const doneAt = start.map((s, i) => (s == null ? null : s + dur[i]));
+  // With refills, the animal moves only while sand is falling: it rests while the top bulb is empty, so a late
+  // flip never shortens the count of timers. It is done part way through the flip that holds its last bit of time.
+  const doneAt = start.map((s, i) => {
+    if (s == null) return null;
+    if (!refill) return s + dur[i];
+    const f = flips[i];
+    let before = 0;
+    for (let k = 0; k < f.length - 1; k += 1) before += Math.min(timerMs, f[k + 1] - f[k]);
+    const need = dur[i] - before;
+    return need <= timerMs ? f[f.length - 1] + need : null;
+  });
+  const activeAt = (i, t) => {
+    const f = flips[i];
+    let a = 0;
+    for (let k = 0; k < f.length; k += 1) a += Math.max(0, Math.min(timerMs, (k + 1 < f.length ? f[k + 1] : t) - f[k]));
+    return a;
+  };
   const done = doneAt.map((d) => d != null && now >= d);
   const allDone = done.every(Boolean);
 
@@ -64,7 +80,7 @@ function Display({ params, lumina }) {
     // Flip again only when the sand has run out and the activity is still going.
     const f = flips[i];
     const left = 1 - (t - f[f.length - 1]) / timerMs;
-    if (!refill || left > 0 || t >= doneAt[i]) return;
+    if (!refill || left > 0 || (doneAt[i] != null && t >= doneAt[i])) return;
     setFlips((fl) => fl.map((v, k) => (k === i ? v.concat([t]) : v)));
   };
 
@@ -101,6 +117,8 @@ function Display({ params, lumina }) {
       let best = 0;
       dur.forEach((d, i) => { if (d > dur[best]) best = i; });
       met = allDone && zone != null && Number(zone.split('-')[1]) === best;
+      // A predict problem judges the guess: the flag must have been on the longer one at the first flip too.
+      if (predict) met = met && zoneAtFirstFlip === 'lane-' + best;
     } else {
       const needed = Math.ceil(dur[0] / timerMs);
       met = allDone && flips[0].length === needed && chosen === needed;
@@ -185,7 +203,7 @@ function Display({ params, lumina }) {
             {flips[i].map((_, k) => <div key={k} style={{ width: 10, height: 10, borderRadius: 5, background: '#fcd34d' }} />)}
           </div>
         ) : null}
-        {answer === 'first' ? <div style={{ marginTop: 10, minHeight: 48, display: 'flex', justifyContent: 'center' }}>{flagHere('timer-' + i)}</div> : null}
+        {answer === 'first' ? <div style={{ marginTop: 10, minHeight: 48, minWidth: 120, display: 'flex', justifyContent: 'center', borderRadius: 22, border: flagVisible && zone !== 'timer-' + i ? '2px dashed #64748b' : '2px solid transparent' }}>{flagHere('timer-' + i)}</div> : null}
       </div>
     );
   };
@@ -193,7 +211,7 @@ function Display({ params, lumina }) {
   const actor = (i) => {
     const l = lanes[i];
     const s = start[i];
-    const p = s == null ? 0 : Math.max(0, Math.min(1, (now - s) / dur[i]));
+    const p = s == null ? 0 : Math.max(0, Math.min(1, (refill ? activeAt(i, done[i] ? doneAt[i] : now) : now - s) / dur[i]));
     const x0 = 40;
     const dist = (l.reach ?? 1) * (TRACK_W - 110);
     const mirror = l.mirror ? 'scale(-1,1)' : '';
@@ -245,7 +263,8 @@ function Display({ params, lumina }) {
           <line x1="12" y1={GROUND + 8} x2={TRACK_W - 12} y2={GROUND + 8} stroke="#334155" strokeWidth="2" />
           {actor(i)}
         </svg>
-        <div style={{ position: 'absolute', top: 8, left: '50%', transform: 'translateX(-50%)' }}>{flagHere('lane-' + i)}</div>
+        {/* A dashed place shows where the flag can go, on every lane (and under the timer when it can take the flag). */}
+        <div style={{ position: 'absolute', top: 8, left: '50%', transform: 'translateX(-50%)', minWidth: 150, minHeight: 48, borderRadius: 22, display: 'flex', justifyContent: 'center', border: flagVisible && zone !== 'lane-' + i ? '2px dashed #64748b' : '2px solid transparent' }}>{flagHere('lane-' + i)}</div>
       </div>
     </div>
   );

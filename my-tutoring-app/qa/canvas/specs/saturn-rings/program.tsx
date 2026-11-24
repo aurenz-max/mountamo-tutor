@@ -41,7 +41,9 @@ function Display({ params, lumina }) {
       const phi = ((i + (b % 2) * 0.5) / N) * 2 * Math.PI;
       const x = CX + k * RX * Math.cos(phi), y = CY + k * RX * Math.sin(phi) * sinT;
       const front = Math.sin(phi) > 0 || Math.abs(t) < 0.5; // the half on the handle's side is nearer to us
-      chunks.push({ key: b + '-' + i, x, y, front, r: 1.6 + ((i * 7 + b * 3) % 5) * 0.35, c: b < 6 ? '#d6c08a' : '#e7d9b0' });
+      // The Sun lights the top side of the rings; from underneath we see their shaded side, so it is darker.
+      const lit = t >= 0;
+      chunks.push({ key: b + '-' + i, x, y, front, r: 1.6 + ((i * 7 + b * 3) % 5) * 0.35, c: lit ? (b < 6 ? '#d6c08a' : '#e7d9b0') : (b < 6 ? '#8b7d5c' : '#a2946f') });
     }
   });
   const ringDots = (front) => chunks.filter((c) => c.front === front).map((c) => (

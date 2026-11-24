@@ -11,12 +11,16 @@ import { Type, type Schema } from '@google/genai';
 import { ai } from '../../geminiClient';
 import type { GenerationContext } from '../../generation/generationContext';
 import type { AgentCanvasData } from '../../../primitives/visual-primitives/core/agent-canvas/AgentCanvas';
-import { canvasLesson, type CanvasProblem } from './canvasLesson';
+import { canvasLesson, pickProblems, type CanvasProblem } from './canvasLesson';
+import type { CanvasBand } from '../../agent-kit/canvas/canvasPractice';
 import { CANVAS_LIBRARY, type CanvasLibraryEntry } from './library';
 import { canvasLine, findCanvas } from './canvasCandidates';
 
-/** A lesson shows at most this many problems of one canvas, in the spec's order (its progression). */
+/** A lesson shows at most this many problems of one canvas, in the spec's order (its progression). A canvas with more
+ *  shows the run nearest the asked difficulty band, when its problems carry a computed difficulty. */
 const MAX_PROBLEMS = 5;
+/** The most items a canvas lesson holds (`validateAgentCanvasData`). */
+const MAX_ITEMS = 6;
 
 interface LibraryCanvas { id: string; title: string; source: string; problems: CanvasProblem[] }
 
@@ -48,9 +52,11 @@ ${library.map(canvasLine).join('\n')}`;
 }
 
 /** A library (or pilot) canvas as a lesson: its program, and its problems in order. */
-export async function libraryLesson(entry: CanvasLibraryEntry, grade?: string, opts: { pilot?: boolean; studentId?: string } = {}): Promise<AgentCanvasData> {
+export async function libraryLesson(entry: CanvasLibraryEntry, grade?: string, opts: { pilot?: boolean; studentId?: string; difficulty?: CanvasBand } = {}): Promise<AgentCanvasData> {
   const c = await entry.load() as LibraryCanvas;
-  const problems = c.problems.slice(0, MAX_PROBLEMS);
+  // An explain item is said, not built: it follows the built problems and does not take one of their places.
+  const built = pickProblems(c.problems.filter(p => !p.teach), MAX_PROBLEMS, opts.difficulty);
+  const problems = [...built, ...c.problems.filter(p => p.teach).slice(0, MAX_ITEMS - built.length)];
   const lesson = canvasLesson({ title: c.title, ask: problems[0].ask ?? '', goal: problems[0].goal ?? '', html: '', source: c.source, params: problems[0].params,
     proof: problems[0].proof, scene: null, problems, agentDebug: { library: c.id, ...(opts.pilot ? { pilot: true } : {}) } as never }, { grade });
   return { ...lesson, canvasId: c.id, ...(opts.pilot ? { pilot: { studentId: opts.studentId ?? null } } : {}) };
@@ -60,10 +66,13 @@ export async function generateAgentCanvas(gctx: GenerationContext): Promise<Agen
   const grade = gradeWords(gctx.grade ?? gctx.gradeContext);
   const objective = [gctx.objective?.text, gctx.intent].filter(Boolean).join('. ');
   // The manifest picked a canvas by its own catalog entry (`canvas:<id>`, see canvasCandidates.ts): serve that one.
+  // config.difficulty (a lesson's or Pulse's band): which run of problems a long canvas shows.
+  const asked = String(gctx.supportTier ?? gctx.raw.difficulty ?? '').toLowerCase();
+  const difficulty = asked === 'easy' || asked === 'medium' || asked === 'hard' ? asked : undefined;
   const placed = typeof gctx.raw.canvasId === 'string' ? findCanvas(gctx.raw.canvasId) : null;
-  if (placed) return libraryLesson(placed.entry, grade, { pilot: placed.pilot, ...(typeof gctx.raw.pilotStudentId === 'string' ? { studentId: gctx.raw.pilotStudentId } : {}) });
+  if (placed) return libraryLesson(placed.entry, grade, { pilot: placed.pilot, ...(difficulty ? { difficulty } : {}), ...(typeof gctx.raw.pilotStudentId === 'string' ? { studentId: gctx.raw.pilotStudentId } : {}) });
   const entry = await pickCanvas({ topic: gctx.topic, grade, objective });
-  if (entry) return libraryLesson(entry, grade);
+  if (entry) return libraryLesson(entry, grade, difficulty ? { difficulty } : {});
   if (process.env.LUMINA_CANVAS_LIVE === '1') {
     const { authorCanvas } = await import('../../agent-kit/canvas/canvasAuthor');
     const c = await authorCanvas({ topic: gctx.topic, grade, ...(objective ? { objective } : {}) });

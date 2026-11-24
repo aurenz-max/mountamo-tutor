@@ -1,8 +1,8 @@
 // Split the array (3.OA.B.5, the distributive property). An array of dots, `down` rows of `across`. The child drags a
 // line that snaps between columns and splits the array into two smaller arrays, then says how many dots in all: the
 // big product is the two smaller products added.
-// "A fact you know" (the goal): each part is at most ten columns wide and is a times-1, 2, 5 or 10 fact (its column
-// count or the shared row count is 1, 2, 5 or 10). Check accepts every split with that property, not only the proof's.
+// "A fact you know" (the goal): each part is a times-table fact, at least one and at most ten columns wide. Check accepts
+// every split with that property (8 x 3 + 8 x 3 as well as 8 x 5 + 8 x 1), not only the proof's.
 // Nothing prints a product or the total. While `labels` is on, each part shows its own fact as rows x columns ("6 x 5")
 // so the child knows which facts to recall; later problems drop it and the child reads the parts off the dots.
 // Say and show: the total is one sayable number. Misrules: one part only, and the two parts multiplied.
@@ -13,7 +13,7 @@ function Display({ params, lumina }) {
   const [cut, setCut] = useState(0);
 
   const easy = n => n === 1 || n === 2 || n === 5 || n === 10;
-  const known = cols => cols >= 1 && cols <= 10 && (easy(cols) || easy(down));
+  const known = cols => cols >= 1 && cols <= 10;
   const splits = Array.from({ length: across - 1 }, (_, i) => i + 1).filter(c => known(c) && known(across - c));
 
   useEffect(() => {

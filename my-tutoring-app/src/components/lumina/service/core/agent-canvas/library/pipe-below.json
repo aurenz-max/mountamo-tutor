@@ -1,0 +1,673 @@
+{
+ "id": "pipe-below",
+ "title": "Pipe Below",
+ "serves": {
+  "grades": [
+   "3"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "build",
+   "measure"
+  ],
+  "mechanism": "dig depth depends on where the pipe lies",
+  "summary": "The learner digs soil layers out of trench columns down to one layer above a buried gas pipe, which shows that the depth to dig changes wherever the pipe rises or falls."
+ },
+ "request": {
+  "topic": "Digging a trench over a buried pipe",
+  "grade": "grade 3",
+  "objective": "Dig to an exact depth in each place so a buried pipe keeps one layer of soil over it, reading the depth from the pipe or from a marker flag."
+ },
+ "source": "function Display({ params, lumina }) {\n  // A trench seen from the side: columns of soil in numbered layers, with a gas pipe buried in one layer of each\n  // column. A tap on a column digs one layer out of it. The job is to dig as deep as possible and still leave one\n  // layer of soil over the pipe, so the depth to dig is different wherever the pipe rises or falls.\n  // params.pipe: the layer the pipe is in under each column (3-5 columns, layers 2-6).\n  // params.guide: draw a dashed line at the depth to dig to (a support).\n  // params.flags: hide the pipe and stand a flag over each column with the pipe's layer number on it.\n  const LAYERS = 6;\n  const pipe = (Array.isArray(params.pipe) && params.pipe.length ? params.pipe : [4, 4, 4, 4])\n    .slice(0, 5).map(n => Math.max(2, Math.min(LAYERS, Number(n) || 4)));\n  const guide = params.guide ?? false;\n  const flags = params.flags ?? false;\n\n  const [dug, setDug] = useState(() => pipe.map(() => 0));\n  const [hit, setHit] = useState(() => pipe.map(() => false));\n  const [last, setLast] = useState(-1);\n\n  const anyHit = hit.some(Boolean);\n  const goalMet = !anyHit && pipe.every((p, c) => dug[c] === p - 2);\n  const seen = c => !flags || dug[c] >= pipe[c] - 1;\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      columns: pipe.map((p, c) => {\n        const col = { column: c + 1, layersDugOut: dug[c] };\n        if (seen(c)) col.pipeIsInLayer = p;\n        if (flags) col.flagSays = p;\n        if (hit[c]) col.pipeIsBroken = true;\n        return col;\n      }),\n      dashedLine: guide ? 'drawn at the depth that leaves one layer over the pipe' : 'none',\n    });\n  }, [dug.join(','), hit.join(',')]);\n\n  const digAt = c => {\n    setLast(c);\n    if (dug[c] >= pipe[c] - 1) setHit(h => h.map((v, k) => (k === c ? true : v))); // the bucket comes down on the pipe\n    else setDug(d => d.map((n, k) => (k === c ? n + 1 : n)));\n  };\n\n  // ---------- the drawing ----------\n  const W = 680, GROUND = 118, U = 24, H = GROUND + LAYERS * U + 14;\n  const CW = 78, X0 = 230;\n  const colX = c => X0 + c * CW;\n  const yOf = layer => GROUND + (layer - 1) * U;\n\n  const column = c => {\n    const x = colX(c), p = pipe[c];\n    return (\n      <g key={'col' + c} id={'col-' + (c + 1)} onClick={() => digAt(c)} style={{ cursor: 'pointer' }}>\n        <rect x={x} y={GROUND - 46} width={CW} height={H - GROUND + 46} fill=\"transparent\" />\n        {Array.from({ length: LAYERS }, (_, k) => {\n          const layer = k + 1, out = layer <= dug[c];\n          return <rect key={k} x={x + 1} y={yOf(layer) + 1} width={CW - 2} height={U - 2} rx=\"3\"\n            fill={out ? '#0b1224' : '#b45309'} stroke={out ? '#1e293b' : '#78350f'} strokeWidth=\"1.5\" />;\n        })}\n        {seen(c) ? <rect x={x - 1} y={yOf(p) + 5} width={CW + 2} height={U - 10} rx=\"6\" fill=\"#facc15\" stroke=\"#a16207\" strokeWidth=\"2\" /> : null}\n        {hit[c] ? (\n          <g>\n            {[-28, -14, 0, 14, 28].map(dx => <line key={dx} x1={x + CW / 2} y1={yOf(p) + 6} x2={x + CW / 2 + dx} y2={yOf(p) - 26} stroke=\"#e2e8f0\" strokeWidth=\"3\" strokeLinecap=\"round\" />)}\n            <path d={'M ' + (x + CW / 2 - 9) + ' ' + (yOf(p) + 4) + ' l 6 8 l 5 -7 l 6 9'} fill=\"none\" stroke=\"#0f172a\" strokeWidth=\"3\" strokeLinecap=\"round\" />\n          </g>\n        ) : null}\n        {guide ? <line x1={x + 3} y1={yOf(p - 1)} x2={x + CW - 3} y2={yOf(p - 1)} stroke=\"#22d3ee\" strokeWidth=\"3\" strokeDasharray=\"7 5\" /> : null}\n        {flags ? (\n          <g>\n            <line x1={x + CW / 2 - 12} y1={GROUND} x2={x + CW / 2 - 12} y2={GROUND - 42} stroke=\"#e2e8f0\" strokeWidth=\"3\" strokeLinecap=\"round\" />\n            <rect x={x + CW / 2 - 11} y={GROUND - 42} width=\"30\" height=\"22\" rx=\"3\" fill=\"#fbbf24\" />\n            <text x={x + CW / 2 + 4} y={GROUND - 25} textAnchor=\"middle\" fontSize=\"17\" fontWeight=\"800\" fill=\"#0f172a\">{p}</text>\n          </g>\n        ) : null}\n      </g>\n    );\n  };\n\n  // Where the pipe changes layer between two columns, a short riser joins the two pieces.\n  const riser = c => {\n    if (!seen(c) || !seen(c + 1) || pipe[c] === pipe[c + 1]) return null;\n    const a = Math.min(pipe[c], pipe[c + 1]), b = Math.max(pipe[c], pipe[c + 1]);\n    return <rect key={'r' + c} x={colX(c + 1) - 7} y={yOf(a) + 5} width=\"14\" height={(b - a) * U + U - 10} rx=\"6\" fill=\"#facc15\" stroke=\"#a16207\" strokeWidth=\"2\" style={{ pointerEvents: 'none' }} />;\n  };\n\n  const PX = 96, PY = 34;\n  const bx = last >= 0 ? colX(last) + CW / 2 : 190, by = last >= 0 ? 46 : 70;\n\n  return (\n    <Panel title=\"Pipe Below\" caption=\"Tap a column to dig one layer out of it.\">\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect x=\"0\" y={GROUND} width={W} height={H - GROUND} fill=\"#44403c\" />\n        <rect x=\"0\" y={GROUND} width={W} height=\"5\" fill=\"#16a34a\" />\n        {Array.from({ length: LAYERS }, (_, k) => (\n          <text key={'n' + k} x={X0 - 14} y={yOf(k + 1) + 17} textAnchor=\"middle\" fontSize=\"14\" fill=\"#e2e8f0\">{k + 1}</text>\n        ))}\n        {pipe.map((_, c) => column(c))}\n        {pipe.slice(0, -1).map((_, c) => riser(c))}\n        <g style={{ pointerEvents: 'none' }}>\n          <path d={'M ' + PX + ' ' + PY + ' Q ' + (PX + bx) / 2 + ' ' + (PY - 26) + ' ' + bx + ' ' + by} fill=\"none\" stroke=\"#b45309\" strokeWidth=\"12\" strokeLinecap=\"round\" />\n          <path d={'M ' + PX + ' ' + PY + ' Q ' + (PX + bx) / 2 + ' ' + (PY - 26) + ' ' + bx + ' ' + by} fill=\"none\" stroke=\"#f59e0b\" strokeWidth=\"7\" strokeLinecap=\"round\" />\n          <path id=\"bucket\" d={'M ' + (bx - 17) + ' ' + by + ' h 34 l -5 22 h -24 z'} fill=\"#334155\" stroke=\"#e2e8f0\" strokeWidth=\"2\" />\n          <rect x={PX - 7} y={PY} width=\"14\" height=\"40\" fill=\"#d97706\" stroke=\"#92400e\" strokeWidth=\"2\" />\n          <rect x={PX - 34} y={GROUND - 20} width=\"68\" height=\"20\" rx=\"10\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          {[-21, -7, 7, 21].map(x => <circle key={x} cx={PX + x} cy={GROUND - 10} r=\"5.5\" fill=\"#0f172a\" stroke=\"#64748b\" strokeWidth=\"1.5\" />)}\n          <rect x={PX - 28} y={GROUND - 56} width=\"56\" height=\"36\" rx=\"6\" fill=\"#f59e0b\" stroke=\"#b45309\" strokeWidth=\"2\" />\n          <rect x={PX - 14} y={GROUND - 49} width=\"28\" height=\"16\" rx=\"3\" fill=\"#bae6fd\" />\n          <circle cx={PX} cy={PY} r=\"10\" fill=\"#475569\" stroke=\"#e2e8f0\" strokeWidth=\"2.5\" />\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "pipe": [
+     4,
+     4,
+     4,
+     4
+    ],
+    "guide": true,
+    "flags": false
+   },
+   "ask": "Dig down to the dashed line. It leaves one layer of soil over the gas pipe.",
+   "goal": "Two layers out of every column: the pipe is in layer 4, so layer 3 stays as its cover.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-4"
+    },
+    {
+     "do": "click",
+     "target": "#col-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-4"
+    },
+    {
+     "do": "click",
+     "target": "#col-4"
+    },
+    {
+     "do": "click",
+     "target": "#col-4"
+    }
+   ],
+   "scene": {
+    "columns": [
+     {
+      "column": 1,
+      "layersDugOut": 0,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 2,
+      "layersDugOut": 0,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 3,
+      "layersDugOut": 0,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 4,
+      "layersDugOut": 0,
+      "pipeIsInLayer": 4
+     }
+    ],
+    "dashedLine": "drawn at the depth that leaves one layer over the pipe"
+   },
+   "proofScene": {
+    "columns": [
+     {
+      "column": 1,
+      "layersDugOut": 2,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 2,
+      "layersDugOut": 2,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 3,
+      "layersDugOut": 2,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 4,
+      "layersDugOut": 2,
+      "pipeIsInLayer": 4
+     }
+    ],
+    "dashedLine": "drawn at the depth that leaves one layer over the pipe"
+   },
+   "missScene": {
+    "columns": [
+     {
+      "column": 1,
+      "layersDugOut": 3,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 2,
+      "layersDugOut": 3,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 3,
+      "layersDugOut": 3,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 4,
+      "layersDugOut": 3,
+      "pipeIsInLayer": 4
+     }
+    ],
+    "dashedLine": "drawn at the depth that leaves one layer over the pipe"
+   }
+  },
+  {
+   "params": {
+    "pipe": [
+     4,
+     4,
+     3,
+     3
+    ],
+    "guide": true,
+    "flags": false
+   },
+   "ask": "The pipe steps up. Dig down to the dashed line.",
+   "goal": "Two layers where the pipe is in layer 4 and one layer where it is in layer 3.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-4"
+    },
+    {
+     "do": "click",
+     "target": "#col-4"
+    }
+   ],
+   "scene": {
+    "columns": [
+     {
+      "column": 1,
+      "layersDugOut": 0,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 2,
+      "layersDugOut": 0,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 3,
+      "layersDugOut": 0,
+      "pipeIsInLayer": 3
+     },
+     {
+      "column": 4,
+      "layersDugOut": 0,
+      "pipeIsInLayer": 3
+     }
+    ],
+    "dashedLine": "drawn at the depth that leaves one layer over the pipe"
+   },
+   "proofScene": {
+    "columns": [
+     {
+      "column": 1,
+      "layersDugOut": 2,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 2,
+      "layersDugOut": 2,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 3,
+      "layersDugOut": 1,
+      "pipeIsInLayer": 3
+     },
+     {
+      "column": 4,
+      "layersDugOut": 1,
+      "pipeIsInLayer": 3
+     }
+    ],
+    "dashedLine": "drawn at the depth that leaves one layer over the pipe"
+   },
+   "missScene": {
+    "columns": [
+     {
+      "column": 1,
+      "layersDugOut": 2,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 2,
+      "layersDugOut": 2,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 3,
+      "layersDugOut": 2,
+      "pipeIsInLayer": 3
+     },
+     {
+      "column": 4,
+      "layersDugOut": 2,
+      "pipeIsInLayer": 3
+     }
+    ],
+    "dashedLine": "drawn at the depth that leaves one layer over the pipe"
+   }
+  },
+  {
+   "params": {
+    "pipe": [
+     5,
+     4,
+     3,
+     2
+    ],
+    "guide": false,
+    "flags": false
+   },
+   "ask": "No line now. Dig as deep as you can, and leave one layer of soil over the pipe.",
+   "goal": "Three, two, one and no layers: each column stops one layer above the pipe, and the last column is not dug at all.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-4"
+    }
+   ],
+   "scene": {
+    "columns": [
+     {
+      "column": 1,
+      "layersDugOut": 0,
+      "pipeIsInLayer": 5
+     },
+     {
+      "column": 2,
+      "layersDugOut": 0,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 3,
+      "layersDugOut": 0,
+      "pipeIsInLayer": 3
+     },
+     {
+      "column": 4,
+      "layersDugOut": 0,
+      "pipeIsInLayer": 2
+     }
+    ],
+    "dashedLine": "none"
+   },
+   "proofScene": {
+    "columns": [
+     {
+      "column": 1,
+      "layersDugOut": 3,
+      "pipeIsInLayer": 5
+     },
+     {
+      "column": 2,
+      "layersDugOut": 2,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 3,
+      "layersDugOut": 1,
+      "pipeIsInLayer": 3
+     },
+     {
+      "column": 4,
+      "layersDugOut": 0,
+      "pipeIsInLayer": 2
+     }
+    ],
+    "dashedLine": "none"
+   },
+   "missScene": {
+    "columns": [
+     {
+      "column": 1,
+      "layersDugOut": 4,
+      "pipeIsInLayer": 5
+     },
+     {
+      "column": 2,
+      "layersDugOut": 3,
+      "pipeIsInLayer": 4
+     },
+     {
+      "column": 3,
+      "layersDugOut": 2,
+      "pipeIsInLayer": 3
+     },
+     {
+      "column": 4,
+      "layersDugOut": 1,
+      "pipeIsInLayer": 2
+     }
+    ],
+    "dashedLine": "none"
+   }
+  },
+  {
+   "params": {
+    "pipe": [
+     4,
+     3,
+     5,
+     3
+    ],
+    "guide": false,
+    "flags": true
+   },
+   "ask": "The pipe is hidden. Each flag tells which layer it is in. Dig as deep as you can, and leave one layer over it.",
+   "goal": "Two, one, three and one layers: two less than each flag, because the pipe fills its own layer and one layer covers it.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-2",
+     "shot": "two-columns"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-4"
+    },
+    {
+     "do": "click",
+     "target": "#col-4"
+    }
+   ],
+   "scene": {
+    "columns": [
+     {
+      "column": 1,
+      "layersDugOut": 0,
+      "flagSays": 4
+     },
+     {
+      "column": 2,
+      "layersDugOut": 0,
+      "flagSays": 3
+     },
+     {
+      "column": 3,
+      "layersDugOut": 0,
+      "flagSays": 5
+     },
+     {
+      "column": 4,
+      "layersDugOut": 0,
+      "flagSays": 3
+     }
+    ],
+    "dashedLine": "none"
+   },
+   "proofScene": {
+    "columns": [
+     {
+      "column": 1,
+      "layersDugOut": 2,
+      "flagSays": 4
+     },
+     {
+      "column": 2,
+      "layersDugOut": 1,
+      "flagSays": 3
+     },
+     {
+      "column": 3,
+      "layersDugOut": 3,
+      "flagSays": 5
+     },
+     {
+      "column": 4,
+      "layersDugOut": 1,
+      "flagSays": 3
+     }
+    ],
+    "dashedLine": "none"
+   },
+   "missScene": {
+    "columns": [
+     {
+      "column": 1,
+      "layersDugOut": 3,
+      "pipeIsInLayer": 4,
+      "flagSays": 4
+     },
+     {
+      "column": 2,
+      "layersDugOut": 2,
+      "pipeIsInLayer": 3,
+      "flagSays": 3
+     },
+     {
+      "column": 3,
+      "layersDugOut": 4,
+      "pipeIsInLayer": 5,
+      "flagSays": 5
+     },
+     {
+      "column": 4,
+      "layersDugOut": 2,
+      "pipeIsInLayer": 3,
+      "flagSays": 3
+     }
+    ],
+    "dashedLine": "none"
+   }
+  }
+ ]
+}

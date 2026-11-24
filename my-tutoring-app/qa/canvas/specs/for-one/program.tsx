@@ -10,6 +10,8 @@ function Display({ params, lumina }) {
   const counts = [num(params.items, 4), num(params.items2, 5)].slice(0, stalls);
   const worth = num(params.worth, 1); // what one piece in the purse is worth (1 coin, or 10 km)
   const road = worth > 1;
+  // What one coin in a purse is worth (coin, coin2: 1, 5 or 10), so a big price is paid in stacks the child must count up.
+  const coins = [num(params.coin, 1), num(params.coin2, num(params.coin, 1))].slice(0, stalls);
   const emoji = String(params.emoji || '🍐');
   const itemName = String(params.itemName || 'pear');
   const purseSide = String(params.purseSide || 'left');
@@ -25,17 +27,17 @@ function Display({ params, lumina }) {
     const frac = (n, d) => { const g = gcd(n, d); return d / g === 1 ? String(n / g) : `${n / g}/${d / g}`; };
     const val = v => (typeof v === 'string' && v.includes('/') ? Number(v.split('/')[0]) / Number(v.split('/')[1]) : Number(v));
     if (stalls === 2) {
-      const per = totals.map((t, s) => t / counts[s]);
+      const per = totals.map((t, s) => t * coins[s] / counts[s]);
       const pick = (a, b) => (a < b ? 'first' : b < a ? 'second' : 'same');
       const key = pick(per[0], per[1]);
       const misrules = [
-        { says: pick(totals[0], totals[1]), because: 'compared the purses, the fewer coins in all, not the price of one ' + itemName },
-        { says: pick(totals[0] - counts[0], totals[1] - counts[1]), because: 'took the number of ' + itemName + 's away from the coins at each stall' },
+        { says: pick(totals[0] * coins[0], totals[1] * coins[1]), because: 'compared the purses, the fewer coins in all, not the price of one ' + itemName },
+        { says: pick(totals[0] * coins[0] - counts[0], totals[1] * coins[1] - counts[1]), because: 'took the number of ' + itemName + 's away from the coins at each stall' },
       ].filter((m, i, all) => m.says !== key && all.findIndex(x => x.says === m.says) === i);
       lumina.answer(key, misrules, ['first', 'second', 'same']);
       return;
     }
-    const total = totals[0] * worth, n = counts[0];
+    const total = totals[0] * worth * coins[0], n = counts[0];
     const key = total / n;
     const misrules = [
       { says: total - n, because: 'took the number of ' + itemName + 's away from the total instead of sharing it' },
@@ -48,7 +50,7 @@ function Display({ params, lumina }) {
   useEffect(() => {
     const fair = purse.every(p => p === 0) && onItem.every(row => row.every(c => c === row[0]));
     lumina.goal(fair);
-    const piece = road ? 'road piece of ' + worth + ' km' : 'coin';
+    const piece = road ? 'road piece of ' + worth + ' km' : coins.every(c => c === 1) ? 'coin' : coins.map(c => 'coin worth ' + c).join(' / ');
     lumina.scene({
       piece,
       thing: road ? 'hour' : itemName,
@@ -94,7 +96,7 @@ function Display({ params, lumina }) {
     const col = k % cols, row = Math.floor(k / cols);
     return { x: x0 + col * P.sx, y: y0 + row * P.sy };
   };
-  const drawPiece = (x, y, key, extra) => road ? (
+  const drawPiece = (x, y, key, extra, s = 0) => road ? (
     <g key={key} transform={`translate(${x}, ${y})`} {...extra}>
       <rect x={-P.w / 2} y={-P.h / 2} width={P.w} height={P.h} rx="5" fill="#15803d" stroke="#e2e8f0" strokeWidth="1.5" />
       <text y="5" textAnchor="middle" fontSize="14" fontWeight="600" fill="#f8fafc">{worth} km</text>
@@ -102,7 +104,9 @@ function Display({ params, lumina }) {
   ) : (
     <g key={key} transform={`translate(${x}, ${y})`} {...extra}>
       <circle r="11" fill="#fbbf24" stroke="#b45309" strokeWidth="2" />
-      <circle r="6" fill="none" stroke="#b45309" strokeWidth="1.2" opacity="0.7" />
+      {coins[s] > 1
+        ? <text y="4.5" textAnchor="middle" fontSize="12" fontWeight="700" fill="#78350f">{coins[s]}</text>
+        : <circle r="6" fill="none" stroke="#b45309" strokeWidth="1.2" opacity="0.7" />}
     </g>
   );
 
@@ -155,7 +159,7 @@ function Display({ params, lumina }) {
           <text x={px + 44} y={top + purseH - 8} textAnchor="middle" fontSize="14" fill="#cbd5e1">{road ? 'the trip' : 'purse'}</text>
           {Array.from({ length: inPurse }, (_, k) => {
             const p = pieceAt(k, cols, px + 96 + P.sx / 2 - 4, top + 20 + P.sy / 2 - 6);
-            return drawPiece(p.x, p.y, 'pp' + k, { pointerEvents: 'none' });
+            return drawPiece(p.x, p.y, 'pp' + k, { pointerEvents: 'none' }, s);
           })}
         </g>
         {Array.from({ length: counts[s] }, (_, i) => {
@@ -172,7 +176,7 @@ function Display({ params, lumina }) {
               <rect x={x + 6} y={itemsY + EMOJI_H} width={w - 12} height={trayH} rx="8" fill="none" stroke="#475569" strokeWidth="1.5" strokeDasharray="6 5" />
               {Array.from({ length: n }, (_, k) => {
                 const col = k % tc, row = Math.floor(k / tc);
-                return drawPiece(x0 + col * P.sx, itemsY + EMOJI_H + 7 + P.sy / 2 + row * sy, 'c' + k, { pointerEvents: 'none' });
+                return drawPiece(x0 + col * P.sx, itemsY + EMOJI_H + 7 + P.sy / 2 + row * sy, 'c' + k, { pointerEvents: 'none' }, s);
               })}
             </g>
           );
@@ -192,7 +196,7 @@ function Display({ params, lumina }) {
         <rect width={W} height={H} fill="#0f172a" />
         {stalls === 2 && <line x1={W / 2} y1={10} x2={W / 2} y2={H - 10} stroke="#334155" strokeWidth="2" />}
         {Array.from({ length: stalls }, (_, s) => drawStall(s))}
-        {drag && <g pointerEvents="none" opacity="0.95">{drawPiece(drag.x, drag.y, 'drag')}</g>}
+        {drag && <g pointerEvents="none" opacity="0.95">{drawPiece(drag.x, drag.y, 'drag', {}, drag.s)}</g>}
       </svg>
     </Panel>
   );

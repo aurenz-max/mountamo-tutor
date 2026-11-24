@@ -41,7 +41,6 @@ function Display({ params, lumina }) {
   const segs = line.pts.slice(0, line.closed ? undefined : -1).map((a, i) => [a, line.pts[(i + 1) % line.pts.length]]);
   const nearSeg = p => segs.reduce((b, s) => (distSeg(p, s[0], s[1]) < distSeg(p, b[0], b[1]) ? s : b), segs[0]);
 
-  // What has been done to the material.
   const [cut, setCut] = useState(false);
   const [marks, setMarks] = useState([]); // { kind, x, y, on }
   const [piece, setPiece] = useState(STAR0);
@@ -154,7 +153,6 @@ function Display({ params, lumina }) {
     });
   }, [goalMet, cut, marks, piece, joined, ring, stringEnd, threaded, ruler]);
 
-  // Tool pictures, centred on 0,0.
   const TOOL_PICS = {
     scissors: <g>
       <path d="M -12 -5 L 32 7" stroke="#e2e8f0" strokeWidth="5" strokeLinecap="round" />
@@ -288,6 +286,7 @@ function Display({ params, lumina }) {
         <rect x="330" y="291" width="22" height="49" fill="#eab308" opacity="0.6" />
         <path d="M 330 290 L 330 341" stroke="#a16207" strokeWidth="1.5" />
         {marksOn('crown')}
+        {!joined && <path d="M 341 286 L 341 342" stroke="#14532d" strokeWidth="5" />}
         {joined === 'tape' && <rect x="318" y="282" width="46" height="30" fill="rgba(226,232,240,0.6)" stroke="#94a3b8" />}
         {joined === 'glue' && <path d="M 327 262 L 327 338" stroke="rgba(255,255,255,0.85)" strokeWidth="4" strokeLinecap="round" />}
         <rect id="seam" x={SEAM.x} y={SEAM.y} width={SEAM.w} height={SEAM.h} fill="transparent" />
@@ -301,13 +300,12 @@ function Display({ params, lumina }) {
       {cut ? <g>{shadow(strip('#000'))}{strip('#facc15')}</g> : dashedLine}
       {marksOn('crown')}
       {cut && ['crown-start', 'crown-end'].map((k, i) => <g key={k} id={k} {...handlers(k)}>
-        <rect x={i ? 540 : 68} y="140" width="72" height="112" fill="transparent" />
+        <rect x={i ? 540 : 68} y="140" width="72" height="112" fill="transparent" /><circle cx={i ? 590 : 96} cy="200" r="11" fill="#be185d" stroke="#fdf2f8" strokeWidth="2" />
       </g>)}
       {h && <rect x={h.x - 22} y={h.y - 26} width="44" height="52" fill="#facc15" stroke="#a16207" strokeWidth="2" opacity="0.85" />}
     </g>;
   };
 
-  // The pictures: results only, never a tool.
   const miniStar = (cx, cy, s) => <polygon points={ptsStr(starPts(cx, cy, 26 * s, 11 * s))} fill="#fde68a" stroke="#a16207" strokeWidth="1.5" />;
   const miniTag = n => <g>
     <rect x="22" y="22" width="60" height="46" fill="#e0f2fe" stroke="#0369a1" strokeWidth="1.5" />

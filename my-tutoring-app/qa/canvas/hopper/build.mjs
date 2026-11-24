@@ -44,6 +44,12 @@ for (const file of readdirSync(join(dir, 'entries')).filter(f => f.endsWith('.js
     if (!Array.isArray(e.grades) || !e.grades.length || e.grades.some(g => !GRADES.includes(g))) bad(`grades must be from ${GRADES.join(' ')}`);
     if (!Array.isArray(e.ladder) || e.ladder.length < 3 || e.ladder.length > 5) bad('ladder must have 3-5 problems');
     if (!['S', 'M', 'L'].includes(e.size)) bad('size must be S, M or L');
+    // An Apply practice entry: the child uses a rule they were already taught, in a case the screen does not label.
+    if (e.bloom !== undefined) {
+      if (e.bloom !== 'apply') bad("bloom must be 'apply' (the only level marked so far)");
+      if (!e.knows) bad('an apply entry needs knows: the rule the child was already taught and uses here');
+      if (Array.isArray(e.ladder) && e.ladder.length < 4) bad('an apply entry needs a ladder of 4-5 problems (practice is the point)');
+    }
     if (e.sketch !== undefined) {
       const s = e.sketch;
       if (!/^<svg[^>]*viewBox=["']0 0 240 160["']/.test(s) || !/<\/svg>$/.test(s)) bad("sketch must be one <svg viewBox='0 0 240 160'>...</svg>");
@@ -68,8 +74,8 @@ for (const e of entries) {
 const bandsOf = e => Object.entries(cfg.bands).filter(([, gs]) => e.grades.some(g => gs.includes(g))).map(([b]) => b);
 const cells = [];
 for (const s of Object.keys(cfg.subjects)) for (const b of Object.keys(cfg.bands)) {
-  cells.push({ kind: 'curriculum', key: `${s}:${b}`, target: cfg.target.cell,
-    n: entries.filter(e => e.lane === 'curriculum' && e.subject === s && bandsOf(e).includes(b)).length });
+  const inCell = entries.filter(e => e.lane === 'curriculum' && e.subject === s && bandsOf(e).includes(b));
+  cells.push({ kind: 'curriculum', key: `${s}:${b}`, target: cfg.target.cell, n: inCell.length, apply: inCell.filter(e => e.bloom === 'apply').length });
 }
 for (const t of Object.keys(cfg.topics)) {
   cells.push({ kind: 'interest', key: t, target: cfg.target.topic, n: entries.filter(e => e.lane === 'interest' && e.topic === t).length });
@@ -112,4 +118,8 @@ const next = open[0] || anyOpen[0];
 const count = k => entries.filter(e => e.lane === k).length;
 console.log(`${entries.length} entries (${count('curriculum')} curriculum, ${count('interest')} interest), ${entries.filter(e => e.status !== 'idea').length} past idea, ${entries.filter(e => !e.sketch).length} without a sketch`);
 console.log(`cells full: ${cells.filter(c => c.n >= c.target).length}/${cells.length}`);
-console.log(next ? `NEXT: ${next.key} (${next.kind}, ${next.n}/${next.target})` : 'NEXT: none. Every cell is at its target: add topics or raise target in hopper.json.');
+// Apply practice has its own target per curriculum cell (cfg.target.apply), in cfg.applyOrder's subject order.
+const applyOpen = cells.filter(c => c.kind === 'curriculum' && !late(c) && c.apply < (cfg.target.apply || 0))
+  .sort((a, b) => (cfg.applyOrder || []).indexOf(a.key.split(':')[0]) - (cfg.applyOrder || []).indexOf(b.key.split(':')[0]));
+console.log(`apply practice: ${entries.filter(e => e.bloom === 'apply').length} entries; ${applyOpen[0] ? `NEXT APPLY: ${applyOpen[0].key} (${applyOpen[0].apply}/${cfg.target.apply})` : 'every curriculum cell is at its apply target'}`);
+console.log(next ? `NEXT:${next.key} (${next.kind}, ${next.n}/${next.target})` : 'NEXT: none. Every cell is at its target: add topics or raise target in hopper.json.');

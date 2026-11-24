@@ -1,0 +1,467 @@
+{
+ "id": "rise-per-run",
+ "title": "Rise and Run",
+ "serves": {
+  "grades": [
+   "8"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "place",
+   "measure"
+  ],
+  "mechanism": "slope is rise for each unit of run",
+  "summary": "The learner places two pins on a line at grid corners and counts the spaces up and across, which shows that slope is the rise for each one unit of run."
+ },
+ "request": {
+  "topic": "Slope of a line",
+  "grade": "grade 8",
+  "objective": "Find the slope of a line on a grid or from a table as the rise for each one unit of run, counting spaces between grid corners (8.EE.B.5)."
+ },
+ "source": "// Rise per run (8.EE.B.5). A line on a grid (or a table of points); the child drags pins A and B onto grid corners of\n// the line, and the run and rise steps between them are drawn with no numbers. The child counts the spaces and says the\n// slope: the rise for each one unit of run. Say and show: Check tests that both pins sit on the line at grid corners\n// (on the table problem, that the child plotted the table's line); speech carries the rule.\nfunction Display({ params, lumina }) {\n  const rise = Number(params.rise) || 3, run = Number(params.run) || 4; // the line's smallest corner-to-corner step\n  const x0 = Number(params.x0) || 0, y0 = Number(params.y0) || 0; // one grid corner the line passes through\n  const table = !!params.table, rowStep = Number(params.rowStep) || run; // table problems: x goes up by rowStep a row\n  const startA = { x: Number(params.ax) || 0, y: Number(params.ay) || 0 };\n  const startB = { x: Number(params.bx) || 0, y: Number(params.by) || 0 };\n\n  const [ptA, setPtA] = useState(startA);\n  const [ptB, setPtB] = useState(startB);\n\n  const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));\n  const fmt = (p, q) => {\n    if (q < 0) { p = -p; q = -q; }\n    const g = gcd(p, q) || 1, n = p / g, d = q / g;\n    return d === 1 ? String(n) : (n < 0 ? '-' : '') + Math.abs(n) + '/' + d;\n  };\n  const sign = rise < 0 ? -1 : 1;\n  const rows = [0, 1, 2].map(k => ({ x: x0 + k * rowStep, y: y0 + (rise * rowStep * k) / run }));\n\n  useEffect(() => {\n    const answer = fmt(rise, run);\n    const misrules = [\n      { says: fmt(run, rise), because: 'divided the run by the rise, not the rise by the run' },\n      table ? { says: fmt((rise * rowStep) / run, 1), because: 'took the rise for each row of the table, not for each one unit of x' } : null,\n      { says: fmt(rise + sign, run + 1), because: 'counted the grid corners along each step, not the spaces between them' },\n    ].filter((m, i, all) => m && m.says !== answer && all.findIndex(x => x && x.says === m.says) === i);\n    lumina.answer(answer, misrules);\n  }, []);\n\n  const onLine = p => (p.y - y0) * run === rise * (p.x - x0);\n  const same = ptA.x === ptB.x && ptA.y === ptB.y;\n  const left = ptA.x <= ptB.x ? ptA : ptB, right = ptA.x <= ptB.x ? ptB : ptA;\n\n  // The grid: x 0..8, y 0..7, 50 units a space.\n  const CELL = 50, GX = table ? 50 : 160, TOP = 24, XN = 8, YN = 7, W = 680, H = TOP + YN * CELL + 46;\n  const sx = gx => GX + gx * CELL, sy = gy => TOP + (YN - gy) * CELL;\n  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));\n\n  const corners = [];\n  for (let k = -16; k <= 16; k++) {\n    const p = { x: x0 + k * run, y: y0 + k * rise };\n    if (p.x >= 0 && p.x <= XN && p.y >= 0 && p.y <= YN) corners.push([p.x, p.y]);\n  }\n\n  useEffect(() => {\n    lumina.goal(!same && onLine(ptA) && onLine(ptB));\n    lumina.scene({\n      ...(table\n        ? { tableRows: rows.map(r => `x ${r.x}, y ${r.y}`), lineDrawn: 'the line through your two pins' }\n        : { lineCrossesGridCornersAt: corners.map(c => `(${c[0]}, ${c[1]})`) }),\n      pinA: `(${ptA.x}, ${ptA.y})`,\n      pinB: `(${ptB.x}, ${ptB.y})`,\n      stepsDrawn: same ? 'none: the pins are on one corner' : left.x === right.x ? 'only a rise: the pins are one above the other' : 'a run to the right, then a rise or a fall, with no numbers',\n    });\n  }, [ptA, ptB]);\n\n  const svgRef = useRef(null);\n  const holding = useRef(null);\n  const grab = key => e => { holding.current = key; e.currentTarget.setPointerCapture(e.pointerId); };\n  const move = e => {\n    if (!holding.current || !svgRef.current) return;\n    const p = svgPoint(svgRef.current, e);\n    const g = { x: clamp(Math.round((p.x - GX) / CELL), 0, XN), y: clamp(Math.round(YN - (p.y - TOP) / CELL), 0, YN) };\n    (holding.current === 'A' ? setPtA : setPtB)(g);\n  };\n  const drop = () => { holding.current = null; };\n\n  // The line: given (the line problems) or through the child's pins (the table problem). Clipped to the grid.\n  const through = (p, q) => {\n    if (p.x === q.x) return p.y === q.y ? null : { x1: sx(p.x), y1: sy(0), x2: sx(p.x), y2: sy(YN) };\n    const m = (q.y - p.y) / (q.x - p.x), b = p.y - m * p.x;\n    return { x1: sx(-1), y1: sy(m * -1 + b), x2: sx(XN + 1), y2: sy(m * (XN + 1) + b) };\n  };\n  const line = table ? through(ptA, ptB) : through({ x: x0, y: y0 }, { x: x0 + run, y: y0 + rise });\n\n  const pin = (id, key, p, fill, name) => (\n    <g id={id} onPointerDown={grab(key)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>\n      <circle cx={sx(p.x)} cy={sy(p.y)} r=\"24\" fill={fill} opacity=\"0.22\" />\n      <circle cx={sx(p.x)} cy={sy(p.y)} r=\"10\" fill={fill} stroke=\"#f8fafc\" strokeWidth=\"2.5\" />\n      <text x={sx(p.x) + 16} y={sy(p.y) - 14} fontSize=\"18\" fontWeight=\"700\" fill={fill}>{name}</text>\n    </g>\n  );\n\n  return (\n    <Panel title={table ? 'Table to Line' : 'Rise and Run'} caption=\"Drag pin A and pin B onto grid corners.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={drop}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <defs>\n          <clipPath id=\"grid-clip\"><rect x={sx(0)} y={sy(YN)} width={XN * CELL} height={YN * CELL} /></clipPath>\n        </defs>\n        {Array.from({ length: XN + 1 }, (_, i) => (\n          <g key={'x' + i}>\n            <line x1={sx(i)} y1={sy(0)} x2={sx(i)} y2={sy(YN)} stroke={i === 0 ? '#64748b' : '#334155'} strokeWidth={i === 0 ? 2.5 : 1.2} />\n            <text x={sx(i)} y={sy(0) + 26} textAnchor=\"middle\" fontSize=\"15\" fill=\"#94a3b8\">{i}</text>\n          </g>\n        ))}\n        {Array.from({ length: YN + 1 }, (_, i) => (\n          <g key={'y' + i}>\n            <line x1={sx(0)} y1={sy(i)} x2={sx(XN)} y2={sy(i)} stroke={i === 0 ? '#64748b' : '#334155'} strokeWidth={i === 0 ? 2.5 : 1.2} />\n            <text x={sx(0) - 14} y={sy(i) + 5} textAnchor=\"end\" fontSize=\"15\" fill=\"#94a3b8\">{i}</text>\n          </g>\n        ))}\n\n        {line && <line {...line} stroke=\"#cbd5e1\" strokeWidth=\"3.5\" strokeLinecap=\"round\" clipPath=\"url(#grid-clip)\" />}\n\n        {!same && left.x !== right.x && (\n          <g>\n            <line x1={sx(left.x)} y1={sy(left.y)} x2={sx(right.x)} y2={sy(left.y)} stroke=\"#22d3ee\" strokeWidth=\"5\" strokeLinecap=\"round\" />\n            <line x1={sx(right.x)} y1={sy(left.y)} x2={sx(right.x)} y2={sy(right.y)} stroke=\"#fbbf24\" strokeWidth=\"5\" strokeLinecap=\"round\" />\n          </g>\n        )}\n\n        {table && (\n          <g>\n            <rect x=\"500\" y={TOP + 40} width=\"150\" height=\"196\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n            <text x=\"545\" y={TOP + 76} textAnchor=\"middle\" fontSize=\"20\" fontWeight=\"700\" fill=\"#cbd5e1\">x</text>\n            <text x=\"605\" y={TOP + 76} textAnchor=\"middle\" fontSize=\"20\" fontWeight=\"700\" fill=\"#cbd5e1\">y</text>\n            <line x1=\"512\" y1={TOP + 90} x2=\"638\" y2={TOP + 90} stroke=\"#475569\" strokeWidth=\"2\" />\n            <line x1=\"575\" y1={TOP + 52} x2=\"575\" y2={TOP + 224} stroke=\"#475569\" strokeWidth=\"2\" />\n            {rows.map((r, i) => (\n              <g key={i}>\n                <text x=\"545\" y={TOP + 128 + i * 42} textAnchor=\"middle\" fontSize=\"22\" fill=\"#e2e8f0\">{r.x}</text>\n                <text x=\"605\" y={TOP + 128 + i * 42} textAnchor=\"middle\" fontSize=\"22\" fill=\"#e2e8f0\">{r.y}</text>\n              </g>\n            ))}\n          </g>\n        )}\n\n        {pin('pin-a', 'A', ptA, '#f472b6', 'A')}\n        {pin('pin-b', 'B', ptB, '#818cf8', 'B')}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "rise": 3,
+    "run": 4,
+    "x0": 0,
+    "y0": 1,
+    "ax": 1,
+    "ay": 5,
+    "bx": 6,
+    "by": 2
+   },
+   "ask": "Put pin A and pin B on the line where it crosses grid corners. What is the slope of the line?",
+   "goal": "Both pins sit on grid corners of the line y = 3/4 x + 1; the slope is 3/4.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pin-a",
+     "dx": -49,
+     "dy": 196
+    },
+    {
+     "do": "drag",
+     "target": "#pin-b",
+     "dx": -98,
+     "dy": -98
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pin-a",
+     "dx": -49,
+     "dy": 196
+    },
+    {
+     "do": "drag",
+     "target": "#pin-b",
+     "dx": -49,
+     "dy": -98
+    }
+   ],
+   "scene": {
+    "lineCrossesGridCornersAt": [
+     "(0, 1)",
+     "(4, 4)",
+     "(8, 7)"
+    ],
+    "pinA": "(1, 5)",
+    "pinB": "(6, 2)",
+    "stepsDrawn": "a run to the right, then a rise or a fall, with no numbers"
+   },
+   "proofScene": {
+    "lineCrossesGridCornersAt": [
+     "(0, 1)",
+     "(4, 4)",
+     "(8, 7)"
+    ],
+    "pinA": "(0, 1)",
+    "pinB": "(4, 4)",
+    "stepsDrawn": "a run to the right, then a rise or a fall, with no numbers"
+   },
+   "missScene": {
+    "lineCrossesGridCornersAt": [
+     "(0, 1)",
+     "(4, 4)",
+     "(8, 7)"
+    ],
+    "pinA": "(0, 1)",
+    "pinB": "(5, 4)",
+    "stepsDrawn": "a run to the right, then a rise or a fall, with no numbers"
+   },
+   "spoken": {
+    "answer": "3/4",
+    "misrules": [
+     {
+      "says": "4/3",
+      "because": "divided the run by the rise, not the rise by the run"
+     },
+     {
+      "says": "4/5",
+      "because": "counted the grid corners along each step, not the spaces between them"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "rise": 2,
+    "run": 1,
+    "x0": 1,
+    "y0": 0,
+    "ax": 5,
+    "ay": 1,
+    "bx": 7,
+    "by": 6
+   },
+   "ask": "Here is a new line. Put both pins on it at grid corners. What is its slope?",
+   "goal": "Both pins sit on grid corners of the line y = 2x - 2; the slope is 2.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pin-a",
+     "dx": -147,
+     "dy": -49
+    },
+    {
+     "do": "drag",
+     "target": "#pin-b",
+     "dx": -147,
+     "dy": 0
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pin-a",
+     "dx": -147,
+     "dy": -49
+    },
+    {
+     "do": "drag",
+     "target": "#pin-b",
+     "dx": -49,
+     "dy": 0
+    }
+   ],
+   "scene": {
+    "lineCrossesGridCornersAt": [
+     "(1, 0)",
+     "(2, 2)",
+     "(3, 4)",
+     "(4, 6)"
+    ],
+    "pinA": "(5, 1)",
+    "pinB": "(7, 6)",
+    "stepsDrawn": "a run to the right, then a rise or a fall, with no numbers"
+   },
+   "proofScene": {
+    "lineCrossesGridCornersAt": [
+     "(1, 0)",
+     "(2, 2)",
+     "(3, 4)",
+     "(4, 6)"
+    ],
+    "pinA": "(2, 2)",
+    "pinB": "(4, 6)",
+    "stepsDrawn": "a run to the right, then a rise or a fall, with no numbers"
+   },
+   "missScene": {
+    "lineCrossesGridCornersAt": [
+     "(1, 0)",
+     "(2, 2)",
+     "(3, 4)",
+     "(4, 6)"
+    ],
+    "pinA": "(2, 2)",
+    "pinB": "(6, 6)",
+    "stepsDrawn": "a run to the right, then a rise or a fall, with no numbers"
+   },
+   "spoken": {
+    "answer": "2",
+    "misrules": [
+     {
+      "says": "1/2",
+      "because": "divided the run by the rise, not the rise by the run"
+     },
+     {
+      "says": "3/2",
+      "because": "counted the grid corners along each step, not the spaces between them"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "rise": 1,
+    "run": 2,
+    "x0": 0,
+    "y0": 1,
+    "ax": 1,
+    "ay": 5,
+    "bx": 5,
+    "by": 1
+   },
+   "ask": "This line is the last one turned over. Put both pins on it at grid corners. What is its slope?",
+   "goal": "Both pins sit on grid corners of the line y = 1/2 x + 1; the slope is 1/2.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pin-a",
+     "dx": 49,
+     "dy": 147
+    },
+    {
+     "do": "drag",
+     "target": "#pin-b",
+     "dx": 49,
+     "dy": -147
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pin-a",
+     "dx": 49,
+     "dy": 147
+    },
+    {
+     "do": "drag",
+     "target": "#pin-b",
+     "dx": -98,
+     "dy": -147
+    }
+   ],
+   "scene": {
+    "lineCrossesGridCornersAt": [
+     "(0, 1)",
+     "(2, 2)",
+     "(4, 3)",
+     "(6, 4)",
+     "(8, 5)"
+    ],
+    "pinA": "(1, 5)",
+    "pinB": "(5, 1)",
+    "stepsDrawn": "a run to the right, then a rise or a fall, with no numbers"
+   },
+   "proofScene": {
+    "lineCrossesGridCornersAt": [
+     "(0, 1)",
+     "(2, 2)",
+     "(4, 3)",
+     "(6, 4)",
+     "(8, 5)"
+    ],
+    "pinA": "(2, 2)",
+    "pinB": "(6, 4)",
+    "stepsDrawn": "a run to the right, then a rise or a fall, with no numbers"
+   },
+   "missScene": {
+    "lineCrossesGridCornersAt": [
+     "(0, 1)",
+     "(2, 2)",
+     "(4, 3)",
+     "(6, 4)",
+     "(8, 5)"
+    ],
+    "pinA": "(2, 2)",
+    "pinB": "(3, 4)",
+    "stepsDrawn": "a run to the right, then a rise or a fall, with no numbers"
+   },
+   "spoken": {
+    "answer": "1/2",
+    "misrules": [
+     {
+      "says": "2",
+      "because": "divided the run by the rise, not the rise by the run"
+     },
+     {
+      "says": "2/3",
+      "because": "counted the grid corners along each step, not the spaces between them"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "rise": -2,
+    "run": 3,
+    "x0": 0,
+    "y0": 6,
+    "ax": 1,
+    "ay": 1,
+    "bx": 7,
+    "by": 6
+   },
+   "ask": "Put both pins on this line at grid corners. What is its slope?",
+   "goal": "Both pins sit on grid corners of the line y = -2/3 x + 6; the slope is -2/3.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pin-a",
+     "dx": 98,
+     "dy": -147
+    },
+    {
+     "do": "drag",
+     "target": "#pin-b",
+     "dx": -49,
+     "dy": 196
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pin-a",
+     "dx": 98,
+     "dy": -147
+    },
+    {
+     "do": "drag",
+     "target": "#pin-b",
+     "dx": -98,
+     "dy": 245
+    }
+   ],
+   "scene": {
+    "lineCrossesGridCornersAt": [
+     "(0, 6)",
+     "(3, 4)",
+     "(6, 2)"
+    ],
+    "pinA": "(1, 1)",
+    "pinB": "(7, 6)",
+    "stepsDrawn": "a run to the right, then a rise or a fall, with no numbers"
+   },
+   "proofScene": {
+    "lineCrossesGridCornersAt": [
+     "(0, 6)",
+     "(3, 4)",
+     "(6, 2)"
+    ],
+    "pinA": "(3, 4)",
+    "pinB": "(6, 2)",
+    "stepsDrawn": "a run to the right, then a rise or a fall, with no numbers"
+   },
+   "missScene": {
+    "lineCrossesGridCornersAt": [
+     "(0, 6)",
+     "(3, 4)",
+     "(6, 2)"
+    ],
+    "pinA": "(3, 4)",
+    "pinB": "(5, 1)",
+    "stepsDrawn": "a run to the right, then a rise or a fall, with no numbers"
+   },
+   "spoken": {
+    "answer": "-2/3",
+    "misrules": [
+     {
+      "says": "-3/2",
+      "because": "divided the run by the rise, not the rise by the run"
+     },
+     {
+      "says": "-3/4",
+      "because": "counted the grid corners along each step, not the spaces between them"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "rise": 3,
+    "run": 2,
+    "x0": 0,
+    "y0": 1,
+    "table": true,
+    "rowStep": 2,
+    "ax": 5,
+    "ay": 2,
+    "bx": 7,
+    "by": 4
+   },
+   "ask": "The table gives points on a line. Plot two of them with the pins. What is the slope of the line?",
+   "goal": "Both pins sit on points of the table's line y = 3/2 x + 1; the slope is 3/2.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pin-a",
+     "dx": -245,
+     "dy": 49
+    },
+    {
+     "do": "drag",
+     "target": "#pin-b",
+     "dx": -245,
+     "dy": 0
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pin-a",
+     "dx": -245,
+     "dy": 49
+    },
+    {
+     "do": "drag",
+     "target": "#pin-b",
+     "dx": -294,
+     "dy": 0
+    }
+   ],
+   "scene": {
+    "tableRows": [
+     "x 0, y 1",
+     "x 2, y 4",
+     "x 4, y 7"
+    ],
+    "lineDrawn": "the line through your two pins",
+    "pinA": "(5, 2)",
+    "pinB": "(7, 4)",
+    "stepsDrawn": "a run to the right, then a rise or a fall, with no numbers"
+   },
+   "proofScene": {
+    "tableRows": [
+     "x 0, y 1",
+     "x 2, y 4",
+     "x 4, y 7"
+    ],
+    "lineDrawn": "the line through your two pins",
+    "pinA": "(0, 1)",
+    "pinB": "(2, 4)",
+    "stepsDrawn": "a run to the right, then a rise or a fall, with no numbers"
+   },
+   "missScene": {
+    "tableRows": [
+     "x 0, y 1",
+     "x 2, y 4",
+     "x 4, y 7"
+    ],
+    "lineDrawn": "the line through your two pins",
+    "pinA": "(0, 1)",
+    "pinB": "(1, 4)",
+    "stepsDrawn": "a run to the right, then a rise or a fall, with no numbers"
+   },
+   "spoken": {
+    "answer": "3/2",
+    "misrules": [
+     {
+      "says": "2/3",
+      "because": "divided the run by the rise, not the rise by the run"
+     },
+     {
+      "says": "3",
+      "because": "took the rise for each row of the table, not for each one unit of x"
+     },
+     {
+      "says": "4/3",
+      "because": "counted the grid corners along each step, not the spaces between them"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -97,11 +97,14 @@ function Display({ params, lumina }) {
   const rx = sliding ? roverX - 30 * ((t - 0.85) / 0.15) : roverX;
   const sank = run && run.why.startsWith('sank') && t > 0.85 ? 8 : 0;
 
+  const costWith = (k, id) => { const n = { ...fit, [k]: id }; return find('body', n.body).cost + find('wheels', n.wheels).cost + find('battery', n.battery).cost; };
   const card = (k, p, x, y) => {
     const on = fit[k] === p.id;
+    // A card that would go over the coins with the parts now fitted is dimmed and cannot be picked up.
+    const tooDear = coins > 0 && costWith(k, p.id) > coins;
     return (
-      <g key={k + p.id} id={'part-' + k + '-' + p.id} style={{ cursor: 'grab', touchAction: 'none' }}
-        onPointerDown={(e) => { e.preventDefault(); const q = svgPoint(e.currentTarget.ownerSVGElement, e); setHeld({ k, id: p.id, icon: p.icon, x: q.x, y: q.y }); }}>
+      <g key={k + p.id} id={'part-' + k + '-' + p.id} opacity={tooDear ? 0.35 : 1} style={{ cursor: tooDear ? 'default' : 'grab', touchAction: 'none' }}
+        onPointerDown={(e) => { e.preventDefault(); if (tooDear) return; const q = svgPoint(e.currentTarget.ownerSVGElement, e); setHeld({ k, id: p.id, icon: p.icon, x: q.x, y: q.y }); }}>
         <rect x={x} y={y} width="100" height="86" rx="12" fill={on ? '#334155' : '#1e293b'} stroke={on ? '#94a3b8' : '#475569'} strokeWidth={on ? 3 : 2} />
         <text x={x + 50} y={y + 26} fontSize="22" textAnchor="middle">{p.icon}</text>
         <text x={x + 50} y={y + 45} fill="#e2e8f0" fontSize="13" fontWeight="600" textAnchor="middle">{p.name}</text>
@@ -150,9 +153,16 @@ function Display({ params, lumina }) {
         <line x1={CX1 + 14} y1={CY} x2={CX1 + 14} y2={CY - 50} stroke="#e2e8f0" strokeWidth="3" />
         <path d={'M ' + (CX1 + 14) + ' ' + (CY - 50) + ' l 22 8 l -22 8 Z'} fill="#f472b6" />
         <g transform={'translate(0,' + sank + ')'}>{rover(rx, groundY(rx), 0.75)}</g>
+        {/* Crates the body cannot hold stay on the ground: at the start of the course and beside the rover in the bay. */}
+        {Array.from({ length: crates - carried }, (_, i) => (
+          <rect key={'left' + i} x={CX0 + 30 + i * 12} y={CY - 10} width="10" height="10" fill="#d97706" stroke="#78350f" strokeWidth="1" />
+        ))}
 
         <rect id="rover-bay" x="18" y="228" width="290" height="190" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" strokeDasharray={held ? '6 5' : undefined} />
         {rover(163, 360, 2.2)}
+        {Array.from({ length: crates - carried }, (_, i) => (
+          <rect key={'bayleft' + i} x={270 - i * 28} y={336} width="24" height="24" fill="#d97706" stroke="#78350f" strokeWidth="2" />
+        ))}
         <text x="163" y="404" fill="#cbd5e1" fontSize="14" textAnchor="middle">{crates === 1 ? '1 crate to deliver' : crates + ' crates to deliver'}</text>
 
         {['body', 'wheels', 'battery'].map((k, r) => PARTS[k].map((p, c) => card(k, p, 332 + c * 110, 222 + r * 96)))}
@@ -165,7 +175,7 @@ function Display({ params, lumina }) {
         {coins > 0 && (
           <g>
             <rect x="162" y="436" width="146" height="56" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-            <text x="176" y="460" fill="#cbd5e1" fontSize="13" fontWeight="600">coins left</text>
+            <text x="176" y="460" fill="#cbd5e1" fontSize="13" fontWeight="600">{'coins left: ' + Math.max(0, coins - cost)}</text>
             {Array.from({ length: Math.max(0, coins - cost) }, (_, i) => <text key={i} x={178 + i * 18} y="484" fontSize="16">🪙</text>)}
           </g>
         )}

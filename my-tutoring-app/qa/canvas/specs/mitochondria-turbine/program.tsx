@@ -48,17 +48,19 @@ function Display({ params, lumina }) {
   useEffect(() => {
     if (!leak) return;
     const interval = setInterval(() => {
+      // Faster than any child can pump: with the hole open the space never fills enough to drive the turbine.
       setReservoirProtons((r) => {
         if (r <= 0) return r;
-        setMatrixProtons((m) => Math.min(14, m + 1));
-        return r - 1;
+        const out = Math.min(2, r);
+        setMatrixProtons((m) => Math.min(14, m + out));
+        return r - out;
       });
-    }, 800);
+    }, 250);
     return () => clearInterval(interval);
   }, [leak]);
 
   const handlePump = () => {
-    if (matrixProtons <= 1) return;
+    if (matrixProtons <= 0) return;
     setPumpFlash(true);
     setTimeout(() => setPumpFlash(false), 200);
     setMatrixProtons((m) => m - 1);
@@ -118,7 +120,7 @@ function Display({ params, lumina }) {
             <text x="215" y="162" fill="#67e8f9" fontSize="13" fontWeight="bold">INNER MEMBRANE</text>
             <text x="48" y="325" fill="#94a3b8" fontSize="13" fontWeight="bold">MATRIX</text>
 
-            <g id="btn-pump" transform="translate(115, 110)" style={{ cursor: 'pointer' }} onClick={handlePump}>
+            <g id="btn-pump" transform="translate(115, 110)" opacity={matrixProtons > 0 ? 1 : 0.45} style={{ cursor: matrixProtons > 0 ? 'pointer' : 'default' }} onClick={handlePump}>
               <rect x="-68" y="-32" width="136" height="76" rx="8" fill={pumpFlash ? '#f59e0b' : '#b45309'} stroke="#fbbf24" strokeWidth="2" />
               <text x="0" y="-9" textAnchor="middle" fill="#ffffff" fontSize="14" fontWeight="bold">H⁺ PUMP</text>
               <text x="0" y="10" textAnchor="middle" fill="#fef3c7" fontSize="13">runs on food energy</text>

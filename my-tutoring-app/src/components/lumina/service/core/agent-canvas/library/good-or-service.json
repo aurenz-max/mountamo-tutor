@@ -1,0 +1,904 @@
+{
+ "id": "good-or-service",
+ "title": "Main Street",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "sort",
+   "count"
+  ],
+  "mechanism": "a good is a thing; a service is work",
+  "summary": "The learner taps every service on a street of shops and workers, which shows that a good is a thing and a service is work done for you."
+ },
+ "request": {
+  "topic": "Goods and services on a street",
+  "grade": "kindergarten",
+  "objective": "Tell goods (things people buy) from services (work someone does for you) on a street of shops and workers, and count the services."
+ },
+ "source": "// Good or service (K social studies). A street of shops and workers on both sides of a road. Each place is drawn\n// as pictures only: a good is a thing on a shelf (bread, apples, a pizza); a service is a worker doing a job for\n// someone (cutting hair, driving a bus, bringing a pizza to a house). No word, label or colour says which is which:\n// awning colours go by position, and every place has one big and one small picture.\n// The child taps every service; a tapped place gets a cyan outline (their own mark) and a second tap takes it off.\n// Goal: exactly the services are picked. The said answer is how many services the street has.\n// Params: places (6 or 7 kinds from KINDS, top row first; 6 = 3 + 3, 7 = 4 + 3).\nfunction Display({ params, lumina }) {\n  const KINDS = {\n    // goods: things on a shelf you take home\n    bread: { good: true, big: '🍞', small: '🥖', says: 'loaves of bread on a shelf' },\n    apples: { good: true, big: '🍎', small: '🍏', says: 'a crate of apples' },\n    teddy: { good: true, big: '🧸', small: '🧸', says: 'teddy bears on a shelf' },\n    balloons: { good: true, big: '🎈', small: '🎈', says: 'balloons on strings' },\n    shoes: { good: true, big: '👟', small: '👞', says: 'shoes on a rack' },\n    flowers: { good: true, big: '💐', small: '🌷', says: 'flowers in buckets' },\n    books: { good: true, big: '📚', small: '📕', says: 'a pile of books' },\n    carrots: { good: true, big: '🥕', small: '🥬', says: 'carrots and lettuce in a box' },\n    icecream: { good: true, big: '🍦', small: '🍨', says: 'ice cream cones' },\n    pizza: { good: true, big: '🍕', small: '📦', says: 'a pizza on the counter, with a pizza box' },\n    medicine: { good: true, big: '💊', small: '🧴', says: 'medicine bottles and pills on a shelf' },\n    // services: a worker doing a job for someone\n    haircut: { good: false, big: '💇', small: '✂️', says: 'a barber cutting a child’s hair with scissors' },\n    carwash: { good: false, big: '🚗', small: '🧽', who: '🧑', says: 'a worker washing a car with a sponge' },\n    busride: { good: false, big: '🚌', small: '🧒', who: '🧑', says: 'a bus driver beside the bus, giving a child a ride' },\n    shoerepair: { good: false, big: '👞', small: '🔨', who: '🧑‍🔧', says: 'a worker fixing a shoe with a hammer' },\n    painter: { good: false, big: '🏠', small: '🖌️', who: '🧑‍🎨', says: 'a painter painting a house with a paintbrush' },\n    delivery: { good: false, big: '🛵', small: '🍕', who: '🧑', says: 'a scooter rider bringing a pizza to someone' },\n    doctor: { good: false, big: '🧑‍⚕️', small: '🩺', says: 'a doctor checking a sick child with a stethoscope' },\n  };\n  const DEFAULT = ['bread', 'haircut', 'apples', 'teddy', 'balloons', 'carwash'];\n  const places = (Array.isArray(params.places) ? params.places : DEFAULT).filter(k => KINDS[k]).slice(0, 7);\n  const list = places.length >= 6 ? places : DEFAULT;\n  const n = list.length;\n  const topCount = n === 7 ? 4 : 3;\n\n  const services = list.filter(k => !KINDS[k].good).length;\n  const goods = n - services;\n\n  // The said answer: how many services. Same whatever the child taps.\n  useEffect(() => {\n    const misrules = [\n      { says: goods, because: 'thinks only things you can hold are bought, so counts the goods' },\n      { says: n, because: 'counts every shop on the street, goods and services alike' },\n    ].filter((m, i, a) => m.says !== services && a.findIndex(x => x.says === m.says) === i);\n    lumina.answer(services, misrules);\n  }, []);\n\n  const [picked, setPicked] = useState(() => list.map(() => false));\n  const met = list.every((k, i) => picked[i] === !KINDS[k].good);\n\n  const whereOf = i => {\n    const top = i < topCount;\n    const col = top ? i : i - topCount;\n    const ord = ['first', 'second', 'third', 'fourth'][col];\n    return `${top ? 'top' : 'bottom'} row, ${ord} from the left`;\n  };\n\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({\n      street: 'a street with shops and workers on both sides of a road',\n      places: list.map((k, i) => ({ where: whereOf(i), picture: KINDS[k].says, tapped: picked[i] })),\n    });\n  }, [picked]);\n\n  // ---------- layout ----------\n  const W = 680, H = 420;\n  const CW = 150, CH = 146, GAP = 14;\n  const rowX = count => (W - (count * CW + (count - 1) * GAP)) / 2;\n  const TOP_Y = 26, BOT_Y = 252;\n  const pos = i => {\n    const top = i < topCount;\n    const col = top ? i : i - topCount;\n    const count = top ? topCount : n - topCount;\n    return { x: rowX(count) + col * (CW + GAP), y: top ? TOP_Y : BOT_Y };\n  };\n  const AWNING = ['#b91c1c', '#1d4ed8', '#15803d', '#c2410c', '#7c3aed', '#0e7490', '#a16207'];\n\n  const toggle = i => setPicked(p => p.map((v, j) => (j === i ? !v : v)));\n\n  const place = (k, i) => {\n    const { x, y } = pos(i);\n    const kind = KINDS[k];\n    const on = picked[i];\n    const stripes = [0, 1, 2, 3].map(s => (\n      <rect key={s} x={x + 8 + s * 28 + 14} y={y} width=\"14\" height=\"24\" fill=\"#f1f5f9\" opacity=\"0.85\" />\n    ));\n    return (\n      <g key={i} id={`place-${i + 1}`} onClick={() => toggle(i)} style={{ cursor: 'pointer' }}>\n        <rect x={x} y={y} width={CW} height={CH} rx=\"12\" fill={on ? '#334155' : '#1e293b'} stroke=\"#64748b\" strokeWidth=\"2\" />\n        <rect x={x + 8} y={y} width={CW - 16} height=\"24\" rx=\"4\" fill={AWNING[i % AWNING.length]} />\n        {stripes}\n        <path d={`M ${x + 8} ${y + 24} ${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(s => `q 7.4 10 14.9 0`).join(' ')}`} fill={AWNING[i % AWNING.length]} />\n        {kind.who && <text x={x + 26} y={y + 106} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"32\">{kind.who}</text>}\n        <text x={x + (kind.who ? 74 : 62)} y={y + 92} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"58\">{kind.big}</text>\n        <text x={x + (kind.who ? 124 : 116)} y={y + 112} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"34\">{kind.small}</text>\n        <rect x={x + 10} y={y + CH - 10} width={CW - 20} height=\"4\" rx=\"2\" fill=\"#475569\" />\n        {on && <rect x={x - 5} y={y - 5} width={CW + 10} height={CH + 10} rx=\"16\" fill=\"none\" stroke=\"#22d3ee\" strokeWidth=\"5\" />}\n      </g>\n    );\n  };\n\n  return (\n    <Panel title=\"Main Street\" caption=\"Tap a picture to pick it. Tap it again to put it back.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {/* the road between the two rows */}\n        <rect x=\"0\" y=\"186\" width={W} height=\"54\" fill=\"#1f2937\" />\n        <line x1=\"0\" y1=\"213\" x2={W} y2=\"213\" stroke=\"#fbbf24\" strokeWidth=\"3\" strokeDasharray=\"22 16\" opacity=\"0.7\" />\n        <rect x=\"0\" y=\"180\" width={W} height=\"6\" fill=\"#475569\" />\n        <rect x=\"0\" y=\"240\" width={W} height=\"6\" fill=\"#475569\" />\n        {list.map((k, i) => place(k, i))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "places": [
+     "bread",
+     "haircut",
+     "apples",
+     "teddy",
+     "balloons",
+     "carwash"
+    ]
+   },
+   "ask": "Tap every service on this street. How many services are there?",
+   "goal": "The haircut and the car wash are picked, and none of the goods.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#place-2"
+    },
+    {
+     "do": "click",
+     "target": "#place-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#place-1"
+    },
+    {
+     "do": "click",
+     "target": "#place-3"
+    },
+    {
+     "do": "click",
+     "target": "#place-4"
+    },
+    {
+     "do": "click",
+     "target": "#place-5"
+    }
+   ],
+   "scene": {
+    "street": "a street with shops and workers on both sides of a road",
+    "places": [
+     {
+      "where": "top row, first from the left",
+      "picture": "loaves of bread on a shelf",
+      "tapped": false
+     },
+     {
+      "where": "top row, second from the left",
+      "picture": "a barber cutting a child’s hair with scissors",
+      "tapped": false
+     },
+     {
+      "where": "top row, third from the left",
+      "picture": "a crate of apples",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, first from the left",
+      "picture": "teddy bears on a shelf",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, second from the left",
+      "picture": "balloons on strings",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, third from the left",
+      "picture": "a worker washing a car with a sponge",
+      "tapped": false
+     }
+    ]
+   },
+   "proofScene": {
+    "street": "a street with shops and workers on both sides of a road",
+    "places": [
+     {
+      "where": "top row, first from the left",
+      "picture": "loaves of bread on a shelf",
+      "tapped": false
+     },
+     {
+      "where": "top row, second from the left",
+      "picture": "a barber cutting a child’s hair with scissors",
+      "tapped": true
+     },
+     {
+      "where": "top row, third from the left",
+      "picture": "a crate of apples",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, first from the left",
+      "picture": "teddy bears on a shelf",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, second from the left",
+      "picture": "balloons on strings",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, third from the left",
+      "picture": "a worker washing a car with a sponge",
+      "tapped": true
+     }
+    ]
+   },
+   "missScene": {
+    "street": "a street with shops and workers on both sides of a road",
+    "places": [
+     {
+      "where": "top row, first from the left",
+      "picture": "loaves of bread on a shelf",
+      "tapped": true
+     },
+     {
+      "where": "top row, second from the left",
+      "picture": "a barber cutting a child’s hair with scissors",
+      "tapped": false
+     },
+     {
+      "where": "top row, third from the left",
+      "picture": "a crate of apples",
+      "tapped": true
+     },
+     {
+      "where": "bottom row, first from the left",
+      "picture": "teddy bears on a shelf",
+      "tapped": true
+     },
+     {
+      "where": "bottom row, second from the left",
+      "picture": "balloons on strings",
+      "tapped": true
+     },
+     {
+      "where": "bottom row, third from the left",
+      "picture": "a worker washing a car with a sponge",
+      "tapped": false
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 2,
+    "misrules": [
+     {
+      "says": 4,
+      "because": "thinks only things you can hold are bought, so counts the goods"
+     },
+     {
+      "says": 6,
+      "because": "counts every shop on the street, goods and services alike"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "places": [
+     "flowers",
+     "busride",
+     "shoes",
+     "shoerepair",
+     "painter",
+     "books",
+     "haircut"
+    ]
+   },
+   "ask": "Tap every service on this street. How many services are there?",
+   "goal": "The bus ride, the shoe repair, the painter and the haircut are picked, and none of the goods.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#place-2"
+    },
+    {
+     "do": "click",
+     "target": "#place-4"
+    },
+    {
+     "do": "click",
+     "target": "#place-5"
+    },
+    {
+     "do": "click",
+     "target": "#place-7"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#place-1"
+    },
+    {
+     "do": "click",
+     "target": "#place-3"
+    },
+    {
+     "do": "click",
+     "target": "#place-6"
+    }
+   ],
+   "scene": {
+    "street": "a street with shops and workers on both sides of a road",
+    "places": [
+     {
+      "where": "top row, first from the left",
+      "picture": "flowers in buckets",
+      "tapped": false
+     },
+     {
+      "where": "top row, second from the left",
+      "picture": "a bus driver beside the bus, giving a child a ride",
+      "tapped": false
+     },
+     {
+      "where": "top row, third from the left",
+      "picture": "shoes on a rack",
+      "tapped": false
+     },
+     {
+      "where": "top row, fourth from the left",
+      "picture": "a worker fixing a shoe with a hammer",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, first from the left",
+      "picture": "a painter painting a house with a paintbrush",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, second from the left",
+      "picture": "a pile of books",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, third from the left",
+      "picture": "a barber cutting a child’s hair with scissors",
+      "tapped": false
+     }
+    ]
+   },
+   "proofScene": {
+    "street": "a street with shops and workers on both sides of a road",
+    "places": [
+     {
+      "where": "top row, first from the left",
+      "picture": "flowers in buckets",
+      "tapped": false
+     },
+     {
+      "where": "top row, second from the left",
+      "picture": "a bus driver beside the bus, giving a child a ride",
+      "tapped": true
+     },
+     {
+      "where": "top row, third from the left",
+      "picture": "shoes on a rack",
+      "tapped": false
+     },
+     {
+      "where": "top row, fourth from the left",
+      "picture": "a worker fixing a shoe with a hammer",
+      "tapped": true
+     },
+     {
+      "where": "bottom row, first from the left",
+      "picture": "a painter painting a house with a paintbrush",
+      "tapped": true
+     },
+     {
+      "where": "bottom row, second from the left",
+      "picture": "a pile of books",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, third from the left",
+      "picture": "a barber cutting a child’s hair with scissors",
+      "tapped": true
+     }
+    ]
+   },
+   "missScene": {
+    "street": "a street with shops and workers on both sides of a road",
+    "places": [
+     {
+      "where": "top row, first from the left",
+      "picture": "flowers in buckets",
+      "tapped": true
+     },
+     {
+      "where": "top row, second from the left",
+      "picture": "a bus driver beside the bus, giving a child a ride",
+      "tapped": false
+     },
+     {
+      "where": "top row, third from the left",
+      "picture": "shoes on a rack",
+      "tapped": true
+     },
+     {
+      "where": "top row, fourth from the left",
+      "picture": "a worker fixing a shoe with a hammer",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, first from the left",
+      "picture": "a painter painting a house with a paintbrush",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, second from the left",
+      "picture": "a pile of books",
+      "tapped": true
+     },
+     {
+      "where": "bottom row, third from the left",
+      "picture": "a barber cutting a child’s hair with scissors",
+      "tapped": false
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "thinks only things you can hold are bought, so counts the goods"
+     },
+     {
+      "says": 7,
+      "because": "counts every shop on the street, goods and services alike"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "places": [
+     "icecream",
+     "carwash",
+     "teddy",
+     "pizza",
+     "apples",
+     "haircut",
+     "carrots"
+    ]
+   },
+   "ask": "Tap every service on this street. How many services are there?",
+   "goal": "The car wash and the haircut are picked; the pizza on the counter and the other goods are not.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#place-2"
+    },
+    {
+     "do": "click",
+     "target": "#place-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#place-1"
+    },
+    {
+     "do": "click",
+     "target": "#place-3"
+    },
+    {
+     "do": "click",
+     "target": "#place-4"
+    },
+    {
+     "do": "click",
+     "target": "#place-5"
+    },
+    {
+     "do": "click",
+     "target": "#place-7"
+    }
+   ],
+   "scene": {
+    "street": "a street with shops and workers on both sides of a road",
+    "places": [
+     {
+      "where": "top row, first from the left",
+      "picture": "ice cream cones",
+      "tapped": false
+     },
+     {
+      "where": "top row, second from the left",
+      "picture": "a worker washing a car with a sponge",
+      "tapped": false
+     },
+     {
+      "where": "top row, third from the left",
+      "picture": "teddy bears on a shelf",
+      "tapped": false
+     },
+     {
+      "where": "top row, fourth from the left",
+      "picture": "a pizza on the counter, with a pizza box",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, first from the left",
+      "picture": "a crate of apples",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, second from the left",
+      "picture": "a barber cutting a child’s hair with scissors",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, third from the left",
+      "picture": "carrots and lettuce in a box",
+      "tapped": false
+     }
+    ]
+   },
+   "proofScene": {
+    "street": "a street with shops and workers on both sides of a road",
+    "places": [
+     {
+      "where": "top row, first from the left",
+      "picture": "ice cream cones",
+      "tapped": false
+     },
+     {
+      "where": "top row, second from the left",
+      "picture": "a worker washing a car with a sponge",
+      "tapped": true
+     },
+     {
+      "where": "top row, third from the left",
+      "picture": "teddy bears on a shelf",
+      "tapped": false
+     },
+     {
+      "where": "top row, fourth from the left",
+      "picture": "a pizza on the counter, with a pizza box",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, first from the left",
+      "picture": "a crate of apples",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, second from the left",
+      "picture": "a barber cutting a child’s hair with scissors",
+      "tapped": true
+     },
+     {
+      "where": "bottom row, third from the left",
+      "picture": "carrots and lettuce in a box",
+      "tapped": false
+     }
+    ]
+   },
+   "missScene": {
+    "street": "a street with shops and workers on both sides of a road",
+    "places": [
+     {
+      "where": "top row, first from the left",
+      "picture": "ice cream cones",
+      "tapped": true
+     },
+     {
+      "where": "top row, second from the left",
+      "picture": "a worker washing a car with a sponge",
+      "tapped": false
+     },
+     {
+      "where": "top row, third from the left",
+      "picture": "teddy bears on a shelf",
+      "tapped": true
+     },
+     {
+      "where": "top row, fourth from the left",
+      "picture": "a pizza on the counter, with a pizza box",
+      "tapped": true
+     },
+     {
+      "where": "bottom row, first from the left",
+      "picture": "a crate of apples",
+      "tapped": true
+     },
+     {
+      "where": "bottom row, second from the left",
+      "picture": "a barber cutting a child’s hair with scissors",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, third from the left",
+      "picture": "carrots and lettuce in a box",
+      "tapped": true
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 2,
+    "misrules": [
+     {
+      "says": 5,
+      "because": "thinks only things you can hold are bought, so counts the goods"
+     },
+     {
+      "says": 7,
+      "because": "counts every shop on the street, goods and services alike"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "places": [
+     "icecream",
+     "carwash",
+     "teddy",
+     "delivery",
+     "apples",
+     "haircut",
+     "carrots"
+    ]
+   },
+   "ask": "Tap every service on this street. How many services are there?",
+   "goal": "The car wash, the pizza delivery and the haircut are picked, and none of the goods.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#place-2"
+    },
+    {
+     "do": "click",
+     "target": "#place-4"
+    },
+    {
+     "do": "click",
+     "target": "#place-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#place-1"
+    },
+    {
+     "do": "click",
+     "target": "#place-3"
+    },
+    {
+     "do": "click",
+     "target": "#place-5"
+    },
+    {
+     "do": "click",
+     "target": "#place-7"
+    }
+   ],
+   "scene": {
+    "street": "a street with shops and workers on both sides of a road",
+    "places": [
+     {
+      "where": "top row, first from the left",
+      "picture": "ice cream cones",
+      "tapped": false
+     },
+     {
+      "where": "top row, second from the left",
+      "picture": "a worker washing a car with a sponge",
+      "tapped": false
+     },
+     {
+      "where": "top row, third from the left",
+      "picture": "teddy bears on a shelf",
+      "tapped": false
+     },
+     {
+      "where": "top row, fourth from the left",
+      "picture": "a scooter rider bringing a pizza to someone",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, first from the left",
+      "picture": "a crate of apples",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, second from the left",
+      "picture": "a barber cutting a child’s hair with scissors",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, third from the left",
+      "picture": "carrots and lettuce in a box",
+      "tapped": false
+     }
+    ]
+   },
+   "proofScene": {
+    "street": "a street with shops and workers on both sides of a road",
+    "places": [
+     {
+      "where": "top row, first from the left",
+      "picture": "ice cream cones",
+      "tapped": false
+     },
+     {
+      "where": "top row, second from the left",
+      "picture": "a worker washing a car with a sponge",
+      "tapped": true
+     },
+     {
+      "where": "top row, third from the left",
+      "picture": "teddy bears on a shelf",
+      "tapped": false
+     },
+     {
+      "where": "top row, fourth from the left",
+      "picture": "a scooter rider bringing a pizza to someone",
+      "tapped": true
+     },
+     {
+      "where": "bottom row, first from the left",
+      "picture": "a crate of apples",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, second from the left",
+      "picture": "a barber cutting a child’s hair with scissors",
+      "tapped": true
+     },
+     {
+      "where": "bottom row, third from the left",
+      "picture": "carrots and lettuce in a box",
+      "tapped": false
+     }
+    ]
+   },
+   "missScene": {
+    "street": "a street with shops and workers on both sides of a road",
+    "places": [
+     {
+      "where": "top row, first from the left",
+      "picture": "ice cream cones",
+      "tapped": true
+     },
+     {
+      "where": "top row, second from the left",
+      "picture": "a worker washing a car with a sponge",
+      "tapped": false
+     },
+     {
+      "where": "top row, third from the left",
+      "picture": "teddy bears on a shelf",
+      "tapped": true
+     },
+     {
+      "where": "top row, fourth from the left",
+      "picture": "a scooter rider bringing a pizza to someone",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, first from the left",
+      "picture": "a crate of apples",
+      "tapped": true
+     },
+     {
+      "where": "bottom row, second from the left",
+      "picture": "a barber cutting a child’s hair with scissors",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, third from the left",
+      "picture": "carrots and lettuce in a box",
+      "tapped": true
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 4,
+      "because": "thinks only things you can hold are bought, so counts the goods"
+     },
+     {
+      "says": 7,
+      "because": "counts every shop on the street, goods and services alike"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "places": [
+     "doctor",
+     "medicine",
+     "painter",
+     "bread",
+     "carwash",
+     "balloons",
+     "shoerepair"
+    ]
+   },
+   "ask": "Tap every service on this street. How many services are there?",
+   "goal": "The doctor's visit, the painter, the car wash and the shoe repair are picked; the medicine and the other goods are not.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#place-1"
+    },
+    {
+     "do": "click",
+     "target": "#place-3"
+    },
+    {
+     "do": "click",
+     "target": "#place-5"
+    },
+    {
+     "do": "click",
+     "target": "#place-7"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#place-2"
+    },
+    {
+     "do": "click",
+     "target": "#place-4"
+    },
+    {
+     "do": "click",
+     "target": "#place-6"
+    }
+   ],
+   "scene": {
+    "street": "a street with shops and workers on both sides of a road",
+    "places": [
+     {
+      "where": "top row, first from the left",
+      "picture": "a doctor checking a sick child with a stethoscope",
+      "tapped": false
+     },
+     {
+      "where": "top row, second from the left",
+      "picture": "medicine bottles and pills on a shelf",
+      "tapped": false
+     },
+     {
+      "where": "top row, third from the left",
+      "picture": "a painter painting a house with a paintbrush",
+      "tapped": false
+     },
+     {
+      "where": "top row, fourth from the left",
+      "picture": "loaves of bread on a shelf",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, first from the left",
+      "picture": "a worker washing a car with a sponge",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, second from the left",
+      "picture": "balloons on strings",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, third from the left",
+      "picture": "a worker fixing a shoe with a hammer",
+      "tapped": false
+     }
+    ]
+   },
+   "proofScene": {
+    "street": "a street with shops and workers on both sides of a road",
+    "places": [
+     {
+      "where": "top row, first from the left",
+      "picture": "a doctor checking a sick child with a stethoscope",
+      "tapped": true
+     },
+     {
+      "where": "top row, second from the left",
+      "picture": "medicine bottles and pills on a shelf",
+      "tapped": false
+     },
+     {
+      "where": "top row, third from the left",
+      "picture": "a painter painting a house with a paintbrush",
+      "tapped": true
+     },
+     {
+      "where": "top row, fourth from the left",
+      "picture": "loaves of bread on a shelf",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, first from the left",
+      "picture": "a worker washing a car with a sponge",
+      "tapped": true
+     },
+     {
+      "where": "bottom row, second from the left",
+      "picture": "balloons on strings",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, third from the left",
+      "picture": "a worker fixing a shoe with a hammer",
+      "tapped": true
+     }
+    ]
+   },
+   "missScene": {
+    "street": "a street with shops and workers on both sides of a road",
+    "places": [
+     {
+      "where": "top row, first from the left",
+      "picture": "a doctor checking a sick child with a stethoscope",
+      "tapped": false
+     },
+     {
+      "where": "top row, second from the left",
+      "picture": "medicine bottles and pills on a shelf",
+      "tapped": true
+     },
+     {
+      "where": "top row, third from the left",
+      "picture": "a painter painting a house with a paintbrush",
+      "tapped": false
+     },
+     {
+      "where": "top row, fourth from the left",
+      "picture": "loaves of bread on a shelf",
+      "tapped": true
+     },
+     {
+      "where": "bottom row, first from the left",
+      "picture": "a worker washing a car with a sponge",
+      "tapped": false
+     },
+     {
+      "where": "bottom row, second from the left",
+      "picture": "balloons on strings",
+      "tapped": true
+     },
+     {
+      "where": "bottom row, third from the left",
+      "picture": "a worker fixing a shoe with a hammer",
+      "tapped": false
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "thinks only things you can hold are bought, so counts the goods"
+     },
+     {
+      "says": 7,
+      "because": "counts every shop on the street, goods and services alike"
+     }
+    ]
+   }
+  }
+ ]
+}

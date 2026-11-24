@@ -1,0 +1,734 @@
+{
+ "id": "light-to-eye",
+ "title": "Light Paths",
+ "serves": {
+  "grades": [
+   "4"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "build"
+  ],
+  "mechanism": "we see when light reaches the eye",
+  "summary": "The learner draws the path light takes from a source to an object to the eye, which shows that we see a thing when light from it reaches the eye."
+ },
+ "request": {
+  "topic": "We see things when light from them enters the eye",
+  "grade": "grade 4",
+  "objective": "Draw the path light takes from a light source to an object and on to the eye, and name where that light starts, knowing that we see a thing when light from it reaches the eye, not because sight goes out from the eye (4-PS4-2)."
+ },
+ "source": "// Light to the eye (4-PS4-2). A room (or the sky) with a light source, a thing to see, an eye and sometimes a wall, a\n// mirror or the Earth in the way. The child draws light: a drag from one thing to another lays an arrow from the first\n// to the second (arrows snap between things). An arrow whose straight line crosses a wall or the Earth is not laid.\n// Goal: the source is giving light and the arrows are exactly the path light takes from the source to the thing and on\n// to the eye (by way of the mirror when the straight way is walled off), in that direction and order. Arrows drawn out\n// of the eye fail.\n// Said answer: where the light the eye uses starts: the source's name, or \"nowhere\" when the source is switched off at\n// the start. Computed from params; the misrules come from the scene's things and are kept to the problem's choices.\n// params.points: [{ id, name, kind, x, y }] kind: lamp | flashlight | candle | sun | moon | apple | teddy | eye |\n// mirror | cup | book | star. params.source, params.object, params.eye: point ids. params.lit: the source starts lit\n// (default true). params.switch: draw a switch for the source. params.walls: [{ x1, y1, x2, y2, between }].\n// params.earth: { x, y, r, between } a round Earth that blocks light. params.choices: the words the ask offers.\n// params.h: the picture height.\nfunction Display({ params, lumina }) {\n  const points = Array.isArray(params.points) && params.points.length ? params.points : [\n    { id: 'lamp', name: 'lamp', kind: 'lamp', x: 120, y: 100 },\n    { id: 'apple', name: 'apple', kind: 'apple', x: 330, y: 250 },\n    { id: 'eye', name: 'eye', kind: 'eye', x: 580, y: 110 },\n  ];\n  const source = params.source || 'lamp', object = params.object || 'apple', eyeId = params.eye || 'eye';\n  const walls = Array.isArray(params.walls) ? params.walls : [];\n  const earth = params.earth || null;\n  const hasSwitch = params.switch === true;\n  const choices = Array.isArray(params.choices) && params.choices.length ? params.choices : ['lamp', 'apple', 'eye', 'nowhere'];\n  const H = Number(params.h) || 340, W = 680;\n  const byId = {};\n  points.forEach(p => { byId[p.id] = p; });\n  const nameOf = id => (byId[id] ? byId[id].name : id);\n  // Things that can give light. Only the source is lit; any other one is drawn off.\n  const LIGHTS = ['lamp', 'flashlight', 'candle'];\n\n  const [lit, setLit] = useState(params.lit !== false);\n  const [arrows, setArrows] = useState([]); // [{ from, to }]\n  const [drag, setDrag] = useState(null); // { from, x, y }\n  const svgRef = useRef(null);\n\n  // ---------- geometry: does the straight line between two things cross a wall or the Earth? ----------\n  const R = 30; // the part of each end that belongs to the thing itself\n  const trimmed = (a, b) => {\n    const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;\n    return { x1: a.x + ux * R, y1: a.y + uy * R, x2: b.x - ux * R, y2: b.y - uy * R };\n  };\n  const cross = (ax, ay, bx, by, cx, cy) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);\n  const segsMeet = (s, w) => {\n    const d1 = cross(w.x1, w.y1, w.x2, w.y2, s.x1, s.y1), d2 = cross(w.x1, w.y1, w.x2, w.y2, s.x2, s.y2);\n    const d3 = cross(s.x1, s.y1, s.x2, s.y2, w.x1, w.y1), d4 = cross(s.x1, s.y1, s.x2, s.y2, w.x2, w.y2);\n    return d1 * d2 < 0 && d3 * d4 < 0;\n  };\n  const hitsDisc = (s, c) => {\n    const dx = s.x2 - s.x1, dy = s.y2 - s.y1, L2 = dx * dx + dy * dy || 1;\n    const t = Math.max(0, Math.min(1, ((c.x - s.x1) * dx + (c.y - s.y1) * dy) / L2));\n    return Math.hypot(s.x1 + t * dx - c.x, s.y1 + t * dy - c.y) < c.r;\n  };\n  const blocked = (aId, bId) => {\n    const a = byId[aId], b = byId[bId];\n    if (!a || !b) return true;\n    const s = trimmed(a, b);\n    return walls.some(w => segsMeet(s, w)) || (earth ? hitsDisc(s, earth) : false);\n  };\n\n  // The path light takes to let the eye see the thing: source, thing, (a mirror when the straight way is walled), eye.\n  const chain = (() => {\n    if (!blocked(object, eyeId)) return [source, object, eyeId];\n    const m = points.find(p => p.kind === 'mirror' && !blocked(object, p.id) && !blocked(p.id, eyeId));\n    return m ? [source, object, m.id, eyeId] : [source, object, eyeId];\n  })();\n  const chainPairs = chain.slice(1).map((to, i) => chain[i] + '>' + to);\n\n  // ---------- the said answer ----------\n  useEffect(() => {\n    const startsLit = params.lit !== false;\n    const key = startsLit ? nameOf(source) : 'nowhere';\n    const has = w => choices.some(c => String(c).toLowerCase() === String(w).toLowerCase());\n    const mirror = points.find(p => p.kind === 'mirror');\n    const unlit = points.filter(p => p.id !== source && LIGHTS.includes(p.kind));\n    const cand = [\n      { says: nameOf(eyeId), because: 'thinks sight goes out from the eye to the thing' },\n      !startsLit ? { says: nameOf(source), because: 'thinks a lamp still gives light when it is switched off' } : null,\n      ...unlit.map(p => ({ says: p.name, because: `thinks the ${p.name} gives light though it is not lit` })),\n      mirror ? { says: mirror.name, because: 'thinks the mirror makes the light it shows' } : null,\n      { says: nameOf(object), because: `thinks the ${nameOf(object)} gives off its own light because it looks bright` },\n    ].filter(Boolean);\n    const misrules = cand.filter((m, i, all) => has(m.says) && m.says.toLowerCase() !== key.toLowerCase()\n      && all.findIndex(x => x.says.toLowerCase() === m.says.toLowerCase()) === i).slice(0, 3);\n    lumina.answer(key, misrules, choices);\n  }, []);\n\n  // ---------- goal and scene ----------\n  const drawn = arrows.map(a => a.from + '>' + a.to);\n  const goalMet = lit && drawn.length === chainPairs.length && chainPairs.every(p => drawn.includes(p));\n  useEffect(() => {\n    lumina.goal(goalMet);\n    const state = p => {\n      if (p.id === source) return p.kind === 'sun' ? 'shining' : lit ? 'switched on, glowing' : 'switched off, dark';\n      if (LIGHTS.includes(p.kind)) return p.kind === 'candle' ? 'not lit' : 'switched off, dark';\n      if (p.kind === 'star') return 'shining';\n      if (p.kind === 'moon') return 'looks bright';\n      return null;\n    };\n    lumina.scene({\n      things: points.map(p => (state(p) ? `${p.name} (${state(p)})` : p.name)),\n      inTheWay: [...walls.map(w => `a wall between the ${w.between}`), ...(earth ? [`the Earth between the ${earth.between}`] : [])],\n      lightSwitch: hasSwitch ? (lit ? `the ${nameOf(source)} is on` : `the ${nameOf(source)} is off`) : 'none',\n      lightArrowsDrawn: arrows.map(a => `from the ${nameOf(a.from)} to the ${nameOf(a.to)}`),\n    });\n  }, [goalMet, lit, arrows]);\n\n  // ---------- drawing arrows ----------\n  const nearest = (x, y, not) => {\n    let best = null, bd = 46;\n    points.forEach(p => { const d = Math.hypot(p.x - x, p.y - y); if (p.id !== not && d < bd) { bd = d; best = p.id; } });\n    return best;\n  };\n  const grab = (id, e) => {\n    if (e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId);\n    setDrag({ from: id, x: byId[id].x, y: byId[id].y });\n  };\n  const move = e => {\n    if (!drag || !svgRef.current) return;\n    const p = svgPoint(svgRef.current, e);\n    setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null));\n  };\n  const drop = e => {\n    if (!drag || !svgRef.current) return;\n    const p = svgPoint(svgRef.current, e);\n    const from = drag.from, to = nearest(p.x, p.y, from);\n    setDrag(null);\n    if (!to || blocked(from, to)) return;\n    setArrows(list => {\n      const rest = list.filter(a => !((a.from === from && a.to === to) || (a.from === to && a.to === from)));\n      return rest.length >= 8 ? rest : [...rest, { from, to }];\n    });\n  };\n  const removeArrow = (a) => setArrows(list => list.filter(x => !(x.from === a.from && x.to === a.to)));\n\n  // ---------- pictures ----------\n  const glow = (x, y, r) => (\n    <g pointerEvents=\"none\">\n      <circle cx={x} cy={y} r={r * 1.7} fill=\"#fde68a\" opacity=\"0.12\" />\n      <circle cx={x} cy={y} r={r * 1.2} fill=\"#fde68a\" opacity=\"0.18\" />\n    </g>\n  );\n  const emoji = (ch, size) => <text x=\"0\" y=\"2\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={size || 34}>{ch}</text>;\n  const thing = p => {\n    const on = p.id === source && lit;\n    if (p.kind === 'lamp') return (\n      <g>\n        {on && glow(0, -4, 30)}\n        <rect x=\"-4\" y=\"6\" width=\"8\" height=\"22\" fill=\"#94a3b8\" />\n        <ellipse cx=\"0\" cy=\"29\" rx=\"18\" ry=\"5\" fill=\"#64748b\" />\n        <path d=\"M -24 6 L -13 -22 L 13 -22 L 24 6 Z\" fill={on ? '#fde68a' : '#475569'} stroke={on ? '#fbbf24' : '#64748b'} strokeWidth=\"2\" />\n      </g>\n    );\n    if (p.kind === 'flashlight') {\n      const o = byId[object] || { x: p.x + 1, y: p.y };\n      const ang = (Math.atan2(o.y - p.y, o.x - p.x) * 180) / Math.PI;\n      return (\n        <g>\n          {on && glow(0, 0, 28)}\n          <g transform={`rotate(${ang})`}>\n            <rect x=\"-26\" y=\"-8\" width=\"34\" height=\"16\" rx=\"4\" fill=\"#475569\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n            <path d=\"M 8 -8 L 22 -14 L 22 14 L 8 8 Z\" fill=\"#64748b\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n            <rect x=\"21\" y=\"-13\" width=\"4\" height=\"26\" rx=\"2\" fill={on ? '#fef08a' : '#57534e'} />\n          </g>\n        </g>\n      );\n    }\n    if (p.kind === 'candle') return (\n      <g>\n        {on && glow(0, -18, 22)}\n        <rect x=\"-9\" y=\"-6\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#f1f5f9\" />\n        <line x1=\"0\" y1=\"-6\" x2=\"0\" y2=\"-12\" stroke=\"#1e293b\" strokeWidth=\"2\" />\n        <path d=\"M 0 -30 C 7 -20 6 -13 0 -12 C -6 -13 -7 -20 0 -30 Z\" fill={on ? '#fbbf24' : '#57534e'} />\n      </g>\n    );\n    if (p.kind === 'sun') return (\n      <g>\n        {glow(0, 0, 36)}\n        <circle r=\"34\" fill=\"#fbbf24\" />\n        <circle r=\"24\" fill=\"#fde047\" />\n      </g>\n    );\n    if (p.kind === 'moon') return (\n      <g>\n        <circle r=\"26\" fill=\"#e2e8f0\" />\n        <circle cx=\"-8\" cy=\"-6\" r=\"5\" fill=\"#cbd5e1\" />\n        <circle cx=\"9\" cy=\"8\" r=\"4\" fill=\"#cbd5e1\" />\n      </g>\n    );\n    if (p.kind === 'mirror') return (\n      <g>\n        <rect x=\"-44\" y=\"-9\" width=\"88\" height=\"18\" rx=\"3\" fill=\"#78350f\" />\n        <rect x=\"-40\" y=\"-3\" width=\"80\" height=\"9\" fill=\"#bae6fd\" />\n        <line x1=\"-30\" y1=\"0\" x2=\"-18\" y2=\"5\" stroke=\"#f0f9ff\" strokeWidth=\"2\" />\n      </g>\n    );\n    if (p.kind === 'eye') return (\n      <g>\n        <path d=\"M -30 0 Q 0 -24 30 0 Q 0 24 -30 0 Z\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" strokeWidth=\"2\" />\n        <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#0ea5e9\" />\n        <circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"#0f172a\" />\n      </g>\n    );\n    const ch = { apple: '🍎', teddy: '🧸', cup: '☕', book: '📕', star: '⭐' }[p.kind] || '❓';\n    return emoji(ch, 36);\n  };\n  const LABEL_DY = { lamp: 50, flashlight: 42, candle: 48, sun: 56, moon: -36, mirror: -20, eye: 40 };\n\n  const arrowLine = (a, i) => {\n    const s = trimmed(byId[a.from], byId[a.to]);\n    const L = Math.hypot(s.x2 - s.x1, s.y2 - s.y1) || 1, ux = (s.x2 - s.x1) / L, uy = (s.y2 - s.y1) / L;\n    const hx = s.x2 - ux * 16, hy = s.y2 - uy * 16;\n    return (\n      <g key={a.from + a.to} id={`arrow-${a.from}-${a.to}`} onClick={() => removeArrow(a)} style={{ cursor: 'pointer' }}>\n        <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke=\"transparent\" strokeWidth=\"30\" />\n        <line x1={s.x1} y1={s.y1} x2={hx} y2={hy} stroke=\"#fbbf24\" strokeWidth=\"5\" strokeLinecap=\"round\" />\n        <path d={`M ${s.x2} ${s.y2} L ${hx - uy * 11} ${hy + ux * 11} L ${hx + uy * 11} ${hy - ux * 11} Z`} fill=\"#fbbf24\" />\n      </g>\n    );\n  };\n\n  const caption = hasSwitch\n    ? `Drag from one thing to another to draw light going that way. Tap a light line to take it away. Tap the switch to turn the ${nameOf(source)} on or off.`\n    : 'Drag from one thing to another to draw light going that way. Tap a light line to take it away.';\n  const sw = hasSwitch ? { x: byId[source].x - 26, y: byId[source].y + 76 } : null;\n\n  return (\n    <Panel title=\"Light Paths\" caption={caption}>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={drop} onPointerCancel={() => setDrag(null)}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {earth && (\n          <g pointerEvents=\"none\">\n            <circle cx={earth.x} cy={earth.y} r={earth.r} fill=\"#1d4ed8\" />\n            <path d={`M ${earth.x} ${earth.y - earth.r} A ${earth.r} ${earth.r} 0 0 1 ${earth.x} ${earth.y + earth.r} Z`} fill=\"#0b1e4a\" opacity=\"0.85\" />\n            <path d={`M ${earth.x - 40} ${earth.y - 20} q 20 -24 40 -6 q -8 26 -34 22 Z`} fill=\"#16a34a\" opacity=\"0.9\" />\n            <text x={earth.x} y={earth.y + earth.r + 22} textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\">Earth</text>\n          </g>\n        )}\n        {walls.map((w, i) => (\n          <g key={'w' + i} pointerEvents=\"none\">\n            <line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke=\"#78716c\" strokeWidth=\"16\" strokeLinecap=\"round\" />\n            <line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke=\"#a8a29e\" strokeWidth=\"4\" strokeDasharray=\"10 8\" />\n            <text x={Math.max(w.x1, w.x2) + 16} y={Math.max(w.y1, w.y2) - 6} fontSize=\"16\" fill=\"#cbd5e1\">wall</text>\n          </g>\n        ))}\n        {arrows.map(arrowLine)}\n        {drag && (\n          <line x1={byId[drag.from].x} y1={byId[drag.from].y} x2={drag.x} y2={drag.y} stroke=\"#fbbf24\" strokeWidth=\"3\"\n            strokeDasharray=\"6 5\" opacity=\"0.7\" pointerEvents=\"none\" />\n        )}\n        {points.map(p => (\n          <g key={p.id} id={`pt-${p.id}`} transform={`translate(${p.x}, ${p.y})`} onPointerDown={e => grab(p.id, e)}\n            style={{ cursor: 'grab', touchAction: 'none' }}>\n            <circle r=\"34\" fill=\"#1e293b\" fillOpacity=\"0.01\" stroke={drag && drag.from === p.id ? '#64748b' : 'none'} strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n            {thing(p)}\n            <text y={LABEL_DY[p.kind] || 44} textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\" pointerEvents=\"none\">{p.name}</text>\n          </g>\n        ))}\n        {sw && (\n          <g id=\"switch\" onClick={() => setLit(v => !v)} style={{ cursor: 'pointer' }}>\n            <rect x={sw.x} y={sw.y} width=\"52\" height=\"56\" rx=\"8\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n            <rect x={sw.x + 16} y={sw.y + 8} width=\"20\" height=\"40\" rx=\"5\" fill=\"#0f172a\" stroke=\"#475569\" strokeWidth=\"1.5\" />\n            <rect x={sw.x + 18} y={lit ? sw.y + 10 : sw.y + 28} width=\"16\" height=\"18\" rx=\"4\" fill={lit ? '#fde047' : '#94a3b8'} />\n          </g>\n        )}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "h": 340,
+    "points": [
+     {
+      "id": "lamp",
+      "name": "lamp",
+      "kind": "lamp",
+      "x": 120,
+      "y": 100
+     },
+     {
+      "id": "apple",
+      "name": "apple",
+      "kind": "apple",
+      "x": 330,
+      "y": 250
+     },
+     {
+      "id": "eye",
+      "name": "eye",
+      "kind": "eye",
+      "x": 580,
+      "y": 110
+     },
+     {
+      "id": "candle",
+      "name": "candle",
+      "kind": "candle",
+      "x": 560,
+      "y": 270
+     }
+    ],
+    "source": "lamp",
+    "object": "apple",
+    "eye": "eye",
+    "lit": true,
+    "choices": [
+     "lamp",
+     "candle",
+     "apple",
+     "eye"
+    ]
+   },
+   "ask": "Draw the path the light takes so the eye sees the apple. Where does that light start: the lamp, the candle, the apple, or the eye?",
+   "goal": "The light arrows go lamp to apple, then apple to eye, and nothing else. The candle is not lit.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pt-lamp",
+     "to": "#pt-apple"
+    },
+    {
+     "do": "drag",
+     "target": "#pt-apple",
+     "to": "#pt-eye"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pt-eye",
+     "to": "#pt-apple"
+    },
+    {
+     "do": "drag",
+     "target": "#pt-lamp",
+     "to": "#pt-apple"
+    }
+   ],
+   "scene": {
+    "things": [
+     "lamp (switched on, glowing)",
+     "apple",
+     "eye",
+     "candle (not lit)"
+    ],
+    "inTheWay": [],
+    "lightSwitch": "none",
+    "lightArrowsDrawn": []
+   },
+   "proofScene": {
+    "things": [
+     "lamp (switched on, glowing)",
+     "apple",
+     "eye",
+     "candle (not lit)"
+    ],
+    "inTheWay": [],
+    "lightSwitch": "none",
+    "lightArrowsDrawn": [
+     "from the lamp to the apple",
+     "from the apple to the eye"
+    ]
+   },
+   "missScene": {
+    "things": [
+     "lamp (switched on, glowing)",
+     "apple",
+     "eye",
+     "candle (not lit)"
+    ],
+    "inTheWay": [],
+    "lightSwitch": "none",
+    "lightArrowsDrawn": [
+     "from the eye to the apple",
+     "from the lamp to the apple"
+    ]
+   },
+   "spoken": {
+    "answer": "lamp",
+    "misrules": [
+     {
+      "says": "eye",
+      "because": "thinks sight goes out from the eye to the thing"
+     },
+     {
+      "says": "candle",
+      "because": "thinks the candle gives light though it is not lit"
+     },
+     {
+      "says": "apple",
+      "because": "thinks the apple gives off its own light because it looks bright"
+     }
+    ],
+    "choices": [
+     "lamp",
+     "candle",
+     "apple",
+     "eye"
+    ]
+   }
+  },
+  {
+   "params": {
+    "h": 340,
+    "points": [
+     {
+      "id": "lamp",
+      "name": "lamp",
+      "kind": "lamp",
+      "x": 120,
+      "y": 100
+     },
+     {
+      "id": "apple",
+      "name": "apple",
+      "kind": "apple",
+      "x": 330,
+      "y": 250
+     },
+     {
+      "id": "eye",
+      "name": "eye",
+      "kind": "eye",
+      "x": 580,
+      "y": 110
+     },
+     {
+      "id": "candle",
+      "name": "candle",
+      "kind": "candle",
+      "x": 560,
+      "y": 270
+     }
+    ],
+    "source": "candle",
+    "object": "apple",
+    "eye": "eye",
+    "lit": true,
+    "choices": [
+     "lamp",
+     "candle",
+     "apple",
+     "eye"
+    ]
+   },
+   "ask": "Later the same evening. Draw the path the light takes so the eye sees the apple. Where does that light start: the lamp, the candle, the apple, or the eye?",
+   "goal": "The lamp is switched off and the candle is lit, so the light arrows go candle to apple, then apple to eye, and nothing else.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pt-candle",
+     "to": "#pt-apple"
+    },
+    {
+     "do": "drag",
+     "target": "#pt-apple",
+     "to": "#pt-eye"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pt-lamp",
+     "to": "#pt-apple"
+    },
+    {
+     "do": "drag",
+     "target": "#pt-apple",
+     "to": "#pt-eye"
+    }
+   ],
+   "scene": {
+    "things": [
+     "lamp (switched off, dark)",
+     "apple",
+     "eye",
+     "candle (switched on, glowing)"
+    ],
+    "inTheWay": [],
+    "lightSwitch": "none",
+    "lightArrowsDrawn": []
+   },
+   "proofScene": {
+    "things": [
+     "lamp (switched off, dark)",
+     "apple",
+     "eye",
+     "candle (switched on, glowing)"
+    ],
+    "inTheWay": [],
+    "lightSwitch": "none",
+    "lightArrowsDrawn": [
+     "from the candle to the apple",
+     "from the apple to the eye"
+    ]
+   },
+   "missScene": {
+    "things": [
+     "lamp (switched off, dark)",
+     "apple",
+     "eye",
+     "candle (switched on, glowing)"
+    ],
+    "inTheWay": [],
+    "lightSwitch": "none",
+    "lightArrowsDrawn": [
+     "from the lamp to the apple",
+     "from the apple to the eye"
+    ]
+   },
+   "spoken": {
+    "answer": "candle",
+    "misrules": [
+     {
+      "says": "eye",
+      "because": "thinks sight goes out from the eye to the thing"
+     },
+     {
+      "says": "lamp",
+      "because": "thinks the lamp gives light though it is not lit"
+     },
+     {
+      "says": "apple",
+      "because": "thinks the apple gives off its own light because it looks bright"
+     }
+    ],
+    "choices": [
+     "lamp",
+     "candle",
+     "apple",
+     "eye"
+    ]
+   }
+  },
+  {
+   "params": {
+    "h": 360,
+    "points": [
+     {
+      "id": "candle",
+      "name": "candle",
+      "kind": "candle",
+      "x": 110,
+      "y": 240
+     },
+     {
+      "id": "teddy",
+      "name": "teddy",
+      "kind": "teddy",
+      "x": 330,
+      "y": 100
+     },
+     {
+      "id": "eye",
+      "name": "eye",
+      "kind": "eye",
+      "x": 580,
+      "y": 240
+     },
+     {
+      "id": "book",
+      "name": "book",
+      "kind": "book",
+      "x": 130,
+      "y": 80
+     }
+    ],
+    "source": "candle",
+    "object": "teddy",
+    "eye": "eye",
+    "walls": [
+     {
+      "x1": 350,
+      "y1": 190,
+      "x2": 350,
+      "y2": 335,
+      "between": "candle and the eye"
+     }
+    ],
+    "choices": [
+     "candle",
+     "teddy",
+     "eye",
+     "nowhere"
+    ]
+   },
+   "ask": "A wall stands in the room. Draw the path the light takes so the eye sees the teddy. Where does that light start: the candle, the teddy, the eye, or nowhere?",
+   "goal": "The light arrows go candle to teddy, then teddy to eye. The wall stops light going straight from the candle to the eye.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pt-eye",
+     "to": "#pt-teddy"
+    },
+    {
+     "do": "click",
+     "target": "#arrow-eye-teddy"
+    },
+    {
+     "do": "drag",
+     "target": "#pt-candle",
+     "to": "#pt-teddy"
+    },
+    {
+     "do": "drag",
+     "target": "#pt-teddy",
+     "to": "#pt-eye"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pt-eye",
+     "to": "#pt-teddy"
+    },
+    {
+     "do": "drag",
+     "target": "#pt-candle",
+     "to": "#pt-teddy"
+    }
+   ],
+   "scene": {
+    "things": [
+     "candle (switched on, glowing)",
+     "teddy",
+     "eye",
+     "book"
+    ],
+    "inTheWay": [
+     "a wall between the candle and the eye"
+    ],
+    "lightSwitch": "none",
+    "lightArrowsDrawn": []
+   },
+   "proofScene": {
+    "things": [
+     "candle (switched on, glowing)",
+     "teddy",
+     "eye",
+     "book"
+    ],
+    "inTheWay": [
+     "a wall between the candle and the eye"
+    ],
+    "lightSwitch": "none",
+    "lightArrowsDrawn": [
+     "from the candle to the teddy",
+     "from the teddy to the eye"
+    ]
+   },
+   "missScene": {
+    "things": [
+     "candle (switched on, glowing)",
+     "teddy",
+     "eye",
+     "book"
+    ],
+    "inTheWay": [
+     "a wall between the candle and the eye"
+    ],
+    "lightSwitch": "none",
+    "lightArrowsDrawn": [
+     "from the eye to the teddy",
+     "from the candle to the teddy"
+    ]
+   },
+   "spoken": {
+    "answer": "candle",
+    "misrules": [
+     {
+      "says": "eye",
+      "because": "thinks sight goes out from the eye to the thing"
+     },
+     {
+      "says": "teddy",
+      "because": "thinks the teddy gives off its own light because it looks bright"
+     }
+    ],
+    "choices": [
+     "candle",
+     "teddy",
+     "eye",
+     "nowhere"
+    ]
+   }
+  },
+  {
+   "params": {
+    "h": 370,
+    "points": [
+     {
+      "id": "flashlight",
+      "name": "flashlight",
+      "kind": "flashlight",
+      "x": 100,
+      "y": 110
+     },
+     {
+      "id": "apple",
+      "name": "apple",
+      "kind": "apple",
+      "x": 300,
+      "y": 280
+     },
+     {
+      "id": "mirror",
+      "name": "mirror",
+      "kind": "mirror",
+      "x": 460,
+      "y": 80
+     },
+     {
+      "id": "eye",
+      "name": "eye",
+      "kind": "eye",
+      "x": 600,
+      "y": 280
+     }
+    ],
+    "source": "flashlight",
+    "object": "apple",
+    "eye": "eye",
+    "walls": [
+     {
+      "x1": 455,
+      "y1": 190,
+      "x2": 455,
+      "y2": 350,
+      "between": "apple and the eye"
+     }
+    ],
+    "choices": [
+     "flashlight",
+     "apple",
+     "mirror",
+     "eye"
+    ]
+   },
+   "ask": "A wall hides the apple from the eye, and a mirror hangs above. Draw the path the light takes so the eye sees the apple. Where does that light start: the flashlight, the apple, the mirror, or the eye?",
+   "goal": "The light arrows go flashlight to apple, apple to mirror, then mirror to eye, and nothing else.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pt-flashlight",
+     "to": "#pt-apple"
+    },
+    {
+     "do": "drag",
+     "target": "#pt-apple",
+     "to": "#pt-mirror"
+    },
+    {
+     "do": "drag",
+     "target": "#pt-mirror",
+     "to": "#pt-eye"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pt-eye",
+     "to": "#pt-mirror"
+    },
+    {
+     "do": "drag",
+     "target": "#pt-mirror",
+     "to": "#pt-apple"
+    },
+    {
+     "do": "drag",
+     "target": "#pt-flashlight",
+     "to": "#pt-apple"
+    }
+   ],
+   "scene": {
+    "things": [
+     "flashlight (switched on, glowing)",
+     "apple",
+     "mirror",
+     "eye"
+    ],
+    "inTheWay": [
+     "a wall between the apple and the eye"
+    ],
+    "lightSwitch": "none",
+    "lightArrowsDrawn": []
+   },
+   "proofScene": {
+    "things": [
+     "flashlight (switched on, glowing)",
+     "apple",
+     "mirror",
+     "eye"
+    ],
+    "inTheWay": [
+     "a wall between the apple and the eye"
+    ],
+    "lightSwitch": "none",
+    "lightArrowsDrawn": [
+     "from the flashlight to the apple",
+     "from the apple to the mirror",
+     "from the mirror to the eye"
+    ]
+   },
+   "missScene": {
+    "things": [
+     "flashlight (switched on, glowing)",
+     "apple",
+     "mirror",
+     "eye"
+    ],
+    "inTheWay": [
+     "a wall between the apple and the eye"
+    ],
+    "lightSwitch": "none",
+    "lightArrowsDrawn": [
+     "from the eye to the mirror",
+     "from the mirror to the apple",
+     "from the flashlight to the apple"
+    ]
+   },
+   "spoken": {
+    "answer": "flashlight",
+    "misrules": [
+     {
+      "says": "eye",
+      "because": "thinks sight goes out from the eye to the thing"
+     },
+     {
+      "says": "mirror",
+      "because": "thinks the mirror makes the light it shows"
+     },
+     {
+      "says": "apple",
+      "because": "thinks the apple gives off its own light because it looks bright"
+     }
+    ],
+    "choices": [
+     "flashlight",
+     "apple",
+     "mirror",
+     "eye"
+    ]
+   }
+  },
+  {
+   "params": {
+    "h": 380,
+    "points": [
+     {
+      "id": "sun",
+      "name": "Sun",
+      "kind": "sun",
+      "x": 80,
+      "y": 190
+     },
+     {
+      "id": "moon",
+      "name": "Moon",
+      "kind": "moon",
+      "x": 600,
+      "y": 80
+     },
+     {
+      "id": "eye",
+      "name": "eye",
+      "kind": "eye",
+      "x": 520,
+      "y": 250
+     },
+     {
+      "id": "star",
+      "name": "star",
+      "kind": "star",
+      "x": 630,
+      "y": 300
+     }
+    ],
+    "source": "sun",
+    "object": "moon",
+    "eye": "eye",
+    "earth": {
+     "x": 420,
+     "y": 250,
+     "r": 70,
+     "between": "Sun and the eye"
+    },
+    "choices": [
+     "Sun",
+     "Moon",
+     "eye",
+     "nowhere"
+    ]
+   },
+   "ask": "It is night where the eye is. Draw the path the light takes so the eye sees the Moon. Where does that light start: the Sun, the Moon, the eye, or nowhere?",
+   "goal": "The light arrows go Sun to Moon, then Moon to eye. The Earth stops light going straight from the Sun to the eye, and the Moon makes no light of its own.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pt-sun",
+     "to": "#pt-moon"
+    },
+    {
+     "do": "drag",
+     "target": "#pt-moon",
+     "to": "#pt-eye"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pt-moon",
+     "to": "#pt-eye"
+    }
+   ],
+   "scene": {
+    "things": [
+     "Sun (shining)",
+     "Moon (looks bright)",
+     "eye",
+     "star (shining)"
+    ],
+    "inTheWay": [
+     "the Earth between the Sun and the eye"
+    ],
+    "lightSwitch": "none",
+    "lightArrowsDrawn": []
+   },
+   "proofScene": {
+    "things": [
+     "Sun (shining)",
+     "Moon (looks bright)",
+     "eye",
+     "star (shining)"
+    ],
+    "inTheWay": [
+     "the Earth between the Sun and the eye"
+    ],
+    "lightSwitch": "none",
+    "lightArrowsDrawn": [
+     "from the Sun to the Moon",
+     "from the Moon to the eye"
+    ]
+   },
+   "missScene": {
+    "things": [
+     "Sun (shining)",
+     "Moon (looks bright)",
+     "eye",
+     "star (shining)"
+    ],
+    "inTheWay": [
+     "the Earth between the Sun and the eye"
+    ],
+    "lightSwitch": "none",
+    "lightArrowsDrawn": [
+     "from the Moon to the eye"
+    ]
+   },
+   "spoken": {
+    "answer": "Sun",
+    "misrules": [
+     {
+      "says": "eye",
+      "because": "thinks sight goes out from the eye to the thing"
+     },
+     {
+      "says": "Moon",
+      "because": "thinks the Moon gives off its own light because it looks bright"
+     }
+    ],
+    "choices": [
+     "Sun",
+     "Moon",
+     "eye",
+     "nowhere"
+    ]
+   }
+  }
+ ]
+}

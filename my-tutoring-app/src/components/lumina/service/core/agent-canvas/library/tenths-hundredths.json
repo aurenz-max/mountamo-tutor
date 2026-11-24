@@ -1,0 +1,580 @@
+{
+ "id": "tenths-hundredths",
+ "title": "Hundred Grids",
+ "serves": {
+  "grades": [
+   "4"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "count"
+  ],
+  "mechanism": "one tenth is ten hundredths",
+  "summary": "The learner shades a decimal on hundred grids and counts the small squares, which shows that one tenth is a column of ten hundredths."
+ },
+ "request": {
+  "topic": "Tenths and hundredths",
+  "grade": "grade 4",
+  "objective": "Use decimal notation for tenths and hundredths: shade a decimal on hundred grids and say how many hundredths (small squares) it is, seeing that one tenth is ten hundredths (4.NF.C.6)."
+ },
+ "source": "// Tenths are hundredths (4.NF.C.6). A card shows a decimal; two hundred grids (each one whole) are always on screen.\n// The child shades the amount on the card, a square at a time or a whole column (a tenth) at a time, and says how\n// many small squares are shaded. Each place to the right is ten times smaller: 0.3 is 3 columns, 30 squares.\n// Nothing printed counts the shaded squares or shows the decimal of what is shaded. Adapted from decimal-garden's\n// plot (column tabs, tap-or-drag paint); its trophy and order tasks are dropped.\nfunction Display({ params, lumina }) {\n  const label = String(params.amount ?? '0.3');\n  const m = /^(\\d*)\\.(\\d+)$/.exec(label) || ['', '0', '3'];\n  const whole = Number(m[1] || 0), frac = m[2];\n  const key = Math.round(Number(label) * 100);\n\n  const [cells, setCells] = useState(() => [[], []]); // shaded cell keys 'c-r' per grid\n  const paint = useRef(null); // { grid, fill } while a finger is down\n\n  useEffect(() => {\n    const trimmed = frac.replace(/0+$/, '') || '0';\n    const cands = [\n      // 0.3 -> 3, 1.4 -> 104: the digits after the point counted as single small squares (hundredths).\n      { says: whole * 100 + Number(trimmed), because: 'counted the digits after the point as single small squares, not as tenths (whole columns)' },\n      // 0.03 -> 30: the zero after the point skipped, so the 3 read as 3 tenths.\n      /^0+[1-9]$/.test(frac) ? { says: whole * 100 + Number(frac) * 10, because: 'skipped the zero after the point and read the hundredths digit as tenths (whole columns)' } : null,\n      // 1.4 -> 14: the point ignored, the digits read as one whole number.\n      whole > 0 ? { says: Number(m[1] + frac), because: 'ignored the point and read the digits as one number' } : null,\n      // 0.25 -> 7: each digit after the point counted as that many single squares (2 squares and 5 squares).\n      { says: whole * 100 + frac.split('').reduce((t, d) => t + Number(d), 0), because: 'counted each digit after the point as that many single small squares and added them' },\n    ];\n    const misrules = cands.filter((c, i, all) => c && c.says !== key && all.findIndex(x => x && x.says === c.says) === i).slice(0, 3);\n    lumina.answer(key, misrules);\n  }, []);\n\n  useEffect(() => {\n    const total = cells[0].length + cells[1].length;\n    // Each grid is one whole: the amount sits in one grid, or one grid is full and the rest is in the other, so\n    // 7 + 7 columns is not 1.4 and 0.3 is accepted in either grid.\n    lumina.goal(total === key && cells.some(l => l.length === 0 || l.length === 100));\n    lumina.scene({\n      amountOnCard: label, grids: 2, smallSquaresInEachGrid: 100, eachGridIs: 'one whole',\n      shadedSquaresInEachGrid: cells.map(l => l.length),\n      fullColumnsInEachGrid: cells.map(l => Array.from({ length: 10 }, (_, c) => c).filter(c => Array.from({ length: 10 }, (_, r) => c + '-' + r).every(k => l.includes(k))).length),\n    });\n  }, [cells]);\n\n  const setCell = (g, k, fill) => setCells(cs => cs.map((list, i) => {\n    if (i !== g) return list;\n    const has = list.includes(k);\n    if (fill && !has) return [...list, k];\n    if (!fill && has) return list.filter(x => x !== k);\n    return list;\n  }));\n  const toggleCol = (g, c) => setCells(cs => cs.map((list, i) => {\n    if (i !== g) return list;\n    const col = Array.from({ length: 10 }, (_, r) => c + '-' + r);\n    const full = col.every(k => list.includes(k));\n    return full ? list.filter(k => !col.includes(k)) : [...list.filter(k => !col.includes(k)), ...col];\n  }));\n\n  const W = 680, S = 324, CELL = S / 10, PY = 138, H = PY + S + 46;\n  const gx = g => 10 + g * (S + 12);\n\n  const grid = g => {\n    const x = gx(g), list = cells[g];\n    return (\n      <g key={'grid' + g}>\n        {Array.from({ length: 10 }, (_, c) => (\n          <g key={'tab' + c} id={`col-${g}-${c}`} onClick={() => toggleCol(g, c)} style={{ cursor: 'pointer' }}>\n            <rect x={x + c * CELL} y={PY - 46} width={CELL} height=\"44\" fill=\"transparent\" />\n            <rect x={x + c * CELL + 1} y={PY - 38} width={CELL - 2} height=\"32\" rx=\"5\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"1.5\" />\n            <path d={`M ${x + c * CELL + CELL / 2 - 5} ${PY - 26} l 5 8 l 5 -8`} stroke=\"#cbd5e1\" strokeWidth=\"2\" fill=\"none\" />\n          </g>\n        ))}\n        {Array.from({ length: 100 }, (_, k) => {\n          const c = Math.floor(k / 10), r = k % 10, id = c + '-' + r, on = list.includes(id);\n          return (\n            <rect key={id} id={`cell-${g}-${c}-${r}`} x={x + c * CELL} y={PY + r * CELL} width={CELL} height={CELL}\n              fill={on ? '#fbbf24' : '#1e293b'} stroke=\"#475569\" strokeWidth=\"1\"\n              onPointerDown={e => { e.currentTarget.releasePointerCapture && e.currentTarget.releasePointerCapture(e.pointerId); paint.current = { grid: g, fill: !on }; setCell(g, id, !on); }}\n              onPointerEnter={e => { if (paint.current && paint.current.grid === g && e.buttons) setCell(g, id, paint.current.fill); }}\n              style={{ cursor: 'pointer' }} />\n          );\n        })}\n        <rect x={x} y={PY} width={S} height={S} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" pointerEvents=\"none\" />\n      </g>\n    );\n  };\n\n  return (\n    <Panel title=\"Hundred Grids\" caption=\"Tap or drag across squares to shade them; tap the arrow over a column to shade the whole column.\">\n      <svg viewBox={`0 0 ${W} ${H}`} onPointerUp={() => { paint.current = null; }} onPointerLeave={() => { paint.current = null; }}\n        style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect x={W / 2 - 80} y=\"10\" width=\"160\" height=\"62\" rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <text x={W / 2} y=\"53\" textAnchor=\"middle\" fontSize=\"32\" fontWeight=\"700\" fill=\"#e2e8f0\">{label}</text>\n        {[0, 1].map(grid)}\n        <text x={W / 2} y={H - 14} textAnchor=\"middle\" fontSize=\"15\" fill=\"#94a3b8\">Each grid is 1 whole.</text>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "amount": "0.3"
+   },
+   "ask": "Shade the amount on the card. How many small squares are shaded?",
+   "goal": "30 small squares are shaded, in any arrangement (3 columns, or any 30 squares).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#col-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-2"
+    }
+   ],
+   "scene": {
+    "amountOnCard": "0.3",
+    "grids": 2,
+    "smallSquaresInEachGrid": 100,
+    "eachGridIs": "one whole",
+    "shadedSquaresInEachGrid": [
+     0,
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     0,
+     0
+    ]
+   },
+   "proofScene": {
+    "amountOnCard": "0.3",
+    "grids": 2,
+    "smallSquaresInEachGrid": 100,
+    "eachGridIs": "one whole",
+    "shadedSquaresInEachGrid": [
+     30,
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     3,
+     0
+    ]
+   },
+   "missScene": {
+    "amountOnCard": "0.3",
+    "grids": 2,
+    "smallSquaresInEachGrid": 100,
+    "eachGridIs": "one whole",
+    "shadedSquaresInEachGrid": [
+     3,
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     0,
+     0
+    ]
+   },
+   "spoken": {
+    "answer": 30,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "counted the digits after the point as single small squares, not as tenths (whole columns)"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "amount": "0.03"
+   },
+   "ask": "Shade this amount. How many small squares did you shade?",
+   "goal": "3 small squares are shaded.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#col-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-2"
+    }
+   ],
+   "scene": {
+    "amountOnCard": "0.03",
+    "grids": 2,
+    "smallSquaresInEachGrid": 100,
+    "eachGridIs": "one whole",
+    "shadedSquaresInEachGrid": [
+     0,
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     0,
+     0
+    ]
+   },
+   "proofScene": {
+    "amountOnCard": "0.03",
+    "grids": 2,
+    "smallSquaresInEachGrid": 100,
+    "eachGridIs": "one whole",
+    "shadedSquaresInEachGrid": [
+     3,
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     0,
+     0
+    ]
+   },
+   "missScene": {
+    "amountOnCard": "0.03",
+    "grids": 2,
+    "smallSquaresInEachGrid": 100,
+    "eachGridIs": "one whole",
+    "shadedSquaresInEachGrid": [
+     30,
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     3,
+     0
+    ]
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 30,
+      "because": "skipped the zero after the point and read the hundredths digit as tenths (whole columns)"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "amount": "0.30"
+   },
+   "ask": "Shade the amount on the card. How many small squares is that?",
+   "goal": "30 small squares are shaded: 0.30 is the same amount as 0.3.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#col-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-5"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-2"
+    }
+   ],
+   "scene": {
+    "amountOnCard": "0.30",
+    "grids": 2,
+    "smallSquaresInEachGrid": 100,
+    "eachGridIs": "one whole",
+    "shadedSquaresInEachGrid": [
+     0,
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     0,
+     0
+    ]
+   },
+   "proofScene": {
+    "amountOnCard": "0.30",
+    "grids": 2,
+    "smallSquaresInEachGrid": 100,
+    "eachGridIs": "one whole",
+    "shadedSquaresInEachGrid": [
+     30,
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     3,
+     0
+    ]
+   },
+   "missScene": {
+    "amountOnCard": "0.30",
+    "grids": 2,
+    "smallSquaresInEachGrid": 100,
+    "eachGridIs": "one whole",
+    "shadedSquaresInEachGrid": [
+     3,
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     0,
+     0
+    ]
+   },
+   "spoken": {
+    "answer": 30,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "counted the digits after the point as single small squares, not as tenths (whole columns)"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "amount": "0.25"
+   },
+   "ask": "Shade the amount on the card. How many small squares are shaded now?",
+   "goal": "25 small squares are shaded (2 columns and 5 more, or any 25).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#col-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-1",
+     "shot": "tenths"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-2-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-2-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-2-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-5"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-6"
+    }
+   ],
+   "scene": {
+    "amountOnCard": "0.25",
+    "grids": 2,
+    "smallSquaresInEachGrid": 100,
+    "eachGridIs": "one whole",
+    "shadedSquaresInEachGrid": [
+     0,
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     0,
+     0
+    ]
+   },
+   "proofScene": {
+    "amountOnCard": "0.25",
+    "grids": 2,
+    "smallSquaresInEachGrid": 100,
+    "eachGridIs": "one whole",
+    "shadedSquaresInEachGrid": [
+     25,
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     2,
+     0
+    ]
+   },
+   "missScene": {
+    "amountOnCard": "0.25",
+    "grids": 2,
+    "smallSquaresInEachGrid": 100,
+    "eachGridIs": "one whole",
+    "shadedSquaresInEachGrid": [
+     7,
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     0,
+     0
+    ]
+   },
+   "spoken": {
+    "answer": 25,
+    "misrules": [
+     {
+      "says": 7,
+      "because": "counted each digit after the point as that many single small squares and added them"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "amount": "1.4"
+   },
+   "ask": "Shade the amount on the card. How many small squares in all?",
+   "goal": "140 small squares are shaded: one whole grid and 4 columns of the next.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#col-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-5"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-6"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-7"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-8"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-9",
+     "shot": "whole"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#col-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-5"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-6"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-7"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-8"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-9"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0-3"
+    }
+   ],
+   "scene": {
+    "amountOnCard": "1.4",
+    "grids": 2,
+    "smallSquaresInEachGrid": 100,
+    "eachGridIs": "one whole",
+    "shadedSquaresInEachGrid": [
+     0,
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     0,
+     0
+    ]
+   },
+   "proofScene": {
+    "amountOnCard": "1.4",
+    "grids": 2,
+    "smallSquaresInEachGrid": 100,
+    "eachGridIs": "one whole",
+    "shadedSquaresInEachGrid": [
+     100,
+     40
+    ],
+    "fullColumnsInEachGrid": [
+     10,
+     4
+    ]
+   },
+   "missScene": {
+    "amountOnCard": "1.4",
+    "grids": 2,
+    "smallSquaresInEachGrid": 100,
+    "eachGridIs": "one whole",
+    "shadedSquaresInEachGrid": [
+     100,
+     4
+    ],
+    "fullColumnsInEachGrid": [
+     10,
+     0
+    ]
+   },
+   "spoken": {
+    "answer": 140,
+    "misrules": [
+     {
+      "says": 104,
+      "because": "counted the digits after the point as single small squares, not as tenths (whole columns)"
+     },
+     {
+      "says": 14,
+      "because": "ignored the point and read the digits as one number"
+     }
+    ]
+   }
+  }
+ ]
+}

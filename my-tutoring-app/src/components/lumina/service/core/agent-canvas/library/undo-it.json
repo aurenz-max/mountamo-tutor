@@ -1,0 +1,666 @@
+{
+ "id": "undo-it",
+ "title": "Backwards Machine",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "experiment"
+  ],
+  "mechanism": "adding and subtracting undo each other",
+  "summary": "The learner sets the steps of a backwards machine and runs a machine's output back through it, which shows that addition and subtraction undo each other."
+ },
+ "request": {
+  "topic": "Addition and subtraction undo each other",
+  "grade": "grade 1",
+  "objective": "Use the inverse relation of addition and subtraction to find an unknown start: a machine added or took away and printed what came out; build the machine that runs backwards and say the number that went in (1.OA.B.4, 2.OA.A.1)."
+ },
+ "source": "// Undo it (1.OA.B.4, 2.OA.A.1). A machine ran a number through one or two steps (add, take away, double) and printed\n// what came out; the number that went in is hidden. Under it is a backwards machine with an empty step under each\n// forward step. The child sets each backwards step (an operation card and an amount), then runs the output back\n// through it, right to left. The goal is that the backwards machine undoes the forward one for every number, so\n// \"+ 3 again\" (the misrule) and a lucky mix that only fits this one number are both refused. Say and show: the number\n// that went in is one sayable number.\nfunction Display({ params, lumina }) {\n  const stages = Array.isArray(params.stages) && params.stages.length ? params.stages : [{ op: '+', n: 3 }];\n  const out = Number(params.out) || 8;\n  const n = stages.length;\n\n  const [rev, setRev] = useState(() => stages.map(() => ({ op: null, amt: 1 })));\n  const [sel, setSel] = useState(n - 1); // the backwards step that runs first starts picked\n  const [ran, setRan] = useState(false);\n\n  const apply = (op, k, v) => (op === '+' ? v + k : op === '-' ? v - k : op === 'double' ? v * 2 : op === 'half' ? v / 2 : NaN);\n  const undoOp = { '+': '-', '-': '+', double: 'half', half: 'double' };\n  const fwd = x => stages.reduce((v, s) => apply(s.op, Number(s.n) || 0, v), x);\n  // Backwards runs right to left: the step under the last forward step goes first.\n  const back = (steps, v) => { const mids = []; for (let i = n - 1; i >= 0; i--) { v = apply(steps[i].op, steps[i].amt, v); mids[i] = v; } return mids; };\n  const allSet = rev.every(r => r.op);\n  const mids = allSet ? back(rev, out) : [];\n  const result = allSet ? mids[0] : null;\n  const isWhole = v => Number.isInteger(v) && v >= 0;\n\n  useEffect(() => {\n    const undo = (list, v) => list.slice().reverse().reduce((x, s) => apply(undoOp[s.op], Number(s.n) || 0, x), v);\n    const input = undo(stages, out);\n    const ok = v => Number.isInteger(v) && v >= 0;\n    const misrules = [\n      { says: fwd(out), because: 'ran the machine\\'s own steps again on the number that came out, instead of undoing them' },\n      n > 1 ? { says: undo([stages[n - 1]], out), because: 'undid only the last step and forgot the first one' } : null,\n      n > 1 ? { says: undo([stages[0]], out), because: 'undid only the first step and forgot the last one' } : null,\n      n === 1 && stages[0].op === 'double' ? { says: out - 2, because: 'thinks taking two away undoes doubling' } : null,\n    ].filter((m, i, all) => m && ok(m.says) && m.says !== input && all.findIndex(x => x && x.says === m.says) === i).slice(0, 3);\n    lumina.answer(input, misrules);\n  }, []);\n\n  useEffect(() => {\n    // The backwards machine is right when it undoes the forward machine for every number, not only this one.\n    const undoes = allSet && Array.from({ length: 21 }, (_, x) => x).every(x => Math.abs(back(rev, fwd(x))[0] - x) < 1e-9);\n    // The build is judged, not the test run: a child sure of the build can Check without testing (USER 11-18).\n    lumina.goal(undoes);\n    lumina.scene({\n      machineSteps: stages.map(s => label(s.op, s.n)), numberThatCameOut: out, numberThatWentIn: 'hidden',\n      backwardsSteps: rev.map(r => (r.op ? label(r.op, r.amt) : 'not set')),\n      backwardsStepBeingSet: n > 1 ? sel + 1 : 1,\n      backwardsMachineRun: ran, backwardsMachineGave: ran ? (isWhole(result) ? result : 'no whole number') : null,\n    });\n  }, [rev, ran, sel]);\n\n  function label(op, k) { return op === '+' ? '+ ' + k : op === '-' ? '− ' + k : op; }\n  const usesAmount = op => op === '+' || op === '-';\n  const cur = rev[sel];\n  const change = fn => { setRev(list => list.map((r, i) => (i === sel ? fn(r) : r))); setRan(false); };\n  const pickOp = op => change(r => ({ ...r, op }));\n  const canDown = usesAmount(cur.op) && cur.amt > 1, canUp = usesAmount(cur.op) && cur.amt < 9;\n  const step = d => { if (d < 0 ? canDown : canUp) change(r => ({ ...r, amt: r.amt + d })); };\n  const run = () => { if (allSet) setRan(true); };\n\n  // Layout: the forward machine on top, the backwards machine under it, each backwards step under the step it undoes.\n  const IO = 100, ST = 150, GAP = 50, BH = 76;\n  const total = 2 * IO + n * ST + (n + 1) * GAP, x0 = (680 - total) / 2;\n  const xStage = i => x0 + IO + GAP + i * (ST + GAP), xOut = x0 + IO + GAP + n * (ST + GAP);\n  const FY = 40, RY = 184, CY = 296, H = 368;\n  const box = (x, y, w, fill, stroke, sw, dash) => <rect x={x} y={y} width={w} height={BH} rx=\"14\" fill={fill} stroke={stroke} strokeWidth={sw || 2} strokeDasharray={dash ? '6 5' : undefined} />;\n  const big = (x, y, s, fs, fill) => <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={fs || 30} fontWeight=\"800\" fill={fill || '#e2e8f0'}>{s}</text>;\n  const small = (x, y, s, anchor) => <text x={x} y={y} textAnchor={anchor || 'middle'} fontSize=\"15\" fill=\"#cbd5e1\">{s}</text>;\n  const arrow = (x, y, s) => <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"26\" fill=\"#94a3b8\">{s}</text>;\n  const ops = [['double', 'double'], ['half', 'half'], ['+', '+'], ['-', '−']];\n  const CHIP = 96, CG = 12, cx0 = 40;\n\n  return (\n    <Panel title=\"Backwards Machine\" caption={(n > 1 ? 'Tap a backwards step to pick it. ' : '') + 'Tap a card and the arrows to set it. Tap Run to send the number back.'}>\n      <svg viewBox={`0 0 680 ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height={H} fill=\"#0f172a\" />\n\n        {small(x0, FY - 12, 'Machine', 'start')}\n        {small(x0 + IO / 2, FY + BH + 22, 'In')}\n        {box(x0, FY, IO, '#1e293b', '#475569')}\n        {big(x0 + IO / 2, FY + BH / 2 + 2, '?', 32, '#94a3b8')}\n        {stages.map((s, i) => (\n          <g key={'f' + i}>\n            {arrow(xStage(i) - GAP / 2, FY + BH / 2, '→')}\n            {box(xStage(i), FY, ST, '#312e81', '#818cf8', 2.5)}\n            {big(xStage(i) + ST / 2, FY + BH / 2 + 2, label(s.op, s.n), 28)}\n          </g>\n        ))}\n        {arrow(xOut - GAP / 2, FY + BH / 2, '→')}\n        {box(xOut, FY, IO, '#1e293b', '#475569')}\n        {big(xOut + IO / 2, FY + BH / 2 + 2, out, 32)}\n        {small(xOut + IO / 2, FY + BH + 22, 'Out')}\n\n        {small(x0, RY - 12, 'Backwards machine', 'start')}\n        <g id=\"back-in\">\n          {box(x0, RY, IO, '#1e293b', '#475569', 2, !ran)}\n          {ran && big(x0 + IO / 2, RY + BH / 2 + 2, isWhole(result) ? result : 'can\\'t', isWhole(result) ? 32 : 17)}\n        </g>\n        {stages.map((s, i) => {\n          const r = rev[i], picked = n > 1 && i === sel;\n          return (\n            <g key={'r' + i}>\n              {i === 0 ? arrow(xStage(0) - GAP / 2, RY + BH / 2, '←') : (\n                <g>\n                  {arrow(xStage(i) - GAP / 2, RY + BH / 2 - (ran ? 14 : 0), '←')}\n                  {ran && (isWhole(mids[i]) ? big(xStage(i) - GAP / 2, RY + BH / 2 + 20, mids[i], 18) : null)}\n                </g>\n              )}\n              <g id={n > 1 ? 'back-step-' + i : 'back-step'} onPointerDown={n > 1 ? () => setSel(i) : undefined} style={{ cursor: n > 1 ? 'pointer' : 'default' }}>\n                {box(xStage(i), RY, ST, picked ? '#334155' : '#1e293b', picked ? '#22d3ee' : r.op ? '#64748b' : '#475569', picked ? 3 : 2, !r.op)}\n                {r.op ? big(xStage(i) + ST / 2, RY + BH / 2 + 2, label(r.op, r.amt), 28) : big(xStage(i) + ST / 2, RY + BH / 2 + 2, '?', 28, '#94a3b8')}\n              </g>\n            </g>\n          );\n        })}\n        {arrow(xOut - GAP / 2, RY + BH / 2, '←')}\n        <path d={`M ${xOut + IO / 2} ${FY + BH + 30} L ${xOut + IO / 2} ${RY - 8}`} stroke=\"#94a3b8\" strokeWidth=\"2.5\" />\n        <path d={`M ${xOut + IO / 2 - 7} ${RY - 15} L ${xOut + IO / 2} ${RY - 5} L ${xOut + IO / 2 + 7} ${RY - 15}`} fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"2.5\" />\n        <g id=\"run\" onPointerDown={run} style={{ cursor: allSet ? 'pointer' : 'default' }} opacity={allSet ? 1 : 0.35}>\n          {box(xOut, RY, IO, '#1e293b', '#64748b')}\n          <text x={xOut + IO / 2} y={RY + BH / 2 + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"20\" fontWeight=\"700\" fill=\"#e2e8f0\">Run</text>\n        </g>\n\n        {ops.map(([op, face], i) => {\n          const x = cx0 + i * (CHIP + CG), on = cur.op === op;\n          return (\n            <g key={op} id={'op-' + (op === '+' ? 'plus' : op === '-' ? 'minus' : op)} onPointerDown={() => pickOp(op)} style={{ cursor: 'pointer' }}>\n              <rect x={x} y={CY} width={CHIP} height=\"56\" rx=\"12\" fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />\n              {big(x + CHIP / 2, CY + 29, face, face.length > 1 ? 19 : 30)}\n            </g>\n          );\n        })}\n        <rect x=\"478\" y={CY - 4} width=\"170\" height=\"64\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <g id=\"amt-down\" onPointerDown={() => step(-1)} style={{ cursor: canDown ? 'pointer' : 'default' }} opacity={canDown ? 1 : 0.35}>\n          <circle cx=\"508\" cy={CY + 28} r=\"24\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          <path d={`M 498 ${CY + 23} L 508 ${CY + 35} L 518 ${CY + 23} Z`} fill=\"#e2e8f0\" />\n        </g>\n        <text x=\"563\" y={CY + 33} textAnchor=\"middle\" fontSize=\"15\" fill=\"#cbd5e1\" opacity={usesAmount(cur.op) ? 1 : 0.5}>amount</text>\n        <g id=\"amt-up\" onPointerDown={() => step(1)} style={{ cursor: canUp ? 'pointer' : 'default' }} opacity={canUp ? 1 : 0.35}>\n          <circle cx=\"618\" cy={CY + 28} r=\"24\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          <path d={`M 608 ${CY + 33} L 618 ${CY + 21} L 628 ${CY + 33} Z`} fill=\"#e2e8f0\" />\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "stages": [
+     {
+      "op": "+",
+      "n": 3
+     }
+    ],
+    "out": 8
+   },
+   "ask": "8 came out of this machine. What number went in?",
+   "goal": "The backwards step is − 3 and was run: 8 take away 3 gives the 5 that went in.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#op-minus"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#op-plus"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    }
+   ],
+   "scene": {
+    "machineSteps": [
+     "+ 3"
+    ],
+    "numberThatCameOut": 8,
+    "numberThatWentIn": "hidden",
+    "backwardsSteps": [
+     "not set"
+    ],
+    "backwardsStepBeingSet": 1,
+    "backwardsMachineRun": false,
+    "backwardsMachineGave": null
+   },
+   "proofScene": {
+    "machineSteps": [
+     "+ 3"
+    ],
+    "numberThatCameOut": 8,
+    "numberThatWentIn": "hidden",
+    "backwardsSteps": [
+     "− 3"
+    ],
+    "backwardsStepBeingSet": 1,
+    "backwardsMachineRun": true,
+    "backwardsMachineGave": 5
+   },
+   "missScene": {
+    "machineSteps": [
+     "+ 3"
+    ],
+    "numberThatCameOut": 8,
+    "numberThatWentIn": "hidden",
+    "backwardsSteps": [
+     "+ 3"
+    ],
+    "backwardsStepBeingSet": 1,
+    "backwardsMachineRun": true,
+    "backwardsMachineGave": 11
+   },
+   "spoken": {
+    "answer": 5,
+    "misrules": [
+     {
+      "says": 11,
+      "because": "ran the machine's own steps again on the number that came out, instead of undoing them"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "stages": [
+     {
+      "op": "+",
+      "n": 5
+     }
+    ],
+    "out": 12
+   },
+   "ask": "This machine gave 12. What number went into it?",
+   "goal": "The backwards step is − 5 and was run: 12 take away 5 gives the 7 that went in.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#op-minus"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#op-plus"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    }
+   ],
+   "scene": {
+    "machineSteps": [
+     "+ 5"
+    ],
+    "numberThatCameOut": 12,
+    "numberThatWentIn": "hidden",
+    "backwardsSteps": [
+     "not set"
+    ],
+    "backwardsStepBeingSet": 1,
+    "backwardsMachineRun": false,
+    "backwardsMachineGave": null
+   },
+   "proofScene": {
+    "machineSteps": [
+     "+ 5"
+    ],
+    "numberThatCameOut": 12,
+    "numberThatWentIn": "hidden",
+    "backwardsSteps": [
+     "− 5"
+    ],
+    "backwardsStepBeingSet": 1,
+    "backwardsMachineRun": true,
+    "backwardsMachineGave": 7
+   },
+   "missScene": {
+    "machineSteps": [
+     "+ 5"
+    ],
+    "numberThatCameOut": 12,
+    "numberThatWentIn": "hidden",
+    "backwardsSteps": [
+     "+ 5"
+    ],
+    "backwardsStepBeingSet": 1,
+    "backwardsMachineRun": true,
+    "backwardsMachineGave": 17
+   },
+   "spoken": {
+    "answer": 7,
+    "misrules": [
+     {
+      "says": 17,
+      "because": "ran the machine's own steps again on the number that came out, instead of undoing them"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "stages": [
+     {
+      "op": "-",
+      "n": 4
+     }
+    ],
+    "out": 6
+   },
+   "ask": "This machine takes away. 6 came out. What number went in?",
+   "goal": "The backwards step is + 4 and was run: 6 and 4 more gives the 10 that went in.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#op-plus"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#op-minus"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    }
+   ],
+   "scene": {
+    "machineSteps": [
+     "− 4"
+    ],
+    "numberThatCameOut": 6,
+    "numberThatWentIn": "hidden",
+    "backwardsSteps": [
+     "not set"
+    ],
+    "backwardsStepBeingSet": 1,
+    "backwardsMachineRun": false,
+    "backwardsMachineGave": null
+   },
+   "proofScene": {
+    "machineSteps": [
+     "− 4"
+    ],
+    "numberThatCameOut": 6,
+    "numberThatWentIn": "hidden",
+    "backwardsSteps": [
+     "+ 4"
+    ],
+    "backwardsStepBeingSet": 1,
+    "backwardsMachineRun": true,
+    "backwardsMachineGave": 10
+   },
+   "missScene": {
+    "machineSteps": [
+     "− 4"
+    ],
+    "numberThatCameOut": 6,
+    "numberThatWentIn": "hidden",
+    "backwardsSteps": [
+     "− 4"
+    ],
+    "backwardsStepBeingSet": 1,
+    "backwardsMachineRun": true,
+    "backwardsMachineGave": 2
+   },
+   "spoken": {
+    "answer": 10,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "ran the machine's own steps again on the number that came out, instead of undoing them"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "stages": [
+     {
+      "op": "+",
+      "n": 6
+     },
+     {
+      "op": "-",
+      "n": 2
+     }
+    ],
+    "out": 12
+   },
+   "ask": "This machine has two steps, and 12 came out. What number went in?",
+   "goal": "Under − 2 the backwards step is + 2, under + 6 it is − 6, and it was run: 12, then 14, then the 8 that went in. The two backwards steps in the other order also undo the machine.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#op-plus"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up",
+     "shot": "last-step-undone"
+    },
+    {
+     "do": "click",
+     "target": "#back-step-0"
+    },
+    {
+     "do": "click",
+     "target": "#op-minus"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#op-minus"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#back-step-0"
+    },
+    {
+     "do": "click",
+     "target": "#op-plus"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    }
+   ],
+   "scene": {
+    "machineSteps": [
+     "+ 6",
+     "− 2"
+    ],
+    "numberThatCameOut": 12,
+    "numberThatWentIn": "hidden",
+    "backwardsSteps": [
+     "not set",
+     "not set"
+    ],
+    "backwardsStepBeingSet": 2,
+    "backwardsMachineRun": false,
+    "backwardsMachineGave": null
+   },
+   "proofScene": {
+    "machineSteps": [
+     "+ 6",
+     "− 2"
+    ],
+    "numberThatCameOut": 12,
+    "numberThatWentIn": "hidden",
+    "backwardsSteps": [
+     "− 6",
+     "+ 2"
+    ],
+    "backwardsStepBeingSet": 1,
+    "backwardsMachineRun": true,
+    "backwardsMachineGave": 8
+   },
+   "missScene": {
+    "machineSteps": [
+     "+ 6",
+     "− 2"
+    ],
+    "numberThatCameOut": 12,
+    "numberThatWentIn": "hidden",
+    "backwardsSteps": [
+     "+ 6",
+     "− 2"
+    ],
+    "backwardsStepBeingSet": 1,
+    "backwardsMachineRun": true,
+    "backwardsMachineGave": 16
+   },
+   "spoken": {
+    "answer": 8,
+    "misrules": [
+     {
+      "says": 16,
+      "because": "ran the machine's own steps again on the number that came out, instead of undoing them"
+     },
+     {
+      "says": 14,
+      "because": "undid only the last step and forgot the first one"
+     },
+     {
+      "says": 6,
+      "because": "undid only the first step and forgot the last one"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "stages": [
+     {
+      "op": "-",
+      "n": 3
+     },
+     {
+      "op": "+",
+      "n": 5
+     }
+    ],
+    "out": 14
+   },
+   "ask": "This machine takes away, then adds. 14 came out. What number went in?",
+   "goal": "Under + 5 the backwards step is − 5, under − 3 it is + 3, and it was run: 14, then 9, then the 12 that went in. The two backwards steps in the other order also undo the machine.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#op-minus"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#back-step-0"
+    },
+    {
+     "do": "click",
+     "target": "#op-plus"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#op-plus"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#back-step-0"
+    },
+    {
+     "do": "click",
+     "target": "#op-minus"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#amt-up"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    }
+   ],
+   "scene": {
+    "machineSteps": [
+     "− 3",
+     "+ 5"
+    ],
+    "numberThatCameOut": 14,
+    "numberThatWentIn": "hidden",
+    "backwardsSteps": [
+     "not set",
+     "not set"
+    ],
+    "backwardsStepBeingSet": 2,
+    "backwardsMachineRun": false,
+    "backwardsMachineGave": null
+   },
+   "proofScene": {
+    "machineSteps": [
+     "− 3",
+     "+ 5"
+    ],
+    "numberThatCameOut": 14,
+    "numberThatWentIn": "hidden",
+    "backwardsSteps": [
+     "+ 3",
+     "− 5"
+    ],
+    "backwardsStepBeingSet": 1,
+    "backwardsMachineRun": true,
+    "backwardsMachineGave": 12
+   },
+   "missScene": {
+    "machineSteps": [
+     "− 3",
+     "+ 5"
+    ],
+    "numberThatCameOut": 14,
+    "numberThatWentIn": "hidden",
+    "backwardsSteps": [
+     "− 3",
+     "+ 5"
+    ],
+    "backwardsStepBeingSet": 1,
+    "backwardsMachineRun": true,
+    "backwardsMachineGave": 16
+   },
+   "spoken": {
+    "answer": 12,
+    "misrules": [
+     {
+      "says": 16,
+      "because": "ran the machine's own steps again on the number that came out, instead of undoing them"
+     },
+     {
+      "says": 9,
+      "because": "undid only the last step and forgot the first one"
+     },
+     {
+      "says": 17,
+      "because": "undid only the first step and forgot the last one"
+     }
+    ]
+   }
+  }
+ ]
+}

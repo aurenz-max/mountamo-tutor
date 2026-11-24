@@ -109,7 +109,9 @@ function Display({ params, lumina }) {
 
           <Handle id="earth" x={earth.x} y={earth.y} r={Math.max(R, 22)} onDrag={move} onDrop={move}>
             <g transform={'rotate(' + sunward + ')'}>
-              <circle cx="0" cy="0" r={R} fill="#111827" stroke="#94a3b8" strokeWidth="2" />
+              <circle cx="0" cy="0" r={R} fill="#312e81" stroke="#94a3b8" strokeWidth="2" />
+              <circle cx={-R * 0.5} cy={-R * 0.32} r={Math.max(1.6, R * 0.08)} fill="#f1f5f9" />
+              <circle cx={-R * 0.42} cy={R * 0.38} r={Math.max(1.4, R * 0.065)} fill="#f1f5f9" />
               <path d={'M 0 ' + -R + ' A ' + R + ' ' + R + ' 0 0 1 0 ' + R + ' Z'} fill="#60a5fa" />
               <path d={'M ' + R * 0.15 + ' ' + -R * 0.45 + ' q ' + R * 0.35 + ' ' + R * 0.1 + ' ' + R * 0.4 + ' ' + R * 0.5 + ' q ' + -R * 0.2 + ' ' + R * 0.3 + ' ' + -R * 0.4 + ' ' + R * 0.15 + ' Z'} fill="#4ade80" />
               <line x1="0" y1={-R} x2="0" y2={R} stroke="#cbd5e1" strokeWidth="1.5" />

@@ -1,0 +1,1079 @@
+{
+ "id": "both-want",
+ "title": "Trade Mat",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "place",
+   "predict"
+  ],
+  "mechanism": "a trade needs each side to want",
+  "summary": "The learner puts offers on a trade mat and says whether two children will trade, which shows that a trade happens only when each side wants what the other has."
+ },
+ "request": {
+  "topic": "Trading: a trade happens when each side wants what the other has",
+  "grade": "kindergarten",
+  "objective": "Put an offer on the trade mat and say whether the children will trade: a trade happens only when each side wants the thing the other side offers (shown as pictures in their thought bubbles); one child wanting is not enough."
+ },
+ "source": "// Both want (social studies K-2). Two or three children stand in a row. Each has a basket of things and a thought\n// bubble showing (in pictures) what they want. The child builds the offer the ask names by dragging things from the\n// baskets onto the trade mat, then drags the handshake token to YES (they will trade) or NO (they will not). The\n// children never react: nothing swaps and nothing says who is right. Check judges the mat (exactly the named offer)\n// and the token (whether everyone on the mat wants a thing someone else put there, each thing going to one person).\n// Params: kids [{ id, pic, name, wants: [kind], has: [kind] }] (2-3), offer ['kid:kind'] (the offer the ask names),\n// onMat ['kid:kind'] (things already on the mat at the start), goods { kind: emoji } (optional extra pictures).\nfunction Display({ params, lumina }) {\n  const GOODS = {\n    apple: '🍎', banana: '🍌', lollipop: '🍭', ball: '⚽', car: '🚗', balloon: '🎈', strawberry: '🍓', carrot: '🥕',\n    fish: '🐟', bear: '🧸', hat: '🎩', cookie: '🍪', book: '📕', ...(params.goods || {}),\n  };\n  const kids = (Array.isArray(params.kids) && params.kids.length >= 2 ? params.kids : [\n    { id: 'mia', pic: '👧', name: 'Mia', wants: ['ball'], has: ['apple', 'banana'] },\n    { id: 'sam', pic: '👦', name: 'Sam', wants: ['apple'], has: ['ball', 'car'] },\n  ]).slice(0, 3);\n  const itemId = (kid, kind) => kid + '-' + kind;\n  const parseRef = s => { const [kid, kind] = String(s).split(':'); return itemId(kid, kind); };\n  const offer = (Array.isArray(params.offer) ? params.offer : ['mia:apple', 'sam:ball']).map(parseRef);\n  // params.build: the child whose offer the child must choose (a build problem: no yes/no, no handshake; Check needs\n  // the named things plus one thing of this child's that makes the trade happen).\n  const build = kids.some(k => k.id === params.build) ? params.build : null;\n  const onMat0 = (Array.isArray(params.onMat) ? params.onMat : []).map(parseRef);\n\n  const allItems = [];\n  kids.forEach((k, ki) => (k.has || []).forEach((kind, i) => allItems.push({ id: itemId(k.id, kind), kid: k.id, ki, kind, i, n: k.has.length })));\n  const byId = {};\n  allItems.forEach(it => { byId[it.id] = it; });\n  const kidOf = id => kids.find(k => k.id === id);\n\n  // ---------- the said answer: computed from the named offer and the pictured wants ----------\n  // A trade happens when every thing on the mat can go to someone else on the mat who wants it, and every one of them\n  // gets one thing (two children: each wants the other's thing; three: the wants go around).\n  const willTrade = ids => {\n    const items = ids.map(id => byId[id]).filter(Boolean);\n    const people = items.map(it => it.kid);\n    const perms = arr => (arr.length <= 1 ? [arr] : arr.flatMap((x, i) => perms([...arr.slice(0, i), ...arr.slice(i + 1)]).map(p => [x, ...p])));\n    return items.length >= 2 && perms(items).some(p => p.every((it, j) => it.kid !== people[j] && (kidOf(people[j]).wants || []).includes(it.kind)));\n  };\n  const key = willTrade(offer) ? 'yes' : 'no';\n\n  useEffect(() => {\n    if (build) return; // a build problem is shown only: Check carries it\n    const items = offer.map(id => byId[id]).filter(Boolean);\n    const wantsFromOther = (a, b) => (kidOf(a.kid).wants || []).includes(b.kind) && a.kid !== b.kid;\n    const misrules = [];\n    // Wanting is enough: one child wanting a thing on the mat makes it a trade.\n    const someoneWants = items.some(a => items.some(b => wantsFromOther(a, b)));\n    misrules.push({ says: someoneWants ? 'yes' : 'no', because: 'thinks one child wanting the other thing is enough for a trade' });\n    // A trade must be a straight swap: two children who each want the other's thing (misses a trade that goes around).\n    const pairSwap = items.some(a => items.some(b => wantsFromOther(a, b) && wantsFromOther(b, a)));\n    misrules.push({ says: pairSwap ? 'yes' : 'no', because: 'thinks a trade must be two children who each want the other one\\'s thing, so a trade around three cannot happen' });\n    const seen = new Set();\n    lumina.answer(key, misrules.filter(m => m.says !== key && !seen.has(m.says) && seen.add(m.says)), ['yes', 'no']);\n  }, []);\n\n  // ---------- state ----------\n  const [onMat, setOnMat] = useState(() => allItems.filter(it => onMat0.includes(it.id)).map(it => it.id));\n  const [tag, setTag] = useState(null); // null | 'yes' | 'no'\n  const [drag, setDrag] = useState(null); // { kind: 'item', id, x?, y? } | { kind: 'tag', x?, y? }\n  const svgRef = useRef(null);\n\n  const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));\n  const extra = onMat.filter(id => !offer.includes(id));\n  const met = build\n    ? offer.every(id => onMat.includes(id)) && extra.length === 1 && byId[extra[0]].kid === build && willTrade(onMat)\n    : sameSet(onMat, offer) && tag === key;\n  const said = id => { const it = byId[id]; return kidOf(it.kid).name + \"'s \" + it.kind; };\n\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({\n      children: kids.map(k => ({\n        name: k.name,\n        thoughtBubbleWants: k.wants || [],\n        basket: allItems.filter(it => it.kid === k.id && !onMat.includes(it.id)).map(it => it.kind),\n      })),\n      tradeMat: onMat.length ? onMat.map(said) : 'empty',\n      handshakeToken: build ? 'not used on this problem' : tag ? 'placed on ' + tag.toUpperCase() : 'not placed yet',\n    });\n  }, [onMat, tag, met]);\n\n  // ---------- layout ----------\n  const W = 680, H = build ? 392 : 486;\n  const COLS = kids.length === 3 ? [113, 340, 567] : [160, 520];\n  const BUB_Y = 54, FACE_Y = 132, NAME_Y = 176, BASKET_Y = 226;\n  const MAT = { x: 120, y: 280, w: 440, h: 92 };\n  const ROW_Y = 432;\n  const SLOTS = { yes: 390, no: 586 };\n  const TAG_HOME = { x: 120, y: ROW_Y };\n\n  const basketPos = it => ({ x: COLS[it.ki] + (it.i - (it.n - 1) / 2) * 62, y: BASKET_Y });\n  const matOrder = allItems.filter(it => onMat.includes(it.id));\n  const matPos = id => {\n    const k = matOrder.findIndex(it => it.id === id), m = matOrder.length;\n    return { x: MAT.x + MAT.w / 2 + (k - (m - 1) / 2) * 74, y: MAT.y + MAT.h / 2 };\n  };\n  const itemAt = id => {\n    if (drag && drag.kind === 'item' && drag.id === id && drag.x !== undefined) return { x: drag.x, y: drag.y };\n    return onMat.includes(id) ? matPos(id) : basketPos(byId[id]);\n  };\n  const tagAt = () => {\n    if (drag && drag.kind === 'tag' && drag.x !== undefined) return { x: drag.x, y: drag.y };\n    if (tag) return { x: SLOTS[tag] - 52, y: ROW_Y };\n    return TAG_HOME;\n  };\n\n  // ---------- drag ----------\n  const onDown = (d, e) => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); setDrag(d); };\n  const onMove = e => {\n    if (!drag || !svgRef.current) return;\n    const p = svgPoint(svgRef.current, e);\n    setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null));\n  };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = svgPoint(svgRef.current, e), d = drag;\n    setDrag(null);\n    if (d.kind === 'tag') {\n      const k = Object.keys(SLOTS).find(s => Math.abs(p.x - SLOTS[s]) <= 90 && Math.abs(p.y - ROW_Y) <= 42);\n      setTag(k || null);\n      return;\n    }\n    const inMat = p.x >= MAT.x - 10 && p.x <= MAT.x + MAT.w + 10 && p.y >= MAT.y - 10 && p.y <= MAT.y + MAT.h + 10;\n    setOnMat(m => (inMat ? (m.includes(d.id) ? m : [...m, d.id]) : m.filter(x => x !== d.id)));\n  };\n\n  // ---------- pictures ----------\n  const kidPic = (k, ki) => {\n    const x = COLS[ki], wants = k.wants || [], bw = Math.max(1, (k.has || []).length) * 62 + 18;\n    return <g key={k.id}>\n      {/* thought bubble: what this child wants */}\n      <ellipse cx={x} cy={BUB_Y} rx={wants.length > 1 ? 74 : 50} ry=\"36\" fill=\"#e2e8f0\" />\n      <circle cx={x - 14} cy={BUB_Y + 44} r=\"7\" fill=\"#e2e8f0\" />\n      <circle cx={x - 22} cy={BUB_Y + 58} r=\"4\" fill=\"#e2e8f0\" />\n      {wants.map((w, j) => (\n        <text key={w} x={x + (j - (wants.length - 1) / 2) * 50} y={BUB_Y + 3} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"36\">{GOODS[w] || '?'}</text>\n      ))}\n      <text x={x} y={FACE_Y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"48\">{k.pic}</text>\n      <text x={x} y={NAME_Y - 8} textAnchor=\"middle\" fontSize=\"20\" fontWeight=\"600\" fill=\"#e2e8f0\">{k.name}</text>\n      <rect id={'basket-' + k.id} x={x - bw / 2} y={BASKET_Y - 34} width={bw} height=\"68\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n      {allItems.filter(it => it.kid === k.id && onMat.includes(it.id)).map(it => {\n        const p = basketPos(it);\n        return <circle key={it.id} cx={p.x} cy={p.y} r=\"25\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />;\n      })}\n    </g>;\n  };\n\n  const itemPic = id => {\n    const it = byId[id], p = itemAt(id), held = drag && drag.kind === 'item' && drag.id === id;\n    return <g key={id} id={'item-' + id} transform={`translate(${p.x}, ${p.y}) scale(${held ? 1.12 : 1})`}\n      onPointerDown={e => onDown({ kind: 'item', id }, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}\n      style={{ cursor: 'grab', touchAction: 'none' }}>\n      <circle r=\"27\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n      <text y=\"2\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"32\">{GOODS[it.kind] || '?'}</text>\n    </g>;\n  };\n\n  const slot = (k, face, word) => (\n    <g key={k}>\n      <rect id={'slot-' + k} x={SLOTS[k] - 90} y={ROW_Y - 38} width=\"180\" height=\"76\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n      <text x={SLOTS[k] + 28} y={ROW_Y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"24\" fontWeight=\"700\" fill=\"#e2e8f0\">{face} {word}</text>\n    </g>\n  );\n  const tp = tagAt(), tagHeld = drag && drag.kind === 'tag';\n\n  const ids = allItems.map(it => it.id);\n  const heldId = drag && drag.kind === 'item' ? drag.id : null;\n  return (\n    <Panel title=\"Trade Mat\" caption={build ? 'Drag things onto the mat or back.' : 'Drag things onto the mat or back. Drag the 🤝 to yes or no.'}>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {kids.map(kidPic)}\n        <rect id=\"trade-mat\" x={MAT.x} y={MAT.y} width={MAT.w} height={MAT.h} rx=\"16\" fill=\"#3f2a1d\" stroke=\"#a16207\" strokeWidth=\"3\" strokeDasharray=\"6 5\" />\n        {!onMat.length && <text x={MAT.x + MAT.w / 2} y={MAT.y + MAT.h / 2 + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"18\" fill=\"#cbd5e1\">trade mat</text>}\n        {!build && <g><circle cx={TAG_HOME.x} cy={ROW_Y} r=\"32\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n        {slot('yes', '👍', 'YES')}\n        {slot('no', '👎', 'NO')}</g>}\n        {ids.filter(id => id !== heldId).map(itemPic)}\n        {!build && <g id=\"answer-tag\" transform={`translate(${tp.x}, ${tp.y}) scale(${tagHeld ? 1.12 : 1})`}\n          onPointerDown={e => onDown({ kind: 'tag' }, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}\n          style={{ cursor: 'grab', touchAction: 'none' }}>\n          <circle r=\"30\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          <text y=\"2\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"32\">🤝</text>\n        </g>}\n        {heldId && itemPic(heldId)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "kids": [
+     {
+      "id": "ana",
+      "pic": "👧",
+      "name": "Ana",
+      "wants": [
+       "car"
+      ],
+      "has": [
+       "strawberry",
+       "carrot",
+       "fish"
+      ]
+     },
+     {
+      "id": "ben",
+      "pic": "👦",
+      "name": "Ben",
+      "wants": [
+       "strawberry"
+      ],
+      "has": [
+       "car",
+       "bear",
+       "hat"
+      ]
+     }
+    ],
+    "offer": [
+     "ana:strawberry",
+     "ben:car"
+    ]
+   },
+   "ask": "Ana offers her strawberry for Ben's car. Put them on the trade mat. Will they trade, yes or no?",
+   "goal": "The mat holds Ana's strawberry and Ben's car, and the handshake is on YES: Ana wants the car and Ben wants the strawberry.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#item-ana-strawberry",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#item-ben-car",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#answer-tag",
+     "to": "#slot-yes"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#item-ana-strawberry",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#item-ben-car",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#answer-tag",
+     "to": "#slot-no"
+    }
+   ],
+   "scene": {
+    "children": [
+     {
+      "name": "Ana",
+      "thoughtBubbleWants": [
+       "car"
+      ],
+      "basket": [
+       "strawberry",
+       "carrot",
+       "fish"
+      ]
+     },
+     {
+      "name": "Ben",
+      "thoughtBubbleWants": [
+       "strawberry"
+      ],
+      "basket": [
+       "car",
+       "bear",
+       "hat"
+      ]
+     }
+    ],
+    "tradeMat": "empty",
+    "handshakeToken": "not placed yet"
+   },
+   "proofScene": {
+    "children": [
+     {
+      "name": "Ana",
+      "thoughtBubbleWants": [
+       "car"
+      ],
+      "basket": [
+       "carrot",
+       "fish"
+      ]
+     },
+     {
+      "name": "Ben",
+      "thoughtBubbleWants": [
+       "strawberry"
+      ],
+      "basket": [
+       "bear",
+       "hat"
+      ]
+     }
+    ],
+    "tradeMat": [
+     "Ana's strawberry",
+     "Ben's car"
+    ],
+    "handshakeToken": "placed on YES"
+   },
+   "missScene": {
+    "children": [
+     {
+      "name": "Ana",
+      "thoughtBubbleWants": [
+       "car"
+      ],
+      "basket": [
+       "carrot",
+       "fish"
+      ]
+     },
+     {
+      "name": "Ben",
+      "thoughtBubbleWants": [
+       "strawberry"
+      ],
+      "basket": [
+       "bear",
+       "hat"
+      ]
+     }
+    ],
+    "tradeMat": [
+     "Ana's strawberry",
+     "Ben's car"
+    ],
+    "handshakeToken": "placed on NO"
+   },
+   "spoken": {
+    "answer": "yes",
+    "choices": [
+     "yes",
+     "no"
+    ]
+   }
+  },
+  {
+   "params": {
+    "kids": [
+     {
+      "id": "mia",
+      "pic": "👧",
+      "name": "Mia",
+      "wants": [
+       "ball"
+      ],
+      "has": [
+       "apple",
+       "banana",
+       "lollipop"
+      ]
+     },
+     {
+      "id": "sam",
+      "pic": "👦",
+      "name": "Sam",
+      "wants": [
+       "banana"
+      ],
+      "has": [
+       "ball",
+       "car",
+       "balloon"
+      ]
+     }
+    ],
+    "offer": [
+     "mia:apple",
+     "sam:ball"
+    ]
+   },
+   "ask": "Mia offers her apple for Sam's ball. Put them on the trade mat. Will they trade, yes or no?",
+   "goal": "The mat holds Mia's apple and Sam's ball, and the handshake is on NO: Mia wants the ball, but Sam wants a banana, not the apple.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#item-mia-apple",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#item-sam-ball",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#answer-tag",
+     "to": "#slot-no"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#item-mia-apple",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#item-sam-ball",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#answer-tag",
+     "to": "#slot-yes"
+    }
+   ],
+   "scene": {
+    "children": [
+     {
+      "name": "Mia",
+      "thoughtBubbleWants": [
+       "ball"
+      ],
+      "basket": [
+       "apple",
+       "banana",
+       "lollipop"
+      ]
+     },
+     {
+      "name": "Sam",
+      "thoughtBubbleWants": [
+       "banana"
+      ],
+      "basket": [
+       "ball",
+       "car",
+       "balloon"
+      ]
+     }
+    ],
+    "tradeMat": "empty",
+    "handshakeToken": "not placed yet"
+   },
+   "proofScene": {
+    "children": [
+     {
+      "name": "Mia",
+      "thoughtBubbleWants": [
+       "ball"
+      ],
+      "basket": [
+       "banana",
+       "lollipop"
+      ]
+     },
+     {
+      "name": "Sam",
+      "thoughtBubbleWants": [
+       "banana"
+      ],
+      "basket": [
+       "car",
+       "balloon"
+      ]
+     }
+    ],
+    "tradeMat": [
+     "Mia's apple",
+     "Sam's ball"
+    ],
+    "handshakeToken": "placed on NO"
+   },
+   "missScene": {
+    "children": [
+     {
+      "name": "Mia",
+      "thoughtBubbleWants": [
+       "ball"
+      ],
+      "basket": [
+       "banana",
+       "lollipop"
+      ]
+     },
+     {
+      "name": "Sam",
+      "thoughtBubbleWants": [
+       "banana"
+      ],
+      "basket": [
+       "car",
+       "balloon"
+      ]
+     }
+    ],
+    "tradeMat": [
+     "Mia's apple",
+     "Sam's ball"
+    ],
+    "handshakeToken": "placed on YES"
+   },
+   "spoken": {
+    "answer": "no",
+    "misrules": [
+     {
+      "says": "yes",
+      "because": "thinks one child wanting the other thing is enough for a trade"
+     }
+    ],
+    "choices": [
+     "yes",
+     "no"
+    ]
+   }
+  },
+  {
+   "params": {
+    "kids": [
+     {
+      "id": "mia",
+      "pic": "👧",
+      "name": "Mia",
+      "wants": [
+       "ball"
+      ],
+      "has": [
+       "apple",
+       "banana",
+       "lollipop"
+      ]
+     },
+     {
+      "id": "sam",
+      "pic": "👦",
+      "name": "Sam",
+      "wants": [
+       "banana"
+      ],
+      "has": [
+       "ball",
+       "car",
+       "balloon"
+      ]
+     }
+    ],
+    "offer": [
+     "sam:ball"
+    ],
+    "onMat": [
+     "mia:apple",
+     "sam:ball"
+    ],
+    "build": "mia"
+   },
+   "ask": "Sam does not want Mia's apple. Change Mia's offer so they will trade.",
+   "goal": "Sam's ball and one thing of Mia's that Sam wants (the banana) are on the mat, and nothing else; the apple is back in Mia's basket.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#item-mia-apple",
+     "to": "#basket-mia"
+    },
+    {
+     "do": "drag",
+     "target": "#item-mia-banana",
+     "to": "#trade-mat"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#item-mia-apple",
+     "to": "#basket-mia"
+    },
+    {
+     "do": "drag",
+     "target": "#item-mia-lollipop",
+     "to": "#trade-mat"
+    }
+   ],
+   "scene": {
+    "children": [
+     {
+      "name": "Mia",
+      "thoughtBubbleWants": [
+       "ball"
+      ],
+      "basket": [
+       "banana",
+       "lollipop"
+      ]
+     },
+     {
+      "name": "Sam",
+      "thoughtBubbleWants": [
+       "banana"
+      ],
+      "basket": [
+       "car",
+       "balloon"
+      ]
+     }
+    ],
+    "tradeMat": [
+     "Mia's apple",
+     "Sam's ball"
+    ],
+    "handshakeToken": "not used on this problem"
+   },
+   "proofScene": {
+    "children": [
+     {
+      "name": "Mia",
+      "thoughtBubbleWants": [
+       "ball"
+      ],
+      "basket": [
+       "apple",
+       "lollipop"
+      ]
+     },
+     {
+      "name": "Sam",
+      "thoughtBubbleWants": [
+       "banana"
+      ],
+      "basket": [
+       "car",
+       "balloon"
+      ]
+     }
+    ],
+    "tradeMat": [
+     "Sam's ball",
+     "Mia's banana"
+    ],
+    "handshakeToken": "not used on this problem"
+   },
+   "missScene": {
+    "children": [
+     {
+      "name": "Mia",
+      "thoughtBubbleWants": [
+       "ball"
+      ],
+      "basket": [
+       "apple",
+       "banana"
+      ]
+     },
+     {
+      "name": "Sam",
+      "thoughtBubbleWants": [
+       "banana"
+      ],
+      "basket": [
+       "car",
+       "balloon"
+      ]
+     }
+    ],
+    "tradeMat": [
+     "Sam's ball",
+     "Mia's lollipop"
+    ],
+    "handshakeToken": "not used on this problem"
+   }
+  },
+  {
+   "params": {
+    "kids": [
+     {
+      "id": "kai",
+      "pic": "🧒",
+      "name": "Kai",
+      "wants": [
+       "cookie"
+      ],
+      "has": [
+       "car",
+       "fish",
+       "hat"
+      ]
+     },
+     {
+      "id": "lee",
+      "pic": "👧",
+      "name": "Lee",
+      "wants": [
+       "hat"
+      ],
+      "has": [
+       "cookie",
+       "carrot",
+       "book"
+      ]
+     }
+    ],
+    "offer": [
+     "lee:cookie",
+     "kai:car"
+    ]
+   },
+   "ask": "Lee offers her cookie for Kai's car. Put them on the trade mat. Will they trade, yes or no?",
+   "goal": "The mat holds Lee's cookie and Kai's car, and the handshake is on NO: Kai wants the cookie, but Lee wants a hat, not the car.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#item-lee-cookie",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#item-kai-car",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#answer-tag",
+     "to": "#slot-no"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#item-lee-cookie",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#item-kai-car",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#answer-tag",
+     "to": "#slot-yes"
+    }
+   ],
+   "scene": {
+    "children": [
+     {
+      "name": "Kai",
+      "thoughtBubbleWants": [
+       "cookie"
+      ],
+      "basket": [
+       "car",
+       "fish",
+       "hat"
+      ]
+     },
+     {
+      "name": "Lee",
+      "thoughtBubbleWants": [
+       "hat"
+      ],
+      "basket": [
+       "cookie",
+       "carrot",
+       "book"
+      ]
+     }
+    ],
+    "tradeMat": "empty",
+    "handshakeToken": "not placed yet"
+   },
+   "proofScene": {
+    "children": [
+     {
+      "name": "Kai",
+      "thoughtBubbleWants": [
+       "cookie"
+      ],
+      "basket": [
+       "fish",
+       "hat"
+      ]
+     },
+     {
+      "name": "Lee",
+      "thoughtBubbleWants": [
+       "hat"
+      ],
+      "basket": [
+       "carrot",
+       "book"
+      ]
+     }
+    ],
+    "tradeMat": [
+     "Lee's cookie",
+     "Kai's car"
+    ],
+    "handshakeToken": "placed on NO"
+   },
+   "missScene": {
+    "children": [
+     {
+      "name": "Kai",
+      "thoughtBubbleWants": [
+       "cookie"
+      ],
+      "basket": [
+       "fish",
+       "hat"
+      ]
+     },
+     {
+      "name": "Lee",
+      "thoughtBubbleWants": [
+       "hat"
+      ],
+      "basket": [
+       "carrot",
+       "book"
+      ]
+     }
+    ],
+    "tradeMat": [
+     "Lee's cookie",
+     "Kai's car"
+    ],
+    "handshakeToken": "placed on YES"
+   },
+   "spoken": {
+    "answer": "no",
+    "misrules": [
+     {
+      "says": "yes",
+      "because": "thinks one child wanting the other thing is enough for a trade"
+     }
+    ],
+    "choices": [
+     "yes",
+     "no"
+    ]
+   }
+  },
+  {
+   "params": {
+    "kids": [
+     {
+      "id": "ben",
+      "pic": "👦",
+      "name": "Ben",
+      "wants": [
+       "bear",
+       "book"
+      ],
+      "has": [
+       "balloon",
+       "ball",
+       "apple"
+      ]
+     },
+     {
+      "id": "zoe",
+      "pic": "👧",
+      "name": "Zoe",
+      "wants": [
+       "apple",
+       "car"
+      ],
+      "has": [
+       "bear",
+       "book",
+       "strawberry"
+      ]
+     }
+    ],
+    "offer": [
+     "ben:balloon",
+     "zoe:bear"
+    ]
+   },
+   "ask": "Ben offers his balloon for Zoe's bear. Put them on the trade mat. Will they trade, yes or no?",
+   "goal": "The mat holds Ben's balloon and Zoe's bear, and the handshake is on NO: Ben wants the bear, but Zoe wants an apple or a car, not the balloon (the apple stays in Ben's basket).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#item-ben-balloon",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#item-zoe-bear",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#answer-tag",
+     "to": "#slot-no"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#item-ben-balloon",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#item-zoe-bear",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#answer-tag",
+     "to": "#slot-yes"
+    }
+   ],
+   "scene": {
+    "children": [
+     {
+      "name": "Ben",
+      "thoughtBubbleWants": [
+       "bear",
+       "book"
+      ],
+      "basket": [
+       "balloon",
+       "ball",
+       "apple"
+      ]
+     },
+     {
+      "name": "Zoe",
+      "thoughtBubbleWants": [
+       "apple",
+       "car"
+      ],
+      "basket": [
+       "bear",
+       "book",
+       "strawberry"
+      ]
+     }
+    ],
+    "tradeMat": "empty",
+    "handshakeToken": "not placed yet"
+   },
+   "proofScene": {
+    "children": [
+     {
+      "name": "Ben",
+      "thoughtBubbleWants": [
+       "bear",
+       "book"
+      ],
+      "basket": [
+       "ball",
+       "apple"
+      ]
+     },
+     {
+      "name": "Zoe",
+      "thoughtBubbleWants": [
+       "apple",
+       "car"
+      ],
+      "basket": [
+       "book",
+       "strawberry"
+      ]
+     }
+    ],
+    "tradeMat": [
+     "Ben's balloon",
+     "Zoe's bear"
+    ],
+    "handshakeToken": "placed on NO"
+   },
+   "missScene": {
+    "children": [
+     {
+      "name": "Ben",
+      "thoughtBubbleWants": [
+       "bear",
+       "book"
+      ],
+      "basket": [
+       "ball",
+       "apple"
+      ]
+     },
+     {
+      "name": "Zoe",
+      "thoughtBubbleWants": [
+       "apple",
+       "car"
+      ],
+      "basket": [
+       "book",
+       "strawberry"
+      ]
+     }
+    ],
+    "tradeMat": [
+     "Ben's balloon",
+     "Zoe's bear"
+    ],
+    "handshakeToken": "placed on YES"
+   },
+   "spoken": {
+    "answer": "no",
+    "misrules": [
+     {
+      "says": "yes",
+      "because": "thinks one child wanting the other thing is enough for a trade"
+     }
+    ],
+    "choices": [
+     "yes",
+     "no"
+    ]
+   }
+  },
+  {
+   "params": {
+    "kids": [
+     {
+      "id": "mia",
+      "pic": "👧",
+      "name": "Mia",
+      "wants": [
+       "ball"
+      ],
+      "has": [
+       "apple",
+       "banana"
+      ]
+     },
+     {
+      "id": "sam",
+      "pic": "👦",
+      "name": "Sam",
+      "wants": [
+       "cookie"
+      ],
+      "has": [
+       "ball",
+       "car"
+      ]
+     },
+     {
+      "id": "lee",
+      "pic": "👧",
+      "name": "Lee",
+      "wants": [
+       "apple"
+      ],
+      "has": [
+       "cookie",
+       "book"
+      ]
+     }
+    ],
+    "offer": [
+     "mia:apple",
+     "sam:ball",
+     "lee:cookie"
+    ]
+   },
+   "ask": "Mia offers her apple, Sam his ball and Lee her cookie. Put them on the trade mat. Will they trade, yes or no?",
+   "goal": "The mat holds Mia's apple, Sam's ball and Lee's cookie, and the handshake is on YES: the ball goes to Mia, the cookie to Sam and the apple to Lee, so each gets what they want.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#item-mia-apple",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#item-sam-ball",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#item-lee-cookie",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#answer-tag",
+     "to": "#slot-yes"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#item-mia-apple",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#item-sam-ball",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#item-lee-cookie",
+     "to": "#trade-mat"
+    },
+    {
+     "do": "drag",
+     "target": "#answer-tag",
+     "to": "#slot-no"
+    }
+   ],
+   "scene": {
+    "children": [
+     {
+      "name": "Mia",
+      "thoughtBubbleWants": [
+       "ball"
+      ],
+      "basket": [
+       "apple",
+       "banana"
+      ]
+     },
+     {
+      "name": "Sam",
+      "thoughtBubbleWants": [
+       "cookie"
+      ],
+      "basket": [
+       "ball",
+       "car"
+      ]
+     },
+     {
+      "name": "Lee",
+      "thoughtBubbleWants": [
+       "apple"
+      ],
+      "basket": [
+       "cookie",
+       "book"
+      ]
+     }
+    ],
+    "tradeMat": "empty",
+    "handshakeToken": "not placed yet"
+   },
+   "proofScene": {
+    "children": [
+     {
+      "name": "Mia",
+      "thoughtBubbleWants": [
+       "ball"
+      ],
+      "basket": [
+       "banana"
+      ]
+     },
+     {
+      "name": "Sam",
+      "thoughtBubbleWants": [
+       "cookie"
+      ],
+      "basket": [
+       "car"
+      ]
+     },
+     {
+      "name": "Lee",
+      "thoughtBubbleWants": [
+       "apple"
+      ],
+      "basket": [
+       "book"
+      ]
+     }
+    ],
+    "tradeMat": [
+     "Mia's apple",
+     "Sam's ball",
+     "Lee's cookie"
+    ],
+    "handshakeToken": "placed on YES"
+   },
+   "missScene": {
+    "children": [
+     {
+      "name": "Mia",
+      "thoughtBubbleWants": [
+       "ball"
+      ],
+      "basket": [
+       "banana"
+      ]
+     },
+     {
+      "name": "Sam",
+      "thoughtBubbleWants": [
+       "cookie"
+      ],
+      "basket": [
+       "car"
+      ]
+     },
+     {
+      "name": "Lee",
+      "thoughtBubbleWants": [
+       "apple"
+      ],
+      "basket": [
+       "book"
+      ]
+     }
+    ],
+    "tradeMat": [
+     "Mia's apple",
+     "Sam's ball",
+     "Lee's cookie"
+    ],
+    "handshakeToken": "placed on NO"
+   },
+   "spoken": {
+    "answer": "yes",
+    "misrules": [
+     {
+      "says": "no",
+      "because": "thinks a trade must be two children who each want the other one's thing, so a trade around three cannot happen"
+     }
+    ],
+    "choices": [
+     "yes",
+     "no"
+    ]
+   }
+  }
+ ]
+}

@@ -89,7 +89,7 @@ const H = /*HOPPER*/null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const E = H.entries;
-const F = { lane: 'all', cell: '', status: 'all', q: '' };
+const F = { lane: 'all', cell: '', status: 'all', bloom: 'all', q: '' };
 const bandsOf = e => Object.entries(H.bands).filter(([, gs]) => e.grades.some(g => gs.includes(g))).map(([b]) => b);
 $('#about').textContent = H.about;
 $('#rules').innerHTML = H.constraints.map(c => `<li>${esc(c)}</li>`).join('');
@@ -111,6 +111,7 @@ const fb = (k, v, label) => `<button data-k="${k}" data-v="${v}" aria-pressed="$
 function drawFilters(){
   const q = $('#q'); const keep = q && document.activeElement === q;
   $('#filters').innerHTML = fb('lane','all','All') + fb('lane','curriculum','Curriculum') + fb('lane','interest','Interest') + '<span class="sep"></span>'
+    + fb('bloom','all','Any kind') + fb('bloom','apply','Apply practice') + '<span class="sep"></span>'
     + fb('status','all','Any status') + fb('status','idea','Idea') + fb('status','built','Built')
     + `<input id="q" type="search" placeholder="Search title, idea, id" aria-label="Search entries" value="${esc(F.q)}">`;
   if (keep) { const nq = $('#q'); nq.focus(); nq.setSelectionRange(F.q.length, F.q.length); }
@@ -125,6 +126,7 @@ document.addEventListener('input', ev => { if (ev.target.id === 'q') { F.q = ev.
 
 function match(e){
   if (F.lane !== 'all' && e.lane !== F.lane) return false;
+  if (F.bloom === 'apply' && e.bloom !== 'apply') return false;
   if (F.status === 'idea' && e.status !== 'idea') return false;
   if (F.status === 'built' && e.status === 'idea') return false;
   if (F.cell) {
@@ -138,10 +140,11 @@ function card(e){
   const sk = e.sketch ? `<div class="sk">${e.sketch}</div>` : '<div class="sk none">no sketch</div>';
   return `<details class="card"><summary>${sk}
     <div class="ttl">${esc(e.title)}</div>
-    <div class="tags"><span class="tag ${e.subject}">${esc(H.subjects[e.subject])}</span><span class="tag">gr ${e.grades.join(', ')}</span><span class="tag">${esc(e.modality)}</span><span class="tag">${e.size}</span>${e.status!=='idea'?`<span class="tag st">${e.status}</span>`:''}</div>
+    <div class="tags"><span class="tag ${e.subject}">${esc(H.subjects[e.subject])}</span><span class="tag">gr ${e.grades.join(', ')}</span><span class="tag">${esc(e.modality)}</span><span class="tag">${e.size}</span>${e.bloom==='apply'?'<span class="tag st">apply</span>':''}${e.status!=='idea'?`<span class="tag st">${e.status}</span>`:''}</div>
     ${e.hook ? `<div class="hook">${esc(e.hook)}</div>` : ''}
     <div class="idea">${esc(e.idea)}</div></summary>
     <div class="body">
+      ${e.knows ? `<div><h4>Already knows (the canvas does not teach it)</h4><p>${esc(e.knows)}</p></div>` : ''}
       <div><h4>Hands</h4><p>${esc(e.hands)}</p></div>
       <div><h4>What it draws that the nearest activity cannot</h4><p>${esc(e.draws)}</p></div>
       <div><h4>Problem ladder</h4><ol>${e.ladder.map(l=>`<li>${esc(l)}</li>`).join('')}</ol></div>

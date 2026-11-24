@@ -138,6 +138,35 @@ the check prints the scene a failed proof ended in.
 Code or the author picks the values, never a schema model: a model-picked value can be unreachable on the canvas, and
 only a play proves it is not. Flash is for wording when a problem needs a story.
 
+### 4b. Practice capabilities (USER 11-23; each optional, so an older spec is unchanged)
+
+A canvas can carry an objective's Apply step, with what `practice-studio` had. All three are written in `spec.json`,
+played by the gate, and ruled by `service/agent-kit/canvas/canvasPractice.ts`. `specs/party-chairs` and
+`specs/egg-orders` are the models.
+
+- **Difficulty.** Add `"demand": { "support": "shown | partial | none", "case": "familiar | varied | tempting | reversed" }`
+  to a problem. `support` is how much of the structure the rule works on is drawn; `case` is whether this is the taught
+  case, one that looks different, one where a neighbouring rule fits the screen, or the task run backwards. Code
+  scores those two facts and the actions of the proof it ran, and writes `difficulty: { band, score, reasons }` on the
+  problem. Never write a score. The check prints `[medium 1.8]` per problem; the record carries it per problem
+  (`AgentCanvasMetrics.problemDifficulty`).
+- **Levers.** Add `"levers": [{ "kind": "help" | "simplify", "when", "says", "params": { <only the params that change> } }]`
+  to a problem: at most 2 helps and 1 simplify. A help is the same problem with a support turned on (a param the
+  program already reads); the gate refuses one whose first screen is unchanged, whose said answer differs, or that the
+  problem's own proof and miss no longer hold on. A simplify is a simpler problem of the same program: give it its own
+  `ask`, `demand`, `proof` and `miss`; the gate refuses one that is not lower by the computed difficulty. `says` never
+  names the answer. Screens: `plays/<n>-help-1-rest.png`, `<n>-simplify-2-rest.png`.
+- **Explain.** A problem with `"teach": { "character", "holds", "idea", "presses" }` (the kit's teach surface) is said to
+  a character who holds the wrong idea, with the canvas on screen and no Check. It needs no proof or miss. `holds` is
+  the canvas's own miss; `idea` is one proposition in 4-16 words that the ask, the presses and the first screen do not
+  say. A lesson shows it after the built problems.
+- **Apply practice.** `"practice": { "bloom": "apply", "knows": "<the rule already taught; the canvas never states it>" }`
+  on the spec (a hopper entry's `bloom` and `knows`). The gate then requires 4 or more built problems, a demand on
+  each, a problem with support `none`, a `tempting` or `reversed` case, a problem harder than the first, and a help
+  lever on every problem with support `none`. `knows` and the bands reach the index, and the curator's line says the
+  canvas is practice of that rule. The rest of the Apply bar is read from the screenshots: `/canvas-backlog`, "Apply
+  practice entries".
+
 ### 5. Check
 
 ```bash
@@ -217,7 +246,8 @@ returns the lesson for a matching objective and an error naming the library for 
 | The page builder reads React and KaTeX from `node_modules` at run time | Works on the dev host; not checked on a production build |
 | The Gemini author writing several problems itself (`add_problems`) | NOT built; the check is ready for it |
 | A blind look at the screen after the wrong attempt | NOT built; the author reads the miss screenshot by hand (bar 2 and 3) |
-| Levers | Not designed: code cannot read a program. A support the program can drop or add through a param (bar 2) is the current form |
+| Levers, per-problem difficulty, explain items, Apply practice specs | Built 11-23 (stage 4b, `canvasPractice.ts`); 2 specs use them, tutor play owed. The Gemini author writes none of them yet |
+| Pulse choosing a canvas by its problems' difficulty | NOT built: the bands are in the index and the record; nothing selects on them. A lesson passes `config.difficulty`, which only matters past 5 built problems |
 
 ## Anti-patterns
 

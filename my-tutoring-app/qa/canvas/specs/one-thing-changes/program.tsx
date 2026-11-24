@@ -260,8 +260,11 @@ function Display({ params, lumina }) {
         <g id={mine ? 'b-pot' : undefined} onPointerDown={mine ? e => grab({ kind: 'spot' }, e) : undefined}
           style={mine ? { cursor: 'grab', touchAction: 'none' } : undefined} transform={`translate(${pot.x}, ${pot.y})`}>
           {mine ? <rect x="-38" y="-62" width="76" height="84" fill="#000" fillOpacity="0" /> : null}
-          <polygon points="-26,-14 26,-14 20,20 -20,20" fill="#c2410c" stroke="#7c2d12" strokeWidth="2" pointerEvents="none" />
-          <ellipse cx="0" cy="-13" rx="27" ry="9" fill={m.fill} stroke={m.mark} strokeWidth="2" pointerEvents="none" />
+          <polygon points="-28,-14 28,-14 21,22 -21,22" fill={m.fill} stroke="#3b82f6" strokeWidth="4" strokeLinejoin="round" pointerEvents="none" />
+          {[-5, 4, 13].map((y, k) => (
+            <line key={'soil' + k} x1={-23 + k * 1.5} y1={y} x2={23 - k * 1.5} y2={y} stroke={m.mark} strokeWidth={m.w} strokeDasharray={m.dash} pointerEvents="none" />
+          ))}
+          <ellipse cx="0" cy="-14" rx="28" ry="7" fill={m.fill} stroke="#3b82f6" strokeWidth="3" pointerEvents="none" />
           {emoji(it.emoji, 0, -38, 32)}
         </g>
         {s.spot === 'dark' && !draggingSpot ? <rect x={x0 + 218} y="200" width="94" height="148" fill="#020617" fillOpacity="0.45" pointerEvents="none" /> : null}

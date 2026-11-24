@@ -30,6 +30,7 @@ function Display({ params, lumina }) {
   const h = heights[shownDay];
 
   const sorted = cubes.slice().sort((a, b) => a - b);
+  const nextSlot = cubes.length ? sorted[sorted.length - 1] + 1 : 0;
   const facts = JSON.stringify({ day, cubes: sorted, recorded, star, marked });
 
   useEffect(() => {
@@ -77,7 +78,10 @@ function Display({ params, lumina }) {
   const onBinUp = (e) => {
     if (!drag) return;
     setDrag(null);
-    const k = slotAt(local(e, sceneRef));
+    // A drop within one cube of the next free place lands on it; a drop well clear of the stack still leaves a gap,
+    // so a stack that does not start at the soil stays something the child can do (and the chart will show).
+    let k = slotAt(local(e, sceneRef));
+    if (k >= 0 && Math.abs(k - nextSlot) <= 1 && nextSlot < SLOTS) k = nextSlot;
     if (k >= 0 && !cubes.includes(k)) setCubes((c) => c.concat([k]));
   };
   const takeOff = (k) => setCubes((c) => c.filter((x) => x !== k));
@@ -87,6 +91,17 @@ function Display({ params, lumina }) {
     setRecorded((r) => r.concat([sorted]));
     setCubes([]);
     setDay((d) => Math.min(days - 1, d + 1));
+  };
+
+  // The newest day can come back off the chart, its cubes standing beside the bean again, so one wrong stack is
+  // redone without starting over. Shown only when nothing else would be lost (no new cubes, no star, no marks).
+  const canTakeBack = recorded.length > 0 && cubes.length === 0 && star == null && marked.length === 0;
+  const takeBack = () => {
+    if (!canTakeBack) return;
+    const last = recorded[recorded.length - 1];
+    setRecorded((r) => r.slice(0, -1));
+    setCubes(last);
+    setDay(recorded.length - 1);
   };
 
   // The star: drag it onto a day on the chart.
@@ -151,6 +166,9 @@ function Display({ params, lumina }) {
       {Array.from({ length: SLOTS }, (_, k) => (
         <div key={'s' + k} id={'slot-' + k} style={{ position: 'absolute', left: COL_X, top: SOIL - (k + 1) * CUBE, width: CUBE, height: CUBE, pointerEvents: 'none' }} />
       ))}
+      {!allMeasured && nextSlot < SLOTS ? (
+        <div id="next-place" style={{ position: 'absolute', left: COL_X + 1, top: SOIL - (nextSlot + 1) * CUBE + 1, width: CUBE - 2, height: CUBE - 2, borderRadius: 4, border: '2px dashed #94a3b8', boxSizing: 'border-box', pointerEvents: 'none' }} />
+      ) : null}
       {cubes.map((k) => (
         <div key={'c' + k} id={'cube-' + k} onClick={() => takeOff(k)} style={cubeStyle({ left: COL_X + 1, top: SOIL - (k + 1) * CUBE + 1, cursor: 'pointer' })} />
       ))}
@@ -220,6 +238,9 @@ function Display({ params, lumina }) {
         <Stack gap={14}>
           {chart}
           {usesStar && allMeasured && star == null ? <div style={{ display: 'flex', justifyContent: 'center' }}>{starChip(false)}</div> : null}
+          {canTakeBack ? (
+            <button id="take-back" type="button" onClick={takeBack} style={{ alignSelf: 'center', minHeight: 44, padding: '0 16px', borderRadius: 12, border: '2px solid #475569', background: '#1e293b', color: '#cbd5e1', fontSize: 15, fontWeight: 700, cursor: 'pointer' }}>Take Day {recorded.length} off the chart</button>
+          ) : null}
         </Stack>
         {starDrag ? <div style={{ position: 'absolute', left: starDrag.x - 50, top: starDrag.y - 20, pointerEvents: 'none', zIndex: 5 }}>{starChip(true)}</div> : null}
       </div>

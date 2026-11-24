@@ -9,8 +9,10 @@
  ],
  "target": {
   "cell": 20,
-  "topic": 6
+  "topic": 6,
+  "apply": 8
  },
+ "applyOrder": ["math", "science", "social-studies", "literacy"],
  "subjects": {
   "math": "Math",
   "literacy": "Literacy",

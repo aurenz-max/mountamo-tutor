@@ -1,0 +1,761 @@
+{
+ "id": "biggest-place-first",
+ "title": "Card Count",
+ "serves": {
+  "grades": [
+   "2"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "compare from the biggest place down",
+  "summary": "The learner turns over place cards of two numbers from the left, which shows that the first differing place decides which number is bigger."
+ },
+ "request": {
+  "topic": "Comparing numbers by place value",
+  "grade": "grade 2",
+  "objective": "Compare two three-digit numbers by the value of their digits, starting with the biggest place: uncover the places of both numbers from the biggest down until one differs, and say which number is bigger (2.NBT.A.4)."
+ },
+ "source": "// Biggest place first (2.NBT.A.4). Two numbers sit face down in a place chart, one row each: a card per digit, under\n// the place it is in (thousands, hundreds, tens, ones, and tenths on the transfer). A place a number does not have\n// shows no card, so 999 has an empty slot where 1,002 has a thousands card. The child turns cards over, one at a time,\n// to find which number is bigger; a turned card stays turned. The rule is which place the child looks at, so the goal\n// is the rule as an action: every place from the biggest down to the deciding place is turned on both numbers (an\n// empty slot counts as already showing: nothing is there), and no card to the right of the deciding place is turned.\n// Turning a ones card first makes the goal unreachable on that try; Start over resets.\n// Say and show: \"first\" or \"second\" is the said answer; Check judges which cards are turned.\nfunction Display({ params, lumina }) {\n  const clean = (v, d) => { const s = String(v ?? d).replace(/[^0-9.]/g, ''); return /^\\d+(\\.\\d+)?$/.test(s) ? s : d; };\n  const nums = { first: clean(params.first, '52'), second: clean(params.second, '39') };\n  const emoji = String(params.emoji || '🐚');\n  const thing = String(params.thing || 'shells');\n  const ROWS = ['first', 'second'];\n\n  // The places the chart shows, biggest first: as many whole places as the longer whole part, then tenths.\n  const split = s => { const [w, f = ''] = s.split('.'); return { w: w.replace(/^0+(?=\\d)/, ''), f }; };\n  const parts = { first: split(nums.first), second: split(nums.second) };\n  const wholeLen = Math.max(parts.first.w.length, parts.second.w.length);\n  const fracLen = Math.min(1, Math.max(parts.first.f.length, parts.second.f.length));\n  const NAMES = ['ones', 'tens', 'hundreds', 'thousands'];\n  const places = [\n    ...Array.from({ length: wholeLen }, (_, i) => ({ name: NAMES[wholeLen - 1 - i] || 'place' + (wholeLen - 1 - i), whole: true, k: wholeLen - 1 - i })),\n    ...(fracLen ? [{ name: 'tenths', whole: false, k: 0 }] : []),\n  ];\n  // The digit a number has in a place, or null when it has no card there.\n  const digitAt = (row, p) => {\n    const { w, f } = parts[row];\n    if (p.whole) { const i = w.length - 1 - p.k; return i >= 0 ? Number(w[i]) : null; }\n    return f.length ? Number(f[0]) : null;\n  };\n  const value = (row, p) => digitAt(row, p) ?? 0;\n  // The deciding place: the biggest place where the two numbers differ (a missing card is nothing, so zero).\n  const decide = places.findIndex(p => value('first', p) !== value('second', p));\n  const key = decide >= 0 && value('first', places[decide]) > value('second', places[decide]) ? 'first' : 'second';\n\n  const [turned, setTurned] = useState([]);\n\n  useEffect(() => {\n    const other = key === 'first' ? 'second' : 'first';\n    const lastDigit = s => Number(s.replace('.', '').slice(-1));\n    const digitSum = s => s.replace('.', '').split('').reduce((t, d) => t + Number(d), 0);\n    const pick = (a, b) => (a > b ? 'first' : a < b ? 'second' : null);\n    const wrong = [\n      pick(lastDigit(nums.first), lastDigit(nums.second)) === other ? 'compared the last digits, not the biggest place' : null,\n      pick(digitSum(nums.first), digitSum(nums.second)) === other ? 'added up the digits of each number' : null,\n    ].filter(Boolean);\n    const misrules = wrong.length ? [{ says: other, because: wrong.join(', or ') }] : [];\n    lumina.answer(key, misrules, ['first', 'second']);\n  }, []);\n\n  useEffect(() => {\n    const isTurned = (row, i) => turned.includes(row + '-' + places[i].name);\n    const has = (row, i) => digitAt(row, places[i]) !== null;\n    const upToDeciding = places.every((_, i) => i > decide || ROWS.every(r => !has(r, i) || isTurned(r, i)));\n    const nothingPast = places.every((_, i) => i <= decide || ROWS.every(r => !isTurned(r, i)));\n    lumina.goal(decide >= 0 && turned.length > 0 && upToDeciding && nothingPast);\n    const scene = { itemsCounted: thing, placesInChart: places.map(p => p.name), cardsTurnedInOrder: turned.map(t => t.replace('-', ' number ')) };\n    ROWS.forEach(r => {\n      scene[r + 'NumberHasCardsIn'] = places.filter(p => digitAt(r, p) !== null).map(p => p.name);\n      const up = {};\n      places.forEach(p => { if (turned.includes(r + '-' + p.name)) up[p.name] = digitAt(r, p); });\n      scene[r + 'NumberFaceUp'] = up;\n    });\n    lumina.scene(scene);\n  }, [turned]);\n\n  const turn = id => setTurned(t => (t.includes(id) ? t : [...t, id]));\n\n  // Layout: a label column on the left, one column per place, a narrow point column before tenths.\n  const W = 680, H = 360, LABEL = 128, CW = 100, CH = 116, ROW_Y = { first: 62, second: 214 };\n  const DOT = fracLen ? 30 : 0;\n  const pitch = Math.min(150, (W - LABEL - 20 - DOT) / places.length);\n  const gridW = pitch * places.length + DOT;\n  const x0 = LABEL + (W - LABEL - gridW) / 2;\n  const colX = i => x0 + pitch * i + pitch / 2 + (fracLen && !places[i].whole ? DOT : 0);\n  const dotX = x0 + pitch * wholeLen + DOT / 2;\n\n  const card = (row, p, i) => {\n    const id = row + '-' + p.name, d = digitAt(row, p), x = colX(i) - CW / 2, y = ROW_Y[row];\n    if (d === null) {\n      return <rect key={id} x={x} y={y} width={CW} height={CH} rx=\"14\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />;\n    }\n    const up = turned.includes(id);\n    return (\n      <g key={id} id={'card-' + id} onPointerDown={up ? undefined : () => turn(id)} style={{ cursor: up ? 'default' : 'pointer' }}>\n        <rect x={x} y={y} width={CW} height={CH} rx=\"14\" fill={up ? '#1e293b' : '#334155'} stroke={up ? '#94a3b8' : '#64748b'} strokeWidth=\"2.5\" />\n        {up ? (\n          <text x={colX(i)} y={y + CH / 2 + 22} textAnchor=\"middle\" fontSize=\"64\" fontWeight=\"800\" fill=\"#e2e8f0\">{d}</text>\n        ) : (\n          <g pointerEvents=\"none\">\n            <rect x={x + 10} y={y + 10} width={CW - 20} height={CH - 20} rx=\"9\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" />\n            <text x={colX(i)} y={y + CH / 2 + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"34\">{emoji}</text>\n          </g>\n        )}\n      </g>\n    );\n  };\n\n  return (\n    <Panel title=\"Card Count\" caption=\"Tap a card to turn it over. A turned card stays face up.\">\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {places.map((p, i) => (\n          <text key={p.name} x={colX(i)} y=\"40\" textAnchor=\"middle\" fontSize=\"17\" fill=\"#cbd5e1\">{p.name}</text>\n        ))}\n        {ROWS.map(r => (\n          <g key={r}>\n            <text x=\"24\" y={ROW_Y[r] + CH / 2 + 2} dominantBaseline=\"middle\" fontSize=\"32\">{emoji}</text>\n            <text x=\"66\" y={ROW_Y[r] + CH / 2 + 2} dominantBaseline=\"middle\" fontSize=\"20\" fontWeight=\"700\" fill=\"#e2e8f0\">{r}</text>\n            {places.map((p, i) => card(r, p, i))}\n            {fracLen ? <circle cx={dotX} cy={ROW_Y[r] + CH - 14} r=\"6\" fill=\"#e2e8f0\" /> : null}\n          </g>\n        ))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "first": "52",
+    "second": "39",
+    "emoji": "🐚",
+    "thing": "shells"
+   },
+   "ask": "Two jars of shells. Which jar has more shells, the first or the second? Turn over only the cards you need to tell.",
+   "goal": "Both tens cards turned (5 and 3) and both ones cards face down: the tens decide, 52 is bigger.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-first-tens"
+    },
+    {
+     "do": "click",
+     "target": "#card-second-tens"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-first-ones"
+    },
+    {
+     "do": "click",
+     "target": "#card-second-ones"
+    },
+    {
+     "do": "click",
+     "target": "#card-first-tens"
+    },
+    {
+     "do": "click",
+     "target": "#card-second-tens"
+    }
+   ],
+   "scene": {
+    "itemsCounted": "shells",
+    "placesInChart": [
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [],
+    "firstNumberHasCardsIn": [
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {},
+    "secondNumberHasCardsIn": [
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {}
+   },
+   "proofScene": {
+    "itemsCounted": "shells",
+    "placesInChart": [
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [
+     "first number tens",
+     "second number tens"
+    ],
+    "firstNumberHasCardsIn": [
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {
+     "tens": 5
+    },
+    "secondNumberHasCardsIn": [
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {
+     "tens": 3
+    }
+   },
+   "missScene": {
+    "itemsCounted": "shells",
+    "placesInChart": [
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [
+     "first number ones",
+     "second number ones",
+     "first number tens",
+     "second number tens"
+    ],
+    "firstNumberHasCardsIn": [
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {
+     "tens": 5,
+     "ones": 2
+    },
+    "secondNumberHasCardsIn": [
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {
+     "tens": 3,
+     "ones": 9
+    }
+   },
+   "spoken": {
+    "answer": "first",
+    "misrules": [
+     {
+      "says": "second",
+      "because": "compared the last digits, not the biggest place, or added up the digits of each number"
+     }
+    ],
+    "choices": [
+     "first",
+     "second"
+    ]
+   }
+  },
+  {
+   "params": {
+    "first": "299",
+    "second": "301",
+    "emoji": "🍎",
+    "thing": "apples"
+   },
+   "ask": "Two baskets of apples. Which basket has more apples, the first or the second? Turn over only the cards you need to tell.",
+   "goal": "Both hundreds cards turned (2 and 3) and nothing else: the hundreds decide, 301 is bigger though its other digits are smaller.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-first-hundreds"
+    },
+    {
+     "do": "click",
+     "target": "#card-second-hundreds"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-first-ones"
+    },
+    {
+     "do": "click",
+     "target": "#card-second-ones"
+    }
+   ],
+   "scene": {
+    "itemsCounted": "apples",
+    "placesInChart": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [],
+    "firstNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {},
+    "secondNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {}
+   },
+   "proofScene": {
+    "itemsCounted": "apples",
+    "placesInChart": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [
+     "first number hundreds",
+     "second number hundreds"
+    ],
+    "firstNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {
+     "hundreds": 2
+    },
+    "secondNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {
+     "hundreds": 3
+    }
+   },
+   "missScene": {
+    "itemsCounted": "apples",
+    "placesInChart": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [
+     "first number ones",
+     "second number ones"
+    ],
+    "firstNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {
+     "ones": 9
+    },
+    "secondNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {
+     "ones": 1
+    }
+   },
+   "spoken": {
+    "answer": "second",
+    "misrules": [
+     {
+      "says": "first",
+      "because": "compared the last digits, not the biggest place, or added up the digits of each number"
+     }
+    ],
+    "choices": [
+     "first",
+     "second"
+    ]
+   }
+  },
+  {
+   "params": {
+    "first": "480",
+    "second": "408",
+    "emoji": "⭐",
+    "thing": "stickers"
+   },
+   "ask": "Two sticker books. Which book has more stickers, the first or the second? Turn over only the cards you need to tell.",
+   "goal": "Hundreds and tens turned on both numbers (4 and 4, then 8 and 0) and both ones cards face down: the hundreds tie, the tens decide, 480 is bigger.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-first-hundreds"
+    },
+    {
+     "do": "click",
+     "target": "#card-second-hundreds"
+    },
+    {
+     "do": "click",
+     "target": "#card-first-tens"
+    },
+    {
+     "do": "click",
+     "target": "#card-second-tens"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-first-ones"
+    },
+    {
+     "do": "click",
+     "target": "#card-second-ones"
+    }
+   ],
+   "scene": {
+    "itemsCounted": "stickers",
+    "placesInChart": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [],
+    "firstNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {},
+    "secondNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {}
+   },
+   "proofScene": {
+    "itemsCounted": "stickers",
+    "placesInChart": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [
+     "first number hundreds",
+     "second number hundreds",
+     "first number tens",
+     "second number tens"
+    ],
+    "firstNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {
+     "hundreds": 4,
+     "tens": 8
+    },
+    "secondNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {
+     "hundreds": 4,
+     "tens": 0
+    }
+   },
+   "missScene": {
+    "itemsCounted": "stickers",
+    "placesInChart": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [
+     "first number ones",
+     "second number ones"
+    ],
+    "firstNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {
+     "ones": 0
+    },
+    "secondNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {
+     "ones": 8
+    }
+   },
+   "spoken": {
+    "answer": "first",
+    "misrules": [
+     {
+      "says": "second",
+      "because": "compared the last digits, not the biggest place"
+     }
+    ],
+    "choices": [
+     "first",
+     "second"
+    ]
+   }
+  },
+  {
+   "params": {
+    "first": "524",
+    "second": "518",
+    "emoji": "🍪",
+    "thing": "cookies"
+   },
+   "ask": "Two bakeries counted their cookies. Which bakery has more cookies, the first or the second? Turn over only the cards you need to tell.",
+   "goal": "Hundreds and tens turned on both numbers (5 and 5, then 2 and 1) and both ones cards face down: the hundreds tie, the tens decide, 524 is bigger though its ones are smaller.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-first-hundreds"
+    },
+    {
+     "do": "click",
+     "target": "#card-second-hundreds",
+     "shot": "tie"
+    },
+    {
+     "do": "click",
+     "target": "#card-first-tens"
+    },
+    {
+     "do": "click",
+     "target": "#card-second-tens"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-first-ones"
+    },
+    {
+     "do": "click",
+     "target": "#card-second-ones"
+    }
+   ],
+   "scene": {
+    "itemsCounted": "cookies",
+    "placesInChart": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [],
+    "firstNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {},
+    "secondNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {}
+   },
+   "proofScene": {
+    "itemsCounted": "cookies",
+    "placesInChart": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [
+     "first number hundreds",
+     "second number hundreds",
+     "first number tens",
+     "second number tens"
+    ],
+    "firstNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {
+     "hundreds": 5,
+     "tens": 2
+    },
+    "secondNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {
+     "hundreds": 5,
+     "tens": 1
+    }
+   },
+   "missScene": {
+    "itemsCounted": "cookies",
+    "placesInChart": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [
+     "first number ones",
+     "second number ones"
+    ],
+    "firstNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {
+     "ones": 4
+    },
+    "secondNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {
+     "ones": 8
+    }
+   },
+   "spoken": {
+    "answer": "first",
+    "misrules": [
+     {
+      "says": "second",
+      "because": "compared the last digits, not the biggest place, or added up the digits of each number"
+     }
+    ],
+    "choices": [
+     "first",
+     "second"
+    ]
+   }
+  },
+  {
+   "params": {
+    "first": "98",
+    "second": "102",
+    "emoji": "🪙",
+    "thing": "coins"
+   },
+   "ask": "Two piggy banks of coins. Which bank has more coins, the first or the second? Turn over only the cards you need to tell.",
+   "goal": "The second number’s hundreds card turned (1) and nothing else: the first number has no hundreds card, so the hundreds decide and 102 is bigger.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-second-hundreds"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-first-ones"
+    },
+    {
+     "do": "click",
+     "target": "#card-second-ones"
+    }
+   ],
+   "scene": {
+    "itemsCounted": "coins",
+    "placesInChart": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [],
+    "firstNumberHasCardsIn": [
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {},
+    "secondNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {}
+   },
+   "proofScene": {
+    "itemsCounted": "coins",
+    "placesInChart": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [
+     "second number hundreds"
+    ],
+    "firstNumberHasCardsIn": [
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {},
+    "secondNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {
+     "hundreds": 1
+    }
+   },
+   "missScene": {
+    "itemsCounted": "coins",
+    "placesInChart": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [
+     "first number ones",
+     "second number ones"
+    ],
+    "firstNumberHasCardsIn": [
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {
+     "ones": 8
+    },
+    "secondNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {
+     "ones": 2
+    }
+   },
+   "spoken": {
+    "answer": "second",
+    "misrules": [
+     {
+      "says": "first",
+      "because": "compared the last digits, not the biggest place, or added up the digits of each number"
+     }
+    ],
+    "choices": [
+     "first",
+     "second"
+    ]
+   }
+  },
+  {
+   "params": {
+    "first": "704",
+    "second": "698",
+    "emoji": "🥚",
+    "thing": "eggs"
+   },
+   "ask": "Two farms counted their eggs. Which farm has more eggs, the first or the second? Turn over only the cards you need to tell.",
+   "goal": "Both hundreds cards turned (7 and 6) and nothing else: the hundreds decide, 704 is bigger though its tens and ones are smaller.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-first-hundreds"
+    },
+    {
+     "do": "click",
+     "target": "#card-second-hundreds"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-first-ones"
+    },
+    {
+     "do": "click",
+     "target": "#card-second-ones"
+    }
+   ],
+   "scene": {
+    "itemsCounted": "eggs",
+    "placesInChart": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [],
+    "firstNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {},
+    "secondNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {}
+   },
+   "proofScene": {
+    "itemsCounted": "eggs",
+    "placesInChart": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [
+     "first number hundreds",
+     "second number hundreds"
+    ],
+    "firstNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {
+     "hundreds": 7
+    },
+    "secondNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {
+     "hundreds": 6
+    }
+   },
+   "missScene": {
+    "itemsCounted": "eggs",
+    "placesInChart": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "cardsTurnedInOrder": [
+     "first number ones",
+     "second number ones"
+    ],
+    "firstNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "firstNumberFaceUp": {
+     "ones": 4
+    },
+    "secondNumberHasCardsIn": [
+     "hundreds",
+     "tens",
+     "ones"
+    ],
+    "secondNumberFaceUp": {
+     "ones": 8
+    }
+   },
+   "spoken": {
+    "answer": "first",
+    "misrules": [
+     {
+      "says": "second",
+      "because": "compared the last digits, not the biggest place, or added up the digits of each number"
+     }
+    ],
+    "choices": [
+     "first",
+     "second"
+    ]
+   }
+  }
+ ]
+}

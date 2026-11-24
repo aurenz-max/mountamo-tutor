@@ -8,8 +8,6 @@
   ],
   "mechanism": "order of the planets",
   "grades": [
-   "K",
-   "1",
    "2",
    "3"
   ],
@@ -279,18 +277,18 @@
      "Mercury",
      "Venus",
      "Jupiter",
-     "Saturn"
+     "Saturn",
+     "Uranus"
     ],
     "tray": [
      "Neptune",
      "Earth",
-     "Uranus",
      "Mars"
     ],
     "belt": false
    },
-   "ask": "Put the other four planets on their paths.",
-   "goal": "Earth on path 3, Mars on 4, Uranus on 7 and Neptune on 8: two rocky planets go inside Jupiter, two ice giants go outside Saturn.",
+   "ask": "Put the other three planets on their paths.",
+   "goal": "Earth on path 3, Mars on 4 and Neptune on 8: two rocky planets go inside Jupiter, and Neptune is out past Uranus, the farthest from the Sun.",
    "proof": [
     {
      "do": "drag",
@@ -304,11 +302,6 @@
     },
     {
      "do": "drag",
-     "target": "#planet-uranus",
-     "to": "#path-7"
-    },
-    {
-     "do": "drag",
      "target": "#planet-neptune",
      "to": "#path-8"
     }
@@ -317,21 +310,16 @@
     {
      "do": "drag",
      "target": "#planet-earth",
-     "to": "#path-3"
-    },
-    {
-     "do": "drag",
-     "target": "#planet-mars",
      "to": "#path-4"
     },
     {
      "do": "drag",
-     "target": "#planet-neptune",
-     "to": "#path-7"
+     "target": "#planet-mars",
+     "to": "#path-3"
     },
     {
      "do": "drag",
-     "target": "#planet-uranus",
+     "target": "#planet-neptune",
      "to": "#path-8"
     }
    ],
@@ -344,13 +332,12 @@
      "path 4 from the Sun": "empty",
      "path 5 from the Sun": "Jupiter",
      "path 6 from the Sun": "Saturn",
-     "path 7 from the Sun": "empty",
+     "path 7 from the Sun": "Uranus",
      "path 8 from the Sun": "empty"
     },
     "inTray": [
      "Neptune",
      "Earth",
-     "Uranus",
      "Mars"
     ]
    },
@@ -373,12 +360,12 @@
     "paths": {
      "path 1 from the Sun": "Mercury",
      "path 2 from the Sun": "Venus",
-     "path 3 from the Sun": "Earth",
-     "path 4 from the Sun": "Mars",
+     "path 3 from the Sun": "Mars",
+     "path 4 from the Sun": "Earth",
      "path 5 from the Sun": "Jupiter",
      "path 6 from the Sun": "Saturn",
-     "path 7 from the Sun": "Neptune",
-     "path 8 from the Sun": "Uranus"
+     "path 7 from the Sun": "Uranus",
+     "path 8 from the Sun": "Neptune"
     },
     "inTray": []
    }

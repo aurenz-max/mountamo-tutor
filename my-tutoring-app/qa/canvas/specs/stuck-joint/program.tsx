@@ -61,8 +61,8 @@ function Display({ params, lumina }) {
   const joint = (id, at, isStuck, onTap) => (
     <g id={id} onClick={isStuck ? undefined : onTap} style={{ cursor: isStuck ? 'default' : 'pointer' }}>
       <circle cx={at.x} cy={at.y} r="24" fill="transparent" />
-      <circle cx={at.x} cy={at.y} r="13" fill={isStuck ? '#fb7185' : '#475569'} stroke="#e2e8f0" strokeWidth="3" />
-      {isStuck ? <text x={at.x - 34} y={at.y - 14} fontSize="26" textAnchor="middle">🔒</text> : null}
+      <circle cx={at.x} cy={at.y} r={isStuck ? 19 : 13} fill={isStuck ? '#fb7185' : '#475569'} stroke="#e2e8f0" strokeWidth="3" />
+      {isStuck ? <text x={at.x} y={at.y + 1} fontSize="20" textAnchor="middle" dominantBaseline="middle" pointerEvents="none">🔒</text> : null}
     </g>
   );
 

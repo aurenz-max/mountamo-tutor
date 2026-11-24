@@ -2,6 +2,10 @@ function Display({ params, lumina }) {
   const truckWeight = params?.truckWeight ?? 12; // tons
   const budget = params?.budget ?? null;
   const canTest = params?.canTest !== false;
+  // params.tests: how many test drives the child gets (absent: as many as they like). The goal still judges the build.
+  const testLimit = typeof params?.tests === "number" ? params.tests : null;
+  const [testsUsed, setTestsUsed] = useState(0);
+  const testsLeft = testLimit === null ? null : Math.max(0, testLimit - testsUsed);
 
   // Design state
   const [material, setMaterial] = useState("Wood");
@@ -44,6 +48,8 @@ function Display({ params, lumina }) {
   };
 
   const handleTest = () => {
+    if (testsLeft !== null && testsLeft <= 0) return;
+    if (testLimit !== null) setTestsUsed((n) => n + 1);
     resetSim();
     setAnimState("driving");
     let currentX = 40;
@@ -96,9 +102,10 @@ function Display({ params, lumina }) {
       thickness: thicknessOptions[thickness - 1].label,
       support,
       ...(budget !== null ? { cost, budget } : {}),
+      ...(testLimit !== null ? { testDrivesLeft: testsLeft } : {}),
       lastTest: animState === "idle" ? "none yet" : animState === "broken" ? "the bridge collapsed" : animState === "crossed" ? "the truck reached the far bank" : "the truck is driving",
     });
-  }, [designWorks, truckWeight, material, thickness, support, cost, budget, animState]);
+  }, [designWorks, truckWeight, material, thickness, support, cost, budget, animState, testsLeft]);
 
   // Beam drawing coordinates
   const midX = (leftBank + rightBank) / 2;
@@ -139,17 +146,18 @@ function Display({ params, lumina }) {
     display: "flex", justifyContent: "space-between", alignItems: "center", cursor: "pointer",
     backgroundColor: on ? "#0c4a6e" : "#0f172a", color: on ? "#e0f2fe" : "#cbd5e1", border: "2px solid " + (on ? "#38bdf8" : "#334155"),
   });
+  const showDrive = canTest && (testsLeft === null || testsLeft > 0 || animState === "driving");
   const costTag = (c) => (budget !== null ? <span>{"$" + c}</span> : null);
   const groupHead = { fontSize: 13, fontWeight: 700, color: "#e2e8f0", marginBottom: 8 };
   const group = { background: "#1e293b", padding: 12, borderRadius: 8, border: "1px solid #334155", display: "flex", flexDirection: "column", gap: 6 };
 
   return (
-    <Panel title="Supply Gorge Crossing" caption={canTest ? "Choose the beam and its support. Drive the truck to test it." : "Choose the beam and its support."}>
+    <Panel title="Supply Gorge Crossing" caption={!canTest ? "Choose the beam and its support." : testLimit === 1 ? "Choose the beam and its support. You can drive the truck once to test it." : "Choose the beam and its support. Drive the truck to test it."}>
       <Stack gap={12}>
       <Row gap={14}>
         {budget !== null && <Readout label="Budget" value={"$" + budget} color="white" />}
         {budget !== null && <Readout label="This design" value={"$" + cost} color="white" />}
-        {canTest && <button id="test-btn" onClick={handleTest} disabled={animState === "driving"} style={{ padding: "10px 20px", minHeight: 44, backgroundColor: animState === "driving" ? "#475569" : "#0284c7", color: "#fff", border: "none", borderRadius: 8, fontSize: 15, fontWeight: 600, cursor: "pointer" }}>Drive the Truck</button>}
+        {showDrive && <button id="test-btn" onClick={handleTest} disabled={animState === "driving"} style={{ padding: "10px 20px", minHeight: 44, backgroundColor: animState === "driving" ? "#475569" : "#0284c7", color: "#fff", border: "none", borderRadius: 8, fontSize: 15, fontWeight: 600, cursor: "pointer" }}>Drive the Truck</button>}
       </Row>
       {/* SVG Canvas World */}
       <div style={{ position: "relative", width: "100%", height: 320, background: "linear-gradient(to bottom, #bae6fd, #e0f2fe)", borderRadius: 12, overflow: "hidden", border: "1px solid #93c5fd" }}>

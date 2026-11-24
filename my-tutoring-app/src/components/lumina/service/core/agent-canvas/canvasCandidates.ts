@@ -71,7 +71,7 @@ export function canvasPool(studentId?: string | null): Array<{ entry: CanvasLibr
 
 /** One canvas as a line a selecting model reads: its grades and tags, then the summary. */
 export const canvasLine = (c: CanvasLibraryEntry): string =>
-  `- ${c.id} (grades ${c.grades.join(', ')}; ${c.subject.toLowerCase().replace('_', ' ')}; the learner will ${c.action.join(' and ')}; models ${c.mechanism}): ${c.summary}`;
+  `- ${c.id} (grades ${c.grades.join(', ')}; ${c.subject.toLowerCase().replace('_', ' ')}; the learner will ${c.action.join(' and ')}; models ${c.mechanism}): ${c.summary}${c.knows ? ` Practice: the learner already knows ${c.knows} and applies it here.` : ''}`;
 
 /** One studio plan as a line a selecting model reads. */
 export const planLine = (p: StudioPlan): string =>

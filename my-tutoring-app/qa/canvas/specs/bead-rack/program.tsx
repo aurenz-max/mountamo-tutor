@@ -66,18 +66,18 @@ function Display({ params, lumina }) {
 
   const miniRack = (x, y) => (
     <g>
-      <rect x={x} y={y} width="270" height="70" rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+      <rect x={x} y={y} width="330" height="96" rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
       {flashUp ? [0, 1].map((r) => (
         <g key={r}>
-          <line x1={x + 12} x2={x + 258} y1={y + 23 + r * 24} y2={y + 23 + r * 24} stroke="#64748b" strokeWidth="2" />
+          <line x1={x + 10} x2={x + 320} y1={y + 28 + r * 40} y2={y + 28 + r * 40} stroke="#64748b" strokeWidth="2" />
           {Array.from({ length: 10 }, (_, i) => {
             const on = i < flashRows[r];
-            const cx = on ? x + 22 + i * 15 : x + 248 - (9 - i) * 15;
-            return <circle key={i} cx={cx} cy={y + 23 + r * 24} r="7" fill={i < 5 ? '#dc2626' : '#f1f5f9'} />;
+            const cx = on ? x + 22 + i * 22 : x + 308 - (9 - i) * 22;
+            return <circle key={i} cx={cx} cy={y + 28 + r * 40} r="10" fill={i < 5 ? '#dc2626' : '#f1f5f9'} />;
           })}
         </g>
       )) : (
-        <text x={x + 135} y={y + 45} textAnchor="middle" fontSize="30" fill="#94a3b8">?</text>
+        <text x={x + 165} y={y + 60} textAnchor="middle" fontSize="34" fill="#94a3b8">?</text>
       )}
     </g>
   );

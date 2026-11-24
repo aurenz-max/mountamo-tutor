@@ -90,7 +90,28 @@ function Display({ params, lumina }) {
     setDrag(null);
     if (Math.hypot(p.x - drag.sx, p.y - drag.sy) < 8) return; // a tap is not a move
     const toBasket = start === 'basket' && p.y > 236;
-    setShells(all => all.map((s, k) => (k !== i ? s : toBasket ? { row: false } : { row: true, x: clampX(p.x) })));
+    // A row that looks right is right: in 'match', a shell dropped near an end of the ladybug row (or of the leaf)
+    // snaps onto that end. The dropped shell keeps its place; a shell it lands on moves to the nearest free place,
+    // first toward the middle of the ladybug row, so a child can drop the end shell first without clearing the spot.
+    const SNAP = cover ? 60 : 30, MIN = 2 * R - 6, mid = (topMin + topMax) / 2;
+    let x = clampX(p.x);
+    if (mode === 'match' && !toBasket) {
+      if (Math.abs(x - topMin) <= SNAP) x = topMin;
+      else if (Math.abs(x - topMax) <= SNAP) x = topMax;
+    }
+    const next = shells.map((s, k) => (k !== i ? { ...s } : toBasket ? { row: false } : { row: true, x }));
+    if (!toBasket) {
+      const freeFor = (k, v) => v === clampX(v) && next.every((o, j) => j === k || !o.row || Math.abs(o.x - v) >= MIN);
+      next.forEach((o, k) => {
+        if (k === i || !o.row || Math.abs(o.x - x) >= MIN) return;
+        const dir = o.x <= mid ? 1 : -1;
+        for (let d = 2; d <= 680; d += 2) {
+          if (freeFor(k, o.x + dir * d)) { o.x = o.x + dir * d; break; }
+          if (freeFor(k, o.x - dir * d)) { o.x = o.x - dir * d; break; }
+        }
+      });
+    }
+    setShells(next);
     setMoves(m => m + 1);
   };
   const where = (i) => {

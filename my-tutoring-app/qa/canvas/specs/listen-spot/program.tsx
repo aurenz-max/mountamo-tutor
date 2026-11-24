@@ -43,7 +43,9 @@ function Display({ params, lumina }) {
 
   const mediumAt = p => {
     if (!p) return null;
-    const bi = bars.findIndex((b, i) => p.x >= BAR_X1 && p.x <= BAR_X2 && Math.abs(p.y - barY(i)) <= 18);
+    // The nearest bar within 26 px catches the ear, so a drop a little off the rail still counts as on it.
+    let bi = -1;
+    if (p.x >= BAR_X1 && p.x <= BAR_X2) bars.forEach((b, i) => { const d = Math.abs(p.y - barY(i)); if (d <= 26 && (bi < 0 || d < Math.abs(p.y - barY(bi)))) bi = i; });
     if (bi >= 0) return { kind: 'bar', index: bi, material: bars[bi].material };
     if (pond && p.y > POND.top + 4 && p.x >= POND.x1 && p.x <= POND.x2) return { kind: 'water', material: 'water' };
     return { kind: 'air', material: 'air' };
@@ -95,7 +97,9 @@ function Display({ params, lumina }) {
     setDrag(null);
     if (pt.y > GROUND + 140 && !(pond && pt.y < POND.bottom)) { setEar(null); return; } // back to the tray
     if (pt.x < ZONE_X - 10) { setEar(null); return; }
-    setEar(clampToSide(pt));
+    const at = clampToSide(pt);
+    const m = mediumAt(at);
+    setEar(m.kind === 'bar' ? { x: at.x, y: barY(m.index) } : at); // pressed onto the bar it landed on
   };
 
   // ---------- pictures ----------

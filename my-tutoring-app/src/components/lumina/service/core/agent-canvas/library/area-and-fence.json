@@ -1,0 +1,350 @@
+{
+ "id": "area-and-fence",
+ "title": "Garden Fence",
+ "serves": {
+  "grades": [
+   "3"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "measure"
+  ],
+  "mechanism": "same area, different perimeters",
+  "summary": "The learner arranges the same tiles into gardens of different depths and counts the fence, which shows that equal areas can have different perimeters."
+ },
+ "request": {
+  "topic": "Area and perimeter",
+  "grade": "grade 3",
+  "objective": "Recognize rectangles with the same area and different perimeters, and rectangles with the same perimeter and different areas (3.MD.D.8)."
+ },
+ "source": "// Area and fence (3.MD.D.8). The child drags the corner of a garden on a tile grid. On most problems a tray holds a\n// fixed number of tiles; the child shapes a garden that uses every tile and is as deep as the ask says, then says how\n// many units of fence go around it. On the fence problem the tray holds fence rails instead, and the child says how\n// many tiles fit inside. A shed may take a corner of the grid, which turns the garden into an L.\n// The rule: shapes with the same area can have different perimeters. The last garden is drawn small beside the new\n// one, with no numbers, so the minimal pair (same tiles, new shape) is in view. The misrules are computed: the last\n// garden's fence (same tiles, same fence), the tiles instead of the fence, the tiles along the edge instead of the\n// sides of the fence, and on the fence problem the other garden's tiles (same fence, same tiles).\nfunction Display({ params, lumina }) {\n  const fixed = params.fixed === 'fence' ? 'fence' : 'tiles';\n  const amount = Number(params.amount) || 12; // tiles in the tray, or fence rails in the tray\n  const depth = Number(params.depth) || 3; // rows the garden must have\n  const posts = params.posts === true; // fence drawn as separate rails with posts (first problem only)\n  const shed = params.shed ? { cols: Number(params.shed.cols) || 0, rows: Number(params.shed.rows) || 0 } : null;\n  const last = params.last ? { cols: Number(params.last.cols) || 1, rows: Number(params.last.rows) || 1, asked: params.last.asked === 'tiles' ? 'tiles' : 'fence' } : null;\n  const lastLabel = params.lastLabel || 'Last garden';\n\n  const MAXC = 12, MAXR = 5, CELL = 36, GX = 40, GY = 48;\n  const [cols, setCols] = useState(Number(params.startCols) || 2);\n  const [rows, setRows] = useState(Number(params.startRows) || 2);\n\n  // The cells of a garden cols x rows with the shed's corner taken out.\n  const cellsOf = (c, r) => {\n    const out = [];\n    for (let j = 0; j < r; j++) for (let i = 0; i < c; i++) if (!(shed && i < shed.cols && j < shed.rows)) out.push([i, j]);\n    return out;\n  };\n  // Unit edges with a garden cell on one side only: the fence.\n  const edgesOf = cells => {\n    const has = new Set(cells.map(([i, j]) => i + ',' + j));\n    const out = [];\n    cells.forEach(([i, j]) => {\n      if (!has.has(i + ',' + (j - 1))) out.push([i, j, i + 1, j]);\n      if (!has.has(i + ',' + (j + 1))) out.push([i, j + 1, i + 1, j + 1]);\n      if (!has.has((i - 1) + ',' + j)) out.push([i, j, i, j + 1]);\n      if (!has.has((i + 1) + ',' + j)) out.push([i + 1, j, i + 1, j + 1]);\n    });\n    return out;\n  };\n  const edgeTiles = cells => {\n    const has = new Set(cells.map(([i, j]) => i + ',' + j));\n    return cells.filter(([i, j]) => !(has.has(i + ',' + (j - 1)) && has.has(i + ',' + (j + 1)) && has.has((i - 1) + ',' + j) && has.has((i + 1) + ',' + j))).length;\n  };\n\n  const cells = cellsOf(cols, rows);\n  const fence = edgesOf(cells);\n  const met = rows === depth && (fixed === 'tiles' ? cells.length === amount : fence.length === amount);\n\n  // The one garden the ask allows: the right depth, every tile (or rail) used.\n  useEffect(() => {\n    let goalCells = null;\n    for (let c = 1; c <= MAXC && !goalCells; c++) {\n      const cs = cellsOf(c, depth);\n      if (fixed === 'tiles' ? cs.length === amount : edgesOf(cs).length === amount) goalCells = cs;\n    }\n    if (!goalCells) return;\n    const key = fixed === 'tiles' ? edgesOf(goalCells).length : goalCells.length;\n    const lastTiles = last ? last.cols * last.rows : null;\n    const lastFence = last ? 2 * (last.cols + last.rows) : null;\n    // The last garden's own answer: its fence, or its tiles when the last problem asked for tiles.\n    const lastKey = last ? (last.asked === 'tiles' ? lastTiles : lastFence) : null;\n    const misrules = (fixed === 'tiles'\n      ? [\n          last ? { says: lastKey, because: lastTiles === amount ? 'same tiles, so the same fence as the last garden' : 'said the last garden\\'s answer again' } : null,\n          { says: goalCells.length, because: 'counted the tiles inside, not the fence around' },\n          { says: edgeTiles(goalCells), because: 'counted the tiles along the edge, not the sides of the fence' },\n        ]\n      : [\n          last ? { says: lastTiles, because: 'same fence, so the same tiles as the other garden' } : null,\n          { says: amount, because: 'gave the length of the fence, not the tiles inside' },\n        ]\n    ).filter((m, i, all) => m && m.says > 0 && m.says !== key && all.findIndex(x => x && x.says === m.says) === i).slice(0, 3);\n    lumina.answer(key, misrules);\n  }, []);\n\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({\n      gardenAcross: cols, gardenDown: rows, shedInCorner: !!shed,\n      ...(fixed === 'tiles' ? { tilesInTray: Math.max(0, amount - cells.length), tilesShort: Math.max(0, cells.length - amount) } : { railsInTray: Math.max(0, amount - fence.length), railsShort: Math.max(0, fence.length - amount) }),\n      ...(last ? { [lastLabel === 'Last garden' ? 'lastGarden' : 'otherGarden']: last.cols + ' across by ' + last.rows + ' down' } : {}),\n    });\n  }, [cols, rows]);\n\n  const resize = ({ x, y }) => {\n    setCols(Math.max(1, Math.min(MAXC, Math.round((x - GX) / CELL))));\n    setRows(Math.max(1, Math.min(MAXR, Math.round((y - GY) / CELL))));\n  };\n\n  const W = 680, H = 360;\n  const TRAY = { x: 500, y: 48, w: 164, h: 180 };\n  const px = i => GX + i * CELL, py = j => GY + j * CELL;\n  const used = fixed === 'tiles' ? Math.min(cells.length, amount) : Math.min(fence.length, amount);\n  const left = amount - used;\n\n  const tile = (x, y, s, key) => <rect key={key} x={x + 2} y={y + 2} width={s - 4} height={s - 4} rx=\"4\" fill=\"#fde68a\" stroke=\"#d97706\" strokeWidth=\"1.5\" />;\n\n  // The small last garden: tiles and fence, no numbers.\n  const S = 15, LX = 40, LY = 286;\n  const lastPic = last && (\n    <g>\n      <text x={LX} y={LY - 12} fontSize=\"15\" fill=\"#cbd5e1\">{lastLabel}</text>\n      {Array.from({ length: last.rows }).map((_, j) => Array.from({ length: last.cols }).map((_, i) => tile(LX + i * S, LY + j * S, S, 'l' + i + '-' + j)))}\n      <rect x={LX} y={LY} width={last.cols * S} height={last.rows * S} fill=\"none\" stroke=\"#a16207\" strokeWidth=\"3\" />\n    </g>\n  );\n\n  return (\n    <Panel title=\"Garden Fence\" caption=\"Drag the round corner to change the garden.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n\n        <rect x={GX} y={GY} width={MAXC * CELL} height={MAXR * CELL} fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" rx=\"6\" />\n        {Array.from({ length: MAXC }).map((_, i) => Array.from({ length: MAXR }).map((_, j) => (\n          <rect key={'bg' + i + '-' + j} x={px(i)} y={py(j)} width={CELL} height={CELL} fill=\"none\" stroke=\"#334155\" strokeWidth=\"1\" />\n        )))}\n        {Array.from({ length: MAXC }).map((_, i) => Array.from({ length: MAXR }).map((_, j) => (\n          <circle key={'pt' + i + '-' + j} id={'pt-' + (i + 1) + '-' + (j + 1)} cx={px(i + 1)} cy={py(j + 1)} r=\"1\" fill=\"transparent\" pointerEvents=\"none\" />\n        )))}\n\n        {shed && (\n          <g>\n            <rect x={px(0)} y={py(0)} width={shed.cols * CELL} height={shed.rows * CELL} fill=\"#57534e\" stroke=\"#a8a29e\" strokeWidth=\"2\" />\n            <text x={px(0) + (shed.cols * CELL) / 2} y={py(0) + (shed.rows * CELL) / 2 + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"34\">🛖</text>\n          </g>\n        )}\n\n        {cells.map(([i, j], k) =>\n          fixed === 'tiles'\n            ? (k < amount ? tile(px(i), py(j), CELL, 'c' + i + '-' + j)\n              : <rect key={'c' + i + '-' + j} x={px(i) + 3} y={py(j) + 3} width={CELL - 6} height={CELL - 6} rx=\"4\" fill=\"none\" stroke=\"#64748b\" strokeDasharray=\"6 5\" />)\n            : <rect key={'c' + i + '-' + j} x={px(i) + 2} y={py(j) + 2} width={CELL - 4} height={CELL - 4} rx=\"3\" fill=\"#5b3a1e\" stroke=\"#7c4a1e\" strokeWidth=\"1\" />\n        )}\n\n        {fence.map(([a, b, c, d], k) => {\n          const short = fixed === 'fence' && k >= amount;\n          return <line key={'f' + k} x1={px(a)} y1={py(b)} x2={px(c)} y2={py(d)} stroke={short ? '#64748b' : '#a16207'} strokeWidth={short ? 3 : 5} strokeDasharray={short ? '6 5' : undefined} strokeLinecap=\"round\" />;\n        })}\n        {(posts || fixed === 'fence') && fence.map(([a, b, c, d], k) => (\n          <g key={'p' + k}>\n            <circle cx={px(a)} cy={py(b)} r=\"4\" fill=\"#fef3c7\" />\n            <circle cx={px(c)} cy={py(d)} r=\"4\" fill=\"#fef3c7\" />\n          </g>\n        ))}\n\n        <Handle id=\"corner\" x={px(cols)} y={py(rows)} r={14} color=\"cyan\" onDrag={resize} onDrop={resize} />\n\n        <rect x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <text x={TRAY.x + 16} y={TRAY.y + 28} fontSize=\"16\" fill=\"#e2e8f0\">{fixed === 'tiles' ? 'Tile tray' : 'Fence rails'}</text>\n        {Array.from({ length: left }).map((_, k) => {\n          const col = k % 4, row = Math.floor(k / 4);\n          return fixed === 'tiles'\n            ? tile(TRAY.x + 14 + col * 34, TRAY.y + 42 + row * 34, 32, 'tr' + k)\n            : <rect key={'tr' + k} x={TRAY.x + 18 + col * 34} y={TRAY.y + 50 + row * 30} width=\"26\" height=\"7\" rx=\"3\" fill=\"#a16207\" />;\n        })}\n\n        {lastPic}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "fixed": "tiles",
+    "amount": 12,
+    "depth": 3,
+    "posts": true,
+    "startCols": 2,
+    "startRows": 2
+   },
+   "ask": "Use every tile in the tray to make a garden 3 rows deep. How many units of fence go around it?",
+   "goal": "The garden is 4 across and 3 down: 12 tiles, 14 units of fence.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-4-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-6-2"
+    }
+   ],
+   "scene": {
+    "gardenAcross": 2,
+    "gardenDown": 2,
+    "shedInCorner": false,
+    "tilesInTray": 8,
+    "tilesShort": 0
+   },
+   "proofScene": {
+    "gardenAcross": 4,
+    "gardenDown": 3,
+    "shedInCorner": false,
+    "tilesInTray": 0,
+    "tilesShort": 0
+   },
+   "missScene": {
+    "gardenAcross": 6,
+    "gardenDown": 2,
+    "shedInCorner": false,
+    "tilesInTray": 0,
+    "tilesShort": 0
+   },
+   "spoken": {
+    "answer": 14,
+    "misrules": [
+     {
+      "says": 12,
+      "because": "counted the tiles inside, not the fence around"
+     },
+     {
+      "says": 10,
+      "because": "counted the tiles along the edge, not the sides of the fence"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "fixed": "tiles",
+    "amount": 12,
+    "depth": 2,
+    "startCols": 3,
+    "startRows": 3,
+    "last": {
+     "cols": 4,
+     "rows": 3
+    }
+   },
+   "ask": "Use the same tiles to make a garden 2 rows deep. How many units of fence go around it now?",
+   "goal": "The garden is 6 across and 2 down: 12 tiles, 16 units of fence.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-6-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-4-3"
+    }
+   ],
+   "scene": {
+    "gardenAcross": 3,
+    "gardenDown": 3,
+    "shedInCorner": false,
+    "tilesInTray": 3,
+    "tilesShort": 0,
+    "lastGarden": "4 across by 3 down"
+   },
+   "proofScene": {
+    "gardenAcross": 6,
+    "gardenDown": 2,
+    "shedInCorner": false,
+    "tilesInTray": 0,
+    "tilesShort": 0,
+    "lastGarden": "4 across by 3 down"
+   },
+   "missScene": {
+    "gardenAcross": 4,
+    "gardenDown": 3,
+    "shedInCorner": false,
+    "tilesInTray": 0,
+    "tilesShort": 0,
+    "lastGarden": "4 across by 3 down"
+   },
+   "spoken": {
+    "answer": 16,
+    "misrules": [
+     {
+      "says": 14,
+      "because": "same tiles, so the same fence as the last garden"
+     },
+     {
+      "says": 12,
+      "because": "counted the tiles inside, not the fence around"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "fixed": "tiles",
+    "amount": 12,
+    "depth": 1,
+    "startCols": 4,
+    "startRows": 2,
+    "last": {
+     "cols": 6,
+     "rows": 2
+    }
+   },
+   "ask": "Use the same tiles to make a garden only one row deep. How many units of fence go around it?",
+   "goal": "The garden is 12 across and 1 down: 12 tiles, 26 units of fence.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-12-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-6-2"
+    }
+   ],
+   "scene": {
+    "gardenAcross": 4,
+    "gardenDown": 2,
+    "shedInCorner": false,
+    "tilesInTray": 4,
+    "tilesShort": 0,
+    "lastGarden": "6 across by 2 down"
+   },
+   "proofScene": {
+    "gardenAcross": 12,
+    "gardenDown": 1,
+    "shedInCorner": false,
+    "tilesInTray": 0,
+    "tilesShort": 0,
+    "lastGarden": "6 across by 2 down"
+   },
+   "missScene": {
+    "gardenAcross": 6,
+    "gardenDown": 2,
+    "shedInCorner": false,
+    "tilesInTray": 0,
+    "tilesShort": 0,
+    "lastGarden": "6 across by 2 down"
+   },
+   "spoken": {
+    "answer": 26,
+    "misrules": [
+     {
+      "says": 16,
+      "because": "same tiles, so the same fence as the last garden"
+     },
+     {
+      "says": 12,
+      "because": "counted the tiles inside, not the fence around"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "fixed": "fence",
+    "amount": 16,
+    "depth": 4,
+    "startCols": 3,
+    "startRows": 2,
+    "last": {
+     "cols": 6,
+     "rows": 2
+    },
+    "lastLabel": "Other garden"
+   },
+   "ask": "These rails are the fence from the other garden. Use every rail to fence a garden 4 rows deep. How many tiles fit inside?",
+   "goal": "The garden is 4 across and 4 down: 16 units of fence, 16 tiles.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-4-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-6-2"
+    }
+   ],
+   "scene": {
+    "gardenAcross": 3,
+    "gardenDown": 2,
+    "shedInCorner": false,
+    "railsInTray": 6,
+    "railsShort": 0,
+    "otherGarden": "6 across by 2 down"
+   },
+   "proofScene": {
+    "gardenAcross": 4,
+    "gardenDown": 4,
+    "shedInCorner": false,
+    "railsInTray": 0,
+    "railsShort": 0,
+    "otherGarden": "6 across by 2 down"
+   },
+   "missScene": {
+    "gardenAcross": 6,
+    "gardenDown": 2,
+    "shedInCorner": false,
+    "railsInTray": 0,
+    "railsShort": 0,
+    "otherGarden": "6 across by 2 down"
+   },
+   "spoken": {
+    "answer": 16,
+    "misrules": [
+     {
+      "says": 12,
+      "because": "same fence, so the same tiles as the other garden"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "fixed": "tiles",
+    "amount": 12,
+    "depth": 4,
+    "startCols": 6,
+    "startRows": 3,
+    "shed": {
+     "cols": 4,
+     "rows": 2
+    },
+    "last": {
+     "cols": 4,
+     "rows": 3
+    },
+    "posts": true
+   },
+   "ask": "A shed takes a corner of this yard. Use every tile to make a garden 4 rows deep. How many units of fence go around the garden?",
+   "goal": "The garden is an L, 5 across and 4 down with the shed's corner out: 12 tiles, 18 units of fence.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-5-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-4-4"
+    }
+   ],
+   "scene": {
+    "gardenAcross": 6,
+    "gardenDown": 3,
+    "shedInCorner": true,
+    "tilesInTray": 2,
+    "tilesShort": 0,
+    "lastGarden": "4 across by 3 down"
+   },
+   "proofScene": {
+    "gardenAcross": 5,
+    "gardenDown": 4,
+    "shedInCorner": true,
+    "tilesInTray": 0,
+    "tilesShort": 0,
+    "lastGarden": "4 across by 3 down"
+   },
+   "missScene": {
+    "gardenAcross": 4,
+    "gardenDown": 4,
+    "shedInCorner": true,
+    "tilesInTray": 4,
+    "tilesShort": 0,
+    "lastGarden": "4 across by 3 down"
+   },
+   "spoken": {
+    "answer": 18,
+    "misrules": [
+     {
+      "says": 14,
+      "because": "same tiles, so the same fence as the last garden"
+     },
+     {
+      "says": 12,
+      "because": "counted the tiles inside, not the fence around"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,893 @@
+{
+ "id": "longer-not-bigger",
+ "title": "Decimal Cards",
+ "serves": {
+  "grades": [
+   "4"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "more digits does not mean bigger",
+  "summary": "The learner shades hundred grids to show two decimals, which shows that decimals compare by place value and not by how many digits they have."
+ },
+ "request": {
+  "topic": "Comparing decimals",
+  "grade": "grade 4",
+  "objective": "Compare two decimals to hundredths by reasoning about their size: build each on a hundred grid and say which is bigger, knowing that more digits after the point does not make a bigger number (4.NF.C.7, 5.NBT.A.3b)."
+ },
+ "source": "// Longer is not bigger (4.NF.C.7, 5.NBT.A.3b). Two decimals are written on cards. Under each card is an EMPTY hundred\n// grid. The child shades each grid to show its card's decimal: a whole column is a tenth, a single square a hundredth.\n// Past one whole, each card also has a small whole grid beside it, shaded in one tap. The rule work is in the build:\n// a child who thinks more digits make a bigger number shades 5 squares for 0.5 and 35 for 0.35. No count or decimal is\n// printed for what is shaded.\n// Say and show: \"first\", \"second\" or \"same\" is the said answer; Check judges that each card's grids hold its amount.\nfunction Display({ params, lumina }) {\n  const cards = [String(params.first ?? '0.5'), String(params.second ?? '0.35')];\n  const hundredths = s => Math.round(Number(s) * 100);\n  const want = cards.map(hundredths);\n  // Whole grids beside each card: as many as the bigger card needs past its last whole, the same for both cards, so the\n  // layout tells nothing.\n  const wholes = Math.max(0, ...want.map(v => Math.ceil(v / 100) - 1));\n\n  const [cells, setCells] = useState([[], []]); // 'c-r' keys shaded in each card's hundred grid\n  const [whole, setWhole] = useState([Array(wholes).fill(false), Array(wholes).fill(false)]);\n  const paint = useRef(null); // { card, kind: 'cell' | 'col', fill } while a finger is down\n\n  useEffect(() => {\n    const tail = s => (s.split('.')[1] || '');\n    const pick = d => (d > 0 ? 'first' : d < 0 ? 'second' : 'same');\n    const answer = pick(want[0] - want[1]);\n    const len = cards.map(s => tail(s).length);\n    const longer = len[0] > len[1] ? 0 : len[1] > len[0] ? 1 : -1;\n    const misrules = [\n      longer >= 0 ? {\n        says: longer === 0 ? 'first' : 'second',\n        because: 'thinks more digits after the point make a bigger number: ' + cards[longer] + ' looks bigger than ' + cards[1 - longer]\n          + ' because ' + Number(tail(cards[longer])) + ' is more than ' + Number(tail(cards[1 - longer])),\n      } : null,\n      longer >= 0 ? {\n        says: longer === 0 ? 'second' : 'first',\n        because: 'thinks fewer digits after the point make a bigger number, because tenths are bigger pieces than hundredths, whatever the digits say',\n      } : null,\n    ].filter((m, i, all) => m && m.says !== answer && all.findIndex(x => x && x.says === m.says) === i);\n    lumina.answer(answer, misrules, ['first', 'second', 'same']);\n  }, []);\n\n  const colKeys = c => Array.from({ length: 10 }, (_, r) => c + '-' + r);\n  const colFull = (k, c) => colKeys(c).every(x => cells[k].includes(x));\n  useEffect(() => {\n    const total = k => cells[k].length + 100 * whole[k].filter(Boolean).length;\n    lumina.goal([0, 1].every(k => total(k) === want[k]));\n    lumina.scene({\n      squaresInAHundredGrid: 100,\n      cards: [0, 1].map(k => ({\n        card: k === 0 ? 'first' : 'second', number: cards[k],\n        ...(wholes ? { wholeGridsBeside: wholes, wholeGridsShaded: whole[k].filter(Boolean).length } : {}),\n        squaresShadedInHundredGrid: cells[k].length,\n        fullColumnsInHundredGrid: Array.from({ length: 10 }, (_, c) => c).filter(c => colFull(k, c)).length,\n      })),\n    });\n  }, [cells, whole]);\n\n  const setCell = (k, key, fill) => setCells(cs => cs.map((list, i) => {\n    if (i !== k || fill === list.includes(key)) return list;\n    return fill ? [...list, key] : list.filter(x => x !== key);\n  }));\n  const setCol = (k, c, fill) => setCells(cs => cs.map((list, i) => {\n    if (i !== k) return list;\n    const col = colKeys(c), rest = list.filter(x => !col.includes(x));\n    return fill ? [...rest, ...col] : rest;\n  }));\n  const flipWhole = (k, w) => setWhole(ws => ws.map((list, i) => (i === k ? list.map((on, j) => (j === w ? !on : on)) : list)));\n  const free = e => { if (e.currentTarget.releasePointerCapture) e.currentTarget.releasePointerCapture(e.pointerId); };\n\n  // Two columns, one per card: the card (and any whole grids beside it), then its hundred grid with 32px squares.\n  const W = 680, S = 320, CELL = S / 10, TAB = 40, MINI = 100;\n  const TOP = wholes ? 140 : 96;\n  const H = TOP + TAB + S + 14;\n  const colX = k => 10 + k * (S + 20);\n  const ink = ['#22d3ee', '#fbbf24'];\n\n  const grid = k => {\n    const x = colX(k), y = TOP + TAB, list = cells[k];\n    return (\n      <g key={'grid' + k}>\n        {Array.from({ length: 10 }, (_, c) => (\n          <g key={'tab' + c} id={`col-${k}-${c}`} style={{ cursor: 'pointer' }}\n            onPointerDown={e => { free(e); const fill = !colFull(k, c); paint.current = { card: k, kind: 'col', fill }; setCol(k, c, fill); }}\n            onPointerEnter={e => { const p = paint.current; if (p && p.card === k && p.kind === 'col' && e.buttons) setCol(k, c, p.fill); }}>\n            <rect x={x + c * CELL} y={y - TAB} width={CELL} height={TAB} fill=\"transparent\" />\n            <rect x={x + c * CELL + 1.5} y={y - TAB + 3} width={CELL - 3} height={TAB - 8} rx=\"5\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"1.5\" />\n            <path d={`M ${x + c * CELL + CELL / 2 - 5} ${y - TAB / 2 - 3} l 5 7 l 5 -7`} stroke=\"#cbd5e1\" strokeWidth=\"2\" fill=\"none\" pointerEvents=\"none\" />\n          </g>\n        ))}\n        <rect x={x - 3} y={y - 3} width={S + 6} height={S + 6} rx=\"5\" fill=\"#475569\" />\n        {Array.from({ length: 100 }, (_, n) => {\n          const c = Math.floor(n / 10), r = n % 10, key = c + '-' + r, on = list.includes(key);\n          return (\n            <rect key={key} id={`cell-${k}-${c}-${r}`} x={x + c * CELL} y={y + r * CELL} width={CELL} height={CELL}\n              fill={on ? ink[k] : '#1e293b'} stroke=\"#0f172a\" strokeWidth=\"1\" style={{ cursor: 'pointer' }}\n              onPointerDown={e => { free(e); paint.current = { card: k, kind: 'cell', fill: !on }; setCell(k, key, !on); }}\n              onPointerEnter={e => { const p = paint.current; if (p && p.card === k && p.kind === 'cell' && e.buttons) setCell(k, key, p.fill); }} />\n          );\n        })}\n      </g>\n    );\n  };\n  // A whole grid: the same hundred grid drawn small, shaded or cleared as one piece.\n  const mini = (k, w) => {\n    const x = colX(k) + 186 + w * (MINI + 10), y = 22, on = whole[k][w], c = MINI / 10;\n    return (\n      <g key={'whole' + k + w} id={`whole-${k}-${w}`} onPointerDown={e => { free(e); flipWhole(k, w); }} style={{ cursor: 'pointer' }}>\n        <rect x={x - 3} y={y - 3} width={MINI + 6} height={MINI + 6} rx=\"5\" fill=\"#475569\" />\n        {Array.from({ length: 100 }, (_, n) => (\n          <rect key={n} x={x + Math.floor(n / 10) * c} y={y + (n % 10) * c} width={c} height={c}\n            fill={on ? ink[k] : '#1e293b'} stroke=\"#0f172a\" strokeWidth=\"0.75\" />\n        ))}\n      </g>\n    );\n  };\n  const card = k => {\n    const w = 150, cx = wholes ? colX(k) + 8 + w / 2 : colX(k) + S / 2, cy = wholes ? 80 : 58;\n    return (\n      <g key={'card' + k}>\n        <text x={cx} y={cy - 38} textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\">{k === 0 ? 'First' : 'Second'}</text>\n        <rect x={cx - w / 2} y={cy - 28} width={w} height=\"56\" rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <text x={cx} y={cy + 11} textAnchor=\"middle\" fontSize=\"30\" fontWeight=\"700\" fill=\"#e2e8f0\">{cards[k]}</text>\n      </g>\n    );\n  };\n\n  const caption = 'Tap or drag across squares to shade them; tap the arrow over a column to shade the whole column'\n    + (wholes ? '; tap a small grid to shade a whole.' : '.');\n  return (\n    <Panel title=\"Decimal Cards\" caption={caption}>\n      <svg viewBox={`0 0 ${W} ${H}`} onPointerUp={() => { paint.current = null; }} onPointerLeave={() => { paint.current = null; }}\n        style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {[0, 1].map(k => card(k))}\n        {[0, 1].flatMap(k => Array.from({ length: wholes }, (_, w) => mini(k, w)))}\n        {[0, 1].map(k => grid(k))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "first": "0.5",
+    "second": "0.35"
+   },
+   "ask": "Shade each grid to show the number on its card. Which number is bigger: the first, the second, or are they the same?",
+   "goal": "The first grid has 50 squares shaded and the second 35: 0.5 is 50 hundredths, more than 35 hundredths.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#col-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-4",
+     "shot": "first-card"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-3-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-3-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-3-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-3-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-3-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-3-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-3-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-3-4"
+    }
+   ],
+   "scene": {
+    "squaresInAHundredGrid": 100,
+    "cards": [
+     {
+      "card": "first",
+      "number": "0.5",
+      "squaresShadedInHundredGrid": 0,
+      "fullColumnsInHundredGrid": 0
+     },
+     {
+      "card": "second",
+      "number": "0.35",
+      "squaresShadedInHundredGrid": 0,
+      "fullColumnsInHundredGrid": 0
+     }
+    ]
+   },
+   "proofScene": {
+    "squaresInAHundredGrid": 100,
+    "cards": [
+     {
+      "card": "first",
+      "number": "0.5",
+      "squaresShadedInHundredGrid": 50,
+      "fullColumnsInHundredGrid": 5
+     },
+     {
+      "card": "second",
+      "number": "0.35",
+      "squaresShadedInHundredGrid": 35,
+      "fullColumnsInHundredGrid": 3
+     }
+    ]
+   },
+   "missScene": {
+    "squaresInAHundredGrid": 100,
+    "cards": [
+     {
+      "card": "first",
+      "number": "0.5",
+      "squaresShadedInHundredGrid": 5,
+      "fullColumnsInHundredGrid": 0
+     },
+     {
+      "card": "second",
+      "number": "0.35",
+      "squaresShadedInHundredGrid": 35,
+      "fullColumnsInHundredGrid": 3
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "first",
+    "misrules": [
+     {
+      "says": "second",
+      "because": "thinks more digits after the point make a bigger number: 0.35 looks bigger than 0.5 because 35 is more than 5"
+     }
+    ],
+    "choices": [
+     "first",
+     "second",
+     "same"
+    ]
+   }
+  },
+  {
+   "params": {
+    "first": "0.5",
+    "second": "0.75"
+   },
+   "ask": "Show each card's number on the grid under it. Which number is bigger: the first, the second, or are they the same?",
+   "goal": "The first grid has 50 squares shaded and the second 75: 0.75 is more than 0.5.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#col-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-4",
+     "shot": "first-card"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-4"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-5"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-6"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-7-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-7-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-7-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-7-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-7-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-4"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-5"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-6"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-7-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-7-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-7-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-7-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-7-4"
+    }
+   ],
+   "scene": {
+    "squaresInAHundredGrid": 100,
+    "cards": [
+     {
+      "card": "first",
+      "number": "0.5",
+      "squaresShadedInHundredGrid": 0,
+      "fullColumnsInHundredGrid": 0
+     },
+     {
+      "card": "second",
+      "number": "0.75",
+      "squaresShadedInHundredGrid": 0,
+      "fullColumnsInHundredGrid": 0
+     }
+    ]
+   },
+   "proofScene": {
+    "squaresInAHundredGrid": 100,
+    "cards": [
+     {
+      "card": "first",
+      "number": "0.5",
+      "squaresShadedInHundredGrid": 50,
+      "fullColumnsInHundredGrid": 5
+     },
+     {
+      "card": "second",
+      "number": "0.75",
+      "squaresShadedInHundredGrid": 75,
+      "fullColumnsInHundredGrid": 7
+     }
+    ]
+   },
+   "missScene": {
+    "squaresInAHundredGrid": 100,
+    "cards": [
+     {
+      "card": "first",
+      "number": "0.5",
+      "squaresShadedInHundredGrid": 5,
+      "fullColumnsInHundredGrid": 0
+     },
+     {
+      "card": "second",
+      "number": "0.75",
+      "squaresShadedInHundredGrid": 75,
+      "fullColumnsInHundredGrid": 7
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "second",
+    "misrules": [
+     {
+      "says": "first",
+      "because": "thinks fewer digits after the point make a bigger number, because tenths are bigger pieces than hundredths, whatever the digits say"
+     }
+    ],
+    "choices": [
+     "first",
+     "second",
+     "same"
+    ]
+   }
+  },
+  {
+   "params": {
+    "first": "0.4",
+    "second": "0.40"
+   },
+   "ask": "Shade each grid to show its card. Is the first number bigger, the second bigger, or are they the same?",
+   "goal": "Both grids have 40 squares shaded: 0.4 and 0.40 are the same amount.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#col-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-3",
+     "shot": "first-card"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-3"
+    }
+   ],
+   "scene": {
+    "squaresInAHundredGrid": 100,
+    "cards": [
+     {
+      "card": "first",
+      "number": "0.4",
+      "squaresShadedInHundredGrid": 0,
+      "fullColumnsInHundredGrid": 0
+     },
+     {
+      "card": "second",
+      "number": "0.40",
+      "squaresShadedInHundredGrid": 0,
+      "fullColumnsInHundredGrid": 0
+     }
+    ]
+   },
+   "proofScene": {
+    "squaresInAHundredGrid": 100,
+    "cards": [
+     {
+      "card": "first",
+      "number": "0.4",
+      "squaresShadedInHundredGrid": 40,
+      "fullColumnsInHundredGrid": 4
+     },
+     {
+      "card": "second",
+      "number": "0.40",
+      "squaresShadedInHundredGrid": 40,
+      "fullColumnsInHundredGrid": 4
+     }
+    ]
+   },
+   "missScene": {
+    "squaresInAHundredGrid": 100,
+    "cards": [
+     {
+      "card": "first",
+      "number": "0.4",
+      "squaresShadedInHundredGrid": 4,
+      "fullColumnsInHundredGrid": 0
+     },
+     {
+      "card": "second",
+      "number": "0.40",
+      "squaresShadedInHundredGrid": 40,
+      "fullColumnsInHundredGrid": 4
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "same",
+    "misrules": [
+     {
+      "says": "second",
+      "because": "thinks more digits after the point make a bigger number: 0.40 looks bigger than 0.4 because 40 is more than 4"
+     },
+     {
+      "says": "first",
+      "because": "thinks fewer digits after the point make a bigger number, because tenths are bigger pieces than hundredths, whatever the digits say"
+     }
+    ],
+    "choices": [
+     "first",
+     "second",
+     "same"
+    ]
+   }
+  },
+  {
+   "params": {
+    "first": "0.09",
+    "second": "0.1"
+   },
+   "ask": "Shade each grid to match its card. Which number is bigger: the first, the second, or are they the same?",
+   "goal": "The first grid has 9 squares shaded and the second 10: 0.1 is ten hundredths, more than 9 hundredths.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-5"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-6"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-7"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-8",
+     "shot": "first-card"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-5"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-6"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-7"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-8"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0-0"
+    }
+   ],
+   "scene": {
+    "squaresInAHundredGrid": 100,
+    "cards": [
+     {
+      "card": "first",
+      "number": "0.09",
+      "squaresShadedInHundredGrid": 0,
+      "fullColumnsInHundredGrid": 0
+     },
+     {
+      "card": "second",
+      "number": "0.1",
+      "squaresShadedInHundredGrid": 0,
+      "fullColumnsInHundredGrid": 0
+     }
+    ]
+   },
+   "proofScene": {
+    "squaresInAHundredGrid": 100,
+    "cards": [
+     {
+      "card": "first",
+      "number": "0.09",
+      "squaresShadedInHundredGrid": 9,
+      "fullColumnsInHundredGrid": 0
+     },
+     {
+      "card": "second",
+      "number": "0.1",
+      "squaresShadedInHundredGrid": 10,
+      "fullColumnsInHundredGrid": 1
+     }
+    ]
+   },
+   "missScene": {
+    "squaresInAHundredGrid": 100,
+    "cards": [
+     {
+      "card": "first",
+      "number": "0.09",
+      "squaresShadedInHundredGrid": 9,
+      "fullColumnsInHundredGrid": 0
+     },
+     {
+      "card": "second",
+      "number": "0.1",
+      "squaresShadedInHundredGrid": 1,
+      "fullColumnsInHundredGrid": 0
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "second",
+    "misrules": [
+     {
+      "says": "first",
+      "because": "thinks more digits after the point make a bigger number: 0.09 looks bigger than 0.1 because 9 is more than 1"
+     }
+    ],
+    "choices": [
+     "first",
+     "second",
+     "same"
+    ]
+   }
+  },
+  {
+   "params": {
+    "first": "1.2",
+    "second": "1.15"
+   },
+   "ask": "These numbers are more than one whole. Shade the grids to show each card. Which number is bigger: the first, the second, or are they the same?",
+   "goal": "The first card's grids have 120 squares shaded and the second card's 115: 1.2 is more than 1.15.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#whole-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-1",
+     "shot": "first-card"
+    },
+    {
+     "do": "click",
+     "target": "#whole-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#whole-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#whole-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1-4"
+    }
+   ],
+   "scene": {
+    "squaresInAHundredGrid": 100,
+    "cards": [
+     {
+      "card": "first",
+      "number": "1.2",
+      "wholeGridsBeside": 1,
+      "wholeGridsShaded": 0,
+      "squaresShadedInHundredGrid": 0,
+      "fullColumnsInHundredGrid": 0
+     },
+     {
+      "card": "second",
+      "number": "1.15",
+      "wholeGridsBeside": 1,
+      "wholeGridsShaded": 0,
+      "squaresShadedInHundredGrid": 0,
+      "fullColumnsInHundredGrid": 0
+     }
+    ]
+   },
+   "proofScene": {
+    "squaresInAHundredGrid": 100,
+    "cards": [
+     {
+      "card": "first",
+      "number": "1.2",
+      "wholeGridsBeside": 1,
+      "wholeGridsShaded": 1,
+      "squaresShadedInHundredGrid": 20,
+      "fullColumnsInHundredGrid": 2
+     },
+     {
+      "card": "second",
+      "number": "1.15",
+      "wholeGridsBeside": 1,
+      "wholeGridsShaded": 1,
+      "squaresShadedInHundredGrid": 15,
+      "fullColumnsInHundredGrid": 1
+     }
+    ]
+   },
+   "missScene": {
+    "squaresInAHundredGrid": 100,
+    "cards": [
+     {
+      "card": "first",
+      "number": "1.2",
+      "wholeGridsBeside": 1,
+      "wholeGridsShaded": 1,
+      "squaresShadedInHundredGrid": 2,
+      "fullColumnsInHundredGrid": 0
+     },
+     {
+      "card": "second",
+      "number": "1.15",
+      "wholeGridsBeside": 1,
+      "wholeGridsShaded": 1,
+      "squaresShadedInHundredGrid": 15,
+      "fullColumnsInHundredGrid": 1
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "first",
+    "misrules": [
+     {
+      "says": "second",
+      "because": "thinks more digits after the point make a bigger number: 1.15 looks bigger than 1.2 because 15 is more than 2"
+     }
+    ],
+    "choices": [
+     "first",
+     "second",
+     "same"
+    ]
+   }
+  }
+ ]
+}

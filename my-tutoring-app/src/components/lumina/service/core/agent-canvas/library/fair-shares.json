@@ -1,0 +1,1044 @@
+{
+ "id": "fair-shares",
+ "title": "Fair Shares",
+ "serves": {
+  "grades": [
+   "5"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "a shared among b gives a/b each",
+  "summary": "The learner cuts and shares pizzas fairly among friends, which shows that a wholes shared among b people gives each a/b of a whole."
+ },
+ "request": {
+  "topic": "Fractions as division: fair shares",
+  "grade": "grade 5",
+  "objective": "Interpret a fraction as division of the numerator by the denominator (a/b = a ÷ b) by sharing a wholes fairly among b people and naming one share as an amount of one whole, including shares less than and greater than one whole (5.NF.B.3)."
+ },
+ "source": "// Fair shares (5.NF.B.3), adapted from pizza-share. The child cuts each pizza with a stepper and deals the pieces to\n// the friends' plates until every plate holds the same amount and no pizza is left. A plate puts its pieces back\n// together as an amount of one pizza, with no count or fraction label. Say and show: how much pizza one friend gets\n// is one sayable fraction, a/b for a pizzas among b friends.\nfunction Display({ params, lumina }) {\n  const pizzas = Math.max(1, Math.min(5, Number(params.pizzas) || 3));\n  const friends = Math.max(2, Math.min(6, Number(params.friends) || 4));\n  const startCut = Math.max(1, Math.min(8, Number(params.startCut) || 1));\n  const MAXCUT = 8;\n  const UNIT = 840; // every cut 1..8 divides 840, so shares compare as whole numbers\n\n  const [cuts, setCuts] = useState(() => Array.from({ length: pizzas }, () => startCut));\n  // where[p][s] = -1 on the counter, or the plate index it was dealt to\n  const [where, setWhere] = useState(() => Array.from({ length: pizzas }, () => Array.from({ length: startCut }, () => -1)));\n  const [order, setOrder] = useState([]); // [p, s] in the order they were dealt, so a plate fills in that order\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  // The said answer and the wrong rules, from params only.\n  useEffect(() => {\n    const gcd = (a, b) => (b ? gcd(b, a % b) : a);\n    const frac = (n, d) => { const g = gcd(n, d); return d / g === 1 ? String(n / g) : `${n / g}/${d / g}`; };\n    const value = n => n.includes('/') ? Number(n.split('/')[0]) / Number(n.split('/')[1]) : Number(n);\n    const answer = frac(pizzas, friends);\n    const candidates = [\n      { says: frac(Math.min(pizzas, friends), Math.max(pizzas, friends)), because: 'put the bigger number on the bottom, whatever was shared' },\n      { says: frac(1, friends), because: 'named one cut piece, not all the pieces one friend got' },\n      { says: frac(friends, pizzas), because: 'put the friends on top and the pizzas on the bottom' },\n      { says: String(pizzas), because: 'counted the pieces on one plate (one from each pizza), not how much pizza they make' },\n    ];\n    const misrules = [];\n    candidates.forEach(m => {\n      if (value(m.says) === value(answer)) return;\n      if (misrules.some(x => value(x.says) === value(m.says))) return;\n      misrules.push(m);\n    });\n    lumina.answer(answer, misrules.slice(0, 3));\n  }, []);\n\n  const W = 680, H = 450;\n  const R = 46;\n  const pizzaX = p => (W / (pizzas + 1)) * (p + 1);\n  const PY = 92;\n  const colW = (W - 40) / friends;\n  const plateW = Math.min(friends <= 2 ? 260 : 200, colW - 14);\n  const plateX = k => 20 + colW * k + (colW - plateW) / 2;\n  const PLATE_Y = 268, PLATE_H = 150;\n  const FACES = ['🧒', '👧', '👦', '🧑', '👩', '👨'];\n  // Places for pizza on a plate: one per pizza on the counter, at most 3 (a fact of the story, not of the share).\n  const SLOTS = Math.min(3, pizzas);\n  // Lay the places out in the rows that let them be biggest inside the plate.\n  const fit = n => Math.min(30, (plateW - 8) / n / 2 - 4, PLATE_H / Math.ceil(SLOTS / n) / 2 - 5);\n  const perRow = Array.from({ length: SLOTS }, (_, i) => i + 1).reduce((best, n) => (fit(n) >= fit(best) ? n : best), 1);\n  const SR = fit(perRow);\n  const rows = Math.ceil(SLOTS / perRow);\n  const slotAt = (k, i) => {\n    const x = plateX(k), row = Math.floor(i / perRow), col = i % perRow;\n    const inRow = Math.min(perRow, SLOTS - row * perRow);\n    const gap = Math.min(2 * SR + 10, (plateW - 8) / perRow);\n    const cx = x + plateW / 2 + (col - (inRow - 1) / 2) * gap;\n    const cy = PLATE_Y + ((row + 0.5) * PLATE_H) / rows;\n    return { cx, cy };\n  };\n\n  const dealtFrom = p => where[p].some(w => w >= 0);\n  const plateAmount = k => {\n    let t = 0;\n    where.forEach((row, p) => row.forEach(w => { if (w === k) t += UNIT / cuts[p]; }));\n    return t;\n  };\n  const onCounter = where.reduce((n, row) => n + row.filter(w => w < 0).length, 0);\n\n  useEffect(() => {\n    const amounts = Array.from({ length: friends }, (_, k) => plateAmount(k));\n    const fair = onCounter === 0 && amounts.every(a => a === amounts[0]) && amounts[0] > 0;\n    lumina.goal(fair);\n    lumina.scene({\n      pizzasAtStart: pizzas,\n      friends,\n      piecesEachPizzaIsCutInto: cuts,\n      piecesStillOnCounter: onCounter,\n      plates: Array.from({ length: friends }, (_, k) => {\n        const pieces = [];\n        order.forEach(([p, s]) => { if (where[p][s] === k) pieces.push(cuts[p] === 1 ? 'whole pizza' : 'piece of a pizza cut in ' + cuts[p]); });\n        return { friend: k + 1, pieces };\n      }),\n    });\n  }, [cuts, where, order]);\n\n  const setCut = (p, d) => {\n    if (dealtFrom(p)) return;\n    const n = Math.max(1, Math.min(MAXCUT, cuts[p] + d));\n    setCuts(c => c.map((v, i) => (i === p ? n : v)));\n    setWhere(w => w.map((row, i) => (i === p ? Array.from({ length: n }, () => -1) : row)));\n  };\n\n  const sector = (cx, cy, r, a0, a1) => {\n    if (a1 - a0 >= Math.PI * 2 - 1e-6) return `M ${cx - r} ${cy} a ${r} ${r} 0 1 0 ${2 * r} 0 a ${r} ${r} 0 1 0 ${-2 * r} 0 Z`;\n    const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);\n    const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);\n    const big = a1 - a0 > Math.PI ? 1 : 0;\n    return `M ${cx} ${cy} L ${x0} ${y0} A ${r} ${r} 0 ${big} 1 ${x1} ${y1} Z`;\n  };\n  const sliceAngles = (n, s) => {\n    const a0 = -Math.PI / 2 + (2 * Math.PI * s) / n;\n    return [a0, a0 + (2 * Math.PI) / n];\n  };\n  const pizzaFill = (cx, cy, r, a0, a1, key, extra) => { const inset = a1 - a0 >= Math.PI * 2 - 1e-6 ? 0 : 0.02; return (\n    <g key={key} {...extra}>\n      <path d={sector(cx, cy, r, a0, a1)} fill=\"#f59e0b\" stroke=\"#7c2d12\" strokeWidth=\"2.5\" />\n      <path d={sector(cx, cy, r * 0.82, a0 + inset, a1 - inset)} fill=\"#fcd34d\" stroke=\"none\" />\n      {[0.35, 0.65].map((t, i) => {\n        const a = a0 + (a1 - a0) * t, rr = r * (i ? 0.55 : 0.42);\n        return <circle key={i} cx={cx + rr * Math.cos(a)} cy={cy + rr * Math.sin(a)} r={r * 0.09} fill=\"#dc2626\" />;\n      })}\n    </g>\n  ); };\n\n  const grab = (p, s, e) => {\n    const pt = svgPoint(svgRef.current, e);\n    e.currentTarget.setPointerCapture(e.pointerId);\n    setDrag({ p, s, dx: pt.x - pizzaX(p), dy: pt.y - PY, x: pt.x, y: pt.y });\n  };\n  const move = e => { if (drag) { const pt = svgPoint(svgRef.current, e); setDrag({ ...drag, x: pt.x, y: pt.y }); } };\n  const drop = e => {\n    if (!drag) return;\n    const pt = svgPoint(svgRef.current, e);\n    const { p, s } = drag;\n    setDrag(null);\n    let k = -1;\n    for (let i = 0; i < friends; i++) {\n      const x = plateX(i);\n      if (pt.x >= x - 6 && pt.x <= x + plateW + 6 && pt.y >= PLATE_Y - 40 && pt.y <= PLATE_Y + PLATE_H + 6) k = i;\n    }\n    if (k < 0) return;\n    setWhere(w => w.map((row, i) => (i === p ? row.map((v, j) => (j === s ? k : v)) : row)));\n    setOrder(o => [...o.filter(([a, b]) => !(a === p && b === s)), [p, s]]);\n  };\n  const takeBack = (p, s) => {\n    setWhere(w => w.map((row, i) => (i === p ? row.map((v, j) => (j === s ? -1 : v)) : row)));\n    setOrder(o => o.filter(([a, b]) => !(a === p && b === s)));\n  };\n\n  // A plate shows its pieces put back together into pizzas, so the share reads as an amount of pizza.\n  const plateDraw = k => {\n    const x = plateX(k), mid = x + plateW / 2;\n    let filled = 0; // in UNITs, across the plate's circles\n    const out = [];\n    order.forEach(([p, s], idx) => {\n      if (where[p][s] !== k) return;\n      const size = UNIT / cuts[p];\n      let circle = Math.floor(filled / UNIT);\n      if ((filled % UNIT) + size > UNIT) { circle += 1; filled = circle * UNIT; }\n      const start = filled % UNIT;\n      filled += size;\n      const slot = slotAt(k, Math.min(circle, SLOTS - 1));\n      const over = Math.max(0, circle - (SLOTS - 1));\n      const a0 = -Math.PI / 2 + (2 * Math.PI * start) / UNIT;\n      const a1 = a0 + (2 * Math.PI * size) / UNIT;\n      out.push(pizzaFill(slot.cx + 6 * over, slot.cy + 6 * over, SR, a0, a1, 'pp' + idx, {\n        id: `plate-${k}-piece-${p}-${s}`,\n        onClick: () => takeBack(p, s),\n        style: { cursor: 'pointer' },\n      }));\n    });\n    return (\n      <g key={'plate' + k}>\n        <text x={mid} y={PLATE_Y - 12} textAnchor=\"middle\" fontSize=\"32\">{FACES[k % FACES.length]}</text>\n        <rect id={`plate-${k}`} x={x} y={PLATE_Y} width={plateW} height={PLATE_H} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {Array.from({ length: SLOTS }, (_, i) => { const c = slotAt(k, i); return <circle key={i} cx={c.cx} cy={c.cy} r={SR} fill=\"none\" stroke=\"#475569\" strokeWidth=\"1.5\" strokeDasharray=\"6 5\" />; })}\n        {out}\n      </g>\n    );\n  };\n\n  return (\n    <Panel title=\"Fair Shares\" caption=\"Tap − or + under a pizza to cut it. Drag a piece to a plate; tap a piece on a plate to take it back.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect x=\"14\" y=\"20\" width={W - 28} height=\"190\" rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {Array.from({ length: pizzas }, (_, p) => {\n          const cx = pizzaX(p), n = cuts[p], locked = dealtFrom(p);\n          return (\n            <g key={'pz' + p}>\n              <circle cx={cx} cy={PY} r={R + 6} fill=\"#e2e8f0\" opacity=\"0.12\" />\n              <circle cx={cx} cy={PY} r={R} fill=\"none\" stroke=\"#475569\" strokeWidth=\"1.5\" strokeDasharray=\"6 5\" />\n              {Array.from({ length: n }, (_, s) => {\n                if (where[p][s] >= 0) return null;\n                const held = drag && drag.p === p && drag.s === s;\n                const [a0, a1] = sliceAngles(n, s);\n                return pizzaFill(cx, PY, R, a0, a1, 's' + s, {\n                  id: `slice-${p}-${s}`,\n                  onPointerDown: e => grab(p, s, e),\n                  onPointerUp: drop,\n                  opacity: held ? 0 : 1,\n                  style: { cursor: 'grab', touchAction: 'none' },\n                });\n              })}\n              {!locked && (\n                <g>\n                  <g id={`cut-minus-${p}`} onClick={() => setCut(p, -1)} style={{ cursor: 'pointer' }} opacity={n > 1 ? 1 : 0.35}>\n                    <rect x={cx - 50} y={150} width=\"44\" height=\"44\" rx=\"10\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n                    <text x={cx - 28} y={179} textAnchor=\"middle\" fontSize=\"24\" fill=\"#e2e8f0\">−</text>\n                  </g>\n                  <g id={`cut-plus-${p}`} onClick={() => setCut(p, 1)} style={{ cursor: 'pointer' }} opacity={n < MAXCUT ? 1 : 0.35}>\n                    <rect x={cx + 6} y={150} width=\"44\" height=\"44\" rx=\"10\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n                    <text x={cx + 28} y={179} textAnchor=\"middle\" fontSize=\"24\" fill=\"#e2e8f0\">+</text>\n                  </g>\n                </g>\n              )}\n            </g>\n          );\n        })}\n        {Array.from({ length: friends }, (_, k) => plateDraw(k))}\n        {drag && drag.x !== undefined && (() => {\n          const [a0, a1] = sliceAngles(cuts[drag.p], drag.s);\n          return <g pointerEvents=\"none\" opacity=\"0.92\">{pizzaFill(drag.x - drag.dx, drag.y - drag.dy, R, a0, a1, 'drag')}</g>;\n        })()}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "pizzas": 1,
+    "friends": 4,
+    "startCut": 1
+   },
+   "ask": "Share 1 pizza fairly among 4 friends, with none left over. How much pizza does one friend get?",
+   "goal": "The pizza is cut so every friend has the same amount and nothing is left: each has 1/4 of a pizza.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cut-plus-0"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-0"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-0",
+     "shot": "cut"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-0-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-0-1",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-0-2",
+     "to": "#plate-2"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-0-3",
+     "to": "#plate-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cut-plus-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-0-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-0-1",
+     "to": "#plate-1"
+    }
+   ],
+   "scene": {
+    "pizzasAtStart": 1,
+    "friends": 4,
+    "piecesEachPizzaIsCutInto": [
+     1
+    ],
+    "piecesStillOnCounter": 1,
+    "plates": [
+     {
+      "friend": 1,
+      "pieces": []
+     },
+     {
+      "friend": 2,
+      "pieces": []
+     },
+     {
+      "friend": 3,
+      "pieces": []
+     },
+     {
+      "friend": 4,
+      "pieces": []
+     }
+    ]
+   },
+   "proofScene": {
+    "pizzasAtStart": 1,
+    "friends": 4,
+    "piecesEachPizzaIsCutInto": [
+     4
+    ],
+    "piecesStillOnCounter": 0,
+    "plates": [
+     {
+      "friend": 1,
+      "pieces": [
+       "piece of a pizza cut in 4"
+      ]
+     },
+     {
+      "friend": 2,
+      "pieces": [
+       "piece of a pizza cut in 4"
+      ]
+     },
+     {
+      "friend": 3,
+      "pieces": [
+       "piece of a pizza cut in 4"
+      ]
+     },
+     {
+      "friend": 4,
+      "pieces": [
+       "piece of a pizza cut in 4"
+      ]
+     }
+    ]
+   },
+   "missScene": {
+    "pizzasAtStart": 1,
+    "friends": 4,
+    "piecesEachPizzaIsCutInto": [
+     2
+    ],
+    "piecesStillOnCounter": 0,
+    "plates": [
+     {
+      "friend": 1,
+      "pieces": [
+       "piece of a pizza cut in 2"
+      ]
+     },
+     {
+      "friend": 2,
+      "pieces": [
+       "piece of a pizza cut in 2"
+      ]
+     },
+     {
+      "friend": 3,
+      "pieces": []
+     },
+     {
+      "friend": 4,
+      "pieces": []
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "1/4",
+    "misrules": [
+     {
+      "says": "4",
+      "because": "put the friends on top and the pizzas on the bottom"
+     },
+     {
+      "says": "1",
+      "because": "counted the pieces on one plate (one from each pizza), not how much pizza they make"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "pizzas": 3,
+    "friends": 4,
+    "startCut": 1
+   },
+   "ask": "Share 3 pizzas fairly among 4 friends, with none left over. How much pizza does one friend get?",
+   "goal": "Every piece is on a plate and each friend has the same amount: 3/4 of a pizza (for example three quarter pieces).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cut-plus-0"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-0"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-0"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-1"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-1"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-1"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-2"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-2"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-2",
+     "shot": "cut"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-0-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-0-1",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-0-2",
+     "to": "#plate-2"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-0-3",
+     "to": "#plate-3"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-1-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-1-1",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-1-2",
+     "to": "#plate-2"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-1-3",
+     "to": "#plate-3"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-2-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-2-1",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-2-2",
+     "to": "#plate-2"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-2-3",
+     "to": "#plate-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cut-plus-0"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-0"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-1"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-1"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-2"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-2"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-0-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-0-1",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-0-2",
+     "to": "#plate-2"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-1-0",
+     "to": "#plate-3"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-1-1",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-1-2",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-2-0",
+     "to": "#plate-2"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-2-1",
+     "to": "#plate-3"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-2-2",
+     "to": "#plate-0"
+    }
+   ],
+   "scene": {
+    "pizzasAtStart": 3,
+    "friends": 4,
+    "piecesEachPizzaIsCutInto": [
+     1,
+     1,
+     1
+    ],
+    "piecesStillOnCounter": 3,
+    "plates": [
+     {
+      "friend": 1,
+      "pieces": []
+     },
+     {
+      "friend": 2,
+      "pieces": []
+     },
+     {
+      "friend": 3,
+      "pieces": []
+     },
+     {
+      "friend": 4,
+      "pieces": []
+     }
+    ]
+   },
+   "proofScene": {
+    "pizzasAtStart": 3,
+    "friends": 4,
+    "piecesEachPizzaIsCutInto": [
+     4,
+     4,
+     4
+    ],
+    "piecesStillOnCounter": 0,
+    "plates": [
+     {
+      "friend": 1,
+      "pieces": [
+       "piece of a pizza cut in 4",
+       "piece of a pizza cut in 4",
+       "piece of a pizza cut in 4"
+      ]
+     },
+     {
+      "friend": 2,
+      "pieces": [
+       "piece of a pizza cut in 4",
+       "piece of a pizza cut in 4",
+       "piece of a pizza cut in 4"
+      ]
+     },
+     {
+      "friend": 3,
+      "pieces": [
+       "piece of a pizza cut in 4",
+       "piece of a pizza cut in 4",
+       "piece of a pizza cut in 4"
+      ]
+     },
+     {
+      "friend": 4,
+      "pieces": [
+       "piece of a pizza cut in 4",
+       "piece of a pizza cut in 4",
+       "piece of a pizza cut in 4"
+      ]
+     }
+    ]
+   },
+   "missScene": {
+    "pizzasAtStart": 3,
+    "friends": 4,
+    "piecesEachPizzaIsCutInto": [
+     3,
+     3,
+     3
+    ],
+    "piecesStillOnCounter": 0,
+    "plates": [
+     {
+      "friend": 1,
+      "pieces": [
+       "piece of a pizza cut in 3",
+       "piece of a pizza cut in 3",
+       "piece of a pizza cut in 3"
+      ]
+     },
+     {
+      "friend": 2,
+      "pieces": [
+       "piece of a pizza cut in 3",
+       "piece of a pizza cut in 3"
+      ]
+     },
+     {
+      "friend": 3,
+      "pieces": [
+       "piece of a pizza cut in 3",
+       "piece of a pizza cut in 3"
+      ]
+     },
+     {
+      "friend": 4,
+      "pieces": [
+       "piece of a pizza cut in 3",
+       "piece of a pizza cut in 3"
+      ]
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "3/4",
+    "misrules": [
+     {
+      "says": "1/4",
+      "because": "named one cut piece, not all the pieces one friend got"
+     },
+     {
+      "says": "4/3",
+      "because": "put the friends on top and the pizzas on the bottom"
+     },
+     {
+      "says": "3",
+      "because": "counted the pieces on one plate (one from each pizza), not how much pizza they make"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "pizzas": 4,
+    "friends": 3,
+    "startCut": 1
+   },
+   "ask": "Now there are 4 pizzas and only 3 friends. Share them fairly, with none left over. How much pizza does one friend get?",
+   "goal": "Each friend has a whole pizza and a third of the last one: 4/3 of a pizza, and nothing is left.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#slice-0-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-1-0",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-2-0",
+     "to": "#plate-2",
+     "shot": "wholes"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-3"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-3"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-3-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-3-1",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-3-2",
+     "to": "#plate-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#slice-0-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-1-0",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-2-0",
+     "to": "#plate-2"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-3"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-3"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-3"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-3-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-3-1",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-3-2",
+     "to": "#plate-2"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-3-3",
+     "to": "#plate-0"
+    }
+   ],
+   "scene": {
+    "pizzasAtStart": 4,
+    "friends": 3,
+    "piecesEachPizzaIsCutInto": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "piecesStillOnCounter": 4,
+    "plates": [
+     {
+      "friend": 1,
+      "pieces": []
+     },
+     {
+      "friend": 2,
+      "pieces": []
+     },
+     {
+      "friend": 3,
+      "pieces": []
+     }
+    ]
+   },
+   "proofScene": {
+    "pizzasAtStart": 4,
+    "friends": 3,
+    "piecesEachPizzaIsCutInto": [
+     1,
+     1,
+     1,
+     3
+    ],
+    "piecesStillOnCounter": 0,
+    "plates": [
+     {
+      "friend": 1,
+      "pieces": [
+       "whole pizza",
+       "piece of a pizza cut in 3"
+      ]
+     },
+     {
+      "friend": 2,
+      "pieces": [
+       "whole pizza",
+       "piece of a pizza cut in 3"
+      ]
+     },
+     {
+      "friend": 3,
+      "pieces": [
+       "whole pizza",
+       "piece of a pizza cut in 3"
+      ]
+     }
+    ]
+   },
+   "missScene": {
+    "pizzasAtStart": 4,
+    "friends": 3,
+    "piecesEachPizzaIsCutInto": [
+     1,
+     1,
+     1,
+     4
+    ],
+    "piecesStillOnCounter": 0,
+    "plates": [
+     {
+      "friend": 1,
+      "pieces": [
+       "whole pizza",
+       "piece of a pizza cut in 4",
+       "piece of a pizza cut in 4"
+      ]
+     },
+     {
+      "friend": 2,
+      "pieces": [
+       "whole pizza",
+       "piece of a pizza cut in 4"
+      ]
+     },
+     {
+      "friend": 3,
+      "pieces": [
+       "whole pizza",
+       "piece of a pizza cut in 4"
+      ]
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "4/3",
+    "misrules": [
+     {
+      "says": "3/4",
+      "because": "put the bigger number on the bottom, whatever was shared"
+     },
+     {
+      "says": "1/3",
+      "because": "named one cut piece, not all the pieces one friend got"
+     },
+     {
+      "says": "4",
+      "because": "counted the pieces on one plate (one from each pizza), not how much pizza they make"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "pizzas": 2,
+    "friends": 3,
+    "startCut": 2
+   },
+   "ask": "These 2 pizzas come cut in halves. Share them fairly among 3 friends, with none left over. How much pizza does one friend get?",
+   "goal": "The pizzas are recut so the pieces deal evenly, and each friend has 2/3 of a pizza.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cut-plus-0"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-1",
+     "shot": "cut"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-0-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-0-1",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-0-2",
+     "to": "#plate-2"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-1-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-1-1",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-1-2",
+     "to": "#plate-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#slice-0-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-0-1",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-1-0",
+     "to": "#plate-2"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-1-1",
+     "to": "#plate-0"
+    }
+   ],
+   "scene": {
+    "pizzasAtStart": 2,
+    "friends": 3,
+    "piecesEachPizzaIsCutInto": [
+     2,
+     2
+    ],
+    "piecesStillOnCounter": 4,
+    "plates": [
+     {
+      "friend": 1,
+      "pieces": []
+     },
+     {
+      "friend": 2,
+      "pieces": []
+     },
+     {
+      "friend": 3,
+      "pieces": []
+     }
+    ]
+   },
+   "proofScene": {
+    "pizzasAtStart": 2,
+    "friends": 3,
+    "piecesEachPizzaIsCutInto": [
+     3,
+     3
+    ],
+    "piecesStillOnCounter": 0,
+    "plates": [
+     {
+      "friend": 1,
+      "pieces": [
+       "piece of a pizza cut in 3",
+       "piece of a pizza cut in 3"
+      ]
+     },
+     {
+      "friend": 2,
+      "pieces": [
+       "piece of a pizza cut in 3",
+       "piece of a pizza cut in 3"
+      ]
+     },
+     {
+      "friend": 3,
+      "pieces": [
+       "piece of a pizza cut in 3",
+       "piece of a pizza cut in 3"
+      ]
+     }
+    ]
+   },
+   "missScene": {
+    "pizzasAtStart": 2,
+    "friends": 3,
+    "piecesEachPizzaIsCutInto": [
+     2,
+     2
+    ],
+    "piecesStillOnCounter": 0,
+    "plates": [
+     {
+      "friend": 1,
+      "pieces": [
+       "piece of a pizza cut in 2",
+       "piece of a pizza cut in 2"
+      ]
+     },
+     {
+      "friend": 2,
+      "pieces": [
+       "piece of a pizza cut in 2"
+      ]
+     },
+     {
+      "friend": 3,
+      "pieces": [
+       "piece of a pizza cut in 2"
+      ]
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "2/3",
+    "misrules": [
+     {
+      "says": "1/3",
+      "because": "named one cut piece, not all the pieces one friend got"
+     },
+     {
+      "says": "3/2",
+      "because": "put the friends on top and the pizzas on the bottom"
+     },
+     {
+      "says": "2",
+      "because": "counted the pieces on one plate (one from each pizza), not how much pizza they make"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "pizzas": 5,
+    "friends": 2,
+    "startCut": 1
+   },
+   "ask": "Share 5 pizzas fairly between 2 friends, with none left over. How much pizza does one friend get?",
+   "goal": "Each friend has two whole pizzas and half of the last one: 5/2 of a pizza, and nothing is left.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#slice-0-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-1-0",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-2-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-3-0",
+     "to": "#plate-1",
+     "shot": "wholes"
+    },
+    {
+     "do": "click",
+     "target": "#cut-plus-4"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-4-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-4-1",
+     "to": "#plate-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#slice-0-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-1-0",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-2-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#slice-3-0",
+     "to": "#plate-1"
+    }
+   ],
+   "scene": {
+    "pizzasAtStart": 5,
+    "friends": 2,
+    "piecesEachPizzaIsCutInto": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "piecesStillOnCounter": 5,
+    "plates": [
+     {
+      "friend": 1,
+      "pieces": []
+     },
+     {
+      "friend": 2,
+      "pieces": []
+     }
+    ]
+   },
+   "proofScene": {
+    "pizzasAtStart": 5,
+    "friends": 2,
+    "piecesEachPizzaIsCutInto": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    "piecesStillOnCounter": 0,
+    "plates": [
+     {
+      "friend": 1,
+      "pieces": [
+       "whole pizza",
+       "whole pizza",
+       "piece of a pizza cut in 2"
+      ]
+     },
+     {
+      "friend": 2,
+      "pieces": [
+       "whole pizza",
+       "whole pizza",
+       "piece of a pizza cut in 2"
+      ]
+     }
+    ]
+   },
+   "missScene": {
+    "pizzasAtStart": 5,
+    "friends": 2,
+    "piecesEachPizzaIsCutInto": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "piecesStillOnCounter": 1,
+    "plates": [
+     {
+      "friend": 1,
+      "pieces": [
+       "whole pizza",
+       "whole pizza"
+      ]
+     },
+     {
+      "friend": 2,
+      "pieces": [
+       "whole pizza",
+       "whole pizza"
+      ]
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "5/2",
+    "misrules": [
+     {
+      "says": "2/5",
+      "because": "put the bigger number on the bottom, whatever was shared"
+     },
+     {
+      "says": "1/2",
+      "because": "named one cut piece, not all the pieces one friend got"
+     },
+     {
+      "says": "5",
+      "because": "counted the pieces on one plate (one from each pizza), not how much pizza they make"
+     }
+    ]
+   }
+  }
+ ]
+}

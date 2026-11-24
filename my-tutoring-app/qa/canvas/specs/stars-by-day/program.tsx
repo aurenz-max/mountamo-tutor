@@ -18,8 +18,12 @@ function Display({ params, lumina }) {
   const pathPt = (a) => ({ x: CX - R * Math.cos(rad(a)), y: GY - R * Math.sin(rad(a)) });
   const elev = sunAt >= 0 && sunAt <= 180 ? Math.min(sunAt, 180 - sunAt) : sunAt < 0 ? sunAt : 180 - sunAt;
   const up = elev >= 8;
-  const t = Math.max(0, Math.min(1, (elev + 5) / 13)); // 0 night, 1 full day
+  // 0 night, 1 full day. The patterns show fully only once the Sun is 5 degrees under the ground; just above that they
+  // are a faint glimmer (a quarter or less), so a Sun at the edge does not look like a night that Check refuses.
+  const t = elev <= -5 ? 0 : Math.max(0, Math.min(1, 0.75 + (elev + 5) / 8));
   const starAlpha = 1 - t;
+  // The patterns count as seen only when drawn in full: the goal, the drawing and the scene use this one line.
+  const starsShow = elev <= -5;
   const mix = (a, b) => Math.round(a + (b - a) * t);
   const sky = 'rgb(' + mix(2, 56) + ',' + mix(6, 189) + ',' + mix(23, 248) + ')';
 
@@ -45,14 +49,17 @@ function Display({ params, lumina }) {
   useEffect(() => {
     const target = patterns.find((p) => p.name === find) || patterns[0];
     let met = false;
-    if (want === 'night') met = elev <= -5;
-    else met = up && pin !== null && pin !== 'gone' && Math.hypot(pin.x - target.x, pin.y - target.y) <= 75;
+    // A pin counts when it lands on the pattern: inside the box round its stars, with a margin a K finger needs.
+    const onPattern = (p) => { const pts = SHAPES[target.kind].map(([dx, dy]) => [target.x + dx, target.y + dy]); const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]); return p.x >= Math.min(...xs) - 24 && p.x <= Math.max(...xs) + 24 && p.y >= Math.min(...ys) - 24 && p.y <= Math.max(...ys) + 24; };
+    if (want === 'night') met = starsShow;
+    // A pin can only go down while the Sun is up; once placed it stays right if the child makes night again to check.
+    else met = pin !== null && pin !== 'gone' && onPattern(pin);
     lumina.goal(met);
     lumina.scene({
-      view: 'a hill from the side under the sky; the Sun moves along its path over the sky and under the ground',
+      view: 'a hill from the side under the sky, with a tree, a house, a pine tree and a cow on it from East to West; the Sun moves along its path over the sky and under the ground',
       sun: sunWords,
       sky: elev < 0 ? 'dark' : up ? 'bright blue' : 'getting light',
-      starsSeen: starAlpha > 0.4 ? patterns.map((p) => p.name) : [],
+      starsSeen: starsShow ? patterns.map((p) => p.name) : [],
       pin: want === 'pin' ? (pin === null ? 'not placed' : placeWords(pin)) : undefined,
     });
   }, [sunAt, pin]);
@@ -88,10 +95,14 @@ function Display({ params, lumina }) {
         ))}
 
         {pinOn && cells.map((c) => (
-          <rect key={c.id} id={c.id} x={c.x} y={c.y} width={CW} height={CH} fill="transparent" style={{ cursor: 'pointer' }} onClick={() => setPin({ x: c.cx, y: c.cy })} />
+          <rect key={c.id} id={c.id} x={c.x} y={c.y} width={CW} height={CH} fill="transparent" style={{ cursor: 'pointer' }} onClick={(e) => { const svg = e.currentTarget.ownerSVGElement; const m = svg && svg.getScreenCTM(); if (!m) { setPin({ x: c.cx, y: c.cy }); return; } const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()); setPin({ x: q.x, y: q.y }); }} />
         ))}
 
         <path d={'M 0 ' + GY + ' Q 170 ' + (GY - 34) + ' 340 ' + (GY - 8) + ' T 680 ' + (GY - 4) + ' L 680 ' + H + ' L 0 ' + H + ' Z'} fill="#166534" />
+        {/* Landmarks on the hill, the same by day and by night, so a child can remember a place in the sky as over one of them. */}
+        {[['🌳', 90, GY - 12], ['🏡', 250, GY - 20], ['🌲', 430, GY - 6], ['🐄', 590, GY - 2]].map(([e, x, y]) => (
+          <text key={e} x={x} y={y} fontSize="40" textAnchor="middle" pointerEvents="none">{e}</text>
+        ))}
         <text x="22" y={H - 12} fill="#e2e8f0" fontSize="20" fontWeight="700">East</text>
         <text x={W - 22} y={H - 12} fill="#e2e8f0" fontSize="20" fontWeight="700" textAnchor="end">West</text>
         <path d={'M ' + pathPt(-25).x + ' ' + pathPt(-25).y + ' A ' + R + ' ' + R + ' 0 1 1 ' + pathPt(205).x + ' ' + pathPt(205).y} fill="none" stroke={up ? '#0f172a' : '#64748b'} strokeOpacity="0.45" strokeWidth="2.5" strokeDasharray="6 5" pointerEvents="none" />

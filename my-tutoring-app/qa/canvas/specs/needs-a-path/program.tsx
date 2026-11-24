@@ -140,8 +140,10 @@ function Display({ params, lumina }) {
     if (d.what === 'pump') { if (dy >= 24) setAir(a => Math.max(0, a - 1)); return; }
     if (d.what === 'jug') { if (inTank(p)) setWater(w => Math.min(WATER_MAX, w + 1)); return; }
     if (d.what === 'you') {
-      if (dx <= -20) setStep(s => Math.min(STEP_MAX, s + 1));
-      else if (dx >= 20) setStep(s => Math.max(0, s - 1));
+      // One step per ~45px of drag (at least one for a drag of 20px), so a long drag goes as far as the hand did.
+      const n = Math.max(1, Math.round(Math.abs(dx) / 45));
+      if (dx <= -20) setStep(s => Math.min(STEP_MAX, s + n));
+      else if (dx >= 20) setStep(s => Math.max(0, s - n));
       return;
     }
     if (d.what === 'block') {
@@ -201,6 +203,15 @@ function Display({ params, lumina }) {
         <rect id="tank" x={T.x1} y={T.y1} width={T.x2 - T.x1} height={T.y2 - T.y1} rx="6" fill="none" stroke="#bae6fd" strokeWidth="4" opacity="0.85" pointerEvents="none" />
         <rect x={T.x1 - 8} y={T.y1 - 12} width={T.x2 - T.x1 + 16} height="14" rx="4" fill="#475569" stroke="#64748b" strokeWidth="2" />
         <rect x={T.x1 - 12} y={T.y2} width={T.x2 - T.x1 + 24} height="10" rx="3" fill="#475569" />
+        {/* a drain tap, only while there is water to let out: a pour can be undone one jugful per tap */}
+        {tools.includes('jug') && water > 0 && (
+          <g id="drain" onClick={() => setWater(w => Math.max(0, w - 1))} style={{ cursor: 'pointer' }}>
+            <rect x={T.x2 - 4} y={T.y2 - 52} width="64" height="56" fill="transparent" />
+            <path d={`M ${T.x2} ${T.y2 - 22} H ${T.x2 + 26} V ${T.y2 - 6}`} stroke="#94a3b8" strokeWidth="8" fill="none" />
+            <rect x={T.x2 + 14} y={T.y2 - 40} width="24" height="12" rx="4" fill="#f59e0b" stroke="#b45309" strokeWidth="2" />
+            <line x1={T.x2 + 26} y1={T.y2 - 28} x2={T.x2 + 26} y2={T.y2 - 22} stroke="#94a3b8" strokeWidth="4" />
+          </g>
+        )}
         {/* your ear on the far wall */}
         <text x={T.x2 + 30} y={BY + 14} textAnchor="middle" fontSize="40" pointerEvents="none">👂</text>
         <text x={T.x2 + 30} y={BY + 50} textAnchor="middle" fontSize="15" fill="#cbd5e1" pointerEvents="none">your ear</text>
@@ -244,10 +255,10 @@ function Display({ params, lumina }) {
 
   const phone = () => {
     const GROUND = 170, CUP_Y = 136;
-    const youX = (drag && drag.what === 'you') ? Math.max(70, Math.min(350, 330 - step * 45 + (drag.x - drag.x0) * 0.4)) : 330 - step * 45;
+    const youX = (drag && drag.what === 'you') ? Math.max(70, Math.min(350, 330 - step * 45 + (drag.x - drag.x0))) : 330 - step * 45;
     const myCup = youX + 40, theirCup = 584;
     const slack = Math.max(0, (theirCup - 145) - (theirCup - myCup));
-    const sag = (30 * slack) / 225; // 30 at the start (step 0), 0 when tight
+    const sag = slack > 0 ? 10 + (20 * slack) / 225 : 0; // 30 at the start (step 0), still a plain sag one step short, 0 only when tight
     const mid = (myCup + theirCup) / 2;
     return (
       <g>
@@ -272,7 +283,7 @@ function Display({ params, lumina }) {
 
   const caption = scene === 'phone'
     ? 'Drag yourself left to step back, or right to step closer.'
-    : [tools.includes('pump') && 'Drag the pump handle down for one stroke.', tools.includes('jug') && 'Drag the jug onto the tank to pour.',
+    : [tools.includes('pump') && 'Drag the pump handle down for one stroke.', tools.includes('jug') && 'Drag the jug onto the tank to pour.', tools.includes('jug') && water > 0 && 'Tap the tap to let water out.',
       tools.includes('blocks') && 'Drag a block into the tank or back to the shelf.'].filter(Boolean).join(' ');
 
   return (

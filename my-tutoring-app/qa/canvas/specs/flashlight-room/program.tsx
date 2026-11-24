@@ -3,14 +3,16 @@ function Display({ params, lumina }) {
   // is off and only the flashlight is on. A toy is seen when the flashlight's light reaches it (inside the beam and
   // not behind the box) or when it makes its own light.
   // params.light {x, y, angle (degrees, 0 = right, 90 = down), spread (half-angle)}; params.toys [{id, kind, x, y}];
-  // params.box {x, y, w, h} or null; params.showBeam draws the whole beam (false: only a short stub at the lens).
+  // params.box {x, y, w, h} or null; params.showBeam draws the whole beam ('faint': the whole beam, dim; false: only
+  // a start at the lens that fades out, so it shows a direction without reaching a toy).
   const light = params.light || { x: 70, y: 110, angle: 25, spread: 13 };
   const toys = Array.isArray(params.toys) ? params.toys : [
     { id: 'bear', kind: 'bear', x: 330, y: 231 },
     { id: 'ball', kind: 'ball', x: 200, y: 320 },
   ];
   const box = params.box || null;
-  const showBeam = params.showBeam !== false;
+  const beamMode = params.showBeam === 'faint' ? 'faint' : params.showBeam === false ? 'stub' : 'full';
+  const showBeam = beamMode !== 'stub';
 
   const KINDS = {
     bear: { name: 'bear', emoji: '🧸' },
@@ -41,14 +43,25 @@ function Display({ params, lumina }) {
     lumina.scene({
       bigLight: 'on now, about to go off',
       flashlight: 'on',
-      beamDrawn: showBeam ? 'the whole beam' : 'only a short start at the lens',
+      beamDrawn: beamMode === 'full' ? 'the whole beam' : beamMode === 'faint' ? 'the whole beam, dim' : 'only a start at the lens that fades out',
       box: box ? 'a box stands in the room' : 'no box',
       toys: toys.map(t => `${(KINDS[t.kind] || {}).name || t.kind}: ${marked[t.id] ? 'has an eye' : 'no eye'}`),
     });
   }, [allRight, marked]);
 
   const rad = (light.angle * Math.PI) / 180;
-  const beamLen = showBeam ? 900 : 58;
+  const beamLen = showBeam ? 900 : 140;
+  // The box's shadow: the part of the room behind the box as seen from the flashlight. The beam is masked by it, so
+  // the light visibly stops at the box face.
+  const shadow = (() => {
+    if (!box) return null;
+    const corners = [[box.x, box.y], [box.x + box.w, box.y], [box.x, box.y + box.h], [box.x + box.w, box.y + box.h]];
+    const rel = ([x, y]) => (((Math.atan2(y - light.y, x - light.x) * 180) / Math.PI - light.angle + 540) % 360) - 180;
+    const sorted = corners.slice().sort((a, b) => rel(a) - rel(b));
+    const far = ([x, y]) => { const dx = x - light.x, dy = y - light.y, k = 2000 / Math.hypot(dx, dy); return [light.x + dx * k, light.y + dy * k]; };
+    const lo = sorted[0], hi = sorted[3];
+    return [lo, far(lo), far(hi), hi].map(c => c.join(',')).join(' ');
+  })();
   const edge = sign => {
     const a = rad + (sign * light.spread * Math.PI) / 180;
     return `${light.x + Math.cos(a) * beamLen},${light.y + Math.sin(a) * beamLen}`;
@@ -84,7 +97,24 @@ function Display({ params, lumina }) {
         <text x="340" y="54" textAnchor="middle" fill="#e2e8f0" fontSize="13" fontWeight="700">big light</text>
 
         {/* The flashlight's light */}
-        <polygon points={`${light.x},${light.y} ${edge(-1)} ${edge(1)}`} fill="#fde047" opacity={showBeam ? 0.26 : 0.6} />
+        <defs>
+          <linearGradient id="beam-fade" gradientUnits="userSpaceOnUse" x1={light.x} y1={light.y} x2={light.x + Math.cos(rad) * beamLen} y2={light.y + Math.sin(rad) * beamLen}>
+            <stop offset="0" stopColor="#fde047" stopOpacity="0.6" />
+            <stop offset="1" stopColor="#fde047" stopOpacity="0" />
+          </linearGradient>
+          {shadow && (
+            <mask id="box-shadow" maskUnits="userSpaceOnUse" x="0" y="0" width="680" height="380">
+              <rect x="0" y="0" width="680" height="380" fill="#fff" />
+              <polygon points={shadow} fill="#000" />
+            </mask>
+          )}
+        </defs>
+        <polygon
+          points={`${light.x},${light.y} ${edge(-1)} ${edge(1)}`}
+          fill={showBeam ? '#fde047' : 'url(#beam-fade)'}
+          opacity={beamMode === 'full' ? 0.26 : beamMode === 'faint' ? 0.12 : 1}
+          mask={shadow && showBeam ? 'url(#box-shadow)' : undefined}
+        />
 
         {box && (
           <g>

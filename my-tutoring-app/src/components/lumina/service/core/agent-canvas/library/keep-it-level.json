@@ -1,0 +1,636 @@
+{
+ "id": "keep-it-level",
+ "title": "Keep It Level",
+ "serves": {
+  "grades": [
+   "6"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "experiment"
+  ],
+  "mechanism": "same change on both sides keeps it equal",
+  "summary": "The learner takes the same things off both pans of a balance until one bag stands alone, which shows that an equation stays true when both sides change the same way."
+ },
+ "request": {
+  "topic": "Solving one-variable equations by doing the same to both sides",
+  "grade": "grade 6",
+  "objective": "Solve equations of the form x + p = q and px = q (and two-step forms) by keeping both sides equal: take the same things off both pans of a balance, and share both pans into equal groups, until one bag of unknown weight balances unit weights, then say what one bag weighs (6.EE.B.7)."
+ },
+ "source": "// Keep it level (6.EE.B.7). A pan balance holds paper bags of one unknown weight and unit weights. The starting\n// equation is printed over the pans (left side over the left pan, right over the right). The child drags a bag or a\n// weight off a pan onto the table below; the beam tilts by the true weights in every state, so taking something off\n// one pan only tips it. That is the world reacting, the same in every state; nothing changes colour when it is level.\n// \"Share\" splits both pans into equal-looking groups (a way of looking, nothing leaves a pan); while shared, the child\n// drags a whole group off a pan. The goal: one bag alone on a pan, balanced against unit weights only.\n// No bag weight is printed or put in the scene. Say and show: what one bag weighs in unit weights is said; Check\n// judges that one bag stands alone against the right number of unit weights.\nfunction Display({ params, lumina }) {\n  const num = (v, d) => (v === undefined || v === null || v === '' ? d : Math.max(0, Math.round(Number(v)) || 0));\n  const start = {\n    L: { bags: num(params.leftBags, 1), units: num(params.leftUnits, 3) },\n    R: { bags: num(params.rightBags, 0), units: num(params.rightUnits, 7) },\n  };\n  const dBags = start.L.bags - start.R.bags, dUnits = start.R.units - start.L.units;\n  const bag = dBags !== 0 ? dUnits / dBags : 0; // what one bag weighs, in unit weights (never shown)\n  const heavy = dBags > 0 ? 'L' : 'R', light = heavy === 'L' ? 'R' : 'L';\n  const idsFor = s => Array.from({ length: start[s].bags }, (_, i) => s + '-bag-' + i)\n    .concat(Array.from({ length: start[s].units }, (_, i) => s + '-unit-' + i));\n  const isBag = id => id.indexOf('-bag-') > 0;\n\n  const [on, setOn] = useState(() => ({ L: idsFor('L'), R: idsFor('R') }));\n  const [off, setOff] = useState({ L: [], R: [] });\n  const [k, setK] = useState(1);\n  const [assign, setAssign] = useState({});\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const counts = s => ({ bags: on[s].filter(isBag).length, units: on[s].filter(i => !isBag(i)).length });\n  const weight = s => { const c = counts(s); return c.bags * bag + c.units; };\n  const angle = Math.max(-12, Math.min(12, (weight('R') - weight('L')) * 3));\n\n  useEffect(() => {\n    const A = Math.abs(dBags), C = Math.abs(dUnits);\n    const misrules = [\n      A > 1 ? { says: C, because: 'took the extra bags off one pan only, so one bag was left against everything all the bags balanced' } : null,\n      start[heavy].units > 0 ? { says: start[light].units / A, because: 'took the unit weights off the bag side only and left the other pan as it was' } : null,\n      start[light].bags > 0 ? { says: (start[light].units - start[heavy].units) / start[heavy].bags, because: 'took the bags off the other pan only, as if those bags weighed nothing' } : null,\n    ].filter((m, i, all) => m && Number.isInteger(m.says) && m.says > 0 && m.says !== bag && all.findIndex(o => o && o.says === m.says) === i);\n    lumina.answer(bag, misrules);\n  }, []);\n\n  useEffect(() => {\n    const L = counts('L'), R = counts('R');\n    const alone = (a, b) => a.bags === 1 && a.units === 0 && b.bags === 0 && b.units === bag;\n    lumina.goal(Number.isInteger(bag) && bag > 0 && (alone(L, R) || alone(R, L)));\n    const says = c => (c.bags + c.units === 0 ? 'nothing'\n      : [c.bags ? c.bags + (c.bags === 1 ? ' bag' : ' bags') : '', c.units ? c.units + (c.units === 1 ? ' unit weight' : ' unit weights') : ''].filter(Boolean).join(' and '));\n    const offSays = s => says({ bags: off[s].filter(isBag).length, units: off[s].filter(i => !isBag(i)).length });\n    lumina.scene({\n      startingEquation: eqText('L') + ' = ' + eqText('R'),\n      leftPanHolds: says(L),\n      rightPanHolds: says(R),\n      takenOffLeftPan: offSays('L'),\n      takenOffRightPan: offSays('R'),\n      balance: angle === 0 ? 'level' : angle > 0 ? 'right pan lower' : 'left pan lower',\n      sharedInto: k === 1 ? 'not shared' : k + ' groups on each pan',\n    });\n  }, [on, k]);\n\n  function eqText(s) {\n    const t = [];\n    const b = start[s].bags, u = start[s].units;\n    if (b) t.push(b === 1 ? 'x' : b + 'x');\n    if (u || !b) t.push(String(u));\n    return t.join(' + ');\n  }\n\n  // Share: each pan's bags and weights are dealt into k groups in turn, so equal amounts make equal groups.\n  const share = next => {\n    const a = {};\n    ['L', 'R'].forEach(s => {\n      on[s].filter(isBag).forEach((id, i) => { a[id] = i % next; });\n      on[s].filter(i => !isBag(i)).forEach((id, i) => { a[id] = i % next; });\n    });\n    setAssign(a);\n    setK(next);\n  };\n  const removeIds = (s, list) => {\n    setOn(o => ({ ...o, [s]: o[s].filter(i => !list.includes(i)) }));\n    setOff(o => ({ ...o, [s]: o[s].concat(list.filter(i => !o[s].includes(i))) }));\n  };\n\n  // Layout.\n  const CX = 340, ARM = 170, PAN_W = 284, UNIT = 48, BAG = 62;\n  const panX = s => (s === 'L' ? CX - ARM : CX + ARM);\n  const rowsOf = c => Math.ceil(c.bags / 4) * BAG + Math.ceil(c.units / 5) * UNIT;\n  const contentH = Math.max(110, rowsOf(start.L), rowsOf(start.R));\n  const CT = 66, TOP = CT + contentH + 6, PIVOT = TOP + 50, BASE_Y = PIVOT + 44, FLOOR_Y = BASE_Y + 16, FLOOR_H = 52;\n  const STEP_Y = FLOOR_Y + FLOOR_H + 34, H = STEP_Y + 30;\n  const rad = (angle * Math.PI) / 180;\n  const dropY = s => (s === 'L' ? -1 : 1) * ARM * Math.sin(rad);\n\n  const svgAt = e => svgPoint(svgRef.current, e);\n  const grab = (e, payload) => {\n    e.currentTarget.setPointerCapture(e.pointerId);\n    const p = svgAt(e);\n    setDrag({ ...payload, x0: p.x, y0: p.y, x: p.x, y: p.y });\n  };\n  const move = e => { if (drag) { const p = svgAt(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : d)); } };\n  const inPan = (p, s) => Math.abs(p.x - panX(s)) < PAN_W / 2 + 12 && p.y > CT - 30 && p.y < TOP + 30;\n  const release = e => {\n    if (!drag) return;\n    const p = svgAt(e), d = drag;\n    setDrag(null);\n    if (Math.hypot(p.x - d.x0, p.y - d.y0) < 24 || inPan(p, 'L') || inPan(p, 'R')) return;\n    if (d.kind === 'item') removeIds(d.side, [d.id]);\n    else removeIds(d.side, on[d.side].filter(i => assign[i] === d.g));\n  };\n  const shift = (match) => (drag && match ? `translate(${drag.x - drag.x0}px, ${drag.y - drag.y0}px)` : '');\n\n  const sack = (cx, by, w, h) => (\n    <g pointerEvents=\"none\">\n      <path d={`M ${cx - w * 0.42} ${by} L ${cx - w * 0.5} ${by - h * 0.62} Q ${cx - w * 0.36} ${by - h * 0.78} ${cx - w * 0.18} ${by - h * 0.8} L ${cx + w * 0.18} ${by - h * 0.8} Q ${cx + w * 0.36} ${by - h * 0.78} ${cx + w * 0.5} ${by - h * 0.62} L ${cx + w * 0.42} ${by} Z`}\n        fill=\"#b08955\" stroke=\"#7c5a2e\" strokeWidth=\"2\" strokeLinejoin=\"round\" />\n      <path d={`M ${cx - w * 0.18} ${by - h * 0.8} L ${cx - w * 0.26} ${by - h} L ${cx + w * 0.26} ${by - h} L ${cx + w * 0.18} ${by - h * 0.8} Z`} fill=\"#c49a64\" stroke=\"#7c5a2e\" strokeWidth=\"2\" strokeLinejoin=\"round\" />\n      <line x1={cx - w * 0.22} y1={by - h * 0.82} x2={cx + w * 0.22} y2={by - h * 0.82} stroke=\"#5c3d24\" strokeWidth=\"3\" strokeLinecap=\"round\" />\n    </g>\n  );\n  const block = (cx, by, s, mark) => (\n    <g pointerEvents=\"none\">\n      <path d={`M ${cx - s * 0.5} ${by} L ${cx - s * 0.38} ${by - s * 0.78} L ${cx + s * 0.38} ${by - s * 0.78} L ${cx + s * 0.5} ${by} Z`} fill=\"#9ca3af\" stroke=\"#4b5563\" strokeWidth=\"2\" strokeLinejoin=\"round\" />\n      <rect x={cx - s * 0.14} y={by - s} width={s * 0.28} height={s * 0.24} rx=\"3\" fill=\"#9ca3af\" stroke=\"#4b5563\" strokeWidth=\"2\" />\n      {mark && <text x={cx} y={by - s * 0.22} textAnchor=\"middle\" fontSize=\"16\" fontWeight=\"600\" fill=\"#0f172a\">1</text>}\n    </g>\n  );\n\n  // One pan's things laid out loose: bags in rows of four on the pan, unit weights in rows of five above them.\n  const loose = s => {\n    const bags = on[s].filter(isBag), units = on[s].filter(i => !isBag(i));\n    const out = [];\n    const rowX = (i, n, per, pitch) => { const row = Math.floor(i / per), inRow = Math.min(per, n - row * per); return panX(s) - ((inRow - 1) * pitch) / 2 + (i % per) * pitch; };\n    bags.forEach((id, i) => {\n      const cx = rowX(i, bags.length, 4, BAG), by = TOP - Math.floor(i / 4) * BAG;\n      out.push({ id, cx, by, w: 54, h: 58 });\n    });\n    const bagRows = Math.ceil(bags.length / 4) * BAG;\n    units.forEach((id, i) => {\n      const cx = rowX(i, units.length, 5, UNIT), by = TOP - bagRows - Math.floor(i / 5) * UNIT;\n      out.push({ id, cx, by, w: 46, h: 46 });\n    });\n    return out.map(t => {\n      const dragging = drag && drag.kind === 'item' && drag.id === t.id;\n      return (\n        <g key={t.id} id={t.id} onPointerDown={e => grab(e, { kind: 'item', side: s, id: t.id })}\n          style={{ cursor: 'grab', touchAction: 'none', transform: `translateY(${dropY(s)}px) ${shift(dragging)}`, transition: dragging ? 'none' : 'transform 0.35s ease' }}>\n          <rect x={t.cx - t.w / 2} y={t.by - t.h} width={t.w} height={t.h} fill=\"transparent\" />\n          {isBag(t.id) ? sack(t.cx, t.by - 1, 50, 56) : block(t.cx, t.by - 2, 40, true)}\n        </g>\n      );\n    });\n  };\n\n  // One pan shared into k groups: each group is a tray the child drags off whole.\n  const grouped = s => {\n    const gap = 8, gw = (PAN_W - gap * (k - 1)) / k, gh = contentH - 4;\n    return Array.from({ length: k }, (_, g) => {\n      const mine = on[s].filter(i => assign[i] === g);\n      const gx = panX(s) - PAN_W / 2 + g * (gw + gap);\n      const per = Math.max(1, Math.floor((gw - 8) / 30));\n      const bags = mine.filter(isBag), units = mine.filter(i => !isBag(i));\n      const dragging = drag && drag.kind === 'group' && drag.side === s && drag.g === g;\n      const bagRows = Math.ceil(bags.length / per) * 42;\n      const inner = [\n        ...bags.map((id, i) => <g key={id}>{sack(gx + 19 + (i % per) * 30, TOP - 6 - Math.floor(i / per) * 42, 28, 38)}</g>),\n        ...units.map((id, i) => <g key={id}>{block(gx + 19 + (i % per) * 30, TOP - 6 - bagRows - Math.floor(i / per) * 30, 26, false)}</g>),\n      ];\n      if (!mine.length) return (\n        <g key={s + 'g' + g} style={{ transform: `translateY(${dropY(s)}px)`, transition: 'transform 0.35s ease' }}>\n          <rect x={gx} y={TOP - gh - 2} width={gw} height={gh} rx=\"10\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n        </g>\n      );\n      return (\n        <g key={s + 'g' + g} id={s + '-group-' + g} onPointerDown={e => grab(e, { kind: 'group', side: s, g })}\n          style={{ cursor: 'grab', touchAction: 'none', transform: `translateY(${dropY(s)}px) ${shift(dragging)}`, transition: dragging ? 'none' : 'transform 0.35s ease' }}>\n          <rect x={gx} y={TOP - gh - 2} width={gw} height={gh} rx=\"10\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          {inner}\n        </g>\n      );\n    });\n  };\n\n  // What was taken off each pan lies on the table under that pan, small.\n  const pile = s => {\n    const list = off[s], x0 = panX(s) - 130;\n    const bags = list.filter(isBag), units = list.filter(i => !isBag(i));\n    return (\n      <g pointerEvents=\"none\" opacity=\"0.55\">\n        {bags.map((id, i) => <g key={id}>{sack(x0 + 12 + i * 26, FLOOR_Y + 44, 22, 30)}</g>)}\n        {units.map((id, i) => <g key={id}>{block(x0 + 12 + bags.length * 26 + i * 20, FLOOR_Y + 44, 17, false)}</g>)}\n      </g>\n    );\n  };\n\n  const eqSide = s => <text x={panX(s)} y=\"48\" textAnchor=\"middle\" fontSize=\"34\" fill=\"#e2e8f0\">{eqText(s)}</text>;\n  const step = (id, x, sign, can, act) => (\n    <g id={id} onPointerDown={() => can && act()} style={{ cursor: can ? 'pointer' : 'default' }} opacity={can ? 1 : 0.35}>\n      <circle cx={x} cy={STEP_Y} r=\"24\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n      <text x={x} y={STEP_Y + 10} textAnchor=\"middle\" fontSize=\"28\" fill=\"#e2e8f0\">{sign}</text>\n    </g>\n  );\n\n  return (\n    <Panel title=\"Keep It Level\" caption=\"Drag a bag or a weight off the balance onto the table. Tap plus or minus to share each pan into groups.\">\n      <svg ref={svgRef} viewBox={`0 0 680 ${H}`} onPointerMove={move} onPointerUp={release}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height={H} fill=\"#0f172a\" />\n        <text x=\"22\" y=\"46\" fontSize=\"15\" fill=\"#cbd5e1\">start</text>\n        {eqSide('L')}\n        <text x={CX} y=\"48\" textAnchor=\"middle\" fontSize=\"34\" fill=\"#e2e8f0\">=</text>\n        {eqSide('R')}\n\n        <rect id=\"table\" x=\"16\" y={FLOOR_Y} width=\"648\" height={FLOOR_H} rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {pile('L')}\n        {pile('R')}\n\n        {['L', 'R'].map(s => (\n          <g key={'pan' + s} pointerEvents=\"none\" style={{ transform: `translateY(${dropY(s)}px)`, transition: 'transform 0.35s ease' }}>\n            <line x1={panX(s)} y1={TOP + 10} x2={panX(s)} y2={PIVOT} stroke=\"#64748b\" strokeWidth=\"4\" />\n            <rect x={panX(s) - PAN_W / 2} y={TOP} width={PAN_W} height=\"12\" rx=\"6\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          </g>\n        ))}\n        <g pointerEvents=\"none\" style={{ transform: `rotate(${angle}deg)`, transformOrigin: `${CX}px ${PIVOT}px`, transition: 'transform 0.35s ease' }}>\n          <rect x={CX - ARM - 12} y={PIVOT - 6} width={2 * ARM + 24} height=\"12\" rx=\"6\" fill=\"#94a3b8\" />\n        </g>\n        <polygon points={`${CX},${PIVOT} ${CX - 30},${BASE_Y} ${CX + 30},${BASE_Y}`} fill=\"#64748b\" pointerEvents=\"none\" />\n        <rect x={CX - 80} y={BASE_Y} width=\"160\" height=\"10\" rx=\"5\" fill=\"#475569\" pointerEvents=\"none\" />\n        <circle cx={CX} cy={PIVOT} r=\"7\" fill=\"#e2e8f0\" pointerEvents=\"none\" />\n\n        {k === 1 ? loose('L') : grouped('L')}\n        {k === 1 ? loose('R') : grouped('R')}\n\n        {step('share-minus', CX - 110, '−', k > 1, () => share(k - 1))}\n        <text x={CX} y={STEP_Y + 6} textAnchor=\"middle\" fontSize=\"17\" fill=\"#cbd5e1\">{k === 1 ? 'not shared' : 'share into ' + k}</text>\n        {step('share-plus', CX + 110, '+', k < 4, () => share(k + 1))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "leftBags": 1,
+    "leftUnits": 3,
+    "rightBags": 0,
+    "rightUnits": 7
+   },
+   "ask": "Take things off the pans until a bag sits alone against unit weights, with the pans still balanced. How many unit weights does one bag weigh?",
+   "goal": "A bag alone on the left balances 4 unit weights: 3 came off each pan, so the balance stayed level and x = 4.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#L-unit-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#L-unit-1",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#L-unit-2",
+     "to": "#table",
+     "shot": "left-only"
+    },
+    {
+     "do": "drag",
+     "target": "#R-unit-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-unit-1",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-unit-2",
+     "to": "#table"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#L-unit-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#L-unit-1",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#L-unit-2",
+     "to": "#table"
+    }
+   ],
+   "scene": {
+    "startingEquation": "x + 3 = 7",
+    "leftPanHolds": "1 bag and 3 unit weights",
+    "rightPanHolds": "7 unit weights",
+    "takenOffLeftPan": "nothing",
+    "takenOffRightPan": "nothing",
+    "balance": "level",
+    "sharedInto": "not shared"
+   },
+   "proofScene": {
+    "startingEquation": "x + 3 = 7",
+    "leftPanHolds": "1 bag",
+    "rightPanHolds": "4 unit weights",
+    "takenOffLeftPan": "3 unit weights",
+    "takenOffRightPan": "3 unit weights",
+    "balance": "level",
+    "sharedInto": "not shared"
+   },
+   "missScene": {
+    "startingEquation": "x + 3 = 7",
+    "leftPanHolds": "1 bag",
+    "rightPanHolds": "7 unit weights",
+    "takenOffLeftPan": "3 unit weights",
+    "takenOffRightPan": "nothing",
+    "balance": "right pan lower",
+    "sharedInto": "not shared"
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 7,
+      "because": "took the unit weights off the bag side only and left the other pan as it was"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "leftBags": 2,
+    "leftUnits": 0,
+    "rightBags": 0,
+    "rightUnits": 10
+   },
+   "ask": "Now the left pan holds only bags. Get a bag alone against unit weights, still balanced. How many unit weights does one bag weigh?",
+   "goal": "One bag balances 5 unit weights: both pans were shared into 2 groups and one group came off each, so x = 5.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#share-plus",
+     "shot": "shared"
+    },
+    {
+     "do": "drag",
+     "target": "#L-group-1",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-group-1",
+     "to": "#table"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#L-bag-1",
+     "to": "#table"
+    }
+   ],
+   "scene": {
+    "startingEquation": "2x = 10",
+    "leftPanHolds": "2 bags",
+    "rightPanHolds": "10 unit weights",
+    "takenOffLeftPan": "nothing",
+    "takenOffRightPan": "nothing",
+    "balance": "level",
+    "sharedInto": "not shared"
+   },
+   "proofScene": {
+    "startingEquation": "2x = 10",
+    "leftPanHolds": "1 bag",
+    "rightPanHolds": "5 unit weights",
+    "takenOffLeftPan": "1 bag",
+    "takenOffRightPan": "5 unit weights",
+    "balance": "level",
+    "sharedInto": "2 groups on each pan"
+   },
+   "missScene": {
+    "startingEquation": "2x = 10",
+    "leftPanHolds": "1 bag",
+    "rightPanHolds": "10 unit weights",
+    "takenOffLeftPan": "1 bag",
+    "takenOffRightPan": "nothing",
+    "balance": "right pan lower",
+    "sharedInto": "not shared"
+   },
+   "spoken": {
+    "answer": 5,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "took the extra bags off one pan only, so one bag was left against everything all the bags balanced"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "leftBags": 2,
+    "leftUnits": 0,
+    "rightBags": 0,
+    "rightUnits": 8
+   },
+   "ask": "Fewer unit weights on this balance. Get a bag alone against unit weights, still balanced. How many unit weights does one bag weigh?",
+   "goal": "One bag balances 4 unit weights: half of each pan came off, so 2x = 8 gives x = 4.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#share-plus"
+    },
+    {
+     "do": "drag",
+     "target": "#L-group-1",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-group-1",
+     "to": "#table"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#L-bag-0",
+     "to": "#table"
+    }
+   ],
+   "scene": {
+    "startingEquation": "2x = 8",
+    "leftPanHolds": "2 bags",
+    "rightPanHolds": "8 unit weights",
+    "takenOffLeftPan": "nothing",
+    "takenOffRightPan": "nothing",
+    "balance": "level",
+    "sharedInto": "not shared"
+   },
+   "proofScene": {
+    "startingEquation": "2x = 8",
+    "leftPanHolds": "1 bag",
+    "rightPanHolds": "4 unit weights",
+    "takenOffLeftPan": "1 bag",
+    "takenOffRightPan": "4 unit weights",
+    "balance": "level",
+    "sharedInto": "2 groups on each pan"
+   },
+   "missScene": {
+    "startingEquation": "2x = 8",
+    "leftPanHolds": "1 bag",
+    "rightPanHolds": "8 unit weights",
+    "takenOffLeftPan": "1 bag",
+    "takenOffRightPan": "nothing",
+    "balance": "right pan lower",
+    "sharedInto": "not shared"
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "took the extra bags off one pan only, so one bag was left against everything all the bags balanced"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "leftBags": 2,
+    "leftUnits": 3,
+    "rightBags": 0,
+    "rightUnits": 11
+   },
+   "ask": "Unit weights sit beside the bags now. Get a bag alone against unit weights, still balanced. How many unit weights does one bag weigh?",
+   "goal": "One bag balances 4 unit weights: 3 off each pan leaves 2x = 8, then half of each pan comes off, so x = 4.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#L-unit-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#L-unit-1",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#L-unit-2",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-unit-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-unit-1",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-unit-2",
+     "to": "#table",
+     "shot": "two-bags-eight"
+    },
+    {
+     "do": "click",
+     "target": "#share-plus"
+    },
+    {
+     "do": "drag",
+     "target": "#L-group-1",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-group-1",
+     "to": "#table"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#L-unit-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#L-unit-1",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#L-unit-2",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-unit-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-unit-1",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-unit-2",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#L-bag-1",
+     "to": "#table"
+    }
+   ],
+   "scene": {
+    "startingEquation": "2x + 3 = 11",
+    "leftPanHolds": "2 bags and 3 unit weights",
+    "rightPanHolds": "11 unit weights",
+    "takenOffLeftPan": "nothing",
+    "takenOffRightPan": "nothing",
+    "balance": "level",
+    "sharedInto": "not shared"
+   },
+   "proofScene": {
+    "startingEquation": "2x + 3 = 11",
+    "leftPanHolds": "1 bag",
+    "rightPanHolds": "4 unit weights",
+    "takenOffLeftPan": "1 bag and 3 unit weights",
+    "takenOffRightPan": "7 unit weights",
+    "balance": "level",
+    "sharedInto": "2 groups on each pan"
+   },
+   "missScene": {
+    "startingEquation": "2x + 3 = 11",
+    "leftPanHolds": "1 bag",
+    "rightPanHolds": "8 unit weights",
+    "takenOffLeftPan": "1 bag and 3 unit weights",
+    "takenOffRightPan": "3 unit weights",
+    "balance": "right pan lower",
+    "sharedInto": "not shared"
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "took the extra bags off one pan only, so one bag was left against everything all the bags balanced"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "leftBags": 3,
+    "leftUnits": 2,
+    "rightBags": 1,
+    "rightUnits": 8
+   },
+   "ask": "Bags on both pans now. Get a bag alone against unit weights, still balanced. How many unit weights does one bag weigh?",
+   "goal": "One bag balances 3 unit weights: a bag and 2 unit weights off each pan leave 2x = 6, then half of each pan, so x = 3.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#L-bag-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-bag-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#L-unit-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#L-unit-1",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-unit-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-unit-1",
+     "to": "#table",
+     "shot": "two-bags-six"
+    },
+    {
+     "do": "click",
+     "target": "#share-plus"
+    },
+    {
+     "do": "drag",
+     "target": "#L-group-1",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-group-1",
+     "to": "#table"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#L-bag-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-bag-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#L-unit-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#L-unit-1",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-unit-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-unit-1",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#L-bag-1",
+     "to": "#table"
+    }
+   ],
+   "scene": {
+    "startingEquation": "3x + 2 = x + 8",
+    "leftPanHolds": "3 bags and 2 unit weights",
+    "rightPanHolds": "1 bag and 8 unit weights",
+    "takenOffLeftPan": "nothing",
+    "takenOffRightPan": "nothing",
+    "balance": "level",
+    "sharedInto": "not shared"
+   },
+   "proofScene": {
+    "startingEquation": "3x + 2 = x + 8",
+    "leftPanHolds": "1 bag",
+    "rightPanHolds": "3 unit weights",
+    "takenOffLeftPan": "2 bags and 2 unit weights",
+    "takenOffRightPan": "1 bag and 5 unit weights",
+    "balance": "level",
+    "sharedInto": "2 groups on each pan"
+   },
+   "missScene": {
+    "startingEquation": "3x + 2 = x + 8",
+    "leftPanHolds": "1 bag",
+    "rightPanHolds": "6 unit weights",
+    "takenOffLeftPan": "2 bags and 2 unit weights",
+    "takenOffRightPan": "1 bag and 2 unit weights",
+    "balance": "right pan lower",
+    "sharedInto": "not shared"
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 6,
+      "because": "took the extra bags off one pan only, so one bag was left against everything all the bags balanced"
+     },
+     {
+      "says": 4,
+      "because": "took the unit weights off the bag side only and left the other pan as it was"
+     },
+     {
+      "says": 2,
+      "because": "took the bags off the other pan only, as if those bags weighed nothing"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "leftBags": 1,
+    "leftUnits": 11,
+    "rightBags": 3,
+    "rightUnits": 1
+   },
+   "ask": "A new balance, with bags and unit weights on both pans. Get a bag alone against unit weights, still balanced. How many unit weights does one bag weigh?",
+   "goal": "One bag alone on the right balances 5 unit weights: a bag and a unit weight off each pan leave 10 = 2x, then half of each pan, so x = 5.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#L-bag-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-bag-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-unit-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#L-unit-0",
+     "to": "#table",
+     "shot": "ten-two-bags"
+    },
+    {
+     "do": "click",
+     "target": "#share-plus"
+    },
+    {
+     "do": "drag",
+     "target": "#L-group-1",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-group-1",
+     "to": "#table"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#L-bag-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-bag-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-unit-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#L-unit-0",
+     "to": "#table"
+    },
+    {
+     "do": "drag",
+     "target": "#R-bag-1",
+     "to": "#table"
+    }
+   ],
+   "scene": {
+    "startingEquation": "x + 11 = 3x + 1",
+    "leftPanHolds": "1 bag and 11 unit weights",
+    "rightPanHolds": "3 bags and 1 unit weight",
+    "takenOffLeftPan": "nothing",
+    "takenOffRightPan": "nothing",
+    "balance": "level",
+    "sharedInto": "not shared"
+   },
+   "proofScene": {
+    "startingEquation": "x + 11 = 3x + 1",
+    "leftPanHolds": "5 unit weights",
+    "rightPanHolds": "1 bag",
+    "takenOffLeftPan": "1 bag and 6 unit weights",
+    "takenOffRightPan": "2 bags and 1 unit weight",
+    "balance": "level",
+    "sharedInto": "2 groups on each pan"
+   },
+   "missScene": {
+    "startingEquation": "x + 11 = 3x + 1",
+    "leftPanHolds": "10 unit weights",
+    "rightPanHolds": "1 bag",
+    "takenOffLeftPan": "1 bag and 1 unit weight",
+    "takenOffRightPan": "2 bags and 1 unit weight",
+    "balance": "left pan lower",
+    "sharedInto": "not shared"
+   },
+   "spoken": {
+    "answer": 5,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "took the extra bags off one pan only, so one bag was left against everything all the bags balanced"
+     }
+    ]
+   }
+  }
+ ]
+}

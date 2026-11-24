@@ -81,7 +81,7 @@ function Display({ params, lumina }) {
     // The rig is judged, not the pull: a child sure of the rig can Check without pulling. A rig built after the
     // last allowed pull was spent on another rig does not count.
     const wouldLift = threaded && needPull <= strength && (ropeM <= 0 || ropeM / strands >= liftM);
-    lumina.goal(wouldLift && (lifted || pullsLeft === null || pullsLeft > 0));
+    lumina.goal(wouldLift && (risen > 0 || pullsLeft === null || pullsLeft > 0)); // risen > 0: this rig took the pull (a rig change resets it), so a Check mid-lift counts
     const s = {
       view: 'a beam with three hooks for pulleys, a crate of bricks on the ground below it, a worker on the ground holding the rope, a tray of pulleys',
       bricksInCrate: load,
@@ -109,7 +109,9 @@ function Display({ params, lumina }) {
     }
     if (riding.length === 0) {
       const f = slotAt(fixed[0]);
-      pts.push({ x: f.x - R, y: crateTop }, { x: f.x - R, y: f.y }, { x: f.x, y: f.y - R });
+      // The rope is tied to the crate top, under whichever hook holds the pulley (clamped onto the crate).
+      const tieX = Math.max(CX - CRATE_W / 2 + 8, Math.min(CX + CRATE_W / 2 - 8, f.x - R));
+      pts.push({ x: tieX, y: crateTop }, { x: f.x - R, y: f.y }, { x: f.x, y: f.y - R });
       fixed.slice(1).forEach((k) => { const g = slotAt(k); pts.push({ x: g.x, y: g.y - R }); });
       const last = slotAt(fixed[fixed.length - 1]);
       pts.push({ x: last.x + R, y: last.y }, hands);
@@ -117,11 +119,14 @@ function Display({ params, lumina }) {
     }
     const firstM = slotAt(riding[0]);
     pts.push({ x: firstM.x - R, y: 64 });
+    let loose = false;
     riding.forEach((k, n) => {
+      if (loose) return;
       const m = slotAt(k);
       pts.push({ x: m.x - R, y: m.y }, { x: m.x, y: m.y + R }, { x: m.x + R, y: m.y });
       const fk = fixed[n];
-      if (!fk) { pts.push({ x: m.x + R + 6, y: 70 }); return; }
+      // No beam pulley left to go over: the free end hangs loose to the ground and the worker holds nothing.
+      if (!fk) { pts.push({ x: m.x + R + 4, y: m.y + 40 }, { x: m.x + R + 14, y: GROUND - 4 }); loose = true; return; }
       const f = slotAt(fk);
       pts.push({ x: f.x - R, y: f.y }, { x: f.x, y: f.y - R });
       const next = riding[n + 1];
@@ -175,7 +180,7 @@ function Display({ params, lumina }) {
 
         <g>
           <rect x={CX - CRATE_W / 2} y={crateTop} width={CRATE_W} height={CRATE_H} rx="6" fill="#92400e" stroke="#78350f" strokeWidth="3" />
-          {bricks(load, CX - 40, crateTop + 24, 3, 26)}
+          {bricks(load, load > 6 ? CX - 45 : CX - 40, crateTop + 24, load > 6 ? 4 : 3, 26)}
           {['m0', 'm1'].map((k) => (
             <g key={k}>
               <line x1={SLOTS[k].x} y1={crateTop - 30 + R} x2={SLOTS[k].x} y2={crateTop} stroke="#94a3b8" strokeWidth="3" strokeOpacity={where.includes(k) ? 1 : 0} />

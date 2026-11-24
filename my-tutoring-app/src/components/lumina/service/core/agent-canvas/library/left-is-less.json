@@ -1,0 +1,542 @@
+{
+ "id": "left-is-less",
+ "title": "Flag the Line",
+ "serves": {
+  "grades": [
+   "6"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "place",
+   "order"
+  ],
+  "mechanism": "further left on the line is less",
+  "summary": "The learner puts number flags on a number line with negatives, which shows that a number further left is less."
+ },
+ "request": {
+  "topic": "Ordering positive and negative numbers on a number line",
+  "grade": "grade 6",
+  "objective": "Place positive and negative numbers on a number line and use their positions to say which is less: further left is less, so -7 is less than -3 (6.NS.C.7)."
+ },
+ "source": "// Flag the Line (6.NS.C.7). A number line with a mark at every whole number, but only two numbers written under it\n// (0 and 1 on most problems). The child drags number flags from a tray onto the marks where those numbers go, then says\n// the smaller (or smallest) number. Placing is the rule: a negative goes left of 0, and the bigger its digit the\n// further left it goes. A child who reads -7 as more than -3 (the bigger digit is the bigger number) places the\n// negatives on the wrong side and says the wrong number. Say and show: the smallest number is one sayable value.\nfunction Display({ params, lumina }) {\n  const nums = (Array.isArray(params.nums) ? params.nums : [3, 7]).map(Number);\n  const from = Number(params.from ?? -8), to = Number(params.to ?? 8);\n  const labels = (Array.isArray(params.labels) ? params.labels : [0, 1]).map(Number);\n  const [pos, setPos] = useState(nums.map(() => null)); // the mark each flag sits on, or null in the tray\n  const [drag, setDrag] = useState(null); // { k, x, y }\n  const svgRef = useRef(null);\n\n  const key = Math.min(...nums);\n  useEffect(() => {\n    // The misrule reads the bigger digit as the bigger number, sign ignored: its \"smallest\" is the number nearest 0.\n    const byDigit = nums.reduce((a, b) => (Math.abs(b) < Math.abs(a) ? b : a));\n    const misrules = [\n      { says: byDigit, because: 'took the bigger digit as the bigger number and ignored the minus sign, so a negative with a big digit seemed big (-7 more than -3)' },\n    ].filter(m => m.says !== key);\n    lumina.answer(key, misrules);\n  }, []);\n\n  const spaces = to - from, X0 = 34, X1 = 646, Y = 172;\n  const tickX = v => X0 + ((X1 - X0) * (v - from)) / spaces;\n  const where = v => {\n    if (v === null) return 'in the tray';\n    const near = labels.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a));\n    const d = v - near;\n    return d === 0 ? 'on the mark written ' + near : Math.abs(d) + (Math.abs(d) === 1 ? ' mark ' : ' marks ') + (d < 0 ? 'left' : 'right') + ' of the mark written ' + near;\n  };\n\n  useEffect(() => {\n    lumina.goal(nums.every((n, k) => pos[k] === n));\n    lumina.scene({\n      lineRunsFromMarkToMark: 'a mark for every whole number, ' + (spaces + 1) + ' marks',\n      numbersWrittenUnderTheLine: labels,\n      flags: nums.map((n, k) => ({ number: n, sits: where(pos[k]) })),\n    });\n  }, [pos]);\n\n  const grab = (k, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = svgPoint(svgRef.current, e); setDrag({ k, x: p.x, y: p.y }); };\n  const move = e => { if (drag) { const p = svgPoint(svgRef.current, e); setDrag({ ...drag, x: p.x, y: p.y }); } };\n  const drop = e => {\n    if (!drag) return;\n    const p = svgPoint(svgRef.current, e), k = drag.k;\n    setDrag(null);\n    const onLine = p.y > Y - 175 && p.y < Y + 45 && p.x > X0 - 24 && p.x < X1 + 24;\n    const v = Math.max(from, Math.min(to, Math.round(from + ((p.x - X0) / (X1 - X0)) * spaces)));\n    setPos(s => s.map((x, i) => (i === k ? (onLine ? v : null) : x)));\n  };\n\n  // A flag on a mark next to (or on) another placed flag's mark is raised a level, so the cards never cover each other.\n  const levels = (() => {\n    const placed = nums.map((_, k) => k).filter(k => pos[k] !== null).sort((a, b) => pos[a] - pos[b] || a - b);\n    const lv = {};\n    placed.forEach((k, i) => { const prev = placed[i - 1]; lv[k] = prev !== undefined && pos[k] - pos[prev] <= 1 && lv[prev] === 0 ? 1 : 0; });\n    return lv;\n  })();\n\n  const TRAY = { y: 236, h: 76 }, CW = 46, CH = 46;\n  const trayX = k => 340 + (k - (nums.length - 1) / 2) * 96;\n  const flag = (n, k) => {\n    const dragging = drag && drag.k === k;\n    const placed = pos[k] !== null && !dragging;\n    const cx = dragging ? drag.x : placed ? tickX(pos[k]) : trayX(k);\n    const top = dragging ? drag.y - CH / 2 : placed ? Y - 98 - levels[k] * 56 : TRAY.y + (TRAY.h - CH) / 2;\n    return (\n      <g key={k} id={'flag-' + k} onPointerDown={e => grab(k, e)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>\n        {placed && <line x1={cx} y1={top + CH} x2={cx} y2={Y} stroke=\"#fbbf24\" strokeWidth=\"3\" />}\n        {placed && <circle cx={cx} cy={Y} r=\"6\" fill=\"#fbbf24\" />}\n        <rect x={cx - CW / 2} y={top} width={CW} height={CH} rx=\"10\" fill={dragging ? '#334155' : '#1e293b'} stroke=\"#64748b\" strokeWidth=\"2\" />\n        <text x={cx} y={top + CH / 2 + 8} textAnchor=\"middle\" fontSize=\"23\" fontWeight=\"700\" fill=\"#e2e8f0\">{n}</text>\n      </g>\n    );\n  };\n\n  const markId = v => 'mark-' + (v < 0 ? 'm' + -v : v);\n  return (\n    <Panel title=\"Flag the Line\" caption=\"Drag a flag onto a mark of the number line. Drag it off to move it back.\">\n      <svg ref={svgRef} viewBox=\"0 0 680 324\" onPointerMove={move} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"324\" fill=\"#0f172a\" />\n        <line x1={X0 - 22} y1={Y} x2={X1 + 22} y2={Y} stroke=\"#64748b\" strokeWidth=\"4\" />\n        <path d={`M ${X0 - 30} ${Y} l 12 -8 l 0 16 z`} fill=\"#64748b\" />\n        <path d={`M ${X1 + 30} ${Y} l -12 -8 l 0 16 z`} fill=\"#64748b\" />\n        {Array.from({ length: spaces + 1 }, (_, i) => {\n          const v = from + i, written = labels.includes(v);\n          return (\n            <g key={v}>\n              <line id={markId(v)} x1={tickX(v)} y1={Y - 13} x2={tickX(v)} y2={Y + 13} stroke=\"#cbd5e1\" strokeWidth={written ? 4 : 2} />\n              {written && <text x={tickX(v)} y={Y + 42} textAnchor=\"middle\" fontSize=\"21\" fontWeight=\"700\" fill=\"#e2e8f0\">{v}</text>}\n            </g>\n          );\n        })}\n        <rect x=\"140\" y={TRAY.y} width=\"400\" height={TRAY.h} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {nums.map((_, k) => pos[k] === null && !(drag && drag.k === k) && (\n          <rect key={'slot' + k} x={trayX(k) - CW / 2 - 4} y={TRAY.y + (TRAY.h - CH) / 2 - 4} width={CW + 8} height={CH + 8} rx=\"12\" fill=\"none\" stroke=\"#475569\" strokeDasharray=\"6 5\" />\n        ))}\n        {nums.map(flag)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "nums": [
+     3,
+     7
+    ],
+    "from": -8,
+    "to": 8,
+    "labels": [
+     0,
+     1
+    ]
+   },
+   "ask": "Put each flag on the mark where its number goes on the line. Which number is smaller?",
+   "goal": "3 sits on the third mark right of 0 and 7 on the seventh; 3 is further left, so 3 is smaller.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#flag-1",
+     "to": "#mark-7"
+    },
+    {
+     "do": "drag",
+     "target": "#flag-0",
+     "to": "#mark-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#flag-0",
+     "to": "#mark-4"
+    },
+    {
+     "do": "drag",
+     "target": "#flag-1",
+     "to": "#mark-7"
+    }
+   ],
+   "scene": {
+    "lineRunsFromMarkToMark": "a mark for every whole number, 17 marks",
+    "numbersWrittenUnderTheLine": [
+     0,
+     1
+    ],
+    "flags": [
+     {
+      "number": 3,
+      "sits": "in the tray"
+     },
+     {
+      "number": 7,
+      "sits": "in the tray"
+     }
+    ]
+   },
+   "proofScene": {
+    "lineRunsFromMarkToMark": "a mark for every whole number, 17 marks",
+    "numbersWrittenUnderTheLine": [
+     0,
+     1
+    ],
+    "flags": [
+     {
+      "number": 3,
+      "sits": "2 marks right of the mark written 1"
+     },
+     {
+      "number": 7,
+      "sits": "6 marks right of the mark written 1"
+     }
+    ]
+   },
+   "missScene": {
+    "lineRunsFromMarkToMark": "a mark for every whole number, 17 marks",
+    "numbersWrittenUnderTheLine": [
+     0,
+     1
+    ],
+    "flags": [
+     {
+      "number": 3,
+      "sits": "3 marks right of the mark written 1"
+     },
+     {
+      "number": 7,
+      "sits": "6 marks right of the mark written 1"
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 3
+   }
+  },
+  {
+   "params": {
+    "nums": [
+     -3,
+     -7
+    ],
+    "from": -8,
+    "to": 8,
+    "labels": [
+     0,
+     1
+    ]
+   },
+   "ask": "Put each flag on the mark where its number goes on the line. Which number is smaller?",
+   "goal": "-3 sits three marks left of 0 and -7 seven marks left; -7 is further left, so -7 is smaller.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#flag-0",
+     "to": "#mark-m3"
+    },
+    {
+     "do": "drag",
+     "target": "#flag-1",
+     "to": "#mark-m7"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#flag-0",
+     "to": "#mark-3"
+    },
+    {
+     "do": "drag",
+     "target": "#flag-1",
+     "to": "#mark-7"
+    }
+   ],
+   "scene": {
+    "lineRunsFromMarkToMark": "a mark for every whole number, 17 marks",
+    "numbersWrittenUnderTheLine": [
+     0,
+     1
+    ],
+    "flags": [
+     {
+      "number": -3,
+      "sits": "in the tray"
+     },
+     {
+      "number": -7,
+      "sits": "in the tray"
+     }
+    ]
+   },
+   "proofScene": {
+    "lineRunsFromMarkToMark": "a mark for every whole number, 17 marks",
+    "numbersWrittenUnderTheLine": [
+     0,
+     1
+    ],
+    "flags": [
+     {
+      "number": -3,
+      "sits": "3 marks left of the mark written 0"
+     },
+     {
+      "number": -7,
+      "sits": "7 marks left of the mark written 0"
+     }
+    ]
+   },
+   "missScene": {
+    "lineRunsFromMarkToMark": "a mark for every whole number, 17 marks",
+    "numbersWrittenUnderTheLine": [
+     0,
+     1
+    ],
+    "flags": [
+     {
+      "number": -3,
+      "sits": "2 marks right of the mark written 1"
+     },
+     {
+      "number": -7,
+      "sits": "6 marks right of the mark written 1"
+     }
+    ]
+   },
+   "spoken": {
+    "answer": -7,
+    "misrules": [
+     {
+      "says": -3,
+      "because": "took the bigger digit as the bigger number and ignored the minus sign, so a negative with a big digit seemed big (-7 more than -3)"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "nums": [
+     -2,
+     1
+    ],
+    "from": -6,
+    "to": 6,
+    "labels": [
+     0,
+     1
+    ]
+   },
+   "ask": "Put each flag on the mark where its number goes on this line. Which number is smaller?",
+   "goal": "-2 sits two marks left of 0 and 1 on the written 1; -2 is further left, so -2 is smaller.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#flag-1",
+     "to": "#mark-1"
+    },
+    {
+     "do": "drag",
+     "target": "#flag-0",
+     "to": "#mark-m2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#flag-0",
+     "to": "#mark-2"
+    },
+    {
+     "do": "drag",
+     "target": "#flag-1",
+     "to": "#mark-1"
+    }
+   ],
+   "scene": {
+    "lineRunsFromMarkToMark": "a mark for every whole number, 13 marks",
+    "numbersWrittenUnderTheLine": [
+     0,
+     1
+    ],
+    "flags": [
+     {
+      "number": -2,
+      "sits": "in the tray"
+     },
+     {
+      "number": 1,
+      "sits": "in the tray"
+     }
+    ]
+   },
+   "proofScene": {
+    "lineRunsFromMarkToMark": "a mark for every whole number, 13 marks",
+    "numbersWrittenUnderTheLine": [
+     0,
+     1
+    ],
+    "flags": [
+     {
+      "number": -2,
+      "sits": "2 marks left of the mark written 0"
+     },
+     {
+      "number": 1,
+      "sits": "on the mark written 1"
+     }
+    ]
+   },
+   "missScene": {
+    "lineRunsFromMarkToMark": "a mark for every whole number, 13 marks",
+    "numbersWrittenUnderTheLine": [
+     0,
+     1
+    ],
+    "flags": [
+     {
+      "number": -2,
+      "sits": "1 mark right of the mark written 1"
+     },
+     {
+      "number": 1,
+      "sits": "on the mark written 1"
+     }
+    ]
+   },
+   "spoken": {
+    "answer": -2,
+    "misrules": [
+     {
+      "says": 1,
+      "because": "took the bigger digit as the bigger number and ignored the minus sign, so a negative with a big digit seemed big (-7 more than -3)"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "nums": [
+     0,
+     -5
+    ],
+    "from": -7,
+    "to": 5,
+    "labels": [
+     2,
+     3
+    ]
+   },
+   "ask": "Only two numbers are written on this line. Put each flag on the mark where its number goes. Which number is smaller?",
+   "goal": "0 sits two marks left of the written 2 and -5 five marks left of 0; -5 is further left, so -5 is smaller.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#flag-0",
+     "to": "#mark-0"
+    },
+    {
+     "do": "drag",
+     "target": "#flag-1",
+     "to": "#mark-m5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#flag-0",
+     "to": "#mark-0"
+    },
+    {
+     "do": "drag",
+     "target": "#flag-1",
+     "to": "#mark-5"
+    }
+   ],
+   "scene": {
+    "lineRunsFromMarkToMark": "a mark for every whole number, 13 marks",
+    "numbersWrittenUnderTheLine": [
+     2,
+     3
+    ],
+    "flags": [
+     {
+      "number": 0,
+      "sits": "in the tray"
+     },
+     {
+      "number": -5,
+      "sits": "in the tray"
+     }
+    ]
+   },
+   "proofScene": {
+    "lineRunsFromMarkToMark": "a mark for every whole number, 13 marks",
+    "numbersWrittenUnderTheLine": [
+     2,
+     3
+    ],
+    "flags": [
+     {
+      "number": 0,
+      "sits": "2 marks left of the mark written 2"
+     },
+     {
+      "number": -5,
+      "sits": "7 marks left of the mark written 2"
+     }
+    ]
+   },
+   "missScene": {
+    "lineRunsFromMarkToMark": "a mark for every whole number, 13 marks",
+    "numbersWrittenUnderTheLine": [
+     2,
+     3
+    ],
+    "flags": [
+     {
+      "number": 0,
+      "sits": "2 marks left of the mark written 2"
+     },
+     {
+      "number": -5,
+      "sits": "2 marks right of the mark written 3"
+     }
+    ]
+   },
+   "spoken": {
+    "answer": -5,
+    "misrules": [
+     {
+      "says": 0,
+      "because": "took the bigger digit as the bigger number and ignored the minus sign, so a negative with a big digit seemed big (-7 more than -3)"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "nums": [
+     -4,
+     2,
+     -6
+    ],
+    "from": -8,
+    "to": 6,
+    "labels": [
+     0,
+     1
+    ]
+   },
+   "ask": "Now there are three flags. Put each one on the mark where its number goes. Which number is the smallest?",
+   "goal": "-6, -4 and 2 sit in that order from the left; -6 is furthest left, so -6 is the smallest.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#flag-1",
+     "to": "#mark-2"
+    },
+    {
+     "do": "drag",
+     "target": "#flag-0",
+     "to": "#mark-m4",
+     "shot": "two-placed"
+    },
+    {
+     "do": "drag",
+     "target": "#flag-2",
+     "to": "#mark-m6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#flag-0",
+     "to": "#mark-4"
+    },
+    {
+     "do": "drag",
+     "target": "#flag-1",
+     "to": "#mark-2"
+    },
+    {
+     "do": "drag",
+     "target": "#flag-2",
+     "to": "#mark-6"
+    }
+   ],
+   "scene": {
+    "lineRunsFromMarkToMark": "a mark for every whole number, 15 marks",
+    "numbersWrittenUnderTheLine": [
+     0,
+     1
+    ],
+    "flags": [
+     {
+      "number": -4,
+      "sits": "in the tray"
+     },
+     {
+      "number": 2,
+      "sits": "in the tray"
+     },
+     {
+      "number": -6,
+      "sits": "in the tray"
+     }
+    ]
+   },
+   "proofScene": {
+    "lineRunsFromMarkToMark": "a mark for every whole number, 15 marks",
+    "numbersWrittenUnderTheLine": [
+     0,
+     1
+    ],
+    "flags": [
+     {
+      "number": -4,
+      "sits": "4 marks left of the mark written 0"
+     },
+     {
+      "number": 2,
+      "sits": "1 mark right of the mark written 1"
+     },
+     {
+      "number": -6,
+      "sits": "6 marks left of the mark written 0"
+     }
+    ]
+   },
+   "missScene": {
+    "lineRunsFromMarkToMark": "a mark for every whole number, 15 marks",
+    "numbersWrittenUnderTheLine": [
+     0,
+     1
+    ],
+    "flags": [
+     {
+      "number": -4,
+      "sits": "3 marks right of the mark written 1"
+     },
+     {
+      "number": 2,
+      "sits": "1 mark right of the mark written 1"
+     },
+     {
+      "number": -6,
+      "sits": "5 marks right of the mark written 1"
+     }
+    ]
+   },
+   "spoken": {
+    "answer": -6,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "took the bigger digit as the bigger number and ignored the minus sign, so a negative with a big digit seemed big (-7 more than -3)"
+     }
+    ]
+   }
+  }
+ ]
+}

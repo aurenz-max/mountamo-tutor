@@ -23,6 +23,10 @@ function Display({ params, lumina }) {
   const byPlace = id => places.find(p => p.id === id);
   const byItem = id => items.find(i => i.id === id);
   const goalMet = log.length === steps.length && log.every((a, i) => a === steps[i]);
+  // Back at the start (every thing on the shelf, every box closed): the child starts the steps again, so the log clears.
+  useEffect(() => {
+    if (log.length && !Object.keys(at).length && !Object.values(open).some(Boolean)) setLog([]);
+  }, [at, open, log]);
 
   const placeName = p => p.kind === 'cup' ? (p.size === 'big' ? 'big ' : 'small ') + (p.colorName || '') + ' cup' : p.name;
   const say = a => {
@@ -60,6 +64,7 @@ function Display({ params, lumina }) {
   const pointOf = e => svgPoint(svgRef.current, e);
   const grab = (id, e) => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); setDrag({ id }); };
   const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };
+  const redo = (l, id) => l.length > 0 && l[l.length - 1].startsWith('put:' + id + ':');
   const onUp = e => {
     if (!drag || !svgRef.current) return;
     const pt = pointOf(e), id = drag.id;
@@ -72,10 +77,11 @@ function Display({ params, lumina }) {
     if (best) {
       if (from === best.id) return;
       setAt(a => ({ ...a, [id]: best.id }));
-      setLog(l => [...l, 'put:' + id + ':' + best.id]);
+      // Moving the thing just put down again replaces that put (a misdrop or a change of mind), so the right picture counts.
+      setLog(l => [...(redo(l, id) ? l.slice(0, -1) : l), 'put:' + id + ':' + best.id]);
     } else if (from && pt.y > SHELF_Y - 70) {
       setAt(a => { const n = { ...a }; delete n[id]; return n; });
-      setLog(l => [...l, 'take:' + id]);
+      setLog(l => (redo(l, id) ? l.slice(0, -1) : [...l, 'take:' + id]));
     }
   };
   const toggleBox = p => {
@@ -121,7 +127,7 @@ function Display({ params, lumina }) {
   };
 
   return (
-    <Panel title="Listen and Do" caption="Drag a thing onto a place. Tap the box to open it.">
+    <Panel title="Listen and Do" caption={'Drag a thing onto a place.' + (places.some(p => p.kind === 'box') ? ' Tap the box to open it.' : '')}>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect x="0" y="0" width={W} height={H} fill="#0f172a" />

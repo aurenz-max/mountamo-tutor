@@ -43,7 +43,8 @@ function Display({ params, lumina }) {
 
   const sameBut = (k) => A && ['span', 'clips', 'flaps'].every((x) => (x === k ? ({ span, clips, flaps })[x] !== A[x] : ({ span, clips, flaps })[x] === A[x]));
   const d = dist(span, clips, flaps);
-  const inBox = (m) => box && m >= box[0] - 1e-9 && m <= box[1] + 1e-9;
+  // The box reaches half a metre past each named mark, so a landing on a mark is drawn inside it (no off-balance distance falls in that half metre).
+  const inBox = (m) => box && m >= box[0] - 0.5 && m <= box[1] + 0.5;
 
   useEffect(() => {
     let met;
@@ -108,10 +109,10 @@ function Display({ params, lumina }) {
     </g>
   );
 
-  const anchors = [1, 2, 3, 4, 5].map((n) => <circle key={n} id={'span-' + n} cx={TAIL + 20} cy={CY - half(n)} r="1" fill="transparent" pointerEvents="none" />);
+  const anchors = [1, 2, 3, 4, 5].map((n) => <g key={n}><circle cx={TAIL + 20} cy={CY - half(n)} r="4" fill="#64748b" pointerEvents="none" /><circle id={'span-' + n} cx={TAIL + 20} cy={CY - half(n)} r="1" fill="transparent" pointerEvents="none" /></g>);
 
   return (
-    <Panel title="Paper Plane Hall" caption={'Drag a wing tip, drag clips onto the nose' + (lockFlaps ? '' : ', tap the tail flaps') + (throws !== 0 ? ', then tap Throw.' : '.')}>
+    <Panel title="Paper Plane Hall" caption={'Drag a wing tip, drag clips onto the nose (tap the nose to take one off)' + (lockFlaps ? '' : ', tap the tail flaps') + (throws !== 0 ? ', then tap Throw.' : '.')}>
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}
         onPointerMove={(e) => { if (dragClip) { const p = svgPoint(e.currentTarget, e); setDragClip(p); } }}
         onPointerUp={(e) => { if (dragClip) dropClip(svgPoint(e.currentTarget, e)); }}>
@@ -125,7 +126,7 @@ function Display({ params, lumina }) {
           </g>
         ))}
         <text x="656" y={FLOOR + 25} fill="#fde68a" fontSize="13" textAnchor="end">m</text>
-        {box && <rect x={mx(box[0])} y={FLOOR - 26} width={mx(box[1]) - mx(box[0])} height="26" fill="none" stroke="#f472b6" strokeWidth="2.5" strokeDasharray="6 5" />}
+        {box && <rect x={mx(box[0] - 0.5)} y={FLOOR - 26} width={mx(box[1] + 0.5) - mx(box[0] - 0.5)} height="26" fill="none" stroke="#f472b6" strokeWidth="2.5" strokeDasharray="6 5" />}
         <text x="38" y={FLOOR - 4} fontSize="34" textAnchor="middle">🧒</text>
         {A && flagFor(dist(A.span, A.clips, A.flaps), 'A', '#818cf8')}
         {shot && t >= 1 && flagFor(shot.d, A ? 'B' : '', '#fbbf24')}
@@ -141,13 +142,13 @@ function Display({ params, lumina }) {
         {A && <text x="340" y="250" fill="#e2e8f0" fontSize="16" fontWeight="700" textAnchor="middle">plane B</text>}
 
         <path d={wing(span, 340, CY, 1)} fill="#f8fafc" stroke="#94a3b8" strokeWidth="2" />
-        <line x1={TAIL} y1={CY} x2={NOSE} y2={CY} stroke="#94a3b8" strokeWidth="3" />
+        <line x1={TAIL - 34} y1={CY} x2={NOSE} y2={CY} stroke="#94a3b8" strokeWidth="3" />
         <g id="flaps" onClick={cycle} style={{ cursor: lockFlaps ? 'default' : 'pointer' }}>
-          <rect x={TAIL - 30} y={CY - 44} width="70" height="88" fill="transparent" />
+          <rect x={TAIL - 60} y={CY - 44} width="58" height="88" fill="transparent" />
           {[-1, 1].map((k) => (
-            <rect key={k} x={TAIL - 6} y={CY + k * 22 - 8 + flapY(flaps) * 0} width="24" height="16" rx="3" fill={flaps === 'flat' ? '#cbd5e1' : '#f472b6'} stroke="#475569" strokeWidth="1.5" transform={'rotate(' + (flaps === 'up' ? -25 : flaps === 'down' ? 25 : 0) + ' ' + (TAIL + 6) + ' ' + (CY + k * 22) + ')'} />
+            <rect key={k} x={TAIL - 34} y={CY + k * 22 - 8 + flapY(flaps) * 0} width="24" height="16" rx="3" fill={flaps === 'flat' ? '#cbd5e1' : '#f472b6'} stroke="#475569" strokeWidth="1.5" transform={'rotate(' + (flaps === 'up' ? -25 : flaps === 'down' ? 25 : 0) + ' ' + (TAIL - 22) + ' ' + (CY + k * 22) + ')'} />
           ))}
-          <text x={TAIL + 6} y={CY + 64} fill="#cbd5e1" fontSize="14" textAnchor="middle">flaps {flaps}</text>
+          <text x={TAIL - 44} y={CY + 5} fill="#cbd5e1" fontSize="14" textAnchor="end">flaps {flaps}</text>
         </g>
         <g id="nose" onClick={removeClip} style={{ cursor: clips ? 'pointer' : 'default' }}>
           <circle cx={NOSE_SPOT.x} cy={NOSE_SPOT.y} r="30" fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />

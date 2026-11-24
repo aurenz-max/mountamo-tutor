@@ -57,7 +57,7 @@ function Display({ params, lumina }) {
     if (!drag) return;
     const p = svgPoint(svgRef.current, e);
     const raw = drag.from + (p.x - drag.startX) / U;
-    const snapped = Math.round(raw / step) * step;
+    const snapped = Math.round(raw); // the ribbon always rests on whole units; half marks are only drawn
     setAt(Math.max(rulerFrom, Math.min(rulerTo - len, snapped)));
     setDrag(null);
   };

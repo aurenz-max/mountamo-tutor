@@ -1,0 +1,723 @@
+{
+ "id": "any-number",
+ "title": "Tile Patterns",
+ "serves": {
+  "grades": [
+   "6"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "a letter stands for any figure number",
+  "summary": "The learner lays out figures of a growing tile pattern, which shows that one rule with a letter gives the tiles for any figure."
+ },
+ "request": {
+  "topic": "Expressions with a letter: growing tile patterns",
+  "grade": "grade 6",
+  "objective": "Read and evaluate an expression in which a letter stands for a number: extend a growing tile pattern whose figure n has n + 2, 2n, 2n + 1, 3n - 1 or 3n + 1 tiles, and use the rule for a figure that is not drawn (6.EE.A.2)."
+ },
+ "source": "// Any number (6.EE.A.2). A growing tile pattern: figure n is built by one rule (n + 2, 2n, 2n + 1, 3n - 1, 3n + 1).\n// A stepper shows figures 1 to `shown` only (never as far as 5, never figure 10), so the figure the child is asked\n// about can only come from the rule. The child builds figure `build` by hand, tapping cells to lay or lift tiles.\n// The rule: a letter stands for any number, and the rule holds for all of them.\n// Say and show: the said answer is the tiles in figure 10 (or, with `askTiles`, the figure that has that many\n// tiles: the ask on every problem whose rule is printed, so the printed rule never answers it by substitution); Check judges that the built figure has the pattern's shape for figure `build` (anywhere on the board).\n// No tile count is printed anywhere.\nfunction Display({ params, lumina }) {\n  const pattern = String(params.pattern || 'cup');\n  const shown = Math.max(1, Math.min(4, Number(params.shown) || 4));\n  const build = Number(params.build) || 5;\n  const showRule = params.showRule === true || params.showRule === 'true';\n  const askTiles = Number(params.askTiles) || 0;\n\n  // Cells of figure n as [col, row], row 0 at the bottom.\n  const cellsOf = (n) => {\n    const out = [];\n    if (pattern === 'pairs') { for (let c = 0; c < n; c++) out.push([c, 0], [c, 1]); }\n    else if (pattern === 'pairs-plus') { out.push([0, 0]); for (let c = 1; c <= n; c++) out.push([c, 0], [c, 1]); }\n    else if (pattern === 'castle') { for (let c = 0; c < 2 * n; c++) out.push([c, 0]); for (let c = 1; c < 2 * n - 1; c += 2) out.push([c, 1]); }\n    else if (pattern === 'fence') { out.push([0, 0]); for (let c = 1; c <= n; c++) out.push([c, 0], [c, 1], [c, 2]); }\n    else { out.push([0, 1]); for (let c = 1; c <= n; c++) out.push([c, 0]); out.push([n + 1, 1]); } // cup\n    return out;\n  };\n  const RULES = { cup: 'n + 2', pairs: '2n', 'pairs-plus': '2n + 1', castle: '3n − 1', fence: '3n + 1' };\n  const LOOKS = {\n    cup: 'a flat row with one raised tile at each end',\n    pairs: 'two rows the same length, one on top of the other',\n    'pairs-plus': 'two rows the same length with one extra tile at the left of the bottom row',\n    castle: 'a long bottom row with single tiles standing on it, a gap between each',\n    fence: 'one tile at the left, then posts three tiles tall',\n  };\n  const count = (n) => cellsOf(n).length;\n  const norm = (cells) => {\n    if (!cells.length) return '';\n    const mc = Math.min(...cells.map(c => c[0])), mr = Math.min(...cells.map(c => c[1]));\n    return cells.map(c => (c[0] - mc) + ',' + (c[1] - mr)).sort().join(' ');\n  };\n  const target = norm(cellsOf(build));\n\n  const [fig, setFig] = useState(1);\n  const [placed, setPlaced] = useState([]);\n\n  useEffect(() => {\n    const step = count(2) - count(1);\n    let key, misrules;\n    if (askTiles) {\n      let n = 1; while (count(n) < askTiles && n < 200) n++;\n      key = n;\n      misrules = [\n        { says: count(askTiles), because: 'put the number of tiles in for n, as if n were the tiles and not the figure number' },\n        { says: (askTiles - count(1)) / step, because: 'counted the steps on from figure 1 and not the figures' },\n      ];\n    } else {\n      key = count(10);\n      misrules = [\n        { says: 2 * count(5), because: 'took figure 10 as twice figure 5, doubling the extra tiles too' },\n        { says: count(1) + 10 * step, because: 'counted on from figure 1 by the step ten times, one step too many' },\n        { says: count(shown), because: 'treated n as one fixed number, the last figure shown' },\n      ];\n    }\n    misrules = misrules.filter((m, i, all) => Number.isInteger(m.says) && m.says > 0 && m.says !== key && all.findIndex(x => x.says === m.says) === i);\n    lumina.answer(key, misrules);\n  }, []);\n\n  useEffect(() => {\n    const cells = placed.map(k => k.split('-').map(Number));\n    lumina.goal(norm(cells) === target);\n    lumina.scene({\n      patternLooks: LOOKS[pattern] || LOOKS.cup,\n      rulePrinted: showRule ? 'figure n has ' + RULES[pattern] + ' tiles' : 'no rule printed',\n      figureShowing: fig, figuresTheStepperShows: '1 to ' + shown,\n      buildingFigure: build, tilesYouLaid: placed.length,\n    });\n  }, [fig, placed]);\n\n  const W = 680, BC = 11, BR = 3, BS = 46;\n  const VS = 30, VTOP = 84, VROWS = 3;\n  const BTOP = VTOP + VROWS * VS + 66;\n  const BX = (W - BC * BS) / 2;\n  const H = BTOP + BR * BS + 18;\n\n  const viewCells = cellsOf(fig);\n  const vw = Math.max(...viewCells.map(c => c[0])) + 1;\n  const VX = (W - vw * VS) / 2;\n\n  const tile = (x, y, s, key) => (\n    <rect key={key} x={x + 2} y={y + 2} width={s - 4} height={s - 4} rx=\"5\" fill=\"#f59e0b\" stroke=\"#b45309\" strokeWidth=\"2\" pointerEvents=\"none\" />\n  );\n  const step = (id, x, y, sign, act, can) => (\n    <g id={id} onPointerDown={can ? act : undefined} style={{ cursor: can ? 'pointer' : 'default' }} opacity={can ? 1 : 0.35}>\n      <circle cx={x} cy={y} r=\"24\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n      <text x={x} y={y + 9} textAnchor=\"middle\" fontSize=\"28\" fill=\"#e2e8f0\">{sign}</text>\n    </g>\n  );\n  const toggle = (k) => setPlaced(p => (p.includes(k) ? p.filter(x => x !== k) : [...p, k]));\n\n  return (\n    <Panel title=\"Tile Patterns\" caption=\"Tap minus or plus to see another figure. Tap a square on the board to lay a tile or lift it.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n\n        <rect x=\"20\" y=\"10\" width=\"236\" height=\"60\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {step('fig-minus', 50, 40, '−', () => setFig(f => Math.max(1, f - 1)), fig > 1)}\n        <text x=\"138\" y=\"47\" textAnchor=\"middle\" fontSize=\"20\" fill=\"#e2e8f0\">Figure {fig}</text>\n        {step('fig-plus', 226, 40, '+', () => setFig(f => Math.min(shown, f + 1)), fig < shown)}\n        {showRule && (\n          <g>\n            <rect x=\"296\" y=\"10\" width=\"364\" height=\"60\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n            <text x=\"478\" y=\"47\" textAnchor=\"middle\" fontSize=\"21\" fill=\"#e2e8f0\">Figure n has {RULES[pattern]} tiles</text>\n          </g>\n        )}\n\n        <rect x=\"20\" y={VTOP - 6} width={W - 40} height={VROWS * VS + 12} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {viewCells.map(([c, r]) => tile(VX + c * VS, VTOP + (VROWS - 1 - r) * VS, VS, 'v' + c + '-' + r))}\n\n        <text x={BX} y={BTOP - 16} fontSize=\"18\" fill=\"#cbd5e1\">Your board: figure {build}</text>\n        <rect x={BX - 8} y={BTOP - 8} width={BC * BS + 16} height={BR * BS + 16} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {Array.from({ length: BR }, (_, ri) => Array.from({ length: BC }, (_, c) => {\n          const r = BR - 1 - ri, k = c + '-' + r, on = placed.includes(k);\n          const x = BX + c * BS, y = BTOP + ri * BS;\n          return (\n            <g key={k} id={'cell-' + k} onPointerDown={() => toggle(k)} style={{ cursor: 'pointer' }}>\n              <rect x={x} y={y} width={BS} height={BS} fill=\"#0f172a\" fillOpacity=\"0.01\" />\n              <rect x={x + 2} y={y + 2} width={BS - 4} height={BS - 4} rx=\"6\" fill=\"#0f172a\" stroke=\"#475569\" strokeWidth=\"1.5\" strokeDasharray=\"6 5\" />\n              {on && tile(x, y, BS, 't' + k)}\n            </g>\n          );\n        }))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "pattern": "cup",
+    "shown": 4,
+    "build": 5,
+    "showRule": true,
+    "askTiles": 14
+   },
+   "ask": "Build figure 5 of this pattern on your board. Which figure has 14 tiles?",
+   "goal": "The board holds figure 5: a row of 5 with a raised tile at each end, 7 tiles. Figure n has n + 2 tiles, and 12 + 2 = 14, so figure 12.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-0",
+     "shot": "half-built"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-6-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-1"
+    }
+   ],
+   "scene": {
+    "patternLooks": "a flat row with one raised tile at each end",
+    "rulePrinted": "figure n has n + 2 tiles",
+    "figureShowing": 1,
+    "figuresTheStepperShows": "1 to 4",
+    "buildingFigure": 5,
+    "tilesYouLaid": 0
+   },
+   "proofScene": {
+    "patternLooks": "a flat row with one raised tile at each end",
+    "rulePrinted": "figure n has n + 2 tiles",
+    "figureShowing": 1,
+    "figuresTheStepperShows": "1 to 4",
+    "buildingFigure": 5,
+    "tilesYouLaid": 7
+   },
+   "missScene": {
+    "patternLooks": "a flat row with one raised tile at each end",
+    "rulePrinted": "figure n has n + 2 tiles",
+    "figureShowing": 1,
+    "figuresTheStepperShows": "1 to 4",
+    "buildingFigure": 5,
+    "tilesYouLaid": 6
+   },
+   "spoken": {
+    "answer": 12,
+    "misrules": [
+     {
+      "says": 16,
+      "because": "put the number of tiles in for n, as if n were the tiles and not the figure number"
+     },
+     {
+      "says": 11,
+      "because": "counted the steps on from figure 1 and not the figures"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "pattern": "pairs",
+    "shown": 4,
+    "build": 5,
+    "showRule": true,
+    "askTiles": 16
+   },
+   "ask": "Lay out figure 5 of this pattern. Which figure has 16 tiles?",
+   "goal": "The board holds figure 5: two rows of 5, 10 tiles. Figure n has 2n tiles, and 2 x 8 = 16, so figure 8.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-3-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-1",
+     "shot": "half-built"
+    },
+    {
+     "do": "click",
+     "target": "#cell-6-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-6-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-7-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-7-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-0",
+     "shot": "half-built"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-0"
+    }
+   ],
+   "scene": {
+    "patternLooks": "two rows the same length, one on top of the other",
+    "rulePrinted": "figure n has 2n tiles",
+    "figureShowing": 1,
+    "figuresTheStepperShows": "1 to 4",
+    "buildingFigure": 5,
+    "tilesYouLaid": 0
+   },
+   "proofScene": {
+    "patternLooks": "two rows the same length, one on top of the other",
+    "rulePrinted": "figure n has 2n tiles",
+    "figureShowing": 1,
+    "figuresTheStepperShows": "1 to 4",
+    "buildingFigure": 5,
+    "tilesYouLaid": 10
+   },
+   "missScene": {
+    "patternLooks": "two rows the same length, one on top of the other",
+    "rulePrinted": "figure n has 2n tiles",
+    "figureShowing": 1,
+    "figuresTheStepperShows": "1 to 4",
+    "buildingFigure": 5,
+    "tilesYouLaid": 9
+   },
+   "spoken": {
+    "answer": 8,
+    "misrules": [
+     {
+      "says": 32,
+      "because": "put the number of tiles in for n, as if n were the tiles and not the figure number"
+     },
+     {
+      "says": 7,
+      "because": "counted the steps on from figure 1 and not the figures"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "pattern": "pairs-plus",
+    "shown": 4,
+    "build": 5,
+    "showRule": true,
+    "askTiles": 19
+   },
+   "ask": "Build figure 5 of this new pattern. Which figure has 19 tiles?",
+   "goal": "The board holds figure 5: two rows of 5 and the extra tile, 11 tiles. Figure n has 2n + 1 tiles, and 2 x 9 + 1 = 19, so figure 9.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-0",
+     "shot": "half-built"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-6-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-6-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-7-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-7-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-1",
+     "shot": "half-built"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-1"
+    }
+   ],
+   "scene": {
+    "patternLooks": "two rows the same length with one extra tile at the left of the bottom row",
+    "rulePrinted": "figure n has 2n + 1 tiles",
+    "figureShowing": 1,
+    "figuresTheStepperShows": "1 to 4",
+    "buildingFigure": 5,
+    "tilesYouLaid": 0
+   },
+   "proofScene": {
+    "patternLooks": "two rows the same length with one extra tile at the left of the bottom row",
+    "rulePrinted": "figure n has 2n + 1 tiles",
+    "figureShowing": 1,
+    "figuresTheStepperShows": "1 to 4",
+    "buildingFigure": 5,
+    "tilesYouLaid": 11
+   },
+   "missScene": {
+    "patternLooks": "two rows the same length with one extra tile at the left of the bottom row",
+    "rulePrinted": "figure n has 2n + 1 tiles",
+    "figureShowing": 1,
+    "figuresTheStepperShows": "1 to 4",
+    "buildingFigure": 5,
+    "tilesYouLaid": 10
+   },
+   "spoken": {
+    "answer": 9,
+    "misrules": [
+     {
+      "says": 39,
+      "because": "put the number of tiles in for n, as if n were the tiles and not the figure number"
+     },
+     {
+      "says": 8,
+      "because": "counted the steps on from figure 1 and not the figures"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "pattern": "castle",
+    "shown": 3,
+    "build": 5,
+    "showRule": false
+   },
+   "ask": "No rule is printed this time. Build figure 5, then tell me how many tiles figure 10 has.",
+   "goal": "The board holds figure 5: a bottom row of 10 with 4 tiles standing on it, 14 tiles. Each figure adds 3, so figure n has 3n - 1 and figure 10 has 29.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-6-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-7-0",
+     "shot": "half-built"
+    },
+    {
+     "do": "click",
+     "target": "#cell-8-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-9-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-7-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-0",
+     "shot": "half-built"
+    },
+    {
+     "do": "click",
+     "target": "#cell-6-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-7-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-1"
+    }
+   ],
+   "scene": {
+    "patternLooks": "a long bottom row with single tiles standing on it, a gap between each",
+    "rulePrinted": "no rule printed",
+    "figureShowing": 1,
+    "figuresTheStepperShows": "1 to 3",
+    "buildingFigure": 5,
+    "tilesYouLaid": 0
+   },
+   "proofScene": {
+    "patternLooks": "a long bottom row with single tiles standing on it, a gap between each",
+    "rulePrinted": "no rule printed",
+    "figureShowing": 1,
+    "figuresTheStepperShows": "1 to 3",
+    "buildingFigure": 5,
+    "tilesYouLaid": 14
+   },
+   "missScene": {
+    "patternLooks": "a long bottom row with single tiles standing on it, a gap between each",
+    "rulePrinted": "no rule printed",
+    "figureShowing": 1,
+    "figuresTheStepperShows": "1 to 3",
+    "buildingFigure": 5,
+    "tilesYouLaid": 11
+   },
+   "spoken": {
+    "answer": 29,
+    "misrules": [
+     {
+      "says": 28,
+      "because": "took figure 10 as twice figure 5, doubling the extra tiles too"
+     },
+     {
+      "says": 32,
+      "because": "counted on from figure 1 by the step ten times, one step too many"
+     },
+     {
+      "says": 8,
+      "because": "treated n as one fixed number, the last figure shown"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "pattern": "fence",
+    "shown": 4,
+    "build": 5,
+    "showRule": false,
+    "askTiles": 25
+   },
+   "ask": "Build figure 5 of this pattern. Which figure has 25 tiles?",
+   "goal": "The board holds figure 5: one tile and 5 posts of 3, 16 tiles. Figure n has 3n + 1 tiles, and 3 x 8 + 1 = 25, so figure 8.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-1",
+     "shot": "half-built"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-2",
+     "shot": "half-built"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-2"
+    }
+   ],
+   "scene": {
+    "patternLooks": "one tile at the left, then posts three tiles tall",
+    "rulePrinted": "no rule printed",
+    "figureShowing": 1,
+    "figuresTheStepperShows": "1 to 4",
+    "buildingFigure": 5,
+    "tilesYouLaid": 0
+   },
+   "proofScene": {
+    "patternLooks": "one tile at the left, then posts three tiles tall",
+    "rulePrinted": "no rule printed",
+    "figureShowing": 1,
+    "figuresTheStepperShows": "1 to 4",
+    "buildingFigure": 5,
+    "tilesYouLaid": 16
+   },
+   "missScene": {
+    "patternLooks": "one tile at the left, then posts three tiles tall",
+    "rulePrinted": "no rule printed",
+    "figureShowing": 1,
+    "figuresTheStepperShows": "1 to 4",
+    "buildingFigure": 5,
+    "tilesYouLaid": 13
+   },
+   "spoken": {
+    "answer": 8,
+    "misrules": [
+     {
+      "says": 76,
+      "because": "put the number of tiles in for n, as if n were the tiles and not the figure number"
+     },
+     {
+      "says": 7,
+      "because": "counted the steps on from figure 1 and not the figures"
+     }
+    ]
+   }
+  }
+ ]
+}

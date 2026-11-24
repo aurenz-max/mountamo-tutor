@@ -6,7 +6,7 @@ function Display({ params, lumina }) {
   // bright on the right, 4 full, 5 nearly full bright on the left, 6 left half, 7 thin bright on the left.
   // params.tonight: tonight's look (0-7); params.before: looks of earlier nights, oldest first (may be empty);
   // params.steps: how many looks ahead the child must set (1 = the next look, 2 = about a week);
-  // params.laterLabel: the name on the last card; params.showLook: false hides the last card's Moon (the child
+  // params.laterLabel: the name on the last card; params.showWeeks: false hides the week marks; params.showLook: false hides the last card's Moon (the child
   // places the Moon from the picture above); params.showWay: false hides the arrow for the way the Moon goes.
   // The space view marks the half of the Moon that faces Earth (dashed outline) and a sight line from Earth: the
   // bright part inside that outline is the shape on the night card. Week marks sit every quarter of the path from
@@ -17,6 +17,8 @@ function Display({ params, lumina }) {
   const laterLabel = typeof params?.laterLabel === 'string' ? params.laterLabel : 'next';
   const showLook = params?.showLook !== false;
   const showWay = params?.showWay !== false;
+  const showWeeks = params?.showWeeks !== false;
+  const beforeLabel = typeof params?.beforeLabel === 'string' ? params.beforeLabel : 'before'; // e.g. 'a week ago'
 
   const W = 680, H = 500;
   const EX = 380, EY = 330, ORBIT = 112, MOON_R = 22;
@@ -55,7 +57,7 @@ function Display({ params, lumina }) {
     s.lastCardMoon = showLook && moved ? LOOK_WORDS[look] : 'a question mark';
     if (showWay) s.arrow = 'the Moon goes round Earth the way the arrow points';
     s.moonOutline = 'a dashed outline on the Moon marks the half that faces Earth';
-    s.weekMarks = 'marks on the path at 1, 2 and 3 weeks on from where the Moon is tonight, going the way the Moon goes';
+    if (showWeeks) s.weekMarks = 'marks on the path at 1, 2 and 3 weeks on from where the Moon is tonight, going the way the Moon goes';
     lumina.scene(s);
   }, [deg, moved]);
 
@@ -89,7 +91,7 @@ function Display({ params, lumina }) {
   };
 
   const cards = [
-    ...before.map((b, i) => ({ id: 'night-before-' + i, label: 'before', p: b })),
+    ...before.map((b, i) => ({ id: 'night-before-' + i, label: beforeLabel, p: b })),
     { id: 'night-tonight', label: 'tonight', p: tonight },
     { id: 'night-later', label: laterLabel, p: showLook && moved ? look : null, open: true },
   ];
@@ -101,7 +103,7 @@ function Display({ params, lumina }) {
   // The lit half faces the Sun (left): the right half of each body is dark.
   const half = (r) => 'M 0 ' + -r + ' A ' + r + ' ' + r + ' 0 0 0 0 ' + r + ' Z';
   const arrowAt = at(tonight * 45 + 20, ORBIT - 40), arrowTo = at(tonight * 45 + 50, ORBIT - 40);
-  const weeks = [1, 2, 3].map((k) => ({ k, a: tonight * 45 + k * 90 }));
+  const weeks = !showWeeks ? [] : [1, 2, 3].map((k) => ({ k, a: tonight * 45 + k * 90 }));
   const toEarth = (Math.atan2(EY - moon.y, EX - moon.x) * 180) / Math.PI;
 
   return (

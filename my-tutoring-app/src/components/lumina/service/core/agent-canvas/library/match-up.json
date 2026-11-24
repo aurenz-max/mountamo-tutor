@@ -1,0 +1,575 @@
+{
+ "id": "match-up",
+ "title": "Match Up",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "one-to-one matching shows which is more",
+  "summary": "The learner ties each thing in one group to a thing in another group, which shows that the group with some left over has more."
+ },
+ "request": {
+  "topic": "Comparing two groups by matching one to one",
+  "grade": "kindergarten",
+  "objective": "Tie each thing in one group to one thing in the other group, then say which group has more, or that they are the same, from what is left over; how many more is how many are left over (K.CC.C.6)."
+ },
+ "source": "// Match Up (K.CC.C.6). Two rows of things. The child drags a string from a thing in one row to a thing in the other;\n// each thing holds at most one string. When every thing that can have a partner has one, the group with some left\n// over has more. The rows are drawn so the eye is misled: the group with fewer things has the bigger things or the\n// longer row. The said answer is the group with more (or \"same\"), or on the last problem how many more.\n// params.top / params.bottom: { pic, name, one, n, size: 'big' | 'small', gap } (gap: centre to centre, in px).\n// params.ask: 'which' (say the group with more, or same) or 'howMany' (say how many more the bigger group has).\nfunction Display({ params, lumina }) {\n  const row = (r, d) => ({\n    pic: (r && r.pic) || d.pic, name: (r && r.name) || d.name, one: (r && r.one) || d.one,\n    n: Math.max(1, Math.min(9, Number(r && r.n) || d.n)),\n    size: (r && r.size) === 'big' ? 'big' : 'small',\n    gap: Number(r && r.gap) || d.gap,\n  });\n  const top = row(params.top, { pic: '🐕', name: 'dogs', one: 'dog', n: 4, gap: 140 });\n  const bot = row(params.bottom, { pic: '🦴', name: 'bones', one: 'bone', n: 6, gap: 60 });\n  const mode = params.ask === 'howMany' ? 'howMany' : 'which';\n\n  const W = 680, CX = 340;\n  const R = s => (s === 'big' ? 44 : 27);          // touch radius: 88px and 54px targets\n  const FS = s => (s === 'big' ? 62 : 36);          // emoji size\n  const TOP_Y = R(top.size) + 30;\n  const BOT_Y = TOP_Y + 92 + R(top.size) + R(bot.size);\n  const H = BOT_Y + R(bot.size) + 44;\n  const xs = g => Array.from({ length: g.n }, (_, i) => CX + (i - (g.n - 1) / 2) * g.gap);\n  const pos = { top: xs(top).map(x => ({ x, y: TOP_Y })), bot: xs(bot).map(x => ({ x, y: BOT_Y })) };\n\n  const [links, setLinks] = useState([]);           // [{ t, b }]: top index, bottom index\n  const [drag, setDrag] = useState(null);           // { side, i, x, y }\n  const svgRef = useRef(null);\n\n  useEffect(() => {\n    const extra = Math.abs(top.n - bot.n);\n    if (mode === 'howMany') {\n      const more = top.n > bot.n ? top : bot, fewer = top.n > bot.n ? bot : top;\n      const misrules = [\n        { says: more.n, because: 'counted every ' + more.one + ', not only the ones with no partner' },\n        { says: fewer.n, because: 'counted the ' + fewer.name + ', the ones that look like more' },\n      ].filter((m, i, all) => m.says !== extra && all.findIndex(x => x.says === m.says) === i);\n      lumina.answer(extra, misrules);\n      return;\n    }\n    const key = top.n > bot.n ? top.name : bot.n > top.n ? bot.name : 'same';\n    // The misrule: the bigger things are more; with things the same size, the longer row is more.\n    const len = g => (g.n - 1) * g.gap + 2 * R(g.size);\n    const looks = top.size !== bot.size ? (top.size === 'big' ? top : bot) : len(top) !== len(bot) ? (len(top) > len(bot) ? top : bot) : null;\n    const because = top.size !== bot.size ? 'the bigger things look like more' : 'the longer row looks like more';\n    const misrules = looks && looks.name !== key ? [{ says: looks.name, because }] : [];\n    lumina.answer(key, misrules, [top.name, bot.name, 'same']);\n  }, []);\n\n  useEffect(() => {\n    lumina.goal(links.length === Math.min(top.n, bot.n));\n    lumina.scene({\n      topRow: top.name + ', ' + top.size + ' ones, ' + (top.gap >= 100 ? 'spread far apart' : 'close together'),\n      bottomRow: bot.name + ', ' + bot.size + ' ones, ' + (bot.gap >= 100 ? 'spread far apart' : 'close together'),\n      stringsTied: links.length,\n      stringsGoFrom: links.map(l => top.one + ' ' + (l.t + 1) + ' to ' + bot.one + ' ' + (l.b + 1)),\n    });\n  }, [links]);\n\n  const other = s => (s === 'top' ? 'bot' : 'top');\n  const grab = (side, i, e) => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); setDrag({ side, i }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = svgPoint(svgRef.current, e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = svgPoint(svgRef.current, e), { side, i } = drag;\n    setDrag(null);\n    if (drag.x === undefined) return;                  // a tap, not a drag: nothing changes\n    const os = other(side), g = os === 'top' ? top : bot;\n    const j = pos[os].findIndex(q => Math.hypot(q.x - p.x, q.y - p.y) < R(g.size) + 8);\n    const mine = l => (side === 'top' ? l.t === i : l.b === i);\n    if (j < 0) {                                       // dropped on nothing: the string comes off\n      const near = pos[side].findIndex(q => Math.hypot(q.x - p.x, q.y - p.y) < 30);\n      if (near !== i) setLinks(ls => ls.filter(l => !mine(l)));\n      return;\n    }\n    const t = side === 'top' ? i : j, b = side === 'top' ? j : i;\n    setLinks(ls => [...ls.filter(l => l.t !== t && l.b !== b), { t, b }]);\n  };\n\n  const thing = (side, i) => {\n    const g = side === 'top' ? top : bot, q = pos[side][i], r = R(g.size);\n    const tied = links.some(l => (side === 'top' ? l.t : l.b) === i);\n    return (\n      <g key={side + i} id={(side === 'top' ? 'top-' : 'bottom-') + i} transform={`translate(${q.x}, ${q.y})`}\n        style={{ cursor: 'grab', touchAction: 'none' }}\n        onPointerDown={e => grab(side, i, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>\n        <circle r={r} fill={tied ? '#334155' : '#1e293b'} stroke=\"#64748b\" strokeWidth=\"2\" />\n        <text y=\"3\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={FS(g.size)}>{g.pic}</text>\n      </g>\n    );\n  };\n\n  const held = drag && drag.x !== undefined ? pos[drag.side][drag.i] : null;\n\n  return (\n    <Panel title=\"Match Up\" caption=\"Drag from one thing to another to tie a string. Drag a tied thing away to untie it.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect x=\"14\" y={TOP_Y - R(top.size) - 16} width={W - 28} height={2 * R(top.size) + 32} rx=\"16\" fill=\"#1e293b\" fillOpacity=\"0.45\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <rect x=\"14\" y={BOT_Y - R(bot.size) - 16} width={W - 28} height={2 * R(bot.size) + 32} rx=\"16\" fill=\"#1e293b\" fillOpacity=\"0.45\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {links.map(l => {\n          const a = pos.top[l.t], b = pos.bot[l.b];\n          return <line key={l.t + '-' + l.b} x1={a.x} y1={a.y + R(top.size)} x2={b.x} y2={b.y - R(bot.size)}\n            stroke=\"#22d3ee\" strokeWidth=\"5\" strokeLinecap=\"round\" />;\n        })}\n        {held ? <line x1={held.x} y1={held.y} x2={drag.x} y2={drag.y} stroke=\"#22d3ee\" strokeWidth=\"4\" strokeDasharray=\"8 6\" strokeLinecap=\"round\" /> : null}\n        {pos.top.map((_, i) => thing('top', i))}\n        {pos.bot.map((_, i) => thing('bot', i))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "top": {
+     "pic": "🐕",
+     "name": "dogs",
+     "one": "dog",
+     "n": 4,
+     "size": "big",
+     "gap": 150
+    },
+    "bottom": {
+     "pic": "🦴",
+     "name": "bones",
+     "one": "bone",
+     "n": 6,
+     "size": "small",
+     "gap": 58
+    },
+    "ask": "which"
+   },
+   "ask": "Tie each dog to a bone with a string. Which are more: the dogs or the bones? Or are they the same?",
+   "goal": "4 strings, each dog tied to its own bone; 2 bones are left over, so the bones are more.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#top-0",
+     "to": "#bottom-0"
+    },
+    {
+     "do": "drag",
+     "target": "#top-1",
+     "to": "#bottom-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bottom-2",
+     "to": "#top-2"
+    },
+    {
+     "do": "drag",
+     "target": "#top-3",
+     "to": "#bottom-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#top-1",
+     "to": "#bottom-1"
+    },
+    {
+     "do": "drag",
+     "target": "#top-2",
+     "to": "#bottom-4"
+    }
+   ],
+   "scene": {
+    "topRow": "dogs, big ones, spread far apart",
+    "bottomRow": "bones, small ones, close together",
+    "stringsTied": 0,
+    "stringsGoFrom": []
+   },
+   "proofScene": {
+    "topRow": "dogs, big ones, spread far apart",
+    "bottomRow": "bones, small ones, close together",
+    "stringsTied": 4,
+    "stringsGoFrom": [
+     "dog 1 to bone 1",
+     "dog 2 to bone 2",
+     "dog 3 to bone 3",
+     "dog 4 to bone 4"
+    ]
+   },
+   "missScene": {
+    "topRow": "dogs, big ones, spread far apart",
+    "bottomRow": "bones, small ones, close together",
+    "stringsTied": 2,
+    "stringsGoFrom": [
+     "dog 2 to bone 2",
+     "dog 3 to bone 5"
+    ]
+   },
+   "spoken": {
+    "answer": "bones",
+    "misrules": [
+     {
+      "says": "dogs",
+      "because": "the bigger things look like more"
+     }
+    ],
+    "choices": [
+     "dogs",
+     "bones",
+     "same"
+    ]
+   }
+  },
+  {
+   "params": {
+    "top": {
+     "pic": "🍎",
+     "name": "apples",
+     "one": "apple",
+     "n": 5,
+     "size": "small",
+     "gap": 125
+    },
+    "bottom": {
+     "pic": "🐛",
+     "name": "worms",
+     "one": "worm",
+     "n": 5,
+     "size": "small",
+     "gap": 58
+    },
+    "ask": "which"
+   },
+   "ask": "Tie each worm to an apple with a string. Which are more: the apples or the worms? Or are they the same?",
+   "goal": "5 strings, each apple tied to its own worm; none is left over, so they are the same.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bottom-0",
+     "to": "#top-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bottom-1",
+     "to": "#top-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bottom-2",
+     "to": "#top-2"
+    },
+    {
+     "do": "drag",
+     "target": "#bottom-3",
+     "to": "#top-3"
+    },
+    {
+     "do": "drag",
+     "target": "#bottom-4",
+     "to": "#top-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#top-1",
+     "to": "#bottom-0"
+    },
+    {
+     "do": "drag",
+     "target": "#top-2",
+     "to": "#bottom-2"
+    },
+    {
+     "do": "drag",
+     "target": "#top-3",
+     "to": "#bottom-4"
+    }
+   ],
+   "scene": {
+    "topRow": "apples, small ones, spread far apart",
+    "bottomRow": "worms, small ones, close together",
+    "stringsTied": 0,
+    "stringsGoFrom": []
+   },
+   "proofScene": {
+    "topRow": "apples, small ones, spread far apart",
+    "bottomRow": "worms, small ones, close together",
+    "stringsTied": 5,
+    "stringsGoFrom": [
+     "apple 1 to worm 1",
+     "apple 2 to worm 2",
+     "apple 3 to worm 3",
+     "apple 4 to worm 4",
+     "apple 5 to worm 5"
+    ]
+   },
+   "missScene": {
+    "topRow": "apples, small ones, spread far apart",
+    "bottomRow": "worms, small ones, close together",
+    "stringsTied": 3,
+    "stringsGoFrom": [
+     "apple 2 to worm 1",
+     "apple 3 to worm 3",
+     "apple 4 to worm 5"
+    ]
+   },
+   "spoken": {
+    "answer": "same",
+    "misrules": [
+     {
+      "says": "apples",
+      "because": "the longer row looks like more"
+     }
+    ],
+    "choices": [
+     "apples",
+     "worms",
+     "same"
+    ]
+   }
+  },
+  {
+   "params": {
+    "top": {
+     "pic": "🐟",
+     "name": "fish",
+     "one": "fish",
+     "n": 6,
+     "size": "small",
+     "gap": 58
+    },
+    "bottom": {
+     "pic": "⛵",
+     "name": "boats",
+     "one": "boat",
+     "n": 6,
+     "size": "big",
+     "gap": 108
+    },
+    "ask": "which"
+   },
+   "ask": "Tie each fish to a boat with a string. Which are more: the fish or the boats? Or are they the same?",
+   "goal": "6 strings, each fish tied to its own boat; none is left over, so they are the same.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#top-0",
+     "to": "#bottom-0"
+    },
+    {
+     "do": "drag",
+     "target": "#top-1",
+     "to": "#bottom-1"
+    },
+    {
+     "do": "drag",
+     "target": "#top-2",
+     "to": "#bottom-2",
+     "shot": "three-tied"
+    },
+    {
+     "do": "drag",
+     "target": "#top-3",
+     "to": "#bottom-3"
+    },
+    {
+     "do": "drag",
+     "target": "#top-4",
+     "to": "#bottom-4"
+    },
+    {
+     "do": "drag",
+     "target": "#top-5",
+     "to": "#bottom-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#top-0",
+     "to": "#bottom-1"
+    },
+    {
+     "do": "drag",
+     "target": "#top-2",
+     "to": "#bottom-2"
+    },
+    {
+     "do": "drag",
+     "target": "#top-4",
+     "to": "#bottom-3"
+    }
+   ],
+   "scene": {
+    "topRow": "fish, small ones, close together",
+    "bottomRow": "boats, big ones, spread far apart",
+    "stringsTied": 0,
+    "stringsGoFrom": []
+   },
+   "proofScene": {
+    "topRow": "fish, small ones, close together",
+    "bottomRow": "boats, big ones, spread far apart",
+    "stringsTied": 6,
+    "stringsGoFrom": [
+     "fish 1 to boat 1",
+     "fish 2 to boat 2",
+     "fish 3 to boat 3",
+     "fish 4 to boat 4",
+     "fish 5 to boat 5",
+     "fish 6 to boat 6"
+    ]
+   },
+   "missScene": {
+    "topRow": "fish, small ones, close together",
+    "bottomRow": "boats, big ones, spread far apart",
+    "stringsTied": 3,
+    "stringsGoFrom": [
+     "fish 1 to boat 2",
+     "fish 3 to boat 3",
+     "fish 5 to boat 4"
+    ]
+   },
+   "spoken": {
+    "answer": "same",
+    "misrules": [
+     {
+      "says": "boats",
+      "because": "the bigger things look like more"
+     }
+    ],
+    "choices": [
+     "fish",
+     "boats",
+     "same"
+    ]
+   }
+  },
+  {
+   "params": {
+    "top": {
+     "pic": "🐟",
+     "name": "fish",
+     "one": "fish",
+     "n": 7,
+     "size": "small",
+     "gap": 58
+    },
+    "bottom": {
+     "pic": "⛵",
+     "name": "boats",
+     "one": "boat",
+     "n": 6,
+     "size": "big",
+     "gap": 108
+    },
+    "ask": "which"
+   },
+   "ask": "Tie each boat to a fish with a string. Which are more: the fish or the boats? Or are they the same?",
+   "goal": "6 strings, each boat tied to its own fish; 1 fish is left over, so the fish are more.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bottom-0",
+     "to": "#top-6"
+    },
+    {
+     "do": "drag",
+     "target": "#bottom-1",
+     "to": "#top-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bottom-2",
+     "to": "#top-1",
+     "shot": "three-tied"
+    },
+    {
+     "do": "drag",
+     "target": "#bottom-3",
+     "to": "#top-2"
+    },
+    {
+     "do": "drag",
+     "target": "#bottom-4",
+     "to": "#top-4"
+    },
+    {
+     "do": "drag",
+     "target": "#bottom-5",
+     "to": "#top-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#top-0",
+     "to": "#bottom-1"
+    },
+    {
+     "do": "drag",
+     "target": "#top-2",
+     "to": "#bottom-2"
+    },
+    {
+     "do": "drag",
+     "target": "#top-4",
+     "to": "#bottom-3"
+    },
+    {
+     "do": "drag",
+     "target": "#top-6",
+     "to": "#bottom-4"
+    }
+   ],
+   "scene": {
+    "topRow": "fish, small ones, close together",
+    "bottomRow": "boats, big ones, spread far apart",
+    "stringsTied": 0,
+    "stringsGoFrom": []
+   },
+   "proofScene": {
+    "topRow": "fish, small ones, close together",
+    "bottomRow": "boats, big ones, spread far apart",
+    "stringsTied": 6,
+    "stringsGoFrom": [
+     "fish 7 to boat 1",
+     "fish 1 to boat 2",
+     "fish 2 to boat 3",
+     "fish 3 to boat 4",
+     "fish 5 to boat 5",
+     "fish 6 to boat 6"
+    ]
+   },
+   "missScene": {
+    "topRow": "fish, small ones, close together",
+    "bottomRow": "boats, big ones, spread far apart",
+    "stringsTied": 4,
+    "stringsGoFrom": [
+     "fish 1 to boat 2",
+     "fish 3 to boat 3",
+     "fish 5 to boat 4",
+     "fish 7 to boat 5"
+    ]
+   },
+   "spoken": {
+    "answer": "fish",
+    "misrules": [
+     {
+      "says": "boats",
+      "because": "the bigger things look like more"
+     }
+    ],
+    "choices": [
+     "fish",
+     "boats",
+     "same"
+    ]
+   }
+  },
+  {
+   "params": {
+    "top": {
+     "pic": "🍃",
+     "name": "leaves",
+     "one": "leaf",
+     "n": 5,
+     "size": "big",
+     "gap": 130
+    },
+    "bottom": {
+     "pic": "🐞",
+     "name": "ladybugs",
+     "one": "ladybug",
+     "n": 8,
+     "size": "small",
+     "gap": 58
+    },
+    "ask": "howMany"
+   },
+   "ask": "Tie each leaf to a ladybug with a string. How many more ladybugs are there than leaves?",
+   "goal": "5 strings, each leaf tied to its own ladybug; 3 ladybugs are left over, so there are 3 more ladybugs.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#top-0",
+     "to": "#bottom-0"
+    },
+    {
+     "do": "drag",
+     "target": "#top-1",
+     "to": "#bottom-2"
+    },
+    {
+     "do": "drag",
+     "target": "#top-2",
+     "to": "#bottom-3"
+    },
+    {
+     "do": "drag",
+     "target": "#bottom-5",
+     "to": "#top-3"
+    },
+    {
+     "do": "drag",
+     "target": "#bottom-7",
+     "to": "#top-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#top-1",
+     "to": "#bottom-1"
+    },
+    {
+     "do": "drag",
+     "target": "#top-2",
+     "to": "#bottom-3"
+    },
+    {
+     "do": "drag",
+     "target": "#top-3",
+     "to": "#bottom-6"
+    }
+   ],
+   "scene": {
+    "topRow": "leaves, big ones, spread far apart",
+    "bottomRow": "ladybugs, small ones, close together",
+    "stringsTied": 0,
+    "stringsGoFrom": []
+   },
+   "proofScene": {
+    "topRow": "leaves, big ones, spread far apart",
+    "bottomRow": "ladybugs, small ones, close together",
+    "stringsTied": 5,
+    "stringsGoFrom": [
+     "leaf 1 to ladybug 1",
+     "leaf 2 to ladybug 3",
+     "leaf 3 to ladybug 4",
+     "leaf 4 to ladybug 6",
+     "leaf 5 to ladybug 8"
+    ]
+   },
+   "missScene": {
+    "topRow": "leaves, big ones, spread far apart",
+    "bottomRow": "ladybugs, small ones, close together",
+    "stringsTied": 3,
+    "stringsGoFrom": [
+     "leaf 2 to ladybug 2",
+     "leaf 3 to ladybug 4",
+     "leaf 4 to ladybug 7"
+    ]
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "counted every ladybug, not only the ones with no partner"
+     },
+     {
+      "says": 5,
+      "because": "counted the leaves, the ones that look like more"
+     }
+    ]
+   }
+  }
+ ]
+}

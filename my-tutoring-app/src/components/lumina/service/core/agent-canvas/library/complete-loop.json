@@ -1,0 +1,564 @@
+{
+ "id": "complete-loop",
+ "title": "Light the Bulb",
+ "serves": {
+  "grades": [
+   "4"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "build",
+   "predict"
+  ],
+  "mechanism": "a bulb needs a complete loop",
+  "summary": "The learner predicts and then wires a battery and bulb, which shows that a bulb lights only on a complete loop back to the battery."
+ },
+ "request": {
+  "topic": "Electric circuits: a complete loop",
+  "grade": "grade 4",
+  "objective": "Predict whether a bulb will light from how it is wired, then wire it: a bulb lights only when the wires make a complete loop from one end of the battery, through the bulb, back to the other end. NGSS 4-PS3-2."
+ },
+ "source": "// Complete loop (4-PS3-2). A battery, one or two bulbs and a few wires on a bench. The child first drags the guess tag\n// to YES (it lights) or NO (it stays dark); the tag then stays put, and only then can the wire ends be dragged to the\n// contacts to build the set-up the ask names (or to finish a circuit with a gap). A bulb glows only once the guess is\n// placed, and only when it sits on a complete loop from the plus end back to the minus end. Nothing marks the guess\n// right or wrong: Check judges it (tag matches whether the named set-up lights, and the wires are that set-up).\n// Params: bulbs (1 | 2), wires (how many wires, 1-3), prewired ([[a, b] | null] per wire; b may be 'gap', a spot near\n// the minus end that touches nothing), target ([[a, b]] the set-up the ask names), guessAbout ('build' | 'start':\n// whether the guess is about the target set-up or the wires as they start).\nfunction Display({ params, lumina }) {\n  const nBulbs = Number(params.bulbs) === 2 ? 2 : 1;\n  const nWires = Math.max(1, Math.min(3, Number(params.wires) || 2));\n  const prewired = Array.isArray(params.prewired) ? params.prewired : [];\n  const guessAbout = params.guessAbout === 'start' ? 'start' : 'build';\n  const W = 680, H = 400;\n\n  // ---------- the bench ----------\n  const BULB_CX = nBulbs === 2 ? [320, 460] : [430];\n  const T = {\n    bat_pos: { x: 150, y: 110 },\n    bat_neg: { x: 150, y: 270 },\n  };\n  BULB_CX.forEach((cx, i) => {\n    const s = i === 0 ? 'bulb' : 'bulb2';\n    T[s + '_side'] = { x: cx - 58, y: 180 };\n    T[s + '_base'] = { x: cx, y: 250 };\n  });\n  const TERMS = Object.keys(T);\n  const GAP = { x: 214, y: 236 };\n  const bulbPairs = BULB_CX.map((_, i) => (i === 0 ? ['bulb_side', 'bulb_base'] : ['bulb2_side', 'bulb2_base']));\n  const WIRE_COLORS = ['#fbbf24', '#22d3ee', '#f472b6'];\n  const span = (nWires - 1) * 110 + 60;\n  const trayPos = (i, end) => ({ x: 360 - span / 2 + i * 110 + (end === 'start' ? 0 : 60), y: end === 'start' ? 318 : 366 });\n\n  const valid = k => TERMS.includes(k) || k === 'gap';\n  const startWires = () => Array.from({ length: nWires }, (_, i) => {\n    const p = Array.isArray(prewired[i]) ? prewired[i] : [];\n    return { start: valid(p[0]) && p[0] !== 'gap' ? p[0] : 'tray', end: valid(p[1]) ? p[1] : 'tray' };\n  });\n  const pairsOf = ws => ws.filter(w => TERMS.includes(w.start) && TERMS.includes(w.end) && w.start !== w.end).map(w => [w.start, w.end]);\n\n  // Which bulbs glow for a set of wire pairs: a bulb glows when it sits on a path from plus to minus that runs through\n  // wires and bulbs, unless a wire alone joins plus to minus (all dark) or a wire joins its own two contacts.\n  const glowing = pairs => {\n    const adj = {};\n    TERMS.forEach(k => { adj[k] = []; });\n    pairs.forEach(([a, b]) => { adj[a].push(b); adj[b].push(a); });\n    const paths = throughBulbs => {\n      const out = [], seen = new Set();\n      const dfs = (cur, path) => {\n        if (cur === 'bat_neg') { out.push(path); return; }\n        seen.add(cur);\n        const next = [...adj[cur]];\n        if (throughBulbs) bulbPairs.forEach(([s, b]) => { if (cur === s) next.push(b); if (cur === b) next.push(s); });\n        next.forEach(n => { if (!seen.has(n)) dfs(n, [...path, n]); });\n        seen.delete(cur);\n      };\n      dfs('bat_pos', ['bat_pos']);\n      return out;\n    };\n    if (paths(false).length) return bulbPairs.map(() => false);\n    const loops = paths(true);\n    const bypassed = (s, b) => pairs.some(([x, y]) => (x === s && y === b) || (x === b && y === s));\n    return bulbPairs.map(([s, b]) => !bypassed(s, b) && loops.some(p => {\n      const i = p.indexOf(s), j = p.indexOf(b);\n      return i >= 0 && j >= 0 && Math.abs(i - j) === 1;\n    }));\n  };\n\n  const target = (Array.isArray(params.target) ? params.target : [])\n    .filter(p => Array.isArray(p) && TERMS.includes(p[0]) && TERMS.includes(p[1]));\n  const askedPairs = guessAbout === 'start' ? pairsOf(startWires()) : target;\n  const key = glowing(askedPairs).every(Boolean) ? 'yes' : 'no';\n\n  // ---------- the said answer ----------\n  useEffect(() => {\n    const isBat = k => k === 'bat_pos' || k === 'bat_neg';\n    const isBulb = k => k.startsWith('bulb');\n    const misrules = [];\n    // A wire from plus and a wire back to minus make a loop, even when both meet the bulb at one contact.\n    const touches = k => askedPairs.some(p => p.includes(k));\n    if (key === 'no' && touches('bat_pos') && touches('bat_neg')) {\n      misrules.push({ says: 'yes', because: 'thinks a wire from the plus end and a wire back to the minus end make a loop, even when both join the bulb at the same contact' });\n    }\n    // One wire from the battery to the bulb is enough.\n    if (askedPairs.some(([a, b]) => (isBat(a) && isBulb(b)) || (isBat(b) && isBulb(a)))) {\n      misrules.push({ says: 'yes', because: 'thinks one wire from the battery to the bulb is enough' });\n    }\n    // Every bulb needs its own wire from the plus end.\n    if (nBulbs === 2 && bulbPairs.some(bp => !askedPairs.some(([a, b]) => (a === 'bat_pos' && bp.includes(b)) || (b === 'bat_pos' && bp.includes(a))))) {\n      misrules.push({ says: 'no', because: 'thinks each bulb needs its own wire from the plus end of the battery' });\n    }\n    const seen = new Set();\n    lumina.answer(key, misrules.filter(m => m.says !== key && !seen.has(m.says) && seen.add(m.says)), ['yes', 'no']);\n  }, []);\n\n  // A prewired end that the asked set-up keeps where it is: fused onto its contact (no handle), so only the ends the\n  // child is meant to move can be picked up.\n  const rawTarget = Array.isArray(params.target) ? params.target : [];\n  const fixedEnd = (i, end) => {\n    const p = Array.isArray(prewired[i]) ? prewired[i] : null, t = Array.isArray(rawTarget[i]) ? rawTarget[i] : null;\n    const j = end === 'start' ? 0 : 1;\n    return !!(p && t && TERMS.includes(p[j]) && p[j] === t[j]);\n  };\n\n  // ---------- state ----------\n  const [wires, setWires] = useState(startWires);\n  const [guess, setGuess] = useState(null); // null | 'yes' | 'no'\n  const [drag, setDrag] = useState(null); // { kind: 'tag' } | { kind: 'wire', i, end, x?, y? }\n  const svgRef = useRef(null);\n\n  const nowPairs = pairsOf(wires);\n  const lit = glowing(nowPairs);\n  const shown = lit.map(l => l && !!guess);\n  const sameSet = (a, b) => {\n    const norm = ps => ps.map(([x, y]) => [x, y].sort().join('|')).sort().join(',');\n    return norm(a) === norm(b);\n  };\n  const loose = wires.some(w => (w.start === 'tray') !== (w.end === 'tray') || w.end === 'gap');\n  const met = guess === key && !loose && sameSet(nowPairs, target);\n\n  const NAMES = {\n    bat_pos: 'the plus end of the battery',\n    bat_neg: 'the minus end of the battery',\n    bulb_side: nBulbs === 2 ? \"the left bulb's side\" : \"the bulb's side\",\n    bulb_base: nBulbs === 2 ? \"the left bulb's bottom\" : \"the bulb's bottom\",\n    bulb2_side: \"the right bulb's side\",\n    bulb2_base: \"the right bulb's bottom\",\n    gap: 'nothing (it stops short of the minus end)',\n    tray: 'the tray',\n  };\n\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({\n      guessTag: guess ? (guess === 'yes' ? 'placed on YES, it lights' : 'placed on NO, it stays dark') : 'not placed yet',\n      wires: wires.map((w, i) => (w.start === 'tray' && w.end === 'tray'\n        ? `Wire ${i + 1}: on the tray`\n        : `Wire ${i + 1}: from ${NAMES[w.start]} to ${NAMES[w.end]}`)),\n      bulbs: nBulbs === 2\n        ? ['left bulb', 'right bulb'].map((n, i) => `${n}: ${shown[i] ? 'glowing' : 'dark'}`)\n        : [`bulb: ${shown[0] ? 'glowing' : 'dark'}`],\n    });\n  }, [wires, guess, met]);\n\n  // ---------- drag ----------\n  const onDown = (d, e) => {\n    if (d.kind === 'tag' && guess) return;\n    if (d.kind === 'wire' && fixedEnd(d.i, d.end)) return;\n    if (d.kind === 'wire' && !guess) return;\n    e.currentTarget.setPointerCapture(e.pointerId);\n    setDrag(d);\n  };\n  const onMove = e => {\n    if (!drag || !svgRef.current) return;\n    const pt = svgPoint(svgRef.current, e);\n    setDrag(d => (d ? { ...d, x: pt.x, y: pt.y } : null));\n  };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const pt = svgPoint(svgRef.current, e);\n    const d = drag;\n    setDrag(null);\n    if (d.kind === 'tag') {\n      if (pt.x < 552 || pt.x > 678) return;\n      const k = pt.y >= 44 && pt.y <= 166 ? 'yes' : pt.y >= 170 && pt.y <= 292 ? 'no' : null;\n      if (k) setGuess(k);\n      return;\n    }\n    let near = null, best = 40;\n    TERMS.forEach(k => {\n      const dist = Math.hypot(T[k].x - pt.x, T[k].y - pt.y);\n      if (dist < best) { best = dist; near = k; }\n    });\n    setWires(ws => ws.map((w, i) => (i === d.i ? { ...w, [d.end]: near || 'tray' } : w)));\n  };\n\n  // Several wire ends on one contact fan out, so each stays tappable.\n  const OFFSETS = [{ x: 0, y: 0 }, { x: 0, y: 36 }, { x: 34, y: 24 }];\n  const endAt = (i, end) => {\n    if (drag && drag.kind === 'wire' && drag.i === i && drag.end === end && drag.x !== undefined) return { x: drag.x, y: drag.y };\n    const k = wires[i][end];\n    if (k === 'tray') return trayPos(i, end);\n    if (k === 'gap') return GAP;\n    if (fixedEnd(i, end)) return { x: T[k].x, y: T[k].y };\n    // Fused ends hold the contact itself; each movable end on that contact fans out after them.\n    let n = 0;\n    wires.forEach((w, j) => ['start', 'end'].forEach(e2 => {\n      if (w[e2] !== k) return;\n      if (fixedEnd(j, e2)) { n++; return; }\n      if (j < i || (j === i && e2 === 'start' && end === 'end')) n++;\n    }));\n    if (wires.some((w, j) => ['start', 'end'].some(e2 => w[e2] === k && fixedEnd(j, e2)))) n = Math.max(n, 1);\n    const o = OFFSETS[Math.min(n, 2)];\n    return { x: T[k].x + o.x, y: T[k].y + o.y };\n  };\n\n  // ---------- pictures ----------\n  const terminal = (k, label, lx, ly, anchor) => (\n    <g key={k}>\n      <circle id={'term-' + k.replace('_', '-')} cx={T[k].x} cy={T[k].y} r=\"18\" fill=\"rgba(15,23,42,0.6)\" stroke=\"#64748b\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n      <circle cx={T[k].x} cy={T[k].y} r=\"7\" fill=\"#94a3b8\" stroke=\"#e2e8f0\" strokeWidth=\"2\" />\n      {label && <text x={T[k].x + lx} y={T[k].y + ly} textAnchor={anchor || 'middle'} fill=\"#cbd5e1\" fontSize=\"15\" fontWeight=\"600\">{label}</text>}\n    </g>\n  );\n\n  const bulbPic = (cx, i) => {\n    const on = shown[i];\n    const s = i === 0 ? 'bulb' : 'bulb2';\n    return (\n      <g key={'bulb' + i}>\n        {on && <circle cx={cx} cy=\"100\" r=\"72\" fill=\"url(#glow)\" />}\n        <path d={`M ${cx - 38} 100 C ${cx - 38} 52, ${cx + 38} 52, ${cx + 38} 100 C ${cx + 38} 124, ${cx + 20} 136, ${cx + 18} 152 L ${cx - 18} 152 C ${cx - 20} 136, ${cx - 38} 124, ${cx - 38} 100 Z`}\n          fill={on ? '#fef9c3' : 'rgba(148,163,184,0.12)'} stroke={on ? '#facc15' : '#64748b'} strokeWidth=\"2.5\" />\n        <path d={`M ${cx - 10} 152 L ${cx - 8} 104 L ${cx - 3} 94 L ${cx + 3} 94 L ${cx + 8} 104 L ${cx + 10} 152`} fill=\"none\" stroke={on ? '#f59e0b' : '#64748b'} strokeWidth=\"2\" strokeLinecap=\"round\" />\n        <rect x={cx - 18} y=\"152\" width=\"36\" height=\"34\" rx=\"3\" fill=\"#94a3b8\" stroke=\"#475569\" strokeWidth=\"1.5\" />\n        {[162, 172].map(y => <line key={y} x1={cx - 18} y1={y} x2={cx + 18} y2={y} stroke=\"#475569\" strokeWidth=\"2\" />)}\n        <path d={`M ${cx - 9} 186 L ${cx + 9} 186 L ${cx + 5} 196 L ${cx - 5} 196 Z`} fill=\"#cbd5e1\" stroke=\"#475569\" strokeWidth=\"1\" />\n        {/* leads from the side of the metal base and from the tip to the two contacts */}\n        <line x1={cx - 18} y1=\"180\" x2={T[s + '_side'].x} y2={T[s + '_side'].y} stroke=\"#94a3b8\" strokeWidth=\"3\" />\n        <line x1={cx} y1=\"196\" x2={T[s + '_base'].x} y2={T[s + '_base'].y} stroke=\"#94a3b8\" strokeWidth=\"3\" />\n        {nBulbs === 2 && <text x={cx} y=\"40\" textAnchor=\"middle\" fill=\"#cbd5e1\" fontSize=\"15\" fontWeight=\"600\">{i === 0 ? 'left' : 'right'}</text>}\n      </g>\n    );\n  };\n\n  const wirePath = (a, b, sag) => `M ${a.x} ${a.y} Q ${(a.x + b.x) / 2} ${(a.y + b.y) / 2 + sag} ${b.x} ${b.y}`;\n  // A fused end: a solid clip on the contact in the wire's colour, nothing to grab.\n  const fused = (i, end, p) => (\n    <g key={i + end + 'fused'} id={`wire${i + 1}-${end}-fixed`} transform={`translate(${p.x}, ${p.y})`} style={{ pointerEvents: 'none' }}>\n      <rect x=\"-11\" y=\"-11\" width=\"22\" height=\"22\" rx=\"5\" fill={WIRE_COLORS[i]} stroke=\"#0f172a\" strokeWidth=\"2.5\" />\n      <circle r=\"4\" fill=\"#94a3b8\" stroke=\"#0f172a\" strokeWidth=\"1.5\" />\n    </g>\n  );\n  // An end that touches nothing shows bare copper strands past its handle.\n  const bare = p => (\n    <g key=\"bare\" transform={`translate(${p.x}, ${p.y})`} style={{ pointerEvents: 'none' }}>\n      {[-6, 0, 6].map(d => <line key={d} x1=\"-10\" y1=\"10\" x2={-22 + d} y2={24 - d} stroke=\"#d97706\" strokeWidth=\"2.5\" strokeLinecap=\"round\" />)}\n    </g>\n  );\n  const handle = (i, end, p) => (\n    <g key={i + end} id={`wire${i + 1}-${end}`} onPointerDown={e => onDown({ kind: 'wire', i, end }, e)} onPointerUp={onUp}\n      onPointerCancel={() => setDrag(null)} opacity={guess ? 1 : 0.55}\n      style={{ cursor: guess ? 'grab' : 'default', touchAction: 'none' }} transform={`translate(${p.x}, ${p.y})`}>\n      <circle r=\"24\" fill=\"transparent\" />\n      <circle r=\"12\" fill={WIRE_COLORS[i]} stroke=\"#ffffff\" strokeWidth=\"2.5\" />\n      <circle r=\"4\" fill=\"#ffffff\" />\n    </g>\n  );\n\n  const tagAt = () => {\n    if (drag && drag.kind === 'tag' && drag.x !== undefined) return { x: drag.x, y: drag.y };\n    if (guess === 'yes') return { x: 616, y: 132 };\n    if (guess === 'no') return { x: 616, y: 258 };\n    return { x: 616, y: 346 };\n  };\n  const slot = (k, y, big, small) => (\n    <g key={k}>\n      <rect id={'slot-' + k} x=\"560\" y={y} width=\"112\" height=\"116\" rx=\"12\" fill=\"rgba(15,23,42,0.5)\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n      <text x=\"616\" y={y + 28} textAnchor=\"middle\" fill=\"#e2e8f0\" fontSize=\"20\" fontWeight=\"700\">{big}</text>\n      <text x=\"616\" y={y + 50} textAnchor=\"middle\" fill=\"#cbd5e1\" fontSize=\"14\">{small}</text>\n    </g>\n  );\n  const tp = tagAt();\n  const tagMoving = drag && drag.kind === 'tag' && drag.x !== undefined;\n\n  return (\n    <Panel title=\"Light the Bulb\" caption=\"Drag the guess tag to YES or NO first. Then drag the wire ends onto the dots.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <radialGradient id=\"glow\" cx=\"50%\" cy=\"50%\" r=\"50%\">\n            <stop offset=\"0%\" stopColor=\"#fef08a\" stopOpacity=\"0.85\" />\n            <stop offset=\"45%\" stopColor=\"#eab308\" stopOpacity=\"0.4\" />\n            <stop offset=\"100%\" stopColor=\"#ca8a04\" stopOpacity=\"0\" />\n          </radialGradient>\n        </defs>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n\n        {/* battery */}\n        <rect x=\"58\" y=\"74\" width=\"32\" height=\"14\" rx=\"3\" fill=\"#cbd5e1\" stroke=\"#64748b\" strokeWidth=\"1.5\" />\n        <rect x=\"40\" y=\"86\" width=\"68\" height=\"200\" rx=\"10\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <rect x=\"40\" y=\"86\" width=\"68\" height=\"56\" rx=\"8\" fill=\"#b45309\" />\n        <text x=\"74\" y=\"124\" textAnchor=\"middle\" fill=\"#ffffff\" fontSize=\"30\" fontWeight=\"700\">+</text>\n        <text x=\"74\" y=\"270\" textAnchor=\"middle\" fill=\"#ffffff\" fontSize=\"34\" fontWeight=\"700\">−</text>\n        <line x1=\"108\" y1=\"110\" x2={T.bat_pos.x} y2={T.bat_pos.y} stroke=\"#94a3b8\" strokeWidth=\"3\" />\n        <line x1=\"108\" y1=\"270\" x2={T.bat_neg.x} y2={T.bat_neg.y} stroke=\"#94a3b8\" strokeWidth=\"3\" />\n\n        {BULB_CX.map((cx, i) => bulbPic(cx, i))}\n\n        {/* wire tray */}\n        <rect x=\"190\" y=\"292\" width=\"340\" height=\"100\" rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n\n        {/* contacts */}\n        {terminal('bat_pos', '+', 0, -28)}\n        {terminal('bat_neg', '−', 0, 40)}\n        {BULB_CX.map((_, i) => {\n          const s = i === 0 ? 'bulb' : 'bulb2';\n          return (\n            <g key={'c' + i}>\n              {terminal(s + '_side', 'side', -26, 5, 'end')}\n              {terminal(s + '_base', 'bottom', 26, 5, 'start')}\n            </g>\n          );\n        })}\n\n        {/* the guess */}\n        <text x=\"616\" y=\"30\" textAnchor=\"middle\" fill=\"#cbd5e1\" fontSize=\"15\" fontWeight=\"600\">Will it light?</text>\n        {slot('yes', 44, 'YES', 'it lights')}\n        {slot('no', 172, 'NO', 'it stays dark')}\n\n        {/* wires */}\n        {wires.map((w, i) => {\n          const a = endAt(i, 'start'), b = endAt(i, 'end');\n          return (\n            <g key={'w' + i}>\n              <path d={wirePath(a, b, i === 1 ? -18 : 18)} fill=\"none\" stroke={WIRE_COLORS[i]} strokeWidth=\"5\" strokeLinecap=\"round\" opacity={guess ? 1 : 0.7} />\n              {/* an end fanned out beside a shared contact keeps a short lead to that contact, so it reads as joined */}\n              {[['start', a], ['end', b]].map(([e2, p]) => {\n                const k = w[e2];\n                return T[k] && Math.hypot(T[k].x - p.x, T[k].y - p.y) > 2 && !(drag && drag.kind === 'wire' && drag.i === i && drag.end === e2)\n                  ? <line key={e2} x1={T[k].x} y1={T[k].y} x2={p.x} y2={p.y} stroke={WIRE_COLORS[i]} strokeWidth=\"5\" strokeLinecap=\"round\" pointerEvents=\"none\" />\n                  : null;\n              })}\n              {w.start === 'gap' && bare(a)}\n              {w.end === 'gap' && bare(b)}\n              {fixedEnd(i, 'start') ? fused(i, 'start', a) : handle(i, 'start', a)}\n              {fixedEnd(i, 'end') ? fused(i, 'end', b) : handle(i, 'end', b)}\n            </g>\n          );\n        })}\n\n        <g id=\"guess-tag\" onPointerDown={e => onDown({ kind: 'tag' }, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}\n          style={{ cursor: guess ? 'default' : 'grab', touchAction: 'none', transform: `translate(${tp.x}px, ${tp.y}px)`, transition: tagMoving ? 'none' : 'transform 0.3s ease-out' }}>\n          <rect x=\"-46\" y=\"-26\" width=\"92\" height=\"52\" rx=\"10\" fill={tagMoving ? '#334155' : '#1e293b'} stroke=\"#818cf8\" strokeWidth=\"3\" />\n          <text x=\"-14\" y=\"10\" textAnchor=\"middle\" fontSize=\"28\">💡</text>\n          <text x=\"18\" y=\"11\" textAnchor=\"middle\" fill=\"#e2e8f0\" fontSize=\"28\" fontWeight=\"700\">?</text>\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "bulbs": 1,
+    "wires": 1,
+    "target": [
+     [
+      "bat_pos",
+      "bulb_side"
+     ]
+    ]
+   },
+   "ask": "Guess first: if one wire joins the plus end of the battery to the bulb's side, will the bulb light, yes or no? Then connect it.",
+   "goal": "The tag is on NO and the one wire runs from the plus end to the bulb's side.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#guess-tag",
+     "to": "#slot-no"
+    },
+    {
+     "do": "drag",
+     "target": "#wire1-start",
+     "to": "#term-bat-pos"
+    },
+    {
+     "do": "drag",
+     "target": "#wire1-end",
+     "to": "#term-bulb-side"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#guess-tag",
+     "to": "#slot-yes"
+    },
+    {
+     "do": "drag",
+     "target": "#wire1-start",
+     "to": "#term-bat-pos"
+    },
+    {
+     "do": "drag",
+     "target": "#wire1-end",
+     "to": "#term-bulb-side"
+    }
+   ],
+   "scene": {
+    "guessTag": "not placed yet",
+    "wires": [
+     "Wire 1: on the tray"
+    ],
+    "bulbs": [
+     "bulb: dark"
+    ]
+   },
+   "proofScene": {
+    "guessTag": "placed on NO, it stays dark",
+    "wires": [
+     "Wire 1: from the plus end of the battery to the bulb's side"
+    ],
+    "bulbs": [
+     "bulb: dark"
+    ]
+   },
+   "missScene": {
+    "guessTag": "placed on YES, it lights",
+    "wires": [
+     "Wire 1: from the plus end of the battery to the bulb's side"
+    ],
+    "bulbs": [
+     "bulb: dark"
+    ]
+   },
+   "spoken": {
+    "answer": "no",
+    "misrules": [
+     {
+      "says": "yes",
+      "because": "thinks one wire from the battery to the bulb is enough"
+     }
+    ],
+    "choices": [
+     "yes",
+     "no"
+    ]
+   }
+  },
+  {
+   "params": {
+    "bulbs": 1,
+    "wires": 2,
+    "target": [
+     [
+      "bat_pos",
+      "bulb_side"
+     ],
+     [
+      "bulb_base",
+      "bat_neg"
+     ]
+    ]
+   },
+   "ask": "Guess first: if one wire joins the plus end to the bulb's side and another joins the bulb's bottom to the minus end, will the bulb light, yes or no? Then connect them.",
+   "goal": "The tag is on YES and the wires run plus end to the bulb's side and the bulb's bottom to the minus end: the bulb glows.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#guess-tag",
+     "to": "#slot-yes"
+    },
+    {
+     "do": "drag",
+     "target": "#wire1-start",
+     "to": "#term-bat-pos"
+    },
+    {
+     "do": "drag",
+     "target": "#wire1-end",
+     "to": "#term-bulb-side"
+    },
+    {
+     "do": "drag",
+     "target": "#wire2-start",
+     "to": "#term-bulb-base"
+    },
+    {
+     "do": "drag",
+     "target": "#wire2-end",
+     "to": "#term-bat-neg"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#guess-tag",
+     "to": "#slot-yes"
+    },
+    {
+     "do": "drag",
+     "target": "#wire1-start",
+     "to": "#term-bat-pos"
+    },
+    {
+     "do": "drag",
+     "target": "#wire1-end",
+     "to": "#term-bulb-side"
+    },
+    {
+     "do": "drag",
+     "target": "#wire2-start",
+     "to": "#term-bulb-base"
+    },
+    {
+     "do": "drag",
+     "target": "#wire2-end",
+     "to": "#term-bat-pos"
+    }
+   ],
+   "scene": {
+    "guessTag": "not placed yet",
+    "wires": [
+     "Wire 1: on the tray",
+     "Wire 2: on the tray"
+    ],
+    "bulbs": [
+     "bulb: dark"
+    ]
+   },
+   "proofScene": {
+    "guessTag": "placed on YES, it lights",
+    "wires": [
+     "Wire 1: from the plus end of the battery to the bulb's side",
+     "Wire 2: from the bulb's bottom to the minus end of the battery"
+    ],
+    "bulbs": [
+     "bulb: glowing"
+    ]
+   },
+   "missScene": {
+    "guessTag": "placed on YES, it lights",
+    "wires": [
+     "Wire 1: from the plus end of the battery to the bulb's side",
+     "Wire 2: from the bulb's bottom to the plus end of the battery"
+    ],
+    "bulbs": [
+     "bulb: dark"
+    ]
+   },
+   "spoken": {
+    "answer": "yes",
+    "choices": [
+     "yes",
+     "no"
+    ]
+   }
+  },
+  {
+   "params": {
+    "bulbs": 1,
+    "wires": 2,
+    "prewired": [
+     [
+      "bat_pos",
+      "bulb_side"
+     ],
+     null
+    ],
+    "target": [
+     [
+      "bat_pos",
+      "bulb_side"
+     ],
+     [
+      "bulb_base",
+      "bat_pos"
+     ]
+    ]
+   },
+   "ask": "One wire already joins the plus end to the bulb's side. Guess first: if the other wire joins the bulb's bottom to the plus end too, will the bulb light, yes or no? Then connect it.",
+   "goal": "The tag is on NO and both wires run from the plus end, one to each bulb contact: the bulb stays dark.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#guess-tag",
+     "to": "#slot-no"
+    },
+    {
+     "do": "drag",
+     "target": "#wire2-start",
+     "to": "#term-bulb-base"
+    },
+    {
+     "do": "drag",
+     "target": "#wire2-end",
+     "to": "#term-bat-pos"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#guess-tag",
+     "to": "#slot-yes"
+    },
+    {
+     "do": "drag",
+     "target": "#wire2-start",
+     "to": "#term-bulb-base"
+    },
+    {
+     "do": "drag",
+     "target": "#wire2-end",
+     "to": "#term-bat-pos"
+    }
+   ],
+   "scene": {
+    "guessTag": "not placed yet",
+    "wires": [
+     "Wire 1: from the plus end of the battery to the bulb's side",
+     "Wire 2: on the tray"
+    ],
+    "bulbs": [
+     "bulb: dark"
+    ]
+   },
+   "proofScene": {
+    "guessTag": "placed on NO, it stays dark",
+    "wires": [
+     "Wire 1: from the plus end of the battery to the bulb's side",
+     "Wire 2: from the bulb's bottom to the plus end of the battery"
+    ],
+    "bulbs": [
+     "bulb: dark"
+    ]
+   },
+   "missScene": {
+    "guessTag": "placed on YES, it lights",
+    "wires": [
+     "Wire 1: from the plus end of the battery to the bulb's side",
+     "Wire 2: from the bulb's bottom to the plus end of the battery"
+    ],
+    "bulbs": [
+     "bulb: dark"
+    ]
+   },
+   "spoken": {
+    "answer": "no",
+    "misrules": [
+     {
+      "says": "yes",
+      "because": "thinks one wire from the battery to the bulb is enough"
+     }
+    ],
+    "choices": [
+     "yes",
+     "no"
+    ]
+   }
+  },
+  {
+   "params": {
+    "bulbs": 1,
+    "wires": 2,
+    "prewired": [
+     [
+      "bat_pos",
+      "bulb_side"
+     ],
+     [
+      "bulb_side",
+      "gap"
+     ]
+    ],
+    "target": [
+     [
+      "bat_pos",
+      "bulb_side"
+     ],
+     [
+      "bulb_side",
+      "bat_neg"
+     ]
+    ]
+   },
+   "ask": "One wire end stops short of the minus end. Guess first: if you move that loose end onto the minus end, will the bulb light, yes or no? Then move it.",
+   "goal": "The tag is on NO and the loose end is moved onto the minus end. Both wires meet the bulb at its side, so the loop goes from plus to minus without running through the bulb, and the bulb stays dark.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#guess-tag",
+     "to": "#slot-no"
+    },
+    {
+     "do": "drag",
+     "target": "#wire2-end",
+     "to": "#term-bat-neg"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#guess-tag",
+     "to": "#slot-yes"
+    },
+    {
+     "do": "drag",
+     "target": "#wire2-end",
+     "to": "#term-bat-neg"
+    }
+   ],
+   "scene": {
+    "guessTag": "not placed yet",
+    "wires": [
+     "Wire 1: from the plus end of the battery to the bulb's side",
+     "Wire 2: from the bulb's side to nothing (it stops short of the minus end)"
+    ],
+    "bulbs": [
+     "bulb: dark"
+    ]
+   },
+   "proofScene": {
+    "guessTag": "placed on NO, it stays dark",
+    "wires": [
+     "Wire 1: from the plus end of the battery to the bulb's side",
+     "Wire 2: from the bulb's side to the minus end of the battery"
+    ],
+    "bulbs": [
+     "bulb: dark"
+    ]
+   },
+   "missScene": {
+    "guessTag": "placed on YES, it lights",
+    "wires": [
+     "Wire 1: from the plus end of the battery to the bulb's side",
+     "Wire 2: from the bulb's side to the minus end of the battery"
+    ],
+    "bulbs": [
+     "bulb: dark"
+    ]
+   },
+   "spoken": {
+    "answer": "no",
+    "misrules": [
+     {
+      "says": "yes",
+      "because": "thinks a wire from the plus end and a wire back to the minus end make a loop, even when both join the bulb at the same contact"
+     }
+    ],
+    "choices": [
+     "yes",
+     "no"
+    ]
+   }
+  },
+  {
+   "params": {
+    "bulbs": 2,
+    "wires": 3,
+    "target": [
+     [
+      "bat_pos",
+      "bulb_side"
+     ],
+     [
+      "bulb_base",
+      "bulb2_side"
+     ],
+     [
+      "bulb2_base",
+      "bat_neg"
+     ]
+    ]
+   },
+   "ask": "Guess first: if the plus end joins the left bulb's side, the left bulb's bottom joins the right bulb's side, and the right bulb's bottom joins the minus end, will the bulbs light, yes or no? Then connect them.",
+   "goal": "The tag is on YES and the three wires make one loop through both bulbs: both glow.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#guess-tag",
+     "to": "#slot-yes"
+    },
+    {
+     "do": "drag",
+     "target": "#wire1-start",
+     "to": "#term-bat-pos"
+    },
+    {
+     "do": "drag",
+     "target": "#wire1-end",
+     "to": "#term-bulb-side"
+    },
+    {
+     "do": "drag",
+     "target": "#wire2-start",
+     "to": "#term-bulb-base",
+     "shot": "half-wired"
+    },
+    {
+     "do": "drag",
+     "target": "#wire2-end",
+     "to": "#term-bulb2-side"
+    },
+    {
+     "do": "drag",
+     "target": "#wire3-start",
+     "to": "#term-bulb2-base"
+    },
+    {
+     "do": "drag",
+     "target": "#wire3-end",
+     "to": "#term-bat-neg"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#guess-tag",
+     "to": "#slot-no"
+    },
+    {
+     "do": "drag",
+     "target": "#wire1-start",
+     "to": "#term-bat-pos"
+    },
+    {
+     "do": "drag",
+     "target": "#wire1-end",
+     "to": "#term-bulb-side"
+    },
+    {
+     "do": "drag",
+     "target": "#wire2-start",
+     "to": "#term-bulb-base"
+    },
+    {
+     "do": "drag",
+     "target": "#wire2-end",
+     "to": "#term-bulb2-side"
+    },
+    {
+     "do": "drag",
+     "target": "#wire3-start",
+     "to": "#term-bulb2-base"
+    },
+    {
+     "do": "drag",
+     "target": "#wire3-end",
+     "to": "#term-bat-neg"
+    }
+   ],
+   "scene": {
+    "guessTag": "not placed yet",
+    "wires": [
+     "Wire 1: on the tray",
+     "Wire 2: on the tray",
+     "Wire 3: on the tray"
+    ],
+    "bulbs": [
+     "left bulb: dark",
+     "right bulb: dark"
+    ]
+   },
+   "proofScene": {
+    "guessTag": "placed on YES, it lights",
+    "wires": [
+     "Wire 1: from the plus end of the battery to the left bulb's side",
+     "Wire 2: from the left bulb's bottom to the right bulb's side",
+     "Wire 3: from the right bulb's bottom to the minus end of the battery"
+    ],
+    "bulbs": [
+     "left bulb: glowing",
+     "right bulb: glowing"
+    ]
+   },
+   "missScene": {
+    "guessTag": "placed on NO, it stays dark",
+    "wires": [
+     "Wire 1: from the plus end of the battery to the left bulb's side",
+     "Wire 2: from the left bulb's bottom to the right bulb's side",
+     "Wire 3: from the right bulb's bottom to the minus end of the battery"
+    ],
+    "bulbs": [
+     "left bulb: glowing",
+     "right bulb: glowing"
+    ]
+   },
+   "spoken": {
+    "answer": "yes",
+    "misrules": [
+     {
+      "says": "no",
+      "because": "thinks each bulb needs its own wire from the plus end of the battery"
+     }
+    ],
+    "choices": [
+     "yes",
+     "no"
+    ]
+   }
+  }
+ ]
+}

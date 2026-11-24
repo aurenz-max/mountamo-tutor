@@ -50,7 +50,8 @@ function Display({ params, lumina }) {
     // A blank only on the left: 3, blank, 5 writes no number in the tens place, so it is not 35.
     const firstDigit = dials.findIndex((d) => d >= 0);
     const gapAfterDigit = firstDigit >= 0 && dials.slice(firstDigit).some((d) => d < 0);
-    lumina.goal(written === key && !gapAfterDigit);
+    // A zero to the left of the first non-zero digit (0, 3, 5) still writes 35: it holds no place, so it is accepted.
+    lumina.goal(written.replace(/^0+(?=\d)/, '') === key && !gapAfterDigit);
     lumina.scene({
       blocksOnTheMat: { thousandsCubes: th, hundredsFlats: hu, tensRods: te, onesCubes: on },
       blocksAreSortedIntoColumns: false,

@@ -6,7 +6,7 @@ function Display({ params, lumina }) {
   const num = (v, d) => Number(v) || d;
   const firstParts = num(params.firstParts, 4), factor = num(params.factor, 2);
   const direction = params.direction === 'bigger' ? 'bigger' : 'smaller';
-  const start = num(params.startParts, firstParts), MIN = 1, MAX = 12;
+  const start = num(params.startParts, firstParts), MIN = 1, MAX = 16;
   const [parts, setParts] = useState(start);
 
   // Smaller pieces need more parts; bigger pieces need fewer.

@@ -47,7 +47,10 @@ function Display({ params, lumina }) {
 
   const spinTo = (h) => (p) => {
     const a = (Math.atan2(-(p.y - EY), p.x - EX) * 180) / Math.PI;
-    setRot(norm(a - h.at));
+    const next = norm(a - h.at);
+    // With the arrow shown, Earth turns only the arrow's way (counterclockwise), as the real Earth never turns back.
+    if (showSpin) setRot((r) => { const d = norm(next - r); return d > 0 && d <= 180 ? next : r; });
+    else setRot(next);
   };
 
   // Land shapes on Earth, as [angle, distance from centre] points, turned with Earth.
@@ -60,10 +63,10 @@ function Display({ params, lumina }) {
 
   const spots = [];
   for (let a = 0; a < 360; a += 30) spots.push({ a, ...pt(a, R) });
-  const arrowFrom = pt(35, R + 26), arrowTo = pt(60, R + 26);
+  const arrowFrom = pt(-55, R + 28), arrowTo = pt(60, R + 28);
 
   return (
-    <Panel title="Spinning Earth" caption="Drag a house to spin Earth.">
+    <Panel title="Spinning Earth" caption={showSpin ? "Drag a house to spin Earth the way the arrow turns." : "Drag a house to spin Earth."}>
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
         <rect width={W} height={H} fill="#0f172a" />
         <circle cx="-70" cy={EY} r="140" fill="#fbbf24" stroke="#fde68a" strokeWidth="3" />
@@ -85,8 +88,8 @@ function Display({ params, lumina }) {
         <circle cx={EX} cy={EY} r="5" fill="#e2e8f0" />
 
         {showSpin && (
-          <path id="spin-arrow" d={'M ' + arrowFrom.x + ' ' + arrowFrom.y + ' A ' + (R + 26) + ' ' + (R + 26) + ' 0 0 0 ' + arrowTo.x + ' ' + arrowTo.y}
-            fill="none" stroke="#22d3ee" strokeWidth="3.5" markerEnd="url(#spin-head)" />
+          <path id="spin-arrow" d={'M ' + arrowFrom.x + ' ' + arrowFrom.y + ' A ' + (R + 28) + ' ' + (R + 28) + ' 0 0 0 ' + arrowTo.x + ' ' + arrowTo.y}
+            fill="none" stroke="#22d3ee" strokeWidth="5" markerEnd="url(#spin-head)" />
         )}
 
         {spots.map((s) => <circle key={s.a} id={'spot-' + s.a} cx={s.x} cy={s.y} r="1" fill="transparent" pointerEvents="none" />)}

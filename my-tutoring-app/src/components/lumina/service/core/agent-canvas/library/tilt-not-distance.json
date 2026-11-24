@@ -1,0 +1,459 @@
+{
+ "id": "tilt-not-distance",
+ "title": "Tilted Planet",
+ "serves": {
+  "grades": [
+   "5"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "place",
+   "experiment"
+  ],
+  "mechanism": "seasons come from axis tilt",
+  "summary": "The learner sets Earth's place on its orbit and the lean of its axis to make summer or winter in each half, which shows that seasons come from tilt and not distance from the Sun."
+ },
+ "request": {
+  "topic": "What causes the seasons: Earth's tilted axis, not its distance from the Sun",
+  "grade": "grade 5",
+  "objective": "Set a planet's place on its nearly round path and the tilt of its axis to make summer or winter in the north or the south, and say whether tilt or distance makes the season, knowing that the season comes from which way the axis leans toward the Sun and not from how near the Sun the planet is (5-ESS1-2)."
+ },
+ "source": "// Tilt, not distance (5-ESS1-2). A view from straight above the planet's path: the Sun near the middle, the planet\n// on a nearly round path (a real Earth path is only 3 percent off round, drawn true), and the planet drawn as a globe\n// seen from above its north side, with the half that faces the Sun lit. Its axis is a stick through the globe: seen\n// from above, a tilted axis shows as a stick leaning one way, with the north end (N cap) on top and the south end (S,\n// dashed) underneath; the more the tilt, the longer the stick looks. With no tilt the stick points straight at you and\n// only the N cap shows, in the middle of the globe. The axis keeps its direction in space as the planet moves.\n// The north has summer when the north end leans toward the Sun (the N cap sits over the lit half): the north is then\n// in sunlight all day. Nothing on the picture names a season.\n//\n// Angles are degrees clockwise from the top of the picture (12 o'clock = 0, 3 o'clock = 90).\n// params.planet: 'earth' | 'zed' (another planet, drawn red) | 'oval' (another, drawn green); params.tilt: start tilt (0-60);\n// params.lean: the start direction the north end leans; params.axis: 'fixed' (the child moves the planet only),\n// 'free' (the child drags the N cap to tilt and turn the axis), 'turn' (the child turns the axis, its tilt stays);\n// params.start: the planet's start angle on its path; params.ecc: how far the path is off round (0, 0.017, or up to\n// 0.3 for a stretched path, drawn without closest/farthest marks); params.closest: the angle of the path's closest spot\n// (with ecc > 0); params.goal: 'northSummer' | 'northWinter' | 'southSummer' | 'coldest' (the planet at its farthest\n// spot); params.said: 'cause' (tilt or distance: distance only for a fixed no-tilt planet on a stretched path), or\n// { place: 'north', at: 'closest' | 'southSummer' } (summer or winter in the north there).\nfunction Display({ params, lumina }) {\n  const planet = params?.planet === 'zed' || params?.planet === 'oval' ? params.planet : 'earth';\n  const name = planet === 'earth' ? 'Earth' : 'the planet';\n  const axisMode = params?.axis === 'free' || params?.axis === 'turn' ? params.axis : 'fixed';\n  const tilt0 = Math.max(0, Math.min(60, Number(params?.tilt) || 0));\n  const lean0 = Number(params?.lean) || 0;\n  const start = Number(params?.start) || 0;\n  const ecc = Math.max(0, Math.min(0.3, Number(params?.ecc) || 0));\n  const stretched = ecc > 0.05;\n  const closest = Number(params?.closest) || 0;\n  const goalKind = ['northSummer', 'northWinter', 'southSummer', 'coldest'].includes(params?.goal) ? params.goal : 'northSummer';\n  const said = params?.said || 'cause';\n\n  const norm = (a) => ((a % 360) + 360) % 360;\n  const apart = (a, b) => { const d = Math.abs(norm(a) - norm(b)); return d > 180 ? 360 - d : d; };\n  const rad = (d) => (d * Math.PI) / 180;\n\n  const A = 150; // the path's size: the same on every problem\n  const R = 34; // the globe\n  const L = 90; // the axis stick's length from the centre, before it is seen from above\n  const MAXTILT = 60;\n  const TOL = 20; // the north end leans within 20 degrees of the Sun (or of straight away from it)\n  const capReach = axisMode === 'free' ? L * Math.sin(rad(MAXTILT)) : L * Math.sin(rad(tilt0));\n  const margin = Math.max(R + 12, capReach + 24) + 10;\n  const dir = (a) => ({ x: Math.sin(rad(a)), y: -Math.cos(rad(a)) });\n  const dist = (a) => (A * (1 - ecc * ecc)) / (1 + ecc * Math.cos(rad(a - closest)));\n  // The picture is sized to the path: a stretched path puts the Sun off centre.\n  let minX = 0, maxX = 0, minY = 0, maxY = 0;\n  for (let a = 0; a < 360; a += 3) {\n    const d = dir(a), r = dist(a);\n    minX = Math.min(minX, r * d.x); maxX = Math.max(maxX, r * d.x); minY = Math.min(minY, r * d.y); maxY = Math.max(maxY, r * d.y);\n  }\n  const W = 680, H = Math.round(maxY - minY + 2 * margin), SX = W / 2 - (minX + maxX) / 2, SY = margin - minY;\n  const onPath = (a) => { const d = dir(a), r = dist(a); return { x: SX + r * d.x, y: SY + r * d.y }; };\n  const clock = (a) => {\n    const h = norm(a) / 30;\n    const near = Math.round(h);\n    const nm = (n) => String(((n + 11) % 12) + 1);\n    if (Math.abs(h - near) * 30 <= 7.5) return nm(near) + \" o'clock\";\n    return 'between ' + nm(Math.floor(h)) + ' and ' + nm(Math.floor(h) + 1) + \" o'clock\";\n  };\n\n  const [pos, setPos] = useState(norm(start));\n  const [axis, setAxis] = useState({ tilt: tilt0, lean: norm(lean0) });\n  const [held, setHeld] = useState(false);\n  const svgRef = useRef(null);\n\n  // Season in the north for an axis and a place on the path: the Sun is straight back along the path angle.\n  const northSeason = (ax, at) => {\n    if (ax.tilt < 1) return 'none';\n    return apart(ax.lean, at + 180) < 90 ? 'summer' : 'winter';\n  };\n\n  // The said answer, from params only.\n  useEffect(() => {\n    if (said === 'cause') {\n      // A planet with no tilt that the child cannot tilt, on a stretched path: only the distance changes over its year.\n      if (tilt0 < 1 && axisMode === 'fixed' && stretched) {\n        lumina.answer('distance', [{ says: 'tilt', because: 'thinks seasons always come from tilt, even on a planet with no tilt' }], ['tilt', 'distance']);\n        return;\n      }\n      lumina.answer('tilt', [{ says: 'distance', because: 'thinks summer comes when the planet is closer to the Sun' }], ['tilt', 'distance']);\n      return;\n    }\n    const startAxis = { tilt: tilt0, lean: norm(lean0) };\n    // Where the question puts the planet: its closest spot, or where the south end leans toward the Sun.\n    const at = said.at === 'southSummer' ? norm(startAxis.lean) : norm(closest);\n    const key = northSeason(startAxis, at);\n    // The misrule reads the season off the distance: near the closest spot it is summer, near the farthest winter.\n    const byDistance = ecc > 0 ? (apart(at, closest) < 90 ? 'summer' : 'winter') : null;\n    const misrules = byDistance\n      ? [{\n        says: byDistance,\n        because: said.at === 'southSummer'\n          ? 'thinks the planet is closest to the Sun there, so it is ' + byDistance + ' everywhere on it'\n          : 'thinks summer comes when the planet is closest to the Sun',\n      }]\n      : [];\n    lumina.answer(key, misrules.filter((m) => m.says !== key), ['summer', 'winter']);\n  }, []);\n\n  const earth = onPath(pos);\n  const sunDir = norm(pos + 180);\n  const leanOk = (want) => axis.tilt >= 10 && apart(axis.lean, want) <= TOL;\n  // coldest: the planet sits within 12 degrees of its farthest spot (a tighter window, so one random drop rarely lands it).\n  const met = goalKind === 'coldest' ? apart(pos, closest + 180) <= 12\n    : goalKind === 'northSummer' ? leanOk(sunDir) : leanOk(pos); // northWinter and southSummer: north end leans away\n\n  useEffect(() => {\n    lumina.goal(met);\n    const tiltWords = axis.tilt < 1 ? 'no tilt: the axis points straight up out of the path'\n      : axis.tilt < 35 ? 'a small tilt' : 'a large tilt';\n    const nearMark = ecc > 0\n      ? (apart(pos, closest) <= 20 ? ', at the closest spot' : apart(pos, closest + 180) <= 20 ? ', at the farthest spot' : '')\n      : '';\n    lumina.scene({\n      view: 'from straight above the path: the Sun ' + (stretched ? 'well off the middle' : 'near the middle') + ', ' + name + ' on its path around it; sizes not to scale',\n      planet: planet === 'zed' ? 'a red planet, not Earth' : planet === 'oval' ? 'a green planet, not Earth' : 'Earth',\n      path: stretched\n        ? 'stretched: much nearer the Sun at ' + clock(closest) + ' and much farther at ' + clock(closest + 180) + '; no marks on it'\n        : ecc > 0\n          ? 'nearly round: a closest spot at ' + clock(closest) + ' and a farthest spot at ' + clock(closest + 180) + ', only a little nearer and farther'\n          : 'round: the same distance from the Sun all the way round',\n      planetOnPath: clock(pos) + nearMark,\n      sunSeenFromPlanet: 'toward ' + clock(sunDir),\n      litHalf: 'the half of the globe that faces the Sun',\n      axis: axis.tilt < 1 ? tiltWords : tiltWords + '; the north end leans toward ' + clock(axis.lean) + ', the south end the other way',\n      axisControl: axisMode === 'fixed' ? 'the axis is fixed; it keeps pointing the same way as the planet moves'\n        : axisMode === 'turn' ? 'the child can turn the axis by its N end; the tilt stays the same'\n          : 'the child can tilt and turn the axis by its N end',\n    });\n  }, [pos, axis.tilt, axis.lean]);\n\n  const movePlanet = ({ x, y }) => setPos(norm((Math.atan2(x - SX, -(y - SY)) * 180) / Math.PI));\n\n  const setFromPoint = (p) => {\n    const dx = p.x - earth.x, dy = p.y - earth.y, d = Math.hypot(dx, dy);\n    const lean = norm((Math.atan2(dx, -dy) * 180) / Math.PI);\n    if (axisMode === 'turn') { if (d > 6) setAxis((a) => ({ ...a, lean })); return; }\n    if (d < 8) { setAxis((a) => ({ ...a, tilt: 0 })); return; }\n    const t = (Math.asin(Math.min(Math.sin(rad(MAXTILT)), d / L)) * 180) / Math.PI;\n    setAxis({ tilt: t, lean });\n  };\n  const capDown = (e) => { if (axisMode === 'fixed') return; e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); setHeld(true); };\n  const capMove = (e) => { if (held && svgRef.current) setFromPoint(svgPoint(svgRef.current, e)); };\n  const capUp = (e) => { if (held && svgRef.current) { setFromPoint(svgPoint(svgRef.current, e)); setHeld(false); } };\n\n  // The axis seen from above: the north cap at L sin(tilt) along the lean, the south end the same distance back.\n  const reach = L * Math.sin(rad(axis.tilt));\n  const ld = dir(axis.lean);\n  const nCap = { x: earth.x + reach * ld.x, y: earth.y + reach * ld.y };\n  const sCap = { x: earth.x - reach * ld.x, y: earth.y - reach * ld.y };\n  const poleOff = R * Math.sin(rad(axis.tilt));\n  const pole = { x: earth.x + poleOff * ld.x, y: earth.y + poleOff * ld.y };\n\n  // The path, drawn from the same distance formula the planet sits on.\n  let pathD = '';\n  for (let a = 0; a <= 360; a += 3) { const p = onPath(a); pathD += (a === 0 ? 'M ' : ' L ') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); }\n  pathD += ' Z';\n\n  const spots = [];\n  for (let a = 0; a < 360; a += 15) spots.push({ a, ...onPath(a) });\n\n  // Lit half: the right half of the globe, turned so that its right points at the Sun.\n  const sunward = (Math.atan2(SY - earth.y, SX - earth.x) * 180) / Math.PI;\n  const ocean = planet === 'zed' ? '#f87171' : planet === 'oval' ? '#4ade80' : '#60a5fa';\n\n  const mark = (a, word) => {\n    const p = onPath(a), d = dir(a), r = dist(a);\n    // Beside the tick, a little outside the path and along it, clear of the globe and its axis caps there.\n    const t = dir(a + 90);\n    const lab = { x: p.x + 30 * d.x + 64 * t.x, y: p.y + 30 * d.y + 64 * t.y };\n    return (\n      <g key={word} pointerEvents=\"none\">\n        <line x1={p.x - 12 * d.x} y1={p.y - 12 * d.y} x2={p.x + 12 * d.x} y2={p.y + 12 * d.y} stroke=\"#cbd5e1\" strokeWidth=\"3\" strokeLinecap=\"round\" />\n        <text x={lab.x} y={lab.y + 5} fill=\"#cbd5e1\" fontSize=\"15\" textAnchor=\"middle\">{word}</text>\n      </g>\n    );\n  };\n\n  const leanMark = (id, a, r) => {\n    const d = dir(a);\n    return <circle id={id} cx={earth.x + r * d.x} cy={earth.y + r * d.y} r=\"1\" fill=\"transparent\" pointerEvents=\"none\" />;\n  };\n\n  const caption = axisMode === 'fixed' ? 'Drag ' + name + ' along its path.'\n    : axisMode === 'turn' ? 'Drag ' + name + ' along its path. Drag the N end of its axis to turn it.'\n      : 'Drag ' + name + ' along its path. Drag the N end of its axis to tilt it and turn it.';\n\n  return (\n    <Panel title=\"Tilted Planet\" caption={caption}>\n      <svg ref={svgRef} viewBox={'0 0 ' + W + ' ' + H} onPointerMove={capMove}\n        style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <path d={pathD} fill=\"none\" stroke=\"#475569\" strokeWidth=\"2.5\" strokeDasharray=\"6 8\" />\n        {ecc > 0 && !stretched && mark(closest, 'closest')}\n        {ecc > 0 && !stretched && mark(closest + 180, 'farthest')}\n\n        <g pointerEvents=\"none\">\n          {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => {\n            const d = dir(a);\n            return <line key={a} x1={SX + 36 * d.x} y1={SY + 36 * d.y} x2={SX + 48 * d.x} y2={SY + 48 * d.y} stroke=\"#fbbf24\" strokeWidth=\"4\" strokeLinecap=\"round\" />;\n          })}\n          <circle cx={SX} cy={SY} r=\"28\" fill=\"#fbbf24\" stroke=\"#fde68a\" strokeWidth=\"3\" />\n          <text x={SX} y={SY + 6} fill=\"#78350f\" fontSize=\"16\" fontWeight=\"700\" textAnchor=\"middle\">Sun</text>\n        </g>\n        <text x=\"16\" y={H - 16} fill=\"#94a3b8\" fontSize=\"14\" pointerEvents=\"none\">Not to scale</text>\n\n        {spots.map((s) => <circle key={s.a} id={'spot-' + s.a} cx={s.x} cy={s.y} r=\"1\" fill=\"transparent\" pointerEvents=\"none\" />)}\n\n        <Handle id=\"earth\" x={earth.x} y={earth.y} r={R} onDrag={movePlanet} onDrop={movePlanet}>\n          <g transform={'rotate(' + sunward + ')'}>\n            <circle cx=\"0\" cy=\"0\" r={R} fill=\"#111827\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n            <path d={'M 0 ' + -R + ' A ' + R + ' ' + R + ' 0 0 1 0 ' + R + ' Z'} fill={ocean} />\n          </g>\n          <circle cx=\"0\" cy={R - 8} r=\"1\" fill=\"transparent\" pointerEvents=\"none\" id=\"earth-grip\" />\n        </Handle>\n\n        <g pointerEvents=\"none\">\n          {reach > 2 && <line x1={earth.x} y1={earth.y} x2={sCap.x} y2={sCap.y} stroke=\"#cbd5e1\" strokeWidth=\"3\" strokeDasharray=\"5 4\" />}\n          {reach > 2 && <line x1={earth.x} y1={earth.y} x2={nCap.x} y2={nCap.y} stroke=\"#e2e8f0\" strokeWidth=\"4\" strokeLinecap=\"round\" />}\n          {reach > 2 && <circle cx={sCap.x} cy={sCap.y} r=\"12\" fill=\"#0f172a\" stroke=\"#cbd5e1\" strokeWidth=\"2\" strokeDasharray=\"4 3\" />}\n          {reach > 2 && <text x={sCap.x} y={sCap.y + 5} fill=\"#cbd5e1\" fontSize=\"14\" fontWeight=\"700\" textAnchor=\"middle\">S</text>}\n          <circle cx={pole.x} cy={pole.y} r=\"7\" fill=\"#f8fafc\" stroke=\"#0f172a\" strokeWidth=\"1.5\" />\n        </g>\n\n        <g id=\"axis-cap\" onPointerDown={capDown} onPointerMove={capMove} onPointerUp={capUp} onPointerCancel={() => setHeld(false)}\n          style={{ cursor: axisMode === 'fixed' ? 'default' : held ? 'grabbing' : 'grab', touchAction: 'none' }}\n          pointerEvents={axisMode === 'fixed' ? 'none' : 'auto'}>\n          {axisMode !== 'fixed' && <circle cx={nCap.x} cy={nCap.y} r={reach > 2 ? 23 : 16} fill=\"transparent\" />}\n          <circle cx={nCap.x} cy={nCap.y} r=\"14\" fill=\"#e2e8f0\" stroke={axisMode === 'fixed' ? '#94a3b8' : '#64748b'} strokeWidth={held ? 3 : 2} />\n          <text x={nCap.x} y={nCap.y + 5} fill=\"#0f172a\" fontSize=\"15\" fontWeight=\"700\" textAnchor=\"middle\" pointerEvents=\"none\">N</text>\n        </g>\n\n        {leanMark('lean-sun', sunDir, 45)}\n        {leanMark('lean-away', pos, 45)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "planet": "earth",
+    "tilt": 23,
+    "lean": 45,
+    "axis": "fixed",
+    "start": 90,
+    "ecc": 0,
+    "goal": "northSummer",
+    "said": "cause"
+   },
+   "ask": "Move Earth to where the north has the middle of summer. What makes it summer in the north: tilt or distance?",
+   "goal": "Earth sits within 20 degrees of 7:30 on its round path, where the north end of its fixed axis leans toward the Sun.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#spot-225"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#spot-45"
+    }
+   ],
+   "scene": {
+    "view": "from straight above the path: the Sun near the middle, Earth on its path around it; sizes not to scale",
+    "planet": "Earth",
+    "path": "round: the same distance from the Sun all the way round",
+    "planetOnPath": "3 o'clock",
+    "sunSeenFromPlanet": "toward 9 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "a small tilt; the north end leans toward between 1 and 2 o'clock, the south end the other way",
+    "axisControl": "the axis is fixed; it keeps pointing the same way as the planet moves"
+   },
+   "proofScene": {
+    "view": "from straight above the path: the Sun near the middle, Earth on its path around it; sizes not to scale",
+    "planet": "Earth",
+    "path": "round: the same distance from the Sun all the way round",
+    "planetOnPath": "between 7 and 8 o'clock",
+    "sunSeenFromPlanet": "toward between 1 and 2 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "a small tilt; the north end leans toward between 1 and 2 o'clock, the south end the other way",
+    "axisControl": "the axis is fixed; it keeps pointing the same way as the planet moves"
+   },
+   "missScene": {
+    "view": "from straight above the path: the Sun near the middle, Earth on its path around it; sizes not to scale",
+    "planet": "Earth",
+    "path": "round: the same distance from the Sun all the way round",
+    "planetOnPath": "between 1 and 2 o'clock",
+    "sunSeenFromPlanet": "toward between 7 and 8 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "a small tilt; the north end leans toward between 1 and 2 o'clock, the south end the other way",
+    "axisControl": "the axis is fixed; it keeps pointing the same way as the planet moves"
+   },
+   "spoken": {
+    "answer": "tilt",
+    "misrules": [
+     {
+      "says": "distance",
+      "because": "thinks summer comes when the planet is closer to the Sun"
+     }
+    ],
+    "choices": [
+     "tilt",
+     "distance"
+    ]
+   }
+  },
+  {
+   "params": {
+    "planet": "earth",
+    "tilt": 0,
+    "lean": 0,
+    "axis": "free",
+    "start": 200,
+    "ecc": 0,
+    "goal": "northSummer",
+    "said": "cause"
+   },
+   "ask": "Give this Earth the middle of summer in the north. What did it take: tilt or distance?",
+   "goal": "The axis is tilted 10 degrees or more and its north end leans within 20 degrees of the Sun. With no tilt the north gets the same sunlight everywhere on the round path, so moving Earth alone never makes a summer.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#axis-cap",
+     "to": "#lean-sun"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#earth-grip",
+     "to": "#spot-60"
+    }
+   ],
+   "scene": {
+    "view": "from straight above the path: the Sun near the middle, Earth on its path around it; sizes not to scale",
+    "planet": "Earth",
+    "path": "round: the same distance from the Sun all the way round",
+    "planetOnPath": "between 6 and 7 o'clock",
+    "sunSeenFromPlanet": "toward between 12 and 1 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "no tilt: the axis points straight up out of the path",
+    "axisControl": "the child can tilt and turn the axis by its N end"
+   },
+   "proofScene": {
+    "view": "from straight above the path: the Sun near the middle, Earth on its path around it; sizes not to scale",
+    "planet": "Earth",
+    "path": "round: the same distance from the Sun all the way round",
+    "planetOnPath": "between 6 and 7 o'clock",
+    "sunSeenFromPlanet": "toward between 12 and 1 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "a small tilt; the north end leans toward between 12 and 1 o'clock, the south end the other way",
+    "axisControl": "the child can tilt and turn the axis by its N end"
+   },
+   "missScene": {
+    "view": "from straight above the path: the Sun near the middle, Earth on its path around it; sizes not to scale",
+    "planet": "Earth",
+    "path": "round: the same distance from the Sun all the way round",
+    "planetOnPath": "2 o'clock",
+    "sunSeenFromPlanet": "toward 8 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "no tilt: the axis points straight up out of the path",
+    "axisControl": "the child can tilt and turn the axis by its N end"
+   },
+   "spoken": {
+    "answer": "tilt",
+    "misrules": [
+     {
+      "says": "distance",
+      "because": "thinks summer comes when the planet is closer to the Sun"
+     }
+    ],
+    "choices": [
+     "tilt",
+     "distance"
+    ]
+   }
+  },
+  {
+   "params": {
+    "planet": "earth",
+    "tilt": 23,
+    "lean": 270,
+    "axis": "fixed",
+    "start": 0,
+    "ecc": 0.017,
+    "closest": 270,
+    "goal": "northSummer",
+    "said": {
+     "place": "north",
+     "at": "closest"
+    }
+   },
+   "ask": "Move Earth to where the north has the middle of summer. When Earth is at its closest spot, is it summer or winter in the north?",
+   "goal": "Earth sits near its farthest spot (3 o'clock), where the north end leans toward the Sun. At the closest spot (January on the real Earth) the north end leans away: winter in the north.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#spot-90"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#spot-270"
+    }
+   ],
+   "scene": {
+    "view": "from straight above the path: the Sun near the middle, Earth on its path around it; sizes not to scale",
+    "planet": "Earth",
+    "path": "nearly round: a closest spot at 9 o'clock and a farthest spot at 3 o'clock, only a little nearer and farther",
+    "planetOnPath": "12 o'clock",
+    "sunSeenFromPlanet": "toward 6 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "a small tilt; the north end leans toward 9 o'clock, the south end the other way",
+    "axisControl": "the axis is fixed; it keeps pointing the same way as the planet moves"
+   },
+   "proofScene": {
+    "view": "from straight above the path: the Sun near the middle, Earth on its path around it; sizes not to scale",
+    "planet": "Earth",
+    "path": "nearly round: a closest spot at 9 o'clock and a farthest spot at 3 o'clock, only a little nearer and farther",
+    "planetOnPath": "3 o'clock, at the farthest spot",
+    "sunSeenFromPlanet": "toward 9 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "a small tilt; the north end leans toward 9 o'clock, the south end the other way",
+    "axisControl": "the axis is fixed; it keeps pointing the same way as the planet moves"
+   },
+   "missScene": {
+    "view": "from straight above the path: the Sun near the middle, Earth on its path around it; sizes not to scale",
+    "planet": "Earth",
+    "path": "nearly round: a closest spot at 9 o'clock and a farthest spot at 3 o'clock, only a little nearer and farther",
+    "planetOnPath": "9 o'clock, at the closest spot",
+    "sunSeenFromPlanet": "toward 3 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "a small tilt; the north end leans toward 9 o'clock, the south end the other way",
+    "axisControl": "the axis is fixed; it keeps pointing the same way as the planet moves"
+   },
+   "spoken": {
+    "answer": "winter",
+    "misrules": [
+     {
+      "says": "summer",
+      "because": "thinks summer comes when the planet is closest to the Sun"
+     }
+    ],
+    "choices": [
+     "summer",
+     "winter"
+    ]
+   }
+  },
+  {
+   "params": {
+    "planet": "earth",
+    "tilt": 23,
+    "lean": 0,
+    "axis": "fixed",
+    "start": 135,
+    "ecc": 0.017,
+    "closest": 0,
+    "goal": "southSummer",
+    "said": {
+     "place": "north",
+     "at": "southSummer"
+    }
+   },
+   "ask": "Move Earth to where the south has the middle of summer. At that time, is it summer or winter in the north?",
+   "goal": "Earth sits near its closest spot (12 o'clock), where the south end leans toward the Sun and the north end leans away: summer in the south, winter in the north at the same time.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#spot-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#spot-180"
+    }
+   ],
+   "scene": {
+    "view": "from straight above the path: the Sun near the middle, Earth on its path around it; sizes not to scale",
+    "planet": "Earth",
+    "path": "nearly round: a closest spot at 12 o'clock and a farthest spot at 6 o'clock, only a little nearer and farther",
+    "planetOnPath": "between 4 and 5 o'clock",
+    "sunSeenFromPlanet": "toward between 10 and 11 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "a small tilt; the north end leans toward 12 o'clock, the south end the other way",
+    "axisControl": "the axis is fixed; it keeps pointing the same way as the planet moves"
+   },
+   "proofScene": {
+    "view": "from straight above the path: the Sun near the middle, Earth on its path around it; sizes not to scale",
+    "planet": "Earth",
+    "path": "nearly round: a closest spot at 12 o'clock and a farthest spot at 6 o'clock, only a little nearer and farther",
+    "planetOnPath": "12 o'clock, at the closest spot",
+    "sunSeenFromPlanet": "toward 6 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "a small tilt; the north end leans toward 12 o'clock, the south end the other way",
+    "axisControl": "the axis is fixed; it keeps pointing the same way as the planet moves"
+   },
+   "missScene": {
+    "view": "from straight above the path: the Sun near the middle, Earth on its path around it; sizes not to scale",
+    "planet": "Earth",
+    "path": "nearly round: a closest spot at 12 o'clock and a farthest spot at 6 o'clock, only a little nearer and farther",
+    "planetOnPath": "6 o'clock, at the farthest spot",
+    "sunSeenFromPlanet": "toward 12 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "a small tilt; the north end leans toward 12 o'clock, the south end the other way",
+    "axisControl": "the axis is fixed; it keeps pointing the same way as the planet moves"
+   },
+   "spoken": {
+    "answer": "winter",
+    "misrules": [
+     {
+      "says": "summer",
+      "because": "thinks the planet is closest to the Sun there, so it is summer everywhere on it"
+     }
+    ],
+    "choices": [
+     "summer",
+     "winter"
+    ]
+   }
+  },
+  {
+   "params": {
+    "planet": "oval",
+    "tilt": 0,
+    "lean": 0,
+    "axis": "fixed",
+    "start": 180,
+    "ecc": 0.3,
+    "closest": 90,
+    "goal": "coldest",
+    "said": "cause"
+   },
+   "ask": "Here is a green planet on its own path. Move it to the coldest part of its year. What gives this planet its seasons: tilt or distance?",
+   "goal": "The planet sits within 12 degrees of the far end of its stretched path (9 o'clock). With no tilt, the whole planet is coldest when it is farthest from the Sun.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#spot-270"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#spot-90"
+    }
+   ],
+   "scene": {
+    "view": "from straight above the path: the Sun well off the middle, the planet on its path around it; sizes not to scale",
+    "planet": "a green planet, not Earth",
+    "path": "stretched: much nearer the Sun at 3 o'clock and much farther at 9 o'clock; no marks on it",
+    "planetOnPath": "6 o'clock",
+    "sunSeenFromPlanet": "toward 12 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "no tilt: the axis points straight up out of the path",
+    "axisControl": "the axis is fixed; it keeps pointing the same way as the planet moves"
+   },
+   "proofScene": {
+    "view": "from straight above the path: the Sun well off the middle, the planet on its path around it; sizes not to scale",
+    "planet": "a green planet, not Earth",
+    "path": "stretched: much nearer the Sun at 3 o'clock and much farther at 9 o'clock; no marks on it",
+    "planetOnPath": "9 o'clock, at the farthest spot",
+    "sunSeenFromPlanet": "toward 3 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "no tilt: the axis points straight up out of the path",
+    "axisControl": "the axis is fixed; it keeps pointing the same way as the planet moves"
+   },
+   "missScene": {
+    "view": "from straight above the path: the Sun well off the middle, the planet on its path around it; sizes not to scale",
+    "planet": "a green planet, not Earth",
+    "path": "stretched: much nearer the Sun at 3 o'clock and much farther at 9 o'clock; no marks on it",
+    "planetOnPath": "3 o'clock, at the closest spot",
+    "sunSeenFromPlanet": "toward 9 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "no tilt: the axis points straight up out of the path",
+    "axisControl": "the axis is fixed; it keeps pointing the same way as the planet moves"
+   },
+   "spoken": {
+    "answer": "distance",
+    "misrules": [
+     {
+      "says": "tilt",
+      "because": "thinks seasons always come from tilt, even on a planet with no tilt"
+     }
+    ],
+    "choices": [
+     "tilt",
+     "distance"
+    ]
+   }
+  },
+  {
+   "params": {
+    "planet": "zed",
+    "tilt": 60,
+    "lean": 30,
+    "axis": "turn",
+    "start": 300,
+    "ecc": 0,
+    "goal": "northWinter",
+    "said": "cause"
+   },
+   "ask": "Make it the middle of winter in the north of this red planet. What gives this planet its seasons: tilt or distance?",
+   "goal": "The north end of the planet's large-tilt axis leans within 20 degrees of straight away from the Sun.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#axis-cap",
+     "to": "#lean-away"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#spot-120"
+    }
+   ],
+   "scene": {
+    "view": "from straight above the path: the Sun near the middle, the planet on its path around it; sizes not to scale",
+    "planet": "a red planet, not Earth",
+    "path": "round: the same distance from the Sun all the way round",
+    "planetOnPath": "10 o'clock",
+    "sunSeenFromPlanet": "toward 4 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "a large tilt; the north end leans toward 1 o'clock, the south end the other way",
+    "axisControl": "the child can turn the axis by its N end; the tilt stays the same"
+   },
+   "proofScene": {
+    "view": "from straight above the path: the Sun near the middle, the planet on its path around it; sizes not to scale",
+    "planet": "a red planet, not Earth",
+    "path": "round: the same distance from the Sun all the way round",
+    "planetOnPath": "10 o'clock",
+    "sunSeenFromPlanet": "toward 4 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "a large tilt; the north end leans toward 10 o'clock, the south end the other way",
+    "axisControl": "the child can turn the axis by its N end; the tilt stays the same"
+   },
+   "missScene": {
+    "view": "from straight above the path: the Sun near the middle, the planet on its path around it; sizes not to scale",
+    "planet": "a red planet, not Earth",
+    "path": "round: the same distance from the Sun all the way round",
+    "planetOnPath": "4 o'clock",
+    "sunSeenFromPlanet": "toward 10 o'clock",
+    "litHalf": "the half of the globe that faces the Sun",
+    "axis": "a large tilt; the north end leans toward 1 o'clock, the south end the other way",
+    "axisControl": "the child can turn the axis by its N end; the tilt stays the same"
+   },
+   "spoken": {
+    "answer": "tilt",
+    "misrules": [
+     {
+      "says": "distance",
+      "because": "thinks summer comes when the planet is closer to the Sun"
+     }
+    ],
+    "choices": [
+     "tilt",
+     "distance"
+    ]
+   }
+  }
+ ]
+}

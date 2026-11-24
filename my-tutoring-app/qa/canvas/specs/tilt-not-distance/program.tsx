@@ -219,13 +219,13 @@ function Display({ params, lumina }) {
           {reach > 2 && <line x1={earth.x} y1={earth.y} x2={nCap.x} y2={nCap.y} stroke="#e2e8f0" strokeWidth="4" strokeLinecap="round" />}
           {reach > 2 && <circle cx={sCap.x} cy={sCap.y} r="12" fill="#0f172a" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="4 3" />}
           {reach > 2 && <text x={sCap.x} y={sCap.y + 5} fill="#cbd5e1" fontSize="14" fontWeight="700" textAnchor="middle">S</text>}
-          <circle cx={pole.x} cy={pole.y} r="4" fill="#f8fafc" />
+          <circle cx={pole.x} cy={pole.y} r="7" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.5" />
         </g>
 
         <g id="axis-cap" onPointerDown={capDown} onPointerMove={capMove} onPointerUp={capUp} onPointerCancel={() => setHeld(false)}
           style={{ cursor: axisMode === 'fixed' ? 'default' : held ? 'grabbing' : 'grab', touchAction: 'none' }}
           pointerEvents={axisMode === 'fixed' ? 'none' : 'auto'}>
-          {axisMode !== 'fixed' && <circle cx={nCap.x} cy={nCap.y} r="23" fill="transparent" />}
+          {axisMode !== 'fixed' && <circle cx={nCap.x} cy={nCap.y} r={reach > 2 ? 23 : 16} fill="transparent" />}
           <circle cx={nCap.x} cy={nCap.y} r="14" fill="#e2e8f0" stroke={axisMode === 'fixed' ? '#94a3b8' : '#64748b'} strokeWidth={held ? 3 : 2} />
           <text x={nCap.x} y={nCap.y + 5} fill="#0f172a" fontSize="15" fontWeight="700" textAnchor="middle" pointerEvents="none">N</text>
         </g>

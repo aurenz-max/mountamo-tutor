@@ -1,0 +1,509 @@
+{
+ "id": "truck-trips",
+ "title": "How Many Trips?",
+ "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "predict",
+   "choose"
+  ],
+  "mechanism": "equal loads to move a pile",
+  "grades": [
+   "1",
+   "2"
+  ],
+  "summary": "The learner hauls a pile of dirt with a dump truck that carries the same load every trip, first trip by trip, then by booking the trips before the truck goes (a part load still needs a whole trip) and by picking the smallest truck that clears the pile in a set number of trips, which shows estimating how many equal loads it takes to move a pile."
+ },
+ "request": {
+  "topic": "Hauling a pile of dirt with a dump truck",
+  "grade": "grade 1",
+  "objective": "Estimate how many full truck loads it takes to move a pile when every load is the same size, then check by hauling. (SCI005-02-d)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A pile of dirt scoops on the left, a dump on the right and a truck between them. Every trip the truck takes one\n  // full load (or what is left) from the pile to the dump, so the pile shrinks by a load and a part load left over is\n  // still sitting there after the full loads.\n  // params.pile: scoops in the pile (1-18).\n  // params.mode: 'trips' (the truck is given, the child decides the trips) or 'truck' (the trips are given, the child picks the truck).\n  // params.holds: scoops in one load (trips mode).\n  // params.book: false = each tap on the truck drives one trip now; true = the child books trips first, then sends the truck.\n  // params.rows: draw the pile in rows one load wide (a support); false draws a heap six wide.\n  // params.count: show how many scoops are in the pile.\n  // params.trips, params.sizes: truck mode only: the trips allowed and the truck sizes offered.\n  const pile = Math.max(1, Math.min(18, params.pile ?? 8));\n  const mode = params.mode === 'truck' ? 'truck' : 'trips';\n  const givenHolds = params.holds ?? 4;\n  const fixedTrips = params.trips ?? 3;\n  const sizes = Array.isArray(params.sizes) && params.sizes.length ? params.sizes.slice(0, 5) : [2, 3, 4, 5, 6];\n  const book = mode === 'truck' ? true : params.book ?? false;\n  const rows = params.rows ?? false;\n  const count = params.count ?? false;\n  const MAX_TRIPS = 6, T = 1000;\n\n  const [holds, setHolds] = useState(mode === 'truck' ? null : givenHolds);\n  const [booked, setBooked] = useState(mode === 'truck' ? fixedTrips : 0);\n  const [runs, setRuns] = useState([]); // one per trip: { t0, load }\n  const [now, setNow] = useState(() => performance.now());\n\n  const lastEnd = runs.length ? runs[runs.length - 1].t0 + T : 0;\n  const moving = runs.length > 0 && now < lastEnd;\n\n  useEffect(() => {\n    if (!runs.length) return;\n    let id = 0;\n    const tick = () => {\n      const t = performance.now();\n      setNow(t);\n      if (t < lastEnd) id = requestAnimationFrame(tick);\n    };\n    id = requestAnimationFrame(tick);\n    return () => cancelAnimationFrame(id);\n  }, [lastEnd]);\n\n  // Everything on screen is worked out from the trips and the clock.\n  const sum = list => list.reduce((s, r) => s + r.load, 0);\n  const taken = sum(runs.filter(r => now >= r.t0 + 0.15 * T));\n  const dumped = sum(runs.filter(r => now >= r.t0 + 0.6 * T));\n  const remaining = pile - taken;\n  const finished = runs.filter(r => now >= r.t0 + T);\n  const driven = finished.length;\n  const emptyTrips = finished.filter(r => r.load === 0).length;\n  const current = runs.filter(r => now >= r.t0 && now < r.t0 + T).pop() || null;\n  const f = current ? (now - current.t0) / T : 0;\n  const carrying = current && f >= 0.15 && f < 0.6 ? current.load : 0;\n  const along = !current || f < 0.2 ? 0 : f < 0.55 ? (f - 0.2) / 0.35 : f < 0.7 ? 1 : 1 - (f - 0.7) / 0.3;\n\n  const settled = runs.length > 0 && !moving;\n  const truckFits = mode !== 'truck' || holds === Math.ceil(pile / fixedTrips);\n  // The build is judged, not the test run: a child sure of the build can Check without testing (USER 11-18).\n  // Booked trips that clear the pile with no empty trip are right before the truck is sent.\n  const planRight = book && runs.length === 0 && holds != null && booked >= 1 && booked === Math.ceil(pile / holds) && truckFits;\n  const goalMet = planRight || (settled && sum(runs) === pile && runs.every(r => r.load > 0) && truckFits);\n\n  const facts = JSON.stringify({ remaining, dumped, carrying, driven, emptyTrips, moving, booked, holds, goalMet });\n  useEffect(() => {\n    lumina.goal(goalMet);\n    const scene = {\n      pile: { scoopsAtStart: pile, scoopsLeftNow: remaining },\n      truck: holds == null ? 'no truck picked yet' : { oneLoadIsScoops: holds, carryingNow: carrying, moving },\n      dump: { scoops: dumped },\n      trips: { driven, drivenWithEmptyTruck: emptyTrips },\n    };\n    if (book) scene.trips.booked = booked;\n    if (mode === 'truck') { scene.truckSizesOffered = sizes; scene.tripsAllowed = fixedTrips; }\n    lumina.scene(scene);\n  }, [facts]);\n\n  // ---------- what the child does ----------\n  // A tap while the truck is out books the next trip after this one, so no tap is lost (up to MAX_TRIPS trips).\n  const driveOne = () => {\n    if (book || holds == null) return;\n    const t = performance.now();\n    setRuns(prev => {\n      if (prev.length >= MAX_TRIPS) return prev;\n      const t0 = prev.length ? Math.max(t, prev[prev.length - 1].t0 + T) : t;\n      return prev.concat([{ t0, load: Math.min(holds, pile - sum(prev)) }]);\n    });\n    setNow(t);\n  };\n  const go = () => {\n    if (!book || moving || runs.length || booked < 1 || holds == null) return;\n    const t = performance.now();\n    let left = pile;\n    const next = [];\n    for (let i = 0; i < booked; i++) {\n      const load = Math.min(holds, left);\n      left -= load;\n      next.push({ t0: t + i * T, load });\n    }\n    setRuns(next);\n    setNow(t);\n  };\n  // Changing the plan after a run brings the dirt back, so the new plan is run from a full pile.\n  const changeBooked = d => {\n    if (moving) return;\n    setBooked(b => Math.max(0, Math.min(MAX_TRIPS, b + d)));\n    setRuns([]);\n  };\n  const pickTruck = s => {\n    if (moving) return;\n    setHolds(s);\n    setRuns([]);\n  };\n\n  // ---------- the drawing ----------\n  const W = 720, GROUND = 300, H = 326;\n  const DIRT = '#b45309', DIRT_D = '#78350f';\n  const scoop = (x, y, key) => (\n    <g key={key}>\n      <circle cx={x} cy={y} r=\"10.5\" fill={DIRT} stroke={DIRT_D} strokeWidth=\"2\" />\n      <circle cx={x - 3} cy={y - 3} r=\"2.5\" fill=\"#d97706\" />\n    </g>\n  );\n\n  const pileCols = rows && holds != null ? holds : 6;\n  const pileScoops = Array.from({ length: remaining }, (_, i) =>\n    scoop(44 + (i % pileCols) * 25, GROUND - 12 - Math.floor(i / pileCols) * 23, 'p' + i));\n\n  const dumpCols = holds != null ? holds : 6;\n  const dumpScoops = Array.from({ length: dumped }, (_, i) =>\n    scoop(574 + (i % dumpCols) * 23, GROUND - 12 - Math.floor(i / dumpCols) * 23, 'd' + i));\n\n  const slots = holds != null ? holds : 0;\n  const bedW = slots * 24 + 10, cabW = 42, truckW = bedW + cabW;\n  const tx = 214 + along * (548 - truckW - 214);\n  const truck = (\n    <g id=\"truck\" onClick={driveOne} style={{ cursor: !book ? 'pointer' : 'default' }}>\n      <rect x={tx - 4} y={GROUND - 72} width={truckW + 8} height=\"72\" fill=\"transparent\" />\n      <rect x={tx} y={GROUND - 48} width={bedW} height=\"32\" rx=\"4\" fill=\"#f59e0b\" stroke=\"#b45309\" strokeWidth=\"2\" />\n      {Array.from({ length: slots }, (_, i) => (\n        i < carrying\n          ? scoop(tx + 17 + i * 24, GROUND - 32, 't' + i)\n          : <circle key={'t' + i} cx={tx + 17 + i * 24} cy={GROUND - 32} r=\"10\" fill=\"rgba(15,23,42,0.35)\" stroke=\"#78350f\" strokeWidth=\"1.5\" strokeDasharray=\"3 3\" />\n      ))}\n      <rect x={tx + bedW} y={GROUND - 62} width={cabW} height=\"46\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e3a8a\" strokeWidth=\"2\" />\n      <rect x={tx + bedW + 16} y={GROUND - 55} width=\"20\" height=\"16\" rx=\"3\" fill=\"#bae6fd\" />\n      <circle cx={tx + 18} cy={GROUND - 10} r=\"10\" fill=\"#111827\" stroke=\"#6b7280\" strokeWidth=\"2\" />\n      <circle cx={tx + bedW + 22} cy={GROUND - 10} r=\"10\" fill=\"#111827\" stroke=\"#6b7280\" strokeWidth=\"2\" />\n    </g>\n  );\n\n  // The trip board: one small truck per trip. Booked trips are outlines; a trip that has been driven is filled in.\n  const boardN = book ? booked : driven;\n  const tripMark = i => {\n    const x = 26 + i * 58, y = 14, done = i < driven;\n    return (\n      <g key={'trip' + i} opacity={done ? 1 : 0.9}>\n        <rect x={x} y={y + 6} width=\"28\" height=\"16\" rx=\"3\" fill={done ? '#f59e0b' : 'none'} stroke=\"#f59e0b\" strokeWidth=\"2\" strokeDasharray={done ? undefined : '4 3'} />\n        <rect x={x + 28} y={y} width=\"14\" height=\"22\" rx=\"3\" fill={done ? '#2563eb' : 'none'} stroke=\"#60a5fa\" strokeWidth=\"2\" strokeDasharray={done ? undefined : '4 3'} />\n        <circle cx={x + 8} cy={y + 26} r=\"4.5\" fill={done ? '#cbd5e1' : 'none'} stroke=\"#cbd5e1\" strokeWidth=\"1.5\" />\n        <circle cx={x + 34} cy={y + 26} r=\"4.5\" fill={done ? '#cbd5e1' : 'none'} stroke=\"#cbd5e1\" strokeWidth=\"1.5\" />\n      </g>\n    );\n  };\n\n  const btn = (live, wide) => ({\n    minWidth: wide ? 110 : 52, height: 52, borderRadius: 12, border: '2px solid ' + (live ? '#fbbf24' : '#334155'),\n    background: live ? 'rgba(251,191,36,0.14)' : '#1e293b', color: live ? '#f8fafc' : '#64748b', fontSize: 24, fontWeight: 800,\n    cursor: live ? 'pointer' : 'default', padding: '0 12px',\n  });\n  const canChange = !moving;\n  const canGo = book && !moving && !runs.length && booked >= 1 && holds != null;\n\n  const truckChoice = s => {\n    const on = holds === s;\n    return (\n      <button key={s} id={'truck-' + s} type=\"button\" onClick={() => pickTruck(s)}\n        style={{ height: 56, borderRadius: 12, border: '2px solid ' + (on ? '#fbbf24' : '#475569'), background: on ? 'rgba(251,191,36,0.14)' : '#1e293b', padding: '0 8px', cursor: canChange ? 'pointer' : 'default', opacity: canChange ? 1 : 0.5 }}>\n        <svg width={s * 15 + 26} height=\"36\" viewBox={'0 0 ' + (s * 15 + 26) + ' 36'}>\n          <rect x=\"1\" y=\"6\" width={s * 15 + 4} height=\"18\" rx=\"3\" fill=\"#f59e0b\" />\n          {Array.from({ length: s }, (_, i) => <circle key={i} cx={10 + i * 15} cy=\"15\" r=\"5.5\" fill=\"rgba(15,23,42,0.45)\" />)}\n          <rect x={s * 15 + 5} y=\"1\" width=\"19\" height=\"23\" rx=\"3\" fill=\"#2563eb\" />\n          <circle cx=\"10\" cy=\"29\" r=\"5\" fill=\"#cbd5e1\" />\n          <circle cx={s * 15 + 14} cy=\"29\" r=\"5\" fill=\"#cbd5e1\" />\n        </svg>\n      </button>\n    );\n  };\n\n  return (\n    <Panel title=\"How Many Trips?\" caption={mode === 'truck' ? 'Pick a truck, then press Go.' : book ? 'Book the trips with + and −, then press Go.' : 'Tap the truck to drive one trip.'}>\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={GROUND} rx=\"12\" fill=\"#0f172a\" />\n        <rect x=\"0\" y={GROUND} width={W} height={H - GROUND} fill=\"#44403c\" />\n        <g id=\"trip-board\">{Array.from({ length: boardN }, (_, i) => tripMark(i))}</g>\n        <g id=\"pile\">\n          {pileScoops}\n          {count ? <text id=\"pile-count\" x=\"106\" y={GROUND + 20} textAnchor=\"middle\" fill=\"#f1f5f9\" fontSize=\"18\" fontWeight=\"700\">{remaining}</text> : null}\n        </g>\n        <g id=\"dump\">\n          <path d={'M 558 ' + (GROUND - 150) + ' L 558 ' + GROUND + ' L 712 ' + GROUND + ' L 712 ' + (GROUND - 150)} fill=\"rgba(148,163,184,0.06)\" stroke=\"#64748b\" strokeWidth=\"3\" />\n          {dumpScoops}\n        </g>\n        {holds != null ? truck : null}\n      </svg>\n      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, minHeight: 64, marginTop: 10, flexWrap: 'wrap' }}>\n        {mode === 'truck' ? sizes.map(s => truckChoice(s)) : null}\n        {mode === 'trips' && book ? (\n          <button id=\"fewer\" type=\"button\" onClick={() => changeBooked(-1)} style={btn(canChange && booked > 0)}>−</button>\n        ) : null}\n        {mode === 'trips' && book ? (\n          <button id=\"more\" type=\"button\" onClick={() => changeBooked(1)} style={btn(canChange && booked < MAX_TRIPS)}>+</button>\n        ) : null}\n        {canGo ? <button id=\"go\" type=\"button\" onClick={go} style={btn(true, true)}>Go ▶</button> : null}\n      </div>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "pile": 10,
+    "holds": 5,
+    "mode": "trips",
+    "book": false,
+    "rows": true,
+    "count": true
+   },
+   "ask": "Haul the whole pile to the dump, with no empty trip.",
+   "goal": "Two trips: the pile of 10 is exactly two loads of 5, and the truck is not sent a third time with nothing to carry.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#truck"
+    },
+    {
+     "do": "wait",
+     "ms": 700,
+     "shot": "first-load-at-dump"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "click",
+     "target": "#truck"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#truck"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "click",
+     "target": "#truck"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "click",
+     "target": "#truck"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "scene": {
+    "pile": {
+     "scoopsAtStart": 10,
+     "scoopsLeftNow": 10
+    },
+    "truck": {
+     "oneLoadIsScoops": 5,
+     "carryingNow": 0,
+     "moving": false
+    },
+    "dump": {
+     "scoops": 0
+    },
+    "trips": {
+     "driven": 0,
+     "drivenWithEmptyTruck": 0
+    }
+   },
+   "proofScene": {
+    "pile": {
+     "scoopsAtStart": 10,
+     "scoopsLeftNow": 0
+    },
+    "truck": {
+     "oneLoadIsScoops": 5,
+     "carryingNow": 0,
+     "moving": false
+    },
+    "dump": {
+     "scoops": 10
+    },
+    "trips": {
+     "driven": 2,
+     "drivenWithEmptyTruck": 0
+    }
+   },
+   "missScene": {
+    "pile": {
+     "scoopsAtStart": 10,
+     "scoopsLeftNow": 0
+    },
+    "truck": {
+     "oneLoadIsScoops": 5,
+     "carryingNow": 0,
+     "moving": false
+    },
+    "dump": {
+     "scoops": 10
+    },
+    "trips": {
+     "driven": 3,
+     "drivenWithEmptyTruck": 1
+    }
+   }
+  },
+  {
+   "params": {
+    "pile": 13,
+    "holds": 5,
+    "mode": "trips",
+    "book": true,
+    "rows": true,
+    "count": true
+   },
+   "ask": "A new pile. How many trips will it take? Book them before the truck goes.",
+   "goal": "Three trips booked before the truck moves: two full loads leave 3 scoops, and a part load still needs a whole trip.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more",
+     "shot": "booked"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 2200,
+     "shot": "part-load-left"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "scene": {
+    "pile": {
+     "scoopsAtStart": 13,
+     "scoopsLeftNow": 13
+    },
+    "truck": {
+     "oneLoadIsScoops": 5,
+     "carryingNow": 0,
+     "moving": false
+    },
+    "dump": {
+     "scoops": 0
+    },
+    "trips": {
+     "driven": 0,
+     "drivenWithEmptyTruck": 0,
+     "booked": 0
+    }
+   },
+   "proofScene": {
+    "pile": {
+     "scoopsAtStart": 13,
+     "scoopsLeftNow": 0
+    },
+    "truck": {
+     "oneLoadIsScoops": 5,
+     "carryingNow": 0,
+     "moving": false
+    },
+    "dump": {
+     "scoops": 13
+    },
+    "trips": {
+     "driven": 3,
+     "drivenWithEmptyTruck": 0,
+     "booked": 3
+    }
+   },
+   "missScene": {
+    "pile": {
+     "scoopsAtStart": 13,
+     "scoopsLeftNow": 3
+    },
+    "truck": {
+     "oneLoadIsScoops": 5,
+     "carryingNow": 0,
+     "moving": false
+    },
+    "dump": {
+     "scoops": 10
+    },
+    "trips": {
+     "driven": 2,
+     "drivenWithEmptyTruck": 0,
+     "booked": 2
+    }
+   }
+  },
+  {
+   "params": {
+    "pile": 17,
+    "holds": 4,
+    "mode": "trips",
+    "book": true,
+    "rows": false,
+    "count": false
+   },
+   "ask": "A bigger pile and a smaller truck. Book just enough trips to haul it all.",
+   "goal": "Five trips: four full loads of 4 leave 1 scoop, which needs a fifth trip. The pile is a heap with no count, so the child groups it by the truck load.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 4200,
+     "shot": "one-scoop-left"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 4400
+    }
+   ],
+   "scene": {
+    "pile": {
+     "scoopsAtStart": 17,
+     "scoopsLeftNow": 17
+    },
+    "truck": {
+     "oneLoadIsScoops": 4,
+     "carryingNow": 0,
+     "moving": false
+    },
+    "dump": {
+     "scoops": 0
+    },
+    "trips": {
+     "driven": 0,
+     "drivenWithEmptyTruck": 0,
+     "booked": 0
+    }
+   },
+   "proofScene": {
+    "pile": {
+     "scoopsAtStart": 17,
+     "scoopsLeftNow": 0
+    },
+    "truck": {
+     "oneLoadIsScoops": 4,
+     "carryingNow": 0,
+     "moving": false
+    },
+    "dump": {
+     "scoops": 17
+    },
+    "trips": {
+     "driven": 5,
+     "drivenWithEmptyTruck": 0,
+     "booked": 5
+    }
+   },
+   "missScene": {
+    "pile": {
+     "scoopsAtStart": 17,
+     "scoopsLeftNow": 1
+    },
+    "truck": {
+     "oneLoadIsScoops": 4,
+     "carryingNow": 0,
+     "moving": false
+    },
+    "dump": {
+     "scoops": 16
+    },
+    "trips": {
+     "driven": 4,
+     "drivenWithEmptyTruck": 0,
+     "booked": 4
+    }
+   }
+  },
+  {
+   "params": {
+    "pile": 12,
+    "mode": "truck",
+    "trips": 3,
+    "sizes": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "rows": false,
+    "count": true
+   },
+   "ask": "Only 3 trips before dark. Pick the smallest truck that still hauls the whole pile.",
+   "goal": "The truck that holds 4: three loads of 4 clear 12. The 3 truck leaves dirt, and the 5 and 6 trucks are bigger than needed.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#truck-4",
+     "shot": "truck-picked"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 3400
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#truck-6"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 3400
+    }
+   ],
+   "scene": {
+    "pile": {
+     "scoopsAtStart": 12,
+     "scoopsLeftNow": 12
+    },
+    "truck": "no truck picked yet",
+    "dump": {
+     "scoops": 0
+    },
+    "trips": {
+     "driven": 0,
+     "drivenWithEmptyTruck": 0,
+     "booked": 3
+    },
+    "truckSizesOffered": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tripsAllowed": 3
+   },
+   "proofScene": {
+    "pile": {
+     "scoopsAtStart": 12,
+     "scoopsLeftNow": 0
+    },
+    "truck": {
+     "oneLoadIsScoops": 4,
+     "carryingNow": 0,
+     "moving": false
+    },
+    "dump": {
+     "scoops": 12
+    },
+    "trips": {
+     "driven": 3,
+     "drivenWithEmptyTruck": 0,
+     "booked": 3
+    },
+    "truckSizesOffered": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tripsAllowed": 3
+   },
+   "missScene": {
+    "pile": {
+     "scoopsAtStart": 12,
+     "scoopsLeftNow": 0
+    },
+    "truck": {
+     "oneLoadIsScoops": 6,
+     "carryingNow": 0,
+     "moving": false
+    },
+    "dump": {
+     "scoops": 12
+    },
+    "trips": {
+     "driven": 3,
+     "drivenWithEmptyTruck": 1,
+     "booked": 3
+    },
+    "truckSizesOffered": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tripsAllowed": 3
+   }
+  }
+ ]
+}

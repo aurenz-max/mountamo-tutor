@@ -1,0 +1,464 @@
+{
+ "id": "turn-not-arms",
+ "title": "Same Turn",
+ "serves": {
+  "grades": [
+   "4"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "measure"
+  ],
+  "mechanism": "angle size is the turn, not arm length",
+  "summary": "The learner turns an arm of a different length to match a card angle and counts the steps, which shows that an angle's size is the turn and not the length of its arms."
+ },
+ "request": {
+  "topic": "What makes an angle bigger: the turn, not the arms",
+  "grade": "grade 4",
+  "objective": "Recognize an angle as the turn of one arm away from the other: make an angle with the same turn as a card angle (or the fewest steps that make a bigger turn) using arms of a different length, and say how many steps the arm turned (4.MD.C.5)."
+ },
+ "source": "// Same Turn (4.MD.C.5). A card shows an angle drawn with arms of one length (or, on the last problem, a pie slice).\n// The child has their own angle with arms of a different length: one arm stays put, the other starts lying on it, and\n// the child turns it one step at a time (15 degrees, or an hour of a clock face on the last problem). Each step leaves\n// a small wedge, the same size whatever the arm length, so the turn can be counted. The child makes the same turn as\n// the card, or the fewest steps that make a bigger turn, and says how many steps the arm turned.\n// The rule: an angle's size is how far one arm has turned from the other. The misrule (longer arms make a bigger angle)\n// matches how far apart the arm ends are instead of the turn, so with arms of another length it turns a different\n// number of steps. No degrees, no readout, no colour that changes when the goal is met.\nfunction Display({ params, lumina }) {\n  const num = (v, d) => (v === undefined || v === null || v === '' || isNaN(Number(v)) ? d : Number(v));\n  const LONG = 140, SHORT = 90;\n  const len = v => (v === 'short' ? SHORT : v === 'long' ? LONG : num(v, LONG));\n  const cardArm = len(params.cardArms), yourArm = len(params.yourArms);\n  const stepDeg = num(params.stepDeg, 15);\n  const cardSteps = num(params.cardSteps, 4);\n  const cardTurn = cardSteps * stepDeg;\n  const cardBase = num(params.cardBase, 0);\n  const cardShape = params.cardShape === 'pie' ? 'pie' : 'angle';\n  const clock = params.yourShape === 'clock';\n  const beat = params.task === 'beat';\n  const yourBase = clock ? 90 : 0, dir = clock ? -1 : 1;\n  const maxSteps = Math.round(180 / stepDeg);\n  const [n, setN] = useState(0);\n\n  const rad = d => (d * Math.PI) / 180;\n  const chord = (L, deg) => 2 * L * Math.sin(rad(deg) / 2);\n  const key = beat ? cardSteps + 1 : cardSteps;\n\n  useEffect(() => {\n    // The long-arms misrule: how far apart the arm ends are stands for the size of the angle.\n    const target = chord(cardArm, cardTurn);\n    let says = null;\n    if (beat) {\n      for (let k = 1; k <= maxSteps; k++) if (chord(yourArm, k * stepDeg) > target + 0.5) { says = k; break; }\n    } else {\n      let best = Infinity;\n      for (let k = 1; k <= maxSteps; k++) { const d = Math.abs(chord(yourArm, k * stepDeg) - target); if (d < best) { best = d; says = k; } }\n    }\n    const misrules = [\n      says === null ? null : {\n        says,\n        because: yourArm < cardArm\n          ? 'thinks longer arms make a bigger angle, so turned the shorter arm until its end was as far from the other arm as on the card'\n          : 'thinks longer arms make a bigger angle, so stopped turning the longer arm once its end was as far from the other arm as on the card',\n      },\n    ].filter((m, i, all) => m && m.says !== key && all.findIndex(x => x && x.says === m.says) === i);\n    lumina.answer(key, misrules);\n  }, []);\n  useEffect(() => {\n    lumina.goal(n === key);\n    lumina.scene({\n      card: cardShape === 'pie' ? 'a pie slice' : 'an angle',\n      cardArms: cardArm === yourArm ? 'the same length as yours' : cardArm > yourArm ? 'longer than yours' : 'shorter than yours',\n      yourAngle: clock ? 'a clock hand that turns one hour mark per step' : 'two arms, one turns a step at a time',\n      yourArmSteps: n,\n      makes: beat ? 'the fewest steps that make a bigger turn than the card' : 'the same turn as the card',\n    });\n  }, [n]);\n\n  const pt = (v, a, L) => ({ x: v.x + L * Math.cos(rad(a)), y: v.y - L * Math.sin(rad(a)) });\n  const sector = (v, a0, a1, r) => {\n    const p0 = pt(v, a0, r), p1 = pt(v, a1, r);\n    const sweep = a1 > a0 ? 0 : 1, large = Math.abs(a1 - a0) > 180 ? 1 : 0;\n    return `M ${v.x} ${v.y} L ${p0.x} ${p0.y} A ${r} ${r} 0 ${large} ${sweep} ${p1.x} ${p1.y} Z`;\n  };\n  // Put a vertex so the points drawn from it sit in the middle of a box.\n  const place = (box, pts) => {\n    const xs = pts.map(p => p.x), ys = pts.map(p => p.y);\n    const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;\n    return { x: box.x + box.w / 2 - cx, y: box.y + box.h / 2 - cy };\n  };\n\n  const CARD = { x: 24, y: 48, w: 300, h: 300 }, YOURS = { x: 348, y: 48, w: 308, h: 300 };\n  const o = { x: 0, y: 0 };\n  const cardV = place(CARD, [o, pt(o, cardBase, cardArm), pt(o, cardBase + cardTurn, cardArm),\n    ...Array.from({ length: 9 }, (_, i) => pt(o, cardBase + (cardTurn * i) / 8, cardShape === 'pie' ? cardArm : 0))]);\n  const yourV = clock ? { x: YOURS.x + YOURS.w / 2, y: YOURS.y + YOURS.h / 2 }\n    : place(YOURS, [o, ...Array.from({ length: maxSteps + 1 }, (_, k) => pt(o, yourBase + dir * k * stepDeg, yourArm))]);\n\n  const arm = (v, a, L, w, c) => { const p = pt(v, a, L); return <line x1={v.x} y1={v.y} x2={p.x} y2={p.y} stroke={c} strokeWidth={w} strokeLinecap=\"round\" />; };\n  const turned = yourBase + dir * n * stepDeg;\n  const W = 58;\n  const wedges = () => Array.from({ length: n }, (_, i) => (\n    <path key={i} d={sector(yourV, yourBase + dir * i * stepDeg, yourBase + dir * (i + 1) * stepDeg, W)}\n      fill={i % 2 ? '#b45309' : '#fbbf24'} stroke=\"#0f172a\" strokeWidth=\"1.5\" />\n  ));\n  const clockFace = () => {\n    const R = yourArm + 22;\n    return (\n      <g pointerEvents=\"none\">\n        <circle cx={yourV.x} cy={yourV.y} r={R} fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"3\" />\n        {Array.from({ length: 12 }, (_, i) => { const p = pt(yourV, 90 - i * 30, R - 10); return <circle key={i} cx={p.x} cy={p.y} r=\"4\" fill=\"#94a3b8\" />; })}\n      </g>\n    );\n  };\n  const can = { more: n < maxSteps, back: n > 0 };\n  const btn = (id, x, label, arrow, act, ok) => (\n    <g id={id} onPointerDown={ok ? act : undefined} style={{ cursor: ok ? 'pointer' : 'default' }} opacity={ok ? 1 : 0.35}>\n      <rect x={x} y=\"368\" width=\"140\" height=\"56\" rx=\"16\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n      <text x={x + 36} y=\"406\" textAnchor=\"middle\" fontSize=\"28\" fill=\"#e2e8f0\">{arrow}</text>\n      <text x={x + 88} y=\"402\" textAnchor=\"middle\" fontSize=\"18\" fill=\"#e2e8f0\">{label}</text>\n    </g>\n  );\n  const moreArrow = dir > 0 ? '↺' : '↻', backArrow = dir > 0 ? '↻' : '↺';\n\n  return (\n    <Panel title=\"Same Turn\" caption=\"Tap turn to move your arm one step. Tap back to undo a step.\">\n      <svg viewBox=\"0 0 680 436\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"436\" fill=\"#0f172a\" />\n\n        <text x={CARD.x} y=\"34\" fontSize=\"18\" fill=\"#cbd5e1\">Card</text>\n        <rect x={CARD.x} y={CARD.y} width={CARD.w} height={CARD.h} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {cardShape === 'pie' ? (\n          <g>\n            <path d={sector(cardV, cardBase, cardBase + cardTurn, cardArm)} fill=\"#e9b872\" stroke=\"#a16207\" strokeWidth=\"6\" strokeLinejoin=\"round\" />\n            <circle cx={cardV.x + cardArm * 0.4 * Math.cos(rad(cardBase + cardTurn / 2))} cy={cardV.y - cardArm * 0.4 * Math.sin(rad(cardBase + cardTurn / 2))} r=\"9\" fill=\"#dc2626\" />\n            <circle cx={cardV.x + cardArm * 0.7 * Math.cos(rad(cardBase + cardTurn / 3))} cy={cardV.y - cardArm * 0.7 * Math.sin(rad(cardBase + cardTurn / 3))} r=\"8\" fill=\"#dc2626\" />\n          </g>\n        ) : (\n          <g>\n            {arm(cardV, cardBase, cardArm, 7, '#e2e8f0')}\n            {arm(cardV, cardBase + cardTurn, cardArm, 7, '#e2e8f0')}\n            <circle cx={cardV.x} cy={cardV.y} r=\"7\" fill=\"#e2e8f0\" />\n          </g>\n        )}\n\n        <text x={YOURS.x} y=\"34\" fontSize=\"18\" fill=\"#cbd5e1\">{clock ? 'Your clock hand' : 'Your angle'}</text>\n        <rect x={YOURS.x} y={YOURS.y} width={YOURS.w} height={YOURS.h} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {clock ? clockFace() : null}\n        {wedges()}\n        {arm(yourV, yourBase, yourArm, 7, clock ? '#64748b' : '#e2e8f0')}\n        {arm(yourV, turned, yourArm, 8, '#22d3ee')}\n        <circle cx={yourV.x} cy={yourV.y} r=\"8\" fill=\"#e2e8f0\" />\n\n        {btn('turn-back', 360, 'back', backArrow, () => setN(v => Math.max(0, v - 1)), can.back)}\n        {btn('turn-more', 512, 'turn', moreArrow, () => setN(v => Math.min(maxSteps, v + 1)), can.more)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "cardArms": "short",
+    "yourArms": "short",
+    "cardSteps": 6,
+    "cardBase": 25,
+    "task": "same"
+   },
+   "ask": "Turn your arm to make the same turn as the card. How many steps did your arm turn?",
+   "goal": "Your arm turned 6 steps of 15 degrees: 90 degrees, the card's turn. The arms are the same length, so the arm ends also match.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    }
+   ],
+   "scene": {
+    "card": "an angle",
+    "cardArms": "the same length as yours",
+    "yourAngle": "two arms, one turns a step at a time",
+    "yourArmSteps": 0,
+    "makes": "the same turn as the card"
+   },
+   "proofScene": {
+    "card": "an angle",
+    "cardArms": "the same length as yours",
+    "yourAngle": "two arms, one turns a step at a time",
+    "yourArmSteps": 6,
+    "makes": "the same turn as the card"
+   },
+   "missScene": {
+    "card": "an angle",
+    "cardArms": "the same length as yours",
+    "yourAngle": "two arms, one turns a step at a time",
+    "yourArmSteps": 4,
+    "makes": "the same turn as the card"
+   },
+   "spoken": {
+    "answer": 6
+   }
+  },
+  {
+   "params": {
+    "cardArms": "short",
+    "yourArms": "long",
+    "cardSteps": 6,
+    "cardBase": 25,
+    "task": "same"
+   },
+   "ask": "Your arms are longer now. Turn your arm to make the same turn as the card. How many steps did your arm turn?",
+   "goal": "Your long arm turned 6 steps, the same 90 degree turn as the card's short arms. Stopping when the long arm ends are as far apart as the card's gives a smaller turn.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    }
+   ],
+   "scene": {
+    "card": "an angle",
+    "cardArms": "shorter than yours",
+    "yourAngle": "two arms, one turns a step at a time",
+    "yourArmSteps": 0,
+    "makes": "the same turn as the card"
+   },
+   "proofScene": {
+    "card": "an angle",
+    "cardArms": "shorter than yours",
+    "yourAngle": "two arms, one turns a step at a time",
+    "yourArmSteps": 6,
+    "makes": "the same turn as the card"
+   },
+   "missScene": {
+    "card": "an angle",
+    "cardArms": "shorter than yours",
+    "yourAngle": "two arms, one turns a step at a time",
+    "yourArmSteps": 4,
+    "makes": "the same turn as the card"
+   },
+   "spoken": {
+    "answer": 6,
+    "misrules": [
+     {
+      "says": 4,
+      "because": "thinks longer arms make a bigger angle, so stopped turning the longer arm once its end was as far from the other arm as on the card"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "cardArms": "long",
+    "yourArms": "short",
+    "cardSteps": 5,
+    "cardBase": 10,
+    "task": "same"
+   },
+   "ask": "The card has long arms and a small turn. Turn your short arm to make the same turn as the card. How many steps did your arm turn?",
+   "goal": "Your short arm turned 5 steps: 75 degrees, the card's turn. Turning until the short arm ends are as far apart as the card's long arm ends makes a much bigger turn.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more",
+     "shot": "five"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    }
+   ],
+   "scene": {
+    "card": "an angle",
+    "cardArms": "longer than yours",
+    "yourAngle": "two arms, one turns a step at a time",
+    "yourArmSteps": 0,
+    "makes": "the same turn as the card"
+   },
+   "proofScene": {
+    "card": "an angle",
+    "cardArms": "longer than yours",
+    "yourAngle": "two arms, one turns a step at a time",
+    "yourArmSteps": 5,
+    "makes": "the same turn as the card"
+   },
+   "missScene": {
+    "card": "an angle",
+    "cardArms": "longer than yours",
+    "yourAngle": "two arms, one turns a step at a time",
+    "yourArmSteps": 10,
+    "makes": "the same turn as the card"
+   },
+   "spoken": {
+    "answer": 5,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "thinks longer arms make a bigger angle, so turned the shorter arm until its end was as far from the other arm as on the card"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "cardArms": "short",
+    "yourArms": "long",
+    "cardSteps": 8,
+    "cardBase": 50,
+    "task": "beat"
+   },
+   "ask": "Turn your arm the fewest steps that make a bigger turn than the card. How many steps did your arm turn?",
+   "goal": "Your long arm turned 9 steps: 135 degrees, just more than the card's 120. Stopping once the long arm ends are farther apart than the card's is a smaller turn than the card.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more",
+     "shot": "five"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    }
+   ],
+   "scene": {
+    "card": "an angle",
+    "cardArms": "shorter than yours",
+    "yourAngle": "two arms, one turns a step at a time",
+    "yourArmSteps": 0,
+    "makes": "the fewest steps that make a bigger turn than the card"
+   },
+   "proofScene": {
+    "card": "an angle",
+    "cardArms": "shorter than yours",
+    "yourAngle": "two arms, one turns a step at a time",
+    "yourArmSteps": 9,
+    "makes": "the fewest steps that make a bigger turn than the card"
+   },
+   "missScene": {
+    "card": "an angle",
+    "cardArms": "shorter than yours",
+    "yourAngle": "two arms, one turns a step at a time",
+    "yourArmSteps": 5,
+    "makes": "the fewest steps that make a bigger turn than the card"
+   },
+   "spoken": {
+    "answer": 9,
+    "misrules": [
+     {
+      "says": 5,
+      "because": "thinks longer arms make a bigger angle, so stopped turning the longer arm once its end was as far from the other arm as on the card"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "cardShape": "pie",
+    "cardArms": 80,
+    "yourShape": "clock",
+    "yourArms": 120,
+    "stepDeg": 30,
+    "cardSteps": 3,
+    "cardBase": 225,
+    "task": "same"
+   },
+   "ask": "Turn the clock hand to make the same turn as the corner of the pie slice. How many hour marks did the hand turn?",
+   "goal": "The hand turned 3 hour marks: a quarter turn, the same as the pie slice's corner. The hand is longer than the slice's sides, and the turn is the same.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#turn-more"
+    },
+    {
+     "do": "click",
+     "target": "#turn-more"
+    }
+   ],
+   "scene": {
+    "card": "a pie slice",
+    "cardArms": "shorter than yours",
+    "yourAngle": "a clock hand that turns one hour mark per step",
+    "yourArmSteps": 0,
+    "makes": "the same turn as the card"
+   },
+   "proofScene": {
+    "card": "a pie slice",
+    "cardArms": "shorter than yours",
+    "yourAngle": "a clock hand that turns one hour mark per step",
+    "yourArmSteps": 3,
+    "makes": "the same turn as the card"
+   },
+   "missScene": {
+    "card": "a pie slice",
+    "cardArms": "shorter than yours",
+    "yourAngle": "a clock hand that turns one hour mark per step",
+    "yourArmSteps": 2,
+    "makes": "the same turn as the card"
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "thinks longer arms make a bigger angle, so stopped turning the longer arm once its end was as far from the other arm as on the card"
+     }
+    ]
+   }
+  }
+ ]
+}

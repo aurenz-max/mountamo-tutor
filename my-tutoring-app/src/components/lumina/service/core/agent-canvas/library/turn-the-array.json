@@ -1,0 +1,573 @@
+{
+ "id": "turn-the-array",
+ "title": "Cookie Trays",
+ "serves": {
+  "grades": [
+   "3"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "turning an array keeps the total",
+  "summary": "The learner builds a cookie tray array after a quarter turn so rows become columns, which shows that turning an array does not change the total."
+ },
+ "request": {
+  "topic": "The commutative property of multiplication: turning an array",
+  "grade": "grade 3",
+  "objective": "Use the commutative property of multiplication: build an array after a quarter turn (its rows become columns) and say its total without counting, knowing that turning an array does not change the total (3.OA.B.5)."
+ },
+ "source": "// Turn the array (3.OA.B.5, commutative property). The first tray holds an array of cookies, rows by columns; on some\n// problems a cloth hides part of it, and its frame always shows how many rows and columns it has. The child builds\n// that tray after a quarter turn on their own tray with two steppers (rows, columns). A cloth lies fixed over part of\n// the child's tray, so after the turn only some cookies show. The rule: turning the array does not change the total.\n// The misrule treats the turned array as a new problem and counts the cookies that show.\n// Say and show: the total is one sayable number; Check judges that the built tray is the first tray turned (its rows\n// are the first tray's columns and its columns the first tray's rows). The cloth on the child's tray is the same\n// whatever the child builds, so it tells nothing about the turn.\nfunction Display({ params, lumina }) {\n  const num = (v, d) => Number(v) || d;\n  // A cloth starts at a cell and runs to the far edge; a missing value means no cloth. 0 is a real start cell.\n  const at = (v) => (v === undefined || v === null || v === '' ? null : Number(v));\n  const rows = num(params.rows, 3), cols = num(params.cols, 5), MAX = 9;\n  const firstCloth = at(params.firstClothRow) === null ? null : { row: at(params.firstClothRow), col: at(params.firstClothCol) ?? 0 };\n  const yourCloth = { row: at(params.yourClothRow) ?? 2, col: at(params.yourClothCol) ?? 1 };\n  const [R, setR] = useState(1);\n  const [C, setC] = useState(1);\n\n  const under = (cloth, i, j) => !!cloth && i >= cloth.row && j >= cloth.col;\n  const showing = (cloth, nr, nc) => {\n    let n = 0;\n    for (let i = 0; i < nr; i++) for (let j = 0; j < nc; j++) if (!under(cloth, i, j)) n++;\n    return n;\n  };\n\n  useEffect(() => {\n    const total = rows * cols;\n    const misrules = [\n      { says: showing(yourCloth, cols, rows), because: 'treated the turned tray as a new problem and counted only the cookies that show after the turn' },\n      firstCloth ? { says: showing(firstCloth, rows, cols), because: 'counted only the cookies that show on the first tray, not the ones under the cloth' } : null,\n      { says: rows + cols, because: 'added the rows and the columns instead of counting every cookie' },\n    ].filter((m, i, all) => m && Number.isInteger(m.says) && m.says > 0 && m.says !== total && all.findIndex(x => x && x.says === m.says) === i);\n    lumina.answer(total, misrules);\n  }, []);\n  useEffect(() => {\n    lumina.goal(R === cols && C === rows);\n    lumina.scene({\n      firstTrayRows: rows, firstTrayColumns: cols, firstTrayPartUnderCloth: !!firstCloth,\n      yourTrayRows: R, yourTrayColumns: C, yourTrayPartUnderCloth: R > yourCloth.row && C > yourCloth.col,\n    });\n  }, [R, C]);\n\n  const CELL = 26, TOP = 52, LX = 36, RX = 412, AREA = CELL * MAX;\n  const cookie = (x, y, key) => (\n    <g key={key}>\n      <circle cx={x} cy={y} r=\"10.5\" fill=\"#b7793f\" stroke=\"#7c4a1e\" strokeWidth=\"1.5\" />\n      <circle cx={x - 4} cy={y - 3} r=\"2\" fill=\"#4a2c12\" />\n      <circle cx={x + 3} cy={y + 4} r=\"2\" fill=\"#4a2c12\" />\n      <circle cx={x + 4} cy={y - 4} r=\"1.6\" fill=\"#4a2c12\" />\n    </g>\n  );\n  const cookies = (x0, nr, nc, cloth, tag) => {\n    const out = [];\n    for (let i = 0; i < nr; i++) for (let j = 0; j < nc; j++)\n      if (!under(cloth, i, j)) out.push(cookie(x0 + j * CELL + CELL / 2, TOP + i * CELL + CELL / 2, tag + i + '-' + j));\n    return out;\n  };\n  // A cloth: a linen towel with fold lines, from its start cell to the given far edge.\n  const towel = (x0, cloth, w, h) => {\n    if (!cloth || cloth.col * CELL >= w || cloth.row * CELL >= h) return null;\n    const x = x0 + cloth.col * CELL, y = TOP + cloth.row * CELL, cw = w - cloth.col * CELL, ch = h - cloth.row * CELL;\n    return (\n      <g pointerEvents=\"none\">\n        <rect x={x} y={y} width={cw} height={ch} rx=\"6\" fill=\"#a8a29e\" stroke=\"#78716c\" strokeWidth=\"2\" />\n        <line x1={x + 8} y1={y + ch * 0.35} x2={x + cw - 8} y2={y + ch * 0.35} stroke=\"#78716c\" strokeWidth=\"1.5\" />\n        <line x1={x + cw * 0.6} y1={y + 8} x2={x + cw * 0.6} y2={y + ch - 8} stroke=\"#78716c\" strokeWidth=\"1.5\" />\n      </g>\n    );\n  };\n  const frame = (x0, nr, nc) => (\n    <rect x={x0} y={TOP} width={nc * CELL} height={nr * CELL} fill=\"none\" stroke=\"#e2e8f0\" strokeWidth=\"2.5\" rx=\"4\" pointerEvents=\"none\" />\n  );\n  const step = (id, x, y, sign, act, can) => (\n    <g id={id} onPointerDown={can ? act : undefined} style={{ cursor: can ? 'pointer' : 'default' }} opacity={can ? 1 : 0.35}>\n      <circle cx={x} cy={y} r=\"23\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n      <text x={x} y={y + 9} textAnchor=\"middle\" fontSize=\"28\" fill=\"#e2e8f0\">{sign}</text>\n    </g>\n  );\n  const stepper = (p, x, w, label, val, set) => (\n    <g>\n      <rect x={x} y=\"306\" width={w} height=\"60\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n      {step(p + '-minus', x + 28, 336, '−', () => set(v => Math.max(1, v - 1)), val > 1)}\n      <text x={x + w / 2} y=\"342\" textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\">{label}</text>\n      {step(p + '-plus', x + w - 28, 336, '+', () => set(v => Math.min(MAX, v + 1)), val < MAX)}\n    </g>\n  );\n\n  return (\n    <Panel title=\"Cookie Trays\" caption=\"Tap plus or minus to add or take away a row or a column on your tray.\">\n      <svg viewBox=\"0 0 680 376\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"376\" fill=\"#0f172a\" />\n\n        <text x={LX} y={TOP - 14} fontSize=\"16\" fill=\"#cbd5e1\">First tray</text>\n        <rect x={LX - 8} y={TOP - 8} width={AREA + 16} height={AREA + 16} rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {cookies(LX, rows, cols, firstCloth, 'a')}\n        {towel(LX, firstCloth, cols * CELL, rows * CELL)}\n        {frame(LX, rows, cols)}\n\n        <path d=\"M 296 182 A 48 48 0 0 1 344 134\" fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"3\" />\n        <path d=\"M 334 123 L 346 134 L 334 145\" fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"3\" strokeLinejoin=\"round\" strokeLinecap=\"round\" />\n        <text x=\"341\" y=\"216\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#cbd5e1\">quarter turn</text>\n\n        <text x={RX} y={TOP - 14} fontSize=\"16\" fill=\"#cbd5e1\">Your tray</text>\n        <rect x={RX - 8} y={TOP - 8} width={AREA + 16} height={AREA + 16} rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {cookies(RX, R, C, yourCloth, 'b')}\n        {towel(RX, yourCloth, AREA, AREA)}\n        {frame(RX, R, C)}\n\n        {stepper('rows', 300, 170, 'rows', R, setR)}\n        {stepper('cols', 484, 186, 'columns', C, setC)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "rows": 3,
+    "cols": 5,
+    "yourClothRow": 2,
+    "yourClothCol": 1
+   },
+   "ask": "Show the first tray on your tray after a quarter turn. How many cookies are on your tray in all?",
+   "goal": "Your tray is 5 rows of 3: the first tray turned. It holds 15 cookies, the same as 3 rows of 5; 9 show beside the cloth.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    }
+   ],
+   "scene": {
+    "firstTrayRows": 3,
+    "firstTrayColumns": 5,
+    "firstTrayPartUnderCloth": false,
+    "yourTrayRows": 1,
+    "yourTrayColumns": 1,
+    "yourTrayPartUnderCloth": false
+   },
+   "proofScene": {
+    "firstTrayRows": 3,
+    "firstTrayColumns": 5,
+    "firstTrayPartUnderCloth": false,
+    "yourTrayRows": 5,
+    "yourTrayColumns": 3,
+    "yourTrayPartUnderCloth": true
+   },
+   "missScene": {
+    "firstTrayRows": 3,
+    "firstTrayColumns": 5,
+    "firstTrayPartUnderCloth": false,
+    "yourTrayRows": 3,
+    "yourTrayColumns": 5,
+    "yourTrayPartUnderCloth": true
+   },
+   "spoken": {
+    "answer": 15,
+    "misrules": [
+     {
+      "says": 9,
+      "because": "treated the turned tray as a new problem and counted only the cookies that show after the turn"
+     },
+     {
+      "says": 8,
+      "because": "added the rows and the columns instead of counting every cookie"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": 2,
+    "cols": 7,
+    "yourClothRow": 3,
+    "yourClothCol": 1
+   },
+   "ask": "Give this tray a quarter turn and show it on your tray. How many cookies does your tray hold in all?",
+   "goal": "Your tray is 7 rows of 2. It holds 14 cookies, the same as 2 rows of 7; 10 show beside the cloth.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus",
+     "shot": "rows-set"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus",
+     "shot": "rows-set"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    }
+   ],
+   "scene": {
+    "firstTrayRows": 2,
+    "firstTrayColumns": 7,
+    "firstTrayPartUnderCloth": false,
+    "yourTrayRows": 1,
+    "yourTrayColumns": 1,
+    "yourTrayPartUnderCloth": false
+   },
+   "proofScene": {
+    "firstTrayRows": 2,
+    "firstTrayColumns": 7,
+    "firstTrayPartUnderCloth": false,
+    "yourTrayRows": 7,
+    "yourTrayColumns": 2,
+    "yourTrayPartUnderCloth": true
+   },
+   "missScene": {
+    "firstTrayRows": 2,
+    "firstTrayColumns": 7,
+    "firstTrayPartUnderCloth": false,
+    "yourTrayRows": 2,
+    "yourTrayColumns": 7,
+    "yourTrayPartUnderCloth": false
+   },
+   "spoken": {
+    "answer": 14,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "treated the turned tray as a new problem and counted only the cookies that show after the turn"
+     },
+     {
+      "says": 9,
+      "because": "added the rows and the columns instead of counting every cookie"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": 6,
+    "cols": 4,
+    "firstClothRow": 3,
+    "firstClothCol": 1,
+    "yourClothRow": 2,
+    "yourClothCol": 2
+   },
+   "ask": "A cloth hides part of the first tray too. Show it after a quarter turn. How many cookies are on your tray in all?",
+   "goal": "Your tray is 4 rows of 6. It holds 24 cookies, the same as 6 rows of 4; 15 show on the first tray and 16 on yours.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus",
+     "shot": "rows-set"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    }
+   ],
+   "scene": {
+    "firstTrayRows": 6,
+    "firstTrayColumns": 4,
+    "firstTrayPartUnderCloth": true,
+    "yourTrayRows": 1,
+    "yourTrayColumns": 1,
+    "yourTrayPartUnderCloth": false
+   },
+   "proofScene": {
+    "firstTrayRows": 6,
+    "firstTrayColumns": 4,
+    "firstTrayPartUnderCloth": true,
+    "yourTrayRows": 4,
+    "yourTrayColumns": 6,
+    "yourTrayPartUnderCloth": true
+   },
+   "missScene": {
+    "firstTrayRows": 6,
+    "firstTrayColumns": 4,
+    "firstTrayPartUnderCloth": true,
+    "yourTrayRows": 4,
+    "yourTrayColumns": 3,
+    "yourTrayPartUnderCloth": true
+   },
+   "spoken": {
+    "answer": 24,
+    "misrules": [
+     {
+      "says": 16,
+      "because": "treated the turned tray as a new problem and counted only the cookies that show after the turn"
+     },
+     {
+      "says": 15,
+      "because": "counted only the cookies that show on the first tray, not the ones under the cloth"
+     },
+     {
+      "says": 10,
+      "because": "added the rows and the columns instead of counting every cookie"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": 1,
+    "cols": 8,
+    "yourClothRow": 3,
+    "yourClothCol": 0
+   },
+   "ask": "This tray is a single row. Show it after a quarter turn. How many cookies are on your tray in all?",
+   "goal": "Your tray is 8 rows of 1, a single column. It holds 8 cookies; 3 show above the cloth.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus",
+     "shot": "rows-set"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus",
+     "shot": "rows-set"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    }
+   ],
+   "scene": {
+    "firstTrayRows": 1,
+    "firstTrayColumns": 8,
+    "firstTrayPartUnderCloth": false,
+    "yourTrayRows": 1,
+    "yourTrayColumns": 1,
+    "yourTrayPartUnderCloth": false
+   },
+   "proofScene": {
+    "firstTrayRows": 1,
+    "firstTrayColumns": 8,
+    "firstTrayPartUnderCloth": false,
+    "yourTrayRows": 8,
+    "yourTrayColumns": 1,
+    "yourTrayPartUnderCloth": true
+   },
+   "missScene": {
+    "firstTrayRows": 1,
+    "firstTrayColumns": 8,
+    "firstTrayPartUnderCloth": false,
+    "yourTrayRows": 1,
+    "yourTrayColumns": 8,
+    "yourTrayPartUnderCloth": false
+   },
+   "spoken": {
+    "answer": 8,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "treated the turned tray as a new problem and counted only the cookies that show after the turn"
+     },
+     {
+      "says": 9,
+      "because": "added the rows and the columns instead of counting every cookie"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": 7,
+    "cols": 3,
+    "firstClothRow": 1,
+    "firstClothCol": 1,
+    "yourClothRow": 1,
+    "yourClothCol": 2
+   },
+   "ask": "Now the first tray is nearly all under a cloth. Show it after a quarter turn. How many cookies are on your tray in all?",
+   "goal": "Your tray is 3 rows of 7. It holds 21 cookies, the same as 7 rows of 3; 9 show on the first tray and 11 on yours.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus",
+     "shot": "rows-set"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus",
+     "shot": "rows-set"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#rows-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cols-plus"
+    }
+   ],
+   "scene": {
+    "firstTrayRows": 7,
+    "firstTrayColumns": 3,
+    "firstTrayPartUnderCloth": true,
+    "yourTrayRows": 1,
+    "yourTrayColumns": 1,
+    "yourTrayPartUnderCloth": false
+   },
+   "proofScene": {
+    "firstTrayRows": 7,
+    "firstTrayColumns": 3,
+    "firstTrayPartUnderCloth": true,
+    "yourTrayRows": 3,
+    "yourTrayColumns": 7,
+    "yourTrayPartUnderCloth": true
+   },
+   "missScene": {
+    "firstTrayRows": 7,
+    "firstTrayColumns": 3,
+    "firstTrayPartUnderCloth": true,
+    "yourTrayRows": 7,
+    "yourTrayColumns": 3,
+    "yourTrayPartUnderCloth": true
+   },
+   "spoken": {
+    "answer": 21,
+    "misrules": [
+     {
+      "says": 11,
+      "because": "treated the turned tray as a new problem and counted only the cookies that show after the turn"
+     },
+     {
+      "says": 9,
+      "because": "counted only the cookies that show on the first tray, not the ones under the cloth"
+     },
+     {
+      "says": 10,
+      "because": "added the rows and the columns instead of counting every cookie"
+     }
+    ]
+   }
+  }
+ ]
+}

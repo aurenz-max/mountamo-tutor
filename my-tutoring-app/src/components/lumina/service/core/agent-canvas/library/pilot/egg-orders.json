@@ -1,0 +1,1329 @@
+{
+ "id": "egg-orders",
+ "title": "Egg Orders",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "tens and ones in a written number",
+  "summary": "The learner packs a van with cartons of ten and loose eggs to match a written two-digit number, then picks the written number for a packed van, where the order of the digits decides the amount."
+ },
+ "practice": {
+  "bloom": "apply",
+  "knows": "a teen number is ten ones and some more ones, and in a two-digit number the left digit counts tens"
+ },
+ "request": {
+  "topic": "Tens and ones in a two-digit number",
+  "grade": "grade 1",
+  "objective": "Use the tens and ones of a written two-digit number to make that amount, and tell which written number names a set of tens and ones."
+ },
+ "source": "function Display({ params, lumina }) {\n  // 'pack': read the order slip and load the van. 'pick': the van is loaded; choose its slip.\n  const mode = params?.mode ?? 'pack';\n  const order = params?.order ?? 14;\n  // A second slip beside the first, to compare two orders (never packed).\n  const also = params?.also ?? null;\n  // The slip also shows its eggs as a picture: full rows of ten, then the loose ones.\n  const showPicture = params?.showPicture ?? false;\n  // Each carton is drawn open, with its ten eggs in view.\n  const openCartons = params?.openCartons ?? false;\n  const loaded = params?.load ?? { cartons: 2, eggs: 6 };\n  const slips = params?.slips ?? [26, 62, 8, 206];\n\n  const CARTONS = 6, EGGS = 9;\n  const [vanCartons, setVanCartons] = useState([]);\n  const [vanEggs, setVanEggs] = useState([]);\n  const [picked, setPicked] = useState(null);\n\n  const loadValue = loaded.cartons * 10 + loaded.eggs;\n\n  useEffect(() => {\n    if (mode === 'pick') {\n      lumina.goal(picked === loadValue);\n      lumina.scene({ vanHolds: { cartonsOfTen: loaded.cartons, looseEggs: loaded.eggs }, cartonsAreOpen: openCartons, slipsToPickFrom: slips, slipPicked: picked === null ? 'none yet' : picked });\n      // The number on the right slip. Each wrong slip is what one wrong rule gives.\n      const why = (n) => (n === loaded.eggs * 10 + loaded.cartons ? 'read the loose eggs as the tens'\n        : n === loaded.cartons + loaded.eggs ? 'added the cartons and the loose eggs' : 'wrote the two counts side by side as hundreds and ones');\n      lumina.answer(loadValue, slips.filter((n) => n !== loadValue).slice(0, 3).map((n) => ({ says: n, because: why(n) })));\n      return;\n    }\n    lumina.goal(vanCartons.length * 10 + vanEggs.length === order);\n    lumina.scene({\n      orderSlip: order,\n      ...(also !== null ? { secondSlip: also } : {}),\n      slipShowsAPictureOfTheEggs: showPicture,\n      cartonsOfTenInVan: vanCartons.length,\n      looseEggsInVan: vanEggs.length,\n      cartonsOfTenOnShelf: CARTONS - vanCartons.length,\n      looseEggsOnShelf: EGGS - vanEggs.length,\n    });\n  }, [vanCartons, vanEggs, picked]);\n\n  const toggle = (list, set, i) => set(list.includes(i) ? list.filter((x) => x !== i) : list.concat(i));\n\n  const egg = (cx, cy, r, key) => <ellipse key={key} cx={cx} cy={cy} rx={r} ry={r * 1.28} fill=\"#fef3c7\" stroke=\"#d6b97a\" strokeWidth=\"1.5\" />;\n\n  // A carton of ten at (x, y), 84 by 44: closed with its count on the lid, or open with the ten eggs in view.\n  const carton = (x, y) => (\n    <g>\n      <rect x={x} y={y} width=\"84\" height=\"44\" rx=\"8\" fill=\"#a8a29e\" stroke=\"#78716c\" strokeWidth=\"2\" />\n      {openCartons\n        ? Array.from({ length: 10 }, (_, k) => egg(x + 10 + (k % 5) * 16, y + 12 + Math.floor(k / 5) * 20, 5.5, k))\n        : <text x={x + 42} y={y + 23} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"20\" fontWeight=\"800\" fill=\"#1c1917\">10</text>}\n    </g>\n  );\n\n  const slip = (x, n, id) => (\n    <g id={id}>\n      <rect x={x} y=\"16\" width=\"170\" height=\"150\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n      <text x={x + 85} y=\"46\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#475569\">ORDER</text>\n      <text x={x + 85} y=\"108\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"60\" fontWeight=\"800\" fill=\"#0f172a\">{n}</text>\n    </g>\n  );\n\n  const picture = (n) => {\n    const tens = Math.floor(n / 10), ones = n % 10;\n    return (\n      <g id=\"slip-picture\">\n        <rect x=\"210\" y=\"16\" width=\"446\" height=\"150\" rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {Array.from({ length: tens }, (_, t) => (\n          <g key={t}>{Array.from({ length: 10 }, (_, k) => egg(232 + (t % 2) * 212 + k * 19, 44 + Math.floor(t / 2) * 34, 7, k))}</g>\n        ))}\n        {Array.from({ length: ones }, (_, k) => egg(232 + k * 19, 44 + Math.ceil(tens / 2) * 34, 7, 'o' + k))}\n      </g>\n    );\n  };\n\n  const shelfCarton = (i) => {\n    const x = 40 + (i % 3) * 94, y = 214 + Math.floor(i / 3) * 54;\n    if (vanCartons.includes(i)) return <rect key={i} x={x} y={y} width=\"84\" height=\"44\" rx=\"8\" fill=\"none\" stroke=\"#334155\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />;\n    return <g key={i} id={'carton-' + i} onClick={() => toggle(vanCartons, setVanCartons, i)} style={{ cursor: 'pointer' }}>{carton(x, y)}</g>;\n  };\n  const shelfEgg = (i) => {\n    const cx = 64 + (i % 5) * 54, cy = 356 + Math.floor(i / 5) * 54;\n    if (vanEggs.includes(i)) return <ellipse key={i} cx={cx} cy={cy} rx=\"14\" ry=\"18\" fill=\"none\" stroke=\"#334155\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />;\n    return (\n      <g key={i} id={'egg-' + i} onClick={() => toggle(vanEggs, setVanEggs, i)} style={{ cursor: 'pointer' }}>\n        <rect x={cx - 24} y={cy - 24} width=\"48\" height=\"48\" fill=\"transparent\" />\n        {egg(cx, cy, 14, 'e')}\n      </g>\n    );\n  };\n\n  const vanCartonAt = (j) => ({ x: 366 + (j % 3) * 92, y: 228 + Math.floor(j / 3) * 54 });\n  const vanEggAt = (j) => ({ cx: 392 + (j % 5) * 54, cy: 352 + Math.floor(j / 5) * 42 });\n\n  return (\n    <Panel title=\"Egg Orders\" caption={mode === 'pick' ? 'Tap the slip that goes with this van. Tap it again to put it back.' : 'Tap a carton or an egg to put it in the van. Tap it in the van to take it back.'}>\n      <svg viewBox=\"0 0 680 480\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"480\" fill=\"#0f172a\" />\n\n        {mode === 'pick' ? (\n          <g id=\"slip-place\" onClick={() => setPicked(null)} style={{ cursor: picked !== null ? 'pointer' : 'default' }}>\n            <rect x=\"24\" y=\"16\" width=\"170\" height=\"150\" rx=\"12\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n            {picked !== null ? slip(24, picked, 'slip-chosen') : <text x=\"109\" y=\"96\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"15\" fill=\"#94a3b8\">the slip goes here</text>}\n          </g>\n        ) : (\n          <g>\n            {slip(24, order, 'order-slip')}\n            {also !== null ? slip(210, also, 'second-slip') : null}\n            {showPicture && also === null ? picture(order) : null}\n          </g>\n        )}\n\n        <rect x=\"24\" y=\"180\" width=\"300\" height=\"284\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {mode === 'pick' ? (\n          <g>\n            <text x=\"40\" y=\"204\" fontSize=\"15\" fill=\"#cbd5e1\">order slips</text>\n            {slips.map((n, s) => {\n              const x = 40 + (s % 2) * 142, y = 220 + Math.floor(s / 2) * 104;\n              return (\n                picked === n\n                  ? <rect key={n} x={x} y={y} width=\"126\" height=\"88\" rx=\"12\" fill=\"none\" stroke=\"#334155\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n                  : (\n                    <g key={n} id={'slip-' + n} onClick={() => setPicked(n)} style={{ cursor: 'pointer' }}>\n                      <rect x={x} y={y} width=\"126\" height=\"88\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n                      <text x={x + 63} y={y + 46} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"38\" fontWeight=\"800\" fill=\"#0f172a\">{n}</text>\n                    </g>\n                  )\n              );\n            })}\n          </g>\n        ) : (\n          <g>\n            <text x=\"40\" y=\"204\" fontSize=\"15\" fill=\"#cbd5e1\">shelf</text>\n            {Array.from({ length: CARTONS }, (_, i) => shelfCarton(i))}\n            {Array.from({ length: EGGS }, (_, i) => shelfEgg(i))}\n          </g>\n        )}\n\n        <g id=\"van\">\n          <rect x=\"340\" y=\"180\" width=\"316\" height=\"284\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n          <text x=\"356\" y=\"204\" fontSize=\"15\" fill=\"#cbd5e1\">van</text>\n          <rect x=\"354\" y=\"214\" width=\"288\" height=\"206\" rx=\"12\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n          <circle cx=\"400\" cy=\"440\" r=\"13\" fill=\"#475569\" />\n          <circle cx=\"596\" cy=\"440\" r=\"13\" fill=\"#475569\" />\n          {mode === 'pick' ? (\n            <g>\n              {Array.from({ length: loaded.cartons }, (_, j) => { const p = vanCartonAt(j); return <g key={j}>{carton(p.x, p.y)}</g>; })}\n              {Array.from({ length: loaded.eggs }, (_, j) => { const p = vanEggAt(j); return egg(p.cx, p.cy, 14, 'v' + j); })}\n            </g>\n          ) : (\n            <g>\n              {vanCartons.map((i, j) => { const p = vanCartonAt(j); return <g key={i} id={'carton-' + i} onClick={() => toggle(vanCartons, setVanCartons, i)} style={{ cursor: 'pointer' }}>{carton(p.x, p.y)}</g>; })}\n              {vanEggs.map((i, j) => { const p = vanEggAt(j); return (\n                <g key={i} id={'egg-' + i} onClick={() => toggle(vanEggs, setVanEggs, i)} style={{ cursor: 'pointer' }}>\n                  <rect x={p.cx - 24} y={p.cy - 22} width=\"48\" height=\"44\" fill=\"transparent\" />\n                  {egg(p.cx, p.cy, 14, 'e')}\n                </g>); })}\n            </g>\n          )}\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "order": 14,
+    "showPicture": true
+   },
+   "ask": "The slip shows an order of eggs. Pack the van with this order.",
+   "goal": "The van holds 1 carton and 4 loose eggs. The slip shows the numeral and a picture: one full row of ten and four more.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#carton-0"
+    },
+    {
+     "do": "click",
+     "target": "#egg-0"
+    },
+    {
+     "do": "click",
+     "target": "#egg-1"
+    },
+    {
+     "do": "click",
+     "target": "#egg-2"
+    },
+    {
+     "do": "click",
+     "target": "#egg-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#egg-0"
+    },
+    {
+     "do": "click",
+     "target": "#egg-1"
+    },
+    {
+     "do": "click",
+     "target": "#egg-2"
+    },
+    {
+     "do": "click",
+     "target": "#egg-3"
+    },
+    {
+     "do": "click",
+     "target": "#egg-4"
+    },
+    {
+     "do": "click",
+     "target": "#egg-5"
+    },
+    {
+     "do": "click",
+     "target": "#egg-6"
+    },
+    {
+     "do": "click",
+     "target": "#egg-7"
+    },
+    {
+     "do": "click",
+     "target": "#egg-8"
+    }
+   ],
+   "scene": {
+    "orderSlip": 14,
+    "slipShowsAPictureOfTheEggs": true,
+    "cartonsOfTenInVan": 0,
+    "looseEggsInVan": 0,
+    "cartonsOfTenOnShelf": 6,
+    "looseEggsOnShelf": 9
+   },
+   "proofScene": {
+    "orderSlip": 14,
+    "slipShowsAPictureOfTheEggs": true,
+    "cartonsOfTenInVan": 1,
+    "looseEggsInVan": 4,
+    "cartonsOfTenOnShelf": 5,
+    "looseEggsOnShelf": 5
+   },
+   "missScene": {
+    "orderSlip": 14,
+    "slipShowsAPictureOfTheEggs": true,
+    "cartonsOfTenInVan": 0,
+    "looseEggsInVan": 9,
+    "cartonsOfTenOnShelf": 6,
+    "looseEggsOnShelf": 0
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.6,
+    "reasons": [
+     "5 actions to build the answer +0.6"
+    ]
+   }
+  },
+  {
+   "params": {
+    "order": 13
+   },
+   "ask": "Pack the van with this order.",
+   "goal": "The van holds 1 carton and 3 loose eggs. The slip shows the numeral only.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#carton-0"
+    },
+    {
+     "do": "click",
+     "target": "#egg-0"
+    },
+    {
+     "do": "click",
+     "target": "#egg-1"
+    },
+    {
+     "do": "click",
+     "target": "#egg-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#carton-0"
+    },
+    {
+     "do": "click",
+     "target": "#carton-1"
+    },
+    {
+     "do": "click",
+     "target": "#carton-2"
+    },
+    {
+     "do": "click",
+     "target": "#egg-0"
+    }
+   ],
+   "scene": {
+    "orderSlip": 13,
+    "slipShowsAPictureOfTheEggs": false,
+    "cartonsOfTenInVan": 0,
+    "looseEggsInVan": 0,
+    "cartonsOfTenOnShelf": 6,
+    "looseEggsOnShelf": 9
+   },
+   "proofScene": {
+    "orderSlip": 13,
+    "slipShowsAPictureOfTheEggs": false,
+    "cartonsOfTenInVan": 1,
+    "looseEggsInVan": 3,
+    "cartonsOfTenOnShelf": 5,
+    "looseEggsOnShelf": 6
+   },
+   "missScene": {
+    "orderSlip": 13,
+    "slipShowsAPictureOfTheEggs": false,
+    "cartonsOfTenInVan": 3,
+    "looseEggsInVan": 1,
+    "cartonsOfTenOnShelf": 3,
+    "looseEggsOnShelf": 8
+   },
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.65,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "4 actions to build the answer +0.45"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner packs the digits the wrong way round",
+     "says": "The slip now shows a picture of the eggs in this order.",
+     "params": {
+      "order": 13,
+      "showPicture": true
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#carton-0"
+      },
+      {
+       "do": "click",
+       "target": "#egg-0"
+      },
+      {
+       "do": "click",
+       "target": "#egg-1"
+      },
+      {
+       "do": "click",
+       "target": "#egg-2"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#carton-0"
+      },
+      {
+       "do": "click",
+       "target": "#carton-1"
+      },
+      {
+       "do": "click",
+       "target": "#carton-2"
+      },
+      {
+       "do": "click",
+       "target": "#egg-0"
+      }
+     ],
+     "scene": {
+      "orderSlip": 13,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 0,
+      "looseEggsInVan": 0,
+      "cartonsOfTenOnShelf": 6,
+      "looseEggsOnShelf": 9
+     },
+     "proofScene": {
+      "orderSlip": 13,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 1,
+      "looseEggsInVan": 3,
+      "cartonsOfTenOnShelf": 5,
+      "looseEggsOnShelf": 6
+     },
+     "missScene": {
+      "orderSlip": 13,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 3,
+      "looseEggsInVan": 1,
+      "cartonsOfTenOnShelf": 3,
+      "looseEggsOnShelf": 8
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.65,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "4 actions to build the answer +0.45"
+      ]
+     }
+    },
+    {
+     "kind": "help",
+     "when": "the learner runs out of loose eggs, or does not use a carton",
+     "says": "The cartons are open now, so you can see the eggs inside each one.",
+     "params": {
+      "order": 13,
+      "openCartons": true
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#carton-0"
+      },
+      {
+       "do": "click",
+       "target": "#egg-0"
+      },
+      {
+       "do": "click",
+       "target": "#egg-1"
+      },
+      {
+       "do": "click",
+       "target": "#egg-2"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#carton-0"
+      },
+      {
+       "do": "click",
+       "target": "#carton-1"
+      },
+      {
+       "do": "click",
+       "target": "#carton-2"
+      },
+      {
+       "do": "click",
+       "target": "#egg-0"
+      }
+     ],
+     "scene": {
+      "orderSlip": 13,
+      "slipShowsAPictureOfTheEggs": false,
+      "cartonsOfTenInVan": 0,
+      "looseEggsInVan": 0,
+      "cartonsOfTenOnShelf": 6,
+      "looseEggsOnShelf": 9
+     },
+     "proofScene": {
+      "orderSlip": 13,
+      "slipShowsAPictureOfTheEggs": false,
+      "cartonsOfTenInVan": 1,
+      "looseEggsInVan": 3,
+      "cartonsOfTenOnShelf": 5,
+      "looseEggsOnShelf": 6
+     },
+     "missScene": {
+      "orderSlip": 13,
+      "slipShowsAPictureOfTheEggs": false,
+      "cartonsOfTenInVan": 3,
+      "looseEggsInVan": 1,
+      "cartonsOfTenOnShelf": 3,
+      "looseEggsOnShelf": 8
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.65,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "4 actions to build the answer +0.45"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the picture did not help",
+     "says": "Here is a smaller order, with its picture.",
+     "params": {
+      "order": 11,
+      "showPicture": true
+     },
+     "ask": "Pack the van with this smaller order.",
+     "goal": "The van holds 1 carton and 1 loose egg.",
+     "proof": [
+      {
+       "do": "click",
+       "target": "#carton-0"
+      },
+      {
+       "do": "click",
+       "target": "#egg-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#egg-0"
+      },
+      {
+       "do": "click",
+       "target": "#egg-1"
+      }
+     ],
+     "scene": {
+      "orderSlip": 11,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 0,
+      "looseEggsInVan": 0,
+      "cartonsOfTenOnShelf": 6,
+      "looseEggsOnShelf": 9
+     },
+     "proofScene": {
+      "orderSlip": 11,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 1,
+      "looseEggsInVan": 1,
+      "cartonsOfTenOnShelf": 5,
+      "looseEggsOnShelf": 8
+     },
+     "missScene": {
+      "orderSlip": 11,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 0,
+      "looseEggsInVan": 2,
+      "cartonsOfTenOnShelf": 6,
+      "looseEggsOnShelf": 7
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 0.15,
+      "reasons": [
+       "2 actions to build the answer +0.15"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "order": 20
+   },
+   "ask": "A new order. Pack the van.",
+   "goal": "The van holds 2 cartons and no loose eggs: the order has no ones.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#carton-0"
+    },
+    {
+     "do": "click",
+     "target": "#carton-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#egg-0"
+    },
+    {
+     "do": "click",
+     "target": "#egg-1"
+    }
+   ],
+   "scene": {
+    "orderSlip": 20,
+    "slipShowsAPictureOfTheEggs": false,
+    "cartonsOfTenInVan": 0,
+    "looseEggsInVan": 0,
+    "cartonsOfTenOnShelf": 6,
+    "looseEggsOnShelf": 9
+   },
+   "proofScene": {
+    "orderSlip": 20,
+    "slipShowsAPictureOfTheEggs": false,
+    "cartonsOfTenInVan": 2,
+    "looseEggsInVan": 0,
+    "cartonsOfTenOnShelf": 4,
+    "looseEggsOnShelf": 9
+   },
+   "missScene": {
+    "orderSlip": 20,
+    "slipShowsAPictureOfTheEggs": false,
+    "cartonsOfTenInVan": 0,
+    "looseEggsInVan": 2,
+    "cartonsOfTenOnShelf": 6,
+    "looseEggsOnShelf": 7
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.95,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "2 actions to build the answer +0.15"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner packs loose eggs for this order",
+     "says": "The slip now shows a picture of the eggs in this order.",
+     "params": {
+      "order": 20,
+      "showPicture": true
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#carton-0"
+      },
+      {
+       "do": "click",
+       "target": "#carton-1"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#egg-0"
+      },
+      {
+       "do": "click",
+       "target": "#egg-1"
+      }
+     ],
+     "scene": {
+      "orderSlip": 20,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 0,
+      "looseEggsInVan": 0,
+      "cartonsOfTenOnShelf": 6,
+      "looseEggsOnShelf": 9
+     },
+     "proofScene": {
+      "orderSlip": 20,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 2,
+      "looseEggsInVan": 0,
+      "cartonsOfTenOnShelf": 4,
+      "looseEggsOnShelf": 9
+     },
+     "missScene": {
+      "orderSlip": 20,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 0,
+      "looseEggsInVan": 2,
+      "cartonsOfTenOnShelf": 6,
+      "looseEggsOnShelf": 7
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.95,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "the case looks different from the taught one +0.6",
+       "2 actions to build the answer +0.15"
+      ]
+     }
+    },
+    {
+     "kind": "help",
+     "when": "the learner runs out of loose eggs, or does not use a carton",
+     "says": "The cartons are open now, so you can see the eggs inside each one.",
+     "params": {
+      "order": 20,
+      "openCartons": true
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#carton-0"
+      },
+      {
+       "do": "click",
+       "target": "#carton-1"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#egg-0"
+      },
+      {
+       "do": "click",
+       "target": "#egg-1"
+      }
+     ],
+     "scene": {
+      "orderSlip": 20,
+      "slipShowsAPictureOfTheEggs": false,
+      "cartonsOfTenInVan": 0,
+      "looseEggsInVan": 0,
+      "cartonsOfTenOnShelf": 6,
+      "looseEggsOnShelf": 9
+     },
+     "proofScene": {
+      "orderSlip": 20,
+      "slipShowsAPictureOfTheEggs": false,
+      "cartonsOfTenInVan": 2,
+      "looseEggsInVan": 0,
+      "cartonsOfTenOnShelf": 4,
+      "looseEggsOnShelf": 9
+     },
+     "missScene": {
+      "orderSlip": 20,
+      "slipShowsAPictureOfTheEggs": false,
+      "cartonsOfTenInVan": 0,
+      "looseEggsInVan": 2,
+      "cartonsOfTenOnShelf": 6,
+      "looseEggsOnShelf": 7
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.95,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "the case looks different from the taught one +0.6",
+       "2 actions to build the answer +0.15"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the picture did not help",
+     "says": "Here is a smaller order, with its picture.",
+     "params": {
+      "order": 10,
+      "showPicture": true
+     },
+     "ask": "Pack the van with this smaller order.",
+     "goal": "The van holds 1 carton and no loose eggs.",
+     "proof": [
+      {
+       "do": "click",
+       "target": "#carton-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#egg-0"
+      }
+     ],
+     "scene": {
+      "orderSlip": 10,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 0,
+      "looseEggsInVan": 0,
+      "cartonsOfTenOnShelf": 6,
+      "looseEggsOnShelf": 9
+     },
+     "proofScene": {
+      "orderSlip": 10,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 1,
+      "looseEggsInVan": 0,
+      "cartonsOfTenOnShelf": 5,
+      "looseEggsOnShelf": 9
+     },
+     "missScene": {
+      "orderSlip": 10,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 0,
+      "looseEggsInVan": 1,
+      "cartonsOfTenOnShelf": 6,
+      "looseEggsOnShelf": 8
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 0.6,
+      "reasons": [
+       "the case looks different from the taught one +0.6"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "order": 31
+   },
+   "ask": "Here is the next order. Pack the van.",
+   "goal": "The van holds 3 cartons and 1 loose egg. It has the digits of 13, so packing 1 carton and 3 eggs again is the tempting rule.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#carton-0"
+    },
+    {
+     "do": "click",
+     "target": "#carton-1"
+    },
+    {
+     "do": "click",
+     "target": "#carton-2"
+    },
+    {
+     "do": "click",
+     "target": "#egg-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#carton-0"
+    },
+    {
+     "do": "click",
+     "target": "#egg-0"
+    },
+    {
+     "do": "click",
+     "target": "#egg-1"
+    },
+    {
+     "do": "click",
+     "target": "#egg-2"
+    }
+   ],
+   "scene": {
+    "orderSlip": 31,
+    "slipShowsAPictureOfTheEggs": false,
+    "cartonsOfTenInVan": 0,
+    "looseEggsInVan": 0,
+    "cartonsOfTenOnShelf": 6,
+    "looseEggsOnShelf": 9
+   },
+   "proofScene": {
+    "orderSlip": 31,
+    "slipShowsAPictureOfTheEggs": false,
+    "cartonsOfTenInVan": 3,
+    "looseEggsInVan": 1,
+    "cartonsOfTenOnShelf": 3,
+    "looseEggsOnShelf": 8
+   },
+   "missScene": {
+    "orderSlip": 31,
+    "slipShowsAPictureOfTheEggs": false,
+    "cartonsOfTenInVan": 1,
+    "looseEggsInVan": 3,
+    "cartonsOfTenOnShelf": 5,
+    "looseEggsOnShelf": 6
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.65,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1",
+     "4 actions to build the answer +0.45"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner packs 1 carton and 3 eggs",
+     "says": "The slip now shows a picture of the eggs in this order.",
+     "params": {
+      "order": 31,
+      "showPicture": true
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#carton-0"
+      },
+      {
+       "do": "click",
+       "target": "#carton-1"
+      },
+      {
+       "do": "click",
+       "target": "#carton-2"
+      },
+      {
+       "do": "click",
+       "target": "#egg-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#carton-0"
+      },
+      {
+       "do": "click",
+       "target": "#egg-0"
+      },
+      {
+       "do": "click",
+       "target": "#egg-1"
+      },
+      {
+       "do": "click",
+       "target": "#egg-2"
+      }
+     ],
+     "scene": {
+      "orderSlip": 31,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 0,
+      "looseEggsInVan": 0,
+      "cartonsOfTenOnShelf": 6,
+      "looseEggsOnShelf": 9
+     },
+     "proofScene": {
+      "orderSlip": 31,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 3,
+      "looseEggsInVan": 1,
+      "cartonsOfTenOnShelf": 3,
+      "looseEggsOnShelf": 8
+     },
+     "missScene": {
+      "orderSlip": 31,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 1,
+      "looseEggsInVan": 3,
+      "cartonsOfTenOnShelf": 5,
+      "looseEggsOnShelf": 6
+     },
+     "difficulty": {
+      "band": "hard",
+      "score": 2.65,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "a neighbouring rule fits the screen +1",
+       "4 actions to build the answer +0.45"
+      ]
+     }
+    },
+    {
+     "kind": "help",
+     "when": "the learner runs out of loose eggs, or does not use a carton",
+     "says": "The cartons are open now, so you can see the eggs inside each one.",
+     "params": {
+      "order": 31,
+      "openCartons": true
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#carton-0"
+      },
+      {
+       "do": "click",
+       "target": "#carton-1"
+      },
+      {
+       "do": "click",
+       "target": "#carton-2"
+      },
+      {
+       "do": "click",
+       "target": "#egg-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#carton-0"
+      },
+      {
+       "do": "click",
+       "target": "#egg-0"
+      },
+      {
+       "do": "click",
+       "target": "#egg-1"
+      },
+      {
+       "do": "click",
+       "target": "#egg-2"
+      }
+     ],
+     "scene": {
+      "orderSlip": 31,
+      "slipShowsAPictureOfTheEggs": false,
+      "cartonsOfTenInVan": 0,
+      "looseEggsInVan": 0,
+      "cartonsOfTenOnShelf": 6,
+      "looseEggsOnShelf": 9
+     },
+     "proofScene": {
+      "orderSlip": 31,
+      "slipShowsAPictureOfTheEggs": false,
+      "cartonsOfTenInVan": 3,
+      "looseEggsInVan": 1,
+      "cartonsOfTenOnShelf": 3,
+      "looseEggsOnShelf": 8
+     },
+     "missScene": {
+      "orderSlip": 31,
+      "slipShowsAPictureOfTheEggs": false,
+      "cartonsOfTenInVan": 1,
+      "looseEggsInVan": 3,
+      "cartonsOfTenOnShelf": 5,
+      "looseEggsOnShelf": 6
+     },
+     "difficulty": {
+      "band": "hard",
+      "score": 2.65,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "a neighbouring rule fits the screen +1",
+       "4 actions to build the answer +0.45"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the picture did not help",
+     "says": "Here is a smaller order, with its picture.",
+     "params": {
+      "order": 21,
+      "showPicture": true
+     },
+     "ask": "Pack the van with this smaller order.",
+     "goal": "The van holds 2 cartons and 1 loose egg.",
+     "proof": [
+      {
+       "do": "click",
+       "target": "#carton-0"
+      },
+      {
+       "do": "click",
+       "target": "#carton-1"
+      },
+      {
+       "do": "click",
+       "target": "#egg-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#carton-0"
+      },
+      {
+       "do": "click",
+       "target": "#egg-0"
+      },
+      {
+       "do": "click",
+       "target": "#egg-1"
+      }
+     ],
+     "scene": {
+      "orderSlip": 21,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 0,
+      "looseEggsInVan": 0,
+      "cartonsOfTenOnShelf": 6,
+      "looseEggsOnShelf": 9
+     },
+     "proofScene": {
+      "orderSlip": 21,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 2,
+      "looseEggsInVan": 1,
+      "cartonsOfTenOnShelf": 4,
+      "looseEggsOnShelf": 8
+     },
+     "missScene": {
+      "orderSlip": 21,
+      "slipShowsAPictureOfTheEggs": true,
+      "cartonsOfTenInVan": 1,
+      "looseEggsInVan": 2,
+      "cartonsOfTenOnShelf": 5,
+      "looseEggsOnShelf": 7
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 0.3,
+      "reasons": [
+       "3 actions to build the answer +0.3"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "pick",
+    "load": {
+     "cartons": 2,
+     "eggs": 6
+    },
+    "slips": [
+     26,
+     62,
+     8,
+     206
+    ]
+   },
+   "ask": "This van is already packed. Tap the slip that goes with it.",
+   "goal": "The slip picked is 26. The task runs backwards, from the load to the written number.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#slip-26"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#slip-62"
+    }
+   ],
+   "scene": {
+    "vanHolds": {
+     "cartonsOfTen": 2,
+     "looseEggs": 6
+    },
+    "cartonsAreOpen": false,
+    "slipsToPickFrom": [
+     26,
+     62,
+     8,
+     206
+    ],
+    "slipPicked": "none yet"
+   },
+   "proofScene": {
+    "vanHolds": {
+     "cartonsOfTen": 2,
+     "looseEggs": 6
+    },
+    "cartonsAreOpen": false,
+    "slipsToPickFrom": [
+     26,
+     62,
+     8,
+     206
+    ],
+    "slipPicked": 26
+   },
+   "missScene": {
+    "vanHolds": {
+     "cartonsOfTen": 2,
+     "looseEggs": 6
+    },
+    "cartonsAreOpen": false,
+    "slipsToPickFrom": [
+     26,
+     62,
+     8,
+     206
+    ],
+    "slipPicked": 62
+   },
+   "spoken": {
+    "answer": 26,
+    "misrules": [
+     {
+      "says": 62,
+      "because": "read the loose eggs as the tens"
+     },
+     {
+      "says": 8,
+      "because": "added the cartons and the loose eggs"
+     },
+     {
+      "says": 206,
+      "because": "wrote the two counts side by side as hundreds and ones"
+     }
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.5,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the task runs backwards or is newly arranged +1.3"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner picks 62, 8 or 206",
+     "says": "The cartons are open now, so you can see the eggs inside each one.",
+     "params": {
+      "mode": "pick",
+      "load": {
+       "cartons": 2,
+       "eggs": 6
+      },
+      "slips": [
+       26,
+       62,
+       8,
+       206
+      ],
+      "openCartons": true
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#slip-26"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#slip-62"
+      }
+     ],
+     "scene": {
+      "vanHolds": {
+       "cartonsOfTen": 2,
+       "looseEggs": 6
+      },
+      "cartonsAreOpen": true,
+      "slipsToPickFrom": [
+       26,
+       62,
+       8,
+       206
+      ],
+      "slipPicked": "none yet"
+     },
+     "proofScene": {
+      "vanHolds": {
+       "cartonsOfTen": 2,
+       "looseEggs": 6
+      },
+      "cartonsAreOpen": true,
+      "slipsToPickFrom": [
+       26,
+       62,
+       8,
+       206
+      ],
+      "slipPicked": 26
+     },
+     "missScene": {
+      "vanHolds": {
+       "cartonsOfTen": 2,
+       "looseEggs": 6
+      },
+      "cartonsAreOpen": true,
+      "slipsToPickFrom": [
+       26,
+       62,
+       8,
+       206
+      ],
+      "slipPicked": 62
+     },
+     "spoken": {
+      "answer": 26,
+      "misrules": [
+       {
+        "says": 62,
+        "because": "read the loose eggs as the tens"
+       },
+       {
+        "says": 8,
+        "because": "added the cartons and the loose eggs"
+       },
+       {
+        "says": 206,
+        "because": "wrote the two counts side by side as hundreds and ones"
+       }
+      ]
+     },
+     "difficulty": {
+      "band": "hard",
+      "score": 2.5,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "the task runs backwards or is newly arranged +1.3"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the open cartons did not help",
+     "says": "Here is a smaller van, with the cartons open.",
+     "params": {
+      "mode": "pick",
+      "load": {
+       "cartons": 1,
+       "eggs": 2
+      },
+      "slips": [
+       12,
+       21,
+       3
+      ],
+      "openCartons": true
+     },
+     "ask": "Tap the slip that goes with this smaller van.",
+     "goal": "The slip picked is 12.",
+     "proof": [
+      {
+       "do": "click",
+       "target": "#slip-12"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#slip-21"
+      }
+     ],
+     "scene": {
+      "vanHolds": {
+       "cartonsOfTen": 1,
+       "looseEggs": 2
+      },
+      "cartonsAreOpen": true,
+      "slipsToPickFrom": [
+       12,
+       21,
+       3
+      ],
+      "slipPicked": "none yet"
+     },
+     "proofScene": {
+      "vanHolds": {
+       "cartonsOfTen": 1,
+       "looseEggs": 2
+      },
+      "cartonsAreOpen": true,
+      "slipsToPickFrom": [
+       12,
+       21,
+       3
+      ],
+      "slipPicked": 12
+     },
+     "missScene": {
+      "vanHolds": {
+       "cartonsOfTen": 1,
+       "looseEggs": 2
+      },
+      "cartonsAreOpen": true,
+      "slipsToPickFrom": [
+       12,
+       21,
+       3
+      ],
+      "slipPicked": 21
+     },
+     "spoken": {
+      "answer": 12,
+      "misrules": [
+       {
+        "says": 21,
+        "because": "read the loose eggs as the tens"
+       },
+       {
+        "says": 3,
+        "because": "added the cartons and the loose eggs"
+       }
+      ]
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 1.3,
+      "reasons": [
+       "the task runs backwards or is newly arranged +1.3"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "order": 41,
+    "also": 14
+   },
+   "ask": "Mo thinks 41 and 14 are the same order. Tell Mo what you think.",
+   "goal": "The learner explains that the first digit counts the cartons of ten, so 41 is far more than 14.",
+   "proof": [],
+   "miss": [],
+   "scene": {
+    "orderSlip": 41,
+    "secondSlip": 14,
+    "slipShowsAPictureOfTheEggs": false,
+    "cartonsOfTenInVan": 0,
+    "looseEggsInVan": 0,
+    "cartonsOfTenOnShelf": 6,
+    "looseEggsOnShelf": 9
+   },
+   "proofScene": {
+    "orderSlip": 41,
+    "secondSlip": 14,
+    "slipShowsAPictureOfTheEggs": false,
+    "cartonsOfTenInVan": 0,
+    "looseEggsInVan": 0,
+    "cartonsOfTenOnShelf": 6,
+    "looseEggsOnShelf": 9
+   },
+   "missScene": {
+    "orderSlip": 41,
+    "secondSlip": 14,
+    "slipShowsAPictureOfTheEggs": false,
+    "cartonsOfTenInVan": 0,
+    "looseEggsInVan": 0,
+    "cartonsOfTenOnShelf": 6,
+    "looseEggsOnShelf": 9
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 3.8,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1",
+     "an idea said in the child's own words +1.2",
+     "Mo presses back 1 time +0.4"
+    ]
+   },
+   "teach": {
+    "character": "Mo",
+    "holds": "Forty-one and fourteen are the same order, because both have a four and a one.",
+    "idea": "The first digit tells how many cartons of ten, so forty-one is much more.",
+    "presses": [
+     "But they have the same two numbers in them."
+    ]
+   }
+  }
+ ]
+}

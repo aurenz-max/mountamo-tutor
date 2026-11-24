@@ -7,8 +7,14 @@ function Display({ params, lumina }) {
   // params.want: 'later' (moved on West, still up), 'earlier' (back toward the East, still up), 'set' (under the West edge).
   const thing = params?.thing === 'moon' ? 'moon' : 'orion';
   const startAt = typeof params?.startAt === 'number' ? params.startAt : 40;
+  // params.sunCue: draw the last glow of sunset just over the West edge, where the Sun went down (a cue from the world
+  // for which way the sky turns, for children who cannot read East and West yet).
+  const sunCue = params?.sunCue === true;
   const want = params?.want === 'earlier' || params?.want === 'set' ? params.want : 'later';
 
+  // One pair of edges for the goal, the scene words and the fade: below RISE_AT it is still under the East ground,
+  // above SET_AT it has gone under the West ground; between them it is up.
+  const RISE_AT = 5, SET_AT = 178;
   const W = 680, H = 500, CX = 340, GY = 340, R = 250;
   const [at, setAt] = useState(startAt);
   const rad = (d) => (d * Math.PI) / 180;
@@ -16,7 +22,8 @@ function Display({ params, lumina }) {
   const name = thing === 'moon' ? 'the Moon' : 'Orion';
 
   const whereWords = (a) => {
-    if (a > 182) return 'under the ground past the West edge (it has set)';
+    if (a > SET_AT) return 'under the ground past the West edge (it has set)';
+    if (a < RISE_AT) return 'under the ground at the East edge (not up yet)';
     if (a < 22) return 'low in the East, near the ground';
     if (a > 158) return 'low in the West, near the ground';
     if (a < 70) return 'part way up in the East';
@@ -26,13 +33,15 @@ function Display({ params, lumina }) {
 
   useEffect(() => {
     const moved = at - startAt;
-    const met = want === 'later' ? moved >= 30 && at <= 175
-      : want === 'earlier' ? moved <= -30 && at >= 5
-      : at >= 185;
+    const up = at >= RISE_AT && at <= SET_AT;
+    const met = want === 'later' ? moved >= 30 && up
+      : want === 'earlier' ? moved <= -30 && up
+      : at > SET_AT;
     lumina.goal(met);
     lumina.scene({
       view: 'the night sky over a hill; East on the left, West on the right; a dashed path goes up from the East edge, over the sky and down past the West edge',
       [thing === 'moon' ? 'moon' : 'orion']: whereWords(at),
+      sunsetGlow: sunCue ? 'an orange glow low over the West edge, where the Sun went down this evening' : undefined,
       startMark: 'a dashed outline where ' + name + ' was at the time in the ask: ' + whereWords(startAt),
     });
   }, [at]);
@@ -63,13 +72,25 @@ function Display({ params, lumina }) {
   const spots = [];
   for (let a = 5; a <= 205; a += 5) spots.push({ a, ...pathPt(a) });
   const here = pathPt(at), start = pathPt(startAt);
-  const set = at > 182;
+  const set = at > SET_AT || at < RISE_AT;
 
   return (
     <Panel title="Night Sky Path" caption={'Drag ' + name + ' along its path.'}>
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
         <rect width={W} height={H} fill="#0f172a" />
         <rect x="0" y="0" width={W} height={GY + 30} fill="#020617" />
+        {sunCue && (
+          <g pointerEvents="none">
+            <defs>
+              <radialGradient id="sunset-glow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stopColor="#fb923c" stopOpacity="0.75" />
+                <stop offset="0.5" stopColor="#f97316" stopOpacity="0.3" />
+                <stop offset="1" stopColor="#f97316" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <ellipse cx={W - 70} cy={GY + 4} rx="190" ry="120" fill="url(#sunset-glow)" />
+          </g>
+        )}
         {[[60, 90], [210, 30], [300, 150], [640, 110], [500, 110], [230, 250], [420, 230], [120, 140], [580, 200]].map(([x, y], k) => (
           <circle key={k} cx={x} cy={y} r="2.5" fill="#fef9c3" opacity="0.8" />
         ))}

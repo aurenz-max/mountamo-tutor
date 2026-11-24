@@ -1,0 +1,352 @@
+{
+ "id": "jupiter-moons",
+ "title": "Jupiter's Moons",
+ "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "moons orbit a planet",
+  "grades": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "summary": "The learner moves Jupiter's moons Io, Europa, Ganymede and Callisto on their paths so a telescope on Earth sees them where Galileo drew them, which shows that Jupiter's moons go around Jupiter, that from Earth they look like dots beside it, and that a moon behind Jupiter is hidden."
+ },
+ "request": {
+  "topic": "Jupiter's four big moons and how they look through a telescope",
+  "grade": "grade 2",
+  "objective": "Jupiter's four big moons (Io, Europa, Ganymede, Callisto) each go around Jupiter on their own path, Io nearest and Callisto farthest. From Earth we see the paths edge-on, so each moon looks like a dot beside Jupiter, at the same left-right place it has on its path, and a moon behind Jupiter cannot be seen; that is how Galileo found that the dots were moons going around Jupiter"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Jupiter and its four big moons (Io, Europa, Ganymede, Callisto), seen two ways. Top: from far above, each moon on\n  // its own round path; Earth is far away toward the bottom of the picture. Bottom: what a telescope on Earth sees,\n  // looking at the paths edge-on: every moon is a dot in a line beside Jupiter, at the same left-right place it has\n  // in the top view. A moon on the far side of its path, right behind Jupiter, cannot be seen.\n  // params.at: { moon: path angle } (degrees counter-clockwise from the right; 90 = far side, 270 = side nearest\n  // Earth); params.move: moons the child drags; params.live: draw the telescope view of the model;\n  // params.drawing: [{ moon, x }] dots in Galileo's drawing (x = px left or right of Jupiter's middle), or\n  // { moon, hidden: true } for a moon the drawing does not show.\n  const MOONS = {\n    Io: { r: 55, size: 8, fill: '#facc15' }, Europa: { r: 82, size: 7, fill: '#e0f2fe' },\n    Ganymede: { r: 114, size: 11, fill: '#a8a29e' }, Callisto: { r: 150, size: 10, fill: '#57534e' },\n  };\n  const names = Object.keys(MOONS);\n  const START = { Io: 270, Europa: 30, Ganymede: 200, Callisto: 120 };\n  const given = params?.at && typeof params.at === 'object' ? params.at : {};\n  const move = (Array.isArray(params?.move) && params.move.length ? params.move : ['Io']).filter((n) => names.includes(n));\n  const live = params?.live !== false;\n  const drawing = (Array.isArray(params?.drawing) && params.drawing.length ? params.drawing : [{ moon: 'Io', x: 40 }]).filter((d) => names.includes(d.moon));\n\n  // params.guides: a faint line runs up from each of Galileo's dots into the view from above (the strip and the top\n  // view share one left-right scale), for problems with no telescope view. params.near: how close a moon must be to\n  // its dot, as a share of its path (default 0.12); a wider match comes with at least 12 px.\n  const guides = params?.guides === true;\n  const near = Number(params?.near) > 0 ? Number(params.near) : 0;\n  const W = 680, H = 520, CX = 340, CY = 180, JR = 28, SY = 450;\n  const [ang, setAng] = useState(() => { const a = {}; names.forEach((n) => { a[n] = typeof given[n] === 'number' ? given[n] : START[n]; }); return a; });\n  const rad = (d) => (d * Math.PI) / 180;\n  const dx = (n) => MOONS[n].r * Math.cos(rad(ang[n]));\n  const far = (n) => Math.sin(rad(ang[n])) > 0.05;\n  const hidden = (n) => far(n) && Math.abs(dx(n)) < JR - 3;\n  const pt = (n, a) => ({ x: CX + MOONS[n].r * Math.cos(rad(a)), y: CY - MOONS[n].r * Math.sin(rad(a)) });\n\n  const sideWords = (v) => (Math.abs(v) < 6 ? 'right in line with Jupiter' : (Math.abs(v) < 70 ? 'a little to the ' : Math.abs(v) < 120 ? 'to the ' : 'far to the ') + (v < 0 ? 'left' : 'right'));\n\n  useEffect(() => {\n    const met = drawing.every((d) => (d.hidden ? hidden(d.moon) : !hidden(d.moon) && Math.abs(dx(d.moon) - d.x) <= (near ? Math.max(12, MOONS[d.moon].r * near) : Math.max(6, MOONS[d.moon].r * 0.12))));\n    lumina.goal(met);\n    const model = {};\n    names.forEach((n) => { model[n] = (far(n) ? 'on the far side of its path' : 'on the side of its path nearest Earth') + ', ' + sideWords(dx(n)) + ' of Jupiter'; });\n    lumina.scene({\n      view: 'top: Jupiter and its four moons on round paths, seen from above, with Earth far off toward the bottom; bottom: a strip showing ' + (live ? 'what a telescope on Earth sees, and ' : '') + \"Galileo's drawing of the moons as dots beside Jupiter\",\n      fromAbove: model,\n      telescope: live ? names.filter((n) => !hidden(n)).sort((a, b) => dx(a) - dx(b)).map((n) => n + ' ' + sideWords(dx(n))) : undefined,\n      galileoDrawing: drawing.filter((d) => !d.hidden).map((d) => d.moon + ' ' + sideWords(d.x)),\n    });\n  }, [ang]);\n\n  const drag = (n) => (p) => {\n    if (Math.hypot(p.x - CX, p.y - CY) < 12) return;\n    const a = (Math.atan2(CY - p.y, p.x - CX) * 180) / Math.PI;\n    setAng((s) => ({ ...s, [n]: (a + 360) % 360 }));\n  };\n\n  const drawMoon = (n) => (\n    <g>\n      <circle cx=\"0\" cy=\"0\" r={MOONS[n].size} fill={MOONS[n].fill} stroke=\"#0f172a\" strokeWidth=\"1.5\" />\n      {n === 'Io' && <circle cx=\"-2\" cy=\"-2\" r=\"2.2\" fill=\"#ea580c\" />}\n      {n === 'Callisto' && <circle cx=\"3\" cy=\"2\" r=\"2.2\" fill=\"#a8a29e\" />}\n    </g>\n  );\n  const drawJupiter = (r) => (\n    <g>\n      <circle cx=\"0\" cy=\"0\" r={r} fill=\"#d6a46b\" stroke=\"#0f172a\" strokeWidth=\"1.5\" />\n      <line x1={-r + 4} y1={-r * 0.3} x2={r - 4} y2={-r * 0.3} stroke=\"#92400e\" strokeWidth=\"3\" />\n      <line x1={-r + 3} y1={r * 0.25} x2={r - 3} y2={r * 0.25} stroke=\"#b45309\" strokeWidth=\"3\" />\n      <ellipse cx={r * 0.3} cy={r * 0.45} rx={r * 0.2} ry={r * 0.12} fill=\"#b91c1c\" />\n    </g>\n  );\n\n  const spots = [];\n  move.forEach((n) => { for (let a = 0; a < 360; a += 15) spots.push({ id: n.toLowerCase() + '-at-' + a, ...pt(n, a) }); });\n\n  return (\n    <Panel title=\"Jupiter's Moons\" caption=\"Drag a moon along its path.\">\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <text x=\"20\" y=\"30\" fill=\"#cbd5e1\" fontSize=\"15\" fontWeight=\"600\">From above</text>\n        {names.map((n) => <circle key={'o' + n} cx={CX} cy={CY} r={MOONS[n].r} fill=\"none\" stroke=\"#64748b\" strokeOpacity=\"0.8\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />)}\n        <g transform={'translate(' + CX + ' ' + CY + ')'}>{drawJupiter(JR)}</g>\n        <path d={'M 600 300 L 600 352'} stroke=\"#94a3b8\" strokeWidth=\"3\" />\n        <path d=\"M 592 344 L 600 358 L 608 344 Z\" fill=\"#94a3b8\" />\n        <text x=\"600\" y=\"290\" fill=\"#cbd5e1\" fontSize=\"14\" textAnchor=\"middle\">to Earth</text>\n        {guides && drawing.filter((d) => !d.hidden).map((d) => (\n          <line key={'g' + d.moon} x1={CX + d.x} y1=\"376\" x2={CX + d.x} y2=\"18\" stroke=\"#94a3b8\" strokeOpacity=\"0.45\" strokeWidth=\"1.5\" strokeDasharray=\"3 5\" pointerEvents=\"none\" />\n        ))}\n        {spots.map((s) => <circle key={s.id} id={s.id} cx={s.x} cy={s.y} r=\"1\" fill=\"transparent\" pointerEvents=\"none\" />)}\n        {names.map((n) => {\n          const p = pt(n, ang[n]);\n          // A still moon's name steps aside when a moon the child moves comes close, so two names never sit on each other.\n          const crowded = !move.includes(n) && move.some((m) => { const q = pt(m, ang[m]); return Math.hypot(q.x - p.x, q.y - p.y) < 40; });\n          const label = crowded ? null : <text x={p.x} y={p.y - MOONS[n].size - 7} fill=\"#e2e8f0\" fontSize=\"14\" fontWeight=\"600\" textAnchor=\"middle\" pointerEvents=\"none\">{n}</text>;\n          if (!move.includes(n)) return <g key={n}><g transform={'translate(' + p.x + ' ' + p.y + ')'}>{drawMoon(n)}</g>{label}</g>;\n          return <g key={n}><Handle id={n.toLowerCase()} x={p.x} y={p.y} r={22} onDrag={drag(n)} onDrop={drag(n)}>{drawMoon(n)}</Handle>{label}</g>;\n        })}\n\n        <rect x=\"20\" y=\"382\" width={W - 40} height=\"126\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <text x=\"36\" y=\"404\" fill=\"#cbd5e1\" fontSize=\"14\" fontWeight=\"600\">{live ? \"Telescope view and Galileo's drawing\" : \"Galileo's drawing\"}</text>\n        <g transform={'translate(' + CX + ' ' + SY + ')'}>{drawJupiter(JR)}</g>\n        {drawing.filter((d) => !d.hidden).map((d) => (\n          <g key={'d' + d.moon}>\n            <circle cx={CX + d.x} cy={SY} r={MOONS[d.moon].size + 5} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"1.5\" />\n            <circle cx={CX + d.x} cy={SY} r=\"3.5\" fill=\"#cbd5e1\" />\n            <text x={CX + d.x} y={SY + 36} fill=\"#cbd5e1\" fontSize=\"14\" textAnchor=\"middle\">{d.moon}</text>\n          </g>\n        ))}\n        {live && names.filter((n) => !hidden(n)).map((n) => (\n          <g key={'s' + n} transform={'translate(' + (CX + dx(n)) + ' ' + SY + ')'} pointerEvents=\"none\">{drawMoon(n)}</g>\n        ))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "move": [
+     "Io"
+    ],
+    "live": true,
+    "drawing": [
+     {
+      "moon": "Io",
+      "x": 40
+     }
+    ],
+    "at": {
+     "Io": 160
+    }
+   },
+   "ask": "Galileo drew Io just to the right of Jupiter. Move Io on its path so the telescope sees it there.",
+   "goal": "Io is on the right of its path (its left-right place close to the drawing (12% of its path)), on either the near or the far side.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#io",
+     "to": "#io-at-315"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#io",
+     "to": "#io-at-225"
+    }
+   ],
+   "scene": {
+    "view": "top: Jupiter and its four moons on round paths, seen from above, with Earth far off toward the bottom; bottom: a strip showing what a telescope on Earth sees, and Galileo's drawing of the moons as dots beside Jupiter",
+    "fromAbove": {
+     "Io": "on the far side of its path, a little to the left of Jupiter",
+     "Europa": "on the far side of its path, to the right of Jupiter",
+     "Ganymede": "on the side of its path nearest Earth, to the left of Jupiter",
+     "Callisto": "on the far side of its path, to the left of Jupiter"
+    },
+    "telescope": [
+     "Ganymede to the left",
+     "Callisto to the left",
+     "Io a little to the left",
+     "Europa to the right"
+    ],
+    "galileoDrawing": [
+     "Io a little to the right"
+    ]
+   },
+   "proofScene": {
+    "view": "top: Jupiter and its four moons on round paths, seen from above, with Earth far off toward the bottom; bottom: a strip showing what a telescope on Earth sees, and Galileo's drawing of the moons as dots beside Jupiter",
+    "fromAbove": {
+     "Io": "on the side of its path nearest Earth, a little to the right of Jupiter",
+     "Europa": "on the far side of its path, to the right of Jupiter",
+     "Ganymede": "on the side of its path nearest Earth, to the left of Jupiter",
+     "Callisto": "on the far side of its path, to the left of Jupiter"
+    },
+    "telescope": [
+     "Ganymede to the left",
+     "Callisto to the left",
+     "Io a little to the right",
+     "Europa to the right"
+    ],
+    "galileoDrawing": [
+     "Io a little to the right"
+    ]
+   },
+   "missScene": {
+    "view": "top: Jupiter and its four moons on round paths, seen from above, with Earth far off toward the bottom; bottom: a strip showing what a telescope on Earth sees, and Galileo's drawing of the moons as dots beside Jupiter",
+    "fromAbove": {
+     "Io": "on the side of its path nearest Earth, a little to the left of Jupiter",
+     "Europa": "on the far side of its path, to the right of Jupiter",
+     "Ganymede": "on the side of its path nearest Earth, to the left of Jupiter",
+     "Callisto": "on the far side of its path, to the left of Jupiter"
+    },
+    "telescope": [
+     "Ganymede to the left",
+     "Callisto to the left",
+     "Io a little to the left",
+     "Europa to the right"
+    ],
+    "galileoDrawing": [
+     "Io a little to the right"
+    ]
+   }
+  },
+  {
+   "params": {
+    "move": [
+     "Europa"
+    ],
+    "live": true,
+    "drawing": [
+     {
+      "moon": "Europa",
+      "hidden": true
+     }
+    ]
+   },
+   "ask": "One night Galileo could not see Europa at all. Move Europa to where it was.",
+   "goal": "Europa is on the far side of its path, right behind Jupiter, where Jupiter hides it from Earth; in front of Jupiter it would still be there to see.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#europa",
+     "to": "#europa-at-90"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#europa",
+     "to": "#europa-at-270"
+    }
+   ],
+   "scene": {
+    "view": "top: Jupiter and its four moons on round paths, seen from above, with Earth far off toward the bottom; bottom: a strip showing what a telescope on Earth sees, and Galileo's drawing of the moons as dots beside Jupiter",
+    "fromAbove": {
+     "Io": "on the side of its path nearest Earth, right in line with Jupiter of Jupiter",
+     "Europa": "on the far side of its path, to the right of Jupiter",
+     "Ganymede": "on the side of its path nearest Earth, to the left of Jupiter",
+     "Callisto": "on the far side of its path, to the left of Jupiter"
+    },
+    "telescope": [
+     "Ganymede to the left",
+     "Callisto to the left",
+     "Io right in line with Jupiter",
+     "Europa to the right"
+    ],
+    "galileoDrawing": []
+   },
+   "proofScene": {
+    "view": "top: Jupiter and its four moons on round paths, seen from above, with Earth far off toward the bottom; bottom: a strip showing what a telescope on Earth sees, and Galileo's drawing of the moons as dots beside Jupiter",
+    "fromAbove": {
+     "Io": "on the side of its path nearest Earth, right in line with Jupiter of Jupiter",
+     "Europa": "on the far side of its path, right in line with Jupiter of Jupiter",
+     "Ganymede": "on the side of its path nearest Earth, to the left of Jupiter",
+     "Callisto": "on the far side of its path, to the left of Jupiter"
+    },
+    "telescope": [
+     "Ganymede to the left",
+     "Callisto to the left",
+     "Io right in line with Jupiter"
+    ],
+    "galileoDrawing": []
+   },
+   "missScene": {
+    "view": "top: Jupiter and its four moons on round paths, seen from above, with Earth far off toward the bottom; bottom: a strip showing what a telescope on Earth sees, and Galileo's drawing of the moons as dots beside Jupiter",
+    "fromAbove": {
+     "Io": "on the side of its path nearest Earth, right in line with Jupiter of Jupiter",
+     "Europa": "on the side of its path nearest Earth, right in line with Jupiter of Jupiter",
+     "Ganymede": "on the side of its path nearest Earth, to the left of Jupiter",
+     "Callisto": "on the far side of its path, to the left of Jupiter"
+    },
+    "telescope": [
+     "Ganymede to the left",
+     "Callisto to the left",
+     "Europa right in line with Jupiter",
+     "Io right in line with Jupiter"
+    ],
+    "galileoDrawing": []
+   }
+  },
+  {
+   "params": {
+    "move": [
+     "Ganymede"
+    ],
+    "live": false,
+    "at": {
+     "Ganymede": 330
+    },
+    "drawing": [
+     {
+      "moon": "Ganymede",
+      "x": -85
+     }
+    ],
+    "guides": true,
+    "near": 0.2
+   },
+   "ask": "Here is where Galileo drew Ganymede. Move Ganymede on its path to where it was.",
+   "goal": "Ganymede is on the left of its path (close to the drawing (12% of its path)'s place), near or far side; the telescope view is not drawn.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ganymede",
+     "to": "#ganymede-at-135"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#ganymede",
+     "to": "#ganymede-at-30"
+    }
+   ],
+   "scene": {
+    "view": "top: Jupiter and its four moons on round paths, seen from above, with Earth far off toward the bottom; bottom: a strip showing Galileo's drawing of the moons as dots beside Jupiter",
+    "fromAbove": {
+     "Io": "on the side of its path nearest Earth, right in line with Jupiter of Jupiter",
+     "Europa": "on the far side of its path, to the right of Jupiter",
+     "Ganymede": "on the side of its path nearest Earth, to the right of Jupiter",
+     "Callisto": "on the far side of its path, to the left of Jupiter"
+    },
+    "galileoDrawing": [
+     "Ganymede to the left"
+    ]
+   },
+   "proofScene": {
+    "view": "top: Jupiter and its four moons on round paths, seen from above, with Earth far off toward the bottom; bottom: a strip showing Galileo's drawing of the moons as dots beside Jupiter",
+    "fromAbove": {
+     "Io": "on the side of its path nearest Earth, right in line with Jupiter of Jupiter",
+     "Europa": "on the far side of its path, to the right of Jupiter",
+     "Ganymede": "on the far side of its path, to the left of Jupiter",
+     "Callisto": "on the far side of its path, to the left of Jupiter"
+    },
+    "galileoDrawing": [
+     "Ganymede to the left"
+    ]
+   },
+   "missScene": {
+    "view": "top: Jupiter and its four moons on round paths, seen from above, with Earth far off toward the bottom; bottom: a strip showing Galileo's drawing of the moons as dots beside Jupiter",
+    "fromAbove": {
+     "Io": "on the side of its path nearest Earth, right in line with Jupiter of Jupiter",
+     "Europa": "on the far side of its path, to the right of Jupiter",
+     "Ganymede": "on the far side of its path, to the right of Jupiter",
+     "Callisto": "on the far side of its path, to the left of Jupiter"
+    },
+    "galileoDrawing": [
+     "Ganymede to the left"
+    ]
+   }
+  },
+  {
+   "params": {
+    "move": [
+     "Io",
+     "Callisto"
+    ],
+    "live": false,
+    "at": {
+     "Io": 90,
+     "Callisto": 180,
+     "Ganymede": 60
+    },
+    "drawing": [
+     {
+      "moon": "Io",
+      "x": -45
+     },
+     {
+      "moon": "Callisto",
+      "x": 144
+     }
+    ],
+    "guides": true,
+    "near": 0.2
+   },
+   "ask": "Galileo drew Io and Callisto. Move both moons to where they were.",
+   "goal": "Io a little to the left of Jupiter and Callisto far to the right, each close to the drawing (12% of its path), not mirrored.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#io",
+     "to": "#io-at-225"
+    },
+    {
+     "do": "drag",
+     "target": "#callisto",
+     "to": "#callisto-at-345"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#io",
+     "to": "#io-at-330"
+    },
+    {
+     "do": "drag",
+     "target": "#callisto",
+     "to": "#callisto-at-195"
+    }
+   ],
+   "scene": {
+    "view": "top: Jupiter and its four moons on round paths, seen from above, with Earth far off toward the bottom; bottom: a strip showing Galileo's drawing of the moons as dots beside Jupiter",
+    "fromAbove": {
+     "Io": "on the far side of its path, right in line with Jupiter of Jupiter",
+     "Europa": "on the far side of its path, to the right of Jupiter",
+     "Ganymede": "on the far side of its path, a little to the right of Jupiter",
+     "Callisto": "on the side of its path nearest Earth, far to the left of Jupiter"
+    },
+    "galileoDrawing": [
+     "Io a little to the left",
+     "Callisto far to the right"
+    ]
+   },
+   "proofScene": {
+    "view": "top: Jupiter and its four moons on round paths, seen from above, with Earth far off toward the bottom; bottom: a strip showing Galileo's drawing of the moons as dots beside Jupiter",
+    "fromAbove": {
+     "Io": "on the side of its path nearest Earth, a little to the left of Jupiter",
+     "Europa": "on the far side of its path, to the right of Jupiter",
+     "Ganymede": "on the far side of its path, a little to the right of Jupiter",
+     "Callisto": "on the side of its path nearest Earth, far to the right of Jupiter"
+    },
+    "galileoDrawing": [
+     "Io a little to the left",
+     "Callisto far to the right"
+    ]
+   },
+   "missScene": {
+    "view": "top: Jupiter and its four moons on round paths, seen from above, with Earth far off toward the bottom; bottom: a strip showing Galileo's drawing of the moons as dots beside Jupiter",
+    "fromAbove": {
+     "Io": "on the side of its path nearest Earth, a little to the right of Jupiter",
+     "Europa": "on the far side of its path, to the right of Jupiter",
+     "Ganymede": "on the far side of its path, a little to the right of Jupiter",
+     "Callisto": "on the side of its path nearest Earth, far to the left of Jupiter"
+    },
+    "galileoDrawing": [
+     "Io a little to the left",
+     "Callisto far to the right"
+    ]
+   }
+  }
+ ]
+}

@@ -307,12 +307,15 @@ export function ageFitFindings(band: AgeBand, problem: { ask?: string; proof?: r
   };
   // Ten apples dragged to one tree is one kind of move done ten times, and one phase: a number at the end of an id
   // names a copy, not a new thing to work out. A phase ends when the child switches to a different kind of move.
-  const kind = (s: PlayStep) => `${s.do} ${(s.target ?? s.label ?? '').replace(/[-_]?\d+\b/g, '')} ${(s.to ?? '').replace(/[-_]?\d+\b/g, '')}`;
+  // A name after the prefix names a copy too: #card-dig to #part-digger and #card-carry to #part-loader are one kind
+  // of move (drag a card to a part), as #thing-tap and #thing-tv are one kind of control (11-22, two batches).
+  const family = (sel: string) => sel.replace(/[-_]?\d+\b/g, '').replace(/^([#.]?[A-Za-z]+)[-_][\w-]*$/, '$1');
+  const kind = (s: PlayStep) => `${s.do} ${family(s.target ?? s.label ?? '')} ${family(s.to ?? '')}`;
   const acts = (problem.proof ?? []).filter(s => s.do !== 'wait').map(kind);
   over(acts.filter((k, i) => k !== acts[i - 1]).length, b.phases, 'age-phases', 'the known solution switches between kinds of move this many times: each switch is a step to plan');
   over(new Set(acts).size, b.moves, 'age-moves', 'the known solution uses this many different kinds of move, each one a thing to work out');
   over((problem.ask ?? '').split(/\s+/).filter(Boolean).length, b.askWords, 'age-ask', 'the ask is this many words to hold in mind');
-  over(new Set(interactive.map(id => id.replace(/[-_]?\d+$/, ''))).size, b.kinds, 'age-controls', 'this many kinds of control are on the first screen');
+  over(new Set(interactive.map(family)).size, b.kinds, 'age-controls', 'this many kinds of control are on the first screen');
   return f;
 }
 

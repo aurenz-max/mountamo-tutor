@@ -93,6 +93,15 @@ function Display({ params, lumina }) {
     lumina.answer(key, misrules.filter(m => m.says !== key && !seen.has(m.says) && seen.add(m.says)), ['yes', 'no']);
   }, []);
 
+  // A prewired end that the asked set-up keeps where it is: fused onto its contact (no handle), so only the ends the
+  // child is meant to move can be picked up.
+  const rawTarget = Array.isArray(params.target) ? params.target : [];
+  const fixedEnd = (i, end) => {
+    const p = Array.isArray(prewired[i]) ? prewired[i] : null, t = Array.isArray(rawTarget[i]) ? rawTarget[i] : null;
+    const j = end === 'start' ? 0 : 1;
+    return !!(p && t && TERMS.includes(p[j]) && p[j] === t[j]);
+  };
+
   // ---------- state ----------
   const [wires, setWires] = useState(startWires);
   const [guess, setGuess] = useState(null); // null | 'yes' | 'no'
@@ -136,6 +145,7 @@ function Display({ params, lumina }) {
   // ---------- drag ----------
   const onDown = (d, e) => {
     if (d.kind === 'tag' && guess) return;
+    if (d.kind === 'wire' && fixedEnd(d.i, d.end)) return;
     if (d.kind === 'wire' && !guess) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     setDrag(d);
@@ -171,10 +181,15 @@ function Display({ params, lumina }) {
     const k = wires[i][end];
     if (k === 'tray') return trayPos(i, end);
     if (k === 'gap') return GAP;
+    if (fixedEnd(i, end)) return { x: T[k].x, y: T[k].y };
+    // Fused ends hold the contact itself; each movable end on that contact fans out after them.
     let n = 0;
     wires.forEach((w, j) => ['start', 'end'].forEach(e2 => {
-      if ((j < i || (j === i && e2 === 'start' && end === 'end')) && w[e2] === k) n++;
+      if (w[e2] !== k) return;
+      if (fixedEnd(j, e2)) { n++; return; }
+      if (j < i || (j === i && e2 === 'start' && end === 'end')) n++;
     }));
+    if (wires.some((w, j) => ['start', 'end'].some(e2 => w[e2] === k && fixedEnd(j, e2)))) n = Math.max(n, 1);
     const o = OFFSETS[Math.min(n, 2)];
     return { x: T[k].x + o.x, y: T[k].y + o.y };
   };
@@ -209,6 +224,19 @@ function Display({ params, lumina }) {
   };
 
   const wirePath = (a, b, sag) => `M ${a.x} ${a.y} Q ${(a.x + b.x) / 2} ${(a.y + b.y) / 2 + sag} ${b.x} ${b.y}`;
+  // A fused end: a solid clip on the contact in the wire's colour, nothing to grab.
+  const fused = (i, end, p) => (
+    <g key={i + end + 'fused'} id={`wire${i + 1}-${end}-fixed`} transform={`translate(${p.x}, ${p.y})`} style={{ pointerEvents: 'none' }}>
+      <rect x="-11" y="-11" width="22" height="22" rx="5" fill={WIRE_COLORS[i]} stroke="#0f172a" strokeWidth="2.5" />
+      <circle r="4" fill="#94a3b8" stroke="#0f172a" strokeWidth="1.5" />
+    </g>
+  );
+  // An end that touches nothing shows bare copper strands past its handle.
+  const bare = p => (
+    <g key="bare" transform={`translate(${p.x}, ${p.y})`} style={{ pointerEvents: 'none' }}>
+      {[-6, 0, 6].map(d => <line key={d} x1="-10" y1="10" x2={-22 + d} y2={24 - d} stroke="#d97706" strokeWidth="2.5" strokeLinecap="round" />)}
+    </g>
+  );
   const handle = (i, end, p) => (
     <g key={i + end} id={`wire${i + 1}-${end}`} onPointerDown={e => onDown({ kind: 'wire', i, end }, e)} onPointerUp={onUp}
       onPointerCancel={() => setDrag(null)} opacity={guess ? 1 : 0.55}
@@ -293,8 +321,10 @@ function Display({ params, lumina }) {
                   ? <line key={e2} x1={T[k].x} y1={T[k].y} x2={p.x} y2={p.y} stroke={WIRE_COLORS[i]} strokeWidth="5" strokeLinecap="round" pointerEvents="none" />
                   : null;
               })}
-              {handle(i, 'start', a)}
-              {handle(i, 'end', b)}
+              {w.start === 'gap' && bare(a)}
+              {w.end === 'gap' && bare(b)}
+              {fixedEnd(i, 'start') ? fused(i, 'start', a) : handle(i, 'start', a)}
+              {fixedEnd(i, 'end') ? fused(i, 'end', b) : handle(i, 'end', b)}
             </g>
           );
         })}

@@ -49,7 +49,7 @@ function Display({ params, lumina }) {
   }, [beakerOn, scoopAt, inCup]);
 
   useEffect(() => {
-    const met = beakerOn && onPan.length === 1 && inCup === want && strokes >= STIR && weighed.includes('water') && weighed.includes('s' + want);
+    const met = beakerOn && onPan.length === 1 && inCup === want && strokes >= (dissolves || melts ? STIR : 1) && weighed.includes('water') && weighed.includes('s' + want);
     lumina.goal(met);
     const f = Math.min(strokes, STIR) / STIR;
     const looks = inCup < 0 ? 'clear water'
@@ -92,14 +92,17 @@ function Display({ params, lumina }) {
     if (!drag) return;
     const p = svgPoint(svgRef.current, e), d = drag;
     setDrag(null);
-    if (d.id === 'beaker') { setBeakerOn(onPanZone(p)); return; }
+    // The cup goes on the pan alone: a dish left there goes back to the tray, so the scale reads the cup.
+    const cupToPan = () => { setBeakerOn(true); setScoopAt(all => all.map(v => (v === 'pan' ? 'tray' : v))); };
+    if (d.id === 'beaker') { if (onPanZone(p)) cupToPan(); else setBeakerOn(false); return; }
     if (d.id === 'spoon') {
       // A stir stroke may swing a little past the glass: keep the spoon in the cup within 90 of its middle.
       if (Math.abs(p.x - B.x) <= 90 && p.y >= B.y - 110 && p.y <= B.y + 74) {
         if (spoonIn && inCup >= 0 && Math.abs(p.x - d.sx) >= 30) setStrokes(s => s + 1);
         setSpoonIn(true);
         setSide(p.x > B.x ? 1 : -1);
-      } else setSpoonIn(false);
+      } else if (spoonIn && !beakerOn && onPanZone(p)) cupToPan(); // the spoon lies over the cup: a drag from the cup to the pan carries the cup
+      else setSpoonIn(false);
       return;
     }
     const i = Number(d.id.slice(6));

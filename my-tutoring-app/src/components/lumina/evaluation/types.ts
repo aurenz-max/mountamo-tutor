@@ -3718,6 +3718,9 @@ export interface AgentCanvasMetrics extends BasePrimitiveMetrics {
   hintsViewed: number;
   overallAccuracy: number;
   averageAttemptsPerChallenge: number;
+  /** Each problem's own difficulty as code computed it from the problem's structure (`canvasPractice.ts`), joined to
+   *  `challengeResults` by id. Absent on a canvas whose spec states no demand. */
+  problemDifficulty?: Array<{ challengeId: string; band?: 'easy' | 'medium' | 'hard'; score?: number; explain?: true }>;
 }
 
 /** Practice studio: one mode; each item's surface is the agent's choice (recorded in `surfaces`). */
