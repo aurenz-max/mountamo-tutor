@@ -21,7 +21,7 @@ function Display({ params, lumina }) {
   const tipLayer = d < 2 ? null : layerAt(d);
 
   useEffect(() => {
-    lumina.goal(want === 'innerCore' ? d >= R - 16 : !!tipLayer && tipLayer.key === want);
+    lumina.goal(want === 'innerCore' ? d >= LAYERS[2].to + 4 : !!tipLayer && tipLayer.key === want);
     const reached = LAYERS.filter((l, i) => d > (i === 0 ? 1 : LAYERS[i - 1].to)).map((l) => l.key);
     lumina.scene({
       view: 'Earth cut open like a peach, with a drill going straight down from the surface toward the middle',
@@ -57,12 +57,16 @@ function Display({ params, lumina }) {
         <text x={CX - 70} y={TOP - 14} fontSize="26" textAnchor="middle">🏠</text>
         <text x={CX + 60} y={TOP - 12} fontSize="24" textAnchor="middle">🌳</text>
 
-        {shaft.map((s) => <rect key={s.key} x={CX - 10} y={s.y} width="20" height={s.h} fill={s.fill} stroke="#0f172a" strokeWidth="1" />)}
-        {labels.map(({ l, top }) => {
-          const y = TOP + Math.min(d, l.to) - Math.min(d - top, l.to - top) / 2 + 5;
+        {shaft.map((s) => <rect key={s.key} x={CX - 19} y={s.y} width="38" height={s.h} fill={s.fill} stroke="#0f172a" strokeWidth="1" />)}
+        {labels.reduce((acc, { l, top }) => {
+          const want0 = TOP + Math.min(d, l.to) - Math.min(d - top, l.to - top) / 2 + 5;
+          const prev = acc.length ? acc[acc.length - 1].y : -Infinity;
+          acc.push({ l, y: Math.max(want0, prev + 32) }); // tags never cover each other
+          return acc;
+        }, []).map(({ l, y }) => {
           return (
             <g key={'n' + l.key}>
-              <line x1={CX + 14} y1={y - 5} x2={CX + R * 0.0 + 40} y2={y - 5} stroke="#e2e8f0" strokeWidth="1.5" />
+              <line x1={CX + 22} y1={y - 5} x2={CX + R * 0.0 + 40} y2={y - 5} stroke="#e2e8f0" strokeWidth="1.5" />
               <rect x={CX + 42} y={y - 19} width={l.name.length * 7.6 + 16} height="26" rx="8" fill="#1e293b" stroke="#475569" strokeWidth="1.5" />
               <text x={CX + 50} y={y - 1} fill="#e2e8f0" fontSize="14">{l.name}</text>
             </g>

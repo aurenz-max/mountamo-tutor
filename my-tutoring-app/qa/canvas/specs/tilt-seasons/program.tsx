@@ -13,8 +13,9 @@ function Display({ params, lumina }) {
   const who = typeof params?.who === 'string' ? params.who : houses[0].name;
   const showSky = params?.showSky === true;
   const showWay = params?.showWay === true;
+  const hasSouth = houses.some((h) => h.lat < 0);
 
-  const W = 680, H = 410, OX = 330, OY = 250, RX = 250, RY = 80, SX = 348, SR = 46, ER = 46, TILT = 23.5;
+  const W = 680, H = 430, OX = 330, OY = 250, RX = 250, RY = 80, SX = 348, SR = 46, ER = 46, TILT = 23.5;
   const norm = (a) => ((a % 360) + 360) % 360;
   const rad = (a) => (a * Math.PI) / 180;
   const [t, setT] = useState(norm(start));
@@ -39,7 +40,7 @@ function Display({ params, lumina }) {
     const leansToward = h.lat * dec > 0 && Math.abs(dec) > 20;
     const leansAway = h.lat * dec < 0 && Math.abs(dec) > 20;
     const exact = Math.abs(t - snapped) < 0.5 || Math.abs(t - snapped - 360) < 0.5;
-    const met = exact && (want === 'summer' ? leansToward : want === 'winter' ? leansAway : want === 'fall' ? snapped === 270 : want === 'spring' ? snapped === 90 : Math.abs(dec) < 1);
+    const met = exact && (want === 'summer' ? leansToward : want === 'winter' ? leansAway : want === 'fall' ? snapped === 90 : want === 'spring' ? snapped === 270 : Math.abs(dec) < 1);
     lumina.goal(met);
     const s = {
       view: 'Earth on its path round the Sun, seen a little from the side; Earth\'s axis leans the same way all year, top to the right',
@@ -48,7 +49,7 @@ function Display({ params, lumina }) {
       distance: Math.abs(Math.cos(rad(t))) < 0.4 ? 'middle distance from the Sun' : (Math.cos(rad(t)) > 0 ? 'a little nearer the Sun than on the left' : 'a little farther from the Sun than on the right'),
       houses: houses.map((x) => ({ name: x.name, half: x.lat >= 0 ? 'north half' : 'south half' })),
     };
-    if (showWay) s.arrow = 'Earth moves along its path the way the arrow points: from left of the Sun round behind it';
+    if (showWay) s.arrow = 'Earth moves along its path the way the arrow points: from right of the Sun round behind it, then left, then in front';
     if (showSky) s.noonSunAtFirstHouse = heightWords(noon(houses[0].lat)) + ' in the sky';
     lumina.scene(s);
   }, [t]);
@@ -59,6 +60,8 @@ function Display({ params, lumina }) {
 
   const e = pos(t);
   const behind = Math.sin(rad(t)) < -0.05;
+  // Earth on the front half covers the Sun's middle, so the Sun's name moves above it there.
+  const inFront = Math.sin(rad(t)) > 0.5;
 
   // Lit part of Earth as the viewer sees it: the Sun's direction from Earth has a sideways part (-cos t) and a part
   // toward the viewer (-sin t). cosA = -sin t: 1 = the whole face lit, -1 = the whole face dark.
@@ -77,11 +80,12 @@ function Display({ params, lumina }) {
       <circle cx="0" cy="0" r={ER} fill="#1e3a5f" stroke="#94a3b8" strokeWidth="2" />
       <path d={litPath()} fill="#60a5fa" />
       <g transform={'rotate(' + TILT + ')'}>
-        <line x1="0" y1={-ER - 14} x2="0" y2={ER + 14} stroke="#e2e8f0" strokeWidth="2.5" />
+        <line x1="0" y1={-ER - 14} x2="0" y2={ER + 14} stroke="#e2e8f0" strokeWidth="4" />
         <line x1={-ER} y1="0" x2={ER} y2="0" stroke="#e2e8f0" strokeOpacity="0.6" strokeWidth="1.5" strokeDasharray="5 4" />
-        <text x="0" y={-ER - 22} fill="#e2e8f0" stroke="#0f172a" strokeWidth="4" paintOrder="stroke" fontSize="16" fontWeight="700" textAnchor="middle" transform={'rotate(' + -TILT + ' 0 ' + (-ER - 28) + ')'}>N</text>
+        <text x="0" y={-ER - 22} fill="#e2e8f0" stroke="#0f172a" strokeWidth="4" paintOrder="stroke" fontSize="18" fontWeight="700" textAnchor="middle" transform={'rotate(' + -TILT + ' 0 ' + (-ER - 28) + ')'}>N</text>
+        {hasSouth && <text x="0" y={ER + 34} fill="#e2e8f0" stroke="#0f172a" strokeWidth="4" paintOrder="stroke" fontSize="18" fontWeight="700" textAnchor="middle" transform={'rotate(' + -TILT + ' 0 ' + (ER + 28) + ')'}>S</text>}
         {houses.map((h, i) => (
-          <text key={h.name} x={i === 0 ? -12 : 12} y={-Math.sin(rad(h.lat)) * ER * 0.95 + 8} fontSize="20" textAnchor="middle" transform={'rotate(' + -TILT + ' ' + (i === 0 ? -12 : 12) + ' ' + (-Math.sin(rad(h.lat)) * ER * 0.95) + ')'}>{i === 0 ? '🏠' : '🏡'}</text>
+          <text key={h.name} x={i === 0 ? -12 : 12} y={-Math.sin(rad(h.lat)) * ER * 0.95 + 8} fontSize="20" textAnchor="middle" transform={'rotate(' + -TILT + ' ' + (i === 0 ? -12 : 12) + ' ' + (-Math.sin(rad(h.lat)) * ER * 0.95) + ')'}>{i === 0 ? '🏠' : '👵'}</text>
         ))}
       </g>
     </Handle>
@@ -91,12 +95,12 @@ function Display({ params, lumina }) {
   const sun = (key, named) => (
     <g key={key} pointerEvents="none">
       <circle cx={SX} cy={OY} r={SR} fill="#fbbf24" stroke="#fde68a" strokeWidth="3" />
-      {named && <text x={SX} y={OY + 6} fill="#78350f" fontSize="17" fontWeight="700" textAnchor="middle">Sun</text>}
+      {named && (inFront ? <text x={SX} y={OY - SR - 12} fill="#fde68a" fontSize="17" fontWeight="700" textAnchor="middle">Sun</text> : <text x={SX} y={OY + 6} fill="#78350f" fontSize="17" fontWeight="700" textAnchor="middle">Sun</text>)}
     </g>
   );
 
-  // The way Earth goes: t grows (right, front, left, behind). An arc on the path's back left, pointing behind.
-  const wayPts = [200, 215, 230, 245].map((a) => ({ x: OX + (RX + 22) * Math.cos(rad(a)), y: OY + (RY + 22) * Math.sin(rad(a)) }));
+  // The way Earth goes, seen from above the north: anticlockwise, so t falls (left, front, right, behind). An arc on the path's back right, pointing behind, away from the places the asks use.
+  const wayPts = [340, 325, 310, 295].map((a) => ({ x: OX + (RX + 22) * Math.cos(rad(a)), y: OY + (RY + 22) * Math.sin(rad(a)) }));
   const wayPath = 'M ' + wayPts.map((p) => p.x + ' ' + p.y).join(' L ');
 
   const spots = [0, 45, 90, 135, 180, 225, 270, 315].map((a) => ({ a, ...pos(a) }));
@@ -133,7 +137,7 @@ function Display({ params, lumina }) {
           <g>
             <text x="24" y="40" fontSize="20">🏠</text>
             <text x="52" y="38" fill="#e2e8f0" fontSize="15" fontWeight="600">{houses[0].name}</text>
-            <text x="24" y="70" fontSize="20">🏡</text>
+            <text x="24" y="70" fontSize="20">👵</text>
             <text x="52" y="68" fill="#e2e8f0" fontSize="15" fontWeight="600">{houses[1].name}</text>
           </g>
         )}

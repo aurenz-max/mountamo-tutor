@@ -90,6 +90,7 @@ function Display({ params, lumina }) {
     );
   };
 
+  const cardLabel = amountMode ? 'shade squares worth' : 'shade';
   const cardBox = one
     ? { x: 20, y: PY + 40, w: 170, h: 110 }
     : { x: W / 2 - 85, y: 8, w: 170, h: 74 };
@@ -100,9 +101,9 @@ function Display({ params, lumina }) {
         style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
         <rect width={W} height={H} fill="#0f172a" />
         <rect x={cardBox.x} y={cardBox.y} width={cardBox.w} height={cardBox.h} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-        {one && <text x={cardBox.x + cardBox.w / 2} y={cardBox.y + 30} textAnchor="middle" fontSize="18" fill="#cbd5e1">shade</text>}
+        {one && <text x={cardBox.x + cardBox.w / 2} y={cardBox.y + 30} textAnchor="middle" fontSize={amountMode ? 15 : 18} fill="#cbd5e1">{cardLabel}</text>}
         <text x={cardBox.x + cardBox.w / 2} y={cardBox.y + (one ? 84 : 52)} textAnchor="middle" fontSize={one ? 44 : 36} fontWeight="700" fill="#e2e8f0">{card}</text>
-        {!one && <text x={cardBox.x - 14} y={cardBox.y + 46} textAnchor="end" fontSize="18" fill="#cbd5e1">shade</text>}
+        {!one && <text x={cardBox.x - 14} y={cardBox.y + 46} textAnchor="end" fontSize="18" fill="#cbd5e1">{cardLabel}</text>}
         {Array.from({ length: grids }, (_, g) => brace(g))}
         {Array.from({ length: grids }, (_, g) => grid(g))}
       </svg>

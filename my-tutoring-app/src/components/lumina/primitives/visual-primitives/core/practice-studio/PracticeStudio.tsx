@@ -145,7 +145,10 @@ const PracticeStudioSurface: React.FC<PracticeStudioProps> = ({ data, className,
     workspace.current = levers.publish(studioScene(current, { answer, tries, solved }));
   });
 
-  const localScore = useMemo(() => phaseResults.length ? Math.round(phaseResults.reduce((s, p) => s + p.score, 0) / phaseResults.length) : 0, [phaseResults]);
+  // Per item, as the runner's record (`practiceScore`) averages: a mean of the phase rows weighs a one-item phase like three.
+  const localScore = useMemo(() => challengeResults.length
+    ? Math.round(challengeResults.reduce((s, r) => s + (typeof r.score === 'number' ? r.score : r.correct ? 100 : 0), 0) / challenges.length) : 0,
+  [challengeResults, challenges.length]);
 
   if (!challenges.length) {
     return <LuminaCard className={className}><LuminaCardContent className="p-6 text-slate-400">No practice items yet.</LuminaCardContent></LuminaCard>;

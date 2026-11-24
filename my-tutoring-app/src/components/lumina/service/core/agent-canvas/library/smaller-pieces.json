@@ -1,0 +1,357 @@
+{
+ "id": "smaller-pieces",
+ "title": "Cut the Bar",
+ "serves": {
+  "grades": [
+   "3"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "more equal parts make smaller pieces",
+  "summary": "The learner cuts a bar into equal parts to make pieces a named size against another bar's pieces, which shows that more parts in the same whole make each part smaller."
+ },
+ "request": {
+  "topic": "Comparing unit fractions: more parts make smaller pieces",
+  "grade": "grade 3",
+  "objective": "Recognise that the more equal parts a whole is cut into, the smaller each part is: cut a bar the same length as another into the number of equal parts that makes each piece a named size against the other bar's pieces (3.NF.A.3d)."
+ },
+ "source": "// Smaller pieces (3.NF.A.3d). Two bars of the same length. The first bar is fixed, cut into equal parts with one\n// piece shaded. The child cuts their own bar into more or fewer equal parts with a stepper and watches their shaded\n// piece shrink or grow against the first bar's piece. The number of parts is the thing the rule is about, so it is\n// the thing the child changes. Say and show: how many parts the bar needs is one sayable number.\nfunction Display({ params, lumina }) {\n  const num = (v, d) => Number(v) || d;\n  const firstParts = num(params.firstParts, 4), factor = num(params.factor, 2);\n  const direction = params.direction === 'bigger' ? 'bigger' : 'smaller';\n  const start = num(params.startParts, firstParts), MIN = 1, MAX = 16;\n  const [parts, setParts] = useState(start);\n\n  // Smaller pieces need more parts; bigger pieces need fewer.\n  const need = direction === 'smaller' ? firstParts * factor : firstParts / factor;\n\n  useEffect(() => {\n    const wrongWay = direction === 'smaller' ? firstParts / factor : firstParts * factor;\n    const misrules = [\n      { says: wrongWay, because: direction === 'smaller'\n        ? 'went the wrong way: thinks fewer parts make smaller pieces'\n        : 'went the wrong way: thinks a bigger number of parts makes bigger pieces' },\n      direction === 'smaller' ? { says: factor, because: 'cut the bar into as many parts as the size word names, not that many times as many parts as the first bar' } : null,\n    ].filter((m, i, all) => m && Number.isInteger(m.says) && m.says >= 1 && m.says !== need && all.findIndex(x => x && x.says === m.says) === i);\n    lumina.answer(need, misrules);\n  }, []);\n  useEffect(() => {\n    lumina.goal(parts === need);\n    lumina.scene({ firstBarEqualParts: firstParts, firstBarShadedPieces: 1, yourBarEqualParts: parts, yourBarShadedPieces: 1 });\n  }, [parts]);\n\n  const X0 = 80, W = 520, H = 62, TOP_A = 40, TOP_B = 148;\n  const bar = (y, n, fill) => Array.from({ length: n }, (_, i) => (\n    <rect key={n + '-' + i} x={X0 + (i * W) / n} y={y} width={W / n} height={H} fill={i === 0 ? fill : '#1e293b'} stroke=\"#64748b\" strokeWidth=\"2\" />\n  ));\n  const step = (id, x, y, sign, act, can) => (\n    <g id={id} onPointerDown={can ? act : undefined} style={{ cursor: can ? 'pointer' : 'default' }} opacity={can ? 1 : 0.35}>\n      <circle cx={x} cy={y} r=\"23\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n      <text x={x} y={y + 9} textAnchor=\"middle\" fontSize=\"28\" fill=\"#e2e8f0\">{sign}</text>\n    </g>\n  );\n\n  return (\n    <Panel title=\"Cut the Bar\" caption=\"Tap plus or minus to cut your bar into more or fewer equal parts.\">\n      <svg viewBox=\"0 0 680 310\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"310\" fill=\"#0f172a\" />\n        <text x={X0} y={TOP_A - 12} fontSize=\"16\" fill=\"#cbd5e1\">First bar</text>\n        {bar(TOP_A, firstParts, '#94a3b8')}\n        <rect x={X0} y={TOP_A} width={W} height={H} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" />\n\n        <text x={X0} y={TOP_B - 12} fontSize=\"16\" fill=\"#cbd5e1\">Your bar</text>\n        {bar(TOP_B, parts, '#fbbf24')}\n        <rect x={X0} y={TOP_B} width={W} height={H} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" />\n\n        <rect x=\"220\" y=\"236\" width=\"240\" height=\"64\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {step('parts-minus', 262, 268, '−', () => setParts(v => Math.max(MIN, v - 1)), parts > MIN)}\n        <text x=\"340\" y=\"274\" textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\">parts</text>\n        {step('parts-plus', 418, 268, '+', () => setParts(v => Math.min(MAX, v + 1)), parts < MAX)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "firstParts": 4,
+    "factor": 2,
+    "direction": "smaller",
+    "startParts": 4
+   },
+   "ask": "The first bar is cut into fourths. Cut your bar so each of your pieces is half as big as a piece of the first bar. How many parts does your bar have?",
+   "goal": "Your bar has 8 parts: twice as many parts makes each piece half as big.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    }
+   ],
+   "scene": {
+    "firstBarEqualParts": 4,
+    "firstBarShadedPieces": 1,
+    "yourBarEqualParts": 4,
+    "yourBarShadedPieces": 1
+   },
+   "proofScene": {
+    "firstBarEqualParts": 4,
+    "firstBarShadedPieces": 1,
+    "yourBarEqualParts": 8,
+    "yourBarShadedPieces": 1
+   },
+   "missScene": {
+    "firstBarEqualParts": 4,
+    "firstBarShadedPieces": 1,
+    "yourBarEqualParts": 2,
+    "yourBarShadedPieces": 1
+   },
+   "spoken": {
+    "answer": 8,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "went the wrong way: thinks fewer parts make smaller pieces"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "firstParts": 4,
+    "factor": 2,
+    "direction": "bigger",
+    "startParts": 6
+   },
+   "ask": "The first bar is cut into fourths again. Cut your bar so each of your pieces is twice as big as a piece of the first bar. How many parts does your bar have?",
+   "goal": "Your bar has 2 parts: half as many parts makes each piece twice as big.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    }
+   ],
+   "scene": {
+    "firstBarEqualParts": 4,
+    "firstBarShadedPieces": 1,
+    "yourBarEqualParts": 6,
+    "yourBarShadedPieces": 1
+   },
+   "proofScene": {
+    "firstBarEqualParts": 4,
+    "firstBarShadedPieces": 1,
+    "yourBarEqualParts": 2,
+    "yourBarShadedPieces": 1
+   },
+   "missScene": {
+    "firstBarEqualParts": 4,
+    "firstBarShadedPieces": 1,
+    "yourBarEqualParts": 8,
+    "yourBarShadedPieces": 1
+   },
+   "spoken": {
+    "answer": 2,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "went the wrong way: thinks a bigger number of parts makes bigger pieces"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "firstParts": 6,
+    "factor": 2,
+    "direction": "bigger",
+    "startParts": 6
+   },
+   "ask": "The first bar is cut into sixths. Cut your bar so each of your pieces is twice as big as a piece of the first bar. How many parts does your bar have?",
+   "goal": "Your bar has 3 parts: half as many parts as sixths makes each piece twice as big.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    }
+   ],
+   "scene": {
+    "firstBarEqualParts": 6,
+    "firstBarShadedPieces": 1,
+    "yourBarEqualParts": 6,
+    "yourBarShadedPieces": 1
+   },
+   "proofScene": {
+    "firstBarEqualParts": 6,
+    "firstBarShadedPieces": 1,
+    "yourBarEqualParts": 3,
+    "yourBarShadedPieces": 1
+   },
+   "missScene": {
+    "firstBarEqualParts": 6,
+    "firstBarShadedPieces": 1,
+    "yourBarEqualParts": 12,
+    "yourBarShadedPieces": 1
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 12,
+      "because": "went the wrong way: thinks a bigger number of parts makes bigger pieces"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "firstParts": 2,
+    "factor": 3,
+    "direction": "smaller",
+    "startParts": 2
+   },
+   "ask": "The first bar is cut in half. Cut your bar so each of your pieces is a third as big as a piece of the first bar. How many parts does your bar have?",
+   "goal": "Your bar has 6 parts: three times as many parts as halves makes each piece a third as big.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    }
+   ],
+   "scene": {
+    "firstBarEqualParts": 2,
+    "firstBarShadedPieces": 1,
+    "yourBarEqualParts": 2,
+    "yourBarShadedPieces": 1
+   },
+   "proofScene": {
+    "firstBarEqualParts": 2,
+    "firstBarShadedPieces": 1,
+    "yourBarEqualParts": 6,
+    "yourBarShadedPieces": 1
+   },
+   "missScene": {
+    "firstBarEqualParts": 2,
+    "firstBarShadedPieces": 1,
+    "yourBarEqualParts": 3,
+    "yourBarShadedPieces": 1
+   },
+   "spoken": {
+    "answer": 6,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "cut the bar into as many parts as the size word names, not that many times as many parts as the first bar"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "firstParts": 2,
+    "factor": 4,
+    "direction": "smaller",
+    "startParts": 3
+   },
+   "ask": "The first bar is cut in half. Cut your bar so each of your pieces is a fourth as big as a piece of the first bar. How many parts does your bar have?",
+   "goal": "Your bar has 8 parts: four times as many parts as halves makes each piece a fourth as big.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus",
+     "shot": "halfway"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    }
+   ],
+   "scene": {
+    "firstBarEqualParts": 2,
+    "firstBarShadedPieces": 1,
+    "yourBarEqualParts": 3,
+    "yourBarShadedPieces": 1
+   },
+   "proofScene": {
+    "firstBarEqualParts": 2,
+    "firstBarShadedPieces": 1,
+    "yourBarEqualParts": 8,
+    "yourBarShadedPieces": 1
+   },
+   "missScene": {
+    "firstBarEqualParts": 2,
+    "firstBarShadedPieces": 1,
+    "yourBarEqualParts": 4,
+    "yourBarShadedPieces": 1
+   },
+   "spoken": {
+    "answer": 8,
+    "misrules": [
+     {
+      "says": 4,
+      "because": "cut the bar into as many parts as the size word names, not that many times as many parts as the first bar"
+     }
+    ]
+   }
+  }
+ ]
+}

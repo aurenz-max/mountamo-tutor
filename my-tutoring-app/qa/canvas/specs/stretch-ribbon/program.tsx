@@ -53,16 +53,19 @@ function Display({ params, lumina }) {
   const grab = (i, e) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     const p = svgPoint(svgRef.current, e);
-    setDrag({ i, x: p.x, y: p.y });
+    // The ribbon end, not the card, follows the finger: a placed card sits 44 right of its end, so keep that offset.
+    const dx = at[i] === null ? 0 : xOf(at[i]) - p.x;
+    setDrag({ i, x: p.x, y: p.y, dx });
   };
+  const snapAt = x => Math.round(Math.round(vOf(x) / step) * step * 1e6) / 1e6;
   const move = e => { if (drag) { const p = svgPoint(svgRef.current, e); setDrag({ ...drag, x: p.x, y: p.y }); } };
   const drop = e => {
     if (!drag) return;
     const p = svgPoint(svgRef.current, e), i = drag.i;
     setDrag(null);
     if (p.y < 104) { setAt(a => a.map((v, k) => (k === i ? null : v))); return; }
-    const v = Math.round(vOf(p.x) / step) * step;
-    setAt(a => a.map((old, k) => (k === i ? Math.round(v * 1e6) / 1e6 : old)));
+    const v = snapAt(p.x + (drag.dx || 0));
+    setAt(a => a.map((old, k) => (k === i ? v : old)));
   };
 
   const cardBox = (c, i, x, y, small, extra) => (
@@ -79,7 +82,7 @@ function Display({ params, lumina }) {
   for (let v = 0; v <= MAX + 1e-9; v += step) targetVals.push(Math.round(v * 1e6) / 1e6);
 
   return (
-    <Panel title="Stretch and Shrink" caption="Drag a card onto the line to stretch or shrink a copy of the ribbon. Drag it back up to take it off.">
+    <Panel title="Stretch and Shrink" caption="Drag a card down to its row and slide it left or right to set how long its copy is. Drag it back up to take it off.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect width={W} height={H} fill="#0f172a" />
         <rect x="14" y={TRAY_Y - 8} width={W - 28} height="72" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
@@ -97,6 +100,15 @@ function Display({ params, lumina }) {
           return (
             <g key={'lane' + i}>
               <line x1={X0} y1={y} x2={X1} y2={y} stroke="#334155" strokeWidth="1" />
+              {held && drag.y >= 104 && (() => {
+                const pv = snapAt(drag.x + (drag.dx || 0));
+                return (
+                  <g pointerEvents="none">
+                    <rect x={X0} y={y - 7} width={Math.max(0, xOf(pv) - X0)} height="14" rx="5" fill={LANE_COLORS[i % LANE_COLORS.length]} opacity="0.6" />
+                    <line x1={xOf(pv)} y1={y} x2={xOf(pv)} y2={LINE_Y} stroke="#e2e8f0" strokeWidth="1.5" strokeDasharray="3 4" opacity="0.8" />
+                  </g>
+                );
+              })()}
               {v !== null && !held && <rect x={X0} y={y - 7} width={Math.max(0, xOf(v) - X0)} height="14" rx="5" fill={LANE_COLORS[i % LANE_COLORS.length]} opacity="0.85" />}
             </g>
           );
@@ -116,7 +128,7 @@ function Display({ params, lumina }) {
         {cards.map((c, i) => {
           const held = drag && drag.i === i && drag.x !== undefined;
           const v = at[i];
-          const x = held ? drag.x : v === null ? trayX(i) : Math.min(xOf(v) + 44, W - 40); // a copy dropped near the far end keeps its card on the stage
+          const x = held ? (drag.y >= 104 ? Math.min(drag.x + (drag.dx || 0) + 44, W - 40) : drag.x) : v === null ? trayX(i) : Math.min(xOf(v) + 44, W - 40); // a copy dropped near the far end keeps its card on the stage
           const y = held ? drag.y : v === null ? TRAY_Y + 28 : LANE0 + i * LANE_GAP;
           return cardBox(c, i, x, y, v !== null && !held, {
             onPointerDown: e => grab(i, e),

@@ -101,13 +101,23 @@ function Display({ params, lumina }) {
     if (id.startsWith('stick-')) {
       const i = Number(id.slice(6));
       if (!inFrame(p)) { setStickCol(a => a.map((v, k) => (k === i ? -1 : v))); return; }
-      const free = c => !occ[c + '-0'] && !occ[c + '-1'];
-      // The stick lays itself out where it is dropped: five columns centred on the drop. If they are not all free,
-      // it goes back to the tray.
-      const s0 = Math.min(cols - 5, Math.max(0, Math.floor((p.x - frameX - 10) / COLW) - 2));
-      let ok = true;
-      for (let k = 0; k < 5; k++) { const c = s0 + k; if ((occ[c + '-0'] && occ[c + '-0'] !== 's' + i) || (occ[c + '-1'] && occ[c + '-1'] !== 's' + i)) ok = false; }
-      setStickCol(a => a.map((v, k) => (k === i ? (ok ? s0 : -1) : v)));
+      // The stick lays itself out in the free block of five columns nearest the drop: blocks start at columns 0, 5,
+      // 10, so sticks tile the frame without gaps. If no aligned block is free (a cube sits in each), any free run of
+      // five nearest the drop. If none is free, it goes back to the tray.
+      const want = (p.x - frameX - 10) / COLW - 2.5;
+      const freeCol = c => [0, 1].every(r => !occ[c + '-' + r] || occ[c + '-' + r] === 's' + i);
+      const nearestRun = step => {
+        let best = -1, bd = 1e9;
+        for (let c0 = 0; c0 + 5 <= cols; c0 += step) {
+          let ok = true;
+          for (let k = 0; k < 5; k++) if (!freeCol(c0 + k)) ok = false;
+          if (ok && Math.abs(c0 - want) < bd) { bd = Math.abs(c0 - want); best = c0; }
+        }
+        return best;
+      };
+      let s0 = nearestRun(5);
+      if (s0 < 0) s0 = nearestRun(1);
+      setStickCol(a => a.map((v, k) => (k === i ? s0 : v)));
       return;
     }
     const i = Number(id.slice(8));
@@ -169,12 +179,24 @@ function Display({ params, lumina }) {
   const placedStick = i => {
     const c0 = stickCol[i];
     if (c0 < 0) return null;
-    const out = [];
+    const id = 'stick-' + i;
+    // A placed stick can be picked up again: drag it to other columns, or off the frame to send it back to the tray.
+    if (drag && drag.id === id) {
+      const x = drag.x - 135, y = drag.y - 22;
+      return (
+        <g key={'placed-' + i} id={id} onPointerUp={drop} style={{ cursor: 'grabbing', touchAction: 'none' }}>
+          <rect x={x} y={y} width="270" height="44" fill="transparent" />
+          {stickCubes(x, y + 9)}
+        </g>
+      );
+    }
+    const a = seat(c0, 0), b = seat(c0 + 4, 1);
+    const out = [<rect key="hit" x={a.x - CUBE / 2 - 4} y={a.y - CUBE / 2 - 4} width={b.x - a.x + CUBE + 8} height={b.y - a.y + CUBE + 8} fill="transparent" />];
     for (let k = 0; k < 5; k++) for (let r = 0; r < 2; r++) {
       const s = seat(c0 + k, r);
       out.push(<rect key={k + '-' + r} x={s.x - CUBE / 2} y={s.y - CUBE / 2} width={CUBE} height={CUBE} rx="3" fill="#fbbf24" stroke="#92400e" strokeWidth="2" />);
     }
-    return <g key={'placed-' + i} pointerEvents="none">{out}</g>;
+    return <g key={'placed-' + i} id={id} onPointerDown={e => grab(id, e)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>{out}</g>;
   };
 
   const heldId = drag ? drag.id : null;

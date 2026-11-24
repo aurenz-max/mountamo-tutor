@@ -22,10 +22,13 @@ function Display({ params, lumina }) {
   const W = 680, H = 470, GROUND = 430, B = 12, TW = 66, MAXB = 32;
   const yOf = n => GROUND - n * B;
 
+  // A tower with no dashed marks is banded in tens (two shades), so 28 blocks can be counted 10, 20 and 8 more without a number.
+  // Tens, not fives: a band of 5 matched Ana's 5 in problem 2 and drew the 3 extra blocks in their own colour.
+  const BAND = { '#fbbf24': '#d97706', '#f472b6': '#db2777', '#22d3ee': '#0e7490' };
   const tower = (x, n, fill, edge, name, id, marksEvery) => (
     <g key={id}>
       {Array.from({ length: n }, (_, k) => (
-        <rect key={k} x={x} y={yOf(k + 1)} width={TW} height={B} fill={fill} stroke={edge} strokeWidth="1.2" />
+        <rect key={k} x={x} y={yOf(k + 1)} width={TW} height={B} fill={marksEvery === 0 && Math.floor(k / 10) % 2 === 1 ? BAND[fill] : fill} stroke={edge} strokeWidth="1.2" />
       ))}
       {marksEvery > 0 && Array.from({ length: Math.floor(n / marksEvery) }, (_, k) => {
         const y = yOf((k + 1) * marksEvery);

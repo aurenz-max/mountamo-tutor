@@ -26,7 +26,8 @@ import { SoundManager } from '../../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../../pip/WorkspacePip';
 import { CanvasFrame, acceptsParams, type CanvasAct } from '../../../../service/agent-kit/canvas/CanvasFrame';
 import { canvasPage, canvasScene, describeCanvasWork, type CanvasChallenge, type CanvasTry } from './agentCanvasWorkspace';
-import { agentCanvasBoss } from './agentCanvas.boss';
+import { agentCanvasBoss, agentCanvasLevers } from './agentCanvas.boss';
+import { useAuthoredLevers } from '../../../../service/agent-kit/useAuthoredLevers';
 import { CanvasPilotVote } from './CanvasPilotVote';
 
 // ============================================================================
@@ -102,7 +103,13 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
   });
   const { currentIndex, results: challengeResults, isComplete } = progress;
   const allChallengesComplete = isComplete || !!progress.practiceSummary;
-  const current = challenges[currentIndex] ?? null;
+  const session = challenges[currentIndex] ?? null;
+  // The problem on screen: the session's problem, the same problem with a pulled help's params, or a simplify lever's
+  // practice problem. Each is the lesson's one program with other params, so pulling a lever mounts it fresh.
+  const levers = useAuthoredLevers(session, agentCanvasLevers, agentCanvasBoss.assignment, () => { reload(); setVerdict(null); setFeedback(null); });
+  const current = levers.shown;
+  // An explain item is said to the tutor: nothing on the canvas is checked.
+  const explain = current?.teach ?? null;
   // A new item is a new page: nothing the last one reported holds.
   const shownId = useRef(current?.id);
   useEffect(() => {
@@ -133,7 +140,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
   const ready = goal !== null;
 
   const check = () => {
-    if (!current || locked || !ready) return;
+    if (!current || explain || locked || !ready) return;
     const correct = goal === true;
     setVerdict(correct ? 'correct' : 'incorrect');
     setFeedback({ text: correct ? 'Yes, that works.' : 'Not yet. Look at what the canvas shows, then change something.', status: correct ? 'correct' : 'incorrect' });
@@ -158,6 +165,8 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
       type: 'agent-canvas', challengeType, totalChallenges: total, correctCount: result.solvedCount, attemptsCount: result.attemptsCount,
       firstTryCount: result.firstTryCount, hintsViewed: 0, overallAccuracy: result.accuracy,
       averageAttemptsPerChallenge: total ? Math.round((result.attemptsCount / total) * 10) / 10 : 0,
+      // Each problem's own difficulty, for per-problem analysis; the set's score is never stamped on its parts.
+      ...(challenges.some(c => c.difficulty) ? { problemDifficulty: challenges.map(c => ({ challengeId: c.id, ...(c.difficulty ? { band: c.difficulty.band, score: c.difficulty.score } : {}), ...(c.teach ? { explain: true } : {}) })) } : {}),
     };
     submitResult(result.passed, result.accuracy, metrics,
       { challengeResults: result.outcomes, learningResponses: result.learningResponses,
@@ -167,7 +176,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
 
   useLayoutEffect(() => {
     if (!current || allChallengesComplete) return;
-    workspace.current = { ...canvasScene(current, { scene, tries, solved }) };
+    workspace.current = levers.publish(canvasScene(current, { scene, tries, solved }));
   });
 
   const localScore = useMemo(() => phaseResults.length ? Math.round(phaseResults.reduce((s, p) => s + p.score, 0) / phaseResults.length) : 0, [phaseResults]);
@@ -212,9 +221,21 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
                 swap={swapPage && baked.current ? { id: current.id, params: current.params ?? {}, bakedId: baked.current.id } : undefined}
                 onGoal={setGoal} onScene={setScene} onAct={onAct} onError={setPageError} />
               {pageError && <p className="text-sm text-rose-300">The canvas reported an error. Press Start over.</p>}
+              {/* An explain item: the character and its wrong idea sit under the canvas the child talks about. */}
+              {explain && (
+                <div className="flex items-start gap-3" data-pip-object="character">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-amber-300/60 bg-amber-400/20 text-2xl" aria-hidden="true">🙋</div>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-xs font-semibold uppercase tracking-wide text-amber-200">{explain.character}</div>
+                    <div className="mt-1 rounded-2xl rounded-tl-sm border border-amber-300/30 bg-amber-400/10 px-4 py-3 text-base text-slate-100">“{explain.holds}”</div>
+                  </div>
+                </div>
+              )}
               <div className="flex flex-wrap items-center gap-2">
                 <LuminaButton tone="ghost" onClick={() => { if (!locked) { reload(); setFeedback(null); } }} disabled={locked || (!acts && !pageError)}>Start over</LuminaButton>
-                <LuminaActionButton action="check" onClick={check} disabled={locked || !ready}>Check</LuminaActionButton>
+                {explain
+                  ? <span className="text-sm text-slate-400" data-canvas-say="">🎤 Say your answer out loud.</span>
+                  : <LuminaActionButton action="check" onClick={check} disabled={locked || !ready}>Check</LuminaActionButton>}
               </div>
             </>
           )}

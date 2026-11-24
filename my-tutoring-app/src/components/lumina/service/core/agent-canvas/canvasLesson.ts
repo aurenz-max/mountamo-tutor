@@ -5,6 +5,9 @@
 import type { CanvasData, PlayRecord } from '../../agent-kit/canvas/canvasAuthor';
 import type { PlayStep } from '../../agent-kit/canvas/stage';
 import type { CanvasSpoken } from '../../agent-kit/canvas/canvasSpoken';
+import type { CanvasBand, CanvasDifficulty, CanvasLever } from '../../agent-kit/canvas/canvasPractice';
+import { slotLevers } from '../../agent-kit/levers';
+import type { TeachSpec } from '../../agent-kit/teachSurface';
 import { compileDisplay } from '../../gen-display/compile';
 import { displayDocument } from '../../gen-display/document';
 import type { AgentCanvasData } from '../../../primitives/visual-primitives/core/agent-canvas/AgentCanvas';
@@ -23,6 +26,32 @@ export interface CanvasProblem {
   missScene?: unknown;
   /** What the page reported with lumina.answer on this problem's params, when its ask can be said. */
   spoken?: CanvasSpoken;
+  /** Practice capabilities (`agent-kit/canvas/canvasPractice.ts`), each written by the gate after it played them. */
+  difficulty?: CanvasDifficulty;
+  levers?: CanvasLever[];
+  teach?: TeachSpec;
+}
+
+type Challenge = AgentCanvasData['challenges'][number];
+
+/** One problem (or one lever's changed problem) as a challenge on the lesson's shared page. */
+const challengeOf = (id: string, title: string, p: Pick<CanvasProblem, 'params' | 'proof' | 'miss' | 'scene' | 'proofScene' | 'missScene' | 'spoken' | 'difficulty' | 'teach'>, ask: string, goal: string): Challenge => ({
+  id, title, ask, goal, params: p.params ?? {}, proof: p.proof ?? [], miss: p.miss ?? [], scene: p.scene ?? null,
+  ...(p.proofScene != null ? { proofScene: p.proofScene } : {}), ...(p.missScene != null ? { missScene: p.missScene } : {}),
+  // An explain item is judged on meaning, so the page's one-value answer is not its key.
+  ...(p.spoken && !p.teach ? { spoken: p.spoken } : {}), ...(p.difficulty ? { difficulty: p.difficulty } : {}), ...(p.teach ? { teach: p.teach } : {}),
+});
+
+/** The problems a lesson shows: all of them up to `max`; past that, the run of `max` nearest the asked band, in order. */
+export function pickProblems<P extends { difficulty?: CanvasDifficulty }>(problems: readonly P[], max: number, want?: CanvasBand): P[] {
+  if (problems.length <= max || !want || problems.some(p => !p.difficulty)) return problems.slice(0, max);
+  const target = { easy: 0.75, medium: 2, hard: 3 }[want];
+  let best = 0, bestGap = Infinity;
+  for (let i = 0; i + max <= problems.length; i++) {
+    const mean = problems.slice(i, i + max).reduce((s, p) => s + p.difficulty!.score, 0) / max;
+    if (Math.abs(mean - target) < bestGap) { best = i; bestGap = Math.abs(mean - target); }
+  }
+  return problems.slice(best, best + max);
 }
 
 /** The wrong attempt a run saved before `miss` shipped keeps in its play log: the last clean one of the last version. */
@@ -48,9 +77,13 @@ export function canvasLesson(c: Omit<CanvasData, 'miss' | 'proofScene' | 'missSc
       title: c.title, description: '', ...(opts.grade ? { gradeBand: opts.grade } : {}), challengeType: 'canvas',
       // One page for the lesson (a page is 170-430 KB); each challenge carries only its params.
       page: displayDocument(compiled.js, { ...SHARED_PARAMS }),
-      challenges: c.problems.map((p, i) => ({ id: `canvas-${i + 1}`, title: c.title, ask: p.ask ?? c.ask, goal: p.goal ?? c.goal,
-        params: p.params ?? {}, proof: p.proof, miss: p.miss, scene: p.scene ?? null,
-        ...(p.proofScene != null ? { proofScene: p.proofScene } : {}), ...(p.missScene != null ? { missScene: p.missScene } : {}), ...(p.spoken ? { spoken: p.spoken } : {}) })),
+      challenges: c.problems.map((p, i) => {
+        const id = `canvas-${i + 1}`, ask = p.ask ?? c.ask, goal = p.goal ?? c.goal;
+        // The kit's slots (help_1, help_2, simpler_1): each lever's item is this problem with the lever's params.
+        const levers = slotLevers<CanvasLever, Challenge>((p.levers ?? []).map(l => ({ kind: l.kind, when: l.when, says: l.says, item: l })),
+          (l, slot) => challengeOf(`${id}-${slot}`, c.title, l, l.ask ?? ask, l.goal ?? goal));
+        return { ...challengeOf(id, c.title, p, ask, goal), ...(levers.length ? { levers } : {}) };
+      }),
       agentDebug: { ...debug, playLog: plays.map(({ png: _png, ...play }) => play) },
     });
   }

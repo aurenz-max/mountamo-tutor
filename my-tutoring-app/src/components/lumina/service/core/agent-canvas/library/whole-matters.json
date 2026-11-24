@@ -1,0 +1,330 @@
+{
+ "id": "whole-matters",
+ "title": "Stretch the Whole",
+ "serves": {
+  "grades": [
+   "3"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "measure"
+  ],
+  "mechanism": "a fraction is sized by its whole",
+  "summary": "The learner stretches the width of a whole until its fraction matches a fraction of another whole, which shows that the same fraction of a bigger whole is more."
+ },
+ "request": {
+  "topic": "Comparing fractions of different wholes",
+  "grade": "grade 3",
+  "objective": "Recognise that comparing two fractions is valid only when they refer to the same whole: change the size of a whole so that a fraction of it is the same amount as a different fraction of another whole (3.NF.A.3d)."
+ },
+ "source": "// The whole matters (3.NF.A.3d). The first rectangle is fixed with a fraction of it shaded. The child's rectangle is\n// cut into its own equal parts with some shaded, and the child stretches or shrinks the WHOLE until the two shaded\n// amounts are the same. The size of the whole is the thing the rule is about, so it is the thing the child moves.\n// Say and show: how many squares wide the rectangle must be is one sayable number.\nfunction Display({ params, lumina }) {\n  const num = (v, d) => Number(v) || d;\n  const first = { wide: num(params.firstWide, 4), parts: num(params.firstParts, 2), shaded: num(params.firstShaded, 1) };\n  const mine = { parts: num(params.parts, 4), shaded: num(params.shaded, 1) };\n  const start = num(params.startWide, first.wide), MAX = 12;\n  // On later problems the first rectangle sits a few squares to the right, so its edges do not line up with the child's\n  // rectangle: the shaded amount is counted on the square row, not matched by eye.\n  const offset = Math.max(0, Math.min(MAX - first.wide, Number(params.firstOffset) || 0));\n  const [wide, setWide] = useState(start);\n\n  // The width at which the two shaded amounts match, in squares.\n  const need = (first.wide * first.shaded * mine.parts) / (first.parts * mine.shaded);\n\n  useEffect(() => {\n    const wrongWay = (first.wide * first.parts * mine.shaded) / (first.shaded * mine.parts);\n    const misrules = [\n      { says: start, because: 'left the whole the size it was: thinks the fraction alone sets the amount, whatever the size of the whole' },\n      { says: wrongWay, because: wrongWay < need ? 'made the whole smaller when it had to be bigger' : 'made the whole bigger when it had to be smaller' },\n    ].filter((m, i, all) => Number.isInteger(m.says) && m.says > 0 && m.says !== need && all.findIndex(x => x.says === m.says) === i);\n    lumina.answer(need, misrules);\n  }, []);\n  useEffect(() => {\n    lumina.goal(wide === need);\n    lumina.scene({ firstSquaresWide: first.wide, firstEqualParts: first.parts, firstShadedParts: first.shaded,\n      yourEqualParts: mine.parts, yourShadedParts: mine.shaded, yourSquaresWide: wide });\n  }, [wide]);\n\n  const U = 48, X0 = 52, H = 64, TOP_A = 36, RULER = 114, TOP_B = 160;\n  const FX = X0 + offset * U;\n  const strips = (y, w, parts, shaded, fill, x0 = X0) => Array.from({ length: parts }, (_, i) => (\n    <rect key={i} x={x0 + (i * w * U) / parts} y={y} width={(w * U) / parts} height={H} fill={i < shaded ? fill : '#1e293b'} stroke=\"#64748b\" strokeWidth=\"2\" />\n  ));\n  const drag = ({ x }) => setWide(Math.max(1, Math.min(MAX, Math.round((x - X0) / U))));\n\n  return (\n    <Panel title=\"Stretch the Whole\" caption=\"Drag the handle on the right edge to make your rectangle wider or narrower.\">\n      <svg viewBox=\"0 0 680 250\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"250\" fill=\"#0f172a\" />\n        <text x={FX} y=\"26\" fontSize=\"16\" fill=\"#cbd5e1\">First rectangle</text>\n        {strips(TOP_A, first.wide, first.parts, first.shaded, '#94a3b8', FX)}\n        <rect x={FX} y={TOP_A} width={first.wide * U} height={H} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" />\n\n        {Array.from({ length: MAX }, (_, i) => (\n          <rect key={i} x={X0 + i * U} y={RULER} width={U} height=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"1.5\" />\n        ))}\n\n        <text x={X0} y={TOP_B - 10} fontSize=\"16\" fill=\"#cbd5e1\">Your rectangle</text>\n        {strips(TOP_B, wide, mine.parts, mine.shaded, '#fbbf24')}\n        <rect x={X0} y={TOP_B} width={wide * U} height={H} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" />\n        {Array.from({ length: MAX }, (_, i) => (\n          <circle key={i} id={'wide-' + (i + 1)} cx={X0 + (i + 1) * U} cy={TOP_B + H / 2} r=\"2\" fill=\"transparent\" pointerEvents=\"none\" />\n        ))}\n        <Handle id=\"edge\" x={X0 + wide * U} y={TOP_B + H / 2} r={22} onDrag={drag} onDrop={drag}>\n          <g>\n            <rect x=\"-9\" y={-H / 2 - 6} width=\"18\" height={H + 12} rx=\"9\" fill=\"#22d3ee\" stroke=\"#f8fafc\" strokeWidth=\"2\" />\n            <line x1=\"-3\" y1=\"-10\" x2=\"-3\" y2=\"10\" stroke=\"#0f172a\" strokeWidth=\"2\" />\n            <line x1=\"3\" y1=\"-10\" x2=\"3\" y2=\"10\" stroke=\"#0f172a\" strokeWidth=\"2\" />\n          </g>\n        </Handle>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "firstWide": 4,
+    "firstParts": 2,
+    "firstShaded": 1,
+    "parts": 2,
+    "shaded": 1,
+    "startWide": 8
+   },
+   "ask": "Both rectangles have one half shaded. Make the two shaded amounts the same. How many squares wide is your rectangle then?",
+   "goal": "Your rectangle is 4 squares wide: half of it is the same amount only when the wholes are the same size.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#edge",
+     "to": "#wide-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#edge",
+     "to": "#wide-7"
+    }
+   ],
+   "scene": {
+    "firstSquaresWide": 4,
+    "firstEqualParts": 2,
+    "firstShadedParts": 1,
+    "yourEqualParts": 2,
+    "yourShadedParts": 1,
+    "yourSquaresWide": 8
+   },
+   "proofScene": {
+    "firstSquaresWide": 4,
+    "firstEqualParts": 2,
+    "firstShadedParts": 1,
+    "yourEqualParts": 2,
+    "yourShadedParts": 1,
+    "yourSquaresWide": 4
+   },
+   "missScene": {
+    "firstSquaresWide": 4,
+    "firstEqualParts": 2,
+    "firstShadedParts": 1,
+    "yourEqualParts": 2,
+    "yourShadedParts": 1,
+    "yourSquaresWide": 7
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "left the whole the size it was: thinks the fraction alone sets the amount, whatever the size of the whole"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "firstWide": 4,
+    "firstParts": 2,
+    "firstShaded": 1,
+    "parts": 4,
+    "shaded": 1,
+    "startWide": 4
+   },
+   "ask": "Your rectangle is cut into fourths. Make one fourth of it the same amount as half of the first rectangle. How many squares wide is it then?",
+   "goal": "Your rectangle is 8 squares wide: a fourth of a whole twice the size is the same amount as half.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#edge",
+     "to": "#wide-8"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#edge",
+     "to": "#wide-2"
+    }
+   ],
+   "scene": {
+    "firstSquaresWide": 4,
+    "firstEqualParts": 2,
+    "firstShadedParts": 1,
+    "yourEqualParts": 4,
+    "yourShadedParts": 1,
+    "yourSquaresWide": 4
+   },
+   "proofScene": {
+    "firstSquaresWide": 4,
+    "firstEqualParts": 2,
+    "firstShadedParts": 1,
+    "yourEqualParts": 4,
+    "yourShadedParts": 1,
+    "yourSquaresWide": 8
+   },
+   "missScene": {
+    "firstSquaresWide": 4,
+    "firstEqualParts": 2,
+    "firstShadedParts": 1,
+    "yourEqualParts": 4,
+    "yourShadedParts": 1,
+    "yourSquaresWide": 2
+   },
+   "spoken": {
+    "answer": 8,
+    "misrules": [
+     {
+      "says": 4,
+      "because": "left the whole the size it was: thinks the fraction alone sets the amount, whatever the size of the whole"
+     },
+     {
+      "says": 2,
+      "because": "made the whole smaller when it had to be bigger"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "firstWide": 4,
+    "firstParts": 2,
+    "firstShaded": 1,
+    "parts": 3,
+    "shaded": 1,
+    "startWide": 4,
+    "firstOffset": 3
+   },
+   "ask": "Now your rectangle is cut into thirds. Make one third of it the same amount as half of the first rectangle. How many squares wide is it then?",
+   "goal": "Your rectangle is 6 squares wide: a third of it is 2 squares, the same as half of the first.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#edge",
+     "to": "#wide-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#edge",
+     "to": "#wide-8"
+    }
+   ],
+   "scene": {
+    "firstSquaresWide": 4,
+    "firstEqualParts": 2,
+    "firstShadedParts": 1,
+    "yourEqualParts": 3,
+    "yourShadedParts": 1,
+    "yourSquaresWide": 4
+   },
+   "proofScene": {
+    "firstSquaresWide": 4,
+    "firstEqualParts": 2,
+    "firstShadedParts": 1,
+    "yourEqualParts": 3,
+    "yourShadedParts": 1,
+    "yourSquaresWide": 6
+   },
+   "missScene": {
+    "firstSquaresWide": 4,
+    "firstEqualParts": 2,
+    "firstShadedParts": 1,
+    "yourEqualParts": 3,
+    "yourShadedParts": 1,
+    "yourSquaresWide": 8
+   },
+   "spoken": {
+    "answer": 6,
+    "misrules": [
+     {
+      "says": 4,
+      "because": "left the whole the size it was: thinks the fraction alone sets the amount, whatever the size of the whole"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "firstWide": 8,
+    "firstParts": 4,
+    "firstShaded": 1,
+    "parts": 2,
+    "shaded": 1,
+    "startWide": 8,
+    "firstOffset": 3
+   },
+   "ask": "This time the first rectangle shows a fourth and yours shows a half. Make the two shaded amounts the same. How many squares wide is your rectangle then?",
+   "goal": "Your rectangle is 4 squares wide: half of a whole half the size is the same amount as a fourth.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#edge",
+     "to": "#wide-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#edge",
+     "to": "#wide-12"
+    }
+   ],
+   "scene": {
+    "firstSquaresWide": 8,
+    "firstEqualParts": 4,
+    "firstShadedParts": 1,
+    "yourEqualParts": 2,
+    "yourShadedParts": 1,
+    "yourSquaresWide": 8
+   },
+   "proofScene": {
+    "firstSquaresWide": 8,
+    "firstEqualParts": 4,
+    "firstShadedParts": 1,
+    "yourEqualParts": 2,
+    "yourShadedParts": 1,
+    "yourSquaresWide": 4
+   },
+   "missScene": {
+    "firstSquaresWide": 8,
+    "firstEqualParts": 4,
+    "firstShadedParts": 1,
+    "yourEqualParts": 2,
+    "yourShadedParts": 1,
+    "yourSquaresWide": 12
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "left the whole the size it was: thinks the fraction alone sets the amount, whatever the size of the whole"
+     },
+     {
+      "says": 16,
+      "because": "made the whole bigger when it had to be smaller"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "firstWide": 6,
+    "firstParts": 3,
+    "firstShaded": 2,
+    "parts": 2,
+    "shaded": 1,
+    "startWide": 6,
+    "firstOffset": 3
+   },
+   "ask": "The first rectangle has two thirds shaded. Make half of your rectangle the same amount. How many squares wide is your rectangle then?",
+   "goal": "Your rectangle is 8 squares wide: half of it is 4 squares, the same as two thirds of the first.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#edge",
+     "to": "#wide-8"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#edge",
+     "to": "#wide-7"
+    }
+   ],
+   "scene": {
+    "firstSquaresWide": 6,
+    "firstEqualParts": 3,
+    "firstShadedParts": 2,
+    "yourEqualParts": 2,
+    "yourShadedParts": 1,
+    "yourSquaresWide": 6
+   },
+   "proofScene": {
+    "firstSquaresWide": 6,
+    "firstEqualParts": 3,
+    "firstShadedParts": 2,
+    "yourEqualParts": 2,
+    "yourShadedParts": 1,
+    "yourSquaresWide": 8
+   },
+   "missScene": {
+    "firstSquaresWide": 6,
+    "firstEqualParts": 3,
+    "firstShadedParts": 2,
+    "yourEqualParts": 2,
+    "yourShadedParts": 1,
+    "yourSquaresWide": 7
+   },
+   "spoken": {
+    "answer": 8,
+    "misrules": [
+     {
+      "says": 6,
+      "because": "left the whole the size it was: thinks the fraction alone sets the amount, whatever the size of the whole"
+     }
+    ]
+   }
+  }
+ ]
+}

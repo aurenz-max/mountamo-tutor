@@ -4,7 +4,7 @@ function Display({ params, lumina }) {
   // params.sounds: [{ id, hz, vol }] (vol 0..1). params.splitHz and params.splitVol divide high from low and loud from soft.
   const axes = params.axes || 'loud';
   const sounds = Array.isArray(params.sounds) ? params.sounds : [{ id: 1, hz: 440, vol: 0.7 }, { id: 2, hz: 440, vol: 0.06 }];
-  const splitHz = params.splitHz || 500;
+  const splitHz = params.splitHz || 550; // low tones sit at 330 Hz: small speakers lose most of the level below ~300 Hz
   const splitVol = params.splitVol || 0.3;
 
   const PITCH = { high: { word: 'High', icon: '🐦' }, low: { word: 'Low', icon: '🐻' } };

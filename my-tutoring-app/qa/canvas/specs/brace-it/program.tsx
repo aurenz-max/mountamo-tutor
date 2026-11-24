@@ -125,6 +125,19 @@ function Display({ params, lumina }) {
     return fr.pts.map((p, i) => ({ x: p.x + sign * v[2 * i] * k, y: p.y + sign * v[2 * i + 1] * k }));
   };
 
+  // True when pins a-b lie on one line with a side or an earlier stick and overlap it (a doubled side, or a stick along
+  // a tower's edge through a middle pin).
+  const alongLine = (fr, earlier, a, b) => {
+    const p = fr.pts, A = p[a], B = p[b], dx = B.x - A.x, dy = B.y - A.y, L2 = dx * dx + dy * dy || 1;
+    const cross = (q) => Math.abs(dx * (q.y - A.y) - dy * (q.x - A.x)) / Math.sqrt(L2);
+    const along = (q) => (dx * (q.x - A.x) + dy * (q.y - A.y)) / L2;
+    return fr.sides.concat(earlier).some(([c, d]) => {
+      const C = p[c], D = p[d];
+      if (cross(C) > 0.5 || cross(D) > 0.5) return false;
+      const lo = Math.min(along(C), along(D)), hi = Math.max(along(C), along(D));
+      return hi > 0.01 && lo < 0.99;
+    });
+  };
   const stick = (a, b, color, w, key, extra) => <line key={key} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeWidth={w} strokeLinecap="round" {...extra} />;
 
   return (
@@ -155,12 +168,27 @@ function Display({ params, lumina }) {
           return (
             <g key={f} id={'frame-' + f}>
               {fr.sides.map(([a, b], k) => stick(P[a], P[b], '#b45309', 9, 's' + k))}
-              {braces[f].map(([a, b], k) => (
-                <g key={'b' + k} id={'brace-' + f + '-' + k} onClick={() => unbrace(f, k)} style={{ cursor: 'pointer' }}>
-                  {stick(P[a], P[b], 'transparent', 26, 'hit')}
-                  {stick(P[a], P[b], '#d97706', 7, 'line', { strokeDasharray: undefined })}
-                </g>
-              ))}
+              {braces[f].map(([a, b], k) => {
+                // A stick laid along a side (or over an earlier stick) is drawn beside it, away from the frame's middle,
+                // so the child sees a spent stick and can tap it off, not a highlighted side.
+                const on = alongLine(fr, braces[f].slice(0, k), a, b);
+                let A = P[a], B = P[b];
+                if (on) {
+                  const dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy) || 1;
+                  let nx = -dy / L, ny = dx / L;
+                  const mx = P.reduce((s, q) => s + q.x, 0) / P.length, my = P.reduce((s, q) => s + q.y, 0) / P.length;
+                  if (nx * ((A.x + B.x) / 2 - mx) + ny * ((A.y + B.y) / 2 - my) < 0) { nx = -nx; ny = -ny; }
+                  A = { x: A.x + nx * 14, y: A.y + ny * 14 }; B = { x: B.x + nx * 14, y: B.y + ny * 14 };
+                }
+                return (
+                  <g key={'b' + k} id={'brace-' + f + '-' + k} onClick={() => unbrace(f, k)} style={{ cursor: 'pointer' }}>
+                    {stick(A, B, 'transparent', 44, 'hit')}
+                    {on && stick(P[a], A, '#d97706', 3, 'ta')}
+                    {on && stick(P[b], B, '#d97706', 3, 'tb')}
+                    {stick(A, B, '#d97706', 7, 'line', { strokeDasharray: undefined })}
+                  </g>
+                );
+              })}
               {P.map((p, i) => {
                 const on = picked && picked.f === f && picked.i === i;
                 return (

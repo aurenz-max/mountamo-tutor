@@ -141,6 +141,32 @@ numbers. Open `hopper.html` in the browser pane after the first batch of a sessi
 Three lines: the cell and how many entries were added (ids), the totals line the build printed, and the NEXT cell.
 No table, no file dump. Nothing is committed unless the user asks (`/ship`).
 
+## Apply practice entries (USER 11-22)
+
+A matched canvas takes an objective's Apply step ahead of `practice-studio`, so the hopper needs canvases written as
+practice, not only as discovery. An entry with `"bloom": "apply"` is one: the child was already taught the rule and
+uses it in a case the screen does not label. `/canvas-backlog apply` fills the cell the build names as `NEXT APPLY`
+(8 per curriculum cell, `target.apply`; subjects in `applyOrder`, math then science). Write to
+`entries/apply-<subject>-<band>.json`. An apply entry also counts toward its cell's 20.
+
+It has every field above, plus `knows`: the rule or procedure the child already has, which the canvas never
+teaches or states. The build refuses an apply entry without `knows` or with fewer than 4 problems. Hold each one to
+these, which code cannot check:
+
+1. **The child chooses the rule.** No operation sign, formula, or caption naming the method is on screen. A
+   situation that says "add" is recall, not Apply.
+2. **The answer is built in one commit.** One trip, one tap, one load: the child works it out and then acts. A
+   control that lets them nudge until it looks right turns practice into trial and error.
+3. **The ladder is practice with support removed**, in about this order: a familiar case with the structure in view,
+   the same case with the structure gone, a case that looks different (turned, scattered, a different object), a
+   case where the neighbouring rule is the tempting wrong one, and a case in a new arrangement or run backwards.
+4. **Every problem stands alone.** N problems are N scored attempts; none depends on the one before.
+5. **`miss` is a misconception applied with confidence**, the thing a child who half-learned the rule does, not a
+   slip. Name where its number comes from.
+6. **`draws` says what makes it Apply**: what the nearest activity states or labels that this one leaves to the child.
+
+The eight entries in `entries/apply-math-K-1.json` are the model.
+
 ## Looped
 
 `/loop /canvas-backlog` runs one cell per turn. Nothing external is being waited on, so the next turn starts at the
@@ -156,5 +182,7 @@ count). Write the ten sketches as one JSON map of entry id to SVG in the scratch
 ## Handoff to the build
 
 `/canvas-primitive` takes an entry id. The entry gives it the objective (`idea`), the action (`hands`), the problems
-(`ladder`), the miss play (`miss`) and the goal. The spec id is the entry id, so the entry's status on the page moves
+(`ladder`), the miss play (`miss`) and the goal. An apply entry's `bloom` and `knows` become the spec's `practice`, its
+ladder steps become each problem's `demand`, and its `miss` is what the explain item's character holds
+(`/canvas-primitive` stage 4b). The spec id is the entry id, so the entry's status on the page moves
 to spec, checked, pilot and library with no edit here. If the build shows the entry is wrong, change the entry.

@@ -1,0 +1,407 @@
+{
+ "id": "boom-reach",
+ "title": "Long Reach",
+ "serves": {
+  "grades": [
+   "2"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "place",
+   "experiment"
+  ],
+  "mechanism": "a load farther out is harder to lift",
+  "summary": "The learner parks a digger at a distance from a load and tries the lift, which shows that a load is harder to lift the farther out it hangs."
+ },
+ "request": {
+  "topic": "Leverage: a load is harder to lift the farther out it hangs",
+  "grade": "grade 2",
+  "objective": "A load is harder to lift the farther out it hangs from the arm's pivot, so a digger must park close to a heavy load; a light load can be lifted from farther away."
+ },
+ "source": "function Display({ params, lumina }) {\n  // One site seen from the side. The ground is a row of 8 tiles. Loads sit on fixed tiles; a pond or mud tile cannot be\n  // parked on. The child drags the digger along the ground and it snaps to a tile. An arm is drawn from the digger's\n  // pivot to each load's hook, so the reach is seen as the arm's length. A load lifts when weight x tiles between the\n  // digger and the load is at most the arm's strength: the farther out the load hangs, the harder it is to lift.\n  // params.loads: [{ kind: 'boulder' | 'rock' | 'crate', tile }]. params.blocked: [{ tile, kind: 'pond' | 'mud' }].\n  // params.start: the tile the digger starts on. params.testLift: a tap on the digger tries the lift.\n  const STRENGTH = 12, TILES = 8;\n  const LOADS = {\n    boulder: { weight: 6, name: 'a big boulder', size: 34 },\n    rock: { weight: 4, name: 'a middle-size rock', size: 24 },\n    crate: { weight: 2, name: 'a small crate', size: 16 },\n  };\n  const BLOCKS = { pond: 'pond', mud: 'mud' };\n\n  const loads = (Array.isArray(params.loads) && params.loads.length ? params.loads : [{ kind: 'rock', tile: 8 }])\n    .slice(0, 2)\n    .map(l => ({ kind: l && LOADS[l.kind] ? l.kind : 'rock', tile: Math.max(1, Math.min(TILES, Number(l && l.tile) || TILES)) }));\n  const blocked = (Array.isArray(params.blocked) ? params.blocked : [])\n    .map(b => ({ tile: Number(b && b.tile) || 0, kind: b && BLOCKS[b.kind] ? b.kind : 'pond' }))\n    .filter(b => b.tile >= 1 && b.tile <= TILES);\n  const testLift = params.testLift === true;\n  const free = n => n >= 1 && n <= TILES && !loads.some(l => l.tile === n) && !blocked.some(b => b.tile === n);\n  const startTile = free(Number(params.start)) ? Number(params.start) : [1, 2, 3, 4, 5, 6, 7, 8].find(free) || 1;\n\n  const [tile, setTile] = useState(startTile);\n  const [drag, setDrag] = useState(null); // { x } while the digger is being dragged\n  const dragRef = useRef(null); // { sx, moved }\n  const [tryN, setTryN] = useState(0); // how many try lifts since the digger last moved\n  const [t, setT] = useState(0); // 0..1, how far the current try lift has run\n  const svgRef = useRef(null);\n\n  const dist = l => Math.max(1, Math.abs(l.tile - tile));\n  const lifts = l => LOADS[l.kind].weight * dist(l) <= STRENGTH;\n  const goalMet = loads.every(lifts);\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      diggerOnTile: tile,\n      loads: loads.map(l => ({ load: LOADS[l.kind].name, onTile: l.tile, tilesFromDigger: dist(l) })),\n      cannotParkOn: blocked.map(b => ({ tile: b.tile, what: BLOCKS[b.kind] })),\n      tryLift: testLift ? 'tapping the digger makes the arm try to lift' : 'no try lift',\n    });\n  }, [goalMet, tile]);\n\n  useEffect(() => {\n    if (!tryN) return;\n    let raf, start;\n    const step = ts => {\n      if (start === undefined) start = ts;\n      const k = Math.min(1, (ts - start) / 900);\n      setT(k);\n      if (k < 1) raf = requestAnimationFrame(step);\n    };\n    raf = requestAnimationFrame(step);\n    return () => cancelAnimationFrame(raf);\n  }, [tryN]);\n\n  // ---------- layout ----------\n  const W = 680, H = 292, TW = 80, X0 = 20, GROUND = 210, PIVOT_Y = 78;\n  const tileX = n => X0 + TW * (n - 0.5);\n  const diggerX = drag && drag.x !== undefined ? drag.x : tileX(tile);\n\n  const onDown = e => {\n    e.currentTarget.setPointerCapture(e.pointerId);\n    const pt = svgRef.current ? svgPoint(svgRef.current, e) : { x: 0, y: 0 };\n    dragRef.current = { sx: pt.x, moved: false };\n    setDrag({});\n  };\n  const onMove = e => {\n    const d = dragRef.current;\n    if (!d || !svgRef.current) return;\n    const pt = svgPoint(svgRef.current, e);\n    if (Math.abs(pt.x - d.sx) > 6) d.moved = true;\n    if (d.moved) {\n      if (tryN) { setTryN(0); setT(0); }\n      setDrag({ x: Math.max(X0 + 40, Math.min(W - X0 - 40, pt.x)) });\n    }\n  };\n  const onUp = e => {\n    const d = dragRef.current;\n    dragRef.current = null;\n    setDrag(null);\n    if (!d || !svgRef.current) return;\n    if (!d.moved) {\n      if (testLift) { setT(0); setTryN(n => n + 1); }\n      return;\n    }\n    const pt = svgPoint(svgRef.current, e);\n    const n = Math.max(1, Math.min(TILES, Math.floor((pt.x - X0) / TW) + 1));\n    if (free(n)) setTile(n); // a drop on a load, the pond or the mud sends the digger back\n  };\n\n  // ---------- pictures ----------\n  const ease = 1 - (1 - t) * (1 - t);\n  const shown = tryN > 0 && !drag;\n  const rise = l => (shown && lifts(l) ? 46 * ease : 0);\n  const sag = l => (shown && !lifts(l) ? 26 * ease : 0);\n  const hookAt = l => ({ x: tileX(l.tile), y: GROUND - LOADS[l.kind].size * 2 - 8 - rise(l) });\n\n  const loadPic = (l, i) => {\n    const s = LOADS[l.kind].size, x = tileX(l.tile), y = GROUND - rise(l);\n    return (\n      <g key={`load-${i}`} transform={`translate(${x}, ${y})`}>\n        {l.kind === 'crate' ? (\n          <g>\n            <rect x={-s} y={-s * 2} width={s * 2} height={s * 2} rx=\"3\" fill=\"#b45309\" stroke=\"#fbbf24\" strokeWidth=\"2\" />\n            <line x1={-s} y1={-s * 2} x2={s} y2=\"0\" stroke=\"#fbbf24\" strokeWidth=\"2\" />\n            <line x1={s} y1={-s * 2} x2={-s} y2=\"0\" stroke=\"#fbbf24\" strokeWidth=\"2\" />\n          </g>\n        ) : (\n          <g>\n            <ellipse cx=\"0\" cy={-s} rx={s} ry={s} fill=\"#9ca3af\" stroke=\"#e5e7eb\" strokeWidth=\"2.5\" />\n            <path d={`M ${-s * 0.5} ${-s * 1.3} l ${s * 0.3} ${s * 0.3} l ${-s * 0.1} ${s * 0.4}`} fill=\"none\" stroke=\"#4b5563\" strokeWidth=\"2.5\" strokeLinecap=\"round\" />\n            <path d={`M ${s * 0.3} ${-s * 0.6} l ${s * 0.25} ${-s * 0.2}`} fill=\"none\" stroke=\"#4b5563\" strokeWidth=\"2.5\" strokeLinecap=\"round\" />\n          </g>\n        )}\n        <circle cx=\"0\" cy={-s * 2 - 6} r=\"6\" fill=\"none\" stroke=\"#e2e8f0\" strokeWidth=\"3\" />\n      </g>\n    );\n  };\n\n  const armPic = (l, i) => {\n    const h = hookAt(l), px = diggerX, py = PIVOT_Y;\n    const mx = (px + h.x) / 2, my = (py + h.y) / 2 + sag(l) * 2;\n    return (\n      <g key={`arm-${i}`} style={{ pointerEvents: 'none' }}>\n        <path d={`M ${px} ${py} Q ${mx} ${my} ${h.x} ${h.y}`} fill=\"none\" stroke=\"#b45309\" strokeWidth=\"13\" strokeLinecap=\"round\" />\n        <path d={`M ${px} ${py} Q ${mx} ${my} ${h.x} ${h.y}`} fill=\"none\" stroke=\"#f59e0b\" strokeWidth=\"8\" strokeLinecap=\"round\" />\n        <circle cx={h.x} cy={h.y} r=\"5\" fill=\"#e2e8f0\" />\n      </g>\n    );\n  };\n\n  const tilePic = n => {\n    const b = blocked.find(k => k.tile === n);\n    const x = X0 + TW * (n - 1);\n    return (\n      <g key={n}>\n        <rect id={`tile-${n}`} x={x} y={GROUND} width={TW} height=\"62\" fill={b ? (b.kind === 'pond' ? '#1d4ed8' : '#3b2412') : '#7c5a34'} stroke=\"#0f172a\" strokeWidth=\"3\" />\n        {!b && <rect x={x + 1.5} y={GROUND} width={TW - 3} height=\"7\" fill=\"#16a34a\" />}\n        {b && b.kind === 'pond' && [0, 1].map(k => <path key={k} d={`M ${x + 12} ${GROUND + 14 + k * 14} q 9 -7 18 0 t 18 0 t 18 0`} fill=\"none\" stroke=\"#93c5fd\" strokeWidth=\"2.5\" strokeLinecap=\"round\" />)}\n        {b && b.kind === 'mud' && [[20, 14, 13, 6], [54, 20, 16, 7], [34, 30, 12, 5]].map(([cx, cy, rx, ry], k) =>\n          <ellipse key={k} cx={x + cx} cy={GROUND + cy} rx={rx} ry={ry} fill=\"#6b4423\" stroke=\"#1c1008\" strokeWidth=\"1.5\" />)}\n        {b && <text x={x + TW / 2} y={GROUND + 54} textAnchor=\"middle\" fontSize=\"15\" fill=\"#e2e8f0\">{BLOCKS[b.kind]}</text>}\n      </g>\n    );\n  };\n\n  return (\n    <Panel title=\"Long Reach\" caption={testLift ? 'Drag the digger along the ground. Tap it to let the arm try the lift.' : 'Drag the digger along the ground.'}>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect x=\"6\" y=\"6\" width={W - 12} height={H - 12} rx=\"12\" fill=\"#0b1224\" />\n        {[1, 2, 3, 4, 5, 6, 7, 8].map(tilePic)}\n        {loads.map(loadPic)}\n        {loads.map(armPic)}\n        <g id=\"digger\" transform={`translate(${diggerX}, 0)`} style={{ cursor: 'grab', touchAction: 'none' }}\n          onPointerDown={onDown} onPointerCancel={() => { dragRef.current = null; setDrag(null); }}>\n          <rect x=\"-36\" y={PIVOT_Y - 14} width=\"72\" height={GROUND - PIVOT_Y + 14} fill=\"transparent\" />\n          <rect x=\"-7\" y={PIVOT_Y} width=\"14\" height=\"80\" fill=\"#d97706\" stroke=\"#92400e\" strokeWidth=\"2\" />\n          <rect x=\"-34\" y={GROUND - 20} width=\"68\" height=\"20\" rx=\"10\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          {[-21, -7, 7, 21].map(x => <circle key={x} cx={x} cy={GROUND - 10} r=\"5.5\" fill=\"#0f172a\" stroke=\"#64748b\" strokeWidth=\"1.5\" />)}\n          <rect x=\"-28\" y={GROUND - 58} width=\"56\" height=\"38\" rx=\"6\" fill=\"#f59e0b\" stroke=\"#b45309\" strokeWidth=\"2\" />\n          <rect x=\"-14\" y={GROUND - 50} width=\"28\" height=\"17\" rx=\"3\" fill=\"#bae6fd\" />\n          <circle cx=\"0\" cy={PIVOT_Y} r=\"11\" fill=\"#475569\" stroke=\"#e2e8f0\" strokeWidth=\"2.5\" />\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "loads": [
+     {
+      "kind": "rock",
+      "tile": 8
+     }
+    ],
+    "blocked": [],
+    "start": 1,
+    "testLift": true
+   },
+   "ask": "Park the digger where its arm can lift the rock. Tap the digger to try the lift.",
+   "goal": "The digger is on tile 5, 6 or 7: the rock (4) hangs at most 3 tiles out, and 4 x 3 is within the arm's strength of 12. From farther back the same rock drags the arm down.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#digger",
+     "to": "#tile-6"
+    },
+    {
+     "do": "click",
+     "target": "#digger"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#digger",
+     "to": "#tile-3"
+    },
+    {
+     "do": "click",
+     "target": "#digger"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "scene": {
+    "diggerOnTile": 1,
+    "loads": [
+     {
+      "load": "a middle-size rock",
+      "onTile": 8,
+      "tilesFromDigger": 7
+     }
+    ],
+    "cannotParkOn": [],
+    "tryLift": "tapping the digger makes the arm try to lift"
+   },
+   "proofScene": {
+    "diggerOnTile": 6,
+    "loads": [
+     {
+      "load": "a middle-size rock",
+      "onTile": 8,
+      "tilesFromDigger": 2
+     }
+    ],
+    "cannotParkOn": [],
+    "tryLift": "tapping the digger makes the arm try to lift"
+   },
+   "missScene": {
+    "diggerOnTile": 3,
+    "loads": [
+     {
+      "load": "a middle-size rock",
+      "onTile": 8,
+      "tilesFromDigger": 5
+     }
+    ],
+    "cannotParkOn": [],
+    "tryLift": "tapping the digger makes the arm try to lift"
+   }
+  },
+  {
+   "params": {
+    "loads": [
+     {
+      "kind": "boulder",
+      "tile": 8
+     }
+    ],
+    "blocked": [
+     {
+      "tile": 7,
+      "kind": "mud"
+     }
+    ],
+    "start": 1,
+    "testLift": true
+   },
+   "ask": "This boulder is heavier, and there is mud beside it. Park where the arm can lift the boulder. Tap the digger to try.",
+   "goal": "The digger is on tile 6: the boulder (6) hangs 2 tiles out, 6 x 2 = 12. Tile 5, where the lighter rock could be lifted from 3 tiles out, is too far for the boulder (6 x 3 = 18).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#digger",
+     "to": "#tile-6"
+    },
+    {
+     "do": "click",
+     "target": "#digger"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#digger",
+     "to": "#tile-5"
+    },
+    {
+     "do": "click",
+     "target": "#digger"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "scene": {
+    "diggerOnTile": 1,
+    "loads": [
+     {
+      "load": "a big boulder",
+      "onTile": 8,
+      "tilesFromDigger": 7
+     }
+    ],
+    "cannotParkOn": [
+     {
+      "tile": 7,
+      "what": "mud"
+     }
+    ],
+    "tryLift": "tapping the digger makes the arm try to lift"
+   },
+   "proofScene": {
+    "diggerOnTile": 6,
+    "loads": [
+     {
+      "load": "a big boulder",
+      "onTile": 8,
+      "tilesFromDigger": 2
+     }
+    ],
+    "cannotParkOn": [
+     {
+      "tile": 7,
+      "what": "mud"
+     }
+    ],
+    "tryLift": "tapping the digger makes the arm try to lift"
+   },
+   "missScene": {
+    "diggerOnTile": 5,
+    "loads": [
+     {
+      "load": "a big boulder",
+      "onTile": 8,
+      "tilesFromDigger": 3
+     }
+    ],
+    "cannotParkOn": [
+     {
+      "tile": 7,
+      "what": "mud"
+     }
+    ],
+    "tryLift": "tapping the digger makes the arm try to lift"
+   }
+  },
+  {
+   "params": {
+    "loads": [
+     {
+      "kind": "boulder",
+      "tile": 1
+     },
+     {
+      "kind": "crate",
+      "tile": 8
+     }
+    ],
+    "blocked": [],
+    "start": 7,
+    "testLift": true
+   },
+   "ask": "Two loads, one at each end. Park where the arm can lift both from one spot. Tap the digger to try.",
+   "goal": "The digger is on tile 2 or 3: the boulder (6) is at most 2 tiles out and the crate (2) at most 6 tiles out. The digger parks near the heavy load and reaches far for the light one; the middle is too far from the boulder.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#digger",
+     "to": "#tile-3"
+    },
+    {
+     "do": "click",
+     "target": "#digger"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#digger",
+     "to": "#tile-5"
+    },
+    {
+     "do": "click",
+     "target": "#digger"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "scene": {
+    "diggerOnTile": 7,
+    "loads": [
+     {
+      "load": "a big boulder",
+      "onTile": 1,
+      "tilesFromDigger": 6
+     },
+     {
+      "load": "a small crate",
+      "onTile": 8,
+      "tilesFromDigger": 1
+     }
+    ],
+    "cannotParkOn": [],
+    "tryLift": "tapping the digger makes the arm try to lift"
+   },
+   "proofScene": {
+    "diggerOnTile": 3,
+    "loads": [
+     {
+      "load": "a big boulder",
+      "onTile": 1,
+      "tilesFromDigger": 2
+     },
+     {
+      "load": "a small crate",
+      "onTile": 8,
+      "tilesFromDigger": 5
+     }
+    ],
+    "cannotParkOn": [],
+    "tryLift": "tapping the digger makes the arm try to lift"
+   },
+   "missScene": {
+    "diggerOnTile": 5,
+    "loads": [
+     {
+      "load": "a big boulder",
+      "onTile": 1,
+      "tilesFromDigger": 4
+     },
+     {
+      "load": "a small crate",
+      "onTile": 8,
+      "tilesFromDigger": 3
+     }
+    ],
+    "cannotParkOn": [],
+    "tryLift": "tapping the digger makes the arm try to lift"
+   }
+  },
+  {
+   "params": {
+    "loads": [
+     {
+      "kind": "rock",
+      "tile": 8
+     }
+    ],
+    "blocked": [
+     {
+      "tile": 6,
+      "kind": "pond"
+     },
+     {
+      "tile": 7,
+      "kind": "pond"
+     }
+    ],
+    "start": 1,
+    "testLift": false
+   },
+   "ask": "No try lift this time, and a pond is in the way. Park where the arm will lift the rock.",
+   "goal": "The digger is on tile 5, at the pond's edge: the rock (4) hangs 3 tiles out, 4 x 3 = 12. One tile back it hangs 4 out (16), too far.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#digger",
+     "to": "#tile-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#digger",
+     "to": "#tile-4"
+    }
+   ],
+   "scene": {
+    "diggerOnTile": 1,
+    "loads": [
+     {
+      "load": "a middle-size rock",
+      "onTile": 8,
+      "tilesFromDigger": 7
+     }
+    ],
+    "cannotParkOn": [
+     {
+      "tile": 6,
+      "what": "pond"
+     },
+     {
+      "tile": 7,
+      "what": "pond"
+     }
+    ],
+    "tryLift": "no try lift"
+   },
+   "proofScene": {
+    "diggerOnTile": 5,
+    "loads": [
+     {
+      "load": "a middle-size rock",
+      "onTile": 8,
+      "tilesFromDigger": 3
+     }
+    ],
+    "cannotParkOn": [
+     {
+      "tile": 6,
+      "what": "pond"
+     },
+     {
+      "tile": 7,
+      "what": "pond"
+     }
+    ],
+    "tryLift": "no try lift"
+   },
+   "missScene": {
+    "diggerOnTile": 4,
+    "loads": [
+     {
+      "load": "a middle-size rock",
+      "onTile": 8,
+      "tilesFromDigger": 4
+     }
+    ],
+    "cannotParkOn": [
+     {
+      "tile": 6,
+      "what": "pond"
+     },
+     {
+      "tile": 7,
+      "what": "pond"
+     }
+    ],
+    "tryLift": "no try lift"
+   }
+  }
+ ]
+}

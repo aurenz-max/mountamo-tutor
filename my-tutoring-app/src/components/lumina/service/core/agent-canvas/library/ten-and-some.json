@@ -1,0 +1,828 @@
+{
+ "id": "ten-and-some",
+ "title": "Ten and Some",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "count"
+  ],
+  "mechanism": "a teen number is ten and some ones",
+  "summary": "The learner fills a ten frame with counters and puts the rest beside it, which shows that a teen number is a full ten and some more ones."
+ },
+ "request": {
+  "topic": "Teen numbers as ten and some ones",
+  "grade": "kindergarten",
+  "objective": "Compose and decompose numbers from 11 to 19 into ten ones and some further ones, using a ten frame and loose counters, and say the number (K.NBT.A.1)."
+ },
+ "source": "// Ten and Some (K.NBT.A.1). A heap of counters lies in a basket (seeded cells, jittered, never in rows, so the count\n// is not read at a glance). The child drags counters into a ten frame (each drop fills the next empty cell) and puts\n// the rest loose on the mat beside it. On a card problem a numeral card says the number to build and the basket holds\n// more than enough; on a count problem there is no card and every counter must leave the basket.\n// Say and show: the child says the number; Check judges the build (every frame full, the right number loose).\n// Misrules are computed: a full frame read as one (\"1 and 4\" makes five), and only the loose counters counted.\nfunction Display({ params, lumina }) {\n  const n = Number(params?.n ?? 14); // counters in the basket at the start\n  const card = Number(params?.card ?? 0); // the number on the card, 0 for no card\n  const frames = Number(params?.frames ?? 1);\n  const color = String(params?.color ?? 'red');\n  const prefill = params?.prefill === true; // the first frame starts full (counters 0-9), so the child builds only the next ten\n\n  const key = card > 0 ? card : n;\n  const COLORS = { red: ['#f87171', '#fecaca'], blue: ['#60a5fa', '#bfdbfe'], amber: ['#fbbf24', '#fde68a'], green: ['#34d399', '#a7f3d0'], pink: ['#f472b6', '#fbcfe8'] };\n  const [fill, rim] = COLORS[color] || COLORS.red;\n\n  // Layout. Left column: the basket. Right column: the frames, then the loose mat. The card sits in the shorter column.\n  const M = 12, GAP = 14;\n  const PCELL = 52, PCOLS = 5;\n  const prows = Math.max(3, Math.min(6, Math.ceil((n * 1.5) / PCOLS)));\n  const PILE_W = PCOLS * PCELL + 20, PILE_H = prows * PCELL + 20;\n  const RX = M + PILE_W + 20, RW = 680 - RX - M;\n  const FCELL = 62, FW = 5 * FCELL + 16, FH = 2 * FCELL + 16;\n  const TW = FW, TH = 132;\n  const CARD_W = 150, CARD_H = 96;\n  const rightBody = frames * (FH + GAP) + TH;\n  const cardRight = card > 0 && frames === 1;\n  const cardLeft = card > 0 && !cardRight;\n  const leftH = (cardLeft ? CARD_H + GAP : 0) + PILE_H;\n  const rightH = (cardRight ? CARD_H + GAP : 0) + rightBody;\n  const VH = M * 2 + Math.max(leftH, rightH);\n\n  const pileY = M + (cardLeft ? CARD_H + GAP : 0) + Math.max(0, (VH - 2 * M - leftH) / 2);\n  const PILE = { x: M, y: pileY, w: PILE_W, h: PILE_H };\n  const rightTop = M + (cardRight ? CARD_H + GAP : 0) + Math.max(0, (VH - 2 * M - rightH) / 2);\n  const FX = RX + (RW - FW) / 2;\n  const FRAME = Array.from({ length: frames }, (_, k) => ({ x: FX, y: rightTop + k * (FH + GAP), w: FW, h: FH }));\n  const TRAY = { x: FX, y: rightTop + frames * (FH + GAP), w: TW, h: TH };\n  const CARD = cardRight\n    ? { x: RX + (RW - CARD_W) / 2, y: M }\n    : { x: M + (PILE_W - CARD_W) / 2, y: M };\n\n  // Each counter's home cell in the basket: a seeded shuffle of the cells plus a small jitter.\n  const homes = useMemo(() => {\n    let s = (n * 7919 + card * 104729 + color.length * 31) >>> 0 || 1;\n    const rand = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);\n    const cells = Array.from({ length: PCOLS * prows }, (_, k) => k);\n    for (let i = cells.length - 1; i > 0; i -= 1) {\n      const j = Math.floor(rand() * (i + 1));\n      const t = cells[i]; cells[i] = cells[j]; cells[j] = t;\n    }\n    return cells.slice(0, n).map((k) => ({\n      dx: 10 + (k % PCOLS) * PCELL + PCELL / 2 + Math.round((rand() - 0.5) * 8),\n      dy: 10 + Math.floor(k / PCOLS) * PCELL + PCELL / 2 + Math.round((rand() - 0.5) * 8),\n    }));\n  }, [n, card, color, prows]);\n\n  // Loose spots on the mat: two staggered, uneven rows, so the loose counters do not look like a second frame.\n  const TRAY_SPOTS = [[42, 38], [104, 46], [166, 36], [228, 48], [290, 38], [70, 96], [134, 92], [196, 100], [258, 90], [314, 98]];\n\n  const [inFrame, setInFrame] = useState(() => Array.from({ length: frames }, (_, k) => (prefill && k === 0 ? Array.from({ length: 10 }, (_, i) => i) : [])));\n  const [loose, setLoose] = useState([]);\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  useEffect(() => {\n    const tens = Math.floor(key / 10), ones = key % 10;\n    const misrules = [\n      { says: tens + ones, because: card > 0 ? 'read the 1 and the ' + ones + ' as two small numbers and put them together' : 'counted the full frame as one, not as ten' },\n      ones > 0 ? { says: ones, because: 'counted only the loose counters and left out the ten' } : null,\n    ].filter((m, i, all) => m && m.says !== key && all.findIndex((x) => x && x.says === m.says) === i);\n    lumina.answer(key, misrules);\n  }, []);\n\n  const placed = new Set();\n  inFrame.forEach((f) => f.forEach((c) => placed.add(c)));\n  loose.forEach((c) => placed.add(c));\n  const inPile = homes.map((_, i) => i).filter((i) => !placed.has(i));\n\n  useEffect(() => {\n    const allFull = inFrame.every((f) => f.length === 10);\n    const looseRight = loose.length === key - 10 * frames;\n    const basketDone = card > 0 ? true : inPile.length === 0;\n    lumina.goal(allFull && looseRight && basketDone);\n    lumina.scene({\n      numberCard: card > 0 ? String(card) : 'no card',\n      framesDrawn: frames,\n      countersInEachFrame: inFrame.map((f) => f.length),\n      countersLooseBesideTheFrame: loose.length,\n      basket: inPile.length === 0 ? 'empty' : 'still has counters',\n      counterColour: color,\n    });\n  }, [inFrame, loose]);\n\n  const inside = (r, p) => p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h;\n\n  const grab = (id, e) => { e.currentTarget.setPointerCapture(e.pointerId); setDrag({ id }); };\n  const move = (e) => { if (drag) { const p = svgPoint(svgRef.current, e); setDrag({ ...drag, x: p.x, y: p.y }); } };\n  const drop = (e) => {\n    if (!drag) return;\n    const id = drag.id;\n    const p = svgPoint(svgRef.current, e);\n    setDrag(null);\n    const fromFrame = inFrame.findIndex((f) => f.includes(id));\n    const fromLoose = loose.includes(id);\n    const toFrame = FRAME.findIndex((r) => inside(r, p));\n    if (toFrame >= 0) {\n      if (fromFrame === toFrame || inFrame[toFrame].length >= 10) return;\n      setInFrame((all) => all.map((f, k) => (k === toFrame ? f.concat(id) : f.filter((x) => x !== id))));\n      if (fromLoose) setLoose((l) => l.filter((x) => x !== id));\n      return;\n    }\n    if (inside(TRAY, p)) {\n      if (fromLoose || loose.length >= TRAY_SPOTS.length) return;\n      setLoose((l) => l.concat(id));\n      if (fromFrame >= 0) setInFrame((all) => all.map((f) => f.filter((x) => x !== id)));\n      return;\n    }\n    if (inside(PILE, p)) {\n      if (fromFrame >= 0) setInFrame((all) => all.map((f) => f.filter((x) => x !== id)));\n      if (fromLoose) setLoose((l) => l.filter((x) => x !== id));\n    }\n  };\n\n  const at = (id) => {\n    if (drag && drag.id === id && drag.x !== undefined) return { x: drag.x, y: drag.y };\n    for (let k = 0; k < frames; k += 1) {\n      const c = inFrame[k].indexOf(id);\n      if (c >= 0) return { x: FRAME[k].x + 8 + (c % 5) * FCELL + FCELL / 2, y: FRAME[k].y + 8 + Math.floor(c / 5) * FCELL + FCELL / 2 };\n    }\n    const t = loose.indexOf(id);\n    if (t >= 0) return { x: TRAY.x + TRAY_SPOTS[t][0], y: TRAY.y + TRAY_SPOTS[t][1] };\n    return { x: PILE.x + homes[id].dx, y: PILE.y + homes[id].dy };\n  };\n\n  const counter = (id) => {\n    const p = at(id);\n    return (\n      <g key={id} id={'c-' + id} transform={'translate(' + p.x + ',' + p.y + ')'} onPointerDown={(e) => grab(id, e)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>\n        <circle r={23} fill={fill} stroke={rim} strokeWidth={3} />\n        <circle r={12} fill=\"none\" stroke={rim} strokeWidth={1.5} opacity={0.6} />\n      </g>\n    );\n  };\n\n  const frame = (r, k) => (\n    <g key={'frame-' + k}>\n      <rect id={'frame-' + k} x={r.x} y={r.y} width={r.w} height={r.h} rx={12} fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth={3} />\n      {Array.from({ length: 10 }, (_, c) => (\n        <rect key={c} x={r.x + 8 + (c % 5) * FCELL + 3} y={r.y + 8 + Math.floor(c / 5) * FCELL + 3} width={FCELL - 6} height={FCELL - 6} rx={6} fill=\"#0f172a\" stroke=\"#475569\" strokeWidth={2} pointerEvents=\"none\" />\n      ))}\n    </g>\n  );\n\n  const order = homes.map((_, i) => i).filter((i) => !drag || drag.id !== i);\n  if (drag) order.push(drag.id);\n\n  return (\n    <Panel title=\"Ten and Some\" caption=\"Drag a counter into the frame, or out beside it.\">\n      <svg ref={svgRef} viewBox={'0 0 680 ' + VH} onPointerMove={move} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height={VH} fill=\"#0f172a\" />\n        <rect id=\"basket\" x={PILE.x} y={PILE.y} width={PILE.w} height={PILE.h} rx={16} fill=\"#3f2a1a\" stroke=\"#7c5a3a\" strokeWidth={3} />\n        {card > 0 ? (\n          <g pointerEvents=\"none\">\n            <rect x={CARD.x} y={CARD.y} width={CARD_W} height={CARD_H} rx={12} fill=\"#f8fafc\" stroke=\"#cbd5e1\" strokeWidth={2} />\n            <text x={CARD.x + CARD_W / 2} y={CARD.y + CARD_H / 2 + 4} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={64} fontWeight={800} fill=\"#0f172a\">{card}</text>\n          </g>\n        ) : null}\n        {FRAME.map((r, k) => frame(r, k))}\n        <rect id=\"mat\" x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx={16} fill=\"none\" stroke=\"#475569\" strokeWidth={2.5} strokeDasharray=\"6 5\" />\n        {order.map((i) => counter(i))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "n": 19,
+    "card": 14,
+    "frames": 1,
+    "color": "red"
+   },
+   "ask": "Make the number on the card with counters. Fill the frame first, then put the rest beside it. What number did you make?",
+   "goal": "The frame holds ten and four counters lie beside it (14 built as ten and four more); the five spare counters may stay in the basket.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#c-0",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-1",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-2",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-3",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-4",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-5",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-6",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-7",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-8",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-9",
+     "to": "#frame-0",
+     "shot": "frame-full"
+    },
+    {
+     "do": "drag",
+     "target": "#c-10",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-11",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-12",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-13",
+     "to": "#mat"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#c-0",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-1",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-2",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-3",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-4",
+     "to": "#mat"
+    }
+   ],
+   "scene": {
+    "numberCard": "14",
+    "framesDrawn": 1,
+    "countersInEachFrame": [
+     0
+    ],
+    "countersLooseBesideTheFrame": 0,
+    "basket": "still has counters",
+    "counterColour": "red"
+   },
+   "proofScene": {
+    "numberCard": "14",
+    "framesDrawn": 1,
+    "countersInEachFrame": [
+     10
+    ],
+    "countersLooseBesideTheFrame": 4,
+    "basket": "still has counters",
+    "counterColour": "red"
+   },
+   "missScene": {
+    "numberCard": "14",
+    "framesDrawn": 1,
+    "countersInEachFrame": [
+     1
+    ],
+    "countersLooseBesideTheFrame": 4,
+    "basket": "still has counters",
+    "counterColour": "red"
+   },
+   "spoken": {
+    "answer": 14,
+    "misrules": [
+     {
+      "says": 5,
+      "because": "read the 1 and the 4 as two small numbers and put them together"
+     },
+     {
+      "says": 4,
+      "because": "counted only the loose counters and left out the ten"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 21,
+    "card": 17,
+    "frames": 1,
+    "color": "blue"
+   },
+   "ask": "Build the number on this card with counters: fill the frame, then put the rest beside it. What number is it?",
+   "goal": "The frame holds ten and seven counters lie beside it (17 built as ten and seven more); the four spare counters may stay in the basket.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#c-0",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-1",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-2",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-3",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-4",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-5",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-6",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-7",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-8",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-9",
+     "to": "#frame-0",
+     "shot": "frame-full"
+    },
+    {
+     "do": "drag",
+     "target": "#c-10",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-11",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-12",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-13",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-14",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-15",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-16",
+     "to": "#mat"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#c-0",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-1",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-2",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-3",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-4",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-5",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-6",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-7",
+     "to": "#mat"
+    }
+   ],
+   "scene": {
+    "numberCard": "17",
+    "framesDrawn": 1,
+    "countersInEachFrame": [
+     0
+    ],
+    "countersLooseBesideTheFrame": 0,
+    "basket": "still has counters",
+    "counterColour": "blue"
+   },
+   "proofScene": {
+    "numberCard": "17",
+    "framesDrawn": 1,
+    "countersInEachFrame": [
+     10
+    ],
+    "countersLooseBesideTheFrame": 7,
+    "basket": "still has counters",
+    "counterColour": "blue"
+   },
+   "missScene": {
+    "numberCard": "17",
+    "framesDrawn": 1,
+    "countersInEachFrame": [
+     1
+    ],
+    "countersLooseBesideTheFrame": 7,
+    "basket": "still has counters",
+    "counterColour": "blue"
+   },
+   "spoken": {
+    "answer": 17,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "read the 1 and the 7 as two small numbers and put them together"
+     },
+     {
+      "says": 7,
+      "because": "counted only the loose counters and left out the ten"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 11,
+    "card": 0,
+    "frames": 1,
+    "color": "amber"
+   },
+   "ask": "Fill the frame with counters and put the rest beside it. How many counters are there in all?",
+   "goal": "The basket is empty, the frame holds ten and one lies beside it: 11 is ten and one more.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#c-0",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-1",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-2",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-3",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-4",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-5",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-6",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-7",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-8",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-9",
+     "to": "#frame-0",
+     "shot": "frame-full"
+    },
+    {
+     "do": "drag",
+     "target": "#c-10",
+     "to": "#mat"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#c-0",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-1",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-2",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-3",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-4",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-5",
+     "to": "#mat",
+     "shot": "one-in-frame"
+    },
+    {
+     "do": "drag",
+     "target": "#c-6",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-7",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-8",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-9",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-10",
+     "to": "#mat"
+    }
+   ],
+   "scene": {
+    "numberCard": "no card",
+    "framesDrawn": 1,
+    "countersInEachFrame": [
+     0
+    ],
+    "countersLooseBesideTheFrame": 0,
+    "basket": "still has counters",
+    "counterColour": "amber"
+   },
+   "proofScene": {
+    "numberCard": "no card",
+    "framesDrawn": 1,
+    "countersInEachFrame": [
+     10
+    ],
+    "countersLooseBesideTheFrame": 1,
+    "basket": "empty",
+    "counterColour": "amber"
+   },
+   "missScene": {
+    "numberCard": "no card",
+    "framesDrawn": 1,
+    "countersInEachFrame": [
+     1
+    ],
+    "countersLooseBesideTheFrame": 10,
+    "basket": "empty",
+    "counterColour": "amber"
+   },
+   "spoken": {
+    "answer": 11,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "counted the full frame as one, not as ten"
+     },
+     {
+      "says": 1,
+      "because": "counted only the loose counters and left out the ten"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 10,
+    "card": 0,
+    "frames": 1,
+    "color": "green"
+   },
+   "ask": "Fill the frame with counters. If any are left, put them beside it. How many counters are there?",
+   "goal": "The basket is empty, the frame holds ten and nothing lies beside it: 10 is a full ten and no more.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#c-0",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-1",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-2",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-3",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-4",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-5",
+     "to": "#frame-0",
+     "shot": "half"
+    },
+    {
+     "do": "drag",
+     "target": "#c-6",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-7",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-8",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-9",
+     "to": "#frame-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#c-0",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-1",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-2",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-3",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-4",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-5",
+     "to": "#frame-0",
+     "shot": "half"
+    },
+    {
+     "do": "drag",
+     "target": "#c-6",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-7",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-8",
+     "to": "#frame-0"
+    },
+    {
+     "do": "drag",
+     "target": "#c-9",
+     "to": "#mat"
+    }
+   ],
+   "scene": {
+    "numberCard": "no card",
+    "framesDrawn": 1,
+    "countersInEachFrame": [
+     0
+    ],
+    "countersLooseBesideTheFrame": 0,
+    "basket": "still has counters",
+    "counterColour": "green"
+   },
+   "proofScene": {
+    "numberCard": "no card",
+    "framesDrawn": 1,
+    "countersInEachFrame": [
+     10
+    ],
+    "countersLooseBesideTheFrame": 0,
+    "basket": "empty",
+    "counterColour": "green"
+   },
+   "missScene": {
+    "numberCard": "no card",
+    "framesDrawn": 1,
+    "countersInEachFrame": [
+     9
+    ],
+    "countersLooseBesideTheFrame": 1,
+    "basket": "empty",
+    "counterColour": "green"
+   },
+   "spoken": {
+    "answer": 10,
+    "misrules": [
+     {
+      "says": 1,
+      "because": "counted the full frame as one, not as ten"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 22,
+    "card": 18,
+    "frames": 1,
+    "color": "pink",
+    "prefill": true
+   },
+   "ask": "One ten is in the frame already. Make the number on the card. What number did you make?",
+   "goal": "The given frame holds ten and eight counters lie beside it (18 is ten and eight more); the four spare counters may stay in the basket.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#c-10",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-11",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-12",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-13",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-14",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-15",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-16",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-17",
+     "to": "#mat",
+     "shot": "ten-and-eight"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#c-10",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-11",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-12",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-13",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-14",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-15",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-16",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-17",
+     "to": "#mat"
+    },
+    {
+     "do": "drag",
+     "target": "#c-18",
+     "to": "#mat"
+    }
+   ],
+   "scene": {
+    "numberCard": "18",
+    "framesDrawn": 1,
+    "countersInEachFrame": [
+     10
+    ],
+    "countersLooseBesideTheFrame": 0,
+    "basket": "still has counters",
+    "counterColour": "pink"
+   },
+   "proofScene": {
+    "numberCard": "18",
+    "framesDrawn": 1,
+    "countersInEachFrame": [
+     10
+    ],
+    "countersLooseBesideTheFrame": 8,
+    "basket": "still has counters",
+    "counterColour": "pink"
+   },
+   "missScene": {
+    "numberCard": "18",
+    "framesDrawn": 1,
+    "countersInEachFrame": [
+     10
+    ],
+    "countersLooseBesideTheFrame": 9,
+    "basket": "still has counters",
+    "counterColour": "pink"
+   },
+   "spoken": {
+    "answer": 18,
+    "misrules": [
+     {
+      "says": 9,
+      "because": "read the 1 and the 8 as two small numbers and put them together"
+     },
+     {
+      "says": 8,
+      "because": "counted only the loose counters and left out the ten"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -26,6 +26,7 @@ function Display({ params, lumina }) {
   const [, setTick] = useState(0);
   const grains = useRef([]);
   const dissolved = useRef(0);
+  const spoonfuls = useRef(0);
   const stir = useRef(0);
   const dir = useRef(1);
   const heatRef = useRef(startHeat);
@@ -42,7 +43,10 @@ function Display({ params, lumina }) {
       stir.current *= Math.pow(0.1, dt);
       const s = Math.min(1, stir.current);
       let room = holds[h] * PER - dissolved.current;
-      const rate = (0.4 + 1.8 * s) * SPEED[h];
+      const rate = 2 * (0.4 + 1.8 * s) * SPEED[h];
+      // Spoonfuls dissolve in the order they went in, so what stays is whole spoonfuls, not a thinner scatter of all.
+      let first = Infinity;
+      for (const p of g) if (p.wet && !p.grow && p.s > 0 && p.sp < first) first = p.sp;
       for (const p of g) {
         p.vy += 520 * dt;
         if (s > 0.05 && p.wet) { p.vy -= s * 1100 * dt * p.k; p.vx += (dir.current * 260 * s + (p.k - 0.5) * 420 * s) * dt; }
@@ -53,7 +57,7 @@ function Display({ params, lumina }) {
         if (p.y > WT) p.wet = true;
         if (p.wet && p.y < WT + 8) { p.y = WT + 8; p.vy = Math.abs(p.vy) * 0.3; }
         if (p.y > p.rest) { p.y = p.rest; p.vy = 0; }
-        if (p.wet && !p.grow && p.s > 0 && room > 0) {
+        if (p.wet && !p.grow && p.s > 0 && room > 0 && p.sp === first) {
           const ds = Math.min(p.s, room, rate * dt * (0.3 + 0.7 * Math.min(1, room / PER)));
           p.s -= ds; dissolved.current += ds; room -= ds;
         }
@@ -62,7 +66,7 @@ function Display({ params, lumina }) {
         // The water cooled and holds less: crystals grow on the bottom until it is back to what it can hold.
         let out = -room, growing = g.filter(p => p.grow && p.s < 1);
         if (growing.length < 4) {
-          const p = { x: GL + 20 + Math.random() * (GR - GL - 40), y: FLOOR - 4 - Math.random() * 14, vx: 0, vy: 0, s: 0, k: Math.random(), wet: true, grow: true, rest: 0 };
+          const p = { x: GL + 20 + Math.random() * (GR - GL - 40), y: FLOOR - 4, vx: 0, vy: 0, s: 0, k: Math.random(), wet: true, grow: true, rest: 0, sp: -1 };
           p.rest = p.y; g.push(p); growing = growing.concat(p);
         }
         for (const p of growing) {
@@ -121,8 +125,9 @@ function Display({ params, lumina }) {
     if (added >= MAX) return;
     const cx = Math.max(GL + 30, Math.min(GR - 30, x));
     for (let k = 0; k < PER; k++) {
-      grains.current.push({ x: cx + (Math.random() - 0.5) * 36, y: 70 - Math.random() * 24, vx: (Math.random() - 0.5) * 60, vy: 0, s: 1, k: Math.random(), wet: false, grow: false, rest: FLOOR - 4 - Math.random() * Math.min(34, 8 + grains.current.length * 0.3) });
+      grains.current.push({ x: cx + (Math.random() - 0.5) * 36, y: 70 - Math.random() * 24, vx: (Math.random() - 0.5) * 60, vy: 0, s: 1, k: Math.random(), wet: false, grow: false, rest: FLOOR - 4, sp: spoonfuls.current });
     }
+    spoonfuls.current += 1;
     setAdded(a => a + 1);
   };
   const stirTo = p => {
@@ -157,7 +162,16 @@ function Display({ params, lumina }) {
 
         <rect x={GL} y={WT} width={GR - GL} height={FLOOR - WT} fill="#38bdf8" fillOpacity="0.4" />
         {cloudy > 0 && <rect x={GL} y={WT} width={GR - GL} height={FLOOR - WT} fill="#d6a85c" fillOpacity={cloudy} />}
-        {grains.current.map((p, i) => (material === 'sugar'
+        {(() => {
+          // Grains that have settled are drawn as mounds the size of a tray spoonful, one per spoonful's worth.
+          const settled = grains.current.reduce((a, p) => a + (p.y >= p.rest - 0.5 ? p.s : 0), 0) / PER;
+          let full = Math.floor(settled + 0.1);
+          const frac = settled - full;
+          const n = full + (frac >= 0.1 ? 1 : 0);
+          const gap = Math.min(34, (GR - GL - 50) / Math.max(1, n - 1));
+          return Array.from({ length: n }).map((_, i) => mound(430 + (i - (n - 1) / 2) * gap, FLOOR, i < full ? 13 : Math.max(4, 13 * Math.sqrt(frac)), 'floor-' + i));
+        })()}
+        {grains.current.filter(p => p.y < p.rest - 0.5).map((p, i) => (material === 'sugar'
           ? <circle key={i} cx={p.x} cy={p.y} r={1.5 + 3 * p.s} fill={LOOK.fill} />
           : <rect key={i} x={p.x - (1.2 + 2.6 * p.s)} y={p.y - (1.2 + 2.6 * p.s)} width={2.4 + 5.2 * p.s} height={2.4 + 5.2 * p.s} fill={LOOK.fill} />))}
         <path d={`M ${GL - 3} 50 L ${GL - 3} ${FLOOR - 8} Q ${GL - 3} ${FLOOR + 3} ${GL + 8} ${FLOOR + 3} L ${GR - 8} ${FLOOR + 3} Q ${GR + 3} ${FLOOR + 3} ${GR + 3} ${FLOOR - 8} L ${GR + 3} 50`} fill="none" stroke="#cbd5e1" strokeWidth="3" strokeLinejoin="round" />

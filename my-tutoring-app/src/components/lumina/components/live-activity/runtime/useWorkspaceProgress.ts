@@ -74,8 +74,17 @@ export interface Progress extends UseChallengeProgressReturn {
   teachingResult?: TeachingEvaluationResult | null;
 }
 
-/** The base result a correct check records: the challenge, the verdict and the attempts it took. */
-const baseResult = (challengeId: string, attempts: number): ChallengeResult => ({ challengeId, correct: true, attempts });
+/**
+ * The base result a correct check records: the challenge, the verdict, the attempts it took, and the score on the
+ * runner's 100/67/33 scale by misses (`teachingSummary`). Without the score, a summary screen that renders before
+ * the runtime completes fell back to `correct ? 100` and showed "100% Perfect!" after wrong tries (2026-11-23).
+ */
+const baseResult = (challengeId: string, attempts: number, misses: number): ChallengeResult =>
+  ({ challengeId, correct: true, attempts, score: misses === 0 ? 100 : misses === 1 ? 67 : 33 });
+
+/** Merge the base result under the primitive's own: a score the primitive recorded itself stays. */
+const underOwn = (prev: ChallengeResult | undefined, base: ChallengeResult): ChallengeResult =>
+  prev ? { ...prev, ...base, ...(typeof prev.score === 'number' ? { score: prev.score } : {}) } : base;
 
 /** The legacy controller, with the same `commitCheck` bookkeeping and no workspace. */
 export function useScriptedProgress<C>(options: ProgressOptions<C>): Progress {
@@ -85,7 +94,8 @@ export function useScriptedProgress<C>(options: ProgressOptions<C>): Progress {
   const commitCheck = useCallback((_response: string, correct: boolean) => {
     const { progress: p, options: o } = latest.current, challenge = o.challenges[p.currentIndex];
     p.incrementAttempts();
-    if (correct && challenge) p.mergeResult(baseResult(o.getChallengeId(challenge), p.currentAttempts + 1));
+    // No score here: `mergeResult` cannot see a score the primitive recorded earlier in the same handler.
+    if (correct && challenge) p.mergeResult({ challengeId: o.getChallengeId(challenge), correct: true, attempts: p.currentAttempts + 1 });
   }, []);
   return { ...progress, commitCheck };
 }
@@ -100,12 +110,14 @@ export function useWorkspaceProgressFor(primitiveId: string) {
     const [attempts, setAttempts] = useState(0);
     /** Counted synchronously, so two checks before a render both count. */
     const attemptCount = useRef(0);
+    /** Checked misses on the session item (a simplify practice item's checks are its own, as in `teachingSummary`). */
+    const misses = useRef(0);
     const [results, setResults] = useState<ChallengeResult[]>([]);
     const run = useWorkspaceRunner({
       instanceId: options.instanceId, primitiveId, objectiveId: options.objectiveId, planItemId: options.planItemId,
       workspace: options.workspace, items,
       assignment: item => latest.current.assignment(item.challenge),
-      onItemOpened: (_item, index) => { attemptCount.current = 0; setAttempts(0); latest.current.onItemOpened?.(index, false); },
+      onItemOpened: (_item, index) => { attemptCount.current = 0; misses.current = 0; setAttempts(0); latest.current.onItemOpened?.(index, false); },
       onCorrectionRetry: () => latest.current.onItemOpened?.(run.currentIndex, true),
       // Back from a practice item: the surface opens blank, as on a fresh item; the attempt count stays the item's.
       onPracticeClosed: (_item, index) => latest.current.onItemOpened?.(index, false),
@@ -115,7 +127,8 @@ export function useWorkspaceProgressFor(primitiveId: string) {
         // primitives did, 4 did not, and agent-canvas finished a voice-only session on a blank results screen,
         // 2026-11-15). The primitive's `onSolved` still runs after, and may merge its own score over this.
         setResults(prev => prev.some(r => r.challengeId === item.id && r.correct) ? prev
-          : [...prev.filter(r => r.challengeId !== item.id), baseResult(item.id, Math.max(attemptCount.current, 1))]);
+          : [...prev.filter(r => r.challengeId !== item.id),
+            underOwn(prev.find(r => r.challengeId === item.id), baseResult(item.id, Math.max(attemptCount.current, 1), misses.current))]);
         latest.current.onSolved?.(latest.current.challenges.findIndex(c => latest.current.getChallengeId(c) === item.id));
       },
       onPracticeSolved: (practiceId, _response, source) => latest.current.onPracticeSolved?.(practiceId, source),
@@ -145,7 +158,12 @@ export function useWorkspaceProgressFor(primitiveId: string) {
         const now = current.current;
         setAttempts(++attemptCount.current);
         // An easier practice item (a simplify lever) is not the session's challenge: it records nothing.
-        if (correct && !now.practice) mergeResult(baseResult(now.currentItem.id, attemptCount.current));
+        if (!correct && !now.practice) misses.current += 1;
+        if (correct && !now.practice) {
+          const base = baseResult(now.currentItem.id, attemptCount.current, misses.current);
+          setResults(prev => [...prev.filter(r => r.challengeId !== base.challengeId),
+            underOwn(prev.find(r => r.challengeId === base.challengeId), base)]);
+        }
         now.commitGesture({ response, correct, miss, cue: () => '' });
       },
       canAttempt: run.canAttempt, sessionFinished: run.stage === 'done', practiceSolved: run.practiceSolved, recordsEvaluation, publishWorkspace: run.publishWorkspace,

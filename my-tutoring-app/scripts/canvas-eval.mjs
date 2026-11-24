@@ -50,10 +50,13 @@ const saveRow = (id) => {
 const now = () => new Date().toISOString();
 
 const allIds = readdirSync(specsDir).filter(d => existsSync(resolve(specsDir, d, 'spec.json'))).sort();
+// The hash is what the child meets: the program and every spec field but `serves` (USER 11-23). `serves` is lesson
+// metadata (grades, subject, mechanism, summary) that never reaches the stage, so tagging a cleared canvas keeps its
+// read, blind play and judge. The spec is hashed as canonical JSON, so formatting alone does not reopen a canvas.
 const hashOf = (id) => {
-  const spec = readFileSync(resolve(specsDir, id, 'spec.json'), 'utf8');
-  const program = JSON.parse(spec).program ?? 'program.tsx';
-  return createHash('sha1').update(spec).update(readFileSync(resolve(specsDir, id, program), 'utf8')).digest('hex').slice(0, 12);
+  const { serves, ...spec } = JSON.parse(readFileSync(resolve(specsDir, id, 'spec.json'), 'utf8'));
+  const program = spec.program ?? 'program.tsx';
+  return createHash('sha1').update(JSON.stringify(spec)).update(readFileSync(resolve(specsDir, id, program), 'utf8')).digest('hex').slice(0, 12);
 };
 const tierOf = (id) => existsSync(resolve(libDir, `${id}.json`)) ? 'library' : existsSync(resolve(libDir, 'pilot', `${id}.json`)) ? 'pilot' : 'none';
 const votes = () => {
@@ -97,7 +100,10 @@ if (arg('blind-result') || arg('judge')) {
   } else {
     const r = JSON.parse(arg('json') ?? (arg('file') ? readFileSync(arg('file'), 'utf8') : '{}'));
     const problems = Array.isArray(r.problems) ? r.problems : [];
-    if (problems.length !== row.problems) throw new Error(`${id} has ${row.problems} problems; the result has ${problems.length}`);
+    // An explain item (`teach`, canvasPractice.ts) is said to the tutor, so a blind player cannot play it: only the
+    // problems the child builds are counted.
+    const built = JSON.parse(readFileSync(resolve(specsDir, id, 'spec.json'), 'utf8')).problems.filter(p => p.teach == null).length;
+    if (problems.length !== built) throw new Error(`${id} has ${built} problems to play; the result has ${problems.length}`);
     const pass = problems.every(p => p.solved === true && p.fit !== 'too-hard');
     row.blind = { pass, problems, notes: r.notes ?? '', hash: row.hash, at: now() };
   }

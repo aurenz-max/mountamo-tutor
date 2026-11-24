@@ -1,0 +1,1578 @@
+{
+ "id": "party-chairs",
+ "title": "Party Chairs",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "count"
+  ],
+  "mechanism": "the missing part of a whole",
+  "summary": "The learner loads a chair cart with only the chairs a table still needs, or takes away the spare ones, finding the missing part of a number within 10 when no plus or minus sign is shown."
+ },
+ "practice": {
+  "bloom": "apply",
+  "knows": "number pairs that make a number to 10, and adding and taking away within 10"
+ },
+ "request": {
+  "topic": "Finding the missing part of a number within 10",
+  "grade": "grade 1",
+  "objective": "Work out how many more are needed, or how many too many there are, when part of a number within 10 is already there, with no plus or minus sign given."
+ },
+ "source": "function Display({ params, lumina }) {\n  const tables = Array.isArray(params?.tables) && params.tables.length ? params.tables : [{ guests: 10, chairs: 6 }];\n  // How the chairs already at the table are drawn: 'rows' (a seat outline for every guest, in rows of five),\n  // 'round' (a seat outline for every guest, around a round table), 'none' (the chairs in a loose group, no seats).\n  const layout = params?.layout ?? 'rows';\n  // The chairs at the table are behind a curtain marked with their number.\n  const hidden = params?.hidden ?? false;\n\n  const STACK = 10, CART = 10;\n  // Each chair on the cart, in the order it was put there: 'stack', or the index of the table it was taken from.\n  const [moves, setMoves] = useState([]);\n\n  const fromStack = moves.filter((m) => m === 'stack').length;\n  const takenAt = (i) => moves.filter((m) => m === i).length;\n  const taken = moves.length - fromStack;\n\n  const guests = tables.reduce((s, t) => s + t.guests, 0);\n  const chairs = tables.reduce((s, t) => s + t.chairs, 0);\n  const missing = Math.abs(guests - chairs);\n\n  useEffect(() => {\n    // The cart brings what came from the stack and takes away what came from a table.\n    lumina.goal(chairs + fromStack - taken === guests);\n    lumina.scene({\n      tables: tables.map((t, i) => ({\n        guests: t.guests,\n        chairsAtTable: hidden ? 'behind a curtain marked ' + t.chairs : t.chairs - takenAt(i),\n        aSeatIsDrawnForEachGuest: !hidden && layout !== 'none',\n      })),\n      chairsOnCartFromTheStack: fromStack,\n      chairsOnCartTakenFromATable: taken,\n      chairsLeftInTheStack: STACK - fromStack,\n      canBeTappedNow: taken > 0 ? 'chairs at a table, or the cart to put one back' : fromStack > 0 ? 'the stack, or the cart to put one back' : hidden ? 'the stack' : 'the stack or chairs at a table',\n    });\n    // The one number the cart needs. Each wrong value is what one wrong rule gives.\n    const wrong = [\n      tables.length > 1 ? { says: Math.abs(tables[0].guests - tables[0].chairs), because: 'loaded the chairs for one table only' } : null,\n      { says: guests, because: 'loaded one chair for every guest and did not count the chairs already at the table' },\n      { says: chairs, because: hidden ? 'copied the number on the curtain' : 'said how many chairs are already at the table' },\n    ].filter((m, i, all) => m && m.says !== missing && all.findIndex((x) => x && x.says === m.says) === i).slice(0, 3);\n    // With too many chairs the number alone does not say which way they go (\"three\" is also what a child who brings\n    // three more would say), so no said answer is reported: Check judges the cart.\n    if (chairs <= guests) lumina.answer(missing, wrong);\n  }, [moves]);\n\n  // The cart holds chairs to bring or chairs to take away, never both. While it holds one kind, the other source is\n  // dimmed and a tap on it does nothing; the child empties the cart by tapping it.\n  const add = (from) => setMoves((m) => (m.length >= CART || m.some((x) => (from === 'stack') !== (x === 'stack')) ? m : m.concat([from])));\n  const putBack = () => setMoves((m) => m.slice(0, -1));\n\n  const W = tables.length === 1 ? 632 : 308;\n  const cardX = (i) => 24 + i * (W + 16);\n\n  const chair = (x, y, key) => <text key={key} x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\">🪑</text>;\n\n  // A chair at a table. It is dimmed while the cart holds chairs from the stack, when a tap cannot take it.\n  const dimT = fromStack > 0 ? 0.4 : 1;\n  const tchair = (x, y, key) => <g key={key} opacity={dimT}>{chair(x, y, key)}</g>;\n\n  const seatsInRows = (t, now, x0) => {\n    const at = (k) => ({ x: x0 + 38 + (k % 5) * 46, y: 132 + Math.floor(k / 5) * 46 });\n    const extra = Math.max(0, now - t.guests);\n    return (\n      <g>\n        {Array.from({ length: t.guests }, (_, k) => {\n          const p = at(k);\n          return (\n            <g key={k}>\n              <rect x={p.x - 20} y={p.y - 20} width=\"40\" height=\"40\" rx=\"8\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n              {k < now ? tchair(p.x, p.y, 'c' + k) : null}\n            </g>\n          );\n        })}\n        {Array.from({ length: extra }, (_, k) => tchair(x0 + 300 + (k % 3) * 44, 132 + Math.floor(k / 3) * 46, 'x' + k))}\n      </g>\n    );\n  };\n\n  const seatsRound = (t, now, x0) => {\n    const cx = x0 + W / 2, cy = 172, r = 62;\n    return (\n      <g>\n        <circle cx={cx} cy={cy} r=\"30\" fill=\"#8b5a2b\" stroke=\"#5b3a1a\" strokeWidth=\"3\" />\n        {Array.from({ length: t.guests }, (_, k) => {\n          const a = (-90 + (k * 360) / t.guests) * (Math.PI / 180);\n          const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);\n          return (\n            <g key={k}>\n              <circle cx={x} cy={y} r=\"20\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n              {k < now ? tchair(x, y, 'c' + k) : null}\n            </g>\n          );\n        })}\n      </g>\n    );\n  };\n\n  // In a half-width card the table sits under the chairs, so it never covers one.\n  const tableTop = (x0) => <rect x={W < 400 ? x0 + (W - 120) / 2 : x0 + W - 150} y={W < 400 ? 186 : 136} width=\"120\" height={W < 400 ? 56 : 74} rx=\"12\" fill=\"#8b5a2b\" stroke=\"#5b3a1a\" strokeWidth=\"3\" />;\n\n  const looseChairs = (now, x0) => (\n    <g>\n      {Array.from({ length: now }, (_, k) => tchair(x0 + 44 + (k % 4) * 50 + (Math.floor(k / 4) % 2) * 20, 126 + Math.floor(k / 4) * 44, 'c' + k))}\n    </g>\n  );\n\n  const curtain = (t, x0) => (\n    <g>\n      <rect x={x0 + 24} y=\"104\" width=\"170\" height=\"130\" rx=\"10\" fill=\"#9f1239\" stroke=\"#fb7185\" strokeWidth=\"2\" />\n      {[0, 1, 2, 3].map((k) => <line key={k} x1={x0 + 58 + k * 34} y1=\"108\" x2={x0 + 58 + k * 34} y2=\"230\" stroke=\"#be123c\" strokeWidth=\"3\" />)}\n      <rect x={x0 + 64} y=\"140\" width=\"90\" height=\"56\" rx=\"10\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n      <text x={x0 + 90} y=\"170\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\" fontWeight=\"800\" fill=\"#e2e8f0\">{t.chairs}</text>\n      <text x={x0 + 128} y=\"170\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\">🪑</text>\n    </g>\n  );\n\n  const table = (t, i) => {\n    const x0 = cardX(i), now = t.chairs - takenAt(i);\n    const step = Math.min(34, (W - 48) / t.guests);\n    return (\n      <g key={i} id={'table-' + i}>\n        <rect x={x0} y=\"16\" width={W} height=\"238\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <text x={x0 + 16} y=\"42\" fontSize=\"18\" fontWeight=\"700\" fill=\"#e2e8f0\">{t.guests}</text>\n        <text x={x0 + 16 + (t.guests > 9 ? 28 : 18)} y=\"42\" fontSize=\"15\" fill=\"#cbd5e1\">guests</text>\n        {Array.from({ length: t.guests }, (_, k) => <text key={k} x={x0 + 32 + k * step} y=\"72\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\">🧒</text>)}\n        {layout === 'none' || hidden ? tableTop(x0) : null}\n        {hidden ? curtain(t, x0) : (\n          // The chairs at this table: a tap puts one on the cart.\n          <g id={'chairs-' + i} onClick={() => { if (now > 0) add(i); }} style={{ cursor: now > 0 && !fromStack ? 'pointer' : 'default' }}>\n            <rect x={x0 + 10} y=\"98\" width={W < 400 ? W - 20 : 440} height={W < 400 ? 82 : 148} rx=\"12\" fill=\"transparent\" stroke=\"#64748b\" strokeWidth=\"2\" strokeOpacity={dimT} />\n            {layout === 'round' ? seatsRound(t, now, x0) : layout === 'none' ? looseChairs(now, x0) : seatsInRows(t, now, x0)}\n          </g>\n        )}\n      </g>\n    );\n  };\n\n  return (\n    <Panel title=\"Party Chairs\" caption=\"Tap a chair in the stack or at a table to put it on the cart. Tap the cart to put one back.\">\n      <svg viewBox=\"0 0 680 430\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"430\" fill=\"#0f172a\" />\n        {tables.map(table)}\n\n        <g id=\"cart\" onClick={putBack} style={{ cursor: moves.length ? 'pointer' : 'default' }}>\n          <rect x=\"24\" y=\"274\" width=\"250\" height=\"120\" rx=\"14\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          <circle cx=\"74\" cy=\"400\" r=\"12\" fill=\"#475569\" />\n          <circle cx=\"224\" cy=\"400\" r=\"12\" fill=\"#475569\" />\n          {moves.map((_, k) => chair(62 + (k % 5) * 44, 312 + Math.floor(k / 5) * 44, 'l' + k))}\n          {moves.length === 0 ? <text x=\"149\" y=\"334\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"15\" fill=\"#94a3b8\">chair cart</text> : null}\n        </g>\n\n        <g id=\"chair-stack\" onClick={() => { if (fromStack < STACK) add('stack'); }} opacity={taken > 0 ? 0.4 : 1} style={{ cursor: taken > 0 ? 'default' : 'pointer' }}>\n          <rect x=\"296\" y=\"274\" width=\"360\" height=\"120\" rx=\"14\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          <text x=\"312\" y=\"298\" fontSize=\"15\" fill=\"#cbd5e1\">stack of chairs</text>\n          {Array.from({ length: STACK - fromStack }, (_, k) => chair(336 + (k % 5) * 44 + Math.floor(k / 5) * 22, 326 + Math.floor(k / 5) * 38, 's' + k))}\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "tables": [
+     {
+      "guests": 10,
+      "chairs": 6
+     }
+    ],
+    "layout": "rows"
+   },
+   "ask": "10 guests are coming to the party. Give every guest a chair, with none left over.",
+   "goal": "The cart holds 4 chairs from the stack: 6 at the table and 4 more make 10. A seat is drawn for every guest; this is the one screen where the empty seats can be counted.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    }
+   ],
+   "scene": {
+    "tables": [
+     {
+      "guests": 10,
+      "chairsAtTable": 6,
+      "aSeatIsDrawnForEachGuest": true
+     }
+    ],
+    "chairsOnCartFromTheStack": 0,
+    "chairsOnCartTakenFromATable": 0,
+    "chairsLeftInTheStack": 10,
+    "canBeTappedNow": "the stack or chairs at a table"
+   },
+   "proofScene": {
+    "tables": [
+     {
+      "guests": 10,
+      "chairsAtTable": 6,
+      "aSeatIsDrawnForEachGuest": true
+     }
+    ],
+    "chairsOnCartFromTheStack": 4,
+    "chairsOnCartTakenFromATable": 0,
+    "chairsLeftInTheStack": 6,
+    "canBeTappedNow": "the stack, or the cart to put one back"
+   },
+   "missScene": {
+    "tables": [
+     {
+      "guests": 10,
+      "chairsAtTable": 6,
+      "aSeatIsDrawnForEachGuest": true
+     }
+    ],
+    "chairsOnCartFromTheStack": 10,
+    "chairsOnCartTakenFromATable": 0,
+    "chairsLeftInTheStack": 0,
+    "canBeTappedNow": "the stack, or the cart to put one back"
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "loaded one chair for every guest and did not count the chairs already at the table"
+     },
+     {
+      "says": 6,
+      "because": "said how many chairs are already at the table"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.45,
+    "reasons": [
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "tables": [
+     {
+      "guests": 8,
+      "chairs": 3
+     }
+    ],
+    "layout": "none"
+   },
+   "ask": "8 guests are coming. Give every guest a chair, with none left over.",
+   "goal": "The cart holds 5 chairs from the stack. The same case as problem 1 with no seats drawn: the 3 chairs stand in a loose group.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    }
+   ],
+   "scene": {
+    "tables": [
+     {
+      "guests": 8,
+      "chairsAtTable": 3,
+      "aSeatIsDrawnForEachGuest": false
+     }
+    ],
+    "chairsOnCartFromTheStack": 0,
+    "chairsOnCartTakenFromATable": 0,
+    "chairsLeftInTheStack": 10,
+    "canBeTappedNow": "the stack or chairs at a table"
+   },
+   "proofScene": {
+    "tables": [
+     {
+      "guests": 8,
+      "chairsAtTable": 3,
+      "aSeatIsDrawnForEachGuest": false
+     }
+    ],
+    "chairsOnCartFromTheStack": 5,
+    "chairsOnCartTakenFromATable": 0,
+    "chairsLeftInTheStack": 5,
+    "canBeTappedNow": "the stack, or the cart to put one back"
+   },
+   "missScene": {
+    "tables": [
+     {
+      "guests": 8,
+      "chairsAtTable": 3,
+      "aSeatIsDrawnForEachGuest": false
+     }
+    ],
+    "chairsOnCartFromTheStack": 8,
+    "chairsOnCartTakenFromATable": 0,
+    "chairsLeftInTheStack": 2,
+    "canBeTappedNow": "the stack, or the cart to put one back"
+   },
+   "spoken": {
+    "answer": 5,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "loaded one chair for every guest and did not count the chairs already at the table"
+     },
+     {
+      "says": 3,
+      "because": "said how many chairs are already at the table"
+     }
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.8,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "5 actions to build the answer +0.6"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner loads a chair for every guest, or guesses",
+     "says": "Now there is a seat drawn for every guest. Some seats already have a chair.",
+     "params": {
+      "tables": [
+       {
+        "guests": 8,
+        "chairs": 3
+       }
+      ],
+      "layout": "rows"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      }
+     ],
+     "scene": {
+      "tables": [
+       {
+        "guests": 8,
+        "chairsAtTable": 3,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 0,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 10,
+      "canBeTappedNow": "the stack or chairs at a table"
+     },
+     "proofScene": {
+      "tables": [
+       {
+        "guests": 8,
+        "chairsAtTable": 3,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 5,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 5,
+      "canBeTappedNow": "the stack, or the cart to put one back"
+     },
+     "missScene": {
+      "tables": [
+       {
+        "guests": 8,
+        "chairsAtTable": 3,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 8,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 2,
+      "canBeTappedNow": "the stack, or the cart to put one back"
+     },
+     "spoken": {
+      "answer": 5,
+      "misrules": [
+       {
+        "says": 8,
+        "because": "loaded one chair for every guest and did not count the chairs already at the table"
+       },
+       {
+        "says": 3,
+        "because": "said how many chairs are already at the table"
+       }
+      ]
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.8,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "5 actions to build the answer +0.6"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the seats did not help",
+     "says": "Here is a smaller party, with the seats drawn.",
+     "params": {
+      "tables": [
+       {
+        "guests": 5,
+        "chairs": 4
+       }
+      ],
+      "layout": "rows"
+     },
+     "ask": "5 guests are coming. Give every guest a chair, with none left over.",
+     "goal": "The cart holds 1 chair from the stack.",
+     "proof": [
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      }
+     ],
+     "scene": {
+      "tables": [
+       {
+        "guests": 5,
+        "chairsAtTable": 4,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 0,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 10,
+      "canBeTappedNow": "the stack or chairs at a table"
+     },
+     "proofScene": {
+      "tables": [
+       {
+        "guests": 5,
+        "chairsAtTable": 4,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 1,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 9,
+      "canBeTappedNow": "the stack, or the cart to put one back"
+     },
+     "missScene": {
+      "tables": [
+       {
+        "guests": 5,
+        "chairsAtTable": 4,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 5,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 5,
+      "canBeTappedNow": "the stack, or the cart to put one back"
+     },
+     "spoken": {
+      "answer": 1,
+      "misrules": [
+       {
+        "says": 5,
+        "because": "loaded one chair for every guest and did not count the chairs already at the table"
+       },
+       {
+        "says": 4,
+        "because": "said how many chairs are already at the table"
+       }
+      ]
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 0,
+      "reasons": []
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "tables": [
+     {
+      "guests": 9,
+      "chairs": 5
+     }
+    ],
+    "layout": "none",
+    "hidden": true
+   },
+   "ask": "9 guests are coming. Some chairs are behind the curtain. Give every guest a chair, none left over.",
+   "goal": "The cart holds 4 chairs from the stack. The chairs at the table are shown only as the numeral 5, so nothing can be counted.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    }
+   ],
+   "scene": {
+    "tables": [
+     {
+      "guests": 9,
+      "chairsAtTable": "behind a curtain marked 5",
+      "aSeatIsDrawnForEachGuest": false
+     }
+    ],
+    "chairsOnCartFromTheStack": 0,
+    "chairsOnCartTakenFromATable": 0,
+    "chairsLeftInTheStack": 10,
+    "canBeTappedNow": "the stack"
+   },
+   "proofScene": {
+    "tables": [
+     {
+      "guests": 9,
+      "chairsAtTable": "behind a curtain marked 5",
+      "aSeatIsDrawnForEachGuest": false
+     }
+    ],
+    "chairsOnCartFromTheStack": 4,
+    "chairsOnCartTakenFromATable": 0,
+    "chairsLeftInTheStack": 6,
+    "canBeTappedNow": "the stack, or the cart to put one back"
+   },
+   "missScene": {
+    "tables": [
+     {
+      "guests": 9,
+      "chairsAtTable": "behind a curtain marked 5",
+      "aSeatIsDrawnForEachGuest": false
+     }
+    ],
+    "chairsOnCartFromTheStack": 5,
+    "chairsOnCartTakenFromATable": 0,
+    "chairsLeftInTheStack": 5,
+    "canBeTappedNow": "the stack, or the cart to put one back"
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 9,
+      "because": "loaded one chair for every guest and did not count the chairs already at the table"
+     },
+     {
+      "says": 5,
+      "because": "copied the number on the curtain"
+     }
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.25,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "4 actions to build the answer +0.45"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner loads 5 or 9",
+     "says": "The curtain is open now. You can see a seat for every guest and the chairs that are here.",
+     "params": {
+      "tables": [
+       {
+        "guests": 9,
+        "chairs": 5
+       }
+      ],
+      "layout": "rows",
+      "hidden": false
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      }
+     ],
+     "scene": {
+      "tables": [
+       {
+        "guests": 9,
+        "chairsAtTable": 5,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 0,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 10,
+      "canBeTappedNow": "the stack or chairs at a table"
+     },
+     "proofScene": {
+      "tables": [
+       {
+        "guests": 9,
+        "chairsAtTable": 5,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 4,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 6,
+      "canBeTappedNow": "the stack, or the cart to put one back"
+     },
+     "missScene": {
+      "tables": [
+       {
+        "guests": 9,
+        "chairsAtTable": 5,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 5,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 5,
+      "canBeTappedNow": "the stack, or the cart to put one back"
+     },
+     "spoken": {
+      "answer": 4,
+      "misrules": [
+       {
+        "says": 9,
+        "because": "loaded one chair for every guest and did not count the chairs already at the table"
+       },
+       {
+        "says": 5,
+        "because": "said how many chairs are already at the table"
+       }
+      ]
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 2.25,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "the case looks different from the taught one +0.6",
+       "4 actions to build the answer +0.45"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the open curtain did not help",
+     "says": "Try a smaller party, with the chairs out in the open.",
+     "params": {
+      "tables": [
+       {
+        "guests": 7,
+        "chairs": 4
+       }
+      ],
+      "layout": "none",
+      "hidden": false
+     },
+     "ask": "7 guests are coming. Give every guest a chair, with none left over.",
+     "goal": "The cart holds 3 chairs from the stack.",
+     "proof": [
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      }
+     ],
+     "scene": {
+      "tables": [
+       {
+        "guests": 7,
+        "chairsAtTable": 4,
+        "aSeatIsDrawnForEachGuest": false
+       }
+      ],
+      "chairsOnCartFromTheStack": 0,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 10,
+      "canBeTappedNow": "the stack or chairs at a table"
+     },
+     "proofScene": {
+      "tables": [
+       {
+        "guests": 7,
+        "chairsAtTable": 4,
+        "aSeatIsDrawnForEachGuest": false
+       }
+      ],
+      "chairsOnCartFromTheStack": 3,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 7,
+      "canBeTappedNow": "the stack, or the cart to put one back"
+     },
+     "missScene": {
+      "tables": [
+       {
+        "guests": 7,
+        "chairsAtTable": 4,
+        "aSeatIsDrawnForEachGuest": false
+       }
+      ],
+      "chairsOnCartFromTheStack": 7,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 3,
+      "canBeTappedNow": "the stack, or the cart to put one back"
+     },
+     "spoken": {
+      "answer": 3,
+      "misrules": [
+       {
+        "says": 7,
+        "because": "loaded one chair for every guest and did not count the chairs already at the table"
+       },
+       {
+        "says": 4,
+        "because": "said how many chairs are already at the table"
+       }
+      ]
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.5,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "3 actions to build the answer +0.3"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "tables": [
+     {
+      "guests": 5,
+      "chairs": 3
+     },
+     {
+      "guests": 4,
+      "chairs": 3
+     }
+    ],
+    "layout": "none"
+   },
+   "ask": "Two tables: 5 guests and 4 guests. Load one cart for both tables, with no chair left over.",
+   "goal": "The cart holds 3 chairs from the stack: 2 for the first table and 1 for the second. Loading for one table only fits the screen and gives a different number.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    }
+   ],
+   "scene": {
+    "tables": [
+     {
+      "guests": 5,
+      "chairsAtTable": 3,
+      "aSeatIsDrawnForEachGuest": false
+     },
+     {
+      "guests": 4,
+      "chairsAtTable": 3,
+      "aSeatIsDrawnForEachGuest": false
+     }
+    ],
+    "chairsOnCartFromTheStack": 0,
+    "chairsOnCartTakenFromATable": 0,
+    "chairsLeftInTheStack": 10,
+    "canBeTappedNow": "the stack or chairs at a table"
+   },
+   "proofScene": {
+    "tables": [
+     {
+      "guests": 5,
+      "chairsAtTable": 3,
+      "aSeatIsDrawnForEachGuest": false
+     },
+     {
+      "guests": 4,
+      "chairsAtTable": 3,
+      "aSeatIsDrawnForEachGuest": false
+     }
+    ],
+    "chairsOnCartFromTheStack": 3,
+    "chairsOnCartTakenFromATable": 0,
+    "chairsLeftInTheStack": 7,
+    "canBeTappedNow": "the stack, or the cart to put one back"
+   },
+   "missScene": {
+    "tables": [
+     {
+      "guests": 5,
+      "chairsAtTable": 3,
+      "aSeatIsDrawnForEachGuest": false
+     },
+     {
+      "guests": 4,
+      "chairsAtTable": 3,
+      "aSeatIsDrawnForEachGuest": false
+     }
+    ],
+    "chairsOnCartFromTheStack": 2,
+    "chairsOnCartTakenFromATable": 0,
+    "chairsLeftInTheStack": 8,
+    "canBeTappedNow": "the stack, or the cart to put one back"
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "loaded the chairs for one table only"
+     },
+     {
+      "says": 9,
+      "because": "loaded one chair for every guest and did not count the chairs already at the table"
+     },
+     {
+      "says": 6,
+      "because": "said how many chairs are already at the table"
+     }
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.5,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1",
+     "3 actions to build the answer +0.3"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner loads for one table, or loads a chair for every guest",
+     "says": "Now each table shows a seat for every guest. Some seats already have a chair.",
+     "params": {
+      "tables": [
+       {
+        "guests": 5,
+        "chairs": 3
+       },
+       {
+        "guests": 4,
+        "chairs": 3
+       }
+      ],
+      "layout": "rows"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      }
+     ],
+     "scene": {
+      "tables": [
+       {
+        "guests": 5,
+        "chairsAtTable": 3,
+        "aSeatIsDrawnForEachGuest": true
+       },
+       {
+        "guests": 4,
+        "chairsAtTable": 3,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 0,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 10,
+      "canBeTappedNow": "the stack or chairs at a table"
+     },
+     "proofScene": {
+      "tables": [
+       {
+        "guests": 5,
+        "chairsAtTable": 3,
+        "aSeatIsDrawnForEachGuest": true
+       },
+       {
+        "guests": 4,
+        "chairsAtTable": 3,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 3,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 7,
+      "canBeTappedNow": "the stack, or the cart to put one back"
+     },
+     "missScene": {
+      "tables": [
+       {
+        "guests": 5,
+        "chairsAtTable": 3,
+        "aSeatIsDrawnForEachGuest": true
+       },
+       {
+        "guests": 4,
+        "chairsAtTable": 3,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 2,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 8,
+      "canBeTappedNow": "the stack, or the cart to put one back"
+     },
+     "spoken": {
+      "answer": 3,
+      "misrules": [
+       {
+        "says": 2,
+        "because": "loaded the chairs for one table only"
+       },
+       {
+        "says": 9,
+        "because": "loaded one chair for every guest and did not count the chairs already at the table"
+       },
+       {
+        "says": 6,
+        "because": "said how many chairs are already at the table"
+       }
+      ]
+     },
+     "difficulty": {
+      "band": "hard",
+      "score": 2.5,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "a neighbouring rule fits the screen +1",
+       "3 actions to build the answer +0.3"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the seats did not help, or the learner is guessing",
+     "says": "Let's do one table first.",
+     "params": {
+      "tables": [
+       {
+        "guests": 5,
+        "chairs": 3
+       }
+      ],
+      "layout": "none"
+     },
+     "ask": "5 guests are coming to this table. Give every guest a chair, with none left over.",
+     "goal": "The cart holds 2 chairs from the stack.",
+     "proof": [
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      }
+     ],
+     "scene": {
+      "tables": [
+       {
+        "guests": 5,
+        "chairsAtTable": 3,
+        "aSeatIsDrawnForEachGuest": false
+       }
+      ],
+      "chairsOnCartFromTheStack": 0,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 10,
+      "canBeTappedNow": "the stack or chairs at a table"
+     },
+     "proofScene": {
+      "tables": [
+       {
+        "guests": 5,
+        "chairsAtTable": 3,
+        "aSeatIsDrawnForEachGuest": false
+       }
+      ],
+      "chairsOnCartFromTheStack": 2,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 8,
+      "canBeTappedNow": "the stack, or the cart to put one back"
+     },
+     "missScene": {
+      "tables": [
+       {
+        "guests": 5,
+        "chairsAtTable": 3,
+        "aSeatIsDrawnForEachGuest": false
+       }
+      ],
+      "chairsOnCartFromTheStack": 5,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 5,
+      "canBeTappedNow": "the stack, or the cart to put one back"
+     },
+     "spoken": {
+      "answer": 2,
+      "misrules": [
+       {
+        "says": 5,
+        "because": "loaded one chair for every guest and did not count the chairs already at the table"
+       },
+       {
+        "says": 3,
+        "because": "said how many chairs are already at the table"
+       }
+      ]
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 1.35,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "2 actions to build the answer +0.15"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "tables": [
+     {
+      "guests": 7,
+      "chairs": 10
+     }
+    ],
+    "layout": "none"
+   },
+   "ask": "7 guests are coming. Give every guest a chair, with none left over.",
+   "goal": "The cart holds 3 chairs taken from the table, leaving 7. The table has more chairs than guests, so the taught rule runs backwards.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#chairs-0"
+    },
+    {
+     "do": "click",
+     "target": "#chairs-0"
+    },
+    {
+     "do": "click",
+     "target": "#chairs-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    },
+    {
+     "do": "click",
+     "target": "#chair-stack"
+    }
+   ],
+   "scene": {
+    "tables": [
+     {
+      "guests": 7,
+      "chairsAtTable": 10,
+      "aSeatIsDrawnForEachGuest": false
+     }
+    ],
+    "chairsOnCartFromTheStack": 0,
+    "chairsOnCartTakenFromATable": 0,
+    "chairsLeftInTheStack": 10,
+    "canBeTappedNow": "the stack or chairs at a table"
+   },
+   "proofScene": {
+    "tables": [
+     {
+      "guests": 7,
+      "chairsAtTable": 7,
+      "aSeatIsDrawnForEachGuest": false
+     }
+    ],
+    "chairsOnCartFromTheStack": 0,
+    "chairsOnCartTakenFromATable": 3,
+    "chairsLeftInTheStack": 10,
+    "canBeTappedNow": "chairs at a table, or the cart to put one back"
+   },
+   "missScene": {
+    "tables": [
+     {
+      "guests": 7,
+      "chairsAtTable": 10,
+      "aSeatIsDrawnForEachGuest": false
+     }
+    ],
+    "chairsOnCartFromTheStack": 3,
+    "chairsOnCartTakenFromATable": 0,
+    "chairsLeftInTheStack": 7,
+    "canBeTappedNow": "the stack, or the cart to put one back"
+   },
+   "demand": {
+    "support": "none",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.8,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the task runs backwards or is newly arranged +1.3",
+     "3 actions to build the answer +0.3"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner brings more chairs, or loads 7",
+     "says": "Now there is a seat drawn for every guest.",
+     "params": {
+      "tables": [
+       {
+        "guests": 7,
+        "chairs": 10
+       }
+      ],
+      "layout": "rows"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#chairs-0"
+      },
+      {
+       "do": "click",
+       "target": "#chairs-0"
+      },
+      {
+       "do": "click",
+       "target": "#chairs-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      },
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      }
+     ],
+     "scene": {
+      "tables": [
+       {
+        "guests": 7,
+        "chairsAtTable": 10,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 0,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 10,
+      "canBeTappedNow": "the stack or chairs at a table"
+     },
+     "proofScene": {
+      "tables": [
+       {
+        "guests": 7,
+        "chairsAtTable": 7,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 0,
+      "chairsOnCartTakenFromATable": 3,
+      "chairsLeftInTheStack": 10,
+      "canBeTappedNow": "chairs at a table, or the cart to put one back"
+     },
+     "missScene": {
+      "tables": [
+       {
+        "guests": 7,
+        "chairsAtTable": 10,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 3,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 7,
+      "canBeTappedNow": "the stack, or the cart to put one back"
+     },
+     "difficulty": {
+      "band": "hard",
+      "score": 2.8,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "the task runs backwards or is newly arranged +1.3",
+       "3 actions to build the answer +0.3"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the seats did not help",
+     "says": "Here is a smaller table, with the seats drawn.",
+     "params": {
+      "tables": [
+       {
+        "guests": 5,
+        "chairs": 6
+       }
+      ],
+      "layout": "rows"
+     },
+     "ask": "5 guests are coming. Give every guest a chair, with none left over.",
+     "goal": "The cart holds 1 chair taken from the table.",
+     "proof": [
+      {
+       "do": "click",
+       "target": "#chairs-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#chair-stack"
+      }
+     ],
+     "scene": {
+      "tables": [
+       {
+        "guests": 5,
+        "chairsAtTable": 6,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 0,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 10,
+      "canBeTappedNow": "the stack or chairs at a table"
+     },
+     "proofScene": {
+      "tables": [
+       {
+        "guests": 5,
+        "chairsAtTable": 5,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 0,
+      "chairsOnCartTakenFromATable": 1,
+      "chairsLeftInTheStack": 10,
+      "canBeTappedNow": "chairs at a table, or the cart to put one back"
+     },
+     "missScene": {
+      "tables": [
+       {
+        "guests": 5,
+        "chairsAtTable": 6,
+        "aSeatIsDrawnForEachGuest": true
+       }
+      ],
+      "chairsOnCartFromTheStack": 1,
+      "chairsOnCartTakenFromATable": 0,
+      "chairsLeftInTheStack": 9,
+      "canBeTappedNow": "the stack, or the cart to put one back"
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 1.3,
+      "reasons": [
+       "the task runs backwards or is newly arranged +1.3"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "tables": [
+     {
+      "guests": 8,
+      "chairs": 5
+     }
+    ],
+    "layout": "none"
+   },
+   "ask": "Mo says the cart should bring 8 chairs. Tell Mo what you think, and why.",
+   "goal": "The learner explains that the cart brings only the chairs that are missing, because some are already at the table. No seats are drawn, so the reason is said, not read off the screen.",
+   "proof": [],
+   "miss": [],
+   "scene": {
+    "tables": [
+     {
+      "guests": 8,
+      "chairsAtTable": 5,
+      "aSeatIsDrawnForEachGuest": false
+     }
+    ],
+    "chairsOnCartFromTheStack": 0,
+    "chairsOnCartTakenFromATable": 0,
+    "chairsLeftInTheStack": 10,
+    "canBeTappedNow": "the stack or chairs at a table"
+   },
+   "proofScene": {
+    "tables": [
+     {
+      "guests": 8,
+      "chairsAtTable": 5,
+      "aSeatIsDrawnForEachGuest": false
+     }
+    ],
+    "chairsOnCartFromTheStack": 0,
+    "chairsOnCartTakenFromATable": 0,
+    "chairsLeftInTheStack": 10,
+    "canBeTappedNow": "the stack or chairs at a table"
+   },
+   "missScene": {
+    "tables": [
+     {
+      "guests": 8,
+      "chairsAtTable": 5,
+      "aSeatIsDrawnForEachGuest": false
+     }
+    ],
+    "chairsOnCartFromTheStack": 0,
+    "chairsOnCartTakenFromATable": 0,
+    "chairsLeftInTheStack": 10,
+    "canBeTappedNow": "the stack or chairs at a table"
+   },
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.8,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "an idea said in the child's own words +1.2",
+     "Mo presses back 1 time +0.4"
+    ]
+   },
+   "teach": {
+    "character": "Mo",
+    "holds": "Eight guests are coming, so the cart should bring eight chairs.",
+    "idea": "Some chairs are already there, so the cart brings only the missing ones.",
+    "presses": [
+     "But there are eight guests!"
+    ]
+   }
+  }
+ ]
+}

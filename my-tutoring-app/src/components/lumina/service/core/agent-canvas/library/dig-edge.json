@@ -1,0 +1,558 @@
+{
+ "id": "dig-edge",
+ "title": "Dig Site",
+ "serves": {
+  "grades": [
+   "2"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose",
+   "experiment"
+  ],
+  "mechanism": "a narrower edge presses harder",
+  "summary": "The learner fits a digger with a bucket edge and lets it push on ground, which shows that the same push on a narrower edge presses harder."
+ },
+ "request": {
+  "topic": "Pressure: the same push on a narrower edge presses harder",
+  "grade": "grade 2",
+  "objective": "The same push presses harder when it is spread over a narrower edge, so a narrow bucket edge cuts hard ground that a wide edge cannot; a wide edge carries more but only cuts soft ground."
+ },
+ "source": "function Display({ params, lumina }) {\n  // One or two dig sites, seen from the side with the ground cut away. Each site: a digger whose arm ends in a sleeve,\n  // and ground of one kind. The child drags a bucket edge from the tray into the sleeve. The digger's push is spread\n  // along the edge: push / edge width is how hard each spot of the edge presses, and the edge cuts in only when that\n  // is at least the ground's hardness. A wider edge carries more dirt per scoop (one block per unit of width).\n  // params.sites: [{ ground: 'sand' | 'clay' | 'stone', digger: 'small' | 'big', truck: 0 | blocks one scoop must fill }]\n  // params.tray: edge keys ('wide' | 'mid' | 'point'). params.testDig: a tap on a fitted edge makes the digger push.\n  // params.showPress: draw how hard each spot of a fitted edge presses (one arrow per unit of width).\n  const DIGGERS = { small: { push: 6, name: 'a small digger' }, big: { push: 12, name: 'a big digger' } };\n  const GROUNDS = {\n    sand: { hard: 1, name: 'soft sand', label: 'sand', fill: '#d6b76a', dirt: '#e9cf8a' },\n    clay: { hard: 2, name: 'firm clay', label: 'clay', fill: '#b05a34', dirt: '#cf7a52' },\n    stone: { hard: 5, name: 'hard stony ground', label: 'stony ground', fill: '#6b7280', dirt: '#9ca3af' },\n  };\n  const UNIT = 16;\n  const EDGES = {\n    wide: { w: 6, name: 'wide edge' },\n    mid: { w: 3, name: 'middle edge' },\n    point: { w: 1, name: 'narrow point' },\n  };\n\n  const sites = (Array.isArray(params.sites) && params.sites.length ? params.sites : [{ ground: 'clay' }])\n    .slice(0, 2)\n    .map(s => ({\n      ground: s && GROUNDS[s.ground] ? s.ground : 'clay',\n      digger: s && DIGGERS[s.digger] ? s.digger : 'small',\n      truck: Math.max(0, Math.min(6, Number(s && s.truck) || 0)),\n    }));\n  const single = sites.length === 1;\n  const tray = (Array.isArray(params.tray) ? params.tray : ['wide', 'mid', 'point']).filter(k => EDGES[k]).slice(0, 3);\n  const testDig = params.testDig === true;\n  const showPress = params.showPress === true;\n\n  const [onArm, setOnArm] = useState(() => sites.map(() => null));\n  const [drag, setDrag] = useState(null); // { key, x, y }\n  const dragRef = useRef(null); // { key, sx, sy, moved }\n  const [tries, setTries] = useState(() => sites.map(() => null)); // { digs, n } per site, test dig only\n  const svgRef = useRef(null);\n\n  const press = i => (onArm[i] ? DIGGERS[sites[i].digger].push / EDGES[onArm[i]].w : 0);\n  const digs = i => !!onArm[i] && press(i) >= GROUNDS[sites[i].ground].hard;\n  const done = i => digs(i) && (sites[i].truck === 0 || EDGES[onArm[i]].w >= sites[i].truck);\n  const goalMet = sites.every((_, i) => done(i));\n  const siteName = i => (single ? 'the dig site' : ['left site', 'right site'][i]);\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      sites: sites.map((s, i) => ({\n        site: siteName(i),\n        ground: GROUNDS[s.ground].name,\n        digger: DIGGERS[s.digger].name,\n        edgeOnArm: onArm[i] ? EDGES[onArm[i]].name : 'nothing',\n        truck: s.truck ? 'one scoop must fill ' + s.truck + ' blocks of the truck' : 'no truck',\n      })),\n      tray: tray.filter(k => !onArm.includes(k)).map(k => EDGES[k].name),\n      tryDig: testDig ? 'tapping an edge on an arm makes the digger push it down' : 'no try dig',\n      pressArrows: showPress ? 'arrows under a fitted edge show how hard each spot presses' : 'not shown',\n    });\n  }, [goalMet, onArm]);\n\n  // ---------- layout ----------\n  const W = 680, LANE_H = 330, TRAY_Y = 336, TRAY_H = 164, H = TRAY_Y + TRAY_H;\n  const LANE_W = single ? W : W / 2;\n  const GROUND = 215, HUB_X = 225, REST_Y = GROUND - 24, SINK = 44;\n  const laneX = i => (single ? 0 : i * LANE_W);\n  const shift = single ? 90 : 0; // a single site sits further right so the truck fits beside the hole\n  const restAt = i => ({ x: laneX(i) + shift + HUB_X, y: REST_Y });\n  const slot = i => ({ x: (W / (tray.length + 1)) * (i + 1), y: TRAY_Y + 122 });\n\n  const where = key => {\n    if (drag && drag.key === key && drag.x !== undefined) return { x: drag.x, y: drag.y };\n    const a = onArm.indexOf(key);\n    return a >= 0 ? restAt(a) : slot(tray.indexOf(key));\n  };\n\n  const onDown = (key, e) => {\n    e.currentTarget.setPointerCapture(e.pointerId);\n    const pt = svgRef.current ? svgPoint(svgRef.current, e) : { x: 0, y: 0 };\n    dragRef.current = { key, sx: pt.x, sy: pt.y, moved: false };\n    setDrag({ key });\n  };\n  const onMove = e => {\n    const d = dragRef.current;\n    if (!d || !svgRef.current) return;\n    const pt = svgPoint(svgRef.current, e);\n    if (Math.hypot(pt.x - d.sx, pt.y - d.sy) > 6) d.moved = true;\n    if (d.moved) setDrag({ key: d.key, x: pt.x, y: pt.y });\n  };\n  const onUp = e => {\n    const d = dragRef.current;\n    dragRef.current = null;\n    if (!d || !svgRef.current) { setDrag(null); return; }\n    if (!d.moved) {\n      // A tap. On an edge that sits on an arm, with a try dig allowed, the digger pushes it down.\n      const a = onArm.indexOf(d.key);\n      if (testDig && a >= 0) {\n        const cut = digs(a);\n        setTries(prev => prev.map((t, i) => (i === a ? { digs: cut, n: (t ? t.n : 0) + 1 } : t)));\n      }\n      setDrag(null);\n      return;\n    }\n    const pt = svgPoint(svgRef.current, e);\n    let target = -1, best = 110;\n    sites.forEach((_, i) => {\n      const r = restAt(i);\n      const dist = Math.hypot(r.x - pt.x, r.y - 30 - pt.y);\n      if (dist < best) { best = dist; target = i; }\n    });\n    const next = onArm.map(k => (k === d.key ? null : k));\n    if (target >= 0) next[target] = d.key;\n    setOnArm(next);\n    // A site whose edge changed goes back to its first state: edge up, no try shown.\n    setTries(prev => prev.map((t, i) => (next[i] === onArm[i] ? t : null)));\n    setDrag(null);\n  };\n\n  // ---------- pictures ----------\n  // An edge is drawn with the middle of its bucket at (0, 0): the cutting edge is the bottom line, UNIT px per unit.\n  const edgePic = key => {\n    const hw = (EDGES[key].w * UNIT) / 2;\n    return (\n      <g>\n        <rect x=\"-5\" y=\"-100\" width=\"10\" height=\"92\" fill=\"#64748b\" stroke=\"#94a3b8\" strokeWidth=\"1.5\" />\n        <path d={`M ${-hw} -10 L ${hw} -10 L ${hw} 24 L ${-hw} 24 Z`} fill=\"#94a3b8\" stroke=\"#e2e8f0\" strokeWidth=\"2\" strokeLinejoin=\"round\" />\n        <line x1={-hw} y1=\"23\" x2={hw} y2=\"23\" stroke=\"#f8fafc\" strokeWidth=\"4\" strokeLinecap=\"round\" />\n      </g>\n    );\n  };\n\n  const groundMarks = (kind, x0, w) => {\n    const n = Math.floor(w / 34);\n    if (kind === 'sand') return Array.from({ length: n * 3 }, (_, s) =>\n      <circle key={s} cx={x0 + 12 + ((s * 53) % (w - 20))} cy={GROUND + 14 + ((s * 37) % 92)} r=\"2\" fill=\"#a8863c\" />);\n    if (kind === 'clay') return Array.from({ length: 5 }, (_, s) =>\n      <line key={s} x1={x0} y1={GROUND + 20 + s * 20} x2={x0 + w} y2={GROUND + 26 + s * 20} stroke=\"#8f4526\" strokeWidth=\"3\" />);\n    return Array.from({ length: n * 2 }, (_, s) =>\n      <ellipse key={s} cx={x0 + 20 + ((s * 71) % (w - 36))} cy={GROUND + 18 + ((s * 43) % 84)} rx={10 + (s % 3) * 3} ry={7 + (s % 2) * 3}\n        fill={s % 2 ? '#9ca3af' : '#4b5563'} stroke=\"#1f2937\" strokeWidth=\"2\" />);\n  };\n\n  const diggerPic = kind => {\n    const big = kind === 'big';\n    return (\n      <g>\n        <polyline points={`${big ? 46 : 52},${big ? 138 : 152} 150,55 ${HUB_X},122`} fill=\"none\" stroke=\"#d97706\" strokeWidth={big ? 20 : 13}\n          strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n        <g transform={big ? `translate(70, ${GROUND}) scale(1.28) translate(-70, ${-GROUND})` : undefined}>\n          <rect x=\"15\" y=\"195\" width=\"110\" height=\"20\" rx=\"10\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          {[32, 56, 80, 104].map(x => <circle key={x} cx={x} cy=\"205\" r=\"6\" fill=\"#0f172a\" stroke=\"#64748b\" strokeWidth=\"1.5\" />)}\n          <rect x=\"25\" y=\"150\" width=\"90\" height=\"45\" rx=\"6\" fill=\"#f59e0b\" stroke=\"#b45309\" strokeWidth=\"2\" />\n          <rect x=\"68\" y=\"112\" width=\"44\" height=\"40\" rx=\"5\" fill=\"#fbbf24\" stroke=\"#b45309\" strokeWidth=\"2\" />\n          <rect x=\"76\" y=\"119\" width=\"28\" height=\"20\" rx=\"3\" fill=\"#bae6fd\" />\n        </g>\n      </g>\n    );\n  };\n\n  const lane = (s, i) => {\n    const g = GROUNDS[s.ground];\n    const t = tries[i];\n    const k = onArm[i];\n    const p = press(i);\n    const filled = t && t.digs && k ? Math.min(EDGES[k].w, s.truck) : 0;\n    const TRUCK_X = 372;\n    return (\n      <g key={i} transform={`translate(${laneX(i)}, 0)`}>\n        <clipPath id={`lane-${i}`}><rect x=\"0\" y=\"0\" width={LANE_W - 6} height={LANE_H - 6} rx=\"12\" /></clipPath>\n        <g clipPath={`url(#lane-${i})`}>\n          <rect x=\"0\" y=\"0\" width={LANE_W} height={LANE_H} fill=\"#0b1224\" />\n          <rect x=\"0\" y={GROUND} width={LANE_W} height={LANE_H - GROUND} fill={g.fill} />\n          {groundMarks(s.ground, 0, LANE_W - 6)}\n          <rect x=\"0\" y={GROUND - 2} width={LANE_W} height=\"4\" fill=\"#0f172a\" opacity=\"0.5\" />\n        </g>\n        <g transform={`translate(${shift}, 0)`}>\n          {diggerPic(s.digger)}\n          {!k && <rect x={HUB_X - 30} y={GROUND - 36} width=\"60\" height=\"36\" rx=\"6\" fill=\"none\" stroke=\"#fbbf24\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />}\n          <circle id={`arm-${i + 1}`} cx={HUB_X} cy={REST_Y - 30} r=\"6\" fill=\"#475569\" />\n          {showPress && k && !t && Array.from({ length: EDGES[k].w }, (_, u) => {\n            const x = HUB_X - (EDGES[k].w * UNIT) / 2 + UNIT / 2 + u * UNIT;\n            const len = Math.min(84, 6 + p * 7);\n            return (\n              <g key={u} style={{ pointerEvents: 'none' }}>\n                <line x1={x} y1={GROUND + 5} x2={x} y2={GROUND + 5 + len} stroke=\"#0f172a\" strokeWidth=\"6\" strokeLinecap=\"round\" />\n                <line x1={x} y1={GROUND + 5} x2={x} y2={GROUND + 5 + len} stroke=\"#f8fafc\" strokeWidth=\"3\" strokeLinecap=\"round\" />\n                <path d={`M ${x - 5} ${GROUND + len} L ${x} ${GROUND + 8 + len} L ${x + 5} ${GROUND + len}`} fill=\"none\" stroke=\"#f8fafc\" strokeWidth=\"3\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n              </g>\n            );\n          })}\n          {s.truck > 0 && (\n            <g>\n              <rect x={TRUCK_X - 8} y={GROUND - 30} width={s.truck * UNIT + 16} height=\"14\" rx=\"3\" fill=\"#475569\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n              <rect x={TRUCK_X + s.truck * UNIT + 10} y={GROUND - 58} width=\"40\" height=\"42\" rx=\"6\" fill=\"#38bdf8\" stroke=\"#0369a1\" strokeWidth=\"2\" />\n              <rect x={TRUCK_X + s.truck * UNIT + 22} y={GROUND - 52} width=\"22\" height=\"16\" rx=\"3\" fill=\"#e0f2fe\" />\n              {[TRUCK_X + 10, TRUCK_X + s.truck * UNIT + 28].map(x => <circle key={x} cx={x} cy={GROUND - 9} r=\"9\" fill=\"#0f172a\" stroke=\"#94a3b8\" strokeWidth=\"2\" />)}\n              {Array.from({ length: s.truck }, (_, u) => (\n                <rect key={u} x={TRUCK_X + u * UNIT} y={GROUND - 30 - UNIT} width={UNIT} height={UNIT}\n                  fill={u < filled ? g.dirt : 'none'} stroke={u < filled ? '#0f172a' : '#cbd5e1'} strokeWidth=\"1.5\" strokeDasharray={u < filled ? undefined : '4 3'} />\n              ))}\n            </g>\n          )}\n        </g>\n        <rect x={LANE_W / 2 - 70} y={LANE_H - 44} width=\"140\" height=\"30\" rx=\"15\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"1.5\" />\n        <text x={LANE_W / 2} y={LANE_H - 24} textAnchor=\"middle\" fontSize=\"16\" fill=\"#e2e8f0\">{g.label}</text>\n      </g>\n    );\n  };\n\n  // The sleeve at the end of the arm is drawn over the edge's shank, so the shank slides inside it.\n  const sleeve = i => {\n    const r = restAt(i);\n    return <rect key={`sleeve-${i}`} x={r.x - 13} y=\"104\" width=\"26\" height=\"50\" rx=\"5\" fill=\"#475569\" stroke=\"#94a3b8\" strokeWidth=\"2\" style={{ pointerEvents: 'none' }} />;\n  };\n\n  const item = key => {\n    const at = where(key);\n    const hw = Math.max((EDGES[key].w * UNIT) / 2, 24);\n    const a = onArm.indexOf(key);\n    const t = a >= 0 ? tries[a] : null;\n    return (\n      <g key={key} id={`edge-${key}`} transform={`translate(${at.x}, ${at.y})`} style={{ cursor: 'grab', touchAction: 'none' }}\n        onPointerDown={e => onDown(key, e)} onPointerCancel={() => { dragRef.current = null; setDrag(null); }}>\n        <g style={{ transform: `translateY(${t && t.digs ? SINK : 0}px)`, transition: 'transform 0.8s ease-in' }}>\n          <g key={t ? t.n : 0}>\n            {t && !t.digs && <animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 5;0 0;0 5;0 0\" dur=\"0.9s\" fill=\"freeze\" />}\n            <rect x={-hw} y=\"-100\" width={hw * 2} height=\"126\" fill=\"transparent\" />\n            {edgePic(key)}\n          </g>\n        </g>\n      </g>\n    );\n  };\n\n  const dragging = drag && drag.x !== undefined ? drag.key : null;\n  return (\n    <Panel title=\"Dig Site\" caption={testDig ? 'Drag a bucket edge onto the end of an arm. Tap it there to let the digger push.' : 'Drag a bucket edge onto the end of an arm, or back to the tray.'}>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {sites.map(lane)}\n        <rect x=\"3\" y={TRAY_Y} width={W - 6} height={TRAY_H - 6} rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {tray.map((k, i) => onArm.includes(k) || dragging === k\n          ? <rect key={`slot-${k}`} x={slot(i).x - (EDGES[k].w * UNIT) / 2} y={slot(i).y - 10} width={EDGES[k].w * UNIT} height=\"34\" rx=\"3\"\n              fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n          : null)}\n        {tray.map(k => item(k))}\n        {sites.map((_, i) => sleeve(i))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "sites": [
+     {
+      "ground": "clay",
+      "digger": "small",
+      "truck": 0
+     }
+    ],
+    "tray": [
+     "wide",
+     "mid",
+     "point"
+    ],
+    "testDig": true,
+    "showPress": true
+   },
+   "ask": "Fit the digger with a bucket edge that can cut into the clay. Tap the edge to let the digger push.",
+   "goal": "The middle edge or the narrow point is on the arm: the digger's push of 6 spread over 3 or 1 units presses 2 or 6 on each spot, at least the clay's hardness of 2. Spread over the wide edge's 6 units it presses only 1.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#edge-mid",
+     "to": "#arm-1"
+    },
+    {
+     "do": "click",
+     "target": "#edge-mid"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#edge-wide",
+     "to": "#arm-1"
+    },
+    {
+     "do": "click",
+     "target": "#edge-wide"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "scene": {
+    "sites": [
+     {
+      "site": "the dig site",
+      "ground": "firm clay",
+      "digger": "a small digger",
+      "edgeOnArm": "nothing",
+      "truck": "no truck"
+     }
+    ],
+    "tray": [
+     "wide edge",
+     "middle edge",
+     "narrow point"
+    ],
+    "tryDig": "tapping an edge on an arm makes the digger push it down",
+    "pressArrows": "arrows under a fitted edge show how hard each spot presses"
+   },
+   "proofScene": {
+    "sites": [
+     {
+      "site": "the dig site",
+      "ground": "firm clay",
+      "digger": "a small digger",
+      "edgeOnArm": "middle edge",
+      "truck": "no truck"
+     }
+    ],
+    "tray": [
+     "wide edge",
+     "narrow point"
+    ],
+    "tryDig": "tapping an edge on an arm makes the digger push it down",
+    "pressArrows": "arrows under a fitted edge show how hard each spot presses"
+   },
+   "missScene": {
+    "sites": [
+     {
+      "site": "the dig site",
+      "ground": "firm clay",
+      "digger": "a small digger",
+      "edgeOnArm": "wide edge",
+      "truck": "no truck"
+     }
+    ],
+    "tray": [
+     "middle edge",
+     "narrow point"
+    ],
+    "tryDig": "tapping an edge on an arm makes the digger push it down",
+    "pressArrows": "arrows under a fitted edge show how hard each spot presses"
+   }
+  },
+  {
+   "params": {
+    "sites": [
+     {
+      "ground": "sand",
+      "digger": "small",
+      "truck": 0
+     },
+     {
+      "ground": "stone",
+      "digger": "small",
+      "truck": 0
+     }
+    ],
+    "tray": [
+     "wide",
+     "point"
+    ],
+    "testDig": false,
+    "showPress": true
+   },
+   "ask": "Two diggers, two kinds of ground. Fit each digger with an edge that can cut into its ground.",
+   "goal": "The wide edge is on the sand digger and the narrow point on the stony-ground digger: 6 spread over 6 presses 1, enough for sand (1); only the point (6 on one spot) reaches the stony ground's 5.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#edge-wide",
+     "to": "#arm-1"
+    },
+    {
+     "do": "drag",
+     "target": "#edge-point",
+     "to": "#arm-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#edge-point",
+     "to": "#arm-1"
+    },
+    {
+     "do": "drag",
+     "target": "#edge-wide",
+     "to": "#arm-2"
+    }
+   ],
+   "scene": {
+    "sites": [
+     {
+      "site": "left site",
+      "ground": "soft sand",
+      "digger": "a small digger",
+      "edgeOnArm": "nothing",
+      "truck": "no truck"
+     },
+     {
+      "site": "right site",
+      "ground": "hard stony ground",
+      "digger": "a small digger",
+      "edgeOnArm": "nothing",
+      "truck": "no truck"
+     }
+    ],
+    "tray": [
+     "wide edge",
+     "narrow point"
+    ],
+    "tryDig": "no try dig",
+    "pressArrows": "arrows under a fitted edge show how hard each spot presses"
+   },
+   "proofScene": {
+    "sites": [
+     {
+      "site": "left site",
+      "ground": "soft sand",
+      "digger": "a small digger",
+      "edgeOnArm": "wide edge",
+      "truck": "no truck"
+     },
+     {
+      "site": "right site",
+      "ground": "hard stony ground",
+      "digger": "a small digger",
+      "edgeOnArm": "narrow point",
+      "truck": "no truck"
+     }
+    ],
+    "tray": [],
+    "tryDig": "no try dig",
+    "pressArrows": "arrows under a fitted edge show how hard each spot presses"
+   },
+   "missScene": {
+    "sites": [
+     {
+      "site": "left site",
+      "ground": "soft sand",
+      "digger": "a small digger",
+      "edgeOnArm": "narrow point",
+      "truck": "no truck"
+     },
+     {
+      "site": "right site",
+      "ground": "hard stony ground",
+      "digger": "a small digger",
+      "edgeOnArm": "wide edge",
+      "truck": "no truck"
+     }
+    ],
+    "tray": [],
+    "tryDig": "no try dig",
+    "pressArrows": "arrows under a fitted edge show how hard each spot presses"
+   }
+  },
+  {
+   "params": {
+    "sites": [
+     {
+      "ground": "sand",
+      "digger": "small",
+      "truck": 5
+     }
+    ],
+    "tray": [
+     "wide",
+     "mid",
+     "point"
+    ],
+    "testDig": true,
+    "showPress": false
+   },
+   "ask": "Fill the truck with one scoop of sand. Tap the edge to let the digger push.",
+   "goal": "The wide edge is on the arm: it cuts the soft sand (6 over 6 presses 1) and one scoop carries 6 blocks, enough for the truck's 5. The middle edge carries 3 and the narrow point 1: the narrowest edge is not always the best one.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#edge-wide",
+     "to": "#arm-1"
+    },
+    {
+     "do": "click",
+     "target": "#edge-wide"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#edge-point",
+     "to": "#arm-1"
+    },
+    {
+     "do": "click",
+     "target": "#edge-point"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "scene": {
+    "sites": [
+     {
+      "site": "the dig site",
+      "ground": "soft sand",
+      "digger": "a small digger",
+      "edgeOnArm": "nothing",
+      "truck": "one scoop must fill 5 blocks of the truck"
+     }
+    ],
+    "tray": [
+     "wide edge",
+     "middle edge",
+     "narrow point"
+    ],
+    "tryDig": "tapping an edge on an arm makes the digger push it down",
+    "pressArrows": "not shown"
+   },
+   "proofScene": {
+    "sites": [
+     {
+      "site": "the dig site",
+      "ground": "soft sand",
+      "digger": "a small digger",
+      "edgeOnArm": "wide edge",
+      "truck": "one scoop must fill 5 blocks of the truck"
+     }
+    ],
+    "tray": [
+     "middle edge",
+     "narrow point"
+    ],
+    "tryDig": "tapping an edge on an arm makes the digger push it down",
+    "pressArrows": "not shown"
+   },
+   "missScene": {
+    "sites": [
+     {
+      "site": "the dig site",
+      "ground": "soft sand",
+      "digger": "a small digger",
+      "edgeOnArm": "narrow point",
+      "truck": "one scoop must fill 5 blocks of the truck"
+     }
+    ],
+    "tray": [
+     "wide edge",
+     "middle edge"
+    ],
+    "tryDig": "tapping an edge on an arm makes the digger push it down",
+    "pressArrows": "not shown"
+   }
+  },
+  {
+   "params": {
+    "sites": [
+     {
+      "ground": "clay",
+      "digger": "small",
+      "truck": 2
+     }
+    ],
+    "tray": [
+     "wide",
+     "mid",
+     "point"
+    ],
+    "testDig": false,
+    "showPress": false
+   },
+   "ask": "No try dig this time. Fit the edge that will fill this truck with one scoop of clay.",
+   "goal": "The middle edge is on the arm: it presses 2, enough for clay, and carries 3 blocks, enough for the truck's 2. The wide edge would carry more but presses only 1 and cannot cut clay; the point cuts but carries 1.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#edge-mid",
+     "to": "#arm-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#edge-wide",
+     "to": "#arm-1"
+    }
+   ],
+   "scene": {
+    "sites": [
+     {
+      "site": "the dig site",
+      "ground": "firm clay",
+      "digger": "a small digger",
+      "edgeOnArm": "nothing",
+      "truck": "one scoop must fill 2 blocks of the truck"
+     }
+    ],
+    "tray": [
+     "wide edge",
+     "middle edge",
+     "narrow point"
+    ],
+    "tryDig": "no try dig",
+    "pressArrows": "not shown"
+   },
+   "proofScene": {
+    "sites": [
+     {
+      "site": "the dig site",
+      "ground": "firm clay",
+      "digger": "a small digger",
+      "edgeOnArm": "middle edge",
+      "truck": "one scoop must fill 2 blocks of the truck"
+     }
+    ],
+    "tray": [
+     "wide edge",
+     "narrow point"
+    ],
+    "tryDig": "no try dig",
+    "pressArrows": "not shown"
+   },
+   "missScene": {
+    "sites": [
+     {
+      "site": "the dig site",
+      "ground": "firm clay",
+      "digger": "a small digger",
+      "edgeOnArm": "wide edge",
+      "truck": "one scoop must fill 2 blocks of the truck"
+     }
+    ],
+    "tray": [
+     "middle edge",
+     "narrow point"
+    ],
+    "tryDig": "no try dig",
+    "pressArrows": "not shown"
+   }
+  },
+  {
+   "params": {
+    "sites": [
+     {
+      "ground": "clay",
+      "digger": "small",
+      "truck": 0
+     },
+     {
+      "ground": "clay",
+      "digger": "big",
+      "truck": 0
+     }
+    ],
+    "tray": [
+     "wide",
+     "mid"
+    ],
+    "testDig": true,
+    "showPress": false
+   },
+   "ask": "A small digger and a big digger both dig clay. Fit each one with an edge that can cut in. Tap an edge to let its digger push.",
+   "goal": "The middle edge is on the small digger (6 over 3 presses 2) and the wide edge on the big digger (12 over 6 presses 2). A bigger push can drive a wider edge; the small digger's push spread over the wide edge presses only 1.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#edge-mid",
+     "to": "#arm-1"
+    },
+    {
+     "do": "drag",
+     "target": "#edge-wide",
+     "to": "#arm-2"
+    },
+    {
+     "do": "click",
+     "target": "#edge-wide"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#edge-wide",
+     "to": "#arm-1"
+    },
+    {
+     "do": "drag",
+     "target": "#edge-mid",
+     "to": "#arm-2"
+    },
+    {
+     "do": "click",
+     "target": "#edge-wide"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "scene": {
+    "sites": [
+     {
+      "site": "left site",
+      "ground": "firm clay",
+      "digger": "a small digger",
+      "edgeOnArm": "nothing",
+      "truck": "no truck"
+     },
+     {
+      "site": "right site",
+      "ground": "firm clay",
+      "digger": "a big digger",
+      "edgeOnArm": "nothing",
+      "truck": "no truck"
+     }
+    ],
+    "tray": [
+     "wide edge",
+     "middle edge"
+    ],
+    "tryDig": "tapping an edge on an arm makes the digger push it down",
+    "pressArrows": "not shown"
+   },
+   "proofScene": {
+    "sites": [
+     {
+      "site": "left site",
+      "ground": "firm clay",
+      "digger": "a small digger",
+      "edgeOnArm": "middle edge",
+      "truck": "no truck"
+     },
+     {
+      "site": "right site",
+      "ground": "firm clay",
+      "digger": "a big digger",
+      "edgeOnArm": "wide edge",
+      "truck": "no truck"
+     }
+    ],
+    "tray": [],
+    "tryDig": "tapping an edge on an arm makes the digger push it down",
+    "pressArrows": "not shown"
+   },
+   "missScene": {
+    "sites": [
+     {
+      "site": "left site",
+      "ground": "firm clay",
+      "digger": "a small digger",
+      "edgeOnArm": "wide edge",
+      "truck": "no truck"
+     },
+     {
+      "site": "right site",
+      "ground": "firm clay",
+      "digger": "a big digger",
+      "edgeOnArm": "middle edge",
+      "truck": "no truck"
+     }
+    ],
+    "tray": [],
+    "tryDig": "tapping an edge on an arm makes the digger push it down",
+    "pressArrows": "not shown"
+   }
+  }
+ ]
+}

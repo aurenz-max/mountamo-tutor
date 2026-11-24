@@ -9,6 +9,7 @@ function Display({ params, lumina }) {
   const card = Number(params?.card ?? 0); // the number on the card, 0 for no card
   const frames = Number(params?.frames ?? 1);
   const color = String(params?.color ?? 'red');
+  const prefill = params?.prefill === true; // the first frame starts full (counters 0-9), so the child builds only the next ten
 
   const key = card > 0 ? card : n;
   const COLORS = { red: ['#f87171', '#fecaca'], blue: ['#60a5fa', '#bfdbfe'], amber: ['#fbbf24', '#fde68a'], green: ['#34d399', '#a7f3d0'], pink: ['#f472b6', '#fbcfe8'] };
@@ -58,7 +59,7 @@ function Display({ params, lumina }) {
   // Loose spots on the mat: two staggered, uneven rows, so the loose counters do not look like a second frame.
   const TRAY_SPOTS = [[42, 38], [104, 46], [166, 36], [228, 48], [290, 38], [70, 96], [134, 92], [196, 100], [258, 90], [314, 98]];
 
-  const [inFrame, setInFrame] = useState(() => Array.from({ length: frames }, () => []));
+  const [inFrame, setInFrame] = useState(() => Array.from({ length: frames }, (_, k) => (prefill && k === 0 ? Array.from({ length: 10 }, (_, i) => i) : [])));
   const [loose, setLoose] = useState([]);
   const [drag, setDrag] = useState(null);
   const svgRef = useRef(null);

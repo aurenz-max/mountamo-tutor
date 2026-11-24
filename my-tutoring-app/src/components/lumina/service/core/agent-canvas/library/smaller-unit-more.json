@@ -1,0 +1,767 @@
+{
+ "id": "smaller-unit-more",
+ "title": "Tile the Ribbon",
+ "serves": {
+  "grades": [
+   "2"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "measure",
+   "predict"
+  ],
+  "mechanism": "a smaller unit gives a bigger count",
+  "summary": "The learner lays long tiles and then short tiles along a ribbon after predicting more or fewer, which shows that a smaller unit gives a bigger count for the same length."
+ },
+ "request": {
+  "topic": "Measuring one length with two different units",
+  "grade": "grade 2",
+  "objective": "Measure the length of an object twice, using length units of different lengths for the two measurements; describe how the two measurements relate to the size of the unit chosen (2.MD.A.2)."
+ },
+ "source": "// Tile the Ribbon (2.MD.A.2). One ribbon, two rows of tiles under it. The child lays long tiles end to end along the\n// ribbon, says with two buttons whether the short tiles will take more or fewer, then lays the short tiles. Rule: a\n// smaller unit gives a bigger count for the same length. The named misrule (a bigger unit gives a bigger number)\n// predicts fewer short tiles and stops the short row early. Nothing prints a count; the rows run past the end line\n// when too many tiles are laid, so the child sees the end, not a verdict.\n// Transfer (params.names): the rows belong to two children who counted the same ribbon; each row takes either tile,\n// and the child lays the row each child must have laid. The said answer is whose tile is bigger.\nfunction Display({ params, lumina }) {\n  const num = (v, d) => Number(v) || d;\n  const ribbon = num(params.ribbon, 6), long = num(params.long, 2), short = num(params.short, 1);\n  const names = Array.isArray(params.names) && params.names.length === 2 ? params.names : null;\n  const predict = !names && params.predict !== false;\n  const U = 52, X0 = 24, CAP = 12;\n  const size = { long, short };\n\n  const [rowA, setRowA] = useState([]);\n  const [rowB, setRowB] = useState([]);\n  const [guess, setGuess] = useState(null);\n\n  const span = (row) => row.reduce((s, k) => s + size[k], 0);\n  const reach = (row) => (row.length === 0 ? 'empty' : span(row) < ribbon ? 'short of the end line' : span(row) === ribbon ? 'at the end line' : 'past the end line');\n\n  useEffect(() => {\n    if (names) {\n      lumina.answer(names[0], [{ says: names[1], because: 'thinks a bigger number means a bigger tile, but the smaller tile is the one that fits more times' }], names);\n      return;\n    }\n    const longCount = ribbon / long, key = ribbon / short;\n    const misrules = [\n      { says: longCount - 1, because: 'thinks a bigger tile gives a bigger number, so expects fewer short tiles than long ones' },\n      { says: longCount, because: 'thinks the count stays the same when the tile changes size' },\n    ].filter((m, i, all) => m.says > 0 && m.says !== key && all.findIndex(x => x.says === m.says) === i);\n    lumina.answer(key, misrules);\n  }, []);\n\n  useEffect(() => {\n    const exact = (row, kind) => row.length > 0 && row.every(k => k === kind) && span(row) === ribbon;\n    const okGuess = predict ? guess === 'more' : true;\n    lumina.goal(exact(rowA, 'long') && exact(rowB, 'short') && okGuess);\n    lumina.scene({\n      ribbonIs: 'one ribbon with a start line and an end line',\n      ribbonWidthInPixels: ribbon * U, longTileWidthInPixels: long * U, shortTileWidthInPixels: short * U,\n      topRow: names ? names[0] + \"'s row\" : 'long tiles',\n      topRowTiles: rowA.map(k => k + ' tile'),\n      topRowReaches: reach(rowA),\n      ...(predict ? { prediction: guess ? guess + ' short tiles than long tiles' : 'not chosen yet' } : {}),\n      bottomRow: names ? names[1] + \"'s row\" : 'short tiles',\n      bottomRowTiles: rowB.map(k => k + ' tile'),\n      bottomRowReaches: reach(rowB),\n    });\n  }, [rowA, rowB, guess]);\n\n  const canAdd = (row, kind) => span(row) + size[kind] <= CAP;\n  const add = (set, kind) => set(r => (span(r) + size[kind] <= CAP ? [...r, kind] : r));\n  const take = (set) => set(r => r.slice(0, -1));\n\n  const FILL = { long: '#818cf8', short: '#fbbf24' }, EDGE = { long: '#312e81', short: '#78350f' };\n  const tiles = (row, y, tag) => {\n    let x = X0;\n    return row.map((k, i) => {\n      const w = size[k] * U, el = <rect key={tag + i} x={x + 1.5} y={y} width={w - 3} height=\"44\" rx=\"6\" fill={FILL[k]} stroke={EDGE[k]} strokeWidth=\"3\" />;\n      x += w;\n      return el;\n    });\n  };\n  const END = X0 + ribbon * U;\n  const RA = 106, RB = 196;\n\n  const longOn = true;\n  const shortOn = !predict || guess !== null;\n  const guessOn = rowA.length > 0;\n\n  const tileIcon = (kind) => <span style={{ display: 'inline-block', width: size[kind] * U * 0.5, height: 22, borderRadius: 4, background: FILL[kind], border: '2px solid ' + EDGE[kind], boxSizing: 'border-box' }} />;\n  const btn = (on, extra) => ({ minWidth: 64, height: 56, padding: '0 14px', borderRadius: 12, border: '2px solid #64748b', background: '#1e293b', color: '#e2e8f0', fontSize: 17, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, cursor: on ? 'pointer' : 'default', opacity: on ? 1 : 0.35, ...extra });\n  const addBtn = (id, row, set, kind, on) => {\n    const live = on && canAdd(row, kind);\n    return <button key={id} id={id} type=\"button\" disabled={!live} onClick={() => add(set, kind)} style={btn(live)}>+ {tileIcon(kind)}</button>;\n  };\n  const takeBtn = (id, row, set, on) => {\n    const live = on && row.length > 0;\n    return <button key={id} id={id} type=\"button\" disabled={!live} onClick={() => take(set)} style={btn(live)}>Take one off</button>;\n  };\n  const group = (label, children) => (\n    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>\n      <div style={{ color: '#cbd5e1', fontSize: 15 }}>{label}</div>\n      <div style={{ display: 'flex', gap: 8 }}>{children}</div>\n    </div>\n  );\n  const guessBtn = (word) => {\n    const picked = guess === word;\n    return <button key={word} id={'predict-' + word} type=\"button\" disabled={!guessOn} onClick={() => setGuess(word)} style={btn(guessOn, { minWidth: 92, background: picked ? '#334155' : '#1e293b', border: picked ? '3px solid #22d3ee' : '2px solid #64748b' })}>{word}</button>;\n  };\n\n  const topLabel = names ? names[0] + \"'s row\" : 'Long tiles';\n  const bottomLabel = names ? names[1] + \"'s row\" : 'Short tiles';\n\n  return (\n    <Panel title=\"Tile the Ribbon\" caption=\"Tap + to lay a tile at the end of a row. Tap Take one off to lift the last tile.\">\n      <Stack gap={12}>\n        <svg viewBox=\"0 0 720 256\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n          <rect width=\"720\" height=\"256\" fill=\"#0f172a\" />\n          <rect x={X0} y=\"34\" width={ribbon * U} height=\"26\" rx=\"5\" fill=\"#f472b6\" />\n          <line x1={X0} y1=\"24\" x2={X0} y2=\"248\" stroke=\"#e2e8f0\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" />\n          <line x1={END} y1=\"24\" x2={END} y2=\"248\" stroke=\"#e2e8f0\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" />\n          <text x={X0 + 6} y=\"96\" fontSize=\"16\" fill=\"#cbd5e1\">{topLabel}</text>\n          <rect x={X0} y={RA} width={CAP * U} height=\"44\" rx=\"8\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"1.5\" strokeDasharray=\"6 5\" />\n          {tiles(rowA, RA, 'a')}\n          <text x={X0 + 6} y=\"186\" fontSize=\"16\" fill=\"#cbd5e1\">{bottomLabel}</text>\n          <rect x={X0} y={RB} width={CAP * U} height=\"44\" rx=\"8\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"1.5\" strokeDasharray=\"6 5\" opacity={shortOn ? 1 : 0.4} />\n          {tiles(rowB, RB, 'b')}\n        </svg>\n        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-end', gap: 22, flexWrap: 'wrap' }}>\n          {names\n            ? group(topLabel, [addBtn('add-1-long', rowA, setRowA, 'long', true), addBtn('add-1-short', rowA, setRowA, 'short', true), takeBtn('take-1', rowA, setRowA, true)])\n            : group(topLabel, [addBtn('add-1-long', rowA, setRowA, 'long', longOn), takeBtn('take-1', rowA, setRowA, longOn)])}\n          {predict && group('Short tiles: more or fewer?', [guessBtn('more'), guessBtn('fewer')])}\n          {names\n            ? group(bottomLabel, [addBtn('add-2-long', rowB, setRowB, 'long', true), addBtn('add-2-short', rowB, setRowB, 'short', true), takeBtn('take-2', rowB, setRowB, true)])\n            : group(bottomLabel, [addBtn('add-2-short', rowB, setRowB, 'short', shortOn), takeBtn('take-2', rowB, setRowB, shortOn)])}\n        </div>\n      </Stack>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "ribbon": 6,
+    "long": 2,
+    "short": 1
+   },
+   "ask": "Lay long tiles along the ribbon. Will short tiles take more or fewer? Choose, then lay them. How many short tiles long is the ribbon?",
+   "goal": "3 long tiles reach the end line, more is picked, and 6 short tiles reach the end line.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#predict-more",
+     "shot": "predicted"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#predict-fewer"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    }
+   ],
+   "scene": {
+    "ribbonIs": "one ribbon with a start line and an end line",
+    "ribbonWidthInPixels": 312,
+    "longTileWidthInPixels": 104,
+    "shortTileWidthInPixels": 52,
+    "topRow": "long tiles",
+    "topRowTiles": [],
+    "topRowReaches": "empty",
+    "prediction": "not chosen yet",
+    "bottomRow": "short tiles",
+    "bottomRowTiles": [],
+    "bottomRowReaches": "empty"
+   },
+   "proofScene": {
+    "ribbonIs": "one ribbon with a start line and an end line",
+    "ribbonWidthInPixels": 312,
+    "longTileWidthInPixels": 104,
+    "shortTileWidthInPixels": 52,
+    "topRow": "long tiles",
+    "topRowTiles": [
+     "long tile",
+     "long tile",
+     "long tile"
+    ],
+    "topRowReaches": "at the end line",
+    "prediction": "more short tiles than long tiles",
+    "bottomRow": "short tiles",
+    "bottomRowTiles": [
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile"
+    ],
+    "bottomRowReaches": "at the end line"
+   },
+   "missScene": {
+    "ribbonIs": "one ribbon with a start line and an end line",
+    "ribbonWidthInPixels": 312,
+    "longTileWidthInPixels": 104,
+    "shortTileWidthInPixels": 52,
+    "topRow": "long tiles",
+    "topRowTiles": [
+     "long tile",
+     "long tile",
+     "long tile"
+    ],
+    "topRowReaches": "at the end line",
+    "prediction": "fewer short tiles than long tiles",
+    "bottomRow": "short tiles",
+    "bottomRowTiles": [
+     "short tile",
+     "short tile"
+    ],
+    "bottomRowReaches": "short of the end line"
+   },
+   "spoken": {
+    "answer": 6,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "thinks a bigger tile gives a bigger number, so expects fewer short tiles than long ones"
+     },
+     {
+      "says": 3,
+      "because": "thinks the count stays the same when the tile changes size"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "ribbon": 8,
+    "long": 4,
+    "short": 2
+   },
+   "ask": "Measure the ribbon with the long tiles, choose more or fewer for the short tiles, then measure with the short tiles. How many short tiles long is it?",
+   "goal": "2 long tiles reach the end line, more is picked, and 4 short tiles reach the end line.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#predict-more",
+     "shot": "predicted"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#predict-fewer"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    }
+   ],
+   "scene": {
+    "ribbonIs": "one ribbon with a start line and an end line",
+    "ribbonWidthInPixels": 416,
+    "longTileWidthInPixels": 208,
+    "shortTileWidthInPixels": 104,
+    "topRow": "long tiles",
+    "topRowTiles": [],
+    "topRowReaches": "empty",
+    "prediction": "not chosen yet",
+    "bottomRow": "short tiles",
+    "bottomRowTiles": [],
+    "bottomRowReaches": "empty"
+   },
+   "proofScene": {
+    "ribbonIs": "one ribbon with a start line and an end line",
+    "ribbonWidthInPixels": 416,
+    "longTileWidthInPixels": 208,
+    "shortTileWidthInPixels": 104,
+    "topRow": "long tiles",
+    "topRowTiles": [
+     "long tile",
+     "long tile"
+    ],
+    "topRowReaches": "at the end line",
+    "prediction": "more short tiles than long tiles",
+    "bottomRow": "short tiles",
+    "bottomRowTiles": [
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile"
+    ],
+    "bottomRowReaches": "at the end line"
+   },
+   "missScene": {
+    "ribbonIs": "one ribbon with a start line and an end line",
+    "ribbonWidthInPixels": 416,
+    "longTileWidthInPixels": 208,
+    "shortTileWidthInPixels": 104,
+    "topRow": "long tiles",
+    "topRowTiles": [
+     "long tile",
+     "long tile"
+    ],
+    "topRowReaches": "at the end line",
+    "prediction": "fewer short tiles than long tiles",
+    "bottomRow": "short tiles",
+    "bottomRowTiles": [
+     "short tile"
+    ],
+    "bottomRowReaches": "short of the end line"
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 1,
+      "because": "thinks a bigger tile gives a bigger number, so expects fewer short tiles than long ones"
+     },
+     {
+      "says": 2,
+      "because": "thinks the count stays the same when the tile changes size"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "ribbon": 6,
+    "long": 3,
+    "short": 1
+   },
+   "ask": "Lay the long tiles, then choose more or fewer before you lay the short tiles. How many short tiles fit along the ribbon?",
+   "goal": "2 long tiles reach the end line, more is picked, and 6 short tiles reach the end line.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#predict-more",
+     "shot": "predicted"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#predict-fewer"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    }
+   ],
+   "scene": {
+    "ribbonIs": "one ribbon with a start line and an end line",
+    "ribbonWidthInPixels": 312,
+    "longTileWidthInPixels": 156,
+    "shortTileWidthInPixels": 52,
+    "topRow": "long tiles",
+    "topRowTiles": [],
+    "topRowReaches": "empty",
+    "prediction": "not chosen yet",
+    "bottomRow": "short tiles",
+    "bottomRowTiles": [],
+    "bottomRowReaches": "empty"
+   },
+   "proofScene": {
+    "ribbonIs": "one ribbon with a start line and an end line",
+    "ribbonWidthInPixels": 312,
+    "longTileWidthInPixels": 156,
+    "shortTileWidthInPixels": 52,
+    "topRow": "long tiles",
+    "topRowTiles": [
+     "long tile",
+     "long tile"
+    ],
+    "topRowReaches": "at the end line",
+    "prediction": "more short tiles than long tiles",
+    "bottomRow": "short tiles",
+    "bottomRowTiles": [
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile"
+    ],
+    "bottomRowReaches": "at the end line"
+   },
+   "missScene": {
+    "ribbonIs": "one ribbon with a start line and an end line",
+    "ribbonWidthInPixels": 312,
+    "longTileWidthInPixels": 156,
+    "shortTileWidthInPixels": 52,
+    "topRow": "long tiles",
+    "topRowTiles": [
+     "long tile",
+     "long tile"
+    ],
+    "topRowReaches": "at the end line",
+    "prediction": "fewer short tiles than long tiles",
+    "bottomRow": "short tiles",
+    "bottomRowTiles": [
+     "short tile"
+    ],
+    "bottomRowReaches": "short of the end line"
+   },
+   "spoken": {
+    "answer": 6,
+    "misrules": [
+     {
+      "says": 1,
+      "because": "thinks a bigger tile gives a bigger number, so expects fewer short tiles than long ones"
+     },
+     {
+      "says": 2,
+      "because": "thinks the count stays the same when the tile changes size"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "ribbon": 9,
+    "long": 3,
+    "short": 1
+   },
+   "ask": "The same tiles, and a longer ribbon. Lay the long tiles, choose more or fewer, then lay the short tiles. How many short tiles long is this ribbon?",
+   "goal": "3 long tiles reach the end line, more is picked, and 9 short tiles reach the end line.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#predict-more",
+     "shot": "predicted"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#predict-more"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    }
+   ],
+   "scene": {
+    "ribbonIs": "one ribbon with a start line and an end line",
+    "ribbonWidthInPixels": 468,
+    "longTileWidthInPixels": 156,
+    "shortTileWidthInPixels": 52,
+    "topRow": "long tiles",
+    "topRowTiles": [],
+    "topRowReaches": "empty",
+    "prediction": "not chosen yet",
+    "bottomRow": "short tiles",
+    "bottomRowTiles": [],
+    "bottomRowReaches": "empty"
+   },
+   "proofScene": {
+    "ribbonIs": "one ribbon with a start line and an end line",
+    "ribbonWidthInPixels": 468,
+    "longTileWidthInPixels": 156,
+    "shortTileWidthInPixels": 52,
+    "topRow": "long tiles",
+    "topRowTiles": [
+     "long tile",
+     "long tile",
+     "long tile"
+    ],
+    "topRowReaches": "at the end line",
+    "prediction": "more short tiles than long tiles",
+    "bottomRow": "short tiles",
+    "bottomRowTiles": [
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile"
+    ],
+    "bottomRowReaches": "at the end line"
+   },
+   "missScene": {
+    "ribbonIs": "one ribbon with a start line and an end line",
+    "ribbonWidthInPixels": 468,
+    "longTileWidthInPixels": 156,
+    "shortTileWidthInPixels": 52,
+    "topRow": "long tiles",
+    "topRowTiles": [
+     "long tile",
+     "long tile",
+     "long tile"
+    ],
+    "topRowReaches": "at the end line",
+    "prediction": "more short tiles than long tiles",
+    "bottomRow": "short tiles",
+    "bottomRowTiles": [
+     "short tile",
+     "short tile",
+     "short tile"
+    ],
+    "bottomRowReaches": "short of the end line"
+   },
+   "spoken": {
+    "answer": 9,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "thinks a bigger tile gives a bigger number, so expects fewer short tiles than long ones"
+     },
+     {
+      "says": 3,
+      "because": "thinks the count stays the same when the tile changes size"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "ribbon": 8,
+    "long": 2,
+    "short": 1,
+    "names": [
+     "Ana",
+     "Ben"
+    ]
+   },
+   "ask": "Ana counted 4 tiles along this ribbon and Ben counted 8. Lay Ana's row and Ben's row the way they did. Whose tile is bigger, Ana's or Ben's?",
+   "goal": "Ana's row is 4 long tiles and Ben's row is 8 short tiles, both reaching the end line.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short",
+     "shot": "ana-laid"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-short"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#add-1-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-1-short"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-long"
+    },
+    {
+     "do": "click",
+     "target": "#add-2-long"
+    }
+   ],
+   "scene": {
+    "ribbonIs": "one ribbon with a start line and an end line",
+    "ribbonWidthInPixels": 416,
+    "longTileWidthInPixels": 104,
+    "shortTileWidthInPixels": 52,
+    "topRow": "Ana's row",
+    "topRowTiles": [],
+    "topRowReaches": "empty",
+    "bottomRow": "Ben's row",
+    "bottomRowTiles": [],
+    "bottomRowReaches": "empty"
+   },
+   "proofScene": {
+    "ribbonIs": "one ribbon with a start line and an end line",
+    "ribbonWidthInPixels": 416,
+    "longTileWidthInPixels": 104,
+    "shortTileWidthInPixels": 52,
+    "topRow": "Ana's row",
+    "topRowTiles": [
+     "long tile",
+     "long tile",
+     "long tile",
+     "long tile"
+    ],
+    "topRowReaches": "at the end line",
+    "bottomRow": "Ben's row",
+    "bottomRowTiles": [
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile"
+    ],
+    "bottomRowReaches": "at the end line"
+   },
+   "missScene": {
+    "ribbonIs": "one ribbon with a start line and an end line",
+    "ribbonWidthInPixels": 416,
+    "longTileWidthInPixels": 104,
+    "shortTileWidthInPixels": 52,
+    "topRow": "Ana's row",
+    "topRowTiles": [
+     "short tile",
+     "short tile",
+     "short tile",
+     "short tile"
+    ],
+    "topRowReaches": "short of the end line",
+    "bottomRow": "Ben's row",
+    "bottomRowTiles": [
+     "long tile",
+     "long tile",
+     "long tile",
+     "long tile"
+    ],
+    "bottomRowReaches": "at the end line"
+   },
+   "spoken": {
+    "answer": "Ana",
+    "misrules": [
+     {
+      "says": "Ben",
+      "because": "thinks a bigger number means a bigger tile, but the smaller tile is the one that fits more times"
+     }
+    ],
+    "choices": [
+     "Ana",
+     "Ben"
+    ]
+   }
+  }
+ ]
+}

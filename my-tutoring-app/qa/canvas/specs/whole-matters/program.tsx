@@ -7,6 +7,9 @@ function Display({ params, lumina }) {
   const first = { wide: num(params.firstWide, 4), parts: num(params.firstParts, 2), shaded: num(params.firstShaded, 1) };
   const mine = { parts: num(params.parts, 4), shaded: num(params.shaded, 1) };
   const start = num(params.startWide, first.wide), MAX = 12;
+  // On later problems the first rectangle sits a few squares to the right, so its edges do not line up with the child's
+  // rectangle: the shaded amount is counted on the square row, not matched by eye.
+  const offset = Math.max(0, Math.min(MAX - first.wide, Number(params.firstOffset) || 0));
   const [wide, setWide] = useState(start);
 
   // The width at which the two shaded amounts match, in squares.
@@ -27,18 +30,19 @@ function Display({ params, lumina }) {
   }, [wide]);
 
   const U = 48, X0 = 52, H = 64, TOP_A = 36, RULER = 114, TOP_B = 160;
-  const strips = (y, w, parts, shaded, fill) => Array.from({ length: parts }, (_, i) => (
-    <rect key={i} x={X0 + (i * w * U) / parts} y={y} width={(w * U) / parts} height={H} fill={i < shaded ? fill : '#1e293b'} stroke="#64748b" strokeWidth="2" />
+  const FX = X0 + offset * U;
+  const strips = (y, w, parts, shaded, fill, x0 = X0) => Array.from({ length: parts }, (_, i) => (
+    <rect key={i} x={x0 + (i * w * U) / parts} y={y} width={(w * U) / parts} height={H} fill={i < shaded ? fill : '#1e293b'} stroke="#64748b" strokeWidth="2" />
   ));
   const drag = ({ x }) => setWide(Math.max(1, Math.min(MAX, Math.round((x - X0) / U))));
 
   return (
-    <Panel title="Stretch the Whole" caption="Drag the blue handle to make your rectangle wider or narrower.">
+    <Panel title="Stretch the Whole" caption="Drag the handle on the right edge to make your rectangle wider or narrower.">
       <svg viewBox="0 0 680 250" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect width="680" height="250" fill="#0f172a" />
-        <text x={X0} y="26" fontSize="16" fill="#cbd5e1">First rectangle</text>
-        {strips(TOP_A, first.wide, first.parts, first.shaded, '#94a3b8')}
-        <rect x={X0} y={TOP_A} width={first.wide * U} height={H} fill="none" stroke="#cbd5e1" strokeWidth="3" />
+        <text x={FX} y="26" fontSize="16" fill="#cbd5e1">First rectangle</text>
+        {strips(TOP_A, first.wide, first.parts, first.shaded, '#94a3b8', FX)}
+        <rect x={FX} y={TOP_A} width={first.wide * U} height={H} fill="none" stroke="#cbd5e1" strokeWidth="3" />
 
         {Array.from({ length: MAX }, (_, i) => (
           <rect key={i} x={X0 + i * U} y={RULER} width={U} height="16" fill="#1e293b" stroke="#475569" strokeWidth="1.5" />

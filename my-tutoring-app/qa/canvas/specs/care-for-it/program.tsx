@@ -182,7 +182,7 @@ function Display({ params, lumina }) {
   </g>;
 
   const home = () => <g>
-    <rect width="340" height={H} fill="#e7e5e4" /><rect x="340" width="340" height={H} fill="#fde68a" />
+    <rect width="340" height={H} fill="#fde68a" /><rect x="340" width="340" height={H} fill="#fde68a" />
     <rect y="420" width={W} height="100" fill="#a8a29e" /><rect x="336" width="8" height={H} fill="#57534e" />
     {/* kitchen */}
     <rect x="20" y="300" width="200" height="120" fill="#94a3b8" /><rect x="20" y="292" width="200" height="12" fill="#cbd5e1" /><rect x="70" y="296" width="70" height="10" rx="3" fill="#64748b" />

@@ -1,0 +1,323 @@
+{
+ "id": "shift-the-places",
+ "title": "Place Chart",
+ "serves": {
+  "grades": [
+   "5"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "times ten moves each digit one place",
+  "summary": "The learner slides digit tiles across a place-value chart to multiply or divide by 10 and 100, which shows that every digit moves one place while the decimal point stays fixed."
+ },
+ "request": {
+  "topic": "Multiplying and dividing by 10 and 100 moves the digits",
+  "grade": "grade 5",
+  "objective": "Recognise that multiplying by ten moves every digit one place to the left and dividing by ten moves every digit one place to the right, with the decimal point fixed: slide a number's digit tiles on a place-value chart to show the product or quotient and say the new number (4.NBT.A.1, 5.NBT.A.2)."
+ },
+ "source": "// Shift the places (4.NBT.A.1, 5.NBT.A.2). A place-value chart from thousands to thousandths with a fixed decimal\n// point. The starting number's digits sit as tiles in their places. The child moves all the digit tiles together one\n// place left or right per tap; the point never moves. The child cannot add a tile: a 0 shows only where it holds a\n// place between the last digit and the point (250) or between the point and the first digit (0.25), and is drawn\n// from the tiles' position, never placed. The digits' place is the thing the rule is about, so it is what the child\n// changes. Say and show: the new number is one sayable value.\nfunction Display({ params, lumina }) {\n  const start = String(params.start ?? '2.5');\n  const op = params.op === 'divide' ? 'divide' : 'times';\n  const power = Number(params.places) || 1;\n  const TOP = 3, BOTTOM = -3; // thousands .. thousandths\n\n  // The starting number as its significant digits and the place of the first one (10^lead).\n  const raw = start.replace('.', ''), intLen = start.includes('.') ? start.indexOf('.') : start.length;\n  const lz = raw.length - raw.replace(/^0+/, '').length;\n  const digits = raw.replace(/^0+/, '').replace(/0+$/, '') || '0';\n  const lead0 = intLen - 1 - lz;\n\n  // The number the tiles show when the first digit is in place 10^lead.\n  const written = lead => {\n    const low = lead - digits.length + 1, hi = Math.max(lead, 0), lo = Math.min(low, 0);\n    let s = '';\n    for (let e = hi; e >= lo; e--) {\n      s += e <= lead && e >= low ? digits[lead - e] : '0';\n      if (e === 0 && lo < 0) s += '.';\n    }\n    return s;\n  };\n\n  const [shift, setShift] = useState(0); // places moved left; negative is right\n  const lead = lead0 + shift, low = lead - digits.length + 1;\n  const need = op === 'times' ? power : -power;\n\n  useEffect(() => {\n    const key = written(lead0 + need);\n    const misrules = [\n      // Times ten as \"write a zero on the end\": 2.5 becomes 2.50. On a whole number this is right, so it is filtered.\n      op === 'times' ? { says: start + '0'.repeat(power), because: 'wrote a zero on the end instead of moving the digits; after the point that leaves the number the same' } : null,\n      { says: Number(written(lead0 - need)), because: op === 'times' ? 'moved the digits the wrong way: to the right, as for dividing' : 'moved the digits the wrong way: to the left, as for multiplying' },\n      power > 1 ? { says: Number(written(lead0 + Math.sign(need))), because: 'moved the digits only one place for ' + (op === 'times' ? 'times' : 'divided by') + ' one hundred' } : null,\n    ].filter((m, i, all) => m && Number(m.says) !== Number(key) && all.findIndex(x => x && String(x.says) === String(m.says)) === i);\n    lumina.answer(Number(key), misrules);\n  }, []);\n\n  const NAMES = { 3: 'thousands', 2: 'hundreds', 1: 'tens', 0: 'ones', '-1': 'tenths', '-2': 'hundredths', '-3': 'thousandths' };\n  const tileAt = e => {\n    if (e <= lead && e >= low) return digits[lead - e];\n    if ((e < low && e >= 0) || (e > lead && e <= 0)) return '0';\n    return '';\n  };\n  useEffect(() => {\n    lumina.goal(shift === need);\n    const places = {};\n    for (let e = TOP; e >= BOTTOM; e--) if (tileAt(e)) places[NAMES[e]] = tileAt(e);\n    lumina.scene({ startingNumber: start, digitTilesByPlace: places, decimalPointBetween: 'ones and tenths' });\n  }, [shift]);\n\n  // Layout: seven place columns and a narrow column for the point between ones and tenths.\n  const X0 = 20, CW = 88, PW = 24, HY = 22, HH = 40, BY = 70, BH = 96;\n  const colX = e => X0 + (e >= 0 ? (TOP - e) * CW : (TOP + 1) * CW + PW + (-e - 1) * CW);\n  const pointX = X0 + (TOP + 1) * CW + PW / 2;\n  const canLeft = lead + 1 <= TOP, canRight = low - 1 >= BOTTOM;\n\n  const tile = (key, x, ch, moving) => (\n    <g key={key} style={{ transform: 'translate(' + x + 'px, 0px)', transition: moving ? 'transform 220ms ease-out' : 'none' }}>\n      <rect x={(CW - 64) / 2} y={BY + (BH - 64) / 2} width=\"64\" height=\"64\" rx=\"12\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n      <text x={CW / 2} y={BY + BH / 2 + 12} textAnchor=\"middle\" fontSize=\"34\" fontWeight=\"600\" fill=\"#e2e8f0\">{ch}</text>\n    </g>\n  );\n  const arrow = (id, x, dir, act, can) => (\n    <g id={id} onPointerDown={can ? act : undefined} style={{ cursor: can ? 'pointer' : 'default' }} opacity={can ? 1 : 0.35}>\n      <circle cx={x} cy={236} r=\"27\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n      <path d={dir < 0 ? `M ${x + 8} 222 L ${x - 10} 236 L ${x + 8} 250 Z` : `M ${x - 8} 222 L ${x + 10} 236 L ${x - 8} 250 Z`} fill=\"#e2e8f0\" />\n    </g>\n  );\n  const places = [];\n  for (let e = TOP; e >= BOTTOM; e--) places.push(e);\n\n  return (\n    <Panel title=\"Place Chart\" caption=\"Tap an arrow to move every digit one place left or right.\">\n      <svg viewBox=\"0 0 680 280\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"280\" fill=\"#0f172a\" />\n        {places.map(e => (\n          <g key={'col' + e}>\n            <rect x={colX(e) + 2} y={HY} width={CW - 4} height={HH} rx=\"8\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"1.5\" />\n            <text x={colX(e) + CW / 2} y={HY + HH / 2 + 5} textAnchor=\"middle\" fontSize=\"13.5\" fill=\"#cbd5e1\">{NAMES[e]}</text>\n            <rect x={colX(e) + 2} y={BY} width={CW - 4} height={BH} rx=\"10\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"1.5\" strokeDasharray=\"6 5\" />\n          </g>\n        ))}\n        <circle cx={pointX} cy={BY + BH / 2 + 22} r=\"7\" fill=\"#e2e8f0\" />\n        {Array.from(digits).map((ch, i) => tile('d' + i, colX(lead - i), ch, true))}\n        {places.filter(e => (e < low && e >= 0) || (e > lead && e <= 0)).map(e => tile('z' + e, colX(e), '0', false))}\n        {arrow('shift-left', 276, -1, () => setShift(s => s + 1), canLeft)}\n        <text x=\"340\" y=\"241\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#cbd5e1\">move</text>\n        {arrow('shift-right', 404, 1, () => setShift(s => s - 1), canRight)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "start": "25",
+    "op": "times",
+    "places": 1
+   },
+   "ask": "Multiply 25 by 10. What number do you get?",
+   "goal": "The tiles show 250: every digit moved one place to the left, and a 0 holds the ones place.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#shift-left"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shift-right"
+    }
+   ],
+   "scene": {
+    "startingNumber": "25",
+    "digitTilesByPlace": {
+     "tens": "2",
+     "ones": "5"
+    },
+    "decimalPointBetween": "ones and tenths"
+   },
+   "proofScene": {
+    "startingNumber": "25",
+    "digitTilesByPlace": {
+     "hundreds": "2",
+     "tens": "5",
+     "ones": "0"
+    },
+    "decimalPointBetween": "ones and tenths"
+   },
+   "missScene": {
+    "startingNumber": "25",
+    "digitTilesByPlace": {
+     "ones": "2",
+     "tenths": "5"
+    },
+    "decimalPointBetween": "ones and tenths"
+   },
+   "spoken": {
+    "answer": 250,
+    "misrules": [
+     {
+      "says": 2.5,
+      "because": "moved the digits the wrong way: to the right, as for dividing"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": "2.5",
+    "op": "times",
+    "places": 1
+   },
+   "ask": "Multiply 2.5 by 10. What number do you get?",
+   "goal": "The tiles show 25: every digit moved one place to the left, not 2.50.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#shift-left"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shift-right"
+    }
+   ],
+   "scene": {
+    "startingNumber": "2.5",
+    "digitTilesByPlace": {
+     "ones": "2",
+     "tenths": "5"
+    },
+    "decimalPointBetween": "ones and tenths"
+   },
+   "proofScene": {
+    "startingNumber": "2.5",
+    "digitTilesByPlace": {
+     "tens": "2",
+     "ones": "5"
+    },
+    "decimalPointBetween": "ones and tenths"
+   },
+   "missScene": {
+    "startingNumber": "2.5",
+    "digitTilesByPlace": {
+     "ones": "0",
+     "tenths": "2",
+     "hundredths": "5"
+    },
+    "decimalPointBetween": "ones and tenths"
+   },
+   "spoken": {
+    "answer": 25,
+    "misrules": [
+     {
+      "says": "2.50",
+      "because": "wrote a zero on the end instead of moving the digits; after the point that leaves the number the same"
+     },
+     {
+      "says": 0.25,
+      "because": "moved the digits the wrong way: to the right, as for dividing"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": "0.25",
+    "op": "times",
+    "places": 1
+   },
+   "ask": "Multiply 0.25 by 10. What number do you get?",
+   "goal": "The tiles show 2.5: every digit moved one place to the left.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#shift-left"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shift-right"
+    }
+   ],
+   "scene": {
+    "startingNumber": "0.25",
+    "digitTilesByPlace": {
+     "ones": "0",
+     "tenths": "2",
+     "hundredths": "5"
+    },
+    "decimalPointBetween": "ones and tenths"
+   },
+   "proofScene": {
+    "startingNumber": "0.25",
+    "digitTilesByPlace": {
+     "ones": "2",
+     "tenths": "5"
+    },
+    "decimalPointBetween": "ones and tenths"
+   },
+   "missScene": {
+    "startingNumber": "0.25",
+    "digitTilesByPlace": {
+     "ones": "0",
+     "tenths": "0",
+     "hundredths": "2",
+     "thousandths": "5"
+    },
+    "decimalPointBetween": "ones and tenths"
+   },
+   "spoken": {
+    "answer": 2.5,
+    "misrules": [
+     {
+      "says": "0.250",
+      "because": "wrote a zero on the end instead of moving the digits; after the point that leaves the number the same"
+     },
+     {
+      "says": 0.025,
+      "because": "moved the digits the wrong way: to the right, as for dividing"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": "250",
+    "op": "divide",
+    "places": 1
+   },
+   "ask": "Divide 250 by 10. What number do you get?",
+   "goal": "The tiles show 25: every digit moved one place to the right.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#shift-right"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shift-left"
+    }
+   ],
+   "scene": {
+    "startingNumber": "250",
+    "digitTilesByPlace": {
+     "hundreds": "2",
+     "tens": "5",
+     "ones": "0"
+    },
+    "decimalPointBetween": "ones and tenths"
+   },
+   "proofScene": {
+    "startingNumber": "250",
+    "digitTilesByPlace": {
+     "tens": "2",
+     "ones": "5"
+    },
+    "decimalPointBetween": "ones and tenths"
+   },
+   "missScene": {
+    "startingNumber": "250",
+    "digitTilesByPlace": {
+     "thousands": "2",
+     "hundreds": "5",
+     "tens": "0",
+     "ones": "0"
+    },
+    "decimalPointBetween": "ones and tenths"
+   },
+   "spoken": {
+    "answer": 25,
+    "misrules": [
+     {
+      "says": 2500,
+      "because": "moved the digits the wrong way: to the left, as for multiplying"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": "3.4",
+    "op": "times",
+    "places": 2
+   },
+   "ask": "Multiply 3.4 by 100. What number do you get?",
+   "goal": "The tiles show 340: every digit moved two places to the left, one for each ten.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#shift-left",
+     "shot": "one-place"
+    },
+    {
+     "do": "click",
+     "target": "#shift-left"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shift-left"
+    }
+   ],
+   "scene": {
+    "startingNumber": "3.4",
+    "digitTilesByPlace": {
+     "ones": "3",
+     "tenths": "4"
+    },
+    "decimalPointBetween": "ones and tenths"
+   },
+   "proofScene": {
+    "startingNumber": "3.4",
+    "digitTilesByPlace": {
+     "hundreds": "3",
+     "tens": "4",
+     "ones": "0"
+    },
+    "decimalPointBetween": "ones and tenths"
+   },
+   "missScene": {
+    "startingNumber": "3.4",
+    "digitTilesByPlace": {
+     "tens": "3",
+     "ones": "4"
+    },
+    "decimalPointBetween": "ones and tenths"
+   },
+   "spoken": {
+    "answer": 340,
+    "misrules": [
+     {
+      "says": "3.400",
+      "because": "wrote a zero on the end instead of moving the digits; after the point that leaves the number the same"
+     },
+     {
+      "says": 0.034,
+      "because": "moved the digits the wrong way: to the right, as for dividing"
+     },
+     {
+      "says": 34,
+      "because": "moved the digits only one place for times one hundred"
+     }
+    ]
+   }
+  }
+ ]
+}

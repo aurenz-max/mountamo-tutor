@@ -1,0 +1,680 @@
+{
+ "id": "last-number",
+ "title": "Count and Move",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "count"
+  ],
+  "mechanism": "the last number counted says how many",
+  "summary": "The learner moves each object to a shelf while counting it, which shows that the last number said tells how many objects there are."
+ },
+ "request": {
+  "topic": "The last number counted tells how many",
+  "grade": "kindergarten",
+  "objective": "When counting objects, say the number names in order pairing each object with one name, and understand that the last number name said tells the number of objects counted (K.CC.B.4a, K.CC.B.4b)."
+ },
+ "source": "// Last number (K.CC.B.4b). A few things sit on a table (scattered, in one row, or in two rows). The child counts them\n// by dragging each one onto the shelf below, one at a time; nothing on screen is ever numbered. Then the child says how\n// many. The rule: the last number counted says how many.\n// Say and show: the count is one sayable number, the same whatever the child does. Check judges that every thing was\n// moved onto the shelf (and, on a row with a pointing hand, moved in order from the hand's end), so a tap moves\n// nothing and tapping every thing never meets the goal.\nfunction Display({ params, lumina }) {\n  const n = Math.max(1, Math.min(10, Number(params.n) || 3));\n  const thing = String(params.thing || '🍎');\n  const name = String(params.name || 'things');\n  const layout = ['scatter', 'row', 'rows'].includes(params.layout) ? params.layout : 'scatter';\n  const seed = Number(params.seed) || 1;\n  const start = params.start === 'left' || params.start === 'right' ? params.start : '';\n  const [order, setOrder] = useState([]);\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  // Where each thing sits on the table.\n  const FY = 16;\n  const FH = layout === 'row' ? 120 : layout === 'rows' ? 200 : n <= 3 ? 180 : 260;\n  const home = useMemo(() => {\n    if (layout === 'row') {\n      const gap = n > 1 ? Math.min(84, 440 / (n - 1)) : 84, x0 = 340 - ((n - 1) * gap) / 2;\n      return Array.from({ length: n }, (_, i) => ({ x: x0 + i * gap, y: FY + FH / 2 }));\n    }\n    if (layout === 'rows') {\n      const per = Math.ceil(n / 2), gap = 96, x0 = 340 - ((per - 1) * gap) / 2;\n      return Array.from({ length: n }, (_, i) => ({ x: x0 + (i % per) * gap, y: FY + 54 + Math.floor(i / per) * 92 }));\n    }\n    let s = (seed * 2654435761) >>> 0 || 1;\n    const rand = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);\n    const pts = [];\n    for (let tries = 0; pts.length < n && tries < 2000; tries++) {\n      const p = { x: 70 + rand() * 540, y: FY + 44 + rand() * (FH - 88) };\n      if (pts.every(q => Math.hypot(q.x - p.x, q.y - p.y) > 92)) pts.push(p);\n    }\n    while (pts.length < n) pts.push({ x: 70 + (pts.length % 7) * 90, y: FY + 44 + Math.floor(pts.length / 7) * 90 });\n    return pts;\n  }, [n, layout, seed]);\n\n  const SHELF = { x: 20, y: FY + FH + 20, w: 640, h: 88 };\n  const H = SHELF.y + SHELF.h + 16;\n  const path = start === 'right' ? home.map((_, i) => n - 1 - i) : home.map((_, i) => i);\n\n  useEffect(() => {\n    const misrules = [\n      { says: n + 1, because: 'said the number after the last one counted' },\n      layout === 'rows' && n > 2 ? { says: Math.ceil(n / 2), because: 'counted only one row' } : null,\n    ].filter((m, k, all) => m && m.says !== n && all.findIndex(x => x && x.says === m.says) === k);\n    lumina.answer(n, misrules);\n  }, []);\n\n  const rowPlace = i => {\n    const fromLeft = i + 1;\n    const words = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];\n    return words[fromLeft - 1] + ' from the left';\n  };\n  useEffect(() => {\n    const inOrder = !start || order.every((id, k) => id === path[k]);\n    lumina.goal(order.length === n && inOrder);\n    const where = layout === 'row'\n      ? 'in one row on the table' + (start ? ', a hand points at the ' + start + ' end of the row' : ', no hand')\n      : layout === 'rows' ? 'in two rows on the table, one above the other' : 'scattered over the table';\n    lumina.scene({\n      counting: name,\n      laidOut: where,\n      onShelf: order.length,\n      stillOnTable: order.length === n ? 'none' : 'some',\n      ...(layout === 'row' ? { movedToShelfInThisOrder: order.map(rowPlace) } : {}),\n    });\n  }, [order]);\n\n  const grab = (id, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = svgPoint(svgRef.current, e); setDrag({ id, x: p.x, y: p.y, moved: false }); };\n  const move = e => { if (drag) { const p = svgPoint(svgRef.current, e); setDrag({ ...drag, x: p.x, y: p.y, moved: true }); } };\n  const drop = e => {\n    if (!drag) return;\n    const p = svgPoint(svgRef.current, e), id = drag.id, moved = drag.moved;\n    setDrag(null);\n    if (!moved) return; // a tap moves nothing\n    const onShelf = p.y > SHELF.y - 16 && p.x > SHELF.x - 10 && p.x < SHELF.x + SHELF.w + 10;\n    setOrder(o => (onShelf ? (o.includes(id) ? o : [...o, id]) : o.filter(x => x !== id)));\n  };\n  const at = id => {\n    if (drag && drag.id === id && drag.moved) return { x: drag.x, y: drag.y };\n    const k = order.indexOf(id);\n    return k >= 0 ? { x: SHELF.x + 36 + k * 63, y: SHELF.y + SHELF.h / 2 } : home[id];\n  };\n\n  const ids = home.map((_, i) => i);\n  const drawn = [...ids.filter(i => !(drag && drag.id === i)), ...ids.filter(i => drag && drag.id === i)];\n  const item = i => {\n    const p = at(i), held = drag && drag.id === i;\n    return (\n      <g key={i} id={'thing-' + i} transform={`translate(${p.x}, ${p.y})`} onPointerDown={e => grab(i, e)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>\n        <circle r=\"30\" fill={held ? '#334155' : '#1e293b'} stroke=\"#64748b\" strokeWidth=\"2\" />\n        <text y=\"3\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"38\">{thing}</text>\n      </g>\n    );\n  };\n  const hand = () => {\n    if (layout !== 'row' || !start) return null;\n    const first = home[path[0]];\n    const x = start === 'left' ? first.x - 62 : first.x + 62;\n    return <text x={x} y={first.y + 3} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"40\">{start === 'left' ? '👉' : '👈'}</text>;\n  };\n\n  return (\n    <Panel title=\"Count and Move\" caption=\"Drag each one down to the shelf.\">\n      <svg ref={svgRef} viewBox={`0 0 680 ${H}`} onPointerMove={move} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height={H} fill=\"#0f172a\" />\n        <rect x=\"20\" y={FY} width=\"640\" height={FH} rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <rect id=\"shelf\" x={SHELF.x} y={SHELF.y} width={SHELF.w} height={SHELF.h} rx=\"14\" fill=\"#0f172a\" stroke=\"#475569\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" />\n        {hand()}\n        {drawn.map(item)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "n": 3,
+    "thing": "🍎",
+    "name": "apples",
+    "layout": "scatter",
+    "seed": 3
+   },
+   "ask": "Count the apples. Move each apple to the shelf as you count it. How many apples are there?",
+   "goal": "All three apples are on the shelf, each moved once.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#shelf"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#shelf"
+    }
+   ],
+   "scene": {
+    "counting": "apples",
+    "laidOut": "scattered over the table",
+    "onShelf": 0,
+    "stillOnTable": "some"
+   },
+   "proofScene": {
+    "counting": "apples",
+    "laidOut": "scattered over the table",
+    "onShelf": 3,
+    "stillOnTable": "none"
+   },
+   "missScene": {
+    "counting": "apples",
+    "laidOut": "scattered over the table",
+    "onShelf": 2,
+    "stillOnTable": "some"
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 4,
+      "because": "said the number after the last one counted"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 7,
+    "thing": "🦆",
+    "name": "ducks",
+    "layout": "scatter",
+    "seed": 5
+   },
+   "ask": "Count the ducks. Move each duck to the shelf as you count. How many ducks are there?",
+   "goal": "All seven scattered ducks are on the shelf.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-3",
+     "to": "#shelf",
+     "shot": "half"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-4",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-5",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-6",
+     "to": "#shelf"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-3",
+     "to": "#shelf",
+     "shot": "half"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-4",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-5",
+     "to": "#shelf"
+    }
+   ],
+   "scene": {
+    "counting": "ducks",
+    "laidOut": "scattered over the table",
+    "onShelf": 0,
+    "stillOnTable": "some"
+   },
+   "proofScene": {
+    "counting": "ducks",
+    "laidOut": "scattered over the table",
+    "onShelf": 7,
+    "stillOnTable": "none"
+   },
+   "missScene": {
+    "counting": "ducks",
+    "laidOut": "scattered over the table",
+    "onShelf": 6,
+    "stillOnTable": "some"
+   },
+   "spoken": {
+    "answer": 7,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "said the number after the last one counted"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 5,
+    "thing": "🚗",
+    "name": "cars",
+    "layout": "row"
+   },
+   "ask": "Count the cars. Move each car to the shelf as you count. How many cars are on the table?",
+   "goal": "All five cars in the row are on the shelf.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-3",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-4",
+     "to": "#shelf"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-3",
+     "to": "#shelf"
+    }
+   ],
+   "scene": {
+    "counting": "cars",
+    "laidOut": "in one row on the table, no hand",
+    "onShelf": 0,
+    "stillOnTable": "some",
+    "movedToShelfInThisOrder": []
+   },
+   "proofScene": {
+    "counting": "cars",
+    "laidOut": "in one row on the table, no hand",
+    "onShelf": 5,
+    "stillOnTable": "none",
+    "movedToShelfInThisOrder": [
+     "first from the left",
+     "second from the left",
+     "third from the left",
+     "fourth from the left",
+     "fifth from the left"
+    ]
+   },
+   "missScene": {
+    "counting": "cars",
+    "laidOut": "in one row on the table, no hand",
+    "onShelf": 4,
+    "stillOnTable": "some",
+    "movedToShelfInThisOrder": [
+     "first from the left",
+     "second from the left",
+     "third from the left",
+     "fourth from the left"
+    ]
+   },
+   "spoken": {
+    "answer": 5,
+    "misrules": [
+     {
+      "says": 6,
+      "because": "said the number after the last one counted"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 7,
+    "thing": "🐟",
+    "name": "fish",
+    "layout": "row",
+    "start": "left"
+   },
+   "ask": "Count the fish, starting at the hand. Move each fish to the shelf as you count. How many fish are there?",
+   "goal": "All seven fish are on the shelf, moved in order from the end the hand points at (the left).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-3",
+     "to": "#shelf",
+     "shot": "half"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-4",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-5",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-6",
+     "to": "#shelf"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-3",
+     "to": "#shelf",
+     "shot": "half"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-4",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-5",
+     "to": "#shelf"
+    }
+   ],
+   "scene": {
+    "counting": "fish",
+    "laidOut": "in one row on the table, a hand points at the left end of the row",
+    "onShelf": 0,
+    "stillOnTable": "some",
+    "movedToShelfInThisOrder": []
+   },
+   "proofScene": {
+    "counting": "fish",
+    "laidOut": "in one row on the table, a hand points at the left end of the row",
+    "onShelf": 7,
+    "stillOnTable": "none",
+    "movedToShelfInThisOrder": [
+     "first from the left",
+     "second from the left",
+     "third from the left",
+     "fourth from the left",
+     "fifth from the left",
+     "sixth from the left",
+     "seventh from the left"
+    ]
+   },
+   "missScene": {
+    "counting": "fish",
+    "laidOut": "in one row on the table, a hand points at the left end of the row",
+    "onShelf": 6,
+    "stillOnTable": "some",
+    "movedToShelfInThisOrder": [
+     "first from the left",
+     "second from the left",
+     "third from the left",
+     "fourth from the left",
+     "fifth from the left",
+     "sixth from the left"
+    ]
+   },
+   "spoken": {
+    "answer": 7,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "said the number after the last one counted"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 7,
+    "thing": "🐟",
+    "name": "fish",
+    "layout": "row",
+    "start": "right"
+   },
+   "ask": "The same fish. Now start at the hand on the other end. Count each fish as you move it. How many fish are there now?",
+   "goal": "All seven fish are on the shelf, moved in order from the right end, where the hand points.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thing-6",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-5",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-4",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-3",
+     "to": "#shelf",
+     "shot": "half"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#shelf"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-3",
+     "to": "#shelf",
+     "shot": "half"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-4",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-5",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-6",
+     "to": "#shelf"
+    }
+   ],
+   "scene": {
+    "counting": "fish",
+    "laidOut": "in one row on the table, a hand points at the right end of the row",
+    "onShelf": 0,
+    "stillOnTable": "some",
+    "movedToShelfInThisOrder": []
+   },
+   "proofScene": {
+    "counting": "fish",
+    "laidOut": "in one row on the table, a hand points at the right end of the row",
+    "onShelf": 7,
+    "stillOnTable": "none",
+    "movedToShelfInThisOrder": [
+     "seventh from the left",
+     "sixth from the left",
+     "fifth from the left",
+     "fourth from the left",
+     "third from the left",
+     "second from the left",
+     "first from the left"
+    ]
+   },
+   "missScene": {
+    "counting": "fish",
+    "laidOut": "in one row on the table, a hand points at the right end of the row",
+    "onShelf": 7,
+    "stillOnTable": "none",
+    "movedToShelfInThisOrder": [
+     "first from the left",
+     "second from the left",
+     "third from the left",
+     "fourth from the left",
+     "fifth from the left",
+     "sixth from the left",
+     "seventh from the left"
+    ]
+   },
+   "spoken": {
+    "answer": 7,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "said the number after the last one counted"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 10,
+    "thing": "⚽",
+    "name": "balls",
+    "layout": "rows"
+   },
+   "ask": "Count all the balls in both rows. Move each ball to the shelf as you count. How many balls are there?",
+   "goal": "All ten balls from both rows are on the shelf.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-3",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-4",
+     "to": "#shelf",
+     "shot": "top-row"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-5",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-6",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-7",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-8",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-9",
+     "to": "#shelf"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-3",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-4",
+     "to": "#shelf"
+    }
+   ],
+   "scene": {
+    "counting": "balls",
+    "laidOut": "in two rows on the table, one above the other",
+    "onShelf": 0,
+    "stillOnTable": "some"
+   },
+   "proofScene": {
+    "counting": "balls",
+    "laidOut": "in two rows on the table, one above the other",
+    "onShelf": 10,
+    "stillOnTable": "none"
+   },
+   "missScene": {
+    "counting": "balls",
+    "laidOut": "in two rows on the table, one above the other",
+    "onShelf": 5,
+    "stillOnTable": "some"
+   },
+   "spoken": {
+    "answer": 10,
+    "misrules": [
+     {
+      "says": 11,
+      "because": "said the number after the last one counted"
+     },
+     {
+      "says": 5,
+      "because": "counted only one row"
+     }
+    ]
+   }
+  }
+ ]
+}

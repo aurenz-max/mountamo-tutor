@@ -1,0 +1,771 @@
+{
+ "id": "map-key",
+ "title": "Map Key",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "place",
+   "count"
+  ],
+  "mechanism": "the key says what a symbol means",
+  "summary": "The learner puts key symbols on a map to match a picture and counts places by reading the key, which shows that a map symbol stands for a real thing."
+ },
+ "request": {
+  "topic": "Map symbols and the map key",
+  "grade": "grade 1",
+  "objective": "Use a map key to make and read a simple map: put the key's symbol for each place on the map to match a picture, and count the places of one kind the map shows by reading the key, not by what a symbol looks like; tell when a map with no key cannot be read."
+ },
+ "source": "// Map Key (grades 1-2, social studies). A town map: most of it is already drawn with symbols; one row is our street,\n// and its plots are empty. Above the map is a picture of our street (the same five places, left to right). The child\n// drags symbols from the key onto the street's plots so the map matches the picture, then says how many schools the\n// WHOLE map shows. The schools already on the map can only be found through the key: one key symbol is drawn like a\n// little schoolhouse (a building with a flag) and the key may say it means a library. A child who reads a symbol as a\n// picture of how the thing looks counts the schoolhouse shapes. On the last problem the map has no key (a tray of\n// bare symbols): the street is made with one symbol per kind of place, and the count cannot be told.\n// params.things: the street, left to right ('school' | 'house' | 'library' | 'store'); params.street: the map row\n// that is our street (0 top .. 2 bottom); params.rows: the other rows, each 5 cells of a shape name or null;\n// params.key: [{ shape, thing }] or null for a map with no key; params.tray: the bare symbols when there is no key.\nfunction Display({ params, lumina }) {\n  const COLS = 5, ROWS = 3;\n  const PLACES = {\n    school: { pic: '🏫', name: 'school' }, house: { pic: '🏠', name: 'house' },\n    library: { pic: '🏛️', name: 'library' }, store: { pic: '🏪', name: 'store' },\n  };\n  const SHAPES = ['star', 'square', 'circle', 'schoolhouse', 'triangle'];\n  const things = (Array.isArray(params.things) ? params.things : ['school', 'house', 'house', 'school', 'house'])\n    .slice(0, COLS).map(t => (PLACES[t] ? t : 'house'));\n  const street = Math.max(0, Math.min(ROWS - 1, Number(params.street) || 0));\n  const rowsIn = Array.isArray(params.rows) ? params.rows : [['star', null, 'square', null, null], [null, 'square', null, null, 'square']];\n  const key = Array.isArray(params.key) ? params.key.filter(k => SHAPES.includes(k.shape) && PLACES[k.thing]) : null;\n  const tray = key ? key.map(k => k.shape) : (Array.isArray(params.tray) ? params.tray : ['star', 'square', 'circle', 'schoolhouse']).filter(s => SHAPES.includes(s));\n  // The map's rows: the street row is the child's; the others are already drawn.\n  const grid = Array.from({ length: ROWS }, (_, r) => r === street ? null\n    : Array.from({ length: COLS }, (_, c) => { const row = rowsIn[r < street ? r : r - 1] || []; return SHAPES.includes(row[c]) ? row[c] : null; }));\n  const shapeFor = thing => (key ? (key.find(k => k.thing === thing) || {}).shape || null : null);\n\n  const [placed, setPlaced] = useState(() => Array(COLS).fill(null));\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  // ---- the said answer, from params only ----\n  const WORD = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];\n  const CHOICES = ['one', 'two', 'three', \"can't tell\"];\n  const drawn = grid.flatMap(row => row || []);\n  const streetSchools = things.filter(t => t === 'school').length;\n  useEffect(() => {\n    let answer, misrules;\n    if (!key) {\n      answer = \"can't tell\";\n      misrules = [\n        { says: WORD[drawn.filter(s => s === 'schoolhouse').length], because: 'counted the symbols shaped like a school building, but this map has no key to say what any symbol means' },\n        { says: WORD[streetSchools], because: 'counted the schools in the picture of the street, not the schools the whole map shows' },\n      ];\n    } else {\n      const schoolShape = shapeFor('school');\n      answer = WORD[drawn.filter(s => s === schoolShape).length + streetSchools];\n      const lookAlike = drawn.filter(s => s === 'schoolhouse').length + things.filter(t => shapeFor(t) === 'schoolhouse').length;\n      misrules = [\n        { says: WORD[lookAlike], because: 'counted the symbols that look like a school building, not the symbol the key says means school' },\n        { says: WORD[streetSchools], because: 'counted only the schools in the picture of the street, not the ones already on the map' },\n      ];\n    }\n    misrules = misrules.filter((m, i, all) => CHOICES.includes(m.says) && m.says !== answer && all.findIndex(x => x.says === m.says) === i);\n    lumina.answer(answer, misrules, CHOICES);\n  }, []);\n\n  // ---- the goal: the street on the map matches the picture ----\n  const goalMet = key\n    ? things.every((t, c) => placed[c] === shapeFor(t))\n    : placed.every(s => s) && things.every((t, c) => things.every((u, d) => (t === u) === (placed[c] === placed[d])));\n  const ROW_NAME = ['top row', 'middle row', 'bottom row'];\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      picture: 'our street, left to right: ' + things.map(t => PLACES[t].name).join(', '),\n      map: grid.map((row, r) => ROW_NAME[r] + ': ' + (row\n        ? row.map(s => s || 'blank').join(', ')\n        : 'our street, plots left to right: ' + placed.map(s => s || 'empty').join(', '))),\n      key: key ? key.map(k => k.shape + ' = ' + PLACES[k.thing].name) : 'this map has no key; the symbols tray is: ' + tray.join(', '),\n    });\n  }, [placed, goalMet]);\n\n  // ---- layout ----\n  const W = 680, CELL = 80, MX = 40, MY = 168, PY = 20, H = MY + ROWS * CELL + 22;\n  const KX = 466, KW = 196;\n  const colX = c => MX + c * CELL + CELL / 2;\n  const plotY = r => MY + r * CELL + 34;\n\n  const symbol = (shape, size) => {\n    const s = size / 2, st = { stroke: '#0f172a', strokeWidth: 2 };\n    if (shape === 'star') {\n      const pts = Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? s * 0.45 : s; return (Math.cos(a) * rr).toFixed(1) + ',' + (Math.sin(a) * rr).toFixed(1); }).join(' ');\n      return <polygon points={pts} fill=\"#facc15\" {...st} />;\n    }\n    if (shape === 'circle') return <circle r={s * 0.8} fill=\"#ef4444\" {...st} />;\n    if (shape === 'triangle') return <path d={`M 0 ${-s * 0.85} L ${s * 0.85} ${s * 0.7} L ${-s * 0.85} ${s * 0.7} Z`} fill=\"#22c55e\" {...st} />;\n    if (shape === 'schoolhouse') return <g>\n      <line x1={0} y1={-s * 0.55} x2={0} y2={-s * 1.05} stroke=\"#0f172a\" strokeWidth=\"2\" />\n      <path d={`M 0 ${-s * 1.05} L ${s * 0.5} ${-s * 0.92} L 0 ${-s * 0.78} Z`} fill=\"#ef4444\" stroke=\"#0f172a\" strokeWidth=\"1.5\" />\n      <path d={`M ${-s * 0.8} ${s * 0.75} L ${-s * 0.8} ${-s * 0.1} L 0 ${-s * 0.6} L ${s * 0.8} ${-s * 0.1} L ${s * 0.8} ${s * 0.75} Z`} fill=\"#b45309\" {...st} />\n      <rect x={-s * 0.18} y={s * 0.25} width={s * 0.36} height={s * 0.5} fill=\"#451a03\" />\n      <rect x={-s * 0.6} y={s * 0.02} width={s * 0.26} height={s * 0.24} fill=\"#fde68a\" />\n      <rect x={s * 0.34} y={s * 0.02} width={s * 0.26} height={s * 0.24} fill=\"#fde68a\" />\n    </g>;\n    return <rect x={-s * 0.75} y={-s * 0.75} width={s * 1.5} height={s * 1.5} rx=\"3\" fill=\"#3b82f6\" {...st} />;\n  };\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (d, e) => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); setDrag(d); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const plotAt = p => {\n    const top = MY + street * CELL;\n    if (p.y < top - 6 || p.y > top + CELL + 6 || p.x < MX || p.x > MX + COLS * CELL) return null;\n    return Math.min(COLS - 1, Math.floor((p.x - MX) / CELL));\n  };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), d = drag, c = plotAt(p);\n    setDrag(null);\n    setPlaced(list => {\n      const next = list.slice();\n      if (d.from === 'placed') next[d.col] = null;\n      if (c !== null) next[c] = d.shape;\n      return next;\n    });\n  };\n  const dragProps = d => ({ style: { cursor: 'grab', touchAction: 'none' }, onPointerDown: e => grab(d, e), onPointerUp: onUp, onPointerCancel: () => setDrag(null) });\n\n  // the picture of our street: the same five places, over a road, lined up with the map's columns\n  const picture = () => <g>\n    <rect x={MX - 16} y={PY} width={COLS * CELL + 32} height=\"118\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n    <text x={MX} y={PY + 24} fontSize=\"16\" fill=\"#cbd5e1\">Our street</text>\n    <rect x={MX - 4} y={PY + 88} width={COLS * CELL + 8} height=\"18\" fill=\"#57534e\" />\n    <line x1={MX} y1={PY + 97} x2={MX + COLS * CELL} y2={PY + 97} stroke=\"#facc15\" strokeWidth=\"2\" strokeDasharray=\"10 8\" />\n    {things.map((t, c) => <text key={c} x={colX(c)} y={PY + 64} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"44\">{PLACES[t].pic}</text>)}\n  </g>;\n\n  // the map: paper, a road under each row, symbols already drawn, our street's plots dashed\n  const map = () => <g>\n    <text x={MX} y={MY - 10} fontSize=\"16\" fill=\"#cbd5e1\">Map</text>\n    <rect x={MX} y={MY} width={COLS * CELL} height={ROWS * CELL} rx=\"6\" fill=\"#e7e5e4\" stroke=\"#f8fafc\" strokeWidth=\"3\" />\n    {Array.from({ length: ROWS }, (_, r) => <rect key={'road' + r} x={MX + 3} y={MY + r * CELL + 68} width={COLS * CELL - 6} height=\"9\" fill=\"#a8a29e\" />)}\n    {grid.map((row, r) => row\n      ? row.map((s, c) => s ? <g key={r + '-' + c} transform={`translate(${colX(c)}, ${plotY(r)})`}>{symbol(s, 40)}</g> : null)\n      : Array.from({ length: COLS }, (_, c) => <rect key={'plot' + c} id={'plot-' + c} x={colX(c) - 30} y={plotY(r) - 30} width=\"60\" height=\"60\" rx=\"8\"\n        fill=\"#f5f5f4\" stroke=\"#64748b\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" />))}\n  </g>;\n\n  // the key (or, with no key, a tray of bare symbols)\n  const n = tray.length, rowH = Math.min(68, (ROWS * CELL - 34) / Math.max(1, n));\n  const keyPanel = () => <g>\n    <rect x={KX} y={MY - 30} width={KW} height={ROWS * CELL + 30} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n    <text x={KX + 16} y={MY - 6} fontSize=\"18\" fontWeight=\"600\" fill=\"#e2e8f0\">{key ? 'Key' : 'Symbols'}</text>\n    {tray.map((shape, i) => {\n      const y = key ? MY + 18 + i * rowH + rowH / 2 : MY + 60 + Math.floor(i / 2) * 96;\n      const sx = key ? KX + 44 : KX + 54 + (i % 2) * 88, k = key && key[i];\n      return <g key={shape}>\n        <g id={'key-' + shape} transform={`translate(${sx}, ${y})`} {...dragProps({ from: 'key', shape })}>\n          <rect x=\"-26\" y=\"-26\" width=\"52\" height=\"52\" rx=\"10\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />{symbol(shape, 36)}</g>\n        {k && <g>\n          <text x={KX + 88} y={y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"20\" fill=\"#94a3b8\">=</text>\n          <text x={KX + 126} y={y - 8} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"32\">{PLACES[k.thing].pic}</text>\n          <text x={KX + 126} y={y + 22} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"15\" fill=\"#cbd5e1\">{PLACES[k.thing].name}</text>\n        </g>}\n      </g>;\n    })}\n  </g>;\n\n  const placedSymbols = () => placed.map((s, c) => {\n    if (!s) return null;\n    const held = drag && drag.from === 'placed' && drag.col === c && drag.x !== undefined;\n    const p = held ? { x: drag.x, y: drag.y } : { x: colX(c), y: plotY(street) };\n    return <g key={'placed' + c + s} id={'placed-' + c} transform={`translate(${p.x}, ${p.y})`} {...dragProps({ from: 'placed', col: c, shape: s })}>\n      <rect x=\"-27\" y=\"-27\" width=\"54\" height=\"54\" fill=\"transparent\" />{symbol(s, 40)}</g>;\n  });\n  const heldKey = () => (drag && drag.from === 'key' && drag.x !== undefined\n    ? <g transform={`translate(${drag.x}, ${drag.y})`} style={{ pointerEvents: 'none' }}>{symbol(drag.shape, 40)}</g> : null);\n\n  return (\n    <Panel title=\"Map Key\" caption=\"Drag a symbol onto a dashed plot on the map. Drag it off the map to take it away.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {picture()}\n        {map()}\n        {keyPanel()}\n        {placedSymbols()}\n        {heldKey()}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "street": 2,
+    "things": [
+     "school",
+     "house",
+     "house",
+     "school",
+     "house"
+    ],
+    "rows": [
+     [
+      "square",
+      null,
+      "star",
+      null,
+      "square"
+     ],
+     [
+      null,
+      "square",
+      null,
+      null,
+      null
+     ]
+    ],
+    "key": [
+     {
+      "shape": "square",
+      "thing": "house"
+     },
+     {
+      "shape": "star",
+      "thing": "school"
+     }
+    ]
+   },
+   "ask": "Put symbols on our street on the map to match the picture. How many schools does the whole map show: one, two, three, or can't tell?",
+   "goal": "Our street (bottom row) reads star, square, square, star, square. The map shows three schools: the drawn star and the two on our street.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#key-star",
+     "to": "#plot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-2",
+     "shot": "half"
+    },
+    {
+     "do": "drag",
+     "target": "#key-star",
+     "to": "#plot-3"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#key-star",
+     "to": "#plot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#key-star",
+     "to": "#plot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-3"
+    },
+    {
+     "do": "drag",
+     "target": "#key-star",
+     "to": "#plot-4"
+    }
+   ],
+   "scene": {
+    "picture": "our street, left to right: school, house, house, school, house",
+    "map": [
+     "top row: square, blank, star, blank, square",
+     "middle row: blank, square, blank, blank, blank",
+     "bottom row: our street, plots left to right: empty, empty, empty, empty, empty"
+    ],
+    "key": [
+     "square = house",
+     "star = school"
+    ]
+   },
+   "proofScene": {
+    "picture": "our street, left to right: school, house, house, school, house",
+    "map": [
+     "top row: square, blank, star, blank, square",
+     "middle row: blank, square, blank, blank, blank",
+     "bottom row: our street, plots left to right: star, square, square, star, square"
+    ],
+    "key": [
+     "square = house",
+     "star = school"
+    ]
+   },
+   "missScene": {
+    "picture": "our street, left to right: school, house, house, school, house",
+    "map": [
+     "top row: square, blank, star, blank, square",
+     "middle row: blank, square, blank, blank, blank",
+     "bottom row: our street, plots left to right: square, star, star, square, star"
+    ],
+    "key": [
+     "square = house",
+     "star = school"
+    ]
+   },
+   "spoken": {
+    "answer": "three",
+    "misrules": [
+     {
+      "says": "two",
+      "because": "counted only the schools in the picture of the street, not the ones already on the map"
+     }
+    ],
+    "choices": [
+     "one",
+     "two",
+     "three",
+     "can't tell"
+    ]
+   }
+  },
+  {
+   "params": {
+    "street": 0,
+    "things": [
+     "house",
+     "school",
+     "library",
+     "house",
+     "house"
+    ],
+    "rows": [
+     [
+      "schoolhouse",
+      null,
+      "square",
+      null,
+      "circle"
+     ],
+     [
+      null,
+      "square",
+      null,
+      "schoolhouse",
+      null
+     ]
+    ],
+    "key": [
+     {
+      "shape": "schoolhouse",
+      "thing": "library"
+     },
+     {
+      "shape": "square",
+      "thing": "house"
+     },
+     {
+      "shape": "circle",
+      "thing": "school"
+     }
+    ]
+   },
+   "ask": "Put symbols on our street on the map to match the picture. How many schools does the whole map show: one, two, three, or can't tell?",
+   "goal": "Our street (top row) reads square, circle, schoolhouse, square, square. The map shows two schools: the drawn circle and the circle on our street; the schoolhouse shapes are libraries.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#key-circle",
+     "to": "#plot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#key-schoolhouse",
+     "to": "#plot-2",
+     "shot": "half"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-3"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#key-schoolhouse",
+     "to": "#plot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#key-circle",
+     "to": "#plot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-3"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-4"
+    }
+   ],
+   "scene": {
+    "picture": "our street, left to right: house, school, library, house, house",
+    "map": [
+     "top row: our street, plots left to right: empty, empty, empty, empty, empty",
+     "middle row: schoolhouse, blank, square, blank, circle",
+     "bottom row: blank, square, blank, schoolhouse, blank"
+    ],
+    "key": [
+     "schoolhouse = library",
+     "square = house",
+     "circle = school"
+    ]
+   },
+   "proofScene": {
+    "picture": "our street, left to right: house, school, library, house, house",
+    "map": [
+     "top row: our street, plots left to right: square, circle, schoolhouse, square, square",
+     "middle row: schoolhouse, blank, square, blank, circle",
+     "bottom row: blank, square, blank, schoolhouse, blank"
+    ],
+    "key": [
+     "schoolhouse = library",
+     "square = house",
+     "circle = school"
+    ]
+   },
+   "missScene": {
+    "picture": "our street, left to right: house, school, library, house, house",
+    "map": [
+     "top row: our street, plots left to right: square, schoolhouse, circle, square, square",
+     "middle row: schoolhouse, blank, square, blank, circle",
+     "bottom row: blank, square, blank, schoolhouse, blank"
+    ],
+    "key": [
+     "schoolhouse = library",
+     "square = house",
+     "circle = school"
+    ]
+   },
+   "spoken": {
+    "answer": "two",
+    "misrules": [
+     {
+      "says": "three",
+      "because": "counted the symbols that look like a school building, not the symbol the key says means school"
+     },
+     {
+      "says": "one",
+      "because": "counted only the schools in the picture of the street, not the ones already on the map"
+     }
+    ],
+    "choices": [
+     "one",
+     "two",
+     "three",
+     "can't tell"
+    ]
+   }
+  },
+  {
+   "params": {
+    "street": 1,
+    "things": [
+     "school",
+     "house",
+     "library",
+     "house",
+     "house"
+    ],
+    "rows": [
+     [
+      null,
+      "schoolhouse",
+      null,
+      "square",
+      null
+     ],
+     [
+      "square",
+      null,
+      null,
+      "schoolhouse",
+      "square"
+     ]
+    ],
+    "key": [
+     {
+      "shape": "star",
+      "thing": "library"
+     },
+     {
+      "shape": "schoolhouse",
+      "thing": "school"
+     },
+     {
+      "shape": "square",
+      "thing": "house"
+     }
+    ]
+   },
+   "ask": "Put symbols on our street on the map to match the picture. How many schools does the whole map show: one, two, three, or can't tell?",
+   "goal": "Our street (middle row) reads schoolhouse, square, star, square, square. The map shows three schools: the two drawn schoolhouses and the one on our street.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#key-schoolhouse",
+     "to": "#plot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#key-star",
+     "to": "#plot-2",
+     "shot": "half"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-3"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#key-star",
+     "to": "#plot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#key-schoolhouse",
+     "to": "#plot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-3"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-4"
+    }
+   ],
+   "scene": {
+    "picture": "our street, left to right: school, house, library, house, house",
+    "map": [
+     "top row: blank, schoolhouse, blank, square, blank",
+     "middle row: our street, plots left to right: empty, empty, empty, empty, empty",
+     "bottom row: square, blank, blank, schoolhouse, square"
+    ],
+    "key": [
+     "star = library",
+     "schoolhouse = school",
+     "square = house"
+    ]
+   },
+   "proofScene": {
+    "picture": "our street, left to right: school, house, library, house, house",
+    "map": [
+     "top row: blank, schoolhouse, blank, square, blank",
+     "middle row: our street, plots left to right: schoolhouse, square, star, square, square",
+     "bottom row: square, blank, blank, schoolhouse, square"
+    ],
+    "key": [
+     "star = library",
+     "schoolhouse = school",
+     "square = house"
+    ]
+   },
+   "missScene": {
+    "picture": "our street, left to right: school, house, library, house, house",
+    "map": [
+     "top row: blank, schoolhouse, blank, square, blank",
+     "middle row: our street, plots left to right: star, square, schoolhouse, square, square",
+     "bottom row: square, blank, blank, schoolhouse, square"
+    ],
+    "key": [
+     "star = library",
+     "schoolhouse = school",
+     "square = house"
+    ]
+   },
+   "spoken": {
+    "answer": "three",
+    "misrules": [
+     {
+      "says": "one",
+      "because": "counted only the schools in the picture of the street, not the ones already on the map"
+     }
+    ],
+    "choices": [
+     "one",
+     "two",
+     "three",
+     "can't tell"
+    ]
+   }
+  },
+  {
+   "params": {
+    "street": 1,
+    "things": [
+     "school",
+     "house",
+     "library",
+     "house",
+     "house"
+    ],
+    "rows": [
+     [
+      null,
+      "schoolhouse",
+      null,
+      "square",
+      null
+     ],
+     [
+      "square",
+      null,
+      null,
+      "schoolhouse",
+      "square"
+     ]
+    ],
+    "key": [
+     {
+      "shape": "star",
+      "thing": "school"
+     },
+     {
+      "shape": "schoolhouse",
+      "thing": "library"
+     },
+     {
+      "shape": "square",
+      "thing": "house"
+     }
+    ]
+   },
+   "ask": "Put symbols on our street on the map to match the picture. How many schools does the whole map show: one, two, three, or can't tell?",
+   "goal": "Our street (middle row) reads star, square, schoolhouse, square, square. The map shows one school, the star on our street: with this key the drawn schoolhouses are libraries.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#key-star",
+     "to": "#plot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#key-schoolhouse",
+     "to": "#plot-2",
+     "shot": "half"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-3"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#key-schoolhouse",
+     "to": "#plot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#key-star",
+     "to": "#plot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-3"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-4"
+    }
+   ],
+   "scene": {
+    "picture": "our street, left to right: school, house, library, house, house",
+    "map": [
+     "top row: blank, schoolhouse, blank, square, blank",
+     "middle row: our street, plots left to right: empty, empty, empty, empty, empty",
+     "bottom row: square, blank, blank, schoolhouse, square"
+    ],
+    "key": [
+     "star = school",
+     "schoolhouse = library",
+     "square = house"
+    ]
+   },
+   "proofScene": {
+    "picture": "our street, left to right: school, house, library, house, house",
+    "map": [
+     "top row: blank, schoolhouse, blank, square, blank",
+     "middle row: our street, plots left to right: star, square, schoolhouse, square, square",
+     "bottom row: square, blank, blank, schoolhouse, square"
+    ],
+    "key": [
+     "star = school",
+     "schoolhouse = library",
+     "square = house"
+    ]
+   },
+   "missScene": {
+    "picture": "our street, left to right: school, house, library, house, house",
+    "map": [
+     "top row: blank, schoolhouse, blank, square, blank",
+     "middle row: our street, plots left to right: schoolhouse, square, star, square, square",
+     "bottom row: square, blank, blank, schoolhouse, square"
+    ],
+    "key": [
+     "star = school",
+     "schoolhouse = library",
+     "square = house"
+    ]
+   },
+   "spoken": {
+    "answer": "one",
+    "misrules": [
+     {
+      "says": "three",
+      "because": "counted the symbols that look like a school building, not the symbol the key says means school"
+     }
+    ],
+    "choices": [
+     "one",
+     "two",
+     "three",
+     "can't tell"
+    ]
+   }
+  },
+  {
+   "params": {
+    "street": 2,
+    "things": [
+     "library",
+     "school",
+     "house",
+     "school",
+     "house"
+    ],
+    "rows": [
+     [
+      "schoolhouse",
+      null,
+      "circle",
+      null,
+      "schoolhouse"
+     ],
+     [
+      null,
+      "square",
+      null,
+      "schoolhouse",
+      "star"
+     ]
+    ],
+    "key": null,
+    "tray": [
+     "star",
+     "square",
+     "circle",
+     "schoolhouse"
+    ]
+   },
+   "ask": "This map has no key. Pick a symbol for each kind of place on our street and put them on the map. How many schools does the whole map show: one, two, three, or can't tell?",
+   "goal": "Our street (bottom row) uses one symbol for each kind of place: the two schools share a symbol, the two houses share another, and the library has a third. The map has no key, so how many schools it shows cannot be told.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#key-circle",
+     "to": "#plot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#key-star",
+     "to": "#plot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-2",
+     "shot": "half"
+    },
+    {
+     "do": "drag",
+     "target": "#key-star",
+     "to": "#plot-3"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#key-schoolhouse",
+     "to": "#plot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#key-schoolhouse",
+     "to": "#plot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#key-schoolhouse",
+     "to": "#plot-3"
+    },
+    {
+     "do": "drag",
+     "target": "#key-square",
+     "to": "#plot-4"
+    }
+   ],
+   "scene": {
+    "picture": "our street, left to right: library, school, house, school, house",
+    "map": [
+     "top row: schoolhouse, blank, circle, blank, schoolhouse",
+     "middle row: blank, square, blank, schoolhouse, star",
+     "bottom row: our street, plots left to right: empty, empty, empty, empty, empty"
+    ],
+    "key": "this map has no key; the symbols tray is: star, square, circle, schoolhouse"
+   },
+   "proofScene": {
+    "picture": "our street, left to right: library, school, house, school, house",
+    "map": [
+     "top row: schoolhouse, blank, circle, blank, schoolhouse",
+     "middle row: blank, square, blank, schoolhouse, star",
+     "bottom row: our street, plots left to right: circle, star, square, star, square"
+    ],
+    "key": "this map has no key; the symbols tray is: star, square, circle, schoolhouse"
+   },
+   "missScene": {
+    "picture": "our street, left to right: library, school, house, school, house",
+    "map": [
+     "top row: schoolhouse, blank, circle, blank, schoolhouse",
+     "middle row: blank, square, blank, schoolhouse, star",
+     "bottom row: our street, plots left to right: schoolhouse, schoolhouse, square, schoolhouse, square"
+    ],
+    "key": "this map has no key; the symbols tray is: star, square, circle, schoolhouse"
+   },
+   "spoken": {
+    "answer": "can't tell",
+    "misrules": [
+     {
+      "says": "three",
+      "because": "counted the symbols shaped like a school building, but this map has no key to say what any symbol means"
+     },
+     {
+      "says": "two",
+      "because": "counted the schools in the picture of the street, not the schools the whole map shows"
+     }
+    ],
+    "choices": [
+     "one",
+     "two",
+     "three",
+     "can't tell"
+    ]
+   }
+  }
+ ]
+}

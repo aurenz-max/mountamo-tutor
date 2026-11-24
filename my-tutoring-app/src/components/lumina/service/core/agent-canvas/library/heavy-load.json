@@ -1,0 +1,603 @@
+{
+ "id": "heavy-load",
+ "title": "Heavy Load",
+ "serves": {
+  "grades": [
+   "4"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "build",
+   "measure"
+  ],
+  "mechanism": "weight or space limits the load first",
+  "summary": "The learner loads a dump truck with different materials while watching a scale, which shows that a heavy load reaches the weight limit before the space limit."
+ },
+ "request": {
+  "topic": "Loading a dump truck: weight and space",
+  "grade": "grade 4",
+  "objective": "Work out how much of a material a truck can safely carry when it has two limits, the spaces in its bed and the weight it can carry, and explain which limit is reached first for a heavy and for a light material."
+ },
+ "source": "function Display({ params, lumina }) {\n  // One or two dump trucks, each beside a pile of one material. A truck has two limits: the spaces in its bed and\n  // the weight it can carry. A scoop of a heavy material uses up the weight before the bed is full; a scoop of a\n  // light one fills the bed first.\n  // params.loads: the material each truck hauls, one or two of 'leaves' | 'dirt' | 'gravel' | 'sand'.\n  // params.slots: spaces in the bed (4-8).\n  // params.limit: the weight the truck can carry, in blocks.\n  // params.scale: true draws a scale whose needle shows the load's weight (a support); false prints the limit only.\n  const WEIGHT = { leaves: 1, dirt: 2, gravel: 3, sand: 4 };\n  const FILL = { leaves: '#84cc16', dirt: '#b45309', gravel: '#9ca3af', sand: '#fcd34d' };\n  const EDGE = { leaves: '#3f6212', dirt: '#78350f', gravel: '#4b5563', sand: '#b45309' };\n  const loads = (Array.isArray(params.loads) && params.loads.length ? params.loads : ['gravel'])\n    .filter(m => WEIGHT[m]).slice(0, 2);\n  const slots = Math.max(4, Math.min(8, params.slots ?? 6));\n  const limit = Math.max(4, Math.min(16, params.limit ?? 12));\n  const scale = loads.length === 1 && (params.scale ?? false);\n\n  const [inBed, setInBed] = useState(() => loads.map(() => 0));\n  const safeMost = m => Math.min(slots, Math.floor(limit / WEIGHT[m]));\n  const goalMet = loads.every((m, i) => inBed[i] === safeMost(m));\n\n  useEffect(() => {\n    if (loads.length !== 1) return;\n    const m = loads[0], key = safeMost(m), byWeight = Math.floor(limit / WEIGHT[m]);\n    const misrules = [\n      byWeight < slots ? { says: slots, because: 'filled every space in the bed and did not count the weight' } : null,\n      byWeight > slots ? { says: byWeight, because: 'shared the weight limit among the scoops and did not count the spaces in the bed' } : null,\n      { says: limit, because: 'gave the weight limit as the number of scoops' },\n    ].filter((r, i, all) => r && r.says !== key && all.findIndex(x => x && x.says === r.says) === i);\n    lumina.answer(key, misrules);\n  }, []);\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      trucks: loads.map((m, i) => {\n        const t = { hauls: m, oneScoopWeighsBlocks: WEIGHT[m], spacesInBed: slots, scoopsInBed: inBed[i], canCarryBlocks: limit };\n        if (scale) t.scaleReadsBlocks = inBed[i] * WEIGHT[m];\n        return t;\n      }),\n    });\n  }, [inBed.join(',')]);\n\n  const add = i => setInBed(b => b.map((n, k) => (k === i && n < slots ? n + 1 : n)));\n  const takeOut = i => setInBed(b => b.map((n, k) => (k === i && n > 0 ? n - 1 : n)));\n\n  // ---------- the drawing ----------\n  const W = 720, ROW = 148, H = loads.length * ROW + 4;\n  const scoop = (x, y, m, key) => (\n    <g key={key}>\n      <circle cx={x} cy={y} r=\"11\" fill={FILL[m]} stroke={EDGE[m]} strokeWidth=\"2\" />\n      <circle cx={x - 3} cy={y - 3} r=\"2.5\" fill=\"rgba(255,255,255,0.35)\" />\n    </g>\n  );\n  const blocks = (x, y, n, key) => Array.from({ length: n }, (_, k) => (\n    <rect key={key + k} x={x + k * 17} y={y} width=\"13\" height=\"13\" rx=\"2\" fill=\"#818cf8\" stroke=\"#c7d2fe\" strokeWidth=\"1\" />\n  ));\n\n  const row = i => {\n    const m = loads[i], w = WEIGHT[m], G = i * ROW + 104; // G: the ground line of this row\n    const pileN = slots + 2 - inBed[i];\n    const bedW = slots * 26 + 10, cabW = 46, tx = scale ? 236 : 300;\n    const dial = () => {\n      const cx = 622, cy = G - 18, r = 60, top = Math.round(limit * 1.5);\n      const at = (v, rad) => {\n        const a = Math.PI * (1 - Math.min(v, top) / top);\n        return [cx + rad * Math.cos(a), cy - rad * Math.sin(a)];\n      };\n      const arc = (from, to) => {\n        const [x1, y1] = at(from, r), [x2, y2] = at(to, r);\n        return 'M ' + x1 + ' ' + y1 + ' A ' + r + ' ' + r + ' 0 0 1 ' + x2 + ' ' + y2;\n      };\n      const [nx, ny] = at(inBed[i] * w, r - 12), [lx, ly] = at(limit, r + 16);\n      return (\n        <g id=\"scale\">\n          <path d={arc(0, limit)} fill=\"none\" stroke=\"#64748b\" strokeWidth=\"8\" />\n          <path d={arc(limit, top)} fill=\"none\" stroke=\"#fb7185\" strokeWidth=\"8\" />\n          {Array.from({ length: top + 1 }, (_, v) => {\n            const [a, b] = at(v, r - 5), [c, d] = at(v, r + 5);\n            return <line key={'tk' + v} x1={a} y1={b} x2={c} y2={d} stroke=\"#e2e8f0\" strokeWidth={v === limit ? 3 : 1.5} />;\n          })}\n          <text x={lx} y={ly + 5} textAnchor=\"middle\" fontSize=\"16\" fontWeight=\"700\" fill=\"#e2e8f0\">{limit}</text>\n          <text x={cx - r - 4} y={cy + 20} textAnchor=\"middle\" fontSize=\"14\" fill=\"#cbd5e1\">0</text>\n          <line x1={cx} y1={cy} x2={nx} y2={ny} stroke=\"#fbbf24\" strokeWidth=\"4\" strokeLinecap=\"round\" />\n          <circle cx={cx} cy={cy} r=\"6\" fill=\"#fbbf24\" />\n          <rect x={tx - 10} y={G - 3} width={bedW + cabW + 20} height=\"6\" rx=\"3\" fill=\"#64748b\" />\n        </g>\n      );\n    };\n    return (\n      <g key={'row' + i}>\n        <rect x=\"0\" y={G} width={W} height=\"40\" fill=\"#44403c\" />\n        <g id={'pile-' + i} onClick={() => add(i)} style={{ cursor: 'pointer' }}>\n          <rect x=\"14\" y={G - 84} width=\"150\" height=\"84\" fill=\"transparent\" />\n          {Array.from({ length: pileN }, (_, k) => scoop(34 + (k % 5) * 26, G - 13 - Math.floor(k / 5) * 24, m, 'p' + i + '-' + k))}\n        </g>\n        <text x=\"16\" y={G + 26} fontSize=\"15\" fill=\"#e2e8f0\">{'1 scoop of ' + m + ' ='}</text>\n        {blocks(m === 'leaves' ? 152 : m === 'gravel' ? 154 : m === 'dirt' ? 136 : 146, G + 14, w, 'w' + i)}\n        <g id={'truck-' + i} onClick={() => takeOut(i)} style={{ cursor: 'pointer' }}>\n          <rect x={tx - 4} y={G - 74} width={bedW + cabW + 8} height=\"74\" fill=\"transparent\" />\n          <rect x={tx} y={G - 52} width={bedW} height=\"34\" rx=\"4\" fill=\"#f59e0b\" stroke=\"#b45309\" strokeWidth=\"2\" />\n          {Array.from({ length: slots }, (_, k) => (\n            k < inBed[i]\n              ? scoop(tx + 18 + k * 26, G - 35, m, 'b' + i + '-' + k)\n              : <circle key={'b' + i + '-' + k} cx={tx + 18 + k * 26} cy={G - 35} r=\"10.5\" fill=\"rgba(15,23,42,0.35)\" stroke=\"#78350f\" strokeWidth=\"1.5\" strokeDasharray=\"3 3\" />\n          ))}\n          <rect x={tx + bedW} y={G - 66} width={cabW} height=\"48\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e3a8a\" strokeWidth=\"2\" />\n          <rect x={tx + bedW + 18} y={G - 59} width=\"21\" height=\"17\" rx=\"3\" fill=\"#bae6fd\" />\n          <circle cx={tx + 20} cy={G - 11} r=\"10\" fill=\"#111827\" stroke=\"#6b7280\" strokeWidth=\"2\" />\n          <circle cx={tx + bedW + 24} cy={G - 11} r=\"10\" fill=\"#111827\" stroke=\"#6b7280\" strokeWidth=\"2\" />\n        </g>\n        {scale ? dial() : (\n          <g id={'plate-' + i}>\n            <text x={tx + 30} y={G + 26} fontSize=\"15\" fill=\"#e2e8f0\">{'truck can carry ' + limit}</text>\n            {blocks(tx + (limit > 9 ? 157 : 148), G + 14, 1, 'l' + i)}\n          </g>\n        )}\n      </g>\n    );\n  };\n\n  return (\n    <Panel title=\"Heavy Load\" caption=\"Tap a pile to load a scoop. Tap the truck to take a scoop out.\">\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {loads.map((_, i) => row(i))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "loads": [
+     "gravel"
+    ],
+    "slots": 6,
+    "limit": 12,
+    "scale": true
+   },
+   "ask": "Load the truck with as much gravel as it can safely carry. Watch the scale.",
+   "goal": "Four scoops: each scoop of gravel weighs 3 blocks, so 4 scoops reach the limit of 12 with two spaces in the bed still empty.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0",
+     "shot": "half-way"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    }
+   ],
+   "scene": {
+    "trucks": [
+     {
+      "hauls": "gravel",
+      "oneScoopWeighsBlocks": 3,
+      "spacesInBed": 6,
+      "scoopsInBed": 0,
+      "canCarryBlocks": 12,
+      "scaleReadsBlocks": 0
+     }
+    ]
+   },
+   "proofScene": {
+    "trucks": [
+     {
+      "hauls": "gravel",
+      "oneScoopWeighsBlocks": 3,
+      "spacesInBed": 6,
+      "scoopsInBed": 4,
+      "canCarryBlocks": 12,
+      "scaleReadsBlocks": 12
+     }
+    ]
+   },
+   "missScene": {
+    "trucks": [
+     {
+      "hauls": "gravel",
+      "oneScoopWeighsBlocks": 3,
+      "spacesInBed": 6,
+      "scoopsInBed": 6,
+      "canCarryBlocks": 12,
+      "scaleReadsBlocks": 18
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 6,
+      "because": "filled every space in the bed and did not count the weight"
+     },
+     {
+      "says": 12,
+      "because": "gave the weight limit as the number of scoops"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "loads": [
+     "leaves"
+    ],
+    "slots": 6,
+    "limit": 12,
+    "scale": true
+   },
+   "ask": "Now leaves. Load the truck with as much as it can safely carry.",
+   "goal": "Six scoops: a scoop of leaves weighs 1 block, so the bed is full at 6 blocks, well under the limit of 12.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    }
+   ],
+   "scene": {
+    "trucks": [
+     {
+      "hauls": "leaves",
+      "oneScoopWeighsBlocks": 1,
+      "spacesInBed": 6,
+      "scoopsInBed": 0,
+      "canCarryBlocks": 12,
+      "scaleReadsBlocks": 0
+     }
+    ]
+   },
+   "proofScene": {
+    "trucks": [
+     {
+      "hauls": "leaves",
+      "oneScoopWeighsBlocks": 1,
+      "spacesInBed": 6,
+      "scoopsInBed": 6,
+      "canCarryBlocks": 12,
+      "scaleReadsBlocks": 6
+     }
+    ]
+   },
+   "missScene": {
+    "trucks": [
+     {
+      "hauls": "leaves",
+      "oneScoopWeighsBlocks": 1,
+      "spacesInBed": 6,
+      "scoopsInBed": 4,
+      "canCarryBlocks": 12,
+      "scaleReadsBlocks": 4
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 6,
+    "misrules": [
+     {
+      "says": 12,
+      "because": "shared the weight limit among the scoops and did not count the spaces in the bed"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "loads": [
+     "dirt"
+    ],
+    "slots": 6,
+    "limit": 10,
+    "scale": false
+   },
+   "ask": "No scale this time. Load as much dirt as the truck can safely carry.",
+   "goal": "Five scoops: a scoop of dirt weighs 2 blocks and the truck can carry 10, so the fifth scoop reaches the limit and the sixth space stays empty.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    }
+   ],
+   "scene": {
+    "trucks": [
+     {
+      "hauls": "dirt",
+      "oneScoopWeighsBlocks": 2,
+      "spacesInBed": 6,
+      "scoopsInBed": 0,
+      "canCarryBlocks": 10
+     }
+    ]
+   },
+   "proofScene": {
+    "trucks": [
+     {
+      "hauls": "dirt",
+      "oneScoopWeighsBlocks": 2,
+      "spacesInBed": 6,
+      "scoopsInBed": 5,
+      "canCarryBlocks": 10
+     }
+    ]
+   },
+   "missScene": {
+    "trucks": [
+     {
+      "hauls": "dirt",
+      "oneScoopWeighsBlocks": 2,
+      "spacesInBed": 6,
+      "scoopsInBed": 6,
+      "canCarryBlocks": 10
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 5,
+    "misrules": [
+     {
+      "says": 6,
+      "because": "filled every space in the bed and did not count the weight"
+     },
+     {
+      "says": 10,
+      "because": "gave the weight limit as the number of scoops"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "loads": [
+     "gravel"
+    ],
+    "slots": 8,
+    "limit": 12,
+    "scale": false
+   },
+   "ask": "This truck has a longer bed. Load as much gravel as it can safely carry.",
+   "goal": "Four scoops again: the bed has 8 spaces but the truck still carries 12 blocks, and gravel weighs 3 a scoop. A bigger bed does not carry more of a heavy material.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    }
+   ],
+   "scene": {
+    "trucks": [
+     {
+      "hauls": "gravel",
+      "oneScoopWeighsBlocks": 3,
+      "spacesInBed": 8,
+      "scoopsInBed": 0,
+      "canCarryBlocks": 12
+     }
+    ]
+   },
+   "proofScene": {
+    "trucks": [
+     {
+      "hauls": "gravel",
+      "oneScoopWeighsBlocks": 3,
+      "spacesInBed": 8,
+      "scoopsInBed": 4,
+      "canCarryBlocks": 12
+     }
+    ]
+   },
+   "missScene": {
+    "trucks": [
+     {
+      "hauls": "gravel",
+      "oneScoopWeighsBlocks": 3,
+      "spacesInBed": 8,
+      "scoopsInBed": 8,
+      "canCarryBlocks": 12
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "filled every space in the bed and did not count the weight"
+     },
+     {
+      "says": 12,
+      "because": "gave the weight limit as the number of scoops"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "loads": [
+     "sand",
+     "leaves"
+    ],
+    "slots": 6,
+    "limit": 12,
+    "scale": false
+   },
+   "ask": "Two trucks the same, two piles. Load each truck with as much as it can safely carry.",
+   "goal": "Three scoops of sand (4 blocks a scoop reach 12) and six scoops of leaves (the bed is full first): the same truck stops for a different reason.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0",
+     "shot": "sand-done"
+    },
+    {
+     "do": "click",
+     "target": "#pile-1"
+    },
+    {
+     "do": "click",
+     "target": "#pile-1"
+    },
+    {
+     "do": "click",
+     "target": "#pile-1"
+    },
+    {
+     "do": "click",
+     "target": "#pile-1"
+    },
+    {
+     "do": "click",
+     "target": "#pile-1"
+    },
+    {
+     "do": "click",
+     "target": "#pile-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-0"
+    },
+    {
+     "do": "click",
+     "target": "#pile-1"
+    },
+    {
+     "do": "click",
+     "target": "#pile-1"
+    },
+    {
+     "do": "click",
+     "target": "#pile-1"
+    },
+    {
+     "do": "click",
+     "target": "#pile-1"
+    },
+    {
+     "do": "click",
+     "target": "#pile-1"
+    },
+    {
+     "do": "click",
+     "target": "#pile-1"
+    }
+   ],
+   "scene": {
+    "trucks": [
+     {
+      "hauls": "sand",
+      "oneScoopWeighsBlocks": 4,
+      "spacesInBed": 6,
+      "scoopsInBed": 0,
+      "canCarryBlocks": 12
+     },
+     {
+      "hauls": "leaves",
+      "oneScoopWeighsBlocks": 1,
+      "spacesInBed": 6,
+      "scoopsInBed": 0,
+      "canCarryBlocks": 12
+     }
+    ]
+   },
+   "proofScene": {
+    "trucks": [
+     {
+      "hauls": "sand",
+      "oneScoopWeighsBlocks": 4,
+      "spacesInBed": 6,
+      "scoopsInBed": 3,
+      "canCarryBlocks": 12
+     },
+     {
+      "hauls": "leaves",
+      "oneScoopWeighsBlocks": 1,
+      "spacesInBed": 6,
+      "scoopsInBed": 6,
+      "canCarryBlocks": 12
+     }
+    ]
+   },
+   "missScene": {
+    "trucks": [
+     {
+      "hauls": "sand",
+      "oneScoopWeighsBlocks": 4,
+      "spacesInBed": 6,
+      "scoopsInBed": 6,
+      "canCarryBlocks": 12
+     },
+     {
+      "hauls": "leaves",
+      "oneScoopWeighsBlocks": 1,
+      "spacesInBed": 6,
+      "scoopsInBed": 6,
+      "canCarryBlocks": 12
+     }
+    ]
+   }
+  }
+ ]
+}

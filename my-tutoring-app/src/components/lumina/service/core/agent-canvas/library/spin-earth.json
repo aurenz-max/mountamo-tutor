@@ -1,0 +1,266 @@
+{
+ "id": "spin-earth",
+ "title": "Spinning Earth",
+ "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "day and night from Earth turning",
+  "grades": [
+   "K",
+   "1",
+   "2"
+  ],
+  "summary": "The learner spins Earth seen from above so a house moves into daytime, into night, to sunrise or to the middle of the day, which shows that day and night come from Earth turning, with the half facing the Sun in daylight."
+ },
+ "request": {
+  "topic": "Day and night: Earth spins",
+  "grade": "grade 1",
+  "objective": "Explain day and night by Earth's spin: the half of Earth facing the Sun has day, the other half has night, and as Earth turns a place moves from night into day and back"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Earth seen from far above the North Pole, the Sun far off to the left. The half of Earth facing the Sun is lit;\n  // the other half is dark. The child spins Earth by dragging a house around; every house and the land turn with it.\n  // Angles are degrees counterclockwise, 180 = straight at the Sun (left), 90 = top, 0 = right, 270 = bottom.\n  // Earth turns counterclockwise here, so a house at the top is turning into the light (sunrise) and a house at the\n  // bottom is turning out of it (sunset).\n  // params.houses: [{ name, at }] start angles (1-2 houses); params.want: 'day' | 'noon' | 'sunrise' | 'sunset' | 'night';\n  // params.who: the house name the goal is about; params.showSpin: draw the arrow for the way Earth turns.\n  const houses = (Array.isArray(params?.houses) && params.houses.length ? params.houses : [{ name: 'home', at: 0 }]).slice(0, 2);\n  const want = typeof params?.want === 'string' ? params.want : 'day';\n  const who = typeof params?.who === 'string' ? params.who : houses[0].name;\n  const showSpin = params?.showSpin === true;\n\n  const W = 680, H = 480, EX = 430, EY = 240, R = 150;\n  const [rot, setRot] = useState(0);\n  const norm = (a) => ((a % 360) + 360) % 360;\n  const apart = (a, b) => { const d = Math.abs(norm(a) - norm(b)); return d > 180 ? 360 - d : d; };\n  const pt = (a, r) => ({ x: EX + r * Math.cos((a * Math.PI) / 180), y: EY - r * Math.sin((a * Math.PI) / 180) });\n  const angleOf = (h) => norm(h.at + rot);\n\n  const where = (a) => {\n    const fromSun = apart(a, 180);\n    if (fromSun <= 20) return 'on the lit half, facing straight at the Sun';\n    if (apart(a, 90) <= 20) return 'on the top edge, where the dark half meets the lit half';\n    if (apart(a, 270) <= 20) return 'on the bottom edge, where the lit half meets the dark half';\n    if (fromSun < 90) return 'on the lit half';\n    if (fromSun >= 160) return 'on the dark half, facing straight away from the Sun';\n    return 'on the dark half';\n  };\n\n  useEffect(() => {\n    const h = houses.find((x) => x.name === who) || houses[0];\n    const a = angleOf(h);\n    const fromSun = apart(a, 180);\n    const met = want === 'day' ? fromSun <= 70\n      : want === 'noon' ? fromSun <= 20\n      : want === 'sunrise' ? apart(a, 90) <= 20\n      : want === 'sunset' ? apart(a, 270) <= 20\n      : fromSun >= 110;\n    lumina.goal(met);\n    lumina.scene({\n      view: 'Earth from far above the North Pole; the Sun is far to the left; the half of Earth facing the Sun is lit, the other half dark',\n      houses: houses.map((x) => ({ name: x.name, is: where(angleOf(x)) })),\n      spinArrow: showSpin ? 'Earth turns the way the arrow points' : undefined,\n    });\n  }, [rot]);\n\n  const spinTo = (h) => (p) => {\n    const a = (Math.atan2(-(p.y - EY), p.x - EX) * 180) / Math.PI;\n    const next = norm(a - h.at);\n    // With the arrow shown, Earth turns only the arrow's way (counterclockwise), as the real Earth never turns back.\n    if (showSpin) setRot((r) => { const d = norm(next - r); return d > 0 && d <= 180 ? next : r; });\n    else setRot(next);\n  };\n\n  // Land shapes on Earth, as [angle, distance from centre] points, turned with Earth.\n  const LAND = [\n    [[20, 40], [60, 90], [100, 70], [80, 30], [40, 20]],\n    [[150, 60], [200, 110], [240, 80], [210, 40]],\n    [[280, 50], [320, 120], [350, 90], [330, 40]],\n  ];\n  const landPath = (shape) => shape.map(([a, d], i) => { const p = pt(a + rot, d); return (i ? 'L ' : 'M ') + p.x + ' ' + p.y; }).join(' ') + ' Z';\n\n  const spots = [];\n  for (let a = 0; a < 360; a += 30) spots.push({ a, ...pt(a, R) });\n  const arrowFrom = pt(-55, R + 28), arrowTo = pt(60, R + 28);\n\n  return (\n    <Panel title=\"Spinning Earth\" caption={showSpin ? \"Drag a house to spin Earth the way the arrow turns.\" : \"Drag a house to spin Earth.\"}>\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <circle cx=\"-70\" cy={EY} r=\"140\" fill=\"#fbbf24\" stroke=\"#fde68a\" strokeWidth=\"3\" />\n        <text x=\"30\" y={EY + 6} fill=\"#78350f\" fontSize=\"18\" fontWeight=\"700\" textAnchor=\"middle\">Sun</text>\n        {[-120, -60, 0, 60, 120].map((dy) => (\n          <line key={dy} x1=\"96\" y1={EY + dy} x2=\"190\" y2={EY + dy} stroke=\"#fbbf24\" strokeOpacity=\"0.45\" strokeWidth=\"2.5\" strokeDasharray=\"10 8\" />\n        ))}\n\n        <defs>\n          <clipPath id=\"earth-clip\"><circle cx={EX} cy={EY} r={R} /></clipPath>\n          <marker id=\"spin-head\" markerWidth=\"8\" markerHeight=\"8\" refX=\"4\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 Z\" fill=\"#22d3ee\" /></marker>\n        </defs>\n        <circle cx={EX} cy={EY} r={R} fill=\"#3b82f6\" />\n        <g clipPath=\"url(#earth-clip)\">\n          {LAND.map((s, i) => <path key={i} d={landPath(s)} fill=\"#4ade80\" />)}\n          <rect x={EX} y={EY - R} width={R} height={2 * R} fill=\"#020617\" fillOpacity=\"0.72\" />\n        </g>\n        <circle cx={EX} cy={EY} r={R} fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n        <circle cx={EX} cy={EY} r=\"5\" fill=\"#e2e8f0\" />\n\n        {showSpin && (\n          <path id=\"spin-arrow\" d={'M ' + arrowFrom.x + ' ' + arrowFrom.y + ' A ' + (R + 28) + ' ' + (R + 28) + ' 0 0 0 ' + arrowTo.x + ' ' + arrowTo.y}\n            fill=\"none\" stroke=\"#22d3ee\" strokeWidth=\"5\" markerEnd=\"url(#spin-head)\" />\n        )}\n\n        {spots.map((s) => <circle key={s.a} id={'spot-' + s.a} cx={s.x} cy={s.y} r=\"1\" fill=\"transparent\" pointerEvents=\"none\" />)}\n\n        {houses.map((h, i) => {\n          const a = angleOf(h);\n          const p = pt(a, R - 22);\n          const lab = pt(a, R + 26);\n          return (\n            <g key={h.name}>\n              <Handle id={'house-' + h.name.toLowerCase().replace(/[^a-z]/g, '')} x={p.x} y={p.y} r={22} onDrag={spinTo(h)} onDrop={spinTo(h)}>\n                <circle cx=\"0\" cy=\"0\" r=\"22\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n                <text x=\"0\" y=\"2\" fontSize=\"26\" textAnchor=\"middle\" dominantBaseline=\"middle\">{i === 0 ? '🏠' : '🏡'}</text>\n              </Handle>\n              {houses.length > 1 && (\n                <text x={lab.x} y={lab.y + 5} fill=\"#e2e8f0\" fontSize=\"15\" fontWeight=\"600\" textAnchor={lab.x > EX + 20 ? 'start' : lab.x < EX - 20 ? 'end' : 'middle'} pointerEvents=\"none\">{h.name}</text>\n              )}\n            </g>\n          );\n        })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "houses": [
+     {
+      "name": "home",
+      "at": 0
+     }
+    ],
+    "want": "day"
+   },
+   "ask": "It is night at the house. Spin Earth so it is daytime at the house.",
+   "goal": "The house sits on the half of Earth facing the Sun (within 70 degrees of straight at it).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#house-home",
+     "to": "#spot-180"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#house-home",
+     "to": "#spot-60"
+    }
+   ],
+   "scene": {
+    "view": "Earth from far above the North Pole; the Sun is far to the left; the half of Earth facing the Sun is lit, the other half dark",
+    "houses": [
+     {
+      "name": "home",
+      "is": "on the dark half, facing straight away from the Sun"
+     }
+    ]
+   },
+   "proofScene": {
+    "view": "Earth from far above the North Pole; the Sun is far to the left; the half of Earth facing the Sun is lit, the other half dark",
+    "houses": [
+     {
+      "name": "home",
+      "is": "on the lit half, facing straight at the Sun"
+     }
+    ]
+   },
+   "missScene": {
+    "view": "Earth from far above the North Pole; the Sun is far to the left; the half of Earth facing the Sun is lit, the other half dark",
+    "houses": [
+     {
+      "name": "home",
+      "is": "on the dark half"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "houses": [
+     {
+      "name": "you",
+      "at": 180
+     },
+     {
+      "name": "Grandma",
+      "at": 0
+     }
+    ],
+    "want": "day",
+    "who": "Grandma"
+   },
+   "ask": "It is daytime at your house. Spin Earth so it is daytime at Grandma's house.",
+   "goal": "Grandma's house sits on the lit half; Earth turned about half way round, so your house is now in the dark.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#house-grandma",
+     "to": "#spot-180"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#house-you",
+     "to": "#spot-210"
+    }
+   ],
+   "scene": {
+    "view": "Earth from far above the North Pole; the Sun is far to the left; the half of Earth facing the Sun is lit, the other half dark",
+    "houses": [
+     {
+      "name": "you",
+      "is": "on the lit half, facing straight at the Sun"
+     },
+     {
+      "name": "Grandma",
+      "is": "on the dark half, facing straight away from the Sun"
+     }
+    ]
+   },
+   "proofScene": {
+    "view": "Earth from far above the North Pole; the Sun is far to the left; the half of Earth facing the Sun is lit, the other half dark",
+    "houses": [
+     {
+      "name": "you",
+      "is": "on the dark half, facing straight away from the Sun"
+     },
+     {
+      "name": "Grandma",
+      "is": "on the lit half, facing straight at the Sun"
+     }
+    ]
+   },
+   "missScene": {
+    "view": "Earth from far above the North Pole; the Sun is far to the left; the half of Earth facing the Sun is lit, the other half dark",
+    "houses": [
+     {
+      "name": "you",
+      "is": "on the lit half"
+     },
+     {
+      "name": "Grandma",
+      "is": "on the dark half"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "houses": [
+     {
+      "name": "home",
+      "at": 300
+     }
+    ],
+    "want": "sunrise",
+    "showSpin": true
+   },
+   "ask": "Spin Earth so the Sun is just coming up at the house.",
+   "goal": "The house sits on the edge where Earth's turn carries it from the dark half into the light (the top edge here).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#house-home",
+     "to": "#spot-90"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#house-home",
+     "to": "#spot-270"
+    }
+   ],
+   "scene": {
+    "view": "Earth from far above the North Pole; the Sun is far to the left; the half of Earth facing the Sun is lit, the other half dark",
+    "houses": [
+     {
+      "name": "home",
+      "is": "on the dark half"
+     }
+    ],
+    "spinArrow": "Earth turns the way the arrow points"
+   },
+   "proofScene": {
+    "view": "Earth from far above the North Pole; the Sun is far to the left; the half of Earth facing the Sun is lit, the other half dark",
+    "houses": [
+     {
+      "name": "home",
+      "is": "on the top edge, where the dark half meets the lit half"
+     }
+    ],
+    "spinArrow": "Earth turns the way the arrow points"
+   },
+   "missScene": {
+    "view": "Earth from far above the North Pole; the Sun is far to the left; the half of Earth facing the Sun is lit, the other half dark",
+    "houses": [
+     {
+      "name": "home",
+      "is": "on the dark half"
+     }
+    ],
+    "spinArrow": "Earth turns the way the arrow points"
+   }
+  },
+  {
+   "params": {
+    "houses": [
+     {
+      "name": "home",
+      "at": 90
+     }
+    ],
+    "want": "noon",
+    "showSpin": true
+   },
+   "ask": "The Sun is coming up at the house. Spin Earth to the middle of the day at the house.",
+   "goal": "The house faces straight at the Sun (within 20 degrees), a quarter turn on from sunrise.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#house-home",
+     "to": "#spot-180"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#house-home",
+     "to": "#spot-120"
+    }
+   ],
+   "scene": {
+    "view": "Earth from far above the North Pole; the Sun is far to the left; the half of Earth facing the Sun is lit, the other half dark",
+    "houses": [
+     {
+      "name": "home",
+      "is": "on the top edge, where the dark half meets the lit half"
+     }
+    ],
+    "spinArrow": "Earth turns the way the arrow points"
+   },
+   "proofScene": {
+    "view": "Earth from far above the North Pole; the Sun is far to the left; the half of Earth facing the Sun is lit, the other half dark",
+    "houses": [
+     {
+      "name": "home",
+      "is": "on the lit half, facing straight at the Sun"
+     }
+    ],
+    "spinArrow": "Earth turns the way the arrow points"
+   },
+   "missScene": {
+    "view": "Earth from far above the North Pole; the Sun is far to the left; the half of Earth facing the Sun is lit, the other half dark",
+    "houses": [
+     {
+      "name": "home",
+      "is": "on the lit half"
+     }
+    ],
+    "spinArrow": "Earth turns the way the arrow points"
+   }
+  }
+ ]
+}

@@ -1,0 +1,546 @@
+{
+ "id": "start-at-zero",
+ "title": "Ribbon Ruler",
+ "serves": {
+  "grades": [
+   "2"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "measure"
+  ],
+  "mechanism": "length is units between the two ends",
+  "summary": "The learner counts the units between the two ends of a ribbon placed anywhere on a ruler, which shows that length is the number of units between the ends."
+ },
+ "request": {
+  "topic": "Measuring length with a ruler",
+  "grade": "grade 2",
+  "objective": "Measure the length of an object with a ruler by counting the units between its two ends, wherever the object starts on the ruler (2.MD.A.1)."
+ },
+ "source": "// Start at Zero (2.MD.A.1). A ribbon lies on a ruler. The child may slide the ribbon along the ruler and colours the\r\n// unit spaces the ribbon covers, one tap per space. Length is the number of units between the two ends, so the work\r\n// is the units under the ribbon, wherever it lies. Say and show: the length is one sayable whole number; the child\r\n// shows it by colouring exactly the spaces under the ribbon. Nothing is counted for the child.\r\nfunction Display({ params, lumina }) {\r\n  const rulerFrom = Number(params.rulerFrom ?? 0), rulerTo = Number(params.rulerTo ?? 10);\r\n  const startAt = Number(params.ribbonFrom ?? 0), len = Number(params.length ?? 4);\r\n  const broken = !!params.broken, half = !!params.halfMarks;\r\n\r\n  const [at, setAt] = useState(startAt); // the ruler number under the ribbon's left end\r\n  const [lit, setLit] = useState([]); // the left numbers of the coloured unit spaces\r\n  const [drag, setDrag] = useState(null);\r\n  const svgRef = useRef(null);\r\n\r\n  const U = 60, units = rulerTo - rulerFrom, X0 = (680 - units * U) / 2;\r\n  const xOf = v => X0 + (v - rulerFrom) * U;\r\n  const step = half ? 0.5 : 1;\r\n  const RY = 104, RH = 64; // ruler body top and height\r\n  const BY = 36, BH = 44; // ribbon top and height\r\n\r\n  useEffect(() => {\r\n    const key = len, far = startAt + len;\r\n    const marks = half ? 2 * len + 1 : len + 1;\r\n    const misrules = [\r\n      { says: far, because: 'read the number at the far end, not the units between the ends' },\r\n      { says: marks, because: 'counted the marks, not the spaces between them' },\r\n      half ? { says: 2 * len, because: 'counted the half spaces as whole units' } : null,\r\n    ].filter((m, i, all) => m && m.says !== key && all.findIndex(x => x && x.says === m.says) === i);\r\n    lumina.answer(key, misrules);\r\n  }, []);\r\n\r\n  useEffect(() => {\r\n    const under = Number.isInteger(at) ? Array.from({ length: len }, (_, i) => at + i) : null;\r\n    const same = !!under && lit.length === under.length && under.every(k => lit.includes(k));\r\n    lumina.goal(same);\r\n    const sorted = lit.slice().sort((a, b) => a - b);\r\n    lumina.scene({\r\n      rulerStartsAt: rulerFrom, rulerEndsAt: rulerTo, rulerBrokenOffAtTheLeft: broken, halfUnitMarks: half,\r\n      ribbonLeftEndAt: at, ribbonRightEndAt: at + len,\r\n      spacesColoured: sorted.map(k => k + ' to ' + (k + 1)),\r\n    });\r\n  }, [at, lit]);\r\n\r\n  const toggle = k => setLit(l => (l.includes(k) ? l.filter(x => x !== k) : l.concat(k)));\r\n\r\n  const grab = e => {\r\n    e.currentTarget.setPointerCapture(e.pointerId);\r\n    const p = svgPoint(svgRef.current, e);\r\n    setDrag({ startX: p.x, from: at, dx: 0 });\r\n  };\r\n  const move = e => {\r\n    if (!drag) return;\r\n    const p = svgPoint(svgRef.current, e);\r\n    setDrag({ ...drag, dx: p.x - drag.startX });\r\n  };\r\n  const drop = e => {\r\n    if (!drag) return;\r\n    const p = svgPoint(svgRef.current, e);\r\n    const raw = drag.from + (p.x - drag.startX) / U;\r\n    const snapped = Math.round(raw); // the ribbon always rests on whole units; half marks are only drawn\r\n    setAt(Math.max(rulerFrom, Math.min(rulerTo - len, snapped)));\r\n    setDrag(null);\r\n  };\r\n\r\n  const ribbonX = drag\r\n    ? Math.max(xOf(rulerFrom), Math.min(xOf(rulerTo - len), xOf(drag.from) + drag.dx))\r\n    : xOf(at);\r\n\r\n  const ticks = [];\r\n  for (let v = rulerFrom; v <= rulerTo + 1e-9; v += step) ticks.push(v);\r\n\r\n  // The broken left edge: wood teeth past the first mark instead of a straight end.\r\n  const jag = () => {\r\n    const x = xOf(rulerFrom), pts = [x + ',' + RY];\r\n    for (let i = 0; i <= 6; i++) pts.push((x - (i % 2 ? 6 : 18)) + ',' + (RY + (RH * i) / 6));\r\n    pts.push(x + ',' + (RY + RH));\r\n    return pts.join(' ');\r\n  };\r\n\r\n  return (\r\n    <Panel title=\"Ribbon Ruler\" caption=\"Drag the ribbon to slide it. Tap a space on the ruler to colour it, or tap again to clear it.\">\r\n      <svg ref={svgRef} viewBox=\"0 0 680 240\" onPointerMove={move} onPointerUp={drop}\r\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n        <rect width=\"680\" height=\"240\" fill=\"#0f172a\" />\r\n\r\n        {/* The ruler body. */}\r\n        <rect x={xOf(rulerFrom) - (broken ? 0 : 12)} y={RY} width={units * U + (broken ? 12 : 24)} height={RH} rx={broken ? 0 : 8} fill=\"#b45309\" stroke=\"#78350f\" strokeWidth=\"2\" />\r\n        {broken && <polygon points={jag()} fill=\"#b45309\" stroke=\"#78350f\" strokeWidth=\"2\" />}\r\n\r\n        {/* The unit spaces, each a tap target. */}\r\n        {Array.from({ length: units }, (_, i) => {\r\n          const k = rulerFrom + i, on = lit.includes(k);\r\n          return (\r\n            <rect key={'s' + k} id={'space-' + k} x={xOf(k) + 5} y={RY + 5} width={U - 10} height={RH - 10} rx=\"6\"\r\n              fill={on ? '#22d3ee' : '#d97706'} fillOpacity={on ? 0.85 : 0.0001} stroke={on ? '#e0f2fe' : 'none'} strokeWidth=\"2\"\r\n              onPointerDown={() => toggle(k)} style={{ cursor: 'pointer' }} />\r\n          );\r\n        })}\r\n\r\n        {/* Marks and the whole numbers. */}\r\n        {ticks.map(v => {\r\n          const whole = Number.isInteger(v);\r\n          return (\r\n            <g key={'t' + v} style={{ pointerEvents: 'none' }}>\r\n              <line x1={xOf(v)} y1={RY} x2={xOf(v)} y2={RY + (whole ? RH : 22)} stroke=\"#1c1917\" strokeWidth={whole ? 3 : 2} />\r\n              {whole && <text x={xOf(v)} y={RY + RH + 30} textAnchor=\"middle\" fontSize=\"22\" fontWeight=\"700\" fill=\"#e2e8f0\">{v}</text>}\r\n            </g>\r\n          );\r\n        })}\r\n\r\n        {/* Guide lines down from the ribbon's ends. */}\r\n        <line x1={ribbonX} y1={BY + BH} x2={ribbonX} y2={RY} stroke=\"#f472b6\" strokeWidth=\"2\" strokeDasharray=\"5 4\" style={{ pointerEvents: 'none' }} />\r\n        <line x1={ribbonX + len * U} y1={BY + BH} x2={ribbonX + len * U} y2={RY} stroke=\"#f472b6\" strokeWidth=\"2\" strokeDasharray=\"5 4\" style={{ pointerEvents: 'none' }} />\r\n\r\n        {/* The ribbon. */}\r\n        <g id=\"ribbon\" onPointerDown={grab} style={{ cursor: 'grab', touchAction: 'none' }}>\r\n          <rect x={ribbonX} y={BY} width={len * U} height={BH} rx=\"6\" fill=\"#ec4899\" stroke=\"#fbcfe8\" strokeWidth=\"2\" />\r\n          {[-8, 0, 8].map(d => (\r\n            <circle key={d} cx={ribbonX + (len * U) / 2 + d} cy={BY + BH / 2} r=\"2.5\" fill=\"#fdf2f8\" />\r\n          ))}\r\n        </g>\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "rulerFrom": 0,
+    "rulerTo": 10,
+    "ribbonFrom": 0,
+    "length": 4,
+    "broken": false,
+    "halfMarks": false
+   },
+   "ask": "How many units long is the ribbon?",
+   "goal": "The four spaces from 0 to 4 coloured: the ribbon starts at 0 and ends at 4.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#space-0"
+    },
+    {
+     "do": "click",
+     "target": "#space-1"
+    },
+    {
+     "do": "click",
+     "target": "#space-2"
+    },
+    {
+     "do": "click",
+     "target": "#space-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#space-0"
+    },
+    {
+     "do": "click",
+     "target": "#space-1"
+    },
+    {
+     "do": "click",
+     "target": "#space-2"
+    },
+    {
+     "do": "click",
+     "target": "#space-3"
+    },
+    {
+     "do": "click",
+     "target": "#space-4"
+    }
+   ],
+   "scene": {
+    "rulerStartsAt": 0,
+    "rulerEndsAt": 10,
+    "rulerBrokenOffAtTheLeft": false,
+    "halfUnitMarks": false,
+    "ribbonLeftEndAt": 0,
+    "ribbonRightEndAt": 4,
+    "spacesColoured": []
+   },
+   "proofScene": {
+    "rulerStartsAt": 0,
+    "rulerEndsAt": 10,
+    "rulerBrokenOffAtTheLeft": false,
+    "halfUnitMarks": false,
+    "ribbonLeftEndAt": 0,
+    "ribbonRightEndAt": 4,
+    "spacesColoured": [
+     "0 to 1",
+     "1 to 2",
+     "2 to 3",
+     "3 to 4"
+    ]
+   },
+   "missScene": {
+    "rulerStartsAt": 0,
+    "rulerEndsAt": 10,
+    "rulerBrokenOffAtTheLeft": false,
+    "halfUnitMarks": false,
+    "ribbonLeftEndAt": 0,
+    "ribbonRightEndAt": 4,
+    "spacesColoured": [
+     "0 to 1",
+     "1 to 2",
+     "2 to 3",
+     "3 to 4",
+     "4 to 5"
+    ]
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 5,
+      "because": "counted the marks, not the spaces between them"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "rulerFrom": 0,
+    "rulerTo": 10,
+    "ribbonFrom": 1,
+    "length": 4,
+    "broken": false,
+    "halfMarks": false
+   },
+   "ask": "Here is a ribbon in a new spot. How many units long is it?",
+   "goal": "The spaces from 1 to 5 coloured (or the ribbon slid to 0 and 0 to 4 coloured): the same length as the first ribbon.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#space-1"
+    },
+    {
+     "do": "click",
+     "target": "#space-2"
+    },
+    {
+     "do": "click",
+     "target": "#space-3"
+    },
+    {
+     "do": "click",
+     "target": "#space-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#space-0"
+    },
+    {
+     "do": "click",
+     "target": "#space-1"
+    },
+    {
+     "do": "click",
+     "target": "#space-2"
+    },
+    {
+     "do": "click",
+     "target": "#space-3"
+    },
+    {
+     "do": "click",
+     "target": "#space-4"
+    }
+   ],
+   "scene": {
+    "rulerStartsAt": 0,
+    "rulerEndsAt": 10,
+    "rulerBrokenOffAtTheLeft": false,
+    "halfUnitMarks": false,
+    "ribbonLeftEndAt": 1,
+    "ribbonRightEndAt": 5,
+    "spacesColoured": []
+   },
+   "proofScene": {
+    "rulerStartsAt": 0,
+    "rulerEndsAt": 10,
+    "rulerBrokenOffAtTheLeft": false,
+    "halfUnitMarks": false,
+    "ribbonLeftEndAt": 1,
+    "ribbonRightEndAt": 5,
+    "spacesColoured": [
+     "1 to 2",
+     "2 to 3",
+     "3 to 4",
+     "4 to 5"
+    ]
+   },
+   "missScene": {
+    "rulerStartsAt": 0,
+    "rulerEndsAt": 10,
+    "rulerBrokenOffAtTheLeft": false,
+    "halfUnitMarks": false,
+    "ribbonLeftEndAt": 1,
+    "ribbonRightEndAt": 5,
+    "spacesColoured": [
+     "0 to 1",
+     "1 to 2",
+     "2 to 3",
+     "3 to 4",
+     "4 to 5"
+    ]
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 5,
+      "because": "read the number at the far end, not the units between the ends"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "rulerFrom": 0,
+    "rulerTo": 10,
+    "ribbonFrom": 2,
+    "length": 5,
+    "broken": false,
+    "halfMarks": false
+   },
+   "ask": "Measure this ribbon. How many units long is it?",
+   "goal": "The ribbon slid to start at 0 and the spaces from 0 to 5 coloured (or the spaces from 2 to 7 coloured where it lies).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ribbon",
+     "dx": -120,
+     "dy": 0,
+     "shot": "slid-to-zero"
+    },
+    {
+     "do": "click",
+     "target": "#space-0"
+    },
+    {
+     "do": "click",
+     "target": "#space-1"
+    },
+    {
+     "do": "click",
+     "target": "#space-2"
+    },
+    {
+     "do": "click",
+     "target": "#space-3"
+    },
+    {
+     "do": "click",
+     "target": "#space-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#space-0"
+    },
+    {
+     "do": "click",
+     "target": "#space-1"
+    },
+    {
+     "do": "click",
+     "target": "#space-2"
+    },
+    {
+     "do": "click",
+     "target": "#space-3"
+    },
+    {
+     "do": "click",
+     "target": "#space-4"
+    },
+    {
+     "do": "click",
+     "target": "#space-5"
+    },
+    {
+     "do": "click",
+     "target": "#space-6"
+    }
+   ],
+   "scene": {
+    "rulerStartsAt": 0,
+    "rulerEndsAt": 10,
+    "rulerBrokenOffAtTheLeft": false,
+    "halfUnitMarks": false,
+    "ribbonLeftEndAt": 2,
+    "ribbonRightEndAt": 7,
+    "spacesColoured": []
+   },
+   "proofScene": {
+    "rulerStartsAt": 0,
+    "rulerEndsAt": 10,
+    "rulerBrokenOffAtTheLeft": false,
+    "halfUnitMarks": false,
+    "ribbonLeftEndAt": 0,
+    "ribbonRightEndAt": 5,
+    "spacesColoured": [
+     "0 to 1",
+     "1 to 2",
+     "2 to 3",
+     "3 to 4",
+     "4 to 5"
+    ]
+   },
+   "missScene": {
+    "rulerStartsAt": 0,
+    "rulerEndsAt": 10,
+    "rulerBrokenOffAtTheLeft": false,
+    "halfUnitMarks": false,
+    "ribbonLeftEndAt": 2,
+    "ribbonRightEndAt": 7,
+    "spacesColoured": [
+     "0 to 1",
+     "1 to 2",
+     "2 to 3",
+     "3 to 4",
+     "4 to 5",
+     "5 to 6",
+     "6 to 7"
+    ]
+   },
+   "spoken": {
+    "answer": 5,
+    "misrules": [
+     {
+      "says": 7,
+      "because": "read the number at the far end, not the units between the ends"
+     },
+     {
+      "says": 6,
+      "because": "counted the marks, not the spaces between them"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "rulerFrom": 3,
+    "rulerTo": 11,
+    "ribbonFrom": 3,
+    "length": 3,
+    "broken": true,
+    "halfMarks": false
+   },
+   "ask": "This ruler is broken off at the end. How many units long is the ribbon?",
+   "goal": "The spaces from 3 to 6 coloured: there is no 0, so the units between the ends are counted.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#space-3"
+    },
+    {
+     "do": "click",
+     "target": "#space-4"
+    },
+    {
+     "do": "click",
+     "target": "#space-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#space-3"
+    },
+    {
+     "do": "click",
+     "target": "#space-4"
+    },
+    {
+     "do": "click",
+     "target": "#space-5"
+    },
+    {
+     "do": "click",
+     "target": "#space-6"
+    },
+    {
+     "do": "click",
+     "target": "#space-7"
+    },
+    {
+     "do": "click",
+     "target": "#space-8"
+    }
+   ],
+   "scene": {
+    "rulerStartsAt": 3,
+    "rulerEndsAt": 11,
+    "rulerBrokenOffAtTheLeft": true,
+    "halfUnitMarks": false,
+    "ribbonLeftEndAt": 3,
+    "ribbonRightEndAt": 6,
+    "spacesColoured": []
+   },
+   "proofScene": {
+    "rulerStartsAt": 3,
+    "rulerEndsAt": 11,
+    "rulerBrokenOffAtTheLeft": true,
+    "halfUnitMarks": false,
+    "ribbonLeftEndAt": 3,
+    "ribbonRightEndAt": 6,
+    "spacesColoured": [
+     "3 to 4",
+     "4 to 5",
+     "5 to 6"
+    ]
+   },
+   "missScene": {
+    "rulerStartsAt": 3,
+    "rulerEndsAt": 11,
+    "rulerBrokenOffAtTheLeft": true,
+    "halfUnitMarks": false,
+    "ribbonLeftEndAt": 3,
+    "ribbonRightEndAt": 6,
+    "spacesColoured": [
+     "3 to 4",
+     "4 to 5",
+     "5 to 6",
+     "6 to 7",
+     "7 to 8",
+     "8 to 9"
+    ]
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 6,
+      "because": "read the number at the far end, not the units between the ends"
+     },
+     {
+      "says": 4,
+      "because": "counted the marks, not the spaces between them"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "rulerFrom": 0,
+    "rulerTo": 10,
+    "ribbonFrom": 1,
+    "length": 3,
+    "broken": false,
+    "halfMarks": true
+   },
+   "ask": "This ruler has half marks as well. How many units long is the ribbon?",
+   "goal": "The whole-unit spaces from 1 to 4 coloured: the half marks are not units.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#space-1"
+    },
+    {
+     "do": "click",
+     "target": "#space-2"
+    },
+    {
+     "do": "click",
+     "target": "#space-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#space-0"
+    },
+    {
+     "do": "click",
+     "target": "#space-1"
+    },
+    {
+     "do": "click",
+     "target": "#space-2"
+    },
+    {
+     "do": "click",
+     "target": "#space-3"
+    }
+   ],
+   "scene": {
+    "rulerStartsAt": 0,
+    "rulerEndsAt": 10,
+    "rulerBrokenOffAtTheLeft": false,
+    "halfUnitMarks": true,
+    "ribbonLeftEndAt": 1,
+    "ribbonRightEndAt": 4,
+    "spacesColoured": []
+   },
+   "proofScene": {
+    "rulerStartsAt": 0,
+    "rulerEndsAt": 10,
+    "rulerBrokenOffAtTheLeft": false,
+    "halfUnitMarks": true,
+    "ribbonLeftEndAt": 1,
+    "ribbonRightEndAt": 4,
+    "spacesColoured": [
+     "1 to 2",
+     "2 to 3",
+     "3 to 4"
+    ]
+   },
+   "missScene": {
+    "rulerStartsAt": 0,
+    "rulerEndsAt": 10,
+    "rulerBrokenOffAtTheLeft": false,
+    "halfUnitMarks": true,
+    "ribbonLeftEndAt": 1,
+    "ribbonRightEndAt": 4,
+    "spacesColoured": [
+     "0 to 1",
+     "1 to 2",
+     "2 to 3",
+     "3 to 4"
+    ]
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 4,
+      "because": "read the number at the far end, not the units between the ends"
+     },
+     {
+      "says": 7,
+      "because": "counted the marks, not the spaces between them"
+     },
+     {
+      "says": 6,
+      "because": "counted the half spaces as whole units"
+     }
+    ]
+   }
+  }
+ ]
+}

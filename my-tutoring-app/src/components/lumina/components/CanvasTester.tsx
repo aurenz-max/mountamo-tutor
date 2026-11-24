@@ -245,7 +245,12 @@ const LessonHost: React.FC<{ data: Loaded }> = ({ data }) => {
   const Component = getPrimitive('agent-canvas')?.component;
   const [record, setRecord] = useState<PrimitiveEvaluationResult | null>(null);
   const [tutorMode, setTutorMode] = useState<'offline' | 'live'>('offline');
-  const lesson = data.lesson;
+  // An explain item is said aloud and judged by the tutor. Offline nobody can judge it, and the lesson would stop
+  // there with no way to finish or vote, so offline play leaves those items out and says so.
+  const full = data.lesson;
+  const spokenOnly = full?.challenges.filter(c => c.teach).length ?? 0;
+  const lesson = useMemo(() => (full && tutorMode === 'offline' && spokenOnly && spokenOnly < full.challenges.length
+    ? { ...full, challenges: full.challenges.filter(c => !c.teach) } : full), [full, tutorMode, spokenOnly]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const instanceId = useMemo(() => `agent-canvas-${Date.now()}`, [lesson]);
   useEffect(() => { setRecord(null); }, [lesson, tutorMode]);
@@ -264,6 +269,11 @@ const LessonHost: React.FC<{ data: Loaded }> = ({ data }) => {
           </button>
         ))}
       </div>
+      {tutorMode === 'offline' && spokenOnly > 0 && (
+        <p className="text-xs text-amber-200" data-canvas-spoken-left-out="">
+          {spokenOnly} explain item{spokenOnly > 1 ? 's are' : ' is'} left out offline: the answer is said aloud and only the tutor can judge it. Play with the Live tutor to see {spokenOnly > 1 ? 'them' : 'it'}.
+        </p>
+      )}
       <div key={`${instanceId}-${tutorMode}`} data-primitive-instance-id={instanceId}>
         <TesterWorkspace primitiveId="agent-canvas" instanceId={instanceId} evalMode={lesson.challengeType} offline={tutorMode === 'offline'}
           data={lesson} topic={data.request?.topic ?? data.title} gradeLevel={data.request?.grade ?? 'grade 4'} onEvaluationSubmit={setRecord}>

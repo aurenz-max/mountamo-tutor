@@ -1,0 +1,615 @@
+{
+ "id": "stuck-joint",
+ "title": "Stuck Joint",
+ "serves": {
+  "grades": [
+   "4"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "build",
+   "experiment"
+  ],
+  "mechanism": "different joint moves reach the same spot",
+  "summary": "The learner moves the joints of a digger arm and drives the digger to clip the bucket onto a ring when one joint is stuck, which shows that more than one mix of moves reaches the same place."
+ },
+ "request": {
+  "topic": "An excavator arm with a stuck joint",
+  "grade": "grade 4",
+  "objective": "Bring the bucket of a two-joint arm to a target, and when one joint is stuck, use the other joint and the digger's position to reach the same place."
+ },
+ "source": "function Display({ params, lumina }) {\n  // A digger with a two-part arm: the near joint (at the cab) swings the first part, the far joint (the elbow) bends\n  // the second part, and the digger can drive along the ground. A ring hangs on a rope. More than one mix of the three\n  // moves can bring the bucket to the same place, so when one joint is stuck the other moves can make up for it.\n  // params.start: { tile, near, far }: the digger's tile (1-3) and each joint's position (1-5).\n  // params.ring: { x, y }: where the ring hangs, in picture units.\n  // params.stuck: 'near' | 'far' | 'none'. params.drive: the digger can drive. params.mud: tiles it cannot stand on.\n  // params.tiles: how many spots the digger can stand on (3 or 4).\n  const NEAR = [70, 50, 30, 10, -10], FAR = [40, 70, 100, 130, 160], L1 = 130, L2 = 110;\n  const W = 560, H = 300, GROUND = 250, PY = 150, TW = 90, X0 = 30;\n  const pos = (n, d) => Math.max(1, Math.min(5, Number(n) || d));\n  const s0 = params.start || {};\n  const stuck = params.stuck === 'near' || params.stuck === 'far' ? params.stuck : 'none';\n  const drive = params.drive ?? false;\n  const TILES = params.tiles === 4 ? 4 : 3;\n  const mud = (Array.isArray(params.mud) ? params.mud : []).map(Number).filter(n => n >= 1 && n <= TILES);\n  const ring = { x: Number(params.ring && params.ring.x) || 225, y: Number(params.ring && params.ring.y) || 188 };\n\n  const [tile, setTile] = useState(Math.max(1, Math.min(TILES, Number(s0.tile) || 1)));\n  const [near, setNear] = useState({ at: pos(s0.near, 3), dir: 1 });\n  const [far, setFar] = useState({ at: pos(s0.far, 1), dir: 1 });\n\n  const rad = d => (d * Math.PI) / 180;\n  const px = X0 + TW * (tile - 0.5);\n  const a = NEAR[near.at - 1], b = a - FAR[far.at - 1];\n  const elbow = { x: px + L1 * Math.cos(rad(a)), y: PY - L1 * Math.sin(rad(a)) };\n  const tip = { x: elbow.x + L2 * Math.cos(rad(b)), y: elbow.y - L2 * Math.sin(rad(b)) };\n  const goalMet = Math.hypot(tip.x - ring.x, tip.y - ring.y) <= 12;\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      digger: { onTile: tile, ofTiles: TILES, canDrive: drive, mudOnTiles: mud },\n      nearJoint: { position: near.at, of: 5, stuck: stuck === 'near' },\n      farJoint: { position: far.at, of: 5, stuck: stuck === 'far' },\n      bucket: { x: Math.round(tip.x), y: Math.round(tip.y) },\n      ring: { x: Math.round(ring.x), y: Math.round(ring.y) },\n    });\n  }, [tile, near.at, far.at]);\n\n  // A tap moves a joint one step; at the end of its travel it turns back.\n  const step = j => {\n    const dir = (j.at === 5 && j.dir === 1) || (j.at === 1 && j.dir === -1) ? -j.dir : j.dir;\n    return { at: j.at + dir, dir };\n  };\n  const canPark = n => drive && n !== tile && !mud.includes(n);\n\n  const tilePic = n => {\n    const x = X0 + TW * (n - 1), isMud = mud.includes(n);\n    return (\n      <g key={'tile' + n} id={'tile-' + n} onClick={() => { if (canPark(n)) setTile(n); }} style={{ cursor: canPark(n) ? 'pointer' : 'default' }}>\n        <rect x={x} y={GROUND} width={TW} height={H - GROUND} fill={isMud ? '#3b2412' : '#7c5a34'} stroke=\"#0f172a\" strokeWidth=\"3\" />\n        {isMud ? null : <rect x={x + 1.5} y={GROUND} width={TW - 3} height=\"7\" fill=\"#16a34a\" />}\n        {isMud ? [[22, 14, 14, 6], [58, 20, 16, 7], [38, 32, 12, 5]].map(([cx, cy, rx, ry], k) =>\n          <ellipse key={k} cx={x + cx} cy={GROUND + cy} rx={rx} ry={ry} fill=\"#6b4423\" stroke=\"#1c1008\" strokeWidth=\"1.5\" />) : null}\n        {drive && !isMud ? <rect x={x + 14} y={GROUND + 18} width={TW - 28} height=\"20\" rx=\"6\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" /> : null}\n      </g>\n    );\n  };\n\n  const joint = (id, at, isStuck, onTap) => (\n    <g id={id} onClick={isStuck ? undefined : onTap} style={{ cursor: isStuck ? 'default' : 'pointer' }}>\n      <circle cx={at.x} cy={at.y} r=\"24\" fill=\"transparent\" />\n      <circle cx={at.x} cy={at.y} r={isStuck ? 19 : 13} fill={isStuck ? '#fb7185' : '#475569'} stroke=\"#e2e8f0\" strokeWidth=\"3\" />\n      {isStuck ? <text x={at.x} y={at.y + 1} fontSize=\"20\" textAnchor=\"middle\" dominantBaseline=\"middle\" pointerEvents=\"none\">🔒</text> : null}\n    </g>\n  );\n\n  return (\n    <Panel title=\"Stuck Joint\" caption={drive ? 'Tap a joint to bend the arm there. Tap the ground to drive the digger to that spot.' : 'Tap a joint to bend the arm there.'}>\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect x={X0 + TILES * TW} y={GROUND} width={W - X0 - TILES * TW} height={H - GROUND} fill=\"#44403c\" />\n        <rect x=\"0\" y={GROUND} width={X0} height={H - GROUND} fill=\"#44403c\" />\n        {Array.from({ length: TILES }, (_, i) => tilePic(i + 1))}\n        <g id=\"ring\" style={{ pointerEvents: 'none' }}>\n          <line x1={ring.x} y1=\"0\" x2={ring.x} y2={ring.y - 11} stroke=\"#94a3b8\" strokeWidth=\"2.5\" />\n          <circle cx={ring.x} cy={ring.y} r=\"11\" fill=\"none\" stroke=\"#e2e8f0\" strokeWidth=\"4\" />\n        </g>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect x={px - 34} y={GROUND - 20} width=\"68\" height=\"20\" rx=\"10\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          {[-21, -7, 7, 21].map(x => <circle key={x} cx={px + x} cy={GROUND - 10} r=\"5.5\" fill=\"#0f172a\" stroke=\"#64748b\" strokeWidth=\"1.5\" />)}\n          <rect x={px - 28} y={GROUND - 58} width=\"56\" height=\"38\" rx=\"6\" fill=\"#f59e0b\" stroke=\"#b45309\" strokeWidth=\"2\" />\n          <rect x={px - 14} y={GROUND - 50} width=\"28\" height=\"17\" rx=\"3\" fill=\"#bae6fd\" />\n          <rect x={px - 7} y={PY} width=\"14\" height={GROUND - 58 - PY} fill=\"#d97706\" stroke=\"#92400e\" strokeWidth=\"2\" />\n          <line x1={px} y1={PY} x2={elbow.x} y2={elbow.y} stroke=\"#b45309\" strokeWidth=\"15\" strokeLinecap=\"round\" />\n          <line x1={px} y1={PY} x2={elbow.x} y2={elbow.y} stroke=\"#f59e0b\" strokeWidth=\"9\" strokeLinecap=\"round\" />\n          <line x1={elbow.x} y1={elbow.y} x2={tip.x} y2={tip.y} stroke=\"#b45309\" strokeWidth=\"13\" strokeLinecap=\"round\" />\n          <line x1={elbow.x} y1={elbow.y} x2={tip.x} y2={tip.y} stroke=\"#f59e0b\" strokeWidth=\"7\" strokeLinecap=\"round\" />\n          <circle id=\"bucket\" cx={tip.x} cy={tip.y} r=\"7\" fill=\"#fbbf24\" stroke=\"#0f172a\" strokeWidth=\"2\" />\n        </g>\n        {joint('near-joint', { x: px, y: PY }, stuck === 'near', () => setNear(step))}\n        {joint('far-joint', elbow, stuck === 'far', () => setFar(step))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "start": {
+     "tile": 1,
+     "near": 3,
+     "far": 5
+    },
+    "ring": {
+     "x": 225,
+     "y": 188
+    },
+    "stuck": "none",
+    "drive": false
+   },
+   "ask": "Clip the bucket onto the ring.",
+   "goal": "Bend the far joint two steps: the near joint is already right.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#far-joint"
+    },
+    {
+     "do": "click",
+     "target": "#far-joint"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#near-joint"
+    }
+   ],
+   "scene": {
+    "digger": {
+     "onTile": 1,
+     "ofTiles": 3,
+     "canDrive": false,
+     "mudOnTiles": []
+    },
+    "nearJoint": {
+     "position": 3,
+     "of": 5,
+     "stuck": false
+    },
+    "farJoint": {
+     "position": 5,
+     "of": 5,
+     "stuck": false
+    },
+    "bucket": {
+     "x": 117,
+     "y": 169
+    },
+    "ring": {
+     "x": 225,
+     "y": 188
+    }
+   },
+   "proofScene": {
+    "digger": {
+     "onTile": 1,
+     "ofTiles": 3,
+     "canDrive": false,
+     "mudOnTiles": []
+    },
+    "nearJoint": {
+     "position": 3,
+     "of": 5,
+     "stuck": false
+    },
+    "farJoint": {
+     "position": 3,
+     "of": 5,
+     "stuck": false
+    },
+    "bucket": {
+     "x": 225,
+     "y": 188
+    },
+    "ring": {
+     "x": 225,
+     "y": 188
+    }
+   },
+   "missScene": {
+    "digger": {
+     "onTile": 1,
+     "ofTiles": 3,
+     "canDrive": false,
+     "mudOnTiles": []
+    },
+    "nearJoint": {
+     "position": 4,
+     "of": 5,
+     "stuck": false
+    },
+    "farJoint": {
+     "position": 5,
+     "of": 5,
+     "stuck": false
+    },
+    "bucket": {
+     "x": 108,
+     "y": 182
+    },
+    "ring": {
+     "x": 225,
+     "y": 188
+    }
+   }
+  },
+  {
+   "params": {
+    "start": {
+     "tile": 1,
+     "near": 3,
+     "far": 5
+    },
+    "ring": {
+     "x": 315,
+     "y": 188
+    },
+    "stuck": "none",
+    "drive": true
+   },
+   "ask": "The digger can drive now. Clip the bucket onto the ring.",
+   "goal": "Drive one spot forward, then bend the far joint two steps: the ring is out of reach from the first spot.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-2",
+     "shot": "driven"
+    },
+    {
+     "do": "click",
+     "target": "#far-joint"
+    },
+    {
+     "do": "click",
+     "target": "#far-joint"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#far-joint"
+    },
+    {
+     "do": "click",
+     "target": "#far-joint"
+    }
+   ],
+   "scene": {
+    "digger": {
+     "onTile": 1,
+     "ofTiles": 3,
+     "canDrive": true,
+     "mudOnTiles": []
+    },
+    "nearJoint": {
+     "position": 3,
+     "of": 5,
+     "stuck": false
+    },
+    "farJoint": {
+     "position": 5,
+     "of": 5,
+     "stuck": false
+    },
+    "bucket": {
+     "x": 117,
+     "y": 169
+    },
+    "ring": {
+     "x": 315,
+     "y": 188
+    }
+   },
+   "proofScene": {
+    "digger": {
+     "onTile": 2,
+     "ofTiles": 3,
+     "canDrive": true,
+     "mudOnTiles": []
+    },
+    "nearJoint": {
+     "position": 3,
+     "of": 5,
+     "stuck": false
+    },
+    "farJoint": {
+     "position": 3,
+     "of": 5,
+     "stuck": false
+    },
+    "bucket": {
+     "x": 315,
+     "y": 188
+    },
+    "ring": {
+     "x": 315,
+     "y": 188
+    }
+   },
+   "missScene": {
+    "digger": {
+     "onTile": 1,
+     "ofTiles": 3,
+     "canDrive": true,
+     "mudOnTiles": []
+    },
+    "nearJoint": {
+     "position": 3,
+     "of": 5,
+     "stuck": false
+    },
+    "farJoint": {
+     "position": 3,
+     "of": 5,
+     "stuck": false
+    },
+    "bucket": {
+     "x": 225,
+     "y": 188
+    },
+    "ring": {
+     "x": 315,
+     "y": 188
+    }
+   }
+  },
+  {
+   "params": {
+    "start": {
+     "tile": 1,
+     "near": 1,
+     "far": 4
+    },
+    "ring": {
+     "x": 270,
+     "y": 157
+    },
+    "stuck": "far",
+    "drive": true
+   },
+   "ask": "The far joint is stuck. Clip the bucket onto the ring.",
+   "goal": "Drive one spot forward and lower the near joint one step. With the far joint free the bucket would reach from the first spot; with it stuck, the drive makes up for it.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-2"
+    },
+    {
+     "do": "click",
+     "target": "#near-joint"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#near-joint"
+    },
+    {
+     "do": "click",
+     "target": "#near-joint"
+    }
+   ],
+   "scene": {
+    "digger": {
+     "onTile": 1,
+     "ofTiles": 3,
+     "canDrive": true,
+     "mudOnTiles": []
+    },
+    "nearJoint": {
+     "position": 1,
+     "of": 5,
+     "stuck": false
+    },
+    "farJoint": {
+     "position": 4,
+     "of": 5,
+     "stuck": true
+    },
+    "bucket": {
+     "x": 174,
+     "y": 123
+    },
+    "ring": {
+     "x": 270,
+     "y": 157
+    }
+   },
+   "proofScene": {
+    "digger": {
+     "onTile": 2,
+     "ofTiles": 3,
+     "canDrive": true,
+     "mudOnTiles": []
+    },
+    "nearJoint": {
+     "position": 2,
+     "of": 5,
+     "stuck": false
+    },
+    "farJoint": {
+     "position": 4,
+     "of": 5,
+     "stuck": true
+    },
+    "bucket": {
+     "x": 268,
+     "y": 159
+    },
+    "ring": {
+     "x": 270,
+     "y": 157
+    }
+   },
+   "missScene": {
+    "digger": {
+     "onTile": 1,
+     "ofTiles": 3,
+     "canDrive": true,
+     "mudOnTiles": []
+    },
+    "nearJoint": {
+     "position": 3,
+     "of": 5,
+     "stuck": false
+    },
+    "farJoint": {
+     "position": 4,
+     "of": 5,
+     "stuck": true
+    },
+    "bucket": {
+     "x": 168,
+     "y": 193
+    },
+    "ring": {
+     "x": 270,
+     "y": 157
+    }
+   }
+  },
+  {
+   "params": {
+    "start": {
+     "tile": 1,
+     "near": 3,
+     "far": 1
+    },
+    "ring": {
+     "x": 360,
+     "y": 157
+    },
+    "stuck": "near",
+    "drive": true
+   },
+   "ask": "Now the near joint is stuck. Clip the bucket onto the ring.",
+   "goal": "Drive one spot forward and bend the far joint one step: the far joint and the drive do the work of the stuck near joint.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-2"
+    },
+    {
+     "do": "click",
+     "target": "#far-joint"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#far-joint"
+    }
+   ],
+   "scene": {
+    "digger": {
+     "onTile": 1,
+     "ofTiles": 3,
+     "canDrive": true,
+     "mudOnTiles": []
+    },
+    "nearJoint": {
+     "position": 3,
+     "of": 5,
+     "stuck": true
+    },
+    "farJoint": {
+     "position": 1,
+     "of": 5,
+     "stuck": false
+    },
+    "bucket": {
+     "x": 296,
+     "y": 104
+    },
+    "ring": {
+     "x": 360,
+     "y": 157
+    }
+   },
+   "proofScene": {
+    "digger": {
+     "onTile": 2,
+     "ofTiles": 3,
+     "canDrive": true,
+     "mudOnTiles": []
+    },
+    "nearJoint": {
+     "position": 3,
+     "of": 5,
+     "stuck": true
+    },
+    "farJoint": {
+     "position": 2,
+     "of": 5,
+     "stuck": false
+    },
+    "bucket": {
+     "x": 362,
+     "y": 156
+    },
+    "ring": {
+     "x": 360,
+     "y": 157
+    }
+   },
+   "missScene": {
+    "digger": {
+     "onTile": 1,
+     "ofTiles": 3,
+     "canDrive": true,
+     "mudOnTiles": []
+    },
+    "nearJoint": {
+     "position": 3,
+     "of": 5,
+     "stuck": true
+    },
+    "farJoint": {
+     "position": 2,
+     "of": 5,
+     "stuck": false
+    },
+    "bucket": {
+     "x": 272,
+     "y": 156
+    },
+    "ring": {
+     "x": 360,
+     "y": 157
+    }
+   }
+  },
+  {
+   "params": {
+    "start": {
+     "tile": 1,
+     "near": 2,
+     "far": 1
+    },
+    "ring": {
+     "x": 360,
+     "y": 157
+    },
+    "stuck": "near",
+    "drive": true,
+    "mud": [
+     2
+    ],
+    "tiles": 4
+   },
+   "ask": "The near joint is stuck again, and there is mud. Clip the bucket onto the ring.",
+   "goal": "Drive past the mud to the last spot and bend the far joint three steps. The spot that worked last time is mud, and the near joint is stuck higher, so the far joint bends further to make up for it.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-3",
+     "shot": "past-the-mud"
+    },
+    {
+     "do": "click",
+     "target": "#far-joint"
+    },
+    {
+     "do": "click",
+     "target": "#far-joint"
+    },
+    {
+     "do": "click",
+     "target": "#far-joint"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tile-2"
+    },
+    {
+     "do": "click",
+     "target": "#far-joint"
+    }
+   ],
+   "scene": {
+    "digger": {
+     "onTile": 1,
+     "ofTiles": 4,
+     "canDrive": true,
+     "mudOnTiles": [
+      2
+     ]
+    },
+    "nearJoint": {
+     "position": 2,
+     "of": 5,
+     "stuck": true
+    },
+    "farJoint": {
+     "position": 1,
+     "of": 5,
+     "stuck": false
+    },
+    "bucket": {
+     "x": 267,
+     "y": 31
+    },
+    "ring": {
+     "x": 360,
+     "y": 157
+    }
+   },
+   "proofScene": {
+    "digger": {
+     "onTile": 3,
+     "ofTiles": 4,
+     "canDrive": true,
+     "mudOnTiles": [
+      2
+     ]
+    },
+    "nearJoint": {
+     "position": 2,
+     "of": 5,
+     "stuck": true
+    },
+    "farJoint": {
+     "position": 4,
+     "of": 5,
+     "stuck": false
+    },
+    "bucket": {
+     "x": 358,
+     "y": 159
+    },
+    "ring": {
+     "x": 360,
+     "y": 157
+    }
+   },
+   "missScene": {
+    "digger": {
+     "onTile": 1,
+     "ofTiles": 4,
+     "canDrive": true,
+     "mudOnTiles": [
+      2
+     ]
+    },
+    "nearJoint": {
+     "position": 2,
+     "of": 5,
+     "stuck": true
+    },
+    "farJoint": {
+     "position": 2,
+     "of": 5,
+     "stuck": false
+    },
+    "bucket": {
+     "x": 262,
+     "y": 88
+    },
+    "ring": {
+     "x": 360,
+     "y": 157
+    }
+   }
+  }
+ ]
+}

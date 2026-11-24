@@ -1,0 +1,495 @@
+{
+ "id": "hidden-cubes",
+ "title": "Hidden Cubes",
+ "serves": {
+  "grades": [
+   "5"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "count",
+   "measure"
+  ],
+  "mechanism": "volume counts hidden cubes too",
+  "summary": "The learner lifts a cube stack apart layer by layer to find cubes out of sight, which shows that volume counts every cube, including unseen ones."
+ },
+ "request": {
+  "topic": "Volume as a count of unit cubes, seen and unseen",
+  "grade": "grade 5",
+  "objective": "Measure volume by counting unit cubes, including the cubes hidden inside a stack or a closed box: lift the stack apart layer by layer, find the cubes that could not be seen, and say how many cubes in all (5.MD.C.4)."
+ },
+ "source": "// Hidden cubes (5.MD.C.4). A stack of unit cubes, drawn in isometric view, length by width by height. From this view\n// only the cubes on the top, the front-left face and the front-right face can be seen. The child lifts the stack apart\n// one layer at a time (each lifted layer goes onto the shelf beside it, top layer first) and taps every cube that\n// could not be seen in the closed stack to mark it. The rule: volume counts every cube, including the hidden ones.\n// The misrule counts only the cubes in view (2 x 2 x 2 is \"seven\") or the squares on the faces in view.\n// With `box`, the cubes are inside a closed cardboard box that shows only its three sizes: every cube is hidden, and\n// the bottom layer must come out of the box too.\n// Say and show: the number of cubes is one sayable value; Check judges that exactly the hidden cubes are marked.\nfunction Display({ params, lumina }) {\n  const L = Math.max(1, Number(params.length) || 2);\n  const W = Math.max(1, Number(params.width) || 2);\n  const H = Math.max(1, Number(params.height) || 2);\n  const box = !!params.box;\n  const maxLift = box ? H : H - 1;\n\n  const [lifted, setLifted] = useState(0);\n  const [marked, setMarked] = useState([]);\n\n  const key = (i, j, k) => i + '-' + j + '-' + k;\n  const hidden = (i, j, k) => box || (i < L - 1 && j < W - 1 && k < H - 1);\n\n  useEffect(() => {\n    const total = L * W * H;\n    const seen = total - (box ? total : (L - 1) * (W - 1) * (H - 1));\n    const raw = box\n      ? [\n          { says: L + W + H, because: 'added the three sizes instead of counting every cube' },\n          { says: L * W + L * H + W * H, because: 'counted the squares on the three outside faces in view' },\n          { says: L * W, because: 'counted one layer and not the layers under it' },\n        ]\n      : [\n          { says: seen, because: 'counted only the cubes that can be seen, not the hidden ones' },\n          { says: L * W + L * H + W * H, because: 'counted the squares on the faces in view' },\n          { says: L * W, because: 'counted one layer and not the layers under it' },\n        ];\n    const misrules = raw.filter((m, n, all) => m.says > 0 && m.says !== total && all.findIndex(x => x.says === m.says) === n);\n    lumina.answer(total, misrules);\n  }, []);\n\n  useEffect(() => {\n    let ok = true;\n    for (let i = 0; i < L; i++) for (let j = 0; j < W; j++) for (let k = 0; k < H; k++)\n      if (hidden(i, j, k) !== marked.includes(key(i, j, k))) ok = false;\n    lumina.goal(ok);\n    lumina.scene({\n      stack: `${L} long, ${W} wide, ${H} tall`,\n      ...(box ? { cubesAreInAClosedBox: true } : {}),\n      layersLiftedOntoTheShelf: lifted,\n      layersStillInTheStack: H - lifted,\n      cubesTheChildMarked: marked.length,\n    });\n  }, [lifted, marked]);\n\n  // Layout: the stack (or box) in the first column, one shelf place per layer that can be lifted.\n  const cols = maxLift + 1;\n  const GAP = 28, VW = 680, VH = 430;\n  const S = Math.max(30, Math.min(44, Math.floor((650 - cols * GAP) / (cols * (L + W) * 0.866))));\n  const colW = (L + W) * 0.866 * S + GAP;\n  const left0 = (VW - cols * colW) / 2 + GAP / 2;\n  const FLOOR = 330; // y of the lowest corner of every footprint\n  const origin = c => [left0 + c * colW + W * 0.866 * S, FLOOR - (L + W) * 0.5 * S];\n  const P = (i, j, k, o) => [o[0] + (i - j) * S * 0.866, o[1] + (i + j) * S * 0.5 - k * S];\n  const poly = pts => pts.map(p => p.map(v => Math.round(v * 10) / 10).join(',')).join(' ');\n  const foot = (o, z) => poly([P(0, 0, z, o), P(L, 0, z, o), P(L, W, z, o), P(0, W, z, o)]);\n\n  const toggle = id => setMarked(m => (m.includes(id) ? m.filter(x => x !== id) : [...m, id]));\n\n  // One cube. `z` is the level it is drawn at; `tappable` when its top is open to view.\n  const cube = (i, j, k, z, o, tappable) => {\n    const id = key(i, j, k), on = marked.includes(id);\n    const p = (a, b, c) => P(a, b, c, o);\n    const fills = on ? ['#d97706', '#b45309', '#fbbf24'] : ['#0891b2', '#0e7490', '#67e8f9'];\n    return (\n      <g key={'c' + id} onClick={tappable ? () => toggle(id) : undefined} style={{ cursor: tappable ? 'pointer' : 'default' }}>\n        <polygon points={poly([p(i, j + 1, z), p(i + 1, j + 1, z), p(i + 1, j + 1, z + 1), p(i, j + 1, z + 1)])} fill={fills[0]} stroke=\"#0f172a\" strokeWidth=\"1.5\" />\n        <polygon points={poly([p(i + 1, j, z), p(i + 1, j + 1, z), p(i + 1, j + 1, z + 1), p(i + 1, j, z + 1)])} fill={fills[1]} stroke=\"#0f172a\" strokeWidth=\"1.5\" />\n        <polygon id={tappable ? 'cube-' + id : undefined} points={poly([p(i, j, z + 1), p(i + 1, j, z + 1), p(i + 1, j + 1, z + 1), p(i, j + 1, z + 1)])} fill={fills[2]} stroke=\"#0f172a\" strokeWidth=\"1.5\" />\n      </g>\n    );\n  };\n  const layerCubes = (k, z, o, tappable) => {\n    const list = [];\n    for (let i = 0; i < L; i++) for (let j = 0; j < W; j++) list.push([i, j]);\n    list.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]));\n    return list.map(([i, j]) => cube(i, j, k, z, o, tappable));\n  };\n\n  // The stack: layers 0 .. H-1-lifted stay; the top one of them is open to view unless it is in the box.\n  const left = H - lifted;\n  const o0 = origin(0);\n  const stack = [];\n  if (!box) for (let k = 0; k < left; k++) stack.push(...layerCubes(k, k, o0, k === left - 1));\n  const cardboard = () => {\n    if (left <= 0) return <polygon points={foot(o0, 0)} fill=\"none\" stroke=\"#a16207\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />;\n    const p = (a, b, c) => P(a, b, c, o0);\n    return (\n      <g pointerEvents=\"none\">\n        <polygon points={poly([p(0, W, 0), p(L, W, 0), p(L, W, left), p(0, W, left)])} fill=\"#a0703f\" stroke=\"#5b3a1e\" strokeWidth=\"2\" />\n        <polygon points={poly([p(L, 0, 0), p(L, W, 0), p(L, W, left), p(L, 0, left)])} fill=\"#8a5f34\" stroke=\"#5b3a1e\" strokeWidth=\"2\" />\n        <polygon points={poly([p(0, 0, left), p(L, 0, left), p(L, W, left), p(0, W, left)])} fill=\"#c08a52\" stroke=\"#5b3a1e\" strokeWidth=\"2\" />\n        <line x1={p(L / 2, 0, left)[0]} y1={p(L / 2, 0, left)[1]} x2={p(L / 2, W, left)[0]} y2={p(L / 2, W, left)[1]} stroke=\"#5b3a1e\" strokeWidth=\"2\" />\n      </g>\n    );\n  };\n\n  // Shelf places, left to right in the stack's own order from the bottom: the top layer, lifted first, goes furthest\n  // right, so the shelf reads bottom, middle, top.\n  const shelf = [];\n  for (let k = H - maxLift; k < H; k++) {\n    const o = origin(box ? k + 1 : k);\n    shelf.push(<polygon key={'slot' + k} points={foot(o, 0)} fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />);\n    if (k >= H - lifted) shelf.push(...layerCubes(k, 0, o, true));\n  }\n\n  const btn = (id, x, label, act, can) => (\n    <g id={id} onClick={can ? act : undefined} style={{ cursor: can ? 'pointer' : 'default' }} opacity={can ? 1 : 0.35}>\n      <rect x={x} y={360} width=\"130\" height=\"50\" rx=\"12\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n      <text x={x + 65} y={391} textAnchor=\"middle\" fontSize=\"18\" fill=\"#e2e8f0\">{label}</text>\n    </g>\n  );\n  const bx = Math.max(16, o0[0] - 135);\n\n  return (\n    <Panel title=\"Hidden Cubes\" caption=\"Tap Lift to take the top layer off, or Put back to return it. Tap a cube to mark it; tap again to clear.\">\n      <svg viewBox={`0 0 ${VW} ${VH}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect width={VW} height={VH} fill=\"#0f172a\" />\n        <polygon points={foot(o0, 0)} fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {stack}\n        {box && cardboard()}\n        {box && (\n          <g pointerEvents=\"none\">\n            <rect x={Math.max(12, o0[0] - 120)} y=\"16\" width=\"240\" height=\"40\" rx=\"10\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n            <text x={Math.max(12, o0[0] - 120) + 120} y=\"42\" textAnchor=\"middle\" fontSize=\"17\" fill=\"#e2e8f0\">{`${L} long · ${W} wide · ${H} tall`}</text>\n          </g>\n        )}\n        {shelf}\n        {btn('lift', bx, 'Lift', () => setLifted(n => Math.min(maxLift, n + 1)), lifted < maxLift)}\n        {btn('put-back', bx + 140, 'Put back', () => setLifted(n => Math.max(0, n - 1)), lifted > 0)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "length": 2,
+    "width": 2,
+    "height": 2
+   },
+   "ask": "Find every cube in the stack that you could not see. How many cubes make up the stack?",
+   "goal": "The one cube at the back of the bottom layer is marked, nothing else: 7 in view and 1 hidden, 8 cubes.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#lift"
+    },
+    {
+     "do": "click",
+     "target": "#cube-0-0-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#lift"
+    }
+   ],
+   "scene": {
+    "stack": "2 long, 2 wide, 2 tall",
+    "layersLiftedOntoTheShelf": 0,
+    "layersStillInTheStack": 2,
+    "cubesTheChildMarked": 0
+   },
+   "proofScene": {
+    "stack": "2 long, 2 wide, 2 tall",
+    "layersLiftedOntoTheShelf": 1,
+    "layersStillInTheStack": 1,
+    "cubesTheChildMarked": 1
+   },
+   "missScene": {
+    "stack": "2 long, 2 wide, 2 tall",
+    "layersLiftedOntoTheShelf": 1,
+    "layersStillInTheStack": 1,
+    "cubesTheChildMarked": 0
+   },
+   "spoken": {
+    "answer": 8,
+    "misrules": [
+     {
+      "says": 7,
+      "because": "counted only the cubes that can be seen, not the hidden ones"
+     },
+     {
+      "says": 12,
+      "because": "counted the squares on the faces in view"
+     },
+     {
+      "says": 4,
+      "because": "counted one layer and not the layers under it"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "length": 3,
+    "width": 2,
+    "height": 2
+   },
+   "ask": "Some cubes in this stack are out of sight. Find them. How many cubes are in the stack?",
+   "goal": "The two back cubes of the bottom layer are marked: 10 in view and 2 hidden, 12 cubes.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#lift"
+    },
+    {
+     "do": "click",
+     "target": "#cube-0-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cube-1-0-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#lift"
+    },
+    {
+     "do": "click",
+     "target": "#cube-0-0-0"
+    }
+   ],
+   "scene": {
+    "stack": "3 long, 2 wide, 2 tall",
+    "layersLiftedOntoTheShelf": 0,
+    "layersStillInTheStack": 2,
+    "cubesTheChildMarked": 0
+   },
+   "proofScene": {
+    "stack": "3 long, 2 wide, 2 tall",
+    "layersLiftedOntoTheShelf": 1,
+    "layersStillInTheStack": 1,
+    "cubesTheChildMarked": 2
+   },
+   "missScene": {
+    "stack": "3 long, 2 wide, 2 tall",
+    "layersLiftedOntoTheShelf": 1,
+    "layersStillInTheStack": 1,
+    "cubesTheChildMarked": 1
+   },
+   "spoken": {
+    "answer": 12,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "counted only the cubes that can be seen, not the hidden ones"
+     },
+     {
+      "says": 16,
+      "because": "counted the squares on the faces in view"
+     },
+     {
+      "says": 6,
+      "because": "counted one layer and not the layers under it"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "length": 3,
+    "width": 3,
+    "height": 2
+   },
+   "ask": "Find the cubes this stack hides. How many cubes is the stack made of?",
+   "goal": "The four back cubes of the bottom layer are marked: 14 in view and 4 hidden, 18 cubes.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#lift",
+     "shot": "apart"
+    },
+    {
+     "do": "click",
+     "target": "#cube-0-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cube-0-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cube-1-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cube-1-1-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#lift"
+    }
+   ],
+   "scene": {
+    "stack": "3 long, 3 wide, 2 tall",
+    "layersLiftedOntoTheShelf": 0,
+    "layersStillInTheStack": 2,
+    "cubesTheChildMarked": 0
+   },
+   "proofScene": {
+    "stack": "3 long, 3 wide, 2 tall",
+    "layersLiftedOntoTheShelf": 1,
+    "layersStillInTheStack": 1,
+    "cubesTheChildMarked": 4
+   },
+   "missScene": {
+    "stack": "3 long, 3 wide, 2 tall",
+    "layersLiftedOntoTheShelf": 1,
+    "layersStillInTheStack": 1,
+    "cubesTheChildMarked": 0
+   },
+   "spoken": {
+    "answer": 18,
+    "misrules": [
+     {
+      "says": 14,
+      "because": "counted only the cubes that can be seen, not the hidden ones"
+     },
+     {
+      "says": 21,
+      "because": "counted the squares on the faces in view"
+     },
+     {
+      "says": 9,
+      "because": "counted one layer and not the layers under it"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "length": 3,
+    "width": 3,
+    "height": 3
+   },
+   "ask": "This stack is a layer taller. Find every hidden cube. How many cubes are in it now?",
+   "goal": "The four back cubes of the middle layer and of the bottom layer are marked: 19 in view and 8 hidden, 27 cubes.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#lift"
+    },
+    {
+     "do": "click",
+     "target": "#lift",
+     "shot": "apart"
+    },
+    {
+     "do": "click",
+     "target": "#cube-0-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-0-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-1-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-1-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-0-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cube-0-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cube-1-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cube-1-1-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#lift"
+    },
+    {
+     "do": "click",
+     "target": "#lift"
+    },
+    {
+     "do": "click",
+     "target": "#cube-0-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-0-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-1-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-1-1-1"
+    }
+   ],
+   "scene": {
+    "stack": "3 long, 3 wide, 3 tall",
+    "layersLiftedOntoTheShelf": 0,
+    "layersStillInTheStack": 3,
+    "cubesTheChildMarked": 0
+   },
+   "proofScene": {
+    "stack": "3 long, 3 wide, 3 tall",
+    "layersLiftedOntoTheShelf": 2,
+    "layersStillInTheStack": 1,
+    "cubesTheChildMarked": 8
+   },
+   "missScene": {
+    "stack": "3 long, 3 wide, 3 tall",
+    "layersLiftedOntoTheShelf": 2,
+    "layersStillInTheStack": 1,
+    "cubesTheChildMarked": 4
+   },
+   "spoken": {
+    "answer": 27,
+    "misrules": [
+     {
+      "says": 19,
+      "because": "counted only the cubes that can be seen, not the hidden ones"
+     },
+     {
+      "says": 9,
+      "because": "counted one layer and not the layers under it"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "length": 4,
+    "width": 2,
+    "height": 2,
+    "box": true
+   },
+   "ask": "The cubes are packed in a closed box. Find every cube in it. How many cubes are in the box?",
+   "goal": "Every cube is marked: none could be seen, 2 layers of 8, 16 cubes.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#lift"
+    },
+    {
+     "do": "click",
+     "target": "#lift",
+     "shot": "apart"
+    },
+    {
+     "do": "click",
+     "target": "#cube-0-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-0-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-1-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-1-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-2-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-2-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-3-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-3-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-0-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cube-0-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cube-1-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cube-1-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cube-2-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cube-2-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cube-3-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cube-3-1-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#lift"
+    },
+    {
+     "do": "click",
+     "target": "#lift"
+    },
+    {
+     "do": "click",
+     "target": "#cube-0-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-0-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-1-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-1-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-2-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-2-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-3-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cube-3-1-1"
+    }
+   ],
+   "scene": {
+    "stack": "4 long, 2 wide, 2 tall",
+    "cubesAreInAClosedBox": true,
+    "layersLiftedOntoTheShelf": 0,
+    "layersStillInTheStack": 2,
+    "cubesTheChildMarked": 0
+   },
+   "proofScene": {
+    "stack": "4 long, 2 wide, 2 tall",
+    "cubesAreInAClosedBox": true,
+    "layersLiftedOntoTheShelf": 2,
+    "layersStillInTheStack": 0,
+    "cubesTheChildMarked": 16
+   },
+   "missScene": {
+    "stack": "4 long, 2 wide, 2 tall",
+    "cubesAreInAClosedBox": true,
+    "layersLiftedOntoTheShelf": 2,
+    "layersStillInTheStack": 0,
+    "cubesTheChildMarked": 8
+   },
+   "spoken": {
+    "answer": 16,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "added the three sizes instead of counting every cube"
+     },
+     {
+      "says": 20,
+      "because": "counted the squares on the three outside faces in view"
+     }
+    ]
+   }
+  }
+ ]
+}

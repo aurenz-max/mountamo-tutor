@@ -1,0 +1,1096 @@
+{
+ "id": "pour-it",
+ "title": "Pour It",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "measure",
+   "experiment"
+  ],
+  "mechanism": "pouring does not change the amount",
+  "summary": "The learner pours juice between glasses of different shapes through counted cups, which shows that pouring into a different container does not change how much there is."
+ },
+ "request": {
+  "topic": "Conservation of liquid amount: pouring into a different container",
+  "grade": "kindergarten",
+  "objective": "Compare amounts of liquid by measuring them in cups, not by the height of the level: pouring juice into a glass of a different shape (or into two glasses, or rolling clay long) does not change how much there is (K.MD.A.2, 2-PS1)."
+ },
+ "source": "// Pour It (K.MD.A.2, 2-PS1). Juice in glasses of different shapes, measured in cups the child pours. A glass pours\n// only into the row of cups (one cup each) and a cup pours only into a glass or back into the jug, so every amount that\n// moves between glasses is counted in cups by the child. Rule: pouring into a different container does not change\n// how much there is. Misrule: taller means more. No glass has level marks; the only count is the cups the child fills.\n// Two goals (params.mode):\n//   'same' (default): put as much juice in the other glass(es) as the first glass holds. Key: the number of cups.\n//          The misrule fills each glass to the first glass's height, which in a wider or second glass is a different count.\n//   'move': move all of the first glass into the other one through the cups, then say more, less or same.\n//          The misrule reads the lower level (or the longer clay snake) as less (or more).\n// params.material 'clay' redraws the world as a lump of clay, balls of clay and a long snake mold (the transfer item).\nfunction Display({ params, lumina }) {\n  const clay = params.material === 'clay';\n  const mode = params.mode === 'move' ? 'move' : 'same';\n  const hasJug = params.jug !== false && !clay;\n  const SLOTS = Number(params.cups) || 10;\n  const raw = Array.isArray(params.glasses) && params.glasses.length >= 2 ? params.glasses : [\n    { name: 'tall glass', looks: 'tall and thin', w: 1, cap: 8, start: 5, x: 200 },\n    { name: 'wide glass', looks: 'short and wide', w: 2, cap: 16, start: 0, x: 400 },\n  ];\n  const glasses = raw.map((g, i) => ({\n    name: String(g.name || 'glass ' + (i + 1)), looks: String(g.looks || ''), w: Number(g.w) || 1, cap: Number(g.cap) || 8,\n    start: Number(g.start) || 0, x: Number(g.x) || 160 + i * 180, y: Number(g.y) || 0, dir: g.dir === 'right' ? 'right' : 'up',\n  }));\n  const N = glasses[0].start;\n  const targets = glasses.slice(1);\n\n  const U = 24, GW = 48, BASE = 300;\n  const geo = (g) => (g.dir === 'right'\n    ? { x: g.x, y: g.y - (GW * g.w) / 2, w: (g.cap * U) / g.w, h: GW * g.w }\n    : { x: g.x, y: BASE - (g.cap * U) / g.w, w: GW * g.w, h: (g.cap * U) / g.w });\n  const extent = (g, amt) => (amt * U) / g.w;\n\n  const [amts, setAmts] = useState(glasses.map(g => g.start));\n  const [cups, setCups] = useState(Array.from({ length: SLOTS }, () => false));\n  const [poured, setPoured] = useState(glasses.map(() => 0));\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  useEffect(() => {\n    if (mode === 'move') {\n      const t = targets[0], src = extent(glasses[0], N), tgt = extent(t, N);\n      const says = tgt > src ? 'more' : tgt < src ? 'less' : null;\n      const because = clay\n        ? 'thinks the longer snake has more clay, but rolling it long does not add any clay'\n        : says === 'less'\n          ? 'thinks the lower level means less juice, but the same cups went in'\n          : 'thinks the higher level means more juice, but the same cups went in';\n      lumina.answer('same', says ? [{ says, because }] : [], ['more', 'less', 'same']);\n      return;\n    }\n    const sameHeight = targets.reduce((s, t) => s + (N * t.w) / glasses[0].w, 0);\n    const because = targets.length > 1\n      ? 'filled each glass up to the height of the first glass: thinks a taller level means more juice'\n      : 'filled the glass up to the height of the first glass: thinks a taller level means more juice';\n    const misrules = [{ says: sameHeight, because }].filter(m => Number.isInteger(m.says) && m.says > 0 && m.says !== N);\n    lumina.answer(N, misrules);\n  }, []);\n\n  useEffect(() => {\n    const inTargets = amts.slice(1);\n    const sum = inTargets.reduce((s, a) => s + a, 0);\n    const met = mode === 'move'\n      ? amts[0] === 0 && cups.every(c => !c) && sum === N\n      : sum === N && inTargets.every(a => a > 0);\n    lumina.goal(met);\n    const stuff = clay ? 'clay' : 'juice';\n    lumina.scene({\n      world: clay ? 'a pot with a lump of clay, a long mold to press a clay snake into, and a tray of spots for clay balls'\n        : 'glasses of juice, a row of small cups' + (hasJug ? ', and a jug of juice' : ''),\n      containers: glasses.map((g, i) => ({\n        name: g.name, looks: g.looks,\n        holds: amts[i] === 0 ? 'nothing' : stuff,\n        [g.dir === 'right' ? 'snakeLengthPx' : 'levelHeightPx']: Math.round(extent(g, amts[i])),\n        ...(i > 0 ? { [clay ? 'ballsPressedInByChild' : 'cupsPouredInByChild']: poured[i] } : {}),\n      })),\n      [clay ? 'fullBallSpots' : 'fullCups']: cups.filter(Boolean).length,\n      [clay ? 'emptyBallSpots' : 'emptyCups']: cups.filter(c => !c).length,\n    });\n  }, [amts, cups]);\n\n  const TRAY = { x: 20, y: 336, w: 640, h: 84 };\n  const slotX = (i) => 40 + i * 60 + (600 - SLOTS * 60) / 2;\n  const JUG = { x: 18, y: 70, w: 100, h: 160 };\n  const hit = (r, p, pad) => p.x > r.x - pad && p.x < r.x + r.w + pad && p.y > r.y - pad && p.y < r.y + r.h + pad;\n\n  const grab = (kind, i, e) => {\n    if (kind === 'glass' && amts[i] === 0) return;\n    if (kind === 'cup' && !cups[i]) return;\n    svgRef.current.setPointerCapture(e.pointerId);\n    const p = svgPoint(svgRef.current, e);\n    setDrag({ kind, i, gx: p.x, gy: p.y, x: p.x, y: p.y });\n  };\n  const move = (e) => { if (drag) { const p = svgPoint(svgRef.current, e); setDrag({ ...drag, x: p.x, y: p.y }); } };\n  const drop = (e) => {\n    if (!drag) return;\n    const p = svgPoint(svgRef.current, e), d = drag;\n    setDrag(null);\n    if (d.kind === 'cup') {\n      const gi = glasses.findIndex(g => hit(geo(g), p, 26));\n      if (gi >= 0 && amts[gi] < glasses[gi].cap) {\n        setAmts(a => a.map((v, k) => (k === gi ? v + 1 : v)));\n        setPoured(a => a.map((v, k) => (k === gi ? v + 1 : v)));\n        setCups(c => c.map((v, k) => (k === d.i ? false : v)));\n      } else if (hasJug && hit(JUG, p, 10)) setCups(c => c.map((v, k) => (k === d.i ? false : v)));\n    } else if (d.kind === 'glass') {\n      if (!hit(TRAY, p, 16)) return;\n      let left = amts[d.i];\n      const next = cups.map(v => { if (!v && left > 0) { left--; return true; } return v; });\n      setCups(next);\n      setAmts(a => a.map((v, k) => (k === d.i ? left : v)));\n    } else if (d.kind === 'jug') {\n      if (hit(TRAY, p, 16)) setCups(c => c.map(() => true));\n    }\n  };\n  const off = (kind, i) => (drag && drag.kind === kind && drag.i === i ? { dx: drag.x - drag.gx, dy: drag.y - drag.gy } : { dx: 0, dy: 0 });\n\n  const LIQ = clay ? '#c2703d' : '#fb923c', LIQ_EDGE = clay ? '#7c3f1d' : '#c2410c';\n  const glass = (g, i) => {\n    const r = geo(g), o = off('glass', i), ext = extent(g, amts[i]), can = amts[i] > 0;\n    const fill = g.dir === 'right'\n      ? <rect x={r.x + 2} y={r.y + 2} width={Math.max(0, ext - 4)} height={r.h - 4} rx={(r.h - 4) / 2} fill={LIQ} stroke={LIQ_EDGE} strokeWidth=\"2\" />\n      : <rect x={r.x + 3} y={BASE - ext} width={r.w - 6} height={Math.max(0, ext - 3)} fill={LIQ} opacity={clay ? 1 : 0.9} />;\n    const label = g.dir === 'right'\n      ? <text x={r.x + r.w / 2} y={r.y + r.h + 26} textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\">{g.name}</text>\n      : <text x={r.x + r.w / 2} y={BASE + 24} textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\">{g.name}</text>;\n    return (\n      <g key={'g' + i} id={'glass-' + 'abcd'[i]} transform={`translate(${o.dx}, ${o.dy})`} onPointerDown={e => grab('glass', i, e)}\n        style={{ cursor: can ? 'grab' : 'default', touchAction: 'none' }}>\n        <rect x={r.x - 14} y={r.y - 14} width={r.w + 28} height={r.h + 28} fill=\"transparent\" />\n        {fill}\n        {g.dir === 'right'\n          ? <rect x={r.x} y={r.y} width={r.w} height={r.h} rx={r.h / 2} fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"2.5\" />\n          : clay\n            ? <rect x={r.x} y={r.y} width={r.w} height={r.h} rx=\"8\" fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"2.5\" />\n            : <path d={`M ${r.x} ${r.y} L ${r.x} ${BASE} L ${r.x + r.w} ${BASE} L ${r.x + r.w} ${r.y}`} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" strokeLinejoin=\"round\" />}\n        {label}\n      </g>\n    );\n  };\n\n  const cup = (full, i) => {\n    const o = off('cup', i), x = slotX(i), y = TRAY.y + 14;\n    if (clay) return (\n      <g key={'c' + i} id={'cup-' + i} transform={`translate(${o.dx}, ${o.dy})`} onPointerDown={e => grab('cup', i, e)} style={{ cursor: full ? 'grab' : 'default', touchAction: 'none' }}>\n        <rect x={x - 4} y={y - 6} width=\"56\" height=\"62\" fill=\"transparent\" />\n        {full ? <circle cx={x + 24} cy={y + 26} r=\"20\" fill={LIQ} stroke={LIQ_EDGE} strokeWidth=\"2\" />\n          : <circle cx={x + 24} cy={y + 26} r=\"20\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />}\n      </g>\n    );\n    return (\n      <g key={'c' + i} id={'cup-' + i} transform={`translate(${o.dx}, ${o.dy})`} onPointerDown={e => grab('cup', i, e)} style={{ cursor: full ? 'grab' : 'default', touchAction: 'none' }}>\n        <rect x={x - 4} y={y - 6} width=\"56\" height=\"62\" fill=\"transparent\" />\n        {full && <path d={`M ${x + 6} ${y + 16} L ${x + 42} ${y + 16} L ${x + 38} ${y + 48} L ${x + 10} ${y + 48} Z`} fill={LIQ} />}\n        <path d={`M ${x + 2} ${y + 4} L ${x + 46} ${y + 4} L ${x + 40} ${y + 50} L ${x + 8} ${y + 50} Z`} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"2.5\" strokeLinejoin=\"round\" />\n      </g>\n    );\n  };\n\n  const jug = () => {\n    const o = off('jug', 0), J = JUG;\n    return (\n      <g id=\"jug\" transform={`translate(${o.dx}, ${o.dy})`} onPointerDown={e => grab('jug', 0, e)} style={{ cursor: 'grab', touchAction: 'none' }}>\n        <rect x={J.x - 6} y={J.y - 10} width={J.w + 30} height={J.h + 20} fill=\"transparent\" />\n        <path d={`M ${J.x + 8} ${J.y + 40} L ${J.x + J.w - 8} ${J.y + 40} L ${J.x + J.w - 4} ${J.y + J.h} L ${J.x + 4} ${J.y + J.h} Z`} fill={LIQ} opacity=\"0.9\" />\n        <path d={`M ${J.x} ${J.y + 6} L ${J.x - 4} ${J.y} M ${J.x} ${J.y + 6} L ${J.x + J.w} ${J.y + 6} L ${J.x + J.w + 4} ${J.y + J.h} L ${J.x - 4} ${J.y + J.h} Z`} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" strokeLinejoin=\"round\" />\n        <path d={`M ${J.x + J.w + 2} ${J.y + 30} q 26 10 4 70`} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"5\" strokeLinecap=\"round\" />\n        <text x={J.x + J.w / 2} y={J.y + J.h + 26} textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\">jug</text>\n      </g>\n    );\n  };\n\n  // Draw the thing being dragged last, so it passes over the others.\n  const order = glasses.map((g, i) => i).sort((a, b) => (drag && drag.kind === 'glass' ? (a === drag.i) - (b === drag.i) : 0));\n  const cupOrder = cups.map((c, i) => i).sort((a, b) => (drag && drag.kind === 'cup' ? (a === drag.i) - (b === drag.i) : 0));\n  // The stage starts just above the tallest thing drawn, so a problem of low glasses (the dish, the clay) has no empty band.\n  const TOP = Math.max(0, Math.min(...glasses.map(g => geo(g).y), hasJug ? JUG.y - 10 : 1e9) - 34);\n  const caption = clay\n    ? 'Drag the clay onto the tray to make balls. Drag a ball into a mold to press it in.'\n    : 'Drag a glass onto the cups to pour it out. Drag a cup onto a glass to pour it in.' + (hasJug ? ' Drag the jug onto the cups to fill them.' : '');\n\n  return (\n    <Panel title={clay ? 'Clay Snake' : 'Pour It'} caption={caption}>\n      <svg ref={svgRef} viewBox={`0 ${TOP} 680 ${430 - TOP}`} onPointerMove={move} onPointerUp={drop} onPointerCancel={() => setDrag(null)}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect y={TOP} width=\"680\" height={430 - TOP} fill=\"#0f172a\" />\n        <line x1={hasJug ? 130 : 20} y1={BASE + 2} x2=\"670\" y2={BASE + 2} stroke=\"#475569\" strokeWidth=\"3\" />\n        <rect id=\"tray\" x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {hasJug && !(drag && drag.kind === 'jug') && jug()}\n        {cupOrder.map(i => cup(cups[i], i))}\n        {order.map(i => glass(glasses[i], i))}\n        {hasJug && drag && drag.kind === 'jug' && jug()}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "glasses": [
+     {
+      "name": "tall glass",
+      "looks": "tall and thin",
+      "w": 1,
+      "cap": 8,
+      "start": 5,
+      "x": 230
+     },
+     {
+      "name": "wide glass",
+      "looks": "short and wide, twice as wide as the tall glass",
+      "w": 2,
+      "cap": 16,
+      "start": 0,
+      "x": 400
+     }
+    ]
+   },
+   "ask": "Put as much juice in the wide glass as there is in the tall glass. How many cups of juice is that?",
+   "goal": "The wide glass holds 5 cups, the amount in the tall glass; its level is lower than the tall glass's was.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#glass-a",
+     "to": "#tray",
+     "shot": "measured"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-0",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-1",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-2",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-3",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-4",
+     "to": "#glass-b"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#jug",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-0",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-1",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-2",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-3",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-4",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-5",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-6",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-7",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-8",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-9",
+     "to": "#glass-b"
+    }
+   ],
+   "scene": {
+    "world": "glasses of juice, a row of small cups, and a jug of juice",
+    "containers": [
+     {
+      "name": "tall glass",
+      "looks": "tall and thin",
+      "holds": "juice",
+      "levelHeightPx": 120
+     },
+     {
+      "name": "wide glass",
+      "looks": "short and wide, twice as wide as the tall glass",
+      "holds": "nothing",
+      "levelHeightPx": 0,
+      "cupsPouredInByChild": 0
+     }
+    ],
+    "fullCups": 0,
+    "emptyCups": 10
+   },
+   "proofScene": {
+    "world": "glasses of juice, a row of small cups, and a jug of juice",
+    "containers": [
+     {
+      "name": "tall glass",
+      "looks": "tall and thin",
+      "holds": "nothing",
+      "levelHeightPx": 0
+     },
+     {
+      "name": "wide glass",
+      "looks": "short and wide, twice as wide as the tall glass",
+      "holds": "juice",
+      "levelHeightPx": 60,
+      "cupsPouredInByChild": 5
+     }
+    ],
+    "fullCups": 0,
+    "emptyCups": 10
+   },
+   "missScene": {
+    "world": "glasses of juice, a row of small cups, and a jug of juice",
+    "containers": [
+     {
+      "name": "tall glass",
+      "looks": "tall and thin",
+      "holds": "juice",
+      "levelHeightPx": 120
+     },
+     {
+      "name": "wide glass",
+      "looks": "short and wide, twice as wide as the tall glass",
+      "holds": "juice",
+      "levelHeightPx": 120,
+      "cupsPouredInByChild": 10
+     }
+    ],
+    "fullCups": 0,
+    "emptyCups": 10
+   },
+   "spoken": {
+    "answer": 5,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "filled the glass up to the height of the first glass: thinks a taller level means more juice"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "glasses": [
+     {
+      "name": "wide glass",
+      "looks": "short and wide",
+      "w": 2,
+      "cap": 16,
+      "start": 8,
+      "x": 200
+     },
+     {
+      "name": "tall glass",
+      "looks": "tall and thin, half as wide as the wide glass",
+      "w": 1,
+      "cap": 10,
+      "start": 0,
+      "x": 440
+     }
+    ]
+   },
+   "ask": "Put as much juice in the tall glass as there is in the wide glass. How many cups of juice is that?",
+   "goal": "The tall glass holds 8 cups, the amount in the wide glass; its level is higher than the wide glass's was.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#glass-a",
+     "to": "#tray",
+     "shot": "measured"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-0",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-1",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-2",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-3",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-4",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-5",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-6",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-7",
+     "to": "#glass-b"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#jug",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-0",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-1",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-2",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-3",
+     "to": "#glass-b"
+    }
+   ],
+   "scene": {
+    "world": "glasses of juice, a row of small cups, and a jug of juice",
+    "containers": [
+     {
+      "name": "wide glass",
+      "looks": "short and wide",
+      "holds": "juice",
+      "levelHeightPx": 96
+     },
+     {
+      "name": "tall glass",
+      "looks": "tall and thin, half as wide as the wide glass",
+      "holds": "nothing",
+      "levelHeightPx": 0,
+      "cupsPouredInByChild": 0
+     }
+    ],
+    "fullCups": 0,
+    "emptyCups": 10
+   },
+   "proofScene": {
+    "world": "glasses of juice, a row of small cups, and a jug of juice",
+    "containers": [
+     {
+      "name": "wide glass",
+      "looks": "short and wide",
+      "holds": "nothing",
+      "levelHeightPx": 0
+     },
+     {
+      "name": "tall glass",
+      "looks": "tall and thin, half as wide as the wide glass",
+      "holds": "juice",
+      "levelHeightPx": 192,
+      "cupsPouredInByChild": 8
+     }
+    ],
+    "fullCups": 0,
+    "emptyCups": 10
+   },
+   "missScene": {
+    "world": "glasses of juice, a row of small cups, and a jug of juice",
+    "containers": [
+     {
+      "name": "wide glass",
+      "looks": "short and wide",
+      "holds": "juice",
+      "levelHeightPx": 96
+     },
+     {
+      "name": "tall glass",
+      "looks": "tall and thin, half as wide as the wide glass",
+      "holds": "juice",
+      "levelHeightPx": 96,
+      "cupsPouredInByChild": 4
+     }
+    ],
+    "fullCups": 6,
+    "emptyCups": 4
+   },
+   "spoken": {
+    "answer": 8,
+    "misrules": [
+     {
+      "says": 4,
+      "because": "filled the glass up to the height of the first glass: thinks a taller level means more juice"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "glasses": [
+     {
+      "name": "first glass",
+      "looks": "tall and thin",
+      "w": 1,
+      "cap": 8,
+      "start": 6,
+      "x": 260
+     },
+     {
+      "name": "second glass",
+      "looks": "the same shape as the first glass",
+      "w": 1,
+      "cap": 8,
+      "start": 0,
+      "x": 440
+     }
+    ]
+   },
+   "ask": "Put as much juice in the second glass as there is in the first glass. How many cups of juice is that?",
+   "goal": "The second glass holds 6 cups; in a glass of the same shape the same amount is the same height.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#glass-a",
+     "to": "#tray",
+     "shot": "measured"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-0",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-1",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-2",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-3",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-4",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-5",
+     "to": "#glass-b"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#glass-a",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-0",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-1",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-2",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-3",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-4",
+     "to": "#glass-b"
+    }
+   ],
+   "scene": {
+    "world": "glasses of juice, a row of small cups, and a jug of juice",
+    "containers": [
+     {
+      "name": "first glass",
+      "looks": "tall and thin",
+      "holds": "juice",
+      "levelHeightPx": 144
+     },
+     {
+      "name": "second glass",
+      "looks": "the same shape as the first glass",
+      "holds": "nothing",
+      "levelHeightPx": 0,
+      "cupsPouredInByChild": 0
+     }
+    ],
+    "fullCups": 0,
+    "emptyCups": 10
+   },
+   "proofScene": {
+    "world": "glasses of juice, a row of small cups, and a jug of juice",
+    "containers": [
+     {
+      "name": "first glass",
+      "looks": "tall and thin",
+      "holds": "nothing",
+      "levelHeightPx": 0
+     },
+     {
+      "name": "second glass",
+      "looks": "the same shape as the first glass",
+      "holds": "juice",
+      "levelHeightPx": 144,
+      "cupsPouredInByChild": 6
+     }
+    ],
+    "fullCups": 0,
+    "emptyCups": 10
+   },
+   "missScene": {
+    "world": "glasses of juice, a row of small cups, and a jug of juice",
+    "containers": [
+     {
+      "name": "first glass",
+      "looks": "tall and thin",
+      "holds": "nothing",
+      "levelHeightPx": 0
+     },
+     {
+      "name": "second glass",
+      "looks": "the same shape as the first glass",
+      "holds": "juice",
+      "levelHeightPx": 120,
+      "cupsPouredInByChild": 5
+     }
+    ],
+    "fullCups": 1,
+    "emptyCups": 9
+   },
+   "spoken": {
+    "answer": 6
+   }
+  },
+  {
+   "params": {
+    "glasses": [
+     {
+      "name": "first glass",
+      "looks": "tall and thin",
+      "w": 1,
+      "cap": 8,
+      "start": 6,
+      "x": 230
+     },
+     {
+      "name": "second glass",
+      "looks": "the same shape as the first glass",
+      "w": 1,
+      "cap": 8,
+      "start": 0,
+      "x": 400
+     },
+     {
+      "name": "third glass",
+      "looks": "the same shape as the first glass",
+      "w": 1,
+      "cap": 8,
+      "start": 0,
+      "x": 540
+     }
+    ]
+   },
+   "ask": "Put as much juice in the second and third glasses together as there is in the first glass, with some in each. How many cups of juice is that?",
+   "goal": "The second and third glasses hold 6 cups together, some in each; each level is lower than the first glass's was.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#glass-a",
+     "to": "#tray",
+     "shot": "measured"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-0",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-1",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-2",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-3",
+     "to": "#glass-c"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-4",
+     "to": "#glass-c"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-5",
+     "to": "#glass-c"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#jug",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-0",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-1",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-2",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-3",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-4",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-5",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-6",
+     "to": "#glass-c"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-7",
+     "to": "#glass-c"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-8",
+     "to": "#glass-c"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-9",
+     "to": "#glass-c"
+    },
+    {
+     "do": "drag",
+     "target": "#jug",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-0",
+     "to": "#glass-c"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-1",
+     "to": "#glass-c"
+    }
+   ],
+   "scene": {
+    "world": "glasses of juice, a row of small cups, and a jug of juice",
+    "containers": [
+     {
+      "name": "first glass",
+      "looks": "tall and thin",
+      "holds": "juice",
+      "levelHeightPx": 144
+     },
+     {
+      "name": "second glass",
+      "looks": "the same shape as the first glass",
+      "holds": "nothing",
+      "levelHeightPx": 0,
+      "cupsPouredInByChild": 0
+     },
+     {
+      "name": "third glass",
+      "looks": "the same shape as the first glass",
+      "holds": "nothing",
+      "levelHeightPx": 0,
+      "cupsPouredInByChild": 0
+     }
+    ],
+    "fullCups": 0,
+    "emptyCups": 10
+   },
+   "proofScene": {
+    "world": "glasses of juice, a row of small cups, and a jug of juice",
+    "containers": [
+     {
+      "name": "first glass",
+      "looks": "tall and thin",
+      "holds": "nothing",
+      "levelHeightPx": 0
+     },
+     {
+      "name": "second glass",
+      "looks": "the same shape as the first glass",
+      "holds": "juice",
+      "levelHeightPx": 72,
+      "cupsPouredInByChild": 3
+     },
+     {
+      "name": "third glass",
+      "looks": "the same shape as the first glass",
+      "holds": "juice",
+      "levelHeightPx": 72,
+      "cupsPouredInByChild": 3
+     }
+    ],
+    "fullCups": 0,
+    "emptyCups": 10
+   },
+   "missScene": {
+    "world": "glasses of juice, a row of small cups, and a jug of juice",
+    "containers": [
+     {
+      "name": "first glass",
+      "looks": "tall and thin",
+      "holds": "juice",
+      "levelHeightPx": 144
+     },
+     {
+      "name": "second glass",
+      "looks": "the same shape as the first glass",
+      "holds": "juice",
+      "levelHeightPx": 144,
+      "cupsPouredInByChild": 6
+     },
+     {
+      "name": "third glass",
+      "looks": "the same shape as the first glass",
+      "holds": "juice",
+      "levelHeightPx": 144,
+      "cupsPouredInByChild": 6
+     }
+    ],
+    "fullCups": 8,
+    "emptyCups": 2
+   },
+   "spoken": {
+    "answer": 6,
+    "misrules": [
+     {
+      "says": 12,
+      "because": "filled each glass up to the height of the first glass: thinks a taller level means more juice"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "move",
+    "jug": false,
+    "glasses": [
+     {
+      "name": "tall glass",
+      "looks": "tall and thin",
+      "w": 1,
+      "cap": 8,
+      "start": 7,
+      "x": 200
+     },
+     {
+      "name": "dish",
+      "looks": "very wide and low, four times as wide as the tall glass",
+      "w": 4,
+      "cap": 10,
+      "start": 0,
+      "x": 400
+     }
+    ]
+   },
+   "ask": "Move all the juice from the tall glass into the dish. Is there more, less or the same juice in the dish as there was in the glass?",
+   "goal": "Every cup from the tall glass is in the dish; the level is much lower, and the amount is the same.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#glass-a",
+     "to": "#tray",
+     "shot": "measured"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-0",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-1",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-2",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-3",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-4",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-5",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-6",
+     "to": "#glass-b"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#glass-a",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-0",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-1",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-2",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-3",
+     "to": "#glass-b"
+    }
+   ],
+   "scene": {
+    "world": "glasses of juice, a row of small cups",
+    "containers": [
+     {
+      "name": "tall glass",
+      "looks": "tall and thin",
+      "holds": "juice",
+      "levelHeightPx": 168
+     },
+     {
+      "name": "dish",
+      "looks": "very wide and low, four times as wide as the tall glass",
+      "holds": "nothing",
+      "levelHeightPx": 0,
+      "cupsPouredInByChild": 0
+     }
+    ],
+    "fullCups": 0,
+    "emptyCups": 10
+   },
+   "proofScene": {
+    "world": "glasses of juice, a row of small cups",
+    "containers": [
+     {
+      "name": "tall glass",
+      "looks": "tall and thin",
+      "holds": "nothing",
+      "levelHeightPx": 0
+     },
+     {
+      "name": "dish",
+      "looks": "very wide and low, four times as wide as the tall glass",
+      "holds": "juice",
+      "levelHeightPx": 42,
+      "cupsPouredInByChild": 7
+     }
+    ],
+    "fullCups": 0,
+    "emptyCups": 10
+   },
+   "missScene": {
+    "world": "glasses of juice, a row of small cups",
+    "containers": [
+     {
+      "name": "tall glass",
+      "looks": "tall and thin",
+      "holds": "nothing",
+      "levelHeightPx": 0
+     },
+     {
+      "name": "dish",
+      "looks": "very wide and low, four times as wide as the tall glass",
+      "holds": "juice",
+      "levelHeightPx": 24,
+      "cupsPouredInByChild": 4
+     }
+    ],
+    "fullCups": 3,
+    "emptyCups": 7
+   },
+   "spoken": {
+    "answer": "same",
+    "misrules": [
+     {
+      "says": "less",
+      "because": "thinks the lower level means less juice, but the same cups went in"
+     }
+    ],
+    "choices": [
+     "more",
+     "less",
+     "same"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "move",
+    "material": "clay",
+    "glasses": [
+     {
+      "name": "pot of clay",
+      "looks": "a short wide lump of clay in a pot",
+      "w": 3,
+      "cap": 9,
+      "start": 6,
+      "x": 60
+     },
+     {
+      "name": "snake mold",
+      "looks": "a long thin mold lying down",
+      "dir": "right",
+      "w": 0.5,
+      "cap": 9,
+      "start": 0,
+      "x": 230,
+      "y": 250
+     }
+    ]
+   },
+   "ask": "Make all the clay in the pot into a snake in the long mold. Is there more, less or the same clay in the snake as there was in the pot?",
+   "goal": "Every ball of clay from the pot is pressed into the snake mold; the snake is longer than the lump was wide, and the amount is the same.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#glass-a",
+     "to": "#tray",
+     "shot": "measured"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-0",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-1",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-2",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-3",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-4",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-5",
+     "to": "#glass-b"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#glass-a",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-0",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-1",
+     "to": "#glass-b"
+    },
+    {
+     "do": "drag",
+     "target": "#cup-2",
+     "to": "#glass-b"
+    }
+   ],
+   "scene": {
+    "world": "a pot with a lump of clay, a long mold to press a clay snake into, and a tray of spots for clay balls",
+    "containers": [
+     {
+      "name": "pot of clay",
+      "looks": "a short wide lump of clay in a pot",
+      "holds": "clay",
+      "levelHeightPx": 48
+     },
+     {
+      "name": "snake mold",
+      "looks": "a long thin mold lying down",
+      "holds": "nothing",
+      "snakeLengthPx": 0,
+      "ballsPressedInByChild": 0
+     }
+    ],
+    "fullBallSpots": 0,
+    "emptyBallSpots": 10
+   },
+   "proofScene": {
+    "world": "a pot with a lump of clay, a long mold to press a clay snake into, and a tray of spots for clay balls",
+    "containers": [
+     {
+      "name": "pot of clay",
+      "looks": "a short wide lump of clay in a pot",
+      "holds": "nothing",
+      "levelHeightPx": 0
+     },
+     {
+      "name": "snake mold",
+      "looks": "a long thin mold lying down",
+      "holds": "clay",
+      "snakeLengthPx": 288,
+      "ballsPressedInByChild": 6
+     }
+    ],
+    "fullBallSpots": 0,
+    "emptyBallSpots": 10
+   },
+   "missScene": {
+    "world": "a pot with a lump of clay, a long mold to press a clay snake into, and a tray of spots for clay balls",
+    "containers": [
+     {
+      "name": "pot of clay",
+      "looks": "a short wide lump of clay in a pot",
+      "holds": "nothing",
+      "levelHeightPx": 0
+     },
+     {
+      "name": "snake mold",
+      "looks": "a long thin mold lying down",
+      "holds": "clay",
+      "snakeLengthPx": 144,
+      "ballsPressedInByChild": 3
+     }
+    ],
+    "fullBallSpots": 3,
+    "emptyBallSpots": 7
+   },
+   "spoken": {
+    "answer": "same",
+    "misrules": [
+     {
+      "says": "more",
+      "because": "thinks the longer snake has more clay, but rolling it long does not add any clay"
+     }
+    ],
+    "choices": [
+     "more",
+     "less",
+     "same"
+    ]
+   }
+  }
+ ]
+}

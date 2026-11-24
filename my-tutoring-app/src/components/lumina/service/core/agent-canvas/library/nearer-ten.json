@@ -1,0 +1,292 @@
+{
+ "id": "nearer-ten",
+ "title": "Nearer Ten",
+ "serves": {
+  "grades": [
+   "3"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "round to the nearer ten",
+  "summary": "The learner places a number on a line between two tens and names the nearer one, which shows how rounding to the nearest ten works."
+ },
+ "request": {
+  "topic": "Rounding to the nearest ten and hundred",
+  "grade": "grade 3",
+  "objective": "Round a whole number to the nearest ten or hundred by placing it on a number line between two tens (or hundreds) and naming the end it is nearer; a number exactly halfway rounds up (3.NBT.A.1)."
+ },
+ "source": "// Nearer ten (3.NBT.A.1). A number line between two tens (or two hundreds on the transfer), with only its two ends\n// written and the ticks between them unlabelled. The child drags the number card onto the line; it snaps to the nearest\n// tick. Once the card is on the line, an arc runs from it to each end (no numbers on the arcs), so the child can see\n// which end is nearer. The goal is placing the number on its own tick; the rounding is the spoken answer.\n// Say and show: the nearer ten (or hundred) is one sayable number, computed from params (halfway rounds up).\nfunction Display({ params, lumina }) {\n  const num = (v, d) => (v === undefined || v === null || v === '' || isNaN(Number(v)) ? d : Number(v));\n  const place = num(params.place, 10) === 100 ? 100 : 10;\n  const n = num(params.n, 37);\n  const lo = num(params.lo, Math.floor(n / place) * place), hi = lo + place;\n  const [placed, setPlaced] = useState(null);\n  const [drag, setDrag] = useState(null);\n\n  useEffect(() => {\n    const nearest = (v, p) => Math.floor((v + p / 2) / p) * p;\n    const answer = nearest(n, place);\n    const misrules = [\n      { says: Math.floor(n / place) * place, because: 'dropped the ones instead of finding the nearer ten' },\n      ...(place === 100 ? [{ says: nearest(nearest(n, 10), 100), because: 'rounded to the ten first, then rounded that' }] : []),\n    ].filter((m, i, all) => m.says !== answer && all.findIndex(x => x.says === m.says) === i);\n    lumina.answer(answer, misrules);\n  }, []);\n  useEffect(() => {\n    // On the hundreds line one step is under 6px, too fine for a finger: a drop within 8 steps of the number counts (for 349, anywhere in 341-349),\n    // but only on the number's own side of halfway, so 350 (the round-twice miss) is still refused for 349.\n    const nearest = (v, p) => Math.floor((v + p / 2) / p) * p;\n    const tol = place === 100 ? 8 : 0;\n    lumina.goal(placed !== null && Math.abs(placed - n) <= tol && nearest(placed, place) === nearest(n, place));\n    lumina.scene({ lineLeftEnd: lo, lineRightEnd: hi, equalStepsBetweenEnds: place, numberOnCard: n,\n      cardOnLine: placed !== null, ...(placed !== null ? { cardOnTickFor: placed } : {}) });\n  }, [placed]);\n\n  const X0 = 60, X1 = 620, Y = 150, tickX = v => X0 + ((X1 - X0) * (v - lo)) / place;\n  const TRAY = { x: 260, y: 232, w: 160, h: 68 }, HOME = { x: TRAY.x + TRAY.w / 2, y: TRAY.y + TRAY.h / 2 };\n  const valueAt = p => (p.y > Y - 90 && p.y < Y + 60 && p.x > X0 - 30 && p.x < X1 + 30\n    ? Math.max(lo, Math.min(hi, lo + Math.round(((p.x - X0) / (X1 - X0)) * place))) : null);\n  const onDrag = p => setDrag(p);\n  const onDrop = p => { setDrag(null); setPlaced(valueAt(p)); };\n  const at = drag ? drag : placed !== null ? { x: tickX(placed), y: Y - 56 } : HOME;\n\n  const tickH = v => {\n    const k = v - lo;\n    if (k === 0 || k === place) return 22;\n    if (place === 100) return k === 50 ? 16 : k % 10 === 0 ? 12 : 5;\n    return k === 5 ? 15 : 10;\n  };\n  const arc = (a, b, key) => {\n    const xa = tickX(a), xb = tickX(b), depth = Math.min(58, 14 + Math.abs(xb - xa) * 0.16);\n    return <path key={key} d={'M ' + xa + ' ' + (Y + 4) + ' Q ' + (xa + xb) / 2 + ' ' + (Y + 4 + depth * 2) + ' ' + xb + ' ' + (Y + 4)}\n      fill=\"none\" stroke=\"#22d3ee\" strokeWidth=\"3.5\" strokeLinecap=\"round\" />;\n  };\n  const values = Array.from({ length: place + 1 }, (_, i) => lo + i);\n\n  return (\n    <Panel title=\"Nearer Ten\" caption=\"Drag the number card onto the line.\">\n      <svg viewBox=\"0 0 680 316\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"316\" fill=\"#0f172a\" />\n        {placed !== null && !drag && placed > lo && arc(lo, placed, 'left')}\n        {placed !== null && !drag && placed < hi && arc(placed, hi, 'right')}\n        <line x1={X0 - 16} y1={Y} x2={X1 + 16} y2={Y} stroke=\"#64748b\" strokeWidth=\"4\" strokeLinecap=\"round\" />\n        {values.map(v => (\n          <g key={v}>\n            <line x1={tickX(v)} y1={Y - tickH(v)} x2={tickX(v)} y2={Y + tickH(v)} stroke=\"#cbd5e1\" strokeWidth={v === lo || v === hi ? 4 : place === 100 && (v - lo) % 10 ? 1.2 : 2} />\n            <circle id={'tick-' + v} cx={tickX(v)} cy={Y} r=\"1\" fill=\"transparent\" pointerEvents=\"none\" />\n          </g>\n        ))}\n        <text x={X0} y={Y + 56} textAnchor=\"middle\" fontSize=\"24\" fontWeight=\"700\" fill=\"#e2e8f0\">{lo}</text>\n        <text x={X1} y={Y + 56} textAnchor=\"middle\" fontSize=\"24\" fontWeight=\"700\" fill=\"#e2e8f0\">{hi}</text>\n        {placed !== null && !drag && <circle cx={tickX(placed)} cy={Y} r=\"7\" fill=\"#fbbf24\" stroke=\"#f8fafc\" strokeWidth=\"2\" />}\n\n        <rect x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx=\"14\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n        <Handle id=\"token\" x={at.x} y={at.y} r={30} onDrag={onDrag} onDrop={onDrop}>\n          <g>\n            {placed !== null && !drag && <path d=\"M -9 25 L 9 25 L 0 44 Z\" fill=\"#fbbf24\" />}\n            <rect x=\"-48\" y=\"-27\" width=\"96\" height=\"54\" rx=\"12\" fill={drag ? '#334155' : '#1e293b'} stroke=\"#fbbf24\" strokeWidth=\"3\" />\n            <text y=\"10\" textAnchor=\"middle\" fontSize=\"28\" fontWeight=\"700\" fill=\"#e2e8f0\">{n}</text>\n          </g>\n        </Handle>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "n": 32,
+    "lo": 30,
+    "place": 10
+   },
+   "ask": "Put 32 on the line. Which ten is it nearer?",
+   "goal": "The card is on 32, two steps from 30: 32 rounds to 30.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#token",
+     "to": "#tick-32"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#token",
+     "to": "#tick-38"
+    }
+   ],
+   "scene": {
+    "lineLeftEnd": 30,
+    "lineRightEnd": 40,
+    "equalStepsBetweenEnds": 10,
+    "numberOnCard": 32,
+    "cardOnLine": false
+   },
+   "proofScene": {
+    "lineLeftEnd": 30,
+    "lineRightEnd": 40,
+    "equalStepsBetweenEnds": 10,
+    "numberOnCard": 32,
+    "cardOnLine": true,
+    "cardOnTickFor": 32
+   },
+   "missScene": {
+    "lineLeftEnd": 30,
+    "lineRightEnd": 40,
+    "equalStepsBetweenEnds": 10,
+    "numberOnCard": 32,
+    "cardOnLine": true,
+    "cardOnTickFor": 38
+   },
+   "spoken": {
+    "answer": 30
+   }
+  },
+  {
+   "params": {
+    "n": 37,
+    "lo": 30,
+    "place": 10
+   },
+   "ask": "Put 37 on the line. Which ten is it nearer?",
+   "goal": "The card is on 37, three steps from 40 and seven from 30: 37 rounds to 40.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#token",
+     "to": "#tick-37"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#token",
+     "to": "#tick-33"
+    }
+   ],
+   "scene": {
+    "lineLeftEnd": 30,
+    "lineRightEnd": 40,
+    "equalStepsBetweenEnds": 10,
+    "numberOnCard": 37,
+    "cardOnLine": false
+   },
+   "proofScene": {
+    "lineLeftEnd": 30,
+    "lineRightEnd": 40,
+    "equalStepsBetweenEnds": 10,
+    "numberOnCard": 37,
+    "cardOnLine": true,
+    "cardOnTickFor": 37
+   },
+   "missScene": {
+    "lineLeftEnd": 30,
+    "lineRightEnd": 40,
+    "equalStepsBetweenEnds": 10,
+    "numberOnCard": 37,
+    "cardOnLine": true,
+    "cardOnTickFor": 33
+   },
+   "spoken": {
+    "answer": 40,
+    "misrules": [
+     {
+      "says": 30,
+      "because": "dropped the ones instead of finding the nearer ten"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 35,
+    "lo": 30,
+    "place": 10
+   },
+   "ask": "Put 35 on the line. Which ten does it round to?",
+   "goal": "The card is on 35, exactly halfway: a number halfway rounds up, to 40.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#token",
+     "to": "#tick-35"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#token",
+     "to": "#tick-36"
+    }
+   ],
+   "scene": {
+    "lineLeftEnd": 30,
+    "lineRightEnd": 40,
+    "equalStepsBetweenEnds": 10,
+    "numberOnCard": 35,
+    "cardOnLine": false
+   },
+   "proofScene": {
+    "lineLeftEnd": 30,
+    "lineRightEnd": 40,
+    "equalStepsBetweenEnds": 10,
+    "numberOnCard": 35,
+    "cardOnLine": true,
+    "cardOnTickFor": 35
+   },
+   "missScene": {
+    "lineLeftEnd": 30,
+    "lineRightEnd": 40,
+    "equalStepsBetweenEnds": 10,
+    "numberOnCard": 35,
+    "cardOnLine": true,
+    "cardOnTickFor": 36
+   },
+   "spoken": {
+    "answer": 40,
+    "misrules": [
+     {
+      "says": 30,
+      "because": "dropped the ones instead of finding the nearer ten"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 96,
+    "lo": 90,
+    "place": 10
+   },
+   "ask": "Put 96 on the line. Which ten is it nearer?",
+   "goal": "The card is on 96, four steps from 100: 96 rounds to 100.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#token",
+     "to": "#tick-96"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#token",
+     "to": "#tick-94"
+    }
+   ],
+   "scene": {
+    "lineLeftEnd": 90,
+    "lineRightEnd": 100,
+    "equalStepsBetweenEnds": 10,
+    "numberOnCard": 96,
+    "cardOnLine": false
+   },
+   "proofScene": {
+    "lineLeftEnd": 90,
+    "lineRightEnd": 100,
+    "equalStepsBetweenEnds": 10,
+    "numberOnCard": 96,
+    "cardOnLine": true,
+    "cardOnTickFor": 96
+   },
+   "missScene": {
+    "lineLeftEnd": 90,
+    "lineRightEnd": 100,
+    "equalStepsBetweenEnds": 10,
+    "numberOnCard": 96,
+    "cardOnLine": true,
+    "cardOnTickFor": 94
+   },
+   "spoken": {
+    "answer": 100,
+    "misrules": [
+     {
+      "says": 90,
+      "because": "dropped the ones instead of finding the nearer ten"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 349,
+    "lo": 300,
+    "place": 100
+   },
+   "ask": "Put 349 on the line. Round it to the nearest hundred.",
+   "goal": "The card is on 349 or within 8 steps of it on the 300 side of halfway (341-349): 349 is one step short of halfway, so it rounds to 300.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#token",
+     "to": "#tick-349"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#token",
+     "to": "#tick-350"
+    }
+   ],
+   "scene": {
+    "lineLeftEnd": 300,
+    "lineRightEnd": 400,
+    "equalStepsBetweenEnds": 100,
+    "numberOnCard": 349,
+    "cardOnLine": false
+   },
+   "proofScene": {
+    "lineLeftEnd": 300,
+    "lineRightEnd": 400,
+    "equalStepsBetweenEnds": 100,
+    "numberOnCard": 349,
+    "cardOnLine": true,
+    "cardOnTickFor": 349
+   },
+   "missScene": {
+    "lineLeftEnd": 300,
+    "lineRightEnd": 400,
+    "equalStepsBetweenEnds": 100,
+    "numberOnCard": 349,
+    "cardOnLine": true,
+    "cardOnTickFor": 350
+   },
+   "spoken": {
+    "answer": 300,
+    "misrules": [
+     {
+      "says": 400,
+      "because": "rounded to the ten first, then rounded that"
+     }
+    ]
+   }
+  }
+ ]
+}

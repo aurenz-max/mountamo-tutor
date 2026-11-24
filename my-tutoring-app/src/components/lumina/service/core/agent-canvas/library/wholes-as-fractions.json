@@ -1,0 +1,305 @@
+{
+ "id": "wholes-as-fractions",
+ "title": "Cut the Wholes",
+ "serves": {
+  "grades": [
+   "3"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "count"
+  ],
+  "mechanism": "whole numbers are fractions",
+  "summary": "The learner cuts every whole into the same number of equal parts and counts the parts, which shows that a whole number can be written as a fraction."
+ },
+ "request": {
+  "topic": "Whole numbers as fractions",
+  "grade": "grade 3",
+  "objective": "Express whole numbers as fractions: cut every whole into the same number of equal parts and count the parts in all, so 3 wholes are 6 halves and 1 whole is 4 fourths (3.NF.A.3c)."
+ },
+ "source": "// Wholes as fractions (3.NF.A.3c). Same-size whole bars, uncut or all cut the same way. The child steps how many\n// equal parts EVERY whole is cut into, and every bar redraws at once. Cutting changes the parts, never the amount:\n// 3 wholes are 6 halves. Say and show: the number of parts in all is one sayable number.\nfunction Display({ params, lumina }) {\n  const num = (v, d) => Number(v) || d;\n  const wholes = Math.max(1, Math.min(4, num(params.wholes, 2)));\n  const target = num(params.parts, 2);\n  const start = num(params.startParts, 1), MIN = 1, MAX = 12;\n  const [parts, setParts] = useState(start);\n\n  useEffect(() => {\n    const total = wholes * target;\n    const misrules = [\n      { says: wholes, because: 'counted the wholes, not the parts' },\n      { says: target, because: 'counted the parts of one whole, not of all the wholes' },\n    ].filter((m, i, all) => m.says !== total && all.findIndex(x => x.says === m.says) === i);\n    lumina.answer(total, misrules);\n  }, []);\n  useEffect(() => {\n    lumina.goal(parts === target);\n    lumina.scene({ wholeBars: wholes, barsAreSameSize: true, equalPartsInEachWhole: parts });\n  }, [parts]);\n\n  const W = 680, H = 320, BAR_X = 100, BAR_W = 480, BAR_H = 52, GAP = 16, AREA_TOP = 22, AREA_H = 200;\n  const stackH = wholes * BAR_H + (wholes - 1) * GAP;\n  const top = AREA_TOP + (AREA_H - stackH) / 2;\n  const STEP_Y = 272;\n\n  const bar = i => {\n    const y = top + i * (BAR_H + GAP);\n    return (\n      <g key={i}>\n        {Array.from({ length: parts }, (_, k) => (\n          <rect key={k} x={BAR_X + (k * BAR_W) / parts} y={y} width={BAR_W / parts} height={BAR_H}\n            fill=\"#fbbf24\" stroke=\"#0f172a\" strokeWidth=\"3\" style={{ transition: 'x 0.2s, width 0.2s' }} />\n        ))}\n        <rect x={BAR_X} y={y} width={BAR_W} height={BAR_H} rx=\"3\" fill=\"none\" stroke=\"#e2e8f0\" strokeWidth=\"3\" />\n      </g>\n    );\n  };\n  const step = (id, x, sign, act, can) => (\n    <g id={id} onPointerDown={can ? act : undefined} style={{ cursor: can ? 'pointer' : 'default' }} opacity={can ? 1 : 0.35}>\n      <circle cx={x} cy={STEP_Y} r=\"24\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n      <text x={x} y={STEP_Y + 9} textAnchor=\"middle\" fontSize=\"28\" fill=\"#e2e8f0\">{sign}</text>\n    </g>\n  );\n\n  return (\n    <Panel title=\"Cut the Wholes\" caption=\"Tap minus or plus to cut every whole into fewer or more equal parts.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {Array.from({ length: wholes }, (_, i) => bar(i))}\n        <rect x=\"236\" y={STEP_Y - 36} width=\"208\" height=\"72\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <text x=\"340\" y={STEP_Y + 6} textAnchor=\"middle\" fontSize=\"15\" fill=\"#94a3b8\">parts</text>\n        {step('parts-minus', 284, '−', () => setParts(v => Math.max(MIN, v - 1)), parts > MIN)}\n        {step('parts-plus', 396, '+', () => setParts(v => Math.min(MAX, v + 1)), parts < MAX)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "wholes": 1,
+    "parts": 4,
+    "startParts": 1
+   },
+   "ask": "Cut the whole into fourths. How many fourths are there in all?",
+   "goal": "The whole is cut into 4 fourths: 1 whole is 4/4.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    }
+   ],
+   "scene": {
+    "wholeBars": 1,
+    "barsAreSameSize": true,
+    "equalPartsInEachWhole": 1
+   },
+   "proofScene": {
+    "wholeBars": 1,
+    "barsAreSameSize": true,
+    "equalPartsInEachWhole": 4
+   },
+   "missScene": {
+    "wholeBars": 1,
+    "barsAreSameSize": true,
+    "equalPartsInEachWhole": 1
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 1,
+      "because": "counted the wholes, not the parts"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "wholes": 2,
+    "parts": 2,
+    "startParts": 5
+   },
+   "ask": "Cut every whole into halves. How many halves are there in all?",
+   "goal": "Each whole is cut into 2 halves: 2 wholes are 4 halves, 4/2.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    }
+   ],
+   "scene": {
+    "wholeBars": 2,
+    "barsAreSameSize": true,
+    "equalPartsInEachWhole": 5
+   },
+   "proofScene": {
+    "wholeBars": 2,
+    "barsAreSameSize": true,
+    "equalPartsInEachWhole": 2
+   },
+   "missScene": {
+    "wholeBars": 2,
+    "barsAreSameSize": true,
+    "equalPartsInEachWhole": 4
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "counted the wholes, not the parts"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "wholes": 3,
+    "parts": 3,
+    "startParts": 7
+   },
+   "ask": "Cut every whole into thirds. How many thirds are there in all?",
+   "goal": "Each whole is cut into 3 thirds: 3 wholes are 9 thirds, 9/3.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    }
+   ],
+   "scene": {
+    "wholeBars": 3,
+    "barsAreSameSize": true,
+    "equalPartsInEachWhole": 7
+   },
+   "proofScene": {
+    "wholeBars": 3,
+    "barsAreSameSize": true,
+    "equalPartsInEachWhole": 3
+   },
+   "missScene": {
+    "wholeBars": 3,
+    "barsAreSameSize": true,
+    "equalPartsInEachWhole": 9
+   },
+   "spoken": {
+    "answer": 9,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "counted the wholes, not the parts"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "wholes": 3,
+    "parts": 2,
+    "startParts": 4
+   },
+   "ask": "The same wholes, cut a new way. Cut every whole into halves. How many halves are there in all?",
+   "goal": "Each whole is cut into 2 halves: 3 wholes are 6 halves, 6/2.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    }
+   ],
+   "scene": {
+    "wholeBars": 3,
+    "barsAreSameSize": true,
+    "equalPartsInEachWhole": 4
+   },
+   "proofScene": {
+    "wholeBars": 3,
+    "barsAreSameSize": true,
+    "equalPartsInEachWhole": 2
+   },
+   "missScene": {
+    "wholeBars": 3,
+    "barsAreSameSize": true,
+    "equalPartsInEachWhole": 3
+   },
+   "spoken": {
+    "answer": 6,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "counted the wholes, not the parts"
+     },
+     {
+      "says": 2,
+      "because": "counted the parts of one whole, not of all the wholes"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "wholes": 2,
+    "parts": 6,
+    "startParts": 3
+   },
+   "ask": "Cut every whole into sixths. How many sixths are there in all?",
+   "goal": "Each whole is cut into 6 sixths: 2 wholes are 12 sixths, 12/6.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    },
+    {
+     "do": "click",
+     "target": "#parts-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parts-minus"
+    }
+   ],
+   "scene": {
+    "wholeBars": 2,
+    "barsAreSameSize": true,
+    "equalPartsInEachWhole": 3
+   },
+   "proofScene": {
+    "wholeBars": 2,
+    "barsAreSameSize": true,
+    "equalPartsInEachWhole": 6
+   },
+   "missScene": {
+    "wholeBars": 2,
+    "barsAreSameSize": true,
+    "equalPartsInEachWhole": 2
+   },
+   "spoken": {
+    "answer": 12,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "counted the wholes, not the parts"
+     },
+     {
+      "says": 6,
+      "because": "counted the parts of one whole, not of all the wholes"
+     }
+    ]
+   }
+  }
+ ]
+}

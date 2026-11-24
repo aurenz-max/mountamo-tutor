@@ -18,6 +18,11 @@ function Display({ params, lumina }) {
   const live = params?.live !== false;
   const drawing = (Array.isArray(params?.drawing) && params.drawing.length ? params.drawing : [{ moon: 'Io', x: 40 }]).filter((d) => names.includes(d.moon));
 
+  // params.guides: a faint line runs up from each of Galileo's dots into the view from above (the strip and the top
+  // view share one left-right scale), for problems with no telescope view. params.near: how close a moon must be to
+  // its dot, as a share of its path (default 0.12); a wider match comes with at least 12 px.
+  const guides = params?.guides === true;
+  const near = Number(params?.near) > 0 ? Number(params.near) : 0;
   const W = 680, H = 520, CX = 340, CY = 180, JR = 28, SY = 450;
   const [ang, setAng] = useState(() => { const a = {}; names.forEach((n) => { a[n] = typeof given[n] === 'number' ? given[n] : START[n]; }); return a; });
   const rad = (d) => (d * Math.PI) / 180;
@@ -29,7 +34,7 @@ function Display({ params, lumina }) {
   const sideWords = (v) => (Math.abs(v) < 6 ? 'right in line with Jupiter' : (Math.abs(v) < 70 ? 'a little to the ' : Math.abs(v) < 120 ? 'to the ' : 'far to the ') + (v < 0 ? 'left' : 'right'));
 
   useEffect(() => {
-    const met = drawing.every((d) => (d.hidden ? hidden(d.moon) : !hidden(d.moon) && Math.abs(dx(d.moon) - d.x) <= Math.max(6, MOONS[d.moon].r * 0.12)));
+    const met = drawing.every((d) => (d.hidden ? hidden(d.moon) : !hidden(d.moon) && Math.abs(dx(d.moon) - d.x) <= (near ? Math.max(12, MOONS[d.moon].r * near) : Math.max(6, MOONS[d.moon].r * 0.12))));
     lumina.goal(met);
     const model = {};
     names.forEach((n) => { model[n] = (far(n) ? 'on the far side of its path' : 'on the side of its path nearest Earth') + ', ' + sideWords(dx(n)) + ' of Jupiter'; });
@@ -76,10 +81,15 @@ function Display({ params, lumina }) {
         <path d={'M 600 300 L 600 352'} stroke="#94a3b8" strokeWidth="3" />
         <path d="M 592 344 L 600 358 L 608 344 Z" fill="#94a3b8" />
         <text x="600" y="290" fill="#cbd5e1" fontSize="14" textAnchor="middle">to Earth</text>
+        {guides && drawing.filter((d) => !d.hidden).map((d) => (
+          <line key={'g' + d.moon} x1={CX + d.x} y1="376" x2={CX + d.x} y2="18" stroke="#94a3b8" strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="3 5" pointerEvents="none" />
+        ))}
         {spots.map((s) => <circle key={s.id} id={s.id} cx={s.x} cy={s.y} r="1" fill="transparent" pointerEvents="none" />)}
         {names.map((n) => {
           const p = pt(n, ang[n]);
-          const label = <text x={p.x} y={p.y - MOONS[n].size - 7} fill="#e2e8f0" fontSize="14" fontWeight="600" textAnchor="middle" pointerEvents="none">{n}</text>;
+          // A still moon's name steps aside when a moon the child moves comes close, so two names never sit on each other.
+          const crowded = !move.includes(n) && move.some((m) => { const q = pt(m, ang[m]); return Math.hypot(q.x - p.x, q.y - p.y) < 40; });
+          const label = crowded ? null : <text x={p.x} y={p.y - MOONS[n].size - 7} fill="#e2e8f0" fontSize="14" fontWeight="600" textAnchor="middle" pointerEvents="none">{n}</text>;
           if (!move.includes(n)) return <g key={n}><g transform={'translate(' + p.x + ' ' + p.y + ')'}>{drawMoon(n)}</g>{label}</g>;
           return <g key={n}><Handle id={n.toLowerCase()} x={p.x} y={p.y} r={22} onDrag={drag(n)} onDrop={drag(n)}>{drawMoon(n)}</Handle>{label}</g>;
         })}

@@ -12,9 +12,9 @@ function Display({ params, lumina }) {
   const want = params?.want === 'half' || params?.want === 'oneEarthYear' ? params.want : 'year';
   const shown = ALL.filter((n) => n === 'Earth' || move.includes(n));
 
-  const W = 680, H = 540, CX = 340, CY = 266;
+  const W = 680, H = 540, CX = 340, CY = 276;
   const START = typeof params?.start === 'number' ? params.start : 270;
-  const ORBIT = { Earth: shown.length === 1 ? 165 : 105, Mars: 170, Jupiter: 245 };
+  const ORBIT = { Earth: shown.length === 1 ? 165 : 105, Mars: 170, Jupiter: 215 };
   const LOOK = { Earth: { r: 15, fill: '#3b82f6' }, Mars: { r: 12, fill: '#ef4444' }, Jupiter: { r: 26, fill: '#d6a46b' } };
   // How far each planet goes around in one Earth year (degrees), for the record only.
   const FAIR = { Mars: [90, 270], Jupiter: [8, 80] };
@@ -43,7 +43,11 @@ function Display({ params, lumina }) {
     let met = false;
     if (want === 'year') met = e >= 330 && e <= 390;
     else if (want === 'half') met = e >= 150 && e <= 210;
-    else met = move.every((n) => gone[n] >= FAIR[n][0] && gone[n] <= FAIR[n][1]) && (!move.includes('Jupiter') || !move.includes('Mars') || gone.Jupiter < gone.Mars);
+    else if (move.includes('Mars') && move.includes('Jupiter')) {
+      // Both outer planets: the relation is the idea (Mars short of a full trip, Jupiter on its way but less far than
+      // Mars); a 6-year-old is not given the periods, so the exact share of a trip is not asked here.
+      met = gone.Mars >= 20 && gone.Mars <= 300 && gone.Jupiter >= 8 && gone.Jupiter <= gone.Mars - 10;
+    } else met = move.every((n) => gone[n] >= FAIR[n][0] && gone[n] <= FAIR[n][1]);
     lumina.goal(met);
     const trips = {};
     shown.forEach((n) => { trips[n] = howFar(n === 'Earth' ? e : gone[n]); });
@@ -121,7 +125,10 @@ function Display({ params, lumina }) {
 
         {shown.map((n) => {
           const p = pt(n, at(n));
-          const label = <text x={p.x} y={p.y - LOOK[n].r - 8} fill="#e2e8f0" fontSize="15" fontWeight="600" textAnchor="middle" pointerEvents="none">{n}</text>;
+          // Jupiter's name sits beside it: above it, at the bottom start, it covered Mars.
+          const label = n === 'Jupiter'
+            ? <text x={p.x + LOOK[n].r + 8} y={p.y + 5} fill="#e2e8f0" fontSize="15" fontWeight="600" textAnchor="start" pointerEvents="none">{n}</text>
+            : <text x={p.x} y={p.y - LOOK[n].r - 8} fill="#e2e8f0" fontSize="15" fontWeight="600" textAnchor="middle" pointerEvents="none">{n}</text>;
           if (!move.includes(n)) return <g key={n}><g transform={'translate(' + p.x + ' ' + p.y + ')'}>{drawPlanet(n)}</g>{label}</g>;
           return (
             <g key={n}>

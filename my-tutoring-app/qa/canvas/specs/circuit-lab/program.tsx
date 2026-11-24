@@ -200,7 +200,7 @@ function Display({ params, lumina }) {
               <circle r="22" fill="transparent" />
               <circle r="14" fill="#0f172a" stroke={t.color} strokeWidth="3" />
               <circle r="8" fill={activeDrag && activeDrag.fromTerm === t.id ? '#ffffff' : t.color} />
-              {(showNames || t.id.startsWith('bat')) && <text x="0" y="-18" textAnchor="middle" fill="#f1f5f9" fontSize="14" fontWeight="700">{t.label}</text>}
+              {(showNames || t.id.startsWith('bat')) && <text x="0" y="-18" textAnchor="middle" fill="#f1f5f9" stroke="#0f172a" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke" fontSize="14" fontWeight="700">{t.label}</text>}
             </g>))}
 
         </svg>

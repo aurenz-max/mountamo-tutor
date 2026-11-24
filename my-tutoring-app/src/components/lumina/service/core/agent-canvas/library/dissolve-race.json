@@ -95,10 +95,7 @@
      "the stirrer",
      "cube or loose sugar"
     ],
-    "lastDrop": {
-     "glassA": "gone after 16 seconds",
-     "glassB": "gone after 8 seconds"
-    }
+    "lastDrop": "the sugar is dissolving"
    },
    "missScene": {
     "glassA": {
@@ -116,10 +113,7 @@
      "the stirrer",
      "cube or loose sugar"
     ],
-    "lastDrop": {
-     "glassA": "gone after 16 seconds",
-     "glassB": "gone after 32 seconds"
-    }
+    "lastDrop": "the sugar is dissolving"
    }
   },
   {
@@ -228,10 +222,7 @@
      "the stirrer",
      "cube or loose sugar"
     ],
-    "lastDrop": {
-     "glassA": "gone after 16 seconds",
-     "glassB": "gone after 8 seconds"
-    }
+    "lastDrop": "the sugar is dissolving"
    }
   },
   {
@@ -326,10 +317,7 @@
      "the stirrer",
      "cube or loose sugar"
     ],
-    "lastDrop": {
-     "glassA": "gone after 32 seconds",
-     "glassB": "gone after 16 seconds"
-    }
+    "lastDrop": "the sugar is dissolving"
    },
    "missScene": {
     "glassA": {
@@ -347,10 +335,7 @@
      "the stirrer",
      "cube or loose sugar"
     ],
-    "lastDrop": {
-     "glassA": "gone after 32 seconds",
-     "glassB": "gone after 2 seconds"
-    }
+    "lastDrop": "the sugar is dissolving"
    }
   },
   {

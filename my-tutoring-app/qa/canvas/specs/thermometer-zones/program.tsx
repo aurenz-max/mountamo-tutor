@@ -51,9 +51,10 @@ function Display({ params, lumina }) {
   const homeX = (i) => 70 + i * 110;
   const SET_X = 170;
   const SET_TOP = 60;
-  const CMP_X = [120, 380];
-  const CMP_TOP = 86;
-  const SUN_HOME = { x: 600, y: 330 };
+  // Compare: each day is one framed unit, its picture above its thermometer and its name under it.
+  const CMP_U = levels.length >= 3 ? [95, 275, 455] : [170, 400];
+  const UNIT_HALF = levels.length >= 3 ? 85 : 90;
+  const SUN_HOME = { x: levels.length >= 3 ? 615 : 600, y: 330 };
 
   const local = (e) => {
     const box = svgRef.current.getBoundingClientRect();
@@ -63,12 +64,12 @@ function Display({ params, lumina }) {
     e.stopPropagation();
     svgRef.current.setPointerCapture(e.pointerId);
     const p = local(e);
-    const d = { what, p, off: { x: from.x - p.x, y: from.y - p.y } };
+    const d = { what, p, off: { x: from.x - p.x, y: from.y - p.y }, startLevel: level, startY: p.y };
     dragRef.current = d;
     setDrag(d);
-    if (what === 'level') setLevel(levelAt(p));
   };
-  const levelAt = (p) => Math.round(Math.max(0, Math.min(100, (TUBE_ZERO - (p.y - SET_TOP)) / PER)));
+  // The liquid moves by how far the child drags, so a tap on the thermometer leaves it where it is.
+  const levelAt = (d, p) => Math.round(Math.max(0, Math.min(100, d.startLevel + (d.startY - p.y) / PER)));
   const onMove = (e) => {
     const d = dragRef.current;
     if (!d) return;
@@ -76,7 +77,7 @@ function Display({ params, lumina }) {
     const next = { ...d, p };
     dragRef.current = next;
     setDrag(next);
-    if (d.what === 'level') setLevel(levelAt(p));
+    if (d.what === 'level') setLevel(levelAt(d, p));
   };
   const onUp = (e) => {
     const d = dragRef.current;
@@ -89,7 +90,7 @@ function Display({ params, lumina }) {
       for (let j = 0; j < nWin; j += 1) if (p.x >= winX(j) - 6 && p.x <= winX(j) + WIN_W + 6) to = days[j];
       setHung((h) => h.map((v, i) => (i === d.what ? to : v)));
     } else if (d.what === 'sun') {
-      const k = CMP_X.findIndex((x) => Math.abs(p.x - x) < 90 && p.y > CMP_TOP - 70);
+      const k = CMP_U.findIndex((u) => Math.abs(p.x - u) <= UNIT_HALF && p.y >= 8 && p.y <= 432);
       setSunOn(k >= 0 ? k : null);
     }
   };
@@ -164,7 +165,7 @@ function Display({ params, lumina }) {
     );
   };
 
-  const caption = mode === 'read' ? 'Drag a thermometer to hang it under a window.' : mode === 'set' ? 'Drag the handle up or down to move the red liquid.' : 'Drag the sun onto one of the thermometers.';
+  const caption = mode === 'read' ? 'Drag a thermometer to hang it under a window.' : mode === 'set' ? 'Drag the handle up or down to move the red liquid.' : 'Drag the sun onto one of the days.';
   let body = null;
 
   if (mode === 'read') {
@@ -218,14 +219,15 @@ function Display({ params, lumina }) {
       </g>
     );
   } else {
-    const sunPos = drag && drag.what === 'sun' ? { x: drag.p.x + drag.off.x, y: drag.p.y + drag.off.y } : sunOn != null ? { x: CMP_X[sunOn], y: CMP_TOP - 42 } : SUN_HOME;
+    const sunPos = drag && drag.what === 'sun' ? { x: drag.p.x + drag.off.x, y: drag.p.y + drag.off.y } : sunOn != null ? { x: CMP_U[sunOn] + 55, y: 400 } : SUN_HOME;
     body = (
       <g>
         {levels.map((lv, i) => (
           <g key={'c' + i}>
-            {scenePic(days[i] ?? 'warm', CMP_X[i] + 88, CMP_TOP, 120, 92, 'day-' + (i + 1))}
-            <text x={CMP_X[i] + 148} y={CMP_TOP + 120} textAnchor="middle" fill="#f1f5f9" fontSize={18} fontWeight={700}>{'Day ' + (i + 1)}</text>
-            <g id={'thermo-' + i}>{thermo('t', CMP_X[i], CMP_TOP, lv, 1, null)}</g>
+            <rect id={'unit-' + i} x={CMP_U[i] - UNIT_HALF} y={8} width={UNIT_HALF * 2} height={424} rx={16} fill="#111c33" stroke="#334155" strokeWidth={2} />
+            {scenePic(days[i] ?? 'warm', CMP_U[i] - 60, 18, 120, 86, 'day-' + (i + 1))}
+            <g id={'thermo-' + i}>{thermo('t', CMP_U[i] - 17, 120, lv, 0.8, null)}</g>
+            <text x={CMP_U[i]} y={414} textAnchor="middle" fill="#f1f5f9" fontSize={18} fontWeight={700}>{'Day ' + (i + 1)}</text>
           </g>
         ))}
         <g id="sun" style={{ cursor: 'grab' }} onPointerDown={(e) => begin(e, 'sun', sunPos)}>

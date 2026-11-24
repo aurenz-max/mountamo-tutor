@@ -1,0 +1,343 @@
+{
+ "id": "same-amount-squares",
+ "title": "Same Amount Squares",
+ "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "equivalent fractions as the same area",
+  "grades": [
+   "3"
+  ],
+  "summary": "The learner shades a second same-size square, cut into bigger or smaller equal parts, until it holds the same amount as the first square (2/8 = 1/4 = 4/16, 1/3 = 2/6, 2/4 = 3/6), which shows that equivalent fractions name the same amount of a whole cut a different way."
+ },
+ "request": {
+  "topic": "Equivalent fractions",
+  "grade": "grade 3",
+  "objective": "Recognize and make equivalent fractions: the same amount of a same-size whole can be cut into a different number of equal parts (2/8 = 1/4 = 4/16) (3.NF.A.3)."
+ },
+ "source": "// Same amount, cut different ways (3.NF.A.3). Two same-size squares: the first is cut and partly shaded; the child\n// shades the second, which is cut another way, until the same AMOUNT is shaded. Say and show: the number of parts to\n// shade is one sayable value, so the program reports it with lumina.answer and the tutor can judge it said.\nfunction Display({ params, lumina }) {\n  const refCols = Number(params.refCols) || 4, refRows = Number(params.refRows) || 2, refShaded = Number(params.refShaded) || 2;\n  const cols = Number(params.cols) || 4, rows = Number(params.rows) || 1;\n  const refTotal = refCols * refRows, total = cols * rows;\n  const [shaded, setShaded] = useState([]);\n\n  // The parts of this square that make the same amount as the first square's shaded parts.\n  const need = (refShaded * total) / refTotal;\n  useEffect(() => {\n    lumina.answer(need, refShaded !== need ? [{ says: refShaded, because: 'shaded the same number of parts as the first square, not the same amount of the square' }] : []);\n  }, []);\n  useEffect(() => {\n    lumina.goal(shaded.length * refTotal === refShaded * total);\n    lumina.scene({ firstSquareParts: refTotal, firstSquareCut: refCols + ' across by ' + refRows + ' down', firstSquareShadedParts: refShaded,\n      yourSquareParts: total, yourSquareCut: cols + ' across by ' + rows + ' down', yourSquareShadedParts: shaded.length });\n  }, [shaded]);\n\n  const SIDE = 220, TOP = 78, REF_X = 70, MINE_X = 390;\n  const toggle = i => setShaded(s => (s.includes(i) ? s.filter(x => x !== i) : [...s, i]));\n  // Parts are numbered down each column, so the first square's shaded parts fill it from the left.\n  const cell = (x0, c, r, nc, nr) => ({ x: x0 + (c * SIDE) / nc, y: TOP + (r * SIDE) / nr, w: SIDE / nc, h: SIDE / nr });\n  const refCells = [], myCells = [];\n  for (let c = 0; c < refCols; c++) for (let r = 0; r < refRows; r++) refCells.push({ i: c * refRows + r, ...cell(REF_X, c, r, refCols, refRows) });\n  for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) myCells.push({ i: c * rows + r, ...cell(MINE_X, c, r, cols, rows) });\n\n  return (\n    <Panel title=\"Same Amount Squares\" caption=\"Tap a part to shade it. Tap it again to clear it.\">\n      <svg viewBox=\"0 0 680 330\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"330\" fill=\"#0f172a\" />\n        <text x={REF_X + SIDE / 2} y=\"52\" textAnchor=\"middle\" fontSize=\"18\" fill=\"#e2e8f0\">First square</text>\n        <text x={MINE_X + SIDE / 2} y=\"52\" textAnchor=\"middle\" fontSize=\"18\" fill=\"#e2e8f0\">Your square</text>\n        {refCells.map(k => (\n          <rect key={'r' + k.i} x={k.x} y={k.y} width={k.w} height={k.h} fill={k.i < refShaded ? '#94a3b8' : '#1e293b'} stroke=\"#475569\" strokeWidth=\"2\" />\n        ))}\n        <rect x={REF_X} y={TOP} width={SIDE} height={SIDE} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" />\n        {myCells.map(k => (\n          <rect key={'m' + k.i} id={'part-' + k.i} x={k.x} y={k.y} width={k.w} height={k.h} onPointerDown={() => toggle(k.i)}\n            fill={shaded.includes(k.i) ? '#fbbf24' : '#1e293b'} stroke=\"#64748b\" strokeWidth=\"2\" style={{ cursor: 'pointer' }} />\n        ))}\n        <rect x={MINE_X} y={TOP} width={SIDE} height={SIDE} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" pointerEvents=\"none\" />\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "refCols": 4,
+    "refRows": 2,
+    "refShaded": 2,
+    "cols": 4,
+    "rows": 1
+   },
+   "ask": "Shade the same amount as the first square. How many parts do you need to shade?",
+   "goal": "1 of 4 parts is shaded: 1/4 is the same amount as 2/8.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    },
+    {
+     "do": "click",
+     "target": "#part-1"
+    }
+   ],
+   "scene": {
+    "firstSquareParts": 8,
+    "firstSquareCut": "4 across by 2 down",
+    "firstSquareShadedParts": 2,
+    "yourSquareParts": 4,
+    "yourSquareCut": "4 across by 1 down",
+    "yourSquareShadedParts": 0
+   },
+   "proofScene": {
+    "firstSquareParts": 8,
+    "firstSquareCut": "4 across by 2 down",
+    "firstSquareShadedParts": 2,
+    "yourSquareParts": 4,
+    "yourSquareCut": "4 across by 1 down",
+    "yourSquareShadedParts": 1
+   },
+   "missScene": {
+    "firstSquareParts": 8,
+    "firstSquareCut": "4 across by 2 down",
+    "firstSquareShadedParts": 2,
+    "yourSquareParts": 4,
+    "yourSquareCut": "4 across by 1 down",
+    "yourSquareShadedParts": 2
+   },
+   "spoken": {
+    "answer": 1,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "shaded the same number of parts as the first square, not the same amount of the square"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "refCols": 4,
+    "refRows": 2,
+    "refShaded": 2,
+    "cols": 4,
+    "rows": 4
+   },
+   "ask": "This square has smaller parts. Shade the same amount as the first square. How many parts is that?",
+   "goal": "4 of 16 parts are shaded: 4/16 is the same amount as 2/8.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    },
+    {
+     "do": "click",
+     "target": "#part-1"
+    },
+    {
+     "do": "click",
+     "target": "#part-2"
+    },
+    {
+     "do": "click",
+     "target": "#part-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    },
+    {
+     "do": "click",
+     "target": "#part-1"
+    }
+   ],
+   "scene": {
+    "firstSquareParts": 8,
+    "firstSquareCut": "4 across by 2 down",
+    "firstSquareShadedParts": 2,
+    "yourSquareParts": 16,
+    "yourSquareCut": "4 across by 4 down",
+    "yourSquareShadedParts": 0
+   },
+   "proofScene": {
+    "firstSquareParts": 8,
+    "firstSquareCut": "4 across by 2 down",
+    "firstSquareShadedParts": 2,
+    "yourSquareParts": 16,
+    "yourSquareCut": "4 across by 4 down",
+    "yourSquareShadedParts": 4
+   },
+   "missScene": {
+    "firstSquareParts": 8,
+    "firstSquareCut": "4 across by 2 down",
+    "firstSquareShadedParts": 2,
+    "yourSquareParts": 16,
+    "yourSquareCut": "4 across by 4 down",
+    "yourSquareShadedParts": 2
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "shaded the same number of parts as the first square, not the same amount of the square"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "refCols": 4,
+    "refRows": 2,
+    "refShaded": 2,
+    "cols": 2,
+    "rows": 2
+   },
+   "ask": "This square has bigger parts. Shade the same amount as the first square. How many parts is that?",
+   "goal": "1 of 4 parts is shaded: 1/4 is the same amount as 2/8.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    },
+    {
+     "do": "click",
+     "target": "#part-1"
+    }
+   ],
+   "scene": {
+    "firstSquareParts": 8,
+    "firstSquareCut": "4 across by 2 down",
+    "firstSquareShadedParts": 2,
+    "yourSquareParts": 4,
+    "yourSquareCut": "2 across by 2 down",
+    "yourSquareShadedParts": 0
+   },
+   "proofScene": {
+    "firstSquareParts": 8,
+    "firstSquareCut": "4 across by 2 down",
+    "firstSquareShadedParts": 2,
+    "yourSquareParts": 4,
+    "yourSquareCut": "2 across by 2 down",
+    "yourSquareShadedParts": 1
+   },
+   "missScene": {
+    "firstSquareParts": 8,
+    "firstSquareCut": "4 across by 2 down",
+    "firstSquareShadedParts": 2,
+    "yourSquareParts": 4,
+    "yourSquareCut": "2 across by 2 down",
+    "yourSquareShadedParts": 2
+   },
+   "spoken": {
+    "answer": 1,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "shaded the same number of parts as the first square, not the same amount of the square"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "refCols": 3,
+    "refRows": 1,
+    "refShaded": 1,
+    "cols": 3,
+    "rows": 2
+   },
+   "ask": "The first square is cut a new way. Shade the same amount in your square. How many parts do you shade?",
+   "goal": "2 of 6 parts are shaded: 2/6 is the same amount as 1/3.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    },
+    {
+     "do": "click",
+     "target": "#part-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    }
+   ],
+   "scene": {
+    "firstSquareParts": 3,
+    "firstSquareCut": "3 across by 1 down",
+    "firstSquareShadedParts": 1,
+    "yourSquareParts": 6,
+    "yourSquareCut": "3 across by 2 down",
+    "yourSquareShadedParts": 0
+   },
+   "proofScene": {
+    "firstSquareParts": 3,
+    "firstSquareCut": "3 across by 1 down",
+    "firstSquareShadedParts": 1,
+    "yourSquareParts": 6,
+    "yourSquareCut": "3 across by 2 down",
+    "yourSquareShadedParts": 2
+   },
+   "missScene": {
+    "firstSquareParts": 3,
+    "firstSquareCut": "3 across by 1 down",
+    "firstSquareShadedParts": 1,
+    "yourSquareParts": 6,
+    "yourSquareCut": "3 across by 2 down",
+    "yourSquareShadedParts": 1
+   },
+   "spoken": {
+    "answer": 2,
+    "misrules": [
+     {
+      "says": 1,
+      "because": "shaded the same number of parts as the first square, not the same amount of the square"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "refCols": 2,
+    "refRows": 2,
+    "refShaded": 2,
+    "cols": 3,
+    "rows": 2
+   },
+   "ask": "Shade the same amount as the first square. How many of your parts make the same amount?",
+   "goal": "3 of 6 parts are shaded: 3/6 is the same amount as 2/4.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    },
+    {
+     "do": "click",
+     "target": "#part-1"
+    },
+    {
+     "do": "click",
+     "target": "#part-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    },
+    {
+     "do": "click",
+     "target": "#part-1"
+    }
+   ],
+   "scene": {
+    "firstSquareParts": 4,
+    "firstSquareCut": "2 across by 2 down",
+    "firstSquareShadedParts": 2,
+    "yourSquareParts": 6,
+    "yourSquareCut": "3 across by 2 down",
+    "yourSquareShadedParts": 0
+   },
+   "proofScene": {
+    "firstSquareParts": 4,
+    "firstSquareCut": "2 across by 2 down",
+    "firstSquareShadedParts": 2,
+    "yourSquareParts": 6,
+    "yourSquareCut": "3 across by 2 down",
+    "yourSquareShadedParts": 3
+   },
+   "missScene": {
+    "firstSquareParts": 4,
+    "firstSquareCut": "2 across by 2 down",
+    "firstSquareShadedParts": 2,
+    "yourSquareParts": 6,
+    "yourSquareCut": "3 across by 2 down",
+    "yourSquareShadedParts": 2
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "shaded the same number of parts as the first square, not the same amount of the square"
+     }
+    ]
+   }
+  }
+ ]
+}

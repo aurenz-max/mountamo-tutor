@@ -1,0 +1,862 @@
+{
+ "id": "for-one",
+ "title": "For One",
+ "serves": {
+  "grades": [
+   "6"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "a unit rate is the amount for one",
+  "summary": "The learner shares coins evenly from a purse onto the fruit it pays for, which shows that a unit rate is how much goes with one thing."
+ },
+ "request": {
+  "topic": "Unit rates: how much for one",
+  "grade": "grade 6",
+  "objective": "Find a unit rate a/b (price of one, distance in one hour) by sharing a total evenly over the things it pays for, and compare two rates by their amount for one (6.RP.A.2)."
+ },
+ "source": "// For One (6.RP.A.2). A purse holds the coins a stall's things cost in all (said in the ask, drawn as loose coins, no\n// price printed). The child drags coins out of the purse onto the things, one coin a drag, until the purse is empty and\n// every thing holds the same; then says the price of one. A second stall (stalls: 2) puts two shares side by side and\n// the child says which stall sells one thing cheaper. The transfer swaps coins for road pieces worth 10 km each (a\n// scaled move: 150 km cannot be dealt one km at a time) and the things for hours. Say and show: the amount for one.\nfunction Display({ params, lumina }) {\n  const num = (v, d) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : d);\n  const stalls = num(params.stalls, 1) >= 2 ? 2 : 1;\n  const totals = [num(params.total, 12), num(params.total2, 15)].slice(0, stalls);\n  const counts = [num(params.items, 4), num(params.items2, 5)].slice(0, stalls);\n  const worth = num(params.worth, 1); // what one piece in the purse is worth (1 coin, or 10 km)\n  const road = worth > 1;\n  // What one coin in a purse is worth (coin, coin2: 1, 5 or 10), so a big price is paid in stacks the child must count up.\n  const coins = [num(params.coin, 1), num(params.coin2, num(params.coin, 1))].slice(0, stalls);\n  const emoji = String(params.emoji || '🍐');\n  const itemName = String(params.itemName || 'pear');\n  const purseSide = String(params.purseSide || 'left');\n\n  const [purse, setPurse] = useState(() => totals.slice());\n  const [onItem, setOnItem] = useState(() => counts.map(n => Array.from({ length: n }, () => 0)));\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  // The said answer and the wrong rules, from params only.\n  useEffect(() => {\n    const gcd = (a, b) => (b ? gcd(b, a % b) : a);\n    const frac = (n, d) => { const g = gcd(n, d); return d / g === 1 ? String(n / g) : `${n / g}/${d / g}`; };\n    const val = v => (typeof v === 'string' && v.includes('/') ? Number(v.split('/')[0]) / Number(v.split('/')[1]) : Number(v));\n    if (stalls === 2) {\n      const per = totals.map((t, s) => t * coins[s] / counts[s]);\n      const pick = (a, b) => (a < b ? 'first' : b < a ? 'second' : 'same');\n      const key = pick(per[0], per[1]);\n      const misrules = [\n        { says: pick(totals[0] * coins[0], totals[1] * coins[1]), because: 'compared the purses, the fewer coins in all, not the price of one ' + itemName },\n        { says: pick(totals[0] * coins[0] - counts[0], totals[1] * coins[1] - counts[1]), because: 'took the number of ' + itemName + 's away from the coins at each stall' },\n      ].filter((m, i, all) => m.says !== key && all.findIndex(x => x.says === m.says) === i);\n      lumina.answer(key, misrules, ['first', 'second', 'same']);\n      return;\n    }\n    const total = totals[0] * worth * coins[0], n = counts[0];\n    const key = total / n;\n    const misrules = [\n      { says: total - n, because: 'took the number of ' + itemName + 's away from the total instead of sharing it' },\n      { says: frac(n, total), because: 'divided the wrong way: the ' + itemName + 's by the total, not the total by the ' + itemName + 's' },\n      road ? { says: totals[0] / n, because: 'counted the road pieces on one hour, not the km they hold' } : null,\n    ].filter((m, i, all) => m && val(m.says) > 0 && val(m.says) !== key && all.findIndex(x => x && val(x.says) === val(m.says)) === i);\n    lumina.answer(key, misrules);\n  }, []);\n\n  useEffect(() => {\n    const fair = purse.every(p => p === 0) && onItem.every(row => row.every(c => c === row[0]));\n    lumina.goal(fair);\n    const piece = road ? 'road piece of ' + worth + ' km' : coins.every(c => c === 1) ? 'coin' : coins.map(c => 'coin worth ' + c).join(' / ');\n    lumina.scene({\n      piece,\n      thing: road ? 'hour' : itemName,\n      stalls: purse.map((p, s) => ({\n        ...(stalls === 2 ? { stall: s === 0 ? 'first' : 'second' } : {}),\n        [road ? 'roadPiecesNotYetDealt' : 'coinsInPurse']: p,\n        [road ? 'roadPiecesOnEachHour' : 'coinsOnEach' + itemName[0].toUpperCase() + itemName.slice(1)]: onItem[s],\n      })),\n    });\n  }, [purse, onItem]);\n\n  // Layout, sized to this problem.\n  const W = 680;\n  const stallW = stalls === 2 ? 320 : 640;\n  const stallX = s => (stalls === 2 ? 14 + s * 332 : 20);\n  const top = stalls === 2 ? 34 : 14;\n  const P = road ? { w: 56, h: 28, sx: 62, sy: 34 } : { w: 22, h: 22, sx: 26, sy: 26 };\n  const purseCols = s => Math.max(3, Math.floor((Math.min(stallW, 520) - 96) / P.sx));\n  const purseRows = s => Math.ceil(totals[s] / purseCols(s));\n  const maxPurseRows = Math.max(...totals.map((_, s) => purseRows(s)));\n  const purseW = s => Math.min(stallW, 96 + Math.min(totals[s], purseCols(s)) * P.sx + 10);\n  const purseH = Math.max(76, 20 + maxPurseRows * P.sy + 12);\n  const purseX = s => {\n    const x0 = stallX(s);\n    if (stalls === 2) return x0 + (stallW - purseW(s)) / 2;\n    return purseSide === 'right' ? x0 + stallW - purseW(s) : x0;\n  };\n  const itemsY = top + purseH + 26;\n  const itemW = s => Math.min(150, (stallW - 10 * (counts[s] - 1)) / counts[s]);\n  const itemX = (s, i) => {\n    const w = itemW(s), all = counts[s] * w + (counts[s] - 1) * 10;\n    return stallX(s) + (stallW - all) / 2 + i * (w + 10);\n  };\n  const trayCols = s => Math.max(2, Math.floor((itemW(s) - 12) / P.sx));\n  const perOne = Math.max(...totals.map((t, s) => Math.ceil(t / counts[s])));\n  const trayRows = Math.max(...totals.map((t, s) => Math.ceil((Math.ceil(t / counts[s]) + 2) / trayCols(s))));\n  const trayH = trayRows * P.sy + 14;\n  const EMOJI_H = road ? 70 : 56;\n  const itemH = EMOJI_H + trayH + 10;\n  const H = itemsY + itemH + 16;\n\n  const pieceAt = (k, cols, x0, y0, rowsFit) => {\n    const col = k % cols, row = Math.floor(k / cols);\n    return { x: x0 + col * P.sx, y: y0 + row * P.sy };\n  };\n  const drawPiece = (x, y, key, extra, s = 0) => road ? (\n    <g key={key} transform={`translate(${x}, ${y})`} {...extra}>\n      <rect x={-P.w / 2} y={-P.h / 2} width={P.w} height={P.h} rx=\"5\" fill=\"#15803d\" stroke=\"#e2e8f0\" strokeWidth=\"1.5\" />\n      <text y=\"5\" textAnchor=\"middle\" fontSize=\"14\" fontWeight=\"600\" fill=\"#f8fafc\">{worth} km</text>\n    </g>\n  ) : (\n    <g key={key} transform={`translate(${x}, ${y})`} {...extra}>\n      <circle r=\"11\" fill=\"#fbbf24\" stroke=\"#b45309\" strokeWidth=\"2\" />\n      {coins[s] > 1\n        ? <text y=\"4.5\" textAnchor=\"middle\" fontSize=\"12\" fontWeight=\"700\" fill=\"#78350f\">{coins[s]}</text>\n        : <circle r=\"6\" fill=\"none\" stroke=\"#b45309\" strokeWidth=\"1.2\" opacity=\"0.7\" />}\n    </g>\n  );\n\n  // Where a drop lands: a thing or the purse of the same stall, or nothing.\n  const hit = (s, pt) => {\n    for (let i = 0; i < counts[s]; i++) {\n      const x = itemX(s, i);\n      if (pt.x >= x - 4 && pt.x <= x + itemW(s) + 4 && pt.y >= itemsY - 10 && pt.y <= itemsY + itemH + 8) return { kind: 'item', i };\n    }\n    const px = purseX(s);\n    if (pt.x >= px - 4 && pt.x <= px + purseW(s) + 4 && pt.y >= top - 6 && pt.y <= top + purseH + 6) return { kind: 'purse' };\n    return null;\n  };\n\n  const grab = (s, from, e) => {\n    if (from === 'purse' ? purse[s] === 0 : onItem[s][from] === 0) return;\n    const pt = svgPoint(svgRef.current, e);\n    try { svgRef.current.setPointerCapture(e.pointerId); } catch (err) {}\n    setDrag({ s, from, x: pt.x, y: pt.y });\n  };\n  const move = e => { if (drag) { const pt = svgPoint(svgRef.current, e); setDrag({ ...drag, x: pt.x, y: pt.y }); } };\n  const drop = e => {\n    if (!drag) return;\n    const pt = svgPoint(svgRef.current, e);\n    const { s, from } = drag;\n    setDrag(null);\n    const to = hit(s, pt);\n    if (!to) return;\n    if (to.kind === 'purse' && from === 'purse') return;\n    if (to.kind === 'item' && to.i === from) return;\n    if (from === 'purse') setPurse(p => p.map((v, k) => (k === s ? v - 1 : v)));\n    else setOnItem(o => o.map((row, k) => (k === s ? row.map((v, j) => (j === from ? v - 1 : v)) : row)));\n    if (to.kind === 'purse') setPurse(p => p.map((v, k) => (k === s ? v + 1 : v)));\n    else setOnItem(o => o.map((row, k) => (k === s ? row.map((v, j) => (j === to.i ? v + 1 : v)) : row)));\n  };\n\n  const held = (s, from) => (drag && drag.s === s && drag.from === from ? 1 : 0);\n\n  const drawStall = s => {\n    const px = purseX(s), pw = purseW(s), cols = purseCols(s);\n    const inPurse = purse[s] - held(s, 'purse');\n    return (\n      <g key={'stall' + s}>\n        {stalls === 2 && (\n          <text x={stallX(s) + stallW / 2} y={22} textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"600\" fill=\"#e2e8f0\">{s === 0 ? 'First stall' : 'Second stall'}</text>\n        )}\n        <g id={'purse-' + s} onPointerDown={e => grab(s, 'purse', e)} style={{ cursor: purse[s] ? 'grab' : 'default', touchAction: 'none' }}>\n          <rect x={px} y={top} width={pw} height={purseH} rx=\"14\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          <text x={px + 44} y={top + purseH / 2 + 4} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"40\">{road ? '🚗' : '👛'}</text>\n          <text x={px + 44} y={top + purseH - 8} textAnchor=\"middle\" fontSize=\"14\" fill=\"#cbd5e1\">{road ? 'the trip' : 'purse'}</text>\n          {Array.from({ length: inPurse }, (_, k) => {\n            const p = pieceAt(k, cols, px + 96 + P.sx / 2 - 4, top + 20 + P.sy / 2 - 6);\n            return drawPiece(p.x, p.y, 'pp' + k, { pointerEvents: 'none' }, s);\n          })}\n        </g>\n        {Array.from({ length: counts[s] }, (_, i) => {\n          const x = itemX(s, i), w = itemW(s), tc = trayCols(s);\n          const n = onItem[s][i] - held(s, i);\n          const rowsUsed = Math.ceil(n / tc);\n          const sy = rowsUsed > trayRows ? (trayH - 14 - P.sy) / Math.max(1, rowsUsed - 1) : P.sy;\n          const x0 = x + (w - (tc - 1) * P.sx) / 2;\n          return (\n            <g key={'it' + i} id={'item-' + s + '-' + i} onPointerDown={e => grab(s, i, e)} style={{ cursor: onItem[s][i] ? 'grab' : 'default', touchAction: 'none' }}>\n              <rect x={x} y={itemsY} width={w} height={itemH} rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n              <text x={x + w / 2} y={itemsY + (road ? 30 : 32)} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"34\">{emoji}</text>\n              {road && <text x={x + w / 2} y={itemsY + 60} textAnchor=\"middle\" fontSize=\"15\" fill=\"#cbd5e1\">{'hour ' + (i + 1)}</text>}\n              <rect x={x + 6} y={itemsY + EMOJI_H} width={w - 12} height={trayH} rx=\"8\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"1.5\" strokeDasharray=\"6 5\" />\n              {Array.from({ length: n }, (_, k) => {\n                const col = k % tc, row = Math.floor(k / tc);\n                return drawPiece(x0 + col * P.sx, itemsY + EMOJI_H + 7 + P.sy / 2 + row * sy, 'c' + k, { pointerEvents: 'none' }, s);\n              })}\n            </g>\n          );\n        })}\n      </g>\n    );\n  };\n\n  const caption = road\n    ? 'Drag a 10 km piece of the trip onto an hour. Drag it back to move it.'\n    : 'Drag a coin from the purse onto ' + (/^[aeiou]/i.test(itemName) ? 'an ' : 'a ') + itemName + '. Drag a coin back to move it.';\n\n  return (\n    <Panel title={road ? 'Road Trip' : 'Market Stall'} caption={caption}>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={drop}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {stalls === 2 && <line x1={W / 2} y1={10} x2={W / 2} y2={H - 10} stroke=\"#334155\" strokeWidth=\"2\" />}\n        {Array.from({ length: stalls }, (_, s) => drawStall(s))}\n        {drag && <g pointerEvents=\"none\" opacity=\"0.95\">{drawPiece(drag.x, drag.y, 'drag', {}, drag.s)}</g>}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "total": 6,
+    "items": 3,
+    "coin": 10,
+    "emoji": "🍐",
+    "itemName": "pear",
+    "purseSide": "left"
+   },
+   "ask": "3 pears cost 60 coins in all. Pay for the pears from the purse so every pear holds the same coins and none are left in the purse. What is the price of one pear, in coins?",
+   "goal": "The purse is empty and every pear holds two 10-coin pieces: one pear costs 20 coins.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    }
+   ],
+   "scene": {
+    "piece": "coin worth 10",
+    "thing": "pear",
+    "stalls": [
+     {
+      "coinsInPurse": 6,
+      "coinsOnEachPear": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "proofScene": {
+    "piece": "coin worth 10",
+    "thing": "pear",
+    "stalls": [
+     {
+      "coinsInPurse": 0,
+      "coinsOnEachPear": [
+       2,
+       2,
+       2
+      ]
+     }
+    ]
+   },
+   "missScene": {
+    "piece": "coin worth 10",
+    "thing": "pear",
+    "stalls": [
+     {
+      "coinsInPurse": 3,
+      "coinsOnEachPear": [
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 20,
+    "misrules": [
+     {
+      "says": 57,
+      "because": "took the number of pears away from the total instead of sharing it"
+     },
+     {
+      "says": "1/20",
+      "because": "divided the wrong way: the pears by the total, not the total by the pears"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "total": 12,
+    "items": 4,
+    "coin": 5,
+    "emoji": "🍎",
+    "itemName": "apple",
+    "purseSide": "right"
+   },
+   "ask": "4 apples cost 60 coins in all. Pay for the apples from the purse so every apple holds the same coins and none are left in the purse. What is the price of one apple, in coins?",
+   "goal": "The purse is empty and every apple holds three 5-coin pieces: one apple costs 15 coins.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-3"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-3"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-3"
+    }
+   ],
+   "scene": {
+    "piece": "coin worth 5",
+    "thing": "apple",
+    "stalls": [
+     {
+      "coinsInPurse": 12,
+      "coinsOnEachApple": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "proofScene": {
+    "piece": "coin worth 5",
+    "thing": "apple",
+    "stalls": [
+     {
+      "coinsInPurse": 0,
+      "coinsOnEachApple": [
+       3,
+       3,
+       3,
+       3
+      ]
+     }
+    ]
+   },
+   "missScene": {
+    "piece": "coin worth 5",
+    "thing": "apple",
+    "stalls": [
+     {
+      "coinsInPurse": 8,
+      "coinsOnEachApple": [
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 15,
+    "misrules": [
+     {
+      "says": 56,
+      "because": "took the number of apples away from the total instead of sharing it"
+     },
+     {
+      "says": "1/15",
+      "because": "divided the wrong way: the apples by the total, not the total by the apples"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "total": 12,
+    "items": 6,
+    "coin": 5,
+    "emoji": "🍎",
+    "itemName": "apple",
+    "purseSide": "right"
+   },
+   "ask": "6 apples cost 60 coins in all. Pay for the apples from the purse so every apple holds the same coins and none are left in the purse. What is the price of one apple, in coins?",
+   "goal": "The purse is empty and every apple holds two 5-coin pieces: one apple costs 10 coins.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-3"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-4"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-5"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-3"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-4"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-3"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-4"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-5"
+    }
+   ],
+   "scene": {
+    "piece": "coin worth 5",
+    "thing": "apple",
+    "stalls": [
+     {
+      "coinsInPurse": 12,
+      "coinsOnEachApple": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "proofScene": {
+    "piece": "coin worth 5",
+    "thing": "apple",
+    "stalls": [
+     {
+      "coinsInPurse": 0,
+      "coinsOnEachApple": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ]
+     }
+    ]
+   },
+   "missScene": {
+    "piece": "coin worth 5",
+    "thing": "apple",
+    "stalls": [
+     {
+      "coinsInPurse": 6,
+      "coinsOnEachApple": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 10,
+    "misrules": [
+     {
+      "says": 54,
+      "because": "took the number of apples away from the total instead of sharing it"
+     },
+     {
+      "says": "1/10",
+      "because": "divided the wrong way: the apples by the total, not the total by the apples"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "stalls": 2,
+    "total": 6,
+    "items": 3,
+    "coin": 10,
+    "total2": 12,
+    "items2": 4,
+    "coin2": 5,
+    "emoji": "🍊",
+    "itemName": "orange"
+   },
+   "ask": "The first stall sells 3 oranges for 60 coins. The second stall sells 4 oranges for 60 coins. Pay each stall from its own purse so its oranges hold the same coins and no purse has coins left. Is one orange cheaper at the first stall, at the second stall, or the same?",
+   "goal": "Both purses are empty: each first-stall orange holds 20 coins and each second-stall orange holds 15, so one orange is cheaper at the second stall.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-1",
+     "to": "#item-1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-1",
+     "to": "#item-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-1",
+     "to": "#item-1-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-1",
+     "to": "#item-1-3"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-1",
+     "to": "#item-1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-1",
+     "to": "#item-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-1",
+     "to": "#item-1-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-1",
+     "to": "#item-1-3"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-1",
+     "to": "#item-1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-1",
+     "to": "#item-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-1",
+     "to": "#item-1-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-1",
+     "to": "#item-1-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-1",
+     "to": "#item-1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-1",
+     "to": "#item-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-1",
+     "to": "#item-1-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-1",
+     "to": "#item-1-3"
+    }
+   ],
+   "scene": {
+    "piece": "coin worth 10 / coin worth 5",
+    "thing": "orange",
+    "stalls": [
+     {
+      "stall": "first",
+      "coinsInPurse": 6,
+      "coinsOnEachOrange": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "stall": "second",
+      "coinsInPurse": 12,
+      "coinsOnEachOrange": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "proofScene": {
+    "piece": "coin worth 10 / coin worth 5",
+    "thing": "orange",
+    "stalls": [
+     {
+      "stall": "first",
+      "coinsInPurse": 0,
+      "coinsOnEachOrange": [
+       2,
+       2,
+       2
+      ]
+     },
+     {
+      "stall": "second",
+      "coinsInPurse": 0,
+      "coinsOnEachOrange": [
+       3,
+       3,
+       3,
+       3
+      ]
+     }
+    ]
+   },
+   "missScene": {
+    "piece": "coin worth 10 / coin worth 5",
+    "thing": "orange",
+    "stalls": [
+     {
+      "stall": "first",
+      "coinsInPurse": 3,
+      "coinsOnEachOrange": [
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "stall": "second",
+      "coinsInPurse": 8,
+      "coinsOnEachOrange": [
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "spoken": {
+    "answer": "second",
+    "misrules": [
+     {
+      "says": "same",
+      "because": "compared the purses, the fewer coins in all, not the price of one orange"
+     }
+    ],
+    "choices": [
+     "first",
+     "second",
+     "same"
+    ]
+   }
+  },
+  {
+   "params": {
+    "total": 15,
+    "items": 3,
+    "worth": 10,
+    "emoji": "⏰",
+    "itemName": "hour",
+    "purseSide": "left"
+   },
+   "ask": "A car drives 150 km in 3 hours, going just as far in every hour. Share the trip over the hours so every hour holds the same road and none of the trip is left. How many km does the car drive in one hour?",
+   "goal": "No road is left and each of the 3 hours holds 5 pieces of 10 km: 150 km in 3 hours is 50 km in one hour.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0",
+     "shot": "part-dealt"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#purse-0",
+     "to": "#item-0-2"
+    }
+   ],
+   "scene": {
+    "piece": "road piece of 10 km",
+    "thing": "hour",
+    "stalls": [
+     {
+      "roadPiecesNotYetDealt": 15,
+      "roadPiecesOnEachHour": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "proofScene": {
+    "piece": "road piece of 10 km",
+    "thing": "hour",
+    "stalls": [
+     {
+      "roadPiecesNotYetDealt": 0,
+      "roadPiecesOnEachHour": [
+       5,
+       5,
+       5
+      ]
+     }
+    ]
+   },
+   "missScene": {
+    "piece": "road piece of 10 km",
+    "thing": "hour",
+    "stalls": [
+     {
+      "roadPiecesNotYetDealt": 12,
+      "roadPiecesOnEachHour": [
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 50,
+    "misrules": [
+     {
+      "says": 147,
+      "because": "took the number of hours away from the total instead of sharing it"
+     },
+     {
+      "says": "1/50",
+      "because": "divided the wrong way: the hours by the total, not the total by the hours"
+     },
+     {
+      "says": 5,
+      "because": "counted the road pieces on one hour, not the km they hold"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -112,6 +112,9 @@ function Display({ params, lumina }) {
             ))}
           </div>
         )}
+        {taps.length > 0 && (
+          <Button label="Take back the last tap" onClick={() => setTaps((t) => t.slice(0, -1))} />
+        )}
       </Stack>
     </Panel>
   );

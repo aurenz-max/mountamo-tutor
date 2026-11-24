@@ -274,8 +274,32 @@ function Display({ params, lumina }) {
         onPointerDown={(e) => grab(e, n.shape, { x: place.x, y: place.y })}>
         <rect x={hb[0] - 6} y={hb[1] - 6} width={hb[2] + 12} height={hb[3] + 8} fill="transparent" />
         {art(n.shape, n.orient, place.rot)}
+        {canTurn && ORIENTS[n.shape].length > 1 && n.where !== 'bin' ? (
+          // A turn badge: tapping the shape turns it onto another side, shown not written.
+          <g transform={`translate(${hb[0] + hb[2] - 2} ${hb[1] + 4}) scale(1.35)`} pointerEvents="none">
+            <circle r={11} fill="#1e293b" stroke="#94a3b8" strokeWidth={1.5} />
+            <path d="M -5 3 A 6 6 0 1 1 4 5" fill="none" stroke="#f1f5f9" strokeWidth={2} />
+            <polygon points="1,2 7,3 4,8" fill="#f1f5f9" />
+          </g>
+        ) : null}
       </g>
     );
+  };
+
+  // What the child has watched each shape do stays as small marks under its shelf place.
+  const marks = (n) => {
+    const rec = world.record[n.shape];
+    const seen = [];
+    if (rec.rolled) seen.push({ roll: true });
+    if (rec.slid) seen.push({ roll: false });
+    if (rec.held) seen.push({ stack: true });
+    if (rec.fell) seen.push({ stack: false });
+    const x0 = 56 + n.slot * 84 - ((seen.length - 1) * 24) / 2;
+    if (!seen.length) return null;
+    // The marks sit on a strip in the shape's own colour, so they stay tied to it after it leaves the shelf.
+    return [<rect key={n.shape + '-strip'} x={x0 - 16} y={SHELF_Y + 12} width={seen.length * 24 + 8} height={28} rx={8} fill={COLORS[n.shape][0]} opacity={0.35} pointerEvents="none" />].concat(seen.map((b, k) => (
+      <g key={n.shape + '-m' + k} transform={`translate(${x0 + k * 24} ${SHELF_Y + 26}) scale(0.7)`} pointerEvents="none">{binIcon(b, 0, 0)}</g>
+    )));
   };
 
   const blockPlace = () => {
@@ -354,6 +378,13 @@ function Display({ params, lumina }) {
             {binIcon(b, binX(j) + 24, BIN_Y + 48)}
           </g>
         ))}
+
+        {solids.map(marks)}
+        {hasStack && world.block === 'home' && solids.some((m) => m.where === 'table') ? (() => {
+          const m = solids.find((x) => x.where === 'table');
+          const y = TABLE_TOP - TOP[m.shape][m.orient];
+          return <rect x={TABLE_X - 27} y={y - 23} width={54} height={26} rx={3} fill="none" stroke="#94a3b8" strokeWidth={2} strokeDasharray="5 4" pointerEvents="none" />;
+        })() : null}
 
         {solids.filter((n) => n.shape !== dragged).map((n) => solidAt(n, placeOf(n, world), false))}
 

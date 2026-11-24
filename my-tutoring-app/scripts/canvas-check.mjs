@@ -45,13 +45,16 @@ function servesIssues(serves) {
   return issues;
 }
 
+/** The difficulty bands a tier entry's problems cover (`bandsOf` in canvasPractice.ts, without the module runner). */
+const bandsIn = (problems) => ['easy', 'medium', 'hard'].filter(b => problems.some(p => p.difficulty?.band === b));
+
 /** Regenerate a tier's index.ts from the .json entries in its folder. Returns the entry count. */
 function writeIndex(dir, name, what, typeImport = '') {
   const entries = readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => JSON.parse(readFileSync(resolve(dir, f), 'utf8')));
   const head = typeImport || `export type CanvasSubject = ${SUBJECTS.map(v => `'${v}'`).join(' | ')};
 /** What the child does in the canvas. */
 export type CanvasAction = ${ACTIONS.map(v => `'${v}'`).join(' | ')};
-export interface CanvasLibraryEntry { id: string; title: string; grades: string[]; subject: CanvasSubject; action: CanvasAction[]; /** The idea the canvas's world models. */ mechanism: string; summary: string; problems: number; load: () => Promise<unknown> }
+export interface CanvasLibraryEntry { id: string; title: string; grades: string[]; subject: CanvasSubject; action: CanvasAction[]; /** The idea the canvas's world models. */ mechanism: string; summary: string; problems: number; /** Apply practice: the rule the child already knows and uses here; the canvas never states it. */ knows?: string; /** The difficulty bands its problems cover, as code computed them. */ bands?: Array<'easy' | 'medium' | 'hard'>; load: () => Promise<unknown> }
 
 `;
   writeFileSync(resolve(dir, 'index.ts'), `/**
@@ -60,7 +63,7 @@ export interface CanvasLibraryEntry { id: string; title: string; grades: string[
  * its canvas is served.
  */
 ${head}export const ${name}: CanvasLibraryEntry[] = [
-${entries.map(e => `  { id: ${JSON.stringify(e.id)}, title: ${JSON.stringify(e.title)}, grades: ${JSON.stringify(e.serves.grades)}, subject: ${JSON.stringify(e.serves.subject)}, action: ${JSON.stringify(e.serves.action)}, mechanism: ${JSON.stringify(e.serves.mechanism)}, summary: ${JSON.stringify(e.serves.summary)}, problems: ${e.problems.length}, load: () => import('./${e.id}.json').then(m => m.default) },`).join('\n')}
+${entries.map(e => `  { id: ${JSON.stringify(e.id)}, title: ${JSON.stringify(e.title)}, grades: ${JSON.stringify(e.serves.grades)}, subject: ${JSON.stringify(e.serves.subject)}, action: ${JSON.stringify(e.serves.action)}, mechanism: ${JSON.stringify(e.serves.mechanism)}, summary: ${JSON.stringify(e.serves.summary)}, problems: ${e.problems.length}, ${e.practice?.knows ? `knows: ${JSON.stringify(e.practice.knows)}, ` : ''}${bandsIn(e.problems).length ? `bands: ${JSON.stringify(bandsIn(e.problems))}, ` : ''}load: () => import('./${e.id}.json').then(m => m.default) },`).join('\n')}
 ];
 `);
   return entries.length;
@@ -120,6 +123,7 @@ try {
   const { styleNotes } = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasStyle.ts');
   const { readSpoken, spokenIssues, ruleIssues, canvasSpokenKey } = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasSpoken.ts');
   const { spokenKeyText } = await runner.import('/src/components/lumina/components/live-activity/spokenKey.ts');
+  const { canvasDifficulty, demandIssues, explainIssues, leverIssues, leverShapeIssues, practiceIssues, readPractice, readTeach } = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasPractice.ts');
   const compiled = compileDisplay(source);
   if (!compiled.ok) throw new Error(`the program does not compile: ${compiled.errors.join('; ')}`);
 
@@ -128,7 +132,7 @@ try {
   for (const n of styleNotes(source)) advisories.push(`style: ${n}`);
   if (!callsGoal(source)) blocking.push('the program never calls lumina.goal(met)');
   // Every value a problem sets must be one the program reads; otherwise the problems are the same canvas.
-  const keys = [...new Set(spec.problems.flatMap(p => Object.keys(p.params ?? {})))];
+  const keys = [...new Set(spec.problems.flatMap(p => [...Object.keys(p.params ?? {}), ...(Array.isArray(p.levers) ? p.levers : []).flatMap(l => Object.keys(l?.params ?? {}))]))];
   for (const k of keys) if (!new RegExp(`params\\??\\.${k}\\b|params\\[['"]${k}['"]\\]|\\b${k}\\b[^;]*=\\s*params`).test(source)) blocking.push(`the program never reads params.${k}`);
 
   const stage = new CanvasStage();
@@ -138,6 +142,8 @@ try {
   try {
     for (let i = 0; i < spec.problems.length; i++) {
       const p = spec.problems[i], n = i + 1, issues = [];
+      // An explain item (`teach`) is said to a character, not built: its playthroughs are optional.
+      const teach = p.teach != null ? readTeach(p.teach) : undefined;
       const html = displayDocument(compiled.js, p.params ?? {});
       // Proof and miss each load the page fresh; the proof's own rest screenshot is the problem's first screen.
       const [proof, miss] = await Promise.all([stage.play(html, p.proof ?? [], { restShot: true }), stage.play(html, p.miss ?? [])]);
@@ -151,23 +157,54 @@ try {
       // Advisory: a long proof passes through screens nobody looks at unless some steps are marked `shot`.
       if ((p.proof ?? []).length > 6 && !(p.proof ?? []).some(s => s.shot)) advisories.push(`problem ${n}: the proof has ${p.proof.length} steps and no "shot"; mark the step that ends each phase so its screen can be read`);
       issues.push(...restIssues(rest)); // the same rest rules the Gemini author ships under
-      if (!(p.proof ?? []).length) issues.push('no proof steps');
+      if (!(p.proof ?? []).length) { if (!teach) issues.push('no proof steps'); }
       else if (proof.stepErrors.length || proof.after.errors.length) issues.push(`the proof did not run: ${[...proof.stepErrors, ...proof.after.errors].slice(0, 2).join('; ')}`);
       else if (proof.after.goal !== true) issues.push(`the proof ends with the goal unmet (scene ${JSON.stringify(proof.after.scene).slice(0, 200)})`);
-      if (!(p.miss ?? []).length) issues.push('no miss steps');
+      if (!(p.miss ?? []).length) { if (!teach) issues.push('no miss steps'); }
       else if (miss.stepErrors.length || miss.after.errors.length) issues.push(`the miss did not run: ${[...miss.stepErrors, ...miss.after.errors].slice(0, 2).join('; ')}`);
       else if (miss.after.goal !== false) issues.push('the wrong attempt meets the goal');
       if (!p.ask && spec.problems.length > 1) issues.push('each problem needs its own ask');
       // Say and show: a problem whose page reports lumina.answer can be answered out loud (the Gemini author's rules).
-      issues.push(...spokenIssues(p.ask ?? spec.ask ?? '', rest.answer, [proof.after.answer, miss.after.answer]));
-      const spoken = readSpoken(rest.answer);
+      // An explain item is judged on meaning, so the page's one-value answer is not its key.
+      if (!teach) issues.push(...spokenIssues(p.ask ?? spec.ask ?? '', rest.answer, [proof.after.answer, miss.after.answer]));
+      const spoken = teach ? null : readSpoken(rest.answer);
+      issues.push(...explainIssues(p.teach, p.ask ?? spec.ask ?? '', rest.text));
+      // Difficulty: code scores the author's two stated facts and the proof it just ran (canvasPractice.ts).
+      issues.push(...demandIssues(p.demand));
+      const difficulty = canvasDifficulty({ demand: p.demand, proof: p.proof, teach });
+      // Levers: each is this problem with changed params, played both ways like a problem.
+      issues.push(...leverShapeIssues(p.levers));
+      const levers = [];
+      for (const [k, l] of (Array.isArray(p.levers) && !leverShapeIssues(p.levers).length ? p.levers : []).entries()) {
+        const lp = { ...(p.params ?? {}), ...l.params }, lProof = l.proof ?? p.proof ?? [], lMiss = l.miss ?? p.miss ?? [];
+        const lHtml = displayDocument(compiled.js, lp);
+        const [a, b] = await Promise.all([stage.play(lHtml, lProof, { restShot: true }), stage.play(lHtml, lMiss)]);
+        writeFileSync(resolve(plays, `${n}-${l.kind}-${k + 1}-rest.png`), a.restPng);
+        writeFileSync(resolve(plays, `${n}-${l.kind}-${k + 1}-proof.png`), a.png);
+        const playIssues = [...restIssues(a.rest)];
+        if (!lProof.length) playIssues.push('no proof steps');
+        else if (a.stepErrors.length || a.after.errors.length) playIssues.push(`its proof did not run: ${[...a.stepErrors, ...a.after.errors].slice(0, 2).join('; ')}`);
+        else if (a.after.goal !== true) playIssues.push(`its proof ends with the goal unmet (scene ${JSON.stringify(a.after.scene).slice(0, 200)})`);
+        if (!lMiss.length) playIssues.push('no miss steps');
+        else if (b.stepErrors.length || b.after.errors.length) playIssues.push(`its miss did not run: ${[...b.stepErrors, ...b.after.errors].slice(0, 2).join('; ')}`);
+        else if (b.after.goal !== false) playIssues.push('its wrong attempt meets the goal');
+        const lSpoken = readSpoken(a.rest.answer);
+        const lDifficulty = canvasDifficulty({ demand: l.demand ?? p.demand, proof: lProof });
+        const refused = leverIssues(l, { ask: p.ask ?? spec.ask ?? '', spoken, difficulty },
+          { playIssues, sameScreen: Buffer.compare(a.restPng, proof.restPng) === 0, spoken: lSpoken, difficulty: lDifficulty });
+        issues.push(...refused.map(s => `lever ${k + 1} (${l.kind}): ${s}`));
+        if (!refused.length) levers.push({ kind: l.kind, when: l.when.trim(), says: l.says.trim(), params: lp, ...(l.ask ? { ask: l.ask } : {}), ...(l.goal ? { goal: l.goal } : {}),
+          proof: lProof, miss: lMiss, scene: a.rest.scene, proofScene: a.after.scene, missScene: b.after.scene, ...(lSpoken ? { spoken: lSpoken } : {}), ...(lDifficulty ? { difficulty: lDifficulty } : {}) });
+      }
       // Two problems whose first screen and facts are the same are one problem.
       // The facts alone miss a picture that differs only in geometry (a longer ribbon, a wider turn), so the rest
       // pixels decide: same facts and same pixels blocks; same facts, different pixels is an advisory, since the
       // tutor reads the scene and cannot tell the two apart (name what differs, never the count it gives away).
       const face = JSON.stringify([rest.text, rest.scene]);
-      const seen = restSeen.get(face);
-      if (seen && Buffer.compare(seen.png, proof.restPng) === 0) issues.push(`its first screen is the same as problem ${seen.n}: the params change nothing the child sees`);
+      // An explain item talks about a screen another problem may already show.
+      const seen = teach ? null : restSeen.get(face);
+      if (teach) { /* not compared */ }
+      else if (seen && Buffer.compare(seen.png, proof.restPng) === 0) issues.push(`its first screen is the same as problem ${seen.n}: the params change nothing the child sees`);
       else if (seen) advisories.push(`problem ${n}: its picture differs from problem ${seen.n} but its text and scene are the same, so the tutor cannot tell them apart; name in the scene what differs (never the count it gives away)`);
       else restSeen.set(face, { n, png: proof.restPng });
       // Advisory: the tutor reads the scene, so a verdict or an answer in it reaches the child through the tutor.
@@ -175,8 +212,9 @@ try {
       if (verdictKeys.length) advisories.push(`problem ${n}: the scene reports ${verdictKeys.join(', ')}; the scene must hold what is on screen, never the verdict`);
       const record = (kind, run, steps) => playLog.push({ version: n, steps, restGoal: run.rest.goal, afterGoal: run.after.goal, errors: run.after.errors, stepErrors: run.stepErrors, kept: `problem ${n} ${kind}` });
       record('proof', proof, p.proof ?? []); record('miss', miss, p.miss ?? []);
-      problems.push({ params: p.params ?? {}, ask: p.ask ?? spec.ask, goal: p.goal ?? spec.goal, proof: p.proof ?? [], miss: p.miss ?? [], scene: rest.scene, proofScene: proof.after.scene, missScene: miss.after.scene, ...(spoken ? { spoken } : {}) });
-      console.log(`problem ${n} ${JSON.stringify(p.params ?? {})}: ${issues.length ? 'FAIL' : 'pass'}${spoken ? ` (said or shown: ${JSON.stringify(spoken.answer)}; the tutor accepts: ${spokenKeyText(canvasSpokenKey(spoken))})` : ' (shown only)'}${issues.map(s => `\n   - ${s}`).join('')}`);
+      problems.push({ params: p.params ?? {}, ask: p.ask ?? spec.ask, goal: p.goal ?? spec.goal, proof: p.proof ?? [], miss: p.miss ?? [], scene: rest.scene, proofScene: proof.after.scene, missScene: miss.after.scene, ...(spoken ? { spoken } : {}),
+        ...(p.demand ? { demand: p.demand } : {}), ...(difficulty ? { difficulty } : {}), ...(levers.length ? { levers } : {}), ...(teach ? { teach } : {}) });
+      console.log(`problem ${n} ${JSON.stringify(p.params ?? {})}: ${issues.length ? 'FAIL' : 'pass'}${difficulty ? ` [${difficulty.band} ${difficulty.score}]` : ''}${levers.length ? ` [levers: ${levers.map(l => l.kind).join(', ')}]` : ''}${teach ? ` (explained to ${teach.character})` : spoken ? ` (said or shown: ${JSON.stringify(spoken.answer)}; the tutor accepts: ${spokenKeyText(canvasSpokenKey(spoken))})` : ' (shown only)'}${issues.map(s => `\n   - ${s}`).join('')}`);
       blocking.push(...issues.map(s => `problem ${n}: ${s}`));
     }
   } finally {
@@ -187,6 +225,9 @@ try {
   // A DI spec's polish is where its design is read: which half carries the rule, where each misrule's number comes from.
   if (typeof spec.rule === 'string' && spec.rule.trim() && !(Array.isArray(spec.polish) && spec.polish.some(s => typeof s === 'string' && s.trim()))) blocking.push('spec: a spec with a rule needs polish lines (which half carries the rule, the misrules and where their numbers come from, what the picture leaves out)');
   if (problems.length > 6) blocking.push(`spec: ${problems.length} problems; a canvas lesson holds at most 6 (validateAgentCanvasData)`);
+  // A spec that states practice (Bloom's Apply) also meets the part of the Apply bar code can check.
+  blocking.push(...practiceIssues(spec.practice, problems).map(s => `practice: ${s}`));
+  const practice = readPractice(spec.practice);
   if (typeof spec.rule === 'string' && spec.rule.trim()) blocking.push(...ruleIssues(problems.map(p => p.spoken ?? null)).map(s => `rule: ${s}`));
   for (const a of advisories) console.log(`advisory: ${a}`);
   if (blocking.length) {
@@ -214,7 +255,7 @@ try {
       const lib = libDir, pilot = pilotDir;
       mkdirSync(pilot, { recursive: true });
       const promote = process.argv.includes('--promote');
-      const entry = `${JSON.stringify({ id, title: spec.title, serves, request: spec.request ?? {}, source, problems }, null, 1)}\n`;
+      const entry = `${JSON.stringify({ id, title: spec.title, serves, ...(practice ? { practice } : {}), request: spec.request ?? {}, source, problems }, null, 1)}\n`;
       if (promote) {
         writeFileSync(resolve(lib, `${id}.json`), entry);
         if (existsSync(resolve(pilot, `${id}.json`))) rmSync(resolve(pilot, `${id}.json`));

@@ -1,0 +1,512 @@
+{
+ "id": "equal-groups",
+ "title": "Equal Groups",
+ "serves": {
+  "grades": [
+   "3"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "multiplication counts equal groups",
+  "summary": "The learner moves apples between plates until every plate holds the same, which shows that multiplication counts groups of the same size."
+ },
+ "request": {
+  "topic": "Equal groups as the meaning of multiplication",
+  "grade": "grade 3",
+  "objective": "Understand multiplication as counting equal groups: move items between plates until every group holds the same number, say how many are in each group, and tell when the items cannot be shared into equal groups (3.OA.A.1)."
+ },
+ "source": "// Equal Groups (3.OA.A.1). Apples lie unevenly on a row of plates. The child taps a plate to pick up one apple and taps\n// a plate (or the left-over tray) to put it down, until every plate holds the same number. The left-over tray has one\n// spot fewer than there are plates, on every problem, so it can hold only what cannot be shared out: with the tray's\n// cap, \"every plate the same and nothing in the hand\" has one solution, the most equal groups. On a problem whose\n// apples share out evenly the tray ends empty; on one that does not (13 on 3 plates) the spare apple has to go there.\n// Say and show: on a count problem the child says how many are in each group; on the uneven problem the child says\n// whether every apple can go on a plate with all plates the same (\"yes\" / \"no\"). Misrules are computed from params.\n// Nothing prints a count, and no colour changes when the plates are equal.\nfunction Display({ params, lumina }) {\n  const start = (Array.isArray(params?.start) ? params.start : String(params?.start ?? '5,3,4').split(','))\n    .map((v) => Math.max(0, Math.round(Number(v) || 0)));\n  const P = Math.max(2, Math.min(4, start.length));\n  const plates0 = start.slice(0, P);\n  const total = plates0.reduce((a, b) => a + b, 0);\n  const ask = String(params?.ask ?? 'count') === 'share' ? 'share' : 'count';\n  const SPOTS = P - 1;\n\n  const [plates, setPlates] = useState(plates0);\n  const [tray, setTray] = useState(0);\n  const [hand, setHand] = useState(null); // null, a plate index, or 'tray'\n\n  useEffect(() => {\n    const each = Math.floor(total / P);\n    if (ask === 'share') {\n      const even = total % P === 0;\n      lumina.answer(even ? 'yes' : 'no', [{\n        says: even ? 'no' : 'yes',\n        because: even ? 'thought the plates could not be made the same' : 'counted unequal plates as equal groups: any groups count',\n      }], ['yes', 'no']);\n      return;\n    }\n    const misrules = [\n      { says: plates0[0], because: 'took one plate\\'s count when the plates were not the same: any groups count' },\n      { says: P, because: 'counted the plates, not how many are on each plate' },\n      { says: total, because: 'counted every apple, not the apples in one group' },\n    ].filter((m, i, all) => m.says !== each && all.findIndex((x) => x.says === m.says) === i);\n    lumina.answer(each, misrules);\n  }, []);\n\n  useEffect(() => {\n    const allSame = plates.every((c) => c === plates[0]);\n    lumina.goal(hand === null && allSame && tray < P);\n    lumina.scene({\n      plates: P,\n      applesOnEachPlate: plates,\n      applesInLeftOverTray: tray,\n      leftOverTraySpots: SPOTS,\n      holdingAnAppleFrom: hand === null ? 'nothing' : hand === 'tray' ? 'the left-over tray' : 'plate ' + (hand + 1),\n    });\n  }, [plates, tray, hand]);\n\n  const tapPlate = (i) => {\n    if (hand === null) {\n      if (plates[i] === 0) return;\n      setPlates((p) => p.map((c, k) => (k === i ? c - 1 : c)));\n      setHand(i);\n      return;\n    }\n    setPlates((p) => p.map((c, k) => (k === i ? c + 1 : c)));\n    setHand(null);\n  };\n  const tapTray = () => {\n    if (hand === null) {\n      if (tray === 0) return;\n      setTray((t) => t - 1);\n      setHand('tray');\n      return;\n    }\n    if (tray >= SPOTS) return;\n    setTray((t) => t + 1);\n    setHand(null);\n  };\n\n  const W = 680, VH = 420;\n  const pitch = W / P;\n  const RX = P <= 3 ? 86 : 74, RY = 92, CY = 182;\n  const cx = (i) => pitch * i + pitch / 2;\n\n  const apple = (x, y, s, key, lifted) => (\n    <g key={key} transform={'translate(' + x + ',' + y + ')'} pointerEvents=\"none\">\n      {lifted ? <circle r={s * 0.62} fill=\"#334155\" stroke=\"#fbbf24\" strokeWidth={4} /> : null}\n      <circle r={s * 0.4} fill=\"#ef4444\" stroke=\"#7f1d1d\" strokeWidth={1.5} />\n      <line x1={0} y1={-s * 0.38} x2={s * 0.06} y2={-s * 0.55} stroke=\"#78350f\" strokeWidth={2} strokeLinecap=\"round\" />\n      <ellipse cx={s * 0.17} cy={-s * 0.48} rx={s * 0.13} ry={s * 0.07} fill=\"#22c55e\" />\n    </g>\n  );\n\n  // Apples on a plate: a centred grid sized to the count, so a small pile sits in the middle of the plate.\n  const pile = (i) => {\n    const k = plates[i];\n    if (!k) return null;\n    const cols = k <= 1 ? 1 : k <= 4 ? 2 : k <= 9 ? 3 : 4;\n    const rows = Math.ceil(k / cols);\n    const s = Math.min(38, (2 * RY - 34) / rows, (2 * RX - 34) / cols);\n    const out = [];\n    for (let n = 0; n < k; n += 1) {\n      const r = Math.floor(n / cols), c = n % cols;\n      const inRow = r === rows - 1 ? k - r * cols : cols;\n      const x = cx(i) + (c - (inRow - 1) / 2) * s;\n      const y = CY + (r - (rows - 1) / 2) * s;\n      out.push(apple(x, y, s, 'a-' + i + '-' + n, false));\n    }\n    return out;\n  };\n\n  const plate = (i) => (\n    <g key={'plate-' + i} id={'plate-' + i} onClick={() => tapPlate(i)} style={{ cursor: 'pointer' }}>\n      <rect x={pitch * i + 4} y={24} width={pitch - 8} height={CY + RY + 10 - 24} fill=\"transparent\" />\n      <ellipse cx={cx(i)} cy={CY + 6} rx={RX} ry={RY} fill=\"#020617\" opacity={0.35} pointerEvents=\"none\" />\n      <ellipse cx={cx(i)} cy={CY} rx={RX} ry={RY} fill=\"#e2e8f0\" stroke=\"#64748b\" strokeWidth={2.5} pointerEvents=\"none\" />\n      <ellipse cx={cx(i)} cy={CY} rx={RX - 14} ry={RY - 14} fill=\"#cbd5e1\" stroke=\"#94a3b8\" strokeWidth={1.5} pointerEvents=\"none\" />\n      {pile(i)}\n      {hand === i ? apple(cx(i), 52, 40, 'held-' + i, true) : null}\n    </g>\n  );\n\n  const TRAY_W = 150 + SPOTS * 62, TRAY_X = (W - TRAY_W) / 2, TRAY_Y = 316, TRAY_H = 76;\n  const spotX = (k) => TRAY_X + 150 + k * 62;\n\n  return (\n    <Panel title=\"Equal Groups\" caption=\"Tap a plate to pick up an apple. Tap a plate or the left-over tray to put it down.\">\n      <svg viewBox={'0 0 ' + W + ' ' + VH} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'manipulation' }}>\n        <rect width={W} height={VH} fill=\"#0f172a\" />\n        {plates.map((_, i) => plate(i))}\n        <g id=\"basket\" onClick={tapTray} style={{ cursor: 'pointer' }}>\n          <rect x={TRAY_X} y={TRAY_Y} width={TRAY_W} height={TRAY_H} rx={14} fill=\"#1e293b\" stroke=\"#475569\" strokeWidth={2} />\n          <text x={TRAY_X + 22} y={TRAY_Y + TRAY_H / 2 + 6} fontSize={18} fill=\"#cbd5e1\">left over</text>\n          {Array.from({ length: SPOTS }, (_, k) => (\n            <g key={'spot-' + k} pointerEvents=\"none\">\n              <circle cx={spotX(k)} cy={TRAY_Y + TRAY_H / 2} r={24} fill=\"none\" stroke=\"#475569\" strokeWidth={2} strokeDasharray=\"6 5\" />\n              {k < tray ? apple(spotX(k), TRAY_Y + TRAY_H / 2 + 2, 40, 'tray-' + k, false) : null}\n            </g>\n          ))}\n          {hand === 'tray' ? apple(TRAY_X + TRAY_W + 40, TRAY_Y + TRAY_H / 2, 40, 'held-tray', true) : null}\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "start": "5,3,4",
+    "ask": "count"
+   },
+   "ask": "Make every plate hold the same number of apples. How many apples are in each group?",
+   "goal": "Plates of 4, 4 and 4 with the tray empty: 12 apples make three equal groups of four.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-2"
+    }
+   ],
+   "scene": {
+    "plates": 3,
+    "applesOnEachPlate": [
+     5,
+     3,
+     4
+    ],
+    "applesInLeftOverTray": 0,
+    "leftOverTraySpots": 2,
+    "holdingAnAppleFrom": "nothing"
+   },
+   "proofScene": {
+    "plates": 3,
+    "applesOnEachPlate": [
+     4,
+     4,
+     4
+    ],
+    "applesInLeftOverTray": 0,
+    "leftOverTraySpots": 2,
+    "holdingAnAppleFrom": "nothing"
+   },
+   "missScene": {
+    "plates": 3,
+    "applesOnEachPlate": [
+     4,
+     3,
+     5
+    ],
+    "applesInLeftOverTray": 0,
+    "leftOverTraySpots": 2,
+    "holdingAnAppleFrom": "nothing"
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 5,
+      "because": "took one plate's count when the plates were not the same: any groups count"
+     },
+     {
+      "says": 3,
+      "because": "counted the plates, not how many are on each plate"
+     },
+     {
+      "says": 12,
+      "because": "counted every apple, not the apples in one group"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": "4,4,5",
+    "ask": "share"
+   },
+   "ask": "Make every plate hold the same number of apples. Can every apple go on a plate that way? Say yes or no.",
+   "goal": "Plates of 4, 4 and 4 and one apple left over: 13 apples cannot make three equal groups, so the answer is no. Plates of 4, 4 and 5 are not three fours.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#plate-2"
+    },
+    {
+     "do": "click",
+     "target": "#basket"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#plate-2"
+    },
+    {
+     "do": "click",
+     "target": "#plate-0"
+    }
+   ],
+   "scene": {
+    "plates": 3,
+    "applesOnEachPlate": [
+     4,
+     4,
+     5
+    ],
+    "applesInLeftOverTray": 0,
+    "leftOverTraySpots": 2,
+    "holdingAnAppleFrom": "nothing"
+   },
+   "proofScene": {
+    "plates": 3,
+    "applesOnEachPlate": [
+     4,
+     4,
+     4
+    ],
+    "applesInLeftOverTray": 1,
+    "leftOverTraySpots": 2,
+    "holdingAnAppleFrom": "nothing"
+   },
+   "missScene": {
+    "plates": 3,
+    "applesOnEachPlate": [
+     5,
+     4,
+     4
+    ],
+    "applesInLeftOverTray": 0,
+    "leftOverTraySpots": 2,
+    "holdingAnAppleFrom": "nothing"
+   },
+   "spoken": {
+    "answer": "no",
+    "misrules": [
+     {
+      "says": "yes",
+      "because": "counted unequal plates as equal groups: any groups count"
+     }
+    ],
+    "choices": [
+     "yes",
+     "no"
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": "7,2,3",
+    "ask": "count"
+   },
+   "ask": "Share these apples so the plates all hold the same. How many apples are on each plate?",
+   "goal": "Plates of 4, 4 and 4: three apples move off the first plate.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-1"
+    },
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-1"
+    },
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-1"
+    },
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-2"
+    }
+   ],
+   "scene": {
+    "plates": 3,
+    "applesOnEachPlate": [
+     7,
+     2,
+     3
+    ],
+    "applesInLeftOverTray": 0,
+    "leftOverTraySpots": 2,
+    "holdingAnAppleFrom": "nothing"
+   },
+   "proofScene": {
+    "plates": 3,
+    "applesOnEachPlate": [
+     4,
+     4,
+     4
+    ],
+    "applesInLeftOverTray": 0,
+    "leftOverTraySpots": 2,
+    "holdingAnAppleFrom": "nothing"
+   },
+   "missScene": {
+    "plates": 3,
+    "applesOnEachPlate": [
+     5,
+     3,
+     4
+    ],
+    "applesInLeftOverTray": 0,
+    "leftOverTraySpots": 2,
+    "holdingAnAppleFrom": "nothing"
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 7,
+      "because": "took one plate's count when the plates were not the same: any groups count"
+     },
+     {
+      "says": 3,
+      "because": "counted the plates, not how many are on each plate"
+     },
+     {
+      "says": 12,
+      "because": "counted every apple, not the apples in one group"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": "6,1,3,2",
+    "ask": "count"
+   },
+   "ask": "Make the groups on these plates equal. How many apples are in each group?",
+   "goal": "Plates of 3, 3, 3 and 3: the same 12 apples on four plates make groups of three.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-1"
+    },
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-1"
+    },
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-1"
+    },
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-1"
+    },
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-2"
+    }
+   ],
+   "scene": {
+    "plates": 4,
+    "applesOnEachPlate": [
+     6,
+     1,
+     3,
+     2
+    ],
+    "applesInLeftOverTray": 0,
+    "leftOverTraySpots": 3,
+    "holdingAnAppleFrom": "nothing"
+   },
+   "proofScene": {
+    "plates": 4,
+    "applesOnEachPlate": [
+     3,
+     3,
+     3,
+     3
+    ],
+    "applesInLeftOverTray": 0,
+    "leftOverTraySpots": 3,
+    "holdingAnAppleFrom": "nothing"
+   },
+   "missScene": {
+    "plates": 4,
+    "applesOnEachPlate": [
+     3,
+     3,
+     4,
+     2
+    ],
+    "applesInLeftOverTray": 0,
+    "leftOverTraySpots": 3,
+    "holdingAnAppleFrom": "nothing"
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 6,
+      "because": "took one plate's count when the plates were not the same: any groups count"
+     },
+     {
+      "says": 4,
+      "because": "counted the plates, not how many are on each plate"
+     },
+     {
+      "says": 12,
+      "because": "counted every apple, not the apples in one group"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": "8,2,6,4",
+    "ask": "count"
+   },
+   "ask": "Move apples until every plate holds the same number. How many apples are on each plate?",
+   "goal": "Plates of 5, 5, 5 and 5: 20 apples make four equal groups of five.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-1"
+    },
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-1"
+    },
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-1"
+    },
+    {
+     "do": "click",
+     "target": "#plate-2",
+     "shot": "holding"
+    },
+    {
+     "do": "click",
+     "target": "#plate-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-1"
+    },
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-1"
+    },
+    {
+     "do": "click",
+     "target": "#plate-0"
+    },
+    {
+     "do": "click",
+     "target": "#plate-1"
+    }
+   ],
+   "scene": {
+    "plates": 4,
+    "applesOnEachPlate": [
+     8,
+     2,
+     6,
+     4
+    ],
+    "applesInLeftOverTray": 0,
+    "leftOverTraySpots": 3,
+    "holdingAnAppleFrom": "nothing"
+   },
+   "proofScene": {
+    "plates": 4,
+    "applesOnEachPlate": [
+     5,
+     5,
+     5,
+     5
+    ],
+    "applesInLeftOverTray": 0,
+    "leftOverTraySpots": 3,
+    "holdingAnAppleFrom": "nothing"
+   },
+   "missScene": {
+    "plates": 4,
+    "applesOnEachPlate": [
+     5,
+     5,
+     6,
+     4
+    ],
+    "applesInLeftOverTray": 0,
+    "leftOverTraySpots": 3,
+    "holdingAnAppleFrom": "nothing"
+   },
+   "spoken": {
+    "answer": 5,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "took one plate's count when the plates were not the same: any groups count"
+     },
+     {
+      "says": 4,
+      "because": "counted the plates, not how many are on each plate"
+     },
+     {
+      "says": 20,
+      "because": "counted every apple, not the apples in one group"
+     }
+    ]
+   }
+  }
+ ]
+}

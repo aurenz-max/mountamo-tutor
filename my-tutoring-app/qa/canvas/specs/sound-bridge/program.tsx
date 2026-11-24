@@ -11,7 +11,7 @@ function Display({ params, lumina }) {
   // A long gap loses more on the way. The listener hears the tap when what arrives is at least HEARD.
   const MATERIALS = {
     metal: { carry: 0.9, label: 'Metal' },
-    wire: { carry: 0.85, label: 'Wire' },
+    wire: { carry: 0.85, label: 'Metal wire' },
     wood: { carry: 0.65, label: 'Wood' },
     cloth: { carry: 0.1, label: 'Blanket' },
     foam: { carry: 0.05, label: 'Sponge' },
@@ -95,9 +95,10 @@ function Display({ params, lumina }) {
     );
     if (key === 'wire') return (
       <g>
-        <line x1={x} y1="0" x2={x + len} y2="0" stroke="#e2e8f0" strokeWidth="3.5" />
-        <circle cx={x + 4} cy="0" r="6" fill="none" stroke="#e2e8f0" strokeWidth="3" />
-        <circle cx={x + len - 4} cy="0" r="6" fill="none" stroke="#e2e8f0" strokeWidth="3" />
+        <line x1={x} y1="0" x2={x + len} y2="0" stroke="#475569" strokeWidth="6" />
+        <line x1={x} y1="0" x2={x + len} y2="0" stroke="#cbd5e1" strokeWidth="3" />
+        <circle cx={x + 4} cy="0" r="6" fill="none" stroke="#94a3b8" strokeWidth="3" />
+        <circle cx={x + len - 4} cy="0" r="6" fill="none" stroke="#94a3b8" strokeWidth="3" />
       </g>
     );
     if (key === 'wood') return (

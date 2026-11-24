@@ -1,0 +1,990 @@
+{
+ "id": "two-divisions",
+ "title": "Crate Yard",
+ "serves": {
+  "grades": [
+   "3"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "sort",
+   "count"
+  ],
+  "mechanism": "division finds group size or group count",
+  "summary": "The learner loads crates onto trucks either with a set number of trucks or a set load per truck, which shows that division answers how many in each group or how many groups."
+ },
+ "request": {
+  "topic": "Sharing crates onto trucks: how many on each truck, or how many trucks",
+  "grade": "grade 3",
+  "objective": "Interpret a whole-number quotient as the number in each group or as the number of groups: load a yard of crates onto trucks, either a given number of trucks with the same load on each, or a given load on each truck, and say the number and what it counts (3.OA.A.2)."
+ },
+ "source": "// Two divisions (3.OA.A.2). A yard of crates, an order card and a row of trucks. The child chooses how many trucks to\n// bring (a stepper) and loads crates onto them one at a time, so the child can build either picture of a division:\n// a given number of trucks with the same load on each (how many in each group), or trucks that each carry a given\n// load (how many groups). The order card says which one is fixed; the goal checks the structure the child built\n// (number of trucks and crates on each), so the misrule build, the number in the question used as the trucks either\n// way, fails Check even when the number the child says is right. Say and show: the answer is one number.\nfunction Display({ params, lumina }) {\n  const num = (v, d) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Math.floor(Number(v)) : d);\n  // params.total: crates in the yard. params.given: the number the order fixes.\n  // params.mode: 'trucks' (the order fixes how many trucks: how many crates on each?) or 'per' (the order fixes the\n  // crates on each truck: how many trucks?). params.start: trucks parked at the start.\n  const total = Math.min(18, num(params.total, 12));\n  const given = num(params.given, 3);\n  const mode = params.mode === 'per' ? 'per' : 'trucks';\n  const MAX_TRUCKS = 7, MAX_LOAD = 8;\n  const start = Math.min(MAX_TRUCKS, num(params.start, 1));\n\n  const [loads, setLoads] = useState(() => Array.from({ length: start }, () => 0));\n  const onTrucks = loads.reduce((s, x) => s + x, 0);\n  const yard = total - onTrucks;\n\n  // The structure the order asks for.\n  const wantTrucks = mode === 'trucks' ? given : total / given;\n  const wantEach = mode === 'trucks' ? total / given : given;\n  const answer = mode === 'trucks' ? wantEach : wantTrucks;\n\n  useEffect(() => {\n    // The misrule: the number in the question taken as the other kind of group, and that number read back off the build.\n    const says = given;\n    const because = mode === 'trucks'\n      ? 'put ' + given + ' crates on each truck instead of using ' + given + ' trucks, then said the crates on a truck'\n      : 'brought ' + given + ' trucks instead of putting ' + given + ' crates on each, then counted the trucks';\n    lumina.answer(answer, says !== answer ? [{ says, because }] : []);\n  }, []);\n\n  useEffect(() => {\n    const met = yard === 0 && loads.length === wantTrucks && loads.every(x => x === wantEach);\n    lumina.goal(met);\n    lumina.scene({\n      order: mode === 'trucks' ? 'use ' + given + ' trucks with the same load on each' : 'put ' + given + ' crates on each truck',\n      cratesInYard: yard,\n      trucksBrought: loads.length,\n      cratesOnEachTruck: loads,\n    });\n  }, [loads]);\n\n  // ---------- what the child does ----------\n  const load = i => {\n    if (yard <= 0 || loads[i] >= MAX_LOAD) return;\n    setLoads(l => l.map((x, k) => (k === i ? x + 1 : x)));\n  };\n  const unload = i => {\n    if (!loads[i]) return;\n    setLoads(l => l.map((x, k) => (k === i ? x - 1 : x)));\n  };\n  // Sending a truck away puts its crates back in the yard.\n  const more = () => { if (loads.length < MAX_TRUCKS) setLoads(l => l.concat([0])); };\n  const fewer = () => { if (loads.length > 1) setLoads(l => l.slice(0, -1)); };\n\n  // ---------- the drawing ----------\n  const W = 720, H = 432, GROUND = 340, C = 32;\n  const crate = (x, y, key, s = C) => (\n    <g key={key}>\n      <rect x={x} y={y} width={s - 2} height={s - 2} rx=\"3\" fill=\"#b45309\" stroke=\"#78350f\" strokeWidth=\"2\" />\n      <path d={'M ' + (x + 3) + ' ' + (y + 3) + ' L ' + (x + s - 5) + ' ' + (y + s - 5) + ' M ' + (x + s - 5) + ' ' + (y + 3) + ' L ' + (x + 3) + ' ' + (y + s - 5)} stroke=\"#78350f\" strokeWidth=\"2\" />\n    </g>\n  );\n\n  // The yard: crates in rows of nine, the ones left after loading.\n  const yardCrates = Array.from({ length: yard }, (_, i) => crate(36 + (i % 9) * 34, 52 + Math.floor(i / 9) * 34, 'y' + i));\n\n  // The trucks, centred in a row.\n  const SLOT = 98, n = loads.length, x0 = (W - n * SLOT) / 2 + 2;\n  const BED_Y = GROUND - 46, BED_W = 70;\n  const truck = (i) => {\n    const x = x0 + i * SLOT, k = loads[i];\n    const rows = Math.ceil(k / 2), stackTop = BED_Y - Math.max(rows * 34, 46);\n    const canLoad = yard > 0 && k < MAX_LOAD;\n    return (\n      <g key={'t' + i}>\n        <g id={'crates-' + i} onPointerDown={k ? () => unload(i) : undefined} style={{ cursor: k ? 'pointer' : 'default' }}>\n          {k ? <rect x={x - 2} y={stackTop} width={BED_W + 4} height={BED_Y - stackTop} fill=\"transparent\" /> : null}\n          {Array.from({ length: k }, (_, j) => crate(x + 2 + (j % 2) * 34, BED_Y - 34 - Math.floor(j / 2) * 34, 'c' + i + '-' + j))}\n        </g>\n        <g id={'truck-' + i} onPointerDown={() => load(i)} style={{ cursor: canLoad ? 'pointer' : 'default' }}>\n          <rect x={x - 2} y={BED_Y - 26} width={SLOT - 6} height={GROUND - BED_Y + 26} fill=\"transparent\" />\n          <rect x={x} y={BED_Y} width={BED_W} height=\"18\" rx=\"3\" fill=\"#f59e0b\" stroke=\"#b45309\" strokeWidth=\"2\" />\n          <rect x={x + BED_W} y={BED_Y - 26} width=\"22\" height=\"44\" rx=\"5\" fill=\"#2563eb\" stroke=\"#1e3a8a\" strokeWidth=\"2\" />\n          <rect x={x + BED_W + 5} y={BED_Y - 20} width=\"12\" height=\"12\" rx=\"2\" fill=\"#bae6fd\" />\n          <circle cx={x + 16} cy={GROUND - 12} r=\"10\" fill=\"#111827\" stroke=\"#6b7280\" strokeWidth=\"2\" />\n          <circle cx={x + BED_W + 8} cy={GROUND - 12} r=\"10\" fill=\"#111827\" stroke=\"#6b7280\" strokeWidth=\"2\" />\n        </g>\n      </g>\n    );\n  };\n\n  const step = (id, cx, sign, act, can) => (\n    <g id={id} onPointerDown={can ? act : undefined} style={{ cursor: can ? 'pointer' : 'default' }} opacity={can ? 1 : 0.35}>\n      <circle cx={cx} cy={GROUND + 50} r=\"24\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n      <text x={cx} y={GROUND + 59} textAnchor=\"middle\" fontSize=\"28\" fill=\"#e2e8f0\">{sign}</text>\n    </g>\n  );\n\n  const orderLines = mode === 'trucks'\n    ? ['Use ' + given + ' trucks.', 'The same load on each.']\n    : ['Put ' + given + ' crates', 'on each truck.'];\n\n  return (\n    <Panel title=\"Crate Yard\" caption=\"Tap plus or minus to bring trucks. Tap a truck to load a crate; tap its crates to take one off.\">\n      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect x=\"20\" y=\"22\" width=\"340\" height=\"122\" rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <text x=\"36\" y=\"44\" fontSize=\"15\" fill=\"#cbd5e1\">Yard</text>\n        <g id=\"yard\">{yardCrates}</g>\n\n        <g id=\"order\">\n          <rect x=\"430\" y=\"22\" width=\"270\" height=\"104\" rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n          <text x=\"448\" y=\"48\" fontSize=\"15\" fill=\"#94a3b8\">Order</text>\n          <text x=\"448\" y=\"78\" fontSize=\"20\" fontWeight=\"700\" fill=\"#e2e8f0\">{orderLines[0]}</text>\n          <text x=\"448\" y=\"106\" fontSize=\"20\" fontWeight=\"700\" fill=\"#e2e8f0\">{orderLines[1]}</text>\n        </g>\n\n        <rect x=\"0\" y={GROUND} width={W} height=\"4\" fill=\"#475569\" />\n        {loads.map((_, i) => truck(i))}\n\n        {step('fewer', W / 2 - 80, '−', fewer, n > 1)}\n        <text x={W / 2} y={GROUND + 56} textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\">trucks</text>\n        {step('more', W / 2 + 80, '+', more, n < MAX_TRUCKS)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "total": 15,
+    "given": 5,
+    "mode": "trucks",
+    "start": 1
+   },
+   "ask": "Load all 15 crates onto 5 trucks, with the same number on each truck. How many crates are on each truck?",
+   "goal": "5 trucks with 3 crates on each and the yard empty. Three trucks of 5 (the 5 used as crates on a truck) is refused.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more",
+     "shot": "trucks-brought"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-3"
+    },
+    {
+     "do": "click",
+     "target": "#truck-4"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2",
+     "shot": "half-loaded"
+    },
+    {
+     "do": "click",
+     "target": "#truck-3"
+    },
+    {
+     "do": "click",
+     "target": "#truck-4"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-3"
+    },
+    {
+     "do": "click",
+     "target": "#truck-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    }
+   ],
+   "scene": {
+    "order": "use 5 trucks with the same load on each",
+    "cratesInYard": 15,
+    "trucksBrought": 1,
+    "cratesOnEachTruck": [
+     0
+    ]
+   },
+   "proofScene": {
+    "order": "use 5 trucks with the same load on each",
+    "cratesInYard": 0,
+    "trucksBrought": 5,
+    "cratesOnEachTruck": [
+     3,
+     3,
+     3,
+     3,
+     3
+    ]
+   },
+   "missScene": {
+    "order": "use 5 trucks with the same load on each",
+    "cratesInYard": 0,
+    "trucksBrought": 3,
+    "cratesOnEachTruck": [
+     5,
+     5,
+     5
+    ]
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 5,
+      "because": "put 5 crates on each truck instead of using 5 trucks, then said the crates on a truck"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "total": 15,
+    "given": 5,
+    "mode": "per",
+    "start": 1
+   },
+   "ask": "Load all 15 crates, with 5 crates on each truck. How many trucks do you need?",
+   "goal": "3 trucks with 5 crates on each and the yard empty. Five trucks of 3 (the 5 used as the trucks) is refused.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more",
+     "shot": "trucks-brought"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1",
+     "shot": "half-loaded"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-3"
+    },
+    {
+     "do": "click",
+     "target": "#truck-3"
+    },
+    {
+     "do": "click",
+     "target": "#truck-3"
+    },
+    {
+     "do": "click",
+     "target": "#truck-4"
+    },
+    {
+     "do": "click",
+     "target": "#truck-4"
+    },
+    {
+     "do": "click",
+     "target": "#truck-4"
+    }
+   ],
+   "scene": {
+    "order": "put 5 crates on each truck",
+    "cratesInYard": 15,
+    "trucksBrought": 1,
+    "cratesOnEachTruck": [
+     0
+    ]
+   },
+   "proofScene": {
+    "order": "put 5 crates on each truck",
+    "cratesInYard": 0,
+    "trucksBrought": 3,
+    "cratesOnEachTruck": [
+     5,
+     5,
+     5
+    ]
+   },
+   "missScene": {
+    "order": "put 5 crates on each truck",
+    "cratesInYard": 0,
+    "trucksBrought": 5,
+    "cratesOnEachTruck": [
+     3,
+     3,
+     3,
+     3,
+     3
+    ]
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 5,
+      "because": "brought 5 trucks instead of putting 5 crates on each, then counted the trucks"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "total": 12,
+    "given": 3,
+    "mode": "trucks",
+    "start": 1
+   },
+   "ask": "Load all 12 crates onto 3 trucks, with the same number on each truck. How many crates are on each truck?",
+   "goal": "3 trucks with 4 crates on each and the yard empty. Four trucks of 3 is refused.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more",
+     "shot": "trucks-brought"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1",
+     "shot": "half-loaded"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-3"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-3"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-3"
+    }
+   ],
+   "scene": {
+    "order": "use 3 trucks with the same load on each",
+    "cratesInYard": 12,
+    "trucksBrought": 1,
+    "cratesOnEachTruck": [
+     0
+    ]
+   },
+   "proofScene": {
+    "order": "use 3 trucks with the same load on each",
+    "cratesInYard": 0,
+    "trucksBrought": 3,
+    "cratesOnEachTruck": [
+     4,
+     4,
+     4
+    ]
+   },
+   "missScene": {
+    "order": "use 3 trucks with the same load on each",
+    "cratesInYard": 0,
+    "trucksBrought": 4,
+    "cratesOnEachTruck": [
+     3,
+     3,
+     3,
+     3
+    ]
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "put 3 crates on each truck instead of using 3 trucks, then said the crates on a truck"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "total": 12,
+    "given": 3,
+    "mode": "per",
+    "start": 1
+   },
+   "ask": "Load all 12 crates, with 3 crates on each truck. How many trucks do you need?",
+   "goal": "4 trucks with 3 crates on each and the yard empty. Three trucks of 4 (the 3 used as the trucks, the misrule) is refused even though a child holding it may still say four.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more",
+     "shot": "trucks-brought"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2",
+     "shot": "half-loaded"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-3"
+    },
+    {
+     "do": "click",
+     "target": "#truck-3"
+    },
+    {
+     "do": "click",
+     "target": "#truck-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    }
+   ],
+   "scene": {
+    "order": "put 3 crates on each truck",
+    "cratesInYard": 12,
+    "trucksBrought": 1,
+    "cratesOnEachTruck": [
+     0
+    ]
+   },
+   "proofScene": {
+    "order": "put 3 crates on each truck",
+    "cratesInYard": 0,
+    "trucksBrought": 4,
+    "cratesOnEachTruck": [
+     3,
+     3,
+     3,
+     3
+    ]
+   },
+   "missScene": {
+    "order": "put 3 crates on each truck",
+    "cratesInYard": 0,
+    "trucksBrought": 3,
+    "cratesOnEachTruck": [
+     4,
+     4,
+     4
+    ]
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "brought 3 trucks instead of putting 3 crates on each, then counted the trucks"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "total": 18,
+    "given": 6,
+    "mode": "per",
+    "start": 1
+   },
+   "ask": "Load all 18 crates, with 6 crates on each truck. How many trucks do you need?",
+   "goal": "3 trucks with 6 crates on each and the yard empty. Six trucks of 3 (the 6 used as the trucks) is refused.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more",
+     "shot": "trucks-brought"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1",
+     "shot": "half-loaded"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#more"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-0"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-1"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-2"
+    },
+    {
+     "do": "click",
+     "target": "#truck-3"
+    },
+    {
+     "do": "click",
+     "target": "#truck-3"
+    },
+    {
+     "do": "click",
+     "target": "#truck-3"
+    },
+    {
+     "do": "click",
+     "target": "#truck-4"
+    },
+    {
+     "do": "click",
+     "target": "#truck-4"
+    },
+    {
+     "do": "click",
+     "target": "#truck-4"
+    },
+    {
+     "do": "click",
+     "target": "#truck-5"
+    },
+    {
+     "do": "click",
+     "target": "#truck-5"
+    },
+    {
+     "do": "click",
+     "target": "#truck-5"
+    }
+   ],
+   "scene": {
+    "order": "put 6 crates on each truck",
+    "cratesInYard": 18,
+    "trucksBrought": 1,
+    "cratesOnEachTruck": [
+     0
+    ]
+   },
+   "proofScene": {
+    "order": "put 6 crates on each truck",
+    "cratesInYard": 0,
+    "trucksBrought": 3,
+    "cratesOnEachTruck": [
+     6,
+     6,
+     6
+    ]
+   },
+   "missScene": {
+    "order": "put 6 crates on each truck",
+    "cratesInYard": 0,
+    "trucksBrought": 6,
+    "cratesOnEachTruck": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ]
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 6,
+      "because": "brought 6 trucks instead of putting 6 crates on each, then counted the trucks"
+     }
+    ]
+   }
+  }
+ ]
+}

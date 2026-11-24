@@ -1,0 +1,432 @@
+{
+ "id": "digit-value",
+ "title": "Digit Builder",
+ "serves": {
+  "grades": [
+   "2"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "a digit's value comes from its place",
+  "summary": "The learner builds the value of an underlined digit with base-ten blocks, which shows that a digit is worth an amount set by its place."
+ },
+ "request": {
+  "topic": "The value of a digit depends on its place",
+  "grade": "grade 2",
+  "objective": "Understand that the digits of a number stand for amounts of thousands, hundreds, tens and ones: build the value of one underlined digit with base-ten blocks and say what it is worth (2.NBT.A.1)."
+ },
+ "source": "// Digit value (2.NBT.A.1). A number is printed in large digits with one digit underlined. Below it an empty tray and\n// one stepper per block kind the number has places for (thousands cubes, hundreds flats, tens rods, ones cubes). The\n// child builds the value of the underlined digit alone, so the thing the rule is about (which place the digit sits in)\n// decides which block they take. No count or value is printed: the tray shows blocks, the steppers name block kinds.\n// Say and show: the digit's value is one sayable whole number; Check judges the tray (the place's block, that many).\nfunction Display({ params, lumina }) {\n  const digits = String(params.number ?? 38).replace(/\\D/g, '') || '38';\n  const at = Math.min(digits.length - 1, Math.max(0, Number(params.underline) || 0));\n  const len = digits.length, digit = Number(digits[at]);\n  const KINDS = [\n    { key: 'thousands', size: 1000, color: '#818cf8' },\n    { key: 'hundreds', size: 100, color: '#fbbf24' },\n    { key: 'tens', size: 10, color: '#22d3ee' },\n    { key: 'ones', size: 1, color: '#34d399' },\n  ].slice(4 - Math.min(4, len));\n  const place = KINDS.find(k => k.size === 10 ** (len - 1 - at));\n  const MAX = 9;\n  const [built, setBuilt] = useState({ thousands: 0, hundreds: 0, tens: 0, ones: 0 });\n\n  useEffect(() => {\n    const value = digit * 10 ** (len - 1 - at);\n    const misrules = [\n      { says: digit, because: 'said the digit, not what its place makes it worth' },\n      { says: digit * 10 ** at, because: 'counted the places from the left, as if the first digit were the ones' },\n      { says: Number(digits), because: 'said the whole number, not the underlined digit\\'s value' },\n    ].filter((m, i, all) => m.says !== value && all.findIndex(x => x.says === m.says) === i);\n    lumina.answer(value, misrules);\n  }, []);\n  useEffect(() => {\n    const onlyPlace = KINDS.every(k => (k.key === place.key ? built[k.key] === digit : built[k.key] === 0));\n    lumina.goal(digit > 0 && onlyPlace);\n    const scene = { numberShown: Number(digits), underlinedDigit: digit, underlinedDigitPositionFromLeft: at + 1, digitsInNumber: len };\n    KINDS.forEach(k => { scene[k.key + 'BlocksInTray'] = built[k.key]; });\n    lumina.scene(scene);\n  }, [built]);\n\n  const change = (key, d) => setBuilt(b => ({ ...b, [key]: Math.min(MAX, Math.max(0, b[key] + d)) }));\n\n  // The number: each character placed on its own, so the underline sits under exactly one digit.\n  const chars = [];\n  digits.split('').forEach((c, i) => {\n    chars.push({ c, i });\n    if (len > 3 && i === len - 4) chars.push({ c: ',', i: -1 });\n  });\n  const widthOf = ch => (ch.c === ',' ? 26 : 58);\n  const totalW = chars.reduce((s, ch) => s + widthOf(ch), 0);\n  let cursor = 340 - totalW / 2;\n  const placed = chars.map(ch => { const x = cursor + widthOf(ch) / 2; cursor += widthOf(ch); return { ...ch, x }; });\n  const under = placed.find(ch => ch.i === at);\n\n  // Blocks, drawn flat in the tray. Each kind sits in its own column of the tray, largest on the left.\n  const TRAY = { x: 20, y: 124, w: 640, h: 178 };\n  // Bigger blocks get wider columns; the steppers below are spaced evenly.\n  const WEIGHT = { thousands: 1.4, hundreds: 1.25, tens: 0.9, ones: 0.8 };\n  const weightSum = KINDS.reduce((s, k) => s + WEIGHT[k.key], 0);\n  const cols = KINDS.reduce((out, k) => {\n    const x = out.length ? out[out.length - 1].x + out[out.length - 1].w : TRAY.x;\n    return out.concat({ x, w: (TRAY.w * WEIGHT[k.key]) / weightSum });\n  }, []);\n  const sx = i => TRAY.x + (TRAY.w / KINDS.length) * (i + 0.5), CY = TRAY.y + TRAY.h / 2;\n  const cells = (x, y, n, cell, color) => Array.from({ length: n }, (_, r) => Array.from({ length: n }, (__, c) => (\n    <rect key={r + '-' + c} x={x + c * cell} y={y + r * cell} width={cell} height={cell} fill={color} stroke=\"#0f172a\" strokeWidth=\"1\" />\n  )));\n  const thousand = (x, y, s, color, k) => {\n    const d = s * 0.22;\n    return (\n      <g key={k}>\n        <polygon points={`${x},${y} ${x + d},${y - d} ${x + s + d},${y - d} ${x + s},${y}`} fill={color} stroke=\"#0f172a\" strokeWidth=\"1.5\" opacity=\"0.8\" />\n        <polygon points={`${x + s},${y} ${x + s + d},${y - d} ${x + s + d},${y + s - d} ${x + s},${y + s}`} fill={color} stroke=\"#0f172a\" strokeWidth=\"1.5\" opacity=\"0.6\" />\n        {cells(x, y, 10, s / 10, color)}\n        {edge(x, y, s)}\n      </g>\n    );\n  };\n  const edge = (x, y, s) => <rect x={x} y={y} width={s} height={s} fill=\"none\" stroke=\"#0f172a\" strokeWidth=\"2.5\" />;\n  const hundred = (x, y, s, color, k) => <g key={k}>{cells(x, y, 10, s / 10, color)}{edge(x, y, s)}</g>;\n  const ten = (x, y, w, color, k) => (\n    <g key={k}>{Array.from({ length: 10 }, (_, r) => <rect key={r} x={x} y={y + r * w} width={w} height={w} fill={color} stroke=\"#0f172a\" strokeWidth=\"1\" />)}</g>\n  );\n  const pile = (kind, n, i) => {\n    const col = cols[i], x0 = col.x + col.w / 2, out = [];\n    // Cubes and flats sit side by side while they fit in the column, then overlap, so each one still shows.\n    const spread = (w, gap) => (n > 1 ? Math.min(w + gap, (col.w - w - 12) / (n - 1)) : 0);\n    if (kind.key === 'thousands') {\n      const s = 50, d = s * 0.22, st = spread(s + d, 7), span = s + d + st * (n - 1);\n      for (let j = 0; j < n; j += 1) out.push(thousand(x0 - span / 2 + j * st, CY - s / 2 + d / 2, s, kind.color, j));\n    } else if (kind.key === 'hundreds') {\n      const s = col.w > 220 ? 70 : 54, st = spread(s, 8), span = s + st * (n - 1);\n      for (let j = 0; j < n; j += 1) out.push(hundred(x0 - span / 2 + j * st, CY - s / 2, s, kind.color, j));\n    } else if (kind.key === 'tens') {\n      const w = 10, gap = 4, span = n * w + Math.max(0, n - 1) * gap;\n      for (let j = 0; j < n; j += 1) out.push(ten(x0 - span / 2 + j * (w + gap), CY - 5 * w, w, kind.color, j));\n    } else {\n      const w = 16, gap = 6, per = Math.min(n, 5), rows = Math.ceil(n / 5);\n      for (let j = 0; j < n; j += 1) {\n        const r = Math.floor(j / 5), c = j % 5;\n        out.push(<rect key={j} x={x0 - (per * w + (per - 1) * gap) / 2 + c * (w + gap)} y={CY - (rows * w + (rows - 1) * gap) / 2 + r * (w + gap)}\n          width={w} height={w} fill={kind.color} stroke=\"#0f172a\" strokeWidth=\"1\" />);\n      }\n    }\n    return <g key={kind.key}>{out}</g>;\n  };\n\n  // The supply: a small block of each kind between its minus and plus.\n  const icon = (kind, x, y) => {\n    if (kind.key === 'thousands') return thousand(x - 15, y - 13, 26, kind.color, 'i');\n    if (kind.key === 'hundreds') return hundred(x - 14, y - 14, 28, kind.color, 'i');\n    if (kind.key === 'tens') return ten(x - 2.5, y - 25, 5, kind.color, 'i');\n    return <rect x={x - 6} y={y - 6} width=\"12\" height=\"12\" fill={kind.color} stroke=\"#0f172a\" strokeWidth=\"1\" />;\n  };\n  const step = (id, x, y, sign, act, can) => (\n    <g id={id} onPointerDown={can ? act : undefined} style={{ cursor: can ? 'pointer' : 'default' }} opacity={can ? 1 : 0.35}>\n      <circle cx={x} cy={y} r=\"23\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n      <text x={x} y={y + 9} textAnchor=\"middle\" fontSize=\"28\" fill=\"#e2e8f0\">{sign}</text>\n    </g>\n  );\n  const stepper = (kind, i) => {\n    const x = sx(i), y = 352, n = built[kind.key];\n    return (\n      <g key={kind.key}>\n        <rect x={x - 74} y=\"318\" width=\"148\" height=\"92\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {step(kind.key + '-minus', x - 45, y, '−', () => change(kind.key, -1), n > 0)}\n        {icon(kind, x, y)}\n        {step(kind.key + '-plus', x + 45, y, '+', () => change(kind.key, 1), n < MAX)}\n        <text x={x} y=\"399\" textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\">{kind.key}</text>\n      </g>\n    );\n  };\n\n  return (\n    <Panel title=\"Digit Builder\" caption=\"Tap plus or minus to put blocks in the tray or take them out.\">\n      <svg viewBox=\"0 0 680 420\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"420\" fill=\"#0f172a\" />\n        {placed.map((ch, k) => (\n          <text key={k} x={ch.x} y=\"88\" textAnchor=\"middle\" fontSize=\"80\" fontWeight=\"800\" fill=\"#e2e8f0\">{ch.c}</text>\n        ))}\n        {under ? <line x1={under.x - 22} x2={under.x + 22} y1=\"102\" y2=\"102\" stroke=\"#fbbf24\" strokeWidth=\"6\" strokeLinecap=\"round\" /> : null}\n        <rect id=\"tray\" x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n        {KINDS.map((k, i) => (built[k.key] ? pile(k, built[k.key], i) : null))}\n        {KINDS.map((k, i) => stepper(k, i))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "number": 38,
+    "underline": 0
+   },
+   "ask": "Build the value of the underlined digit. What is it worth?",
+   "goal": "3 tens rods in the tray and nothing else: the 3 in 38 is in the tens place, so it is worth 30.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tens-plus"
+    },
+    {
+     "do": "click",
+     "target": "#tens-plus"
+    },
+    {
+     "do": "click",
+     "target": "#tens-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#ones-plus"
+    },
+    {
+     "do": "click",
+     "target": "#ones-plus"
+    },
+    {
+     "do": "click",
+     "target": "#ones-plus"
+    }
+   ],
+   "scene": {
+    "numberShown": 38,
+    "underlinedDigit": 3,
+    "underlinedDigitPositionFromLeft": 1,
+    "digitsInNumber": 2,
+    "tensBlocksInTray": 0,
+    "onesBlocksInTray": 0
+   },
+   "proofScene": {
+    "numberShown": 38,
+    "underlinedDigit": 3,
+    "underlinedDigitPositionFromLeft": 1,
+    "digitsInNumber": 2,
+    "tensBlocksInTray": 3,
+    "onesBlocksInTray": 0
+   },
+   "missScene": {
+    "numberShown": 38,
+    "underlinedDigit": 3,
+    "underlinedDigitPositionFromLeft": 1,
+    "digitsInNumber": 2,
+    "tensBlocksInTray": 0,
+    "onesBlocksInTray": 3
+   },
+   "spoken": {
+    "answer": 30,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "said the digit, not what its place makes it worth"
+     },
+     {
+      "says": 38,
+      "because": "said the whole number, not the underlined digit's value"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "number": 83,
+    "underline": 1
+   },
+   "ask": "Build the value of the underlined digit. What is it worth?",
+   "goal": "3 ones cubes in the tray and nothing else: the 3 in 83 is in the ones place, so it is worth 3.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#ones-plus"
+    },
+    {
+     "do": "click",
+     "target": "#ones-plus"
+    },
+    {
+     "do": "click",
+     "target": "#ones-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tens-plus"
+    },
+    {
+     "do": "click",
+     "target": "#tens-plus"
+    },
+    {
+     "do": "click",
+     "target": "#tens-plus"
+    }
+   ],
+   "scene": {
+    "numberShown": 83,
+    "underlinedDigit": 3,
+    "underlinedDigitPositionFromLeft": 2,
+    "digitsInNumber": 2,
+    "tensBlocksInTray": 0,
+    "onesBlocksInTray": 0
+   },
+   "proofScene": {
+    "numberShown": 83,
+    "underlinedDigit": 3,
+    "underlinedDigitPositionFromLeft": 2,
+    "digitsInNumber": 2,
+    "tensBlocksInTray": 0,
+    "onesBlocksInTray": 3
+   },
+   "missScene": {
+    "numberShown": 83,
+    "underlinedDigit": 3,
+    "underlinedDigitPositionFromLeft": 2,
+    "digitsInNumber": 2,
+    "tensBlocksInTray": 3,
+    "onesBlocksInTray": 0
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 30,
+      "because": "counted the places from the left, as if the first digit were the ones"
+     },
+     {
+      "says": 83,
+      "because": "said the whole number, not the underlined digit's value"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "number": 308,
+    "underline": 0
+   },
+   "ask": "Build the value of the underlined digit. What is it worth?",
+   "goal": "3 hundreds flats in the tray and nothing else: the 3 in 308 is in the hundreds place, so it is worth 300.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hundreds-plus"
+    },
+    {
+     "do": "click",
+     "target": "#hundreds-plus"
+    },
+    {
+     "do": "click",
+     "target": "#hundreds-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hundreds-plus"
+    },
+    {
+     "do": "click",
+     "target": "#hundreds-plus"
+    },
+    {
+     "do": "click",
+     "target": "#hundreds-plus"
+    },
+    {
+     "do": "click",
+     "target": "#ones-plus"
+    },
+    {
+     "do": "click",
+     "target": "#ones-plus"
+    },
+    {
+     "do": "click",
+     "target": "#ones-plus"
+    },
+    {
+     "do": "click",
+     "target": "#ones-plus"
+    },
+    {
+     "do": "click",
+     "target": "#ones-plus"
+    },
+    {
+     "do": "click",
+     "target": "#ones-plus"
+    },
+    {
+     "do": "click",
+     "target": "#ones-plus"
+    },
+    {
+     "do": "click",
+     "target": "#ones-plus"
+    }
+   ],
+   "scene": {
+    "numberShown": 308,
+    "underlinedDigit": 3,
+    "underlinedDigitPositionFromLeft": 1,
+    "digitsInNumber": 3,
+    "hundredsBlocksInTray": 0,
+    "tensBlocksInTray": 0,
+    "onesBlocksInTray": 0
+   },
+   "proofScene": {
+    "numberShown": 308,
+    "underlinedDigit": 3,
+    "underlinedDigitPositionFromLeft": 1,
+    "digitsInNumber": 3,
+    "hundredsBlocksInTray": 3,
+    "tensBlocksInTray": 0,
+    "onesBlocksInTray": 0
+   },
+   "missScene": {
+    "numberShown": 308,
+    "underlinedDigit": 3,
+    "underlinedDigitPositionFromLeft": 1,
+    "digitsInNumber": 3,
+    "hundredsBlocksInTray": 3,
+    "tensBlocksInTray": 0,
+    "onesBlocksInTray": 8
+   },
+   "spoken": {
+    "answer": 300,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "said the digit, not what its place makes it worth"
+     },
+     {
+      "says": 308,
+      "because": "said the whole number, not the underlined digit's value"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "number": 333,
+    "underline": 1
+   },
+   "ask": "Build the value of the underlined digit. What is it worth?",
+   "goal": "3 tens rods in the tray and nothing else: the middle 3 in 333 is in the tens place, so it is worth 30.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tens-plus"
+    },
+    {
+     "do": "click",
+     "target": "#tens-plus"
+    },
+    {
+     "do": "click",
+     "target": "#tens-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hundreds-plus"
+    },
+    {
+     "do": "click",
+     "target": "#hundreds-plus"
+    },
+    {
+     "do": "click",
+     "target": "#hundreds-plus"
+    }
+   ],
+   "scene": {
+    "numberShown": 333,
+    "underlinedDigit": 3,
+    "underlinedDigitPositionFromLeft": 2,
+    "digitsInNumber": 3,
+    "hundredsBlocksInTray": 0,
+    "tensBlocksInTray": 0,
+    "onesBlocksInTray": 0
+   },
+   "proofScene": {
+    "numberShown": 333,
+    "underlinedDigit": 3,
+    "underlinedDigitPositionFromLeft": 2,
+    "digitsInNumber": 3,
+    "hundredsBlocksInTray": 0,
+    "tensBlocksInTray": 3,
+    "onesBlocksInTray": 0
+   },
+   "missScene": {
+    "numberShown": 333,
+    "underlinedDigit": 3,
+    "underlinedDigitPositionFromLeft": 2,
+    "digitsInNumber": 3,
+    "hundredsBlocksInTray": 3,
+    "tensBlocksInTray": 0,
+    "onesBlocksInTray": 0
+   },
+   "spoken": {
+    "answer": 30,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "said the digit, not what its place makes it worth"
+     },
+     {
+      "says": 333,
+      "because": "said the whole number, not the underlined digit's value"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "number": 3482,
+    "underline": 0
+   },
+   "ask": "Build the value of the underlined digit. What is it worth?",
+   "goal": "3 thousands cubes in the tray and nothing else: the 3 in 3,482 is in the thousands place, so it is worth 3000.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thousands-plus"
+    },
+    {
+     "do": "click",
+     "target": "#thousands-plus"
+    },
+    {
+     "do": "click",
+     "target": "#thousands-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hundreds-plus"
+    },
+    {
+     "do": "click",
+     "target": "#hundreds-plus"
+    },
+    {
+     "do": "click",
+     "target": "#hundreds-plus"
+    }
+   ],
+   "scene": {
+    "numberShown": 3482,
+    "underlinedDigit": 3,
+    "underlinedDigitPositionFromLeft": 1,
+    "digitsInNumber": 4,
+    "thousandsBlocksInTray": 0,
+    "hundredsBlocksInTray": 0,
+    "tensBlocksInTray": 0,
+    "onesBlocksInTray": 0
+   },
+   "proofScene": {
+    "numberShown": 3482,
+    "underlinedDigit": 3,
+    "underlinedDigitPositionFromLeft": 1,
+    "digitsInNumber": 4,
+    "thousandsBlocksInTray": 3,
+    "hundredsBlocksInTray": 0,
+    "tensBlocksInTray": 0,
+    "onesBlocksInTray": 0
+   },
+   "missScene": {
+    "numberShown": 3482,
+    "underlinedDigit": 3,
+    "underlinedDigitPositionFromLeft": 1,
+    "digitsInNumber": 4,
+    "thousandsBlocksInTray": 0,
+    "hundredsBlocksInTray": 3,
+    "tensBlocksInTray": 0,
+    "onesBlocksInTray": 0
+   },
+   "spoken": {
+    "answer": 3000,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "said the digit, not what its place makes it worth"
+     },
+     {
+      "says": 3482,
+      "because": "said the whole number, not the underlined digit's value"
+     }
+    ]
+   }
+  }
+ ]
+}

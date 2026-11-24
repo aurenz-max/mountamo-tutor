@@ -1,0 +1,565 @@
+{
+ "id": "material-not-size",
+ "title": "Water Tank",
+ "serves": {
+  "grades": [
+   "2"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "predict"
+  ],
+  "mechanism": "material, not size, decides sink or float",
+  "summary": "The learner guesses and then drops objects in a water tank, which shows that sinking depends on what a thing is made of, not how big it is."
+ },
+ "request": {
+  "topic": "Sink or float: what a thing is made of, not its size",
+  "grade": "grade 2",
+  "objective": "Predict whether a thing will sink or float from what it is made of, not from how big or heavy it is, then drop it in water to test the guess. NGSS 2-PS1-1, 5-PS1-3."
+ },
+ "source": "// Material, not size (2-PS1-1, 5-PS1-3). Things sit on a dock beside a tank of water. Each thing has a guess tag.\n// The child first drags the tag to the post at the side of the tank: the place at the waterline (it will float) or the\n// place on the bottom (it will sink). The tag then stays put, and only then can the thing be picked up and dropped in\n// the water. The world shows where it ends up; nothing changes colour and no word says whether the guess was right.\n// Check judges the guesses: every tag where its thing ended up, every thing in the water.\n// Params: objects (1-2 of { material: steel | wood | wax | stone | log, size: small | big | half }),\n// about (which object the said answer is about, default 0).\nfunction Display({ params, lumina }) {\n  const DENSITY = { steel: 7.8, wood: 0.6, wax: 0.9, stone: 2.6, log: 0.6 };\n  const objects = (Array.isArray(params.objects) && params.objects.length ? params.objects : [{ material: 'steel', size: 'small' }])\n    .slice(0, 2)\n    .map(o => ({\n      material: o && DENSITY[o.material] ? o.material : 'steel',\n      size: o && (o.size === 'big' || o.size === 'half') ? o.size : 'small',\n    }));\n  const n = objects.length;\n  const about = Math.max(0, Math.min(n - 1, Number(params.about) || 0));\n  const sinks = o => DENSITY[o.material] > 1;\n  const looksBig = o => o.material === 'log' || o.size === 'big';\n  const nameOf = o => {\n    if (o.material === 'stone') return 'a pebble';\n    if (o.material === 'log') return 'a log';\n    if (o.material === 'wax') return o.size === 'small' ? 'a small block of candle wax' : 'a big block of candle wax';\n    if (o.size === 'half') return o.material === 'wood' ? 'half of the big wooden block' : 'half of the big steel block';\n    const m = o.material === 'wood' ? 'wooden' : 'steel';\n    return o.size === 'small' ? `a small ${m} cube` : `a big ${m} block`;\n  };\n  const dims = o => {\n    if (o.material === 'stone') return { w: 44, h: 30 };\n    if (o.material === 'log') return { w: 124, h: 50 };\n    if (o.size === 'small') return { w: 38, h: 38 };\n    if (o.size === 'half') return { w: 60, h: 90 };\n    return { w: 120, h: 90 };\n  };\n\n  // The said answer: about one thing, the same whatever the child does.\n  useEffect(() => {\n    const o = objects[about];\n    const key = sinks(o) ? 'sink' : 'float';\n    const says = looksBig(o) ? 'sink' : 'float';\n    const misrules = [{\n      says,\n      because: says === 'sink'\n        ? 'thinks big or heavy things sink, whatever they are made of'\n        : 'thinks small or light things float, whatever they are made of',\n    }].filter(m => m.says !== key);\n    lumina.answer(key, misrules, ['sink', 'float']);\n  }, []);\n\n  const [tags, setTags] = useState(() => objects.map(() => null)); // null | 'top' | 'bottom'\n  const [dropped, setDropped] = useState(() => objects.map(() => false));\n  const [drag, setDrag] = useState(null); // { kind: 'tag' | 'thing', i, x?, y? }\n  const svgRef = useRef(null);\n\n  const met = objects.every((o, i) => tags[i] === (sinks(o) ? 'bottom' : 'top') && dropped[i]);\n  const TAG_WORDS = { top: 'tag in the place at the waterline', bottom: 'tag in the place on the bottom' };\n\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({\n      things: objects.map((o, i) => ({\n        thing: nameOf(o),\n        guessTag: tags[i] ? TAG_WORDS[tags[i]] : 'tag still on the dock',\n        where: !dropped[i] ? 'on the dock' : sinks(o) ? 'resting on the bottom of the tank' : 'floating at the top of the water',\n      })),\n      tank: 'a tank of water; the post at its side has one tag place at the waterline and one on the bottom',\n    });\n  }, [tags, dropped]);\n\n  // ---------- layout ----------\n  const W = 680, H = 430;\n  const SY = 120; // waterline\n  const FY = 396; // tank floor\n  const WX0 = 384, WX1 = 660; // water, right of the post\n  const SLOT = { top: { x: 290, y: 68, w: 86, h: 112 }, bottom: { x: 290, y: 284, w: 86, h: 108 } };\n  const slotCentre = k => ({ x: SLOT[k].x + SLOT[k].w / 2, y: SLOT[k].y + SLOT[k].h / 2 });\n  const ACCENT = ['#22d3ee', '#fbbf24'];\n\n  const dockThing = i => (n === 1 ? { x: 142, y: 170 } : { x: i === 0 ? 84 : 204, y: 170 });\n  const dockTag = i => (n === 1 ? { x: 142, y: 340 } : { x: i === 0 ? 84 : 204, y: 340 });\n  const slotTag = i => {\n    const c = slotCentre(tags[i]);\n    return { x: c.x, y: c.y + (n === 2 ? (i === 0 ? -26 : 26) : 0) };\n  };\n  const rest = i => {\n    const o = objects[i], d = dims(o);\n    const cx = n === 1 ? (WX0 + WX1) / 2 : WX0 + ((WX1 - WX0) / 2) * (i + 0.5);\n    if (sinks(o)) return { x: cx, y: FY - d.h / 2 };\n    return { x: cx, y: SY - (1 - DENSITY[o.material]) * d.h + d.h / 2 };\n  };\n  const dragging = (kind, i) => drag && drag.kind === kind && drag.i === i;\n  const tagAt = i => (dragging('tag', i) && drag.x !== undefined ? { x: drag.x, y: drag.y } : tags[i] ? slotTag(i) : dockTag(i));\n  const thingAt = i => (dragging('thing', i) && drag.x !== undefined ? { x: drag.x, y: drag.y } : dropped[i] ? rest(i) : dockThing(i));\n\n  const onDown = (kind, i, e) => {\n    if (kind === 'tag' && tags[i]) return;\n    if (kind === 'thing' && (!tags[i] || dropped[i])) return;\n    e.currentTarget.setPointerCapture(e.pointerId);\n    setDrag({ kind, i });\n  };\n  const onMove = e => {\n    if (!drag || !svgRef.current) return;\n    const pt = svgPoint(svgRef.current, e);\n    setDrag(d => (d ? { ...d, x: pt.x, y: pt.y } : null));\n  };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const pt = svgPoint(svgRef.current, e);\n    const { kind, i } = drag;\n    setDrag(null);\n    if (kind === 'tag') {\n      if (pt.x < 276 || pt.x > 392) return;\n      const k = pt.y >= 52 && pt.y <= 200 ? 'top' : pt.y >= 268 && pt.y <= 412 ? 'bottom' : null;\n      if (k) setTags(t => t.map((v, j) => (j === i ? k : v)));\n    } else if (pt.x >= WX0 && pt.x <= WX1 + 10 && pt.y >= 24 && pt.y <= 412) {\n      setDropped(ds => ds.map((v, j) => (j === i ? true : v)));\n    }\n  };\n\n  // ---------- pictures ----------\n  const drawThing = (o, i, mini) => {\n    const { w, h } = dims(o);\n    const x = -w / 2, y = -h / 2;\n    let body;\n    if (o.material === 'steel') {\n      body = (\n        <g>\n          <rect x={x} y={y} width={w} height={h} rx=\"3\" fill=\"url(#steel)\" stroke=\"#475569\" strokeWidth=\"2\" />\n          <line x1={x + w * 0.2} y1={y + h * 0.25} x2={x + w * 0.45} y2={y + h * 0.12} stroke=\"#f8fafc\" strokeWidth=\"2.5\" opacity=\"0.8\" />\n        </g>\n      );\n    } else if (o.material === 'wood') {\n      const lines = [0.25, 0.5, 0.75].map(f => y + h * f);\n      body = (\n        <g>\n          <rect x={x} y={y} width={w} height={h} rx=\"3\" fill=\"#c08a4e\" stroke=\"#7c4a1e\" strokeWidth=\"2\" />\n          {lines.map((ly, k) => (\n            <path key={k} d={`M ${x + 4} ${ly} q ${w / 4} ${k % 2 ? 5 : -5} ${w / 2} 0 t ${w / 2 - 8} 0`} fill=\"none\" stroke=\"#8b5a2b\" strokeWidth=\"1.5\" />\n          ))}\n          {o.size === 'half' && <rect x={x + w - 8} y={y + 1} width=\"7\" height={h - 2} fill=\"#e8c08a\" />}\n        </g>\n      );\n    } else if (o.material === 'wax') {\n      body = (\n        <g>\n          <rect x={x} y={y} width={w} height={h} rx=\"5\" fill=\"#fef3c7\" stroke=\"#d4b86a\" strokeWidth=\"2\" />\n          <path d={`M ${x + w * 0.2} ${y} q 4 14 0 22`} fill=\"none\" stroke=\"#fde68a\" strokeWidth=\"5\" strokeLinecap=\"round\" />\n          <line x1=\"0\" y1={y} x2=\"0\" y2={y - 12} stroke=\"#334155\" strokeWidth=\"3\" strokeLinecap=\"round\" />\n        </g>\n      );\n    } else if (o.material === 'stone') {\n      body = (\n        <g>\n          <ellipse cx=\"0\" cy=\"0\" rx={w / 2} ry={h / 2} fill=\"#78716c\" stroke=\"#44403c\" strokeWidth=\"2\" />\n          <circle cx=\"-8\" cy=\"-4\" r=\"2.5\" fill=\"#a8a29e\" />\n          <circle cx=\"7\" cy=\"4\" r=\"2\" fill=\"#57534e\" />\n          <circle cx=\"4\" cy=\"-7\" r=\"1.8\" fill=\"#d6d3d1\" />\n        </g>\n      );\n    } else {\n      body = (\n        <g>\n          <rect x={x} y={y} width={w - 14} height={h} rx=\"10\" fill=\"#92582c\" stroke=\"#5c3317\" strokeWidth=\"2\" />\n          <line x1={x + 10} y1={y + h * 0.35} x2={x + w - 30} y2={y + h * 0.35} stroke=\"#6b3e1d\" strokeWidth=\"2\" />\n          <line x1={x + 20} y1={y + h * 0.7} x2={x + w - 40} y2={y + h * 0.7} stroke=\"#6b3e1d\" strokeWidth=\"2\" />\n          <ellipse cx={x + w - 16} cy=\"0\" rx=\"16\" ry={h / 2} fill=\"#d6a66b\" stroke=\"#5c3317\" strokeWidth=\"2\" />\n          <ellipse cx={x + w - 16} cy=\"0\" rx=\"9\" ry={h / 3.4} fill=\"none\" stroke=\"#a87440\" strokeWidth=\"1.5\" />\n          <ellipse cx={x + w - 16} cy=\"0\" rx=\"3.5\" ry={h / 9} fill=\"#a87440\" />\n        </g>\n      );\n    }\n    return (\n      <g>\n        {body}\n        {n === 2 && !mini && <circle cx={x + 2} cy={y + 2} r=\"7\" fill={ACCENT[i]} stroke=\"#0f172a\" strokeWidth=\"2\" />}\n      </g>\n    );\n  };\n\n  const tagView = i => {\n    const p = tagAt(i);\n    const o = objects[i], d = dims(o);\n    const s = Math.min(38 / d.w, 28 / d.h, 1);\n    const live = !tags[i];\n    const moving = dragging('tag', i) && drag.x !== undefined;\n    return (\n      <g key={'tag' + i} id={`tag-${i + 1}`} onPointerDown={e => onDown('tag', i, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}\n        style={{ cursor: live ? 'grab' : 'default', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: moving ? 'none' : 'transform 0.3s ease-out' }}>\n        <path d=\"M -44 0 L -34 -22 L 36 -22 L 36 22 L -34 22 Z\" fill={moving ? '#334155' : '#1e293b'} stroke={ACCENT[i]} strokeWidth=\"3\" strokeLinejoin=\"round\" />\n        <circle cx=\"-30\" cy=\"0\" r=\"4\" fill=\"#0f172a\" stroke={ACCENT[i]} strokeWidth=\"2\" />\n        <g transform={`translate(6, 2) scale(${s})`}>{drawThing(o, i, true)}</g>\n      </g>\n    );\n  };\n\n  const thingView = i => {\n    const p = thingAt(i);\n    const o = objects[i], d = dims(o);\n    const live = !!tags[i] && !dropped[i];\n    const moving = dragging('thing', i) && drag.x !== undefined;\n    const transition = moving ? 'none' : dropped[i] ? (sinks(o) ? 'transform 0.5s ease-in' : 'transform 0.4s ease-out') : 'transform 0.3s ease-out';\n    return (\n      <g key={'thing' + i} id={`thing-${i + 1}`} onPointerDown={e => onDown('thing', i, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}\n        opacity={tags[i] || dropped[i] ? 1 : 0.6}\n        style={{ cursor: live ? 'grab' : 'default', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition }}>\n        <rect x={-Math.max(56, d.w + 8) / 2} y={-Math.max(56, d.h + 8) / 2} width={Math.max(56, d.w + 8)} height={Math.max(56, d.h + 8)} fill=\"transparent\" />\n        {drawThing(o, i, false)}\n      </g>\n    );\n  };\n\n  const slotView = k => {\n    const s = SLOT[k];\n    return (\n      <rect key={k} id={`slot-${k}`} x={s.x} y={s.y} width={s.w} height={s.h} rx=\"10\" fill=\"rgba(15,23,42,0.5)\"\n        stroke=\"#64748b\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n    );\n  };\n\n  const wave = (x0, x1, y) => {\n    let d = `M ${x0} ${y}`;\n    for (let x = x0; x < x1; x += 24) d += ` q 6 -5 12 0 t 12 0`;\n    return d;\n  };\n\n  return (\n    <Panel title=\"Water Tank\" caption=\"Drag a tag to the post first. Then drag the thing into the water.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"steel\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n            <stop offset=\"0\" stopColor=\"#e2e8f0\" />\n            <stop offset=\"0.5\" stopColor=\"#94a3b8\" />\n            <stop offset=\"1\" stopColor=\"#64748b\" />\n          </linearGradient>\n        </defs>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {/* the dock */}\n        <rect x=\"16\" y=\"36\" width=\"252\" height=\"372\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <rect x=\"28\" y={170 + 50} width=\"228\" height=\"10\" rx=\"4\" fill=\"#7c4a1e\" opacity=\"0.7\" />\n        {/* the tank: the post on the left, water on the right */}\n        <rect x=\"280\" y=\"36\" width=\"100\" height=\"372\" rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <rect x={WX0 - 4} y=\"36\" width={WX1 - WX0 + 12} height={FY - 36 + 12} rx=\"10\" fill=\"#0b1224\" />\n        <rect x={WX0} y={SY} width={WX1 - WX0 + 4} height={FY - SY} fill=\"#0c4a6e\" opacity=\"0.55\" />\n        <rect x={WX0} y={FY} width={WX1 - WX0 + 4} height=\"10\" fill=\"#a8a29e\" />\n        <line x1=\"280\" y1={SY} x2=\"380\" y2={SY} stroke=\"#7dd3fc\" strokeWidth=\"2\" strokeDasharray=\"4 4\" />\n        <line x1=\"280\" y1={FY} x2=\"380\" y2={FY} stroke=\"#a8a29e\" strokeWidth=\"2\" strokeDasharray=\"4 4\" />\n        {slotView('top')}\n        {slotView('bottom')}\n        {objects.map((_, i) => thingView(i))}\n        {/* water over the things, so what is under the waterline looks under water */}\n        <rect id=\"tank\" x={WX0} y={SY} width={WX1 - WX0 + 4} height={FY - SY} fill=\"#38bdf8\" opacity=\"0.2\" style={{ pointerEvents: 'none' }} />\n        <path d={wave(WX0, WX1, SY)} fill=\"none\" stroke=\"#7dd3fc\" strokeWidth=\"2.5\" style={{ pointerEvents: 'none' }} />\n        <rect x={WX0 - 4} y=\"36\" width={WX1 - WX0 + 12} height={FY - 36 + 12} rx=\"10\" fill=\"none\" stroke=\"#64748b\" strokeWidth=\"3\" style={{ pointerEvents: 'none' }} />\n        {objects.map((_, i) => tagView(i))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "objects": [
+     {
+      "material": "steel",
+      "size": "small"
+     }
+    ]
+   },
+   "ask": "Guess where the small steel cube will end up, then drop it in the water. Will it sink or float?",
+   "goal": "The tag is in the place on the bottom and the small steel cube is in the water, resting on the bottom.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag-1",
+     "to": "#slot-bottom"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#tank"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag-1",
+     "to": "#slot-top"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#tank"
+    }
+   ],
+   "scene": {
+    "things": [
+     {
+      "thing": "a small steel cube",
+      "guessTag": "tag still on the dock",
+      "where": "on the dock"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "proofScene": {
+    "things": [
+     {
+      "thing": "a small steel cube",
+      "guessTag": "tag in the place on the bottom",
+      "where": "resting on the bottom of the tank"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "missScene": {
+    "things": [
+     {
+      "thing": "a small steel cube",
+      "guessTag": "tag in the place at the waterline",
+      "where": "resting on the bottom of the tank"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "spoken": {
+    "answer": "sink",
+    "misrules": [
+     {
+      "says": "float",
+      "because": "thinks small or light things float, whatever they are made of"
+     }
+    ],
+    "choices": [
+     "sink",
+     "float"
+    ]
+   }
+  },
+  {
+   "params": {
+    "objects": [
+     {
+      "material": "wood",
+      "size": "big"
+     }
+    ]
+   },
+   "ask": "Guess where the big wooden block will end up, then drop it in the water. Will it sink or float?",
+   "goal": "The tag is in the place at the waterline and the big wooden block is in the water, floating.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag-1",
+     "to": "#slot-top"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#tank"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag-1",
+     "to": "#slot-bottom"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#tank"
+    }
+   ],
+   "scene": {
+    "things": [
+     {
+      "thing": "a big wooden block",
+      "guessTag": "tag still on the dock",
+      "where": "on the dock"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "proofScene": {
+    "things": [
+     {
+      "thing": "a big wooden block",
+      "guessTag": "tag in the place at the waterline",
+      "where": "floating at the top of the water"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "missScene": {
+    "things": [
+     {
+      "thing": "a big wooden block",
+      "guessTag": "tag in the place on the bottom",
+      "where": "floating at the top of the water"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "spoken": {
+    "answer": "float",
+    "misrules": [
+     {
+      "says": "sink",
+      "because": "thinks big or heavy things sink, whatever they are made of"
+     }
+    ],
+    "choices": [
+     "sink",
+     "float"
+    ]
+   }
+  },
+  {
+   "params": {
+    "objects": [
+     {
+      "material": "steel",
+      "size": "big"
+     }
+    ]
+   },
+   "ask": "This steel block is just as big as the wooden block. Guess where it will end up, then drop it in the water. Will it sink or float?",
+   "goal": "The tag is in the place on the bottom and the big steel block is in the water, resting on the bottom.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag-1",
+     "to": "#slot-bottom"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#tank"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag-1",
+     "to": "#slot-top"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#tank"
+    }
+   ],
+   "scene": {
+    "things": [
+     {
+      "thing": "a big steel block",
+      "guessTag": "tag still on the dock",
+      "where": "on the dock"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "proofScene": {
+    "things": [
+     {
+      "thing": "a big steel block",
+      "guessTag": "tag in the place on the bottom",
+      "where": "resting on the bottom of the tank"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "missScene": {
+    "things": [
+     {
+      "thing": "a big steel block",
+      "guessTag": "tag in the place at the waterline",
+      "where": "resting on the bottom of the tank"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "spoken": {
+    "answer": "sink",
+    "choices": [
+     "sink",
+     "float"
+    ]
+   }
+  },
+  {
+   "params": {
+    "objects": [
+     {
+      "material": "wax",
+      "size": "big"
+     }
+    ]
+   },
+   "ask": "Guess where the big block of candle wax will end up, then drop it in the water. Will it sink or float?",
+   "goal": "The tag is in the place at the waterline and the wax block is in the water, floating low.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag-1",
+     "to": "#slot-top"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#tank"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag-1",
+     "to": "#slot-bottom"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#tank"
+    }
+   ],
+   "scene": {
+    "things": [
+     {
+      "thing": "a big block of candle wax",
+      "guessTag": "tag still on the dock",
+      "where": "on the dock"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "proofScene": {
+    "things": [
+     {
+      "thing": "a big block of candle wax",
+      "guessTag": "tag in the place at the waterline",
+      "where": "floating at the top of the water"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "missScene": {
+    "things": [
+     {
+      "thing": "a big block of candle wax",
+      "guessTag": "tag in the place on the bottom",
+      "where": "floating at the top of the water"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "spoken": {
+    "answer": "float",
+    "misrules": [
+     {
+      "says": "sink",
+      "because": "thinks big or heavy things sink, whatever they are made of"
+     }
+    ],
+    "choices": [
+     "sink",
+     "float"
+    ]
+   }
+  },
+  {
+   "params": {
+    "objects": [
+     {
+      "material": "stone",
+      "size": "small"
+     },
+     {
+      "material": "log",
+      "size": "big"
+     }
+    ],
+    "about": 0
+   },
+   "ask": "Guess where the pebble and the log will end up, then drop them in the water. Will the pebble sink or float?",
+   "goal": "The pebble's tag is on the bottom and the log's tag is at the waterline, and both are in the water.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag-1",
+     "to": "#slot-bottom"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-2",
+     "to": "#slot-top"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#tank"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#tank"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag-1",
+     "to": "#slot-top"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-2",
+     "to": "#slot-bottom"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#tank"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#tank"
+    }
+   ],
+   "scene": {
+    "things": [
+     {
+      "thing": "a pebble",
+      "guessTag": "tag still on the dock",
+      "where": "on the dock"
+     },
+     {
+      "thing": "a log",
+      "guessTag": "tag still on the dock",
+      "where": "on the dock"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "proofScene": {
+    "things": [
+     {
+      "thing": "a pebble",
+      "guessTag": "tag in the place on the bottom",
+      "where": "resting on the bottom of the tank"
+     },
+     {
+      "thing": "a log",
+      "guessTag": "tag in the place at the waterline",
+      "where": "floating at the top of the water"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "missScene": {
+    "things": [
+     {
+      "thing": "a pebble",
+      "guessTag": "tag in the place at the waterline",
+      "where": "resting on the bottom of the tank"
+     },
+     {
+      "thing": "a log",
+      "guessTag": "tag in the place on the bottom",
+      "where": "floating at the top of the water"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "spoken": {
+    "answer": "sink",
+    "misrules": [
+     {
+      "says": "float",
+      "because": "thinks small or light things float, whatever they are made of"
+     }
+    ],
+    "choices": [
+     "sink",
+     "float"
+    ]
+   }
+  },
+  {
+   "params": {
+    "objects": [
+     {
+      "material": "wood",
+      "size": "half"
+     },
+     {
+      "material": "wood",
+      "size": "half"
+     }
+    ]
+   },
+   "ask": "The big wooden block was cut in half. Guess where each half will end up, then drop them in the water. Will a half sink or float?",
+   "goal": "Both tags are at the waterline and both halves are in the water, floating.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag-1",
+     "to": "#slot-top"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-2",
+     "to": "#slot-top"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#tank"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#tank"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag-1",
+     "to": "#slot-bottom"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-2",
+     "to": "#slot-bottom"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#tank"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#tank"
+    }
+   ],
+   "scene": {
+    "things": [
+     {
+      "thing": "half of the big wooden block",
+      "guessTag": "tag still on the dock",
+      "where": "on the dock"
+     },
+     {
+      "thing": "half of the big wooden block",
+      "guessTag": "tag still on the dock",
+      "where": "on the dock"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "proofScene": {
+    "things": [
+     {
+      "thing": "half of the big wooden block",
+      "guessTag": "tag in the place at the waterline",
+      "where": "floating at the top of the water"
+     },
+     {
+      "thing": "half of the big wooden block",
+      "guessTag": "tag in the place at the waterline",
+      "where": "floating at the top of the water"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "missScene": {
+    "things": [
+     {
+      "thing": "half of the big wooden block",
+      "guessTag": "tag in the place on the bottom",
+      "where": "floating at the top of the water"
+     },
+     {
+      "thing": "half of the big wooden block",
+      "guessTag": "tag in the place on the bottom",
+      "where": "floating at the top of the water"
+     }
+    ],
+    "tank": "a tank of water; the post at its side has one tag place at the waterline and one on the bottom"
+   },
+   "spoken": {
+    "answer": "float",
+    "choices": [
+     "sink",
+     "float"
+    ]
+   }
+  }
+ ]
+}

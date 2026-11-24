@@ -6,6 +6,9 @@
 import type { SceneOf } from '../../../../components/live-activity/bossLevers';
 import type { PlayStep } from '../../../../service/agent-kit/canvas/stage';
 import type { CanvasSpoken } from '../../../../service/agent-kit/canvas/canvasSpoken';
+import type { CanvasDifficulty } from '../../../../service/agent-kit/canvas/canvasPractice';
+import type { AuthoredLever } from '../../../../service/agent-kit/levers';
+import type { TeachSpec } from '../../../../service/agent-kit/teachSurface';
 
 /** One canvas: a program the child operates, with the author's own two playthroughs as its record. */
 export interface CanvasChallenge {
@@ -29,6 +32,14 @@ export interface CanvasChallenge {
   /** What the page reported with `lumina.answer` when its author played it: the child may say it, or show it and press
    *  Check. Absent on a canvas that is only shown. Never shown, and it reaches the tutor only as the judge's key. */
   spoken?: CanvasSpoken;
+  /** The problem's difficulty, computed by code from its structure (`canvasPractice.ts`). Absent on a problem whose
+   *  spec states no demand. Never shown. */
+  difficulty?: CanvasDifficulty;
+  /** Help and simplify levers the gate played and passed: each `item` is this problem with changed params. */
+  levers?: AuthoredLever<CanvasChallenge>[];
+  /** An explain item: the child says the idea to a character who has it wrong, with the canvas on screen. It has no
+   *  Check; the tutor judges the words against the meaning key code derives (`teachSurface.ts`). */
+  teach?: TeachSpec;
 }
 
 /** Where a shared page takes its params: `displayDocument` writes this object as JSON, and the host swaps in each problem's. */
@@ -53,6 +64,21 @@ export const sceneWords = (scene: unknown): string =>
 export const describeCanvasWork = (scene: unknown): string => `the canvas now: ${sceneWords(scene)}`.slice(0, 300);
 
 export function canvasScene(item: CanvasChallenge, view: { scene: unknown; tries: readonly CanvasTry[]; solved: boolean }): SceneOf {
+  // An explain item: the tutor is the character (the kit's teach scene, `surfaceScene.ts`), and the canvas is what the
+  // two of them look at. The idea travels only in the key.
+  if (item.teach) {
+    const t = item.teach;
+    return { objects: [], facts: {
+      task: `the learner explains out loud to ${t.character}; you play ${t.character}. The learner may move things on the canvas to show what they mean`,
+      prompt: item.ask,
+      canvas: item.title,
+      character: `${t.character}, who thinks: "${t.holds}"`.slice(0, 400),
+      ...(t.presses.length ? { presses: t.presses.map((p, i) => `press ${i + 1}: "${p}"`).join('; ').slice(0, 500) } : {}),
+      shownWork: sceneWords(view.scene ?? item.scene),
+      step: view.solved ? `${t.character} gets it now` : view.tries.length ? `${t.character} is still not sure` : 'not started',
+      constraints: `You are ${t.character}. Open in character with the wrong idea, in your own words. Judge each try against the key the task gives you, on meaning. A thin try gets one press, in character; never say the idea yourself before it is credited. When it is credited, say in ${t.character}'s voice that you get it now and what changed your mind.`,
+    } };
+  }
   return { objects: [], facts: {
     task: item.spoken
       ? 'answer the prompt out loud, or show the answer on the canvas (drag, place, set, run) and press Check'

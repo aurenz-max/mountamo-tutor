@@ -35,12 +35,13 @@ function Display({ params, lumina }) {
   const coins = Math.max(1, Math.min(8, Number(params.coins) || 5));
 
   const W = 680;
-  const H = task === 'compare' ? 470 : task === 'price' ? 440 : task === 'restock' ? 592 : 490;
+  const H = task === 'compare' ? 470 : task === 'price' ? 440 : task === 'restock' ? 544 : 490;
   const SLOT = 96, SGAP = 18;
-  const SLOTS_Y = task === 'restock' ? 336 : 162;
+  const SLOTS_Y = task === 'restock' ? 304 : 162;
   const slotsW = slots * SLOT + (slots - 1) * SGAP;
   const SLOTS_RECT = { x: (W - slotsW) / 2 - 30, y: SLOTS_Y - 14, w: slotsW + 60, h: SLOT + 28 };
-  const CRATE_Y = task === 'restock' ? 468 : 312;
+  const CRATE_Y = task === 'restock' ? 438 : 312;
+  const CRATE_H = task === 'restock' ? 104 : 128;
 
   const [shelf, setShelf] = useState(startSlots);
   const [prices, setPrices] = useState(rows.map(r => r.price));
@@ -55,7 +56,8 @@ function Display({ params, lumina }) {
   const purse = coins - (bought ? shopOf(bought).price : 0);
   const goalMet = task === 'compare' ? !!bought && shopOf(bought).price === cheapest
     : task === 'price'
-    ? rows.every((r, i) => (r.move === 'up' ? prices[i] > r.price : r.move === 'down' ? prices[i] < r.price : prices[i] === r.price))
+    // 'same' is a scarce thing whose price must not drop: keeping it or raising it are both right.
+    ? rows.every((r, i) => (r.move === 'up' ? prices[i] > r.price : r.move === 'down' ? prices[i] < r.price : prices[i] >= r.price))
     : shelf.every(s => s && kindOf(s) && kindOf(s).fits);
 
   const weatherWords = { rain: 'rainy and wet', sun: 'sunny', hot: 'very hot and sunny', snow: 'snowy and cold' }[weather];
@@ -151,10 +153,10 @@ function Display({ params, lumina }) {
   };
 
   const CW = 92, CGAP = 12, cx0 = (W - (kinds.length * CW + (kinds.length - 1) * CGAP)) / 2;
-  const crateAt = i => ({ x: cx0 + i * (CW + CGAP) + CW / 2, y: CRATE_Y + 64 });
+  const crateAt = i => ({ x: cx0 + i * (CW + CGAP) + CW / 2, y: CRATE_Y + CRATE_H / 2 });
   const crate = () => <g id="crate">
-    <rect x="30" y={CRATE_Y} width={W - 60} height="128" rx="10" fill="#57534e" stroke="#292524" strokeWidth="3" />
-    {[1, 2].map(r => <line key={r} x1="30" y1={CRATE_Y + r * 43} x2={W - 30} y2={CRATE_Y + r * 43} stroke="#44403c" strokeWidth="2" />)}
+    <rect x="30" y={CRATE_Y} width={W - 60} height={CRATE_H} rx="10" fill="#57534e" stroke="#292524" strokeWidth="3" />
+    {[1, 2].map(r => <line key={r} x1="30" y1={CRATE_Y + r * CRATE_H / 3} x2={W - 30} y2={CRATE_Y + r * CRATE_H / 3} stroke="#44403c" strokeWidth="2" />)}
   </g>;
   const crateItem = (k, i) => {
     if (avail(k) <= 0) return null;
@@ -172,11 +174,11 @@ function Display({ params, lumina }) {
 
   // ---- yesterday's shelf: one row per thing; a faded place is one that sold ----
   const yesterdayRows = () => <g id="yesterday">
-    <rect x="120" y="150" width="440" height={yesterday.length * 56 + 12} rx="10" fill="#1c1917" stroke="#57534e" strokeWidth="2" />
-    {yesterday.map((r, ri) => { const k = kindOf(r.id) || { pic: '?' }; const y = 186 + ri * 56; return <g key={r.id} id={'row-' + r.id}>
+    <rect x="120" y="144" width="440" height={yesterday.length * 46 + 8} rx="10" fill="#1c1917" stroke="#57534e" strokeWidth="2" />
+    {yesterday.map((r, ri) => { const k = kindOf(r.id) || { pic: '?' }; const y = 168 + ri * 46; return <g key={r.id} id={'row-' + r.id}>
       {Array.from({ length: r.morning }, (_, j) => { const x = 170 + j * 76, sold = j >= r.left; return <g key={j} transform={`translate(${x}, ${y})`}>
-        <rect x="-26" y="-24" width="52" height="48" rx="8" fill={sold ? 'none' : '#292524'} stroke="#78716c" strokeWidth="2" strokeDasharray={sold ? '5 5' : 'none'} />
-        <text y="3" textAnchor="middle" dominantBaseline="middle" fontSize="30" opacity={sold ? 0.18 : 1}>{k.pic}</text></g>; })}
+        <rect x="-26" y="-21" width="52" height="42" rx="8" fill={sold ? 'none' : '#292524'} stroke="#78716c" strokeWidth="2" strokeDasharray={sold ? '5 5' : 'none'} />
+        <text y="3" textAnchor="middle" dominantBaseline="middle" fontSize="28" opacity={sold ? 0.18 : 1}>{k.pic}</text></g>; })}
     </g>; })}
   </g>;
 
@@ -192,6 +194,8 @@ function Display({ params, lumina }) {
     <g id={'price-' + r.id}><path d={`M 272 ${y - 30} L 420 ${y - 30} L 420 ${y + 30} L 272 ${y + 30} L 262 ${y} Z`} fill="#fef3c7" stroke="#a16207" strokeWidth="2" />
       {Array.from({ length: n }, (_, k) => <circle key={k} cx={346 + (k - (n - 1) / 2) * 27} cy={y} r="11" fill="#facc15" stroke="#a16207" strokeWidth="2.5" />)}</g>
     {btn('up-' + r.id, 452, y, '+', n < 5, () => nudge(i, 1))}
+    {/* The queue has six places, so a row with nobody waiting shows six empty places beside a full one. */}
+    {Array.from({ length: Math.max(6, r.buyers) }, (_, j) => <circle key={'q' + j} cx={516 + (j % 3) * 40} cy={y - 22 + Math.floor(j / 3) * 46} r="17" fill="none" stroke="#78716c" strokeWidth="2" strokeDasharray="5 5" />)}
     <g id={'buyers-' + r.id}>{Array.from({ length: r.buyers }, (_, j) => <text key={j} x={516 + (j % 3) * 40} y={y - 22 + Math.floor(j / 3) * 46} textAnchor="middle" dominantBaseline="middle" fontSize="32">🧒</text>)}</g>
   </g>; };
 

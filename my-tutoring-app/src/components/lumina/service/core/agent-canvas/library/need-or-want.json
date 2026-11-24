@@ -1,0 +1,679 @@
+{
+ "id": "need-or-want",
+ "title": "Five Coins",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a need is what you must have",
+  "summary": "The learner spends five coins on the things needed in a situation, which shows that a need is what a person must have to live and stay safe."
+ },
+ "request": {
+  "topic": "Needs and wants: a need is what you must have to live and stay safe",
+  "grade": "kindergarten",
+  "objective": "Tell needs from wants in a situation (food when hungry, a coat in the snow unless you already have coats, water on a hot walk, a life jacket on a boat), spending five coins on the needs, and say how many of the things are needs."
+ },
+ "source": "function Display({ params, lumina }) {\n  // A purse of five coins, a picture of where we are, and a shelf of things. Each thing shows its price as empty coin\n  // rings. Drag a coin onto a thing to pay one ring; drag a paid coin off the shelf to take it back to the purse.\n  // Nothing on a thing says whether it is a need: the picture of where we are does (snow, an empty or full coat hook,\n  // the sun, a boat).\n  // params.items: [{ id, pic, name, price (1-3), need, liked }]. need and liked are never drawn or put in the scene.\n  // params.where: emoji drawn in the picture of where we are. params.hook: coats already on the hook (absent: no hook).\n  // params.place: the picture in words, for the tutor.\n  const COINS = 5;\n  const items = (Array.isArray(params.items) ? params.items : [\n    { id: 'car', pic: '🚗', name: 'toy car', price: 3, need: false, liked: true },\n    { id: 'sandwich', pic: '🥪', name: 'sandwich', price: 3, need: true, liked: false },\n  ]).slice(0, 6).map(it => ({ ...it, price: Math.max(1, Math.min(3, Number(it.price) || 1)) }));\n  const where = Array.isArray(params.where) ? params.where : ['🍽️'];\n  const hook = params.hook === undefined || params.hook === null ? null : Math.max(0, Math.min(3, Number(params.hook) || 0));\n  const place = params.place || 'lunch time';\n\n  const [placed, setPlaced] = useState([]); // [{ coin, item }] in the order paid\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const onItem = id => placed.filter(p => p.item === id);\n  const needs = items.filter(i => i.need);\n  const goalMet = items.every(i => (i.need ? onItem(i.id).length === i.price : onItem(i.id).length === 0));\n\n  // The said answer: how many of the things are needs. The misrule counts the things a child likes a lot as needs too.\n  const key = needs.length;\n  const likedToo = items.filter(i => i.need || i.liked).length;\n  // A second misrule where a thing is already owned (the coats on the hook): counts it as a need to buy anyway.\n  const ownedToo = key + items.filter(i => i.owned && !i.need).length;\n  const misrules = [\n    { says: likedToo, because: 'counts the things I like a lot as needs too' },\n    { says: ownedToo, because: 'counts a coat as a need to buy even though three coats already hang on the hook' },\n  ].filter((m, k, all) => m.says !== key && all.findIndex(x => x.says === m.says) === k);\n\n  useEffect(() => {\n    lumina.answer(key, misrules);\n  }, []);\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      place,\n      coinsInPurse: COINS - placed.length,\n      shelf: items.map(i => {\n        const n = onItem(i.id).length;\n        return i.name + ': costs ' + i.price + (i.price === 1 ? ' coin' : ' coins') + ', ' + n + ' paid';\n      }),\n    });\n  }, [placed, goalMet]);\n\n  const W = 680, TOP = 14, TOP_H = 120, SHELF_Y = 156, CW = 150, CH = 146, GAP = 12, ROW = CH + 16;\n  const perRow = items.length > 4 ? 3 : items.length;\n  const rows = Math.ceil(items.length / perRow);\n  const H = SHELF_Y + rows * ROW;\n  const cardAt = i => {\n    const r = Math.floor(i / perRow), c = i % perRow, inRow = Math.min(perRow, items.length - r * perRow);\n    const x0 = (W - (inRow * CW + (inRow - 1) * GAP)) / 2;\n    return { x: x0 + c * (CW + GAP), y: SHELF_Y + r * ROW, w: CW, h: CH };\n  };\n  const ringAt = (i, k) => {\n    const c = cardAt(i), n = items[i].price;\n    return { x: c.x + CW / 2 + (k - (n - 1) / 2) * 46, y: c.y + 118 };\n  };\n  const purseAt = k => ({ x: 404 + k * 54, y: TOP + 66 });\n\n  const coinPos = coin => {\n    if (drag && drag.coin === coin && drag.x !== undefined) return { x: drag.x, y: drag.y, r: 22 };\n    const p = placed.find(q => q.coin === coin);\n    if (p) {\n      const i = items.findIndex(it => it.id === p.item);\n      const k = onItem(p.item).findIndex(q => q.coin === coin);\n      const at = ringAt(i, k);\n      return { x: at.x, y: at.y, r: 17 };\n    }\n    const inPurse = Array.from({ length: COINS }, (_, k) => k).filter(k => !placed.some(q => q.coin === k));\n    return { ...purseAt(inPurse.indexOf(coin)), r: 22 };\n  };\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (coin, e) => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); setDrag({ coin }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), coin = drag.coin;\n    setDrag(null);\n    const hit = items.findIndex((it, i) => { const c = cardAt(i); return p.x >= c.x && p.x <= c.x + c.w && p.y >= c.y && p.y <= c.y + c.h; });\n    const was = placed.find(q => q.coin === coin);\n    if (hit >= 0) {\n      const it = items[hit];\n      if (was && was.item === it.id) return;\n      if (onItem(it.id).length >= it.price) return;\n      setPlaced(ps => [...ps.filter(q => q.coin !== coin), { coin, item: it.id }]);\n    } else if (was) {\n      setPlaced(ps => ps.filter(q => q.coin !== coin));\n    }\n  };\n\n  const hookPic = () => {\n    if (hook === null) return null;\n    const hx = 196, hy = TOP + 24;\n    return <g>\n      <rect x={hx} y={hy} width=\"120\" height=\"10\" rx=\"4\" fill=\"#92400e\" />\n      {[0, 1, 2].map(k => <circle key={k} cx={hx + 22 + k * 38} cy={hy + 14} r=\"4\" fill=\"#78350f\" />)}\n      {Array.from({ length: hook }, (_, k) => (\n        <text key={k} x={hx + 22 + k * 38} y={hy + 50} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"40\">🧥</text>\n      ))}\n    </g>;\n  };\n\n  const wherePic = () => {\n    const room = hook === null ? 300 : 170;\n    return where.slice(0, 4).map((w, k) => (\n      <text key={k} x={20 + (room / (Math.min(4, where.length) + 1)) * (k + 1)} y={TOP + TOP_H / 2 + 2}\n        textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"48\">{w}</text>\n    ));\n  };\n\n  const card = (it, i) => {\n    const c = cardAt(i);\n    return <g key={it.id} id={'thing-' + it.id}>\n      <rect x={c.x} y={c.y} width={c.w} height={c.h} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n      <text x={c.x + CW / 2} y={c.y + 44} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"54\">{it.pic}</text>\n      <text x={c.x + CW / 2} y={c.y + 88} textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\">{it.name}</text>\n      {Array.from({ length: it.price }, (_, k) => { const r = ringAt(i, k); return (\n        <circle key={k} cx={r.x} cy={r.y} r=\"17\" fill=\"none\" stroke=\"#64748b\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />); })}\n    </g>;\n  };\n\n  const coinPic = coin => {\n    const p = coinPos(coin);\n    return <g key={coin} id={'coin-' + (coin + 1)} transform={`translate(${p.x}, ${p.y})`}\n      style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(coin, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>\n      <circle r=\"23\" fill=\"transparent\" />\n      <circle r={p.r} fill=\"#facc15\" stroke=\"#a16207\" strokeWidth=\"2.5\" />\n      <circle r={p.r - 6} fill=\"none\" stroke=\"#ca8a04\" strokeWidth=\"1.5\" />\n    </g>;\n  };\n\n  const order = Array.from({ length: COINS }, (_, k) => k).sort((a, b) => (drag && drag.coin === a ? 1 : drag && drag.coin === b ? -1 : 0));\n\n  return (\n    <Panel title=\"Five Coins\" caption=\"Drag a coin onto a thing to pay for it. Drag it back up to the purse to take it back.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {/* where we are */}\n        <rect x=\"20\" y={TOP} width=\"320\" height={TOP_H} rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {wherePic()}\n        {hookPic()}\n        {/* purse */}\n        <g id=\"purse\">\n          <rect x=\"360\" y={TOP} width=\"300\" height={TOP_H} rx=\"18\" fill=\"#7c2d12\" stroke=\"#431407\" strokeWidth=\"3\" />\n          <path d={`M 470 ${TOP} Q 510 ${TOP - 12} 550 ${TOP}`} fill=\"none\" stroke=\"#9a3412\" strokeWidth=\"5\" />\n        </g>\n        {items.map(card)}\n        {order.map(coinPic)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "place": "lunch time: an empty plate on the table",
+    "where": [
+     "🍽️",
+     "🕛"
+    ],
+    "items": [
+     {
+      "id": "car",
+      "pic": "🚗",
+      "name": "toy car",
+      "price": 3,
+      "need": false,
+      "liked": true
+     },
+     {
+      "id": "sandwich",
+      "pic": "🥪",
+      "name": "sandwich",
+      "price": 3,
+      "need": true,
+      "liked": false
+     }
+    ]
+   },
+   "ask": "It is lunch time and your tummy is rumbling. Put your coins on what you need. How many of these things do you need to buy?",
+   "goal": "Three coins are on the sandwich and none on the toy car.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#coin-1",
+     "to": "#thing-sandwich"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-2",
+     "to": "#thing-sandwich"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-3",
+     "to": "#thing-sandwich"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#coin-1",
+     "to": "#thing-car"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-2",
+     "to": "#thing-car"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-3",
+     "to": "#thing-car"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-4",
+     "to": "#thing-sandwich"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-5",
+     "to": "#thing-sandwich"
+    }
+   ],
+   "scene": {
+    "place": "lunch time: an empty plate on the table",
+    "coinsInPurse": 5,
+    "shelf": [
+     "toy car: costs 3 coins, 0 paid",
+     "sandwich: costs 3 coins, 0 paid"
+    ]
+   },
+   "proofScene": {
+    "place": "lunch time: an empty plate on the table",
+    "coinsInPurse": 2,
+    "shelf": [
+     "toy car: costs 3 coins, 0 paid",
+     "sandwich: costs 3 coins, 3 paid"
+    ]
+   },
+   "missScene": {
+    "place": "lunch time: an empty plate on the table",
+    "coinsInPurse": 0,
+    "shelf": [
+     "toy car: costs 3 coins, 3 paid",
+     "sandwich: costs 3 coins, 2 paid"
+    ]
+   },
+   "spoken": {
+    "answer": 1,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "counts the things I like a lot as needs too"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "place": "snow is falling outside; the coat hook by the door is empty",
+    "where": [
+     "🌨️"
+    ],
+    "hook": 0,
+    "items": [
+     {
+      "id": "sled",
+      "pic": "🛷",
+      "name": "sled",
+      "price": 2,
+      "need": false,
+      "liked": true
+     },
+     {
+      "id": "coat",
+      "pic": "🧥",
+      "name": "coat",
+      "price": 3,
+      "need": true,
+      "liked": false
+     },
+     {
+      "id": "lolly",
+      "pic": "🍭",
+      "name": "lollipop",
+      "price": 1,
+      "need": false,
+      "liked": true
+     },
+     {
+      "id": "mittens",
+      "pic": "🧤",
+      "name": "mittens",
+      "price": 2,
+      "need": true,
+      "liked": false
+     }
+    ]
+   },
+   "ask": "It is snowing, and you are going outside to play. Put your coins on what you need. How many of these things do you need to buy?",
+   "goal": "The coat and the mittens are paid (all five coins) and nothing else has a coin.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#coin-1",
+     "to": "#thing-coat"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-2",
+     "to": "#thing-coat"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-3",
+     "to": "#thing-coat"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-4",
+     "to": "#thing-mittens"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-5",
+     "to": "#thing-mittens"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#coin-1",
+     "to": "#thing-sled"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-2",
+     "to": "#thing-sled"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-3",
+     "to": "#thing-coat"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-4",
+     "to": "#thing-coat"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-5",
+     "to": "#thing-coat"
+    }
+   ],
+   "scene": {
+    "place": "snow is falling outside; the coat hook by the door is empty",
+    "coinsInPurse": 5,
+    "shelf": [
+     "sled: costs 2 coins, 0 paid",
+     "coat: costs 3 coins, 0 paid",
+     "lollipop: costs 1 coin, 0 paid",
+     "mittens: costs 2 coins, 0 paid"
+    ]
+   },
+   "proofScene": {
+    "place": "snow is falling outside; the coat hook by the door is empty",
+    "coinsInPurse": 0,
+    "shelf": [
+     "sled: costs 2 coins, 0 paid",
+     "coat: costs 3 coins, 3 paid",
+     "lollipop: costs 1 coin, 0 paid",
+     "mittens: costs 2 coins, 2 paid"
+    ]
+   },
+   "missScene": {
+    "place": "snow is falling outside; the coat hook by the door is empty",
+    "coinsInPurse": 0,
+    "shelf": [
+     "sled: costs 2 coins, 2 paid",
+     "coat: costs 3 coins, 3 paid",
+     "lollipop: costs 1 coin, 0 paid",
+     "mittens: costs 2 coins, 0 paid"
+    ]
+   },
+   "spoken": {
+    "answer": 2,
+    "misrules": [
+     {
+      "says": 4,
+      "because": "counts the things I like a lot as needs too"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "place": "snow is falling outside; three coats already hang on the coat hook by the door",
+    "where": [
+     "🌨️"
+    ],
+    "hook": 3,
+    "items": [
+     {
+      "id": "sled",
+      "pic": "🛷",
+      "name": "sled",
+      "price": 2,
+      "need": false,
+      "liked": true
+     },
+     {
+      "id": "coat",
+      "pic": "🧥",
+      "name": "coat",
+      "price": 3,
+      "need": false,
+      "liked": false,
+      "owned": true
+     },
+     {
+      "id": "lolly",
+      "pic": "🍭",
+      "name": "lollipop",
+      "price": 1,
+      "need": false,
+      "liked": true
+     },
+     {
+      "id": "mittens",
+      "pic": "🧤",
+      "name": "mittens",
+      "price": 2,
+      "need": true,
+      "liked": false
+     }
+    ]
+   },
+   "ask": "It is snowing, and you are going outside to play. Put your coins on what you need. How many of these things do you need to buy?",
+   "goal": "The mittens are paid and nothing else has a coin; the other three coins stay in the purse.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#coin-1",
+     "to": "#thing-mittens"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-2",
+     "to": "#thing-mittens"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#coin-1",
+     "to": "#thing-mittens"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-2",
+     "to": "#thing-mittens"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-3",
+     "to": "#thing-sled"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-4",
+     "to": "#thing-sled"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-5",
+     "to": "#thing-lolly"
+    }
+   ],
+   "scene": {
+    "place": "snow is falling outside; three coats already hang on the coat hook by the door",
+    "coinsInPurse": 5,
+    "shelf": [
+     "sled: costs 2 coins, 0 paid",
+     "coat: costs 3 coins, 0 paid",
+     "lollipop: costs 1 coin, 0 paid",
+     "mittens: costs 2 coins, 0 paid"
+    ]
+   },
+   "proofScene": {
+    "place": "snow is falling outside; three coats already hang on the coat hook by the door",
+    "coinsInPurse": 3,
+    "shelf": [
+     "sled: costs 2 coins, 0 paid",
+     "coat: costs 3 coins, 0 paid",
+     "lollipop: costs 1 coin, 0 paid",
+     "mittens: costs 2 coins, 2 paid"
+    ]
+   },
+   "missScene": {
+    "place": "snow is falling outside; three coats already hang on the coat hook by the door",
+    "coinsInPurse": 0,
+    "shelf": [
+     "sled: costs 2 coins, 2 paid",
+     "coat: costs 3 coins, 0 paid",
+     "lollipop: costs 1 coin, 1 paid",
+     "mittens: costs 2 coins, 2 paid"
+    ]
+   },
+   "spoken": {
+    "answer": 1,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "counts the things I like a lot as needs too"
+     },
+     {
+      "says": 2,
+      "because": "counts a coat as a need to buy even though three coats already hang on the hook"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "place": "a hot, sunny day on a long walk up a hill",
+    "where": [
+     "☀️",
+     "⛰️"
+    ],
+    "items": [
+     {
+      "id": "kite",
+      "pic": "🪁",
+      "name": "kite",
+      "price": 2,
+      "need": false,
+      "liked": true
+     },
+     {
+      "id": "icecream",
+      "pic": "🍦",
+      "name": "ice cream",
+      "price": 1,
+      "need": false,
+      "liked": true
+     },
+     {
+      "id": "water",
+      "pic": "💧",
+      "name": "water",
+      "price": 2,
+      "need": true,
+      "liked": false
+     },
+     {
+      "id": "balloon",
+      "pic": "🎈",
+      "name": "balloon",
+      "price": 1,
+      "need": false,
+      "liked": true
+     }
+    ]
+   },
+   "ask": "It is a hot, sunny day, and you are going on a long walk. Put your coins on what you need. How many of these things do you need to buy?",
+   "goal": "The water is paid and nothing else has a coin; the other three coins stay in the purse.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#coin-1",
+     "to": "#thing-water"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-2",
+     "to": "#thing-water"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#coin-1",
+     "to": "#thing-water"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-2",
+     "to": "#thing-water"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-3",
+     "to": "#thing-icecream"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-4",
+     "to": "#thing-kite"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-5",
+     "to": "#thing-kite"
+    }
+   ],
+   "scene": {
+    "place": "a hot, sunny day on a long walk up a hill",
+    "coinsInPurse": 5,
+    "shelf": [
+     "kite: costs 2 coins, 0 paid",
+     "ice cream: costs 1 coin, 0 paid",
+     "water: costs 2 coins, 0 paid",
+     "balloon: costs 1 coin, 0 paid"
+    ]
+   },
+   "proofScene": {
+    "place": "a hot, sunny day on a long walk up a hill",
+    "coinsInPurse": 3,
+    "shelf": [
+     "kite: costs 2 coins, 0 paid",
+     "ice cream: costs 1 coin, 0 paid",
+     "water: costs 2 coins, 2 paid",
+     "balloon: costs 1 coin, 0 paid"
+    ]
+   },
+   "missScene": {
+    "place": "a hot, sunny day on a long walk up a hill",
+    "coinsInPurse": 0,
+    "shelf": [
+     "kite: costs 2 coins, 2 paid",
+     "ice cream: costs 1 coin, 1 paid",
+     "water: costs 2 coins, 2 paid",
+     "balloon: costs 1 coin, 0 paid"
+    ]
+   },
+   "spoken": {
+    "answer": 1,
+    "misrules": [
+     {
+      "says": 4,
+      "because": "counts the things I like a lot as needs too"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "place": "a boat trip out on deep water",
+    "where": [
+     "⛵",
+     "🌊"
+    ],
+    "items": [
+     {
+      "id": "robot",
+      "pic": "🤖",
+      "name": "toy robot",
+      "price": 2,
+      "need": false,
+      "liked": true
+     },
+     {
+      "id": "vest",
+      "pic": "🦺",
+      "name": "life jacket",
+      "price": 2,
+      "need": true,
+      "liked": false
+     },
+     {
+      "id": "candy",
+      "pic": "🍬",
+      "name": "candy",
+      "price": 1,
+      "need": false,
+      "liked": true
+     },
+     {
+      "id": "water",
+      "pic": "💧",
+      "name": "water",
+      "price": 1,
+      "need": true,
+      "liked": false
+     },
+     {
+      "id": "ball",
+      "pic": "🏐",
+      "name": "beach ball",
+      "price": 2,
+      "need": false,
+      "liked": true
+     },
+     {
+      "id": "sandwich",
+      "pic": "🥪",
+      "name": "sandwich",
+      "price": 2,
+      "need": true,
+      "liked": false
+     }
+    ]
+   },
+   "ask": "You are going on a boat trip all day. Put your coins on what you need. How many of these things do you need to buy?",
+   "goal": "The life jacket, the water and the sandwich are paid (all five coins) and nothing else has a coin.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#coin-1",
+     "to": "#thing-vest"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-2",
+     "to": "#thing-vest"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-3",
+     "to": "#thing-water",
+     "shot": "jacket-and-water"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-4",
+     "to": "#thing-sandwich"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-5",
+     "to": "#thing-sandwich"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#coin-1",
+     "to": "#thing-vest"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-2",
+     "to": "#thing-vest"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-3",
+     "to": "#thing-water"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-4",
+     "to": "#thing-robot"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-5",
+     "to": "#thing-robot"
+    }
+   ],
+   "scene": {
+    "place": "a boat trip out on deep water",
+    "coinsInPurse": 5,
+    "shelf": [
+     "toy robot: costs 2 coins, 0 paid",
+     "life jacket: costs 2 coins, 0 paid",
+     "candy: costs 1 coin, 0 paid",
+     "water: costs 1 coin, 0 paid",
+     "beach ball: costs 2 coins, 0 paid",
+     "sandwich: costs 2 coins, 0 paid"
+    ]
+   },
+   "proofScene": {
+    "place": "a boat trip out on deep water",
+    "coinsInPurse": 0,
+    "shelf": [
+     "toy robot: costs 2 coins, 0 paid",
+     "life jacket: costs 2 coins, 2 paid",
+     "candy: costs 1 coin, 0 paid",
+     "water: costs 1 coin, 1 paid",
+     "beach ball: costs 2 coins, 0 paid",
+     "sandwich: costs 2 coins, 2 paid"
+    ]
+   },
+   "missScene": {
+    "place": "a boat trip out on deep water",
+    "coinsInPurse": 0,
+    "shelf": [
+     "toy robot: costs 2 coins, 2 paid",
+     "life jacket: costs 2 coins, 2 paid",
+     "candy: costs 1 coin, 0 paid",
+     "water: costs 1 coin, 1 paid",
+     "beach ball: costs 2 coins, 0 paid",
+     "sandwich: costs 2 coins, 0 paid"
+    ]
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 6,
+      "because": "counts the things I like a lot as needs too"
+     }
+    ]
+   }
+  }
+ ]
+}

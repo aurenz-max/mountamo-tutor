@@ -5,7 +5,7 @@ function Display({ params, lumina }) {
   const shape = params?.shape ?? 'dot';
   const showRingCount = params?.showRingCount ?? false;
 
-  const CELL = 34;
+  const CELL = 44;
   const holeSet = useMemo(() => new Set(holes.map(([r, c]) => r + '-' + c)), [holes]);
 
   // Objects fill row by row, skipping the gaps, until there are n of them.
@@ -49,10 +49,8 @@ function Display({ params, lumina }) {
     const r = Math.floor(p.y / CELL);
     const c = Math.floor(p.x / CELL);
     const key = r + '-' + c;
-    if (!objects.has(key)) return null;
-    const dx = p.x - (c + 0.5) * CELL;
-    const dy = p.y - (r + 0.5) * CELL;
-    return Math.sqrt(dx * dx + dy * dy) <= CELL * 0.46 ? key : null;
+    // The whole cell is the hit area: a stroke that passes over an object takes it, so a wobble cannot make a 9.
+    return objects.has(key) ? key : null;
   };
   const ringOf = (key) => ringsRef.current.findIndex((ring) => ring.includes(key));
 

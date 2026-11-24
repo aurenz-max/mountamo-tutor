@@ -27,7 +27,7 @@ function Display({ params, lumina }) {
   const WHY = {
     triangle: ['counted only the triangle that points up with equal sides; a turned, thin or wide one was not a triangle to them', 'counted shapes that only nearly look like triangles: an open one or one with a curved side'],
     square: ['called a turned square a diamond, so counted only the squares sitting flat', 'called every diamond a square, the slanted one with no square corners too'],
-    hexagon: ['counted only the hexagon sitting flat with equal sides; a turned, small or stretched one was not a hexagon to them', 'counted every shape with many sides: the five-sided and eight-sided ones too'],
+    hexagon: ['counted only the hexagon sitting flat with equal sides; a turned, small or stretched one was not a hexagon to them', 'counted every shape with many sides: the five-sided one too'],
   }[target] || [];
 
   useEffect(() => {

@@ -1,10 +1,10 @@
 function Display({ params, lumina }) {
-  const ribbon = params?.ribbon ?? 320;
+  const ribbon = params?.ribbon ?? 480;
   const laid = params?.laid ?? [];
   const tray = params?.tray ?? ['block'];
-  const WIDTH = { block: 80, clip: 40 };
+  const WIDTH = { block: 120, clip: 60 };
   const NAME = { block: 'block', clip: 'clip' };
-  const SNAP = 16;
+  const SNAP = 24;
   const ORIGIN = 24;
 
   const [units, setUnits] = useState(() => laid.map((u, i) => ({ id: 'unit-' + i, kind: u.kind, x: u.x })));
@@ -86,8 +86,8 @@ function Display({ params, lumina }) {
   const pressDigit = (c) => setTyped((t) => (t.length < 2 ? t + c : t));
   const erase = () => setTyped((t) => t.slice(0, -1));
 
-  const Unit = ({ kind, h }) => {
-    const w = WIDTH[kind];
+  const Unit = ({ kind, h, scale = 1 }) => {
+    const w = WIDTH[kind] * scale;
     if (kind === 'block') {
       return <div style={{ width: w - 2, height: h, boxSizing: 'border-box', borderRadius: 7, background: '#3b82f6', border: '2px solid #bfdbfe' }} />;
     }
@@ -127,7 +127,7 @@ function Display({ params, lumina }) {
           <div style={{ display: 'flex', gap: 10 }}>
             {tray.map((kind) => (
               <button key={kind} id={'add-' + kind} type="button" onClick={() => add(kind)} style={{ width: 116, height: 76, borderRadius: 12, border: '1px solid #475569', background: '#1e293b', color: '#cbd5e1', fontSize: 15, fontWeight: 600, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4, cursor: 'pointer' }}>
-                <Unit kind={kind} h={32} />
+                <Unit kind={kind} h={32} scale={0.66} />
                 <span>Add a {NAME[kind]}</span>
               </button>
             ))}

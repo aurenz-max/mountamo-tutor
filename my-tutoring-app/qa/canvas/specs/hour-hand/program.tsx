@@ -11,6 +11,8 @@ function Display({ params, lumina }) {
   };
   const start = parse(params.start, 240), target = parse(params.target, 270);
   const oldClock = params.oldClock === true || params.oldClock === 'true';
+  // How many minutes before the old clock's time still match it (the short hand past the hour, not yet at the next).
+  const early = Number.isFinite(Number(params.early)) ? Number(params.early) : 5;
   const DAY = 720, mod = (v, n) => ((v % n) + n) % n;
 
   const [total, setTotal] = useState(start);
@@ -34,8 +36,8 @@ function Display({ params, lumina }) {
 
   const shown = Math.round(total);
   useEffect(() => {
-    const diff = Math.abs(mod(shown - target + DAY / 2, DAY) - DAY / 2);
-    lumina.goal(!held && (oldClock ? diff <= 5 : diff === 0));
+    const delta = mod(shown - target + DAY / 2, DAY) - DAY / 2;
+    lumina.goal(!held && (oldClock ? delta >= -early && delta <= 5 : delta === 0));
     const handFacts = (t) => {
       const min = mod(t, 60), h = Math.floor(mod(t, DAY) / 60);
       return min === 0 ? { shortHandOn: hourName(h) } : { shortHandBetween: [hourName(h), hourName(mod(h + 1, 12))] };

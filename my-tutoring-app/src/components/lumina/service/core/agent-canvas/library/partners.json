@@ -1,0 +1,762 @@
+{
+ "id": "partners",
+ "title": "Partner Frame",
+ "serves": {
+  "grades": [
+   "2"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "sort",
+   "count"
+  ],
+  "mechanism": "even means every one has a partner",
+  "summary": "The learner puts counters into partner pairs on a frame, which shows that a number is even when every counter has a partner."
+ },
+ "request": {
+  "topic": "Even and odd numbers",
+  "grade": "grade 2",
+  "objective": "Determine whether a group of objects (up to 20, and tens and ones beyond) has an odd or even number of members by pairing objects: a number is even when every one has a partner (2.OA.C.3)."
+ },
+ "source": "// Partners (2.OA.C.3): a number is even when every one has a partner. A tray of counters scattered loose (not in\n// rows, so the tray does not pair them) and a partner frame: columns of two seats, more columns than any build needs,\n// and one round spot on its own. The child drags each counter into a seat or onto the spot. Check judges the pairing:\n// nothing left on the tray, every column of the frame full or empty, and so at most one counter alone on the spot.\n// The child says \"even\" or \"odd\". The misrules are computed per number: judging by the tens digit (12 is odd because\n// of the 1, 21 is even because of the 2) or \"big numbers are odd\". The transfer (params.tens): the number comes as\n// ten-sticks and single cubes; a ten-stick dropped in the frame lays itself out as five full columns, so the child\n// sees every ten pair up and only the single cubes decide.\nfunction Display({ params, lumina }) {\n  const tens = Math.max(0, Number(params.tens) || 0);\n  const sticks = tens > 0;\n  const ones = sticks ? Math.max(0, Number(params.ones) || 0) : 0;\n  const n = sticks ? tens * 10 + ones : Math.max(1, Number(params.n) || 6);\n  const loose = sticks ? ones : n;\n  const cols = Math.max(Math.ceil(n / 2) + 1, Number(params.cols) || Math.ceil(n / 2) + 2);\n  const seed = Number(params.seed) || 1;\n\n  const [pos, setPos] = useState(() => Array.from({ length: loose }, () => ({ w: 'tray' })));\n  const [stickCol, setStickCol] = useState(() => Array.from({ length: tens }, () => -1));\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  // Seats taken: 'c<i>' for a counter or cube, 's<i>' for a cube of a placed ten-stick.\n  const occ = {};\n  stickCol.forEach((c0, i) => { if (c0 >= 0) for (let k = 0; k < 5; k++) { occ[(c0 + k) + '-0'] = 's' + i; occ[(c0 + k) + '-1'] = 's' + i; } });\n  pos.forEach((p, i) => { if (p.w === 'slot') occ[p.c + '-' + p.r] = 'c' + i; });\n  const colCount = c => (occ[c + '-0'] ? 1 : 0) + (occ[c + '-1'] ? 1 : 0);\n  let full = 0, half = 0;\n  for (let c = 0; c < cols; c++) { const k = colCount(c); if (k === 2) full++; else if (k === 1) half++; }\n  const onTray = pos.filter(p => p.w === 'tray').length;\n  const sticksOnTray = stickCol.filter(c => c < 0).length;\n  const spotTaken = pos.findIndex(p => p.w === 'spot');\n\n  useEffect(() => {\n    const key = n % 2 ? 'odd' : 'even';\n    const cands = [];\n    if (n >= 10) {\n      const t = Math.floor(n / 10) % 10;\n      cands.push({ says: t % 2 ? 'odd' : 'even', because: 'judged by the tens digit, ' + t + ', not by whether every one has a partner' });\n      cands.push({ says: 'odd', because: 'thought a big number must be odd' });\n    }\n    const misrules = [];\n    cands.forEach(m => { if (m.says !== key && !misrules.some(x => x.says === m.says)) misrules.push(m); });\n    lumina.answer(key, misrules, ['even', 'odd']);\n  }, []);\n\n  useEffect(() => {\n    lumina.goal(onTray === 0 && sticksOnTray === 0 && half === 0);\n    lumina.scene({\n      number: n,\n      madeOf: sticks ? tens + ' ten-sticks and ' + (ones ? ones + ' single cube' + (ones > 1 ? 's' : '') : 'no single cubes') : n + ' counters',\n      partnerFrame: cols + ' columns of two seats, more than needed, and one round spot on its own',\n      stillOnTray: sticks ? sticksOnTray + ' ten-sticks, ' + onTray + ' single cubes' : onTray + ' counters',\n      fullColumnsInFrame: full,\n      columnsWithOneSeatEmpty: half,\n      onTheSpotAlone: spotTaken >= 0 ? (sticks ? 'one cube' : 'one counter') : 'nothing',\n    });\n  }, [pos, stickCol]);\n\n  // Geometry, in viewBox units.\n  const R = 22, COLW = sticks ? 34 : 56, CUBE = 26;\n  const trayTop = 14;\n  const rows = sticks ? 0 : Math.ceil((n + 3) / 7);\n  const trayH = sticks ? Math.max(tens * 54, 64) + 34 : rows * 64 + 22;\n  const frameTop = trayTop + trayH + 22;\n  const rowY = sticks ? [30, 64] : [36, 96];\n  const frameH = sticks ? 94 : 132;\n  const frameW = cols * COLW + 20;\n  const SPOT_R = 28, GAP = sticks ? 26 : 36;\n  const frameX = Math.round((680 - (frameW + GAP + SPOT_R * 2)) / 2);\n  const spot = { x: frameX + frameW + GAP + SPOT_R, y: frameTop + frameH / 2 };\n  const H = frameTop + frameH + 16;\n  const seat = (c, r) => ({ x: frameX + 10 + c * COLW + COLW / 2, y: frameTop + rowY[r] });\n\n  // A loose scatter on the tray: n of the tray's cells, shuffled by the number and a seed, each nudged off its cell.\n  const trayAt = (() => {\n    let s = (n * 7919 + seed * 104729) % 2147483647 || 1;\n    const rnd = () => (s = (s * 48271) % 2147483647) / 2147483647;\n    if (sticks) return Array.from({ length: loose }, (_, k) => ({ x: 470 + k * 64, y: trayTop + 46 + (k % 2) * 40 }));\n    const cells = [];\n    for (let r = 0; r < rows; r++) for (let c = 0; c < 7; c++) cells.push({ x: 140 + c * 76, y: trayTop + 42 + r * 64 });\n    for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = cells[i]; cells[i] = cells[j]; cells[j] = t; }\n    return cells.slice(0, loose).map(p => ({ x: p.x + Math.round((rnd() - 0.5) * 18), y: p.y + Math.round((rnd() - 0.5) * 12) }));\n  })();\n  const stickHome = i => ({ x: 110, y: trayTop + 20 + i * 54 });\n\n  const inFrame = p => p.x >= frameX - 10 && p.x <= frameX + frameW + 10 && p.y >= frameTop - 10 && p.y <= frameTop + frameH + 10;\n  const onSpot = p => Math.hypot(p.x - spot.x, p.y - spot.y) <= SPOT_R + 22;\n\n  const grab = (id, e) => {\n    e.stopPropagation();\n    e.currentTarget.setPointerCapture(e.pointerId);\n    const p = svgPoint(svgRef.current, e);\n    setDrag({ id, x: p.x, y: p.y });\n  };\n  const move = e => { if (drag) { const p = svgPoint(svgRef.current, e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : d)); } };\n  const drop = e => {\n    if (!drag) return;\n    const p = svgPoint(svgRef.current, e), id = drag.id;\n    setDrag(null);\n    if (id.startsWith('stick-')) {\n      const i = Number(id.slice(6));\n      if (!inFrame(p)) { setStickCol(a => a.map((v, k) => (k === i ? -1 : v))); return; }\n      // The stick lays itself out in the free block of five columns nearest the drop: blocks start at columns 0, 5,\n      // 10, so sticks tile the frame without gaps. If no aligned block is free (a cube sits in each), any free run of\n      // five nearest the drop. If none is free, it goes back to the tray.\n      const want = (p.x - frameX - 10) / COLW - 2.5;\n      const freeCol = c => [0, 1].every(r => !occ[c + '-' + r] || occ[c + '-' + r] === 's' + i);\n      const nearestRun = step => {\n        let best = -1, bd = 1e9;\n        for (let c0 = 0; c0 + 5 <= cols; c0 += step) {\n          let ok = true;\n          for (let k = 0; k < 5; k++) if (!freeCol(c0 + k)) ok = false;\n          if (ok && Math.abs(c0 - want) < bd) { bd = Math.abs(c0 - want); best = c0; }\n        }\n        return best;\n      };\n      let s0 = nearestRun(5);\n      if (s0 < 0) s0 = nearestRun(1);\n      setStickCol(a => a.map((v, k) => (k === i ? s0 : v)));\n      return;\n    }\n    const i = Number(id.slice(8));\n    const mine = 'c' + i;\n    if (inFrame(p)) {\n      let best = null, bd = 1e9;\n      for (let c = 0; c < cols; c++) for (let r = 0; r < 2; r++) {\n        const o = occ[c + '-' + r];\n        if (o && o !== mine) continue;\n        const s = seat(c, r), d = Math.hypot(s.x - p.x, s.y - p.y);\n        if (d < bd) { bd = d; best = { w: 'slot', c, r }; }\n      }\n      setPos(a => a.map((v, k) => (k === i ? best || { w: 'tray' } : v)));\n    } else if (onSpot(p) && (spotTaken < 0 || spotTaken === i)) {\n      setPos(a => a.map((v, k) => (k === i ? { w: 'spot' } : v)));\n    } else {\n      setPos(a => a.map((v, k) => (k === i ? { w: 'tray' } : v)));\n    }\n  };\n\n  const counterAt = i => {\n    const id = 'counter-' + i;\n    if (drag && drag.id === id) return { x: drag.x, y: drag.y };\n    const p = pos[i];\n    return p.w === 'slot' ? seat(p.c, p.r) : p.w === 'spot' ? spot : trayAt[i];\n  };\n  const counter = i => {\n    const id = 'counter-' + i, { x, y } = counterAt(i);\n    return (\n      <g key={id} id={id} transform={'translate(' + x + ' ' + y + ')'} onPointerDown={e => grab(id, e)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>\n        {sticks ? (\n          <g>\n            <rect x=\"-22\" y=\"-22\" width=\"44\" height=\"44\" fill=\"transparent\" />\n            <rect x={-CUBE / 2} y={-CUBE / 2} width={CUBE} height={CUBE} rx=\"4\" fill=\"#fbbf24\" stroke=\"#92400e\" strokeWidth=\"2\" />\n          </g>\n        ) : (\n          <g>\n            <circle r={R} fill=\"#f472b6\" stroke=\"#64748b\" strokeWidth=\"2\" />\n            <circle r={R - 9} fill=\"none\" stroke=\"#fbcfe8\" strokeWidth=\"2\" opacity=\"0.6\" />\n          </g>\n        )}\n      </g>\n    );\n  };\n  const stickCubes = (x, y) => Array.from({ length: 10 }, (_, k) => (\n    <rect key={k} x={x + k * (CUBE + 1)} y={y} width={CUBE} height={CUBE} rx=\"3\" fill=\"#fbbf24\" stroke=\"#92400e\" strokeWidth=\"2\" />\n  ));\n  const stick = i => {\n    if (stickCol[i] >= 0) return null;\n    const id = 'stick-' + i, held = drag && drag.id === id;\n    const home = stickHome(i), x = held ? drag.x - 135 : home.x, y = held ? drag.y - 22 : home.y;\n    return (\n      <g key={id} id={id} onPointerDown={e => grab(id, e)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>\n        <rect x={x} y={y} width=\"270\" height=\"44\" fill=\"transparent\" />\n        {stickCubes(x, y + 9)}\n      </g>\n    );\n  };\n  const placedStick = i => {\n    const c0 = stickCol[i];\n    if (c0 < 0) return null;\n    const id = 'stick-' + i;\n    // A placed stick can be picked up again: drag it to other columns, or off the frame to send it back to the tray.\n    if (drag && drag.id === id) {\n      const x = drag.x - 135, y = drag.y - 22;\n      return (\n        <g key={'placed-' + i} id={id} onPointerUp={drop} style={{ cursor: 'grabbing', touchAction: 'none' }}>\n          <rect x={x} y={y} width=\"270\" height=\"44\" fill=\"transparent\" />\n          {stickCubes(x, y + 9)}\n        </g>\n      );\n    }\n    const a = seat(c0, 0), b = seat(c0 + 4, 1);\n    const out = [<rect key=\"hit\" x={a.x - CUBE / 2 - 4} y={a.y - CUBE / 2 - 4} width={b.x - a.x + CUBE + 8} height={b.y - a.y + CUBE + 8} fill=\"transparent\" />];\n    for (let k = 0; k < 5; k++) for (let r = 0; r < 2; r++) {\n      const s = seat(c0 + k, r);\n      out.push(<rect key={k + '-' + r} x={s.x - CUBE / 2} y={s.y - CUBE / 2} width={CUBE} height={CUBE} rx=\"3\" fill=\"#fbbf24\" stroke=\"#92400e\" strokeWidth=\"2\" />);\n    }\n    return <g key={'placed-' + i} id={id} onPointerDown={e => grab(id, e)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>{out}</g>;\n  };\n\n  const heldId = drag ? drag.id : null;\n  const counterIdx = Array.from({ length: loose }, (_, i) => i).filter(i => 'counter-' + i !== heldId);\n  const heldCounter = heldId && heldId.startsWith('counter-') ? Number(heldId.slice(8)) : -1;\n\n  return (\n    <Panel title=\"Partner Frame\" caption={sticks ? 'Drag a ten-stick or a cube into the frame, or a cube onto the round spot.' : 'Drag a counter into a seat in the frame or onto the round spot.'}>\n      <svg ref={svgRef} viewBox={'0 0 680 ' + H} onPointerMove={move} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height={H} fill=\"#0f172a\" />\n        <rect x=\"16\" y={trayTop} width=\"648\" height={trayH} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <text x=\"62\" y={trayTop + trayH / 2 + 14} textAnchor=\"middle\" fontSize=\"40\" fontWeight=\"700\" fill=\"#e2e8f0\">{n}</text>\n\n        <rect id=\"frame\" x={frameX} y={frameTop} width={frameW} height={frameH} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" pointerEvents=\"none\" />\n        {Array.from({ length: cols - 1 }, (_, c) => (\n          <line key={'d' + c} x1={frameX + 10 + (c + 1) * COLW} y1={frameTop + 10} x2={frameX + 10 + (c + 1) * COLW} y2={frameTop + frameH - 10} stroke=\"#334155\" strokeWidth=\"2\" />\n        ))}\n        {Array.from({ length: cols * 2 }, (_, k) => {\n          const c = Math.floor(k / 2), r = k % 2, s = seat(c, r);\n          return sticks\n            ? <rect key={'s' + k} id={'slot-' + c + '-' + r} x={s.x - 14} y={s.y - 14} width=\"28\" height=\"28\" rx=\"4\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"5 4\" pointerEvents=\"none\" />\n            : <circle key={'s' + k} id={'slot-' + c + '-' + r} cx={s.x} cy={s.y} r={R} fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" pointerEvents=\"none\" />;\n        })}\n        <circle id=\"spot\" cx={spot.x} cy={spot.y} r={SPOT_R} fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" pointerEvents=\"none\" />\n\n        {stickCol.map((_, i) => placedStick(i))}\n        {stickCol.map((_, i) => stick(i))}\n        {counterIdx.map(counter)}\n        {heldCounter >= 0 && counter(heldCounter)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "n": 6,
+    "cols": 5,
+    "seed": 3
+   },
+   "ask": "Put the 6 counters in partner pairs. Is 6 even or odd?",
+   "goal": "Three full columns, nothing alone: 6 is even.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#counter-0",
+     "to": "#slot-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-1",
+     "to": "#slot-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-2",
+     "to": "#slot-1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-3",
+     "to": "#slot-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-4",
+     "to": "#slot-2-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-5",
+     "to": "#slot-2-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#counter-0",
+     "to": "#slot-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-1",
+     "to": "#slot-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-2",
+     "to": "#slot-1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-3",
+     "to": "#slot-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-4",
+     "to": "#slot-2-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-5",
+     "to": "#spot"
+    }
+   ],
+   "scene": {
+    "number": 6,
+    "madeOf": "6 counters",
+    "partnerFrame": "5 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "6 counters",
+    "fullColumnsInFrame": 0,
+    "columnsWithOneSeatEmpty": 0,
+    "onTheSpotAlone": "nothing"
+   },
+   "proofScene": {
+    "number": 6,
+    "madeOf": "6 counters",
+    "partnerFrame": "5 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "0 counters",
+    "fullColumnsInFrame": 3,
+    "columnsWithOneSeatEmpty": 0,
+    "onTheSpotAlone": "nothing"
+   },
+   "missScene": {
+    "number": 6,
+    "madeOf": "6 counters",
+    "partnerFrame": "5 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "0 counters",
+    "fullColumnsInFrame": 2,
+    "columnsWithOneSeatEmpty": 1,
+    "onTheSpotAlone": "one counter"
+   },
+   "spoken": {
+    "answer": "even",
+    "choices": [
+     "even",
+     "odd"
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 7,
+    "cols": 6,
+    "seed": 5
+   },
+   "ask": "Now there are 7 counters. Put them in partner pairs. Is 7 even or odd?",
+   "goal": "Three full columns and one counter alone on the spot: 7 is odd.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#counter-0",
+     "to": "#slot-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-1",
+     "to": "#slot-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-2",
+     "to": "#slot-1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-3",
+     "to": "#slot-1-1",
+     "shot": "two-pairs"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-4",
+     "to": "#slot-2-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-5",
+     "to": "#slot-2-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-6",
+     "to": "#spot"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#counter-0",
+     "to": "#slot-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-1",
+     "to": "#slot-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-2",
+     "to": "#slot-1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-3",
+     "to": "#slot-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-4",
+     "to": "#slot-2-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-5",
+     "to": "#slot-2-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-6",
+     "to": "#slot-3-0"
+    }
+   ],
+   "scene": {
+    "number": 7,
+    "madeOf": "7 counters",
+    "partnerFrame": "6 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "7 counters",
+    "fullColumnsInFrame": 0,
+    "columnsWithOneSeatEmpty": 0,
+    "onTheSpotAlone": "nothing"
+   },
+   "proofScene": {
+    "number": 7,
+    "madeOf": "7 counters",
+    "partnerFrame": "6 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "0 counters",
+    "fullColumnsInFrame": 3,
+    "columnsWithOneSeatEmpty": 0,
+    "onTheSpotAlone": "one counter"
+   },
+   "missScene": {
+    "number": 7,
+    "madeOf": "7 counters",
+    "partnerFrame": "6 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "0 counters",
+    "fullColumnsInFrame": 3,
+    "columnsWithOneSeatEmpty": 1,
+    "onTheSpotAlone": "nothing"
+   },
+   "spoken": {
+    "answer": "odd",
+    "choices": [
+     "even",
+     "odd"
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 13,
+    "cols": 9,
+    "seed": 2
+   },
+   "ask": "Put the 13 counters in partner pairs. Is 13 even or odd?",
+   "goal": "Six full columns and one counter alone on the spot: 13 is odd.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#counter-0",
+     "to": "#slot-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-1",
+     "to": "#slot-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-2",
+     "to": "#slot-1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-3",
+     "to": "#slot-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-4",
+     "to": "#slot-2-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-5",
+     "to": "#slot-2-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-6",
+     "to": "#slot-3-0",
+     "shot": "half-built"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-7",
+     "to": "#slot-3-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-8",
+     "to": "#slot-4-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-9",
+     "to": "#slot-4-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-10",
+     "to": "#slot-5-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-11",
+     "to": "#slot-5-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-12",
+     "to": "#spot"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#counter-0",
+     "to": "#slot-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-1",
+     "to": "#slot-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-2",
+     "to": "#slot-1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-3",
+     "to": "#slot-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-4",
+     "to": "#slot-2-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-5",
+     "to": "#slot-2-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-6",
+     "to": "#slot-3-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-7",
+     "to": "#slot-3-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-8",
+     "to": "#slot-4-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-9",
+     "to": "#slot-4-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-10",
+     "to": "#slot-5-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-11",
+     "to": "#slot-5-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-12",
+     "to": "#slot-6-0"
+    }
+   ],
+   "scene": {
+    "number": 13,
+    "madeOf": "13 counters",
+    "partnerFrame": "9 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "13 counters",
+    "fullColumnsInFrame": 0,
+    "columnsWithOneSeatEmpty": 0,
+    "onTheSpotAlone": "nothing"
+   },
+   "proofScene": {
+    "number": 13,
+    "madeOf": "13 counters",
+    "partnerFrame": "9 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "0 counters",
+    "fullColumnsInFrame": 6,
+    "columnsWithOneSeatEmpty": 0,
+    "onTheSpotAlone": "one counter"
+   },
+   "missScene": {
+    "number": 13,
+    "madeOf": "13 counters",
+    "partnerFrame": "9 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "0 counters",
+    "fullColumnsInFrame": 6,
+    "columnsWithOneSeatEmpty": 1,
+    "onTheSpotAlone": "nothing"
+   },
+   "spoken": {
+    "answer": "odd",
+    "choices": [
+     "even",
+     "odd"
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 12,
+    "cols": 8,
+    "seed": 7
+   },
+   "ask": "One counter fewer: 12. Put them in partner pairs. Is 12 even or odd?",
+   "goal": "Six full columns, nothing alone: 12 is even.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#counter-0",
+     "to": "#slot-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-1",
+     "to": "#slot-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-2",
+     "to": "#slot-1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-3",
+     "to": "#slot-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-4",
+     "to": "#slot-2-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-5",
+     "to": "#slot-2-1",
+     "shot": "half-built"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-6",
+     "to": "#slot-3-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-7",
+     "to": "#slot-3-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-8",
+     "to": "#slot-4-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-9",
+     "to": "#slot-4-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-10",
+     "to": "#slot-5-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-11",
+     "to": "#slot-5-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#counter-0",
+     "to": "#slot-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-1",
+     "to": "#slot-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-2",
+     "to": "#slot-1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-3",
+     "to": "#slot-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-4",
+     "to": "#slot-2-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-5",
+     "to": "#slot-2-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-6",
+     "to": "#slot-3-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-7",
+     "to": "#slot-3-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-8",
+     "to": "#slot-4-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-9",
+     "to": "#slot-4-1"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-10",
+     "to": "#slot-5-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-11",
+     "to": "#spot"
+    }
+   ],
+   "scene": {
+    "number": 12,
+    "madeOf": "12 counters",
+    "partnerFrame": "8 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "12 counters",
+    "fullColumnsInFrame": 0,
+    "columnsWithOneSeatEmpty": 0,
+    "onTheSpotAlone": "nothing"
+   },
+   "proofScene": {
+    "number": 12,
+    "madeOf": "12 counters",
+    "partnerFrame": "8 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "0 counters",
+    "fullColumnsInFrame": 6,
+    "columnsWithOneSeatEmpty": 0,
+    "onTheSpotAlone": "nothing"
+   },
+   "missScene": {
+    "number": 12,
+    "madeOf": "12 counters",
+    "partnerFrame": "8 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "0 counters",
+    "fullColumnsInFrame": 5,
+    "columnsWithOneSeatEmpty": 1,
+    "onTheSpotAlone": "one counter"
+   },
+   "spoken": {
+    "answer": "even",
+    "misrules": [
+     {
+      "says": "odd",
+      "because": "judged by the tens digit, 1, not by whether every one has a partner"
+     }
+    ],
+    "choices": [
+     "even",
+     "odd"
+    ]
+   }
+  },
+  {
+   "params": {
+    "tens": 3,
+    "ones": 0,
+    "cols": 16
+   },
+   "ask": "No loose counters this time: 30 comes as ten-sticks. Put 30 in partner pairs. Is 30 even or odd?",
+   "goal": "Three ten-sticks laid out as fifteen full columns, nothing alone: 30 is even.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#stick-0",
+     "to": "#slot-2-0"
+    },
+    {
+     "do": "drag",
+     "target": "#stick-1",
+     "to": "#slot-7-0"
+    },
+    {
+     "do": "drag",
+     "target": "#stick-2",
+     "to": "#slot-12-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#stick-0",
+     "to": "#slot-2-0"
+    },
+    {
+     "do": "drag",
+     "target": "#stick-1",
+     "to": "#slot-7-0"
+    }
+   ],
+   "scene": {
+    "number": 30,
+    "madeOf": "3 ten-sticks and no single cubes",
+    "partnerFrame": "16 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "3 ten-sticks, 0 single cubes",
+    "fullColumnsInFrame": 0,
+    "columnsWithOneSeatEmpty": 0,
+    "onTheSpotAlone": "nothing"
+   },
+   "proofScene": {
+    "number": 30,
+    "madeOf": "3 ten-sticks and no single cubes",
+    "partnerFrame": "16 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "0 ten-sticks, 0 single cubes",
+    "fullColumnsInFrame": 15,
+    "columnsWithOneSeatEmpty": 0,
+    "onTheSpotAlone": "nothing"
+   },
+   "missScene": {
+    "number": 30,
+    "madeOf": "3 ten-sticks and no single cubes",
+    "partnerFrame": "16 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "1 ten-sticks, 0 single cubes",
+    "fullColumnsInFrame": 10,
+    "columnsWithOneSeatEmpty": 0,
+    "onTheSpotAlone": "nothing"
+   },
+   "spoken": {
+    "answer": "even",
+    "misrules": [
+     {
+      "says": "odd",
+      "because": "judged by the tens digit, 3, not by whether every one has a partner"
+     }
+    ],
+    "choices": [
+     "even",
+     "odd"
+    ]
+   }
+  },
+  {
+   "params": {
+    "tens": 2,
+    "ones": 1,
+    "cols": 13
+   },
+   "ask": "21 comes as tens and ones. Put 21 in partner pairs. Is 21 even or odd?",
+   "goal": "Two ten-sticks laid out as ten full columns and the single cube alone on the spot: 21 is odd.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#stick-0",
+     "to": "#slot-2-0"
+    },
+    {
+     "do": "drag",
+     "target": "#stick-1",
+     "to": "#slot-7-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-0",
+     "to": "#spot"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#stick-0",
+     "to": "#slot-2-0"
+    },
+    {
+     "do": "drag",
+     "target": "#stick-1",
+     "to": "#slot-7-0"
+    },
+    {
+     "do": "drag",
+     "target": "#counter-0",
+     "to": "#slot-10-0"
+    }
+   ],
+   "scene": {
+    "number": 21,
+    "madeOf": "2 ten-sticks and 1 single cube",
+    "partnerFrame": "13 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "2 ten-sticks, 1 single cubes",
+    "fullColumnsInFrame": 0,
+    "columnsWithOneSeatEmpty": 0,
+    "onTheSpotAlone": "nothing"
+   },
+   "proofScene": {
+    "number": 21,
+    "madeOf": "2 ten-sticks and 1 single cube",
+    "partnerFrame": "13 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "0 ten-sticks, 0 single cubes",
+    "fullColumnsInFrame": 10,
+    "columnsWithOneSeatEmpty": 0,
+    "onTheSpotAlone": "one cube"
+   },
+   "missScene": {
+    "number": 21,
+    "madeOf": "2 ten-sticks and 1 single cube",
+    "partnerFrame": "13 columns of two seats, more than needed, and one round spot on its own",
+    "stillOnTray": "0 ten-sticks, 0 single cubes",
+    "fullColumnsInFrame": 10,
+    "columnsWithOneSeatEmpty": 1,
+    "onTheSpotAlone": "nothing"
+   },
+   "spoken": {
+    "answer": "odd",
+    "misrules": [
+     {
+      "says": "even",
+      "because": "judged by the tens digit, 2, not by whether every one has a partner"
+     }
+    ],
+    "choices": [
+     "even",
+     "odd"
+    ]
+   }
+  }
+ ]
+}
