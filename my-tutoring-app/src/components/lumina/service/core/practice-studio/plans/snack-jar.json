@@ -1,0 +1,88 @@
+{
+  "id": "snack-jar",
+  "title": "How Many Were Eaten?",
+  "idea": "In a take-from story with the start and what is left known, the amount taken is how far the start is above what is left.",
+  "serves": { "grades": ["1"], "objective": "OPS001-05-d: find the amount taken away in a take-from story where the start and the result are known (12 crackers, some eaten, 5 left), then find a missing start" },
+  "world": {
+    "jar": {
+      "kind": "system",
+      "title": "The snack jar",
+      "parts": [
+        { "id": "start", "label": "Crackers in the jar at the start", "icon": "🫙", "value": "{{s1}}" },
+        { "id": "eaten", "label": "Crackers eaten", "icon": "😋", "value": 0, "min": 0, "max": 12 },
+        { "id": "note", "label": "The note says this many are left", "icon": "📝", "value": "{{n1}}" }
+      ],
+      "rules": [
+        { "id": "left", "label": "Crackers left in the jar", "op": "subtract", "of": ["start", "eaten"] },
+        { "id": "matches", "label": "Matches the note", "op": "equal", "of": ["left", "note"] }
+      ],
+      "scene": "<svg viewBox='0 0 320 90' xmlns='http://www.w3.org/2000/svg'><rect x='0' y='76' width='320' height='14' fill='#78350f'/><rect x='20' y='24' width='60' height='52' rx='8' fill='#bae6fd' opacity='0.35' stroke='#e2e8f0'/><rect x='24' y='16' width='52' height='10' rx='3' fill='#94a3b8'/><g data-bind='start' data-move='0,-2'><circle cx='50' cy='70' r='9' fill='#d97706'/></g><circle cx='38' cy='66' r='8' fill='#d97706'/><circle cx='62' cy='66' r='8' fill='#d97706'/><ellipse cx='250' cy='74' rx='50' ry='6' fill='#cbd5e1' stroke='#64748b'/><text x='250' y='62' font-size='10' fill='#334155' text-anchor='middle'>plate</text><g data-bind='eaten' data-move='13,0'><circle cx='92' cy='68' r='8' fill='#d97706'/></g><g data-bind='matches' data-show='yes'><text x='190' y='20' fill='#34d399' font-size='13' text-anchor='middle'>It matches the note!</text></g><g data-bind='matches' data-show='no'><text x='190' y='20' fill='#f87171' font-size='13' text-anchor='middle'>Not what the note says</text></g></svg>"
+    }
+  },
+  "steps": [
+    {
+      "role": "setup",
+      "draft": {
+        "tier": "easy",
+        "surface": "set",
+        "prompt": "The jar had {{s1}} crackers. Some were eaten. The note says {{n1}} are left. Set how many were eaten.",
+        "board": { "$use": "jar" },
+        "goal": { "left": { "min": "{{n1}}", "max": "{{n1}}" } },
+        "help": { "says": "Here is the jar with one cracker eaten. Count back from there until you reach what the note says.", "add_stimulus": [{ "$use": "jar", "parts": { "eaten": { "value": 1 } }, "run": true }] },
+        "simplify": { "says": "I took some of the crackers out for you.", "board": { "$use": "jar", "parts": { "eaten": { "value": "{{e1_simple}}" } } } },
+        "why": "The child finds the amount taken in a take-from story, with the start and what is left both on the model."
+      }
+    },
+    {
+      "role": "predict",
+      "keyFrom": { "part": "eaten", "rule": "matches" },
+      "draft": {
+        "tier": "medium",
+        "surface": "choose",
+        "prompt": "A new jar had {{s2}} crackers, some were eaten, and the note says {{n2}} are left. Before you set it: how many were eaten?",
+        "stimulus": [{ "$use": "jar", "parts": { "start": { "value": "{{s2}}" }, "note": { "value": "{{n2}}" }, "eaten": { "value": 0, "min": null, "max": null } } }],
+        "options": [
+          { "id": "a", "label": "{{oa}} crackers", "value": "{{oa}}" },
+          { "id": "b", "label": "{{ob}} crackers", "value": "{{ob}}" },
+          { "id": "c", "label": "{{oc}} crackers", "value": "{{oc}}" },
+          { "id": "d", "label": "{{od}} crackers", "value": "{{od}}" }
+        ],
+        "help": { "says": "Here is the jar with one cracker eaten. How far is it from the start down to what the note says?", "add_stimulus": [{ "$use": "jar", "parts": { "start": { "value": "{{s2}}" }, "note": { "value": "{{n2}}" }, "eaten": { "value": 1 } }, "run": true }] },
+        "simplify": { "says": "One of these is out.", "remove_options": ["{{drop}}"] },
+        "why": "The child commits to the amount eaten before running the jar; the wrong options are what is left, the two numbers added, and one off."
+      }
+    },
+    {
+      "role": "test",
+      "draft": {
+        "tier": "medium",
+        "surface": "set",
+        "prompt": "Now run it. The jar had {{s2}} crackers and the note says {{n2}} are left. Set how many were eaten.",
+        "board": { "$use": "jar", "parts": { "start": { "value": "{{s2}}" }, "note": { "value": "{{n2}}" } } },
+        "goal": { "left": { "min": "{{n2}}", "max": "{{n2}}" } },
+        "help": { "says": "Here is the jar with one cracker eaten. How many more come out to match the note?", "add_stimulus": [{ "$use": "jar", "parts": { "start": { "value": "{{s2}}" }, "note": { "value": "{{n2}}" }, "eaten": { "value": 1 } }, "run": true }] },
+        "simplify": { "says": "I took some of the crackers out for you.", "board": { "$use": "jar", "parts": { "start": { "value": "{{s2}}" }, "note": { "value": "{{n2}}" }, "eaten": { "value": "{{e2_simple}}" } } } },
+        "why": "The prediction played out on the same jar: the crackers left line shows whether the chosen amount matches the note."
+      }
+    },
+    {
+      "role": "harder",
+      "draft": {
+        "tier": "hard",
+        "surface": "set",
+        "prompt": "Nobody counted the jar at the start. {{e3}} crackers were eaten, and the note says {{n3}} are left. Set how many crackers were in the jar at the start.",
+        "board": { "$use": "jar", "parts": { "start": { "value": "{{e3}}", "min": "{{e3}}", "max": 20 }, "eaten": { "value": "{{e3}}", "min": null, "max": null }, "note": { "value": "{{n3}}" } } },
+        "goal": { "left": { "min": "{{n3}}", "max": "{{n3}}" } },
+        "help": { "says": "Here is the jar with one more cracker at the start than were eaten. The crackers eaten came out of the start, so the start is more than what is left.", "add_stimulus": [{ "$use": "jar", "parts": { "start": { "value": "{{e3p1}}", "min": "{{e3}}", "max": 20 }, "eaten": { "value": "{{e3}}", "min": null, "max": null }, "note": { "value": "{{n3}}" } }, "run": true }] },
+        "simplify": { "says": "I put some crackers back in the jar for you.", "board": { "$use": "jar", "parts": { "start": { "value": "{{st3_simple}}", "min": "{{e3}}", "max": 20 }, "eaten": { "value": "{{e3}}", "min": null, "max": null }, "note": { "value": "{{n3}}" } } } },
+        "why": "A new unknown on the same jar: the start is missing, so taking away is undone by putting the eaten crackers back on top of what is left."
+      }
+    }
+  ],
+  "problems": [
+    { "s1": 9, "n1": 6, "e1_simple": 2, "s2": 12, "n2": 5, "oa": 5, "ob": 7, "oc": 17, "od": 6, "drop": "c", "e2_simple": 5, "e3": 4, "e3p1": 5, "n3": 6, "st3_simple": 8 },
+    { "s1": 10, "n1": 0, "e1_simple": 8, "s2": 9, "n2": 7, "oa": 16, "ob": 7, "oc": 3, "od": 2, "drop": "a", "e2_simple": 1, "e3": 5, "e3p1": 6, "n3": 3, "st3_simple": 7 },
+    { "s1": 7, "n1": 3, "e1_simple": 2, "s2": 13, "n2": 4, "oa": 9, "ob": 4, "oc": 10, "od": 17, "drop": "d", "e2_simple": 7, "e3": 6, "e3p1": 7, "n3": 9, "st3_simple": 13 },
+    { "s1": 6, "n1": 1, "e1_simple": 3, "s2": 11, "n2": 5, "oa": 7, "ob": 16, "oc": 5, "od": 6, "drop": "b", "e2_simple": 4, "e3": 2, "e3p1": 3, "n3": 9, "st3_simple": 9 }
+  ]
+}

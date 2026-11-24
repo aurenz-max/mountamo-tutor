@@ -1,0 +1,82 @@
+{
+  "id": "ten-more-blocks",
+  "title": "Ten More, Ten Less",
+  "idea": "Ten more or ten less changes the tens by one and leaves the ones as they were.",
+  "serves": { "grades": ["1"], "objective": "NBT001-06: find 10 more or 10 less than a two-digit number without counting by ones, and see that only the tens change" },
+  "world": {
+    "start": { "kind": "base_ten", "hundreds": 0, "tens": "{{t1}}", "ones": "{{o1}}" },
+    "build": { "kind": "base_ten", "hundreds": 0, "tens": 0, "ones": 1 }
+  },
+  "steps": [
+    {
+      "role": "setup",
+      "draft": {
+        "tier": "easy",
+        "surface": "set",
+        "prompt": "The blocks at the top show {{n1}}. Build ten more than {{n1}} with your blocks.",
+        "stimulus": [{ "$use": "start" }],
+        "board": { "$use": "build" },
+        "controls": [{ "field": "tens", "min": 0, "max": 9 }, { "field": "ones", "min": 0, "max": 9 }],
+        "goal": { "value": "{{g1}}" },
+        "help": { "says": "Look at the rods. Each rod is ten, so ten more is one more rod. Count how many rods and loose ones there are.", "add_stimulus": [{ "$use": "start", "highlight": "tens" }] },
+        "simplify": { "says": "I put out some of the blocks for you.", "board": { "$use": "build", "tens": "{{st_t}}", "ones": "{{st_o}}" } },
+        "why": "The child builds the number ten more than one they can see, so the change in the rods is in front of them."
+      }
+    },
+    {
+      "role": "predict",
+      "draft": {
+        "tier": "medium",
+        "surface": "choose",
+        "prompt": "These blocks show {{n2}}. Before you build it: which number is ten more than {{n2}}?",
+        "stimulus": [{ "$use": "start", "tens": "{{t2}}", "ones": "{{o2}}" }],
+        "options": [
+          { "id": "a", "label": "{{oa}}" },
+          { "id": "b", "label": "{{ob}}" },
+          { "id": "c", "label": "{{oc}}" },
+          { "id": "d", "label": "{{od}}" }
+        ],
+        "key": "{{key}}",
+        "help": { "says": "Each rod is ten. Ten more is one more rod, and the loose ones stay as they are.", "add_stimulus": [{ "$use": "start", "tens": "{{t2}}", "ones": "{{o2}}", "highlight": "tens" }] },
+        "simplify": { "says": "One of these is out.", "remove_options": ["{{drop}}"] },
+        "why": "The child commits to ten more before building; the wrong options are one more, ten and one more, and ten less."
+      }
+    },
+    {
+      "role": "test",
+      "draft": {
+        "tier": "medium",
+        "surface": "set",
+        "prompt": "Now build it. Build ten more than {{n2}}.",
+        "stimulus": [{ "$use": "start", "tens": "{{t2}}", "ones": "{{o2}}" }],
+        "board": { "$use": "build" },
+        "controls": [{ "field": "tens", "min": 0, "max": 9 }, { "field": "ones", "min": 0, "max": 9 }],
+        "goal": { "value": "{{g2}}" },
+        "help": { "says": "Each rod is ten. Copy the blocks at the top, then add one more rod.", "add_stimulus": [{ "$use": "start", "tens": "{{t2}}", "ones": "{{o2}}", "highlight": "tens" }] },
+        "simplify": { "says": "I put out some of the blocks for you.", "board": { "$use": "build", "tens": "{{ts_t}}", "ones": "{{ts_o}}" } },
+        "why": "The prediction played out: the child builds the number and sees which digit moved."
+      }
+    },
+    {
+      "role": "harder",
+      "draft": {
+        "tier": "hard",
+        "surface": "set",
+        "prompt": "These blocks show {{n3}}. Build ten less than {{n3}}.",
+        "stimulus": [{ "$use": "start", "tens": "{{t3}}", "ones": "{{o3}}" }],
+        "board": { "$use": "build" },
+        "controls": [{ "field": "tens", "min": 0, "max": 9 }, { "field": "ones", "min": 0, "max": 9 }],
+        "goal": { "value": "{{g3}}" },
+        "help": { "says": "Each rod is ten. Ten less is one rod taken away, and the loose ones stay as they are.", "add_stimulus": [{ "$use": "start", "tens": "{{t3}}", "ones": "{{o3}}", "highlight": "tens" }] },
+        "simplify": { "says": "I put out some of the blocks for you.", "board": { "$use": "build", "tens": "{{h_t}}", "ones": "{{h_o}}" } },
+        "why": "The other way on the same blocks: ten less takes a rod away, on numbers where counting back by ones lands in the wrong place (a teen number, or no loose ones)."
+      }
+    }
+  ],
+  "problems": [
+    { "n1": 34, "t1": 3, "o1": 4, "g1": 44, "st_t": 4, "st_o": 0, "n2": 58, "t2": 5, "o2": 8, "g2": 68, "oa": "59", "ob": "68", "oc": "69", "od": "48", "key": "b", "drop": "c", "ts_t": 6, "ts_o": 5, "n3": 17, "t3": 1, "o3": 7, "g3": 7, "h_t": 0, "h_o": 4 },
+    { "n1": 26, "t1": 2, "o1": 6, "g1": 36, "st_t": 3, "st_o": 3, "n2": 71, "t2": 7, "o2": 1, "g2": 81, "oa": "81", "ob": "72", "oc": "82", "od": "61", "key": "a", "drop": "c", "ts_t": 7, "ts_o": 1, "n3": 40, "t3": 4, "o3": 0, "g3": 30, "h_t": 2, "h_o": 0 },
+    { "n1": 45, "t1": 4, "o1": 5, "g1": 55, "st_t": 5, "st_o": 0, "n2": 39, "t2": 3, "o2": 9, "g2": 49, "oa": "40", "ob": "29", "oc": "49", "od": "50", "key": "c", "drop": "d", "ts_t": 4, "ts_o": 5, "n3": 62, "t3": 6, "o3": 2, "g3": 52, "h_t": 5, "h_o": 0 },
+    { "n1": 53, "t1": 5, "o1": 3, "g1": 63, "st_t": 6, "st_o": 0, "n2": 80, "t2": 8, "o2": 0, "g2": 90, "oa": "81", "ob": "70", "oc": "91", "od": "90", "key": "d", "drop": "c", "ts_t": 8, "ts_o": 0, "n3": 19, "t3": 1, "o3": 9, "g3": 9, "h_t": 0, "h_o": 6 }
+  ]
+}

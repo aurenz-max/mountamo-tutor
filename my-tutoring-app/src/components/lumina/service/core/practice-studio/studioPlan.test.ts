@@ -41,5 +41,11 @@ describe('studio plans (the gate every plan passes)', () => {
     expect(keysOf('save-for-it')).toEqual(['5 weeks', '3 weeks', '6 weeks', '4 weeks']);
     expect(keysOf('pattern-steps')).toEqual(['Step 6', 'Step 7', 'Step 5', 'Step 3']);
     expect(keysOf('rain-graph')).toEqual(['7 inches', '9 inches', '4 inches', '8 inches']);
+    // bus-stop: the change, never the count or the sum, which sit among the options.
+    expect(keysOf('bus-stop')).toEqual(['4 riders', '7 riders', '2 riders', '5 riders']);
+    expect(keysOf('snack-jar')).toEqual(['7 crackers', '2 crackers', '9 crackers', '6 crackers']);
+    expect(keysOf('sticker-compare')).toEqual(['8 stickers', '13 stickers', '11 stickers', '9 stickers']);
+    // ten-more-blocks: a hand-written key (no keyFrom on base ten), held here so a problem edit cannot move it.
+    expect(keysOf('ten-more-blocks')).toEqual(['68', '81', '49', '90']);
   });
 });
