@@ -82,7 +82,14 @@ for (const e of entries) {
 const notCanvasFile = join(dir, 'not-canvas.json');
 const notFit = existsSync(notCanvasFile) ? JSON.parse(readFileSync(notCanvasFile, 'utf8')) : {};
 const statusOfId = id => has(libDir, id) ? 'library' : has(join(libDir, 'pilot'), id) ? 'pilot' : has(canvasDir, id) ? 'checked' : specIds.includes(id) ? 'spec' : 'idea';
-const demand = loadDemand({ entries, builtIds: specIds, statusOf: statusOfId, notFit, subjects: Object.keys(cfg.subjects) });
+// Built canvases that are not hopper entries say what they cover in canvas-covers.json ({ "<spec id>": [tokens] }).
+const builtCoversFile = join(dir, 'canvas-covers.json');
+const builtCovers = existsSync(builtCoversFile) ? JSON.parse(readFileSync(builtCoversFile, 'utf8')) : {};
+for (const id of Object.keys(builtCovers)) {
+  if (!specIds.includes(id)) errors.push(`canvas-covers.json: ${id} has no spec folder`);
+  if (ids.has(id)) errors.push(`canvas-covers.json: ${id} is a hopper entry; put covers on the entry`);
+}
+const demand = loadDemand({ entries: entries.concat(Object.entries(builtCovers).map(([id, covers]) => ({ id, covers }))), builtIds: specIds, statusOf: statusOfId, notFit, subjects: Object.keys(cfg.subjects) });
 errors.push(...demand.errors);
 for (const e of entries) {
   if (e.lane !== 'curriculum' || e.covers !== undefined || !e.added || e.added < COVERS_FROM) continue;

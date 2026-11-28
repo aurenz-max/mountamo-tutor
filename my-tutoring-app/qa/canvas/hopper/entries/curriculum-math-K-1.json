@@ -1,0 +1,325 @@
+[
+ {
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-11-28",
+  "id": "bead-string",
+  "title": "Bead String",
+  "modality": "make",
+  "covers": [
+   "math-k:PS5",
+   "math-k:PS2"
+  ],
+  "idea": "A repeating pattern has a part that repeats, and that part decides every bead on the string, including one that is missing from the middle.",
+  "hands": "A string of beads with one or more empty knots, and a bowl of loose beads in three colours. The child threads a bead onto each empty knot. When the string is full it is pulled tight and hung up; a string that breaks the pattern hangs with the wrong bead standing out from its neighbours.",
+  "draws": "Nearest is pattern-builder (native: extend a row at its end, make a pattern, find the core). Adding to the end can be done by looking at the last bead or two. A gap in the middle has a bead on both sides, so the child has to place it from the repeating part, and on the first problem there is no gap at all: the child copies a whole model string, which is the step before either.",
+  "ladder": [
+   "Copy a red-blue string onto an empty string hung under it",
+   "One empty knot at the end of a red-blue string",
+   "One empty knot in the middle",
+   "Two empty knots that are not side by side",
+   "A three-bead repeat (red, blue, green) with a gap where both neighbours are the same colour as in another place on the string"
+  ],
+  "miss": "Threads the same colour as the bead just before the gap, or the colour there are most of in the bowl.",
+  "goal": "Every knot holds the colour the repeating part in params puts at that position.",
+  "homes": "K patterns: copy an AB pattern; identify missing elements within AB patterns.",
+  "nearest": "pattern-builder (native), picture-chain (canvas)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M14 50 q106 30 212 0' stroke='#94a3b8'/><circle cx='30' cy='58' r='10' fill='#ef4444' stroke='none'/><circle cx='56' cy='58' r='10' fill='#3b82f6' stroke='none'/><circle cx='82' cy='58' r='10' fill='#ef4444' stroke='none'/><circle cx='108' cy='58' r='10' stroke='#e2e8f0' stroke-dasharray='4 3'/><circle cx='134' cy='58' r='10' fill='#ef4444' stroke='none'/><circle cx='160' cy='58' r='10' fill='#3b82f6' stroke='none'/><circle cx='186' cy='58' r='10' stroke='#e2e8f0' stroke-dasharray='4 3'/><circle cx='212' cy='58' r='10' fill='#3b82f6' stroke='none'/><path d='M40 112 q80 44 160 0z' fill='#334155' stroke='#94a3b8'/><circle cx='84' cy='124' r='9' fill='#ef4444' stroke='none'/><circle cx='106' cy='124' r='9' fill='#3b82f6' stroke='none'/><circle cx='128' cy='124' r='9' fill='#22c55e' stroke='none'/><circle cx='150' cy='124' r='9' fill='#ef4444' stroke='none'/><circle cx='96' cy='138' r='9' fill='#3b82f6' stroke='none'/><circle cx='118' cy='138' r='9' fill='#ef4444' stroke='none'/><circle cx='140' cy='138' r='9' fill='#22c55e' stroke='none'/><circle cx='128' cy='124' r='12' stroke='#38bdf8'/><path d='M124 110 l-12 -34' stroke='#38bdf8' stroke-dasharray='3 3'/></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-11-28",
+  "id": "what-came-between",
+  "title": "What Came Between?",
+  "modality": "place",
+  "covers": [
+   "math-k:PS9"
+  ],
+  "idea": "When you know how something started and how it ended, the step between can be worked out: it has to follow from the first picture and lead to the last.",
+  "hands": "Three frames in a row. The first and last hold pictures (a whole egg and a fried egg; a seed in soil and a flower; a bare table and a set table). The middle frame is empty. A tray holds four cards from the same event at other moments. The child drags one into the middle and presses play: the three frames run as a short film.",
+  "draws": "Nearest is time-sequencer (native: put three cards in order) and what-happens-next items in knowledge-check. Ordering three given cards can be done by spotting the first and last. Here those are fixed and the tray holds cards that belong to the same event but come before the start or after the end, so the child has to reason from both sides.",
+  "ladder": [
+   "The middle card shows the first picture half changed (the egg cracked into a pan)",
+   "Two tray cards are from this event: one is the middle, one comes after the last frame",
+   "The first and last frames look alike and only the middle shows what happened (a full glass, an empty glass: it was drunk, not spilled, because the table is dry)",
+   "Two empty frames between the first and the last",
+   "The last frame is empty instead of the middle"
+  ],
+  "miss": "Chooses the card that looks most like the last frame, which is a step that comes after it.",
+  "goal": "The card in each empty frame is the one whose step index in params lies at that position between the fixed frames.",
+  "homes": "K patterns and sequences: identify the missing middle step in a familiar 3-step sequence.",
+  "nearest": "time-sequencer (native), picture-chain (canvas), my-day-strip (hopper)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><g fill='#1e293b' stroke='#94a3b8'><rect x='10' y='20' width='66' height='76' rx='5'/><rect x='164' y='20' width='66' height='76' rx='5'/></g><rect x='87' y='20' width='66' height='76' rx='5' stroke='#e2e8f0' stroke-dasharray='5 4'/><ellipse cx='43' cy='58' rx='14' ry='18' fill='#fef3c7' stroke='none'/><ellipse cx='197' cy='62' rx='24' ry='14' fill='#f8fafc' stroke='none'/><circle cx='197' cy='62' r='8' fill='#facc15' stroke='none'/><path d='M78 58 h7 M155 58 h7' stroke='#94a3b8'/><g fill='#334155' stroke='none'><rect x='8' y='116' width='50' height='38' rx='5'/><rect x='66' y='116' width='50' height='38' rx='5'/><rect x='124' y='116' width='50' height='38' rx='5'/><rect x='182' y='116' width='50' height='38' rx='5'/></g><path d='M22 144 h26 M48 144 l8 -6' stroke='#38bdf8'/><ellipse cx='35' cy='134' rx='9' ry='4' stroke='#38bdf8'/><path d='M76 128 l8 8 l-6 2 l8 8' stroke='#38bdf8'/><ellipse cx='150' cy='136' rx='14' ry='8' stroke='#38bdf8'/><path d='M196 140 h24 M200 132 v8 M216 132 v8' stroke='#38bdf8'/></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-11-28",
+  "id": "sticker-chart",
+  "title": "Sticker Chart",
+  "modality": "make",
+  "covers": [
+   "math-k:MD19"
+  ],
+  "idea": "A chart shows a count as a row of marks: one mark for each thing, no more and no fewer, lined up so the rows can be compared by looking.",
+  "hands": "A basket tips out a mixed pile of fruit. A chart has one row per kind with empty squares, and a roll of stickers. The child takes a fruit from the pile, puts it in the crate, and presses one sticker into that fruit's row. No numbers are printed. When the pile is gone the chart is hung on the wall.",
+  "draws": "Nearest is bar-model build_one_to_one (native: tap icons into chart rows). There the chart is the whole screen. Here every sticker is tied to moving one real fruit out of the pile, so a child who stickers without moving, or moves two and stickers one, ends with a pile and a chart that disagree, and the squares are a fixed size so a row of big melons is no longer than a row of grapes.",
+  "ladder": [
+   "Two kinds, up to four of each, the pile sorted by kind already",
+   "Three kinds mixed together",
+   "One kind has none: its row stays empty",
+   "The fruits are very different sizes, and stickers are all one size",
+   "The chart starts with two stickers already wrong and must be fixed against the crate"
+  ],
+  "miss": "Fills each row to the end because empty squares look unfinished, or gives the big fruit bigger gaps so its row looks longer.",
+  "goal": "Each row's sticker count equals the count of that kind in params, with stickers in adjacent squares from the left.",
+  "homes": "K data: place stickers or markers on a chart, one per item; build a simple pictograph.",
+  "nearest": "bar-model (native), sorting-station (native)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='96' y='10' width='136' height='96' rx='5' fill='#1e293b' stroke='#94a3b8'/><path d='M96 42 h136 M96 74 h136 M124 10 v96' stroke='#94a3b8'/><circle cx='110' cy='26' r='8' fill='#ef4444' stroke='none'/><circle cx='110' cy='58' r='8' fill='#facc15' stroke='none'/><circle cx='110' cy='90' r='8' fill='#22c55e' stroke='none'/><g stroke='#475569' stroke-dasharray='3 3'><rect x='130' y='16' width='20' height='20'/><rect x='130' y='48' width='20' height='20'/><rect x='130' y='80' width='20' height='20'/><rect x='155' y='16' width='20' height='20'/><rect x='155' y='48' width='20' height='20'/><rect x='155' y='80' width='20' height='20'/><rect x='180' y='16' width='20' height='20'/><rect x='180' y='48' width='20' height='20'/><rect x='180' y='80' width='20' height='20'/><rect x='205' y='16' width='20' height='20'/><rect x='205' y='48' width='20' height='20'/><rect x='205' y='80' width='20' height='20'/></g><rect x='130' y='16' width='20' height='20' fill='#ef4444' stroke='none' opacity='.7'/><rect x='155' y='16' width='20' height='20' fill='#ef4444' stroke='none' opacity='.7'/><rect x='130' y='48' width='20' height='20' fill='#facc15' stroke='none' opacity='.7'/><circle cx='22' cy='34' r='9' fill='#ef4444' stroke='none'/><circle cx='44' cy='30' r='9' fill='#22c55e' stroke='none'/><circle cx='34' cy='50' r='9' fill='#facc15' stroke='none'/><circle cx='58' cy='46' r='9' fill='#ef4444' stroke='none'/><circle cx='70' cy='62' r='9' fill='#22c55e' stroke='none'/><circle cx='28' cy='70' r='9' fill='#facc15' stroke='none'/><circle cx='52' cy='76' r='9' fill='#22c55e' stroke='none'/><rect x='10' y='116' width='70' height='36' rx='5' stroke='#e2e8f0' stroke-dasharray='4 3'/><rect x='170' y='120' width='28' height='28' rx='4' fill='#38bdf8' stroke='none'/><circle cx='214' cy='134' r='14' stroke='#38bdf8'/></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-11-28",
+  "id": "race-ribbons",
+  "title": "Race Ribbons",
+  "modality": "place",
+  "covers": [
+   "math-k:COUNT001-04-A",
+   "math-k:COUNT001-04-E",
+   "math-k:PTRN001-03-A",
+   "math-k:COUNT001-04-B",
+   "math-k:COUNT001-04-D"
+  ],
+  "idea": "First, second, third name a place in an order, counted from where the order starts. The same runner can be second from the finish and fourth from the back.",
+  "hands": "Five animals run a short race and cross the line one after another. Ribbons marked 1st to 5th hang on a rack. The child pins a ribbon on each animal. The race can be watched again. Later the animals stand in a queue facing a ticket window and the ribbons go on by place in the queue.",
+  "draws": "Nearest is ordinal-line (native: find who is at a named place on a line). A drawn line is always read left to right. A race has no left: first is whoever crossed first, and in the queue first is whoever is at the window, which may be on the right. The ribbon carries the symbol, so pinning it is also matching 1st to first.",
+  "ladder": [
+   "Three runners: pin first and last",
+   "Five runners, all ribbons",
+   "The queue faces right, so first is on the right",
+   "One ribbon is already pinned (3rd): pin the one just before it and the one just after it",
+   "Ten in the queue: only the 7th and 10th ribbons are on the rack"
+  ],
+  "miss": "Pins 1st on the animal furthest left whichever way the queue faces, or on the biggest animal.",
+  "goal": "Each ribbon is on the animal whose finish or queue index in params equals the ribbon's number.",
+  "homes": "K counting: ordinal positions first to tenth; what comes before and after a place; match ordinal words to 1st-5th.",
+  "nearest": "ordinal-line (native), time-sequencer (native)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M8 84 h224' stroke='#94a3b8'/><path d='M206 20 v64' stroke='#e2e8f0' stroke-width='3' stroke-dasharray='6 4'/><circle cx='186' cy='70' r='12' fill='#f97316' stroke='none'/><circle cx='150' cy='70' r='12' fill='#a78bfa' stroke='none'/><circle cx='124' cy='70' r='12' fill='#22c55e' stroke='none'/><circle cx='84' cy='70' r='12' fill='#facc15' stroke='none'/><circle cx='40' cy='70' r='12' fill='#94a3b8' stroke='none'/><path d='M198 70 h-4 M162 70 h-4' stroke='#0f172a'/><g stroke='#e2e8f0' stroke-dasharray='3 3'><circle cx='186' cy='46' r='7'/><circle cx='150' cy='46' r='7'/><circle cx='124' cy='46' r='7'/><circle cx='84' cy='46' r='7'/><circle cx='40' cy='46' r='7'/></g><path d='M14 104 h212' stroke='#94a3b8'/><path d='M30 104 v10' stroke='#94a3b8'/><circle cx='30' cy='126' r='11' fill='#38bdf8' stroke='none'/><path d='M24 135 l-2 14 l8 -6 l8 6 l-2 -14' fill='#38bdf8' stroke='none'/><path d='M74 104 v10' stroke='#94a3b8'/><circle cx='74' cy='126' r='11' fill='#38bdf8' stroke='none'/><path d='M68 135 l-2 14 l8 -6 l8 6 l-2 -14' fill='#38bdf8' stroke='none'/><path d='M118 104 v10' stroke='#94a3b8'/><circle cx='118' cy='126' r='11' fill='#38bdf8' stroke='none'/><path d='M112 135 l-2 14 l8 -6 l8 6 l-2 -14' fill='#38bdf8' stroke='none'/><path d='M162 104 v10' stroke='#94a3b8'/><circle cx='162' cy='126' r='11' fill='#38bdf8' stroke='none'/><path d='M156 135 l-2 14 l8 -6 l8 6 l-2 -14' fill='#38bdf8' stroke='none'/><path d='M206 104 v10' stroke='#94a3b8'/><circle cx='206' cy='126' r='11' fill='#38bdf8' stroke='none'/><path d='M200 135 l-2 14 l8 -6 l8 6 l-2 -14' fill='#38bdf8' stroke='none'/><g fill='#0f172a' stroke='none' font-size='9'><text x='23' y='129'>1st</text><text x='66' y='129'>2nd</text><text x='111' y='129'>3rd</text><text x='155' y='129'>4th</text><text x='199' y='129'>5th</text></g></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-11-28",
+  "id": "stepping-stones",
+  "title": "Stepping Stones",
+  "modality": "place",
+  "covers": [
+   "math-k:COUNT001-01-D",
+   "math-k:COUNT001-03-F",
+   "math-k:COUNT001-02-H"
+  ],
+  "idea": "Numbers come in a fixed order, so each one has a number just before it and just after it, and the order can be walked forwards or backwards.",
+  "hands": "A row of stones crosses a stream, each with a numeral, and some stones are missing. Loose numbered stones lie on the bank. The child drops stones into the gaps and sends a frog across: it hops stone to stone and stops at a wrong one. On some crossings the frog starts on the far bank and comes back, so the numbers go down.",
+  "draws": "Nearest is number-sequencer (native: say the missing or next number). The canvas takes the same idea with the hands, for a child who can order numerals and is not yet saying them: the missing stone has a neighbour on each side, the frog's walk checks the whole row, and the return trip from 10 to 0 is the same stones read the other way.",
+  "ladder": [
+   "One gap inside 1 to 5",
+   "Two gaps inside 1 to 10, not next to each other",
+   "The row starts at 7 instead of 1",
+   "The frog comes back: the stones run 10 down to 0, with gaps",
+   "Two gaps side by side between 13 and 16"
+  ],
+  "miss": "Fills the first gap with the lowest loose stone whatever its neighbours are, or on the way back puts the bigger number after the smaller.",
+  "goal": "Every stone holds the numeral params gives for its position, so that neighbours differ by one in the crossing's direction.",
+  "says": "Shown only; the tutor may ask the child to count along the finished row.",
+  "homes": "K counting: before and after, missing numbers and backward counting within 20; one more and one less; count back from 10 to 0.",
+  "nearest": "number-sequencer (native), count-on (canvas), one-more (canvas)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='0' y='40' width='240' height='60' fill='#0c4a6e' stroke='none' opacity='.7'/><path d='M10 56 q10 -4 20 0 M120 90 q10 -4 20 0 M196 52 q10 -4 20 0' stroke='#7dd3fc'/><ellipse cx='34' cy='70' rx='15' ry='11' fill='#94a3b8' stroke='none'/><ellipse cx='70' cy='70' rx='15' ry='11' fill='#94a3b8' stroke='none'/><ellipse cx='106' cy='70' rx='15' ry='11' stroke='#e2e8f0' stroke-dasharray='4 3'/><ellipse cx='142' cy='70' rx='15' ry='11' fill='#94a3b8' stroke='none'/><ellipse cx='178' cy='70' rx='15' ry='11' stroke='#e2e8f0' stroke-dasharray='4 3'/><ellipse cx='214' cy='70' rx='15' ry='11' fill='#94a3b8' stroke='none'/><g fill='#0f172a' stroke='none' font-size='13'><text x='30' y='75'>4</text><text x='66' y='75'>5</text><text x='138' y='75'>7</text><text x='210' y='75'>9</text></g><circle cx='14' cy='26' r='9' fill='#22c55e' stroke='none'/><circle cx='10' cy='20' r='3' fill='#f8fafc' stroke='none'/><circle cx='18' cy='20' r='3' fill='#f8fafc' stroke='none'/><path d='M24 30 q6 -18 12 28' stroke='#22c55e' stroke-dasharray='3 3'/><ellipse cx='40' cy='132' rx='16' ry='12' fill='#38bdf8' stroke='none'/><ellipse cx='92' cy='132' rx='16' ry='12' fill='#38bdf8' stroke='none'/><ellipse cx='144' cy='132' rx='16' ry='12' fill='#38bdf8' stroke='none'/><ellipse cx='196' cy='132' rx='16' ry='12' fill='#38bdf8' stroke='none'/><g fill='#0f172a' stroke='none' font-size='13'><text x='36' y='137'>8</text><text x='88' y='137'>3</text><text x='140' y='137'>6</text><text x='188' y='137'>10</text></g></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-11-28",
+  "id": "story-stage",
+  "title": "Story Stage",
+  "modality": "make",
+  "covers": [
+   "math-k:OPS001-01-G"
+  ],
+  "idea": "A number sentence is a short story: 3 + 2 says some were there and more came, and 5 - 2 says some were there and some left. The scene and the sentence say the same thing.",
+  "hands": "A stage with a pond and a bank, and a card showing a number sentence in numeral tiles with small dot groups under each numeral. Ducks wait in the wings. The child acts the sentence out: puts the first group on the stage, then brings the second group in for a plus or walks some off for a minus. A curtain button plays the scene back as it was built.",
+  "draws": "Nearest is addition-subtraction-scene (native: act out a heard join or take-away story) and party-chairs (canvas). Those start from a story and end at a number. This runs the other way: the child starts from the written sentence and has to make something happen that it describes, so putting five ducks on at once for 3 + 2 is seen for what it is, the answer with no story.",
+  "ladder": [
+   "3 + 2 with dot groups under the numerals",
+   "The same with numerals only",
+   "5 - 2: ducks have to leave, not arrive",
+   "Two cards, 4 + 1 and 4 - 1, and two stages: build each",
+   "The stage is already acted (4 ducks, then 3 more swim in): build the card for it from tiles"
+  ],
+  "miss": "Puts the answer on the stage in one go, or for 5 - 2 puts five on and then brings two more.",
+  "goal": "The recorded moves are a first group equal to the first numeral, then a second move whose direction matches the sign and whose size equals the second numeral.",
+  "homes": "K operations: create and solve addition and subtraction stories within 10 in real-world settings.",
+  "nearest": "addition-subtraction-scene (native), party-chairs (canvas), robot-track (hopper)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='8' y='40' width='224' height='70' rx='6' fill='#1e293b' stroke='#94a3b8'/><ellipse cx='150' cy='84' rx='66' ry='20' fill='#0ea5e9' stroke='none' opacity='.6'/><path d='M8 40 q20 14 0 30 M232 40 q-20 14 0 30' stroke='#ef4444' stroke-width='3'/><ellipse cx='118' cy='80' rx='9' ry='6' fill='#fde047' stroke='none'/><circle cx='126' cy='74' r='4' fill='#fde047' stroke='none'/><ellipse cx='144' cy='80' rx='9' ry='6' fill='#fde047' stroke='none'/><circle cx='152' cy='74' r='4' fill='#fde047' stroke='none'/><ellipse cx='170' cy='80' rx='9' ry='6' fill='#fde047' stroke='none'/><circle cx='178' cy='74' r='4' fill='#fde047' stroke='none'/><g stroke='#e2e8f0' stroke-dasharray='3 3'><ellipse cx='60' cy='86' rx='10' ry='7'/><ellipse cx='84' cy='92' rx='10' ry='7'/></g><g fill='#f8fafc' stroke='none'><rect x='70' y='6' width='24' height='26' rx='4'/><rect x='108' y='6' width='24' height='26' rx='4'/><rect x='146' y='6' width='24' height='26' rx='4'/></g><g fill='#0f172a' stroke='none' font-size='16'><text x='77' y='25'>3</text><text x='115' y='25'>+</text><text x='153' y='25'>2</text></g><ellipse cx='30' cy='138' rx='10' ry='7' fill='#38bdf8' stroke='none'/><circle cx='39' cy='131' r='4' fill='#38bdf8' stroke='none'/><ellipse cx='60' cy='138' rx='10' ry='7' fill='#38bdf8' stroke='none'/><circle cx='69' cy='131' r='4' fill='#38bdf8' stroke='none'/><ellipse cx='90' cy='138' rx='10' ry='7' fill='#38bdf8' stroke='none'/><circle cx='99' cy='131' r='4' fill='#38bdf8' stroke='none'/><ellipse cx='120' cy='138' rx='10' ry='7' fill='#38bdf8' stroke='none'/><circle cx='129' cy='131' r='4' fill='#38bdf8' stroke='none'/><ellipse cx='150' cy='138' rx='10' ry='7' fill='#38bdf8' stroke='none'/><circle cx='159' cy='131' r='4' fill='#38bdf8' stroke='none'/><path d='M196 124 v28 h28 v-28z' stroke='#94a3b8'/><path d='M204 132 l12 6 l-12 6z' fill='#94a3b8' stroke='none'/></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-11-28",
+  "id": "sort-it-again",
+  "title": "Sort It Again",
+  "modality": "manipulate",
+  "covers": [
+   "math-k:PTRN001-02-E",
+   "math-k:MEAS001-02-F",
+   "math-k:MEAS001-02-G"
+  ],
+  "idea": "The same things can be sorted in more than one way. A sort starts with choosing a rule, and a different rule puts the same thing in a different group.",
+  "hands": "Twelve buttons differ in colour, shape and number of holes. Two empty trays each have a blank label. The child first makes the labels by dragging a rule chip onto each tray (a colour swatch, a shape outline, a holes mark), then sorts every button. Then a bell rings: the trays empty and the labels used are greyed out, and the child has to sort the same buttons a new way.",
+  "draws": "Nearest is sorting-station (native: sort by a given rule, sort_variety, odd one out). There the rule arrives with the round. Here the child writes the labels before touching a button, so the rule is theirs and can be checked against what they then do, and the second sort cannot reuse it. One button fits neither label on some rounds and has to be left out.",
+  "ladder": [
+   "Two colours only: label the trays and sort",
+   "Sort the same buttons again with the colour labels greyed out",
+   "A third sort: one attribute is left",
+   "A button that fits neither label (a green one, when the labels are red and blue) must stay on the table",
+   "Three trays, and the child may label by use: sew on, thread, glue"
+  ],
+  "miss": "Sorts by colour again after the bell whatever the new labels say, or forces the odd button into the nearer tray.",
+  "goal": "The two labels name different values of one attribute that the child did not use before, every button whose attribute matches a label is in that tray, and buttons matching neither are in no tray.",
+  "homes": "K sorting: create and label categories before grouping; reclassify the same objects a new way; find the one that does not belong.",
+  "nearest": "sorting-station (native), rock-table (canvas), shape-sorter (native)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><g fill='#1e293b' stroke='#94a3b8'><rect x='10' y='40' width='100' height='66' rx='6'/><rect x='130' y='40' width='100' height='66' rx='6'/></g><g stroke='#e2e8f0' stroke-dasharray='4 3'><rect x='40' y='10' width='40' height='24' rx='4'/><rect x='160' y='10' width='40' height='24' rx='4'/></g><circle cx='36' cy='66' r='10' fill='#ef4444' stroke='none'/><circle cx='33' cy='66' r='2' fill='#0f172a' stroke='none'/><circle cx='39' cy='66' r='2' fill='#0f172a' stroke='none'/><rect x='58' y='72' width='18' height='18' fill='#ef4444' stroke='none'/><g fill='#334155' stroke='none'><rect x='8' y='116' width='30' height='36' rx='5'/><rect x='42' y='116' width='30' height='36' rx='5'/><rect x='76' y='116' width='30' height='36' rx='5'/></g><rect x='14' y='126' width='18' height='16' fill='#38bdf8' stroke='none'/><circle cx='57' cy='134' r='9' stroke='#38bdf8'/><circle cx='87' cy='134' r='2' fill='#38bdf8' stroke='none'/><circle cx='95' cy='134' r='2' fill='#38bdf8' stroke='none'/><circle cx='130' cy='134' r='10' fill='#3b82f6' stroke='none'/><rect x='150' y='124' width='18' height='18' fill='#3b82f6' stroke='none'/><circle cx='188' cy='134' r='10' fill='#22c55e' stroke='none'/><rect x='206' y='124' width='18' height='18' fill='#ef4444' stroke='none'/></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-11-28",
+  "id": "in-and-back-out",
+  "title": "In and Back Out",
+  "modality": "experiment",
+  "covers": [
+   "math-k:OPS001-02-G"
+  ],
+  "idea": "Taking away undoes adding: if 2 join 3 to make 5, then taking those 2 away from 5 leaves the 3 you started with. One fact gives you the other.",
+  "hands": "Some bears stand outside a cave and the rest are inside, where they cannot be seen. The total is on a sign. The child sends bears in and brings bears out with two arrows, and before each move sets a dial for how many will be outside afterwards. The cave then opens to check. Each move and its result is written as a number sentence on a slate, one under the other.",
+  "draws": "Nearest is number-bond related_fact (native: say the addition fact, then the subtraction) and parts-and-whole (canvas: a cup hides some counters). Saying two facts in a row can be two memories. Here the second move is the first one run backwards with the same bears, the prediction comes before the cave opens, and the two sentences on the slate use the same three numbers.",
+  "ladder": [
+   "3 outside, 2 come out of the cave, then the same 2 go back in: predict each time",
+   "Start from the whole: 5 outside, 2 go in, then come back",
+   "The slate shows 4 + 1 = 5: make the move that undoes it and predict the result",
+   "Within 10: 6 and 3",
+   "The slate shows a subtraction and the child builds the addition that undoes it"
+  ],
+  "miss": "After 3 + 2 = 5, predicts that taking 2 away leaves 2, or counts everything again from one instead of using the sentence just above.",
+  "goal": "Each dial value set before the cave opens equals the count outside after that move, and the pair of moves returns the scene to its starting count.",
+  "says": "The number that will be outside after the move.",
+  "homes": "K operations: connect addition and subtraction as inverse operations within 10 using related facts.",
+  "nearest": "number-bond (native), parts-and-whole (canvas), bus-stops (hopper)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M130 100 q0 -70 50 -70 q50 0 50 70z' fill='#475569' stroke='none'/><path d='M156 100 q0 -44 26 -44 q26 0 26 44z' fill='#0f172a' stroke='none'/><path d='M8 100 h224' stroke='#94a3b8'/><circle cx='30' cy='84' r='12' fill='#a16207' stroke='none'/><circle cx='60' cy='84' r='12' fill='#a16207' stroke='none'/><circle cx='90' cy='84' r='12' fill='#a16207' stroke='none'/><circle cx='22' cy='72' r='4' fill='#a16207' stroke='none'/><circle cx='38' cy='72' r='4' fill='#a16207' stroke='none'/><circle cx='52' cy='72' r='4' fill='#a16207' stroke='none'/><circle cx='68' cy='72' r='4' fill='#a16207' stroke='none'/><circle cx='82' cy='72' r='4' fill='#a16207' stroke='none'/><circle cx='98' cy='72' r='4' fill='#a16207' stroke='none'/><rect x='104' y='10' width='30' height='26' rx='4' fill='#f8fafc' stroke='none'/><text x='114' y='29' fill='#0f172a' stroke='none' font-size='16'>5</text><path d='M118 62 h28 l-7 -6 M146 62 l-7 6' stroke='#38bdf8' stroke-width='2'/><path d='M146 80 h-28 l7 -6 M118 80 l7 6' stroke='#38bdf8' stroke-width='2'/><rect x='10' y='114' width='96' height='40' rx='5' fill='#1e293b' stroke='#94a3b8'/><path d='M20 128 h60 M20 142 h40' stroke='#94a3b8' stroke-dasharray='4 4'/><rect x='150' y='114' width='60' height='40' rx='6' fill='#334155' stroke='none'/><text x='174' y='141' fill='#e2e8f0' stroke='none' font-size='18'>?</text><path d='M158 126 l-5 8 l5 8 M202 126 l5 8 l-5 8' stroke='#38bdf8' stroke-width='2'/></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-11-28",
+  "id": "cups-to-fill",
+  "title": "Cups to Fill",
+  "modality": "pour-weigh",
+  "covers": [
+   "math-k:MD11",
+   "math-k:MEAS001-08-F"
+  ],
+  "idea": "How much a container holds can be counted in cups: full means no more will go in, and the container that takes more cups holds more, whatever its shape.",
+  "hands": "A tap, one measuring cup and two jars. The child fills the cup at the tap and tips it into a jar; a tally mark appears beside the jar for each cup. An order card shows what is wanted in pictures: this jar full, that jar empty; this jar with more than that one; both the same. The child pours until the jars match the card.",
+  "draws": "Nearest is measure-lab pour_count (native: pour cups until full and say how many) and pour-it (canvas: the amount stays the same in a new container). Those give one jar and one target. Here full, empty, more and less are things the child makes with two jars, and when the jars differ in shape the levels mislead: the tall thin jar looks fuller with fewer cups, so the tally is what settles which holds more.",
+  "ladder": [
+   "One jar: make it full, then empty it",
+   "Two identical jars: make the left one hold more",
+   "Two identical jars: make them the same",
+   "A tall thin jar and a short wide jar: fill both and say which took more cups",
+   "Make the wide jar hold more than the thin one while its water level is lower"
+  ],
+  "miss": "Judges by the water level across two different jars, or keeps pouring into a full jar and counts the spilled cups.",
+  "goal": "The jar states computed from cups poured and each jar's capacity in params satisfy the order card (full, empty, more, less or equal), with overflow cups not counted.",
+  "says": "How many cups the jar took, or which jar took more.",
+  "homes": "K measurement: empty and full; more and less in identical containers; compare capacities with cups as the unit.",
+  "nearest": "measure-lab (native), pour-it (canvas), full-bucket (canvas)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M20 10 h30 v14 h-12 v10' stroke='#94a3b8' stroke-width='4'/><path d='M38 36 v10' stroke='#38bdf8' stroke-dasharray='2 3'/><path d='M26 52 h26 l-3 26 h-20z' fill='#0ea5e9' stroke='#38bdf8'/><path d='M52 58 h8 v12 h-9' stroke='#38bdf8'/><path d='M100 30 v76 h34 v-76' stroke='#e2e8f0' stroke-width='2'/><rect x='101' y='70' width='32' height='35' fill='#0ea5e9' stroke='none' opacity='.7'/><path d='M160 62 v44 h60 v-44' stroke='#e2e8f0' stroke-width='2'/><rect x='161' y='90' width='58' height='15' fill='#0ea5e9' stroke='none' opacity='.7'/><path d='M8 108 h224' stroke='#94a3b8'/><g stroke='#facc15' stroke-width='2'><path d='M104 118 v14 M112 118 v14 M120 118 v14'/><path d='M168 118 v14 M176 118 v14 M184 118 v14 M192 118 v14'/></g><rect x='8' y='116' width='74' height='38' rx='5' fill='#334155' stroke='none'/><path d='M22 124 v22 h14 v-22' stroke='#e2e8f0'/><rect x='23' y='128' width='12' height='17' fill='#e2e8f0' stroke='none'/><path d='M50 124 v22 h14 v-22' stroke='#e2e8f0'/></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-11-28",
+  "id": "finish-the-shape",
+  "title": "Finish the Shape",
+  "modality": "make",
+  "covers": [
+   "math-k:GEOM001-02-D"
+  ],
+  "idea": "A shape is fixed by its corners and sides: a triangle has three corners, a square has four corners and four sides the same, and a half-drawn shape can only be finished one way.",
+  "hands": "A pegboard shows part of a shape as a stretched band: two sides of a square, one side of a triangle with a faint fold line, half a house. A picture card shows the whole shape small and turned a different way. The child drags pegs onto the board; the band stretches round every peg. The band is checked when the child presses done.",
+  "draws": "Nearest is shape-tracer (native: place corners to trace or complete an outline). Tracing follows dots that are already there. Here no dots show where the corners go, the picture card is turned so it cannot be copied by position, and one extra peg makes a five-sided thing where a square was wanted, so the child has to count corners and match side lengths.",
+  "ladder": [
+   "A square with three corners placed: add the fourth",
+   "A triangle with one side given: one more peg, and many places work",
+   "A rectangle with one long side given, where a square would be wrong",
+   "Half a shape with a fold line: finish it so both halves match",
+   "A shape with one peg too many already on the board: take the right one off"
+  ],
+  "miss": "Adds a peg wherever there is room so the band closes, without counting the corners the shape should have.",
+  "goal": "The peg polygon has the corner count of the target shape, and its side lengths and right angles on the grid satisfy the shape rule in params (four equal sides for a square, mirror match across the fold line).",
+  "homes": "K geometry: create and complete basic shapes by building and by finishing half-drawn figures.",
+  "nearest": "shape-tracer (native), window-fixer (hopper), turned-shapes (canvas)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='8' y='8' width='150' height='144' rx='6' fill='#1e293b' stroke='#94a3b8'/><g fill='#475569' stroke='none'><circle cx='28' cy='26' r='2.5'/><circle cx='56' cy='26' r='2.5'/><circle cx='84' cy='26' r='2.5'/><circle cx='112' cy='26' r='2.5'/><circle cx='140' cy='26' r='2.5'/><circle cx='28' cy='54' r='2.5'/><circle cx='56' cy='54' r='2.5'/><circle cx='84' cy='54' r='2.5'/><circle cx='112' cy='54' r='2.5'/><circle cx='140' cy='54' r='2.5'/><circle cx='28' cy='82' r='2.5'/><circle cx='56' cy='82' r='2.5'/><circle cx='84' cy='82' r='2.5'/><circle cx='112' cy='82' r='2.5'/><circle cx='140' cy='82' r='2.5'/><circle cx='28' cy='110' r='2.5'/><circle cx='56' cy='110' r='2.5'/><circle cx='84' cy='110' r='2.5'/><circle cx='112' cy='110' r='2.5'/><circle cx='140' cy='110' r='2.5'/><circle cx='28' cy='138' r='2.5'/><circle cx='56' cy='138' r='2.5'/><circle cx='84' cy='138' r='2.5'/><circle cx='112' cy='138' r='2.5'/><circle cx='140' cy='138' r='2.5'/></g><path d='M56 110 v-56 h56' stroke='#facc15' stroke-width='3'/><path d='M112 54 l-56 56' stroke='#facc15' stroke-width='3' stroke-dasharray='5 5' opacity='.6'/><circle cx='56' cy='110' r='6' fill='#f8fafc' stroke='none'/><circle cx='56' cy='54' r='6' fill='#f8fafc' stroke='none'/><circle cx='112' cy='54' r='6' fill='#f8fafc' stroke='none'/><rect x='170' y='10' width='60' height='60' rx='6' fill='#334155' stroke='none'/><path d='M200 20 l20 20 l-20 20 l-20 -20z' stroke='#e2e8f0' stroke-width='2'/><circle cx='184' cy='104' r='7' fill='#38bdf8' stroke='none'/><circle cx='206' cy='104' r='7' fill='#38bdf8' stroke='none'/><circle cx='195' cy='124' r='7' fill='#38bdf8' stroke='none'/><path d='M178 110 l-58 0' stroke='#38bdf8' stroke-dasharray='3 3'/></svg>"
+ }
+]

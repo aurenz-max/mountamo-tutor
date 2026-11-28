@@ -7,5 +7,19 @@
  "social-studies-k:SS001-05-E": "Say an I-feel statement; a canvas has no mic.",
  "social-studies-k:SS001-05-F": "Active listening in a peer conversation: in person and spoken.",
  "social-studies-k:SS001-05-G": "Peer mediation with a teacher: in person and spoken.",
- "social-studies-k:SS005-01-H": "Showing respect through role-play: in person."
+ "social-studies-k:SS005-01-H": "Showing respect through role-play: in person.",
+ "la-k:PA13": "Hear a spoken CVC word and give its sounds. The stimulus is audio and the evidence is phonemes; a canvas has neither the word audio nor the mic.",
+ "la-k:PA8": "Hear a word and produce its onset and rime: audio stimulus, phoneme answer.",
+ "la-k:PA7": "Hear an onset and a rime and say the word: audio stimulus, spoken answer.",
+ "la-k:PA9": "Hear a word and say its first sound: audio stimulus, spoken answer.",
+ "la-k:SP7": "Speak audibly to a class and give a two-minute talk: a classroom task; the evidence is the voice.",
+ "la-k:GR17": "Act out quickly, slowly, loudly with the body. Nothing on a screen is the evidence.",
+ "la-k:CO13": "Act a story out with movement or puppets: in person.",
+ "la-k:CR3": "Make up spoken lines for two characters and copy a voice: open speech.",
+ "la-k:CR2": "Draw an original character and describe two traits: a free drawing with a spoken description, no key.",
+ "la-k:GR18": "The subskill names no action (\"interactive grammar games\"); there is nothing to design until the curriculum says what the child does.",
+ "la-k:VO13": "The subskill names no action (\"apply vocabulary in structured activities\"); nothing to design until it does.",
+ "la-k:CO8": "Telling stated from inferred details: the audit found no evidence computable at K, and without reading it is a spoken judgement.",
+ "math-k:PS8": "Copy or invent a sequence of body movements (clap, jump). The evidence is the movement; nothing on a screen records it.",
+ "math-k:CC3": "Write numerals by hand from their names. Handwriting judged for form needs the native stroke judge, not a canvas."
 }

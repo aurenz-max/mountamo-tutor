@@ -88,6 +88,7 @@
  },
  {
   "id": "moving-day",
+  "covers": ["math-k:MD4"],
   "title": "Moving Day",
   "lane": "curriculum",
   "bloom": "apply",
