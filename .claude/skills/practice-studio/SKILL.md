@@ -12,7 +12,7 @@ description: >-
 
 # Studio plans
 
-> **Free.** Filling a plan, the gate and the tester's "Build from plan" call no model. Live practice-studio authoring
+> **Free.** Filling a plan, the gate and opening a plan from the tester's gallery call no model. Live practice-studio authoring
 > (the tester's Generate) calls Gemini and is metered against the daily cap: report the spend if you run it.
 
 ## What this is (USER 2026-11-14, PROTOTYPE)
@@ -108,12 +108,22 @@ cd "<abs>/my-tutoring-app" && npm test -- src/components/lumina/service/core/pra
 A failure names the problem, the step and the check. Fix the plan, never the check. Add a test line when a plan has a
 property worth holding (lever-lift: the predict keys per problem).
 
-### 4. Play it in the tester
+### 4. Play it in the tester (the probe)
 
-Dev panel → Practice Studio → "Studio plan, written offline" → pick the plan and a problem → Build from plan. Play every
-step: one right path, one wrong try (it must show the result and offer help), and the simplify lever. Headless:
-`project_headless-chrome-drive-recipe` in memory; drag a system handle with `page.mouse` along its `data-move` vector
-(user units × rendered width / viewBox width).
+The gate reads the plan's data; the probe reads the screen. Run it on every new or edited plan (free, ~1 min a problem;
+needs the dev server on :3000 and playwright-core outside the repo):
+
+```bash
+cd "<abs>/my-tutoring-app" && PLAYWRIGHT_CORE=<scratchpad>/node_modules/playwright-core node scripts/studio-eval.mjs --plan=<id>
+```
+
+It builds every problem in the real tester (offline bench) and, per item: measures the first screen (words out of the
+card, small words in a picture, small controls, words on top of words), plays the kit's wrong answer (marked wrong; a
+model shows its results), Try again, pulls help (the screen must change), pulls simplify (a practice item, its right
+answer accepted, the full item back) and plays the kit's right answer (accepted). Default: plans whose JSON changed
+since their last sweep. Output: `qa/studio/eval/ledger.json`, `runs/<id>.json`, `shots/`, `sheet.html` (the contact
+sheet). A blocking or major finding is fixed in the plan, never in the probe; then read the sheet's screenshots against
+the bar above, which code cannot judge (one model carried through, no answer on the first screen, help draws more).
 
 ### 5. Check it reaches its objective
 

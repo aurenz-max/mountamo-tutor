@@ -1,0 +1,585 @@
+{
+  "id": "pay-the-price",
+  "title": "Pay the Price",
+  "idea": "Coins are worth different amounts, so the number of coins does not tell how much money there is; you add up what each coin is worth, and bigger coins make an amount with fewer coins.",
+  "serves": {
+    "grades": [
+      "2"
+    ],
+    "objective": "MEAS002-05-c: make an amount with quarters, dimes, nickels and pennies, find how much more is needed to reach a price, and make an amount with the fewest coins (MEAS002-05-a)"
+  },
+  "world": {
+    "hand": {
+      "kind": "coins",
+      "coins": [
+        "{{p0}}",
+        "{{p1}}",
+        "{{p2}}",
+        "{{p3}}"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "role": "setup",
+      "draft": {
+        "tier": "easy",
+        "surface": "make",
+        "prompt": "A ticket costs {{g1}} cents. Put coins on the tray that make exactly {{g1}} cents.",
+        "options": [
+          {
+            "id": "a",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{s0}}"
+              ]
+            }
+          },
+          {
+            "id": "b",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{s1}}"
+              ]
+            }
+          },
+          {
+            "id": "c",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{s2}}"
+              ]
+            }
+          },
+          {
+            "id": "d",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{s3}}"
+              ]
+            }
+          },
+          {
+            "id": "e",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{s4}}"
+              ]
+            }
+          },
+          {
+            "id": "f",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{s5}}"
+              ]
+            }
+          },
+          {
+            "id": "g",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{s6}}"
+              ]
+            }
+          },
+          {
+            "id": "h",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{s7}}"
+              ]
+            }
+          },
+          {
+            "id": "i",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{s8}}"
+              ]
+            }
+          },
+          {
+            "id": "j",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{s9}}"
+              ]
+            }
+          }
+        ],
+        "goal": {
+          "total": "{{g1}}"
+        },
+        "help": {
+          "says": "Here each coin has its worth written on it. Start with the coin worth the most and count on.",
+          "highlight_cards": "values"
+        },
+        "simplify": {
+          "says": "I took away some coins you will not need.",
+          "remove_options": [
+            "{{sd1}}",
+            "{{sd2}}"
+          ]
+        },
+        "why": "The child makes an amount from mixed coins, so the worth of each coin, not the number of coins, decides it."
+      }
+    },
+    {
+      "role": "predict",
+      "draft": {
+        "tier": "medium",
+        "surface": "choose",
+        "prompt": "Sam has these coins. A toy costs {{price}} cents. How much more money does Sam need?",
+        "stimulus": [
+          {
+            "$use": "hand"
+          }
+        ],
+        "options": [
+          {
+            "id": "a",
+            "label": "{{oa}}"
+          },
+          {
+            "id": "b",
+            "label": "{{ob}}"
+          },
+          {
+            "id": "c",
+            "label": "{{oc}}"
+          },
+          {
+            "id": "d",
+            "label": "{{od}}"
+          }
+        ],
+        "key": "{{key}}",
+        "help": {
+          "says": "Here are the same coins with the worth of each one written on it. Count up what Sam has, biggest coin first, then count on to the price.",
+          "add_stimulus": [
+            {
+              "$use": "hand",
+              "highlight": "values"
+            }
+          ]
+        },
+        "simplify": {
+          "says": "One of these is out.",
+          "remove_options": [
+            "{{drop}}"
+          ]
+        },
+        "why": "The child commits to the missing amount; the wrong options count each coin as one cent, add the price to the coins, or miss by a dime."
+      }
+    },
+    {
+      "role": "test",
+      "draft": {
+        "tier": "medium",
+        "surface": "make",
+        "prompt": "Now give Sam the {{g2}} cents more. Put coins on the tray that make exactly {{g2}} cents.",
+        "stimulus": [
+          {
+            "$use": "hand"
+          }
+        ],
+        "options": [
+          {
+            "id": "a",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{t0}}"
+              ]
+            }
+          },
+          {
+            "id": "b",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{t1}}"
+              ]
+            }
+          },
+          {
+            "id": "c",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{t2}}"
+              ]
+            }
+          },
+          {
+            "id": "d",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{t3}}"
+              ]
+            }
+          },
+          {
+            "id": "e",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{t4}}"
+              ]
+            }
+          },
+          {
+            "id": "f",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{t5}}"
+              ]
+            }
+          },
+          {
+            "id": "g",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{t6}}"
+              ]
+            }
+          },
+          {
+            "id": "h",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{t7}}"
+              ]
+            }
+          }
+        ],
+        "goal": {
+          "total": "{{g2}}"
+        },
+        "help": {
+          "says": "Here each coin on the cards has its worth written on it. Count on from what Sam has until you reach the price.",
+          "highlight_cards": "values"
+        },
+        "simplify": {
+          "says": "I took away some coins you will not need.",
+          "remove_options": [
+            "{{td1}}",
+            "{{td2}}"
+          ]
+        },
+        "why": "The prediction played out with the same coins: the child makes the missing amount, and Sam's coins with it come to the price."
+      }
+    },
+    {
+      "role": "harder",
+      "draft": {
+        "tier": "hard",
+        "surface": "make",
+        "prompt": "Make {{g3}} cents using exactly {{n3}} coins.",
+        "options": [
+          {
+            "id": "a",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{h0}}"
+              ]
+            }
+          },
+          {
+            "id": "b",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{h1}}"
+              ]
+            }
+          },
+          {
+            "id": "c",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{h2}}"
+              ]
+            }
+          },
+          {
+            "id": "d",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{h3}}"
+              ]
+            }
+          },
+          {
+            "id": "e",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{h4}}"
+              ]
+            }
+          },
+          {
+            "id": "f",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{h5}}"
+              ]
+            }
+          },
+          {
+            "id": "g",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{h6}}"
+              ]
+            }
+          },
+          {
+            "id": "h",
+            "display": {
+              "kind": "coins",
+              "coins": [
+                "{{h7}}"
+              ]
+            }
+          }
+        ],
+        "goal": {
+          "total": "{{g3}}",
+          "count": "{{n3}}"
+        },
+        "help": {
+          "says": "Here each coin has its worth written on it. With so few coins, which coin worth the most can you use, and how many times?",
+          "highlight_cards": "values"
+        },
+        "simplify": {
+          "says": "I took away some coins you will not need.",
+          "remove_options": [
+            "{{hd1}}",
+            "{{hd2}}"
+          ]
+        },
+        "why": "A new idea with the same coins: few coins can make a lot when they are big coins, so the child starts from the coin worth the most."
+      }
+    }
+  ],
+  "problems": [
+    {
+      "s0": "quarter",
+      "s1": "dime",
+      "s2": "dime",
+      "s3": "dime",
+      "s4": "nickel",
+      "s5": "penny",
+      "s6": "penny",
+      "s7": "penny",
+      "s8": "nickel",
+      "s9": "penny",
+      "p0": "quarter",
+      "p1": "dime",
+      "p2": "penny",
+      "p3": "penny",
+      "t0": "dime",
+      "t1": "nickel",
+      "t2": "penny",
+      "t3": "penny",
+      "t4": "penny",
+      "t5": "dime",
+      "t6": "nickel",
+      "t7": "quarter",
+      "h0": "quarter",
+      "h1": "quarter",
+      "h2": "dime",
+      "h3": "dime",
+      "h4": "dime",
+      "h5": "nickel",
+      "h6": "nickel",
+      "h7": "nickel",
+      "oa": "13 cents",
+      "ob": "46 cents",
+      "oc": "87 cents",
+      "od": "23 cents",
+      "g1": 47,
+      "price": 50,
+      "key": "a",
+      "drop": "b",
+      "g2": 13,
+      "g3": 60,
+      "n3": 3,
+      "sd1": "h",
+      "sd2": "j",
+      "td1": "f",
+      "td2": "h",
+      "hd1": "g",
+      "hd2": "h"
+    },
+    {
+      "s0": "dime",
+      "s1": "dime",
+      "s2": "dime",
+      "s3": "nickel",
+      "s4": "nickel",
+      "s5": "nickel",
+      "s6": "nickel",
+      "s7": "penny",
+      "s8": "penny",
+      "s9": "penny",
+      "p0": "dime",
+      "p1": "nickel",
+      "p2": "nickel",
+      "p3": "penny",
+      "t0": "dime",
+      "t1": "dime",
+      "t2": "nickel",
+      "t3": "nickel",
+      "t4": "penny",
+      "t5": "penny",
+      "t6": "penny",
+      "t7": "dime",
+      "h0": "quarter",
+      "h1": "quarter",
+      "h2": "dime",
+      "h3": "dime",
+      "h4": "dime",
+      "h5": "nickel",
+      "h6": "nickel",
+      "h7": "penny",
+      "oa": "42 cents",
+      "ob": "25 cents",
+      "oc": "67 cents",
+      "od": "35 cents",
+      "g1": 30,
+      "price": 46,
+      "key": "b",
+      "drop": "a",
+      "g2": 25,
+      "g3": 50,
+      "n3": 2,
+      "sd1": "i",
+      "sd2": "j",
+      "td1": "g",
+      "td2": "h",
+      "hd1": "g",
+      "hd2": "h"
+    },
+    {
+      "s0": "nickel",
+      "s1": "nickel",
+      "s2": "nickel",
+      "s3": "nickel",
+      "s4": "nickel",
+      "s5": "nickel",
+      "s6": "nickel",
+      "s7": "quarter",
+      "s8": "dime",
+      "s9": "dime",
+      "p0": "nickel",
+      "p1": "nickel",
+      "p2": "nickel",
+      "p3": "nickel",
+      "t0": "dime",
+      "t1": "dime",
+      "t2": "nickel",
+      "t3": "nickel",
+      "t4": "penny",
+      "t5": "penny",
+      "t6": "dime",
+      "t7": "penny",
+      "h0": "quarter",
+      "h1": "quarter",
+      "h2": "quarter",
+      "h3": "dime",
+      "h4": "dime",
+      "h5": "dime",
+      "h6": "nickel",
+      "h7": "nickel",
+      "oa": "46 cents",
+      "ob": "70 cents",
+      "oc": "20 cents",
+      "od": "30 cents",
+      "g1": 45,
+      "price": 50,
+      "key": "d",
+      "drop": "a",
+      "g2": 30,
+      "g3": 75,
+      "n3": 3,
+      "sd1": "g",
+      "sd2": "j",
+      "td1": "f",
+      "td2": "h",
+      "hd1": "g",
+      "hd2": "h"
+    },
+    {
+      "s0": "dime",
+      "s1": "dime",
+      "s2": "dime",
+      "s3": "dime",
+      "s4": "dime",
+      "s5": "dime",
+      "s6": "nickel",
+      "s7": "nickel",
+      "s8": "nickel",
+      "s9": "penny",
+      "p0": "quarter",
+      "p1": "quarter",
+      "p2": "dime",
+      "p3": "penny",
+      "t0": "dime",
+      "t1": "dime",
+      "t2": "nickel",
+      "t3": "penny",
+      "t4": "penny",
+      "t5": "penny",
+      "t6": "penny",
+      "t7": "quarter",
+      "h0": "quarter",
+      "h1": "dime",
+      "h2": "dime",
+      "h3": "dime",
+      "h4": "nickel",
+      "h5": "nickel",
+      "h6": "nickel",
+      "h7": "penny",
+      "oa": "86 cents",
+      "ob": "151 cents",
+      "oc": "29 cents",
+      "od": "39 cents",
+      "g1": 65,
+      "price": 90,
+      "key": "c",
+      "drop": "a",
+      "g2": 29,
+      "g3": 35,
+      "n3": 2,
+      "sd1": "i",
+      "sd2": "j",
+      "td1": "b",
+      "td2": "c",
+      "hd1": "g",
+      "hd2": "h"
+    }
+  ]
+}

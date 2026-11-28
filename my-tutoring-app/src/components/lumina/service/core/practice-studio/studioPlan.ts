@@ -14,6 +14,7 @@ import { buildSurfaceLevers, readDraft, shipLevers } from '../../agent-kit/itemL
 import { itemErrors, shortcutChecks, type SurfaceItem } from '../../agent-kit/surfaces';
 import { readSystem, systemValues } from '../../agent-kit/system';
 import type { PracticeStudioData } from '../../../primitives/visual-primitives/core/practice-studio/PracticeStudio';
+import { fill } from './planFill';
 import { validatePracticeStudioData } from '../../../primitives/visual-primitives/core/practice-studio/practiceStudio.boss';
 
 type Args = Record<string, unknown>;
@@ -38,50 +39,6 @@ export interface StudioPlan {
   steps: StudioPlanStep[];
   /** One entry per problem: a value for every token in the world and the steps. */
   problems: Array<Record<string, Param>>;
-}
-
-const WHOLE = /^\{\{(\w+)\}\}$/;
-const TOKEN = /\{\{(\w+)\}\}/g;
-
-function param(params: Record<string, Param>, name: string): Param {
-  if (!(name in params)) throw new Error(`no value for {{${name}}}`);
-  return params[name];
-}
-
-/** A world display with a step's overrides: parts by id (null drops a field, so `min: null, max: null` fixes a part), then any other field. */
-function useDisplay(base: Args, over: Args): Args {
-  const { parts, ...rest } = over;
-  const out: Args = { ...base };
-  if (parts && typeof parts === 'object') {
-    const changes = parts as Record<string, Args>;
-    for (const id of Object.keys(changes)) if (!(Array.isArray(base.parts) && base.parts.some(p => (p as Args).id === id))) throw new Error(`the world display has no part "${id}"`);
-    out.parts = (Array.isArray(base.parts) ? base.parts : []).map(p => {
-      const part = { ...(p as Args) }, change = changes[String(part.id)];
-      for (const [k, v] of Object.entries(change ?? {})) { if (v === null) delete part[k]; else part[k] = v; }
-      return part;
-    });
-  }
-  for (const [k, v] of Object.entries(rest)) { if (v === null) delete out[k]; else out[k] = v; }
-  return out;
-}
-
-function fill(v: unknown, params: Record<string, Param>, world: Record<string, Args>): unknown {
-  if (typeof v === 'string') {
-    const whole = WHOLE.exec(v);
-    return whole ? param(params, whole[1]) : v.replace(TOKEN, (_m, k: string) => String(param(params, k)));
-  }
-  if (Array.isArray(v)) return v.map(x => fill(x, params, world));
-  if (v && typeof v === 'object') {
-    const o = v as Args;
-    if (typeof o.$use === 'string') {
-      const base = world[o.$use];
-      if (!base) throw new Error(`no world display "${o.$use}"`);
-      const { $use: _name, ...over } = o;
-      return useDisplay(fill(base, params, world) as Args, fill(over, params, world) as Args);
-    }
-    return Object.fromEntries(Object.entries(o).map(([k, x]) => [k, fill(x, params, world)]));
-  }
-  return v;
 }
 
 /** The key of a predict item, worked out from the model: the least option value that makes the rule true. */

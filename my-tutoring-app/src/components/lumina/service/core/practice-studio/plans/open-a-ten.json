@@ -1,0 +1,437 @@
+{
+  "id": "open-a-ten",
+  "title": "Break Open a Rod",
+  "idea": "When there are not enough loose ones to take away, one rod opens into ten ones, so the number stays the same and the take-away can happen.",
+  "serves": {
+    "grades": [
+      "2"
+    ],
+    "objective": "OPS002-02-b: subtract two two-digit numbers where a ten must be opened into ones (52 - 17), and know when no ten needs opening; then find how many were taken away (OPS002-02-c)"
+  },
+  "world": {
+    "a": {
+      "kind": "base_ten",
+      "hundreds": 0,
+      "tens": "{{a_t}}",
+      "ones": "{{a_o}}"
+    },
+    "b": {
+      "kind": "base_ten",
+      "hundreds": 0,
+      "tens": "{{b_t}}",
+      "ones": "{{b_o}}"
+    },
+    "build": {
+      "kind": "base_ten",
+      "hundreds": 0,
+      "tens": 0,
+      "ones": 1
+    }
+  },
+  "steps": [
+    {
+      "role": "setup",
+      "draft": {
+        "tier": "easy",
+        "surface": "set",
+        "prompt": "The top blocks show {{n1a}}. The blocks under them show {{n1b}}, the amount to take away. Build what is left, any way you like.",
+        "stimulus": [
+          {
+            "$use": "a"
+          },
+          {
+            "$use": "b"
+          }
+        ],
+        "board": {
+          "$use": "build"
+        },
+        "controls": [
+          {
+            "field": "tens",
+            "min": 0,
+            "max": 9
+          },
+          {
+            "field": "ones",
+            "min": 0,
+            "max": 20
+          }
+        ],
+        "goal": {
+          "value": "{{g1}}"
+        },
+        "help": {
+          "says": "Here are the top blocks again. Look at the loose ones: if there are not enough to take away, one rod is opened into ten loose ones, as drawn here.",
+          "add_stimulus": [
+            {
+              "$use": "a",
+              "tens": "{{h1_t}}",
+              "ones": "{{h1_o}}",
+              "highlight": "ones"
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I put out some of the blocks for you.",
+          "board": {
+            "$use": "build",
+            "tens": "{{s1_t}}",
+            "ones": "{{s1_o}}"
+          }
+        },
+        "why": "The child takes one number from another with blocks in front of them, so the shortage of loose ones is something they can see."
+      }
+    },
+    {
+      "role": "predict",
+      "draft": {
+        "tier": "medium",
+        "surface": "choose",
+        "prompt": "These blocks show {{n2a}}. You will take away {{n2b}}. If there are not enough loose ones, one rod opens into ten ones. Before you take any: how many loose ones will be on the tray when you take the ones away?",
+        "stimulus": [
+          {
+            "$use": "a",
+            "tens": "{{p_at}}",
+            "ones": "{{p_ao}}"
+          },
+          {
+            "$use": "b",
+            "tens": "{{p_bt}}",
+            "ones": "{{p_bo}}"
+          }
+        ],
+        "options": [
+          {
+            "id": "a",
+            "label": "{{oa}} ones"
+          },
+          {
+            "id": "b",
+            "label": "{{ob}} ones"
+          },
+          {
+            "id": "c",
+            "label": "{{oc}} ones"
+          },
+          {
+            "id": "d",
+            "label": "{{od}} ones"
+          }
+        ],
+        "key": "{{key}}",
+        "help": {
+          "says": "Compare the loose ones on top with the loose ones to take away. Are there enough, or does a rod need to open first?",
+          "add_stimulus": [
+            {
+              "$use": "a",
+              "tens": "{{p_at}}",
+              "ones": "{{p_ao}}",
+              "highlight": "ones"
+            },
+            {
+              "$use": "b",
+              "tens": "{{p_bt}}",
+              "ones": "{{p_bo}}",
+              "highlight": "ones"
+            }
+          ]
+        },
+        "simplify": {
+          "says": "One of these is out.",
+          "remove_options": [
+            "{{drop}}"
+          ]
+        },
+        "why": "The child decides whether a rod opens before doing it; the wrong options are the ones with no rod opened, a rod opened when none was needed, the ten alone, and the ones to take away."
+      }
+    },
+    {
+      "role": "test",
+      "draft": {
+        "tier": "medium",
+        "surface": "set",
+        "prompt": "Now take {{n2b}} away from {{n2a}}. Build what is left as rods and loose ones.",
+        "stimulus": [
+          {
+            "$use": "a",
+            "tens": "{{p_at}}",
+            "ones": "{{p_ao}}"
+          },
+          {
+            "$use": "b",
+            "tens": "{{p_bt}}",
+            "ones": "{{p_bo}}"
+          }
+        ],
+        "board": {
+          "$use": "build"
+        },
+        "controls": [
+          {
+            "field": "tens",
+            "min": 0,
+            "max": 9
+          },
+          {
+            "field": "ones",
+            "min": 0,
+            "max": 20
+          }
+        ],
+        "goal": {
+          "tens": "{{g2_t}}",
+          "ones": "{{g2_o}}"
+        },
+        "help": {
+          "says": "Here is the top number ready to take from: a rod is opened only if there were not enough loose ones. Take the loose ones away first, then the rods.",
+          "add_stimulus": [
+            {
+              "$use": "a",
+              "tens": "{{h2_t}}",
+              "ones": "{{h2_o}}",
+              "highlight": "ones"
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I put out some of the blocks for you.",
+          "board": {
+            "$use": "build",
+            "tens": "{{s2_t}}",
+            "ones": "{{s2_o}}"
+          }
+        },
+        "why": "The prediction played out on the same blocks: the loose ones left show whether a rod had to open."
+      }
+    },
+    {
+      "role": "harder",
+      "draft": {
+        "tier": "hard",
+        "surface": "set",
+        "prompt": "The top blocks show {{n3a}}. Some were taken away, and the blocks under them show the {{n3r}} that were left. Build how many were taken away.",
+        "stimulus": [
+          {
+            "$use": "a",
+            "tens": "{{h_at}}",
+            "ones": "{{h_ao}}"
+          },
+          {
+            "$use": "b",
+            "tens": "{{h_rt}}",
+            "ones": "{{h_ro}}"
+          }
+        ],
+        "board": {
+          "$use": "build"
+        },
+        "controls": [
+          {
+            "field": "tens",
+            "min": 0,
+            "max": 9
+          },
+          {
+            "field": "ones",
+            "min": 0,
+            "max": 20
+          }
+        ],
+        "goal": {
+          "value": "{{g3}}"
+        },
+        "help": {
+          "says": "Here is the top number with its loose ones ready: a rod is opened if there are fewer loose ones than are left over. Count what goes from the loose ones, then from the rods.",
+          "add_stimulus": [
+            {
+              "$use": "a",
+              "tens": "{{h3_t}}",
+              "ones": "{{h3_o}}",
+              "highlight": "ones"
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I put out some of the blocks for you.",
+          "board": {
+            "$use": "build",
+            "tens": "{{s3_t}}",
+            "ones": "{{s3_o}}"
+          }
+        },
+        "why": "The take-away run the other way: the start and what is left are known and the amount taken is missing, which still needs a rod opened."
+      }
+    }
+  ],
+  "problems": [
+    {
+      "n1a": 52,
+      "n1b": 17,
+      "a_t": 5,
+      "a_o": 2,
+      "b_t": 1,
+      "b_o": 7,
+      "g1": 35,
+      "h1_t": 4,
+      "h1_o": 12,
+      "s1_t": 3,
+      "n2a": 43,
+      "n2b": 18,
+      "p_at": 4,
+      "p_ao": 3,
+      "p_bt": 1,
+      "p_bo": 8,
+      "oa": "3",
+      "ob": "13",
+      "oc": "10",
+      "od": "8",
+      "key": "b",
+      "drop": "c",
+      "g2_t": 2,
+      "g2_o": 5,
+      "h2_t": 3,
+      "h2_o": 13,
+      "s2_t": 2,
+      "n3a": 64,
+      "n3r": 27,
+      "h_at": 6,
+      "h_ao": 4,
+      "h_rt": 2,
+      "h_ro": 7,
+      "g3": 37,
+      "h3_t": 5,
+      "h3_o": 14,
+      "s3_t": 0,
+      "s1_o": 0,
+      "s2_o": 0,
+      "s3_o": 5
+    },
+    {
+      "n1a": 60,
+      "n1b": 24,
+      "a_t": 6,
+      "a_o": 0,
+      "b_t": 2,
+      "b_o": 4,
+      "g1": 36,
+      "h1_t": 5,
+      "h1_o": 10,
+      "s1_t": 0,
+      "n2a": 70,
+      "n2b": 34,
+      "p_at": 7,
+      "p_ao": 0,
+      "p_bt": 3,
+      "p_bo": 4,
+      "oa": "0",
+      "ob": "5",
+      "oc": "10",
+      "od": "15",
+      "key": "c",
+      "drop": "d",
+      "g2_t": 3,
+      "g2_o": 6,
+      "h2_t": 6,
+      "h2_o": 10,
+      "s2_t": 0,
+      "n3a": 81,
+      "n3r": 37,
+      "h_at": 8,
+      "h_ao": 1,
+      "h_rt": 3,
+      "h_ro": 7,
+      "g3": 44,
+      "h3_t": 7,
+      "h3_o": 11,
+      "s3_t": 3,
+      "s1_o": 5,
+      "s2_o": 5,
+      "s3_o": 0
+    },
+    {
+      "n1a": 48,
+      "n1b": 23,
+      "a_t": 4,
+      "a_o": 8,
+      "b_t": 2,
+      "b_o": 3,
+      "g1": 25,
+      "h1_t": 4,
+      "h1_o": 8,
+      "s1_t": 2,
+      "n2a": 59,
+      "n2b": 36,
+      "p_at": 5,
+      "p_ao": 9,
+      "p_bt": 3,
+      "p_bo": 6,
+      "oa": "9",
+      "ob": "19",
+      "oc": "10",
+      "od": "3",
+      "key": "a",
+      "drop": "c",
+      "g2_t": 2,
+      "g2_o": 3,
+      "h2_t": 5,
+      "h2_o": 9,
+      "s2_t": 2,
+      "n3a": 72,
+      "n3r": 45,
+      "h_at": 7,
+      "h_ao": 2,
+      "h_rt": 4,
+      "h_ro": 5,
+      "g3": 27,
+      "h3_t": 6,
+      "h3_o": 12,
+      "s3_t": 0,
+      "s1_o": 0,
+      "s2_o": 0,
+      "s3_o": 5
+    },
+    {
+      "n1a": 71,
+      "n1b": 9,
+      "a_t": 7,
+      "a_o": 1,
+      "b_t": 0,
+      "b_o": 9,
+      "g1": 62,
+      "h1_t": 6,
+      "h1_o": 11,
+      "s1_t": 3,
+      "n2a": 84,
+      "n2b": 7,
+      "p_at": 8,
+      "p_ao": 4,
+      "p_bt": 0,
+      "p_bo": 7,
+      "oa": "4",
+      "ob": "3",
+      "oc": "7",
+      "od": "14",
+      "key": "d",
+      "drop": "b",
+      "g2_t": 7,
+      "g2_o": 7,
+      "h2_t": 7,
+      "h2_o": 14,
+      "s2_t": 4,
+      "n3a": 50,
+      "n3r": 26,
+      "h_at": 5,
+      "h_ao": 0,
+      "h_rt": 2,
+      "h_ro": 6,
+      "g3": 24,
+      "h3_t": 4,
+      "h3_o": 10,
+      "s3_t": 2,
+      "s1_o": 0,
+      "s2_o": 5,
+      "s3_o": 0
+    }
+  ]
+}

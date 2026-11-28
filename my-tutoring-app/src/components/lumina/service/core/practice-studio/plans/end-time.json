@@ -1,0 +1,290 @@
+{
+  "id": "end-time",
+  "title": "When Does It End?",
+  "idea": "To find when something ends, count the minutes forward from the start, and when they pass 60 the hour goes up by one; to find the start, count back.",
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "objective": "MEAS003-01: solve elapsed-time problems on an analog clock: find the end time from a start time and a length of time in minutes, crossing the hour, then the start time from the end"
+  },
+  "world": {
+    "face": {
+      "kind": "clock",
+      "hour": "{{h1}}",
+      "minute": "{{m1}}"
+    }
+  },
+  "steps": [
+    {
+      "role": "setup",
+      "draft": {
+        "tier": "easy",
+        "surface": "set",
+        "prompt": "Practice starts at {{t1}}, the time on the clock, and lasts {{l1}} minutes. Move the hands to the time it ends.",
+        "board": {
+          "$use": "face"
+        },
+        "goal": {
+          "hour": "{{eh1}}",
+          "minute": "{{em1}}"
+        },
+        "help": {
+          "says": "Here is the start with the long hand lit. Each number it moves forward is five more minutes: count on by fives until you have counted the whole length.",
+          "add_stimulus": [
+            {
+              "kind": "clock",
+              "hour": "{{h1}}",
+              "minute": "{{m1}}",
+              "highlight": "minute"
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I moved the long hand part of the way for you.",
+          "board": {
+            "$use": "face",
+            "minute": "{{sm1}}"
+          }
+        },
+        "why": "The child counts a length of time forward on the clock face, inside one hour, so moving the long hand by fives is the whole task."
+      }
+    },
+    {
+      "role": "predict",
+      "draft": {
+        "tier": "medium",
+        "surface": "choose",
+        "prompt": "A show starts at the time on this clock and lasts {{l2}} minutes. Before you move the hands: when does it end?",
+        "stimulus": [
+          {
+            "kind": "clock",
+            "hour": "{{h2}}",
+            "minute": "{{m2}}"
+          }
+        ],
+        "options": [
+          {
+            "id": "a",
+            "label": "{{oa}}"
+          },
+          {
+            "id": "b",
+            "label": "{{ob}}"
+          },
+          {
+            "id": "c",
+            "label": "{{oc}}"
+          },
+          {
+            "id": "d",
+            "label": "{{od}}"
+          }
+        ],
+        "key": "{{key}}",
+        "help": {
+          "says": "Here is the next o'clock, where the long hand reaches 12 again. Count the minutes from the start up to it first, then count the rest of the length after it.",
+          "add_stimulus": [
+            {
+              "kind": "clock",
+              "hour": "{{nh2}}",
+              "minute": 0,
+              "highlight": "minute"
+            }
+          ]
+        },
+        "simplify": {
+          "says": "One of these is out.",
+          "remove_options": [
+            "{{drop}}"
+          ]
+        },
+        "why": "The child commits to an end time that crosses the hour; the wrong options keep the hour, write more than 59 minutes, or move the hour by two."
+      }
+    },
+    {
+      "role": "test",
+      "draft": {
+        "tier": "medium",
+        "surface": "set",
+        "prompt": "Now move the hands {{l2}} minutes forward from the start to show when the show ends.",
+        "board": {
+          "$use": "face",
+          "hour": "{{h2}}",
+          "minute": "{{m2}}"
+        },
+        "goal": {
+          "hour": "{{eh2}}",
+          "minute": "{{em2}}"
+        },
+        "help": {
+          "says": "Here is the next o'clock. When the long hand passes 12, the short hand moves on to the next hour.",
+          "add_stimulus": [
+            {
+              "kind": "clock",
+              "hour": "{{nh2}}",
+              "minute": 0,
+              "highlight": "hour"
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I moved the hands to the next o'clock for you. Count on the rest of the minutes.",
+          "board": {
+            "$use": "face",
+            "hour": "{{nh2}}",
+            "minute": 0
+          }
+        },
+        "why": "The prediction played out on the same clock: passing 12 with the long hand means moving the short hand on too."
+      }
+    },
+    {
+      "role": "harder",
+      "draft": {
+        "tier": "hard",
+        "surface": "set",
+        "prompt": "A movie ends at {{t3}}, the time on the clock. It lasted {{l3}} minutes. Move the hands back to the time it started.",
+        "board": {
+          "$use": "face",
+          "hour": "{{h3}}",
+          "minute": "{{m3}}"
+        },
+        "goal": {
+          "hour": "{{sh3}}",
+          "minute": "{{sm3}}"
+        },
+        "help": {
+          "says": "Here is the o'clock just before the end, lit. Count back to it first, then count back the rest of the length into the hour before.",
+          "add_stimulus": [
+            {
+              "kind": "clock",
+              "hour": "{{h3}}",
+              "minute": 0,
+              "highlight": "minute"
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I moved the short hand back for you. Now move the long hand.",
+          "board": {
+            "$use": "face",
+            "hour": "{{sh3}}",
+            "minute": "{{m3}}"
+          }
+        },
+        "why": "A new idea on the same clock: the end and the length are known, so the child counts back, and going back past 12 takes the hour down by one."
+      }
+    }
+  ],
+  "problems": [
+    {
+      "t1": "2:15",
+      "h1": 2,
+      "m1": 15,
+      "l1": 35,
+      "eh1": 2,
+      "em1": 50,
+      "sm1": 40,
+      "h2": 9,
+      "m2": 40,
+      "l2": 30,
+      "eh2": 10,
+      "em2": 10,
+      "nh2": 10,
+      "oa": "9:70",
+      "ob": "10:10",
+      "oc": "9:10",
+      "od": "11:10",
+      "key": "b",
+      "drop": "a",
+      "t3": "4:10",
+      "h3": 4,
+      "m3": 10,
+      "l3": 50,
+      "sh3": 3,
+      "sm3": 20
+    },
+    {
+      "t1": "7:25",
+      "h1": 7,
+      "m1": 25,
+      "l1": 20,
+      "eh1": 7,
+      "em1": 45,
+      "sm1": 35,
+      "h2": 11,
+      "m2": 50,
+      "l2": 25,
+      "eh2": 12,
+      "em2": 15,
+      "nh2": 12,
+      "oa": "13:15",
+      "ob": "11:15",
+      "oc": "12:15",
+      "od": "11:75",
+      "key": "c",
+      "drop": "d",
+      "t3": "6:05",
+      "h3": 6,
+      "m3": 5,
+      "l3": 25,
+      "sh3": 5,
+      "sm3": 40
+    },
+    {
+      "t1": "4:05",
+      "h1": 4,
+      "m1": 5,
+      "l1": 40,
+      "eh1": 4,
+      "em1": 45,
+      "sm1": 35,
+      "h2": 3,
+      "m2": 45,
+      "l2": 30,
+      "eh2": 4,
+      "em2": 15,
+      "nh2": 4,
+      "oa": "4:15",
+      "ob": "3:75",
+      "oc": "3:15",
+      "od": "4:45",
+      "key": "a",
+      "drop": "b",
+      "t3": "9:15",
+      "h3": 9,
+      "m3": 15,
+      "l3": 45,
+      "sh3": 8,
+      "sm3": 30
+    },
+    {
+      "t1": "10:10",
+      "h1": 10,
+      "m1": 10,
+      "l1": 45,
+      "eh1": 10,
+      "em1": 55,
+      "sm1": 45,
+      "h2": 5,
+      "m2": 35,
+      "l2": 40,
+      "eh2": 6,
+      "em2": 15,
+      "nh2": 6,
+      "oa": "5:75",
+      "ob": "5:15",
+      "oc": "7:15",
+      "od": "6:15",
+      "key": "d",
+      "drop": "a",
+      "t3": "12:20",
+      "h3": 12,
+      "m3": 20,
+      "l3": 35,
+      "sh3": 11,
+      "sm3": 45
+    }
+  ]
+}

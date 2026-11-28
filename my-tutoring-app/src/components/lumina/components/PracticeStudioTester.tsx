@@ -26,6 +26,10 @@ import { setControlSpecs } from '../service/agent-kit/setting';
 import { CurriculumBrowser } from './CurriculumBrowser';
 import { useAuth } from '@/contexts/AuthContext';
 import { STUDIO_PLANS } from '../service/core/practice-studio/plans';
+import { planScreens } from '../service/core/practice-studio/planFill';
+import type { StudioPlan } from '../service/core/practice-studio/studioPlan';
+import { KitDisplay } from '../service/agent-kit/KitDisplay';
+import { DISPLAY_CSS, readDisplay, type Display } from '../service/agent-kit/displays';
 
 interface EvidenceForm { act: EvidenceAct | ''; on: string; credit: string; notCredit: string; observed: boolean }
 const NO_EVIDENCE: EvidenceForm = { act: '', on: '', credit: '', notCredit: '', observed: false };
@@ -147,7 +151,103 @@ const BenchTable: React.FC<{ rows: BenchRow[]; picked: string; onPick: (id: stri
   </div>
 );
 
+const gradeTag = (g: string) => (g === 'K' ? 'K' : `G${g}`);
+const KIND_WORDS: Record<string, string> = { system: 'working model', base_ten: 'base ten blocks', bar_graph: 'bar graph' };
+const planKinds = (p: StudioPlan) => Array.from(new Set(Object.values(p.world).map(w => String(w.kind)))).map(k => KIND_WORDS[k] ?? k.replace(/_/g, ' '));
+/** One screen per step of a plan's problem, with the displays read for drawing. A plan that does not fill has none. */
+const planFrames = (p: StudioPlan, problem: number) => {
+  try {
+    return planScreens(p, problem).map(s => ({ ...s, displays: s.displays.map(readDisplay).filter((d): d is Display => !!d).slice(0, 2) }));
+  } catch { return []; }
+};
+
+const Tag: React.FC<{ tone?: 'slate' | 'cyan' | 'emerald'; children: React.ReactNode }> = ({ tone = 'slate', children }) => (
+  <span className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${
+    tone === 'cyan' ? 'border-cyan-400/40 bg-cyan-500/15 text-cyan-100' : tone === 'emerald' ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-100' : 'border-white/10 bg-slate-900/60 text-slate-300'}`}>{children}</span>
+);
+const PlanTags: React.FC<{ plan: StudioPlan }> = ({ plan }) => (
+  <>
+    {plan.serves.grades.map(g => <Tag key={g}>{gradeTag(g)}</Tag>)}
+    {planKinds(plan).map(k => <Tag key={k} tone="cyan">{k}</Tag>)}
+    <Tag tone="emerald">{plan.problems.length} problems · free</Tag>
+  </>
+);
+
+/** One studio plan in the gallery, drawn from its first problem. Hovering (or focusing) steps through its steps; the dots pick one. */
+const PlanCard: React.FC<{ plan: StudioPlan; onOpen: () => void }> = ({ plan, onOpen }) => {
+  const frames = useMemo(() => planFrames(plan, 0), [plan]);
+  const [active, setActive] = useState(false);
+  const [index, setIndex] = useState(0);
+  const [pinned, setPinned] = useState(false);
+  useEffect(() => {
+    if (!active || pinned || frames.length < 2) return;
+    const timer = setInterval(() => setIndex(i => (i + 1) % frames.length), 1400);
+    return () => clearInterval(timer);
+  }, [active, pinned, frames.length]);
+  const leave = () => { setActive(false); setPinned(false); setIndex(0); };
+  const frame = frames[index];
+
+  return (
+    <div data-plan-card={plan.id} onMouseEnter={() => setActive(true)} onMouseLeave={leave} onFocus={() => setActive(true)} onBlur={leave}
+      className="group relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/50 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-400/50 hover:shadow-[0_12px_40px_-12px_rgba(34,211,238,0.35)]">
+      <button type="button" onClick={onOpen} aria-label={`Open ${plan.title}`} className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+        <div className="ps-thumb relative flex aspect-[3/2] items-center justify-center gap-2 overflow-hidden bg-[#0f172a] p-4">
+          {!frame?.displays.length && <span className="text-xs text-slate-500">{frame ? 'No picture on this step' : 'This plan does not fill'}</span>}
+          {frame?.displays.map((d, i) => <KitDisplay key={`${index}-${i}`} display={d} className={`min-w-0 flex-1 ${d.kind === 'system' ? 'ps-system' : ''}`} />)}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-slate-950/90 to-transparent" />
+          {frame && <span className="pointer-events-none absolute bottom-2 left-3 text-[11px] font-medium text-slate-100">Step {index + 1} of {frames.length}: {frame.role}</span>}
+        </div>
+        <div className="space-y-2 p-3">
+          <h3 className="truncate text-sm font-semibold text-slate-100">{plan.title}</h3>
+          <p className="line-clamp-3 min-h-[3.75em] text-xs leading-snug text-slate-400">{active && frame ? frame.prompt : plan.idea}</p>
+          <div className="flex flex-wrap gap-1"><PlanTags plan={plan} /></div>
+        </div>
+      </button>
+      {frames.length > 1 && (
+        <div className="absolute right-2 top-2 flex gap-1 rounded-full bg-slate-950/70 px-1.5 py-1 backdrop-blur">
+          {frames.map((f, i) => (
+            <button key={i} type="button" aria-label={`${plan.title}: show the ${f.role} step`} onMouseEnter={() => { setPinned(true); setIndex(i); }} onFocus={() => { setPinned(true); setIndex(i); }} onClick={onOpen}
+              className={`h-2 w-2 rounded-full transition ${i === index ? 'bg-cyan-300' : 'bg-slate-500 hover:bg-slate-300'}`} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+/** Every studio plan, by the display the child works on. */
+const PlanGallery: React.FC<{ grade: string; setGrade: (g: string) => void; search: string; setSearch: (s: string) => void; shown: readonly StudioPlan[]; onOpen: (id: string) => void }> =
+({ grade, setGrade, search, setSearch, shown, onOpen }) => {
+  const tabs = [{ id: 'all', label: 'All', count: STUDIO_PLANS.length },
+    ...GRADES.map(g => ({ id: g, label: g === 'K' ? 'Kindergarten' : `Grade ${g}`, count: STUDIO_PLANS.filter(p => p.serves.grades.includes(g)).length })).filter(t => t.count)];
+  return (
+    <section aria-label="Studio plans" className="space-y-4">
+      <style>{`${DISPLAY_CSS}.ps-thumb .ks-svg svg{max-height:150px}.ps-thumb .ps-system{zoom:.55;align-self:flex-start}.ps-thumb .ks-table{font-size:11px}`}</style>
+      <div className="flex flex-wrap items-center gap-3">
+        <div role="tablist" aria-label="Which grade" className="flex rounded-full border border-white/10 bg-slate-900/50 p-1 text-xs">
+          {tabs.map(t => (
+            <button key={t.id} type="button" role="tab" aria-selected={grade === t.id} onClick={() => setGrade(t.id)}
+              className={`rounded-full px-3 py-1.5 transition ${grade === t.id ? 'bg-cyan-600/40 text-cyan-50' : 'text-slate-400 hover:text-slate-200'}`}>
+              {t.label} <span className="text-slate-500">{t.count}</span>
+            </button>
+          ))}
+        </div>
+        <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search title, idea, objective" aria-label="Search studio plans"
+          className="min-w-[200px] flex-1 rounded-full border border-white/10 bg-slate-900/50 px-4 py-2 text-xs text-white placeholder:text-slate-500" />
+      </div>
+      {!shown.length && <div className="rounded-2xl border border-dashed border-slate-700 p-12 text-center text-sm text-slate-500">No studio plan matches.</div>}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+        {shown.map(p => <PlanCard key={p.id} plan={p} onOpen={() => onOpen(p.id)} />)}
+      </div>
+      <p className="text-[11px] text-slate-500">Opening a plan is free: code fills it with no model call. Hover a card to step through its four steps (set up, predict, test, a harder case).</p>
+    </section>
+  );
+};
+
 const PracticeStudioTesterInner: React.FC<{ onBack: () => void }> = ({ onBack }) => {
+  const [view, setView] = useState<'plans' | 'author'>('plans');
+  const [planGrade, setPlanGrade] = useState('all');
+  const [planSearch, setPlanSearch] = useState('');
   const [topic, setTopic] = useState(PRESETS[3].topic);
   const [grade, setGrade] = useState('2');
   const [intent, setIntent] = useState('');
@@ -166,9 +266,18 @@ const PracticeStudioTesterInner: React.FC<{ onBack: () => void }> = ({ onBack })
   const [elapsed, setElapsed] = useState(0);
   const [tutorMode, setTutorMode] = useState<'offline' | 'live'>('offline');
   const [browseOpen, setBrowseOpen] = useState(false);
-  const [planId, setPlanId] = useState(STUDIO_PLANS[0]?.id ?? '');
-  const [planProblem, setPlanProblem] = useState<'random' | number>('random');
+  const [planId, setPlanId] = useState<string | null>(null);
+  const [planProblem, setPlanProblem] = useState(0);
   const plan = STUDIO_PLANS.find(p => p.id === planId);
+  const shownPlans = useMemo(() => {
+    const words = planSearch.toLowerCase().split(/\s+/).filter(Boolean);
+    return STUDIO_PLANS.filter(p => (planGrade === 'all' || p.serves.grades.includes(planGrade))
+      && words.every(w => [p.title, p.idea, p.serves.objective, p.id, ...planKinds(p)].join(' ').toLowerCase().includes(w)));
+  }, [planGrade, planSearch]);
+  const planSteps = useMemo(() => (plan ? planFrames(plan, planProblem) : []), [plan, planProblem]);
+  // Previous and next step through the gallery as it is filtered, so plans can be played in a row.
+  const position = plan ? shownPlans.findIndex(p => p.id === plan.id) : -1;
+  const neighbour = (step: number) => (position < 0 || shownPlans.length < 2 ? undefined : shownPlans[(position + step + shownPlans.length) % shownPlans.length]);
   const { user } = useAuth();
   const evaluationContext = useEvaluationContext();
   const Component = getPrimitive('practice-studio')?.component;
@@ -214,8 +323,10 @@ const PracticeStudioTesterInner: React.FC<{ onBack: () => void }> = ({ onBack })
   };
 
   /** PROTOTYPE: a studio plan written offline, filled by code on the server (no model call, free). */
-  const buildFromPlan = async () => {
+  const openPlan = async (id: string, problem = 0) => {
+    const plan = STUDIO_PLANS.find(p => p.id === id);
     if (!plan) return;
+    setPlanId(id); setPlanProblem(problem);
     setIsGenerating(true); setError(null); setData(null); setPickedRow(null); setEvents([]);
     setTopic(plan.serves.objective); setGrade(plan.serves.grades[0] ?? grade);
     const started = Date.now();
@@ -224,7 +335,7 @@ const PracticeStudioTesterInner: React.FC<{ onBack: () => void }> = ({ onBack })
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'generateComponentContent', params: {
           componentId: 'practice-studio', topic: plan.serves.objective, gradeLevel: `grade ${plan.serves.grades[0] ?? grade}`,
-          config: { plan: plan.id, ...(planProblem !== 'random' ? { problem: planProblem } : {}) },
+          config: { plan: plan.id, problem },
         } }),
       });
       const result = await response.json();
@@ -251,8 +362,57 @@ const PracticeStudioTesterInner: React.FC<{ onBack: () => void }> = ({ onBack })
         <p className="text-slate-400 text-sm mt-1">An agent assembles items from shared surfaces and displays, looks at each one as the child will, and revises it</p>
       </div>
 
+      <div role="tablist" aria-label="Where the session comes from" className="mx-auto mb-6 flex w-fit rounded-full border border-white/10 bg-slate-900/50 p-1 text-sm">
+        {([['plans', `Studio plans (${STUDIO_PLANS.length}, free)`], ['author', 'Live author (paid)']] as const).map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={view === id} disabled={isGenerating}
+            onClick={() => { setView(id); setData(null); setPickedRow(null); setPlanId(null); setError(null); setEvents([]); }}
+            className={`rounded-full px-4 py-1.5 transition ${view === id ? 'bg-cyan-600/40 text-cyan-50' : 'text-slate-400 hover:text-slate-200'}`}>
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {view === 'plans' && !plan && <PlanGallery grade={planGrade} setGrade={setPlanGrade} search={planSearch} setSearch={setPlanSearch} shown={shownPlans} onOpen={id => void openPlan(id)} />}
+
+      {view === 'plans' && plan && (
+        <div data-open-plan={plan.id} className="mb-4 flex flex-wrap items-center gap-3">
+          <button type="button" onClick={() => { setPlanId(null); setData(null); setError(null); }} className="rounded-full border border-white/10 bg-slate-900/50 px-4 py-2 text-xs text-slate-200 hover:border-cyan-400/50">← All studio plans</button>
+          <h2 className="text-lg font-semibold text-white">{plan.title}</h2>
+          <div className="flex flex-wrap gap-1"><PlanTags plan={plan} /></div>
+          {neighbour(1) && (
+            <div className="ml-auto flex items-center gap-2 text-xs text-slate-400">
+              <button type="button" onClick={() => void openPlan(neighbour(-1)!.id)} aria-label="Previous plan" className="rounded-full border border-white/10 bg-slate-900/50 px-3 py-2 hover:border-cyan-400/50 hover:text-slate-100">←</button>
+              <span>{position + 1} of {shownPlans.length}</span>
+              <button type="button" onClick={() => void openPlan(neighbour(1)!.id)} aria-label="Next plan" className="rounded-full border border-white/10 bg-slate-900/50 px-3 py-2 hover:border-cyan-400/50 hover:text-slate-100">→</button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {(view === 'author' || plan) && (
       <div className="grid grid-cols-1 xl:grid-cols-[420px_1fr] gap-6">
         <div className="space-y-4">
+          {view === 'plans' && plan && (
+            <div className="bg-slate-800/50 rounded-2xl p-4 border border-slate-700 space-y-3 text-xs">
+              <p className="text-slate-200">{plan.idea}</p>
+              <p className="text-slate-400"><span className="text-slate-500">Serves:</span> {plan.serves.objective}</p>
+              <div role="radiogroup" aria-label="Problem" className="flex flex-wrap gap-1">
+                {plan.problems.map((_, n) => (
+                  <button key={n} type="button" role="radio" aria-checked={planProblem === n} disabled={isGenerating} onClick={() => void openPlan(plan.id, n)}
+                    className={`rounded-full border px-3 py-1 ${planProblem === n ? 'border-cyan-400/50 bg-cyan-600/40 text-cyan-100' : 'border-slate-600 bg-slate-900/40 text-slate-400 hover:text-slate-200'}`}>
+                    Problem {n + 1}
+                  </button>
+                ))}
+              </div>
+              <ol className="space-y-1.5">
+                {planSteps.map((s, i) => (
+                  <li key={i} className="text-slate-400"><span className="font-semibold text-cyan-300">{i + 1}. {s.role}</span> <span className="text-slate-500">({s.surface})</span> {s.prompt}</li>
+                ))}
+              </ol>
+              {error && <p className="break-words text-rose-300">{error}</p>}
+            </div>
+          )}
+          {view === 'author' && (
           <div className="bg-slate-800/50 rounded-2xl p-4 border border-slate-700 space-y-3">
             <label className="block text-xs font-semibold text-slate-400" htmlFor="ps-topic">Objective</label>
             <textarea id="ps-topic" value={topic} onChange={e => setTopic(e.target.value)} rows={2}
@@ -340,22 +500,6 @@ const PracticeStudioTesterInner: React.FC<{ onBack: () => void }> = ({ onBack })
               </button>
               <p className="text-[10px] text-slate-500">Paid: one write shared by every setting, then each setting's own review (~$0.20-0.35 for all four).</p>
             </fieldset>
-            <fieldset className="space-y-2 rounded-lg border border-emerald-500/40 p-2 text-xs text-slate-300">
-              <legend className="px-1 font-semibold text-emerald-300">Studio plan, written offline (prototype, free)</legend>
-              <p className="text-[11px] text-slate-400">One model through the whole session (set up, predict, test, a harder case), filled by code with no model call.</p>
-              <select aria-label="Studio plan" value={planId} onChange={e => setPlanId(e.target.value)} className="w-full px-2 py-1.5 bg-slate-900/60 border border-slate-600 rounded text-white">
-                {STUDIO_PLANS.map(p => <option key={p.id} value={p.id}>{p.title} (G{p.serves.grades.join(', ')}, {p.problems.length} problems)</option>)}
-              </select>
-              {plan && <p className="text-[11px] text-slate-500">{plan.serves.objective} · steps: {plan.steps.map(s => s.role).join(' → ')}</p>}
-              <select aria-label="Problem" value={String(planProblem)} onChange={e => setPlanProblem(e.target.value === 'random' ? 'random' : Number(e.target.value))} className="w-full px-2 py-1.5 bg-slate-900/60 border border-slate-600 rounded text-white">
-                <option value="random">Any problem</option>
-                {plan?.problems.map((_, n) => <option key={n} value={n}>Problem {n + 1}</option>)}
-              </select>
-              <button type="button" onClick={() => void buildFromPlan()} disabled={isGenerating || !plan}
-                className="w-full py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 disabled:opacity-50 text-white font-semibold">
-                Build from plan
-              </button>
-            </fieldset>
             {error && <p className="text-xs text-rose-300 break-words">{error}</p>}
             {!isGenerating && events.length > 0 && (
               <details open={!!error} className="text-[11px]">
@@ -364,6 +508,7 @@ const PracticeStudioTesterInner: React.FC<{ onBack: () => void }> = ({ onBack })
               </details>
             )}
           </div>
+          )}
 
           {benchRows && benchRows.length > 1 && <BenchTable rows={benchRows} picked={pickedRow ?? firstRow} onPick={setPickedRow} />}
 
@@ -403,15 +548,16 @@ const PracticeStudioTesterInner: React.FC<{ onBack: () => void }> = ({ onBack })
             </div>
           ) : (
             <div className={`flex flex-col h-full text-slate-500 text-center ${isGenerating ? 'justify-start' : 'items-center justify-center'}`}>
-              {isGenerating ? (
+              {isGenerating && view === 'author' ? (
                 <RunProgress events={events} elapsed={elapsed} />
               ) : (
-                <><span className="text-6xl mb-3">🧩</span><p>Pick an objective and generate a session</p></>
+                <><span className="text-6xl mb-3">🧩</span><p>{view === 'plans' ? (isGenerating ? 'Filling the plan…' : 'This plan did not build') : 'Pick an objective and generate a session'}</p></>
               )}
             </div>
           )}
         </div>
       </div>
+      )}
     </div>
   );
 };

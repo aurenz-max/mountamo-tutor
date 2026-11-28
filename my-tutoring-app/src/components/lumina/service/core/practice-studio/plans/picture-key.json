@@ -1,0 +1,407 @@
+{
+  "id": "picture-key",
+  "title": "Each Picture Counts More Than One",
+  "idea": "In a picture graph with a key, each picture stands for more than one, so you count the pictures by the key, half a picture is half the key, and a new key changes the amounts while the pictures stay the same.",
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "objective": "MD003-03: read a scaled picture graph (each picture stands for 2, 5 or 10), solve how many more and how many in all problems from it, and show an amount on it"
+  },
+  "world": {
+    "graph": {
+      "kind": "pictograph",
+      "title": "Books read this month",
+      "icon": "📚",
+      "key_value": "{{k}}",
+      "labels": [
+        "Class A",
+        "Class B",
+        "Class C",
+        "Class D"
+      ],
+      "values": [
+        "{{a}}",
+        "{{b}}",
+        "{{c}}",
+        "{{dd}}"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "role": "setup",
+      "draft": {
+        "tier": "easy",
+        "surface": "choose",
+        "prompt": "Look at the key. How many books did Class A read?",
+        "stimulus": [
+          {
+            "$use": "graph"
+          }
+        ],
+        "asks": {
+          "op": "value",
+          "of": [
+            "Class A"
+          ]
+        },
+        "options": [
+          {
+            "id": "a",
+            "label": "{{s_a}} books"
+          },
+          {
+            "id": "b",
+            "label": "{{s_b}} books"
+          },
+          {
+            "id": "c",
+            "label": "{{s_c}} books"
+          },
+          {
+            "id": "d",
+            "label": "{{s_d}} books"
+          }
+        ],
+        "key": "a",
+        "misconceptions": {
+          "b": "That counts each picture as one book. Look at the key: each picture stands for more.",
+          "c": "Look at the last picture in the row again: is it a whole picture?",
+          "d": "Count the pictures in the row again, then count them by the key."
+        },
+        "help": {
+          "says": "Here the Class A row is lit. Count its pictures by the key, one key at a time.",
+          "add_stimulus": [
+            {
+              "$use": "graph",
+              "highlight": "Class A"
+            }
+          ]
+        },
+        "simplify": {
+          "says": "One of these is out.",
+          "remove_options": [
+            "c"
+          ]
+        },
+        "why": "The child reads one row by the key, so the count of pictures and the number of books come apart."
+      }
+    },
+    {
+      "role": "predict",
+      "draft": {
+        "tier": "medium",
+        "surface": "choose",
+        "prompt": "How many more books did Class B read than Class C?",
+        "stimulus": [
+          {
+            "$use": "graph"
+          }
+        ],
+        "asks": {
+          "op": "difference",
+          "of": [
+            "Class B",
+            "Class C"
+          ]
+        },
+        "options": [
+          {
+            "id": "a",
+            "label": "{{p_a}} books"
+          },
+          {
+            "id": "b",
+            "label": "{{p_b}} books"
+          },
+          {
+            "id": "c",
+            "label": "{{p_c}} books"
+          },
+          {
+            "id": "d",
+            "label": "{{p_d}} books"
+          }
+        ],
+        "key": "a",
+        "misconceptions": {
+          "b": "You put the two rows together. How many more asks how far apart they are.",
+          "c": "That is Class B by itself. Take away what Class C read.",
+          "d": "That is how many more pictures. Each picture stands for more than one book."
+        },
+        "help": {
+          "says": "Here the Class C row is lit. Find where it stops in the Class B row, then count the extra pictures by the key.",
+          "add_stimulus": [
+            {
+              "$use": "graph",
+              "highlight": "Class C"
+            }
+          ]
+        },
+        "simplify": {
+          "says": "One of these is out.",
+          "remove_options": [
+            "b"
+          ]
+        },
+        "why": "A how many more problem read off the scaled graph; the tempting wrong answer is the difference in pictures."
+      }
+    },
+    {
+      "role": "test",
+      "draft": {
+        "tier": "medium",
+        "surface": "set",
+        "prompt": "Class D read {{dm}} more books than Class C. Make the Class D row show it.",
+        "board": {
+          "$use": "graph",
+          "values": [
+            "{{a}}",
+            "{{b}}",
+            "{{c}}",
+            0
+          ]
+        },
+        "controls": [
+          {
+            "field": "values[3]",
+            "label": "Class D",
+            "min": 0,
+            "max": "{{max}}",
+            "step": "{{k}}"
+          }
+        ],
+        "derive": {
+          "more": {
+            "diff": [
+              "values[3]",
+              "values[2]"
+            ]
+          }
+        },
+        "goal": {
+          "more": "{{dm}}"
+        },
+        "help": {
+          "says": "Here the Class C row is lit. Give Class D the same pictures, then add pictures for the books it read more, by the key.",
+          "add_stimulus": [
+            {
+              "$use": "graph",
+              "values": [
+                "{{a}}",
+                "{{b}}",
+                "{{c}}",
+                0
+              ],
+              "highlight": "Class C"
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I gave Class D as many pictures as Class C. Now add the rest.",
+          "board": {
+            "$use": "graph",
+            "values": [
+              "{{a}}",
+              "{{b}}",
+              "{{c}}",
+              "{{sD}}"
+            ]
+          }
+        },
+        "why": "How many more turned around on the same graph: the child makes the gap in books, so the pictures added must be counted by the key."
+      }
+    },
+    {
+      "role": "harder",
+      "draft": {
+        "tier": "hard",
+        "surface": "choose",
+        "prompt": "A new month: the pictures are the same, but now the key is different. How many books did all four classes read in all?",
+        "stimulus": [
+          {
+            "$use": "graph",
+            "key_value": "{{hk}}",
+            "values": [
+              "{{ha}}",
+              "{{hb}}",
+              "{{hc}}",
+              "{{hd}}"
+            ]
+          }
+        ],
+        "asks": {
+          "op": "sum",
+          "of": [
+            "Class A",
+            "Class B",
+            "Class C",
+            "Class D"
+          ]
+        },
+        "options": [
+          {
+            "id": "a",
+            "label": "{{h_a}} books"
+          },
+          {
+            "id": "b",
+            "label": "{{h_b}} books"
+          },
+          {
+            "id": "c",
+            "label": "{{h_c}} books"
+          },
+          {
+            "id": "d",
+            "label": "{{h_d}} books"
+          }
+        ],
+        "key": "a",
+        "misconceptions": {
+          "b": "That counts the pictures. Look at the new key.",
+          "c": "That uses the old key. The key changed this month.",
+          "d": "You left one class out. Add all four rows."
+        },
+        "help": {
+          "says": "Here the Class A row is lit. Count its pictures by the new key, then do the same for each row and add.",
+          "add_stimulus": [
+            {
+              "$use": "graph",
+              "key_value": "{{hk}}",
+              "values": [
+                "{{ha}}",
+                "{{hb}}",
+                "{{hc}}",
+                "{{hd}}"
+              ],
+              "highlight": "Class A"
+            }
+          ]
+        },
+        "simplify": {
+          "says": "One of these is out.",
+          "remove_options": [
+            "d"
+          ]
+        },
+        "why": "A new idea on the same pictures: the key decides the amount, so the same pictures give different totals under a new key."
+      }
+    }
+  ],
+  "problems": [
+    {
+      "k": 2,
+      "a": 8,
+      "b": 14,
+      "c": 6,
+      "dd": 12,
+      "s_a": 8,
+      "s_b": 4,
+      "s_c": 10,
+      "s_d": 6,
+      "p_a": 8,
+      "p_b": 20,
+      "p_c": 14,
+      "p_d": 4,
+      "tgt": 10,
+      "dm": 4,
+      "max": 16,
+      "sD": 6,
+      "hk": 5,
+      "ha": 20,
+      "hb": 35,
+      "hc": 15,
+      "hd": 30,
+      "h_a": 100,
+      "h_b": 20,
+      "h_c": 40,
+      "h_d": 70
+    },
+    {
+      "k": 2,
+      "a": 7,
+      "b": 11,
+      "c": 4,
+      "dd": 9,
+      "s_a": 7,
+      "s_b": 4,
+      "s_c": 8,
+      "s_d": 6,
+      "p_a": 7,
+      "p_b": 15,
+      "p_c": 11,
+      "p_d": 3.5,
+      "tgt": 10,
+      "dm": 6,
+      "max": 16,
+      "sD": 4,
+      "hk": 10,
+      "ha": 35,
+      "hb": 55,
+      "hc": 20,
+      "hd": 45,
+      "h_a": 155,
+      "h_b": 15.5,
+      "h_c": 31,
+      "h_d": 110
+    },
+    {
+      "k": 5,
+      "a": 20,
+      "b": 35,
+      "c": 25,
+      "dd": 15,
+      "s_a": 20,
+      "s_b": 4,
+      "s_c": 25,
+      "s_d": 15,
+      "p_a": 10,
+      "p_b": 60,
+      "p_c": 35,
+      "p_d": 2,
+      "tgt": 40,
+      "dm": 15,
+      "max": 40,
+      "sD": 25,
+      "hk": 2,
+      "ha": 8,
+      "hb": 14,
+      "hc": 10,
+      "hd": 6,
+      "h_a": 38,
+      "h_b": 19,
+      "h_c": 95,
+      "h_d": 32
+    },
+    {
+      "k": 10,
+      "a": 30,
+      "b": 50,
+      "c": 20,
+      "dd": 40,
+      "s_a": 30,
+      "s_b": 3,
+      "s_c": 40,
+      "s_d": 20,
+      "p_a": 30,
+      "p_b": 70,
+      "p_c": 50,
+      "p_d": 3,
+      "tgt": 40,
+      "dm": 20,
+      "max": 80,
+      "sD": 20,
+      "hk": 5,
+      "ha": 15,
+      "hb": 25,
+      "hc": 10,
+      "hd": 20,
+      "h_a": 70,
+      "h_b": 14,
+      "h_c": 140,
+      "h_d": 50
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "id": "five-minute-hand",
+  "title": "Count by Fives",
+  "idea": "The long hand counts five minutes for every number it passes, and the short hand moves part of the way to the next hour as the minutes go by, so the hour is the number it has passed.",
+  "serves": {
+    "grades": [
+      "2"
+    ],
+    "objective": "MEAS002-04-a: read and set an analog clock to the nearest five minutes, counting the long hand by fives and reading the hour the short hand has passed"
+  },
+  "world": {
+    "face": {
+      "kind": "clock",
+      "hour": 12,
+      "minute": 0
+    }
+  },
+  "steps": [
+    {
+      "role": "setup",
+      "draft": {
+        "tier": "easy",
+        "surface": "set",
+        "prompt": "Set the clock to {{t1}}. Move the short hand and the long hand in any order.",
+        "board": {
+          "$use": "face"
+        },
+        "goal": {
+          "hour": "{{h1}}",
+          "minute": "{{m1}}"
+        },
+        "help": {
+          "says": "Here the long hand is lit. Each number it passes is five more minutes: count 5, 10, 15 as it goes round.",
+          "add_stimulus": [
+            {
+              "kind": "clock",
+              "hour": "{{h1}}",
+              "minute": 0,
+              "highlight": "minute"
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I set the short hand for you.",
+          "board": {
+            "$use": "face",
+            "hour": "{{h1}}"
+          }
+        },
+        "why": "The child sets a time with the long hand on a five, counting the minutes by fives rather than reading the number it points to."
+      }
+    },
+    {
+      "role": "predict",
+      "draft": {
+        "tier": "medium",
+        "surface": "choose",
+        "prompt": "Look at this clock. What time does it show?",
+        "stimulus": [
+          {
+            "kind": "clock",
+            "hour": "{{h2}}",
+            "minute": "{{m2}}"
+          }
+        ],
+        "options": [
+          {
+            "id": "a",
+            "label": "{{oa}}"
+          },
+          {
+            "id": "b",
+            "label": "{{ob}}"
+          },
+          {
+            "id": "c",
+            "label": "{{oc}}"
+          },
+          {
+            "id": "d",
+            "label": "{{od}}"
+          }
+        ],
+        "key": "{{key}}",
+        "help": {
+          "says": "Here is the same clock with the long hand lit. Count by fives from the 12 to the long hand, then look at which number the short hand has passed.",
+          "add_stimulus": [
+            {
+              "kind": "clock",
+              "hour": "{{h2}}",
+              "minute": "{{m2}}",
+              "highlight": "minute"
+            }
+          ]
+        },
+        "simplify": {
+          "says": "One of these is out.",
+          "remove_options": [
+            "{{drop}}"
+          ]
+        },
+        "why": "The child reads a clock; the wrong options read the long hand's number as the minutes, read the next hour, or swap the hands."
+      }
+    },
+    {
+      "role": "test",
+      "draft": {
+        "tier": "medium",
+        "surface": "set",
+        "prompt": "Now set your own clock to {{t2}}, the time you just read. Check it to see the hands.",
+        "board": {
+          "$use": "face"
+        },
+        "goal": {
+          "hour": "{{h2}}",
+          "minute": "{{m2}}"
+        },
+        "help": {
+          "says": "Here the short hand is lit at the hour. Set it there first, then count the long hand round by fives.",
+          "add_stimulus": [
+            {
+              "kind": "clock",
+              "hour": "{{h2}}",
+              "minute": 0,
+              "highlight": "hour"
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I set the short hand for you.",
+          "board": {
+            "$use": "face",
+            "hour": "{{h2}}"
+          }
+        },
+        "why": "The reading played out on the same face: setting the time makes the child turn the five-minute count into the long hand's place."
+      }
+    },
+    {
+      "role": "harder",
+      "draft": {
+        "tier": "hard",
+        "surface": "set",
+        "prompt": "Set the clock to {{t3}}. Watch where the short hand ends up.",
+        "board": {
+          "$use": "face"
+        },
+        "goal": {
+          "hour": "{{h3}}",
+          "minute": "{{m3}}"
+        },
+        "help": {
+          "says": "Here the short hand is lit at the start of the hour. As the minutes pass it creeps toward the next number, but the hour stays the one it has passed until the long hand reaches 12.",
+          "add_stimulus": [
+            {
+              "kind": "clock",
+              "hour": "{{h3}}",
+              "minute": 0,
+              "highlight": "hour"
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I set the long hand for you.",
+          "board": {
+            "$use": "face",
+            "minute": "{{m3}}"
+          }
+        },
+        "why": "A new idea on the same face: late in the hour the short hand is almost at the next number, and the hour is still the one it has passed."
+      }
+    }
+  ],
+  "problems": [
+    {
+      "t1": "3:25",
+      "h1": 3,
+      "m1": 25,
+      "t2": "7:40",
+      "h2": 7,
+      "m2": 40,
+      "oa": "7:08",
+      "ob": "8:40",
+      "oc": "7:40",
+      "od": "8:35",
+      "key": "c",
+      "drop": "a",
+      "t3": "3:50",
+      "h3": 3,
+      "m3": 50,
+      "nx3": 4
+    },
+    {
+      "t1": "8:15",
+      "h1": 8,
+      "m1": 15,
+      "t2": "6:05",
+      "h2": 6,
+      "m2": 5,
+      "oa": "6:05",
+      "ob": "6:01",
+      "oc": "7:05",
+      "od": "1:30",
+      "key": "a",
+      "drop": "b",
+      "t3": "7:45",
+      "h3": 7,
+      "m3": 45,
+      "nx3": 8
+    },
+    {
+      "t1": "1:35",
+      "h1": 1,
+      "m1": 35,
+      "t2": "11:55",
+      "h2": 11,
+      "m2": 55,
+      "oa": "12:55",
+      "ob": "11:11",
+      "oc": "12:11",
+      "od": "11:55",
+      "key": "d",
+      "drop": "b",
+      "t3": "4:55",
+      "h3": 4,
+      "m3": 55,
+      "nx3": 5
+    },
+    {
+      "t1": "10:10",
+      "h1": 10,
+      "m1": 10,
+      "t2": "9:20",
+      "h2": 9,
+      "m2": 20,
+      "oa": "9:04",
+      "ob": "9:20",
+      "oc": "10:20",
+      "od": "4:45",
+      "key": "b",
+      "drop": "a",
+      "t3": "5:40",
+      "h3": 5,
+      "m3": 40,
+      "nx3": 6
+    }
+  ]
+}

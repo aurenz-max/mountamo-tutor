@@ -1,0 +1,414 @@
+{
+  "id": "every-rectangle",
+  "title": "Every Rectangle",
+  "idea": "The factor pairs of a number are the rectangles you can build from that many squares, so a turned rectangle is the same pair, and a prime number makes only one rectangle.",
+  "serves": {
+    "grades": [
+      "4"
+    ],
+    "objective": "OA004-04: find the factor pairs of a whole number from 1 to 100 by building the rectangles of that many squares, and tell whether the number is prime or composite"
+  },
+  "world": {
+    "tiles": {
+      "kind": "system",
+      "title": "Square tiles in a rectangle",
+      "parts": [
+        {
+          "id": "tiles",
+          "label": "Tiles to use",
+          "icon": "🟧",
+          "value": "{{n1}}"
+        },
+        {
+          "id": "rows",
+          "label": "Rows",
+          "icon": "↕️",
+          "value": 1,
+          "min": 1,
+          "max": 12
+        },
+        {
+          "id": "cols",
+          "label": "Tiles in each row",
+          "icon": "↔️",
+          "value": 1,
+          "min": 1,
+          "max": 12
+        }
+      ],
+      "rules": [
+        {
+          "id": "made",
+          "label": "Tiles in the rectangle",
+          "op": "multiply",
+          "of": [
+            "rows",
+            "cols"
+          ]
+        },
+        {
+          "id": "fits",
+          "label": "Uses every tile, none left over",
+          "op": "equal",
+          "of": [
+            "made",
+            "tiles"
+          ]
+        }
+      ],
+      "scene": "<svg viewBox='0 0 320 96' xmlns='http://www.w3.org/2000/svg'><defs><pattern id='dots' width='10' height='7' patternUnits='userSpaceOnUse'><circle cx='5' cy='3.5' r='1.6' fill='#94a3b8'/></pattern></defs><rect x='100' y='5' width='120' height='84' fill='url(#dots)'/><rect x='100' y='5' width='10' height='7' fill='#f59e0b'/><text x='94' y='12' font-size='12' fill='#334155' text-anchor='end'>first tile</text><g data-bind='cols' data-move='10,0'><g data-bind='rows' data-move='0,7'><rect x='90' y='-2' width='10' height='7' fill='#0284c7'/></g></g></svg>"
+    }
+  },
+  "steps": [
+    {
+      "role": "setup",
+      "draft": {
+        "tier": "easy",
+        "surface": "set",
+        "prompt": "Build a rectangle that uses all {{n1}} tiles, with none left over. Any rectangle is fine.",
+        "board": {
+          "$use": "tiles",
+          "parts": {
+            "tiles": {
+              "value": "{{n1}}"
+            }
+          }
+        },
+        "goal": {
+          "fits": true
+        },
+        "help": {
+          "says": "Here is a try with two rows worked out. Change the tiles in each row until the rectangle uses every tile.",
+          "add_stimulus": [
+            {
+              "$use": "tiles",
+              "parts": {
+                "tiles": {
+                  "value": "{{n1}}"
+                },
+                "rows": {
+                  "value": 2
+                },
+                "cols": {
+                  "value": 2
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I set the rows for you. Now set how many tiles go in each row.",
+          "board": {
+            "$use": "tiles",
+            "parts": {
+              "tiles": {
+                "value": "{{n1}}"
+              },
+              "rows": {
+                "value": "{{sr1}}"
+              }
+            }
+          }
+        },
+        "why": "The child turns a number into rows times tiles in each row, the first factor pair."
+      }
+    },
+    {
+      "role": "predict",
+      "draft": {
+        "tier": "medium",
+        "surface": "choose",
+        "prompt": "A new pile of {{n2}} tiles. A rectangle and the same one turned count as one. Before you build: how many different rectangles use all {{n2}} tiles?",
+        "stimulus": [
+          {
+            "$use": "tiles",
+            "parts": {
+              "tiles": {
+                "value": "{{n2}}"
+              },
+              "rows": {
+                "value": 1,
+                "min": null,
+                "max": null
+              },
+              "cols": {
+                "value": 1,
+                "min": null,
+                "max": null
+              }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "a",
+            "label": "{{oa}} rectangles"
+          },
+          {
+            "id": "b",
+            "label": "{{ob}} rectangles"
+          },
+          {
+            "id": "c",
+            "label": "{{oc}} rectangles"
+          },
+          {
+            "id": "d",
+            "label": "{{od}} rectangles"
+          }
+        ],
+        "key": "{{key}}",
+        "help": {
+          "says": "Here is a try with two rows worked out. Try each number of rows in order, 1, 2, 3, and keep the ones that leave no tiles over.",
+          "add_stimulus": [
+            {
+              "$use": "tiles",
+              "parts": {
+                "tiles": {
+                  "value": "{{n2}}"
+                },
+                "rows": {
+                  "value": 2,
+                  "min": null,
+                  "max": null
+                },
+                "cols": {
+                  "value": 1,
+                  "min": null,
+                  "max": null
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "One of these is out.",
+          "remove_options": [
+            "{{drop}}"
+          ]
+        },
+        "why": "The child commits to the number of factor pairs; the wrong options count turned rectangles twice, stop after 1 and 2, or count one too many."
+      }
+    },
+    {
+      "role": "test",
+      "draft": {
+        "tier": "medium",
+        "surface": "set",
+        "prompt": "Now build one of them: put the {{n3}} tiles in {{r3}} rows, with none left over.",
+        "board": {
+          "$use": "tiles",
+          "parts": {
+            "tiles": {
+              "value": "{{n3}}"
+            },
+            "rows": {
+              "value": "{{r3}}",
+              "min": null,
+              "max": null
+            }
+          }
+        },
+        "goal": {
+          "fits": true
+        },
+        "help": {
+          "says": "Here is one tile in each row worked out. Add a tile to every row each time until all the tiles are used.",
+          "add_stimulus": [
+            {
+              "$use": "tiles",
+              "parts": {
+                "tiles": {
+                  "value": "{{n3}}"
+                },
+                "rows": {
+                  "value": "{{r3}}",
+                  "min": null,
+                  "max": null
+                },
+                "cols": {
+                  "value": 1
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I put some tiles in each row for you.",
+          "board": {
+            "$use": "tiles",
+            "parts": {
+              "tiles": {
+                "value": "{{n3}}"
+              },
+              "rows": {
+                "value": "{{r3}}",
+                "min": null,
+                "max": null
+              },
+              "cols": {
+                "value": "{{sc3}}"
+              }
+            }
+          }
+        },
+        "why": "The prediction played out on the same tiles: one of the rectangles counted, found by sharing the tiles into rows."
+      }
+    },
+    {
+      "role": "harder",
+      "draft": {
+        "tier": "hard",
+        "surface": "choose",
+        "prompt": "Run it backwards: a pile of tiles makes only one rectangle, a single row. Which number of tiles could it be?",
+        "options": [
+          {
+            "id": "a",
+            "label": "{{ha}} tiles"
+          },
+          {
+            "id": "b",
+            "label": "{{hb}} tiles"
+          },
+          {
+            "id": "c",
+            "label": "{{hc}} tiles"
+          },
+          {
+            "id": "d",
+            "label": "{{hd}} tiles"
+          }
+        ],
+        "key": "{{hkey}}",
+        "help": {
+          "says": "Here is one of the other numbers built as a rectangle with more than one row. A number that can do this makes more than one rectangle.",
+          "add_stimulus": [
+            {
+              "$use": "tiles",
+              "parts": {
+                "tiles": {
+                  "value": "{{hcomp}}"
+                },
+                "rows": {
+                  "value": "{{hcr}}",
+                  "min": null,
+                  "max": null
+                },
+                "cols": {
+                  "value": "{{hcc}}",
+                  "min": null,
+                  "max": null
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "One of these is out.",
+          "remove_options": [
+            "{{hdrop}}"
+          ]
+        },
+        "why": "A new idea from the same tiles: a number with only one rectangle has only 1 and itself as factors, a prime."
+      }
+    }
+  ],
+  "problems": [
+    {
+      "n1": 12,
+      "sr1": 3,
+      "n2": 18,
+      "oa": "3",
+      "ob": "6",
+      "oc": "2",
+      "od": "4",
+      "key": "a",
+      "drop": "b",
+      "n3": 18,
+      "r3": 3,
+      "sc3": 4,
+      "ha": "21",
+      "hb": "17",
+      "hc": "15",
+      "hd": "9",
+      "hkey": "b",
+      "hcomp": 21,
+      "hcr": 3,
+      "hcc": 7,
+      "hdrop": "a"
+    },
+    {
+      "n1": 16,
+      "sr1": 4,
+      "n2": 24,
+      "oa": "8",
+      "ob": "2",
+      "oc": "5",
+      "od": "4",
+      "key": "d",
+      "drop": "a",
+      "n3": 24,
+      "r3": 4,
+      "sc3": 4,
+      "ha": "27",
+      "hb": "25",
+      "hc": "29",
+      "hd": "33",
+      "hkey": "c",
+      "hcomp": 27,
+      "hcr": 3,
+      "hcc": 9,
+      "hdrop": "a"
+    },
+    {
+      "n1": 20,
+      "sr1": 4,
+      "n2": 60,
+      "oa": "2",
+      "ob": "7",
+      "oc": "6",
+      "od": "12",
+      "key": "c",
+      "drop": "d",
+      "n3": 60,
+      "r3": 6,
+      "sc3": 8,
+      "ha": "39",
+      "hb": "41",
+      "hc": "49",
+      "hd": "51",
+      "hkey": "b",
+      "hcomp": 49,
+      "hcr": 7,
+      "hcc": 7,
+      "hdrop": "a"
+    },
+    {
+      "n1": 15,
+      "sr1": 3,
+      "n2": 36,
+      "oa": "6",
+      "ob": "5",
+      "oc": "9",
+      "od": "2",
+      "key": "b",
+      "drop": "c",
+      "n3": 36,
+      "r3": 3,
+      "sc3": 10,
+      "ha": "13",
+      "hb": "21",
+      "hc": "35",
+      "hd": "57",
+      "hkey": "a",
+      "hcomp": 21,
+      "hcr": 3,
+      "hcc": 7,
+      "hdrop": "b"
+    }
+  ]
+}

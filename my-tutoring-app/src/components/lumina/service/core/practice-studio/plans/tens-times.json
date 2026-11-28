@@ -1,0 +1,387 @@
+{
+  "id": "tens-times",
+  "title": "Groups of Tens",
+  "idea": "Four groups of 30 is twelve tens, so multiplying by a multiple of ten is the basic fact counted in tens.",
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "objective": "NBT003-03: multiply a one-digit number by a multiple of 10 (4 x 30, 6 x 50) using place value, as the basic fact counted in tens; then find how many groups of tens make a total"
+  },
+  "world": {
+    "crates": {
+      "kind": "system",
+      "title": "Crates of ten-rods",
+      "parts": [
+        {
+          "id": "groups",
+          "label": "Crates",
+          "icon": "📦",
+          "value": 0,
+          "min": 0,
+          "max": 9
+        },
+        {
+          "id": "per",
+          "label": "Tens in each crate",
+          "icon": "🟦",
+          "value": "{{e1}}"
+        }
+      ],
+      "rules": [
+        {
+          "id": "each",
+          "label": "Ones in each crate",
+          "op": "multiply",
+          "of": [
+            "per",
+            10
+          ]
+        },
+        {
+          "id": "tens_all",
+          "label": "Tens in all",
+          "op": "multiply",
+          "of": [
+            "groups",
+            "per"
+          ]
+        },
+        {
+          "id": "total",
+          "label": "Ones in all",
+          "op": "multiply",
+          "of": [
+            "tens_all",
+            10
+          ]
+        }
+      ],
+      "scene": "<svg viewBox='0 0 320 96' xmlns='http://www.w3.org/2000/svg'><line x1='10' y1='88' x2='310' y2='88' stroke='#64748b' stroke-width='2'/><text x='10' y='14' font-size='12' fill='#334155'>rods in a crate →</text><g data-bind='groups' data-move='26,0'><text x='22' y='86' font-size='22' text-anchor='middle'>📦</text></g><g data-bind='per' data-move='0,-7'><rect x='296' y='76' width='12' height='10' fill='#0284c7'/></g></svg>"
+    }
+  },
+  "steps": [
+    {
+      "role": "setup",
+      "draft": {
+        "tier": "easy",
+        "surface": "set",
+        "prompt": "There are {{g1}} crates. Fill each crate with ten-rods so every crate holds {{each1}}.",
+        "board": {
+          "$use": "crates",
+          "parts": {
+            "groups": {
+              "value": "{{g1}}",
+              "min": null,
+              "max": null
+            },
+            "per": {
+              "value": 0,
+              "min": 0,
+              "max": 9
+            }
+          }
+        },
+        "goal": {
+          "each": "{{each1}}"
+        },
+        "help": {
+          "says": "Here is one rod in each crate, worked out. Each rod is ten, so count the rods in a crate by tens.",
+          "add_stimulus": [
+            {
+              "$use": "crates",
+              "parts": {
+                "groups": {
+                  "value": "{{g1}}",
+                  "min": null,
+                  "max": null
+                },
+                "per": {
+                  "value": 1,
+                  "min": 0,
+                  "max": 9
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I put some rods in each crate for you.",
+          "board": {
+            "$use": "crates",
+            "parts": {
+              "groups": {
+                "value": "{{g1}}",
+                "min": null,
+                "max": null
+              },
+              "per": {
+                "value": "{{se1}}",
+                "min": 0,
+                "max": 9
+              }
+            }
+          }
+        },
+        "why": "The child turns a multiple of ten into a number of tens, the unit the product is counted in."
+      }
+    },
+    {
+      "role": "predict",
+      "draft": {
+        "tier": "medium",
+        "surface": "choose",
+        "prompt": "A new tray: {{g2}} crates with {{each2}} in each crate. Before you run it: how many tens are there in all?",
+        "stimulus": [
+          {
+            "$use": "crates",
+            "parts": {
+              "groups": {
+                "value": "{{g2}}",
+                "min": null,
+                "max": null
+              },
+              "per": {
+                "value": "{{e2}}"
+              }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "a",
+            "label": "{{oa}} tens"
+          },
+          {
+            "id": "b",
+            "label": "{{ob}} tens"
+          },
+          {
+            "id": "c",
+            "label": "{{oc}} tens"
+          },
+          {
+            "id": "d",
+            "label": "{{od}} tens"
+          }
+        ],
+        "key": "{{key}}",
+        "help": {
+          "says": "Here is one crate worked out. Count on by that many tens for each crate.",
+          "add_stimulus": [
+            {
+              "$use": "crates",
+              "parts": {
+                "groups": {
+                  "value": 1,
+                  "min": null,
+                  "max": null
+                },
+                "per": {
+                  "value": "{{e2}}"
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "One of these is out.",
+          "remove_options": [
+            "{{drop}}"
+          ]
+        },
+        "why": "The child commits to the product in tens; the wrong options add the numbers, write the ones as tens, or count one crate."
+      }
+    },
+    {
+      "role": "test",
+      "draft": {
+        "tier": "medium",
+        "surface": "set",
+        "prompt": "Now build it: set {{g2}} crates with {{each2}} in each, then run it to see the tens and the ones in all.",
+        "board": {
+          "$use": "crates",
+          "parts": {
+            "per": {
+              "value": "{{e2}}"
+            }
+          }
+        },
+        "goal": {
+          "total": "{{tot2}}"
+        },
+        "help": {
+          "says": "Here is one crate worked out. Every crate you add is that many more tens.",
+          "add_stimulus": [
+            {
+              "$use": "crates",
+              "parts": {
+                "groups": {
+                  "value": 1
+                },
+                "per": {
+                  "value": "{{e2}}"
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I set most of the crates for you.",
+          "board": {
+            "$use": "crates",
+            "parts": {
+              "groups": {
+                "value": "{{sg2}}"
+              },
+              "per": {
+                "value": "{{e2}}"
+              }
+            }
+          }
+        },
+        "why": "The prediction played out on the same crates: the run shows the tens in all and the number they make."
+      }
+    },
+    {
+      "role": "harder",
+      "draft": {
+        "tier": "hard",
+        "surface": "set",
+        "prompt": "Every crate holds {{each3}}. Set how many crates make {{t3}} in all.",
+        "board": {
+          "$use": "crates",
+          "parts": {
+            "per": {
+              "value": "{{e3}}"
+            }
+          }
+        },
+        "goal": {
+          "total": "{{t3}}"
+        },
+        "help": {
+          "says": "Here is one crate worked out. How many tens is the total, and how many tens fit in one crate?",
+          "add_stimulus": [
+            {
+              "$use": "crates",
+              "parts": {
+                "groups": {
+                  "value": 1
+                },
+                "per": {
+                  "value": "{{e3}}"
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I set some of the crates for you.",
+          "board": {
+            "$use": "crates",
+            "parts": {
+              "groups": {
+                "value": "{{sg3}}"
+              },
+              "per": {
+                "value": "{{e3}}"
+              }
+            }
+          }
+        },
+        "why": "A new idea on the same crates: the total and the group are known, so the child finds the number of groups, the fact run backwards in tens."
+      }
+    }
+  ],
+  "problems": [
+    {
+      "g1": 4,
+      "e1": 3,
+      "each1": 30,
+      "se1": 2,
+      "g2": 6,
+      "e2": 3,
+      "each2": 30,
+      "tot2": 180,
+      "oa": "18",
+      "ob": "9",
+      "oc": "180",
+      "od": "3",
+      "key": "a",
+      "drop": "c",
+      "sg2": 5,
+      "t3": 240,
+      "e3": 4,
+      "each3": 40,
+      "sg3": 4
+    },
+    {
+      "g1": 3,
+      "e1": 5,
+      "each1": 50,
+      "se1": 4,
+      "g2": 2,
+      "e2": 4,
+      "each2": 40,
+      "tot2": 80,
+      "oa": "6",
+      "ob": "80",
+      "oc": "4",
+      "od": "8",
+      "key": "d",
+      "drop": "b",
+      "sg2": 1,
+      "t3": 350,
+      "e3": 5,
+      "each3": 50,
+      "sg3": 5
+    },
+    {
+      "g1": 6,
+      "e1": 2,
+      "each1": 20,
+      "se1": 1,
+      "g2": 5,
+      "e2": 6,
+      "each2": 60,
+      "tot2": 300,
+      "oa": "300",
+      "ob": "6",
+      "oc": "30",
+      "od": "11",
+      "key": "c",
+      "drop": "a",
+      "sg2": 4,
+      "t3": 160,
+      "e3": 2,
+      "each3": 20,
+      "sg3": 6
+    },
+    {
+      "g1": 2,
+      "e1": 7,
+      "each1": 70,
+      "se1": 6,
+      "g2": 9,
+      "e2": 1,
+      "each2": 10,
+      "tot2": 90,
+      "oa": "1",
+      "ob": "9",
+      "oc": "10",
+      "od": "90",
+      "key": "b",
+      "drop": "d",
+      "sg2": 8,
+      "t3": 270,
+      "e3": 9,
+      "each3": 90,
+      "sg3": 1
+    }
+  ]
+}

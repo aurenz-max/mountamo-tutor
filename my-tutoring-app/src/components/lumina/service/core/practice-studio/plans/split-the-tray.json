@@ -1,0 +1,430 @@
+{
+  "id": "split-the-tray",
+  "title": "Split the Tray",
+  "idea": "An array can be split into two smaller arrays, and the two products add up to the whole, so a hard fact can be made from two easier ones.",
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "objective": "OA003-05: use the distributive property to multiply: split an array of rows into two parts (7 x 6 as 5 x 6 and 2 x 6), add the two products, and find a missing part from the total"
+  },
+  "world": {
+    "tray": {
+      "kind": "system",
+      "title": "A muffin tray in two parts",
+      "parts": [
+        {
+          "id": "top",
+          "label": "Rows in the top part",
+          "icon": "🔼",
+          "value": 0,
+          "min": 0,
+          "max": 10
+        },
+        {
+          "id": "bottom",
+          "label": "Rows in the bottom part",
+          "icon": "🔽",
+          "value": 0,
+          "min": 0,
+          "max": 10
+        },
+        {
+          "id": "cols",
+          "label": "Muffins in each row",
+          "icon": "🧁",
+          "value": "{{c1}}"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rows",
+          "label": "Rows in all",
+          "op": "add",
+          "of": [
+            "top",
+            "bottom"
+          ]
+        },
+        {
+          "id": "top_n",
+          "label": "Muffins in the top part",
+          "op": "multiply",
+          "of": [
+            "top",
+            "cols"
+          ]
+        },
+        {
+          "id": "bot_n",
+          "label": "Muffins in the bottom part",
+          "op": "multiply",
+          "of": [
+            "bottom",
+            "cols"
+          ]
+        },
+        {
+          "id": "total",
+          "label": "Muffins in all",
+          "op": "add",
+          "of": [
+            "top_n",
+            "bot_n"
+          ]
+        }
+      ],
+      "scene": "<svg viewBox='0 0 320 96' xmlns='http://www.w3.org/2000/svg'><line x1='90' y1='6' x2='230' y2='6' stroke='#b45309' stroke-width='4'/><text x='290' y='88' font-size='20' text-anchor='middle'>🧁</text><g data-bind='top' data-move='0,4'><line x1='84' y1='6' x2='236' y2='6' stroke='#0284c7' stroke-width='3' stroke-dasharray='8 4'/><text x='240' y='10' font-size='12' fill='#0369a1'>split</text><g data-bind='bottom' data-move='0,4'><line x1='90' y1='6' x2='230' y2='6' stroke='#b45309' stroke-width='4'/><text x='84' y='10' font-size='12' fill='#334155' text-anchor='end'>tray end</text></g></g></svg>"
+    }
+  },
+  "steps": [
+    {
+      "role": "setup",
+      "draft": {
+        "tier": "easy",
+        "surface": "set",
+        "prompt": "Make a tray of {{r1}} rows with {{c1}} muffins in each row. Split it into two parts so the top part has {{top1}} muffins.",
+        "board": {
+          "$use": "tray",
+          "parts": {
+            "cols": {
+              "value": "{{c1}}"
+            }
+          }
+        },
+        "goal": {
+          "rows": "{{r1}}",
+          "top_n": "{{top1}}"
+        },
+        "help": {
+          "says": "Here is one row in the top part worked out. Each row you add to the top part adds the same number of muffins.",
+          "add_stimulus": [
+            {
+              "$use": "tray",
+              "parts": {
+                "cols": {
+                  "value": "{{c1}}"
+                },
+                "top": {
+                  "value": 1
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I placed the split for you. Now make the bottom part.",
+          "board": {
+            "$use": "tray",
+            "parts": {
+              "cols": {
+                "value": "{{c1}}"
+              },
+              "top": {
+                "value": "{{st1}}"
+              }
+            }
+          }
+        },
+        "why": "The child splits one array into two and sees that the top part is a product of its own, an easier one."
+      }
+    },
+    {
+      "role": "predict",
+      "draft": {
+        "tier": "medium",
+        "surface": "choose",
+        "prompt": "A new tray: {{t2}} rows on top and {{b2}} rows below, with {{c2}} muffins in each row. Before you run it: how many muffins are on the whole tray?",
+        "stimulus": [
+          {
+            "$use": "tray",
+            "parts": {
+              "top": {
+                "value": "{{t2}}",
+                "min": null,
+                "max": null
+              },
+              "bottom": {
+                "value": "{{b2}}",
+                "min": null,
+                "max": null
+              },
+              "cols": {
+                "value": "{{c2}}"
+              }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "a",
+            "label": "{{oa}} muffins"
+          },
+          {
+            "id": "b",
+            "label": "{{ob}} muffins"
+          },
+          {
+            "id": "c",
+            "label": "{{oc}} muffins"
+          },
+          {
+            "id": "d",
+            "label": "{{od}} muffins"
+          }
+        ],
+        "key": "{{key}}",
+        "help": {
+          "says": "Here is the top part worked out on its own. Work out the bottom part the same way, then put the two parts together.",
+          "add_stimulus": [
+            {
+              "$use": "tray",
+              "parts": {
+                "top": {
+                  "value": "{{t2}}",
+                  "min": null,
+                  "max": null
+                },
+                "bottom": {
+                  "value": 0,
+                  "min": null,
+                  "max": null
+                },
+                "cols": {
+                  "value": "{{c2}}"
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "One of these is out.",
+          "remove_options": [
+            "{{drop}}"
+          ]
+        },
+        "why": "The child commits to the whole from two parts; the wrong options are one part alone, the bottom rows added without multiplying, and the numbers added."
+      }
+    },
+    {
+      "role": "test",
+      "draft": {
+        "tier": "medium",
+        "surface": "set",
+        "prompt": "Now build it: the top part has {{t2}} rows. Set the bottom part so the tray has {{r2}} rows of {{c2}}, then run it.",
+        "board": {
+          "$use": "tray",
+          "parts": {
+            "top": {
+              "value": "{{t2}}",
+              "min": null,
+              "max": null
+            },
+            "cols": {
+              "value": "{{c2}}"
+            }
+          }
+        },
+        "goal": {
+          "rows": "{{r2}}"
+        },
+        "help": {
+          "says": "Here is the top part worked out. Each row you add to the bottom part adds the same number of muffins.",
+          "add_stimulus": [
+            {
+              "$use": "tray",
+              "parts": {
+                "top": {
+                  "value": "{{t2}}",
+                  "min": null,
+                  "max": null
+                },
+                "bottom": {
+                  "value": 0
+                },
+                "cols": {
+                  "value": "{{c2}}"
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I set most of the bottom part for you.",
+          "board": {
+            "$use": "tray",
+            "parts": {
+              "top": {
+                "value": "{{t2}}",
+                "min": null,
+                "max": null
+              },
+              "bottom": {
+                "value": "{{sb2}}"
+              },
+              "cols": {
+                "value": "{{c2}}"
+              }
+            }
+          }
+        },
+        "why": "The prediction played out on the same tray: the run shows both parts and the whole they make."
+      }
+    },
+    {
+      "role": "harder",
+      "draft": {
+        "tier": "hard",
+        "surface": "set",
+        "prompt": "A tray holds {{tot3}} muffins in all, {{c3}} in each row. The top part has {{t3}} rows. Set the bottom part so the tray holds all {{tot3}}.",
+        "board": {
+          "$use": "tray",
+          "parts": {
+            "top": {
+              "value": "{{t3}}",
+              "min": null,
+              "max": null
+            },
+            "cols": {
+              "value": "{{c3}}"
+            }
+          }
+        },
+        "goal": {
+          "total": "{{tot3}}"
+        },
+        "help": {
+          "says": "Here is the top part worked out, with one row in the bottom part. How many muffins are still missing from the whole?",
+          "add_stimulus": [
+            {
+              "$use": "tray",
+              "parts": {
+                "top": {
+                  "value": "{{t3}}",
+                  "min": null,
+                  "max": null
+                },
+                "bottom": {
+                  "value": 1
+                },
+                "cols": {
+                  "value": "{{c3}}"
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I put some rows in the bottom part for you.",
+          "board": {
+            "$use": "tray",
+            "parts": {
+              "top": {
+                "value": "{{t3}}",
+                "min": null,
+                "max": null
+              },
+              "bottom": {
+                "value": "{{sb3}}"
+              },
+              "cols": {
+                "value": "{{c3}}"
+              }
+            }
+          }
+        },
+        "why": "A new idea on the same tray: the whole and one part are known, so the missing part is the whole take away the part, then shared into rows."
+      }
+    }
+  ],
+  "problems": [
+    {
+      "r1": 7,
+      "c1": 6,
+      "top1": 30,
+      "st1": 5,
+      "t2": 5,
+      "c2": 4,
+      "b2": 3,
+      "r2": 8,
+      "oa": "32",
+      "ob": "20",
+      "oc": "23",
+      "od": "12",
+      "key": "a",
+      "drop": "b",
+      "sb2": 2,
+      "t3": 5,
+      "c3": 7,
+      "tot3": 56,
+      "sb3": 1
+    },
+    {
+      "r1": 8,
+      "c1": 4,
+      "top1": 16,
+      "st1": 4,
+      "t2": 4,
+      "c2": 7,
+      "b2": 4,
+      "r2": 8,
+      "oa": "28",
+      "ob": "32",
+      "oc": "15",
+      "od": "56",
+      "key": "d",
+      "drop": "a",
+      "sb2": 3,
+      "t3": 5,
+      "c3": 6,
+      "tot3": 54,
+      "sb3": 2
+    },
+    {
+      "r1": 6,
+      "c1": 7,
+      "top1": 35,
+      "st1": 5,
+      "t2": 5,
+      "c2": 3,
+      "b2": 4,
+      "r2": 9,
+      "oa": "19",
+      "ob": "12",
+      "oc": "27",
+      "od": "15",
+      "key": "c",
+      "drop": "d",
+      "sb2": 3,
+      "t3": 5,
+      "c3": 8,
+      "tot3": 64,
+      "sb3": 1
+    },
+    {
+      "r1": 9,
+      "c1": 3,
+      "top1": 15,
+      "st1": 5,
+      "t2": 2,
+      "c2": 6,
+      "b2": 5,
+      "r2": 7,
+      "oa": "13",
+      "ob": "42",
+      "oc": "12",
+      "od": "17",
+      "key": "b",
+      "drop": "c",
+      "sb2": 4,
+      "t3": 6,
+      "c3": 9,
+      "tot3": 72,
+      "sb3": 1
+    }
+  ]
+}

@@ -1,0 +1,460 @@
+{
+  "id": "hundred-hops",
+  "title": "Hops of Ten and a Hundred",
+  "idea": "A hop of 100 changes only the hundreds and a hop of 10 changes only the tens, unless the tens pass 9 (or go below 0) and the hundreds change by one.",
+  "serves": {
+    "grades": [
+      "2"
+    ],
+    "objective": "NBT002-06-c: find 10 more, 10 less, 100 more and 100 less than a three-digit number by hops on a number line (450 + 100, 806 - 10), and make a trip with the fewest hops of 100 and 10"
+  },
+  "world": {
+    "line": {
+      "kind": "system",
+      "title": "Hop {{word}} on the number line",
+      "parts": [
+        {
+          "id": "start",
+          "label": "Start",
+          "value": "{{n1}}"
+        },
+        {
+          "id": "h100",
+          "label": "Hops of 100 {{word}}",
+          "icon": "🔵",
+          "value": 0,
+          "min": 0,
+          "max": 5
+        },
+        {
+          "id": "h10",
+          "label": "Hops of 10 {{word}}",
+          "icon": "🟢",
+          "value": 0,
+          "min": 0,
+          "max": 15
+        }
+      ],
+      "rules": [
+        {
+          "id": "big",
+          "label": "Hundreds hopped",
+          "op": "multiply",
+          "of": [
+            "h100",
+            100
+          ]
+        },
+        {
+          "id": "small",
+          "label": "Tens hopped",
+          "op": "multiply",
+          "of": [
+            "h10",
+            10
+          ]
+        },
+        {
+          "id": "moved",
+          "label": "Hopped in all",
+          "op": "add",
+          "of": [
+            "big",
+            "small"
+          ]
+        },
+        {
+          "id": "land",
+          "label": "Landing number",
+          "op": "{{way}}",
+          "of": [
+            "start",
+            "moved"
+          ]
+        },
+        {
+          "id": "hops",
+          "label": "Hops made",
+          "op": "add",
+          "of": [
+            "h100",
+            "h10"
+          ]
+        }
+      ],
+      "scene": "<svg viewBox='0 0 320 90' xmlns='http://www.w3.org/2000/svg'><defs><pattern id='tk' width='8' height='10' patternUnits='userSpaceOnUse'><line x1='0' y1='0' x2='0' y2='6' stroke='#94a3b8'/></pattern></defs><line x1='8' y1='62' x2='312' y2='62' stroke='#64748b' stroke-width='3'/><rect x='8' y='62' width='304' height='6' fill='url(#tk)'/><line x1='{{sx}}' y1='52' x2='{{sx}}' y2='72' stroke='#0f172a' stroke-width='3'/><text x='{{sx}}' y='86' font-size='12' fill='#334155' text-anchor='middle'>start</text><g data-bind='h100' data-move='{{d100}},0'><g data-bind='h10' data-move='{{d10}},0'><text x='{{sx}}' y='50' font-size='24' text-anchor='middle'>🐸</text></g></g></svg>"
+    }
+  },
+  "steps": [
+    {
+      "role": "setup",
+      "draft": {
+        "tier": "easy",
+        "surface": "set",
+        "prompt": "The frog starts at {{n1}}. Set hops of 100 and hops of 10 {{word}} so it lands on {{t1}}. Any hops that get there are fine.",
+        "board": {
+          "$use": "line",
+          "parts": {
+            "start": {
+              "value": "{{n1}}"
+            }
+          }
+        },
+        "goal": {
+          "land": {
+            "min": "{{t1}}",
+            "max": "{{t1}}"
+          }
+        },
+        "help": {
+          "says": "Here is one hop of 100 worked out. Look at which digit of the landing number changed.",
+          "add_stimulus": [
+            {
+              "$use": "line",
+              "parts": {
+                "start": {
+                  "value": "{{n1}}"
+                },
+                "h100": {
+                  "value": 1
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I set some of the hops for you.",
+          "board": {
+            "$use": "line",
+            "parts": {
+              "start": {
+                "value": "{{n1}}"
+              },
+              "h100": {
+                "value": "{{s1_h}}"
+              },
+              "h10": {
+                "value": "{{s1_t}}"
+              }
+            }
+          }
+        },
+        "why": "The child moves between two three-digit numbers with hops of 100 and 10 and sees each hop change one digit."
+      }
+    },
+    {
+      "role": "predict",
+      "draft": {
+        "tier": "medium",
+        "surface": "choose",
+        "prompt": "A new start: {{n2}}. The frog will make {{k}} hops of 10 {{word}}. Before it hops: where will it land?",
+        "stimulus": [
+          {
+            "$use": "line",
+            "parts": {
+              "start": {
+                "value": "{{n2}}"
+              },
+              "h100": {
+                "value": 0,
+                "min": null,
+                "max": null
+              },
+              "h10": {
+                "value": "{{k}}",
+                "min": null,
+                "max": null
+              }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "a",
+            "label": "{{oa}}"
+          },
+          {
+            "id": "b",
+            "label": "{{ob}}"
+          },
+          {
+            "id": "c",
+            "label": "{{oc}}"
+          },
+          {
+            "id": "d",
+            "label": "{{od}}"
+          }
+        ],
+        "key": "{{key}}",
+        "help": {
+          "says": "Here is the first hop of 10 worked out. Hop on from there one ten at a time, and watch the tens digit.",
+          "add_stimulus": [
+            {
+              "$use": "line",
+              "parts": {
+                "start": {
+                  "value": "{{n2}}"
+                },
+                "h100": {
+                  "value": 0,
+                  "min": null,
+                  "max": null
+                },
+                "h10": {
+                  "value": 1,
+                  "min": null,
+                  "max": null
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "One of these is out.",
+          "remove_options": [
+            "{{drop}}"
+          ]
+        },
+        "why": "The child commits to a landing before hopping; the wrong options change the ones, keep the hundreds when the tens pass 9 or 0, or hop by 100."
+      }
+    },
+    {
+      "role": "test",
+      "draft": {
+        "tier": "medium",
+        "surface": "set",
+        "prompt": "Now make the {{k}} hops of 10 {{word}} from {{n2}} and run it.",
+        "board": {
+          "$use": "line",
+          "parts": {
+            "start": {
+              "value": "{{n2}}"
+            },
+            "h100": {
+              "value": 0,
+              "min": null,
+              "max": null
+            }
+          }
+        },
+        "goal": {
+          "land": {
+            "min": "{{g2}}",
+            "max": "{{g2}}"
+          }
+        },
+        "help": {
+          "says": "Here is the first hop of 10 worked out. Each hop of 10 changes the tens by one.",
+          "add_stimulus": [
+            {
+              "$use": "line",
+              "parts": {
+                "start": {
+                  "value": "{{n2}}"
+                },
+                "h100": {
+                  "value": 0,
+                  "min": null,
+                  "max": null
+                },
+                "h10": {
+                  "value": 1
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I made some of the hops for you.",
+          "board": {
+            "$use": "line",
+            "parts": {
+              "start": {
+                "value": "{{n2}}"
+              },
+              "h100": {
+                "value": 0,
+                "min": null,
+                "max": null
+              },
+              "h10": {
+                "value": "{{s2_t}}"
+              }
+            }
+          }
+        },
+        "why": "The prediction played out on the same line: the landing number shows whether the hundreds changed."
+      }
+    },
+    {
+      "role": "harder",
+      "draft": {
+        "tier": "hard",
+        "surface": "set",
+        "prompt": "The frog starts at {{n3}} and must land on {{t3}}, hopping {{word}}. Make the trip with the fewest hops you can.",
+        "board": {
+          "$use": "line",
+          "parts": {
+            "start": {
+              "value": "{{n3}}"
+            }
+          }
+        },
+        "goal": {
+          "land": {
+            "min": "{{t3}}",
+            "max": "{{t3}}"
+          },
+          "hops": {
+            "max": "{{f3}}"
+          }
+        },
+        "help": {
+          "says": "Here is one hop of 100 worked out next to the start. One hop of 100 goes as far as ten hops of 10.",
+          "add_stimulus": [
+            {
+              "$use": "line",
+              "parts": {
+                "start": {
+                  "value": "{{n3}}"
+                },
+                "h100": {
+                  "value": 1
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I set some of the hops for you.",
+          "board": {
+            "$use": "line",
+            "parts": {
+              "start": {
+                "value": "{{n3}}"
+              },
+              "h100": {
+                "value": "{{s3_h}}"
+              },
+              "h10": {
+                "value": "{{s3_t}}"
+              }
+            }
+          }
+        },
+        "why": "A new idea on the same line: a hop of 100 is worth ten hops of 10, so the fewest hops split the trip into hundreds and tens."
+      }
+    }
+  ],
+  "problems": [
+    {
+      "way": "add",
+      "word": "forward",
+      "sx": 12,
+      "d100": 36,
+      "d10": 8,
+      "n1": 450,
+      "t1": 570,
+      "s1_h": 1,
+      "s1_t": 1,
+      "n2": 382,
+      "k": 3,
+      "g2": 412,
+      "oa": "412",
+      "ob": "312",
+      "oc": "385",
+      "od": "482",
+      "key": "a",
+      "drop": "c",
+      "s2_t": 2,
+      "n3": 346,
+      "t3": 536,
+      "f3": 10,
+      "s3_h": 1,
+      "s3_t": 7
+    },
+    {
+      "way": "add",
+      "word": "forward",
+      "sx": 12,
+      "d100": 36,
+      "d10": 8,
+      "n1": 230,
+      "t1": 450,
+      "s1_h": 2,
+      "s1_t": 1,
+      "n2": 590,
+      "k": 2,
+      "g2": 610,
+      "oa": "592",
+      "ob": "510",
+      "oc": "610",
+      "od": "690",
+      "key": "c",
+      "drop": "a",
+      "s2_t": 1,
+      "n3": 275,
+      "t3": 605,
+      "f3": 6,
+      "s3_h": 3,
+      "s3_t": 1
+    },
+    {
+      "way": "subtract",
+      "word": "back",
+      "sx": 308,
+      "d100": -36,
+      "d10": -8,
+      "n1": 760,
+      "t1": 540,
+      "s1_h": 2,
+      "s1_t": 1,
+      "n2": 806,
+      "k": 2,
+      "g2": 786,
+      "oa": "804",
+      "ob": "886",
+      "oc": "706",
+      "od": "786",
+      "key": "d",
+      "drop": "a",
+      "s2_t": 1,
+      "n3": 913,
+      "t3": 683,
+      "f3": 5,
+      "s3_h": 2,
+      "s3_t": 1
+    },
+    {
+      "way": "subtract",
+      "word": "back",
+      "sx": 308,
+      "d100": -36,
+      "d10": -8,
+      "n1": 685,
+      "t1": 375,
+      "s1_h": 3,
+      "s1_t": 0,
+      "n2": 421,
+      "k": 3,
+      "g2": 391,
+      "oa": "491",
+      "ob": "391",
+      "oc": "418",
+      "od": "321",
+      "key": "b",
+      "drop": "c",
+      "s2_t": 2,
+      "n3": 704,
+      "t3": 414,
+      "f3": 11,
+      "s3_h": 2,
+      "s3_t": 7
+    }
+  ]
+}
