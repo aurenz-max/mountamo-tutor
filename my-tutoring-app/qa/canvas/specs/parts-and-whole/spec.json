@@ -1,0 +1,222 @@
+{
+  "id": "parts-and-whole",
+  "title": "Cup and Counters",
+  "rule": "If the whole stays and one part grows, the other part shrinks by the same amount.",
+  "request": {
+    "topic": "Parts of a whole number",
+    "grade": "kindergarten",
+    "objective": "Break a number up to 10 into two parts in more than one way and find the missing part: with the whole and one part known, say how many are in the other part (K.OA.A.3, 1.OA.B.4)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written fresh by Claude Code (no model call). two-ways was read and not adapted: it is a three-addend grouping tree with a keypad; this is a two-part bond with counters and a cup.",
+    "A number bond worked with counters: the whole on top, the part to leave out on the left, a cup on the right. Tap a counter to hide it under the cup; tap the cup to take one out. Counters only move, so the whole stays.",
+    "Nothing shows the covered count: the tray packs counters in rows of five with no cells (empty cells would count the hidden ones), hidden counters are drawn under the opaque cup, and the cup looks the same full or empty (so it is not dimmed when empty, which would show the 0 on problem 5).",
+    "Misrules computed from params and filtered: the whole, the part that can be seen, and (when counters start under the cup) the number under the cup at the start.",
+    "Problems: 5 as 4 (all out), 7 as 2 (all out), then 7 as 3 starting where 7 as 2 ends (the minimal pair: the seen part grows by one, the hidden part shrinks by one), 10 as 6, and 10 as 10 starting with 4 under the cup (answer 0)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "whole": 5,
+        "part": 4,
+        "startOut": 5
+      },
+      "ask": "Make 5 as 4 out here and the rest under the cup. How many are under the cup?",
+      "goal": "4 counters are out; 1 is under the cup.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#counter-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#counter-4"
+        },
+        {
+          "do": "click",
+          "target": "#counter-3"
+        },
+        {
+          "do": "click",
+          "target": "#counter-2"
+        },
+        {
+          "do": "click",
+          "target": "#counter-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "whole": 7,
+        "part": 2,
+        "startOut": 7
+      },
+      "ask": "Make 7 as 2 out here and the rest under the cup. How many are under the cup?",
+      "goal": "2 counters are out; 5 are under the cup.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#counter-6"
+        },
+        {
+          "do": "click",
+          "target": "#counter-5"
+        },
+        {
+          "do": "click",
+          "target": "#counter-4",
+          "shot": "three-hidden"
+        },
+        {
+          "do": "click",
+          "target": "#counter-3"
+        },
+        {
+          "do": "click",
+          "target": "#counter-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#counter-6"
+        },
+        {
+          "do": "click",
+          "target": "#counter-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "whole": 7,
+        "part": 3,
+        "startOut": 2
+      },
+      "ask": "Now make 7 as 3 out here and the rest under the cup. How many are under the cup now?",
+      "goal": "3 counters are out; 4 are under the cup.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cup"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#counter-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "whole": 10,
+        "part": 6,
+        "startOut": 10
+      },
+      "ask": "Make 10 as 6 out here and the rest under the cup. How many are under the cup?",
+      "goal": "6 counters are out; 4 are under the cup.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#counter-9"
+        },
+        {
+          "do": "click",
+          "target": "#counter-8"
+        },
+        {
+          "do": "click",
+          "target": "#counter-7"
+        },
+        {
+          "do": "click",
+          "target": "#counter-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#counter-9"
+        },
+        {
+          "do": "click",
+          "target": "#counter-8"
+        },
+        {
+          "do": "click",
+          "target": "#counter-7"
+        },
+        {
+          "do": "click",
+          "target": "#counter-6"
+        },
+        {
+          "do": "click",
+          "target": "#counter-5"
+        },
+        {
+          "do": "click",
+          "target": "#counter-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "whole": 10,
+        "part": 10,
+        "startOut": 6
+      },
+      "ask": "Make 10 as 10 out here and the rest under the cup. How many are under the cup?",
+      "goal": "All 10 counters are out; none are under the cup.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cup"
+        },
+        {
+          "do": "click",
+          "target": "#cup"
+        },
+        {
+          "do": "click",
+          "target": "#cup"
+        },
+        {
+          "do": "click",
+          "target": "#cup"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cup"
+        },
+        {
+          "do": "click",
+          "target": "#cup"
+        },
+        {
+          "do": "click",
+          "target": "#cup"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place",
+      "count"
+    ],
+    "mechanism": "a whole splits into two parts",
+    "summary": "The learner puts some counters out and the rest under a cup, which shows how a number up to 10 breaks into two parts and finds the missing part."
+  }
+}

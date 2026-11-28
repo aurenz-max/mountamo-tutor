@@ -1,0 +1,186 @@
+{
+ "id": "same-amount-squares",
+ "title": "Same Amount Squares",
+ "rule": "The same amount of a same-size whole takes fewer parts when the parts are bigger and more parts when they are smaller.",
+ "request": {
+  "topic": "Equivalent fractions",
+  "grade": "grade 3",
+  "objective": "Recognize and make equivalent fractions: the same amount of a same-size whole can be cut into a different number of equal parts (2/8 = 1/4 = 4/16) (3.NF.A.3)."
+ },
+ "program": "program.tsx",
+ "polish": [
+  "Written by Claude Code (no model call). The first say-and-show canvas (USER 11-15): the program reports the number of parts to shade with lumina.answer, so the child may say it or shade it and press Check.",
+  "One rule over its range: the same amount takes fewer parts when the parts are bigger (problems 1 and 3), more when they are smaller (2), and holds for other amounts (4 a third, 5 a half).",
+  "The miss on every problem is the misrule the program names: shading the same NUMBER of parts as the first square.",
+  "No count is printed anywhere: the child compares the shaded amounts by eye and by reasoning about the cuts.",
+  "serves block written (grade 3, 3.NF.A.3) so the canvas can enter the pilot tier."
+ ],
+ "problems": [
+  {
+   "params": {
+    "refCols": 4,
+    "refRows": 2,
+    "refShaded": 2,
+    "cols": 4,
+    "rows": 1
+   },
+   "ask": "Shade the same amount as the first square. How many parts do you need to shade?",
+   "goal": "1 of 4 parts is shaded: 1/4 is the same amount as 2/8.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    },
+    {
+     "do": "click",
+     "target": "#part-1"
+    }
+   ]
+  },
+  {
+   "params": {
+    "refCols": 4,
+    "refRows": 2,
+    "refShaded": 2,
+    "cols": 4,
+    "rows": 4
+   },
+   "ask": "This square has smaller parts. Shade the same amount as the first square. How many parts is that?",
+   "goal": "4 of 16 parts are shaded: 4/16 is the same amount as 2/8.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    },
+    {
+     "do": "click",
+     "target": "#part-1"
+    },
+    {
+     "do": "click",
+     "target": "#part-2"
+    },
+    {
+     "do": "click",
+     "target": "#part-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    },
+    {
+     "do": "click",
+     "target": "#part-1"
+    }
+   ]
+  },
+  {
+   "params": {
+    "refCols": 4,
+    "refRows": 2,
+    "refShaded": 2,
+    "cols": 2,
+    "rows": 2
+   },
+   "ask": "This square has bigger parts. Shade the same amount as the first square. How many parts is that?",
+   "goal": "1 of 4 parts is shaded: 1/4 is the same amount as 2/8.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    },
+    {
+     "do": "click",
+     "target": "#part-1"
+    }
+   ]
+  },
+  {
+   "params": {
+    "refCols": 3,
+    "refRows": 1,
+    "refShaded": 1,
+    "cols": 3,
+    "rows": 2
+   },
+   "ask": "The first square is cut a new way. Shade the same amount in your square. How many parts do you shade?",
+   "goal": "2 of 6 parts are shaded: 2/6 is the same amount as 1/3.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    },
+    {
+     "do": "click",
+     "target": "#part-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    }
+   ]
+  },
+  {
+   "params": {
+    "refCols": 2,
+    "refRows": 2,
+    "refShaded": 2,
+    "cols": 3,
+    "rows": 2
+   },
+   "ask": "Shade the same amount as the first square. How many of your parts make the same amount?",
+   "goal": "3 of 6 parts are shaded: 3/6 is the same amount as 2/4.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    },
+    {
+     "do": "click",
+     "target": "#part-1"
+    },
+    {
+     "do": "click",
+     "target": "#part-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-0"
+    },
+    {
+     "do": "click",
+     "target": "#part-1"
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "equivalent fractions as the same area",
+  "grades": [
+   "3"
+  ],
+  "summary": "The learner shades a second same-size square, cut into bigger or smaller equal parts, until it holds the same amount as the first square (2/8 = 1/4 = 4/16, 1/3 = 2/6, 2/4 = 3/6), which shows that equivalent fractions name the same amount of a whole cut a different way."
+ }
+}

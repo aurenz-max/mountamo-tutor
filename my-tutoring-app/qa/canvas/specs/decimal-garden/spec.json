@@ -1,0 +1,383 @@
+{
+ "id": "decimal-garden",
+ "title": "Decimal Garden",
+ "request": {
+  "topic": "Comparing decimals",
+  "grade": "grade 4",
+  "objective": "Show tenths and hundredths as parts of one whole and compare two decimals to hundredths by reasoning about their size, recognising that comparisons are valid only for the same whole (4.NF.C.5-7)."
+ },
+ "program": "program.tsx",
+ "polish": [
+  "Written by Claude Code (no model call). One garden is 1 whole of 100 squares; the child plants squares (tap or drag) or a whole column (one tenth) at once, so 0.5 = 50 squares and 0.45 = 45 squares are seen as amounts, not digit strings.",
+  "The goal counts planted squares, not their arrangement: any 60 squares is 0.6.",
+  "The plots go away in problems 4-5: the trophy and the order use only the written decimals, aimed at the \"longer is bigger\" misconception.",
+  "Squares are 32-33px (one plot 330 wide, two plots 324 each); every column tab has a 42px-tall hit area the full column wide.",
+  "Eval heal 11-15: plots moved up (no empty band above the tabs) and the \"1 whole garden\" line sits clear below the signs."
+ ],
+ "problems": [
+  {
+   "params": {
+    "plots": [
+     "0.6"
+    ],
+    "task": "build"
+   },
+   "ask": "Plant 0.6 of the garden.",
+   "goal": "60 of the 100 squares are planted (6 columns, or any 60 squares).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#col-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-5"
+    }
+   ],
+   "missIs": "Reads 0.6 as 6 hundredths and plants 6 squares."
+  },
+  {
+   "params": {
+    "plots": [
+     "0.45"
+    ],
+    "task": "build"
+   },
+   "ask": "Plant 0.45 of the garden.",
+   "goal": "45 squares are planted: 4 columns and 5 more squares.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#col-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-3",
+     "shot": "tenths"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-4-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-4-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-4-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-4-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-4-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#col-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-5-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-5-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-5-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-5-3"
+    }
+   ],
+   "missIs": "Swaps the places: 5 columns and 4 squares is 0.54."
+  },
+  {
+   "params": {
+    "plots": [
+     "0.5",
+     "0.45"
+    ],
+    "task": "pick"
+   },
+   "ask": "Plant each garden, then give the trophy to the bigger amount.",
+   "goal": "0.5 and 0.45 are planted correctly and the trophy is on 0.5.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#col-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#col-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-4-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-4-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-4-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-4-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-4-4",
+     "shot": "planted"
+    },
+    {
+     "do": "click",
+     "target": "#card-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#col-1-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-4-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-4-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-4-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-4-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-4-4"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    }
+   ],
+   "missIs": "Plants 0.5 as 5 squares and calls 0.45 bigger because 45 is more than 5."
+  },
+  {
+   "params": {
+    "plots": [
+     "0.3",
+     "0.29"
+    ],
+    "task": "pick",
+    "tool": false
+   },
+   "ask": "No gardens this time. Give the trophy to the bigger amount.",
+   "goal": "The trophy is on 0.3.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-1"
+    }
+   ],
+   "missIs": "Longer is bigger: 29 hundredths looks more than 3."
+  },
+  {
+   "params": {
+    "plots": [
+     "0.7",
+     "0.07",
+     "0.65"
+    ],
+    "task": "order",
+    "tool": false
+   },
+   "ask": "Tap the amounts from smallest to biggest.",
+   "goal": "0.07, then 0.65, then 0.7.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "click",
+     "target": "#card-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    }
+   ],
+   "missIs": "Orders by how many digits: 0.7 first because it is shortest."
+  }
+ ],
+ "serves": {
+  "subject": "MATHEMATICS",
+  "action": ["build", "order"],
+  "mechanism": "tenths and hundredths",
+  "grades": [
+   "4"
+  ],
+  "summary": "The learner plants tenths and hundredths of a 100-square garden to show decimals such as 0.6 and 0.45, compares two planted gardens, and then compares and orders decimals without the gardens (0.3 is more than 0.29), which shows decimal place value and comparing decimals to hundredths."
+ }
+}

@@ -1,0 +1,195 @@
+{
+  "id": "block-towers",
+  "title": "Block Towers",
+  "request": {
+    "topic": "Multiplicative comparison",
+    "grade": "grade 4",
+    "objective": "Interpret and build multiplicative comparisons (\"3 times as tall as\") and tell them apart from additive comparisons (\"3 more than\"), including finding the unknown factor or the smaller quantity (4.OA.A.1-2)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). The child drags the top of a block tower; the towers stand side by side on one ground line, so \"times as tall\" reads as copies of the first tower stacked up.",
+    "Problem 1 marks the child's tower every 4 blocks (one of Ana's towers per mark); problem 2 changes only the relation word to \"more than\" and has no marks; problem 3 marks Ben's tower in units of the child's own tower, so the unknown factor is found by fitting copies.",
+    "Problems 4-5 remove the marks: the child names the factor on a sign, then builds 4 × 7 with nothing to count by.",
+    "Eval heal 11-22: towers without dashed marks are banded in fives (two shades of the tower colour), so problem 5 (28 blocks) and the reference towers can be counted by fives; no number readout.",
+    "Eval heal 11-22 round 3: bands are tens, not fives. A round-2 blind player saw problem 2 draw the 3 blocks beyond Ana's 5 in the second shade, which showed the answer to \"3 more\"; tens bands never start inside an answer under 10."
+  ],
+  "problems": [
+    {
+      "params": {
+        "mode": "build",
+        "ref": 4,
+        "target": 12,
+        "chunks": true
+      },
+      "ask": "Build your tower 3 times as tall as Ana's.",
+      "goal": "Your tower is 12 blocks: three of Ana's towers stacked.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tower-top",
+          "to": "#level-12"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tower-top",
+          "to": "#level-7"
+        }
+      ],
+      "missIs": "Reads \"3 times as tall\" as \"3 more\": 4 + 3 = 7."
+    },
+    {
+      "params": {
+        "mode": "build",
+        "ref": 5,
+        "target": 8
+      },
+      "ask": "Build your tower 3 blocks taller than Ana's.",
+      "goal": "Your tower is 8 blocks.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tower-top",
+          "to": "#level-8"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tower-top",
+          "to": "#level-15"
+        }
+      ],
+      "missIs": "Reads \"3 more\" as \"3 times\": 5 × 3 = 15."
+    },
+    {
+      "params": {
+        "mode": "buildUnit",
+        "big": 15,
+        "target": 3,
+        "chunks": true
+      },
+      "ask": "Ben's tower is 5 times as tall as yours. Build your tower.",
+      "goal": "Your tower is 3 blocks: 5 of them make Ben's 15.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tower-top",
+          "to": "#level-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tower-top",
+          "to": "#level-10"
+        }
+      ],
+      "missIs": "Subtracts: 15 − 5 = 10."
+    },
+    {
+      "params": {
+        "mode": "sign",
+        "ref": 3,
+        "big": 12,
+        "target": 4
+      },
+      "ask": "How many times as tall as Ana's tower is Ben's tower?",
+      "goal": "The sign says 4: 12 = 4 × 3.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#sign-plus"
+        },
+        {
+          "do": "click",
+          "target": "#sign-plus"
+        },
+        {
+          "do": "click",
+          "target": "#sign-plus"
+        },
+        {
+          "do": "click",
+          "target": "#sign-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#sign-plus"
+        },
+        {
+          "do": "click",
+          "target": "#sign-plus"
+        },
+        {
+          "do": "click",
+          "target": "#sign-plus"
+        },
+        {
+          "do": "click",
+          "target": "#sign-plus"
+        },
+        {
+          "do": "click",
+          "target": "#sign-plus"
+        },
+        {
+          "do": "click",
+          "target": "#sign-plus"
+        },
+        {
+          "do": "click",
+          "target": "#sign-plus"
+        },
+        {
+          "do": "click",
+          "target": "#sign-plus"
+        },
+        {
+          "do": "click",
+          "target": "#sign-plus"
+        }
+      ],
+      "missIs": "Gives the difference: 12 − 3 = 9."
+    },
+    {
+      "params": {
+        "mode": "build",
+        "ref": 7,
+        "target": 28
+      },
+      "ask": "Build your tower 4 times as tall as Ana's.",
+      "goal": "Your tower is 28 blocks, with no marks to count by.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tower-top",
+          "to": "#level-28"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tower-top",
+          "to": "#level-11"
+        }
+      ],
+      "missIs": "Adds: 7 + 4 = 11."
+    }
+  ],
+  "serves": {
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "times as many versus more than",
+    "grades": [
+      "4"
+    ],
+    "summary": "The learner builds block towers that are a number of times as tall as another tower, or a number of blocks taller, finds the tower that fits 5 times into a tall one, and names how many times as tall one tower is, which shows multiplicative comparison and how it differs from \"more than\"."
+  }
+}

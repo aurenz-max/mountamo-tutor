@@ -1,0 +1,257 @@
+{
+  "id": "rover-build",
+  "title": "Rover Yard",
+  "request": {
+    "topic": "Design a vehicle against requirements and constraints",
+    "grade": "grade 4",
+    "objective": "Use the engineering design process to build a vehicle that meets requirements (carry the load, cross sand, climb a hill, reach the flag) within a constraint (cost), weighing trade-offs such as a bigger battery adding weight"
+  },
+  "from": "replaces vehicle-design-studio (CS-12)",
+  "program": "program.tsx",
+  "polish": [
+    "Part cards are 100 x 86 with the cost on its own line: the body cards' weight, holds and cost ran past the card edge.",
+    "canvas-eval: tapping every card once left the last (biggest) part of each row fitted, which passed problems 1, 2 and 4. Parts are now dragged onto the rover bay, so fitting a part is building the rover, not toggling a card.",
+    "Problem 4 changed from two crates to one crate on a longer road with 6 coins: its answer had been the biggest of every part, which rewards 'bigger is better'; now the heaviest rover slides back or runs flat.",
+    "Check judges the build, not the test run: a right build is right without tapping the test control (user ruling 11-18).",
+    "Crates the body cannot hold are drawn left on the ground at the start and beside the rover in the bay, so a light-frame run with two crates shows why it failed (judge must).",
+    "Part cards that would go over the coins with the parts now fitted are dimmed and cannot be picked up, in place of a drop silently refused (judge must).",
+    "The coins-left card prints the number beside the coins.",
+    "Serves grades 3-5 (was 2-5): two blind players rated problem 4 (sand, hill, long road and a coin budget at once) too hard at age 7, and the judge rated the set hard."
+  ],
+  "problems": [
+    {
+      "params": {
+        "course": [
+          "flat",
+          "sand",
+          "flat"
+        ],
+        "crates": 1,
+        "start": {
+          "body": "light",
+          "wheels": "small",
+          "battery": "small"
+        }
+      },
+      "ask": "Get the crate to the flag. Fit the rover, then tap Go.",
+      "goal": "Big wheels or tracks cross the sand; small wheels sink in it whatever battery is fitted.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-wheels-big",
+          "to": "#rover-bay"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-battery-big",
+          "to": "#rover-bay"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ]
+    },
+    {
+      "params": {
+        "course": [
+          "flat",
+          "hill"
+        ],
+        "crates": 2,
+        "start": {
+          "body": "light",
+          "wheels": "small",
+          "battery": "small"
+        }
+      },
+      "ask": "Two crates this time. Get both crates to the flag.",
+      "goal": "The sturdy box holds both crates (the light frame holds one) and at weight 7 still climbs the hill on wheels.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-body-sturdy",
+          "to": "#rover-bay"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-wheels-tracks",
+          "to": "#rover-bay"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ]
+    },
+    {
+      "params": {
+        "course": [
+          "flat",
+          "flat",
+          "flat",
+          "flat",
+          "flat",
+          "flat",
+          "flat",
+          "flat",
+          "flat"
+        ],
+        "crates": 1,
+        "coins": 5,
+        "start": {
+          "body": "light",
+          "wheels": "small",
+          "battery": "small"
+        }
+      },
+      "ask": "This is a long road and you have 5 coins. Get the crate to the flag.",
+      "goal": "A big battery on the light frame (weight 6) has energy for 9 stretches; the sturdy box would make the rover too heavy to get there on the same battery.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-battery-big",
+          "to": "#rover-bay"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-body-sturdy",
+          "to": "#rover-bay"
+        },
+        {
+          "do": "drag",
+          "target": "#part-battery-big",
+          "to": "#rover-bay"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ]
+    },
+    {
+      "params": {
+        "course": [
+          "flat",
+          "sand",
+          "hill",
+          "flat",
+          "flat",
+          "flat",
+          "flat",
+          "flat"
+        ],
+        "crates": 1,
+        "coins": 6,
+        "start": {
+          "body": "light",
+          "wheels": "small",
+          "battery": "small"
+        }
+      },
+      "ask": "Sand, a hill and a long road, and 6 coins. Get the crate to the flag.",
+      "goal": "The light frame with big wheels (or tracks) and the big battery: light enough to climb the hill on wheels and enough energy for 8 stretches. The sturdy box makes it too heavy for the hill; the biggest of every part runs the battery flat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-wheels-big",
+          "to": "#rover-bay"
+        },
+        {
+          "do": "drag",
+          "target": "#part-battery-big",
+          "to": "#rover-bay"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-body-sturdy",
+          "to": "#rover-bay"
+        },
+        {
+          "do": "drag",
+          "target": "#part-wheels-big",
+          "to": "#rover-bay"
+        },
+        {
+          "do": "drag",
+          "target": "#part-battery-big",
+          "to": "#rover-bay"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "design trade-offs under a budget",
+    "grades": [
+      "3",
+      "4",
+      "5"
+    ],
+    "summary": "The learner fits a rover with a body, wheels and a battery and runs it along a course of sand, hills and road to deliver crates within a coin budget, which practises meeting requirements under a constraint and weighing trade-offs such as a bigger battery making the rover heavier."
+  }
+}

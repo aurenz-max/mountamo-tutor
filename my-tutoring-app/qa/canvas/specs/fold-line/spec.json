@@ -1,0 +1,640 @@
+{
+  "id": "fold-line",
+  "title": "Paper Folding",
+  "rule": "A line of symmetry folds the shape exactly onto itself.",
+  "request": {
+    "topic": "Lines of symmetry",
+    "grade": "grade 4",
+    "objective": "Recognize a line of symmetry for a two-dimensional figure as a line across the figure such that the figure can be folded along the line into matching parts; identify figures that have lines of symmetry and draw them (4.G.A.3)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 4, 4.G.A.3).",
+    "Principle 7: the child turns the line and folds the paper; the far half flips over the line (amber, see-through) so the fold itself shows whether the halves match. Nothing else on screen marks a line as right.",
+    "The line turns only through the middle of the shape and stops at each line through a corner or the middle of a side (for a letter, its box): every stop cuts the shape in half, so every stop is a line the misrule counts.",
+    "Folding never keeps a crease. After a fold the child taps Keep crease or Unfold. The goal: every stop folded at least once and the crease kept on exactly the lines that fold the shape onto itself. A false crease kept, a true one missed, or a line never tried leaves it unmet; this also makes the shapes with no line of symmetry start unmet.",
+    "No count is printed. Kept creases are drawn on the paper (the child's own work).",
+    "Misrules are computed: every stop (each cuts the shape in half, the record's misrule) and only the straight-across and up-and-down lines of symmetry (drops the diagonals of a square); each is filtered against the key and each other.",
+    "Problems: square 180 (key 4, misrule 2); the minimal pair rectangle 280 by 180, only the width changed (key 2, misrule 4); a tall triangle with two equal sides (key 1, misrule 3); a parallelogram (key 0, misrule 4); transfer to capital letters H (key 2, misrule 4) and N (key 0, misrule 4).",
+    "canvas-eval 11-16: kept creases are drawn above both halves of the unfolded paper. Before, the far half was painted over them, so a kept crease showed as a half-line from the centre to one edge (problem 2 proof).",
+    "Goal no longer requires folding at every stop: Check judges only the kept creases (bar 11; the blind player was refused a correct problem 2 build, judge round 1).",
+    "Caption names Keep crease once, since the blind player did not find it from the screen (judge round 1 should).",
+    "Tried a No line works button for problems 4 and 6 (judge MUST): reverted, tap-all met the goal on both and random play on problem 6 4/8; zero-line shapes still need every stop folded with no crease kept."
+  ],
+  "problems": [
+    {
+      "params": {
+        "shape": "square",
+        "w": 180,
+        "start": 0
+      },
+      "ask": "Find every line of symmetry of the paper square and keep its crease. How many lines of symmetry does a square have?",
+      "goal": "All 4 lines tried and all 4 kept: both lines across the middle and both corner-to-corner lines fold the square onto itself.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep",
+          "shot": "mid"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep",
+          "shot": "mid"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        }
+      ]
+    },
+    {
+      "params": {
+        "shape": "rectangle",
+        "w": 280,
+        "h": 180,
+        "start": 0
+      },
+      "ask": "This paper rectangle is longer than the square. Find every line of symmetry and keep its crease. How many lines of symmetry does it have?",
+      "goal": "All 4 lines tried; the creases across and up and down are kept. The corner-to-corner lines cut it in half but the folded halves do not match.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold",
+          "shot": "mid"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold",
+          "shot": "mid"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        }
+      ]
+    },
+    {
+      "params": {
+        "shape": "triangle",
+        "w": 220,
+        "h": 230,
+        "start": 0
+      },
+      "ask": "Find every line of symmetry of this paper triangle and keep its crease. How many lines of symmetry does the triangle have?",
+      "goal": "All 3 lines tried; only the up-and-down line from the top corner is kept. The other two cut it in half but do not fold it onto itself.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep",
+          "shot": "mid"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep",
+          "shot": "mid"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        }
+      ]
+    },
+    {
+      "params": {
+        "shape": "parallelogram",
+        "w": 200,
+        "h": 150,
+        "slant": 80,
+        "start": 0
+      },
+      "ask": "This slanted paper shape is a parallelogram. Find every line of symmetry and keep its crease. How many lines of symmetry does it have?",
+      "goal": "All 4 lines tried and no crease kept: every line cuts the parallelogram in half, but no fold makes the halves match.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold",
+          "shot": "mid"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold",
+          "shot": "mid"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        }
+      ]
+    },
+    {
+      "params": {
+        "shape": "H",
+        "w": 150,
+        "h": 190,
+        "t": 36,
+        "bar": 30,
+        "start": 1
+      },
+      "ask": "Now a capital letter H cut from paper. Find every line of symmetry and keep its crease. How many lines of symmetry does the letter have?",
+      "goal": "All 4 lines tried; the creases across and up and down are kept, the slanted ones are not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold",
+          "shot": "mid"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold",
+          "shot": "mid"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        }
+      ]
+    },
+    {
+      "params": {
+        "shape": "N",
+        "w": 150,
+        "h": 190,
+        "t": 34,
+        "start": 2
+      },
+      "ask": "Try the capital letter N. Find every line of symmetry and keep its crease. How many lines of symmetry does the N have?",
+      "goal": "All 4 lines tried and no crease kept: the N looks balanced and every line cuts it in half, but no fold makes the halves match.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold",
+          "shot": "mid"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold",
+          "shot": "mid"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        },
+        {
+          "do": "click",
+          "target": "#turn-right"
+        },
+        {
+          "do": "click",
+          "target": "#fold"
+        },
+        {
+          "do": "click",
+          "target": "#keep"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "4"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "experiment"
+    ],
+    "mechanism": "a symmetry line folds onto itself",
+    "summary": "The learner folds paper shapes along creases and keeps the ones that match, which shows that a line of symmetry folds the shape exactly onto itself."
+  }
+}

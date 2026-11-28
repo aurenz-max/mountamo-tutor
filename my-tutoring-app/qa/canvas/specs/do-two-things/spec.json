@@ -1,0 +1,365 @@
+{
+  "id": "do-two-things",
+  "title": "Listen and Do",
+  "request": {
+    "topic": "Listening to and following spoken directions with two steps",
+    "grade": "kindergarten",
+    "objective": "Listen to a two-step instruction once, then do both actions in the order given, on the right objects. (LA003-01-A, LA005-04-C)"
+  },
+  "from": "qa/curriculum-coverage/la-k/audit.json family VO12",
+  "program": "program.tsx",
+  "polish": [
+    "The goal reads the child's whole action log in order, not the end state: the same end reached in the wrong order, or with a thing moved twice, does not count",
+    "A closed box will not take a thing (it slides back), so on 'open the box, then put the ball in' the order changes what happens in the world",
+    "Things put on an animal sit on its head (emoji animals face left), not floating above its middle",
+    "Eval read 11-22: the caption says \"Tap the box to open it\" only when the problem has a box (p1, p2, p4 named a box that was not there).",
+    "The step log clears when every thing is back on the shelf and every box is closed, so after a wrong try the child can put things back and do the steps again (judge: Try again was a dead end)",
+    "Moving the thing just put down again (a misdrop or a change of mind) replaces that put in the step log, so a right picture after a self-correction counts (judge round 2)"
+  ],
+  "serves": {
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "following multi-step spoken directions",
+    "grades": [
+      "K"
+    ],
+    "summary": "The child hears a spoken instruction with one, two or three steps once and then does the steps in order in a picture (put the hat on the dog, open the box and then put the ball in, put the star in the small red cup), which shows listening to and following multi-step oral directions with position and describing words."
+  },
+  "problems": [
+    {
+      "params": {
+        "places": [
+          {
+            "id": "cat",
+            "kind": "animal",
+            "pic": "🐈",
+            "name": "cat",
+            "x": 180
+          },
+          {
+            "id": "dog",
+            "kind": "animal",
+            "pic": "🐕",
+            "name": "dog",
+            "x": 340
+          },
+          {
+            "id": "pig",
+            "kind": "animal",
+            "pic": "🐖",
+            "name": "pig",
+            "x": 500
+          }
+        ],
+        "items": [
+          {
+            "id": "hat",
+            "pic": "🎩",
+            "name": "hat"
+          }
+        ],
+        "steps": [
+          "put:hat:dog"
+        ]
+      },
+      "ask": "Listen: put the hat on the dog.",
+      "goal": "The hat on the dog. The hat on another animal (any animal will do) is the miss.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-hat",
+          "to": "#place-dog"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-hat",
+          "to": "#place-cat"
+        }
+      ]
+    },
+    {
+      "params": {
+        "places": [
+          {
+            "id": "basket",
+            "kind": "spot",
+            "pic": "🧺",
+            "name": "basket",
+            "x": 200
+          },
+          {
+            "id": "chair",
+            "kind": "spot",
+            "pic": "🪑",
+            "name": "chair",
+            "x": 480
+          }
+        ],
+        "items": [
+          {
+            "id": "ball",
+            "pic": "⚽",
+            "name": "ball"
+          },
+          {
+            "id": "apple",
+            "pic": "🍎",
+            "name": "apple"
+          }
+        ],
+        "steps": [
+          "put:apple:basket",
+          "put:ball:chair"
+        ]
+      },
+      "ask": "Listen: put the apple in the basket, then put the ball on the chair.",
+      "goal": "Apple to the basket, then ball to the chair. Only the ball to the chair (the last thing heard) is the miss.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-apple",
+          "to": "#place-basket"
+        },
+        {
+          "do": "drag",
+          "target": "#item-ball",
+          "to": "#place-chair"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-ball",
+          "to": "#place-chair"
+        }
+      ]
+    },
+    {
+      "params": {
+        "places": [
+          {
+            "id": "box",
+            "kind": "box",
+            "name": "box",
+            "x": 220
+          },
+          {
+            "id": "bear",
+            "kind": "animal",
+            "pic": "🧸",
+            "name": "teddy bear",
+            "x": 470
+          }
+        ],
+        "items": [
+          {
+            "id": "car",
+            "pic": "🚗",
+            "name": "car"
+          },
+          {
+            "id": "ball",
+            "pic": "🏀",
+            "name": "ball"
+          }
+        ],
+        "steps": [
+          "open:box",
+          "put:ball:box"
+        ]
+      },
+      "ask": "Listen: open the box, then put the ball in the box.",
+      "goal": "Box opened, then the ball in it. The ball first (the closed box sends it back) and then the box opened is the miss.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-box",
+          "shot": "opened"
+        },
+        {
+          "do": "drag",
+          "target": "#item-ball",
+          "to": "#place-box"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-ball",
+          "to": "#place-box"
+        },
+        {
+          "do": "click",
+          "target": "#place-box"
+        }
+      ]
+    },
+    {
+      "params": {
+        "places": [
+          {
+            "id": "bigred",
+            "kind": "cup",
+            "size": "big",
+            "color": "#ef4444",
+            "colorName": "red",
+            "x": 130
+          },
+          {
+            "id": "smallblue",
+            "kind": "cup",
+            "size": "small",
+            "color": "#3b82f6",
+            "colorName": "blue",
+            "x": 270
+          },
+          {
+            "id": "smallred",
+            "kind": "cup",
+            "size": "small",
+            "color": "#ef4444",
+            "colorName": "red",
+            "x": 410
+          },
+          {
+            "id": "bigblue",
+            "kind": "cup",
+            "size": "big",
+            "color": "#3b82f6",
+            "colorName": "blue",
+            "x": 550
+          }
+        ],
+        "items": [
+          {
+            "id": "moon",
+            "pic": "🌙",
+            "name": "moon"
+          },
+          {
+            "id": "star",
+            "pic": "⭐",
+            "name": "star"
+          }
+        ],
+        "steps": [
+          "put:star:smallred",
+          "put:moon:bigblue"
+        ]
+      },
+      "ask": "Listen: put the star in the small red cup, then put the moon in the big blue cup.",
+      "goal": "Star in the small red cup, then moon in the big blue cup. The star in the big red cup (any red cup) is the miss.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-star",
+          "to": "#place-smallred"
+        },
+        {
+          "do": "drag",
+          "target": "#item-moon",
+          "to": "#place-bigblue"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-star",
+          "to": "#place-bigred"
+        },
+        {
+          "do": "drag",
+          "target": "#item-moon",
+          "to": "#place-bigblue"
+        }
+      ]
+    },
+    {
+      "params": {
+        "places": [
+          {
+            "id": "dog",
+            "kind": "animal",
+            "pic": "🐕",
+            "name": "dog",
+            "x": 130
+          },
+          {
+            "id": "box",
+            "kind": "box",
+            "name": "box",
+            "x": 340
+          },
+          {
+            "id": "cat",
+            "kind": "animal",
+            "pic": "🐈",
+            "name": "cat",
+            "x": 550
+          }
+        ],
+        "items": [
+          {
+            "id": "hat",
+            "pic": "👒",
+            "name": "hat"
+          },
+          {
+            "id": "bear",
+            "pic": "🧸",
+            "name": "teddy bear"
+          },
+          {
+            "id": "bone",
+            "pic": "🦴",
+            "name": "bone"
+          }
+        ],
+        "steps": [
+          "open:box",
+          "put:bear:box",
+          "put:hat:cat"
+        ]
+      },
+      "ask": "Listen: open the box, put the teddy bear in it, then put the hat on the cat.",
+      "goal": "Box opened, bear in the box, hat on the cat, in that order. Hat on the cat first, then the box and the bear, is the miss.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-box"
+        },
+        {
+          "do": "drag",
+          "target": "#item-bear",
+          "to": "#place-box",
+          "shot": "bear-in"
+        },
+        {
+          "do": "drag",
+          "target": "#item-hat",
+          "to": "#place-cat"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-hat",
+          "to": "#place-cat"
+        },
+        {
+          "do": "click",
+          "target": "#place-box"
+        },
+        {
+          "do": "drag",
+          "target": "#item-bear",
+          "to": "#place-box"
+        }
+      ]
+    }
+  ]
+}

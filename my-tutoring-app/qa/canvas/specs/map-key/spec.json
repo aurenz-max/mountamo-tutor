@@ -1,0 +1,522 @@
+{
+  "id": "map-key",
+  "title": "Map Key",
+  "rule": "A map symbol stands for a real thing, and the key says which: a symbol does not have to look like the thing it stands for.",
+  "request": {
+    "topic": "Map symbols and the map key",
+    "grade": "grade 1",
+    "objective": "Use a map key to make and read a simple map: put the key's symbol for each place on the map to match a picture, and count the places of one kind the map shows by reading the key, not by what a symbol looks like; tell when a map with no key cannot be read."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call), after reading map-maker and treasure-map (neither edited). From map-maker: drag a symbol from the key onto the map, drag it off to take it away. New: most of the town is already drawn, so the spoken count needs the key.",
+    "The child's half (Check): drag the key's symbol onto each dashed plot of our street so the map matches the picture above it (the picture's five places line up with the map's five columns). The speech half: how many schools the WHOLE map shows. The schools already drawn can only be found through the key, so speech carries the rule as much as Check does.",
+    "The look-alike: one symbol is drawn like a small schoolhouse (a brown building with a flag). On problems 2 and 4 the key says it means library; on problem 3 it means school. Counting schoolhouse shapes is the named misrule.",
+    "Choices on every problem, in one ask: one, two, three, can't tell. The answer and every misrule are among them; misrules outside the menu (a look-alike count of none on problem 1) are filtered with those equal to the key.",
+    "Misrule numbers are counted, never printed: the look-alike count is the schoolhouse shapes on the finished map; the picture-only count is the schools in the street picture.",
+    "Rest values: the street plots are empty; the drawn rows hold symbols only. No count, no name on a map symbol, nothing changes colour when the street matches. Answers in order: three, two, three, one, can't tell.",
+    "Problem 5 (transfer): the map has no key, only a tray of bare symbols. Its goal is a street made with one symbol per kind of place (same place, same symbol; different places, different symbols), which any symbol set meets. The drawn part of the map stays unreadable, so the count is can't tell.",
+    "Deviation from the record: 'one symbol' (problem 1) is a two-entry key with no look-alike (school is a star, house a square): a key of one symbol leaves either every plot the same (random drags fill it) or plots that must stay empty, which a grade 1 child reads as unfinished.",
+    "Random play: keyed problems need five plots each matched from 2-3 symbols (at best 1 in 32 by chance); the no-key problem needs a consistent street from 4 symbols (about 1 in 40).",
+    "Left out: real maps are drawn from above; here the picture is a street front and the map a grid of plots, and roads are drawn under every row of the map so the street row is found by its empty plots and the picture's order, not by a highlighted road.",
+    "Eval heal 11-22 (judge round 1): problem 5 has its own ask, saying the map has no key and the child picks a symbol for each kind of place; it had repeated the keyed ask."
+  ],
+  "problems": [
+    {
+      "params": {
+        "street": 2,
+        "things": [
+          "school",
+          "house",
+          "house",
+          "school",
+          "house"
+        ],
+        "rows": [
+          [
+            "square",
+            null,
+            "star",
+            null,
+            "square"
+          ],
+          [
+            null,
+            "square",
+            null,
+            null,
+            null
+          ]
+        ],
+        "key": [
+          {
+            "shape": "square",
+            "thing": "house"
+          },
+          {
+            "shape": "star",
+            "thing": "school"
+          }
+        ]
+      },
+      "ask": "Put symbols on our street on the map to match the picture. How many schools does the whole map show: one, two, three, or can't tell?",
+      "goal": "Our street (bottom row) reads star, square, square, star, square. The map shows three schools: the drawn star and the two on our street.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#key-star",
+          "to": "#plot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-2",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#key-star",
+          "to": "#plot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#key-star",
+          "to": "#plot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#key-star",
+          "to": "#plot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#key-star",
+          "to": "#plot-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "street": 0,
+        "things": [
+          "house",
+          "school",
+          "library",
+          "house",
+          "house"
+        ],
+        "rows": [
+          [
+            "schoolhouse",
+            null,
+            "square",
+            null,
+            "circle"
+          ],
+          [
+            null,
+            "square",
+            null,
+            "schoolhouse",
+            null
+          ]
+        ],
+        "key": [
+          {
+            "shape": "schoolhouse",
+            "thing": "library"
+          },
+          {
+            "shape": "square",
+            "thing": "house"
+          },
+          {
+            "shape": "circle",
+            "thing": "school"
+          }
+        ]
+      },
+      "ask": "Put symbols on our street on the map to match the picture. How many schools does the whole map show: one, two, three, or can't tell?",
+      "goal": "Our street (top row) reads square, circle, schoolhouse, square, square. The map shows two schools: the drawn circle and the circle on our street; the schoolhouse shapes are libraries.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#key-circle",
+          "to": "#plot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#key-schoolhouse",
+          "to": "#plot-2",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#key-schoolhouse",
+          "to": "#plot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#key-circle",
+          "to": "#plot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "street": 1,
+        "things": [
+          "school",
+          "house",
+          "library",
+          "house",
+          "house"
+        ],
+        "rows": [
+          [
+            null,
+            "schoolhouse",
+            null,
+            "square",
+            null
+          ],
+          [
+            "square",
+            null,
+            null,
+            "schoolhouse",
+            "square"
+          ]
+        ],
+        "key": [
+          {
+            "shape": "star",
+            "thing": "library"
+          },
+          {
+            "shape": "schoolhouse",
+            "thing": "school"
+          },
+          {
+            "shape": "square",
+            "thing": "house"
+          }
+        ]
+      },
+      "ask": "Put symbols on our street on the map to match the picture. How many schools does the whole map show: one, two, three, or can't tell?",
+      "goal": "Our street (middle row) reads schoolhouse, square, star, square, square. The map shows three schools: the two drawn schoolhouses and the one on our street.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#key-schoolhouse",
+          "to": "#plot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#key-star",
+          "to": "#plot-2",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#key-star",
+          "to": "#plot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#key-schoolhouse",
+          "to": "#plot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "street": 1,
+        "things": [
+          "school",
+          "house",
+          "library",
+          "house",
+          "house"
+        ],
+        "rows": [
+          [
+            null,
+            "schoolhouse",
+            null,
+            "square",
+            null
+          ],
+          [
+            "square",
+            null,
+            null,
+            "schoolhouse",
+            "square"
+          ]
+        ],
+        "key": [
+          {
+            "shape": "star",
+            "thing": "school"
+          },
+          {
+            "shape": "schoolhouse",
+            "thing": "library"
+          },
+          {
+            "shape": "square",
+            "thing": "house"
+          }
+        ]
+      },
+      "ask": "Put symbols on our street on the map to match the picture. How many schools does the whole map show: one, two, three, or can't tell?",
+      "goal": "Our street (middle row) reads star, square, schoolhouse, square, square. The map shows one school, the star on our street: with this key the drawn schoolhouses are libraries.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#key-star",
+          "to": "#plot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#key-schoolhouse",
+          "to": "#plot-2",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#key-schoolhouse",
+          "to": "#plot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#key-star",
+          "to": "#plot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "street": 2,
+        "things": [
+          "library",
+          "school",
+          "house",
+          "school",
+          "house"
+        ],
+        "rows": [
+          [
+            "schoolhouse",
+            null,
+            "circle",
+            null,
+            "schoolhouse"
+          ],
+          [
+            null,
+            "square",
+            null,
+            "schoolhouse",
+            "star"
+          ]
+        ],
+        "key": null,
+        "tray": [
+          "star",
+          "square",
+          "circle",
+          "schoolhouse"
+        ]
+      },
+      "ask": "This map has no key. Pick a symbol for each kind of place on our street and put them on the map. How many schools does the whole map show: one, two, three, or can't tell?",
+      "goal": "Our street (bottom row) uses one symbol for each kind of place: the two schools share a symbol, the two houses share another, and the library has a third. The map has no key, so how many schools it shows cannot be told.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#key-circle",
+          "to": "#plot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#key-star",
+          "to": "#plot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-2",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#key-star",
+          "to": "#plot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#key-schoolhouse",
+          "to": "#plot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#key-schoolhouse",
+          "to": "#plot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#key-schoolhouse",
+          "to": "#plot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#key-square",
+          "to": "#plot-4"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "place",
+      "count"
+    ],
+    "mechanism": "the key says what a symbol means",
+    "summary": "The learner puts key symbols on a map to match a picture and counts places by reading the key, which shows that a map symbol stands for a real thing."
+  }
+}

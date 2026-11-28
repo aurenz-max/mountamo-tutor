@@ -1,0 +1,473 @@
+{
+  "id": "same-on-both-sides",
+  "title": "Pan Balance",
+  "rule": "The equals sign means both sides are the same amount.",
+  "request": {
+    "topic": "The meaning of the equal sign",
+    "grade": "grade 1",
+    "objective": "Understand the meaning of the equal sign and decide whether equations are true: put dots on one pan of a balance until both sides of an equation are the same amount, and name the missing number (1.OA.D.7)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 3, same-on-both-sides).",
+    "The equation is printed over the balance, each side over its pan. Known numbers are trays of amber dots; the box is a dashed tray the child fills with cyan dots through plus and minus. No count of the child's dots is printed.",
+    "The beam tilts by the true totals of the two pans in every state (the world, like a boat floating); nothing changes colour or says anything when it is level.",
+    "From problem 3 (`peg`), wooden blocks hold the beam still until the child taps Let go, and any change to the dots puts them back: the child decides the number first and tests it after, so the level beam is not a readout to wiggle against.",
+    "The program computes the misrules: the other side's total in the box ('the answer comes next') and every number added; each is filtered against the answer and the other.",
+    "Six problems: the record's five plus 8 + 4 = _ (problem 3), so the minimal pair is 8 + 4 = _ then 8 + 4 = _ + 5, where the misrule's twelve is right and then wrong.",
+    "The record's 5 = 5 keeps its yes or no: the right 5 is the dashed tray, the child puts in the dots it stands for, lets go, and answers with the choices yes and no. The misrule says no (an equals sign needs an adding problem before it)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "left": "3 + 4",
+        "right": "_"
+      },
+      "ask": "What number goes in the box? Show it with dots on the balance.",
+      "goal": "The box tray holds 7 dots: 3 and 4 on the left make the same amount as 7 on the right.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus",
+          "shot": "four"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "left": "8",
+        "right": "_ + 3"
+      },
+      "ask": "The box is on the other side of the equals sign now. What number goes in the box? Show it with dots.",
+      "goal": "The box tray holds 5 dots: 5 and 3 make the same amount as 8.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "left": "8 + 4",
+        "right": "_",
+        "peg": true
+      },
+      "ask": "The balance is held still now. What number goes in the box? Show it with dots.",
+      "goal": "The box tray holds 12 dots: 8 and 4 make the same amount as 12.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus",
+          "shot": "seven"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#let-go"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#let-go"
+        }
+      ]
+    },
+    {
+      "params": {
+        "left": "8 + 4",
+        "right": "_ + 5",
+        "peg": true
+      },
+      "ask": "Now there is a number after the box too. What number goes in the box? Show it with dots.",
+      "goal": "The box tray holds 7 dots: 7 and 5 make the same amount as 8 and 4.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus",
+          "shot": "four"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#let-go"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#let-go"
+        }
+      ]
+    },
+    {
+      "params": {
+        "left": "5",
+        "right": "5",
+        "build": "right",
+        "peg": true
+      },
+      "ask": "Put dots in the dashed tray to show the number on the right side. Is this equation true, yes or no?",
+      "goal": "The dashed tray holds 5 dots, and the balance stays level: 5 is the same amount as 5, so the equation is true.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#let-go"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#let-go"
+        }
+      ]
+    },
+    {
+      "params": {
+        "left": "6 + _",
+        "right": "4 + 7",
+        "peg": true
+      },
+      "ask": "The box is on the left side now, and both sides add. What number goes in the box? Show it with dots.",
+      "goal": "The box tray holds 5 dots: 6 and 5 make the same amount as 4 and 7.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#let-go"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#let-go"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "equal sign means both sides are the same",
+    "summary": "The learner puts dots on one pan of a balance until both sides of an equation match, which shows that the equal sign means both sides are the same amount."
+  }
+}

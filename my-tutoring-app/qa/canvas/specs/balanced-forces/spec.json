@@ -1,0 +1,298 @@
+{
+  "id": "balanced-forces",
+  "title": "Push the Crate",
+  "rule": "Balanced forces do not change motion.",
+  "request": {
+    "topic": "Balanced and unbalanced forces: pushes on a crate",
+    "grade": "grade 3",
+    "objective": "Set the pushes on a crate and predict its motion, knowing that balanced pushes do not change motion (a still crate stays still, a sliding crate keeps sliding at the same speed) and unbalanced pushes change it toward the stronger push, whoever is bigger (3-PS2-1)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (DI_CANVAS_ROADMAP.md science discriminations, 3-PS2-1).",
+    "The child's hand is on the force: each pusher has a push arrow above the crate on a track marked 1 to 8, and the child drags the arrow's end to set that push. The pushers' bodies differ in size (mouse, kid, robot, bear) and body size is never the push, so the bigger-pusher misrule can be used.",
+    "Smooth ice under the crate on every problem, so a sliding crate with balanced pushes really keeps sliding (no friction); the scene names the ice.",
+    "Nothing moves on screen: the program cannot see Check, so the crate is never animated; the child commits from the rule and says the motion. A sliding crate is shown by a line under the ice, the same on every sliding problem.",
+    "Which half carries the rule: speech on problems 1-5 (the ask names the pushes, so Check is light: it proves the child set the forces); Check on problem 6, whose goal is a motion (keep the sliding crate sliding at the same speed) and which has no said answer.",
+    "Which half carries the rule: speech on problems 1-6 (the ask names the pushes, so Check is light: it proves the child set the forces); Check on problem 7, whose goal is a motion (keep the sliding crate sliding at the same speed) and which has no said answer.",
+    "The said answer is a choice computed from the pushes. A still crate: 'right', 'left' or 'stays the same'. A sliding crate: 'faster' (the stronger push is along the slide), 'slower' (the stronger push is against it), 'stays the same' or 'stops'; the ask says every choice. Problem 3 is the sliding crate with unbalanced pushes, so 'a sliding crate stays the same' cannot be memorised. 'slower' is the motion right after the pushes are set; the picture leaves out that a push held long enough against the slide would stop and reverse the crate.",
+    "Misrules computed and filtered against the key: a moving thing needs a push to keep moving (a sliding crate with no net push along the slide 'stops'; with a net push along it the rule agrees, 'faster', and is filtered) and the bigger pusher always wins (the way the biggest body pushes; on a sliding crate, 'faster' or 'slower' by whether that is along or against the slide). A misrule differs from the key on problems 1-6.",
+    "Order: the record's 3 against 3 at rest, then the minimal pair (the same pushes while the crate already slides), then a sliding crate with the stronger push against the slide (bear 2, robot 5: slower), then 5 against 3 with the bear on the losing side, then the transfer (three pushes), then a sliding crate with balanced pushes the other way, then the Check-carried problem. Answers: stays the same, stays the same, slower, right, left, stays the same, (shown only).",
+    "Random play: problems 1-6 need two or three exact pushes; problem 7 needs one exact push of 6 on a track of 0 to 8.",
+    "Trimmed 11-16 by the coordinator to 6 problems (a canvas lesson holds at most 6): dropped the balanced crate sliding left, a repeat of problem 2 in the other direction."
+  ],
+  "problems": [
+    {
+      "params": {
+        "sliding": "none",
+        "pushers": [
+          {
+            "id": "bear",
+            "side": "left",
+            "push": 3
+          },
+          {
+            "id": "kid",
+            "side": "right",
+            "push": 3
+          }
+        ]
+      },
+      "ask": "The crate sits still on the ice. Set the bear's push to 3 and the kid's push to 3. Then say what happens to the crate's motion: \"left\", \"right\" or \"stays the same\".",
+      "goal": "Both pushes are 3. They are balanced, so the still crate stays still: its motion stays the same, though the bear is far bigger.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#push-bear",
+          "to": "#tick-left-3"
+        },
+        {
+          "do": "drag",
+          "target": "#push-kid",
+          "to": "#tick-right-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#push-bear",
+          "to": "#tick-left-3"
+        },
+        {
+          "do": "drag",
+          "target": "#push-kid",
+          "to": "#tick-right-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "sliding": "right",
+        "pushers": [
+          {
+            "id": "bear",
+            "side": "left",
+            "push": 3
+          },
+          {
+            "id": "kid",
+            "side": "right",
+            "push": 3
+          }
+        ]
+      },
+      "ask": "Now the crate is already sliding to the right on the ice. Set the bear's push to 3 and the kid's push to 3. Then say what happens to the crate's motion: \"faster\", \"slower\", \"stays the same\" or \"stops\".",
+      "goal": "Both pushes are 3. They are balanced, so the sliding crate keeps sliding to the right at the same speed: its motion stays the same. It does not stop.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#push-kid",
+          "to": "#tick-right-3"
+        },
+        {
+          "do": "drag",
+          "target": "#push-bear",
+          "to": "#tick-left-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#push-bear",
+          "to": "#tick-left-5"
+        },
+        {
+          "do": "drag",
+          "target": "#push-kid",
+          "to": "#tick-right-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "sliding": "right",
+        "pushers": [
+          {
+            "id": "bear",
+            "side": "left",
+            "push": 2
+          },
+          {
+            "id": "robot",
+            "side": "right",
+            "push": 5
+          }
+        ]
+      },
+      "ask": "This crate is already sliding to the right on the ice. Set the bear's push to 2 and the robot's push to 5. Then say what happens to the crate's motion: \"faster\", \"slower\", \"stays the same\" or \"stops\".",
+      "goal": "The bear pushes 2 along the slide and the robot pushes 5 against it. The pushes are not balanced and the stronger push is against the slide, so the crate keeps sliding to the right but slows down, though the bear is bigger.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#push-robot",
+          "to": "#tick-right-5"
+        },
+        {
+          "do": "drag",
+          "target": "#push-bear",
+          "to": "#tick-left-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#push-bear",
+          "to": "#tick-left-5"
+        },
+        {
+          "do": "drag",
+          "target": "#push-robot",
+          "to": "#tick-right-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "sliding": "none",
+        "pushers": [
+          {
+            "id": "mouse",
+            "side": "left",
+            "push": 5
+          },
+          {
+            "id": "bear",
+            "side": "right",
+            "push": 3
+          }
+        ]
+      },
+      "ask": "The crate sits still on the ice. Set the mouse's push to 5 and the bear's push to 3. Then say what happens to the crate's motion: \"left\", \"right\" or \"stays the same\".",
+      "goal": "The mouse pushes 5 to the right and the bear 3 to the left. The pushes are not balanced, so the crate starts moving toward the stronger push, to the right, though the bear is bigger.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#push-mouse",
+          "to": "#tick-left-5"
+        },
+        {
+          "do": "drag",
+          "target": "#push-bear",
+          "to": "#tick-right-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#push-mouse",
+          "to": "#tick-left-3"
+        },
+        {
+          "do": "drag",
+          "target": "#push-bear",
+          "to": "#tick-right-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "sliding": "none",
+        "pushers": [
+          {
+            "id": "bear",
+            "side": "left",
+            "push": 4
+          },
+          {
+            "id": "kid",
+            "side": "right",
+            "push": 3
+          },
+          {
+            "id": "mouse",
+            "side": "right",
+            "push": 2
+          }
+        ]
+      },
+      "ask": "Three pushers this time, and the crate sits still on the ice. Set the bear's push to 4, the kid's push to 3 and the mouse's push to 2. Then say what happens to the crate's motion: \"left\", \"right\" or \"stays the same\".",
+      "goal": "The bear pushes 4 to the right; the kid and the mouse together push 3 and 2 to the left, more than the bear. The pushes are not balanced, so the crate starts moving to the left.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#push-bear",
+          "to": "#tick-left-4"
+        },
+        {
+          "do": "drag",
+          "target": "#push-kid",
+          "to": "#tick-right-3"
+        },
+        {
+          "do": "drag",
+          "target": "#push-mouse",
+          "to": "#tick-right-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#push-bear",
+          "to": "#tick-left-4"
+        },
+        {
+          "do": "drag",
+          "target": "#push-kid",
+          "to": "#tick-right-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "sliding": "right",
+        "say": false,
+        "pushers": [
+          {
+            "id": "mouse",
+            "side": "left",
+            "push": 6
+          },
+          {
+            "id": "robot",
+            "side": "right",
+            "push": 6,
+            "fixed": true
+          }
+        ]
+      },
+      "ask": "The crate is sliding on the ice and the robot already pushes against it. Set the mouse's push so the crate keeps sliding at exactly the same speed.",
+      "goal": "The mouse pushes 6 to the right, as hard as the robot pushes to the left. Balanced pushes do not change motion, so the crate keeps sliding to the right at the same speed. A bigger push from the mouse would speed it up.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#push-mouse",
+          "to": "#tick-left-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#push-mouse",
+          "to": "#tick-left-8"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "experiment",
+      "predict"
+    ],
+    "mechanism": "balanced pushes do not change motion",
+    "summary": "The learner sets two pushes on a crate on ice and predicts its motion, which shows that balanced forces leave motion unchanged."
+  }
+}

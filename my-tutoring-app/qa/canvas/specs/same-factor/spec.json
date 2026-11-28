@@ -1,0 +1,548 @@
+{
+  "id": "same-factor",
+  "title": "Paint Shop",
+  "rule": "Equivalent ratios multiply both amounts by the same number.",
+  "request": {
+    "topic": "Equivalent ratios: scaling a paint recipe",
+    "grade": "grade 6",
+    "objective": "Make a ratio equivalent to a given one by multiplying (or dividing) both amounts by the same number, not by adding the same amount to both (6.RP.A.3)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (DI_CANVAS_ROADMAP.md wave 6, 6.RP.A.3). Shown as Paint Shop.",
+    "Theme 8 (drawn target beside the live quantity): the sample swatch is at rest, but the bucket never shows a mixed colour until the child taps Stir. Until then each poured cup is a separate dollop. Stir locks the counts (the scoop and the take-out taps go away), so the child cannot pour, look, and pour again to match by eye; only Start over undoes it.",
+    "Which half carries the rule: Check. The first colour is fixed in the bucket and the child must build the second count before any colour shows, so a met goal needs the multiplied count. Speech also carries it (the count of the second colour), with the recipe card numbers and the bucket count as lures for the add-the-same misrule. Check tests only the result, not how the child got the count.",
+    "The child hand is on the object: drag the measuring cup from the tin into the bucket, one cup per pour (the cup is the unit counted); tap a poured cup to take it out; one Stir button inside the picture, shown only once a cup is poured.",
+    "Misrules, all computed in the program and filtered: add the same number to both (b + A - a: 5, 7, 5, 6, 12 on problems 1-5; its numbers are the printed recipe and the printed bucket count) and copy the recipe second amount (b: 3, 3, 9, 4, 2; printed on the card). Each differs from the key on every problem.",
+    "Physics simplified: the drawn mix is a straight blend of the two colours by share, moved three times as far from the sample as the share is, so 4 red to 5 yellow reads plainly redder than the sample (real paint at 5/9 against 6/10 looks the same). Equal shares give the sample exact colour.",
+    "No count of the poured colour is printed; the child counts the dollops. The scene gives the recipe, the fixed first count, the cups poured and whether it is stirred, never the colour match.",
+    "Sample card and tin swap sides on problems 2 and 4 (params.flip) so the layout does not repeat. Problems 4-5 change the paints (blue and white, red and white).",
+    "Check judges the build, not the test run: a right build is right without tapping the test control (user ruling 11-18)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "a": 2,
+        "b": 3,
+        "first": 4,
+        "c1": {
+          "name": "red",
+          "hex": "#dc2626"
+        },
+        "c2": {
+          "name": "yellow",
+          "hex": "#facc15"
+        },
+        "flip": false
+      },
+      "ask": "Mix a bucket of paint the same colour as the sample. How many cups of yellow do you pour in?",
+      "goal": "6 cups of yellow with 4 of red, stirred: 4 to 6 is 2 to 3 doubled.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket",
+          "shot": "poured-3"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        }
+      ]
+    },
+    {
+      "params": {
+        "a": 2,
+        "b": 3,
+        "first": 6,
+        "c1": {
+          "name": "red",
+          "hex": "#dc2626"
+        },
+        "c2": {
+          "name": "yellow",
+          "hex": "#facc15"
+        },
+        "flip": true
+      },
+      "ask": "This bucket has more red in it. Make it the sample colour. How many cups of yellow does it need?",
+      "goal": "9 cups of yellow with 6 of red, stirred: 6 to 9 is 2 to 3 tripled.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket",
+          "shot": "poured-5"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket",
+          "shot": "poured-4"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        }
+      ]
+    },
+    {
+      "params": {
+        "a": 6,
+        "b": 9,
+        "first": 2,
+        "c1": {
+          "name": "red",
+          "hex": "#dc2626"
+        },
+        "c2": {
+          "name": "yellow",
+          "hex": "#facc15"
+        },
+        "flip": false
+      },
+      "ask": "Now the sample recipe is the big batch and your bucket is small. Match the sample colour. How many cups of yellow?",
+      "goal": "3 cups of yellow with 2 of red, stirred: 6 to 9 divided by 3 is 2 to 3.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        }
+      ]
+    },
+    {
+      "params": {
+        "a": 1,
+        "b": 4,
+        "first": 3,
+        "c1": {
+          "name": "blue",
+          "hex": "#2563eb"
+        },
+        "c2": {
+          "name": "white",
+          "hex": "#f8fafc"
+        },
+        "flip": true
+      },
+      "ask": "Mix sky blue paint to match the sample. How many cups of white do you pour in?",
+      "goal": "12 cups of white with 3 of blue, stirred: 1 to 4 times 3 is 3 to 12.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket",
+          "shot": "poured-6"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket",
+          "shot": "poured-3"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        }
+      ]
+    },
+    {
+      "params": {
+        "a": 5,
+        "b": 2,
+        "first": 15,
+        "c1": {
+          "name": "red",
+          "hex": "#dc2626"
+        },
+        "c2": {
+          "name": "white",
+          "hex": "#f8fafc"
+        },
+        "flip": false
+      },
+      "ask": "Mix pink paint to match the sample. How many cups of white go in?",
+      "goal": "6 cups of white with 15 of red, stirred: 5 to 2 times 3 is 15 to 6.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket",
+          "shot": "poured-3"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket",
+          "shot": "poured-6"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop",
+          "to": "#bucket"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "6"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "equivalent ratios multiply both amounts",
+    "summary": "The learner pours cups of red and yellow paint to match a sample colour, which shows that equivalent ratios multiply both amounts by the same number."
+  }
+}

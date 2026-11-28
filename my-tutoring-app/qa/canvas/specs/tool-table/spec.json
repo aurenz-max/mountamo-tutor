@@ -1,0 +1,217 @@
+{
+  "id": "tool-table",
+  "title": "Tool Table",
+  "request": {
+    "topic": "Using basic classroom tools",
+    "grade": "kindergarten",
+    "objective": "Pick the tool each step of a simple classroom project needs and use it, without being told which tool, until the project matches its picture. (SCI004-02-D: Use basic tools independently to complete simple classroom tasks and projects)"
+  },
+  "from": "qa/curriculum-design-review/science-k-2026-11-10/panel.json SCI004-02-D",
+  "program": "program.tsx",
+  "polish": [
+    "Step pictures lost their 1/2/3 numerals: the numeral sat on top of the mini picture; the arrows carry the order",
+    "Problem 1 picture now shows the printed stars on each half, so the picture matches the card on the mat",
+    "Crown overlap band starts below the points (it poked into a peak); either end of the cut strip can be carried to the other",
+    "Program trimmed under the 24000-character compile limit (comments and repeated markup folded)",
+    "House look: the Panel had no title or caption and the svg no stage rect; it now has the title Tool Table, one how-to-operate line (drag a tool onto the paper; move cut pieces and the string by hand) and a stage-colour rect. The header comment was shortened to stay under the compile limit.",
+    "canvas-eval judge 11-22: the cut crown strip shows a pink grab tab at each end (the ends were invisible hit areas, so bending it into a ring was a guess); two comments trimmed to stay under the compile limit.",
+    "canvas-eval judge 11-22 round 3: the ring shows a dark gap at the seam until tape or glue joins it, so an unjoined ring no longer looks like the finished picture; one more comment trimmed."
+  ],
+  "problems": [
+    {
+      "params": {
+        "project": "card",
+        "steps": true,
+        "tools": [
+          "ruler",
+          "scissors",
+          "glue"
+        ]
+      },
+      "ask": "Cut the card on the dashed line, like the picture.",
+      "goal": "The card is cut into two pieces along its dashed line, by scissors placed on the line. A ruler laid on the line or a glue stick leaves the card whole.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tool-scissors",
+          "to": "#cut-start"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tool-ruler",
+          "to": "#cut-start"
+        }
+      ]
+    },
+    {
+      "params": {
+        "project": "star",
+        "steps": true,
+        "tools": [
+          "crayon",
+          "scissors",
+          "ruler",
+          "tape",
+          "glue"
+        ]
+      },
+      "ask": "Cut out the star and stick it on the blue card, like the pictures.",
+      "goal": "The star is cut out of the yellow paper with scissors, moved onto the blue card, and joined to it with glue or tape. A crayon rubbed on it only colours it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tool-scissors",
+          "to": "#cut-start",
+          "shot": "cut"
+        },
+        {
+          "do": "drag",
+          "target": "#piece",
+          "to": "#blue-card",
+          "shot": "on-card"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-glue",
+          "to": "#piece"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tool-scissors",
+          "to": "#cut-start"
+        },
+        {
+          "do": "drag",
+          "target": "#piece",
+          "to": "#blue-card"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-crayon",
+          "to": "#piece"
+        }
+      ]
+    },
+    {
+      "params": {
+        "project": "tag",
+        "steps": true,
+        "tools": [
+          "pencil",
+          "glue",
+          "scissors",
+          "punch",
+          "ruler",
+          "tape",
+          "crayon"
+        ]
+      },
+      "ask": "Make a name tag like the pictures: cut it out, make a hole, and put the string through.",
+      "goal": "The tag is cut out with scissors, a hole is punched with the hole punch, and the string goes through that hole. A pencil on the printed circle only makes a dot, so the string cannot go through.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tool-scissors",
+          "to": "#cut-start",
+          "shot": "cut"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-punch",
+          "to": "#hole-dot",
+          "shot": "hole"
+        },
+        {
+          "do": "drag",
+          "target": "#string-end",
+          "to": "#hole-dot"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tool-scissors",
+          "to": "#cut-start"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-pencil",
+          "to": "#hole-dot"
+        },
+        {
+          "do": "drag",
+          "target": "#string-end",
+          "to": "#hole-dot"
+        }
+      ]
+    },
+    {
+      "params": {
+        "project": "crown",
+        "steps": false,
+        "tools": [
+          "tape",
+          "crayon",
+          "punch",
+          "scissors",
+          "pencil",
+          "glue",
+          "ruler"
+        ]
+      },
+      "ask": "Make the paper crown in the picture.",
+      "goal": "The crown strip is cut out with scissors, bent into a ring, and its overlapping ends are joined with tape or glue. Scissors on the overlap only snip it; the ends stay apart.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tool-scissors",
+          "to": "#cut-start",
+          "shot": "cut"
+        },
+        {
+          "do": "drag",
+          "target": "#crown-end",
+          "to": "#crown-start",
+          "shot": "ring"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-tape",
+          "to": "#seam"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tool-scissors",
+          "to": "#cut-start"
+        },
+        {
+          "do": "drag",
+          "target": "#crown-end",
+          "to": "#crown-start"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-scissors",
+          "to": "#seam"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "choosing a tool for a job",
+    "grades": [
+      "K"
+    ],
+    "summary": "The learner picks the tool each step of a classroom project needs (scissors, glue, hole punch, string) and uses it until the project matches its picture, which shows they can use basic tools on their own."
+  }
+}

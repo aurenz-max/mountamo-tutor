@@ -1,0 +1,331 @@
+{
+  "id": "turn-not-arms",
+  "title": "Same Turn",
+  "rule": "An angle's size is how far one arm has turned from the other, not how long its arms are.",
+  "request": {
+    "topic": "What makes an angle bigger: the turn, not the arms",
+    "grade": "grade 4",
+    "objective": "Recognize an angle as the turn of one arm away from the other: make an angle with the same turn as a card angle (or the fewest steps that make a bigger turn) using arms of a different length, and say how many steps the arm turned (4.MD.C.5)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). Principle 7 redesign of the record (wave 4, 4.MD.C.5): the record had the child lay one drawn angle on another and say first, second or same, which a child answers by eye without the rule.",
+    "Now the child makes the turn. The card angle has arms of one length; the child's angle has arms of a different length (except problem 1, the easy case) and starts closed. The child turns one arm a step at a time (15 degrees; an hour mark of a clock on the transfer item) to make the same turn as the card, or the fewest steps that make a bigger turn, and says how many steps the arm turned.",
+    "Each step leaves a small wedge of the same size whatever the arm length, so the turn is countable on the child's angle only. The card has no wedges, ticks or arc, and is drawn at a different start direction from the child's angle, so arm ends cannot be laid on each other.",
+    "The misrule (longer arms make a bigger angle) is computed, not written: it matches how far apart the two arm ends are on the card instead of the turn, which with arms of another length is a different number of steps. Filtered against the key; absent on problem 1, where the arms are equal and it agrees.",
+    "No degrees, no step count printed, no verdict colour; the turn and back buttons dim only at the ends of the range. The scene says which arms are longer and how many steps the child has turned (the child's own wedges), never the card's turn.",
+    "Record's T item (a clock hand and a pie slice) is problem 5: the card is a pie slice with short sides, and the child turns a long clock hand an hour mark at a time.",
+    "Problems: equal short arms, card 90 degrees (key 6, misrule agrees, filtered); minimal pair, the same card with the child's arms long (key 6, misrule 4); long arms and a small turn on the card, short arms for the child (key 5, misrule 10); near-equal turns, the fewest steps beating a short-armed 120 degree card with long arms (key 9, misrule 5); transfer, a pie slice corner and a clock hand turned by hour marks (key 3, misrule 2).",
+    "Keys sit at 5 or more steps of 15 degrees: the first draft keyed 4 steps on problem 1 and random taps on turn met it 4 of 8 times; at 6 steps it is 1 of 8."
+  ],
+  "problems": [
+    {
+      "params": {
+        "cardArms": "short",
+        "yourArms": "short",
+        "cardSteps": 6,
+        "cardBase": 25,
+        "task": "same"
+      },
+      "ask": "Turn your arm to make the same turn as the card. How many steps did your arm turn?",
+      "goal": "Your arm turned 6 steps of 15 degrees: 90 degrees, the card's turn. The arms are the same length, so the arm ends also match.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cardArms": "short",
+        "yourArms": "long",
+        "cardSteps": 6,
+        "cardBase": 25,
+        "task": "same"
+      },
+      "ask": "Your arms are longer now. Turn your arm to make the same turn as the card. How many steps did your arm turn?",
+      "goal": "Your long arm turned 6 steps, the same 90 degree turn as the card's short arms. Stopping when the long arm ends are as far apart as the card's gives a smaller turn.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cardArms": "long",
+        "yourArms": "short",
+        "cardSteps": 5,
+        "cardBase": 10,
+        "task": "same"
+      },
+      "ask": "The card has long arms and a small turn. Turn your short arm to make the same turn as the card. How many steps did your arm turn?",
+      "goal": "Your short arm turned 5 steps: 75 degrees, the card's turn. Turning until the short arm ends are as far apart as the card's long arm ends makes a much bigger turn.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more",
+          "shot": "five"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cardArms": "short",
+        "yourArms": "long",
+        "cardSteps": 8,
+        "cardBase": 50,
+        "task": "beat"
+      },
+      "ask": "Turn your arm the fewest steps that make a bigger turn than the card. How many steps did your arm turn?",
+      "goal": "Your long arm turned 9 steps: 135 degrees, just more than the card's 120. Stopping once the long arm ends are farther apart than the card's is a smaller turn than the card.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more",
+          "shot": "five"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cardShape": "pie",
+        "cardArms": 80,
+        "yourShape": "clock",
+        "yourArms": 120,
+        "stepDeg": 30,
+        "cardSteps": 3,
+        "cardBase": 225,
+        "task": "same"
+      },
+      "ask": "Turn the clock hand to make the same turn as the corner of the pie slice. How many hour marks did the hand turn?",
+      "goal": "The hand turned 3 hour marks: a quarter turn, the same as the pie slice's corner. The hand is longer than the slice's sides, and the turn is the same.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#turn-more"
+        },
+        {
+          "do": "click",
+          "target": "#turn-more"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "4"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "measure"
+    ],
+    "mechanism": "angle size is the turn, not arm length",
+    "summary": "The learner turns an arm of a different length to match a card angle and counts the steps, which shows that an angle's size is the turn and not the length of its arms."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "low-gear",
+  "title": "Haul Road",
+  "request": {
+    "topic": "Gears: a big gear turns slowly but pulls hard",
+    "grade": "grade 2",
+    "objective": "A big gear driven by the engine's small gear turns slowly but pulls hard; a small gear turns fast but pulls weakly. A heavy load needs the big gear, and a little fuel goes furthest on the small one."
+  },
+  "from": "Digger Works series (engine, gears, oil, arm, bucket edge), written by Claude Code",
+  "polish": [],
+  "problems": [
+    {
+      "params": { "lanes": [{ "load": "boulders", "cans": 8 }], "tray": ["small", "mid", "big"], "testRun": true },
+      "ask": "Get the truck of boulders to the flag at the top of the hill. Tap the gear to run the engine.",
+      "goal": "The big gear is on the axle: 32 teeth driven by 8 pulls 4, as much as the boulders weigh, and each can moves the truck 1 mark, so 8 cans reach mark 8. The small gear (pull 1) and the middle gear (pull 2) cannot move the boulders.",
+      "proof": [
+        { "do": "drag", "target": "#gear-big", "to": "#axle-1" },
+        { "do": "click", "target": "#gear-big" },
+        { "do": "wait", "ms": 2800 }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#gear-small", "to": "#axle-1" },
+        { "do": "click", "target": "#gear-small" },
+        { "do": "wait", "ms": 1400 }
+      ]
+    },
+    {
+      "params": { "lanes": [{ "load": "empty", "cans": 2 }], "tray": ["small", "mid", "big"], "testRun": true },
+      "ask": "This truck is empty and has only 2 cans of fuel. Get it to the flag. Tap the gear to run the engine.",
+      "goal": "The small gear is on the axle: its pull of 1 is enough for the empty truck, and each can moves it 4 marks, so 2 cans reach mark 8. The big gear pulls more than needed and goes 1 mark a can: the truck stops at mark 2.",
+      "proof": [
+        { "do": "drag", "target": "#gear-small", "to": "#axle-1" },
+        { "do": "click", "target": "#gear-small" },
+        { "do": "wait", "ms": 2800 }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#gear-big", "to": "#axle-1" },
+        { "do": "click", "target": "#gear-big" },
+        { "do": "wait", "ms": 2800 }
+      ]
+    },
+    {
+      "params": { "lanes": [{ "load": "dirt", "cans": 4 }], "tray": ["small", "mid", "big"], "testRun": false },
+      "ask": "No try run this time. A load of dirt and 4 cans of fuel: fit the gear that gets this truck to the flag.",
+      "goal": "The middle gear is on the axle: it pulls 2, as much as the dirt weighs, and goes 2 marks a can, so 4 cans reach mark 8. The small gear cannot pull the dirt; the big gear pulls it but runs out of fuel at mark 4.",
+      "proof": [
+        { "do": "drag", "target": "#gear-mid", "to": "#axle-1" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#gear-big", "to": "#axle-1" }
+      ]
+    },
+    {
+      "params": { "lanes": [{ "load": "boulders", "cans": 8 }, { "load": "empty", "cans": 2 }], "tray": ["small", "big"], "testRun": false },
+      "ask": "Two trucks, two gears. Fit each truck with the gear that gets it to its flag.",
+      "goal": "The big gear is on the boulder truck (pull 4, 8 cans at 1 mark each) and the small gear on the empty truck (pull 1, 2 cans at 4 marks each). Swapped, the small gear cannot move the boulders and the big gear runs out of fuel.",
+      "proof": [
+        { "do": "drag", "target": "#gear-big", "to": "#axle-1" },
+        { "do": "drag", "target": "#gear-small", "to": "#axle-2" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#gear-small", "to": "#axle-1" },
+        { "do": "drag", "target": "#gear-big", "to": "#axle-2" }
+      ]
+    },
+    {
+      "params": { "lanes": [{ "load": "dirt", "cans": 8 }], "tray": ["mid", "big", "small"], "testRun": false },
+      "ask": "A load of dirt and plenty of fuel. Fit a gear that gets this truck to the flag.",
+      "goal": "The middle gear or the big gear is on the axle: both pull at least the dirt's 2, and 8 cans last 16 marks on the middle gear and 8 on the big one. The small gear is the fastest but pulls only 1 and cannot move the dirt.",
+      "proof": [
+        { "do": "drag", "target": "#gear-big", "to": "#axle-1" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#gear-small", "to": "#axle-1" }
+      ]
+    }
+  ]
+}

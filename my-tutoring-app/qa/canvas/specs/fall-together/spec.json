@@ -1,0 +1,343 @@
+{
+  "id": "fall-together",
+  "title": "Drop Tower",
+  "rule": "Without air, heavy and light things fall at the same rate.",
+  "request": {
+    "topic": "Falling objects: mass does not change how fast things fall without air",
+    "grade": "grade 3",
+    "objective": "Predict which things land at the same moment as a dropped object, using the rule that without air heavy and light things fall at the same rate and that air slows light flat things (3-PS2-1, 5-PS2-1)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (DI_CANVAS_ROADMAP.md science discriminations, 3-PS2-1, 5-PS2-1).",
+    "Principle 7 redesign: the record dropped two balls and asked first/second/same, which a child reads off the animation. Here nothing is ever dropped on screen. One thing already hangs on the release bar of a drop tower; the child drags onto the bar every shelf thing that will land at the same moment as it, so the child commits from mass, shape and air before seeing any fall, and the said answer (how many they hung beside it) comes from the rule.",
+    "Each shelf thing shows its name and its mass (grams or kilograms), so the heavier-first rule can be used; the said key is a count computed from params (no-air: every thing; air: every thing of the dropped thing's build, balls and crumpled paper versus flat light things).",
+    "Misrules computed and filtered against the key and each other: heavier lands first (only things of the same mass, often none), a feather still falls slowly with no air (only things of the same build, no-air problems), and air does not matter (every thing, air problems). The heavier-first answer differs from the key on all six problems.",
+    "Check carries the rule (the exact set on the bar); speech carries the count. A tap does nothing: only a drag hangs a thing, so tapping everything cannot meet the goal; the goal is an exact set of 4-6 things.",
+    "No count, no verdict colour: an emptied shelf place is a dashed outline whatever was taken. The scene names the place (air in, air pumped out, the Moon), the dropped thing and the names and masses on the bar and the shelf.",
+    "Order: same size balls in air; a case that looks different (a 6 kg bowling ball with the air out); the minimal pair (one shelf, air in then air pumped out); a feather as the dropped thing; transfer to the Moon (hammer and feather) last. Keys 3, 4, 3, 5, 4, 5.",
+    "Eval 11-16: hung things sat on two staggered rows (strings of two lengths), so half of them would drop from lower down and land first, against the rule the canvas teaches. Every hung thing now has its bottom on one line under the bar, drawn at 0.72 of its shelf size so seven fit in one row.",
+    "Problems 3-4: the crumpled paper is now a marble (5 g), since a crumpled paper ball does not land with a steel ball in air and the screen gave the child no way to know it would (judge, round 1)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "world": "air",
+        "ref": "steel",
+        "shelf": [
+          "wood",
+          "plastic",
+          "rubber",
+          "feather",
+          "sheet"
+        ]
+      },
+      "ask": "The air is in the tower. Hang on the bar every thing that will land at the same moment as the steel ball when the bar lets go. How many things did you hang beside the steel ball?",
+      "goal": "The wood, plastic and rubber balls hang beside the steel ball; the feather and the flat paper stay on the shelf. Same size balls land together whatever their mass; air slows the light flat things.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-rubber",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-plastic",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-wood",
+          "to": "#tower"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-wood",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-plastic",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-rubber",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-feather",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-sheet",
+          "to": "#tower"
+        }
+      ]
+    },
+    {
+      "params": {
+        "world": "vacuum",
+        "ref": "bowling",
+        "shelf": [
+          "marble",
+          "steel",
+          "sheet",
+          "crumpled"
+        ]
+      },
+      "ask": "The air is pumped out of the tower. Hang on the bar every thing that will land at the same moment as the bowling ball when the bar lets go. How many things did you hang beside the bowling ball?",
+      "goal": "All four things hang beside the bowling ball: with no air, heavy and light things fall at the same rate, flat paper too.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-sheet",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-marble",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-crumpled",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-steel",
+          "to": "#tower"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-marble",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-steel",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-crumpled",
+          "to": "#tower"
+        }
+      ]
+    },
+    {
+      "params": {
+        "world": "air",
+        "ref": "steel",
+        "shelf": [
+          "feather",
+          "wood",
+          "marble",
+          "leaf",
+          "steel"
+        ]
+      },
+      "ask": "The air is in the tower. Hang on the bar every thing that will land at the same moment as the steel ball when the bar lets go. How many things did you hang beside the steel ball?",
+      "goal": "The wood ball, the marble and the second steel ball hang; the feather and the leaf stay on the shelf, because air slows them.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-marble",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-steel-2",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-wood",
+          "to": "#tower"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-steel-2",
+          "to": "#tower"
+        }
+      ]
+    },
+    {
+      "params": {
+        "world": "vacuum",
+        "ref": "steel",
+        "shelf": [
+          "feather",
+          "wood",
+          "marble",
+          "leaf",
+          "steel"
+        ]
+      },
+      "ask": "Now the air is pumped out of the tower. Hang on the bar every thing that will land at the same moment as the steel ball when the bar lets go. How many things did you hang beside the steel ball?",
+      "goal": "All five things hang, the feather and the leaf too: with the air out nothing slows them, so they fall with the steel ball.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-feather",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-leaf",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-wood",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-marble",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-steel-2",
+          "to": "#tower"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-steel-2",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-wood",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-marble",
+          "to": "#tower"
+        }
+      ]
+    },
+    {
+      "params": {
+        "world": "vacuum",
+        "ref": "feather",
+        "shelf": [
+          "bowling",
+          "steel",
+          "sheet",
+          "feather"
+        ]
+      },
+      "ask": "The air is pumped out of the tower. Hang on the bar every thing that will land at the same moment as the feather when the bar lets go. How many things did you hang beside the feather?",
+      "goal": "All four things hang beside the feather, the bowling ball too: with no air, the heavy ball and the feather fall at the same rate.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-bowling",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-steel",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-sheet",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-feather-2",
+          "to": "#tower"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-feather-2",
+          "to": "#tower"
+        }
+      ]
+    },
+    {
+      "params": {
+        "world": "moon",
+        "ref": "hammer",
+        "shelf": [
+          "feather",
+          "rock",
+          "sheet",
+          "leaf",
+          "crumpled"
+        ]
+      },
+      "ask": "This drop is on the Moon. Hang on the bar every thing that will land at the same moment as the hammer when the bar lets go. How many things did you hang beside the hammer?",
+      "goal": "All five things hang beside the hammer: the Moon has no air, so the feather, leaf and flat paper fall with the hammer and the rock.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-feather",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-rock",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-sheet",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-leaf",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-crumpled",
+          "to": "#tower"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-rock",
+          "to": "#tower"
+        },
+        {
+          "do": "drag",
+          "target": "#item-crumpled",
+          "to": "#tower"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose",
+      "predict"
+    ],
+    "mechanism": "without air, mass does not change fall rate",
+    "summary": "The learner hangs things on a drop bar with and without air in the tower, which shows that heavy and light things fall at the same rate without air."
+  }
+}

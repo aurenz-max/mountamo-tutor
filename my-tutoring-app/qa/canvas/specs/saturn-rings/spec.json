@@ -1,0 +1,98 @@
+{
+  "id": "saturn-rings",
+  "title": "Saturn's Rings",
+  "request": {
+    "topic": "Saturn's rings: wide, flat, very thin, made of chunks of ice",
+    "grade": "grade 2",
+    "objective": "Saturn's rings are a wide, flat, very thin sheet of chunks of ice going around Saturn. As Saturn goes around the Sun we see them from different slants: wide open from above, edge-on so thin they almost vanish (as they did in 2025), or from below"
+  },
+  "from": "solar system for young learners (USER 11-21): the user's son loves Saturn and its rings",
+  "program": "program.tsx",
+  "polish": [
+    "Seen from below, the near half of the rings is now drawn in front of Saturn and the far half behind it: it was the other way round, so problem 3 looked like problem 1.",
+    "The underside of the rings is drawn in a shaded tan, the top side in the bright sunlit tan, so from above and from underneath look different to a young child, not only by which way the near edge crosses Saturn (judge must).",
+    "Problem 1 ask names the top side (we look down on the top of its rings): wide open from underneath was refused while the ask named no side (judge must). Accepting either side was tried and reverted: random play then met the goal 5 of 8 times.",
+    "Problem 3 ask says as wide open as they get from underneath, matching the goal (15 degrees or more): a slightly open underside was refused while the ask did not ask for wide (judge round 2 must). Lowering the threshold instead was not tried: it would widen what random play meets."
+  ],
+  "problems": [
+    {
+      "params": {
+        "tilt": 5,
+        "want": "open"
+      },
+      "ask": "Tilt Saturn so we look down on the top of its rings, as wide open as they get.",
+      "goal": "The rings are slanted 20 degrees or more toward us from above, the widest view of their top side.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ring-edge",
+          "to": "#tilt-27"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ring-edge",
+          "to": "#tilt-9"
+        }
+      ]
+    },
+    {
+      "params": {
+        "tilt": 21,
+        "want": "edge"
+      },
+      "ask": "Some years Saturn's rings almost disappear when we look from Earth. Tilt Saturn to show what we see then.",
+      "goal": "The rings are edge-on (within 3 degrees), a thin line: they are flat and very thin, not gone and not shrunk.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ring-edge",
+          "to": "#tilt-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ring-edge",
+          "to": "#tilt-9"
+        }
+      ]
+    },
+    {
+      "params": {
+        "tilt": 12,
+        "want": "below"
+      },
+      "ask": "Tilt Saturn so we look up at the underside of its rings, as wide open as they get.",
+      "goal": "The rings are slanted 15 degrees or more the other way, so the underside shows and the near edge passes above Saturn's middle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ring-edge",
+          "to": "#tilt--21"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ring-edge",
+          "to": "#tilt-24"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "experiment"
+    ],
+    "mechanism": "a flat ring seen from different slants",
+    "grades": [
+      "1",
+      "2",
+      "3"
+    ],
+    "summary": "The learner tilts Saturn to see its rings wide open, edge-on as a thin line, and from below, which shows that Saturn's rings are a wide, flat, very thin sheet of ice chunks that we see from different slants as Saturn goes around the Sun."
+  }
+}

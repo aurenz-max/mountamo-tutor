@@ -1,0 +1,383 @@
+{
+  "id": "sand-timer-race",
+  "title": "Sand Timer Race",
+  "request": {
+    "topic": "Timing activities with a sand timer",
+    "grade": "kindergarten",
+    "objective": "Use a sand timer to compare how long two simple activities take, and predict whether an activity will finish before the sand runs out."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Timers stay upright and stop with a hand mark when the animal is done; laid-on-side timers read as a bow tie, the sand amounts could not be compared.",
+    "The little frog is drawn smaller than the big frog; the timer column widens on the before-or-after problem so the flag fits under the timer.",
+    "The flag sits above the middle of a lane, not on the finish pad; the bird lands on its pad instead of hovering.",
+    "Problem 5: the turtle walks only while sand is falling and rests while the top bulb is empty, so a late flip no longer lets it arrive in fewer timers than its walk takes (judge must: 2 and 3 were both refused after a late flip).",
+    "Dashed places show where the flag can go: on each lane, and under the timer on problem 1 (judge must: the timer as a drop place was not shown).",
+    "Problem 3 judges the guess: the ribbon must have been on the snail when the first timer was flipped, as the goal says (judge must: a ribbon moved after timing passed)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "lanes": [
+          {
+            "name": "frog",
+            "who": "🐸",
+            "move": "hop",
+            "steps": 3,
+            "ms": 4200,
+            "reach": 1,
+            "pad": "green"
+          }
+        ],
+        "timerMs": 3000,
+        "answer": "first",
+        "flagWord": "Done first"
+      },
+      "ask": "Does the frog get to its lily pad before the sand runs out? Put the flag on the one that was done first.",
+      "goal": "The frog's three slow hops take longer than one sand timer, so the sand runs out first: the flag goes on the sand timer.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#timer-0"
+        },
+        {
+          "do": "wait",
+          "ms": 2000,
+          "shot": "running"
+        },
+        {
+          "do": "wait",
+          "ms": 2600
+        },
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#timer-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#timer-0"
+        },
+        {
+          "do": "wait",
+          "ms": 4600
+        },
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#lane-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "lanes": [
+          {
+            "name": "big frog",
+            "who": "🐸",
+            "move": "hop",
+            "steps": 3,
+            "ms": 1500,
+            "reach": 1,
+            "pad": "green"
+          },
+          {
+            "name": "little frog",
+            "who": "🐸",
+            "move": "hop",
+            "steps": 6,
+            "ms": 3300,
+            "reach": 0.45,
+            "pad": "green",
+            "size": 28
+          }
+        ],
+        "timerMs": 4000,
+        "answer": "longer",
+        "flagWord": "Took longer"
+      },
+      "ask": "Each frog has its own sand timer. Which frog took longer to reach its lily pad?",
+      "goal": "The big frog goes further in three quick hops; the little frog's six small hops take longer, and its timer has less sand left. The ribbon goes on the little frog.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#timer-0"
+        },
+        {
+          "do": "click",
+          "target": "#timer-1"
+        },
+        {
+          "do": "wait",
+          "ms": 3800,
+          "shot": "both-done"
+        },
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#lane-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#timer-0"
+        },
+        {
+          "do": "click",
+          "target": "#timer-1"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        },
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#lane-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "lanes": [
+          {
+            "name": "tower",
+            "who": "🧒",
+            "move": "stack",
+            "steps": 10,
+            "ms": 2000
+          },
+          {
+            "name": "snail",
+            "who": "🐌",
+            "move": "crawl",
+            "ms": 3800,
+            "reach": 0.35,
+            "pad": "green",
+            "mirror": true
+          }
+        ],
+        "timerMs": 4000,
+        "answer": "longer",
+        "predict": true,
+        "flagWord": "Takes longer"
+      },
+      "ask": "Building a tall tower, or the snail crawling to the leaf: which will take longer? Put the ribbon on your guess, then time them both.",
+      "goal": "Ten blocks go up fast; the snail's short crawl is slow. The ribbon ends on the snail, placed before timing and kept after.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#lane-1",
+          "shot": "guess"
+        },
+        {
+          "do": "click",
+          "target": "#timer-0"
+        },
+        {
+          "do": "click",
+          "target": "#timer-1"
+        },
+        {
+          "do": "wait",
+          "ms": 4200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#lane-0"
+        },
+        {
+          "do": "click",
+          "target": "#timer-0"
+        },
+        {
+          "do": "click",
+          "target": "#timer-1"
+        },
+        {
+          "do": "wait",
+          "ms": 4200
+        }
+      ]
+    },
+    {
+      "params": {
+        "lanes": [
+          {
+            "name": "bunny",
+            "who": "🐇",
+            "move": "hop",
+            "steps": 5,
+            "ms": 2800,
+            "reach": 1,
+            "pad": "green",
+            "mirror": true
+          },
+          {
+            "name": "bird",
+            "who": "🐦",
+            "move": "fly",
+            "ms": 1400,
+            "reach": 1,
+            "pad": "green",
+            "mirror": true
+          }
+        ],
+        "timerMs": 4000,
+        "answer": "longer",
+        "inTurn": true,
+        "flagWord": "Took longer"
+      },
+      "ask": "The bunny goes first, then the bird has a turn. Which one took longer?",
+      "goal": "The bird starts second and finishes last, but its own timer shows it took less time: more sand is left. The ribbon goes on the bunny.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#timer-0"
+        },
+        {
+          "do": "wait",
+          "ms": 3000,
+          "shot": "bunny-done"
+        },
+        {
+          "do": "click",
+          "target": "#timer-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1700,
+          "shot": "both-done"
+        },
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#lane-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#timer-0"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "click",
+          "target": "#timer-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1700
+        },
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#lane-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "lanes": [
+          {
+            "name": "turtle",
+            "who": "🐢",
+            "move": "crawl",
+            "ms": 7800,
+            "reach": 1,
+            "pad": "blue",
+            "mirror": true
+          }
+        ],
+        "timerMs": 3000,
+        "answer": "count",
+        "refill": true
+      },
+      "ask": "How many sand timers does the turtle's walk to the pond take?",
+      "goal": "The walk lasts longer than two timers: flip it, flip it again when it runs out, and again, so three timers are used and 3 is tapped.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#timer-0"
+        },
+        {
+          "do": "wait",
+          "ms": 3300,
+          "shot": "first-ran-out"
+        },
+        {
+          "do": "click",
+          "target": "#timer-0"
+        },
+        {
+          "do": "wait",
+          "ms": 3300
+        },
+        {
+          "do": "click",
+          "target": "#timer-0"
+        },
+        {
+          "do": "wait",
+          "ms": 1600,
+          "shot": "turtle-home"
+        },
+        {
+          "do": "click",
+          "target": "#num-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#timer-0"
+        },
+        {
+          "do": "wait",
+          "ms": 3300
+        },
+        {
+          "do": "click",
+          "target": "#timer-0"
+        },
+        {
+          "do": "wait",
+          "ms": 3300
+        },
+        {
+          "do": "click",
+          "target": "#timer-0"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        },
+        {
+          "do": "click",
+          "target": "#num-2"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "MATHEMATICS",
+    "action": [
+      "measure"
+    ],
+    "mechanism": "comparing durations",
+    "grades": [
+      "K"
+    ],
+    "summary": "The child flips sand timers to time animals and a tower-builder, then shows which was done first, which took longer, or how many timers a long walk needed."
+  }
+}

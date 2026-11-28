@@ -1,0 +1,144 @@
+{
+  "id": "spin-earth",
+  "title": "Spinning Earth",
+  "request": {
+    "topic": "Day and night: Earth spins",
+    "grade": "grade 1",
+    "objective": "Explain day and night by Earth's spin: the half of Earth facing the Sun has day, the other half has night, and as Earth turns a place moves from night into day and back"
+  },
+  "from": "replaces day-night-seasons, day and night half (CS-15)",
+  "program": "program.tsx",
+  "polish": [
+    "Eval heal 11-22: with the spin arrow shown (problems 3-4), Earth turns only the arrow's way, so the sunset edge is not the nearer reach; the arrow is a long thick arc over the dark half and the caption names it."
+  ],
+  "problems": [
+    {
+      "params": {
+        "houses": [
+          {
+            "name": "home",
+            "at": 0
+          }
+        ],
+        "want": "day"
+      },
+      "ask": "It is night at the house. Spin Earth so it is daytime at the house.",
+      "goal": "The house sits on the half of Earth facing the Sun (within 70 degrees of straight at it).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#house-home",
+          "to": "#spot-180"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#house-home",
+          "to": "#spot-60"
+        }
+      ]
+    },
+    {
+      "params": {
+        "houses": [
+          {
+            "name": "you",
+            "at": 180
+          },
+          {
+            "name": "Grandma",
+            "at": 0
+          }
+        ],
+        "want": "day",
+        "who": "Grandma"
+      },
+      "ask": "It is daytime at your house. Spin Earth so it is daytime at Grandma's house.",
+      "goal": "Grandma's house sits on the lit half; Earth turned about half way round, so your house is now in the dark.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#house-grandma",
+          "to": "#spot-180"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#house-you",
+          "to": "#spot-210"
+        }
+      ]
+    },
+    {
+      "params": {
+        "houses": [
+          {
+            "name": "home",
+            "at": 300
+          }
+        ],
+        "want": "sunrise",
+        "showSpin": true
+      },
+      "ask": "Spin Earth so the Sun is just coming up at the house.",
+      "goal": "The house sits on the edge where Earth's turn carries it from the dark half into the light (the top edge here).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#house-home",
+          "to": "#spot-90"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#house-home",
+          "to": "#spot-270"
+        }
+      ]
+    },
+    {
+      "params": {
+        "houses": [
+          {
+            "name": "home",
+            "at": 90
+          }
+        ],
+        "want": "noon",
+        "showSpin": true
+      },
+      "ask": "The Sun is coming up at the house. Spin Earth to the middle of the day at the house.",
+      "goal": "The house faces straight at the Sun (within 20 degrees), a quarter turn on from sunrise.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#house-home",
+          "to": "#spot-180"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#house-home",
+          "to": "#spot-120"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "place"
+    ],
+    "mechanism": "day and night from Earth turning",
+    "grades": [
+      "K",
+      "1",
+      "2"
+    ],
+    "summary": "The learner spins Earth seen from above so a house moves into daytime, into night, to sunrise or to the middle of the day, which shows that day and night come from Earth turning, with the half facing the Sun in daylight."
+  }
+}

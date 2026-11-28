@@ -1,0 +1,175 @@
+{
+ "id": "next-flash",
+ "title": "Flash Photo",
+ "request": {
+  "topic": "Patterns in motion",
+  "grade": "grade 3",
+  "objective": "Use a pattern in an object's motion to predict its future motion: from where a thing was at equal times, tell whether it moves steadily, speeds up, slows down or swings back and forth, and where it will be next (SCI001-04 Patterns in Motion, grade 3)"
+ },
+ "from": "replaces motion-diagram (CS-17) at its one K-5 home, G3 SCI001-04 Patterns in Motion (fit sweep 08-21)",
+ "program": "program.tsx",
+ "polish": [
+  "The copy's flash number rises above the photo's number when the copy sits on a mark already in the photo: '7' was drawn over '3' on the swing.",
+  "User play 11-18: the swing went 2, 8, 14, which is not even about the lowest point (mark 10), so a child reasoning by symmetry (left end 2, right end 18) was marked wrong. The swing is now 2, 10, 18, 10, 2 and the answer 18; on the swing one mark either side counts."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "track",
+    "thing": "⚽",
+    "seen": [
+     0,
+     3,
+     6,
+     9
+    ],
+    "at": 5
+   },
+   "ask": "The camera flashed 4 times as the ball rolled. Put the copy where the ball will be at flash 5.",
+   "goal": "The ball moved 3 marks between every flash (steady speed), so at flash 5 it is at mark 12.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#copy",
+     "to": "#mark-12"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#copy",
+     "to": "#mark-10"
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "track",
+    "thing": "🛒",
+    "seen": [
+     0,
+     1,
+     3,
+     6
+    ],
+    "at": 5
+   },
+   "ask": "The cart rolled down a ramp. Put the copy where the cart will be at flash 5.",
+   "goal": "The gaps grow 1, 2, 3 (speeding up), so the next gap is 4: mark 10, not mark 9 (the last gap again).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#copy",
+     "to": "#mark-10"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#copy",
+     "to": "#mark-9"
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "track",
+    "thing": "🏒",
+    "seen": [
+     0,
+     6,
+     11,
+     15
+    ],
+    "at": 5
+   },
+   "ask": "The puck slid across a rug. Put the copy where the puck will be at flash 5.",
+   "goal": "The gaps shrink 6, 5, 4 (slowing down), so the next gap is 3: mark 18, not mark 19.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#copy",
+     "to": "#mark-18"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#copy",
+     "to": "#mark-19"
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "swing",
+    "thing": "🔴",
+    "seen": [
+     2,
+     10,
+     18,
+     10,
+     2
+    ],
+    "at": 7
+   },
+   "ask": "The camera flashed 5 times as the pendulum swung. Put the copy where the bob will be at flash 7.",
+   "goal": "A pendulum swings evenly about its lowest point (mark 10): 2, 10, 18, 10 and again, so flash 6 is at the bottom and flash 7 at the right end, mark 18 (one mark either side counts).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#copy",
+     "to": "#mark-18"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#copy",
+     "to": "#mark-10"
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "track",
+    "thing": "🛒",
+    "seen": [
+     0,
+     1,
+     3,
+     6
+    ],
+    "at": 6,
+    "showNumbers": false
+   },
+   "ask": "The cart rolled down a ramp. Put the copy where the cart will be at flash 6, two flashes on.",
+   "goal": "Gaps 1, 2, 3, then 4 and 5: flash 5 at 10 and flash 6 at 15. Stopping at the next flash puts it at 10.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#copy",
+     "to": "#mark-15"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#copy",
+     "to": "#mark-10"
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "subject": "SCIENCE",
+  "action": ["predict"],
+  "mechanism": "patterns in motion",
+  "grades": [
+   "3",
+   "4",
+   "5"
+  ],
+  "summary": "The learner reads a flash photo of a ball, cart, puck or pendulum caught at equal times and drags a copy to where it will be at a later flash, which shows that a pattern in motion (steady, speeding up, slowing down, repeating) predicts future motion."
+ }
+}

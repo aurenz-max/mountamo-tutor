@@ -1,0 +1,437 @@
+{
+  "id": "market-stall",
+  "title": "Market Stall",
+  "request": {
+    "topic": "Supply and demand at a market stall: weather, running out, and prices",
+    "grade": "kindergarten",
+    "objective": "Predict what people will want on a given day and stock a stall with it; read what sold out and bring more of it; lower the price of what is not selling and raise the price of what is scarce; buy the same thing where it costs less. (SS002-04-A, SS002-04-C, SS002-04-F, SS002-04-I, SS002-04-H)"
+  },
+  "from": "qa/curriculum-coverage/social-studies-k/audit.json family F13",
+  "program": "program.tsx",
+  "polish": [
+    "Restock stage raised to 592 high so the crate is no longer cut off under the wagon",
+    "Lemonade drawn as a cup, not a lemon",
+    "Stall poles stop at the crate",
+    "House look: the Panel had no title and no caption; it now has the title Market Stall and one how-to-operate line per task (shelf, wagon, price buttons, basket).",
+    "Judge 11-22: problem 4 accepts the scarce lemonade at the same price or higher (raising the price of the last scarce one is right too); a lower lemonade price is still refused.",
+    "Judge 11-22: the restock stage is 544 high (was 592, the stage scrolled at 688 px): yesterday rows 46 apart, wagon raised, crate 104 high.",
+    "Judge 11-22 round 3: each price row draws a queue of six dashed places that the buyers fill, so a row nobody is waiting at reads as an empty queue beside a full one (problems 4 and 5)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "task": "stock",
+        "weather": "rain",
+        "slots": 3,
+        "story": "a rainy market day; the child fills the stall's shelf with three things to sell",
+        "kinds": [
+          {
+            "id": "shades",
+            "pic": "🕶️",
+            "name": "sunglasses",
+            "count": 1,
+            "fits": false
+          },
+          {
+            "id": "umbrella",
+            "pic": "☂️",
+            "name": "umbrella",
+            "count": 1,
+            "fits": true
+          },
+          {
+            "id": "ball",
+            "pic": "⚽",
+            "name": "ball",
+            "count": 1,
+            "fits": false
+          },
+          {
+            "id": "coat",
+            "pic": "🧥",
+            "name": "raincoat",
+            "count": 1,
+            "fits": true
+          },
+          {
+            "id": "icecream",
+            "pic": "🍦",
+            "name": "ice cream",
+            "count": 1,
+            "fits": false
+          },
+          {
+            "id": "boots",
+            "pic": "👢",
+            "name": "rain boots",
+            "count": 1,
+            "fits": true
+          }
+        ]
+      },
+      "ask": "It is a rainy day at the market. Fill your stall with things people will want to buy.",
+      "goal": "The umbrella, raincoat and rain boots are on the shelf; nothing for sun or play takes a place.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#stack-umbrella",
+          "to": "#slots"
+        },
+        {
+          "do": "drag",
+          "target": "#stack-coat",
+          "to": "#slots"
+        },
+        {
+          "do": "drag",
+          "target": "#stack-boots",
+          "to": "#slots"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#stack-icecream",
+          "to": "#slots"
+        },
+        {
+          "do": "drag",
+          "target": "#stack-ball",
+          "to": "#slots"
+        },
+        {
+          "do": "drag",
+          "target": "#stack-umbrella",
+          "to": "#slots"
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "stock",
+        "weather": "hot",
+        "slots": 3,
+        "story": "the day after the rain is very hot; the stall still holds yesterday's rainy-day things",
+        "start": [
+          "umbrella",
+          "coat",
+          "boots"
+        ],
+        "kinds": [
+          {
+            "id": "umbrella",
+            "pic": "☂️",
+            "name": "umbrella",
+            "count": 1,
+            "fits": false
+          },
+          {
+            "id": "lemonade",
+            "pic": "🥤",
+            "name": "lemonade",
+            "count": 1,
+            "fits": true
+          },
+          {
+            "id": "coat",
+            "pic": "🧥",
+            "name": "raincoat",
+            "count": 1,
+            "fits": false
+          },
+          {
+            "id": "hat",
+            "pic": "👒",
+            "name": "sun hat",
+            "count": 1,
+            "fits": true
+          },
+          {
+            "id": "boots",
+            "pic": "👢",
+            "name": "rain boots",
+            "count": 1,
+            "fits": false
+          },
+          {
+            "id": "fan",
+            "pic": "🪭",
+            "name": "fan",
+            "count": 1,
+            "fits": true
+          }
+        ]
+      },
+      "ask": "Today is a very hot, sunny day. Get your stall ready for today.",
+      "goal": "The rainy-day things are back in the crate and the lemonade, sun hat and fan are on the shelf.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#slot-0",
+          "to": "#crate"
+        },
+        {
+          "do": "drag",
+          "target": "#slot-1",
+          "to": "#crate"
+        },
+        {
+          "do": "drag",
+          "target": "#slot-2",
+          "to": "#crate"
+        },
+        {
+          "do": "drag",
+          "target": "#stack-lemonade",
+          "to": "#slots"
+        },
+        {
+          "do": "drag",
+          "target": "#stack-hat",
+          "to": "#slots"
+        },
+        {
+          "do": "drag",
+          "target": "#stack-fan",
+          "to": "#slots",
+          "shot": "full"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#slot-0",
+          "to": "#crate"
+        },
+        {
+          "do": "drag",
+          "target": "#stack-lemonade",
+          "to": "#slots"
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "restock",
+        "weather": "hot",
+        "slots": 3,
+        "story": "yesterday was hot; the shelf shows what sold and what was left. Tomorrow is hot again and the wagon carries three more things",
+        "yesterday": [
+          {
+            "id": "lemonade",
+            "morning": 4,
+            "left": 0
+          },
+          {
+            "id": "umbrella",
+            "morning": 4,
+            "left": 4
+          },
+          {
+            "id": "hat",
+            "morning": 4,
+            "left": 1
+          }
+        ],
+        "kinds": [
+          {
+            "id": "umbrella",
+            "pic": "☂️",
+            "name": "umbrella",
+            "fits": false
+          },
+          {
+            "id": "lemonade",
+            "pic": "🥤",
+            "name": "lemonade",
+            "fits": true
+          },
+          {
+            "id": "hat",
+            "pic": "👒",
+            "name": "sun hat",
+            "fits": true
+          }
+        ]
+      },
+      "ask": "Here is what was left on the stall after yesterday. Tomorrow is hot again. Fill the wagon with more things to sell.",
+      "goal": "The wagon holds only lemonade and sun hats, the things that sold out or nearly sold out; no umbrella, which nobody bought.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#stack-lemonade",
+          "to": "#slots"
+        },
+        {
+          "do": "drag",
+          "target": "#stack-lemonade",
+          "to": "#slots"
+        },
+        {
+          "do": "drag",
+          "target": "#stack-hat",
+          "to": "#slots"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#stack-umbrella",
+          "to": "#slots"
+        },
+        {
+          "do": "drag",
+          "target": "#stack-umbrella",
+          "to": "#slots"
+        },
+        {
+          "do": "drag",
+          "target": "#stack-hat",
+          "to": "#slots"
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "price",
+        "weather": "sun",
+        "story": "sale day at the end of a sunny week: lots of umbrellas are left and nobody is buying them; one cup of lemonade is left and three children are waiting for it",
+        "rows": [
+          {
+            "id": "umbrella",
+            "pic": "☂️",
+            "name": "umbrella",
+            "left": 5,
+            "buyers": 0,
+            "price": 3,
+            "move": "down"
+          },
+          {
+            "id": "lemonade",
+            "pic": "🥤",
+            "name": "lemonade",
+            "left": 1,
+            "buyers": 3,
+            "price": 2,
+            "move": "same"
+          }
+        ]
+      },
+      "ask": "It is sale day at the stall. Change a price so more things get sold.",
+      "goal": "The umbrella costs fewer coins than before and the lemonade, the last one with three buyers, does not get cheaper (the same or more coins).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#down-umbrella"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#down-lemonade"
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "price",
+        "weather": "rain",
+        "story": "a rainy day: one umbrella is left and five people want it; four pairs of sunglasses are left and nobody wants them",
+        "rows": [
+          {
+            "id": "umbrella",
+            "pic": "☂️",
+            "name": "umbrella",
+            "left": 1,
+            "buyers": 5,
+            "price": 2,
+            "move": "up"
+          },
+          {
+            "id": "shades",
+            "pic": "🕶️",
+            "name": "sunglasses",
+            "left": 4,
+            "buyers": 0,
+            "price": 2,
+            "move": "down"
+          }
+        ]
+      },
+      "ask": "It is raining hard at the market. Set the prices for today.",
+      "goal": "The last umbrella costs more than before and the sunglasses cost less.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#up-umbrella"
+        },
+        {
+          "do": "click",
+          "target": "#down-shades"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#down-umbrella"
+        },
+        {
+          "do": "click",
+          "target": "#down-shades"
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "compare",
+        "story": "the same box of crayons is sold in two shops at different prices; the child has five coins",
+        "item": {
+          "pic": "🖍️",
+          "name": "box of crayons"
+        },
+        "coins": 5,
+        "shops": [
+          {
+            "id": "toys",
+            "sign": "🧸",
+            "name": "toy shop",
+            "price": 4
+          },
+          {
+            "id": "food",
+            "sign": "🥕",
+            "name": "grocery shop",
+            "price": 2
+          }
+        ]
+      },
+      "ask": "Both shops sell the same crayons. Buy one box of crayons with your coins.",
+      "goal": "The crayons in the basket came from the grocery shop, where they cost fewer coins, so more coins stay in the purse.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-food",
+          "to": "#basket"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-toys",
+          "to": "#basket"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "supply, demand and price",
+    "grades": [
+      "K"
+    ],
+    "summary": "The child runs a market stall: stocks it with what people want in the day's weather, reads which things sold out and brings more of those, lowers the price of what is not selling and raises the price of the last scarce one, and buys the same thing at the shop where it costs fewer coins, which shows supply and demand, scarcity, sale prices and comparing prices."
+  }
+}

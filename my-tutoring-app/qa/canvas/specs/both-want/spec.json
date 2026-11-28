@@ -1,0 +1,488 @@
+{
+  "id": "both-want",
+  "title": "Trade Mat",
+  "rule": "A trade happens when each side wants what the other has.",
+  "request": {
+    "topic": "Trading: a trade happens when each side wants what the other has",
+    "grade": "kindergarten",
+    "objective": "Put an offer on the trade mat and say whether the children will trade: a trade happens only when each side wants the thing the other side offers (shown as pictures in their thought bubbles); one child wanting is not enough."
+  },
+  "from": "qa/canvas/DI_CANVAS_ROADMAP.md record both-want (adapted from trade-day)",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md, both-want). From trade-day it keeps the children, emoji goods and picture thought bubbles for wants; its swap-on-drop is dropped, because a world that trades by itself would answer the question before Check.",
+    "The child's hand is on the offer: things are dragged from baskets onto the trade mat (and back), then the handshake token is dragged to YES or NO. The children never react, nothing swaps, and nothing changes colour when the goal is met.",
+    "Which half carries the rule: both. Check needs the mat to hold exactly the offer the ask names AND the token on the key, so the token judges the rule; speech judges the said yes or no (choices yes, no). The ask names the offer (the move), so the token is the part of the goal that is not a move.",
+    "The key is about the offer the goal leaves on the mat, and the wants (the only facts that decide it) are drawn and never change, so the key is the same whatever the child does (theme 13). The key is computed: yes when every thing on the mat can go to another child on the mat who wants it, each child getting one.",
+    "Misrule 1, wanting is enough (says yes when any child on the mat wants a thing another child put there): present and different from the key on problems 2, 4 and 5. Misrule 2, a trade must be a straight swap between two (says no on the three-child ring): present on problem 6. Both come from the thought bubbles and the offer, which are on screen and in the ask.",
+    "Rest values: the mat is empty except on problem 3, which starts with the turned-down offer (Mia's apple and Sam's ball) on it; the token sits in its home ring, on neither YES nor NO. No count, label or colour at rest gives the key.",
+    "Keys: yes, no, yes, no, no, yes (no three in a row, not strict alternation). Problems 2 and 3 are the minimal pair: same children, baskets and wants, only the thing Mia offers differs (the apple Sam does not want, then the banana he does).",
+    "Record order changed: the record's 'both want' and 'only one wants' are problems 1 and 2 but with different children (two problems need different first screens and asks), and the minimal pair is 'only one wants' with 'offer a different thing' (problems 2-3), where the one difference is the thing the child moves.",
+    "Wanting side and layout vary: the child who wants the offered thing sits left on 2 and 4, right on 5; the child making the offer is left on 1, 2, 3, 5 and right on 4.",
+    "What the picture leaves out: a real trade is also about how much each thing is worth and whether each side agrees to give; here wanting the other's thing stands for agreeing, and every thing counts as one.",
+    "Eval heal 11-16: the handshake token was a copy of the said yes or no, and the ask named the whole offer, so Check carried nothing the speech did not. Problem 3 is now a build problem (params.build): the apple offer is on the mat, the ask says Sam does not want it, and the child must pick the thing of Mia's that Sam wants (the banana in his bubble). The token and YES/NO are hidden there and no answer is said (shown only), so Check carries the rule on that problem. The miss offers the lollipop (any swap will do). Said keys are now yes, no, -, no, no, yes; misrules land on problems 2, 4, 5 and 6."
+  ],
+  "problems": [
+    {
+      "params": {
+        "kids": [
+          {
+            "id": "ana",
+            "pic": "👧",
+            "name": "Ana",
+            "wants": [
+              "car"
+            ],
+            "has": [
+              "strawberry",
+              "carrot",
+              "fish"
+            ]
+          },
+          {
+            "id": "ben",
+            "pic": "👦",
+            "name": "Ben",
+            "wants": [
+              "strawberry"
+            ],
+            "has": [
+              "car",
+              "bear",
+              "hat"
+            ]
+          }
+        ],
+        "offer": [
+          "ana:strawberry",
+          "ben:car"
+        ]
+      },
+      "ask": "Ana offers her strawberry for Ben's car. Put them on the trade mat. Will they trade, yes or no?",
+      "goal": "The mat holds Ana's strawberry and Ben's car, and the handshake is on YES: Ana wants the car and Ben wants the strawberry.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-ana-strawberry",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#item-ben-car",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#answer-tag",
+          "to": "#slot-yes"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-ana-strawberry",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#item-ben-car",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#answer-tag",
+          "to": "#slot-no"
+        }
+      ]
+    },
+    {
+      "params": {
+        "kids": [
+          {
+            "id": "mia",
+            "pic": "👧",
+            "name": "Mia",
+            "wants": [
+              "ball"
+            ],
+            "has": [
+              "apple",
+              "banana",
+              "lollipop"
+            ]
+          },
+          {
+            "id": "sam",
+            "pic": "👦",
+            "name": "Sam",
+            "wants": [
+              "banana"
+            ],
+            "has": [
+              "ball",
+              "car",
+              "balloon"
+            ]
+          }
+        ],
+        "offer": [
+          "mia:apple",
+          "sam:ball"
+        ]
+      },
+      "ask": "Mia offers her apple for Sam's ball. Put them on the trade mat. Will they trade, yes or no?",
+      "goal": "The mat holds Mia's apple and Sam's ball, and the handshake is on NO: Mia wants the ball, but Sam wants a banana, not the apple.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-mia-apple",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#item-sam-ball",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#answer-tag",
+          "to": "#slot-no"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-mia-apple",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#item-sam-ball",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#answer-tag",
+          "to": "#slot-yes"
+        }
+      ]
+    },
+    {
+      "params": {
+        "kids": [
+          {
+            "id": "mia",
+            "pic": "👧",
+            "name": "Mia",
+            "wants": [
+              "ball"
+            ],
+            "has": [
+              "apple",
+              "banana",
+              "lollipop"
+            ]
+          },
+          {
+            "id": "sam",
+            "pic": "👦",
+            "name": "Sam",
+            "wants": [
+              "banana"
+            ],
+            "has": [
+              "ball",
+              "car",
+              "balloon"
+            ]
+          }
+        ],
+        "offer": [
+          "sam:ball"
+        ],
+        "onMat": [
+          "mia:apple",
+          "sam:ball"
+        ],
+        "build": "mia"
+      },
+      "ask": "Sam does not want Mia's apple. Change Mia's offer so they will trade.",
+      "goal": "Sam's ball and one thing of Mia's that Sam wants (the banana) are on the mat, and nothing else; the apple is back in Mia's basket.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-mia-apple",
+          "to": "#basket-mia"
+        },
+        {
+          "do": "drag",
+          "target": "#item-mia-banana",
+          "to": "#trade-mat"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-mia-apple",
+          "to": "#basket-mia"
+        },
+        {
+          "do": "drag",
+          "target": "#item-mia-lollipop",
+          "to": "#trade-mat"
+        }
+      ]
+    },
+    {
+      "params": {
+        "kids": [
+          {
+            "id": "kai",
+            "pic": "🧒",
+            "name": "Kai",
+            "wants": [
+              "cookie"
+            ],
+            "has": [
+              "car",
+              "fish",
+              "hat"
+            ]
+          },
+          {
+            "id": "lee",
+            "pic": "👧",
+            "name": "Lee",
+            "wants": [
+              "hat"
+            ],
+            "has": [
+              "cookie",
+              "carrot",
+              "book"
+            ]
+          }
+        ],
+        "offer": [
+          "lee:cookie",
+          "kai:car"
+        ]
+      },
+      "ask": "Lee offers her cookie for Kai's car. Put them on the trade mat. Will they trade, yes or no?",
+      "goal": "The mat holds Lee's cookie and Kai's car, and the handshake is on NO: Kai wants the cookie, but Lee wants a hat, not the car.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-lee-cookie",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#item-kai-car",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#answer-tag",
+          "to": "#slot-no"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-lee-cookie",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#item-kai-car",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#answer-tag",
+          "to": "#slot-yes"
+        }
+      ]
+    },
+    {
+      "params": {
+        "kids": [
+          {
+            "id": "ben",
+            "pic": "👦",
+            "name": "Ben",
+            "wants": [
+              "bear",
+              "book"
+            ],
+            "has": [
+              "balloon",
+              "ball",
+              "apple"
+            ]
+          },
+          {
+            "id": "zoe",
+            "pic": "👧",
+            "name": "Zoe",
+            "wants": [
+              "apple",
+              "car"
+            ],
+            "has": [
+              "bear",
+              "book",
+              "strawberry"
+            ]
+          }
+        ],
+        "offer": [
+          "ben:balloon",
+          "zoe:bear"
+        ]
+      },
+      "ask": "Ben offers his balloon for Zoe's bear. Put them on the trade mat. Will they trade, yes or no?",
+      "goal": "The mat holds Ben's balloon and Zoe's bear, and the handshake is on NO: Ben wants the bear, but Zoe wants an apple or a car, not the balloon (the apple stays in Ben's basket).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-ben-balloon",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#item-zoe-bear",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#answer-tag",
+          "to": "#slot-no"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-ben-balloon",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#item-zoe-bear",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#answer-tag",
+          "to": "#slot-yes"
+        }
+      ]
+    },
+    {
+      "params": {
+        "kids": [
+          {
+            "id": "mia",
+            "pic": "👧",
+            "name": "Mia",
+            "wants": [
+              "ball"
+            ],
+            "has": [
+              "apple",
+              "banana"
+            ]
+          },
+          {
+            "id": "sam",
+            "pic": "👦",
+            "name": "Sam",
+            "wants": [
+              "cookie"
+            ],
+            "has": [
+              "ball",
+              "car"
+            ]
+          },
+          {
+            "id": "lee",
+            "pic": "👧",
+            "name": "Lee",
+            "wants": [
+              "apple"
+            ],
+            "has": [
+              "cookie",
+              "book"
+            ]
+          }
+        ],
+        "offer": [
+          "mia:apple",
+          "sam:ball",
+          "lee:cookie"
+        ]
+      },
+      "ask": "Mia offers her apple, Sam his ball and Lee her cookie. Put them on the trade mat. Will they trade, yes or no?",
+      "goal": "The mat holds Mia's apple, Sam's ball and Lee's cookie, and the handshake is on YES: the ball goes to Mia, the cookie to Sam and the apple to Lee, so each gets what they want.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-mia-apple",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#item-sam-ball",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#item-lee-cookie",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#answer-tag",
+          "to": "#slot-yes"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-mia-apple",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#item-sam-ball",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#item-lee-cookie",
+          "to": "#trade-mat"
+        },
+        {
+          "do": "drag",
+          "target": "#answer-tag",
+          "to": "#slot-no"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "place",
+      "predict"
+    ],
+    "mechanism": "a trade needs each side to want",
+    "summary": "The learner puts offers on a trade mat and says whether two children will trade, which shows that a trade happens only when each side wants what the other has."
+  }
+}

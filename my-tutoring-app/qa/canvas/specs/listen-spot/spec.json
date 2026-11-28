@@ -1,0 +1,139 @@
+{
+  "id": "listen-spot",
+  "title": "Where to Listen",
+  "request": {
+    "topic": "Sound travels through air, water and solids",
+    "grade": "grade 1",
+    "objective": "Sound travels through air, water and solid things, and how well it gets to a listener depends on what it travels through: a far-away tap carries along a metal or wooden rail but not along hay, clicks under water are heard under water, and a call in the air is heard in the air. NGSS 1-PS4-1 (SCI001-03-a)"
+  },
+  "from": "qa/curriculum-design-review/science-g1-2026-11-10d/panel.json SCI001-03-a",
+  "program": "program.tsx",
+  "polish": [
+    "Hay bales lie on the ground and the wooden rail is a fence rail on legs (hay floated in the air)",
+    "The friend under water is drawn as a child with a mask and bubbles (was a mask only)",
+    "The pond starts after a friend who is not in it, so the calling friend stands on the bank",
+    "Air drops aim at the sky, so the ear no longer covers the 'your side' label; the ripple line stops at the pond's edge",
+    "Eval heal 11-15: the Panel gets the house title and one how-to-operate caption (it had neither).",
+    "Judge 11-22: the nearest bar within 26 px catches the ear (was the first bar within 18 px) and the ear is pressed onto that bar when dropped, so a drop 20 px off the wooden rail in problem 3 still counts and shows as on the rail."
+  ],
+  "problems": [
+    {
+      "params": {
+        "source": "post",
+        "strength": "soft",
+        "pond": false,
+        "bars": [
+          {
+            "material": "metal"
+          }
+        ]
+      },
+      "ask": "Your friend taps the post very softly, far away. Put your ear where you can hear the taps.",
+      "goal": "The ear is pressed to the metal rail: the tap travels along the metal to the ear. In the air, a soft tap from that far is too quiet.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ear",
+          "to": "#bar-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ear",
+          "to": "#sky"
+        }
+      ]
+    },
+    {
+      "params": {
+        "source": "water",
+        "strength": "soft",
+        "pond": true,
+        "bars": []
+      },
+      "ask": "Your friend clicks two stones under the water. Put your ear where you can hear the clicks.",
+      "goal": "The ear is under the water: the clicks travel through the water. Very little of the sound gets out of the water into the air.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ear",
+          "to": "#pond"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ear",
+          "to": "#sky"
+        }
+      ]
+    },
+    {
+      "params": {
+        "source": "post",
+        "strength": "soft",
+        "pond": false,
+        "bars": [
+          {
+            "material": "wood"
+          },
+          {
+            "material": "hay"
+          }
+        ]
+      },
+      "ask": "Your friend taps the post very softly again. Put your ear where you can hear the taps.",
+      "goal": "The ear is pressed to the wooden rail: wood carries the tap. The hay bales soak it up, and the air is too quiet from that far.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ear",
+          "to": "#bar-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ear",
+          "to": "#bar-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "source": "air",
+        "strength": "loud",
+        "pond": true,
+        "bars": []
+      },
+      "ask": "Your friend calls out from across the pond. Put your ear where you can hear the call.",
+      "goal": "The ear is in the air: the call travels through the air. Under the water, very little of a sound made in the air gets in.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ear",
+          "to": "#sky"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ear",
+          "to": "#pond"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "place"
+    ],
+    "mechanism": "sound travels through materials",
+    "grades": [
+      "1"
+    ],
+    "summary": "The learner puts an ear where a far-away tap, an underwater click or a call can be heard, which shows that sound travels through air, water and solids and that what it travels through matters."
+  }
+}

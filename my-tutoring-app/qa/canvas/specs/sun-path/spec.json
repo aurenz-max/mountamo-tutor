@@ -1,0 +1,147 @@
+{
+  "id": "sun-path",
+  "title": "Sun Over the Park",
+  "request": {
+    "topic": "The Sun's path across the sky in a day",
+    "grade": "grade 1",
+    "objective": "Predict where the Sun is in the sky at different times of day: low in the East in the morning, high in the middle of the day, low in the West in the evening, with a shadow that points away from the Sun (SCI003-01-c, SCI003-01-d)"
+  },
+  "from": "qa/curriculum-design-review/science-g1-2026-11-10 SCI003-01 (no canvas or specialist on the Sun's daily path)",
+  "program": "program.tsx",
+  "polish": [
+    "Problem 3 starts with the Sun at lunchtime and asks where it goes next: it had the same first screen as problem 2.",
+    "The shadow is a band lying on the grass from the trunk to its tip: the first wedge read as a thin line and crossed itself when short.",
+    "A drop far from the path leaves the Sun where it was: a tap on the Sun in its box dropped it onto the path at 49 degrees, which met the morning and photo goals (tap-all).",
+    "Eval heal 11-22 (judge too-hard for K): problem 4 checks only the side (the Sun anywhere on the East side, opposite the photo shadow) and problem 5 the side and above halfway (match param), instead of within 15 degrees of one point."
+  ],
+  "problems": [
+    {
+      "params": {
+        "sunAt": 90,
+        "want": "shadow",
+        "shadowAt": 140,
+        "liveShadow": true
+      },
+      "ask": "Move the Sun so the tree's shadow lands on the dashed shape.",
+      "goal": "The Sun sits part way up on the West side (within 15 degrees of the path point that casts the dashed shadow), so the shadow falls on the East side, away from the Sun.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#spot-140"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#spot-40"
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": "morning"
+      },
+      "ask": "It is early morning. Put the Sun where it is in the sky.",
+      "goal": "The Sun is low on the East side of its path (55 degrees or less from the East edge), where it comes up.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#spot-25"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#spot-90"
+        }
+      ]
+    },
+    {
+      "params": {
+        "sunAt": 90,
+        "want": "evening"
+      },
+      "ask": "Here is the Sun at lunchtime. Move it to where it will be in the evening.",
+      "goal": "The Sun has moved on to low on the West side of its path (125 degrees or more), where it goes down, not back to the East where it came up.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#spot-155"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#spot-25"
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": "shadow",
+        "shadowAt": 40,
+        "liveShadow": false,
+        "match": "side"
+      },
+      "ask": "This photo shows the tree's shadow. Put the Sun where it was when the photo was taken.",
+      "goal": "The Sun is on the East side (75 degrees or less), opposite the shadow, which points West.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#spot-40"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#spot-140"
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": "shadow",
+        "shadowAt": 110,
+        "liveShadow": false,
+        "match": "sideHigh"
+      },
+      "ask": "This photo shows the tree's shadow at a different time. Put the Sun where it was.",
+      "goal": "The Sun is on the West side and above halfway (105 to 135 degrees): the shadow points East, so the Sun was West, and it is short, so the Sun was high.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#spot-110"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#spot-160"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "place"
+    ],
+    "mechanism": "the Sun's daily path and shadows",
+    "grades": [
+      "K",
+      "1",
+      "2"
+    ],
+    "summary": "The learner drags the Sun along its path across the sky to where it is in the morning, in the evening, or when a tree casts a given shadow, which shows that the Sun is low in the East in the morning, high in the middle of the day and low in the West in the evening, and that a shadow points away from the Sun and is short when the Sun is high."
+  }
+}

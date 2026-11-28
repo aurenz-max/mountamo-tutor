@@ -1,0 +1,473 @@
+{
+  "id": "last-number",
+  "title": "Count and Move",
+  "rule": "The last number counted says how many.",
+  "request": {
+    "topic": "The last number counted tells how many",
+    "grade": "kindergarten",
+    "objective": "When counting objects, say the number names in order pairing each object with one name, and understand that the last number name said tells the number of objects counted (K.CC.B.4a, K.CC.B.4b)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 5, K.CC.B.4b).",
+    "The record says the child taps each object once. A tap that marks would let tapping every object once meet the goal, so the child drags each object to the shelf one at a time instead; a tap moves nothing. The shelf line is the tapped mark, and nothing is ever numbered.",
+    "Speech carries the rule (the last number said is how many); Check carries one-to-one counting (every object moved once, and on the hand rows, in order from the hand). Problems 4 and 5 have a goal that is not only \"move them all\": the order from the hand.",
+    "Misrules computed by the program: the next number (n + 1) on every problem, and one row only (5) on the two-row transfer; filtered against the key and each other.",
+    "Reordered from the record (3, 5, 7 scattered, P, T) to 3, 7 scattered, 5 in a row, P: 7 from the left hand, 7 from the right hand, T: 10 in two rows, so no answer comes three times in a row. The minimal pair differs only in which end the hand points at.",
+    "The pre-reader sees no words but the panel caption; the tutor reads the ask. Objects are 60px targets.",
+    "Left out: the child counts aloud while moving; the canvas cannot hear each count word, only the said total."
+  ],
+  "problems": [
+    {
+      "params": {
+        "n": 3,
+        "thing": "🍎",
+        "name": "apples",
+        "layout": "scatter",
+        "seed": 3
+      },
+      "ask": "Count the apples. Move each apple to the shelf as you count it. How many apples are there?",
+      "goal": "All three apples are on the shelf, each moved once.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#shelf"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#shelf"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 7,
+        "thing": "🦆",
+        "name": "ducks",
+        "layout": "scatter",
+        "seed": 5
+      },
+      "ask": "Count the ducks. Move each duck to the shelf as you count. How many ducks are there?",
+      "goal": "All seven scattered ducks are on the shelf.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#shelf",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-4",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-5",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-6",
+          "to": "#shelf"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#shelf",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-4",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-5",
+          "to": "#shelf"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 5,
+        "thing": "🚗",
+        "name": "cars",
+        "layout": "row"
+      },
+      "ask": "Count the cars. Move each car to the shelf as you count. How many cars are on the table?",
+      "goal": "All five cars in the row are on the shelf.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-4",
+          "to": "#shelf"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#shelf"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 7,
+        "thing": "🐟",
+        "name": "fish",
+        "layout": "row",
+        "start": "left"
+      },
+      "ask": "Count the fish, starting at the hand. Move each fish to the shelf as you count. How many fish are there?",
+      "goal": "All seven fish are on the shelf, moved in order from the end the hand points at (the left).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#shelf",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-4",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-5",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-6",
+          "to": "#shelf"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#shelf",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-4",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-5",
+          "to": "#shelf"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 7,
+        "thing": "🐟",
+        "name": "fish",
+        "layout": "row",
+        "start": "right"
+      },
+      "ask": "The same fish. Now start at the hand on the other end. Count each fish as you move it. How many fish are there now?",
+      "goal": "All seven fish are on the shelf, moved in order from the right end, where the hand points.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-6",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-5",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-4",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#shelf",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#shelf"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#shelf",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-4",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-5",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-6",
+          "to": "#shelf"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 10,
+        "thing": "⚽",
+        "name": "balls",
+        "layout": "rows"
+      },
+      "ask": "Count all the balls in both rows. Move each ball to the shelf as you count. How many balls are there?",
+      "goal": "All ten balls from both rows are on the shelf.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-4",
+          "to": "#shelf",
+          "shot": "top-row"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-5",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-6",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-7",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-8",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-9",
+          "to": "#shelf"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-4",
+          "to": "#shelf"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "the last number counted says how many",
+    "summary": "The learner moves each object to a shelf while counting it, which shows that the last number said tells how many objects there are."
+  }
+}

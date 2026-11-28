@@ -1,0 +1,545 @@
+{
+  "id": "any-number",
+  "title": "Tile Patterns",
+  "rule": "A letter stands for any number, and the rule holds for all of them.",
+  "request": {
+    "topic": "Expressions with a letter: growing tile patterns",
+    "grade": "grade 6",
+    "objective": "Read and evaluate an expression in which a letter stands for a number: extend a growing tile pattern whose figure n has n + 2, 2n, 2n + 1, 3n - 1 or 3n + 1 tiles, and use the rule for a figure that is not drawn (6.EE.A.2)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 6, 6.EE.A.2).",
+    "The figure stepper stops at figure 4 (figure 3 on problem 4), so figure 5 and figure 10 exist only by the rule. No tile count is printed anywhere; the board is an empty 11 by 3 grid on every problem, so its size says nothing about figure 5.",
+    "Principle 7: the child builds figure 5 tile by tile on the board (tap a square to lay or lift a tile). Check accepts the figure-5 shape anywhere on the board and nothing else; tapping every square fills the board and fails, and the stepper never changes the goal.",
+    "Which half carries the rule: Check carries extending the pattern one or two figures past what is drawn (shape, not only count; it tests the result, not a strategy). Speech carries the rule for any n: on problems 1-3 (rule printed) and 5, which figure has a given number of tiles; on problem 4 (rule hidden), the tiles in figure 10. No move can show either.",
+    "Support fades: the rule is printed (Figure n has n + 2 tiles) on problems 1-3 and hidden on 4-5, where the child must find it from the figures. The ask never states the rule.",
+    "Misrules, all computed and filtered. Figure 10 (problem 4): twice figure 5 (doubling the extra tiles too; counted from the child own figure 5), figure 1 plus ten steps (one step too many; counted from figures 1 and 2), and the last figure shown (n held as one fixed number; counted). Which figure has T tiles (problems 1-3 and 5): the rule with T put in for n (from the printed rule or the found one, and the said T), and the steps counted on from figure 1, not the figures (11, 7, 8, 7).",
+    "What the picture leaves out: a pattern drawn from figure 1 only (no figure 0), and tiles all one colour, so the constant part is found from the shape, not a colour.",
+    "canvas-eval 11-16 heal (theme 19): with the rule printed on problems 1-3, \"how many tiles in figure 10\" was a plain substitution into the printed rule, and none of the pattern misrules could occur (on 2n the doubling misrule equalled the key and was filtered). Problems 1-3 now ask which figure has 14, 16 or 19 tiles (figures 12, 8, 9): the printed rule must be undone, not filled in. New misrule on every which-figure ask, computed: puts the tile count in for n (16, 32, 39; 76 on problem 5), the confusion of the figure number with the tile count that the rule sentence is about. Problem 4 keeps figure 10, where the rule must first be found."
+  ],
+  "problems": [
+    {
+      "params": {
+        "pattern": "cup",
+        "shown": 4,
+        "build": 5,
+        "showRule": true,
+        "askTiles": 14
+      },
+      "ask": "Build figure 5 of this pattern on your board. Which figure has 14 tiles?",
+      "goal": "The board holds figure 5: a row of 5 with a raised tile at each end, 7 tiles. Figure n has n + 2 tiles, and 12 + 2 = 14, so figure 12.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cell-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-0",
+          "shot": "half-built"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-6-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cell-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "pattern": "pairs",
+        "shown": 4,
+        "build": 5,
+        "showRule": true,
+        "askTiles": 16
+      },
+      "ask": "Lay out figure 5 of this pattern. Which figure has 16 tiles?",
+      "goal": "The board holds figure 5: two rows of 5, 10 tiles. Figure n has 2n tiles, and 2 x 8 = 16, so figure 8.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cell-3-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-1",
+          "shot": "half-built"
+        },
+        {
+          "do": "click",
+          "target": "#cell-6-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-6-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-7-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-7-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cell-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-0",
+          "shot": "half-built"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "pattern": "pairs-plus",
+        "shown": 4,
+        "build": 5,
+        "showRule": true,
+        "askTiles": 19
+      },
+      "ask": "Build figure 5 of this new pattern. Which figure has 19 tiles?",
+      "goal": "The board holds figure 5: two rows of 5 and the extra tile, 11 tiles. Figure n has 2n + 1 tiles, and 2 x 9 + 1 = 19, so figure 9.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cell-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-0",
+          "shot": "half-built"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-6-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-6-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-7-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-7-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cell-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-1",
+          "shot": "half-built"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "pattern": "castle",
+        "shown": 3,
+        "build": 5,
+        "showRule": false
+      },
+      "ask": "No rule is printed this time. Build figure 5, then tell me how many tiles figure 10 has.",
+      "goal": "The board holds figure 5: a bottom row of 10 with 4 tiles standing on it, 14 tiles. Each figure adds 3, so figure n has 3n - 1 and figure 10 has 29.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cell-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-6-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-7-0",
+          "shot": "half-built"
+        },
+        {
+          "do": "click",
+          "target": "#cell-8-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-9-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-7-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cell-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-0",
+          "shot": "half-built"
+        },
+        {
+          "do": "click",
+          "target": "#cell-6-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-7-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "pattern": "fence",
+        "shown": 4,
+        "build": 5,
+        "showRule": false,
+        "askTiles": 25
+      },
+      "ask": "Build figure 5 of this pattern. Which figure has 25 tiles?",
+      "goal": "The board holds figure 5: one tile and 5 posts of 3, 16 tiles. Figure n has 3n + 1 tiles, and 3 x 8 + 1 = 25, so figure 8.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cell-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-1",
+          "shot": "half-built"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cell-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-2",
+          "shot": "half-built"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-2"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "6"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a letter stands for any figure number",
+    "summary": "The learner lays out figures of a growing tile pattern, which shows that one rule with a letter gives the tiles for any figure."
+  }
+}

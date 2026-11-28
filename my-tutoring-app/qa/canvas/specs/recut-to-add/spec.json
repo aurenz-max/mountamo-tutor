@@ -1,0 +1,205 @@
+{
+ "id": "recut-to-add",
+ "title": "Recut and Join",
+ "rule": "Parts of different sizes cannot be counted together: recut both amounts into parts of the same size, then count the parts.",
+ "request": {
+  "topic": "Adding and subtracting fractions with unlike denominators",
+  "grade": "grade 5",
+  "objective": "Add and subtract fractions with unlike denominators by replacing them with equivalent fractions: recut two shaded bars into parts of the same size, join the amounts and name the sum or difference (5.NF.A.1)."
+ },
+ "program": "program.tsx",
+ "polish": [
+  "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md 1.12), the next step after add-like-parts.",
+  "No number or fraction label is printed: each stepper says only 'parts', and the child counts the cuts and the shaded parts.",
+  "A recut keeps the shaded amount and splits it: a bar can be cut only into a multiple of its starting parts (up to 12), so the shaded amount always ends on a cut line.",
+  "The join control acts only when both bars have parts of the same size; any common size reaches the goal. A recut after a join empties the bottom bar.",
+  "The program computes the misrules: adding tops and bottoms, and counting the shaded pieces without recutting (in the finer bar's parts). Each is filtered against the answer and the other.",
+  "The said key is in simplest form, and every problem's sum is already in simplest form at the least common size. Since 11-15 canvasSpoken also accepts every named equal fraction, so a child who recuts to eighths and says 'six eighths' for 3/4 is credited.",
+  "Problems: one bar recut (halves to fourths), one bar recut with a larger first amount (thirds to sixths), both bars recut (halves and thirds to sixths), take away, then both bars recut to twelfths as the transfer item.",
+  "Eval 11-15: problem 1's ask no longer says how (it said 'Recut the bars so their parts are the same size'); the dim Join and the caption are the cue.",
+  "Eval 11-15: steppers dim at their ends (bar: a control shows only when it can act). Minus at the starting cut leaks nothing; plus at twelve is the largest cut on every problem, so it dims only once the child has reached it, and a silent press there said the same.",
+  "Judge 11-22 must: Join always acts. With different part sizes it drops the pieces into the bottom bar as they are (two sizes; take away drawn dashed over the end), goal false; with matching sizes as before. The lit/dim Join was a verdict on the key step before Check; the miss (join without recutting) is now a shown misconception. Caption no longer says when it lights up."
+ ],
+ "problems": [
+  {
+   "params": {
+    "aParts": 2,
+    "aShaded": 1,
+    "bParts": 4,
+    "bShaded": 1,
+    "op": "add"
+   },
+   "ask": "Put the two shaded amounts together in the bottom bar. What fraction of a bar is shaded there?",
+   "goal": "The bottom bar holds 3/4: the half is recut into two fourths, and two fourths and a fourth are three fourths.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ]
+  },
+  {
+   "params": {
+    "aParts": 3,
+    "aShaded": 2,
+    "bParts": 6,
+    "bShaded": 1,
+    "op": "add"
+   },
+   "ask": "Join the two shaded amounts in the bottom bar. What fraction of a bar do they fill?",
+   "goal": "The bottom bar holds 5/6: two thirds recut into four sixths, and one more sixth.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#b-plus"
+    },
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ]
+  },
+  {
+   "params": {
+    "aParts": 2,
+    "aShaded": 1,
+    "bParts": 3,
+    "bShaded": 1,
+    "op": "add"
+   },
+   "ask": "Now the bars are cut in halves and in thirds. Join the two shaded amounts. What fraction of a bar do they fill?",
+   "goal": "The bottom bar holds 5/6: neither bar's parts fit the other, so both are recut into sixths: three sixths and two sixths.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#b-plus"
+    },
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ]
+  },
+  {
+   "params": {
+    "aParts": 4,
+    "aShaded": 3,
+    "bParts": 2,
+    "bShaded": 1,
+    "op": "subtract"
+   },
+   "ask": "Take the second shaded amount away from the first. What fraction of a bar is left?",
+   "goal": "The bottom bar holds 1/4: the half is recut into two fourths, and three fourths take away two fourths leaves a fourth.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#b-plus"
+    },
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ]
+  },
+  {
+   "params": {
+    "aParts": 3,
+    "aShaded": 2,
+    "bParts": 4,
+    "bShaded": 1,
+    "op": "add"
+   },
+   "ask": "The bars are cut in thirds and in fourths. Join the two shaded amounts. What fraction of a bar do they fill?",
+   "goal": "The bottom bar holds 11/12: both bars recut into twelfths, eight twelfths and three twelfths.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#a-plus",
+     "shot": "first-recut"
+    },
+    {
+     "do": "click",
+     "target": "#b-plus"
+    },
+    {
+     "do": "click",
+     "target": "#b-plus"
+    },
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#b-plus"
+    },
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ]
+  }
+ ]
+}

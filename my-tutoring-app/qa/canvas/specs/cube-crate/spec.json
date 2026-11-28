@@ -1,0 +1,421 @@
+{
+ "id": "cube-crate",
+ "title": "Cube Crate",
+ "request": {
+  "topic": "Volume with unit cubes",
+  "grade": "grade 5",
+  "objective": "Measure the volume of a rectangular prism by packing it with unit cubes layer by layer, relate it to length × width × height, and reason about how changing one edge changes the volume (5.MD.C.3-5)."
+ },
+ "program": "program.tsx",
+ "polish": [
+  "Written by Claude Code (no model call). An isometric crate with unit marks on its front edges; the child builds the floor layer by tapping squares and stacks copies of it, so volume reads as layer × layers.",
+  "Problem 2 gives only one layer of cubes: the child must see that the layer fits 3 times up the marked height (B × h) instead of counting cubes.",
+  "Design problems invert it: build any crate of a given volume (open answer, checked by l × w × h), then a crate twice the grey one, where doubling every edge (×8) is the miss.",
+  "No live cube count on screen or in the scene: the sign and the child's own crate are the only numbers.",
+  "Eval heal 11-15: pack mode draws the crate at up to 44px a unit (was 26), so each floor square the child taps is at least 32px tall instead of 26."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "pack",
+    "length": 3,
+    "width": 2,
+    "height": 2,
+    "cubeLayers": 2
+   },
+   "ask": "Pack the crate with cubes. What is its volume?",
+   "goal": "The sign says 12 cubic units: a layer of 6, two layers.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-1",
+     "shot": "layer"
+    },
+    {
+     "do": "click",
+     "target": "#layer-plus",
+     "shot": "packed"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus10"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "missIs": "Counts one layer of cubes as the volume: 6."
+  },
+  {
+   "params": {
+    "mode": "pack",
+    "length": 4,
+    "width": 3,
+    "height": 3,
+    "cubeLayers": 1
+   },
+   "ask": "There are only enough cubes for one layer. What is the volume of the crate?",
+   "goal": "The sign says 36: a layer of 12 cubes fits 3 times up the crate.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-2",
+     "shot": "layer"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus10"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus10"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus10"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3-2"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus10"
+    }
+   ],
+   "missIs": "Adds the edge lengths: 4 + 3 + 3 = 10."
+  },
+  {
+   "params": {
+    "mode": "design",
+    "fixedHeight": 2,
+    "target": 24,
+    "start": [
+     1,
+     1,
+     2
+    ]
+   },
+   "ask": "Make a crate 2 cubes tall that holds exactly 24 cubes.",
+   "goal": "Length × width = 12 with height 2 (4 by 3, 6 by 2 or 3 by 4).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#l-plus"
+    },
+    {
+     "do": "click",
+     "target": "#l-plus"
+    },
+    {
+     "do": "click",
+     "target": "#l-plus"
+    },
+    {
+     "do": "click",
+     "target": "#w-plus"
+    },
+    {
+     "do": "click",
+     "target": "#w-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#l-plus"
+    },
+    {
+     "do": "click",
+     "target": "#l-plus"
+    },
+    {
+     "do": "click",
+     "target": "#l-plus"
+    },
+    {
+     "do": "click",
+     "target": "#l-plus"
+    },
+    {
+     "do": "click",
+     "target": "#l-plus"
+    },
+    {
+     "do": "click",
+     "target": "#w-plus"
+    },
+    {
+     "do": "click",
+     "target": "#w-plus"
+    },
+    {
+     "do": "click",
+     "target": "#w-plus"
+    }
+   ],
+   "missIs": "Makes a floor of 24 squares and forgets that the height multiplies it: 6 by 4 by 2 holds 48."
+  },
+  {
+   "params": {
+    "mode": "design",
+    "target": 24,
+    "ref": [
+     2,
+     2,
+     3
+    ],
+    "start": [
+     2,
+     2,
+     3
+    ]
+   },
+   "ask": "Make a crate that holds exactly twice as many cubes as the grey crate.",
+   "goal": "Any crate of 24 cubes, e.g. doubling one edge only (2 by 2 by 6).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#h-plus"
+    },
+    {
+     "do": "click",
+     "target": "#h-plus"
+    },
+    {
+     "do": "click",
+     "target": "#h-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#l-plus"
+    },
+    {
+     "do": "click",
+     "target": "#l-plus"
+    },
+    {
+     "do": "click",
+     "target": "#w-plus"
+    },
+    {
+     "do": "click",
+     "target": "#w-plus"
+    },
+    {
+     "do": "click",
+     "target": "#h-plus"
+    },
+    {
+     "do": "click",
+     "target": "#h-plus"
+    },
+    {
+     "do": "click",
+     "target": "#h-plus"
+    }
+   ],
+   "missIs": "Doubles every edge: 4 by 4 by 6 holds 96, eight times as many."
+  }
+ ],
+ "serves": {
+  "subject": "MATHEMATICS",
+  "action": ["build"],
+  "mechanism": "volume as layers of unit cubes",
+  "grades": [
+   "5"
+  ],
+  "summary": "The learner packs a crate with unit cubes layer by layer and finds its volume, finds a volume from one layer and the height, and builds crates of a given volume, including one twice as big (doubling one edge, not all three), which shows volume as length × width × height."
+ }
+}

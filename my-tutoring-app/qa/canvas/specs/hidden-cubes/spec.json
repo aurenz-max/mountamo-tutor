@@ -1,0 +1,338 @@
+{
+  "id": "hidden-cubes",
+  "title": "Hidden Cubes",
+  "rule": "Volume counts every cube, including the ones that cannot be seen.",
+  "request": {
+    "topic": "Volume as a count of unit cubes, seen and unseen",
+    "grade": "grade 5",
+    "objective": "Measure volume by counting unit cubes, including the cubes hidden inside a stack or a closed box: lift the stack apart layer by layer, find the cubes that could not be seen, and say how many cubes in all (5.MD.C.4)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 4, 5.MD.C.4), bracketed on cube-crate: its isometric cube drawing, a new program.",
+    "Principle 7: the child lifts the stack apart (Lift / Put back) and taps every cube that could not be seen in the closed stack. Check needs exactly the hidden cubes marked, so lifting alone, marking everything or marking only one layer does not meet it.",
+    "Nothing printed counts cubes: no number on screen except the closed box sizes on the transfer item. A marked cube turns amber whether or not it was hidden.",
+    "Misrules computed per stack: the cubes in view, the squares on the faces in view, one layer; for the closed box, the sum of the three sizes, the outside faces, one layer. Each filtered against the key and the others (3 x 3 x 3: the faces in view are 27, the key, so it is dropped).",
+    "Transfer: the closed box shows only its sizes; every cube is hidden, so the bottom layer comes out of the box too and every cube is marked."
+  ],
+  "problems": [
+    {
+      "params": {
+        "length": 2,
+        "width": 2,
+        "height": 2
+      },
+      "ask": "Find every cube in the stack that you could not see. How many cubes make up the stack?",
+      "goal": "The one cube at the back of the bottom layer is marked, nothing else: 7 in view and 1 hidden, 8 cubes.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#lift"
+        },
+        {
+          "do": "click",
+          "target": "#cube-0-0-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#lift"
+        }
+      ],
+      "missIs": "Finds nothing hidden and counts the 7 cubes in view."
+    },
+    {
+      "params": {
+        "length": 3,
+        "width": 2,
+        "height": 2
+      },
+      "ask": "Some cubes in this stack are out of sight. Find them. How many cubes are in the stack?",
+      "goal": "The two back cubes of the bottom layer are marked: 10 in view and 2 hidden, 12 cubes.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#lift"
+        },
+        {
+          "do": "click",
+          "target": "#cube-0-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1-0-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#lift"
+        },
+        {
+          "do": "click",
+          "target": "#cube-0-0-0"
+        }
+      ],
+      "missIs": "Finds one hidden cube and misses the one beside it."
+    },
+    {
+      "params": {
+        "length": 3,
+        "width": 3,
+        "height": 2
+      },
+      "ask": "Find the cubes this stack hides. How many cubes is the stack made of?",
+      "goal": "The four back cubes of the bottom layer are marked: 14 in view and 4 hidden, 18 cubes.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#lift",
+          "shot": "apart"
+        },
+        {
+          "do": "click",
+          "target": "#cube-0-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-0-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1-1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#lift"
+        }
+      ],
+      "missIs": "Counts only the 14 cubes in view."
+    },
+    {
+      "params": {
+        "length": 3,
+        "width": 3,
+        "height": 3
+      },
+      "ask": "This stack is a layer taller. Find every hidden cube. How many cubes are in it now?",
+      "goal": "The four back cubes of the middle layer and of the bottom layer are marked: 19 in view and 8 hidden, 27 cubes.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#lift"
+        },
+        {
+          "do": "click",
+          "target": "#lift",
+          "shot": "apart"
+        },
+        {
+          "do": "click",
+          "target": "#cube-0-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-0-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-0-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-0-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1-1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#lift"
+        },
+        {
+          "do": "click",
+          "target": "#lift"
+        },
+        {
+          "do": "click",
+          "target": "#cube-0-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-0-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1-1-1"
+        }
+      ],
+      "missIs": "Finds the hidden cubes of the middle layer and forgets the bottom layer under it."
+    },
+    {
+      "params": {
+        "length": 4,
+        "width": 2,
+        "height": 2,
+        "box": true
+      },
+      "ask": "The cubes are packed in a closed box. Find every cube in it. How many cubes are in the box?",
+      "goal": "Every cube is marked: none could be seen, 2 layers of 8, 16 cubes.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#lift"
+        },
+        {
+          "do": "click",
+          "target": "#lift",
+          "shot": "apart"
+        },
+        {
+          "do": "click",
+          "target": "#cube-0-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-0-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-2-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-2-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-3-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-3-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-0-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-0-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-2-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-2-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-3-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-3-1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#lift"
+        },
+        {
+          "do": "click",
+          "target": "#lift"
+        },
+        {
+          "do": "click",
+          "target": "#cube-0-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-0-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-2-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-2-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-3-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-3-1-1"
+        }
+      ],
+      "missIs": "Marks the top layer only: counts one layer of 8."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "5"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count",
+      "measure"
+    ],
+    "mechanism": "volume counts hidden cubes too",
+    "summary": "The learner lifts a cube stack apart layer by layer to find cubes out of sight, which shows that volume counts every cube, including unseen ones."
+  }
+}

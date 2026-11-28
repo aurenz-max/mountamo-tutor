@@ -1,0 +1,669 @@
+{
+  "id": "pour-it",
+  "title": "Pour It",
+  "rule": "Pouring into a different container does not change how much there is.",
+  "request": {
+    "topic": "Conservation of liquid amount: pouring into a different container",
+    "grade": "kindergarten",
+    "objective": "Compare amounts of liquid by measuring them in cups, not by the height of the level: pouring juice into a glass of a different shape (or into two glasses, or rolling clay long) does not change how much there is (K.MD.A.2, 2-PS1)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md science discriminations, K.MD.A.2 and 2-PS1), with the principle 7 redesign the record asked for.",
+    "Redesign: the record had the child pour tall into wide and say more, less or same by eye, so the rule was never used. Now every amount is carried in countable cups. A glass pours only onto the row of cups (one cup each) and a cup pours only into a glass or back into the jug; there is no glass-to-glass pour, so no single drag meets a goal and the child counts the amount in cups on the way.",
+    "Problems 1-4 (mode same): put as much juice in the other glass as the first glass holds; the said answer is that many cups. The rule-user pours the first glass into cups and the cups into the other glass. The misrule (taller means more) fills the other glass from the jug up to the first glass's height, which in a wider glass, a narrower glass or two glasses is a different number of cups; that count is the computed misrule.",
+    "Problems 5-6 (mode move): move all of it through the cups, then say more, less or same. The misrule reads the low level in the dish as less and the long clay snake as more.",
+    "No level marks on any glass and no count printed; the only countable things are the cups the child fills. The scene gives levels in pixels, each container's look, and the cups the child has poured in, never the first glass's amount.",
+    "Check and speech both carry the rule: in mode same Check needs the measured amount in the other glass (the ask names the task, not the move through the cups), and speech needs the count; in mode move Check needs every cup moved and speech carries the word.",
+    "Minimal pair: problem 3 (one glass the same shape: filling to the same height is right, so the misrule agrees and is filtered) and problem 4 (the same juice into two glasses of that shape: the same height in each doubles it).",
+    "Transfer: problem 6 redraws the world as clay (params.material clay): a lump in a pot is pinched into balls and pressed into a long snake mold.",
+    "Eval 11-16: the stage was a fixed 430 high, so problems with low containers (the dish, 5; the clay pot and mold, 6) opened on a 110-200px empty band. The viewBox now starts 34px above the tallest container or the jug."
+  ],
+  "problems": [
+    {
+      "params": {
+        "glasses": [
+          {
+            "name": "tall glass",
+            "looks": "tall and thin",
+            "w": 1,
+            "cap": 8,
+            "start": 5,
+            "x": 230
+          },
+          {
+            "name": "wide glass",
+            "looks": "short and wide, twice as wide as the tall glass",
+            "w": 2,
+            "cap": 16,
+            "start": 0,
+            "x": 400
+          }
+        ]
+      },
+      "ask": "Put as much juice in the wide glass as there is in the tall glass. How many cups of juice is that?",
+      "goal": "The wide glass holds 5 cups, the amount in the tall glass; its level is lower than the tall glass's was.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#glass-a",
+          "to": "#tray",
+          "shot": "measured"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-0",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-1",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-2",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-3",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-4",
+          "to": "#glass-b"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-0",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-1",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-2",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-3",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-4",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-5",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-6",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-7",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-8",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-9",
+          "to": "#glass-b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "glasses": [
+          {
+            "name": "wide glass",
+            "looks": "short and wide",
+            "w": 2,
+            "cap": 16,
+            "start": 8,
+            "x": 200
+          },
+          {
+            "name": "tall glass",
+            "looks": "tall and thin, half as wide as the wide glass",
+            "w": 1,
+            "cap": 10,
+            "start": 0,
+            "x": 440
+          }
+        ]
+      },
+      "ask": "Put as much juice in the tall glass as there is in the wide glass. How many cups of juice is that?",
+      "goal": "The tall glass holds 8 cups, the amount in the wide glass; its level is higher than the wide glass's was.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#glass-a",
+          "to": "#tray",
+          "shot": "measured"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-0",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-1",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-2",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-3",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-4",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-5",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-6",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-7",
+          "to": "#glass-b"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-0",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-1",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-2",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-3",
+          "to": "#glass-b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "glasses": [
+          {
+            "name": "first glass",
+            "looks": "tall and thin",
+            "w": 1,
+            "cap": 8,
+            "start": 6,
+            "x": 260
+          },
+          {
+            "name": "second glass",
+            "looks": "the same shape as the first glass",
+            "w": 1,
+            "cap": 8,
+            "start": 0,
+            "x": 440
+          }
+        ]
+      },
+      "ask": "Put as much juice in the second glass as there is in the first glass. How many cups of juice is that?",
+      "goal": "The second glass holds 6 cups; in a glass of the same shape the same amount is the same height.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#glass-a",
+          "to": "#tray",
+          "shot": "measured"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-0",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-1",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-2",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-3",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-4",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-5",
+          "to": "#glass-b"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#glass-a",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-0",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-1",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-2",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-3",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-4",
+          "to": "#glass-b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "glasses": [
+          {
+            "name": "first glass",
+            "looks": "tall and thin",
+            "w": 1,
+            "cap": 8,
+            "start": 6,
+            "x": 230
+          },
+          {
+            "name": "second glass",
+            "looks": "the same shape as the first glass",
+            "w": 1,
+            "cap": 8,
+            "start": 0,
+            "x": 400
+          },
+          {
+            "name": "third glass",
+            "looks": "the same shape as the first glass",
+            "w": 1,
+            "cap": 8,
+            "start": 0,
+            "x": 540
+          }
+        ]
+      },
+      "ask": "Put as much juice in the second and third glasses together as there is in the first glass, with some in each. How many cups of juice is that?",
+      "goal": "The second and third glasses hold 6 cups together, some in each; each level is lower than the first glass's was.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#glass-a",
+          "to": "#tray",
+          "shot": "measured"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-0",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-1",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-2",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-3",
+          "to": "#glass-c"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-4",
+          "to": "#glass-c"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-5",
+          "to": "#glass-c"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-0",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-1",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-2",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-3",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-4",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-5",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-6",
+          "to": "#glass-c"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-7",
+          "to": "#glass-c"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-8",
+          "to": "#glass-c"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-9",
+          "to": "#glass-c"
+        },
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-0",
+          "to": "#glass-c"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-1",
+          "to": "#glass-c"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "move",
+        "jug": false,
+        "glasses": [
+          {
+            "name": "tall glass",
+            "looks": "tall and thin",
+            "w": 1,
+            "cap": 8,
+            "start": 7,
+            "x": 200
+          },
+          {
+            "name": "dish",
+            "looks": "very wide and low, four times as wide as the tall glass",
+            "w": 4,
+            "cap": 10,
+            "start": 0,
+            "x": 400
+          }
+        ]
+      },
+      "ask": "Move all the juice from the tall glass into the dish. Is there more, less or the same juice in the dish as there was in the glass?",
+      "goal": "Every cup from the tall glass is in the dish; the level is much lower, and the amount is the same.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#glass-a",
+          "to": "#tray",
+          "shot": "measured"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-0",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-1",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-2",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-3",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-4",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-5",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-6",
+          "to": "#glass-b"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#glass-a",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-0",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-1",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-2",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-3",
+          "to": "#glass-b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "move",
+        "material": "clay",
+        "glasses": [
+          {
+            "name": "pot of clay",
+            "looks": "a short wide lump of clay in a pot",
+            "w": 3,
+            "cap": 9,
+            "start": 6,
+            "x": 60
+          },
+          {
+            "name": "snake mold",
+            "looks": "a long thin mold lying down",
+            "dir": "right",
+            "w": 0.5,
+            "cap": 9,
+            "start": 0,
+            "x": 230,
+            "y": 250
+          }
+        ]
+      },
+      "ask": "Make all the clay in the pot into a snake in the long mold. Is there more, less or the same clay in the snake as there was in the pot?",
+      "goal": "Every ball of clay from the pot is pressed into the snake mold; the snake is longer than the lump was wide, and the amount is the same.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#glass-a",
+          "to": "#tray",
+          "shot": "measured"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-0",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-1",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-2",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-3",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-4",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-5",
+          "to": "#glass-b"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#glass-a",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-0",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-1",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#cup-2",
+          "to": "#glass-b"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "measure",
+      "experiment"
+    ],
+    "mechanism": "pouring does not change the amount",
+    "summary": "The learner pours juice between glasses of different shapes through counted cups, which shows that pouring into a different container does not change how much there is."
+  }
+}

@@ -1,0 +1,148 @@
+{
+ "id": "lever-trade",
+ "title": "Levers and the Force-Distance Trade",
+ "request": {
+  "topic": "Levers",
+  "grade": "grade 4",
+  "objective": "Place the fulcrum and the effort so a small force lifts a heavy load, and explain the trade between force and distance"
+ },
+ "from": "2026-11-10-05-20-levers-and-the-force-distance-trade",
+ "program": "program.tsx",
+ "polish": [
+  "Removed the needed-force readout and the banners (Lever gives enough power, Too heavy, Lifted!): each told the child the answer or the verdict.",
+  "The scene no longer reports canLift, goalMet or the force needed.",
+  "The child drags the fulcrum in the world instead of tapping nine slot buttons, and taps PUSH on the lever. Removed Reset, because the host has Start over and moving the fulcrum clears the push.",
+  "The goal no longer needs a test push, so the rising boulder is the lever reacting and not the verdict. A push still reports how far the hand and the boulder moved.",
+  "The boulder label reads params; it was hard-coded to 300 N. The goal compares exact products; it had compared a rounded force.",
+  "Arm numbers moved under the beam, where they no longer sit under the boulder; removed the text that ran off the edges.",
+  "minLiftCm, showArms and canTest params: the distance side of the trade, a support removed, and no test push.",
+  "canvas-eval 11-15: one svg on the #0f172a stage; the three HTML cards became one card inside the picture (strongest push, must rise, last push) and the boulder card was dropped, since the boulder already shows its weight; labels 14px and up (they were 11-12px); arm and push colours moved to the house rose and cyan."
+ ],
+ "problems": [
+  {
+   "params": {
+    "boulderWeight": 200,
+    "maxPush": 100,
+    "minLiftCm": 0,
+    "showArms": true,
+    "canTest": true
+   },
+   "ask": "Move the fulcrum so your push can lift the boulder.",
+   "goal": "The push needed is at most the strongest push: the fulcrum is at slot 1, 2 or 3.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#fulcrum",
+     "to": "#slot-2"
+    },
+    {
+     "do": "click",
+     "target": "#effort-handle"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#fulcrum",
+     "to": "#slot-8"
+    },
+    {
+     "do": "click",
+     "target": "#effort-handle"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  },
+  {
+   "params": {
+    "boulderWeight": 300,
+    "maxPush": 100,
+    "minLiftCm": 24,
+    "showArms": true,
+    "canTest": true
+   },
+   "ask": "Use your push to lift the boulder at least 24 cm.",
+   "goal": "The push is enough and the boulder rises at least 24 cm: the fulcrum is at slot 2.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#fulcrum",
+     "to": "#slot-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#fulcrum",
+     "to": "#slot-1"
+    }
+   ]
+  },
+  {
+   "params": {
+    "boulderWeight": 120,
+    "maxPush": 80,
+    "minLiftCm": 36,
+    "showArms": false,
+    "canTest": true
+   },
+   "ask": "Use your push to lift the boulder at least 36 cm.",
+   "goal": "The push is enough and the boulder rises at least 36 cm: the fulcrum is at slot 3 or 4.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#fulcrum",
+     "to": "#slot-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#fulcrum",
+     "to": "#slot-6"
+    }
+   ]
+  },
+  {
+   "params": {
+    "boulderWeight": 400,
+    "maxPush": 100,
+    "minLiftCm": 24,
+    "showArms": false,
+    "canTest": false
+   },
+   "ask": "You get no test push this time. Put the fulcrum where your push will lift the boulder at least 24 cm.",
+   "goal": "The push is enough and the boulder rises at least 24 cm: the fulcrum is at slot 2.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#fulcrum",
+     "to": "#slot-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#fulcrum",
+     "to": "#slot-3"
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "subject": "SCIENCE",
+  "action": ["build"],
+  "mechanism": "lever trades force for distance",
+  "grades": [
+   "4"
+  ],
+  "summary": "The learner places the fulcrum and the push on a lever so a small force lifts a heavy boulder a required height, which shows the trade between force and distance in a lever."
+ }
+}

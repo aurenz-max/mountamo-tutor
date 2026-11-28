@@ -110,6 +110,8 @@ my-tutoring-app/qa/**/*.html
 !my-tutoring-app/qa/canvas/hopper/hopper.json
 !my-tutoring-app/qa/canvas/hopper/entries/*.json
 !my-tutoring-app/qa/canvas/hopper/template.html
+# Exception (2026-11-28): a canvas spec is source, not run output. The CI canvas gate reads it beside program.tsx.
+!my-tutoring-app/qa/canvas/specs/*/spec.json
 
 # Daily Gemini spend ledger (spendMeter.ts)
 .gemini-spend/

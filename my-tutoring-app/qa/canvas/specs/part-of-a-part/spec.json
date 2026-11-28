@@ -1,0 +1,332 @@
+{
+  "id": "part-of-a-part",
+  "title": "Square Cutter",
+  "rule": "A fraction of a fraction is a part of the whole: half of a third is a sixth of the whole square, a smaller part than either.",
+  "request": {
+    "topic": "Multiplying fractions: a fraction of a fraction",
+    "grade": "grade 5",
+    "objective": "Find a fraction of a fraction with an area model: cut a square into equal columns and shade the first fraction, cut it into equal rows and shade the second fraction of that part, and name the part of the whole square shaded twice (5.NF.B.4)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md 1.13).",
+    "The child makes both cuts with steppers and shades with tabs above the columns and beside the rows; nothing is printed: no counts, no fraction labels. Cells shaded twice show amber under cyan stripes.",
+    "The rows stepper and row tabs are dimmed until a column is shaded (step 2 shows only once step 1 has begun). Recutting clears that direction's shading.",
+    "Check accepts any equal cut that shades the same fraction (2 of 4 columns is half). The said key is the picture the denominators make (2/3 of 1/2 is 2/6, 3/4 of 2/3 is 6/12): equal forms are accepted in speech since the 11-15 canvasSpoken change.",
+    "Misrules are computed and filtered: the second fraction alone (of the shaded part, not the whole), tops and bottoms added, and the fractions added (bigger than either).",
+    "Each problem starts with the columns cut differently (1, 3, 2, 4, 5), so no two first screens match; problems 4 and 5 start with a cut the child must change or reuse.",
+    "Eval 11-15: the goal accepts either fraction in columns. The rows stripe the whole square, so 2/3 in columns and 1/2 in rows shade the same cells twice as 1/2 in columns and 2/3 in rows; the old goal refused that correct picture, and problems 3 and 4 used it as their miss. The p2/p3 pair keeps its two pictures through the starting cut (3 columns, then 2). New misses carry the previous problem's cut over: p3 shades half of the half (1/4), p4 one third of the half, not two."
+  ],
+  "problems": [
+    {
+      "params": {
+        "firstNum": 1,
+        "firstDen": 2,
+        "secondNum": 1,
+        "secondDen": 2,
+        "startCols": 1
+      },
+      "ask": "Shade half of the square, then shade half of that. How much of the whole square is shaded twice?",
+      "goal": "Columns in halves with one shaded, rows in halves with one shaded: a fourth of the square is shaded twice.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#col-0"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#row-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#col-0"
+        },
+        {
+          "do": "click",
+          "target": "#row-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "firstNum": 1,
+        "firstDen": 3,
+        "secondNum": 1,
+        "secondDen": 2,
+        "startCols": 3
+      },
+      "ask": "Shade a third of the square, then shade half of that. How much of the whole square is shaded twice?",
+      "goal": "Columns in thirds with one shaded, rows in halves with one shaded: a sixth of the square is shaded twice.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#col-0"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#row-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#col-0"
+        },
+        {
+          "do": "click",
+          "target": "#col-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "firstNum": 1,
+        "firstDen": 2,
+        "secondNum": 1,
+        "secondDen": 3,
+        "startCols": 2
+      },
+      "ask": "Shade half of the square, then shade a third of that. How much of the whole square is shaded twice?",
+      "goal": "Columns in halves with one shaded, rows in thirds with one shaded: a sixth of the square is shaded twice, cut the other way.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#col-0"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#row-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#col-0"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#row-0"
+        }
+      ],
+      "missIs": "Carries the last problem's second cut over: shades half, then half of that again (a fourth), not a third of it."
+    },
+    {
+      "params": {
+        "firstNum": 1,
+        "firstDen": 2,
+        "secondNum": 2,
+        "secondDen": 3,
+        "startCols": 4
+      },
+      "ask": "Shade half of the square, then shade two thirds of that. How much of the whole square is shaded twice?",
+      "goal": "Columns in halves with one shaded, rows in thirds with two shaded: two sixths of the square are shaded twice.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cols-minus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-minus"
+        },
+        {
+          "do": "click",
+          "target": "#col-0"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus",
+          "shot": "columns-done"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#row-0"
+        },
+        {
+          "do": "click",
+          "target": "#row-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cols-minus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-minus"
+        },
+        {
+          "do": "click",
+          "target": "#col-0"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#row-0"
+        }
+      ],
+      "missIs": "Carries the last problem's 'a third' over: cuts the rows in thirds but shades one, not two."
+    },
+    {
+      "params": {
+        "firstNum": 2,
+        "firstDen": 3,
+        "secondNum": 3,
+        "secondDen": 4,
+        "startCols": 5
+      },
+      "ask": "Shade two thirds of the square, then shade three fourths of that. How much of the whole square is shaded twice?",
+      "goal": "Columns in thirds with two shaded, rows in fourths with three shaded: six twelfths of the square are shaded twice.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cols-minus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-minus"
+        },
+        {
+          "do": "click",
+          "target": "#col-0"
+        },
+        {
+          "do": "click",
+          "target": "#col-1"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus",
+          "shot": "columns-done"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#row-0"
+        },
+        {
+          "do": "click",
+          "target": "#row-1"
+        },
+        {
+          "do": "click",
+          "target": "#row-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cols-minus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-minus"
+        },
+        {
+          "do": "click",
+          "target": "#col-0"
+        },
+        {
+          "do": "click",
+          "target": "#col-1"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#row-0"
+        },
+        {
+          "do": "click",
+          "target": "#row-1"
+        },
+        {
+          "do": "click",
+          "target": "#row-2"
+        },
+        {
+          "do": "click",
+          "target": "#row-3"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "5"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a fraction of a fraction is smaller",
+    "summary": "The learner cuts a square into columns and rows and shades a fraction of a shaded fraction, which shows that a fraction of a fraction is a part of the whole."
+  }
+}

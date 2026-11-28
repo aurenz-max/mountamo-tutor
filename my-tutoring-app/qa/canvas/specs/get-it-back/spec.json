@@ -1,0 +1,312 @@
+{
+  "id": "get-it-back",
+  "title": "Separation Bench",
+  "request": {
+    "topic": "Mixtures: taking a mixture apart",
+    "grade": "grade 5",
+    "objective": "Separate a mixture by what each part does: a filter holds back grains but not what is dissolved, boiling the water away leaves what was dissolved, a magnet lifts only iron, and adding water lets salt be washed out of a dry mix (5-PS1)."
+  },
+  "from": "claude-code (CANVAS_SUBSTITUTION_QUEUE CS-21, replaces mixing-and-dissolving separate mode)",
+  "program": "program.tsx",
+  "polish": [
+    "Judge 11-22: serves grades 4-5, not 3-5 (boiling salt back and washing salt out of a dry mix are not grade 3 ideas).",
+    "Judge: the magnet is hidden on the three problems with no iron (a control that could not act).",
+    "Judge: water poured through the filter now carries dry salt in the paper down to the beaker, so a dry-filter try can be repaired with the jug; the jug is offered on problem 3 so a boiled-dry jar can be re-wetted.",
+    "Judge and blind player: the caption says the beaker can go on the burner.",
+    "Judge: iron filings are lighter and larger; the mixture label shows only while the jar still holds the starting mix.",
+    "Judge: the three-part problem was two new ideas at once; a dry sand and salt problem now comes before it."
+  ],
+  "problems": [
+    {
+      "params": {
+        "mix": [
+          "sand",
+          "water"
+        ],
+        "get": [
+          "sand",
+          "water"
+        ]
+      },
+      "ask": "Get the sand in one place and the water in another.",
+      "goal": "The jar poured through the filter: sand in the paper, water in the beaker.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#jar",
+          "to": "#funnel"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#jar",
+          "to": "#burner"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ]
+    },
+    {
+      "params": {
+        "mix": [
+          "salt",
+          "water"
+        ],
+        "get": [
+          "salt"
+        ]
+      },
+      "ask": "Salt is dissolved in this water. Get the salt back.",
+      "goal": "The water boiled away on the burner: dry salt crystals are left.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#jar",
+          "to": "#burner"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#jar",
+          "to": "#funnel"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "mix": [
+          "sand",
+          "salt",
+          "water"
+        ],
+        "get": [
+          "sand",
+          "salt"
+        ],
+        "jug": true
+      },
+      "ask": "Get the sand in one place and the salt in another.",
+      "goal": "Filtered first (sand in the paper), then the beaker boiled dry (salt crystals in the beaker).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#jar",
+          "to": "#funnel"
+        },
+        {
+          "do": "wait",
+          "ms": 1200,
+          "shot": "filtered"
+        },
+        {
+          "do": "drag",
+          "target": "#beaker",
+          "to": "#burner"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#jar",
+          "to": "#burner"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ]
+    },
+    {
+      "params": {
+        "mix": [
+          "iron",
+          "sand"
+        ],
+        "get": [
+          "iron",
+          "sand"
+        ]
+      },
+      "ask": "Get the iron filings in one place and the sand in another.",
+      "goal": "The magnet lifted the iron filings out of the dry mix: sand is left in the jar.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#magnet",
+          "to": "#jar"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#jar",
+          "to": "#funnel"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "mix": [
+          "sand",
+          "salt"
+        ],
+        "get": [
+          "sand",
+          "salt"
+        ],
+        "jug": true
+      },
+      "ask": "This sand and salt are dry. Get the sand in one place and the salt in another.",
+      "goal": "Water added so the salt dissolves; filtered (sand in the paper); the beaker boiled dry (salt crystals).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#jar"
+        },
+        {
+          "do": "wait",
+          "ms": 400,
+          "shot": "water-added"
+        },
+        {
+          "do": "drag",
+          "target": "#jar",
+          "to": "#funnel"
+        },
+        {
+          "do": "wait",
+          "ms": 1200,
+          "shot": "filtered"
+        },
+        {
+          "do": "drag",
+          "target": "#beaker",
+          "to": "#burner"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#jar",
+          "to": "#funnel"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "mix": [
+          "iron",
+          "sand",
+          "salt"
+        ],
+        "get": [
+          "iron",
+          "sand",
+          "salt"
+        ],
+        "jug": true
+      },
+      "ask": "Get the iron filings, the sand and the salt each in its own place.",
+      "goal": "Iron on the magnet; water added so the salt dissolves; filtered (sand in the paper); the beaker boiled dry (salt crystals).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#magnet",
+          "to": "#jar"
+        },
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#jar"
+        },
+        {
+          "do": "wait",
+          "ms": 400,
+          "shot": "water-added"
+        },
+        {
+          "do": "drag",
+          "target": "#jar",
+          "to": "#funnel"
+        },
+        {
+          "do": "wait",
+          "ms": 1200,
+          "shot": "filtered"
+        },
+        {
+          "do": "drag",
+          "target": "#beaker",
+          "to": "#burner"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#magnet",
+          "to": "#jar"
+        },
+        {
+          "do": "drag",
+          "target": "#jar",
+          "to": "#funnel"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": ["experiment"],
+    "mechanism": "separating a mixture by properties",
+    "grades": [
+      "4",
+      "5"
+    ],
+    "summary": "The learner takes a mixture of sand, salt, iron filings and water apart with a paper filter, a burner, a magnet and added water, which shows that each part can be separated by what it does: dissolve, stay a grain, or stick to a magnet."
+  }
+}

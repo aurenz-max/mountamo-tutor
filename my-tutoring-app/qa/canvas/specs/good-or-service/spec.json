@@ -1,0 +1,272 @@
+{
+  "id": "good-or-service",
+  "title": "Main Street",
+  "rule": "A good is a thing; a service is work someone does for you.",
+  "request": {
+    "topic": "Goods and services on a street",
+    "grade": "kindergarten",
+    "objective": "Tell goods (things people buy) from services (work someone does for you) on a street of shops and workers, and count the services."
+  },
+  "from": "qa/canvas/DI_CANVAS_ROADMAP.md record good-or-service (bracketed market-stall read, not edited)",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas. From market-stall it keeps the shopfront look and emoji goods; the task is new: a street of 6-7 places on both sides of a road, each drawn as one big and one small picture with no word.",
+    "A good is drawn as things on a shelf (bread, apples, a pizza with its box); a service as a worker doing a job for someone (a barber with scissors, a bus with a child, a scooter bringing a pizza). No label, colour or frame says which is which: awning colours go by position, every place has the same two-picture shape.",
+    "The child taps every service; a tapped place gets a cyan outline, the child's own mark, the same for any place. A second tap takes it off.",
+    "Check carries the rule: met only when exactly the services are picked. Tapping every place fails, since every street mixes goods and services. Speech carries it too: how many services.",
+    "Misrules, computed and filtered: the goods count (only things you can hold are bought) and the count of every place (everything is a service). Both numbers come from counting the pictures; neither is printed or said. Present and different from the key on all five problems.",
+    "Lure: the goods are on screen beside the services, so the goods count competes with the key; the count of picked places is never printed.",
+    "Minimal pair (problems 3 and 4): the same street, with the pizza on the counter swapped for a rider bringing the pizza to a house. The key goes from two to three.",
+    "Transfer (problem 5): a doctor's visit beside a shelf of medicine, and a shoe repair worker, so the same thing (a shoe, medicine) shows up as both.",
+    "Rest values: nothing is picked and nothing is printed; the only countable things at rest are the places themselves (6 or 7) and the pictures.",
+    "Keys 2, 4, 2, 3, 4: no answer three times in a row. Services sit in different places on each street, top and bottom rows, left and right.",
+    "Record problem order kept; problem 2 (bus ride) has three more services so its key differs from its neighbours.",
+    "The picture leaves out money and the shopkeepers: a good's shop shows only its things, and the worker in a service picture stands for the job.",
+    "Eval heal 11-16: four services were drawn as two objects with no one working (car + sponge, shoe + hammer, house + paintbrush, scooter + pizza), which a K child reads as a shop selling sponges, hammers or paintbrushes, and the scene described a worker the picture did not show. Each now draws its worker beside the job (a person at the car wash and on the scooter, a mechanic at the shoe, a painter at the house). Every service now shows a person doing the job and no good shows a person: that is the rule's visible form at K, not a shortcut around it.",
+    "Bus ride now draws its driver like the other services, so it does not read as a toy bus for sale (judge round 1, problem 2)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "places": [
+          "bread",
+          "haircut",
+          "apples",
+          "teddy",
+          "balloons",
+          "carwash"
+        ]
+      },
+      "ask": "Tap every service on this street. How many services are there?",
+      "goal": "The haircut and the car wash are picked, and none of the goods.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-4"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "places": [
+          "flowers",
+          "busride",
+          "shoes",
+          "shoerepair",
+          "painter",
+          "books",
+          "haircut"
+        ]
+      },
+      "ask": "Tap every service on this street. How many services are there?",
+      "goal": "The bus ride, the shoe repair, the painter and the haircut are picked, and none of the goods.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-4"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#place-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        }
+      ]
+    },
+    {
+      "params": {
+        "places": [
+          "icecream",
+          "carwash",
+          "teddy",
+          "pizza",
+          "apples",
+          "haircut",
+          "carrots"
+        ]
+      },
+      "ask": "Tap every service on this street. How many services are there?",
+      "goal": "The car wash and the haircut are picked; the pizza on the counter and the other goods are not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-4"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#place-7"
+        }
+      ]
+    },
+    {
+      "params": {
+        "places": [
+          "icecream",
+          "carwash",
+          "teddy",
+          "delivery",
+          "apples",
+          "haircut",
+          "carrots"
+        ]
+      },
+      "ask": "Tap every service on this street. How many services are there?",
+      "goal": "The car wash, the pizza delivery and the haircut are picked, and none of the goods.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-4"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#place-7"
+        }
+      ]
+    },
+    {
+      "params": {
+        "places": [
+          "doctor",
+          "medicine",
+          "painter",
+          "bread",
+          "carwash",
+          "balloons",
+          "shoerepair"
+        ]
+      },
+      "ask": "Tap every service on this street. How many services are there?",
+      "goal": "The doctor's visit, the painter, the car wash and the shoe repair are picked; the medicine and the other goods are not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#place-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-4"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort",
+      "count"
+    ],
+    "mechanism": "a good is a thing; a service is work",
+    "summary": "The learner taps every service on a street of shops and workers, which shows that a good is a thing and a service is work done for you."
+  }
+}

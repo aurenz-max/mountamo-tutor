@@ -1,0 +1,549 @@
+{
+  "id": "for-one",
+  "title": "For One",
+  "rule": "A unit rate is how much for one: share the whole amount evenly over the things, and what one thing holds is the rate.",
+  "request": {
+    "topic": "Unit rates: how much for one",
+    "grade": "grade 6",
+    "objective": "Find a unit rate a/b (price of one, distance in one hour) by sharing a total evenly over the things it pays for, and compare two rates by their amount for one (6.RP.A.2)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). DI canvas, wave 6 (qa/canvas/DI_CANVAS_ROADMAP.md).",
+    "The child drags coins one at a time out of a purse onto the things; the goal is an empty purse and every thing holding the same. A coin can be dragged off a thing onto another thing or back to the purse. No price, count or verdict is printed; the total is said in the ask and drawn as loose coins.",
+    "Check carries the share (even, nothing left); speech carries the rule: naming the amount on one thing against the subtract lure (total take away the things) and the wrong-way lure (things over total), both built from numbers said in the ask. The key can be counted off one thing once shared; that count is the rule's picture, so Check is the half that tests the strategy and speech tests the naming.",
+    "Misrules computed and filtered by value: subtracts (total - things), divides the wrong way (things/total as a fraction), and on the transfer counts road pieces on one hour, not the km they hold. The two-stall problem: compares the purses (12 coins is fewer than 15, so \"first\"); the subtract reading also gives \"first\" and is filtered as a repeat.",
+    "The transfer (150 km in 3 hours) cannot be dealt one km at a time: the trip is 15 road pieces printed \"10 km\", dealt over three hour cards, so the scaled move is the one the child already made with coins, and the bag-count lure (five) is a real wrong answer.",
+    "Problems reordered from the record: 10 for 5 first (both misrules differ from the key), then a minimal pair added (12 for 4 then 12 for 3: one apple fewer, same coins), then the record's two-stall comparison as its own problem, then the transfer. The miss on every problem is one coin per thing with the rest left in the purse: the subtract picture (12 take away 4 leaves 8).",
+    "The purse sits left on problems 1 and 5 and right on 2 and 3; the two stalls are centred.",
+    "Left out: the stall does not show change or coin values; every coin is worth one, and the car's speed is drawn as even (the ask says so).",
+    "Problems 1-4 pay in 5- and 10-coin pieces (new coin/coin2 params, the value drawn on the coin), 60 coins in all, so the child counts the price of one in stacks instead of reading one coin per drag; problem 4 now has the same total at both stalls, so comparing purses gives the wrong stall (judge round 1)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "total": 6,
+        "items": 3,
+        "coin": 10,
+        "emoji": "🍐",
+        "itemName": "pear",
+        "purseSide": "left"
+      },
+      "ask": "3 pears cost 60 coins in all. Pay for the pears from the purse so every pear holds the same coins and none are left in the purse. What is the price of one pear, in coins?",
+      "goal": "The purse is empty and every pear holds two 10-coin pieces: one pear costs 20 coins.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "total": 12,
+        "items": 4,
+        "coin": 5,
+        "emoji": "🍎",
+        "itemName": "apple",
+        "purseSide": "right"
+      },
+      "ask": "4 apples cost 60 coins in all. Pay for the apples from the purse so every apple holds the same coins and none are left in the purse. What is the price of one apple, in coins?",
+      "goal": "The purse is empty and every apple holds three 5-coin pieces: one apple costs 15 coins.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-3"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-3"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "total": 12,
+        "items": 6,
+        "coin": 5,
+        "emoji": "🍎",
+        "itemName": "apple",
+        "purseSide": "right"
+      },
+      "ask": "6 apples cost 60 coins in all. Pay for the apples from the purse so every apple holds the same coins and none are left in the purse. What is the price of one apple, in coins?",
+      "goal": "The purse is empty and every apple holds two 5-coin pieces: one apple costs 10 coins.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-3"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-4"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-5"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-3"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-4"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-3"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-4"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "stalls": 2,
+        "total": 6,
+        "items": 3,
+        "coin": 10,
+        "total2": 12,
+        "items2": 4,
+        "coin2": 5,
+        "emoji": "🍊",
+        "itemName": "orange"
+      },
+      "ask": "The first stall sells 3 oranges for 60 coins. The second stall sells 4 oranges for 60 coins. Pay each stall from its own purse so its oranges hold the same coins and no purse has coins left. Is one orange cheaper at the first stall, at the second stall, or the same?",
+      "goal": "Both purses are empty: each first-stall orange holds 20 coins and each second-stall orange holds 15, so one orange is cheaper at the second stall.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-1",
+          "to": "#item-1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-1",
+          "to": "#item-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-1",
+          "to": "#item-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-1",
+          "to": "#item-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-1",
+          "to": "#item-1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-1",
+          "to": "#item-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-1",
+          "to": "#item-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-1",
+          "to": "#item-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-1",
+          "to": "#item-1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-1",
+          "to": "#item-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-1",
+          "to": "#item-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-1",
+          "to": "#item-1-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-1",
+          "to": "#item-1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-1",
+          "to": "#item-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-1",
+          "to": "#item-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-1",
+          "to": "#item-1-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "total": 15,
+        "items": 3,
+        "worth": 10,
+        "emoji": "⏰",
+        "itemName": "hour",
+        "purseSide": "left"
+      },
+      "ask": "A car drives 150 km in 3 hours, going just as far in every hour. Share the trip over the hours so every hour holds the same road and none of the trip is left. How many km does the car drive in one hour?",
+      "goal": "No road is left and each of the 3 hours holds 5 pieces of 10 km: 150 km in 3 hours is 50 km in one hour.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0",
+          "shot": "part-dealt"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#purse-0",
+          "to": "#item-0-2"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "6"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "a unit rate is the amount for one",
+    "summary": "The learner shares coins evenly from a purse onto the fruit it pays for, which shows that a unit rate is how much goes with one thing."
+  }
+}

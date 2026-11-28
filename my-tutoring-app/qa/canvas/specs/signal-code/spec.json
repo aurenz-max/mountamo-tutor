@@ -1,0 +1,276 @@
+{
+  "id": "signal-code",
+  "title": "Signal Code",
+  "request": {
+    "topic": "Information in waves: sending messages with codes",
+    "grade": "grade 4",
+    "objective": "Read a message sent as a pattern of two signals (dot and dash, or 0 and 1) with a code key, and send a word as a pattern."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "The kit Row stretched the Erase button to half the stage and pushed Erase onto its own line in encode: both rows are now plain flex rows with fixed-width 48px buttons.",
+    "The binary key overflowed the 720px stage (the fifth tile was cut off) and its digits were too small to read: binary tiles now stack the letter over the pattern at full size in a 5-column grid that cannot overflow.",
+    "In encode the cursor always sat a letter gap away from the last signal, so the child could not see whether a gap had been tapped: the cursor now sits right after the last signal and moves a gap away only after Letter gap.",
+    "Problem 4 sent DOG, the word the child had just encoded in problem 3, so it could be answered from memory: it now sends NOD."
+  ],
+  "problems": [
+    {
+      "params": {
+        "mode": "decode",
+        "code": "morse",
+        "word": "SUN",
+        "key": {
+          "E": ".",
+          "K": "-.-",
+          "M": "--",
+          "N": "-.",
+          "O": "---",
+          "R": ".-.",
+          "S": "...",
+          "T": "-",
+          "U": "..-"
+        }
+      },
+      "ask": "A message came in as flashes. Use the code key to find the word it sends.",
+      "goal": "The spelled word is SUN: ... is S, ..- is U, -. is N. No two key letters are mirror images.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#key-S"
+        },
+        {
+          "do": "click",
+          "target": "#key-U"
+        },
+        {
+          "do": "click",
+          "target": "#key-N"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#key-S"
+        },
+        {
+          "do": "click",
+          "target": "#key-R"
+        },
+        {
+          "do": "click",
+          "target": "#key-N"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "decode",
+        "code": "morse",
+        "word": "AND",
+        "key": {
+          "A": ".-",
+          "D": "-..",
+          "E": ".",
+          "I": "..",
+          "M": "--",
+          "N": "-.",
+          "R": ".-.",
+          "T": "-",
+          "U": "..-"
+        }
+      },
+      "ask": "Another message came in. Use the code key to find the word.",
+      "goal": "The spelled word is AND. The key holds the mirror pairs A/N and D/U, so the order of signals inside each letter decides it.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#key-A"
+        },
+        {
+          "do": "click",
+          "target": "#key-N"
+        },
+        {
+          "do": "click",
+          "target": "#key-D"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#key-N"
+        },
+        {
+          "do": "click",
+          "target": "#key-A"
+        },
+        {
+          "do": "click",
+          "target": "#key-U"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "encode",
+        "code": "morse",
+        "word": "DOG",
+        "key": {
+          "D": "-..",
+          "G": "--.",
+          "K": "-.-",
+          "M": "--",
+          "O": "---",
+          "S": "...",
+          "T": "-",
+          "U": "..-",
+          "W": ".--"
+        }
+      },
+      "ask": "Send the word DOG with the code key.",
+      "goal": "The tapped message is -.. then --- then --. as three letters, in order.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#btn-long"
+        },
+        {
+          "do": "click",
+          "target": "#btn-short"
+        },
+        {
+          "do": "click",
+          "target": "#btn-short"
+        },
+        {
+          "do": "click",
+          "target": "#btn-gap"
+        },
+        {
+          "do": "click",
+          "target": "#btn-long"
+        },
+        {
+          "do": "click",
+          "target": "#btn-long"
+        },
+        {
+          "do": "click",
+          "target": "#btn-long"
+        },
+        {
+          "do": "click",
+          "target": "#btn-gap"
+        },
+        {
+          "do": "click",
+          "target": "#btn-long"
+        },
+        {
+          "do": "click",
+          "target": "#btn-long"
+        },
+        {
+          "do": "click",
+          "target": "#btn-short"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#btn-long"
+        },
+        {
+          "do": "click",
+          "target": "#btn-short"
+        },
+        {
+          "do": "click",
+          "target": "#btn-short"
+        },
+        {
+          "do": "click",
+          "target": "#btn-long"
+        },
+        {
+          "do": "click",
+          "target": "#btn-long"
+        },
+        {
+          "do": "click",
+          "target": "#btn-long"
+        },
+        {
+          "do": "click",
+          "target": "#btn-long"
+        },
+        {
+          "do": "click",
+          "target": "#btn-long"
+        },
+        {
+          "do": "click",
+          "target": "#btn-short"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "decode",
+        "code": "binary",
+        "word": "NOD",
+        "key": {
+          "A": "00001",
+          "B": "00010",
+          "D": "00100",
+          "E": "00101",
+          "G": "00111",
+          "K": "01011",
+          "N": "01110",
+          "O": "01111",
+          "W": "10111"
+        }
+      },
+      "ask": "A message came in a new code of 0s and 1s. Use the new key to find the word.",
+      "goal": "The spelled word is NOD: 01110 is N, 01111 is O, 00100 is D. Each letter is five places, read in order.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#key-N"
+        },
+        {
+          "do": "click",
+          "target": "#key-O"
+        },
+        {
+          "do": "click",
+          "target": "#key-D"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#key-K"
+        },
+        {
+          "do": "click",
+          "target": "#key-W"
+        },
+        {
+          "do": "click",
+          "target": "#key-B"
+        }
+      ]
+    }
+  ],
+  "from": "qa/curriculum-design-review/science-g4-2026-11-10/panel.json SCI002-04-b",
+  "serves": {
+    "subject": "SCIENCE",
+    "action": ["build"],
+    "mechanism": "information coded in patterns",
+    "grades": [
+      "4"
+    ],
+    "summary": "The learner reads a message sent as a pattern of two signals (dot and dash, or 0 and 1) with a code key and sends a word as a pattern, which shows that information can be coded in patterns."
+  }
+}

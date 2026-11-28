@@ -1,0 +1,201 @@
+{
+ "id": "wing-tunnel",
+ "title": "Wind Tunnel",
+ "request": {
+  "topic": "How a wing makes lift",
+  "grade": "grade 3",
+  "objective": "Explain how a wing's shape, tilt and the speed of the air change lift: tilting the front edge up and curving the top give more lift, faster air gives much more, and tilting too far makes the wing stall"
+ },
+ "from": "replaces airfoil-lab (CS-10)",
+ "program": "program.tsx",
+ "polish": [
+  "Check judges the build, not the test run: a right build is right without tapping the test control (user ruling 11-18).",
+  "Eval 11-22: problem 1's basket went from 2 to 3 blocks (load 6). At load 4 a stalled wing (tilt 20-25) still lifted the basket, and 4 of 8 random plays met the goal; now a stall stays down and a 5 degree tilt alone is not enough.",
+  "Eval 11-22 judge round 1: problem 4 (no test run) went from 30 to 20 (10 blocks). At 30 only tilt 15 lifted at fan 4 and tilt 20 stalled, a 9px difference a 7-year-old could only guess; now several tilt and curve builds at fan 4 lift it, and fan 2 and any stall still fail. Problem 1's goal text no longer claims every stall stays down.",
+  "Eval 11-22 judge round 2: problem 4 load 20 -> 18 (9 blocks), so fan 4 with the most curve and no tilt (19.2) lifts it too; it failed by 4 percent with no test to show why. Fan 2, a flat level wing and every stall still fail."
+ ],
+ "problems": [
+  {
+   "params": {
+    "load": 6,
+    "fan": 3,
+    "fanLocked": true
+   },
+   "ask": "The wing is flat and level. Change the wing so the wind lifts the basket.",
+   "goal": "The wing is tilted front edge up or curved on top enough that lift is at least the basket's 3 blocks (lift 6 at fan 3). A flat wing tilted past 15 degrees stalls and lifts only 4.5; front edge down gives no lift.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tilt",
+     "to": "#tilt-10"
+    },
+    {
+     "do": "click",
+     "target": "#wind"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tilt",
+     "to": "#tilt-m10"
+    },
+    {
+     "do": "click",
+     "target": "#wind"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "load": 24,
+    "fan": 4,
+    "fanLocked": true,
+    "tilt": 5
+   },
+   "ask": "This basket is much heavier. Change the wing so the wind lifts it.",
+   "goal": "Tilt and curve give lift of at least 24 at fan 4 without tilting past 15 degrees, where the air tears off the top and lift falls away.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tilt",
+     "to": "#tilt-15"
+    },
+    {
+     "do": "click",
+     "target": "#wind"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tilt",
+     "to": "#tilt-25"
+    },
+    {
+     "do": "click",
+     "target": "#wind"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "load": 10,
+    "fan": 1,
+    "tilt": 0
+   },
+   "ask": "The fan is on its lowest setting. Lift the basket.",
+   "goal": "At fan 1 no wing lifts 10, so the fan goes up; at fan 3 a 15 degree tilt gives 13.5.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#fan",
+     "to": "#fan-3"
+    },
+    {
+     "do": "drag",
+     "target": "#tilt",
+     "to": "#tilt-15"
+    },
+    {
+     "do": "click",
+     "target": "#wind"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tilt",
+     "to": "#tilt-25"
+    },
+    {
+     "do": "click",
+     "target": "#wind"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "load": 18,
+    "fan": 2,
+    "tilt": 0,
+    "curve": 0,
+    "tests": 0
+   },
+   "ask": "No test run this time. Set the fan and the wing so the wind will lift this basket.",
+   "goal": "Lift at least 18 (9 blocks): at fan 4 a tilt of 15, a tilt of 5-10 with some curve, or the most curve alone (19.2) lifts it; at fan 3 only tilt 15 with curve 2+; fan 2 cannot, and a tilt past 15 stalls.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#fan",
+     "to": "#fan-4"
+    },
+    {
+     "do": "drag",
+     "target": "#curve",
+     "to": "#curve-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tilt",
+     "to": "#tilt-15"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#fan",
+     "to": "#fan-4"
+    },
+    {
+     "do": "drag",
+     "target": "#curve",
+     "to": "#curve-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tilt",
+     "to": "#tilt-20"
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "experiment"
+  ],
+  "mechanism": "lift from tilt, curve and air speed",
+  "grades": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "summary": "The learner tilts and curves a wing in a wind tunnel and sets the fan so the wind lifts a basket of blocks, which shows that tilt, a curved top and faster air give more lift and that tilting too far stalls the wing."
+ }
+}

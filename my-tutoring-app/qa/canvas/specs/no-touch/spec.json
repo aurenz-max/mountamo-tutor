@@ -1,0 +1,207 @@
+{
+  "id": "no-touch",
+  "title": "Move It Without Touching",
+  "request": {
+    "topic": "Moving things without touching them",
+    "grade": "kindergarten",
+    "objective": "Move a thing to a place without touching it: a magnet pulls iron and steel things to itself, moving air from a fan pushes light things away, and squirted water pushes floating things away. Heavy things do not blow away and a magnet does not pull wood or plastic. (SCI001-01-F)"
+  },
+  "from": "qa/curriculum-design-review/science-k-2026-11-10/panel.json SCI001-01-F",
+  "program": "program.tsx",
+  "polish": [
+    "The key was a gold emoji, which reads as brass (a magnet would not pull it); drawn as a grey steel key.",
+    "The leaf emoji carries wind lines; drawn as a plain leaf so nothing on screen suggests air before the fan is placed.",
+    "Eval heal: the Panel had no title or caption; it now has the house title and one line on how to work the movers. The picture sits on the stage colour and each lane is a card (#1e293b with a border) instead of a darker-than-stage band."
+  ],
+  "problems": [
+    {
+      "params": {
+        "lanes": [
+          {
+            "obj": "car",
+            "goal": "right",
+            "water": false
+          }
+        ],
+        "tray": [
+          "fan",
+          "magnet"
+        ],
+        "test": true
+      },
+      "ask": "Get the toy car to the star without touching it. You can try it first.",
+      "goal": "The magnet is at the right end: it pulls the steel car to the star. The fan's air is too weak to move a heavy car.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mover-magnet",
+          "to": "#end-1-right",
+          "shot": "placed"
+        },
+        {
+          "do": "click",
+          "target": "button.lx-btn"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mover-fan",
+          "to": "#end-1-left"
+        }
+      ]
+    },
+    {
+      "params": {
+        "lanes": [
+          {
+            "obj": "feather",
+            "goal": "right",
+            "water": false
+          }
+        ],
+        "tray": [
+          "magnet",
+          "fan"
+        ]
+      },
+      "ask": "Get the feather to the star without touching it.",
+      "goal": "The fan is at the left end: its air pushes the light feather away, to the star. A magnet does not pull a feather.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mover-fan",
+          "to": "#end-1-left"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mover-magnet",
+          "to": "#end-1-right"
+        }
+      ]
+    },
+    {
+      "params": {
+        "lanes": [
+          {
+            "obj": "ball",
+            "goal": "left",
+            "water": false
+          }
+        ],
+        "tray": [
+          "fan",
+          "magnet"
+        ]
+      },
+      "ask": "Get the steel ball to the star without touching it.",
+      "goal": "The magnet is at the left end, beside the star: a magnet pulls the ball toward itself. Behind the ball it would pull it the wrong way.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mover-magnet",
+          "to": "#end-1-left"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mover-magnet",
+          "to": "#end-1-right"
+        }
+      ]
+    },
+    {
+      "params": {
+        "lanes": [
+          {
+            "obj": "boat",
+            "goal": "right",
+            "water": true
+          }
+        ],
+        "tray": [
+          "magnet",
+          "hose"
+        ]
+      },
+      "ask": "Get the boat across the water to the star without touching it.",
+      "goal": "The water squirter is at the left end: the water pushes the floating plastic boat away, to the star. A magnet does not pull plastic.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mover-hose",
+          "to": "#end-1-left"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mover-magnet",
+          "to": "#end-1-right"
+        }
+      ]
+    },
+    {
+      "params": {
+        "lanes": [
+          {
+            "obj": "key",
+            "goal": "left",
+            "water": false
+          },
+          {
+            "obj": "leaf",
+            "goal": "right",
+            "water": false
+          }
+        ],
+        "tray": [
+          "fan",
+          "magnet"
+        ]
+      },
+      "ask": "Get the key and the leaf to their stars without touching them.",
+      "goal": "The magnet is at the left end of the key's lane (it pulls the steel key) and the fan is at the left end of the leaf's lane (its air pushes the leaf to the right).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mover-magnet",
+          "to": "#end-1-left"
+        },
+        {
+          "do": "drag",
+          "target": "#mover-fan",
+          "to": "#end-2-left"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mover-fan",
+          "to": "#end-1-right"
+        },
+        {
+          "do": "drag",
+          "target": "#mover-magnet",
+          "to": "#end-2-right"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": ["choose"],
+    "mechanism": "pushes and pulls without touching",
+    "grades": [
+      "K"
+    ],
+    "summary": "The learner gets things to a star without touching them, choosing a magnet for iron and steel, a fan for light things and squirted water for floating things, which shows that pushes and pulls can move things without touching."
+  }
+}

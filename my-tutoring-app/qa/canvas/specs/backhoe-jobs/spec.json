@@ -1,0 +1,241 @@
+{
+  "id": "backhoe-jobs",
+  "title": "Backhoe Jobs",
+  "request": {
+    "topic": "The parts of a backhoe and the job each part does",
+    "grade": "grade 1",
+    "objective": "Name the part of a backhoe that does each job: the rear digging bucket digs holes, the long arm (boom) reaches, the front loader bucket scoops and carries loose dirt, the legs (stabilizers) hold the machine still, the wheels drive it, the cab is where the driver sits and sees. (SCI005-04-d)"
+  },
+  "from": "objective record SCI005-04-d (Science grade 1), written by Claude Code",
+  "program": "program.tsx",
+  "polish": [
+    "The front loader bucket was drawn as a flat plate with a low lip and read as a plough blade: it is now a curved scoop with a cupped back and an inner line, so it reads as a bucket that can hold dirt.",
+    "The tyre-track result card drew two zigzag lines that read as springs: it now draws two tread bands with cross bars.",
+    "Eval heal: the Panel had no title or caption; it now has the house title and one line on how to work the cards, and the stage rect uses the stage colour #0f172a.",
+    "Eval heal: the viewBox starts 84 units lower, cutting empty sky above the boom, so the canvas is under the 640px height bar."
+  ],
+  "problems": [
+    {
+      "params": {
+        "cards": [
+          "carry",
+          "dig"
+        ]
+      },
+      "ask": "Give each job to the part of the backhoe that does it.",
+      "goal": "The dig card is on the rear digging bucket and the carry card is on the front loader bucket: the back bucket digs the hole, the front bucket scoops and carries loose dirt.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-dig",
+          "to": "#part-digger"
+        },
+        {
+          "do": "drag",
+          "target": "#card-carry",
+          "to": "#part-loader"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-dig",
+          "to": "#part-loader"
+        },
+        {
+          "do": "drag",
+          "target": "#card-carry",
+          "to": "#part-digger"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          "drive",
+          "dig",
+          "still",
+          "carry"
+        ]
+      },
+      "ask": "Give these four jobs to the parts that do them.",
+      "goal": "Dig is on the rear bucket, carry on the front bucket, hold still on the stabilizer legs and drive on the wheels: the legs press down to keep the machine from moving while it digs; the wheels move it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-dig",
+          "to": "#part-digger"
+        },
+        {
+          "do": "drag",
+          "target": "#card-carry",
+          "to": "#part-loader"
+        },
+        {
+          "do": "drag",
+          "target": "#card-still",
+          "to": "#part-legs"
+        },
+        {
+          "do": "drag",
+          "target": "#card-drive",
+          "to": "#part-wheels"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-dig",
+          "to": "#part-digger"
+        },
+        {
+          "do": "drag",
+          "target": "#card-carry",
+          "to": "#part-loader"
+        },
+        {
+          "do": "drag",
+          "target": "#card-drive",
+          "to": "#part-legs"
+        },
+        {
+          "do": "drag",
+          "target": "#card-still",
+          "to": "#part-wheels"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          "still",
+          "reach",
+          "carry",
+          "dig",
+          "drive"
+        ]
+      },
+      "ask": "Give all five jobs to the parts that do them.",
+      "goal": "Reach is on the long arm (boom) and dig is on the bucket at its end; carry is on the front bucket, hold still on the legs and drive on the wheels. The arm reaches out; only the bucket on its end digs.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-reach",
+          "to": "#part-boom"
+        },
+        {
+          "do": "drag",
+          "target": "#card-dig",
+          "to": "#part-digger"
+        },
+        {
+          "do": "drag",
+          "target": "#card-carry",
+          "to": "#part-loader"
+        },
+        {
+          "do": "drag",
+          "target": "#card-still",
+          "to": "#part-legs"
+        },
+        {
+          "do": "drag",
+          "target": "#card-drive",
+          "to": "#part-wheels"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-dig",
+          "to": "#part-boom"
+        },
+        {
+          "do": "drag",
+          "target": "#card-reach",
+          "to": "#part-digger"
+        },
+        {
+          "do": "drag",
+          "target": "#card-carry",
+          "to": "#part-loader"
+        },
+        {
+          "do": "drag",
+          "target": "#card-still",
+          "to": "#part-legs"
+        },
+        {
+          "do": "drag",
+          "target": "#card-drive",
+          "to": "#part-wheels"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          "tracks",
+          "hole",
+          "pads",
+          "truck"
+        ]
+      },
+      "ask": "Each picture shows what a job left behind. Give each one to the part that did it.",
+      "goal": "The hole is on the rear digging bucket, the full truck on the front loader bucket, the tyre tracks on the wheels and the round pad marks on the stabilizer legs: the child reads the job from its result, with no machine in the picture.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-hole",
+          "to": "#part-digger"
+        },
+        {
+          "do": "drag",
+          "target": "#card-truck",
+          "to": "#part-loader"
+        },
+        {
+          "do": "drag",
+          "target": "#card-tracks",
+          "to": "#part-wheels"
+        },
+        {
+          "do": "drag",
+          "target": "#card-pads",
+          "to": "#part-legs"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-hole",
+          "to": "#part-digger"
+        },
+        {
+          "do": "drag",
+          "target": "#card-truck",
+          "to": "#part-loader"
+        },
+        {
+          "do": "drag",
+          "target": "#card-tracks",
+          "to": "#part-legs"
+        },
+        {
+          "do": "drag",
+          "target": "#card-pads",
+          "to": "#part-wheels"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": ["sort"],
+    "mechanism": "machine part and its function",
+    "grades": [
+      "1"
+    ],
+    "summary": "The learner gives each job (dig, reach, scoop and carry, hold still, drive) to the backhoe part that does it, which shows they can name a machine part by its function."
+  }
+}

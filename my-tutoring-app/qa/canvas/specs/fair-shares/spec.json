@@ -1,0 +1,515 @@
+{
+  "id": "fair-shares",
+  "title": "Fair Shares",
+  "rule": "Sharing a wholes fairly among b people gives each one a/b of a whole: 3 pizzas shared among 4 friends gives each friend three fourths of a pizza.",
+  "request": {
+    "topic": "Fractions as division: fair shares",
+    "grade": "grade 5",
+    "objective": "Interpret a fraction as division of the numerator by the denominator (a/b = a ÷ b) by sharing a wholes fairly among b people and naming one share as an amount of one whole, including shares less than and greater than one whole (5.NF.B.3)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the pizza-share program. A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md 1.10).",
+    "Added lumina.answer: the share a/b computed from params (reduced), with misrules computed and filtered by value: the bigger number on the bottom (min/max), one cut piece (1/friends), friends over pizzas, and the count of pieces on a plate (the pizza count). At most 3, none equal to the key or to each other.",
+    "A plate's dashed places for pizza now number one per pizza on the counter, at most 3, and lay out in whichever rows let them be biggest inside the plate (pizza-share's fixed two-slot column had no room for 5 among 2, two and a half pizzas a plate; a first three-in-a-column layout ran off the bottom of the plate with 4 friends). With 2 friends the plates are wider.",
+    "Scene names pieces by the cut ('piece of a pizza cut in 4'), not as a fraction of a share; no count or fraction is printed on screen.",
+    "Problem 4 starts the pizzas cut in halves (the cut that does not deal evenly to 3), so its first screen differs and the child must recut.",
+    "Eval 11-15: Panel title Pizza Party -> Fair Shares (the payload title). The pizza-count misrule kept: it is what a child says who cuts every pizza into one piece per friend and counts the pieces on a plate (3 among 4 -> 3, 4 among 3 -> 4, 5 among 2 -> 5); its because now says so."
+  ],
+  "problems": [
+    {
+      "params": {
+        "pizzas": 1,
+        "friends": 4,
+        "startCut": 1
+      },
+      "ask": "Share 1 pizza fairly among 4 friends, with none left over. How much pizza does one friend get?",
+      "goal": "The pizza is cut so every friend has the same amount and nothing is left: each has 1/4 of a pizza.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cut-plus-0"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-0"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-0",
+          "shot": "cut"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-0-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-0-1",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-0-2",
+          "to": "#plate-2"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-0-3",
+          "to": "#plate-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cut-plus-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-0-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-0-1",
+          "to": "#plate-1"
+        }
+      ],
+      "missIs": "Cuts the pizza in half as usual and gives two friends a half each: two friends get nothing."
+    },
+    {
+      "params": {
+        "pizzas": 3,
+        "friends": 4,
+        "startCut": 1
+      },
+      "ask": "Share 3 pizzas fairly among 4 friends, with none left over. How much pizza does one friend get?",
+      "goal": "Every piece is on a plate and each friend has the same amount: 3/4 of a pizza (for example three quarter pieces).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cut-plus-0"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-0"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-0"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-1"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-1"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-1"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-2"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-2"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-2",
+          "shot": "cut"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-0-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-0-1",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-0-2",
+          "to": "#plate-2"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-0-3",
+          "to": "#plate-3"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-1-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-1-1",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-1-2",
+          "to": "#plate-2"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-1-3",
+          "to": "#plate-3"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-2-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-2-1",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-2-2",
+          "to": "#plate-2"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-2-3",
+          "to": "#plate-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cut-plus-0"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-0"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-1"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-1"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-2"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-2"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-0-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-0-1",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-0-2",
+          "to": "#plate-2"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-1-0",
+          "to": "#plate-3"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-1-1",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-1-2",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-2-0",
+          "to": "#plate-2"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-2-1",
+          "to": "#plate-3"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-2-2",
+          "to": "#plate-0"
+        }
+      ],
+      "missIs": "Cuts each pizza into 3 (the number of pizzas) and deals the 9 pieces round: one friend gets 3 pieces, the rest 2."
+    },
+    {
+      "params": {
+        "pizzas": 4,
+        "friends": 3,
+        "startCut": 1
+      },
+      "ask": "Now there are 4 pizzas and only 3 friends. Share them fairly, with none left over. How much pizza does one friend get?",
+      "goal": "Each friend has a whole pizza and a third of the last one: 4/3 of a pizza, and nothing is left.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#slice-0-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-1-0",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-2-0",
+          "to": "#plate-2",
+          "shot": "wholes"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-3"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-3"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-3-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-3-1",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-3-2",
+          "to": "#plate-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#slice-0-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-1-0",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-2-0",
+          "to": "#plate-2"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-3"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-3"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-3"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-3-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-3-1",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-3-2",
+          "to": "#plate-2"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-3-3",
+          "to": "#plate-0"
+        }
+      ],
+      "missIs": "Gives each friend a whole pizza, then cuts the last one into fourths (as in the last story) and deals all four: one friend gets an extra fourth."
+    },
+    {
+      "params": {
+        "pizzas": 2,
+        "friends": 3,
+        "startCut": 2
+      },
+      "ask": "These 2 pizzas come cut in halves. Share them fairly among 3 friends, with none left over. How much pizza does one friend get?",
+      "goal": "The pizzas are recut so the pieces deal evenly, and each friend has 2/3 of a pizza.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cut-plus-0"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-1",
+          "shot": "cut"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-0-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-0-1",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-0-2",
+          "to": "#plate-2"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-1-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-1-1",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-1-2",
+          "to": "#plate-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#slice-0-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-0-1",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-1-0",
+          "to": "#plate-2"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-1-1",
+          "to": "#plate-0"
+        }
+      ],
+      "missIs": "Keeps the halves and deals all four: one friend gets a whole pizza, the others a half."
+    },
+    {
+      "params": {
+        "pizzas": 5,
+        "friends": 2,
+        "startCut": 1
+      },
+      "ask": "Share 5 pizzas fairly between 2 friends, with none left over. How much pizza does one friend get?",
+      "goal": "Each friend has two whole pizzas and half of the last one: 5/2 of a pizza, and nothing is left.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#slice-0-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-1-0",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-2-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-3-0",
+          "to": "#plate-1",
+          "shot": "wholes"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus-4"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-4-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-4-1",
+          "to": "#plate-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#slice-0-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-1-0",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-2-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#slice-3-0",
+          "to": "#plate-1"
+        }
+      ],
+      "missIs": "Deals the whole pizzas two by two and stops: the fifth pizza is left on the counter."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "5"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a shared among b gives a/b each",
+    "summary": "The learner cuts and shares pizzas fairly among friends, which shows that a wholes shared among b people gives each a/b of a whole."
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "id": "gorge-bridge",
+  "title": "Supply Gorge Crossing",
+  "request": {
+    "topic": "Bridge design",
+    "grade": "grade 4",
+    "objective": "Design a bridge that meets a load requirement within a budget, and test it (3-5-ETS1)"
+  },
+  "from": "2026-11-10-bridge",
+  "program": "program.tsx",
+  "polish": [
+    "The saved run had no wrong attempt, which is why the tester refused it: each problem now has a played miss.",
+    "Removed the Safe Crossing and Bridge Collapsed banners; the truck and the beam show what happened.",
+    "The goal no longer needs a test drive, so the crossing is the child's own test and not the verdict.",
+    "The scene no longer reports willBreak or the computed deflection.",
+    "Bug fix: a center pier could carry the truck in the animation while the goal said the bridge fails. The drive and the goal now use one rule.",
+    "Added a budget: the strongest of everything used to be always right. Each option has a price on the problems with a budget.",
+    "Restyled for the dark stage: the title and controls were dark on dark. Touch targets are 44px. The truck label reads params; it was hard-coded to 12 T.",
+    "Removed gapWidth, which the program never read, and Reset, because changing the design clears the test.",
+    "budget and canTest params: a cost limit, a heavier truck, and no test drive.",
+    "The truck weight is written once, on the truck at 14px (it was 10px there and repeated in a Truck readout above the picture).",
+    "The sag label during a test drive is 14px (was 11px).",
+    "Judge heal 11-22: problem 4 gives one test drive (new tests param; Drive the Truck hides once it is used) instead of none, so the child has evidence for the one design within $7 that holds 30 T; the goal still judges the build, not the drive."
+  ],
+  "problems": [
+    {
+      "params": {
+        "truckWeight": 12
+      },
+      "ask": "Design a bridge that can carry the 12-ton truck across the gorge.",
+      "goal": "The bridge holds the truck.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thickness-2"
+        },
+        {
+          "do": "click",
+          "target": "#support-truss"
+        },
+        {
+          "do": "click",
+          "target": "#test-btn"
+        },
+        {
+          "do": "wait",
+          "ms": 2200
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thickness-3"
+        },
+        {
+          "do": "click",
+          "target": "#test-btn"
+        },
+        {
+          "do": "wait",
+          "ms": 2200
+        }
+      ]
+    },
+    {
+      "params": {
+        "truckWeight": 12,
+        "budget": 6
+      },
+      "ask": "Design a bridge that can carry the truck across and stays within the budget.",
+      "goal": "The bridge holds the truck and costs at most $6.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thickness-2"
+        },
+        {
+          "do": "click",
+          "target": "#support-truss"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#mat-steel"
+        },
+        {
+          "do": "click",
+          "target": "#thickness-3"
+        },
+        {
+          "do": "click",
+          "target": "#support-center-pier"
+        }
+      ]
+    },
+    {
+      "params": {
+        "truckWeight": 20,
+        "budget": 8
+      },
+      "ask": "A heavier truck is coming. Design a bridge that can carry it and stays within the budget.",
+      "goal": "The bridge holds the truck and costs at most $8.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#mat-hardwood"
+        },
+        {
+          "do": "click",
+          "target": "#thickness-2"
+        },
+        {
+          "do": "click",
+          "target": "#support-truss"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thickness-2"
+        },
+        {
+          "do": "click",
+          "target": "#support-truss"
+        }
+      ]
+    },
+    {
+      "params": {
+        "truckWeight": 30,
+        "budget": 7,
+        "tests": 1
+      },
+      "ask": "You get one test drive this time. Design a bridge that can carry this truck and stays within the budget.",
+      "goal": "The bridge holds the truck and costs at most $7.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thickness-3"
+        },
+        {
+          "do": "click",
+          "target": "#support-truss"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#mat-steel"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "design to a requirement and a budget",
+    "grades": [
+      "4"
+    ],
+    "summary": "The learner designs a bridge that carries a truck of a given weight across a gorge within a budget and tests it, practising engineering design against a requirement and a constraint."
+  }
+}

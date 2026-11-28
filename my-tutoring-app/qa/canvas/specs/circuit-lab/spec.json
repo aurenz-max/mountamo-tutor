@@ -1,0 +1,227 @@
+{
+  "id": "circuit-lab",
+  "title": "Electric Circuit Lab",
+  "request": {
+    "topic": "Electric circuits",
+    "grade": "grade 4",
+    "objective": "Wire a battery, switch and bulb into one complete loop so the switch turns the bulb on and off: build it, repair a bulb wired to one contact, remove a wire that bypasses the switch, and put two bulbs in one loop. (4-PS3-2)"
+  },
+  "from": "2026-11-14-bench-circuit-gemini-flash",
+  "program": "program.tsx",
+  "problems": [
+    {
+      "params": {},
+      "ask": "Wire the battery, switch and bulb so the switch turns the bulb on and off. Then turn it on.",
+      "goal": "Battery + to the switch, the switch to one bulb contact, the other bulb contact to battery −, blade closed. Two wires that reach the bulb's side contact only leave the bulb dark.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bat_pos",
+          "to": "#sw_a"
+        },
+        {
+          "do": "drag",
+          "target": "#sw_b",
+          "to": "#bulb_side"
+        },
+        {
+          "do": "drag",
+          "target": "#bulb_base",
+          "to": "#bat_neg"
+        },
+        {
+          "do": "click",
+          "target": "#switch-handle"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bat_pos",
+          "to": "#sw_a"
+        },
+        {
+          "do": "drag",
+          "target": "#sw_b",
+          "to": "#bulb_side"
+        },
+        {
+          "do": "drag",
+          "target": "#bulb_side",
+          "to": "#bat_neg"
+        },
+        {
+          "do": "click",
+          "target": "#switch-handle"
+        }
+      ]
+    },
+    {
+      "params": {
+        "prewired": [
+          [
+            "bat_pos",
+            "sw_a"
+          ],
+          [
+            "sw_b",
+            "bulb_side"
+          ],
+          [
+            "bulb_side",
+            "bat_neg"
+          ]
+        ]
+      },
+      "ask": "Someone wired this circuit, but the bulb will not light. Fix it so the switch turns the bulb on and off, then turn it on.",
+      "goal": "The wire from the side contact to battery − is cut and the bottom contact is wired to battery − instead; blade closed. Closing the switch on the bench as wired makes the battery hot.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cut-bulb_side-bat_neg"
+        },
+        {
+          "do": "drag",
+          "target": "#bulb_base",
+          "to": "#bat_neg"
+        },
+        {
+          "do": "click",
+          "target": "#switch-handle"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#switch-handle"
+        }
+      ]
+    },
+    {
+      "params": {
+        "prewired": [
+          [
+            "bat_pos",
+            "sw_a"
+          ],
+          [
+            "sw_a",
+            "sw_b"
+          ],
+          [
+            "sw_b",
+            "bulb_side"
+          ],
+          [
+            "bulb_base",
+            "bat_neg"
+          ]
+        ]
+      },
+      "ask": "This bulb stays on even when the switch is open. Fix it so the switch turns the bulb on and off, then turn it on.",
+      "goal": "The wire jumped from switch post A to post B is cut and the blade is closed. Closing the blade with that wire left in lights the bulb, but the switch does nothing.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cut-sw_a-sw_b"
+        },
+        {
+          "do": "click",
+          "target": "#switch-handle"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#switch-handle"
+        }
+      ]
+    },
+    {
+      "params": {
+        "bulbs": 2,
+        "showNames": false
+      },
+      "ask": "Wire both bulbs so one switch turns them both on and off. Then turn them on.",
+      "goal": "One loop: battery +, the switch, in and out of the first bulb, in and out of the second bulb, battery −; blade closed. A loop through the first bulb only leaves the second dark.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bat_pos",
+          "to": "#sw_a"
+        },
+        {
+          "do": "drag",
+          "target": "#sw_b",
+          "to": "#bulb_side"
+        },
+        {
+          "do": "drag",
+          "target": "#bulb_base",
+          "to": "#bulb2_side"
+        },
+        {
+          "do": "drag",
+          "target": "#bulb2_base",
+          "to": "#bat_neg",
+          "shot": "wired"
+        },
+        {
+          "do": "click",
+          "target": "#switch-handle"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bat_pos",
+          "to": "#sw_a"
+        },
+        {
+          "do": "drag",
+          "target": "#sw_b",
+          "to": "#bulb_side"
+        },
+        {
+          "do": "drag",
+          "target": "#bulb_base",
+          "to": "#bat_neg"
+        },
+        {
+          "do": "drag",
+          "target": "#bulb2_side",
+          "to": "#bulb_side"
+        },
+        {
+          "do": "click",
+          "target": "#switch-handle"
+        }
+      ]
+    }
+  ],
+  "polish": [
+    "Removed the green wire colour and the Short Circuit banner: both changed when the child was right or wrong before Check. A short now makes the battery hot (orange glow, flame), which is what a real short does.",
+    "The scene reported bulbLit, isShortCircuit and topologyReady; it now holds the blade position, each wire by its two ends, which bulbs glow and whether the battery is hot.",
+    "The goal was bulbLit, which a wire jumped across the switch also met. The goal is now that the switch controls every bulb (all glow when closed, none when open) and the blade is closed.",
+    "A bulb glowed only when its loop also ran through the switch; it now glows whenever current can pass in one contact and out the other, so a loop that skips the switch lights the bulb and the switch then does nothing.",
+    "Removed the Close Switch and Clear All buttons under the picture: the child taps the blade, and the host has Start over.",
+    "Pointer math assumed a 520px-tall picture on a 480 viewBox, so drops landed low; it now uses the kit's svgPoint.",
+    "Removed the caption naming the terminal colours; the wire cut target is 44px.",
+    "Params: prewired (a fault on the bench), switchClosed, bulbs (1 or 2), showNames (hide Side and Bottom).",
+    "The closed blade never drew: an objectBoundingBox gradient on a horizontal line has a zero-height box and renders nothing. The brass gradient is now in user space.",
+    "House look: the how-to line moved from dim 13px text at the foot of the picture into the Panel caption (and now says how to work the blade); the own dark box and border around the picture are gone, the svg starts with a stage-colour rect, and the viewBox lost its empty 30px foot.",
+    "Terminal letters and KNIFE SWITCH are 14px (were 12px, drawn at 11.2px); the wire cut target is 47px (was 41px).",
+    "Eval heal: terminal names (Side, Bottom, +, −) get a dark outline so they read over the lit bulb glass and the battery cap (Side was white on pale yellow, 1.02:1)."
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "build"
+    ],
+    "mechanism": "complete circuit with a switch",
+    "grades": [
+      "4"
+    ],
+    "summary": "The learner strings wires between a battery, a knife switch and one or two bulbs so the switch turns every bulb on and off, repairs a bulb wired to only one contact, and removes a wire that bypasses the switch, which shows that current needs one complete loop through each bulb and that a switch works by opening and closing that loop."
+  }
+}

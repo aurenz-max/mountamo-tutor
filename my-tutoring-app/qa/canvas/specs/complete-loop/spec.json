@@ -1,0 +1,366 @@
+{
+  "id": "complete-loop",
+  "title": "Light the Bulb",
+  "rule": "A bulb lights only on a complete loop back to the battery.",
+  "request": {
+    "topic": "Electric circuits: a complete loop",
+    "grade": "grade 4",
+    "objective": "Predict whether a bulb will light from how it is wired, then wire it: a bulb lights only when the wires make a complete loop from one end of the battery, through the bulb, back to the other end. NGSS 4-PS3-2."
+  },
+  "from": "qa/canvas/DI_CANVAS_ROADMAP.md record complete-loop (adapted from circuit-loop and circuit-lab)",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md, complete-loop). circuit-loop's drag-the-wire-end model and circuit-lab's path test for a glowing bulb are adapted; the switch is dropped, because the one discrimination here is the loop.",
+    "The guess comes first and is committed: the child drags the guess tag to YES or NO, the tag then stays put, and the wire ends cannot be picked up until it is placed. A bulb glows only after the guess is placed, so the screen never answers the question before the child commits.",
+    "After the guess the world reacts honestly: build a loop and the bulb glows; one wire, or both wires on one battery end, leaves it dark. Nothing marks the guess right or wrong.",
+    "Check carries the rule through the tag: it is met only when the tag matches whether the named set-up lights and the wires are that set-up. Speech carries it too: the said answer is yes or no (choices).",
+    "Misrule: one wire from the battery to the bulb is enough (says yes). Computed from the asked wiring and dropped where it agrees with the key: present and different on problems 1, 3 and 4. Problem 5 adds a second computed misrule, each bulb needs its own wire from the plus end (says no).",
+    "Problems kept in the record's order: no, yes, no, no, yes. Problems 1 and 2 are the minimal pair (the second wire back to the minus end); problems 2 and 3 are a second pair (that wire's battery end, minus or plus).",
+    "Each problem starts on its own screen: one wire on the tray, two wires on the tray, one wire already on, a circuit with a gap near the minus end, two bulbs and three wires.",
+    "canvas-eval 11-16: problem 4 asked about the wires as they start (key no) and then had the child close the gap, so the proof showed the tag on NO beside a lit bulb and a child answering after the build would say yes. Problem 4 now asks about the end state: the loose wire runs from the bulb's side (where the first wire also lands), and closing the gap onto the minus end makes a loop that skips the bulb, so the key stays no and the proof shows NO beside a dark bulb. Misrule (says yes): a wire from plus and a wire back to minus make a loop, even when both meet the bulb at one contact.",
+    "canvas-eval 11-16: a second wire end on one contact now sits just below the dot (it sat up and to the right, where on problem 4 it landed on the bulb's metal base and its wire crossed the side label). A short lead in the wire's colour joins that end to its contact, so it reads as joined.",
+    "canvas-eval 11-22 (judge must, problem 4): a prewired end that the asked set-up keeps in place is now drawn as a solid clip fused onto its contact, with no handle, and movable ends on that contact fan out beside it; the end that touches nothing shows bare copper strands. Before, the blue wire's attached end sat beside the side dot as a free handle, so a child could not tell which end was loose (blind player: 2 wrong tries). Problem 3's prewired yellow wire gets the same clips, so the second end on plus no longer sits on top of it."
+  ],
+  "problems": [
+    {
+      "params": {
+        "bulbs": 1,
+        "wires": 1,
+        "target": [
+          [
+            "bat_pos",
+            "bulb_side"
+          ]
+        ]
+      },
+      "ask": "Guess first: if one wire joins the plus end of the battery to the bulb's side, will the bulb light, yes or no? Then connect it.",
+      "goal": "The tag is on NO and the one wire runs from the plus end to the bulb's side.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#guess-tag",
+          "to": "#slot-no"
+        },
+        {
+          "do": "drag",
+          "target": "#wire1-start",
+          "to": "#term-bat-pos"
+        },
+        {
+          "do": "drag",
+          "target": "#wire1-end",
+          "to": "#term-bulb-side"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#guess-tag",
+          "to": "#slot-yes"
+        },
+        {
+          "do": "drag",
+          "target": "#wire1-start",
+          "to": "#term-bat-pos"
+        },
+        {
+          "do": "drag",
+          "target": "#wire1-end",
+          "to": "#term-bulb-side"
+        }
+      ]
+    },
+    {
+      "params": {
+        "bulbs": 1,
+        "wires": 2,
+        "target": [
+          [
+            "bat_pos",
+            "bulb_side"
+          ],
+          [
+            "bulb_base",
+            "bat_neg"
+          ]
+        ]
+      },
+      "ask": "Guess first: if one wire joins the plus end to the bulb's side and another joins the bulb's bottom to the minus end, will the bulb light, yes or no? Then connect them.",
+      "goal": "The tag is on YES and the wires run plus end to the bulb's side and the bulb's bottom to the minus end: the bulb glows.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#guess-tag",
+          "to": "#slot-yes"
+        },
+        {
+          "do": "drag",
+          "target": "#wire1-start",
+          "to": "#term-bat-pos"
+        },
+        {
+          "do": "drag",
+          "target": "#wire1-end",
+          "to": "#term-bulb-side"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-start",
+          "to": "#term-bulb-base"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-end",
+          "to": "#term-bat-neg"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#guess-tag",
+          "to": "#slot-yes"
+        },
+        {
+          "do": "drag",
+          "target": "#wire1-start",
+          "to": "#term-bat-pos"
+        },
+        {
+          "do": "drag",
+          "target": "#wire1-end",
+          "to": "#term-bulb-side"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-start",
+          "to": "#term-bulb-base"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-end",
+          "to": "#term-bat-pos"
+        }
+      ]
+    },
+    {
+      "params": {
+        "bulbs": 1,
+        "wires": 2,
+        "prewired": [
+          [
+            "bat_pos",
+            "bulb_side"
+          ],
+          null
+        ],
+        "target": [
+          [
+            "bat_pos",
+            "bulb_side"
+          ],
+          [
+            "bulb_base",
+            "bat_pos"
+          ]
+        ]
+      },
+      "ask": "One wire already joins the plus end to the bulb's side. Guess first: if the other wire joins the bulb's bottom to the plus end too, will the bulb light, yes or no? Then connect it.",
+      "goal": "The tag is on NO and both wires run from the plus end, one to each bulb contact: the bulb stays dark.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#guess-tag",
+          "to": "#slot-no"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-start",
+          "to": "#term-bulb-base"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-end",
+          "to": "#term-bat-pos"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#guess-tag",
+          "to": "#slot-yes"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-start",
+          "to": "#term-bulb-base"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-end",
+          "to": "#term-bat-pos"
+        }
+      ]
+    },
+    {
+      "params": {
+        "bulbs": 1,
+        "wires": 2,
+        "prewired": [
+          [
+            "bat_pos",
+            "bulb_side"
+          ],
+          [
+            "bulb_side",
+            "gap"
+          ]
+        ],
+        "target": [
+          [
+            "bat_pos",
+            "bulb_side"
+          ],
+          [
+            "bulb_side",
+            "bat_neg"
+          ]
+        ]
+      },
+      "ask": "One wire end stops short of the minus end. Guess first: if you move that loose end onto the minus end, will the bulb light, yes or no? Then move it.",
+      "goal": "The tag is on NO and the loose end is moved onto the minus end. Both wires meet the bulb at its side, so the loop goes from plus to minus without running through the bulb, and the bulb stays dark.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#guess-tag",
+          "to": "#slot-no"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-end",
+          "to": "#term-bat-neg"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#guess-tag",
+          "to": "#slot-yes"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-end",
+          "to": "#term-bat-neg"
+        }
+      ]
+    },
+    {
+      "params": {
+        "bulbs": 2,
+        "wires": 3,
+        "target": [
+          [
+            "bat_pos",
+            "bulb_side"
+          ],
+          [
+            "bulb_base",
+            "bulb2_side"
+          ],
+          [
+            "bulb2_base",
+            "bat_neg"
+          ]
+        ]
+      },
+      "ask": "Guess first: if the plus end joins the left bulb's side, the left bulb's bottom joins the right bulb's side, and the right bulb's bottom joins the minus end, will the bulbs light, yes or no? Then connect them.",
+      "goal": "The tag is on YES and the three wires make one loop through both bulbs: both glow.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#guess-tag",
+          "to": "#slot-yes"
+        },
+        {
+          "do": "drag",
+          "target": "#wire1-start",
+          "to": "#term-bat-pos"
+        },
+        {
+          "do": "drag",
+          "target": "#wire1-end",
+          "to": "#term-bulb-side"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-start",
+          "to": "#term-bulb-base",
+          "shot": "half-wired"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-end",
+          "to": "#term-bulb2-side"
+        },
+        {
+          "do": "drag",
+          "target": "#wire3-start",
+          "to": "#term-bulb2-base"
+        },
+        {
+          "do": "drag",
+          "target": "#wire3-end",
+          "to": "#term-bat-neg"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#guess-tag",
+          "to": "#slot-no"
+        },
+        {
+          "do": "drag",
+          "target": "#wire1-start",
+          "to": "#term-bat-pos"
+        },
+        {
+          "do": "drag",
+          "target": "#wire1-end",
+          "to": "#term-bulb-side"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-start",
+          "to": "#term-bulb-base"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-end",
+          "to": "#term-bulb2-side"
+        },
+        {
+          "do": "drag",
+          "target": "#wire3-start",
+          "to": "#term-bulb2-base"
+        },
+        {
+          "do": "drag",
+          "target": "#wire3-end",
+          "to": "#term-bat-neg"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "4"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "predict"
+    ],
+    "mechanism": "a bulb needs a complete loop",
+    "summary": "The learner predicts and then wires a battery and bulb, which shows that a bulb lights only on a complete loop back to the battery."
+  }
+}

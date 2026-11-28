@@ -1,0 +1,232 @@
+{
+ "id": "zero-machine",
+ "program": "program.tsx",
+ "polish": [
+  "canvas-eval 11-15: house look: the HTML buttons and boxes are now one svg on the #0f172a stage (same layout, same ids); labels 15px+ in the house soft text; the chosen adds-number is outlined cyan as the child's pick, not a verdict."
+ ],
+ "title": "Mystery Machine",
+ "request": {
+  "topic": "Adding zero keeps a number the same",
+  "grade": "grade 1",
+  "objective": "Test numbers in a machine with a hidden adding rule and find that adding zero leaves every number the same."
+ },
+ "problems": [
+  {
+   "params": {
+    "rule": 1,
+    "cards": [
+     2,
+     5,
+     7,
+     4
+    ],
+    "minTests": 3,
+    "predict": null
+   },
+   "ask": "Send at least three numbers through the machine. What does this machine add?",
+   "goal": "Three different numbers tried and the machine set to adds 1.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "click",
+     "target": "#adds-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "click",
+     "target": "#adds-2"
+    }
+   ]
+  },
+  {
+   "params": {
+    "rule": 0,
+    "cards": [
+     3,
+     6,
+     8,
+     1
+    ],
+    "minTests": 3,
+    "predict": null
+   },
+   "ask": "Here is a new machine. Send at least three numbers through it. What does this machine add?",
+   "goal": "Three different numbers tried and the machine set to adds 0.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "click",
+     "target": "#adds-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "click",
+     "target": "#adds-0"
+    }
+   ]
+  },
+  {
+   "params": {
+    "rule": 0,
+    "cards": [
+     14,
+     27,
+     35,
+     42
+    ],
+    "minTests": 3,
+    "predict": null
+   },
+   "ask": "Try bigger numbers in this machine. Send at least three through. What does it add?",
+   "goal": "Three different two-digit numbers tried and the machine set to adds 0; big numbers do not change it.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "click",
+     "target": "#adds-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "click",
+     "target": "#adds-1"
+    }
+   ]
+  },
+  {
+   "params": {
+    "rule": 0,
+    "cards": [
+     10,
+     50,
+     19,
+     8
+    ],
+    "minTests": 3,
+    "predict": 96
+   },
+   "ask": "Send at least three numbers through. Say what the machine adds, then work out what comes out for a number you cannot try.",
+   "goal": "Three numbers tried, adds 0 chosen, and 96 typed for the number not on a card.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-3"
+    },
+    {
+     "do": "click",
+     "target": "#adds-0"
+    },
+    {
+     "do": "click",
+     "target": "#key-9"
+    },
+    {
+     "do": "click",
+     "target": "#key-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-3"
+    },
+    {
+     "do": "click",
+     "target": "#adds-0"
+    },
+    {
+     "do": "click",
+     "target": "#key-0"
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "subject": "MATHEMATICS",
+  "action": ["experiment"],
+  "mechanism": "adding zero",
+  "grades": [
+   "1"
+  ],
+  "summary": "The learner sends numbers through a machine with a hidden adding rule and works out what it adds, which shows that adding zero leaves a number the same."
+ }
+}

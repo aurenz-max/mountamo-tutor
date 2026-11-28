@@ -1,0 +1,241 @@
+{
+  "id": "stretch-ribbon",
+  "title": "Stretch and Shrink",
+  "request": {
+    "topic": "Multiplication as scaling",
+    "grade": "grade 5",
+    "objective": "Interpret multiplication as scaling: compare the size of a product to the size of one factor based on the other factor, without multiplying (a factor greater than 1 gives a bigger product, less than 1 a smaller one, equal to 1 the same) (5.NF.B.5)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). Each card makes its own coloured copy of the yarn ribbon in its own lane, so every copy is compared with the start ribbon and with the others.",
+    "Problems 3 and 4 remove the tick marks and the numbers: the goal checks only which side of the start each copy ends on and their size order, so the child reasons from the factor, not by computing.",
+    "The scene says only whether each copy ends short of, level with or past the start ribbon, and gives the end value only when numbers are on the screen.",
+    "Eval heal 11-15: a card placed near the far end of the line stays inside the stage (its x is capped at 640); before, a copy dropped past about 17 of 20 pushed its card off the right edge.",
+    "Eval heal 11-22: the ribbon end, not the card centre, follows the finger (a placed card keeps its 44px offset when picked up, so a pick-up and release in place no longer moves the copy), and while a card is held over the rows its copy is drawn live in its lane with a thin guide down to the line; the caption says slide along the row."
+  ],
+  "problems": [
+    {
+      "params": {
+        "start": 8,
+        "cards": [
+          "3/4",
+          "3/2"
+        ],
+        "ticks": "numbers",
+        "judge": "exact",
+        "step": 1
+      },
+      "ask": "The yarn ribbon is 8 long. Make a copy of it for each card: ×3/4 and ×3/2.",
+      "goal": "The ×3/4 copy ends at 6 and the ×3/2 copy ends at 12.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#tick-6"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#tick-12"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#tick-6"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#tick-11"
+        }
+      ],
+      "missIs": "Adds instead of scaling for ×3/2: 8 + 3 = 11."
+    },
+    {
+      "params": {
+        "start": 12,
+        "cards": [
+          "2/3",
+          "5/4",
+          "1"
+        ],
+        "ticks": "marks",
+        "judge": "exact",
+        "step": 1
+      },
+      "ask": "The start ribbon is 12 long. Make a ×2/3, a ×5/4 and a ×1 copy.",
+      "goal": "The copies end at 8, 15 and 12.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#tick-8"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#tick-15"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#tick-12"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#tick-8"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#tick-15"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#tick-13"
+        }
+      ],
+      "missIs": "Believes multiplying always makes it bigger: the ×1 copy is stretched past the start."
+    },
+    {
+      "params": {
+        "start": 10,
+        "cards": [
+          "9/10",
+          "3/5",
+          "11/10",
+          "7/4"
+        ],
+        "ticks": "none",
+        "judge": "compare",
+        "step": 0.5
+      },
+      "ask": "There are no numbers this time. Put each copy where it should end compared with the start ribbon and with each other.",
+      "goal": "×3/5 and ×9/10 end short of the start (×9/10 just short), ×11/10 and ×7/4 end past it (×7/4 farthest), in size order.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#tick-9"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#tick-6"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#tick-11"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#tick-17_5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#tick-6"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#tick-12"
+        },
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#tick-14"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#tick-15"
+        }
+      ],
+      "missIs": "Reads the bigger numbers as bigger and multiplication as growing: ×9/10 placed past the start and beyond ×7/4."
+    },
+    {
+      "params": {
+        "start": 6,
+        "cards": [
+          "1 1/3",
+          "5/6",
+          "1",
+          "1/2"
+        ],
+        "ticks": "none",
+        "judge": "compare",
+        "step": 0.5
+      },
+      "ask": "No numbers again. Place a ×1 1/3, ×5/6, ×1 and ×1/2 copy of the start ribbon.",
+      "goal": "×1/2 shortest, then ×5/6 just short of the start, ×1 level with it, ×1 1/3 past it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#tick-8"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#tick-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#tick-6"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#tick-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#tick-8"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#tick-7"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#tick-6"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#tick-3"
+        }
+      ],
+      "missIs": "Treats ×5/6 as growing the ribbon because 5 and 6 are big numbers: it ends past the start."
+    }
+  ],
+  "serves": {
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "multiplying by a fraction as scaling",
+    "grades": [
+      "5"
+    ],
+    "summary": "The learner stretches or shrinks copies of a ribbon by fraction factors (×3/4, ×5/4, ×1, ×1 1/3) on a number line, and with the numbers removed places each copy by reasoning that a factor above 1 makes it longer, below 1 shorter, and 1 the same, which shows multiplication as scaling."
+  }
+}

@@ -1,0 +1,371 @@
+{
+  "id": "heavy-load",
+  "title": "Heavy Load",
+  "request": {
+    "topic": "Loading a dump truck: weight and space",
+    "grade": "grade 4",
+    "objective": "Work out how much of a material a truck can safely carry when it has two limits, the spaces in its bed and the weight it can carry, and explain which limit is reached first for a heavy and for a light material."
+  },
+  "from": "Written by Claude Code (no model call) for CANVAS_SUBSTITUTION_QUEUE CS-3: the density idea of the dump-truck-loader job board (same bed, the weight limit binds for heavy material, the bed for light).",
+  "program": "program.tsx",
+  "polish": [
+    "Written fresh by Claude Code (no model call). The nearest simpler canvas is truck-trips (a truck holds a count of scoops); this one draws the second limit, a weight per scoop in blocks against the weight the truck can carry.",
+    "The scale (a needle against a marked limit) is a support on problems 1-2 only; from problem 3 the limit is printed once and no load weight is shown or reported in the scene.",
+    "The program computes the said answer and its misrules: the bed count when the weight stops the load first, the weight share when the bed stops it first, and the limit itself.",
+    "Problems: gravel with the scale (weight stops it), leaves with the scale (the bed stops it), dirt with no scale, a longer bed with the same limit (the answer does not grow), then two equal trucks with sand and leaves (shown only).",
+    "After the first screenshots: 30px of empty sky trimmed from each row and the block marks moved next to their words."
+  ],
+  "problems": [
+    {
+      "params": {
+        "loads": [
+          "gravel"
+        ],
+        "slots": 6,
+        "limit": 12,
+        "scale": true
+      },
+      "ask": "Load the truck with as much gravel as it can safely carry. Watch the scale.",
+      "goal": "Four scoops: each scoop of gravel weighs 3 blocks, so 4 scoops reach the limit of 12 with two spaces in the bed still empty.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0",
+          "shot": "half-way"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "loads": [
+          "leaves"
+        ],
+        "slots": 6,
+        "limit": 12,
+        "scale": true
+      },
+      "ask": "Now leaves. Load the truck with as much as it can safely carry.",
+      "goal": "Six scoops: a scoop of leaves weighs 1 block, so the bed is full at 6 blocks, well under the limit of 12.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "loads": [
+          "dirt"
+        ],
+        "slots": 6,
+        "limit": 10,
+        "scale": false
+      },
+      "ask": "No scale this time. Load as much dirt as the truck can safely carry.",
+      "goal": "Five scoops: a scoop of dirt weighs 2 blocks and the truck can carry 10, so the fifth scoop reaches the limit and the sixth space stays empty.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "loads": [
+          "gravel"
+        ],
+        "slots": 8,
+        "limit": 12,
+        "scale": false
+      },
+      "ask": "This truck has a longer bed. Load as much gravel as it can safely carry.",
+      "goal": "Four scoops again: the bed has 8 spaces but the truck still carries 12 blocks, and gravel weighs 3 a scoop. A bigger bed does not carry more of a heavy material.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "loads": [
+          "sand",
+          "leaves"
+        ],
+        "slots": 6,
+        "limit": 12,
+        "scale": false
+      },
+      "ask": "Two trucks the same, two piles. Load each truck with as much as it can safely carry.",
+      "goal": "Three scoops of sand (4 blocks a scoop reach 12) and six scoops of leaves (the bed is full first): the same truck stops for a different reason.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0",
+          "shot": "sand-done"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "4"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "measure"
+    ],
+    "mechanism": "weight or space limits the load first",
+    "summary": "The learner loads a dump truck with different materials while watching a scale, which shows that a heavy load reaches the weight limit before the space limit."
+  }
+}

@@ -1,0 +1,389 @@
+{
+  "id": "turn-the-array",
+  "title": "Cookie Trays",
+  "rule": "Turning an array does not change the total.",
+  "request": {
+    "topic": "The commutative property of multiplication: turning an array",
+    "grade": "grade 3",
+    "objective": "Use the commutative property of multiplication: build an array after a quarter turn (its rows become columns) and say its total without counting, knowing that turning an array does not change the total (3.OA.B.5)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 3, 3.OA.B.5).",
+    "Principle 7: there is no Turn button (one button is met by tapping everything). The child builds the turned tray with a rows stepper and a columns stepper; the goal is that the built tray is the first tray turned (rows = its columns, columns = its rows). Building the same tray unturned is refused.",
+    "A cloth lies fixed over part of the child's tray, the same whatever is built, so only some cookies show after the turn. Counting what shows is the record's misrule. Each tray's frame is drawn over the cloth, so its rows and columns can always be seen.",
+    "No number is printed: the steppers say only rows and columns.",
+    "The program computes the misrules: the cookies that show on the turned tray, the cookies that show on the first tray (when it has a cloth), and rows plus columns. Each is filtered against the answer and the others.",
+    "The record's transfer item said \"7 x 3 is 21\"; printing 21 would print the key, so the first tray is under a cloth except its top row and left column, and the child gets 21 from 7 rows of 3."
+  ],
+  "problems": [
+    {
+      "params": {
+        "rows": 3,
+        "cols": 5,
+        "yourClothRow": 2,
+        "yourClothCol": 1
+      },
+      "ask": "Show the first tray on your tray after a quarter turn. How many cookies are on your tray in all?",
+      "goal": "Your tray is 5 rows of 3: the first tray turned. It holds 15 cookies, the same as 3 rows of 5; 9 show beside the cloth.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": 2,
+        "cols": 7,
+        "yourClothRow": 3,
+        "yourClothCol": 1
+      },
+      "ask": "Give this tray a quarter turn and show it on your tray. How many cookies does your tray hold in all?",
+      "goal": "Your tray is 7 rows of 2. It holds 14 cookies, the same as 2 rows of 7; 10 show beside the cloth.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus",
+          "shot": "rows-set"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus",
+          "shot": "rows-set"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": 6,
+        "cols": 4,
+        "firstClothRow": 3,
+        "firstClothCol": 1,
+        "yourClothRow": 2,
+        "yourClothCol": 2
+      },
+      "ask": "A cloth hides part of the first tray too. Show it after a quarter turn. How many cookies are on your tray in all?",
+      "goal": "Your tray is 4 rows of 6. It holds 24 cookies, the same as 6 rows of 4; 15 show on the first tray and 16 on yours.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus",
+          "shot": "rows-set"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": 1,
+        "cols": 8,
+        "yourClothRow": 3,
+        "yourClothCol": 0
+      },
+      "ask": "This tray is a single row. Show it after a quarter turn. How many cookies are on your tray in all?",
+      "goal": "Your tray is 8 rows of 1, a single column. It holds 8 cookies; 3 show above the cloth.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus",
+          "shot": "rows-set"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus",
+          "shot": "rows-set"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": 7,
+        "cols": 3,
+        "firstClothRow": 1,
+        "firstClothCol": 1,
+        "yourClothRow": 1,
+        "yourClothCol": 2
+      },
+      "ask": "Now the first tray is nearly all under a cloth. Show it after a quarter turn. How many cookies are on your tray in all?",
+      "goal": "Your tray is 3 rows of 7. It holds 21 cookies, the same as 7 rows of 3; 9 show on the first tray and 11 on yours.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus",
+          "shot": "rows-set"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus",
+          "shot": "rows-set"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#rows-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cols-plus"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "turning an array keeps the total",
+    "summary": "The learner builds a cookie tray array after a quarter turn so rows become columns, which shows that turning an array does not change the total."
+  }
+}

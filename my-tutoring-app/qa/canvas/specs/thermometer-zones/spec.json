@@ -1,0 +1,186 @@
+{
+  "id": "thermometer-zones",
+  "title": "Thermometer",
+  "request": {
+    "topic": "Reading a picture thermometer: hot, warm and cold",
+    "grade": "kindergarten",
+    "objective": "Read a picture thermometer as hot, warm or cold, and set the thermometer to match a pictured day."
+  },
+  "subskills": [
+    "MEAS001-06-D"
+  ],
+  "program": "program.tsx",
+  "polish": [
+    "Zone lines drawn over the tube after the first plays showed only stubs beside it.",
+    "Snow in the small window spread out (it fell in dotted rows); the compare layout spaced so Day 1 picture clears Day 2 thermometer.",
+    "How to act (hang, drag the handle, drag the sun) moved from the asks into the caption.",
+    "The thermometer and its handle show a grab cursor (they had a resize cursor, so nothing looked touchable on the set problems).",
+    "The picture starts with a stage-colour rect, so the stage is #0f172a like the other canvases.",
+    "On the set problems the day picture sits higher, so its middle is level with the top part of the thermometer, not the middle part.",
+    "Eval heal 11-22: the liquid moves by how far the child drags, so a tap on the thermometer no longer jumps the liquid to the tapped height (tapping every control met the warm goal on problem 4).",
+    "Eval heal 11-22: on the compare problem each day is one framed unit (picture above its thermometer, Day name under it) and the sun counts when dropped anywhere on a unit; the Day 1 picture sat between the two thermometers and a sun dropped on a picture did nothing.",
+    "Eval heal 11-22: the compare problem has three warm days, not two, so a random pick is one in three (the framed units made a two-way pick a coin flip for random play)."
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "measure"
+    ],
+    "mechanism": "reading a thermometer",
+    "grades": [
+      "K"
+    ],
+    "summary": "Kindergarten: the child reads a picture thermometer's red liquid as hot, warm or cold by hanging it at the window of its day, moves the liquid to match a pictured day, and picks the warmer of two days by comparing liquid heights."
+  },
+  "problems": [
+    {
+      "params": {
+        "mode": "read",
+        "zones": 2,
+        "levels": [
+          18
+        ],
+        "days": [
+          "cold",
+          "hot"
+        ],
+        "showPictures": true
+      },
+      "ask": "Look at the thermometer. Is it a hot day or a cold day?",
+      "goal": "The thermometer (liquid low, below the middle line) hung under the snowy window. Every thermometer has a red bulb, so red does not mean hot.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thermo-0",
+          "to": "#day-cold"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thermo-0",
+          "to": "#day-hot"
+        }
+      ],
+      "missIdea": "the red bulb shows how hot it is: a low thermometer goes to the sunny day"
+    },
+    {
+      "params": {
+        "mode": "read",
+        "zones": 3,
+        "levels": [
+          52
+        ],
+        "days": [
+          "cold",
+          "warm",
+          "hot"
+        ],
+        "showPictures": true
+      },
+      "ask": "Look at the thermometer. Is this day hot, warm or cold?",
+      "goal": "The thermometer (liquid in the middle part) hung under the spring window: the middle part is warm, not hot.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thermo-0",
+          "to": "#day-warm"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thermo-0",
+          "to": "#day-hot"
+        }
+      ],
+      "missIdea": "red liquid that reaches the middle reads as hot; only two kinds of day"
+    },
+    {
+      "params": {
+        "mode": "set",
+        "zones": 3,
+        "target": "cold",
+        "start": 50,
+        "showPictures": true
+      },
+      "ask": "Make the thermometer show the day in the window.",
+      "goal": "Liquid moved down into the bottom part for the snowy day.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#level-handle",
+          "dy": 103
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#level-handle",
+          "dy": -113
+        }
+      ],
+      "missIdea": "higher means colder (snow is up high): the liquid goes to the top for the snowy day"
+    },
+    {
+      "params": {
+        "mode": "set",
+        "zones": 3,
+        "target": "warm",
+        "start": 8,
+        "showPictures": false
+      },
+      "ask": "Make the thermometer show this day.",
+      "goal": "Liquid moved up into the middle part for the spring day, with no sun, flower or snowflake beside the thermometer.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#level-handle",
+          "dy": -113
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#level-handle",
+          "dy": -226
+        }
+      ],
+      "missIdea": "a nice day is a hot day: the liquid goes all the way to the top"
+    },
+    {
+      "params": {
+        "mode": "compare",
+        "zones": 3,
+        "levels": [
+          52,
+          40,
+          61
+        ],
+        "days": [
+          "warm",
+          "warm",
+          "warm"
+        ],
+        "showPictures": false
+      },
+      "ask": "Which day was warmest?",
+      "goal": "Sun on Day 3, whose liquid is highest. All three are in the middle part, so only the heights tell them apart.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#thermo-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#thermo-1"
+        }
+      ],
+      "missIdea": "higher means colder: the lowest liquid is picked as the warmest day"
+    }
+  ]
+}

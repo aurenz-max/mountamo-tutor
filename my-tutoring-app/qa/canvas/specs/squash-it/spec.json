@@ -1,0 +1,283 @@
+{
+  "id": "squash-it",
+  "title": "Squash It",
+  "request": {
+    "topic": "Garbage trucks: how the packer blade makes room",
+    "grade": "grade 2",
+    "objective": "Sort materials by whether they can be squashed (soft and bendy) or keep their shape (hard and stiff), and use that to solve a packing problem."
+  },
+  "from": "written by Claude Code for the garbage truck interest topic",
+  "program": "program.tsx",
+  "polish": [
+    "Eval heal 11-22: a thing tapped when the truck has no room shakes and the truck says No room for a moment (neutral amber, also in the scene as lastTry); before, the refusal did nothing visible and read as a broken button.",
+    "Eval heal 11-22 (blind too-hard on problem 4: keeping track of two squashes): the squashes-left dots sit under the Squash button, larger (9px) and filled until used, so a child can see there are two and when one is spent."
+  ],
+  "problems": [
+    {
+      "params": {
+        "items": [
+          "box",
+          "box",
+          "box",
+          "box"
+        ],
+        "space": 6,
+        "presses": 1
+      },
+      "ask": "Get all four boxes into the truck.",
+      "goal": "All four boxes are in the truck: three go in, the blade squashes them, and the fourth fits in the room that made.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#item-1"
+        },
+        {
+          "do": "click",
+          "target": "#item-2"
+        },
+        {
+          "do": "click",
+          "target": "#item-3"
+        },
+        {
+          "do": "click",
+          "target": "#squash",
+          "shot": "squashed"
+        },
+        {
+          "do": "click",
+          "target": "#item-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#item-1"
+        },
+        {
+          "do": "click",
+          "target": "#squash"
+        },
+        {
+          "do": "click",
+          "target": "#item-2"
+        },
+        {
+          "do": "click",
+          "target": "#item-3"
+        },
+        {
+          "do": "click",
+          "target": "#item-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "items": [
+          "box",
+          "brick",
+          "teddy"
+        ],
+        "space": 4,
+        "presses": 1
+      },
+      "ask": "One squash only. Get the box, the brick and the teddy bear all in.",
+      "goal": "All three are in the truck: the box and the teddy bear were squashed together and the brick went in after.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#item-1"
+        },
+        {
+          "do": "click",
+          "target": "#item-3"
+        },
+        {
+          "do": "click",
+          "target": "#squash",
+          "shot": "squashed"
+        },
+        {
+          "do": "click",
+          "target": "#item-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#item-1"
+        },
+        {
+          "do": "click",
+          "target": "#item-2"
+        },
+        {
+          "do": "click",
+          "target": "#squash"
+        },
+        {
+          "do": "click",
+          "target": "#item-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "items": [
+          "shirt",
+          "rock",
+          "box",
+          "sponge",
+          "ball",
+          "teddy"
+        ],
+        "space": 8,
+        "presses": 1
+      },
+      "ask": "Six things and one squash. Fit every one of them in the truck.",
+      "goal": "All six are in the truck: the four soft things were squashed in one push and the rock and the bowling ball went in after.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#item-1"
+        },
+        {
+          "do": "click",
+          "target": "#item-3"
+        },
+        {
+          "do": "click",
+          "target": "#item-4"
+        },
+        {
+          "do": "click",
+          "target": "#item-6"
+        },
+        {
+          "do": "click",
+          "target": "#squash",
+          "shot": "squashed"
+        },
+        {
+          "do": "click",
+          "target": "#item-2"
+        },
+        {
+          "do": "click",
+          "target": "#item-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#item-1"
+        },
+        {
+          "do": "click",
+          "target": "#item-2"
+        },
+        {
+          "do": "click",
+          "target": "#item-3"
+        },
+        {
+          "do": "click",
+          "target": "#item-4"
+        },
+        {
+          "do": "click",
+          "target": "#squash"
+        },
+        {
+          "do": "click",
+          "target": "#item-5"
+        },
+        {
+          "do": "click",
+          "target": "#item-6"
+        }
+      ]
+    },
+    {
+      "params": {
+        "items": [
+          "sponge",
+          "log",
+          "box",
+          "shirt"
+        ],
+        "space": 5,
+        "presses": 2
+      },
+      "ask": "A smaller truck with two squashes. Get everything in.",
+      "goal": "All four are in the truck: the soft things were squashed over two pushes and the log went in last.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#item-1"
+        },
+        {
+          "do": "click",
+          "target": "#item-3"
+        },
+        {
+          "do": "click",
+          "target": "#squash",
+          "shot": "first-squash"
+        },
+        {
+          "do": "click",
+          "target": "#item-4"
+        },
+        {
+          "do": "click",
+          "target": "#squash",
+          "shot": "second-squash"
+        },
+        {
+          "do": "click",
+          "target": "#item-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#item-1"
+        },
+        {
+          "do": "click",
+          "target": "#item-2"
+        },
+        {
+          "do": "click",
+          "target": "#squash"
+        },
+        {
+          "do": "click",
+          "target": "#item-3"
+        },
+        {
+          "do": "click",
+          "target": "#squash"
+        },
+        {
+          "do": "click",
+          "target": "#item-4"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "choose",
+      "experiment"
+    ],
+    "mechanism": "materials that squash or keep their shape",
+    "grades": [
+      "2"
+    ],
+    "summary": "The learner loads soft and hard things into a garbage truck with a packer blade that can be used once or twice, which shows sorting materials by whether they squash or keep their shape and using that to decide what goes in before the blade is pushed."
+  }
+}

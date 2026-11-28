@@ -1,0 +1,271 @@
+{
+  "id": "mitochondria-turbine",
+  "title": "Mitochondrion Power Plant",
+  "request": {
+    "topic": "Mitochondria",
+    "grade": "grade 4",
+    "objective": "Mitochondria decomposes into a containment structure (matrix, membrane, intermembrane space), a process (four ordered steps), and a causal mechanism (gradient drives the turbine), plus known misconceptions."
+  },
+  "from": "2026-11-10-11-45-mitochondria-power-turbine",
+  "program": "program.tsx",
+  "polish": [
+    "Removed the How it works footnote and the ask's step list: they told the child the mechanism.",
+    "Science fix: the leak was in the outer membrane, which in a real cell does not hold the proton gradient. The hole is now in the inner membrane.",
+    "A proton that goes through the turbine or the hole now returns to the matrix, so protons cycle; before, protons lost to the leak disappeared.",
+    "The child taps the pump, the gate and the hole in the picture; removed the button panel and Reset. The Punch Hole toggle is gone; a hole appears only on the problem that has one.",
+    "Removed the pressure meter and the colour change on the count: the protons are drawn, and the batteries show the charge.",
+    "Fixed labels that sat under the pump and the protons.",
+    "targetATP, startReservoir, startMatrix, startLeak and protonsPerATP params: a repair, recycling protons, and a ratio.",
+    "Eval heal: proton, pump and label words raised from 11-12px to 13-14px (they drew under 11px); the battery rack moved inside the one svg on the stage colour, replacing the HTML bar and the extra dark wrapper.",
+    "Eval heal: problem 2 starts with 4 protons in the space, not 7, so patching the hole and opening the gate is not enough on its own; the child must also pump (random taps on the three controls met the old goal half the time). The goal also requires the hole patched, as its goal text says.",
+    "Eval 11-22 judge must: the pump looked live but did nothing with 1 proton left in the matrix (the moment problem 3 turns on). It now pumps down to 0 and dims (no pointer) only when the matrix has no proton to move.",
+    "Eval 11-22 judge round 2 must: fast pumping outran the hole and filled all 5 batteries on problem 2 while Check refused (hole open). The hole now drains 2 protons every 0.25 s, faster than any tap rate, so the turbine cannot charge while it is open; the picture refuses what the goal refuses.",
+    "Problem 2 proof: the hole now drains the 4 starting protons at once, so the proof patches it and pumps 7 (5 through the turbine plus the 2 the space keeps)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "targetATP": 3
+      },
+      "ask": "Charge all 3 ATP batteries.",
+      "goal": "3 protons have run through the turbine, charging 3 batteries.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-gate"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "targetATP": 5,
+        "startReservoir": 4,
+        "startLeak": true
+      },
+      "ask": "Charge all 5 ATP batteries. This mitochondrion is not working properly.",
+      "goal": "The hole is patched, protons are pumped up, and 5 protons have run through the turbine.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#btn-leak"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-gate"
+        },
+        {
+          "do": "wait",
+          "ms": 5000
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#btn-gate"
+        },
+        {
+          "do": "wait",
+          "ms": 4500
+        }
+      ]
+    },
+    {
+      "params": {
+        "targetATP": 5,
+        "startMatrix": 4
+      },
+      "ask": "Charge all 5 ATP batteries. There are only a few protons in the matrix.",
+      "goal": "Protons pumped and run through the turbine again until 5 batteries are charged.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-gate"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-gate"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        }
+      ]
+    },
+    {
+      "params": {
+        "targetATP": 2,
+        "protonsPerATP": 3
+      },
+      "ask": "Charge both ATP batteries.",
+      "goal": "6 protons have run through the turbine, charging 2 batteries.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-gate"
+        },
+        {
+          "do": "wait",
+          "ms": 5000
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-pump"
+        },
+        {
+          "do": "click",
+          "target": "#btn-gate"
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "experiment"
+    ],
+    "mechanism": "proton gradient makes ATP",
+    "grades": [
+      "6",
+      "7"
+    ],
+    "summary": "The learner runs a mitochondrion as a power plant, moving protons across the membrane so the gradient turns the turbine and charges ATP, which shows how a mitochondrion makes energy for the cell."
+  }
+}

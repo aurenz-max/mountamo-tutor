@@ -1,0 +1,125 @@
+{
+  "id": "water-zone",
+  "title": "Near and Far",
+  "request": {
+    "topic": "Planets near the Sun are hot and planets far from it are cold",
+    "grade": "grade 2",
+    "objective": "Show that a planet's warmth comes from its distance from its star: near the star water boils away, far out it freezes, and only part way out can it be a liquid ocean like Earth's; a bigger, hotter star puts that just-right place farther out"
+  },
+  "from": "solar system for young learners (USER 11-21): no canvas or specialist where the child moves a planet nearer or farther and reasons about heat",
+  "program": "program.tsx",
+  "polish": [
+    "The land beside the ocean is brown, not green: green showed only on the right answer (verdict-colour).",
+    "The star's name sits inside the star: at the top corner it fell on the dark sky (the Sun) or was cut off (Big Star).",
+    "canvas-eval judge 11-22: problem 4 shows the water (show: true), so the planet starts boiling where our Sun's ocean place was and the child sees the ocean place has moved out; ask shortened to 16 words."
+  ],
+  "problems": [
+    {
+      "params": {
+        "start": 560,
+        "show": true,
+        "want": "liquid"
+      },
+      "ask": "This planet's water is all frozen. Move it so its water can be an ocean.",
+      "goal": "The planet is part way out (250-370 px), where its water is a liquid ocean: closer to the star is warmer.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#planet",
+          "to": "#track-320"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#planet",
+          "to": "#track-640"
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": 320,
+        "show": false,
+        "want": "hot"
+      },
+      "ask": "Move the planet to where it would be so hot its oceans boil away.",
+      "goal": "The planet is close to the star (nearer than 250 px), not far out.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#planet",
+          "to": "#track-180"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#planet",
+          "to": "#track-500"
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": 180,
+        "show": false,
+        "want": "ice"
+      },
+      "ask": "Move the planet to where its water would freeze into ice.",
+      "goal": "The planet is far out (beyond 370 px), not just a little way from the hot place.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#planet",
+          "to": "#track-540"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#planet",
+          "to": "#track-300"
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": 320,
+        "show": true,
+        "want": "liquid",
+        "star": "big"
+      },
+      "ask": "This star is hotter than our Sun. Move the planet so its water can be an ocean.",
+      "goal": "The planet is farther out than Earth's place from our Sun (400-520 px): a hotter star heats more, so the just-right place is farther away.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#planet",
+          "to": "#track-460"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#planet",
+          "to": "#track-300"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "experiment"
+    ],
+    "mechanism": "distance from a star and liquid water",
+    "grades": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "summary": "The learner slides a planet nearer to or farther from its star to where its water boils, freezes or stays a liquid ocean, which shows that planets near the Sun are hot and planets far from it are cold, and that only part way out can water be liquid like on Earth."
+  }
+}

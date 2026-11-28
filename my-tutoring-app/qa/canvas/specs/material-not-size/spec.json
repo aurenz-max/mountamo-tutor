@@ -1,0 +1,301 @@
+{
+  "id": "material-not-size",
+  "title": "Water Tank",
+  "rule": "Sinking depends on what a thing is made of, not how big it is.",
+  "request": {
+    "topic": "Sink or float: what a thing is made of, not its size",
+    "grade": "grade 2",
+    "objective": "Predict whether a thing will sink or float from what it is made of, not from how big or heavy it is, then drop it in water to test the guess. NGSS 2-PS1-1, 5-PS1-3."
+  },
+  "from": "qa/canvas/DI_CANVAS_ROADMAP.md record material-not-size",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md, material-not-size).",
+    "The child's hand is on the world twice: drag the thing's guess tag to the post (the place at the waterline or the place on the bottom), then drag the thing into the water. A placed tag stays put, and the thing cannot be picked up until its tag is placed, so the guess is committed before the drop.",
+    "The world shows the result (the thing rests on the floor, or floats with the share under water its material gives); no colour, tick or word marks the guess right or wrong.",
+    "Check carries the rule: it is met only when every tag is where its thing ended up and every thing is in the water. Speech carries it too: the said answer is sink or float (choices) for the thing the ask names.",
+    "Misrule: big or heavy things sink, small things float. Computed per problem from the thing's size and dropped where it agrees with the key (problems 3 and 6); present and different from the key on problems 1, 2, 4 and 5.",
+    "Six problems, not five: a big steel block the same size as the big wooden block is added after it, so the minimal pair (problems 2 and 3) differs only in material and the answer flips.",
+    "Problem 6 (transfer) is the big wooden block cut in half: two halves, each with its own tag. Its miss puts both tags on the bottom, the child who said the big wooden block sinks.",
+    "buoyancy-harbor already builds boats; this canvas isolates material against size only."
+  ],
+  "problems": [
+    {
+      "params": {
+        "objects": [
+          {
+            "material": "steel",
+            "size": "small"
+          }
+        ]
+      },
+      "ask": "Guess where the small steel cube will end up, then drop it in the water. Will it sink or float?",
+      "goal": "The tag is in the place on the bottom and the small steel cube is in the water, resting on the bottom.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#slot-bottom"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#tank"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#slot-top"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#tank"
+        }
+      ]
+    },
+    {
+      "params": {
+        "objects": [
+          {
+            "material": "wood",
+            "size": "big"
+          }
+        ]
+      },
+      "ask": "Guess where the big wooden block will end up, then drop it in the water. Will it sink or float?",
+      "goal": "The tag is in the place at the waterline and the big wooden block is in the water, floating.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#slot-top"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#tank"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#slot-bottom"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#tank"
+        }
+      ]
+    },
+    {
+      "params": {
+        "objects": [
+          {
+            "material": "steel",
+            "size": "big"
+          }
+        ]
+      },
+      "ask": "This steel block is just as big as the wooden block. Guess where it will end up, then drop it in the water. Will it sink or float?",
+      "goal": "The tag is in the place on the bottom and the big steel block is in the water, resting on the bottom.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#slot-bottom"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#tank"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#slot-top"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#tank"
+        }
+      ]
+    },
+    {
+      "params": {
+        "objects": [
+          {
+            "material": "wax",
+            "size": "big"
+          }
+        ]
+      },
+      "ask": "Guess where the big block of candle wax will end up, then drop it in the water. Will it sink or float?",
+      "goal": "The tag is in the place at the waterline and the wax block is in the water, floating low.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#slot-top"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#tank"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#slot-bottom"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#tank"
+        }
+      ]
+    },
+    {
+      "params": {
+        "objects": [
+          {
+            "material": "stone",
+            "size": "small"
+          },
+          {
+            "material": "log",
+            "size": "big"
+          }
+        ],
+        "about": 0
+      },
+      "ask": "Guess where the pebble and the log will end up, then drop them in the water. Will the pebble sink or float?",
+      "goal": "The pebble's tag is on the bottom and the log's tag is at the waterline, and both are in the water.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#slot-bottom"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-2",
+          "to": "#slot-top"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#tank"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#slot-top"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-2",
+          "to": "#slot-bottom"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#tank"
+        }
+      ]
+    },
+    {
+      "params": {
+        "objects": [
+          {
+            "material": "wood",
+            "size": "half"
+          },
+          {
+            "material": "wood",
+            "size": "half"
+          }
+        ]
+      },
+      "ask": "The big wooden block was cut in half. Guess where each half will end up, then drop them in the water. Will a half sink or float?",
+      "goal": "Both tags are at the waterline and both halves are in the water, floating.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#slot-top"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-2",
+          "to": "#slot-top"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#tank"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#slot-bottom"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-2",
+          "to": "#slot-bottom"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#tank"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "2"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "experiment",
+      "predict"
+    ],
+    "mechanism": "material, not size, decides sink or float",
+    "summary": "The learner guesses and then drops objects in a water tank, which shows that sinking depends on what a thing is made of, not how big it is."
+  }
+}

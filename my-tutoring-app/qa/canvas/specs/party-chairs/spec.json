@@ -1,0 +1,610 @@
+{
+  "id": "party-chairs",
+  "title": "Party Chairs",
+  "request": {
+    "topic": "Finding the missing part of a number within 10",
+    "grade": "grade 1",
+    "objective": "Work out how many more are needed, or how many too many there are, when part of a number within 10 is already there, with no plus or minus sign given."
+  },
+  "program": "program.tsx",
+  "practice": {
+    "bloom": "apply",
+    "knows": "number pairs that make a number to 10, and adding and taking away within 10"
+  },
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "the missing part of a whole",
+    "summary": "The learner loads a chair cart with only the chairs a table still needs, or takes away the spare ones, finding the missing part of a number within 10 when no plus or minus sign is shown."
+  },
+  "polish": [
+    "From hopper entry party-chairs (apply-math-K-1). Nothing on screen reacts to a right or wrong load: the cart only holds what the child put on it.",
+    "A chair can come from the stack or from a table, so on the last problem taking chairs away is the child's choice, not something its screen announces.",
+    "Order: seats drawn; the same case with no seats; the chairs as a numeral behind a curtain; two tables, where loading for one is the tempting rule; too many chairs, where the rule runs backwards.",
+    "Levers: each problem with no seats drawn has a help that draws a seat for every guest (same load), and a simplify that is one table with the seats drawn.",
+    "Problem 6 is an explain item: Mo holds the entry's miss (a chair for every guest).",
+    "Eval heal 11-23: the cart was loaded by a tap on one of eleven numerals, which is a multiple-choice question under a picture (bar 1). The child now counts chairs out of a stack onto the cart, so the missing part is made by hand.",
+    "Eval heal 11-23: asks 3, 4 and 5 shortened to the K-1 budget of 18 words (age-ask).",
+    "Blind play 11-23: Bring and Take away buttons were words a non-reader cannot use, and taking away loaded the cart from the stack while the table kept all its chairs. The buttons are gone: a tap on a chair at a table puts it on the cart and it leaves the table.",
+    "Blind play 11-23: problems 3-5 were hard for Kindergarten (a held sum, counting on from a numeral, removing extras), so serves is grade 1. The explain ask now says what Mo plans.",
+    "Judge 11-23: problem 2 was a second count-the-empty-seats screen and the rung \"same case, structure gone\" was missing; it is now one table with no seats. Two tables has smaller numbers and changes one thing. demand.support is none wherever no seats are drawn.",
+    "Judge 11-23: the cart holds chairs to bring or chairs to take away, never both; the chairs at a table have the same border as the stack on every problem; the curtain's miss is copying its numeral (adding to 14 could not be built); the explain item has no seats drawn.",
+    "Judge 11-23, not done: the cart's chairs do not move to the table after Check, so the finished party is never seen (the program is not told when Check is pressed).",
+    "Judge round 2, 11-23: a tap on the other source used to send a chair back silently. Now, while the cart holds one kind of chair, the other source is dimmed and does nothing; the child empties the cart by tapping it. The two-tables ask is reworded and the three simplifies have different answers.",
+    "Judge round 3, 11-23: the dimming faded the seat outlines with the chairs, which hid the support on problem 1 and on every help. Only the chairs and their tray border dim now. Every built ask says \"none left over\", so that wording no longer singles out the take-away problem.",
+    "Judge round 4, 11-23: the take-away problem and its simplify report no said answer, because \"three\" is also what the miss (three more from the stack) says; Check judges the cart. The curtain ask states the aim, and the scene no longer says table chairs can be tapped behind the curtain."
+  ],
+  "problems": [
+    {
+      "params": {
+        "tables": [
+          {
+            "guests": 10,
+            "chairs": 6
+          }
+        ],
+        "layout": "rows"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "10 guests are coming to the party. Give every guest a chair, with none left over.",
+      "goal": "The cart holds 4 chairs from the stack: 6 at the table and 4 more make 10. A seat is drawn for every guest; this is the one screen where the empty seats can be counted.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        }
+      ],
+      "missIdea": "loads a chair for every guest and ignores the chairs already at the table"
+    },
+    {
+      "params": {
+        "tables": [
+          {
+            "guests": 8,
+            "chairs": 3
+          }
+        ],
+        "layout": "none"
+      },
+      "demand": {
+        "support": "none",
+        "case": "familiar"
+      },
+      "ask": "8 guests are coming. Give every guest a chair, with none left over.",
+      "goal": "The cart holds 5 chairs from the stack. The same case as problem 1 with no seats drawn: the 3 chairs stand in a loose group.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        }
+      ],
+      "missIdea": "loads a chair for every guest",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner loads a chair for every guest, or guesses",
+          "says": "Now there is a seat drawn for every guest. Some seats already have a chair.",
+          "params": {
+            "layout": "rows"
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the seats did not help",
+          "says": "Here is a smaller party, with the seats drawn.",
+          "params": {
+            "tables": [
+              {
+                "guests": 5,
+                "chairs": 4
+              }
+            ],
+            "layout": "rows"
+          },
+          "demand": {
+            "support": "shown",
+            "case": "familiar"
+          },
+          "ask": "5 guests are coming. Give every guest a chair, with none left over.",
+          "goal": "The cart holds 1 chair from the stack.",
+          "proof": [
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            }
+          ],
+          "miss": [
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            },
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            },
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            },
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            },
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "params": {
+        "tables": [
+          {
+            "guests": 9,
+            "chairs": 5
+          }
+        ],
+        "layout": "none",
+        "hidden": true
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "9 guests are coming. Some chairs are behind the curtain. Give every guest a chair, none left over.",
+      "goal": "The cart holds 4 chairs from the stack. The chairs at the table are shown only as the numeral 5, so nothing can be counted.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        }
+      ],
+      "missIdea": "copies the number on the curtain onto the cart",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner loads 5 or 9",
+          "says": "The curtain is open now. You can see a seat for every guest and the chairs that are here.",
+          "params": {
+            "layout": "rows",
+            "hidden": false
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the open curtain did not help",
+          "says": "Try a smaller party, with the chairs out in the open.",
+          "params": {
+            "tables": [
+              {
+                "guests": 7,
+                "chairs": 4
+              }
+            ],
+            "layout": "none",
+            "hidden": false
+          },
+          "demand": {
+            "support": "none",
+            "case": "familiar"
+          },
+          "ask": "7 guests are coming. Give every guest a chair, with none left over.",
+          "goal": "The cart holds 3 chairs from the stack.",
+          "proof": [
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            },
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            },
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            }
+          ],
+          "miss": [
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            },
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            },
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            },
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            },
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            },
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            },
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "params": {
+        "tables": [
+          {
+            "guests": 5,
+            "chairs": 3
+          },
+          {
+            "guests": 4,
+            "chairs": 3
+          }
+        ],
+        "layout": "none"
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Two tables: 5 guests and 4 guests. Load one cart for both tables, with no chair left over.",
+      "goal": "The cart holds 3 chairs from the stack: 2 for the first table and 1 for the second. Loading for one table only fits the screen and gives a different number.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        }
+      ],
+      "missIdea": "loads the chairs for the first table only",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner loads for one table, or loads a chair for every guest",
+          "says": "Now each table shows a seat for every guest. Some seats already have a chair.",
+          "params": {
+            "layout": "rows"
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the seats did not help, or the learner is guessing",
+          "says": "Let's do one table first.",
+          "params": {
+            "tables": [
+              {
+                "guests": 5,
+                "chairs": 3
+              }
+            ],
+            "layout": "none"
+          },
+          "demand": {
+            "support": "none",
+            "case": "familiar"
+          },
+          "ask": "5 guests are coming to this table. Give every guest a chair, with none left over.",
+          "goal": "The cart holds 2 chairs from the stack.",
+          "proof": [
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            },
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            }
+          ],
+          "miss": [
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            },
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            },
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            },
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            },
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "params": {
+        "tables": [
+          {
+            "guests": 7,
+            "chairs": 10
+          }
+        ],
+        "layout": "none"
+      },
+      "demand": {
+        "support": "none",
+        "case": "reversed"
+      },
+      "ask": "7 guests are coming. Give every guest a chair, with none left over.",
+      "goal": "The cart holds 3 chairs taken from the table, leaving 7. The table has more chairs than guests, so the taught rule runs backwards.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#chairs-0"
+        },
+        {
+          "do": "click",
+          "target": "#chairs-0"
+        },
+        {
+          "do": "click",
+          "target": "#chairs-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        },
+        {
+          "do": "click",
+          "target": "#chair-stack"
+        }
+      ],
+      "missIdea": "works out 3 but brings 3 more from the stack, when the table already has too many",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner brings more chairs, or loads 7",
+          "says": "Now there is a seat drawn for every guest.",
+          "params": {
+            "layout": "rows"
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the seats did not help",
+          "says": "Here is a smaller table, with the seats drawn.",
+          "params": {
+            "tables": [
+              {
+                "guests": 5,
+                "chairs": 6
+              }
+            ],
+            "layout": "rows"
+          },
+          "demand": {
+            "support": "shown",
+            "case": "reversed"
+          },
+          "ask": "5 guests are coming. Give every guest a chair, with none left over.",
+          "goal": "The cart holds 1 chair taken from the table.",
+          "proof": [
+            {
+              "do": "click",
+              "target": "#chairs-0"
+            }
+          ],
+          "miss": [
+            {
+              "do": "click",
+              "target": "#chair-stack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "params": {
+        "tables": [
+          {
+            "guests": 8,
+            "chairs": 5
+          }
+        ],
+        "layout": "none"
+      },
+      "demand": {
+        "support": "none",
+        "case": "familiar"
+      },
+      "ask": "Mo says the cart should bring 8 chairs. Tell Mo what you think, and why.",
+      "goal": "The learner explains that the cart brings only the chairs that are missing, because some are already at the table. No seats are drawn, so the reason is said, not read off the screen.",
+      "teach": {
+        "character": "Mo",
+        "holds": "Eight guests are coming, so the cart should bring eight chairs.",
+        "idea": "Some chairs are already there, so the cart brings only the missing ones.",
+        "presses": [
+          "But there are eight guests!"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,682 @@
+{
+  "id": "how-much-dissolves",
+  "title": "Dissolving Glass",
+  "request": {
+    "topic": "Dissolving: how much of a solid water takes in",
+    "grade": "grade 5",
+    "objective": "Find by testing that water takes in only so much of a solid, that hot water takes in more sugar than cold water, that sand does not dissolve, and that sugar comes back out of water that cools (5-PS1)."
+  },
+  "from": "claude-code (CANVAS_SUBSTITUTION_QUEUE CS-21, replaces mixing-and-dissolving saturation and factor tasks)",
+  "program": "program.tsx",
+  "polish": [
+    "Blind player 11-22: problem 5 refused 5 spoonfuls cooled to warm, which brings 1 spoonful back as the ask says. The goal is now what came back out at any heat, and the problem is shown only (two builds are right, so there is no one number to say).",
+    "Blind player: grains kept swirling after the child stopped stirring and looked like sugar still dissolving. They settle sooner and dissolve faster.",
+    "Serves grades 4-5, not 3-5: the answer is the spoonfuls put in less the one that stayed, and two problems take about 18 drags.",
+    "Judge 11-22: problem 5 asked for exactly 1 spoonful back, which the screen cannot show apart from 2. It now asks for sugar to come back out at all: any cooling that leaves the water holding less than was dissolved.",
+    "The judge asked for the sand problem to accept more than one spoonful. Not done: the gate showed the wrong attempt (keep adding sand) then passes and random play meets the goal in 6 of 8 runs.",
+    "Judge 11-22 round 2: spoonfuls dissolve in the order they went in (twice the per-grain rate, one spoonful at a time), every grain lands on the floor, and settled grains are drawn as one tray-sized mound per spoonful, so 1 spoonful left at 4 and 2 at 5 read apart."
+  ],
+  "problems": [
+    {
+      "params": {
+        "material": "sugar",
+        "heat": "cold"
+      },
+      "ask": "Put sugar in the cold water until a spoonful stays at the bottom however much you stir. How many spoonfuls dissolved?",
+      "goal": "4 spoonfuls put in: the cold water takes in 3 and the fourth stays at the bottom.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "wait",
+          "ms": 2500,
+          "shot": "three-gone"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ]
+    },
+    {
+      "params": {
+        "material": "sugar",
+        "heat": "hot"
+      },
+      "ask": "This water is hot. Put in sugar until a spoonful stays at the bottom however much you stir. How many spoonfuls dissolved?",
+      "goal": "6 spoonfuls put in: the hot water takes in 5 and the sixth stays at the bottom.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ]
+    },
+    {
+      "params": {
+        "material": "sand",
+        "heat": "cold",
+        "holds": {
+          "cold": 0,
+          "warm": 0,
+          "hot": 0
+        }
+      },
+      "ask": "This is sand. Put sand in the water until a spoonful stays at the bottom however much you stir. How many spoonfuls dissolved?",
+      "goal": "1 spoonful put in: none of the sand dissolves, so the first spoonful stays.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ]
+    },
+    {
+      "params": {
+        "material": "sugar",
+        "heat": "cold",
+        "canHeat": true,
+        "want": 5
+      },
+      "ask": "Get 5 spoonfuls of sugar to dissolve with none left at the bottom. Does the water have to be cold, warm or hot?",
+      "goal": "5 spoonfuls put in and the water hot, the only heat that takes in 5.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#heat-knob",
+          "dx": 130,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ]
+    },
+    {
+      "params": {
+        "material": "sugar",
+        "heat": "hot",
+        "canHeat": true,
+        "backOut": 1
+      },
+      "ask": "Dissolve sugar in the hot water until none is left at the bottom. Then make sugar come back out of the water.",
+      "goal": "All the sugar dissolved first, then the water cooled until it holds less than was put in, so crystals grow at the bottom.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "wait",
+          "ms": 2500,
+          "shot": "all-dissolved"
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        },
+        {
+          "do": "drag",
+          "target": "#heat-knob",
+          "dx": -130,
+          "dy": 0
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#glass"
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": 70,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#stirrer",
+          "dx": -70,
+          "dy": 0
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        },
+        {
+          "do": "drag",
+          "target": "#heat-knob",
+          "dx": -130,
+          "dy": 0
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "experiment"
+    ],
+    "mechanism": "saturation and temperature",
+    "grades": [
+      "4",
+      "5"
+    ],
+    "summary": "The learner stirs spoonfuls of sugar or sand into cold or hot water and watches the grains to find how much dissolves, which shows that water takes in only so much, hot water takes in more, sand does not dissolve, and sugar comes back out when water cools."
+  }
+}

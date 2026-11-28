@@ -1,0 +1,138 @@
+{
+ "id": "patio-pavers",
+ "title": "Patio Paver Delivery",
+ "request": {
+  "topic": "Area of rectangles",
+  "grade": "grade 3",
+  "objective": "Find the area of a rectangle by tiling it with unit squares, and relate the count to multiplying its side lengths (3.MD.C.7)"
+ },
+ "from": "2026-11-10-11-50-patio-paver-delivery",
+ "program": "program.tsx",
+ "polish": [
+  "Tiles no longer change colour when the count matches the order, and the Delivered number no longer turns amber or red.",
+  "The goal no longer needs a delivery, so delivering is the child's own test and not the verdict.",
+  "The child drags the patio's corner instead of pressing Width and Height buttons. Removed Adjust Shape, because dragging clears the delivery.",
+  "Removed the width-by-height row above the picture; the sides are labelled on the patio.",
+  "showTiles, canDeliver, lockRows, startCols and startRows params: tiles drawn, then tiles removed, a fixed side, and no delivery.",
+  "canvas-eval 11-15: one svg on the #0f172a stage (the #18181b grid on a div is gone); the Order and Delivered readouts and the Deliver button row moved into one card beside the patio; the Delivered count was dropped, since the numbered tiles and the rows-times-across line already show it; labels 14-15px; patio outline in the house cyan."
+ ],
+ "problems": [
+  {
+   "params": {
+    "targetArea": 12,
+    "startCols": 2,
+    "startRows": 2,
+    "showTiles": true,
+    "canDeliver": true
+   },
+   "ask": "Shape the patio so it uses exactly 12 pavers.",
+   "goal": "The patio is exactly 12 pavers: across times down is 12.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-4-3"
+    },
+    {
+     "do": "click",
+     "target": "#deliver"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-4-2"
+    },
+    {
+     "do": "click",
+     "target": "#deliver"
+    }
+   ]
+  },
+  {
+   "params": {
+    "targetArea": 18,
+    "startCols": 3,
+    "startRows": 4,
+    "showTiles": false,
+    "canDeliver": true
+   },
+   "ask": "Shape the patio so it uses exactly 18 pavers.",
+   "goal": "The patio is exactly 18 pavers: across times down is 18.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-6-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-5-4"
+    }
+   ]
+  },
+  {
+   "params": {
+    "targetArea": 14,
+    "startCols": 3,
+    "lockRows": 2,
+    "showTiles": false,
+    "canDeliver": false
+   },
+   "ask": "This patio has to be 2 rows deep. Make it use exactly 14 pavers.",
+   "goal": "With 2 rows, the patio is 7 across.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-7-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-5-2"
+    }
+   ]
+  },
+  {
+   "params": {
+    "targetArea": 30,
+    "startCols": 2,
+    "startRows": 3,
+    "showTiles": false,
+    "canDeliver": false
+   },
+   "ask": "Shape the patio so it uses exactly 30 pavers.",
+   "goal": "The patio is exactly 30 pavers: 6 across and 5 down, or 5 across and 6 down.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-6-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#corner",
+     "to": "#pt-5-5"
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "subject": "MATHEMATICS",
+  "action": ["build"],
+  "mechanism": "area by tiling and multiplying",
+  "grades": [
+   "3"
+  ],
+  "summary": "The learner shapes a rectangular patio from unit-square pavers so it uses an exact number of pavers, which shows that area is found by tiling and by multiplying the side lengths."
+ }
+}

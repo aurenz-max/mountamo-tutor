@@ -1,0 +1,303 @@
+{
+  "id": "start-at-zero",
+  "title": "Ribbon Ruler",
+  "rule": "Length is the number of units between the two ends.",
+  "request": {
+    "topic": "Measuring length with a ruler",
+    "grade": "grade 2",
+    "objective": "Measure the length of an object with a ruler by counting the units between its two ends, wherever the object starts on the ruler (2.MD.A.1)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas, wave 4; adapted from fair-measure (a ribbon and its units, a ribbon the child moves) into a ruler the ribbon lies on.",
+    "Principle 7: the child slides the ribbon and colours the unit spaces it covers. The goal is that the coloured spaces are exactly the units between the ribbon's ends, wherever the ribbon lies, so the work is the rule.",
+    "Only the whole numbers are written on the ruler; no count, no length, no verdict colour is shown.",
+    "The program computes the misrules: the number at the far end, the marks between the ends (counted inclusive), and on half-unit marks the half spaces. A ribbon that starts at 0 drops the far-end misrule, so the marks misrule carries that problem.",
+    "Order changed from the record so the minimal pair is adjacent: 0 to 4, then 1 to 5 (same ribbon, moved one unit).",
+    "Judge round 1: the ribbon now always snaps to whole units; half steps are only drawn as ticks, so a ribbon dropped on a half mark can no longer leave problem 5 unsolvable."
+  ],
+  "problems": [
+    {
+      "params": {
+        "rulerFrom": 0,
+        "rulerTo": 10,
+        "ribbonFrom": 0,
+        "length": 4,
+        "broken": false,
+        "halfMarks": false
+      },
+      "ask": "How many units long is the ribbon?",
+      "goal": "The four spaces from 0 to 4 coloured: the ribbon starts at 0 and ends at 4.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#space-0"
+        },
+        {
+          "do": "click",
+          "target": "#space-1"
+        },
+        {
+          "do": "click",
+          "target": "#space-2"
+        },
+        {
+          "do": "click",
+          "target": "#space-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#space-0"
+        },
+        {
+          "do": "click",
+          "target": "#space-1"
+        },
+        {
+          "do": "click",
+          "target": "#space-2"
+        },
+        {
+          "do": "click",
+          "target": "#space-3"
+        },
+        {
+          "do": "click",
+          "target": "#space-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rulerFrom": 0,
+        "rulerTo": 10,
+        "ribbonFrom": 1,
+        "length": 4,
+        "broken": false,
+        "halfMarks": false
+      },
+      "ask": "Here is a ribbon in a new spot. How many units long is it?",
+      "goal": "The spaces from 1 to 5 coloured (or the ribbon slid to 0 and 0 to 4 coloured): the same length as the first ribbon.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#space-1"
+        },
+        {
+          "do": "click",
+          "target": "#space-2"
+        },
+        {
+          "do": "click",
+          "target": "#space-3"
+        },
+        {
+          "do": "click",
+          "target": "#space-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#space-0"
+        },
+        {
+          "do": "click",
+          "target": "#space-1"
+        },
+        {
+          "do": "click",
+          "target": "#space-2"
+        },
+        {
+          "do": "click",
+          "target": "#space-3"
+        },
+        {
+          "do": "click",
+          "target": "#space-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rulerFrom": 0,
+        "rulerTo": 10,
+        "ribbonFrom": 2,
+        "length": 5,
+        "broken": false,
+        "halfMarks": false
+      },
+      "ask": "Measure this ribbon. How many units long is it?",
+      "goal": "The ribbon slid to start at 0 and the spaces from 0 to 5 coloured (or the spaces from 2 to 7 coloured where it lies).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ribbon",
+          "dx": -120,
+          "dy": 0,
+          "shot": "slid-to-zero"
+        },
+        {
+          "do": "click",
+          "target": "#space-0"
+        },
+        {
+          "do": "click",
+          "target": "#space-1"
+        },
+        {
+          "do": "click",
+          "target": "#space-2"
+        },
+        {
+          "do": "click",
+          "target": "#space-3"
+        },
+        {
+          "do": "click",
+          "target": "#space-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#space-0"
+        },
+        {
+          "do": "click",
+          "target": "#space-1"
+        },
+        {
+          "do": "click",
+          "target": "#space-2"
+        },
+        {
+          "do": "click",
+          "target": "#space-3"
+        },
+        {
+          "do": "click",
+          "target": "#space-4"
+        },
+        {
+          "do": "click",
+          "target": "#space-5"
+        },
+        {
+          "do": "click",
+          "target": "#space-6"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rulerFrom": 3,
+        "rulerTo": 11,
+        "ribbonFrom": 3,
+        "length": 3,
+        "broken": true,
+        "halfMarks": false
+      },
+      "ask": "This ruler is broken off at the end. How many units long is the ribbon?",
+      "goal": "The spaces from 3 to 6 coloured: there is no 0, so the units between the ends are counted.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#space-3"
+        },
+        {
+          "do": "click",
+          "target": "#space-4"
+        },
+        {
+          "do": "click",
+          "target": "#space-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#space-3"
+        },
+        {
+          "do": "click",
+          "target": "#space-4"
+        },
+        {
+          "do": "click",
+          "target": "#space-5"
+        },
+        {
+          "do": "click",
+          "target": "#space-6"
+        },
+        {
+          "do": "click",
+          "target": "#space-7"
+        },
+        {
+          "do": "click",
+          "target": "#space-8"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rulerFrom": 0,
+        "rulerTo": 10,
+        "ribbonFrom": 1,
+        "length": 3,
+        "broken": false,
+        "halfMarks": true
+      },
+      "ask": "This ruler has half marks as well. How many units long is the ribbon?",
+      "goal": "The whole-unit spaces from 1 to 4 coloured: the half marks are not units.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#space-1"
+        },
+        {
+          "do": "click",
+          "target": "#space-2"
+        },
+        {
+          "do": "click",
+          "target": "#space-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#space-0"
+        },
+        {
+          "do": "click",
+          "target": "#space-1"
+        },
+        {
+          "do": "click",
+          "target": "#space-2"
+        },
+        {
+          "do": "click",
+          "target": "#space-3"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "2"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "measure"
+    ],
+    "mechanism": "length is units between the two ends",
+    "summary": "The learner counts the units between the two ends of a ribbon placed anywhere on a ruler, which shows that length is the number of units between the ends."
+  }
+}

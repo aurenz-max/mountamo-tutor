@@ -1,0 +1,236 @@
+{
+  "id": "biggest-place-first",
+  "title": "Card Count",
+  "rule": "Compare the biggest place first: the first place, from the left, where the two numbers differ decides which is bigger, and the places after it do not matter.",
+  "request": {
+    "topic": "Comparing numbers by place value",
+    "grade": "grade 2",
+    "objective": "Compare two three-digit numbers by the value of their digits, starting with the biggest place: uncover the places of both numbers from the biggest down until one differs, and say which number is bigger (2.NBT.A.4)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 2, biggest-place-first), redesigned for principle 7: the child chooses which places to look at.",
+    "Both numbers sit face down in a place chart, one card per digit under its place name; a place a number lacks shows an empty dashed slot. Cards turn over on a tap and stay turned.",
+    "The goal: every place from the biggest down to the deciding place is turned on both numbers (an empty slot counts as showing) and no card to the right of it is turned. Turning the ones first, or every card, cannot meet it.",
+    "The program computes the misrule: comparing the last digits, or adding the digits, where either gives the other answer; with two choices both give the same wrong word, so they are named together in one misrule.",
+    "Each problem counts a different thing (shells, apples, stickers, coins, juice) on the card backs and row labels, so 299 v 301 and 480 v 408 do not start on the same screen.",
+    "Coordinator 11-15: added a problem whose stopping point is deep. 352 v 357 (ones decide) was tried and failed the probes: with nothing right of the ones, the goal is every card, so tap-all met it and 4 of 8 random plays did. 2,354 v 2,348 (cookies) ties two places and the tens decide, the ones stay face down, and both misrules give the other answer.",
+    "999 v 1,002 is written with the bigger number second, so the key runs first, second, first, second, first.",
+    "Eval 11-22 judge must: problem 6 was 3.2 v 2.9 (decimal tenths, grades 4-5); now 704 v 698 eggs, the hundreds decide while the smaller number has bigger tens and ones, key first.",
+    "Eval 11-22 judge round 2 musts (grade 2 is three digits, 2.NBT.A.4): problem 4 2,354 v 2,348 -> 524 v 518 (hundreds tie, tens decide, ones point the other way); problem 5 999 v 1,002 -> 98 v 102 (the missing place is the hundreds). Key order first, second, first, first, second, first."
+  ],
+  "problems": [
+    {
+      "params": {
+        "first": "52",
+        "second": "39",
+        "emoji": "🐚",
+        "thing": "shells"
+      },
+      "ask": "Two jars of shells. Which jar has more shells, the first or the second? Turn over only the cards you need to tell.",
+      "goal": "Both tens cards turned (5 and 3) and both ones cards face down: the tens decide, 52 is bigger.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-first-tens"
+        },
+        {
+          "do": "click",
+          "target": "#card-second-tens"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-first-ones"
+        },
+        {
+          "do": "click",
+          "target": "#card-second-ones"
+        },
+        {
+          "do": "click",
+          "target": "#card-first-tens"
+        },
+        {
+          "do": "click",
+          "target": "#card-second-tens"
+        }
+      ]
+    },
+    {
+      "params": {
+        "first": "299",
+        "second": "301",
+        "emoji": "🍎",
+        "thing": "apples"
+      },
+      "ask": "Two baskets of apples. Which basket has more apples, the first or the second? Turn over only the cards you need to tell.",
+      "goal": "Both hundreds cards turned (2 and 3) and nothing else: the hundreds decide, 301 is bigger though its other digits are smaller.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-first-hundreds"
+        },
+        {
+          "do": "click",
+          "target": "#card-second-hundreds"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-first-ones"
+        },
+        {
+          "do": "click",
+          "target": "#card-second-ones"
+        }
+      ]
+    },
+    {
+      "params": {
+        "first": "480",
+        "second": "408",
+        "emoji": "⭐",
+        "thing": "stickers"
+      },
+      "ask": "Two sticker books. Which book has more stickers, the first or the second? Turn over only the cards you need to tell.",
+      "goal": "Hundreds and tens turned on both numbers (4 and 4, then 8 and 0) and both ones cards face down: the hundreds tie, the tens decide, 480 is bigger.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-first-hundreds"
+        },
+        {
+          "do": "click",
+          "target": "#card-second-hundreds"
+        },
+        {
+          "do": "click",
+          "target": "#card-first-tens"
+        },
+        {
+          "do": "click",
+          "target": "#card-second-tens"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-first-ones"
+        },
+        {
+          "do": "click",
+          "target": "#card-second-ones"
+        }
+      ]
+    },
+    {
+      "params": {
+        "first": "524",
+        "second": "518",
+        "emoji": "🍪",
+        "thing": "cookies"
+      },
+      "ask": "Two bakeries counted their cookies. Which bakery has more cookies, the first or the second? Turn over only the cards you need to tell.",
+      "goal": "Hundreds and tens turned on both numbers (5 and 5, then 2 and 1) and both ones cards face down: the hundreds tie, the tens decide, 524 is bigger though its ones are smaller.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-first-hundreds"
+        },
+        {
+          "do": "click",
+          "target": "#card-second-hundreds",
+          "shot": "tie"
+        },
+        {
+          "do": "click",
+          "target": "#card-first-tens"
+        },
+        {
+          "do": "click",
+          "target": "#card-second-tens"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-first-ones"
+        },
+        {
+          "do": "click",
+          "target": "#card-second-ones"
+        }
+      ]
+    },
+    {
+      "params": {
+        "first": "98",
+        "second": "102",
+        "emoji": "🪙",
+        "thing": "coins"
+      },
+      "ask": "Two piggy banks of coins. Which bank has more coins, the first or the second? Turn over only the cards you need to tell.",
+      "goal": "The second number’s hundreds card turned (1) and nothing else: the first number has no hundreds card, so the hundreds decide and 102 is bigger.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-second-hundreds"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-first-ones"
+        },
+        {
+          "do": "click",
+          "target": "#card-second-ones"
+        }
+      ]
+    },
+    {
+      "params": {
+        "first": "704",
+        "second": "698",
+        "emoji": "🥚",
+        "thing": "eggs"
+      },
+      "ask": "Two farms counted their eggs. Which farm has more eggs, the first or the second? Turn over only the cards you need to tell.",
+      "goal": "Both hundreds cards turned (7 and 6) and nothing else: the hundreds decide, 704 is bigger though its tens and ones are smaller.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-first-hundreds"
+        },
+        {
+          "do": "click",
+          "target": "#card-second-hundreds"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-first-ones"
+        },
+        {
+          "do": "click",
+          "target": "#card-second-ones"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "2"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "compare from the biggest place down",
+    "summary": "The learner turns over place cards of two numbers from the left, which shows that the first differing place decides which number is bigger."
+  }
+}

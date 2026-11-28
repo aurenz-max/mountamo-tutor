@@ -1,0 +1,210 @@
+{
+ "id": "shadow-materials",
+ "title": "Shadow Maker",
+ "request": {
+  "topic": "Materials that block light and make shadows",
+  "grade": "grade 1",
+  "objective": "Predict the shadow a material makes when it is put in a beam of light: a dark shadow (lets no light through), a faint shadow (lets some through), or no shadow (lets nearly all through). NGSS 1-PS4-3 (SCI001-05-c)"
+ },
+ "from": "qa/curriculum-design-review/science-g1-2026-11-10b/panel.json SCI001-05-c",
+ "program": "program.tsx",
+ "polish": [
+  "Clear glass and the glass block had a pale edge that vanished against the white of the patterned card: their edges are now drawn in blue, so a child can see a sheet is there and that the pattern shows through it.",
+  "Plastic wrap's crinkle lines were also white on white: they are now grey.",
+  "An emptied tray card showed the bare pattern at full strength and looked like a clear sheet still sitting there: an emptied card is now dimmed.",
+  "On the three-beam screen the lit patch ran past the top of each wall: the beam spread is now held inside the wall on short lanes.",
+  "canvas-eval 11-15: the Panel has its title and one how-to caption, and the picture sits on a #0f172a stage rect (it had neither)."
+ ],
+ "problems": [
+  {
+   "params": {
+    "beams": [
+     {
+      "want": "dark"
+     }
+    ],
+    "tray": [
+     "glass",
+     "cardboard",
+     "wrap"
+    ]
+   },
+   "ask": "Make a dark shadow on the wall.",
+   "goal": "Cardboard is in the holder: it lets no light through, so it makes a dark shadow. Clear glass and plastic wrap let nearly all the light through.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mat-cardboard",
+     "to": "#holder-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mat-glass",
+     "to": "#holder-1"
+    }
+   ]
+  },
+  {
+   "params": {
+    "beams": [
+     {
+      "want": "none"
+     }
+    ],
+    "tray": [
+     "whitecard",
+     "foil",
+     "wax",
+     "wrap"
+    ]
+   },
+   "ask": "Make no shadow on the wall.",
+   "goal": "Plastic wrap is in the holder: it lets nearly all the light through, so there is no shadow. White card and thin foil block the light; wax paper lets some through.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mat-wrap",
+     "to": "#holder-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mat-whitecard",
+     "to": "#holder-1"
+    }
+   ]
+  },
+  {
+   "params": {
+    "beams": [
+     {
+      "want": "faint"
+     }
+    ],
+    "tray": [
+     "cardboard",
+     "glass",
+     "wax",
+     "wrap"
+    ]
+   },
+   "ask": "Make a faint shadow on the wall.",
+   "goal": "Wax paper is in the holder: it lets some light through, so the shadow is faint. Cardboard makes a dark one; glass and wrap make none.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mat-wax",
+     "to": "#holder-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mat-glass",
+     "to": "#holder-1"
+    }
+   ]
+  },
+  {
+   "params": {
+    "beams": [
+     {
+      "want": "dark"
+     }
+    ],
+    "tray": [
+     "block",
+     "tissue",
+     "foil",
+     "wrap"
+    ]
+   },
+   "ask": "Make a dark shadow with these new sheets.",
+   "goal": "Thin foil is in the holder: it lets no light through however thin it is. The thick glass block lets nearly all the light through, so thickness does not decide the shadow.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mat-foil",
+     "to": "#holder-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mat-block",
+     "to": "#holder-1"
+    }
+   ]
+  },
+  {
+   "params": {
+    "beams": [
+     {
+      "want": "dark"
+     },
+     {
+      "want": "faint"
+     },
+     {
+      "want": "none"
+     }
+    ],
+    "tray": [
+     "glass",
+     "wax",
+     "cardboard",
+     "tissue",
+     "wrap"
+    ]
+   },
+   "ask": "Give each wall the shadow on its card.",
+   "goal": "The top holder has a sheet that blocks the light (cardboard), the middle one a sheet that lets some through (wax paper or tissue), the bottom one a sheet that lets nearly all through (glass or wrap).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mat-cardboard",
+     "to": "#holder-1"
+    },
+    {
+     "do": "drag",
+     "target": "#mat-tissue",
+     "to": "#holder-2"
+    },
+    {
+     "do": "drag",
+     "target": "#mat-glass",
+     "to": "#holder-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mat-cardboard",
+     "to": "#holder-1"
+    },
+    {
+     "do": "drag",
+     "target": "#mat-glass",
+     "to": "#holder-2"
+    },
+    {
+     "do": "drag",
+     "target": "#mat-wax",
+     "to": "#holder-3"
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "subject": "SCIENCE",
+  "action": ["experiment"],
+  "mechanism": "materials block light differently",
+  "grades": [
+   "1"
+  ],
+  "summary": "The learner puts a material in a beam of light to make a dark, faint or no shadow on the wall, which shows that materials block all, some or almost none of the light."
+ }
+}

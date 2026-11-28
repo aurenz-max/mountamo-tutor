@@ -1,0 +1,310 @@
+{
+ "id": "frog-pond",
+ "title": "Lily Pad Pond",
+ "request": {
+  "topic": "Multiples and common multiples",
+  "grade": "grade 4",
+  "objective": "Generate multiples of one-digit numbers and find common multiples of two numbers, including the least one, within 40 (4.OA.B.4)."
+ },
+ "program": "program.tsx",
+ "polish": [
+  "Written by Claude Code (no model call). Each hop leaves a coloured mark on the pad it lands on (green frog, amber grasshopper), so the multiples of each jump build up on one numbered pond and the shared pads carry both marks.",
+  "Problems change the structure: first meeting (3, 4: product works), first meeting where the product is wrong (4, 6), every shared pad (6, 9), then asleep with no hops (5, 7 and 4, 10), so the child reasons from the multiples instead of watching.",
+  "A flower is the only answer the child gives; nothing marks a shared pad as special beyond the two hop marks the child made."
+ ],
+ "problems": [
+  {
+   "params": {
+    "frog": 3,
+    "hopper": 4,
+    "pads": 30
+   },
+   "ask": "The frog jumps 3 pads at a time and the grasshopper jumps 4. Put a flower on the first pad they both land on.",
+   "goal": "One flower, on pad 12.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-hopper"
+    },
+    {
+     "do": "click",
+     "target": "#hop-hopper"
+    },
+    {
+     "do": "click",
+     "target": "#hop-hopper",
+     "shot": "hops"
+    },
+    {
+     "do": "click",
+     "target": "#pad-12"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-hopper"
+    },
+    {
+     "do": "click",
+     "target": "#hop-hopper"
+    },
+    {
+     "do": "click",
+     "target": "#pad-7"
+    }
+   ],
+   "missIs": "Adds the jumps: 3 + 4 = 7."
+  },
+  {
+   "params": {
+    "frog": 4,
+    "hopper": 6,
+    "pads": 30
+   },
+   "ask": "Now the frog jumps 4 and the grasshopper jumps 6. Put a flower on the first pad they both land on.",
+   "goal": "One flower, on pad 12 (not 24).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-hopper"
+    },
+    {
+     "do": "click",
+     "target": "#hop-hopper",
+     "shot": "hops"
+    },
+    {
+     "do": "click",
+     "target": "#pad-12"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-hopper"
+    },
+    {
+     "do": "click",
+     "target": "#hop-hopper"
+    },
+    {
+     "do": "click",
+     "target": "#hop-hopper"
+    },
+    {
+     "do": "click",
+     "target": "#hop-hopper"
+    },
+    {
+     "do": "click",
+     "target": "#pad-24"
+    }
+   ],
+   "missIs": "Multiplies the jumps: 4 × 6 = 24 is a pad they share, but not the first one."
+  },
+  {
+   "params": {
+    "frog": 6,
+    "hopper": 9,
+    "pads": 40,
+    "find": "all"
+   },
+   "ask": "The frog jumps 6 and the grasshopper jumps 9. Put a flower on every pad up to 40 that they both land on.",
+   "goal": "Flowers on 18 and 36 only.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-hopper"
+    },
+    {
+     "do": "click",
+     "target": "#hop-hopper"
+    },
+    {
+     "do": "click",
+     "target": "#hop-hopper"
+    },
+    {
+     "do": "click",
+     "target": "#hop-hopper",
+     "shot": "hops"
+    },
+    {
+     "do": "click",
+     "target": "#pad-18"
+    },
+    {
+     "do": "click",
+     "target": "#pad-36"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-frog"
+    },
+    {
+     "do": "click",
+     "target": "#hop-hopper"
+    },
+    {
+     "do": "click",
+     "target": "#hop-hopper"
+    },
+    {
+     "do": "click",
+     "target": "#pad-18"
+    }
+   ],
+   "missIs": "Stops at the first shared pad and misses that every multiple of 18 is shared too."
+  },
+  {
+   "params": {
+    "frog": 5,
+    "hopper": 7,
+    "pads": 40,
+    "hops": false
+   },
+   "ask": "The animals are asleep. The frog would jump 5 and the grasshopper 7. Put a flower on the first pad they would both land on.",
+   "goal": "One flower, on pad 35.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pad-35"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pad-12"
+    }
+   ],
+   "missIs": "Adds the jumps: 5 + 7 = 12."
+  },
+  {
+   "params": {
+    "frog": 4,
+    "hopper": 10,
+    "pads": 40,
+    "hops": false
+   },
+   "ask": "Still asleep. The frog would jump 4 and the grasshopper 10. Put a flower on the first pad they would both land on.",
+   "goal": "One flower, on pad 20 (not 40).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pad-20"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pad-40"
+    }
+   ],
+   "missIs": "Multiplies the jumps: 4 × 10 = 40 is shared, but 20 comes first."
+  }
+ ],
+ "serves": {
+  "subject": "MATHEMATICS",
+  "action": ["place"],
+  "mechanism": "multiples and common multiples",
+  "grades": [
+   "4"
+  ],
+  "summary": "The learner hops a frog and a grasshopper along numbered lily pads by different jump sizes and puts flowers where both land, first with hops and then by reasoning alone, which shows multiples and common multiples (4 and 6 first meet at 12, not 24)."
+ }
+}

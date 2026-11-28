@@ -1,0 +1,426 @@
+{
+  "id": "light-to-eye",
+  "title": "Light Paths",
+  "rule": "We see a thing when light from it reaches the eye.",
+  "request": {
+    "topic": "We see things when light from them enters the eye",
+    "grade": "grade 4",
+    "objective": "Draw the path light takes from a light source to an object and on to the eye, and name where that light starts, knowing that we see a thing when light from it reaches the eye, not because sight goes out from the eye (4-PS4-2)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md science row light-to-eye, 4-PS4-2).",
+    "Principle 7: the child draws the light. A drag from one thing to another lays an arrow from the first to the second, snapped between the things; tapping an arrow takes it away. The goal is the exact set of arrows source to thing (to mirror) to eye, so direction and order are checked and any arrow out of the eye fails Check. No single tap meets it, and the monkey probe met it 0 of 8 times.",
+    "Walls and the Earth block light: an arrow whose straight line crosses one is not laid. On the wall problem this forces the path through the teddy; on the mirror problem through the mirror; on the Moon problem the Earth stops Sun to eye.",
+    "Which half carries the rule: Check carries the direction (light goes into the eye, not out of it); speech carries where the light starts. The ask says 'draw the path the light takes', never which way.",
+    "Lamp off (the record's P): problem 2 is problem 1's room with the lamp switched off and the candle lit. Problems 1 and 2 are the minimal pair: the same room and things, only which light is lit differs (see the canvas-eval 11-16 line).",
+    "Misrules are computed from the scene and kept to each problem's choices: 'eye' on every problem; the thing seen ('apple', 'teddy', 'Moon': it looks bright so it must make its own light); 'mirror' on the mirror problem. Every problem has 2-3, none equal to the key.",
+    "The choices are four words the ask says: lamp, candle, apple, eye on problems 1-2; source, thing, eye and nowhere on problems 3 and 5; flashlight, apple, mirror and eye on the mirror problem.",
+    "Nothing printed carries the key: the source glows because it is lit (a fact of the world), the Moon is drawn bright on purpose, and the scene says the Moon 'looks bright'. No verdict colour; arrows are the child's work only.",
+    "A distractor sits in each room (the unlit candle or lamp, book, star) and is not the key; the star makes its own light but its light does not let the eye see the Moon.",
+    "canvas-eval 11-16: problem 2 (lamp off) asked where light starts with the lamp off (key nowhere) and then had the child switch the lamp on and draw the path, so the said answer was about a state the goal changed: a child answering after the drawing would say lamp, and the proof showed nowhere beside a lit path. Problems 1 and 2 are now one room with a lamp and a candle (the candle replaces the cup): in problem 1 the lamp is on and the candle unlit, in problem 2 the lamp is off and the candle lit. The key is the lit one (lamp, then candle), the goal draws the path from it, and nothing the child does changes which one is lit (the switch is gone). Misrules: eye, the unlit light (thinks a lamp or candle gives light when it is off), and the apple. Nowhere stays a choice on problems 3 and 5 only."
+  ],
+  "problems": [
+    {
+      "params": {
+        "h": 340,
+        "points": [
+          {
+            "id": "lamp",
+            "name": "lamp",
+            "kind": "lamp",
+            "x": 120,
+            "y": 100
+          },
+          {
+            "id": "apple",
+            "name": "apple",
+            "kind": "apple",
+            "x": 330,
+            "y": 250
+          },
+          {
+            "id": "eye",
+            "name": "eye",
+            "kind": "eye",
+            "x": 580,
+            "y": 110
+          },
+          {
+            "id": "candle",
+            "name": "candle",
+            "kind": "candle",
+            "x": 560,
+            "y": 270
+          }
+        ],
+        "source": "lamp",
+        "object": "apple",
+        "eye": "eye",
+        "lit": true,
+        "choices": [
+          "lamp",
+          "candle",
+          "apple",
+          "eye"
+        ]
+      },
+      "ask": "Draw the path the light takes so the eye sees the apple. Where does that light start: the lamp, the candle, the apple, or the eye?",
+      "goal": "The light arrows go lamp to apple, then apple to eye, and nothing else. The candle is not lit.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pt-lamp",
+          "to": "#pt-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#pt-apple",
+          "to": "#pt-eye"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pt-eye",
+          "to": "#pt-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#pt-lamp",
+          "to": "#pt-apple"
+        }
+      ]
+    },
+    {
+      "params": {
+        "h": 340,
+        "points": [
+          {
+            "id": "lamp",
+            "name": "lamp",
+            "kind": "lamp",
+            "x": 120,
+            "y": 100
+          },
+          {
+            "id": "apple",
+            "name": "apple",
+            "kind": "apple",
+            "x": 330,
+            "y": 250
+          },
+          {
+            "id": "eye",
+            "name": "eye",
+            "kind": "eye",
+            "x": 580,
+            "y": 110
+          },
+          {
+            "id": "candle",
+            "name": "candle",
+            "kind": "candle",
+            "x": 560,
+            "y": 270
+          }
+        ],
+        "source": "candle",
+        "object": "apple",
+        "eye": "eye",
+        "lit": true,
+        "choices": [
+          "lamp",
+          "candle",
+          "apple",
+          "eye"
+        ]
+      },
+      "ask": "Later the same evening. Draw the path the light takes so the eye sees the apple. Where does that light start: the lamp, the candle, the apple, or the eye?",
+      "goal": "The lamp is switched off and the candle is lit, so the light arrows go candle to apple, then apple to eye, and nothing else.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pt-candle",
+          "to": "#pt-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#pt-apple",
+          "to": "#pt-eye"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pt-lamp",
+          "to": "#pt-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#pt-apple",
+          "to": "#pt-eye"
+        }
+      ]
+    },
+    {
+      "params": {
+        "h": 360,
+        "points": [
+          {
+            "id": "candle",
+            "name": "candle",
+            "kind": "candle",
+            "x": 110,
+            "y": 240
+          },
+          {
+            "id": "teddy",
+            "name": "teddy",
+            "kind": "teddy",
+            "x": 330,
+            "y": 100
+          },
+          {
+            "id": "eye",
+            "name": "eye",
+            "kind": "eye",
+            "x": 580,
+            "y": 240
+          },
+          {
+            "id": "book",
+            "name": "book",
+            "kind": "book",
+            "x": 130,
+            "y": 80
+          }
+        ],
+        "source": "candle",
+        "object": "teddy",
+        "eye": "eye",
+        "walls": [
+          {
+            "x1": 350,
+            "y1": 190,
+            "x2": 350,
+            "y2": 335,
+            "between": "candle and the eye"
+          }
+        ],
+        "choices": [
+          "candle",
+          "teddy",
+          "eye",
+          "nowhere"
+        ]
+      },
+      "ask": "A wall stands in the room. Draw the path the light takes so the eye sees the teddy. Where does that light start: the candle, the teddy, the eye, or nowhere?",
+      "goal": "The light arrows go candle to teddy, then teddy to eye. The wall stops light going straight from the candle to the eye.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pt-eye",
+          "to": "#pt-teddy"
+        },
+        {
+          "do": "click",
+          "target": "#arrow-eye-teddy"
+        },
+        {
+          "do": "drag",
+          "target": "#pt-candle",
+          "to": "#pt-teddy"
+        },
+        {
+          "do": "drag",
+          "target": "#pt-teddy",
+          "to": "#pt-eye"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pt-eye",
+          "to": "#pt-teddy"
+        },
+        {
+          "do": "drag",
+          "target": "#pt-candle",
+          "to": "#pt-teddy"
+        }
+      ]
+    },
+    {
+      "params": {
+        "h": 370,
+        "points": [
+          {
+            "id": "flashlight",
+            "name": "flashlight",
+            "kind": "flashlight",
+            "x": 100,
+            "y": 110
+          },
+          {
+            "id": "apple",
+            "name": "apple",
+            "kind": "apple",
+            "x": 300,
+            "y": 280
+          },
+          {
+            "id": "mirror",
+            "name": "mirror",
+            "kind": "mirror",
+            "x": 460,
+            "y": 80
+          },
+          {
+            "id": "eye",
+            "name": "eye",
+            "kind": "eye",
+            "x": 600,
+            "y": 280
+          }
+        ],
+        "source": "flashlight",
+        "object": "apple",
+        "eye": "eye",
+        "walls": [
+          {
+            "x1": 455,
+            "y1": 190,
+            "x2": 455,
+            "y2": 350,
+            "between": "apple and the eye"
+          }
+        ],
+        "choices": [
+          "flashlight",
+          "apple",
+          "mirror",
+          "eye"
+        ]
+      },
+      "ask": "A wall hides the apple from the eye, and a mirror hangs above. Draw the path the light takes so the eye sees the apple. Where does that light start: the flashlight, the apple, the mirror, or the eye?",
+      "goal": "The light arrows go flashlight to apple, apple to mirror, then mirror to eye, and nothing else.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pt-flashlight",
+          "to": "#pt-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#pt-apple",
+          "to": "#pt-mirror"
+        },
+        {
+          "do": "drag",
+          "target": "#pt-mirror",
+          "to": "#pt-eye"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pt-eye",
+          "to": "#pt-mirror"
+        },
+        {
+          "do": "drag",
+          "target": "#pt-mirror",
+          "to": "#pt-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#pt-flashlight",
+          "to": "#pt-apple"
+        }
+      ]
+    },
+    {
+      "params": {
+        "h": 380,
+        "points": [
+          {
+            "id": "sun",
+            "name": "Sun",
+            "kind": "sun",
+            "x": 80,
+            "y": 190
+          },
+          {
+            "id": "moon",
+            "name": "Moon",
+            "kind": "moon",
+            "x": 600,
+            "y": 80
+          },
+          {
+            "id": "eye",
+            "name": "eye",
+            "kind": "eye",
+            "x": 520,
+            "y": 250
+          },
+          {
+            "id": "star",
+            "name": "star",
+            "kind": "star",
+            "x": 630,
+            "y": 300
+          }
+        ],
+        "source": "sun",
+        "object": "moon",
+        "eye": "eye",
+        "earth": {
+          "x": 420,
+          "y": 250,
+          "r": 70,
+          "between": "Sun and the eye"
+        },
+        "choices": [
+          "Sun",
+          "Moon",
+          "eye",
+          "nowhere"
+        ]
+      },
+      "ask": "It is night where the eye is. Draw the path the light takes so the eye sees the Moon. Where does that light start: the Sun, the Moon, the eye, or nowhere?",
+      "goal": "The light arrows go Sun to Moon, then Moon to eye. The Earth stops light going straight from the Sun to the eye, and the Moon makes no light of its own.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pt-sun",
+          "to": "#pt-moon"
+        },
+        {
+          "do": "drag",
+          "target": "#pt-moon",
+          "to": "#pt-eye"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pt-moon",
+          "to": "#pt-eye"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "4"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build"
+    ],
+    "mechanism": "we see when light reaches the eye",
+    "summary": "The learner draws the path light takes from a source to an object to the eye, which shows that we see a thing when light from it reaches the eye."
+  }
+}

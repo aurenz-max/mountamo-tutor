@@ -1,0 +1,209 @@
+{
+  "id": "boom-reach",
+  "title": "Long Reach",
+  "request": {
+    "topic": "Leverage: a load is harder to lift the farther out it hangs",
+    "grade": "grade 2",
+    "objective": "A load is harder to lift the farther out it hangs from the arm's pivot, so a digger must park close to a heavy load; a light load can be lifted from farther away."
+  },
+  "from": "Digger Works series (engine, gears, oil, arm, bucket edge), written by Claude Code",
+  "polish": [
+    "The picture had 160px of empty sky above the arm: the stage is now 292 tall, with the pivot just under the top edge."
+  ],
+  "problems": [
+    {
+      "params": {
+        "loads": [
+          {
+            "kind": "rock",
+            "tile": 8
+          }
+        ],
+        "blocked": [],
+        "start": 1,
+        "testLift": true
+      },
+      "ask": "Park the digger where its arm can lift the rock. Tap the digger to try the lift.",
+      "goal": "The digger is on tile 5, 6 or 7: the rock (4) hangs at most 3 tiles out, and 4 x 3 is within the arm's strength of 12. From farther back the same rock drags the arm down.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#digger",
+          "to": "#tile-6"
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#digger",
+          "to": "#tile-3"
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "loads": [
+          {
+            "kind": "boulder",
+            "tile": 8
+          }
+        ],
+        "blocked": [
+          {
+            "tile": 7,
+            "kind": "mud"
+          }
+        ],
+        "start": 1,
+        "testLift": true
+      },
+      "ask": "This boulder is heavier, and there is mud beside it. Park where the arm can lift the boulder. Tap the digger to try.",
+      "goal": "The digger is on tile 6: the boulder (6) hangs 2 tiles out, 6 x 2 = 12. Tile 5, where the lighter rock could be lifted from 3 tiles out, is too far for the boulder (6 x 3 = 18).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#digger",
+          "to": "#tile-6"
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#digger",
+          "to": "#tile-5"
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "loads": [
+          {
+            "kind": "boulder",
+            "tile": 1
+          },
+          {
+            "kind": "crate",
+            "tile": 8
+          }
+        ],
+        "blocked": [],
+        "start": 7,
+        "testLift": true
+      },
+      "ask": "Two loads, one at each end. Park where the arm can lift both from one spot. Tap the digger to try.",
+      "goal": "The digger is on tile 2 or 3: the boulder (6) is at most 2 tiles out and the crate (2) at most 6 tiles out. The digger parks near the heavy load and reaches far for the light one; the middle is too far from the boulder.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#digger",
+          "to": "#tile-3"
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#digger",
+          "to": "#tile-5"
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "loads": [
+          {
+            "kind": "rock",
+            "tile": 8
+          }
+        ],
+        "blocked": [
+          {
+            "tile": 6,
+            "kind": "pond"
+          },
+          {
+            "tile": 7,
+            "kind": "pond"
+          }
+        ],
+        "start": 1,
+        "testLift": false
+      },
+      "ask": "No try lift this time, and a pond is in the way. Park where the arm will lift the rock.",
+      "goal": "The digger is on tile 5, at the pond's edge: the rock (4) hangs 3 tiles out, 4 x 3 = 12. One tile back it hangs 4 out (16), too far.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#digger",
+          "to": "#tile-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#digger",
+          "to": "#tile-4"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "2"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "place",
+      "experiment"
+    ],
+    "mechanism": "a load farther out is harder to lift",
+    "summary": "The learner parks a digger at a distance from a load and tries the lift, which shows that a load is harder to lift the farther out it hangs."
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "id": "tilt-seasons",
+  "title": "Earth's Year",
+  "request": {
+    "topic": "Seasons come from Earth's tilt",
+    "grade": "grade 4",
+    "objective": "Explain the seasons by Earth's tilted axis: the half of Earth leaning toward the Sun has summer, the half leaning away has winter, and the seasons do not come from Earth's distance from the Sun"
+  },
+  "from": "replaces day-night-seasons, seasons half (CS-15)",
+  "program": "program.tsx",
+  "polish": [
+    "Earth is drawn in one place and the Sun drawn again over it when Earth is behind: moving Earth between before and after the Sun remounted its handle and dropped the drag.",
+    "The path moved up 40 px and the stage shrank to 410 px: the top third of the stage was empty on the problems with no noon sky.",
+    "The Sun's name is drawn once, on the top copy: two Sun labels overlapped when Earth went behind.",
+    "The N label sits further out with a dark outline: it read dim against the lit side of Earth.",
+    "canvas-eval: problem 4 (spring or fall at both houses) accepted 2 of 8 places and random play met it 4 of 8 times. It became fall after summer with the arrow for the way Earth goes, one place, and the miss is spring (the wrong way round).",
+    "Problems 1 and 3 start front right and front left instead of straight in front: Earth's N label sat on the Sun.",
+    "canvas-eval read 11-22: the way arrow pointed clockwise seen from above the north, so fall sat behind the Sun; Earth goes anticlockwise, so the arrow now points from summer toward the front and fall is in front of the Sun (spring behind). Ask shortened to 21 words.",
+    "The Sun's name moves above the Sun while Earth is on the front half: in front, Earth's N label sat on the word Sun.",
+    "canvas-eval judge 11-22: p3 marks the south end of the axis with S (only when a house is in the south) and Grandma's house is drawn as a grandma (the two house emoji looked alike); stage 430 px tall for the S label. The way arrow moved to the back right arc so its head does not point at the fall place.",
+    "canvas-eval judge 11-22 round 3: asks say the middle of summer / winter and where fall starts, since the goal accepts the one solstice or equinox place and the neighbouring places are also summer or fall by the calendar. Axis 4 px, N and S 18 px so the lean is easy to see."
+  ],
+  "problems": [
+    {
+      "params": {
+        "houses": [
+          {
+            "name": "home",
+            "lat": 45
+          }
+        ],
+        "start": 45,
+        "want": "summer",
+        "showSky": true
+      },
+      "ask": "Move Earth to where it is the middle of summer at the house.",
+      "goal": "Earth sits left of the Sun, where the north half (the house's half) leans toward the Sun and the noon Sun is high; it is a little farther from the Sun there.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-180"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "houses": [
+          {
+            "name": "home",
+            "lat": 45
+          }
+        ],
+        "start": 225,
+        "want": "winter"
+      },
+      "ask": "Move Earth to where it is the middle of winter at the house.",
+      "goal": "Earth sits right of the Sun, where the north half leans away from the Sun, even though Earth is a little nearer the Sun there.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-180"
+        }
+      ]
+    },
+    {
+      "params": {
+        "houses": [
+          {
+            "name": "your house",
+            "lat": 45
+          },
+          {
+            "name": "Grandma's house",
+            "lat": -40
+          }
+        ],
+        "start": 135,
+        "want": "summer",
+        "who": "Grandma's house"
+      },
+      "ask": "Grandma lives in the south half of Earth. Move Earth to where it is the middle of summer at Grandma's house.",
+      "goal": "Earth sits right of the Sun, where the south half leans toward the Sun: summer in the south is winter in the north.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-180"
+        }
+      ]
+    },
+    {
+      "params": {
+        "houses": [
+          {
+            "name": "home",
+            "lat": 45
+          }
+        ],
+        "start": 180,
+        "want": "fall",
+        "showWay": true
+      },
+      "ask": "It is summer at the house. Earth goes the way the arrow points. Move Earth to where fall starts at the house.",
+      "goal": "Earth sits in front of the Sun, a quarter of the way on from summer in the way Earth really goes (anticlockwise seen from above the north), where the axis leans sideways; behind the Sun is spring, which comes after winter.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-90"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-270"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "place"
+    ],
+    "mechanism": "seasons from Earth's tilt",
+    "grades": [
+      "3",
+      "4",
+      "5"
+    ],
+    "summary": "The learner moves Earth, with its axis leaning the same way all year, around the Sun to where it is summer, winter or spring at a house in the north or the south, which shows that seasons come from the tilt of Earth's axis and not from Earth's distance from the Sun."
+  }
+}

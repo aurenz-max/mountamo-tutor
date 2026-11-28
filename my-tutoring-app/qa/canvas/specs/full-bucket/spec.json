@@ -1,0 +1,182 @@
+{
+  "id": "full-bucket",
+  "title": "Full Bucket",
+  "request": {
+    "topic": "Digging with an excavator: a full bucket on every dig",
+    "grade": "grade 3",
+    "objective": "Plan where to dig so every dig brings up a full bucket, and explain why a part-empty bucket wastes fuel."
+  },
+  "from": "Written by Claude Code (no model call) for CANVAS_SUBSTITUTION_QUEUE CS-1: the fuel job (few digs, scoop fill set by how much soil the bucket can bite) from the excavator-arm-simulator dig-site job board.",
+  "program": "program.tsx",
+  "polish": [
+    "Written fresh by Claude Code (no model call). The nearest simpler canvas is truck-trips (count the loads); this one draws why a load can be part empty: the bucket holds a fixed number of units and a shallow spot has fewer.",
+    "The bucket is drawn with one cell per unit it holds and shows the last scoop, so a part-empty bucket is seen, and a used fuel can goes dim.",
+    "Problems: two spots hold a full bucket; one deep spot holds two full buckets (dig it twice); a bigger bucket where the deepest spot twice fails; three digs across two spots.",
+    "After the first probe run: problem 3 has a fifth dig spot, so two random digs fill the truck less often."
+  ],
+  "problems": [
+    {
+      "params": {
+        "spots": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "bucket": 2,
+        "need": 4,
+        "fuel": 2
+      },
+      "ask": "Fill the truck before the fuel runs out.",
+      "goal": "Dig the two spots with 2 units of soil: two full buckets fill the truck of 4. A spot with 1 unit sends the bucket up half empty.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#spot-2",
+          "shot": "first-dig"
+        },
+        {
+          "do": "click",
+          "target": "#spot-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#spot-1"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "spots": [
+          1,
+          4,
+          1,
+          1
+        ],
+        "bucket": 2,
+        "need": 4,
+        "fuel": 2
+      },
+      "ask": "One spot is deep now. Fill the truck before the fuel runs out.",
+      "goal": "Dig the deep spot twice: it has soil for two full buckets. Digging a different spot each time brings up 2 and 1.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#spot-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#spot-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "spots": [
+          2,
+          3,
+          1,
+          4,
+          2
+        ],
+        "bucket": 3,
+        "need": 6,
+        "fuel": 2
+      },
+      "ask": "A bigger bucket and a bigger truck. Fill the truck before the fuel runs out.",
+      "goal": "One dig at the spot with 3 and one at the spot with 4: each fills the bucket of 3. The deepest spot twice gives 3 and then 1.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#spot-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#spot-4"
+        },
+        {
+          "do": "click",
+          "target": "#spot-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "spots": [
+          6,
+          2,
+          3,
+          1
+        ],
+        "bucket": 3,
+        "need": 9,
+        "fuel": 3
+      },
+      "ask": "Three cans of fuel and a big truck. Fill it.",
+      "goal": "The spot with 6 twice and the spot with 3 once: three full buckets of 3. One dig at each of the first three spots brings up 3, 2 and 3.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#spot-1"
+        },
+        {
+          "do": "click",
+          "target": "#spot-1",
+          "shot": "two-digs"
+        },
+        {
+          "do": "click",
+          "target": "#spot-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#spot-1"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-3"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "place",
+      "experiment"
+    ],
+    "mechanism": "full buckets on every dig save fuel",
+    "summary": "The learner picks where an excavator digs to fill a truck before fuel runs out, which shows that a full bucket on every dig wastes less fuel."
+  }
+}

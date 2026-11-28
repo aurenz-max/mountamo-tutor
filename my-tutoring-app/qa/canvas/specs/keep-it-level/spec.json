@@ -1,0 +1,422 @@
+{
+  "id": "keep-it-level",
+  "title": "Keep It Level",
+  "rule": "An equation stays true when both sides change the same way.",
+  "request": {
+    "topic": "Solving one-variable equations by doing the same to both sides",
+    "grade": "grade 6",
+    "objective": "Solve equations of the form x + p = q and px = q (and two-step forms) by keeping both sides equal: take the same things off both pans of a balance, and share both pans into equal groups, until one bag of unknown weight balances unit weights, then say what one bag weighs (6.EE.B.7)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 6, 6.EE.B.7). Shown as Keep It Level.",
+    "The child drags a bag or a unit weight off a pan onto the table, or taps plus to share both pans into 2-4 groups and drags a whole group off. The beam tilts by the true weights in every state; nothing changes colour when it is level. The starting equation is printed over the pans; no bag weight is printed or put in the scene.",
+    "Which half carries the rule: Check (one bag alone against the right number of unit weights). A child who takes things off one pan only sees the beam tip and cannot meet the goal level. Speech names what one bag weighs; it can be counted off the pan once the goal is met, so speech tests the naming and Check the method.",
+    "Misrules, computed and filtered: took the extra bags off one pan only (10, 8, 8, 6, 10 on problems 2-6), took the unit weights off the bag side only (7 on problem 1, 4 on problem 5), took the bags off the other pan only (2 on problem 5). Every misrule number is printed in the equation or is a difference of two printed numbers. The misrule differs from the key on all six problems.",
+    "Transfer: the record's \"half a bag is 3\" needs doubling both pans, an action this canvas does not have (it only takes away and shares). Problem 6, x + 11 = 3x + 1, is the case that looks different instead: the bags end on the right pan, so the child takes a bag off the pan with fewer bags and reads x on the right.",
+    "What the picture leaves out: every bag weighs a whole number of unit weights, and nothing can be added to a pan. A child can take weights off one side until the beam levels (the balance reacting, as a real one would); Check still needs one bag alone.",
+    "canvas-eval 11-16 heal: polish was empty; these lines record the design (theme 17)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "leftBags": 1,
+        "leftUnits": 3,
+        "rightBags": 0,
+        "rightUnits": 7
+      },
+      "ask": "Take things off the pans until a bag sits alone against unit weights, with the pans still balanced. How many unit weights does one bag weigh?",
+      "goal": "A bag alone on the left balances 4 unit weights: 3 came off each pan, so the balance stayed level and x = 4.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#L-unit-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#L-unit-1",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#L-unit-2",
+          "to": "#table",
+          "shot": "left-only"
+        },
+        {
+          "do": "drag",
+          "target": "#R-unit-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-unit-1",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-unit-2",
+          "to": "#table"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#L-unit-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#L-unit-1",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#L-unit-2",
+          "to": "#table"
+        }
+      ]
+    },
+    {
+      "params": {
+        "leftBags": 2,
+        "leftUnits": 0,
+        "rightBags": 0,
+        "rightUnits": 10
+      },
+      "ask": "Now the left pan holds only bags. Get a bag alone against unit weights, still balanced. How many unit weights does one bag weigh?",
+      "goal": "One bag balances 5 unit weights: both pans were shared into 2 groups and one group came off each, so x = 5.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#share-plus",
+          "shot": "shared"
+        },
+        {
+          "do": "drag",
+          "target": "#L-group-1",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-group-1",
+          "to": "#table"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#L-bag-1",
+          "to": "#table"
+        }
+      ]
+    },
+    {
+      "params": {
+        "leftBags": 2,
+        "leftUnits": 0,
+        "rightBags": 0,
+        "rightUnits": 8
+      },
+      "ask": "Fewer unit weights on this balance. Get a bag alone against unit weights, still balanced. How many unit weights does one bag weigh?",
+      "goal": "One bag balances 4 unit weights: half of each pan came off, so 2x = 8 gives x = 4.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#share-plus"
+        },
+        {
+          "do": "drag",
+          "target": "#L-group-1",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-group-1",
+          "to": "#table"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#L-bag-0",
+          "to": "#table"
+        }
+      ]
+    },
+    {
+      "params": {
+        "leftBags": 2,
+        "leftUnits": 3,
+        "rightBags": 0,
+        "rightUnits": 11
+      },
+      "ask": "Unit weights sit beside the bags now. Get a bag alone against unit weights, still balanced. How many unit weights does one bag weigh?",
+      "goal": "One bag balances 4 unit weights: 3 off each pan leaves 2x = 8, then half of each pan comes off, so x = 4.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#L-unit-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#L-unit-1",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#L-unit-2",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-unit-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-unit-1",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-unit-2",
+          "to": "#table",
+          "shot": "two-bags-eight"
+        },
+        {
+          "do": "click",
+          "target": "#share-plus"
+        },
+        {
+          "do": "drag",
+          "target": "#L-group-1",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-group-1",
+          "to": "#table"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#L-unit-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#L-unit-1",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#L-unit-2",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-unit-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-unit-1",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-unit-2",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#L-bag-1",
+          "to": "#table"
+        }
+      ]
+    },
+    {
+      "params": {
+        "leftBags": 3,
+        "leftUnits": 2,
+        "rightBags": 1,
+        "rightUnits": 8
+      },
+      "ask": "Bags on both pans now. Get a bag alone against unit weights, still balanced. How many unit weights does one bag weigh?",
+      "goal": "One bag balances 3 unit weights: a bag and 2 unit weights off each pan leave 2x = 6, then half of each pan, so x = 3.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#L-bag-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-bag-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#L-unit-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#L-unit-1",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-unit-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-unit-1",
+          "to": "#table",
+          "shot": "two-bags-six"
+        },
+        {
+          "do": "click",
+          "target": "#share-plus"
+        },
+        {
+          "do": "drag",
+          "target": "#L-group-1",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-group-1",
+          "to": "#table"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#L-bag-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-bag-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#L-unit-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#L-unit-1",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-unit-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-unit-1",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#L-bag-1",
+          "to": "#table"
+        }
+      ]
+    },
+    {
+      "params": {
+        "leftBags": 1,
+        "leftUnits": 11,
+        "rightBags": 3,
+        "rightUnits": 1
+      },
+      "ask": "A new balance, with bags and unit weights on both pans. Get a bag alone against unit weights, still balanced. How many unit weights does one bag weigh?",
+      "goal": "One bag alone on the right balances 5 unit weights: a bag and a unit weight off each pan leave 10 = 2x, then half of each pan, so x = 5.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#L-bag-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-bag-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-unit-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#L-unit-0",
+          "to": "#table",
+          "shot": "ten-two-bags"
+        },
+        {
+          "do": "click",
+          "target": "#share-plus"
+        },
+        {
+          "do": "drag",
+          "target": "#L-group-1",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-group-1",
+          "to": "#table"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#L-bag-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-bag-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-unit-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#L-unit-0",
+          "to": "#table"
+        },
+        {
+          "do": "drag",
+          "target": "#R-bag-1",
+          "to": "#table"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "6"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "experiment"
+    ],
+    "mechanism": "same change on both sides keeps it equal",
+    "summary": "The learner takes the same things off both pans of a balance until one bag stands alone, which shows that an equation stays true when both sides change the same way."
+  }
+}

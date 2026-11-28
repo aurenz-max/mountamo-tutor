@@ -1,0 +1,246 @@
+{
+  "id": "dissolve-race",
+  "title": "Dissolve Race",
+  "request": {
+    "topic": "Dissolving: what makes a solid dissolve faster",
+    "grade": "grade 5",
+    "objective": "Find by testing that sugar dissolves faster in hotter water, in stirred water and when it is crushed, and set up a fair test of one of these (5-PS1, 3-5-ETS1-3)."
+  },
+  "from": "claude-code (CANVAS_SUBSTITUTION_QUEUE CS-21, replaces mixing-and-dissolving factor tasks)",
+  "program": "program.tsx",
+  "polish": [
+    "Judge 11-22: serves grades 4-5, not 3-5.",
+    "Judge: the last tie problem hides the clocks, so it is solved from what the earlier problems showed and not by matching two numbers.",
+    "Judge: each glass keeps its sugar (cube or loose) on its shelf, dimmed, after Drop, so the finished screen shows what was set up.",
+    "Judge and blind player: the caption says what to drag and says the same amount of sugar; the heat track is labelled cold and hot.",
+    "Judge: problem 3 no longer rests on the term fair test.",
+    "Judge 11-22 (second read): with the clocks hidden both glasses emptied within a second and a wrong try looked like a tie. The race now runs slower with no clocks and stops when the first glass is empty, so the sugar left in the other glass stays on screen; the scene says which glass was first.",
+    "Judge: the middle heat stop is labelled warm."
+  ],
+  "problems": [
+    {
+      "params": {
+        "a": {
+          "heat": "cold",
+          "stir": false,
+          "form": "loose"
+        },
+        "task": "faster"
+      },
+      "ask": "Make the sugar in glass B be gone before the sugar in glass A.",
+      "goal": "Glass B dissolves faster than glass A: hotter water or a stirrer, with the sugar still loose.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#paddle",
+          "to": "#glass-b"
+        },
+        {
+          "do": "click",
+          "target": "#drop"
+        },
+        {
+          "do": "wait",
+          "ms": 3500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sugar-cube",
+          "to": "#glass-b"
+        },
+        {
+          "do": "click",
+          "target": "#drop"
+        },
+        {
+          "do": "wait",
+          "ms": 6000
+        }
+      ]
+    },
+    {
+      "params": {
+        "a": {
+          "heat": "warm",
+          "stir": false,
+          "form": "cube"
+        },
+        "b": {
+          "heat": "cold",
+          "stir": false,
+          "form": "cube"
+        },
+        "lock": [
+          "heat"
+        ],
+        "task": "same"
+      },
+      "ask": "Glass B has to stay cold. Make its sugar be gone at the same time as the sugar in glass A.",
+      "goal": "Glass B is as fast as glass A: cold water made up for by one thing, a stirrer or loose sugar, not both.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#paddle",
+          "to": "#glass-b"
+        },
+        {
+          "do": "click",
+          "target": "#drop"
+        },
+        {
+          "do": "wait",
+          "ms": 3500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#paddle",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#sugar-loose",
+          "to": "#glass-b"
+        },
+        {
+          "do": "click",
+          "target": "#drop"
+        },
+        {
+          "do": "wait",
+          "ms": 3500
+        }
+      ]
+    },
+    {
+      "params": {
+        "a": {
+          "heat": "cold",
+          "stir": false,
+          "form": "cube"
+        },
+        "b": {
+          "heat": "cold",
+          "stir": false,
+          "form": "cube"
+        },
+        "task": "fair",
+        "test": "form"
+      },
+      "ask": "Set up glass B to find out if loose sugar is gone sooner than a cube. Nothing else may help glass B.",
+      "goal": "Glass B has loose sugar and everything else the same as glass A: cold water, no stirrer.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sugar-loose",
+          "to": "#glass-b"
+        },
+        {
+          "do": "click",
+          "target": "#drop"
+        },
+        {
+          "do": "wait",
+          "ms": 6000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sugar-loose",
+          "to": "#glass-b"
+        },
+        {
+          "do": "drag",
+          "target": "#heat-knob",
+          "dx": 130,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#paddle",
+          "to": "#glass-b"
+        },
+        {
+          "do": "click",
+          "target": "#drop"
+        },
+        {
+          "do": "wait",
+          "ms": 6000
+        }
+      ]
+    },
+    {
+      "params": {
+        "a": {
+          "heat": "hot",
+          "stir": true,
+          "form": "cube"
+        },
+        "b": {
+          "heat": "cold",
+          "stir": false,
+          "form": "cube"
+        },
+        "lock": [
+          "stir"
+        ],
+        "task": "same",
+        "clocks": false
+      },
+      "ask": "Glass B has no stirrer. Make its sugar be gone at the same time as the sugar in glass A.",
+      "goal": "Glass B is as fast as glass A with no stirrer: hot water and loose sugar.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#heat-knob",
+          "dx": 130,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#sugar-loose",
+          "to": "#glass-b"
+        },
+        {
+          "do": "click",
+          "target": "#drop"
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#heat-knob",
+          "dx": 130,
+          "dy": 0
+        },
+        {
+          "do": "click",
+          "target": "#drop"
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": ["experiment"],
+    "mechanism": "dissolving rate and fair tests",
+    "grades": [
+      "4",
+      "5"
+    ],
+    "summary": "The learner sets the heat, a stirrer and cube or loose sugar on one glass and races it against another, which shows that heat, stirring and crushing each make sugar dissolve faster and how to test one of them fairly."
+  }
+}

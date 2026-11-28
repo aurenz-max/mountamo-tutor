@@ -1,0 +1,307 @@
+{
+  "id": "pulley-rig",
+  "title": "Crane Yard",
+  "request": {
+    "topic": "Pulleys: fixed pulleys turn the pull, crate pulleys share the load",
+    "grade": "grade 3",
+    "objective": "Build a pulley system so a person on the ground can lift a load: a fixed pulley changes the direction of the pull, each pulley that rides with the load adds rope strands that share the weight, and more strands mean more rope to pull"
+  },
+  "from": "replaces pulley-system-builder (CS-9, open build was OB-4)",
+  "program": "program.tsx",
+  "polish": [
+    "The Pull button and the can-pull card moved to the top right: the rope from the last beam pulley to the worker ran across the button.",
+    "The tray is labelled 'pulleys' and it and the wheels are outlined in sky blue: the user tried to grab the rope because the tray read as scenery.",
+    "With no beam pulley the rope is tied to the crate and lies slack along the ground to the worker, in place of a zigzag that read as a rope to pick up.",
+    "Check judges the rig, not the pull: a rig that would lift the crate is right without tapping Pull (user play 11-18).",
+    "With beam pulleys and none on the crate, the rope is tied to the crate top (it hung loose beside the crate when the pulley was on an outer hook, as if untied).",
+    "Serves grades 3-5 (was 1-5): the 10 m rope problem needs strands x lift and the one-pull problem a 1.5-brick share, too hard at age 6 (judge round 1).",
+    "Problem 5 crate is 8 bricks (was 6): four strands share it 2 each, a whole-brick share, so the one-pull problem asks for counting strands, not a 1.5-brick split (judge round 1 must).",
+    "A crate pulley with no beam pulley left to go over now drops its free end loose to the ground, in place of a rope end stopping under the beam that looked like a drawing fault (both blind players).",
+    "Crates over 6 bricks lay them 4 to a row so 8 bricks fit inside the crate.",
+    "The last pull counts as soon as the crate starts to rise: a Check tapped while the crate was still going up said not yet for a right rig (blind round 3)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "load": 2,
+        "strength": 2,
+        "pulleys": 2
+      },
+      "ask": "Help the worker on the ground lift the crate up to the flag.",
+      "goal": "A pulley hangs on the beam, so the rope goes up over it and the worker pulls down to lift the crate to the flag.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pulley-0",
+          "to": "#slot-f1"
+        },
+        {
+          "do": "click",
+          "target": "#pull"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pulley-0",
+          "to": "#slot-m0"
+        },
+        {
+          "do": "click",
+          "target": "#pull"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ]
+    },
+    {
+      "params": {
+        "load": 4,
+        "strength": 2,
+        "pulleys": 3
+      },
+      "ask": "This crate is too heavy for the worker to lift alone. Help the worker lift it up to the flag.",
+      "goal": "One pulley rides on the crate and one hangs on the beam: two strands hold the crate, so the worker pulls 2 bricks' worth for 4 bricks.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pulley-0",
+          "to": "#slot-f1"
+        },
+        {
+          "do": "drag",
+          "target": "#pulley-1",
+          "to": "#slot-m0"
+        },
+        {
+          "do": "click",
+          "target": "#pull"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pulley-0",
+          "to": "#slot-f0"
+        },
+        {
+          "do": "drag",
+          "target": "#pulley-1",
+          "to": "#slot-f1"
+        },
+        {
+          "do": "click",
+          "target": "#pull"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ]
+    },
+    {
+      "params": {
+        "load": 4,
+        "strength": 1,
+        "pulleys": 4
+      },
+      "ask": "This worker can pull only one brick's worth. Help the worker lift the crate up to the flag.",
+      "goal": "Two pulleys ride on the crate and two hang on the beam: four strands share 4 bricks, 1 brick's worth each.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pulley-0",
+          "to": "#slot-f1"
+        },
+        {
+          "do": "drag",
+          "target": "#pulley-1",
+          "to": "#slot-f2"
+        },
+        {
+          "do": "drag",
+          "target": "#pulley-2",
+          "to": "#slot-m0"
+        },
+        {
+          "do": "drag",
+          "target": "#pulley-3",
+          "to": "#slot-m1"
+        },
+        {
+          "do": "click",
+          "target": "#pull"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pulley-0",
+          "to": "#slot-f1"
+        },
+        {
+          "do": "drag",
+          "target": "#pulley-1",
+          "to": "#slot-m0"
+        },
+        {
+          "do": "click",
+          "target": "#pull"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ]
+    },
+    {
+      "params": {
+        "load": 4,
+        "strength": 2,
+        "pulleys": 4,
+        "liftM": 4,
+        "ropeM": 10
+      },
+      "ask": "The worker has only 10 m of rope. Lift the crate up to the flag.",
+      "goal": "Two strands hold the crate: 2 bricks' worth of pull and 2 x 4 = 8 m of rope, which fits in 10 m. Four strands would need 16 m.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pulley-0",
+          "to": "#slot-f1"
+        },
+        {
+          "do": "drag",
+          "target": "#pulley-1",
+          "to": "#slot-m0"
+        },
+        {
+          "do": "click",
+          "target": "#pull"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pulley-0",
+          "to": "#slot-f1"
+        },
+        {
+          "do": "drag",
+          "target": "#pulley-1",
+          "to": "#slot-f2"
+        },
+        {
+          "do": "drag",
+          "target": "#pulley-2",
+          "to": "#slot-m0"
+        },
+        {
+          "do": "drag",
+          "target": "#pulley-3",
+          "to": "#slot-m1"
+        },
+        {
+          "do": "click",
+          "target": "#pull"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ]
+    },
+    {
+      "params": {
+        "load": 8,
+        "strength": 2,
+        "pulleys": 4,
+        "pulls": 1
+      },
+      "ask": "You get one pull. Build the crane so the worker lifts the crate up to the flag.",
+      "goal": "Four strands share 8 bricks, 2 bricks worth each, which the worker can pull; two strands would need 4.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pulley-0",
+          "to": "#slot-f1"
+        },
+        {
+          "do": "drag",
+          "target": "#pulley-1",
+          "to": "#slot-f2"
+        },
+        {
+          "do": "drag",
+          "target": "#pulley-2",
+          "to": "#slot-m0"
+        },
+        {
+          "do": "drag",
+          "target": "#pulley-3",
+          "to": "#slot-m1"
+        },
+        {
+          "do": "click",
+          "target": "#pull"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pulley-0",
+          "to": "#slot-f1"
+        },
+        {
+          "do": "drag",
+          "target": "#pulley-1",
+          "to": "#slot-m0"
+        },
+        {
+          "do": "click",
+          "target": "#pull"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "pulleys share a load",
+    "grades": [
+      "3",
+      "4",
+      "5"
+    ],
+    "summary": "The learner builds a pulley rig by putting pulleys on a beam and on a crate, then pulls, which shows that a fixed pulley changes the direction of the pull and that pulleys riding on the load share its weight over more rope strands at the cost of pulling more rope."
+  }
+}

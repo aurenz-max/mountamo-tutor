@@ -1,0 +1,180 @@
+{
+  "id": "area-and-fence",
+  "title": "Garden Fence",
+  "rule": "Shapes with the same area can have different perimeters.",
+  "request": {
+    "topic": "Area and perimeter",
+    "grade": "grade 3",
+    "objective": "Recognize rectangles with the same area and different perimeters, and rectangles with the same perimeter and different areas (3.MD.D.8)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call), adapting patio-pavers: the child drags the garden's corner on a tile grid, as on the patio, but the tray holds a fixed number of tiles (or fence rails) and the ask fixes the depth, so one garden meets the goal and the said answer is the same whatever the child does.",
+    "The last garden is drawn small under the grid with no numbers, so the minimal pair (same tiles, new shape) is in view; the 'same tiles, same fence' misrule is computed from it (params.last), which is the previous problem's garden and key on problems 2, 3 and 5.",
+    "The fence is drawn on the garden's edge; rails and posts show only on the first problem and on the fence problem (where the rails come from the tray). No side lengths, no fence count and no tile count are printed.",
+    "Problem 4 fixes the fence instead of the tiles: the tray holds 16 rails, the other garden is the 2 by 6, and the child says the tiles. Problem 5 puts a shed in the corner, so 12 tiles make an L.",
+    "Eval 11-22 (blind rated problem 5 too-hard; judge: count the L fence): problem 5 draws rails and posts so the 18 units around the L can be counted, and its last garden is the 4 by 3 of problem 1 (same 12 tiles, 14 fence) instead of the 16-tile 4 by 4."
+  ],
+  "problems": [
+    {
+      "params": {
+        "fixed": "tiles",
+        "amount": 12,
+        "depth": 3,
+        "posts": true,
+        "startCols": 2,
+        "startRows": 2
+      },
+      "ask": "Use every tile in the tray to make a garden 3 rows deep. How many units of fence go around it?",
+      "goal": "The garden is 4 across and 3 down: 12 tiles, 14 units of fence.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#corner",
+          "to": "#pt-4-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#corner",
+          "to": "#pt-6-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "fixed": "tiles",
+        "amount": 12,
+        "depth": 2,
+        "startCols": 3,
+        "startRows": 3,
+        "last": {
+          "cols": 4,
+          "rows": 3
+        }
+      },
+      "ask": "Use the same tiles to make a garden 2 rows deep. How many units of fence go around it now?",
+      "goal": "The garden is 6 across and 2 down: 12 tiles, 16 units of fence.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#corner",
+          "to": "#pt-6-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#corner",
+          "to": "#pt-4-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "fixed": "tiles",
+        "amount": 12,
+        "depth": 1,
+        "startCols": 4,
+        "startRows": 2,
+        "last": {
+          "cols": 6,
+          "rows": 2
+        }
+      },
+      "ask": "Use the same tiles to make a garden only one row deep. How many units of fence go around it?",
+      "goal": "The garden is 12 across and 1 down: 12 tiles, 26 units of fence.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#corner",
+          "to": "#pt-12-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#corner",
+          "to": "#pt-6-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "fixed": "fence",
+        "amount": 16,
+        "depth": 4,
+        "startCols": 3,
+        "startRows": 2,
+        "last": {
+          "cols": 6,
+          "rows": 2
+        },
+        "lastLabel": "Other garden"
+      },
+      "ask": "These rails are the fence from the other garden. Use every rail to fence a garden 4 rows deep. How many tiles fit inside?",
+      "goal": "The garden is 4 across and 4 down: 16 units of fence, 16 tiles.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#corner",
+          "to": "#pt-4-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#corner",
+          "to": "#pt-6-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "fixed": "tiles",
+        "amount": 12,
+        "depth": 4,
+        "startCols": 6,
+        "startRows": 3,
+        "shed": {
+          "cols": 4,
+          "rows": 2
+        },
+        "last": {
+          "cols": 4,
+          "rows": 3
+        },
+        "posts": true
+      },
+      "ask": "A shed takes a corner of this yard. Use every tile to make a garden 4 rows deep. How many units of fence go around the garden?",
+      "goal": "The garden is an L, 5 across and 4 down with the shed's corner out: 12 tiles, 18 units of fence.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#corner",
+          "to": "#pt-5-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#corner",
+          "to": "#pt-4-4"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "measure"
+    ],
+    "mechanism": "same area, different perimeters",
+    "summary": "The learner arranges the same tiles into gardens of different depths and counts the fence, which shows that equal areas can have different perimeters."
+  }
+}

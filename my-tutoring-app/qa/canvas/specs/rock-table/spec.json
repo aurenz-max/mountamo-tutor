@@ -1,0 +1,527 @@
+{
+ "id": "rock-table",
+ "title": "Rock Table",
+ "request": {
+  "topic": "Sorting rocks and soil by what you can see and feel",
+  "grade": "kindergarten",
+  "objective": "Sort rocks and soils into groups by one property you can see or feel (color, size or texture), keeping the other properties from deciding the group. (SCI003-02-A)"
+ },
+ "from": "qa/curriculum-design-review/science-k-2026-11-10/panel.json SCI003-02-A",
+ "program": "program.tsx",
+ "polish": [
+  "Eval heal 11-15: the Panel gets the house title and one how-to-operate caption (it had neither); the caption names the magnifier only on problems that have one.",
+  "Eval heal 11-15: trays 26px shorter and tray rows 104 apart (was 118), so the stage with its new caption stays under 640px tall."
+ ],
+ "problems": [
+  {
+   "params": {
+    "rule": "color",
+    "trays": [
+     "light",
+     "dark"
+    ],
+    "magnifier": false,
+    "samples": [
+     {
+      "id": 1,
+      "kind": "rock",
+      "color": "light",
+      "size": "big",
+      "texture": "smooth"
+     },
+     {
+      "id": 2,
+      "kind": "rock",
+      "color": "dark",
+      "size": "big",
+      "texture": "smooth"
+     },
+     {
+      "id": 3,
+      "kind": "rock",
+      "color": "dark",
+      "size": "big",
+      "texture": "smooth"
+     },
+     {
+      "id": 4,
+      "kind": "rock",
+      "color": "light",
+      "size": "big",
+      "texture": "smooth"
+     }
+    ]
+   },
+   "ask": "Sort the rocks by their color.",
+   "goal": "Rocks 1 and 4 (light) are in the tray with the light chip; rocks 2 and 3 (dark) are in the tray with the dark chip. All four are the same size and smooth, so only color can decide.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#s-1",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-4",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-2",
+     "to": "#tray-2"
+    },
+    {
+     "do": "drag",
+     "target": "#s-3",
+     "to": "#tray-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#s-1",
+     "to": "#tray-2"
+    },
+    {
+     "do": "drag",
+     "target": "#s-4",
+     "to": "#tray-2"
+    },
+    {
+     "do": "drag",
+     "target": "#s-2",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-3",
+     "to": "#tray-1"
+    }
+   ]
+  },
+  {
+   "params": {
+    "rule": "size",
+    "trays": [
+     "big",
+     "small"
+    ],
+    "magnifier": false,
+    "samples": [
+     {
+      "id": 1,
+      "kind": "rock",
+      "color": "light",
+      "size": "small",
+      "texture": "rough"
+     },
+     {
+      "id": 2,
+      "kind": "rock",
+      "color": "dark",
+      "size": "big",
+      "texture": "rough"
+     },
+     {
+      "id": 3,
+      "kind": "rock",
+      "color": "light",
+      "size": "big",
+      "texture": "rough"
+     },
+     {
+      "id": 4,
+      "kind": "rock",
+      "color": "dark",
+      "size": "small",
+      "texture": "rough"
+     }
+    ]
+   },
+   "ask": "Sort the rocks by their size.",
+   "goal": "Rocks 2 and 3 (big) are in the tray with the big outline; rocks 1 and 4 (small) are in the tray with the small outline. Each tray holds one light and one dark rock, so color did not decide.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#s-2",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-3",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-1",
+     "to": "#tray-2"
+    },
+    {
+     "do": "drag",
+     "target": "#s-4",
+     "to": "#tray-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#s-1",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-3",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-2",
+     "to": "#tray-2"
+    },
+    {
+     "do": "drag",
+     "target": "#s-4",
+     "to": "#tray-2"
+    }
+   ]
+  },
+  {
+   "params": {
+    "rule": "texture",
+    "trays": [
+     "rough",
+     "smooth"
+    ],
+    "magnifier": true,
+    "samples": [
+     {
+      "id": 1,
+      "kind": "rock",
+      "color": "dark",
+      "size": "big",
+      "texture": "smooth"
+     },
+     {
+      "id": 2,
+      "kind": "rock",
+      "color": "light",
+      "size": "big",
+      "texture": "rough"
+     },
+     {
+      "id": 3,
+      "kind": "rock",
+      "color": "dark",
+      "size": "small",
+      "texture": "rough"
+     },
+     {
+      "id": 4,
+      "kind": "rock",
+      "color": "light",
+      "size": "small",
+      "texture": "smooth"
+     }
+    ]
+   },
+   "ask": "Sort the rocks by how they feel: bumpy or smooth.",
+   "goal": "Rocks 2 and 3 (bumpy) are in the tray with the bumpy outline; rocks 1 and 4 (smooth) are in the tray with the smooth outline. Each tray holds a big and a small rock and a light and a dark rock, so neither size nor color decided.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#magnifier",
+     "to": "#s-3",
+     "shot": "look-bumpy"
+    },
+    {
+     "do": "drag",
+     "target": "#magnifier",
+     "to": "#s-1",
+     "shot": "look-smooth"
+    },
+    {
+     "do": "drag",
+     "target": "#magnifier",
+     "to": "#lens-park"
+    },
+    {
+     "do": "drag",
+     "target": "#s-2",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-3",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-1",
+     "to": "#tray-2"
+    },
+    {
+     "do": "drag",
+     "target": "#s-4",
+     "to": "#tray-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#s-1",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-3",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-2",
+     "to": "#tray-2"
+    },
+    {
+     "do": "drag",
+     "target": "#s-4",
+     "to": "#tray-2"
+    }
+   ]
+  },
+  {
+   "params": {
+    "rule": "texture",
+    "trays": [
+     "rough",
+     "smooth"
+    ],
+    "magnifier": true,
+    "samples": [
+     {
+      "id": 1,
+      "kind": "sand",
+      "color": "light"
+     },
+     {
+      "id": 2,
+      "kind": "clay",
+      "color": "dark"
+     },
+     {
+      "id": 3,
+      "kind": "clay",
+      "color": "light"
+     },
+     {
+      "id": 4,
+      "kind": "sand",
+      "color": "dark"
+     }
+    ]
+   },
+   "ask": "Sort the soils by how they would feel. Use the magnifier to look closer.",
+   "goal": "Piles 1 and 4 (sand: separate grains) are in the tray with the grain cluster; piles 2 and 3 (clay: smooth) are in the tray with the smooth smear. Each tray holds a light and a darker brown pile, so color did not decide.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#magnifier",
+     "to": "#s-1",
+     "shot": "look-sand"
+    },
+    {
+     "do": "drag",
+     "target": "#magnifier",
+     "to": "#s-3",
+     "shot": "look-clay"
+    },
+    {
+     "do": "drag",
+     "target": "#magnifier",
+     "to": "#lens-park"
+    },
+    {
+     "do": "drag",
+     "target": "#s-1",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-4",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-2",
+     "to": "#tray-2"
+    },
+    {
+     "do": "drag",
+     "target": "#s-3",
+     "to": "#tray-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#s-1",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-3",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-2",
+     "to": "#tray-2"
+    },
+    {
+     "do": "drag",
+     "target": "#s-4",
+     "to": "#tray-2"
+    }
+   ]
+  },
+  {
+   "params": {
+    "rule": "texture",
+    "trays": [
+     "rough",
+     "smooth"
+    ],
+    "magnifier": true,
+    "ruleIcons": false,
+    "examples": [
+     {
+      "tray": 0,
+      "kind": "rock",
+      "color": "red",
+      "size": "small",
+      "texture": "rough"
+     },
+     {
+      "tray": 1,
+      "kind": "rock",
+      "color": "red",
+      "size": "small",
+      "texture": "smooth"
+     }
+    ],
+    "samples": [
+     {
+      "id": 1,
+      "kind": "rock",
+      "color": "dark",
+      "size": "big",
+      "texture": "rough"
+     },
+     {
+      "id": 2,
+      "kind": "rock",
+      "color": "dark",
+      "size": "small",
+      "texture": "smooth"
+     },
+     {
+      "id": 3,
+      "kind": "rock",
+      "color": "light",
+      "size": "big",
+      "texture": "smooth"
+     },
+     {
+      "id": 4,
+      "kind": "rock",
+      "color": "light",
+      "size": "small",
+      "texture": "rough"
+     },
+     {
+      "id": 5,
+      "kind": "rock",
+      "color": "dark",
+      "size": "big",
+      "texture": "smooth"
+     }
+    ]
+   },
+   "ask": "Each tray already has one rock in it. Sort the other rocks to go with them.",
+   "goal": "Rocks 1 and 4 (bumpy) are with the small bumpy red rock; rocks 2, 3 and 5 (smooth) are with the small smooth red rock. The two rocks already in the trays differ only in how they feel, so that is the rule; size and color are mixed in both trays.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#magnifier",
+     "to": "#example-1",
+     "shot": "look-example"
+    },
+    {
+     "do": "drag",
+     "target": "#magnifier",
+     "to": "#lens-park"
+    },
+    {
+     "do": "drag",
+     "target": "#s-1",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-4",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-2",
+     "to": "#tray-2"
+    },
+    {
+     "do": "drag",
+     "target": "#s-3",
+     "to": "#tray-2"
+    },
+    {
+     "do": "drag",
+     "target": "#s-5",
+     "to": "#tray-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#s-1",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-3",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-5",
+     "to": "#tray-1"
+    },
+    {
+     "do": "drag",
+     "target": "#s-2",
+     "to": "#tray-2"
+    },
+    {
+     "do": "drag",
+     "target": "#s-4",
+     "to": "#tray-2"
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "subject": "SCIENCE",
+  "action": ["sort"],
+  "mechanism": "classifying by an observable property",
+  "grades": [
+   "K"
+  ],
+  "summary": "The learner sorts rocks and soils into groups by one property they can see or feel (colour, size or texture), which shows they can classify materials by an observable property."
+ }
+}

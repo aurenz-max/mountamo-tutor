@@ -1,0 +1,111 @@
+{
+  "id": "earths-across",
+  "title": "How Big Is It?",
+  "request": {
+    "topic": "How big Jupiter, Saturn and the Sun are compared with Earth",
+    "grade": "grade 2",
+    "objective": "Measure the giant planets and the Sun with a smaller thing as the unit: about 11 Earths fit across Jupiter, about 21 Earths reach across Saturn's rings from tip to tip, and about 10 Jupiters fit across the Sun"
+  },
+  "from": "solar system for young learners (USER 11-21): the user's son loves Jupiter, Saturn and the rings; scale-comparator states ratios, this canvas has the child measure them",
+  "program": "program.tsx",
+  "polish": [
+    "The planet's name moved to the top-left corner: centred at the top it sat on Jupiter's edge.",
+    "Saturn rings drawn with their outer edge on the dashed lines (rx inset by half the stroke), so a child counting from tip to tip as drawn makes 21, not 22 (judge)",
+    "Problem 3 ask says reach across, not fit across, since 10 Jupiters run a little past the Sun and fit pointed a careful child at 9 (judge round 2)",
+    "Eval heal 11-22 (round-3 judge): Saturn rings 21.0 Earths across (was 21.4), so a row of 21 meets both dashed lines; 22 ran 16px past while 21 fell 10px short"
+  ],
+  "problems": [
+    {
+      "params": {
+        "big": "jupiter",
+        "unit": "earth",
+        "misrules": []
+      },
+      "ask": "How many Earths fit across Jupiter? Make the row of Earths as wide as Jupiter.",
+      "goal": "11 Earths, reaching from Jupiter's left edge to its right edge.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#row-end",
+          "to": "#mark-11"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#row-end",
+          "to": "#mark-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "big": "saturn",
+        "unit": "earth",
+        "misrules": [
+          {
+            "says": 9,
+            "because": "measured only Saturn's ball, not its rings"
+          }
+        ]
+      },
+      "ask": "How many Earths reach across Saturn's rings, from one tip to the other? Make the row.",
+      "goal": "21 Earths, from the left tip of the rings to the right tip, not just across Saturn's ball (9).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#row-end",
+          "to": "#mark-21"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#row-end",
+          "to": "#mark-9"
+        }
+      ]
+    },
+    {
+      "params": {
+        "big": "sun",
+        "unit": "jupiter",
+        "misrules": [
+          {
+            "says": 2,
+            "because": "thinks the Sun is about as big as Jupiter because both look like balls in pictures"
+          }
+        ]
+      },
+      "ask": "Now Jupiter is the small one. About how many Jupiters reach across the Sun? Make the row.",
+      "goal": "10 Jupiters across the Sun: the Sun is far bigger than even the biggest planet.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#row-end",
+          "to": "#mark-10"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#row-end",
+          "to": "#mark-2"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "measure"
+    ],
+    "mechanism": "relative size of planets and the Sun",
+    "grades": [
+      "1",
+      "2",
+      "3"
+    ],
+    "summary": "The learner stretches a row of Earths across Jupiter and across Saturn's rings, and a row of Jupiters across the Sun, which shows how much bigger the giant planets are than Earth (about 11 Earths across Jupiter) and how much bigger the Sun is than Jupiter (about 10 Jupiters across)."
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "id": "times-a-whole",
+  "title": "Jump Line",
+  "rule": "Multiplying a fraction by a whole number counts more of the same part: three jumps of two fifths land on six fifths, and the parts stay fifths.",
+  "request": {
+    "topic": "Multiplying a fraction by a whole number",
+    "grade": "grade 4",
+    "objective": "Multiply a fraction by a whole number as repeated jumps of the same fraction on a number line: make the jumps, say where they land as a fraction of one, and see that the parts keep their size (4.NF.B.4)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md 1.11): one rule over six problems.",
+    "Only the whole numbers are written on the line; no tick carries a fraction label and the stepper prints no count, so the child counts jumps and spaces.",
+    "The jump size is drawn on the start screen as a 'one jump' card at the line's own scale, over its own small spaces.",
+    "The program computes and filters the misrules: multiplying the bottom number too (6/15 for 3 x 2/5), naming one jump (2/5); on the transfer, naming the landing (2) or counting spaces (6) instead of jumps.",
+    "A landing on a whole number is keyed as that whole number (4 x 1/2 is 2, said 'two'): the line writes 2 at that point. A whole-number key takes no fraction forms, so 'four halves' is not accepted (canvasSpoken adds equal fractions to fraction keys only, 11-15).",
+    "Problems 3 and 4 are the minimal pair: the same fourths line and three jumps; only the jump size differs.",
+    "The plus button dims when the next jump would pass the end of the line.",
+    "canvas-eval 11-22 judge (round 1): problem 5 (four jumps of a half) landed on the written 2 and was keyed as the whole number 2, so the said answer refused four halves, the fraction-of-one form the rule teaches (canvasSpoken adds no fraction forms to a whole key). Problem 5 is now five jumps of a half, landing at 5/2 (five halves, or two and one half), still on the halves line. A whole-number landing that takes both forms needs a canvasSpoken change, left to the main session."
+  ],
+  "problems": [
+    {
+      "params": {
+        "unit": 3,
+        "jump": 1,
+        "n": 2,
+        "wholes": 2,
+        "say": "land"
+      },
+      "ask": "Make two jumps of a third. Where do the jumps land?",
+      "goal": "Two jumps of one third land on 2/3.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        },
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "unit": 5,
+        "jump": 2,
+        "n": 3,
+        "wholes": 2,
+        "say": "land"
+      },
+      "ask": "Make three jumps of two fifths. Where do the jumps land?",
+      "goal": "Three jumps of 2/5 land on 6/5: the parts stay fifths.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        },
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        },
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        },
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "unit": 4,
+        "jump": 1,
+        "n": 3,
+        "wholes": 2,
+        "say": "land"
+      },
+      "ask": "Make three jumps of a fourth. Where do the jumps land?",
+      "goal": "Three jumps of 1/4 land on 3/4.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        },
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        },
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "unit": 4,
+        "jump": 2,
+        "n": 3,
+        "wholes": 2,
+        "say": "land"
+      },
+      "ask": "Now each jump is two fourths. Make three jumps. Where do they land?",
+      "goal": "Three jumps of 2/4 land on 6/4: twice as far as three jumps of 1/4, and the parts stay fourths.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        },
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        },
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        },
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "unit": 2,
+        "jump": 1,
+        "n": 5,
+        "wholes": 3,
+        "say": "land"
+      },
+      "ask": "Make five jumps of a half. Where do the jumps land?",
+      "goal": "Five jumps of 1/2 land on 5/2 (five halves, two and one half).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        },
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        },
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        },
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        },
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "unit": 3,
+        "jump": 2,
+        "n": 3,
+        "wholes": 3,
+        "say": "count"
+      },
+      "ask": "Each jump is two thirds. How many jumps does it take to land on 2?",
+      "goal": "Three jumps of 2/3 land on 2 (six thirds).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        },
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        },
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        },
+        {
+          "do": "click",
+          "target": "#jumps-plus"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "4"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "count"
+    ],
+    "mechanism": "whole times fraction repeats the same part",
+    "summary": "The learner makes repeated jumps of the same fraction on a number line, which shows that multiplying a fraction by a whole number counts more parts of the same size."
+  }
+}

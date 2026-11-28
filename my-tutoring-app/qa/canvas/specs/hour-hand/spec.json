@@ -1,0 +1,371 @@
+{
+ "id": "hour-hand",
+ "title": "Turn the Clock",
+ "rule": "The hour is the number the short hand has passed.",
+ "request": {
+  "topic": "Telling time to the hour and half hour on an analog clock",
+  "grade": "grade 1",
+  "objective": "Tell the hour on an analog clock by the number the short hand has passed, not the number it is nearest, while turning the long hand and watching the short hand move with it (1.MD.B.3)."
+ },
+ "program": "program.tsx",
+ "polish": [
+  "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 4, 1.MD.B.3).",
+  "Principle 7: the child turns the long hand (drag its knob, or tap an arrow for five minutes) and the short hand moves with it; the goal is the clock showing the target time, so no single tap meets it.",
+  "The ask names only where the long hand goes (a whole turn, the 6, the 10, past the 12 to the 2, the 8), never the hour. No digital readout and no hour printed anywhere.",
+  "The program computes the misrules from the target time: the number the short hand is nearest or heading to (the record's misrule), the number the long hand points to, and, just after the hour, the number before the one passed. Each is filtered against the key and the others.",
+  "Problems 3 and 4 are the minimal pair (4:50 then 5:10): the short hand sits by the 5 in both; only which side of it changes the hour.",
+  "The record's order (4:00, 4:30, 4:50, 5:10) gives the key four three times in a row, which the gate refuses: the first problem is 3:00 instead, and a case that looks different (11:40, short hand by the 12) is added before the transfer.",
+  "Transfer: an old clock with no long hand sits beside the child's clock; the child sets their clock to about the same time (within five minutes) and names the hour. The ask cannot describe this target in words without naming the hour, so the old clock is the description.",
+  "Judge round 1 (must): problem 6 started at 6:20 and needed the two short hands lined up within 5 minutes after ~18 taps. It now starts at 7:05 (about 9 taps) and accepts 7:35 to 7:55 (param early: 15), the rule itself: past the 7, in the last half before the 8. The 8:00 miss is still refused.",
+  "Judge round 2 (must): problem 6's old clock now shows 7:40 (was 7:50), so its short hand is visibly short of the 8 and the 8:00 miss looks different; the goal accepts 7:25 to 7:45 (early 15)."
+ ],
+ "problems": [
+  {
+   "params": {
+    "start": "2:00",
+    "target": "3:00"
+   },
+   "ask": "Turn the long hand forward one whole turn, back to the 12. What hour is it now?",
+   "goal": "The clock shows 3:00: the long hand went once round and the short hand moved from the 2 to the 3. The hour is three.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-3"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-6"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-9"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-12"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-9"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-6"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-3"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-12"
+    }
+   ]
+  },
+  {
+   "params": {
+    "start": "4:00",
+    "target": "4:30"
+   },
+   "ask": "Turn the long hand forward to the 6. What hour is it now?",
+   "goal": "The clock shows 4:30: the short hand is halfway from the 4 to the 5 and has passed only the 4. The hour is four.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    }
+   ]
+  },
+  {
+   "params": {
+    "start": "4:20",
+    "target": "4:50"
+   },
+   "ask": "Turn the long hand forward to the 10. What hour is it now?",
+   "goal": "The clock shows 4:50: the short hand is close to the 5 but has not reached it; it has passed the 4. The hour is four.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    }
+   ]
+  },
+  {
+   "params": {
+    "start": "4:40",
+    "target": "5:10"
+   },
+   "ask": "Turn the long hand forward, past the 12, on to the 2. What hour is it now?",
+   "goal": "The clock shows 5:10: the short hand is close to the 5 and has just passed it. The hour is five.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-11"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#back"
+    },
+    {
+     "do": "click",
+     "target": "#back"
+    },
+    {
+     "do": "click",
+     "target": "#back"
+    },
+    {
+     "do": "click",
+     "target": "#back"
+    },
+    {
+     "do": "click",
+     "target": "#back"
+    },
+    {
+     "do": "click",
+     "target": "#back"
+    }
+   ]
+  },
+  {
+   "params": {
+    "start": "11:00",
+    "target": "11:40"
+   },
+   "ask": "Turn the long hand forward to the 8. What hour is it now?",
+   "goal": "The clock shows 11:40: the short hand is nearer the 12 but has passed only the 11. The hour is eleven.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-3"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-6"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-8"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-3"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-6"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-9"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-12"
+    }
+   ]
+  },
+  {
+   "params": {
+    "start": "7:05",
+    "target": "7:40",
+    "oldClock": true,
+    "early": 15
+   },
+   "ask": "The old clock has lost its long hand. Set your clock to about the same time. What hour is it?",
+   "goal": "Your clock shows 7:25 to 7:45: like the old clock, the short hand has passed the 7 and is past halfway to the 8 but clearly short of it. The hour is seven.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-4"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-7",
+     "shot": "past-half"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-8"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-4"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-7"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-10"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-12"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+  "id": "piston-crank",
+  "title": "Engine Shed",
+  "request": {
+    "topic": "Engines: a piston's push, joined to a wheel off its centre, makes the wheel turn",
+    "grade": "grade 2",
+    "objective": "An engine's piston pushes back and forth. Joined to a wheel away from its centre the push turns the wheel; joined at the centre it turns nothing; joined farther out it turns a heavier load, but the piston must travel farther."
+  },
+  "from": "Digger Works series (engine, gears, oil, arm, bucket edge), written by Claude Code",
+  "polish": [
+    "Problem 4: bottom engine cylinder short -> mid, the cylinder the child saw jam at the rim in problem 3, so the no-test problem transfers a seen rule instead of a new cylinder (judge round 1 must). Goal accepts near or far for the fan; rim/rim miss still refused."
+  ],
+  "problems": [
+    {
+      "params": {
+        "engines": [
+          {
+            "machine": "fan",
+            "cylinder": "long"
+          }
+        ],
+        "holes": [
+          "centre",
+          "near",
+          "rim"
+        ],
+        "testRun": true
+      },
+      "ask": "Join the rod to the wheel so the engine turns the fan. Tap the piston to fire the engine.",
+      "goal": "The pin is in the hole nearest the centre or the hole at the rim: a push off the centre turns the wheel, and the fan (load 1) needs distance 1 or more. At the centre (distance 0) the push turns nothing.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-1",
+          "to": "#hole-1-near"
+        },
+        {
+          "do": "click",
+          "target": "#piston-1"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-1",
+          "to": "#hole-1-centre"
+        },
+        {
+          "do": "click",
+          "target": "#piston-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "engines": [
+          {
+            "machine": "crusher",
+            "cylinder": "long"
+          }
+        ],
+        "holes": [
+          "centre",
+          "near",
+          "far",
+          "rim"
+        ],
+        "testRun": true
+      },
+      "ask": "This engine has a heavy rock crusher to turn. Join the rod where the engine can turn it.",
+      "goal": "The pin is in the hole at the rim: the rock crusher (load 3) needs distance 3, and the long cylinder allows the travel of 6 that needs. Near the centre (distance 1) the wheel only rocks.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-1",
+          "to": "#hole-1-rim"
+        },
+        {
+          "do": "click",
+          "target": "#piston-1"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-1",
+          "to": "#hole-1-near"
+        },
+        {
+          "do": "click",
+          "target": "#piston-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        }
+      ]
+    },
+    {
+      "params": {
+        "engines": [
+          {
+            "machine": "saw",
+            "cylinder": "mid"
+          }
+        ],
+        "holes": [
+          "near",
+          "far",
+          "rim"
+        ],
+        "testRun": true
+      },
+      "ask": "A new engine and a saw. Join the rod so the engine turns the saw.",
+      "goal": "The pin is in the hole halfway out: the saw (load 2) needs distance 2, which takes a piston travel of 4, all this cylinder allows. At the rim the piston would need to travel 6 and hits the end of the cylinder; nearest the centre is too weak.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-1",
+          "to": "#hole-1-far"
+        },
+        {
+          "do": "click",
+          "target": "#piston-1"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-1",
+          "to": "#hole-1-rim"
+        },
+        {
+          "do": "click",
+          "target": "#piston-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        }
+      ]
+    },
+    {
+      "params": {
+        "engines": [
+          {
+            "machine": "crusher",
+            "cylinder": "long"
+          },
+          {
+            "machine": "fan",
+            "cylinder": "mid"
+          }
+        ],
+        "holes": [
+          "near",
+          "far",
+          "rim"
+        ],
+        "testRun": false
+      },
+      "ask": "No test run this time. Join each rod so both engines turn their machines.",
+      "goal": "The top pin is at the rim (the crusher needs distance 3; the long cylinder allows travel 6) and the bottom pin is nearest the centre or halfway out (the fan needs distance 1; the middle-length cylinder, the one that jammed at the rim in problem 3, allows travel 4). The rim is not the best hole for every engine.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-1",
+          "to": "#hole-1-rim"
+        },
+        {
+          "do": "drag",
+          "target": "#pin-2",
+          "to": "#hole-2-near"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-1",
+          "to": "#hole-1-rim"
+        },
+        {
+          "do": "drag",
+          "target": "#pin-2",
+          "to": "#hole-2-rim"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "2"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose",
+      "experiment"
+    ],
+    "mechanism": "off-centre crank turns a wheel",
+    "summary": "The learner joins a piston rod to a hole on a flywheel and fires the engine, which shows that a push joined off the centre turns the wheel and farther out turns a heavier load."
+  }
+}

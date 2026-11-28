@@ -1,0 +1,356 @@
+{
+ "id": "picture-web",
+ "title": "Picture Web",
+ "request": {
+  "topic": "Word webs: things that belong to one topic",
+  "grade": "kindergarten",
+  "objective": "Build a web of 3-4 pictures that belong to one topic and leave out the pictures that do not; when the topic is not named, put the topic that fits in the centre. (LA005-03-F)"
+ },
+ "from": "qa/curriculum-coverage/la-k/audit.json family VO10",
+ "program": "program.tsx",
+ "polish": [
+  "The places equal the members, so filling the last place with whatever is left is a move the child can make (the record's 'full means done' miss)",
+  "Eval heal 11-15: the web moved down 14px and the top place of a three-place web up 16px, so the top place no longer touches the centre circle."
+ ],
+ "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": ["sort"],
+  "mechanism": "grouping words by category",
+  "grades": [
+   "K"
+  ],
+  "summary": "The child drags pictures into a word web around a topic (farm, pets, the sea) to group the things that belong and leave out the ones that do not, including look-alikes and things only seen nearby, and picks the topic for the centre when it is not named, which shows sorting words into categories and building thematic word webs."
+ },
+ "problems": [
+  {
+   "params": {
+    "center": {
+     "pic": "🌾",
+     "name": "farm",
+     "label": "farm"
+    },
+    "slots": 3,
+    "cards": [
+     {
+      "id": "pig",
+      "pic": "🐖",
+      "name": "pig"
+     },
+     {
+      "id": "rocket",
+      "pic": "🚀",
+      "name": "rocket"
+     },
+     {
+      "id": "cow",
+      "pic": "🐄",
+      "name": "cow"
+     },
+     {
+      "id": "hen",
+      "pic": "🐔",
+      "name": "hen"
+     }
+    ],
+    "members": [
+     "cow",
+     "pig",
+     "hen"
+    ]
+   },
+   "ask": "Make a farm web. Put in the things that belong on a farm.",
+   "goal": "Cow, pig and hen around the farm; the rocket stays out.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-cow",
+     "to": "#place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#card-pig",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-hen",
+     "to": "#place-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-cow",
+     "to": "#place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#card-pig",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-rocket",
+     "to": "#place-2"
+    }
+   ]
+  },
+  {
+   "params": {
+    "center": {
+     "pic": "🏠",
+     "name": "pets",
+     "label": "pets"
+    },
+    "slots": 3,
+    "cards": [
+     {
+      "id": "wolf",
+      "pic": "🐺",
+      "name": "wolf"
+     },
+     {
+      "id": "cat",
+      "pic": "🐈",
+      "name": "cat"
+     },
+     {
+      "id": "fish",
+      "pic": "🐠",
+      "name": "goldfish"
+     },
+     {
+      "id": "dog",
+      "pic": "🐕",
+      "name": "dog"
+     }
+    ],
+    "members": [
+     "dog",
+     "cat",
+     "fish"
+    ]
+   },
+   "ask": "Make a pets web. Put in the animals that can be pets at home.",
+   "goal": "Dog, cat and goldfish; the wolf (looks like the dog) stays out.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-dog",
+     "to": "#place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#card-cat",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-fish",
+     "to": "#place-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-wolf",
+     "to": "#place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#card-cat",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-fish",
+     "to": "#place-2"
+    }
+   ]
+  },
+  {
+   "params": {
+    "center": {
+     "pic": "🌊",
+     "name": "sea animals",
+     "label": "sea"
+    },
+    "slots": 4,
+    "cards": [
+     {
+      "id": "crab",
+      "pic": "🦀",
+      "name": "crab"
+     },
+     {
+      "id": "umbrella",
+      "pic": "⛱️",
+      "name": "beach umbrella"
+     },
+     {
+      "id": "whale",
+      "pic": "🐳",
+      "name": "whale"
+     },
+     {
+      "id": "cow",
+      "pic": "🐄",
+      "name": "cow"
+     },
+     {
+      "id": "octopus",
+      "pic": "🐙",
+      "name": "octopus"
+     },
+     {
+      "id": "fish",
+      "pic": "🐟",
+      "name": "fish"
+     }
+    ],
+    "members": [
+     "octopus",
+     "whale",
+     "crab",
+     "fish"
+    ]
+   },
+   "ask": "Make a web of animals that live in the sea.",
+   "goal": "Octopus, whale, crab and fish; the beach umbrella (seen at the sea) and the cow stay out.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-octopus",
+     "to": "#place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#card-whale",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-crab",
+     "to": "#place-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-fish",
+     "to": "#place-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-octopus",
+     "to": "#place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#card-whale",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-crab",
+     "to": "#place-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-umbrella",
+     "to": "#place-3"
+    }
+   ]
+  },
+  {
+   "params": {
+    "center": null,
+    "slots": 3,
+    "cards": [
+     {
+      "id": "pencil",
+      "pic": "✏️",
+      "name": "pencil"
+     },
+     {
+      "id": "beach",
+      "pic": "🏖️",
+      "name": "beach"
+     },
+     {
+      "id": "bag",
+      "pic": "🎒",
+      "name": "school bag"
+     },
+     {
+      "id": "shell",
+      "pic": "🐚",
+      "name": "shell"
+     },
+     {
+      "id": "books",
+      "pic": "📚",
+      "name": "books"
+     },
+     {
+      "id": "school",
+      "pic": "🏫",
+      "name": "school"
+     }
+    ],
+    "members": [
+     "pencil",
+     "bag",
+     "books"
+    ],
+    "topic": "school"
+   },
+   "ask": "Make a web of things that go together, with the place they all belong in the middle.",
+   "goal": "School in the centre with pencil, school bag and books; the beach and the shell stay out.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-pencil",
+     "to": "#place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#card-bag",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-books",
+     "to": "#place-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-school",
+     "to": "#place-c"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-pencil",
+     "to": "#place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#card-bag",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-books",
+     "to": "#place-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-beach",
+     "to": "#place-c"
+    }
+   ]
+  }
+ ]
+}

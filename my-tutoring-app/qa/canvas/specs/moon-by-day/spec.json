@@ -1,0 +1,42 @@
+{
+ "id": "moon-by-day",
+ "title": "Sun and Moon Sky",
+ "request": {
+  "topic": "The Moon in the day sky",
+  "grade": "grade 1",
+  "objective": "Show that the Moon can be seen in the daytime sky as well as at night, while the stars show only when the sky is dark (SCI003-02-b, SCI003-04-a)"
+ },
+ "from": "qa/curriculum-design-review/science-g1-2026-11-10 SCI003-02-b: the sort puts the Moon with night only; this canvas draws the Moon up in a day sky",
+ "program": "program.tsx",
+ "polish": [],
+ "problems": [
+  {
+   "params": { "sunAt": -15, "moonAt": 120, "want": "dayMoon" },
+   "ask": "It is night and the Moon is up. Make it daytime, with the Moon still in the sky.",
+   "goal": "The Sun is up (8 degrees or more above the edge) and the Moon is still above the ground: the Moon does not have to go away in the day.",
+   "proof": [ { "do": "drag", "target": "#sun", "to": "#spot-40" } ],
+   "miss": [ { "do": "drag", "target": "#sun", "to": "#spot-40" }, { "do": "drag", "target": "#moon", "to": "#spot-200" } ]
+  },
+  {
+   "params": { "sunAt": 90, "moonAt": 200, "want": "dayMoon" },
+   "ask": "It is the middle of the day. Put the Moon where you could see it today.",
+   "goal": "The Moon is above the ground while the Sun is still up: a day sky with the Moon in it.",
+   "proof": [ { "do": "drag", "target": "#moon", "to": "#spot-140" } ],
+   "miss": [ { "do": "drag", "target": "#sun", "to": "#spot--15" }, { "do": "drag", "target": "#moon", "to": "#spot-140" } ]
+  },
+  {
+   "params": { "sunAt": 90, "moonAt": 50, "want": "nightMoon" },
+   "ask": "The Moon is in the day sky. Make the sky show the Moon and the stars together.",
+   "goal": "The Sun is under the ground (5 degrees or more), so the sky is dark and the stars show, and the Moon is still up.",
+   "proof": [ { "do": "drag", "target": "#sun", "to": "#spot-200" } ],
+   "miss": [ { "do": "drag", "target": "#sun", "to": "#spot-170" } ]
+  }
+ ],
+ "serves": {
+  "subject": "SCIENCE",
+  "action": ["place"],
+  "mechanism": "the Moon is visible by day",
+  "grades": ["K", "1", "2"],
+  "summary": "The learner moves the Sun and the Moon along their path to make a day sky with the Moon in it, or a dark sky with the Moon and the stars, which shows that the Moon can be seen in the daytime as well as at night while the stars show only when the Sun is down."
+ }
+}

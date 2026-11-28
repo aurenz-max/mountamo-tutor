@@ -1,0 +1,251 @@
+{
+  "id": "contour-map",
+  "title": "Contour Map",
+  "request": {
+    "topic": "Reading contour lines on a topographic map",
+    "grade": "grade 4",
+    "objective": "Read contour lines for height and steepness: lines close together mean steep ground, lines far apart mean flat ground, and the innermost closed line is the top (SCI004-05-a)"
+  },
+  "from": "qa/curriculum-design-review/science-g4-2026-11-10/panel.json SCI004-05-a",
+  "program": "program.tsx",
+  "polish": [
+    "Problem 4: the west hill lowered to 70 m and the east hill's east reach cut to 50, so the steep side has lines about twice as close as anywhere on the taller hill; at 10 px against 14 px the difference was too small to read."
+  ],
+  "problems": [
+    {
+      "params": {
+        "find": "top",
+        "marker": "flag",
+        "interval": 10,
+        "labelEvery": 1,
+        "hills": [
+          {
+            "name": "the hill",
+            "cx": 340,
+            "cy": 205,
+            "height": 60,
+            "e": 200,
+            "w": 170,
+            "n": 150,
+            "s": 150,
+            "profile": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "Plant the flag on the highest ground on the map.",
+      "goal": "The flag is inside the innermost line, the 50 m line.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#marker",
+          "to": "#spot-340-200"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#marker",
+          "to": "#spot-200-200"
+        }
+      ]
+    },
+    {
+      "params": {
+        "find": "steepest",
+        "marker": "flag",
+        "interval": 10,
+        "labelEvery": 1,
+        "hills": [
+          {
+            "name": "the hill",
+            "cx": 300,
+            "cy": 205,
+            "height": 70,
+            "e": 230,
+            "w": 90,
+            "n": 130,
+            "s": 130,
+            "profile": [
+              [
+                0,
+                0.999
+              ],
+              [
+                0.2,
+                0.93
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "Plant the flag on the steepest part of the hill.",
+      "goal": "The flag is on the west slope, where the lines are closest together.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#marker",
+          "to": "#spot-240-200"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#marker",
+          "to": "#spot-300-200"
+        }
+      ]
+    },
+    {
+      "params": {
+        "find": "flat",
+        "marker": "tent",
+        "interval": 10,
+        "labelEvery": 2,
+        "minHeight": 40,
+        "hills": [
+          {
+            "name": "the hill",
+            "cx": 340,
+            "cy": 205,
+            "height": 80,
+            "e": 200,
+            "w": 180,
+            "n": 170,
+            "s": 170,
+            "profile": [
+              [
+                0,
+                1
+              ],
+              [
+                0.15,
+                0.75
+              ],
+              [
+                0.6,
+                0.65
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "Pitch the tent on flat ground that is higher than 40 m.",
+      "goal": "The tent is on the shelf between the 60 m and 50 m lines, where the lines are far apart.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#marker",
+          "to": "#spot-420-200"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#marker",
+          "to": "#spot-340-340"
+        }
+      ]
+    },
+    {
+      "params": {
+        "find": "steepest",
+        "marker": "flag",
+        "interval": 10,
+        "labelEvery": 2,
+        "hills": [
+          {
+            "name": "the west hill",
+            "cx": 180,
+            "cy": 205,
+            "height": 70,
+            "e": 150,
+            "w": 140,
+            "n": 150,
+            "s": 150,
+            "profile": [
+              [
+                0,
+                0.999
+              ],
+              [
+                0.2,
+                0.93
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "the east hill",
+            "cx": 500,
+            "cy": 215,
+            "height": 50,
+            "e": 50,
+            "w": 110,
+            "n": 90,
+            "s": 90,
+            "profile": [
+              [
+                0,
+                0.999
+              ],
+              [
+                0.2,
+                0.93
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "Plant the flag on the steepest slope on the map.",
+      "goal": "The flag is on the east side of the lower hill, where the lines are closest together.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#marker",
+          "to": "#spot-540-220"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#marker",
+          "to": "#spot-100-200"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SOCIAL_STUDIES",
+    "action": ["place"],
+    "mechanism": "contour lines show height and slope",
+    "grades": [
+      "4",
+      "5"
+    ],
+    "summary": "The learner drags a flag or tent onto a contour map to mark the highest ground, the steepest slope, or flat ground, which shows they can read contour lines for height and steepness."
+  }
+}

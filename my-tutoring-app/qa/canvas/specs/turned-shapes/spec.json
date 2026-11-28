@@ -1,0 +1,276 @@
+{
+  "id": "turned-shapes",
+  "title": "Shape Tray",
+  "rule": "A shape keeps its name when it is turned, stretched or resized.",
+  "request": {
+    "topic": "Naming shapes whatever their turn, size or stretch",
+    "grade": "kindergarten",
+    "objective": "Name shapes correctly regardless of their orientation or overall size, and tell a shape by its defining attributes (closed, straight sides, number of sides) rather than how it sits (K.G.A.2, 1.G.A.1)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 4, K.G.A.2, 1.G.A.1).",
+    "Principle 7: the child picks the shapes the rule is about; the goal is that the picked shapes are exactly the named ones. Every tray holds non-examples, so tapping every shape never meets the goal.",
+    "Every shape is an outline in one stroke style with no fill (an open triangle cannot be filled), and colours cycle by place, so neither fill nor colour tells a shape's kind.",
+    "No count is printed. A picked shape gets a cyan border and dot, the same whatever it is.",
+    "The program computes the misrules: the count under 'only the point-up equal-sided one' (or 'only the flat square', 'only the flat regular hexagon'), and the count when near non-examples are taken in (open or curved triangles, a slanted diamond, five- and eight-sided shapes). Each is filtered against the key and the other.",
+    "canvas-eval 11-22 judge (round 1): problem 6 had a hexagon both stretched and turned 60 degrees beside a pentagon and an octagon, too much for a 5-year-old (stretch belongs to 1.G.A.1). That shape is now a regular hexagon turned 15 degrees; one flat stretched hexagon stays, so the answer is still 4.",
+    "canvas-eval 11-22 judge (round 2): the blind player read the hexagon turned 15 degrees at scale 0.8 as seven-sided twice, and the octagon asked a 5-year-old for a 6-versus-8 side count. Problem 6: the turned hexagon is drawn at full size and moved to slot 4 (so it is not the same ink as the pentagon), the octagon is replaced by a square, and the pentagon stays as the one near non-example. The key stays 4; the many-sides misrule now counts the pentagon only (5), and its reason no longer names an eight-sided shape."
+  ],
+  "problems": [
+    {
+      "params": {
+        "target": "triangle",
+        "shapes": [
+          "eq 0 1",
+          "sq 0 0.9",
+          "eq 180 0.9",
+          "circle 0 0.8",
+          "eq 90 1.1",
+          "quad 0 1",
+          "eq 0 0.6"
+        ]
+      },
+      "ask": "Tap every triangle on the tray. How many triangles are there?",
+      "goal": "The four triangles are picked: point up, point down, on its side, and the small one; the square, circle and four-sided shape are not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#shape-0"
+        },
+        {
+          "do": "click",
+          "target": "#shape-2"
+        },
+        {
+          "do": "click",
+          "target": "#shape-4"
+        },
+        {
+          "do": "click",
+          "target": "#shape-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#shape-0"
+        },
+        {
+          "do": "click",
+          "target": "#shape-6"
+        }
+      ]
+    },
+    {
+      "params": {
+        "target": "triangle",
+        "shapes": [
+          "thin 0 1.1",
+          "sq 15 0.8",
+          "eq 0 0.8",
+          "circle 0 0.8",
+          "wide 0 1",
+          "rect 0 1",
+          "pent 0 0.9"
+        ]
+      },
+      "ask": "Tap every triangle on this tray. How many triangles do you find?",
+      "goal": "The long thin triangle, the point-up one and the wide flat one are picked; the turned square, circle, rectangle and pentagon are not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#shape-0"
+        },
+        {
+          "do": "click",
+          "target": "#shape-2"
+        },
+        {
+          "do": "click",
+          "target": "#shape-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#shape-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "target": "triangle",
+        "shapes": [
+          "open 0 1",
+          "eq 0 0.9",
+          "quad 0 1",
+          "curve 0 1",
+          "right 180 1",
+          "rect 30 0.8",
+          "curve 180 0.75",
+          "open 90 0.8"
+        ]
+      },
+      "ask": "Look at this tray. Tap each triangle. How many triangles are there?",
+      "goal": "The point-up triangle and the turned right triangle are picked; the open one, the one with a curved side, the four-sided one and the rectangle are not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#shape-1"
+        },
+        {
+          "do": "click",
+          "target": "#shape-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#shape-0"
+        },
+        {
+          "do": "click",
+          "target": "#shape-1"
+        },
+        {
+          "do": "click",
+          "target": "#shape-3"
+        },
+        {
+          "do": "click",
+          "target": "#shape-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "target": "square",
+        "shapes": [
+          "sq 0 1",
+          "rect 0 1",
+          "sq 0 0.6",
+          "eq 0 0.9",
+          "rhombus 0 1",
+          "sq 0 1.2",
+          "circle 0 0.8"
+        ]
+      },
+      "ask": "Now find squares. Tap every square on the tray. How many squares are there?",
+      "goal": "The three squares, big and small, are picked; the rectangle, triangle, slanted diamond and circle are not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#shape-0"
+        },
+        {
+          "do": "click",
+          "target": "#shape-2"
+        },
+        {
+          "do": "click",
+          "target": "#shape-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#shape-0"
+        },
+        {
+          "do": "click",
+          "target": "#shape-2"
+        },
+        {
+          "do": "click",
+          "target": "#shape-4"
+        },
+        {
+          "do": "click",
+          "target": "#shape-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "target": "square",
+        "shapes": [
+          "sq 45 1",
+          "rect 0 1",
+          "sq 0 0.6",
+          "eq 0 0.9",
+          "rhombus 0 1",
+          "sq 0 1.2",
+          "circle 0 0.8"
+        ]
+      },
+      "ask": "This is the same tray with its first shape turned. Tap every square. How many squares are there now?",
+      "goal": "The turned square is still a square: it and the other two squares are picked; the rectangle, triangle, slanted diamond and circle are not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#shape-0"
+        },
+        {
+          "do": "click",
+          "target": "#shape-2"
+        },
+        {
+          "do": "click",
+          "target": "#shape-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#shape-2"
+        },
+        {
+          "do": "click",
+          "target": "#shape-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "target": "hexagon",
+        "shapes": [
+          "hex 0 1",
+          "pent 0 1",
+          "hex 30 0.65",
+          "hex 15 1",
+          "hexlong 0 0.9",
+          "circle 0 0.8",
+          "sq 0 0.9",
+          "rect 0 0.8"
+        ]
+      },
+      "ask": "Tap every hexagon on the tray. How many hexagons are there?",
+      "goal": "The four hexagons are picked: flat, turned and small, turned, and stretched; the pentagon, square, circle and rectangle are not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#shape-0"
+        },
+        {
+          "do": "click",
+          "target": "#shape-2"
+        },
+        {
+          "do": "click",
+          "target": "#shape-3"
+        },
+        {
+          "do": "click",
+          "target": "#shape-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#shape-0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "id": "well-crank",
+  "title": "Well Crank",
+  "request": {
+    "topic": "Wheel and axle: a bigger wheel takes less push to turn",
+    "grade": "grade 1",
+    "objective": "A bigger wheel on the same axle takes less push to turn, so a weak pusher can lift a load with a big wheel that it cannot lift with a small knob. (SCI005-01-d)"
+  },
+  "from": "objective record SCI005-01-d (Science grade 1), written by Claude Code",
+  "program": "program.tsx",
+  "polish": [
+    "The test turn spun the wheel one and a half turns, so it stopped with its peg on the far side from the mouse's paws: it now turns two full turns and the peg comes back to the paws.",
+    "With the big wheel on, the bear's back and the mouse's tail ran past the right edge of their lane on the two-well screens: the axle's end moved 10px left and the mouse's tail was shortened, so both stay inside the lane.",
+    "The rocks were grey circles on a grey bucket and read as an empty bucket: the rocks are now light stones with dark outlines, heaped above the rim and showing through the bucket's side.",
+    "The bucket's handle sat on top of the rock heap: the handle now arches higher and the rope meets it at the top.",
+    "Eval heal: the Panel had no title or caption; it now has the house title and one line on how to move the wheels (and to tap one on the problem with a test turn). The picture now starts with a stage-colour rect."
+  ],
+  "problems": [
+    {
+      "params": {
+        "wells": [
+          {
+            "animal": "mouse",
+            "bucket": "water"
+          }
+        ],
+        "tray": [
+          "knob",
+          "mid",
+          "big"
+        ],
+        "testTurn": true
+      },
+      "ask": "Help the mouse wind up the bucket. Tap a wheel on the well to let the mouse try.",
+      "goal": "The big wheel is on the axle: the mouse's push times the big wheel's radius (1 x 4) is at least the full bucket times the axle (3 x 1). The knob (1) and the middle wheel (2) are too small for the mouse.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#wheel-big",
+          "to": "#axle-1"
+        },
+        {
+          "do": "click",
+          "target": "#wheel-big"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#wheel-knob",
+          "to": "#axle-1"
+        },
+        {
+          "do": "click",
+          "target": "#wheel-knob"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "wells": [
+          {
+            "animal": "bear",
+            "bucket": "water"
+          },
+          {
+            "animal": "mouse",
+            "bucket": "water"
+          }
+        ],
+        "tray": [
+          "knob",
+          "big"
+        ],
+        "testTurn": false
+      },
+      "ask": "Help the bear and the mouse each wind up a bucket.",
+      "goal": "The knob is on the bear's well and the big wheel on the mouse's well. The bear is strong enough to turn either (4 x 1 >= 3); the mouse can only turn the big wheel (1 x 4 >= 3).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#wheel-knob",
+          "to": "#axle-1"
+        },
+        {
+          "do": "drag",
+          "target": "#wheel-big",
+          "to": "#axle-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#wheel-big",
+          "to": "#axle-1"
+        },
+        {
+          "do": "drag",
+          "target": "#wheel-knob",
+          "to": "#axle-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "wells": [
+          {
+            "animal": "mouse",
+            "bucket": "rocks"
+          }
+        ],
+        "tray": [
+          "metal",
+          "mid",
+          "big"
+        ],
+        "testTurn": false
+      },
+      "ask": "Help the mouse wind up the bucket of rocks.",
+      "goal": "The big thin wooden wheel is on the axle (1 x 4 >= 4). The thick metal wheel looks strong but is small (1 x 1.5 < 4); the middle wheel is too small too (1 x 2 < 4). What a wheel is made of does not decide how hard it is to turn; its size does.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#wheel-big",
+          "to": "#axle-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#wheel-metal",
+          "to": "#axle-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "wells": [
+          {
+            "animal": "mouse",
+            "bucket": "half"
+          },
+          {
+            "animal": "mouse",
+            "bucket": "rocks"
+          }
+        ],
+        "tray": [
+          "knob",
+          "mid",
+          "big"
+        ],
+        "testTurn": false
+      },
+      "ask": "Help both mice wind up their buckets.",
+      "goal": "The middle wheel is on the half-full bucket's well (1 x 2 >= 2) and the big wheel on the rocks' well (1 x 4 >= 4). The bigger wheel has to go to the heavier bucket; the knob lifts neither.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#wheel-mid",
+          "to": "#axle-1"
+        },
+        {
+          "do": "drag",
+          "target": "#wheel-big",
+          "to": "#axle-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#wheel-big",
+          "to": "#axle-1"
+        },
+        {
+          "do": "drag",
+          "target": "#wheel-mid",
+          "to": "#axle-2"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": ["experiment"],
+    "mechanism": "wheel and axle",
+    "grades": [
+      "1"
+    ],
+    "summary": "The learner picks a wheel size on a well so a weak animal can wind up a bucket, which shows that a bigger wheel on the same axle takes less push to turn."
+  }
+}

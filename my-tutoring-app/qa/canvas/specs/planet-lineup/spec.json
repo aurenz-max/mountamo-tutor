@@ -1,0 +1,221 @@
+{
+  "id": "planet-lineup",
+  "title": "Planets Around the Sun",
+  "request": {
+    "topic": "The planets of the solar system and their order from the Sun",
+    "grade": "grade 2",
+    "objective": "Build a model of the solar system: each planet goes around the Sun on its own path, in order out from the Sun (Mercury, Venus, Earth, Mars, then past the asteroid belt the giant planets Jupiter, Saturn, Uranus, Neptune); the small rocky planets are near the Sun and the giant planets are far out"
+  },
+  "from": "solar system for young learners (USER 11-21): no canvas where the child builds the planet order; solar-system-explorer asks for spoken names",
+  "program": "program.tsx",
+  "polish": [
+    "Stage cut to 540 high (it was 676px on the page, over the 640 bar) and the Sun filled flat so its name reads (2.2:1 on the gradient).",
+    "Eval judge heal: serves grades 2-3 (was K-3): the canvas gives no cue to the order by design, so problems 2-4 need the planet order from memory, which is not a fair stretch at 5; the request is grade 2.",
+    "Eval judge heal: problem 4 starts with Uranus on its path, so Neptune goes outside it; the Uranus/Neptune order could not be worked out from the screen at 7. Miss is Earth and Mars swapped with the belt removed."
+  ],
+  "problems": [
+    {
+      "params": {
+        "paths": 4,
+        "placed": [
+          "Mercury",
+          "Venus"
+        ],
+        "tray": [
+          "Mars",
+          "Earth"
+        ]
+      },
+      "ask": "Mercury and Venus are on their paths. Put Earth and Mars on theirs.",
+      "goal": "Earth is on path 3 and Mars on path 4: Earth is the third planet out from the Sun, Mars the fourth.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#planet-earth",
+          "to": "#path-3"
+        },
+        {
+          "do": "drag",
+          "target": "#planet-mars",
+          "to": "#path-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#planet-earth",
+          "to": "#path-4"
+        },
+        {
+          "do": "drag",
+          "target": "#planet-mars",
+          "to": "#path-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "paths": 4,
+        "tray": [
+          "Mars",
+          "Venus",
+          "Earth",
+          "Mercury"
+        ]
+      },
+      "ask": "Put the four planets closest to the Sun on their paths.",
+      "goal": "Mercury, Venus, Earth, Mars on paths 1 to 4, in order out from the Sun, not smallest to biggest.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#planet-mercury",
+          "to": "#path-1"
+        },
+        {
+          "do": "drag",
+          "target": "#planet-venus",
+          "to": "#path-2"
+        },
+        {
+          "do": "drag",
+          "target": "#planet-earth",
+          "to": "#path-3"
+        },
+        {
+          "do": "drag",
+          "target": "#planet-mars",
+          "to": "#path-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#planet-mercury",
+          "to": "#path-1"
+        },
+        {
+          "do": "drag",
+          "target": "#planet-mars",
+          "to": "#path-2"
+        },
+        {
+          "do": "drag",
+          "target": "#planet-venus",
+          "to": "#path-3"
+        },
+        {
+          "do": "drag",
+          "target": "#planet-earth",
+          "to": "#path-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "paths": 8,
+        "placed": [
+          "Mercury",
+          "Venus",
+          "Earth",
+          "Mars"
+        ],
+        "tray": [
+          "Saturn",
+          "Jupiter"
+        ]
+      },
+      "ask": "Jupiter and Saturn are the two biggest planets. Put them on their paths.",
+      "goal": "Jupiter on path 5 and Saturn on path 6, past the asteroid belt, not near the Sun because they are big.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#planet-jupiter",
+          "to": "#path-5"
+        },
+        {
+          "do": "drag",
+          "target": "#planet-saturn",
+          "to": "#path-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#planet-jupiter",
+          "to": "#path-1"
+        },
+        {
+          "do": "drag",
+          "target": "#planet-saturn",
+          "to": "#path-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "paths": 8,
+        "placed": [
+          "Mercury",
+          "Venus",
+          "Jupiter",
+          "Saturn",
+          "Uranus"
+        ],
+        "tray": [
+          "Neptune",
+          "Earth",
+          "Mars"
+        ],
+        "belt": false
+      },
+      "ask": "Put the other three planets on their paths.",
+      "goal": "Earth on path 3, Mars on 4 and Neptune on 8: two rocky planets go inside Jupiter, and Neptune is out past Uranus, the farthest from the Sun.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#planet-earth",
+          "to": "#path-3"
+        },
+        {
+          "do": "drag",
+          "target": "#planet-mars",
+          "to": "#path-4"
+        },
+        {
+          "do": "drag",
+          "target": "#planet-neptune",
+          "to": "#path-8"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#planet-earth",
+          "to": "#path-4"
+        },
+        {
+          "do": "drag",
+          "target": "#planet-mars",
+          "to": "#path-3"
+        },
+        {
+          "do": "drag",
+          "target": "#planet-neptune",
+          "to": "#path-8"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "order"
+    ],
+    "mechanism": "order of the planets",
+    "grades": [
+      "2",
+      "3"
+    ],
+    "summary": "The learner drags planets onto their paths around the Sun to build the solar system in order out from the Sun, which shows that each planet goes around the Sun on its own path, that Earth is the third planet, and that the small rocky planets are near the Sun and the giant planets are far out past the asteroid belt."
+  }
+}

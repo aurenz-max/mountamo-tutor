@@ -1,0 +1,235 @@
+{
+ "id": "what-goes-around",
+ "title": "Who Goes Around",
+ "request": {
+  "topic": "The Sun, Earth and the Moon: what goes around what",
+  "grade": "grade 1",
+  "objective": "Build a model of the Sun, Earth and the Moon: the Sun is in the middle, Earth goes around the Sun, and the Moon goes around Earth (not around the Sun on its own, and the Sun does not go around Earth even though it seems to cross our sky); other planets go around the Sun too, and our Moon goes with Earth"
+ },
+ "from": "solar system for young learners (USER 11-21): moon-nights and spin-earth assume the Sun-Earth-Moon model; no canvas has the child build it",
+ "program": "program.tsx",
+ "polish": [
+  "Every place is drawn the same size and the Sun smaller: the big middle place fitted only the Sun and gave away where it goes.",
+  "Stage cut to 548 high: it was 686px on the page, over the 640 bar."
+ ],
+ "problems": [
+  {
+   "params": {
+    "bigPaths": 2,
+    "placed": {
+     "Sun": "middle",
+     "Earth": "path1"
+    },
+    "tray": [
+     "Moon"
+    ],
+    "rules": [
+     [
+      "Moon",
+      "around",
+      "Earth"
+     ]
+    ]
+   },
+   "ask": "The Sun and Earth are in the model. Put the Moon where it goes.",
+   "goal": "The Moon is on the small path around Earth: the Moon goes around Earth, not around the Sun on a path of its own.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#body-moon",
+     "to": "#place-moon1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#body-moon",
+     "to": "#place-path2"
+    }
+   ]
+  },
+  {
+   "params": {
+    "bigPaths": 1,
+    "small": false,
+    "tray": [
+     "Earth",
+     "Sun"
+    ],
+    "rules": [
+     [
+      "Earth",
+      "around",
+      "Sun"
+     ]
+    ]
+   },
+   "ask": "The Sun seems to go across our sky every day. Build the model of the Sun and Earth.",
+   "goal": "The Sun is in the middle and Earth on the path around it: Earth goes around the Sun, even though the Sun seems to move across our sky.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#body-sun",
+     "to": "#place-middle"
+    },
+    {
+     "do": "drag",
+     "target": "#body-earth",
+     "to": "#place-path1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#body-earth",
+     "to": "#place-middle"
+    },
+    {
+     "do": "drag",
+     "target": "#body-sun",
+     "to": "#place-path1"
+    }
+   ]
+  },
+  {
+   "params": {
+    "bigPaths": 2,
+    "tray": [
+     "Moon",
+     "Sun",
+     "Earth"
+    ],
+    "rules": [
+     [
+      "Earth",
+      "around",
+      "Sun"
+     ],
+     [
+      "Moon",
+      "around",
+      "Earth"
+     ]
+    ]
+   },
+   "ask": "Build the model of the Sun, Earth and the Moon.",
+   "goal": "The Sun in the middle, Earth on a big path, and the Moon on the small path around Earth's place (either big path).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#body-sun",
+     "to": "#place-middle"
+    },
+    {
+     "do": "drag",
+     "target": "#body-earth",
+     "to": "#place-path2"
+    },
+    {
+     "do": "drag",
+     "target": "#body-moon",
+     "to": "#place-moon2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#body-earth",
+     "to": "#place-middle"
+    },
+    {
+     "do": "drag",
+     "target": "#body-moon",
+     "to": "#place-path1"
+    },
+    {
+     "do": "drag",
+     "target": "#body-sun",
+     "to": "#place-path2"
+    }
+   ]
+  },
+  {
+   "params": {
+    "bigPaths": 2,
+    "placed": {
+     "Sun": "middle"
+    },
+    "tray": [
+     "Mars",
+     "Moon",
+     "Earth"
+    ],
+    "rules": [
+     [
+      "Earth",
+      "around",
+      "Sun"
+     ],
+     [
+      "Mars",
+      "around",
+      "Sun"
+     ],
+     [
+      "Earth",
+      "nearer",
+      "Mars"
+     ],
+     [
+      "Moon",
+      "around",
+      "Earth"
+     ]
+    ]
+   },
+   "ask": "Mars is the next planet out from the Sun after Earth. Put Earth, Mars and our Moon in the model.",
+   "goal": "Earth on the inner big path, Mars on the outer one, and our Moon on the small path around Earth, not around Mars.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#body-earth",
+     "to": "#place-path1"
+    },
+    {
+     "do": "drag",
+     "target": "#body-mars",
+     "to": "#place-path2"
+    },
+    {
+     "do": "drag",
+     "target": "#body-moon",
+     "to": "#place-moon1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#body-earth",
+     "to": "#place-path1"
+    },
+    {
+     "do": "drag",
+     "target": "#body-mars",
+     "to": "#place-path2"
+    },
+    {
+     "do": "drag",
+     "target": "#body-moon",
+     "to": "#place-moon2"
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "subject": "SCIENCE",
+  "action": ["place"],
+  "mechanism": "what orbits what",
+  "grades": [
+   "K",
+   "1",
+   "2"
+  ],
+  "summary": "The learner places the Sun, Earth, the Moon and Mars in a model of space to show what goes around what, which shows that the Sun is in the middle, Earth and the other planets go around the Sun, and the Moon goes around Earth."
+ }
+}

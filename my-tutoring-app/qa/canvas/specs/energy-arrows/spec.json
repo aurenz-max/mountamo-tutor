@@ -1,0 +1,471 @@
+{
+  "id": "energy-arrows",
+  "title": "Food Chain",
+  "rule": "An arrow in a food chain points to the one that gets the energy.",
+  "request": {
+    "topic": "Food chains: which way the energy arrows point",
+    "grade": "grade 5",
+    "objective": "Draw the arrows in a food chain or web so each one points to the living thing that gets the energy (the eater), not to its food, and say who gets the energy along a link or who loses energy when one living thing is gone. NGSS 5-LS2-1."
+  },
+  "from": "qa/canvas/DI_CANVAS_ROADMAP.md record energy-arrows",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md, science, energy-arrows).",
+    "Principle 7: the child changes the arrows themselves. Every arrow starts drawn, pointing one way or the other; a tap turns it around (with a short turn animation). Check is met only when every arrow points to the one that gets the energy.",
+    "Starting directions are mixed on every problem (at least one arrow already right, at least one wrong), so the rest state does not meet the goal and tapping every arrow once does not meet it either.",
+    "No arrow colour verdict: every arrow is the same amber whichever way it points; nothing changes but the direction the child set.",
+    "The sun is drawn with an arrow to the plant, so even the easy chain has two arrows to set (a single arrow is met by one random tap half the time). The sun is never a spoken choice: choices are the problem's living things.",
+    "Check carries the rule (the direction of every arrow). Speech carries it too: the said answer is a name from choices, either who gets the energy between two named living things, or (transfer) who loses energy when the rabbits are gone.",
+    "Misrule: the arrow points from the eater to what it eats, so the child names the food. Computed per problem (the food of the asked link, or the rabbit's food on the transfer) and present on all six problems, always different from the key.",
+    "Six problems, not five. The record's 'three-link chain' is the minimal pair (problems 3 and 4): the same chain and picture, with a different link asked and different arrows wrong at the start. The frog is the eater on problem 3 and the food on problem 4, so problem 4's misrule answer is problem 3's key.",
+    "The decomposer (problem 5) gets energy from two arrows (fallen oak leaves and a dead bird); the ask says what a mushroom feeds on, since a child may not know.",
+    "Transfer (problem 6) is a food web: if every rabbit were gone, who loses energy (grass, fox or owl). The rabbit stays drawn so its arrows can still be set.",
+    "Names on a two-row picture sit above the top row, clear of the slanted arrows. The viewBox height follows each problem's rows.",
+    "canvas-eval 11-16: every chain was drawn food on the left, eater on the right, so on every proof all arrows pointed right (or down): pointing every arrow to the right met Check on all six problems without the rule. Problems 2, 5 and 6 are now drawn mirrored (sun on the right, energy flowing left), so the screen direction no longer gives the answer; problems 3 and 4 keep the same picture for the minimal pair. The binary-arrow monkey hits (1-2 of 8 on problems 1-3) are luck on two to four toggles, not a shortcut."
+  ],
+  "problems": [
+    {
+      "params": {
+        "at": {
+          "sun": [
+            110,
+            100
+          ],
+          "grass": [
+            340,
+            100
+          ],
+          "rabbit": [
+            570,
+            100
+          ]
+        },
+        "links": [
+          [
+            "sun",
+            "grass"
+          ],
+          [
+            "grass",
+            "rabbit"
+          ]
+        ],
+        "wrong": [
+          1
+        ],
+        "about": [
+          "grass",
+          "rabbit"
+        ]
+      },
+      "ask": "Set the arrows in this food chain. Between the grass and the rabbit, who gets the energy?",
+      "goal": "The arrows point from the sun to the grass and from the grass to the rabbit.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#arrow-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#arrow-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "at": {
+          "sun": [
+            590,
+            100
+          ],
+          "grass": [
+            427,
+            100
+          ],
+          "rabbit": [
+            263,
+            100
+          ],
+          "fox": [
+            100,
+            100
+          ]
+        },
+        "links": [
+          [
+            "sun",
+            "grass"
+          ],
+          [
+            "grass",
+            "rabbit"
+          ],
+          [
+            "rabbit",
+            "fox"
+          ]
+        ],
+        "wrong": [
+          0,
+          2
+        ],
+        "about": [
+          "rabbit",
+          "fox"
+        ]
+      },
+      "ask": "Set the arrows in this food chain. Between the rabbit and the fox, who gets the energy?",
+      "goal": "The arrows point sun to grass, grass to rabbit, rabbit to fox.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#arrow-1"
+        },
+        {
+          "do": "click",
+          "target": "#arrow-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#arrow-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "at": {
+          "sun": [
+            80,
+            100
+          ],
+          "grass": [
+            220,
+            230
+          ],
+          "grasshopper": [
+            360,
+            100
+          ],
+          "frog": [
+            500,
+            230
+          ],
+          "snake": [
+            620,
+            100
+          ]
+        },
+        "links": [
+          [
+            "sun",
+            "grass"
+          ],
+          [
+            "grass",
+            "grasshopper"
+          ],
+          [
+            "grasshopper",
+            "frog"
+          ],
+          [
+            "frog",
+            "snake"
+          ]
+        ],
+        "wrong": [
+          1,
+          2
+        ],
+        "about": [
+          "grasshopper",
+          "frog"
+        ]
+      },
+      "ask": "Set the arrows in this longer food chain. Between the grasshopper and the frog, who gets the energy?",
+      "goal": "The arrows point sun to grass, grass to grasshopper, grasshopper to frog, frog to snake.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#arrow-2"
+        },
+        {
+          "do": "click",
+          "target": "#arrow-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#arrow-1"
+        },
+        {
+          "do": "click",
+          "target": "#arrow-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "at": {
+          "sun": [
+            80,
+            100
+          ],
+          "grass": [
+            220,
+            230
+          ],
+          "grasshopper": [
+            360,
+            100
+          ],
+          "frog": [
+            500,
+            230
+          ],
+          "snake": [
+            620,
+            100
+          ]
+        },
+        "links": [
+          [
+            "sun",
+            "grass"
+          ],
+          [
+            "grass",
+            "grasshopper"
+          ],
+          [
+            "grasshopper",
+            "frog"
+          ],
+          [
+            "frog",
+            "snake"
+          ]
+        ],
+        "wrong": [
+          0,
+          3
+        ],
+        "about": [
+          "frog",
+          "snake"
+        ]
+      },
+      "ask": "Set the arrows in the same food chain again. This time, between the frog and the snake, who gets the energy?",
+      "goal": "The arrows point sun to grass, grass to grasshopper, grasshopper to frog, frog to snake.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#arrow-1"
+        },
+        {
+          "do": "click",
+          "target": "#arrow-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#arrow-2"
+        },
+        {
+          "do": "click",
+          "target": "#arrow-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "at": {
+          "sun": [
+            590,
+            100
+          ],
+          "oak tree": [
+            420,
+            100
+          ],
+          "caterpillar": [
+            250,
+            100
+          ],
+          "bird": [
+            80,
+            100
+          ],
+          "mushroom": [
+            250,
+            270
+          ]
+        },
+        "links": [
+          [
+            "sun",
+            "oak tree"
+          ],
+          [
+            "oak tree",
+            "caterpillar"
+          ],
+          [
+            "caterpillar",
+            "bird"
+          ],
+          [
+            "oak tree",
+            "mushroom",
+            "the mushroom feeds on the oak tree's fallen leaves"
+          ],
+          [
+            "bird",
+            "mushroom",
+            "the mushroom feeds on a dead bird"
+          ]
+        ],
+        "wrong": [
+          0,
+          3
+        ],
+        "about": [
+          "oak tree",
+          "mushroom"
+        ]
+      },
+      "ask": "A mushroom feeds on fallen leaves and dead animals. Set the arrows. Between the oak tree and the mushroom, who gets the energy?",
+      "goal": "The arrows point sun to oak tree, oak tree to caterpillar, caterpillar to bird, oak tree to mushroom and bird to mushroom.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#arrow-1"
+        },
+        {
+          "do": "click",
+          "target": "#arrow-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#arrow-2"
+        },
+        {
+          "do": "click",
+          "target": "#arrow-3"
+        },
+        {
+          "do": "click",
+          "target": "#arrow-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "at": {
+          "sun": [
+            620,
+            180
+          ],
+          "grass": [
+            455,
+            180
+          ],
+          "rabbit": [
+            290,
+            80
+          ],
+          "mouse": [
+            290,
+            280
+          ],
+          "fox": [
+            90,
+            80
+          ],
+          "owl": [
+            90,
+            280
+          ]
+        },
+        "links": [
+          [
+            "sun",
+            "grass"
+          ],
+          [
+            "grass",
+            "rabbit"
+          ],
+          [
+            "grass",
+            "mouse"
+          ],
+          [
+            "rabbit",
+            "fox"
+          ],
+          [
+            "mouse",
+            "owl"
+          ]
+        ],
+        "wrong": [
+          1,
+          3,
+          4
+        ],
+        "removed": "rabbit",
+        "choices": [
+          "grass",
+          "fox",
+          "owl"
+        ]
+      },
+      "ask": "Set the arrows in this food web. If every rabbit were gone, who would lose energy: the grass, the fox or the owl?",
+      "goal": "The arrows point sun to grass, grass to rabbit, grass to mouse, rabbit to fox, mouse to owl.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#arrow-2"
+        },
+        {
+          "do": "click",
+          "target": "#arrow-4"
+        },
+        {
+          "do": "click",
+          "target": "#arrow-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#arrow-1"
+        },
+        {
+          "do": "click",
+          "target": "#arrow-3"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "5"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build"
+    ],
+    "mechanism": "arrows point to the eater",
+    "summary": "The learner sets the arrows in a food chain, which shows that each arrow points to the living thing that gets the energy."
+  }
+}

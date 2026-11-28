@@ -1,0 +1,133 @@
+{
+  "id": "air-blanket",
+  "title": "Air Blanket",
+  "request": {
+    "topic": "Earth's air keeps it warm: why Earth has warm days and cool nights",
+    "grade": "grade 2",
+    "objective": "Earth's air is like a blanket: it keeps days from getting too hot and nights from freezing. A world with no air (the Moon, Mercury) bakes in the day and freezes at night; a world with very thick air (Venus) is hot all over, even though Mercury is nearer the Sun"
+  },
+  "from": "solar system for young learners (USER 11-22): more about Earth; what makes Earth's days and nights livable",
+  "program": "program.tsx",
+  "polish": [
+    "The Sun's rays stop short of the day thermometer and the planet moved right: the thermometer stood in the rays.",
+    "A drag far past the thickest air leaves the air as it is: every wild outward drag clamped to the thickest air, which is Venus's answer (monkey 4/8 on problem 4).",
+    "Asks for problems 1, 3 and 4 shortened to the K-1 word budget (31, 24, 20 words to 18, 18, 16); the how stays out.",
+    "Judge heal 11-22: the four air levels are drawn as faint dashed rings and spaced 24px apart (were invisible 16px bands; the planet shrank from radius 90 to 70 to fit), so a child can see the middle and the thickest air and land on them without thermometers.",
+    "Heal 11-22: a drag past half a level beyond the thickest air now leaves the air as it is (was 26px past), so the thickest air is as wide a band as the others (monkey 4/8 on problem 4).",
+    "Heal 11-22: a drag dropped far past the thickest air puts the air back to where the last drop left it; an outward fling passes through every level and used to stop on the thickest air (monkey 4/8 on problem 4).",
+    "Judge heal 11-22 (round 3): problem 4 (Venus) accepts thick or very thick air (want 3, atLeast); with no thermometers nothing on screen separates the two, and thick air already shows hot day and night in problem 1."
+  ],
+  "problems": [
+    {
+      "params": {
+        "planet": "Mercury",
+        "air": 0,
+        "live": true,
+        "want": 2
+      },
+      "ask": "Mercury has no air: boiling days, freezing nights. Give it air for warm days and cool nights, like Earth.",
+      "goal": "A middle layer of air (level 2): days warm, nights cool. Thicker air traps so much heat that it gets hot day and night.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#air-edge",
+          "to": "#air-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#air-edge",
+          "to": "#air-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "planet": "Earth",
+        "air": 4,
+        "live": false,
+        "want": 2
+      },
+      "ask": "Set Earth's air so it has warm days and cool nights.",
+      "goal": "A middle layer of air (level 2), with no thermometers to read: Earth's air is enough to keep nights from freezing but not so thick it traps heat everywhere.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#air-edge",
+          "to": "#air-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#air-edge",
+          "to": "#air-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "planet": "Moon",
+        "air": 2,
+        "live": false,
+        "want": 0
+      },
+      "ask": "Moon days are hotter than boiling water. Its nights are colder than a freezer. Set the Moon's air.",
+      "goal": "No air at all (level 0): with no blanket the day side bakes and the night side freezes.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#air-edge",
+          "to": "#air-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#air-edge",
+          "to": "#air-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "planet": "Venus",
+        "air": 0,
+        "live": false,
+        "want": 3,
+        "atLeast": true
+      },
+      "ask": "Venus is farther from the Sun than Mercury, yet hotter day and night. Set Venus's air.",
+      "goal": "A thick or very thick layer of air (level 3 or 4): it traps heat all over, so Venus is hot day and night; no air would make its nights freeze.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#air-edge",
+          "to": "#air-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#air-edge",
+          "to": "#air-0"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "experiment"
+    ],
+    "mechanism": "atmosphere holds heat",
+    "grades": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "summary": "The learner makes a planet's blanket of air thinner or thicker to give it warm days and cool nights like Earth, the baking days and freezing nights of the airless Moon, or the heat of thick-aired Venus, which shows that Earth's air keeps it warm and that air, not only distance from the Sun, sets how hot a world is."
+  }
+}

@@ -1,0 +1,804 @@
+{
+  "id": "two-divisions",
+  "title": "Crate Yard",
+  "rule": "Division answers two questions: how many in each group, or how many groups.",
+  "request": {
+    "topic": "Sharing crates onto trucks: how many on each truck, or how many trucks",
+    "grade": "grade 3",
+    "objective": "Interpret a whole-number quotient as the number in each group or as the number of groups: load a yard of crates onto trucks, either a given number of trucks with the same load on each, or a given load on each truck, and say the number and what it counts (3.OA.A.2)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written fresh by Claude Code (no model call), bracketed by truck-trips: the truck and crate look and the stepper idiom are borrowed, the world is new (truck-trips moves one pile over time with one truck; this canvas builds groups at once).",
+    "The child builds either picture: a stepper brings or sends trucks and each tap on a truck loads one crate; tapping a truck's crates takes one off. The goal checks the trucks brought and the crates on each, so the misrule build fails Check even where the said number matches.",
+    "No number is printed but the order's given number: the yard and the trucks are counted by eye, the stepper says only 'trucks'.",
+    "The order card states which number is fixed (trucks, or crates on each truck), so the minimal pairs (15 both ways, 12 both ways) start on different screens.",
+    "The record's order (12 pair, 15 pair, transfer) gives answers 4,4,3,3,3, which the rule check refuses (three 3s in a row); the pairs are swapped (15 pair first) so the answers run 3,3,4,4,3. No problem was changed."
+  ],
+  "problems": [
+    {
+      "params": {
+        "total": 15,
+        "given": 5,
+        "mode": "trucks",
+        "start": 1
+      },
+      "ask": "Load all 15 crates onto 5 trucks, with the same number on each truck. How many crates are on each truck?",
+      "goal": "5 trucks with 3 crates on each and the yard empty. Three trucks of 5 (the 5 used as crates on a truck) is refused.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more",
+          "shot": "trucks-brought"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-3"
+        },
+        {
+          "do": "click",
+          "target": "#truck-4"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2",
+          "shot": "half-loaded"
+        },
+        {
+          "do": "click",
+          "target": "#truck-3"
+        },
+        {
+          "do": "click",
+          "target": "#truck-4"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-3"
+        },
+        {
+          "do": "click",
+          "target": "#truck-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "total": 15,
+        "given": 5,
+        "mode": "per",
+        "start": 1
+      },
+      "ask": "Load all 15 crates, with 5 crates on each truck. How many trucks do you need?",
+      "goal": "3 trucks with 5 crates on each and the yard empty. Five trucks of 3 (the 5 used as the trucks) is refused.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more",
+          "shot": "trucks-brought"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1",
+          "shot": "half-loaded"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-3"
+        },
+        {
+          "do": "click",
+          "target": "#truck-3"
+        },
+        {
+          "do": "click",
+          "target": "#truck-3"
+        },
+        {
+          "do": "click",
+          "target": "#truck-4"
+        },
+        {
+          "do": "click",
+          "target": "#truck-4"
+        },
+        {
+          "do": "click",
+          "target": "#truck-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "total": 12,
+        "given": 3,
+        "mode": "trucks",
+        "start": 1
+      },
+      "ask": "Load all 12 crates onto 3 trucks, with the same number on each truck. How many crates are on each truck?",
+      "goal": "3 trucks with 4 crates on each and the yard empty. Four trucks of 3 is refused.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more",
+          "shot": "trucks-brought"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1",
+          "shot": "half-loaded"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-3"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-3"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "total": 12,
+        "given": 3,
+        "mode": "per",
+        "start": 1
+      },
+      "ask": "Load all 12 crates, with 3 crates on each truck. How many trucks do you need?",
+      "goal": "4 trucks with 3 crates on each and the yard empty. Three trucks of 4 (the 3 used as the trucks, the misrule) is refused even though a child holding it may still say four.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more",
+          "shot": "trucks-brought"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2",
+          "shot": "half-loaded"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-3"
+        },
+        {
+          "do": "click",
+          "target": "#truck-3"
+        },
+        {
+          "do": "click",
+          "target": "#truck-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "total": 18,
+        "given": 6,
+        "mode": "per",
+        "start": 1
+      },
+      "ask": "Load all 18 crates, with 6 crates on each truck. How many trucks do you need?",
+      "goal": "3 trucks with 6 crates on each and the yard empty. Six trucks of 3 (the 6 used as the trucks) is refused.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more",
+          "shot": "trucks-brought"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1",
+          "shot": "half-loaded"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-0"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-1"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-2"
+        },
+        {
+          "do": "click",
+          "target": "#truck-3"
+        },
+        {
+          "do": "click",
+          "target": "#truck-3"
+        },
+        {
+          "do": "click",
+          "target": "#truck-3"
+        },
+        {
+          "do": "click",
+          "target": "#truck-4"
+        },
+        {
+          "do": "click",
+          "target": "#truck-4"
+        },
+        {
+          "do": "click",
+          "target": "#truck-4"
+        },
+        {
+          "do": "click",
+          "target": "#truck-5"
+        },
+        {
+          "do": "click",
+          "target": "#truck-5"
+        },
+        {
+          "do": "click",
+          "target": "#truck-5"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "sort",
+      "count"
+    ],
+    "mechanism": "division finds group size or group count",
+    "summary": "The learner loads crates onto trucks either with a set number of trucks or a set load per truck, which shows that division answers how many in each group or how many groups."
+  }
+}

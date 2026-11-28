@@ -1,0 +1,128 @@
+{
+  "id": "earth-layers",
+  "title": "Dig to the Middle",
+  "request": {
+    "topic": "Earth's layers: crust, mantle, outer core, inner core",
+    "grade": "grade 2",
+    "objective": "Earth is made of layers: a thin rocky crust we live on, a very thick mantle of hot rock, an outer core of liquid metal that starts a little less than half way to the middle, and a solid metal inner core at the very middle"
+  },
+  "from": "solar system for young learners (USER 11-22): more facts about Earth",
+  "program": "program.tsx",
+  "polish": [
+    "Problem 2 starts with the drill already in the mantle: it had the same first screen as problem 1.",
+    "Problem 3 starts with the drill in the outer core: with no names shown at rest, its first screen looked like problem 1's.",
+    "Layer names shortened: the mantle's name ran off the right edge of the stage.",
+    "Eval read 11-22: the drill hole is 38px wide (was 20), so the layer colour beside the drill tip shows; the 14-32px drill body hid it, and on problem 4 (layers hidden) the only colour in view was the layer above the tip.",
+    "Problem 3 goal accepts any drill tip inside the inner core (past the outer core edge), not only the last 16px; layer name tags are pushed down so no two are closer than 32px (judge: refused a tip in the inner core; tags overlapped)"
+  ],
+  "problems": [
+    {
+      "params": {
+        "colors": true,
+        "names": true,
+        "want": "mantle"
+      },
+      "ask": "We live on Earth's crust. Drill down through the crust into the next layer.",
+      "goal": "The drill tip is in the mantle: the crust is a thin skin, and the hot rock of the mantle is right under it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#drill",
+          "to": "#depth-48"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#drill",
+          "to": "#depth-6"
+        }
+      ]
+    },
+    {
+      "params": {
+        "colors": true,
+        "names": true,
+        "want": "outerCore",
+        "start": 40
+      },
+      "ask": "The drill is already in the mantle. Keep drilling down to the layer of liquid metal.",
+      "goal": "The drill tip is in the outer core, past the whole thick mantle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#drill",
+          "to": "#depth-150"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#drill",
+          "to": "#depth-78"
+        }
+      ]
+    },
+    {
+      "params": {
+        "colors": true,
+        "names": false,
+        "want": "innerCore",
+        "start": 120
+      },
+      "ask": "The drill has reached the liquid metal. Keep going all the way to the very middle of Earth.",
+      "goal": "The drill tip is at the middle, in the solid inner core, not stopping in the liquid outer core.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#drill",
+          "to": "#depth-222"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#drill",
+          "to": "#depth-168"
+        }
+      ]
+    },
+    {
+      "params": {
+        "colors": false,
+        "names": false,
+        "want": "outerCore"
+      },
+      "ask": "This time the layers are hidden. Drill to where the liquid metal is.",
+      "goal": "The drill tip is in the outer core (from a little less than half way to about four fifths of the way down), not just under the crust.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#drill",
+          "to": "#depth-144"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#drill",
+          "to": "#depth-30"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "place"
+    ],
+    "mechanism": "Earth's layers",
+    "grades": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "summary": "The learner drills down through a cut-open Earth to the mantle, the liquid metal outer core and the solid inner core, then finds the liquid metal with the layers hidden, which shows that Earth is made of layers: a thin crust, a thick hot mantle, a liquid outer core and a solid inner core."
+  }
+}

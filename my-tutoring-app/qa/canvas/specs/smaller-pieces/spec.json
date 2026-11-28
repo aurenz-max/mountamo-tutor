@@ -1,0 +1,232 @@
+{
+  "id": "smaller-pieces",
+  "title": "Cut the Bar",
+  "rule": "The more equal parts a whole is cut into, the smaller each part. To make pieces half as big, cut the whole into twice as many parts.",
+  "request": {
+    "topic": "Comparing unit fractions: more parts make smaller pieces",
+    "grade": "grade 3",
+    "objective": "Recognise that the more equal parts a whole is cut into, the smaller each part is: cut a bar the same length as another into the number of equal parts that makes each piece a named size against the other bar's pieces (3.NF.A.3d)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md 1.4, the redesign): the child changes the number of parts, the variable the rule is about.",
+    "No number is printed: the bar shows how many parts it has, and the stepper says only 'parts'.",
+    "The program computes the misrules: going the wrong way (half as big read as half the number of parts), and on 'a third / a fourth as big' cutting the bar into thirds or fourths.",
+    "Problems 1 and 2 are the minimal pair: the same first bar, pieces half as big against pieces twice as big. Problem 2 starts the child's bar in sixths so its first screen differs from problem 1.",
+    "A stepper button dims at the ends of its range (1 and 16) and does nothing there.",
+    "Judge heal 11-22: the stepper cap rose from 12 to 16, so the plus button no longer dims at problem 5's answer (12).",
+    "Judge heal 11-22: problem 5 is a fourth as big as a half (8 parts, starting the bar in thirds so its first screen differs from problem 4) instead of a fourth of a third (12 parts): twelfths are past the grade 3 denominators and 12 thin slices were too many to count."
+  ],
+  "problems": [
+    {
+      "params": {
+        "firstParts": 4,
+        "factor": 2,
+        "direction": "smaller",
+        "startParts": 4
+      },
+      "ask": "The first bar is cut into fourths. Cut your bar so each of your pieces is half as big as a piece of the first bar. How many parts does your bar have?",
+      "goal": "Your bar has 8 parts: twice as many parts makes each piece half as big.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "firstParts": 4,
+        "factor": 2,
+        "direction": "bigger",
+        "startParts": 6
+      },
+      "ask": "The first bar is cut into fourths again. Cut your bar so each of your pieces is twice as big as a piece of the first bar. How many parts does your bar have?",
+      "goal": "Your bar has 2 parts: half as many parts makes each piece twice as big.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "firstParts": 6,
+        "factor": 2,
+        "direction": "bigger",
+        "startParts": 6
+      },
+      "ask": "The first bar is cut into sixths. Cut your bar so each of your pieces is twice as big as a piece of the first bar. How many parts does your bar have?",
+      "goal": "Your bar has 3 parts: half as many parts as sixths makes each piece twice as big.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "firstParts": 2,
+        "factor": 3,
+        "direction": "smaller",
+        "startParts": 2
+      },
+      "ask": "The first bar is cut in half. Cut your bar so each of your pieces is a third as big as a piece of the first bar. How many parts does your bar have?",
+      "goal": "Your bar has 6 parts: three times as many parts as halves makes each piece a third as big.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "firstParts": 2,
+        "factor": 4,
+        "direction": "smaller",
+        "startParts": 3
+      },
+      "ask": "The first bar is cut in half. Cut your bar so each of your pieces is a fourth as big as a piece of the first bar. How many parts does your bar have?",
+      "goal": "Your bar has 8 parts: four times as many parts as halves makes each piece a fourth as big.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus",
+          "shot": "halfway"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "more equal parts make smaller pieces",
+    "summary": "The learner cuts a bar into equal parts to make pieces a named size against another bar's pieces, which shows that more parts in the same whole make each part smaller."
+  }
+}

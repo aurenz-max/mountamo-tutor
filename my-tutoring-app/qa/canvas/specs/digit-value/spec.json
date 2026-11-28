@@ -1,0 +1,245 @@
+{
+  "id": "digit-value",
+  "title": "Digit Builder",
+  "rule": "A digit's value comes from its place: the 3 in 38 is three tens, thirty; the 3 in 83 is three ones.",
+  "request": {
+    "topic": "The value of a digit depends on its place",
+    "grade": "grade 2",
+    "objective": "Understand that the digits of a number stand for amounts of thousands, hundreds, tens and ones: build the value of one underlined digit with base-ten blocks and say what it is worth (2.NBT.A.1)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 2, digit-value).",
+    "The number is printed (it is the task) with one digit underlined; no place names under the digits, no count, no value. The steppers name the block kinds only.",
+    "Only the block kinds the number has places for are shown: tens and ones for 38 and 83, hundreds to ones for 308 and 333, thousands only on the transfer item.",
+    "The goal is the place's block kind, that many, and nothing else in the tray (3 tens, not 30 ones). Each stepper stops at 9, so the place's block is also the only way to the total.",
+    "The program computes the misrules and filters any equal to the answer or to each other: face value (the digit), places counted from the left (the first digit read as the ones), and the whole number.",
+    "Problems 1 and 2 are the minimal pair (38 and 83, the 3 underlined); 333 shows one digit with three values; 3,482 is the transfer.",
+    "Eval 11-15: scene key underlinedDigitIsNumberFromLeft renamed underlinedDigitPositionFromLeft."
+  ],
+  "problems": [
+    {
+      "params": {
+        "number": 38,
+        "underline": 0
+      },
+      "ask": "Build the value of the underlined digit. What is it worth?",
+      "goal": "3 tens rods in the tray and nothing else: the 3 in 38 is in the tens place, so it is worth 30.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tens-plus"
+        },
+        {
+          "do": "click",
+          "target": "#tens-plus"
+        },
+        {
+          "do": "click",
+          "target": "#tens-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#ones-plus"
+        },
+        {
+          "do": "click",
+          "target": "#ones-plus"
+        },
+        {
+          "do": "click",
+          "target": "#ones-plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "number": 83,
+        "underline": 1
+      },
+      "ask": "Build the value of the underlined digit. What is it worth?",
+      "goal": "3 ones cubes in the tray and nothing else: the 3 in 83 is in the ones place, so it is worth 3.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#ones-plus"
+        },
+        {
+          "do": "click",
+          "target": "#ones-plus"
+        },
+        {
+          "do": "click",
+          "target": "#ones-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tens-plus"
+        },
+        {
+          "do": "click",
+          "target": "#tens-plus"
+        },
+        {
+          "do": "click",
+          "target": "#tens-plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "number": 308,
+        "underline": 0
+      },
+      "ask": "Build the value of the underlined digit. What is it worth?",
+      "goal": "3 hundreds flats in the tray and nothing else: the 3 in 308 is in the hundreds place, so it is worth 300.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#hundreds-plus"
+        },
+        {
+          "do": "click",
+          "target": "#hundreds-plus"
+        },
+        {
+          "do": "click",
+          "target": "#hundreds-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#hundreds-plus"
+        },
+        {
+          "do": "click",
+          "target": "#hundreds-plus"
+        },
+        {
+          "do": "click",
+          "target": "#hundreds-plus"
+        },
+        {
+          "do": "click",
+          "target": "#ones-plus"
+        },
+        {
+          "do": "click",
+          "target": "#ones-plus"
+        },
+        {
+          "do": "click",
+          "target": "#ones-plus"
+        },
+        {
+          "do": "click",
+          "target": "#ones-plus"
+        },
+        {
+          "do": "click",
+          "target": "#ones-plus"
+        },
+        {
+          "do": "click",
+          "target": "#ones-plus"
+        },
+        {
+          "do": "click",
+          "target": "#ones-plus"
+        },
+        {
+          "do": "click",
+          "target": "#ones-plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "number": 333,
+        "underline": 1
+      },
+      "ask": "Build the value of the underlined digit. What is it worth?",
+      "goal": "3 tens rods in the tray and nothing else: the middle 3 in 333 is in the tens place, so it is worth 30.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tens-plus"
+        },
+        {
+          "do": "click",
+          "target": "#tens-plus"
+        },
+        {
+          "do": "click",
+          "target": "#tens-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#hundreds-plus"
+        },
+        {
+          "do": "click",
+          "target": "#hundreds-plus"
+        },
+        {
+          "do": "click",
+          "target": "#hundreds-plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "number": 3482,
+        "underline": 0
+      },
+      "ask": "Build the value of the underlined digit. What is it worth?",
+      "goal": "3 thousands cubes in the tray and nothing else: the 3 in 3,482 is in the thousands place, so it is worth 3000.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thousands-plus"
+        },
+        {
+          "do": "click",
+          "target": "#thousands-plus"
+        },
+        {
+          "do": "click",
+          "target": "#thousands-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#hundreds-plus"
+        },
+        {
+          "do": "click",
+          "target": "#hundreds-plus"
+        },
+        {
+          "do": "click",
+          "target": "#hundreds-plus"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "2"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a digit's value comes from its place",
+    "summary": "The learner builds the value of an underlined digit with base-ten blocks, which shows that a digit is worth an amount set by its place."
+  }
+}

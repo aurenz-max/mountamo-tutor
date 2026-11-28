@@ -1,0 +1,416 @@
+{
+  "id": "zero-holds",
+  "title": "Block Number",
+  "rule": "Zero holds an empty place: 3 hundreds and 5 ones is 305, and the zero keeps the 3 in the hundreds place.",
+  "request": {
+    "topic": "Reading and writing numbers to 1,000 from base-ten blocks, with zero holding an empty place",
+    "grade": "grade 2",
+    "objective": "Read and write numbers from base-ten blocks, writing a zero in each place that has no blocks so every digit stays in its place (2.NBT.A.3)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 2, zero-holds).",
+    "The blocks lie loose on one mat at seeded positions (param layout), not sorted into columns, so the child reads each kind. Nothing prints a count, a place name or the number.",
+    "Each dial runs blank, 0, 1 ... 9; a blank dial writes no digit, so leaving the empty place blank writes the misrule number (3, blank, 5 writes 35). Each dial starts blank or at a wrong digit, and an arrow dims at the end of its range.",
+    "The program computes the misrules from the number: every empty place left out (305 said 35), one zero for two empty places (3,005 said 305), the middle zero left out or the end zero left off (4,050 said 450 or 405), and a zero where no place is empty (35 said 305). Each is filtered against the answer and the others.",
+    "The 35 problem shows three dials (param dials), not two, so the zero-where-none-belongs misrule can be written: its leftmost dial starts at a wrong digit and must be turned back to blank.",
+    "Eval 11-15: the goal refused nothing between digits, so 3, blank, 5 met the goal on the 35 problem (three dials). A blank now counts only to the left of the first digit.",
+    "Eval 11-22 judge: problem 3 refused 0, 3, 5, which the objective's own rule (a zero in each empty place) allows; a zero left of the first digit is now accepted, and 3, 0, 5 is still refused.",
+    "Eval 11-22 judge: problems 4-5 were 3,005 and 4,050, past the grade 2 range to 1,000 and with no cue that a big cube is a thousand; now 700 (two empty places, misrules 7 and 70) and 608 (middle zero; the tens dial starts at a wrong digit, miss 680)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "thousands": 0,
+        "hundreds": 3,
+        "tens": 0,
+        "ones": 5,
+        "start": [
+          5,
+          null,
+          7
+        ],
+        "layout": 3
+      },
+      "ask": "Set the dials to write the number the blocks show. What number is it?",
+      "goal": "The dials read 3, 0, 5: 305. The zero holds the empty tens place so the 3 stays in the hundreds.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#dial-hundreds-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-hundreds-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#dial-hundreds-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-hundreds-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thousands": 0,
+        "hundreds": 3,
+        "tens": 5,
+        "ones": 0,
+        "start": [
+          4,
+          2,
+          1
+        ],
+        "layout": 8
+      },
+      "ask": "Set the dials to write the number the blocks show. What number is it?",
+      "goal": "The dials read 3, 5, 0: 350. The zero holds the empty ones place.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#dial-hundreds-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#dial-hundreds-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thousands": 0,
+        "hundreds": 0,
+        "tens": 3,
+        "ones": 5,
+        "dials": 3,
+        "start": [
+          2,
+          6,
+          8
+        ],
+        "layout": 5
+      },
+      "ask": "Set the dials to write the number the blocks show. What number is it?",
+      "goal": "The dials read blank, 3, 5 (or 0, 3, 5): 35. No place is empty, so no zero is written between the digits.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#dial-hundreds-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-hundreds-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-hundreds-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-down",
+          "shot": "tens-set"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#dial-hundreds-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thousands": 0,
+        "hundreds": 7,
+        "tens": 0,
+        "ones": 0,
+        "start": [
+          4,
+          null,
+          2
+        ],
+        "layout": 12
+      },
+      "ask": "Set the dials to write the number the blocks show. What number is it?",
+      "goal": "The dials read 7, 0, 0: 700. Two empty places take two zeros.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#dial-hundreds-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-hundreds-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-hundreds-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#dial-hundreds-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-hundreds-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-hundreds-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thousands": 0,
+        "hundreds": 6,
+        "tens": 0,
+        "ones": 8,
+        "start": [
+          5,
+          2,
+          3
+        ],
+        "layout": 21
+      },
+      "ask": "Set the dials to write the number the blocks show. What number is it?",
+      "goal": "The dials read 6, 0, 8: 608. The zero holds the empty tens place; 680 puts the 8 in the tens.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#dial-hundreds-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-up"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#dial-hundreds-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-tens-up"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        },
+        {
+          "do": "click",
+          "target": "#dial-ones-down"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "2"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "zero holds an empty place",
+    "summary": "The learner sets digit dials to write the number shown by loose base-ten blocks, which shows that a zero holds a place that has no blocks."
+  }
+}

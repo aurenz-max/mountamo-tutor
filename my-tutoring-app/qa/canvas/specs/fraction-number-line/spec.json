@@ -1,0 +1,160 @@
+{
+ "id": "fraction-number-line",
+ "title": "Fractions on a Number Line",
+ "request": {
+  "topic": "Fractions on a number line",
+  "grade": "grade 3",
+  "objective": "Partition the interval from 0 to 1 into equal parts and place a fraction on the number line (3.NF.A.2)"
+ },
+ "from": "2026-11-10-fractions",
+ "program": "program.tsx",
+ "polish": [
+  "The saved run had no wrong attempt, which is why the tester refused it: each problem now has a played miss.",
+  "Removed the Target Fraction, Current Marker and Parts Counted readouts: the child could match them without reading the line.",
+  "The scene no longer holds the target.",
+  "The stroke and label colours no longer follow the marker, and the gap props now use numbers the kit reads.",
+  "Added ids on each tick so plays aim at a position; added the showTicks, wholes and startParts params.",
+  "The ask no longer says how many parts to make.",
+  "Eval heal 11-15: house look: the line sits on one svg on the #0f172a stage with a #1e293b card, the empty band above the line removed (280 to 180 tall), chooser and marker in the house tokens (picked chip #334155 with a cyan border, cyan marker and covered parts).",
+  "Eval heal 11-15: the goal accepts an equivalent partition (8 parts for fourths, 6 for thirds) with the marker at the same point; problem 4 still needs sixths."
+ ],
+ "problems": [
+  {
+   "params": {
+    "targetNumerator": 3,
+    "targetDenominator": 4,
+    "showTicks": true,
+    "wholes": 1,
+    "startParts": 2
+   },
+   "ask": "Put the marker at 3/4 on the number line.",
+   "goal": "Each whole has 4 equal parts (or 8) and the marker is at 3/4 (or 6/8).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#btn-parts-4"
+    },
+    {
+     "do": "drag",
+     "target": "#fraction-marker",
+     "to": "#tick-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#btn-parts-3"
+    },
+    {
+     "do": "drag",
+     "target": "#fraction-marker",
+     "to": "#tick-3"
+    }
+   ]
+  },
+  {
+   "params": {
+    "targetNumerator": 2,
+    "targetDenominator": 3,
+    "showTicks": false,
+    "wholes": 1,
+    "startParts": 4
+   },
+   "ask": "Put the marker at 2/3 on the number line.",
+   "goal": "Each whole has 3 equal parts (or 6) and the marker is at 2/3 (or 4/6).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#btn-parts-3"
+    },
+    {
+     "do": "drag",
+     "target": "#fraction-marker",
+     "to": "#tick-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#fraction-marker",
+     "to": "#tick-2"
+    }
+   ]
+  },
+  {
+   "params": {
+    "targetNumerator": 5,
+    "targetDenominator": 4,
+    "showTicks": false,
+    "wholes": 2,
+    "startParts": 2
+   },
+   "ask": "Put the marker at 5/4 on the number line.",
+   "goal": "Each whole has 4 equal parts (or 8) and the marker is at 5/4 (or 10/8), past 1.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#btn-parts-4"
+    },
+    {
+     "do": "drag",
+     "target": "#fraction-marker",
+     "to": "#tick-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#btn-parts-5"
+    },
+    {
+     "do": "drag",
+     "target": "#fraction-marker",
+     "to": "#tick-4"
+    }
+   ]
+  },
+  {
+   "params": {
+    "targetNumerator": 3,
+    "targetDenominator": 6,
+    "showTicks": false,
+    "wholes": 1,
+    "startParts": 3
+   },
+   "ask": "Split each whole into sixths and put the marker at a point equal to 1/2.",
+   "goal": "Each whole has 6 equal parts and the marker is on the third tick.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#btn-parts-6"
+    },
+    {
+     "do": "drag",
+     "target": "#fraction-marker",
+     "to": "#tick-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#btn-parts-6"
+    },
+    {
+     "do": "drag",
+     "target": "#fraction-marker",
+     "to": "#tick-1"
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "subject": "MATHEMATICS",
+  "action": ["place"],
+  "mechanism": "fractions on a number line",
+  "grades": [
+   "3"
+  ],
+  "summary": "The learner partitions 0 to 1 into equal parts and drags a marker to a fraction (including fractions greater than 1 and equivalent fractions) on a number line."
+ }
+}

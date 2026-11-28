@@ -1,0 +1,255 @@
+{
+  "id": "past-one",
+  "title": "Pie Shop",
+  "rule": "The whole sets the size of the part. One whole pie and one more fourth is five fourths: a fraction can be more than one whole, and its bottom number is still the parts in ONE whole.",
+  "request": {
+    "topic": "Fractions greater than one whole",
+    "grade": "grade 3",
+    "objective": "Understand that a fraction can be more than one whole and that its denominator is the number of equal parts in one whole: shade an amount past one whole across several same-size pies and name it as a fraction of one pie (3.NF.A.2b, 4.NF.B.3)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md 1.7).",
+    "The child taps slices to shade them across same-size pies; nothing is printed: no counts, no fraction labels.",
+    "The program computes the misrules: counting the slices of every pie as the whole (4/12, 5/8, 3/4, 7/16, 7/9), and stopping at one whole pie (4/4, 2/2, 3/3) when the amount is past one.",
+    "Pie count varies (3, 2, 2, 4, 3) so no two problems share a first screen; an empty pie changes the misrule's answer, never the right one.",
+    "Problems: one whole pie, then one whole and one more fourth (the minimal pair), halves past one, seven fourths, then thirds past two wholes (transfer).",
+    "Heal (canvas-eval 11-15): the goal counted shaded slices only, so on p1 any 4 of the 12 slices met \"Shade one whole pie\" and 4 of 8 random plays passed. Check now also needs as many full pies as the ask names (any pie, any slices)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "parts": 4,
+        "numerator": 4,
+        "pies": 3
+      },
+      "ask": "Shade one whole pie. What fraction of a pie is shaded?",
+      "goal": "4 slices are shaded: one whole pie is 4/4.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#slice-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#slice-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#slice-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#slice-0-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#slice-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#slice-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#slice-0-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": 4,
+        "numerator": 5,
+        "pies": 2
+      },
+      "ask": "Shade one whole pie and one fourth of the next pie. What fraction of a pie is shaded?",
+      "goal": "5 slices are shaded: one whole pie and one more fourth is 5/4.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#slice-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#slice-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#slice-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#slice-0-3"
+        },
+        {
+          "do": "click",
+          "target": "#slice-1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#slice-1-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": 2,
+        "numerator": 3,
+        "pies": 2
+      },
+      "ask": "Shade one whole pie and one half of the next pie. What fraction of a pie is shaded?",
+      "goal": "3 slices are shaded: one whole pie and one more half is 3/2.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#slice-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#slice-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#slice-1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#slice-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#slice-0-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": 4,
+        "numerator": 7,
+        "pies": 4
+      },
+      "ask": "Shade one whole pie and three fourths of the next pie. What fraction of a pie is shaded?",
+      "goal": "7 slices are shaded: one whole pie and three more fourths is 7/4.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#slice-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#slice-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#slice-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#slice-0-3",
+          "shot": "one-whole"
+        },
+        {
+          "do": "click",
+          "target": "#slice-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#slice-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#slice-1-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#slice-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#slice-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#slice-1-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": 3,
+        "numerator": 7,
+        "pies": 3
+      },
+      "ask": "Shade two whole pies and one third of the next pie. What fraction of a pie is shaded?",
+      "goal": "7 slices are shaded: two whole pies and one more third is 7/3.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#slice-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#slice-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#slice-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#slice-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#slice-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#slice-1-2",
+          "shot": "two-wholes"
+        },
+        {
+          "do": "click",
+          "target": "#slice-2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#slice-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#slice-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#slice-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#slice-1-0"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "fractions can be more than one whole",
+    "summary": "The learner shades parts across several same-size pies, which shows that a fraction can be more than one whole while its bottom number is the parts in one pie."
+  }
+}

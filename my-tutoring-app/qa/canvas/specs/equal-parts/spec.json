@@ -1,0 +1,194 @@
+{
+  "id": "equal-parts",
+  "title": "Equal Parts",
+  "rule": "A fourth is one of four EQUAL parts of the whole. Four parts of different sizes are not fourths, and equal parts do not have to look alike.",
+  "request": {
+    "topic": "Equal parts of a whole",
+    "grade": "grade 3",
+    "objective": "Recognise that a unit fraction is one of b equal parts of a whole: parts must be the same size, whatever their shape (3.G.A.2, 3.NF.A.1)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md 1.2): one rule over five problems.",
+    "The misrule on every problem is computed by the program: counting the parts without checking their size. A second one, on problems 1, 3 and 4, is counting only the square cut into four squares.",
+    "Nothing on the screen says which parts are equal: the child judges the size of the parts by eye.",
+    "The ask says 'a fourth', not 'one fourth', so it never says a number the answer could be."
+  ],
+  "problems": [
+    {
+      "params": {
+        "parts": 4,
+        "shapes": "grid:0.5|0.5;strips:0.15,0.4,0.7;strips:0.25,0.5,0.75;grid:0.3|0.7"
+      },
+      "ask": "Tap every shape where the shaded part is a fourth of the shape. How many shapes show a fourth?",
+      "goal": "The two shapes cut into four equal parts are picked (shapes 1 and 3).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#shape-0"
+        },
+        {
+          "do": "click",
+          "target": "#shape-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#shape-0"
+        },
+        {
+          "do": "click",
+          "target": "#shape-1"
+        },
+        {
+          "do": "click",
+          "target": "#shape-2"
+        },
+        {
+          "do": "click",
+          "target": "#shape-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": 4,
+        "shapes": "grid:0.38|0.5;grid:0.5|0.5;grid:0.5|0.62;grid:0.38|0.62"
+      },
+      "ask": "These squares look alike. Look closely at the cuts. How many of them show a fourth?",
+      "goal": "Only the square whose two cuts are in the middle is picked (shape 2).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#shape-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#shape-0"
+        },
+        {
+          "do": "click",
+          "target": "#shape-1"
+        },
+        {
+          "do": "click",
+          "target": "#shape-2"
+        },
+        {
+          "do": "click",
+          "target": "#shape-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": 4,
+        "shapes": "diag;strips:0.25,0.5,0.75;strips:0.15,0.4,0.7;grid:0.5|0.5"
+      },
+      "ask": "The parts have new shapes now. How many of these shapes show a fourth?",
+      "goal": "The three shapes with four equal parts are picked (shapes 1, 2 and 4), whatever the shape of the parts.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#shape-0"
+        },
+        {
+          "do": "click",
+          "target": "#shape-1"
+        },
+        {
+          "do": "click",
+          "target": "#shape-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#shape-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": 4,
+        "shapes": "chords:3;pie:4;pie:3;grid:0.5|0.5"
+      },
+      "ask": "Some of these are circles. How many of the shapes show a fourth?",
+      "goal": "The circle cut into four equal slices and the square cut into four squares are picked (shapes 2 and 4).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#shape-1"
+        },
+        {
+          "do": "click",
+          "target": "#shape-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#shape-0"
+        },
+        {
+          "do": "click",
+          "target": "#shape-1"
+        },
+        {
+          "do": "click",
+          "target": "#shape-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": 3,
+        "shapes": "strips:0.2,0.5;pie:3;chords:2;strips:0.333,0.667"
+      },
+      "ask": "Now look for thirds. Tap every shape where the shaded part is a third of the shape. How many shapes show a third?",
+      "goal": "The circle cut into three equal slices and the square cut into three equal strips are picked (shapes 2 and 4).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#shape-1"
+        },
+        {
+          "do": "click",
+          "target": "#shape-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#shape-0"
+        },
+        {
+          "do": "click",
+          "target": "#shape-1"
+        },
+        {
+          "do": "click",
+          "target": "#shape-2"
+        },
+        {
+          "do": "click",
+          "target": "#shape-3"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "fourths are four equal parts",
+    "summary": "The learner taps every shape whose shaded part is a fourth, which shows that unit fractions need equal-size parts, whatever their shape."
+  }
+}

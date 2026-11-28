@@ -1,0 +1,278 @@
+{
+  "id": "brace-it",
+  "title": "Frame Yard",
+  "request": {
+    "topic": "Triangles make strong frames",
+    "grade": "grade 2",
+    "objective": "Explain why triangles are used in structures: a frame of sticks with pinned corners keeps its shape only when it is made of triangles, so a square or other shape needs sticks corner to corner (bracing)"
+  },
+  "from": "replaces shape-strength-tester (CS-13)",
+  "program": "program.tsx",
+  "polish": [
+    "The heavy block now lands on the frame's top: it hung 30 px above it, so it did not look like it pressed on anything.",
+    "Check judges the frames, not the push: frames that cannot change shape are right without tapping Push (user play 11-18).",
+    "Eval heal 11-22: serves.grades starts at 2 (the request grade); a blind grade-1 player rated the no-test tower (problem 4) too hard and the exact 4-stick hexagon hard.",
+    "Eval heal 11-22 round 2: a stick laid along a side (or over an earlier stick, or along a tower edge through a middle pin) is drawn 14px beside it with two short ties to its pins, so it reads as a spent stick, not a highlighted side; every stick has a 44px tap area to take it off. Still allowed: problem 1's miss is that doubled side."
+  ],
+  "problems": [
+    {
+      "params": {
+        "frames": [
+          "triangle",
+          "square"
+        ],
+        "sticks": 2
+      },
+      "ask": "Push drops a heavy block on both frames. Make both frames keep their shape.",
+      "goal": "The square has a stick corner to corner, so it is two triangles; the triangle needed nothing. Both keep their shape under the block.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#j-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#j-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#push"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#j-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#j-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#push"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "frames": [
+          "pentagon"
+        ],
+        "sticks": 3
+      },
+      "ask": "Make the five-sided frame keep its shape when the block drops.",
+      "goal": "Two sticks split the five-sided frame into three triangles, so no joint can move.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#j-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-3"
+        },
+        {
+          "do": "click",
+          "target": "#push"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#j-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#push"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "frames": [
+          "hexagon",
+          "square"
+        ],
+        "sticks": 4
+      },
+      "ask": "You have 4 sticks. Make both frames keep their shape when the block drops.",
+      "goal": "Three sticks make the six-sided frame four triangles and one makes the square two: 4 sticks, none to spare.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#j-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-3"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-4",
+          "shot": "hexagon-braced"
+        },
+        {
+          "do": "click",
+          "target": "#j-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#j-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#push"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#j-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-3"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-4"
+        },
+        {
+          "do": "click",
+          "target": "#j-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#j-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#push"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "frames": [
+          "tower3"
+        ],
+        "sticks": 4,
+        "test": false
+      },
+      "ask": "No test push this time. Add sticks so the tower will keep its shape under a heavy block.",
+      "goal": "Each of the three squares of the tower has a stick corner to corner; a square left open lets the tower lean over.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#j-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-3"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-4"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-5"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#j-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-5"
+        },
+        {
+          "do": "click",
+          "target": "#j-0-6"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "triangles make a frame rigid",
+    "grades": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "summary": "The learner adds sticks between the pins of square, five-sided, six-sided and tower frames and pushes a heavy block on them, which shows that a frame keeps its shape only when sticks split it into triangles (bracing)."
+  }
+}

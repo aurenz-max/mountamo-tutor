@@ -1,0 +1,511 @@
+{
+  "id": "needs-a-path",
+  "title": "Bell Tank",
+  "rule": "Sound needs something to travel through.",
+  "request": {
+    "topic": "Sound travels through air, water and solids, and not through empty space",
+    "grade": "grade 1",
+    "objective": "Change what fills the space between a ringing bell and a listener (pump the air out, pour water in, fill the gap with wood, pull a string phone tight) and say whether the sound at the ear gets louder, quieter or goes silent, knowing that sound needs something to travel through (1-PS4-1, 4-PS4-1)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (DI_CANVAS_ROADMAP.md science row needs-a-path). Read listen-spot (where to put an ear for a far tap, a pond, a rail) and sound-bridge (drag a material into a gap); neither was edited. Kept from them: the material model (a solid and water carry better than air), the rail-and-bridge picture of a solid path, the rule that nothing on screen shows whether the sound arrives.",
+    "Principle 7: the child changes what fills the space between a ringing bell and the ear: pump strokes (drag the handle down) take air out a tenth at a time, the jug pours water in a fifth at a time, wooden blocks are dragged into a row from the bell to the wall; in the transfer the child steps back to pull a string phone tight. No sound waves and no loudness meter: the bell swings the same in every state. Air is drawn as dots (with an 'air' key), so the medium itself is what the child sees change.",
+    "The said key is computed from params.said (two states) with the same model as the goal: solid row 3, full water 2, air a tenth per stroke, no air 0 = silent. Misrules are the same model under each wrong rule and filtered: sound crosses empty space (no air is only fainter: 'quieter' on p4) and only air carries sound (water, wood and string carry nothing: 'silent' on p1, p2, p5, p6). p3 has no misrule (both wrong rules agree with 'quieter').",
+    "Which half carries the rule: speech on p1-p4 and p6 (the ask names the set-up). p5's goal is not a move: 'make the ring stop reaching your ear' with a pump and a jug on hand. An only-air child pours water to block the sound (the miss); Check passes only when every bit of air is out and no water is in. Its said question then asks what water would do to that empty tank (louder).",
+    "Order and deviations from the record: water, a solid (both against air), then the minimal pair as air then no air: p3 pump about half the air out (quieter; the record's 'air' case: some air still carries), p4 starts half empty and pumps out the rest (silent). p5 added as the no-move goal; T string phone last (loose to tight, louder). Answers L L Q S L L.",
+    "Random play: every goal needs 4-10 drags of one object (pump strokes, pours, blocks, steps), so no tap meets it; p3's goal is a band (4-6 tenths of air left) since 'about half' is judged from the dots, and 1 in 8 random plays met it (minor).",
+    "viewBox cropped per problem: no pump handle above the tank on p1-p2 (top band cut), the phone scene is short.",
+    "Eval heal 11-22 (judge round 1): a drain tap shows on the tank only while there is water and a jug; each tap lets one jugful out, so a pour made to find out (problem 5 asks about water) can be undone without Start over.",
+    "Eval heal 11-22 (judge round 2): problem 3 accepts 3-7 tenths of air (was 4-6), so judging half of a dot cloud is not an estimation test; the 2-stroke miss (8 left) is still refused. The judge asked for 1-9, which the gate miss (two strokes) would pass and one random stroke would meet, so the band stops at 7.",
+    "Eval heal 11-22 (judge round 2): problem 6 drag on you moves one step per ~45px of drag and the figure follows the hand, so a long drag steps back as far as the hand went; the string sags at least 20px until it is tight, so one step short no longer reads as tight."
+  ],
+  "problems": [
+    {
+      "params": {
+        "scene": "tank",
+        "start": {
+          "air": 10,
+          "water": 0,
+          "blocks": 0
+        },
+        "tools": [
+          "jug"
+        ],
+        "target": {
+          "water": [
+            5,
+            5
+          ]
+        },
+        "said": {
+          "from": {
+            "air": 10,
+            "water": 0,
+            "blocks": 0
+          },
+          "to": {
+            "air": 10,
+            "water": 5,
+            "blocks": 0
+          }
+        }
+      },
+      "ask": "A bell rings inside a tank of air, and your ear is pressed to the tank. Fill the tank to the top with water. With water instead of air, will the ring at your ear be louder, quieter, or silent?",
+      "goal": "The tank is full of water. Water carries the ring to the ear better than air does.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#tank"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#tank"
+        }
+      ]
+    },
+    {
+      "params": {
+        "scene": "tank",
+        "start": {
+          "air": 10,
+          "water": 0,
+          "blocks": 0
+        },
+        "tools": [
+          "blocks"
+        ],
+        "target": {
+          "blocks": [
+            4,
+            4
+          ]
+        },
+        "said": {
+          "from": {
+            "air": 10,
+            "water": 0,
+            "blocks": 0
+          },
+          "to": {
+            "air": 10,
+            "water": 0,
+            "blocks": 4
+          }
+        }
+      },
+      "ask": "Fill the row between the bell and your ear with wooden blocks, all the way across. Will the ring at your ear be louder, quieter, or silent than through air alone?",
+      "goal": "Four wooden blocks make a solid row from the bell to the wall. Wood carries the ring better than air.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#block-3",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#block-4",
+          "to": "#tank"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#block-3",
+          "to": "#tank"
+        }
+      ]
+    },
+    {
+      "params": {
+        "scene": "tank",
+        "start": {
+          "air": 10,
+          "water": 0,
+          "blocks": 0
+        },
+        "tools": [
+          "pump"
+        ],
+        "target": {
+          "air": [
+            3,
+            7
+          ]
+        },
+        "said": {
+          "from": {
+            "air": 10,
+            "water": 0,
+            "blocks": 0
+          },
+          "to": {
+            "air": 5,
+            "water": 0,
+            "blocks": 0
+          }
+        }
+      },
+      "ask": "Pump out about half of the air. Will the ring at your ear be louder, quieter, or silent than with the tank full of air?",
+      "goal": "Some of the air is left, about half (3 to 7 tenths). Less air still carries the ring, but less of it reaches the ear.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        }
+      ]
+    },
+    {
+      "params": {
+        "scene": "tank",
+        "start": {
+          "air": 5,
+          "water": 0,
+          "blocks": 0
+        },
+        "tools": [
+          "pump"
+        ],
+        "target": {
+          "air": [
+            0,
+            0
+          ]
+        },
+        "said": {
+          "from": {
+            "air": 5,
+            "water": 0,
+            "blocks": 0
+          },
+          "to": {
+            "air": 0,
+            "water": 0,
+            "blocks": 0
+          }
+        }
+      },
+      "ask": "Half the air is gone now. Pump out every bit of the rest. With no air in the tank, will the ring at your ear be louder, quieter, or silent?",
+      "goal": "No air is left in the tank. With nothing between the bell and the wall, the ring cannot reach the ear.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        }
+      ]
+    },
+    {
+      "params": {
+        "scene": "tank",
+        "start": {
+          "air": 10,
+          "water": 0,
+          "blocks": 0
+        },
+        "tools": [
+          "pump",
+          "jug"
+        ],
+        "target": {
+          "air": [
+            0,
+            0
+          ],
+          "water": [
+            0,
+            0
+          ]
+        },
+        "said": {
+          "from": {
+            "air": 0,
+            "water": 0,
+            "blocks": 0
+          },
+          "to": {
+            "air": 0,
+            "water": 5,
+            "blocks": 0
+          }
+        }
+      },
+      "ask": "Make the ring stop reaching your ear. Then think: if you filled that tank with water, would the ring at your ear be louder, quieter, or silent?",
+      "goal": "Every bit of air is pumped out and no water is poured in, so nothing carries the ring. Water poured in would carry it again.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40,
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "dy": 40
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#tank"
+        },
+        {
+          "do": "drag",
+          "target": "#jug",
+          "to": "#tank"
+        }
+      ]
+    },
+    {
+      "params": {
+        "scene": "phone",
+        "start": {
+          "step": 0
+        },
+        "target": {
+          "step": [
+            5,
+            5
+          ]
+        },
+        "said": {
+          "from": {
+            "step": 0
+          },
+          "to": {
+            "step": 5
+          }
+        }
+      },
+      "ask": "Your friend whispers into a cup far away. The string between your cups hangs loose. Step back until the string is pulled tight. Will the whisper in your cup be louder, quieter, or silent than with the string loose?",
+      "goal": "The string is tight. A tight string carries the whisper to your cup; a loose one does not.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#you",
+          "dx": -50
+        },
+        {
+          "do": "drag",
+          "target": "#you",
+          "dx": -50
+        },
+        {
+          "do": "drag",
+          "target": "#you",
+          "dx": -50
+        },
+        {
+          "do": "drag",
+          "target": "#you",
+          "dx": -50
+        },
+        {
+          "do": "drag",
+          "target": "#you",
+          "dx": -50
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#you",
+          "dx": -50
+        },
+        {
+          "do": "drag",
+          "target": "#you",
+          "dx": -50
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "experiment",
+      "predict"
+    ],
+    "mechanism": "sound needs matter to travel through",
+    "summary": "The learner pumps out air, pours in water or lays wooden blocks between a ringing bell and an ear in a tank, which shows that sound needs something to travel through."
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "id": "night-sky-orbit",
+  "title": "Night Sky",
+  "request": {
+    "topic": "Why the star patterns we see change through the year",
+    "grade": "grade 1",
+    "objective": "Explain why we see different star patterns at different times of the year: Earth goes around the Sun, and at night we look out the side of Earth that faces away from the Sun, so the stars on that side change as Earth moves (SCI003-04-d, connecting seasonal sky changes to Earth's orbit)"
+  },
+  "from": "qa/curriculum-design-review/science-g1-2026-11-10b/panel.json SCI003-04-d",
+  "program": "program.tsx",
+  "polish": [
+    "The stage grew from 480 to 520 px tall: the Horse label at 6 o'clock was cut off at the bottom edge.",
+    "Labels of patterns in the top half moved above their stars: Earth at 12 o'clock covered the Lion label in problem 1.",
+    "canvas-eval 11-15: the picture sits on one svg with a #0f172a stage rect instead of a #0b1226 div wrapper (house look).",
+    "Eval judge heal: Earth's night half is indigo with two small stars instead of near-stage black, so the night side can be seen.",
+    "Eval judge heal: problem 3 was a day-sky task (a double inversion for age 6); it is now a night task that starts with the Hunter behind the Sun, so the miss is leaving Earth on the far side."
+  ],
+  "problems": [
+    {
+      "params": {
+        "patterns": [
+          {
+            "name": "Lion",
+            "at": 0
+          },
+          {
+            "name": "Swan",
+            "at": 90
+          },
+          {
+            "name": "Horse",
+            "at": 180
+          },
+          {
+            "name": "Hunter",
+            "at": 270
+          }
+        ],
+        "earthStart": 210,
+        "earthSize": 32,
+        "find": "night",
+        "targets": [
+          "Lion"
+        ]
+      },
+      "ask": "Move Earth so you can see the Lion at night.",
+      "goal": "Earth sits within 45 degrees of 12 o'clock, so the Lion lies out past Earth's dark half.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-180"
+        }
+      ]
+    },
+    {
+      "params": {
+        "patterns": [
+          {
+            "name": "Lion",
+            "at": 0
+          },
+          {
+            "name": "Swan",
+            "at": 90
+          },
+          {
+            "name": "Horse",
+            "at": 180
+          },
+          {
+            "name": "Hunter",
+            "at": 270
+          }
+        ],
+        "earthStart": 90,
+        "earthSize": 22,
+        "find": "night",
+        "targets": [
+          "Horse"
+        ]
+      },
+      "ask": "Move Earth so you can see the Horse at night.",
+      "goal": "Earth sits within 45 degrees of 6 o'clock, a quarter turn from where it started beside the Swan.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-180"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-120"
+        }
+      ]
+    },
+    {
+      "params": {
+        "patterns": [
+          {
+            "name": "Lion",
+            "at": 0
+          },
+          {
+            "name": "Swan",
+            "at": 90
+          },
+          {
+            "name": "Horse",
+            "at": 180
+          },
+          {
+            "name": "Hunter",
+            "at": 270
+          }
+        ],
+        "earthStart": 75,
+        "earthSize": 22,
+        "find": "night",
+        "targets": [
+          "Hunter"
+        ]
+      },
+      "ask": "Move Earth so you can see the Hunter at night.",
+      "goal": "Earth sits within 45 degrees of 9 o'clock, between the Sun and the Hunter, so the Hunter lies out past Earth's dark half. From where Earth starts, the Hunter is behind the Sun, up in the day sky.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-270"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-90"
+        }
+      ]
+    },
+    {
+      "params": {
+        "patterns": [
+          {
+            "name": "Lion",
+            "at": 330
+          },
+          {
+            "name": "Swan",
+            "at": 30
+          },
+          {
+            "name": "Horse",
+            "at": 150
+          },
+          {
+            "name": "Hunter",
+            "at": 240
+          }
+        ],
+        "earthStart": 210,
+        "earthSize": 22,
+        "find": "night",
+        "targets": [
+          "Lion",
+          "Swan"
+        ]
+      },
+      "ask": "Move Earth so you can see the Lion and the Swan at night.",
+      "goal": "Earth sits within 15 degrees of 12 o'clock, between the Lion and the Swan, so both lie out past its dark half.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-330"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "place"
+    ],
+    "mechanism": "seasonal stars from Earth's orbit",
+    "grades": [
+      "1"
+    ],
+    "summary": "The learner moves Earth around the Sun so a named star pattern is in the night sky, which shows that the stars we see at night change through the year as Earth orbits the Sun."
+  }
+}

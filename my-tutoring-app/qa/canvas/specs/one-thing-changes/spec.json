@@ -1,0 +1,271 @@
+{
+ "id": "one-thing-changes",
+ "title": "Fair Test",
+ "rule": "A fair test changes one thing and keeps the rest the same.",
+ "request": {
+  "topic": "Planning a fair test: change one variable, keep the rest the same",
+  "grade": "grade 4",
+  "objective": "Plan a fair test in which only the variable being tested changes and every other condition is kept the same: set up two ramps (surface, height, car, start mark) or two plant pots (soil, water, plant, light) to test one named thing, and say how many things must change to make the test fair (3-5-ETS1-3)."
+ },
+ "program": "program.tsx",
+ "polish": [
+  "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md, one-thing-changes, 3-5-ETS1-3).",
+  "Principle 7: the child sets up ramp B by hand (drag a mat or a car from the shelf onto it, drag its top block up or down, drag its car to a start mark); ramp A stays as given. Check judges the set-up: the named thing differs and the other three parts match ramp A. No button meets the goal.",
+  "Said answer (deviation from the record's 'how many things differ'): how many things the child has to change on ramp B to make the test fair, computed from the given set-up. In a finished fair test exactly one thing differs, so that count would be the same on every problem and is the rule itself; the count of changes varies (2, 3, 1, 2, 3) and needs the rule to work out.",
+  "Misrules, computed and filtered: change everything so B wins (the miss builds this set-up: ice, six blocks, race car, top mark; or potting soil, six cups, sunflower, sun), change only the thing being tested, and match the other parts but leave the tested thing the same (or, when it already differs, change it back too).",
+  "Check carries the rule (the child must make the set-up fair); speech carries the count of changes. The ask names the task (a fair test of X), never the move.",
+  "Every start is unfair (goal false at rest) and needs at least one exact fix (a block height, a car, a start mark), so random play rarely meets it.",
+  "Record order kept except the minimal pair (problems 3 and 4) sits after 'test the height': the same set-up, with ramp B's surface already different in 3 and the same in 4, so the count changes from 1 to 2.",
+  "Nothing printed carries the key: no counts, the blocks and cups are the settings themselves, and nothing changes colour when the test is fair.",
+  "canvas-eval 11-22: pots are blue (no soil is blue) and the soil top carries its bag's mark pattern with a light rim, so clay soil no longer reads as the clay-coloured pot and the soil difference on problem 5 can be seen (judge MUST).",
+  "canvas-eval 11-22 round 3: each pot is a clear tub with a blue rim, its whole body filled with the soil colour and three rows of the soil bag's mark pattern, so the soil reads at the size of the shelf swatch on both pots (judge MUST, problem 5)."
+ ],
+ "problems": [
+  {
+   "params": {
+    "world": "ramp",
+    "test": "surface",
+    "aMat": "wood",
+    "aLevel": 2,
+    "aItem": "redcar",
+    "aSpot": "top",
+    "bMat": "wood",
+    "bLevel": 2,
+    "bItem": "truck",
+    "bSpot": "top"
+   },
+   "ask": "Set up ramp B for a fair test of whether the surface changes how far a car rolls. How many things do you have to change on ramp B?",
+   "goal": "Ramp B has a new surface and the same height, car and start mark as ramp A: the truck is swapped for the red car and the wood for another surface. Two changes.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mat-carpet",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#item-redcar",
+     "to": "#b-panel"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mat-ice",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#item-racecar",
+     "to": "#b-panel"
+    }
+   ]
+  },
+  {
+   "params": {
+    "world": "ramp",
+    "test": "height",
+    "aMat": "carpet",
+    "aLevel": 3,
+    "aItem": "jeep",
+    "aSpot": "middle",
+    "bMat": "sandpaper",
+    "bLevel": 3,
+    "bItem": "jeep",
+    "bSpot": "low"
+   },
+   "ask": "Now test whether the height of the ramp changes how far a car rolls. Make ramp B a fair test. How many things do you have to change on ramp B?",
+   "goal": "Ramp B is a different height, with carpet, the jeep and the middle start mark like ramp A. Three changes: the surface, the start mark and the height.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mat-carpet",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-car",
+     "to": "#b-start-middle",
+     "shot": "matched"
+    },
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mat-ice",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#item-racecar",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-car",
+     "to": "#b-start-top"
+    }
+   ]
+  },
+  {
+   "params": {
+    "world": "ramp",
+    "test": "surface",
+    "aMat": "wood",
+    "aLevel": 2,
+    "aItem": "redcar",
+    "aSpot": "middle",
+    "bMat": "carpet",
+    "bLevel": 5,
+    "bItem": "redcar",
+    "bSpot": "middle"
+   },
+   "ask": "A friend set up ramp B to test the surface, but the test is not fair. Make it fair. How many things do you have to change on ramp B?",
+   "goal": "Ramp B keeps its carpet and is lowered to the height of ramp A. One change: the height was the extra difference.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mat-ice",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#item-racecar",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-car",
+     "to": "#b-start-top"
+    }
+   ]
+  },
+  {
+   "params": {
+    "world": "ramp",
+    "test": "surface",
+    "aMat": "wood",
+    "aLevel": 2,
+    "aItem": "redcar",
+    "aSpot": "middle",
+    "bMat": "wood",
+    "bLevel": 5,
+    "bItem": "redcar",
+    "bSpot": "middle"
+   },
+   "ask": "Here is another try at testing the surface. Make ramp B a fair test. How many things do you have to change on ramp B?",
+   "goal": "Ramp B is lowered to the height of ramp A and gets a surface other than wood. Two changes.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#mat-sandpaper",
+     "to": "#b-panel"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mat-ice",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#item-racecar",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-car",
+     "to": "#b-start-top"
+    }
+   ]
+  },
+  {
+   "params": {
+    "world": "plant",
+    "test": "light",
+    "aMat": "potting",
+    "aLevel": 2,
+    "aItem": "tomato",
+    "aSpot": "sun",
+    "bMat": "clay",
+    "bLevel": 4,
+    "bItem": "tomato",
+    "bSpot": "sun"
+   },
+   "ask": "Now test whether light changes how a plant grows. Make pot B a fair test. How many things do you have to change for pot B?",
+   "goal": "Pot B has potting soil and the same water as pot A, the same tomato, and sits out of the sun. Three changes: the soil, the water and the place.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mat-potting",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#b-pot",
+     "to": "#b-place-shade"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mat-potting",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#item-sunflower",
+     "to": "#b-panel"
+    }
+   ]
+  }
+ ]
+}

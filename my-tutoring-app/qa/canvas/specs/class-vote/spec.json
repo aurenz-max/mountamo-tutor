@@ -1,0 +1,546 @@
+{
+  "id": "class-vote",
+  "title": "Class Vote",
+  "request": {
+    "topic": "Class votes and fair turns",
+    "grade": "kindergarten",
+    "objective": "Count a class vote by putting each vote in a picture graph and choose the winner, or see a tie; plan turns on a shared swing so everyone has a turn before anyone has a second. (SS001-02-E, SS001-03-E, SS001-05-H, SS002-04-D)"
+  },
+  "from": "qa/curriculum-coverage/social-studies-k/audit.json family F17",
+  "program": "program.tsx",
+  "polish": [
+    "Turns: Ben and Cal were drawn with two emoji that render as the same face; each child now has a distinct face",
+    "Vote cards widened so the choice picture reads at the same size as the face"
+  ],
+  "serves": {
+    "subject": "SOCIAL_STUDIES",
+    "action": ["sort", "count"],
+    "mechanism": "majority vote and fair turns",
+    "grades": [
+      "K"
+    ],
+    "summary": "The child counts a class vote by dragging every vote into a picture-graph column and tapping the choice with the most votes (or the tie sign when two have the same), and plans turns on one swing so every child has a turn before anyone has a second, which shows deciding by majority vote and sharing fairly."
+  },
+  "problems": [
+    {
+      "params": {
+        "mode": "vote",
+        "story": "The class voted for a snack: apples or grapes.",
+        "choices": [
+          {
+            "id": "apple",
+            "pic": "🍎",
+            "name": "apples"
+          },
+          {
+            "id": "grape",
+            "pic": "🍇",
+            "name": "grapes"
+          }
+        ],
+        "votes": [
+          "grape",
+          "apple",
+          "apple",
+          "grape",
+          "apple",
+          "grape",
+          "apple"
+        ]
+      },
+      "ask": "The class voted for a snack. Find out which snack won.",
+      "goal": "All 7 votes are in their columns (apples 4, grapes 3) and the star under apples is tapped.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#vote-0",
+          "to": "#col-grape"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-1",
+          "to": "#col-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-2",
+          "to": "#col-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-3",
+          "to": "#col-grape"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-4",
+          "to": "#col-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-5",
+          "to": "#col-grape"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-6",
+          "to": "#col-apple",
+          "shot": "sorted"
+        },
+        {
+          "do": "click",
+          "target": "#pick-apple"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#vote-0",
+          "to": "#col-grape"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-1",
+          "to": "#col-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-2",
+          "to": "#col-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-3",
+          "to": "#col-grape"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-4",
+          "to": "#col-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-5",
+          "to": "#col-grape"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-6",
+          "to": "#col-apple"
+        },
+        {
+          "do": "click",
+          "target": "#pick-grape"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "vote",
+        "story": "The class voted on what to play at recess: the slide, kites or the sandbox. The slide votes are drawn bigger on the carpet.",
+        "choices": [
+          {
+            "id": "slide",
+            "pic": "🛝",
+            "name": "slide"
+          },
+          {
+            "id": "swing",
+            "pic": "🪁",
+            "name": "kites"
+          },
+          {
+            "id": "sand",
+            "pic": "🏖️",
+            "name": "sandbox"
+          }
+        ],
+        "votes": [
+          "slide",
+          "sand",
+          "swing",
+          "swing",
+          "sand",
+          "slide",
+          "swing",
+          "sand",
+          "swing"
+        ],
+        "bigFor": "slide"
+      },
+      "ask": "The class voted on what to play at recess. Find out which one won.",
+      "goal": "All 9 votes are sorted (slide 2, kites 4, sandbox 3) and the star under kites is tapped. The slide cards look biggest on the carpet but are the fewest.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#vote-0",
+          "to": "#col-slide"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-1",
+          "to": "#col-sand"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-2",
+          "to": "#col-swing"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-3",
+          "to": "#col-swing"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-4",
+          "to": "#col-sand"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-5",
+          "to": "#col-slide"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-6",
+          "to": "#col-swing"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-7",
+          "to": "#col-sand"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-8",
+          "to": "#col-swing",
+          "shot": "sorted"
+        },
+        {
+          "do": "click",
+          "target": "#pick-swing"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#vote-0",
+          "to": "#col-slide"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-1",
+          "to": "#col-sand"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-2",
+          "to": "#col-swing"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-3",
+          "to": "#col-swing"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-4",
+          "to": "#col-sand"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-5",
+          "to": "#col-slide"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-6",
+          "to": "#col-swing"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-7",
+          "to": "#col-sand"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-8",
+          "to": "#col-swing",
+          "shot": "sorted"
+        },
+        {
+          "do": "click",
+          "target": "#pick-slide"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "vote",
+        "story": "The class voted for a story to read: the dinosaur book, the bus book or the cat book.",
+        "choices": [
+          {
+            "id": "dino",
+            "pic": "🦖",
+            "name": "the dinosaur book"
+          },
+          {
+            "id": "bus",
+            "pic": "🚌",
+            "name": "the bus book"
+          },
+          {
+            "id": "cat",
+            "pic": "🐱",
+            "name": "the cat book"
+          }
+        ],
+        "votes": [
+          "bus",
+          "dino",
+          "cat",
+          "dino",
+          "bus",
+          "bus",
+          "dino",
+          "cat",
+          "bus",
+          "dino"
+        ]
+      },
+      "ask": "The class voted for a story to read. Find out which one won.",
+      "goal": "All 10 votes are sorted (dinosaur 4, bus 4, cat 2) and the handshake (a tie) is tapped: no story won.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#vote-0",
+          "to": "#col-bus"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-1",
+          "to": "#col-dino"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-2",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-3",
+          "to": "#col-dino"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-4",
+          "to": "#col-bus"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-5",
+          "to": "#col-bus"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-6",
+          "to": "#col-dino"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-7",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-8",
+          "to": "#col-bus"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-9",
+          "to": "#col-dino",
+          "shot": "sorted"
+        },
+        {
+          "do": "click",
+          "target": "#pick-tie"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#vote-0",
+          "to": "#col-bus"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-1",
+          "to": "#col-dino"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-2",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-3",
+          "to": "#col-dino"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-4",
+          "to": "#col-bus"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-5",
+          "to": "#col-bus"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-6",
+          "to": "#col-dino"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-7",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-8",
+          "to": "#col-bus"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-9",
+          "to": "#col-dino",
+          "shot": "sorted"
+        },
+        {
+          "do": "click",
+          "target": "#pick-bus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "turns",
+        "story": "Four children and one swing. Each child gets two turns.",
+        "kids": [
+          {
+            "id": "ana",
+            "pic": "👧",
+            "name": "Ana"
+          },
+          {
+            "id": "ben",
+            "pic": "👦🏿",
+            "name": "Ben"
+          },
+          {
+            "id": "cal",
+            "pic": "🧑‍🦰",
+            "name": "Cal"
+          },
+          {
+            "id": "dee",
+            "pic": "👧🏽",
+            "name": "Dee"
+          }
+        ],
+        "turnsEach": 2
+      },
+      "ask": "Four friends want the swing and each one gets two turns. Plan the turns so it is fair.",
+      "goal": "Each of Ana, Ben, Cal and Dee is in boxes 1-4 once and in boxes 5-8 once.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#kid-ana",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-ben",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-cal",
+          "to": "#slot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-dee",
+          "to": "#slot-3",
+          "shot": "first-round"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-dee",
+          "to": "#slot-4"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-ben",
+          "to": "#slot-5"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-ana",
+          "to": "#slot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-cal",
+          "to": "#slot-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#kid-ana",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-ana",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-ben",
+          "to": "#slot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-cal",
+          "to": "#slot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-dee",
+          "to": "#slot-4"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-ben",
+          "to": "#slot-5"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-cal",
+          "to": "#slot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-dee",
+          "to": "#slot-7"
+        }
+      ]
+    }
+  ]
+}
