@@ -20,6 +20,7 @@ Free: no model call, no browser, no dev server. One file in, one page out.
 | Entries, one file per cell or batch | `entries/*.json` (each a JSON array) |
 | Validator, coverage and page builder | `build.mjs` |
 | Families the sandbox cannot hold, each with a reason | `not-canvas.json` (`{"<scope>:<family id>": "why"}`) |
+| What a built canvas outside the hopper covers | `canvas-covers.json` (`{"<spec id>": [tokens]}`). Add a line when `--have` lists a built canvas that does an open family's action; read its spec first |
 | The join to the audits (shared with the studio hopper) | `qa/curriculum-coverage/demand.mjs` |
 | The page the user reads | `hopper.html` (generated; never edit by hand) |
 

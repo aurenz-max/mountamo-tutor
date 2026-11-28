@@ -1,0 +1,24 @@
+{
+ "match-up": [
+  "math-k:COUNT001-03-A",
+  "math-k:COUNT001-03-B",
+  "math-k:MEAS001-02-B"
+ ],
+ "parts-and-whole": [
+  "math-k:OA4"
+ ],
+ "ten-and-some": [
+  "math-k:CC20",
+  "math-k:CC21"
+ ],
+ "last-number": [
+  "math-k:COUNT001-02-A",
+  "math-k:COUNT001-02-B"
+ ],
+ "need-or-want": [
+  "social-studies-k:SS002-01-A"
+ ],
+ "good-or-service": [
+  "social-studies-k:SS002-02-C"
+ ]
+}
