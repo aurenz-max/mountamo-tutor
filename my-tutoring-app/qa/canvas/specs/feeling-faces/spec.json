@@ -1,0 +1,322 @@
+{
+  "id": "feeling-faces",
+  "title": "Feeling Faces",
+  "request": {
+    "topic": "Feeling words: matching a feeling to a face and to what caused it",
+    "grade": "kindergarten",
+    "objective": "Match a feeling word to the face that shows it, and a situation to the face of the child in it, including two children who feel differently about the same thing. (LA005-01-G, LA006-02-A)"
+  },
+  "from": "qa/curriculum-coverage/la-k/audit.json family VO4",
+  "program": "program.tsx",
+  "polish": [
+    "Faces are stamps that never run out, so the 'happy for everyone' miss on problem 4 is a move the child can make",
+    "No face, word or colour changes when the goal is met; the scene names the face each child wears, never the face that fits",
+    "Problem 3 draws the dropped ice cream as a tipped cone in a melted puddle; an upside-down emoji alone read as a cone standing up",
+    "Problem 5: tray cut from six faces to four (worried, happy, scared, surprised), a popped-open present beside yellow and a storm cloud near blue show each feeling, ask shortened to 15 words (judge: too hard for K)"
+  ],
+  "problems": [
+    {
+      "params": {
+        "people": [
+          {
+            "id": "kid",
+            "shirt": "#3b82f6",
+            "shirtName": "blue",
+            "skin": "#e0ac69",
+            "x": 340,
+            "dir": 1,
+            "pose": "slump",
+            "does": "standing with arms down",
+            "want": [
+              "sad"
+            ]
+          }
+        ],
+        "faces": [
+          "happy",
+          "sad"
+        ]
+      },
+      "ask": "This child feels sad. Give the child the sad face.",
+      "goal": "The sad face on the child. The happy face is the miss.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#face-sad",
+          "to": "#head-kid"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#face-happy",
+          "to": "#head-kid"
+        }
+      ]
+    },
+    {
+      "params": {
+        "people": [
+          {
+            "id": "kid",
+            "shirt": "#ef4444",
+            "shirtName": "red",
+            "skin": "#8d5524",
+            "x": 340,
+            "dir": 1,
+            "pose": "stand",
+            "does": "standing",
+            "want": [
+              "mad"
+            ]
+          }
+        ],
+        "faces": [
+          "sad",
+          "happy",
+          "scared",
+          "mad"
+        ]
+      },
+      "ask": "This child feels mad. Give the child the mad face.",
+      "goal": "The mad face on the child. The sad face (mad and sad swapped) is the miss.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#face-mad",
+          "to": "#head-kid"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#face-sad",
+          "to": "#head-kid"
+        }
+      ]
+    },
+    {
+      "params": {
+        "people": [
+          {
+            "id": "kid",
+            "shirt": "#a855f7",
+            "shirtName": "purple",
+            "skin": "#f1c27d",
+            "x": 300,
+            "dir": 1,
+            "pose": "slump",
+            "does": "looking down at their ice cream on the ground",
+            "want": [
+              "sad",
+              "mad"
+            ]
+          }
+        ],
+        "faces": [
+          "happy",
+          "scared",
+          "sad",
+          "mad"
+        ],
+        "props": [
+          {
+            "puddle": "#fce7f3",
+            "name": "",
+            "x": 420,
+            "y": 296,
+            "size": 46
+          },
+          {
+            "pic": "🍦",
+            "name": "ice cream fallen on the ground, melting",
+            "x": 440,
+            "y": 280,
+            "size": 56,
+            "rot": 115
+          }
+        ]
+      },
+      "ask": "Oh no! This child dropped their ice cream. Give the child a face that shows how they feel.",
+      "goal": "A sad or a mad face (both fit losing the ice cream). The happy face, chosen because ice cream is a happy thing, is the miss.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#face-sad",
+          "to": "#head-kid"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#face-happy",
+          "to": "#head-kid"
+        }
+      ]
+    },
+    {
+      "params": {
+        "people": [
+          {
+            "id": "left",
+            "shirt": "#eab308",
+            "shirtName": "yellow",
+            "skin": "#e0ac69",
+            "x": 160,
+            "dir": 1,
+            "pose": "reach",
+            "does": "reaching out to pet the dog",
+            "want": [
+              "happy"
+            ]
+          },
+          {
+            "id": "right",
+            "shirt": "#22c55e",
+            "shirtName": "green",
+            "skin": "#c68642",
+            "x": 520,
+            "dir": -1,
+            "pose": "back",
+            "does": "leaning away from the dog with hands up",
+            "want": [
+              "scared"
+            ]
+          }
+        ],
+        "faces": [
+          "sad",
+          "scared",
+          "mad",
+          "happy"
+        ],
+        "props": [
+          {
+            "pic": "🐕",
+            "name": "a dog running between the children",
+            "x": 340,
+            "y": 262,
+            "size": 70
+          }
+        ]
+      },
+      "ask": "A dog runs up to two children. Give each child the face that shows how they feel.",
+      "goal": "Happy on the child reaching for the dog, scared on the child backing away. Happy on both (the feeling is whatever I would feel) is the miss.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#face-happy",
+          "to": "#head-left"
+        },
+        {
+          "do": "drag",
+          "target": "#face-scared",
+          "to": "#head-right"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#face-happy",
+          "to": "#head-left"
+        },
+        {
+          "do": "drag",
+          "target": "#face-happy",
+          "to": "#head-right"
+        }
+      ]
+    },
+    {
+      "params": {
+        "people": [
+          {
+            "id": "left",
+            "shirt": "#eab308",
+            "shirtName": "yellow",
+            "skin": "#f1c27d",
+            "x": 200,
+            "dir": 1,
+            "pose": "stand",
+            "does": "standing",
+            "want": [
+              "surprised"
+            ]
+          },
+          {
+            "id": "right",
+            "shirt": "#3b82f6",
+            "shirtName": "blue",
+            "skin": "#8d5524",
+            "x": 480,
+            "dir": -1,
+            "pose": "stand",
+            "does": "standing",
+            "want": [
+              "worried"
+            ]
+          }
+        ],
+        "faces": [
+          "worried",
+          "happy",
+          "scared",
+          "surprised"
+        ],
+        "props": [
+          {
+            "pic": "🎁",
+            "name": "a present that just popped open beside the yellow child",
+            "x": 100,
+            "y": 262,
+            "size": 58
+          },
+          {
+            "pic": "⛈️",
+            "name": "a dark storm cloud coming toward the blue child",
+            "x": 595,
+            "y": 80,
+            "size": 62
+          }
+        ]
+      },
+      "ask": "The yellow child is surprised. The blue child is worried. Give each one their face.",
+      "goal": "Surprised on yellow, worried on blue. Scared on yellow (surprised read as scared) is the miss.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#face-surprised",
+          "to": "#head-left"
+        },
+        {
+          "do": "drag",
+          "target": "#face-worried",
+          "to": "#head-right"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#face-scared",
+          "to": "#head-left"
+        },
+        {
+          "do": "drag",
+          "target": "#face-worried",
+          "to": "#head-right"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "naming feelings from a situation",
+    "grades": [
+      "K"
+    ],
+    "summary": "The child drags feeling faces (happy, sad, mad, scared, surprised, worried) onto children in a picture, matching a spoken feeling word to its face and reading from a situation (a dropped ice cream, a dog running up) how each child feels, including two children who feel differently about the same thing, which shows understanding of words for feelings."
+  }
+}

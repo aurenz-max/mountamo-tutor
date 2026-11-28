@@ -1,0 +1,329 @@
+{
+ "id": "remainder-depot",
+ "title": "Remainder Depot",
+ "request": {
+  "topic": "Interpreting remainders",
+  "grade": "grade 4",
+  "objective": "Solve division word problems with remainders and decide what the remainder means in the story: round up, drop it, or use it as the answer (4.OA.A.3)."
+ },
+ "program": "program.tsx",
+ "polish": [
+  "Written by Claude Code (no model call). Problems 1-3 keep almost the same numbers (23 ÷ 5, 23 ÷ 6, 23 ÷ 4) and change only the story, so the remainder means three different things: round up, drop, or answer.",
+  "Containers fill in order and the child decides whether the last, partly filled one counts. Only the containers present and one \"next\" slot are drawn: drawing every possible slot gave the answer away.",
+  "Problems 4-5 remove the containers: only the crowd and the sign are on screen."
+ ],
+ "problems": [
+  {
+   "params": {
+    "story": "vans",
+    "items": 23,
+    "per": 5
+   },
+   "ask": "23 kids are going on a field trip. Each van holds 5 kids. Bring the vans the trip needs.",
+   "goal": "5 vans: 4 full vans leave 3 kids, so a fifth van is needed.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus",
+     "shot": "four"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    }
+   ],
+   "missIs": "Stops at 4 full vans (23 ÷ 5 = 4 r 3) and leaves 3 kids behind."
+  },
+  {
+   "params": {
+    "story": "eggs",
+    "items": 23,
+    "per": 6
+   },
+   "ask": "The farm has 23 eggs. Only full cartons of 6 can be sold. Fill the cartons that go to the shop.",
+   "goal": "3 full cartons; the 5 eggs left over stay on the farm.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    }
+   ],
+   "missIs": "Rounds up like the vans: a fourth carton with only 5 eggs cannot be sold."
+  },
+  {
+   "params": {
+    "story": "cookies",
+    "items": 23,
+    "per": 4,
+    "sign": "Cookies left for the baker:"
+   },
+   "ask": "23 cookies are put in bags of 4. The cookies that do not fill a bag go to the baker. How many does the baker get?",
+   "goal": "The sign says 3: 5 full bags use 20 cookies, 3 are left.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus",
+     "shot": "bags"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#box-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "missIs": "Answers with the number of bags (the quotient), not what is left."
+  },
+  {
+   "params": {
+    "story": "vans",
+    "items": 50,
+    "per": 8,
+    "tool": false,
+    "sign": "Vans needed:",
+    "answer": "sign-up"
+   },
+   "ask": "50 kids are going to the zoo. Each van holds 8 kids. How many vans are needed?",
+   "goal": "The sign says 7: 6 vans carry 48, 2 kids need a seventh.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "missIs": "Writes the quotient of 50 ÷ 8 = 6 r 2 and drops the 2 kids."
+  },
+  {
+   "params": {
+    "story": "eggs",
+    "items": 50,
+    "per": 12,
+    "tool": false,
+    "sign": "Full cartons to sell:",
+    "answer": "sign-full"
+   },
+   "ask": "50 eggs are packed in cartons of 12. Only full cartons are sold. How many cartons can be sold?",
+   "goal": "The sign says 4: 48 eggs fill 4 cartons, 2 are left.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "missIs": "Rounds up: counts a fifth carton holding only 2 eggs."
+  }
+ ],
+ "serves": {
+  "subject": "MATHEMATICS",
+  "action": ["build"],
+  "mechanism": "what a remainder means",
+  "grades": [
+   "4"
+  ],
+  "summary": "The learner solves division stories with remainders by bringing vans, cartons or bags that fill in order, and decides what the remainder means in each story (one more van for the kids left over, an unfilled carton cannot be sold, the leftover cookies are the answer), which shows interpreting remainders."
+ }
+}

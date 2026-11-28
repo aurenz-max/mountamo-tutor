@@ -1,0 +1,101 @@
+{
+  "id": "trade-day",
+  "title": "Trade Day",
+  "request": {
+    "topic": "Trading goods so everyone has what they need",
+    "grade": "kindergarten",
+    "objective": "Neighbours each have extra of one thing and need another: trade goods between them, in more than one step when needs go around a ring, so every neighbour ends with what they need, and share with a neighbour who has nothing to trade. (SS002-03-A, SS002-01-I, SS002-03-I, SS002-03-C)"
+  },
+  "from": "qa/curriculum-coverage/social-studies-k/audit.json family F14",
+  "program": "program.tsx",
+  "polish": [],
+  "serves": {
+    "subject": "SOCIAL_STUDIES",
+    "action": ["build"],
+    "mechanism": "trading and sharing to meet needs",
+    "grades": ["K"],
+    "summary": "The child trades goods between neighbours (drag one good onto another to swap them) until every neighbour has the thing they need, including needs that go around a ring of three and a neighbour with nothing to trade who is given a share, which shows how trading and sharing let people get what they need."
+  },
+  "problems": [
+    {
+      "params": {
+        "story": "Ana baked bread but has no milk. Ben has milk but no bread.",
+        "goods": { "bread": "🍞", "milk": "🥛" },
+        "neighbours": [
+          { "id": "ana", "pic": "👩", "name": "Ana", "need": "milk", "has": ["bread"] },
+          { "id": "ben", "pic": "👨", "name": "Ben", "need": "bread", "has": ["milk"] }
+        ]
+      },
+      "ask": "Ana and Ben each need something. Help them both get what they need.",
+      "goal": "Ana holds milk and Ben holds bread: one swap.",
+      "proof": [
+        { "do": "drag", "target": "#good-ana-bread-0", "to": "#good-ben-milk-0" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#good-ana-bread-0", "to": "#house-ben" }
+      ]
+    },
+    {
+      "params": {
+        "story": "Three neighbours. Ana has bread and apples and needs milk. Ben has milk and needs eggs. Cal has eggs and needs bread.",
+        "goods": { "bread": "🍞", "milk": "🥛", "eggs": "🥚", "apple": "🍎" },
+        "neighbours": [
+          { "id": "ana", "pic": "👩", "name": "Ana", "need": "milk", "has": ["bread", "apple"] },
+          { "id": "ben", "pic": "👨", "name": "Ben", "need": "eggs", "has": ["milk"] },
+          { "id": "cal", "pic": "🧑", "name": "Cal", "need": "bread", "has": ["eggs"] }
+        ]
+      },
+      "ask": "Ana, Ben and Cal each need something. Help all three get what they need.",
+      "goal": "Ana holds milk, Ben holds eggs, Cal holds bread. The needs go around a ring, so one trade is never enough: the bread has to pass through Ben.",
+      "proof": [
+        { "do": "drag", "target": "#good-ana-bread-0", "to": "#good-ben-milk-0", "shot": "first-trade" },
+        { "do": "drag", "target": "#good-ana-bread-0", "to": "#good-cal-eggs-0" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#good-ana-bread-0", "to": "#good-ben-milk-0" }
+      ]
+    },
+    {
+      "params": {
+        "story": "A farmer grew wheat and needs bread. A baker has bread and needs wheat to bake more. A fisher caught fish and needs bread.",
+        "goods": { "wheat": "🌾", "bread": "🍞", "fish": "🐟" },
+        "neighbours": [
+          { "id": "farmer", "pic": "🧑‍🌾", "name": "Farmer", "need": "bread", "has": ["wheat", "wheat"] },
+          { "id": "baker", "pic": "🧑‍🍳", "name": "Baker", "need": "wheat", "has": ["bread", "bread"] },
+          { "id": "fisher", "pic": "🎣", "name": "Fisher", "need": "bread", "has": ["fish"] }
+        ]
+      },
+      "ask": "The farmer, the baker and the fisher each need something. Help all three get what they need.",
+      "goal": "The farmer and the fisher each hold bread and the baker holds wheat. Both bread trades are with the baker; a fish-for-wheat trade with the farmer leaves the fisher without bread.",
+      "proof": [
+        { "do": "drag", "target": "#good-farmer-wheat-0", "to": "#good-baker-bread-0" },
+        { "do": "drag", "target": "#good-fisher-fish-0", "to": "#good-baker-bread-1" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#good-fisher-fish-0", "to": "#good-farmer-wheat-1" },
+        { "do": "drag", "target": "#good-farmer-wheat-0", "to": "#good-baker-bread-0" }
+      ]
+    },
+    {
+      "params": {
+        "story": "Ana made two pots of soup and needs bread. Ben has bread and needs soup. Grandpa has nothing to trade and needs soup.",
+        "goods": { "soup": "🍲", "bread": "🍞" },
+        "neighbours": [
+          { "id": "ana", "pic": "👩", "name": "Ana", "need": "bread", "has": ["soup", "soup"] },
+          { "id": "ben", "pic": "👨", "name": "Ben", "need": "soup", "has": ["bread"] },
+          { "id": "grandpa", "pic": "👴", "name": "Grandpa", "need": "soup", "has": [] }
+        ]
+      },
+      "ask": "Ana, Ben and Grandpa each need something. Grandpa has nothing to trade. Help all three get what they need.",
+      "goal": "Ana holds bread, Ben holds soup and Grandpa holds soup: one trade and one share. Giving both soups to Grandpa leaves Ana and Ben without.",
+      "proof": [
+        { "do": "drag", "target": "#good-ana-soup-0", "to": "#good-ben-bread-0", "shot": "trade" },
+        { "do": "drag", "target": "#good-ana-soup-1", "to": "#house-grandpa" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#good-ana-soup-0", "to": "#house-grandpa" },
+        { "do": "drag", "target": "#good-ana-soup-1", "to": "#house-grandpa" }
+      ]
+    }
+  ]
+}

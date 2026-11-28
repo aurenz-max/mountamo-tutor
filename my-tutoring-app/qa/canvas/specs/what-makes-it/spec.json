@@ -1,0 +1,234 @@
+{
+  "id": "what-makes-it",
+  "title": "Shape Workshop",
+  "rule": "A shape's name comes from its sides and corners, not from how it looks: a rectangle has four sides and four square corners, so a square is a rectangle, and a slanted shape is not one however long it looks.",
+  "request": {
+    "topic": "Shapes and their attributes",
+    "grade": "grade 3",
+    "objective": "Name a quadrilateral by its sides and corners: change a rectangle (size, colour, a corner, a side) and decide whether it is still a rectangle, knowing that a square is a rectangle and a slanted shape is not (3.G.A.1)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 4, what-makes-it).",
+    "The shape sits on a dot grid; white corner handles move one corner, grey bars move a whole side, both snapping to the dots. The paint problem shows paint pots and no handles (a control shows only when it can act).",
+    "Nothing marks a square corner and no length is printed: the dots are the only measure. Check judges only that the change asked for was made (twice as big, painted as named, the corner or side on the star, a square).",
+    "Said answer yes or no (choices). The misrule is computed from the shape the change makes: looks decide (two long sides read as a rectangle, a square read as not one) for a rectangle; four equal sides make a square for the transfer. It is dropped where it agrees with the key (problems 1 and 2).",
+    "Six problems, not five: a slid top side (a long parallelogram) is added so the misrule's second half (a slanted shape with two long sides) is its own item, and the transfer makes a rhombus from a square the same way.",
+    "Problems 3 and 4 start on the same rectangle: problem 3 pulls one corner (no), problem 4 moves a whole side to make a square (yes)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "task": "grow",
+        "shape": "2,1 6,1 6,3 2,3",
+        "factor": 2,
+        "colour": "#60a5fa"
+      },
+      "ask": "Make the rectangle twice as wide and twice as tall. Is it still a rectangle? Say yes or no.",
+      "goal": "The shape is the start rectangle doubled both ways (8 by 4), corners square.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#side-right",
+          "dx": 160,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#side-bottom",
+          "dx": 0,
+          "dy": 80
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#corner-br",
+          "dx": 160,
+          "dy": 80
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "paint",
+        "shape": "4,1 11,1 11,4 4,4",
+        "fill": "yellow",
+        "edge": "red",
+        "colour": "#94a3b8"
+      },
+      "ask": "Paint the rectangle: the inside yellow and all four sides red. Is it still a rectangle? Say yes or no.",
+      "goal": "The inside is yellow and all four sides are red; the shape is unchanged.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pot-yellow"
+        },
+        {
+          "do": "click",
+          "target": "#inside"
+        },
+        {
+          "do": "click",
+          "target": "#pot-red"
+        },
+        {
+          "do": "click",
+          "target": "#edge-top",
+          "shot": "half-painted"
+        },
+        {
+          "do": "click",
+          "target": "#edge-right"
+        },
+        {
+          "do": "click",
+          "target": "#edge-bottom"
+        },
+        {
+          "do": "click",
+          "target": "#edge-left"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pot-yellow"
+        },
+        {
+          "do": "click",
+          "target": "#inside"
+        },
+        {
+          "do": "click",
+          "target": "#pot-red"
+        },
+        {
+          "do": "click",
+          "target": "#edge-top"
+        },
+        {
+          "do": "click",
+          "target": "#edge-bottom"
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "corner",
+        "shape": "3,3 9,3 9,6 3,6",
+        "which": 1,
+        "star": "11,1",
+        "colour": "#f472b6"
+      },
+      "ask": "Pull the top right corner of the rectangle out to the star. Is it still a rectangle? Say yes or no.",
+      "goal": "The top right corner is on the star and the other three corners have not moved.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#corner-tr",
+          "dx": 80,
+          "dy": -80
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#side-right",
+          "dx": 80,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "square",
+        "shape": "3,3 9,3 9,6 3,6",
+        "colour": "#f472b6"
+      },
+      "ask": "Change the rectangle into a square. Is it still a rectangle? Say yes or no.",
+      "goal": "The shape is a square (four equal sides, four square corners).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#side-right",
+          "dx": -120,
+          "dy": 0
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#side-right",
+          "dx": -80,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "slide",
+        "shape": "2,4 10,4 10,6 2,6",
+        "star": "5,3",
+        "colour": "#34d399"
+      },
+      "ask": "Slide the whole top side of the rectangle so its left end sits on the star. Is it still a rectangle? Say yes or no.",
+      "goal": "Both top corners moved together so the top left corner is on the star; the bottom side has not moved.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#side-top",
+          "dx": 120,
+          "dy": -40
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#corner-tl",
+          "dx": 120,
+          "dy": -40
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "slide",
+        "kind": "square",
+        "shape": "3,1 8,1 8,6 3,6",
+        "star": "6,2",
+        "colour": "#818cf8"
+      },
+      "ask": "Slide the whole top side of the square so its left end sits on the star. Is it still a square? Say yes or no.",
+      "goal": "Both top corners moved together so the top left corner is on the star: a shape with four equal sides and slanted corners.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#side-top",
+          "dx": 120,
+          "dy": 40
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#corner-tl",
+          "dx": 120,
+          "dy": 40
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "experiment",
+      "sort"
+    ],
+    "mechanism": "sides and corners decide a shape's name",
+    "summary": "The learner changes a rectangle's size, colour, sides or corners and decides if it is still a rectangle, which shows that a shape's name comes from its sides and corners."
+  }
+}

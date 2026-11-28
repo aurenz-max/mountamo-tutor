@@ -1,0 +1,414 @@
+{
+ "id": "picture-key",
+ "title": "Picture Key",
+ "rule": "In a picture graph each picture stands for the number in the key.",
+ "request": {
+  "topic": "Scaled picture graphs",
+  "grade": "grade 3",
+  "objective": "Read and add to a scaled picture graph: each picture stands for the number of votes in the key, so a row of pictures is read by the key and new votes become pictures by the key, including a half picture; answer how many votes and how many more (3.MD.B.3)."
+ },
+ "from": "qa/canvas/DI_CANVAS_ROADMAP.md wave 4 record picture-key, adapted from class-vote (the vote cards and the picture-graph rows)",
+ "program": "program.tsx",
+ "polish": [
+  "Written by Claude Code (no model call). From class-vote: the vote cards (one card, one vote) and the picture-graph rows; new: a key, whole and half pictures, and rows that already hold pictures.",
+  "The said answer needs the key twice: the pictures already in the row (each worth the key) plus the new cards. A child who counts pictures as ones says the picture count plus the cards, and builds one picture per card; both are computed from params and filtered against the key.",
+  "No total, no vote count of a row and no verdict colour: the only numbers on screen are the key. The scene names the key, the cards and the picture count of each row.",
+  "The goal checks the row the child built (pictures = drawn + cards / key) and that no other row was changed."
+ ],
+ "problems": [
+  {
+   "params": {
+    "pic": "⭐",
+    "key": 1,
+    "rows": [
+     {
+      "id": "apple",
+      "icon": "🍎",
+      "name": "apples",
+      "has": 3
+     },
+     {
+      "id": "grape",
+      "icon": "🍇",
+      "name": "grapes",
+      "has": 2
+     }
+    ],
+    "target": "grape",
+    "cards": 3
+   },
+   "ask": "More votes for grapes came in after the graph was made. Put them on the picture graph. How many votes do grapes have now?",
+   "goal": "The grapes row holds 5 stars (2 drawn + 3 new cards, key 1) and the apples row still holds 3. With a key of 1 the misrule agrees, so this problem carries none.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-grape"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-grape"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-grape"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-grape"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-grape"
+    }
+   ]
+  },
+  {
+   "params": {
+    "pic": "🙂",
+    "key": 2,
+    "rows": [
+     {
+      "id": "dog",
+      "icon": "🐶",
+      "name": "dogs",
+      "has": 4
+     },
+     {
+      "id": "cat",
+      "icon": "🐱",
+      "name": "cats",
+      "has": 1
+     }
+    ],
+    "target": "cat",
+    "cards": 10
+   },
+   "ask": "More votes for cats came in after the graph was made. Put them on the picture graph. How many votes do cats have now?",
+   "goal": "The cats row holds 6 faces: 1 drawn (2 votes) + 10 new votes = 12 votes = 6 faces at 2 votes each. Misrule: one face per card (11 faces), says 11.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat",
+     "shot": "half-built"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    }
+   ]
+  },
+  {
+   "params": {
+    "pic": "🙂",
+    "key": 5,
+    "rows": [
+     {
+      "id": "dog",
+      "icon": "🐶",
+      "name": "dogs",
+      "has": 4
+     },
+     {
+      "id": "cat",
+      "icon": "🐱",
+      "name": "cats",
+      "has": 1
+     }
+    ],
+    "target": "cat",
+    "cards": 10
+   },
+   "ask": "More votes for cats came in after the graph was made. Put them on the picture graph. How many votes do cats have now?",
+   "goal": "The same rows and cards with a key of 5: the cats row holds 3 faces (1 drawn = 5 votes, + 10 new votes = 15). Misrule: says 11 and builds 11 faces.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat",
+     "shot": "half-built"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-cat"
+    }
+   ]
+  },
+  {
+   "params": {
+    "pic": "❤️",
+    "key": 2,
+    "rows": [
+     {
+      "id": "taco",
+      "icon": "🌮",
+      "name": "tacos",
+      "has": 3
+     },
+     {
+      "id": "pizza",
+      "icon": "🍕",
+      "name": "pizza",
+      "has": 4
+     },
+     {
+      "id": "soup",
+      "icon": "🍲",
+      "name": "soup",
+      "has": 2
+     }
+    ],
+    "target": "pizza",
+    "cards": 5
+   },
+   "ask": "More votes for pizza came in after the graph was made. Put them on the picture graph. How many votes does pizza have now?",
+   "goal": "The pizza row holds 6 and a half hearts: 4 drawn (8 votes) + 5 new votes = 13 votes; 5 cards are 2 hearts and a half. Misrule: says 9 and builds 5 hearts.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-pizza"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-pizza"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-half",
+     "to": "#row-pizza"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-pizza"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-pizza"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-pizza"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-pizza"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-pizza"
+    }
+   ]
+  },
+  {
+   "params": {
+    "pic": "🔵",
+    "key": 2,
+    "rows": [
+     {
+      "id": "soccer",
+      "icon": "⚽",
+      "name": "soccer",
+      "has": 3
+     },
+     {
+      "id": "hoops",
+      "icon": "🏀",
+      "name": "basketball",
+      "has": 2
+     }
+    ],
+    "target": "hoops",
+    "cards": 6,
+    "than": "soccer"
+   },
+   "ask": "More votes for basketball came in after the graph was made. Put them on the picture graph. How many more votes does basketball have than soccer now?",
+   "goal": "The basketball row holds 5 balls (2 drawn + 6 votes / 2 = 3 more): 10 votes against soccer 6, so 4 more. Misrules: 5 (pictures as ones: 8 against 3) and 2 (compares picture counts, 5 against 3).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-hoops"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-hoops"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-hoops"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-hoops"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-hoops"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-hoops"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-hoops"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-hoops"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp-whole",
+     "to": "#row-hoops"
+    }
+   ]
+  }
+ ]
+}

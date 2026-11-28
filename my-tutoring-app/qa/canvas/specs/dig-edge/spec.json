@@ -1,0 +1,274 @@
+{
+  "id": "dig-edge",
+  "title": "Dig Site",
+  "request": {
+    "topic": "Pressure: the same push on a narrower edge presses harder",
+    "grade": "grade 2",
+    "objective": "The same push presses harder when it is spread over a narrower edge, so a narrow bucket edge cuts hard ground that a wide edge cannot; a wide edge carries more but only cuts soft ground."
+  },
+  "from": "Digger Works series (engine, gears, oil, arm, bucket edge), written by Claude Code",
+  "polish": [
+    "Problems 3 and 4: the truck's bed was exactly as wide as the right edge (6 blocks = wide, 3 blocks = middle), so matching widths by eye gave the answer. The trucks now need 5 and 2 blocks; no edge is the bed's width.",
+    "Problem 5: try dig turned on (testDig) and the ask names the tap, so the child can see the small digger fail with the wide edge and the big digger cut with it; before, the big push was never shown and the answer read as size-matching."
+  ],
+  "problems": [
+    {
+      "params": {
+        "sites": [
+          {
+            "ground": "clay",
+            "digger": "small",
+            "truck": 0
+          }
+        ],
+        "tray": [
+          "wide",
+          "mid",
+          "point"
+        ],
+        "testDig": true,
+        "showPress": true
+      },
+      "ask": "Fit the digger with a bucket edge that can cut into the clay. Tap the edge to let the digger push.",
+      "goal": "The middle edge or the narrow point is on the arm: the digger's push of 6 spread over 3 or 1 units presses 2 or 6 on each spot, at least the clay's hardness of 2. Spread over the wide edge's 6 units it presses only 1.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#edge-mid",
+          "to": "#arm-1"
+        },
+        {
+          "do": "click",
+          "target": "#edge-mid"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#edge-wide",
+          "to": "#arm-1"
+        },
+        {
+          "do": "click",
+          "target": "#edge-wide"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "sites": [
+          {
+            "ground": "sand",
+            "digger": "small",
+            "truck": 0
+          },
+          {
+            "ground": "stone",
+            "digger": "small",
+            "truck": 0
+          }
+        ],
+        "tray": [
+          "wide",
+          "point"
+        ],
+        "testDig": false,
+        "showPress": true
+      },
+      "ask": "Two diggers, two kinds of ground. Fit each digger with an edge that can cut into its ground.",
+      "goal": "The wide edge is on the sand digger and the narrow point on the stony-ground digger: 6 spread over 6 presses 1, enough for sand (1); only the point (6 on one spot) reaches the stony ground's 5.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#edge-wide",
+          "to": "#arm-1"
+        },
+        {
+          "do": "drag",
+          "target": "#edge-point",
+          "to": "#arm-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#edge-point",
+          "to": "#arm-1"
+        },
+        {
+          "do": "drag",
+          "target": "#edge-wide",
+          "to": "#arm-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "sites": [
+          {
+            "ground": "sand",
+            "digger": "small",
+            "truck": 5
+          }
+        ],
+        "tray": [
+          "wide",
+          "mid",
+          "point"
+        ],
+        "testDig": true,
+        "showPress": false
+      },
+      "ask": "Fill the truck with one scoop of sand. Tap the edge to let the digger push.",
+      "goal": "The wide edge is on the arm: it cuts the soft sand (6 over 6 presses 1) and one scoop carries 6 blocks, enough for the truck's 5. The middle edge carries 3 and the narrow point 1: the narrowest edge is not always the best one.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#edge-wide",
+          "to": "#arm-1"
+        },
+        {
+          "do": "click",
+          "target": "#edge-wide"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#edge-point",
+          "to": "#arm-1"
+        },
+        {
+          "do": "click",
+          "target": "#edge-point"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "sites": [
+          {
+            "ground": "clay",
+            "digger": "small",
+            "truck": 2
+          }
+        ],
+        "tray": [
+          "wide",
+          "mid",
+          "point"
+        ],
+        "testDig": false,
+        "showPress": false
+      },
+      "ask": "No try dig this time. Fit the edge that will fill this truck with one scoop of clay.",
+      "goal": "The middle edge is on the arm: it presses 2, enough for clay, and carries 3 blocks, enough for the truck's 2. The wide edge would carry more but presses only 1 and cannot cut clay; the point cuts but carries 1.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#edge-mid",
+          "to": "#arm-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#edge-wide",
+          "to": "#arm-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "sites": [
+          {
+            "ground": "clay",
+            "digger": "small",
+            "truck": 0
+          },
+          {
+            "ground": "clay",
+            "digger": "big",
+            "truck": 0
+          }
+        ],
+        "tray": [
+          "wide",
+          "mid"
+        ],
+        "testDig": true,
+        "showPress": false
+      },
+      "ask": "A small digger and a big digger both dig clay. Fit each one with an edge that can cut in. Tap an edge to let its digger push.",
+      "goal": "The middle edge is on the small digger (6 over 3 presses 2) and the wide edge on the big digger (12 over 6 presses 2). A bigger push can drive a wider edge; the small digger's push spread over the wide edge presses only 1.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#edge-mid",
+          "to": "#arm-1"
+        },
+        {
+          "do": "drag",
+          "target": "#edge-wide",
+          "to": "#arm-2"
+        },
+        {
+          "do": "click",
+          "target": "#edge-wide"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#edge-wide",
+          "to": "#arm-1"
+        },
+        {
+          "do": "drag",
+          "target": "#edge-mid",
+          "to": "#arm-2"
+        },
+        {
+          "do": "click",
+          "target": "#edge-wide"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "2"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose",
+      "experiment"
+    ],
+    "mechanism": "a narrower edge presses harder",
+    "summary": "The learner fits a digger with a bucket edge and lets it push on ground, which shows that the same push on a narrower edge presses harder."
+  }
+}

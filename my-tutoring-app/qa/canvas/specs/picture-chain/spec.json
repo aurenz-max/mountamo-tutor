@@ -1,0 +1,433 @@
+{
+  "id": "picture-chain",
+  "title": "Picture Chain",
+  "request": {
+    "topic": "Ordering pictures along a scale or a chain",
+    "grade": "kindergarten",
+    "objective": "Put pictures in order along a scale (tiny to huge, freezing to hot) by the real things, not their drawn size, or along a chain where each step leads to the next, leaving out a picture that does not belong. (LA005-01-H, LA005-03-H)"
+  },
+  "from": "qa/curriculum-coverage/la-k/audit.json family VO5",
+  "program": "program.tsx",
+  "polish": [
+    "Problem 2 draws the animals in reverse of their real size (the ant biggest), not all the same size as the audit's progression said, so the record's 'bigger picture means bigger thing' misconception has a problem that tests it"
+  ],
+  "serves": {
+    "subject": "LANGUAGE_ARTS",
+    "action": ["order"],
+    "mechanism": "shades of meaning and linked ideas",
+    "grades": [
+      "K"
+    ],
+    "summary": "The child drags picture cards into a row of boxes to order them along a scale (smallest to biggest by the real thing, freezing to hot) or a chain where each step leads to the next (seed to bee, egg to hen), leaving out a picture that does not belong, which shows understanding of words for degrees of size and temperature and of how related ideas connect in order."
+  },
+  "problems": [
+    {
+      "params": {
+        "scale": "smallest to biggest",
+        "ends": "size",
+        "items": [
+          {
+            "id": "s",
+            "pic": "🐟",
+            "name": "small fish",
+            "draw": 0.55
+          },
+          {
+            "id": "m",
+            "pic": "🐟",
+            "name": "middle fish",
+            "draw": 0.9
+          },
+          {
+            "id": "b",
+            "pic": "🐟",
+            "name": "big fish",
+            "draw": 1.4
+          }
+        ],
+        "tray": [
+          "m",
+          "s",
+          "b"
+        ]
+      },
+      "ask": "Put the fish in order from the smallest to the biggest.",
+      "goal": "Small, middle, big along the arrow. Copying the tray (middle, small, big) is the miss.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-s",
+          "to": "#box-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-m",
+          "to": "#box-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-b",
+          "to": "#box-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-m",
+          "to": "#box-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-s",
+          "to": "#box-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-b",
+          "to": "#box-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "scale": "tiniest animal to hugest animal",
+        "ends": "size",
+        "items": [
+          {
+            "id": "ant",
+            "pic": "🐜",
+            "name": "ant",
+            "draw": 1.4
+          },
+          {
+            "id": "mouse",
+            "pic": "🐁",
+            "name": "mouse",
+            "draw": 1.15
+          },
+          {
+            "id": "dog",
+            "pic": "🐕",
+            "name": "dog",
+            "draw": 0.85
+          },
+          {
+            "id": "elephant",
+            "pic": "🐘",
+            "name": "elephant",
+            "draw": 0.6
+          }
+        ],
+        "tray": [
+          "dog",
+          "ant",
+          "elephant",
+          "mouse"
+        ]
+      },
+      "ask": "Put the animals in order from the tiniest to the hugest.",
+      "goal": "Ant, mouse, dog, elephant by the real animals' size. The pictures are drawn the other way round (the ant biggest), so ordering by drawn size is the miss.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-ant",
+          "to": "#box-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-mouse",
+          "to": "#box-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-dog",
+          "to": "#box-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-elephant",
+          "to": "#box-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-elephant",
+          "to": "#box-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-dog",
+          "to": "#box-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-mouse",
+          "to": "#box-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-ant",
+          "to": "#box-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "scale": "freezing cold to very hot",
+        "ends": [
+          "🥶",
+          "🥵"
+        ],
+        "items": [
+          {
+            "id": "ice",
+            "pic": "🧊",
+            "name": "ice cube"
+          },
+          {
+            "id": "rain",
+            "pic": "🌧️",
+            "name": "cool rainy day"
+          },
+          {
+            "id": "beach",
+            "pic": "🏖️",
+            "name": "warm beach"
+          },
+          {
+            "id": "fire",
+            "pic": "🔥",
+            "name": "campfire"
+          }
+        ],
+        "tray": [
+          "beach",
+          "fire",
+          "ice",
+          "rain"
+        ]
+      },
+      "ask": "Put the pictures in order from freezing cold to very hot.",
+      "goal": "Ice, rain, beach, fire. Getting the two ends right and swapping the middle (beach before rain) is the miss.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-ice",
+          "to": "#box-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-rain",
+          "to": "#box-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-beach",
+          "to": "#box-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-fire",
+          "to": "#box-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-ice",
+          "to": "#box-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-beach",
+          "to": "#box-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-rain",
+          "to": "#box-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-fire",
+          "to": "#box-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "scale": "a chain: each picture leads to the next",
+        "ends": [
+          "1️⃣",
+          "🏁"
+        ],
+        "items": [
+          {
+            "id": "seed",
+            "pic": "🌰",
+            "name": "seed"
+          },
+          {
+            "id": "sprout",
+            "pic": "🌱",
+            "name": "sprout"
+          },
+          {
+            "id": "flower",
+            "pic": "🌻",
+            "name": "flower"
+          },
+          {
+            "id": "bee",
+            "pic": "🐝",
+            "name": "bee"
+          }
+        ],
+        "tray": [
+          "flower",
+          "bee",
+          "seed",
+          "sprout"
+        ]
+      },
+      "ask": "These pictures show how a seed ends up feeding a bee. Put them in order.",
+      "goal": "Seed, sprout, flower, bee. Starting the chain at the flower is the miss.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-seed",
+          "to": "#box-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-sprout",
+          "to": "#box-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-flower",
+          "to": "#box-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-bee",
+          "to": "#box-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-flower",
+          "to": "#box-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-bee",
+          "to": "#box-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-seed",
+          "to": "#box-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-sprout",
+          "to": "#box-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "scale": "a chain: each picture leads to the next",
+        "ends": [
+          "1️⃣",
+          "🏁"
+        ],
+        "items": [
+          {
+            "id": "egg",
+            "pic": "🥚",
+            "name": "egg"
+          },
+          {
+            "id": "hatch",
+            "pic": "🐣",
+            "name": "hatching chick"
+          },
+          {
+            "id": "chick",
+            "pic": "🐥",
+            "name": "chick"
+          },
+          {
+            "id": "hen",
+            "pic": "🐔",
+            "name": "hen"
+          }
+        ],
+        "extra": [
+          {
+            "id": "apple",
+            "pic": "🍎",
+            "name": "apple"
+          }
+        ],
+        "tray": [
+          "chick",
+          "apple",
+          "hen",
+          "egg",
+          "hatch"
+        ]
+      },
+      "ask": "These pictures show how a hen grows. Put them in order. One picture does not belong.",
+      "goal": "Egg, hatching chick, chick, hen; the apple stays in the tray. Putting the apple in the chain is the miss.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-egg",
+          "to": "#box-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-hatch",
+          "to": "#box-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-chick",
+          "to": "#box-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-hen",
+          "to": "#box-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-egg",
+          "to": "#box-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-hatch",
+          "to": "#box-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-apple",
+          "to": "#box-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-hen",
+          "to": "#box-3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+ "id": "out-of-hundred",
+ "title": "Percent Grid",
+ "rule": "A percent is that many out of each hundred of the whole: shade that many of the hundred squares, and the amount is that share of what the whole is worth.",
+ "request": {
+  "topic": "Percent of a quantity",
+  "grade": "grade 6",
+  "objective": "Find a percent of a quantity as a rate per 100: shade a hundred grid whose whole is worth a given amount and say the amount shaded (6.RP.A.3c)."
+ },
+ "program": "program.tsx",
+ "polish": [
+  "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md, wave 6). Related to tenths-hundredths (Hundred Grids), which is unchanged; this program is new.",
+  "One hundred grid is one whole; a brace over it prints what the whole is worth ('whole = 80'). The card prints the percent to shade. Nothing prints the amount shaded, a count of squares, or what one square or one column is worth.",
+  "Check carries the shading (the right number of squares out of each hundred); speech carries the amount. Because the ask names the move on problems 1-4 and 6, problem 5 inverts it: the card is an amount (10 of a whole worth 40), so the goal (25 squares) needs the rule and is not the card's number; speech then carries the percent.",
+  "A tap fills every square up to the tapped one, column by column (and grid 1 before grid 2), so the child works in squares and columns of ten; a drag paints the same way; a tap on the last shaded square takes it back. Random taps meet an exact count about 1 time in 100.",
+  "Misrules are computed: the percent read as the amount (says the card's number, printed), on problems 1, 3, 4, 6; the amount read as the percent (says the card's number) on problem 5; on 150% also 'stopped at one whole' (says the printed whole) and 'counted only the part past the first whole'. Problem 2 (20% of 100) is where the misrule agrees with the key and is filtered, as the record says.",
+  "Each miss is the shading the misrule makes: the amount shaded as squares, each square taken as worth one (p1 40 squares, p3 10, p4 3, p5 10); p2 reads 20% as 2 squares; p6 stops at one full grid.",
+  "Order: the record's five problems in its order, with the inverse problem inserted before the transfer item so the transfer stays last. The minimal pair (p2, p3: 20% of 100, then 20% of 50) changes only the whole.",
+  "What the picture leaves out: the whole is drawn as a grid of squares, not as the thing it is worth (80 people, 50 dollars); a square's value is never drawn.",
+  "canvas-eval 11-22: the amount card reads 'shade squares worth 10', not 'shade 10', so a child obeying the card is not told to shade 10 squares (judge MUST, problem 5)."
+ ],
+ "problems": [
+  {
+   "params": {
+    "percent": 50,
+    "whole": 80
+   },
+   "ask": "Shade the percent on the card. What amount of the whole did you shade?",
+   "goal": "50 of the 100 squares are shaded; the whole is worth 80, so the amount shaded is 40.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-1-9"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-4-9"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-3-9"
+    }
+   ],
+   "missIs": "Takes each square as worth one and shades the amount (40 squares)."
+  },
+  {
+   "params": {
+    "percent": 20,
+    "whole": 100
+   },
+   "ask": "Shade the percent on the card. What amount is shaded?",
+   "goal": "20 of the 100 squares are shaded; the whole is worth 100, so the amount is 20 (the misrule agrees here).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-9"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-1-9"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-1"
+    }
+   ],
+   "missIs": "Reads 20% as 2 squares."
+  },
+  {
+   "params": {
+    "percent": 20,
+    "whole": 50
+   },
+   "ask": "Shade the percent on the card. What amount is that now?",
+   "goal": "20 of the 100 squares are shaded; the whole is worth 50, so the amount is 10.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-1-9"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-9"
+    }
+   ],
+   "missIs": "Takes each square as worth one and shades the amount (10 squares)."
+  },
+  {
+   "params": {
+    "percent": 10,
+    "whole": 30
+   },
+   "ask": "Shade the percent on the card. What amount of the whole is that?",
+   "goal": "10 of the 100 squares are shaded; the whole is worth 30, so the amount is 3.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-9"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-2"
+    }
+   ],
+   "missIs": "Takes each square as worth one and shades the amount (3 squares)."
+  },
+  {
+   "params": {
+    "amount": 10,
+    "whole": 40
+   },
+   "ask": "Shade the amount on the card. What percent of the whole is shaded?",
+   "goal": "25 of the 100 squares are shaded: 10 of a whole worth 40 is 25 out of each hundred.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-1-9"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-2-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-9"
+    }
+   ],
+   "missIs": "Takes the amount as the percent and shades 10 squares."
+  },
+  {
+   "params": {
+    "percent": 150,
+    "whole": 20,
+    "grids": 2
+   },
+   "ask": "Each grid is one whole. Shade the percent on the card. What amount is shaded in all?",
+   "goal": "150 squares are shaded: one full grid and 50 squares of the next; each whole is worth 20, so the amount is 30.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-9-9",
+     "shot": "whole"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-4-9"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-9-9"
+    }
+   ],
+   "missIs": "Stops at one whole: shades the first grid only."
+  }
+ ]
+}

@@ -1,0 +1,554 @@
+{
+  "id": "partners",
+  "title": "Partner Frame",
+  "rule": "A number is even when every one has a partner.",
+  "request": {
+    "topic": "Even and odd numbers",
+    "grade": "grade 2",
+    "objective": "Determine whether a group of objects (up to 20, and tens and ones beyond) has an odd or even number of members by pairing objects: a number is even when every one has a partner (2.OA.C.3)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md, partners, 2.OA.C.3).",
+    "Principle 7: the child builds the pairing. Counters lie scattered on the tray (a shuffled loose layout, never in rows of two); the child drags each into a seat of the partner frame (columns of two) or onto the round spot on its own. The frame always has more columns than the number needs, so its size tells nothing.",
+    "Goal (Check): nothing on the tray and no column of the frame half full. The spot holds one counter at most, so an even number with a counter on the spot leaves a half column and fails. Check carries the rule as much as speech: the misrule build (12 with one alone) fails Check.",
+    "Said answer: 'even' or 'odd' as choices. Misrules computed per number and filtered: the tens digit's parity (12 odd for its 1, 30 odd for its 3, 21 even for its 2) and 'big numbers are odd'. Present on 12, 30 and 21; 6, 7 and 13 have none (both wrong rules agree with the key there).",
+    "Order changed from the record (6, 7, 12, 13, 30, 21 alternates strictly): 6, 7, 13, 12, 30, 21 gives even, odd, odd, even, even, odd. The pairs 6/7 and 13/12 stay adjacent; 13/12 is the minimal pair (one counter fewer).",
+    "Transfer: the record's 'no counters' became ten-sticks. The number comes as ten-sticks and single cubes; a ten-stick dropped in the frame lays itself out as five full columns, so the child sees each ten pair up and only the single cubes decide. 30 is three sticks; 21 is two sticks and one cube.",
+    "No count is printed except the number itself (the ask says it too). Nothing changes colour when the goal is met.",
+    "What the picture leaves out: a ten-stick is split into pairs by the frame, not by the child; the child does not see the ten broken apart one by one.",
+    "A ten-stick lays itself out where it is dropped (five columns centred on the drop) and goes back to the tray if they are not free: the first draft packed it into the leftmost free columns, and random play met the goal on the 30 problem in 2 of 8 runs.",
+    "canvas-eval 11-22: a dropped ten-stick lands in the free block of five columns (columns 0-4, 5-9, 10-14) nearest the drop, else any free run of five, so sticks tile the frame and any drop with room lands (before: the five columns centred on the drop, refused if any was taken) (judge MUST, problems 5-6).",
+    "canvas-eval 11-22: a placed ten-stick can be dragged again, to other columns or off the frame back to the tray (before: fixed until Start over) (judge MUST, problems 5-6)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "n": 6,
+        "cols": 5,
+        "seed": 3
+      },
+      "ask": "Put the 6 counters in partner pairs. Is 6 even or odd?",
+      "goal": "Three full columns, nothing alone: 6 is even.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#counter-0",
+          "to": "#slot-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-1",
+          "to": "#slot-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-2",
+          "to": "#slot-1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-3",
+          "to": "#slot-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-4",
+          "to": "#slot-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-5",
+          "to": "#slot-2-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#counter-0",
+          "to": "#slot-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-1",
+          "to": "#slot-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-2",
+          "to": "#slot-1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-3",
+          "to": "#slot-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-4",
+          "to": "#slot-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-5",
+          "to": "#spot"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 7,
+        "cols": 6,
+        "seed": 5
+      },
+      "ask": "Now there are 7 counters. Put them in partner pairs. Is 7 even or odd?",
+      "goal": "Three full columns and one counter alone on the spot: 7 is odd.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#counter-0",
+          "to": "#slot-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-1",
+          "to": "#slot-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-2",
+          "to": "#slot-1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-3",
+          "to": "#slot-1-1",
+          "shot": "two-pairs"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-4",
+          "to": "#slot-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-5",
+          "to": "#slot-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-6",
+          "to": "#spot"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#counter-0",
+          "to": "#slot-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-1",
+          "to": "#slot-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-2",
+          "to": "#slot-1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-3",
+          "to": "#slot-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-4",
+          "to": "#slot-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-5",
+          "to": "#slot-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-6",
+          "to": "#slot-3-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 13,
+        "cols": 9,
+        "seed": 2
+      },
+      "ask": "Put the 13 counters in partner pairs. Is 13 even or odd?",
+      "goal": "Six full columns and one counter alone on the spot: 13 is odd.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#counter-0",
+          "to": "#slot-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-1",
+          "to": "#slot-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-2",
+          "to": "#slot-1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-3",
+          "to": "#slot-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-4",
+          "to": "#slot-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-5",
+          "to": "#slot-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-6",
+          "to": "#slot-3-0",
+          "shot": "half-built"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-7",
+          "to": "#slot-3-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-8",
+          "to": "#slot-4-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-9",
+          "to": "#slot-4-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-10",
+          "to": "#slot-5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-11",
+          "to": "#slot-5-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-12",
+          "to": "#spot"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#counter-0",
+          "to": "#slot-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-1",
+          "to": "#slot-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-2",
+          "to": "#slot-1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-3",
+          "to": "#slot-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-4",
+          "to": "#slot-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-5",
+          "to": "#slot-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-6",
+          "to": "#slot-3-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-7",
+          "to": "#slot-3-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-8",
+          "to": "#slot-4-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-9",
+          "to": "#slot-4-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-10",
+          "to": "#slot-5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-11",
+          "to": "#slot-5-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-12",
+          "to": "#slot-6-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 12,
+        "cols": 8,
+        "seed": 7
+      },
+      "ask": "One counter fewer: 12. Put them in partner pairs. Is 12 even or odd?",
+      "goal": "Six full columns, nothing alone: 12 is even.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#counter-0",
+          "to": "#slot-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-1",
+          "to": "#slot-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-2",
+          "to": "#slot-1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-3",
+          "to": "#slot-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-4",
+          "to": "#slot-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-5",
+          "to": "#slot-2-1",
+          "shot": "half-built"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-6",
+          "to": "#slot-3-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-7",
+          "to": "#slot-3-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-8",
+          "to": "#slot-4-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-9",
+          "to": "#slot-4-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-10",
+          "to": "#slot-5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-11",
+          "to": "#slot-5-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#counter-0",
+          "to": "#slot-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-1",
+          "to": "#slot-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-2",
+          "to": "#slot-1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-3",
+          "to": "#slot-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-4",
+          "to": "#slot-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-5",
+          "to": "#slot-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-6",
+          "to": "#slot-3-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-7",
+          "to": "#slot-3-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-8",
+          "to": "#slot-4-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-9",
+          "to": "#slot-4-1"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-10",
+          "to": "#slot-5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-11",
+          "to": "#spot"
+        }
+      ]
+    },
+    {
+      "params": {
+        "tens": 3,
+        "ones": 0,
+        "cols": 16
+      },
+      "ask": "No loose counters this time: 30 comes as ten-sticks. Put 30 in partner pairs. Is 30 even or odd?",
+      "goal": "Three ten-sticks laid out as fifteen full columns, nothing alone: 30 is even.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#stick-0",
+          "to": "#slot-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#stick-1",
+          "to": "#slot-7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#stick-2",
+          "to": "#slot-12-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#stick-0",
+          "to": "#slot-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#stick-1",
+          "to": "#slot-7-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "tens": 2,
+        "ones": 1,
+        "cols": 13
+      },
+      "ask": "21 comes as tens and ones. Put 21 in partner pairs. Is 21 even or odd?",
+      "goal": "Two ten-sticks laid out as ten full columns and the single cube alone on the spot: 21 is odd.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#stick-0",
+          "to": "#slot-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#stick-1",
+          "to": "#slot-7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-0",
+          "to": "#spot"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#stick-0",
+          "to": "#slot-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#stick-1",
+          "to": "#slot-7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#counter-0",
+          "to": "#slot-10-0"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "2"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "sort",
+      "count"
+    ],
+    "mechanism": "even means every one has a partner",
+    "summary": "The learner puts counters into partner pairs on a frame, which shows that a number is even when every counter has a partner."
+  }
+}

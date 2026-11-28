@@ -1,0 +1,185 @@
+{
+  "id": "jupiter-moons",
+  "title": "Jupiter's Moons",
+  "request": {
+    "topic": "Jupiter's four big moons and how they look through a telescope",
+    "grade": "grade 2",
+    "objective": "Jupiter's four big moons (Io, Europa, Ganymede, Callisto) each go around Jupiter on their own path, Io nearest and Callisto farthest. From Earth we see the paths edge-on, so each moon looks like a dot beside Jupiter, at the same left-right place it has on its path, and a moon behind Jupiter cannot be seen; that is how Galileo found that the dots were moons going around Jupiter"
+  },
+  "from": "solar system for young learners (USER 11-21): the user's son loves Jupiter, Saturn, the rings and the moons",
+  "program": "program.tsx",
+  "polish": [
+    "Galileo's dots are drawn as marked dots, not dashed outlines: the dashed outline read as a place to drag a moon into.",
+    "Problem 1 starts Io on the far left of its path: from right in front of Jupiter, half of random drags landed it on the right (monkey 4/8).",
+    "How close a moon must be to Galileo's dot grows with its path (12% of the path, at least 6 px): a fixed 12 px let Io match from almost a quarter of its path.",
+    "Judge 11-22: the problem 3 and 4 dots moved in from the path ends (Ganymede -85, Io -40), so the end of the path, which sat inside the drawn ring, is no longer a refused match. Widening the match to the ring radius was tried and reverted: random play then solved problem 1 in 4 of 8 runs.",
+    "Judge 11-22: problem 4 parks Ganymede at 60 degrees, away from where Callisto is dragged, and a still moon hides its name while a moved moon is within 40 px, so names never overlap.",
+    "Judge 11-22 round 3: problems 3 and 4 (no telescope view) draw a faint line up from each of Galileo dots into the view from above, and match within 20% of the path (at least 12 px); problem 1 keeps 12% so random play stays rare. Problem 4 Io dot at -45, clear of Jupiter."
+  ],
+  "problems": [
+    {
+      "params": {
+        "move": [
+          "Io"
+        ],
+        "live": true,
+        "drawing": [
+          {
+            "moon": "Io",
+            "x": 40
+          }
+        ],
+        "at": {
+          "Io": 160
+        }
+      },
+      "ask": "Galileo drew Io just to the right of Jupiter. Move Io on its path so the telescope sees it there.",
+      "goal": "Io is on the right of its path (its left-right place close to the drawing (12% of its path)), on either the near or the far side.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#io",
+          "to": "#io-at-315"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#io",
+          "to": "#io-at-225"
+        }
+      ]
+    },
+    {
+      "params": {
+        "move": [
+          "Europa"
+        ],
+        "live": true,
+        "drawing": [
+          {
+            "moon": "Europa",
+            "hidden": true
+          }
+        ]
+      },
+      "ask": "One night Galileo could not see Europa at all. Move Europa to where it was.",
+      "goal": "Europa is on the far side of its path, right behind Jupiter, where Jupiter hides it from Earth; in front of Jupiter it would still be there to see.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#europa",
+          "to": "#europa-at-90"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#europa",
+          "to": "#europa-at-270"
+        }
+      ]
+    },
+    {
+      "params": {
+        "move": [
+          "Ganymede"
+        ],
+        "live": false,
+        "at": {
+          "Ganymede": 330
+        },
+        "drawing": [
+          {
+            "moon": "Ganymede",
+            "x": -85
+          }
+        ],
+        "guides": true,
+        "near": 0.2
+      },
+      "ask": "Here is where Galileo drew Ganymede. Move Ganymede on its path to where it was.",
+      "goal": "Ganymede is on the left of its path (close to the drawing (12% of its path)'s place), near or far side; the telescope view is not drawn.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ganymede",
+          "to": "#ganymede-at-135"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ganymede",
+          "to": "#ganymede-at-30"
+        }
+      ]
+    },
+    {
+      "params": {
+        "move": [
+          "Io",
+          "Callisto"
+        ],
+        "live": false,
+        "at": {
+          "Io": 90,
+          "Callisto": 180,
+          "Ganymede": 60
+        },
+        "drawing": [
+          {
+            "moon": "Io",
+            "x": -45
+          },
+          {
+            "moon": "Callisto",
+            "x": 144
+          }
+        ],
+        "guides": true,
+        "near": 0.2
+      },
+      "ask": "Galileo drew Io and Callisto. Move both moons to where they were.",
+      "goal": "Io a little to the left of Jupiter and Callisto far to the right, each close to the drawing (12% of its path), not mirrored.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#io",
+          "to": "#io-at-225"
+        },
+        {
+          "do": "drag",
+          "target": "#callisto",
+          "to": "#callisto-at-345"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#io",
+          "to": "#io-at-330"
+        },
+        {
+          "do": "drag",
+          "target": "#callisto",
+          "to": "#callisto-at-195"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "place"
+    ],
+    "mechanism": "moons orbit a planet",
+    "grades": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "summary": "The learner moves Jupiter's moons Io, Europa, Ganymede and Callisto on their paths so a telescope on Earth sees them where Galileo drew them, which shows that Jupiter's moons go around Jupiter, that from Earth they look like dots beside it, and that a moon behind Jupiter is hidden."
+  }
+}

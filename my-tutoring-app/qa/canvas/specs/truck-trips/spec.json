@@ -1,0 +1,271 @@
+{
+  "id": "truck-trips",
+  "title": "How Many Trips?",
+  "request": {
+    "topic": "Hauling a pile of dirt with a dump truck",
+    "grade": "grade 1",
+    "objective": "Estimate how many full truck loads it takes to move a pile when every load is the same size, then check by hauling. (SCI005-02-d)"
+  },
+  "from": "studio plan truck-trips (practice-studio), rewritten as a canvas by Claude Code to compare the two screens on one session",
+  "program": "program.tsx",
+  "polish": [
+    "Check judges the build, not the test run: a right build is right without tapping the test control (user ruling 11-18).",
+    "A tap on the truck while it is out books the next trip instead of being lost: random taps used to stall at two trips (monkey 4/8 on problem 1), and a child tapping twice quickly now gets two trips.",
+    "House look: Panel title and a how-to caption per mode; stage fill #0f172a; the ask no longer says how to operate (problems 1 and 2).",
+    "serves block written (grades 1-2) so the canvas can enter the pilot tier."
+  ],
+  "problems": [
+    {
+      "params": {
+        "pile": 10,
+        "holds": 5,
+        "mode": "trips",
+        "book": false,
+        "rows": true,
+        "count": true
+      },
+      "ask": "Haul the whole pile to the dump, with no empty trip.",
+      "goal": "Two trips: the pile of 10 is exactly two loads of 5, and the truck is not sent a third time with nothing to carry.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#truck"
+        },
+        {
+          "do": "wait",
+          "ms": 700,
+          "shot": "first-load-at-dump"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "click",
+          "target": "#truck"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#truck"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        },
+        {
+          "do": "click",
+          "target": "#truck"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        },
+        {
+          "do": "click",
+          "target": "#truck"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "pile": 13,
+        "holds": 5,
+        "mode": "trips",
+        "book": true,
+        "rows": true,
+        "count": true
+      },
+      "ask": "A new pile. How many trips will it take? Book them before the truck goes.",
+      "goal": "Three trips booked before the truck moves: two full loads leave 3 scoops, and a part load still needs a whole trip.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more",
+          "shot": "booked"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 2200,
+          "shot": "part-load-left"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ]
+    },
+    {
+      "params": {
+        "pile": 17,
+        "holds": 4,
+        "mode": "trips",
+        "book": true,
+        "rows": false,
+        "count": false
+      },
+      "ask": "A bigger pile and a smaller truck. Book just enough trips to haul it all.",
+      "goal": "Five trips: four full loads of 4 leave 1 scoop, which needs a fifth trip. The pile is a heap with no count, so the child groups it by the truck load.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 4200,
+          "shot": "one-scoop-left"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#more"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 4400
+        }
+      ]
+    },
+    {
+      "params": {
+        "pile": 12,
+        "mode": "truck",
+        "trips": 3,
+        "sizes": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "rows": false,
+        "count": true
+      },
+      "ask": "Only 3 trips before dark. Pick the smallest truck that still hauls the whole pile.",
+      "goal": "The truck that holds 4: three loads of 4 clear 12. The 3 truck leaves dirt, and the 5 and 6 trucks are bigger than needed.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#truck-4",
+          "shot": "truck-picked"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#truck-6"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "predict",
+      "choose"
+    ],
+    "mechanism": "equal loads to move a pile",
+    "grades": [
+      "1",
+      "2"
+    ],
+    "summary": "The learner hauls a pile of dirt with a dump truck that carries the same load every trip, first trip by trip, then by booking the trips before the truck goes (a part load still needs a whole trip) and by picking the smallest truck that clears the pile in a set number of trips, which shows estimating how many equal loads it takes to move a pile."
+  }
+}

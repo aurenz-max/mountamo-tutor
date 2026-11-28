@@ -1,0 +1,216 @@
+{
+  "id": "tilt-not-distance",
+  "title": "Tilted Planet",
+  "rule": "Seasons come from the tilt of the Earth, not its distance from the Sun.",
+  "request": {
+    "topic": "What causes the seasons: Earth's tilted axis, not its distance from the Sun",
+    "grade": "grade 5",
+    "objective": "Set a planet's place on its nearly round path and the tilt of its axis to make summer or winter in the north or the south, and say whether tilt or distance makes the season, knowing that the season comes from which way the axis leans toward the Sun and not from how near the Sun the planet is (5-ESS1-2)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (DI_CANVAS_ROADMAP.md science row tilt-not-distance). Adapted from night-sky-orbit (top-down Sun, round dashed path, draggable Earth with its sunlit half turned to the Sun, #spot-<deg> markers); night-sky-orbit was not edited.",
+    "Physics: the view is from straight above the path, so the path is drawn true: round (ecc 0) or the real Earth's 0.017, which is visibly round, with closest and farthest ticks. Sun and planet sizes are labelled Not to scale. The axis is a 3D direction (tilt, lean) kept in state and never changed by moving the planet, so it stays fixed in space; seen from above it shows as a stick of length L sin(tilt) from an S end (dashed, underneath) to an N cap, with the pole dot at R sin(tilt). No tilt: only the N cap, in the middle of the globe.",
+    "Principle 7: the child moves the planet along its path (all problems) and, on problems 2 and 5, drags the N cap to tilt and turn the axis (2) or turn it at a fixed large tilt (5). Goal: the north end leans within 20 degrees of the Sun (north summer) or of straight away (north winter, south summer), with at least 10 degrees of tilt. No season word, colour or verdict is drawn; the scene gives clock directions, never the season.",
+    "Which half carries the rule: Check carries it (where the season happens follows only from the lean, never from the ticks). Speech (numbering before problem 5 was added; the red planet is now problem 6): problems 1, 2 and 5 ask tilt or distance (misrule distance: summer comes when closer); problems 3 and 4 ask summer or winter in the north at the closest spot and when the south has summer (key winter, misrule summer read off the distance, computed from params). Keys tilt, tilt, winter, winter, tilt; the misrule differs from the key on all five.",
+    "Record order kept. Problems 1 and 2 are the minimal pair: same round path, tilt 23 then no tilt (problem 2's child must create the tilt; moving Earth alone never works). 'Closest in January' keeps January out of the ask and the picture (month names would let a northern child answer from experience); January is named only in the goal text.",
+    "canvas-eval 11-16: path size 170 to 150 and max tilt 70 to 60 so problems 2 and 5 fit under 640 px; closest/farthest labels moved beside their ticks, outside the path, clear of the globe and caps; tolerance 25 to 20 degrees (problem 3 monkey 3 of 8 at 25, still 3 of 8 at 20: the 24 spot markers are drop targets the monkey picks, and a fixed real axis leaves one control). Problem 2 rest: the N cap sits over the globe's middle when there is no tilt (control-overlap, minor); the globe is still grabbed around the cap, and the miss grabs it at #earth-grip.",
+    "canvas-eval 11-16 (second pass): the problem 3 monkey hits (3 of 8, the same at a 14-degree tolerance) came from an invisible proof marker, #lean-side, drawn 45 px from the planet at a right angle to its path. It moves with the planet, so each drag of the planet onto it walked the planet about 17 degrees along the path, and five drags reach the farthest spot (played: goal met). No proof used it; it is removed. A child cannot see or aim at it, so it was a probe path, not a child shortcut. Tolerance stays 20 degrees. The cause keys (tilt on problems 1, 2 and 5) are the rule's answer and cannot vary while the record asks tilt or distance.",
+    "Batch 8 eval (11-16): the cause question had the key tilt every time, so the said half was memorised after problem 1. New problem 5 (the red planet moves to 6) gives the other answer: a green planet with no tilt, on a stretched path (ecc 0.3: 105 to 195 from the Sun, the Sun well off the middle), axis fixed. The child drags it to the coldest part of its year, the far end of the path at 9 o'clock (within 12 degrees, a tighter window so one random drop rarely meets it; probe 1 of 8). Key distance; misrule tilt (seasons always come from tilt). The stretched path has no closest/farthest marks, so the child judges the far end by eye; no season word is drawn. Keys now tilt, tilt, winter, winter, distance, tilt; the minimal pair 1-2 stays adjacent. The viewBox is now sized to the path's bounds, so the Sun shifts off centre on a stretched path (round paths draw as before).",
+    "What the picture leaves out: on a real stretched path the planet moves faster near the Sun and the drawn sizes are not to scale; the distance effect is shown only as where the planet sits.",
+    "canvas-eval 11-16 (batch 9): problem 5's ask said the green planet has no tilt, the one fact that decides its key, so the cause question became a one-step deduction from the ask. The ask no longer says it; the picture shows the axis straight up (the N in the middle of the disc, as on problem 2's untilted Earth) and the scene still names it for the tutor.",
+    "canvas-eval 11-22 judge (round 1): the asks said summer (or winter), but the goal accepts only the middle of the season (the north end within 20 degrees of the Sun or of straight away), so a placement 30 degrees off the solstice, still summer, read as not yet. The asks on problems 1, 2, 3, 4 and 6 now say the middle of summer (or winter), so the ask and the goal agree; the 20-degree window stays (it was cut from 25 for the problem 3 monkey).",
+    "canvas-eval 11-22 round 2 (blind failed problem 6, judge ready): the north pole marker is larger (radius 4 to 7, dark ring), so a child can see whether the pole sits in the lit or the dark half after a move or a turn; with no tilt the N cap grab circle is 16 px, not 23, so a grab at the middle of Earth on problem 2 moves the planet instead of tilting the axis. Goals and asks unchanged."
+  ],
+  "problems": [
+    {
+      "params": {
+        "planet": "earth",
+        "tilt": 23,
+        "lean": 45,
+        "axis": "fixed",
+        "start": 90,
+        "ecc": 0,
+        "goal": "northSummer",
+        "said": "cause"
+      },
+      "ask": "Move Earth to where the north has the middle of summer. What makes it summer in the north: tilt or distance?",
+      "goal": "Earth sits within 20 degrees of 7:30 on its round path, where the north end of its fixed axis leans toward the Sun.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-225"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-45"
+        }
+      ]
+    },
+    {
+      "params": {
+        "planet": "earth",
+        "tilt": 0,
+        "lean": 0,
+        "axis": "free",
+        "start": 200,
+        "ecc": 0,
+        "goal": "northSummer",
+        "said": "cause"
+      },
+      "ask": "Give this Earth the middle of summer in the north. What did it take: tilt or distance?",
+      "goal": "The axis is tilted 10 degrees or more and its north end leans within 20 degrees of the Sun. With no tilt the north gets the same sunlight everywhere on the round path, so moving Earth alone never makes a summer.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#axis-cap",
+          "to": "#lean-sun"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#earth-grip",
+          "to": "#spot-60"
+        }
+      ]
+    },
+    {
+      "params": {
+        "planet": "earth",
+        "tilt": 23,
+        "lean": 270,
+        "axis": "fixed",
+        "start": 0,
+        "ecc": 0.017,
+        "closest": 270,
+        "goal": "northSummer",
+        "said": {
+          "place": "north",
+          "at": "closest"
+        }
+      },
+      "ask": "Move Earth to where the north has the middle of summer. When Earth is at its closest spot, is it summer or winter in the north?",
+      "goal": "Earth sits near its farthest spot (3 o'clock), where the north end leans toward the Sun. At the closest spot (January on the real Earth) the north end leans away: winter in the north.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-90"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-270"
+        }
+      ]
+    },
+    {
+      "params": {
+        "planet": "earth",
+        "tilt": 23,
+        "lean": 0,
+        "axis": "fixed",
+        "start": 135,
+        "ecc": 0.017,
+        "closest": 0,
+        "goal": "southSummer",
+        "said": {
+          "place": "north",
+          "at": "southSummer"
+        }
+      },
+      "ask": "Move Earth to where the south has the middle of summer. At that time, is it summer or winter in the north?",
+      "goal": "Earth sits near its closest spot (12 o'clock), where the south end leans toward the Sun and the north end leans away: summer in the south, winter in the north at the same time.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-180"
+        }
+      ]
+    },
+    {
+      "params": {
+        "planet": "oval",
+        "tilt": 0,
+        "lean": 0,
+        "axis": "fixed",
+        "start": 180,
+        "ecc": 0.3,
+        "closest": 90,
+        "goal": "coldest",
+        "said": "cause"
+      },
+      "ask": "Here is a green planet on its own path. Move it to the coldest part of its year. What gives this planet its seasons: tilt or distance?",
+      "goal": "The planet sits within 12 degrees of the far end of its stretched path (9 o'clock). With no tilt, the whole planet is coldest when it is farthest from the Sun.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-270"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-90"
+        }
+      ]
+    },
+    {
+      "params": {
+        "planet": "zed",
+        "tilt": 60,
+        "lean": 30,
+        "axis": "turn",
+        "start": 300,
+        "ecc": 0,
+        "goal": "northWinter",
+        "said": "cause"
+      },
+      "ask": "Make it the middle of winter in the north of this red planet. What gives this planet its seasons: tilt or distance?",
+      "goal": "The north end of the planet's large-tilt axis leans within 20 degrees of straight away from the Sun.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#axis-cap",
+          "to": "#lean-away"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#spot-120"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "5"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "place",
+      "experiment"
+    ],
+    "mechanism": "seasons come from axis tilt",
+    "summary": "The learner sets Earth's place on its orbit and the lean of its axis to make summer or winter in each half, which shows that seasons come from tilt and not distance from the Sun."
+  }
+}

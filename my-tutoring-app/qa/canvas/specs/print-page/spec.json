@@ -1,0 +1,413 @@
+{
+  "id": "print-page",
+  "title": "Print Page",
+  "request": {
+    "topic": "Concepts of print: reading order and words",
+    "grade": "kindergarten",
+    "objective": "Show that print is read left to right and top to bottom, and that a sentence is made of separate words with spaces between them."
+  },
+  "from": "qa/curriculum-coverage/la-k/audit.json families PR1, PR2 (LA001-01-C, LA001-01-D, LA001-01-G)",
+  "program": "program.tsx",
+  "polish": [
+    "Tap dots were near-white on the cream page and touched the word; now slate grey with a 4px gap below the word.",
+    "Eval heal: the Panel had a title and no caption; it now has the one house line on how to work the page (tap a word or the picture, and a number when there are number buttons).",
+    "Eval judge heal: a Take back button (shown once there is a tap) removes the last tap; taps only added on, so one slip left the goal unreachable until Start over."
+  ],
+  "problems": [
+    {
+      "params": {
+        "task": "first",
+        "pages": [
+          {
+            "picture": "🐱",
+            "lines": [
+              [
+                "A",
+                "cat",
+                "naps"
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "Where do we start reading on this page? Tap the first word.",
+      "goal": "One tap, on A, the first word of the line. The picture and the other words are not the start.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#word-0-0-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pic-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "all",
+        "pages": [
+          {
+            "picture": "🐕",
+            "lines": [
+              [
+                "My",
+                "dog",
+                "can",
+                "run"
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "Tap each word, in the order we read them.",
+      "goal": "My, dog, can, run tapped once each, in that order.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#word-0-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#word-0-0-3"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "all",
+        "pages": [
+          {
+            "picture": "☀️",
+            "lines": [
+              [
+                "We",
+                "can",
+                "see"
+              ],
+              [
+                "the",
+                "big",
+                "sun"
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "This page has two lines. Tap each word in the order we read them.",
+      "goal": "We, can, see, then the, big, sun: the top line, then back to the left of the next line.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#word-0-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-2",
+          "shot": "line-one"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-1-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#word-0-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-1-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "all",
+        "count": true,
+        "pages": [
+          {
+            "picture": "🐘",
+            "lines": [
+              [
+                "The",
+                "elephant",
+                "ate",
+                "a",
+                "bun"
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "Tap each word as we read it. Then show how many words there are.",
+      "goal": "The, elephant, ate, a, bun tapped once each in order, and 5 chosen. The long word is one word and the one-letter word is a word.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#word-0-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-3"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-4",
+          "shot": "tapped"
+        },
+        {
+          "do": "click",
+          "target": "#num-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#word-0-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-3"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-4"
+        },
+        {
+          "do": "click",
+          "target": "#num-6"
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "all",
+        "pages": [
+          {
+            "picture": "🐸",
+            "lines": [
+              [
+                "The",
+                "frog",
+                "sat"
+              ],
+              [
+                "on",
+                "a",
+                "log"
+              ]
+            ]
+          },
+          {
+            "picture": "🦆",
+            "lines": [
+              [
+                "A",
+                "duck",
+                "swam"
+              ],
+              [
+                "by",
+                "the",
+                "frog"
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "This book is open to two pages. Tap each word in the order we read the book.",
+      "goal": "All six words of the left page, top line then next line, then all six of the right page the same way.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#word-0-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#word-1-0-0",
+          "shot": "left-page"
+        },
+        {
+          "do": "click",
+          "target": "#word-1-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#word-1-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#word-1-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#word-1-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#word-1-1-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#word-0-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#word-1-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#word-1-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#word-1-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#word-0-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#word-1-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#word-1-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#word-1-1-2"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "order",
+      "count"
+    ],
+    "mechanism": "reading order and word spaces",
+    "grades": [
+      "K"
+    ],
+    "summary": "The learner taps the words on a page in reading order, left to right and top to bottom, and counts the words, which shows concepts of print: reading order and separate words with spaces."
+  }
+}

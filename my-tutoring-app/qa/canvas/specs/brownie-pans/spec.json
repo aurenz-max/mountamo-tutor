@@ -1,0 +1,508 @@
+{
+ "id": "brownie-pans",
+ "title": "Brownie Bake Sale",
+ "request": {
+  "topic": "Dividing with unit fractions",
+  "grade": "grade 5",
+  "objective": "Divide a whole number by a unit fraction and a unit fraction by a whole number using a visual model, and explain the quotient (2 ÷ 1/3 = 6 because each whole has 3 thirds; 1/3 ÷ 4 = 1/12 of the whole) (5.NF.B.7)."
+ },
+ "program": "program.tsx",
+ "polish": [
+  "Written by Claude Code (no model call). One picture, two directions: how many 1/b servings fit in whole pans, and how much of the whole pan one friend gets when 1/b is shared.",
+  "Servings problems remove the cutting support step by step: all pans open, then two under foil, then all under foil, so the child moves from counting pieces to \"b servings in every pan\".",
+  "Share problems draw dotted guides across the empty pan on the first and drop them on the second, so naming the share as a part of the WHOLE pan (1/12, not 1/4) is reasoned, not counted.",
+  "The sign starts at \"?\" and the goal reads only the sign: cutting is a tool the child may use, not a step the check demands.",
+  "Eval heal 11-15: pan width and gap are sized to the card, so 4 pans no longer sit on the card edge (problem 5) and the cut steppers of two open pans no longer touch (problem 1)."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "servings",
+    "pans": 2,
+    "serving": 3
+   },
+   "ask": "Each serving is 1/3 of a pan. How many servings can we sell from 2 pans?",
+   "goal": "The sign says 6: 2 ÷ 1/3 = 6.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-1-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-1-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus",
+     "shot": "cut"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "missIs": "Cuts one pan into thirds and counts only that pan: 3."
+  },
+  {
+   "params": {
+    "mode": "servings",
+    "pans": 3,
+    "serving": 4,
+    "cuttable": 1
+   },
+   "ask": "Each serving is 1/4 of a pan. How many servings are in 3 pans? Two pans are still under foil.",
+   "goal": "The sign says 12: 4 servings in each pan, 3 pans.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "missIs": "Counts the pieces in the open pan and forgets the pans under foil: 4."
+  },
+  {
+   "params": {
+    "mode": "share",
+    "serving": 3,
+    "friends": 4,
+    "guides": true
+   },
+   "ask": "1/3 of the pan is left. 4 friends share it equally. How much of the whole pan does each friend get?",
+   "goal": "The sign says 1/12: 1/3 ÷ 4 = 1/12.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-0-plus",
+     "shot": "cut"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "missIs": "Names the share as a part of the leftover, not of the whole pan: 1/4."
+  },
+  {
+   "params": {
+    "mode": "share",
+    "serving": 2,
+    "friends": 3,
+    "guides": false
+   },
+   "ask": "1/2 of the pan is left. 3 friends share it equally. How much of the whole pan does each friend get?",
+   "goal": "The sign says 1/6: 1/2 ÷ 3 = 1/6, with no guide lines on the empty pan.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#cut-0-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "missIs": "Counts the pieces of the leftover: 1/3."
+  },
+  {
+   "params": {
+    "mode": "servings",
+    "pans": 4,
+    "serving": 5,
+    "cuttable": 0
+   },
+   "ask": "Each serving is 1/5 of a pan. All 4 pans are under foil. How many servings can we sell?",
+   "goal": "The sign says 20: 4 ÷ 1/5 = 20.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    },
+    {
+     "do": "click",
+     "target": "#sign-plus"
+    }
+   ],
+   "missIs": "Adds the numbers it sees: 4 + 5 = 9."
+  }
+ ],
+ "serves": {
+  "subject": "MATHEMATICS",
+  "action": ["build"],
+  "mechanism": "division with unit fractions",
+  "grades": [
+   "5"
+  ],
+  "summary": "The learner cuts brownie pans to find how many unit-fraction servings are in whole pans (2 ÷ 1/3 = 6) and how much of the whole pan one friend gets when a leftover unit fraction is shared (1/3 ÷ 4 = 1/12), which shows division with unit fractions."
+ }
+}

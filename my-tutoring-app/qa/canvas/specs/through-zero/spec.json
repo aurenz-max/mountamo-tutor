@@ -1,0 +1,284 @@
+{
+  "id": "through-zero",
+  "title": "Rate Graph",
+  "rule": "A proportional relationship goes through zero and keeps one rate.",
+  "request": {
+    "topic": "Proportional relationships on a graph and in a table",
+    "grade": "grade 7",
+    "objective": "Decide whether a relationship is proportional by graphing it: lay a straight line through plotted points (or plot a table first) and see whether the line goes through (0, 0) with one rate; say yes or no (7.RP.A.2)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 6, through-zero).",
+    "A first-quadrant grid (x 0-8, y 0-12) with amber dots. The child lays a line by dragging its two pins; the pins snap to grid points and the line runs edge to edge, so once it lies on the dots the child sees where it meets the axes. The corner (0, 0) is not marked and nothing changes colour when the line lies on the dots.",
+    "Which half carries the rule: Check carries the graphing (a line on every dot; on the transfer, the table plotted first, a goal that is not a move named on screen); speech carries the rule (yes or no). The misrule child lays the same line and says yes.",
+    "The curve (y = x squared) has no line through every dot, so its goal is a line on any two of the dots, the child's choice: whichever two, the other dots sit off it, so the rate is not one rate although the dots start at zero. Its misrule is a second wrong rule: anything through zero is proportional.",
+    "Misrules are computed: 'yes' on every straight row of dots (any straight line is proportional), 'yes' on a curve through zero; each filtered against the key. Neither needs a number.",
+    "Six problems. Added y = 3x - 2 (dots 2,4 / 3,7 / 4,10), a line that looks close to zero but meets the x axis right of the corner, so the misrule differs on three problems. Reordered: the curve comes before y = x / 2 so the answers run yes, no, no, yes, no, no.",
+    "Left out: the grid shows only whole-number points and the first quadrant; a line is laid by two pins, not drawn freehand.",
+    "canvas-eval 11-16 heal (theme 19): the curve ask said \"lay the line through the first dot and the last dot\", which only this problem said, so the ask told the child that no line holds every dot, the fact that decides the key. It also handed the child a line through (0, 0) with one rate, which is the proportional picture on a no problem. The ask is now the same as the straight problems, and the goal (param anyTwo) is a line on any two dots; on a straight row that is the same as all of them. The child tries for all four, cannot, and that is the not-one-rate half of the rule. Its miss now lays a line from (0, 0) to (4, 2), on one dot only (the old miss ended on (1, 1), a second dot).",
+    "canvas-eval 11-22 judge (round 1): every ask said to lay the line through the dots, which no straight line can do on the curve (problem 3), yet Check accepted a line on two dots. Every ask now says to lay one straight line through as many of the dots as you can, so the curve ask can be done and Check judges what was asked; the goals are unchanged."
+  ],
+  "problems": [
+    {
+      "params": {
+        "dots": "1,2;2,4;3,6"
+      },
+      "ask": "Lay one straight line through as many of the dots as you can. Is this relationship proportional, yes or no?",
+      "goal": "The line lies on (1, 2), (2, 4) and (3, 6). It goes through (0, 0) and keeps one rate, so the relationship is proportional.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -294,
+          "dy": -28
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -294,
+          "dy": -111
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -294,
+          "dy": -28
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -294,
+          "dy": -139
+        }
+      ]
+    },
+    {
+      "params": {
+        "dots": "1,5;2,7;3,9"
+      },
+      "ask": "Here are new dots. Lay one straight line through as many of them as you can. Is this relationship proportional, yes or no?",
+      "goal": "The line lies on (1, 5), (2, 7) and (3, 9). It meets the y axis at 3, not at (0, 0), so it is not proportional.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -294,
+          "dy": -111
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -294,
+          "dy": -195
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -368,
+          "dy": 28
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -294,
+          "dy": -195
+        }
+      ]
+    },
+    {
+      "params": {
+        "dots": "0,0;1,1;2,4;3,9",
+        "anyTwo": true
+      },
+      "ask": "Here are more dots. Lay one straight line through as many of them as you can. Is this relationship proportional, yes or no?",
+      "goal": "No line holds all four dots, so the line lies on two of them (the child picks which); the others sit off it, so the rate changes and it is not proportional, although the dots start at (0, 0).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -368,
+          "dy": 28
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -294,
+          "dy": -195
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -368,
+          "dy": 28
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -221,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "params": {
+        "dots": "2,1;4,2;6,3"
+      },
+      "ask": "Lay one straight line through as many of these dots as you can. Is this relationship proportional, yes or no?",
+      "goal": "The line lies on (2, 1), (4, 2) and (6, 3). It goes through (0, 0) and keeps one rate, so it is proportional.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -221,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -74,
+          "dy": -28
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -221,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -221,
+          "dy": -28
+        }
+      ]
+    },
+    {
+      "params": {
+        "dots": "2,4;3,7;4,10"
+      },
+      "ask": "Lay one straight line through as many of the dots on this graph as you can. Is this relationship proportional, yes or no?",
+      "goal": "The line lies on (2, 4), (3, 7) and (4, 10). It meets the x axis to the right of (0, 0), so it is not proportional.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -221,
+          "dy": -83
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -221,
+          "dy": -222
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -368,
+          "dy": 28
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -294,
+          "dy": -139
+        }
+      ]
+    },
+    {
+      "params": {
+        "table": "2,4;4,7;6,10"
+      },
+      "ask": "This relationship is a table with no graph. Plot its points, then lay one straight line through as many of them as you can. Is it proportional, yes or no?",
+      "goal": "The three dots sit at (2, 4), (4, 7) and (6, 10) and the line lies on them. It meets the y axis at 1, not at (0, 0), so it is not proportional.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dot-0",
+          "dx": -363,
+          "dy": -26
+        },
+        {
+          "do": "drag",
+          "target": "#dot-1",
+          "dx": -318,
+          "dy": -109
+        },
+        {
+          "do": "drag",
+          "target": "#dot-2",
+          "dx": -272,
+          "dy": -193,
+          "shot": "plotted"
+        },
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -149,
+          "dy": -83
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -50,
+          "dy": -222
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dot-0",
+          "dx": -363,
+          "dy": -26
+        },
+        {
+          "do": "drag",
+          "target": "#dot-1",
+          "dx": -318,
+          "dy": -109
+        },
+        {
+          "do": "drag",
+          "target": "#dot-2",
+          "dx": -272,
+          "dy": -193
+        },
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -248,
+          "dy": 28
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -248,
+          "dy": -56
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "7"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place",
+      "predict"
+    ],
+    "mechanism": "proportional lines pass through zero",
+    "summary": "The learner lays a straight line through plotted dots on a graph, which shows that a proportional relationship goes through (0, 0) and keeps one rate."
+  }
+}

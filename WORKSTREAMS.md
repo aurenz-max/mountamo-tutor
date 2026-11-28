@@ -23,10 +23,10 @@ the owning queue, `qa/<lane>/` or the commit message, never here.
 |---|---|
 | Branch | `ship/2026-08-10-judged-loop`, 6 commits ahead of origin (unpushed), 21 ahead of `main` (52b2675f, 11-16) |
 | Direction | New hands-on content is a canvas or a studio plan (CLAUDE.md "Building content"). Native primitive work is maintenance; its lanes are parked below |
-| Content | 168 canvas specs; eval ledger: 132 cleared, 16 ready, 13 heal; 10 in the lesson library, 78 pilot. 22 studio plans |
+| Content | 168 canvas specs; eval ledger: 132 cleared, 16 ready, 13 heal; 135 in the lesson library, 21 in the pilot tier. 22 studio plans |
 | Backlogs | Canvas hopper 288 entries; studio hopper 108 seeds |
 | Coverage | 3 of 24 subject-grades audited (`la-k`, `math-k`, `social-studies-k`); the other 21 are not counted |
-| Gates | `typecheck:lumina` 0 (last recorded 11-16); full tsc baseline 770 (09-29); both to re-measure. No CI |
+| Gates | `typecheck:lumina` 0 (11-28); full tsc baseline 770 (09-29); tsc to re-measure. CI: `.github/workflows/lumina-gates.yml` (11-28, not yet run on GitHub) |
 | Skills | 20 skills since 11-28; older queue files name retired slash commands, now `/<host> <capability>` |
 
 ## Active
@@ -36,7 +36,7 @@ the owning queue, `qa/<lane>/` or the commit message, never here.
 | 28 | Canvas backlog from audited demand | `my-tutoring-app/qa/canvas/hopper/` (`hopper.html`) · `/canvas-backlog`, `/canvas-primitive` | `/loop /canvas-backlog` on the scope `build.mjs` prints as NEXT DEMAND; build with `/canvas-primitive <entry id>`. Then the same `covers` join on the studio hopper, and a serve check per subskill |
 | 29 | Audit the remaining 21 subject-grades | `my-tutoring-app/qa/curriculum-coverage/` · `/curriculum-lumina-audit` | Science K, then Science G1, then Math G1. Read-only, no model call |
 | 27 | Canvases replace legacy sims | `my-tutoring-app/qa/canvas/CANVAS_SUBSTITUTION_QUEUE.md` · `/canvas-primitive`, `/canvas-eval` | CS-1 to CS-17 built. Clear through `/canvas-eval` (user audits about 1 in 10), promote, `canvas-manifest-bench` per native, then retire slices |
-| 30 | Clear and promote built canvases | `my-tutoring-app/qa/canvas/eval/ledger.json`, `eval/sheet.html` · `/canvas-eval` | Heal the 13 at `heal`; move `ready` to `cleared`; promote cleared pilot canvases to the library (10 of 168 are there) |
+| 30 | Clear and promote built canvases | `my-tutoring-app/qa/canvas/eval/ledger.json`, `eval/sheet.html` · `/canvas-eval` | Heal the 13 at `heal`; move `ready` to `cleared`; promote the 21 pilot canvases once cleared (135 of 168 are in the library) |
 | 15 | Studio plans | `my-tutoring-app/qa/studio/hopper/` · `/studio-backlog`, `/practice-studio` | `/loop /practice-studio` from the hopper. The first decision below comes before more kit work |
 
 ## Decisions owed (user)
@@ -47,7 +47,7 @@ the owning queue, `qa/<lane>/` or the commit message, never here.
 | Canvas stylebook: tokens and snippets `/canvas-primitive` reads and `/canvas-eval` checks | `service/agent-kit/canvas/canvasStyle.ts` |
 | `lesson-evidence` skill: keep, fold into `/agent-primitive`, or retire (no run since 11-13) | `.claude/skills/lesson-evidence/` |
 | Push the branch and fast-forward `main` | "Branch" above |
-| CI for `canvas-check`, `typecheck:lumina` and the guard tests | none exists |
+| Track the eval ledger and the `audit.json` files in git (both are gitignored and exist on one machine) | `.gitignore` `qa/**/*.json` |
 | Raise Google's monthly Gemini cap for the EV-20 bench | `my-tutoring-app/qa/evidence-spec/QUEUE.md` |
 | Mic-turn cap; canvas kit item 9 (host `checked` message) | `my-tutoring-app/qa/canvas/DI_CANVAS_ROADMAP.md` |
 

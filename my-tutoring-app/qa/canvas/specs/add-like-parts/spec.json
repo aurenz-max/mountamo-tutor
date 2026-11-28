@@ -1,0 +1,638 @@
+{
+  "id": "add-like-parts",
+  "title": "Join the Pieces",
+  "rule": "Adding fourths to fourths gives fourths. The size of the part does not change when parts of the same size are joined; only the count of parts changes.",
+  "request": {
+    "topic": "Adding fractions with like denominators",
+    "grade": "grade 4",
+    "objective": "Understand addition of fractions as joining parts referring to the same whole: join the shaded parts of two same-size bars cut into the same equal parts and name the sum, seeing that the part size stays the same and only the count changes (4.NF.B.3a)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md 1.9).",
+    "No number or fraction label is printed: the child counts the parts of a bar and the pieces moved.",
+    "A moved piece keeps its colour and its size in the bottom bar, which is cut the same way, so the part size visibly does not change.",
+    "The program computes the misrule: adding the tops and adding the bottoms (1/4 + 2/4 said as 3/8).",
+    "A sum past one whole draws a second bottom bar; counting the parts of both bottom bars as the whole gives the same value as the misrule, so it is not listed twice.",
+    "Problems: fourths, sixths, eighths, the minimal pair (3/8 + 4/8 after 3/8 + 3/8), then a sum past one whole as the transfer item.",
+    "Heal (canvas-eval 11-15, coordinator ruling): the build was only tapping every shaded piece, which the ask names, so tapping every control met the goal and the miss (fewer pieces) was no misconception. The bottom bar now starts uncut and the child cuts it with plus and minus (1 to 16 on every problem); a moved piece fills one part of it. Check needs every piece moved and the bottom bar cut like the top bars. This adds an action, so it needs a play.",
+    "The miss on every problem is now the misrule built: the bottom bar cut into twice as many parts, so the moved pieces shrink against their dashed places above and fill 3/8 (5/12, 6/16, 7/16, 5/8)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "parts": 4,
+        "a": 1,
+        "b": 2
+      },
+      "ask": "Move all the shaded pieces into the bottom bar. What fraction of a bar is filled?",
+      "goal": "The bottom bar is cut into fourths like the top bars and holds every shaded piece: 3/4, one fourth and two fourths are three pieces of the same size. Cut into eighths, the pieces shrink and fill 3/8.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus",
+          "shot": "cut"
+        },
+        {
+          "do": "click",
+          "target": "#a-0"
+        },
+        {
+          "do": "click",
+          "target": "#b-0"
+        },
+        {
+          "do": "click",
+          "target": "#b-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#a-0"
+        },
+        {
+          "do": "click",
+          "target": "#b-0"
+        },
+        {
+          "do": "click",
+          "target": "#b-1",
+          "shot": "misrule-built"
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": 6,
+        "a": 2,
+        "b": 3
+      },
+      "ask": "These bars are cut into smaller pieces. Join all the shaded pieces in the bottom bar. What fraction of the bar is filled now?",
+      "goal": "The bottom bar is cut into sixths like the top bars and holds every shaded piece: 5/6, the pieces are still sixths and there are five of them.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus",
+          "shot": "cut"
+        },
+        {
+          "do": "click",
+          "target": "#a-0"
+        },
+        {
+          "do": "click",
+          "target": "#a-1"
+        },
+        {
+          "do": "click",
+          "target": "#b-0"
+        },
+        {
+          "do": "click",
+          "target": "#b-1"
+        },
+        {
+          "do": "click",
+          "target": "#b-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#a-0"
+        },
+        {
+          "do": "click",
+          "target": "#a-1"
+        },
+        {
+          "do": "click",
+          "target": "#b-0"
+        },
+        {
+          "do": "click",
+          "target": "#b-1"
+        },
+        {
+          "do": "click",
+          "target": "#b-2",
+          "shot": "misrule-built"
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": 8,
+        "a": 3,
+        "b": 3
+      },
+      "ask": "Put every shaded piece from the top two bars into the bottom bar. How much of the bottom bar is shaded?",
+      "goal": "The bottom bar is cut into eighths like the top bars and holds every shaded piece: 6/8, six eighths, the pieces did not change size.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus",
+          "shot": "cut"
+        },
+        {
+          "do": "click",
+          "target": "#a-0"
+        },
+        {
+          "do": "click",
+          "target": "#a-1"
+        },
+        {
+          "do": "click",
+          "target": "#a-2"
+        },
+        {
+          "do": "click",
+          "target": "#b-0"
+        },
+        {
+          "do": "click",
+          "target": "#b-1"
+        },
+        {
+          "do": "click",
+          "target": "#b-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#a-0"
+        },
+        {
+          "do": "click",
+          "target": "#a-1"
+        },
+        {
+          "do": "click",
+          "target": "#a-2"
+        },
+        {
+          "do": "click",
+          "target": "#b-0"
+        },
+        {
+          "do": "click",
+          "target": "#b-1"
+        },
+        {
+          "do": "click",
+          "target": "#b-2",
+          "shot": "misrule-built"
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": 8,
+        "a": 3,
+        "b": 4
+      },
+      "ask": "The second bar has one more shaded piece this time. Move all the shaded pieces down. What fraction of the bottom bar do they fill?",
+      "goal": "The bottom bar is cut into eighths like the top bars and holds every shaded piece: 7/8, one more eighth of the same size.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus",
+          "shot": "cut"
+        },
+        {
+          "do": "click",
+          "target": "#a-0"
+        },
+        {
+          "do": "click",
+          "target": "#a-1"
+        },
+        {
+          "do": "click",
+          "target": "#a-2",
+          "shot": "first-bar-moved"
+        },
+        {
+          "do": "click",
+          "target": "#b-0"
+        },
+        {
+          "do": "click",
+          "target": "#b-1"
+        },
+        {
+          "do": "click",
+          "target": "#b-2"
+        },
+        {
+          "do": "click",
+          "target": "#b-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#a-0"
+        },
+        {
+          "do": "click",
+          "target": "#a-1"
+        },
+        {
+          "do": "click",
+          "target": "#a-2"
+        },
+        {
+          "do": "click",
+          "target": "#b-0"
+        },
+        {
+          "do": "click",
+          "target": "#b-1"
+        },
+        {
+          "do": "click",
+          "target": "#b-2"
+        },
+        {
+          "do": "click",
+          "target": "#b-3",
+          "shot": "misrule-built"
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": 4,
+        "a": 3,
+        "b": 2
+      },
+      "ask": "There are two bottom bars now. Move every shaded piece down. How many bars' worth is filled? Say it as a fraction of one bar.",
+      "goal": "The bottom bars are cut into fourths like the top bars and hold every shaded piece: 5/4, one whole bar and one more fourth.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus",
+          "shot": "cut"
+        },
+        {
+          "do": "click",
+          "target": "#a-0"
+        },
+        {
+          "do": "click",
+          "target": "#a-1"
+        },
+        {
+          "do": "click",
+          "target": "#a-2"
+        },
+        {
+          "do": "click",
+          "target": "#b-0"
+        },
+        {
+          "do": "click",
+          "target": "#b-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#cut-plus"
+        },
+        {
+          "do": "click",
+          "target": "#a-0"
+        },
+        {
+          "do": "click",
+          "target": "#a-1"
+        },
+        {
+          "do": "click",
+          "target": "#a-2"
+        },
+        {
+          "do": "click",
+          "target": "#b-0"
+        },
+        {
+          "do": "click",
+          "target": "#b-1",
+          "shot": "misrule-built"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "4"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "same-size parts join; only count changes",
+    "summary": "The learner moves shaded pieces from two bars into one bar, which shows that adding like fractions keeps the part size and adds the count."
+  }
+}

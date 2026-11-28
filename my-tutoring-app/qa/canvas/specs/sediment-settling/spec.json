@@ -1,0 +1,311 @@
+{
+  "id": "sediment-settling",
+  "title": "Stream Table: Where Sediment Settles",
+  "request": {
+    "topic": "Erosion and deposition: where moving water drops its sediment",
+    "grade": "grade 4",
+    "objective": "Explain that water or wind drops its sediment where it slows down, the largest grains first, and that this builds layers."
+  },
+  "from": "claude-code (SCI004-02-c, panel science-g4-2026-11-10)",
+  "program": "program.tsx",
+  "polish": [
+    "The grain key sat in the kit Row and wrapped silt onto its own line; the key is now one group beside Run.",
+    "On the layers problem the water arrows always showed a normal day; they now show the day that is running (day 1 before a run), and the scene says waterOnDay1.",
+    "Silt grains were too small to see in the lake; they are slightly larger and lighter.",
+    "Check judges the build, not the test run: a right build is right without tapping the test control (user ruling 11-18).",
+    "Bank widths snap to three drawn stops (notches beside each bank, half-widths 12/32/54) with equal ~21px snap bands, so the child picks narrow, middle or wide instead of aiming a free drag (judge must, 11-22).",
+    "Before a run the stream arrows show the water of the day whose dot was dragged last (was always day 1), so on p4 a child sees what high or flood does to the speed before testing (round 2, blind p4 too-hard).",
+    "P1 miss is now widening only the flag stretch (the attempt the blind player made: slow the flag stretch, forget the water upstream is already slow).",
+    "Round 3 judge must: p1 starts all narrow (water carries sand everywhere), so the first move is the direct one, widen the flag stretch to slow the water; the narrow-upstream move stays in p3. Miss: widening the stretch before the flag."
+  ],
+  "problems": [
+    {
+      "params": {
+        "terrain": [
+          "gentle",
+          "gentle",
+          "gentle",
+          "gentle",
+          "gentle"
+        ],
+        "startWidths": [
+          "narrow",
+          "narrow",
+          "narrow",
+          "narrow",
+          "narrow"
+        ],
+        "grains": [
+          "sand"
+        ],
+        "marks": [
+          {
+            "at": 3,
+            "grain": "sand"
+          }
+        ]
+      },
+      "ask": "Make the sand come to rest at the sand flag.",
+      "goal": "After the last run the sand rests in stretch 3: narrow water carries sand everywhere, and widening stretch 3 slows it below sand's carrying speed there.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bank-3",
+          "dy": -14
+        },
+        {
+          "do": "click",
+          "target": "#run-water"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bank-2",
+          "dy": -14
+        },
+        {
+          "do": "click",
+          "target": "#run-water"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "terrain": [
+          "steep",
+          "steep",
+          "gentle",
+          "gentle",
+          "gentle"
+        ],
+        "startWidths": [
+          "narrow",
+          "narrow",
+          "narrow",
+          "narrow",
+          "narrow"
+        ],
+        "grains": [
+          "pebbles",
+          "sand"
+        ],
+        "marks": [
+          {
+            "at": 2,
+            "grain": "pebbles"
+          },
+          {
+            "at": 4,
+            "grain": "sand"
+          }
+        ]
+      },
+      "ask": "Make the pebbles stop at the pebbles flag and the sand stop at the sand flag.",
+      "goal": "After the last run the pebbles rest in stretch 2 and the sand in stretch 4.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bank-2",
+          "dy": -14
+        },
+        {
+          "do": "drag",
+          "target": "#bank-4",
+          "dy": -14
+        },
+        {
+          "do": "click",
+          "target": "#run-water"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#run-water"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "terrain": [
+          "steep",
+          "steep",
+          "gentle",
+          "gentle",
+          "gentle"
+        ],
+        "startWidths": [
+          "middle",
+          "middle",
+          "middle",
+          "middle",
+          "middle"
+        ],
+        "grains": [
+          "pebbles",
+          "sand",
+          "silt"
+        ],
+        "marks": [
+          {
+            "at": 2
+          },
+          {
+            "at": 3
+          },
+          {
+            "at": 5
+          }
+        ]
+      },
+      "ask": "Make one kind of grain stop at each flag, A, B and C.",
+      "goal": "After the last run each grain size rests at a different flag: pebbles in stretch 2, sand in stretch 3, silt in stretch 5.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bank-1",
+          "dy": 14
+        },
+        {
+          "do": "drag",
+          "target": "#bank-5",
+          "dy": -20
+        },
+        {
+          "do": "click",
+          "target": "#run-water"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bank-1",
+          "dy": 14
+        },
+        {
+          "do": "drag",
+          "target": "#bank-2",
+          "dy": -20
+        },
+        {
+          "do": "click",
+          "target": "#run-water"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "terrain": [
+          "steep",
+          "steep",
+          "gentle",
+          "gentle",
+          "gentle"
+        ],
+        "startWidths": [
+          "narrow",
+          "middle",
+          "middle",
+          "wide",
+          "narrow"
+        ],
+        "banksFixed": true,
+        "grains": [
+          "pebbles",
+          "sand",
+          "silt"
+        ],
+        "marks": [
+          {
+            "at": 4,
+            "label": "layers"
+          }
+        ],
+        "days": 3,
+        "layerOrder": [
+          "pebbles",
+          "sand",
+          "silt"
+        ]
+      },
+      "ask": "Make layers at the flag: pebbles on the bottom, sand in the middle, silt on top.",
+      "goal": "After the last run the flag's layers, bottom to top, are pebbles, sand, silt: a flood day, then a high day, then a normal day.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#flow-day-1",
+          "dy": -56
+        },
+        {
+          "do": "drag",
+          "target": "#flow-day-2",
+          "dy": -28
+        },
+        {
+          "do": "click",
+          "target": "#run-water"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#flow-day-2",
+          "dy": -28
+        },
+        {
+          "do": "drag",
+          "target": "#flow-day-3",
+          "dy": -56
+        },
+        {
+          "do": "click",
+          "target": "#run-water"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "experiment"
+    ],
+    "mechanism": "water speed and grain size",
+    "grades": [
+      "4"
+    ],
+    "summary": "The learner sets the water speed on a stream table so pebbles, sand and silt settle at marked places and build layers, which shows that water drops its largest grains first where it slows down."
+  }
+}

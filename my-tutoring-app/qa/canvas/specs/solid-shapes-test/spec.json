@@ -1,0 +1,884 @@
+{
+  "id": "solid-shapes-test",
+  "title": "Shape Test",
+  "request": {
+    "topic": "Solid shapes that roll, slide and stack",
+    "grade": "kindergarten",
+    "objective": "Find which solid shapes roll, slide and stack by testing them, and use the flat and curved faces to explain why."
+  },
+  "subskills": [
+    "GEOM001-02-E"
+  ],
+  "program": "program.tsx",
+  "polish": [
+    "Lying cylinder and lying cone redrawn with a long receding body (a can, a cone with its point behind) after the first plays showed both as balls.",
+    "Sorting-box icons moved under the label after \"Rolls and stacks\" overlapped them in the three-box problem.",
+    "Dashed ring added at the top of the ramp so the child sees where a shape goes; tap-to-turn moved out of the ask into the caption.",
+    "Eval heal 11-15: the picture is one svg with a viewBox on the #0f172a stage rect (house look; pointer positions scaled to the viewBox), and the red block has a 64x44 grab area.",
+    "Judge musts (11-22): a turn badge (curved arrow) on each shape that has another side when turning is allowed; a dashed place for the block on top of the shape on the table; small marks under each shelf place for what the child watched it do (rolled, slid, held, fell); p5 drops the cone (taught in p3-p4), so it is three shapes, about 15 moves.",
+    "Round 3 (blind p5 too-hard, judge ready/hard): watched-test marks sit on a strip in the shape's colour so they stay tied to it; turn badge 1.35x larger; p1 and p5 asks trimmed to 14-16 words; p5 box Rolls and stacks is now Both."
+  ],
+  "serves": {
+    "subject": "MATHEMATICS",
+    "action": [
+      "experiment",
+      "sort"
+    ],
+    "mechanism": "faces of solid shapes",
+    "grades": [
+      "K"
+    ],
+    "summary": "Kindergarten: the child tests solid shapes (sphere, cube, box, cylinder, cone) on a ramp and under a block, turning them onto flat or curved faces, then sorts them into rolls, slides or stacks by what each test showed."
+  },
+  "problems": [
+    {
+      "params": {
+        "shapes": [
+          {
+            "shape": "sphere"
+          },
+          {
+            "shape": "cube"
+          }
+        ],
+        "canTurn": false,
+        "tests": [
+          "ramp"
+        ],
+        "bins": [
+          {
+            "id": "rolls",
+            "label": "Rolls",
+            "roll": true
+          },
+          {
+            "id": "slides",
+            "label": "Slides",
+            "roll": false
+          }
+        ]
+      },
+      "ask": "Test both shapes on the ramp. Put each in its box: rolls or slides.",
+      "goal": "Both tested on the ramp; the sphere in Rolls, the cube in Slides. Both go down the ramp, so going down is not rolling: only the sphere turns over as it goes.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 60,
+          "shot": "mid-roll"
+        },
+        {
+          "do": "wait",
+          "ms": 1300,
+          "shot": "sphere-rolled"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#bin-rolls"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400,
+          "shot": "cube-slid"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#bin-slides"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#bin-rolls"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#bin-rolls"
+        }
+      ],
+      "missIdea": "it went down the ramp, so it rolled: the cube goes in Rolls"
+    },
+    {
+      "params": {
+        "shapes": [
+          {
+            "shape": "sphere"
+          },
+          {
+            "shape": "cube"
+          },
+          {
+            "shape": "cylinder",
+            "sits": "up"
+          },
+          {
+            "shape": "cone",
+            "sits": "base"
+          }
+        ],
+        "canTurn": false,
+        "tests": [
+          "ramp"
+        ],
+        "bins": [
+          {
+            "id": "rolls",
+            "label": "Rolls",
+            "roll": true
+          },
+          {
+            "id": "slides",
+            "label": "Slides",
+            "roll": false
+          }
+        ]
+      },
+      "ask": "Test each shape on the ramp the way it is sitting. Sort them: rolls or slides.",
+      "goal": "All four tested as they sit. Sphere in Rolls; cube, standing cylinder and cone on its base in Slides.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#bin-rolls"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#bin-slides"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cylinder",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400,
+          "shot": "cylinder-slid"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cylinder",
+          "to": "#bin-slides"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cone",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cone",
+          "to": "#bin-slides",
+          "shot": "sorted"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#bin-rolls"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#bin-slides"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cylinder",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cylinder",
+          "to": "#bin-rolls"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cone",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cone",
+          "to": "#bin-slides"
+        }
+      ],
+      "missIdea": "anything round-looking rolls: the standing cylinder goes in Rolls"
+    },
+    {
+      "params": {
+        "shapes": [
+          {
+            "shape": "sphere"
+          },
+          {
+            "shape": "cube"
+          },
+          {
+            "shape": "cylinder",
+            "sits": "up"
+          },
+          {
+            "shape": "cone",
+            "sits": "base"
+          }
+        ],
+        "canTurn": true,
+        "tests": [
+          "ramp"
+        ],
+        "bins": [
+          {
+            "id": "canroll",
+            "label": "Can roll",
+            "roll": true
+          },
+          {
+            "id": "cannotroll",
+            "label": "Cannot roll",
+            "roll": false
+          }
+        ]
+      },
+      "ask": "Find out which shapes can roll. Sort them: can roll or cannot roll.",
+      "goal": "Sphere, cylinder and cone in Can roll, each seen rolling (cylinder and cone only roll on their curved side); cube in Cannot roll after a test.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#bin-canroll"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#bin-cannotroll"
+        },
+        {
+          "do": "click",
+          "target": "#solid-cylinder",
+          "shot": "cylinder-turned"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cylinder",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cylinder",
+          "to": "#bin-canroll"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cone",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400,
+          "shot": "cone-slid"
+        },
+        {
+          "do": "click",
+          "target": "#solid-cone"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cone",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400,
+          "shot": "cone-rolled"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cone",
+          "to": "#bin-canroll"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#bin-canroll"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#bin-cannotroll"
+        },
+        {
+          "do": "click",
+          "target": "#solid-cylinder"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cylinder",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cylinder",
+          "to": "#bin-canroll"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cone",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cone",
+          "to": "#bin-cannotroll"
+        }
+      ],
+      "missIdea": "a cone is like a pyramid: tested on its base it slid, so it cannot roll"
+    },
+    {
+      "params": {
+        "shapes": [
+          {
+            "shape": "sphere"
+          },
+          {
+            "shape": "cube"
+          },
+          {
+            "shape": "box",
+            "sits": "long"
+          },
+          {
+            "shape": "cylinder",
+            "sits": "side"
+          },
+          {
+            "shape": "cone",
+            "sits": "base"
+          }
+        ],
+        "canTurn": true,
+        "tests": [
+          "stack"
+        ],
+        "bins": [
+          {
+            "id": "stacks",
+            "label": "Stacks",
+            "stack": true
+          },
+          {
+            "id": "nostack",
+            "label": "Does not stack",
+            "stack": false
+          }
+        ]
+      },
+      "ask": "Find out which shapes can hold the red block on top. Sort them: stacks or does not stack.",
+      "goal": "Cube, box and cylinder (standing on its flat face) in Stacks, each seen holding the block; sphere and cone in Does not stack after a test.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#block",
+          "to": "#table-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1000,
+          "shot": "sphere-fell"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#bin-nostack"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#block",
+          "to": "#table-top",
+          "shot": "cube-held"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#bin-stacks"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-box",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#block",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-box",
+          "to": "#bin-stacks"
+        },
+        {
+          "do": "click",
+          "target": "#solid-cylinder"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cylinder",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#block",
+          "to": "#table-top",
+          "shot": "cylinder-held"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cylinder",
+          "to": "#bin-stacks"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cone",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#block",
+          "to": "#table-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cone",
+          "to": "#bin-nostack"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#block",
+          "to": "#table-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#bin-nostack"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#block",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#bin-stacks"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cylinder",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#block",
+          "to": "#table-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cylinder",
+          "to": "#bin-nostack"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-box",
+          "to": "#bin-nostack"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cone",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#block",
+          "to": "#table-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cone",
+          "to": "#bin-nostack"
+        }
+      ],
+      "missIdea": "only cubes stack: the lying cylinder dropped the block, and the box goes untested into Does not stack"
+    },
+    {
+      "params": {
+        "shapes": [
+          {
+            "shape": "sphere"
+          },
+          {
+            "shape": "cube"
+          },
+          {
+            "shape": "cylinder",
+            "sits": "up"
+          }
+        ],
+        "canTurn": true,
+        "tests": [
+          "ramp",
+          "stack"
+        ],
+        "bins": [
+          {
+            "id": "onlyrolls",
+            "label": "Only rolls",
+            "roll": true,
+            "stack": false
+          },
+          {
+            "id": "onlystacks",
+            "label": "Only stacks",
+            "roll": false,
+            "stack": true
+          },
+          {
+            "id": "both",
+            "label": "Both",
+            "roll": true,
+            "stack": true
+          }
+        ]
+      },
+      "ask": "Test each shape on the ramp and with the block. Sort: only rolls, only stacks, or both.",
+      "goal": "Sphere in Only rolls, cube in Only stacks, cylinder in Rolls and stacks; every shape given both tests, and the cylinder seen both rolling and holding the block.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#block",
+          "to": "#table-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#bin-onlyrolls"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#block",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#bin-onlystacks"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cylinder",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#block",
+          "to": "#table-top",
+          "shot": "cylinder-held"
+        },
+        {
+          "do": "click",
+          "target": "#solid-cylinder"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cylinder",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400,
+          "shot": "cylinder-rolled"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cylinder",
+          "to": "#bin-both",
+          "shot": "sorted"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#block",
+          "to": "#table-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "drag",
+          "target": "#solid-sphere",
+          "to": "#bin-onlyrolls"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#block",
+          "to": "#table-top"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cube",
+          "to": "#bin-onlystacks"
+        },
+        {
+          "do": "click",
+          "target": "#solid-cylinder"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cylinder",
+          "to": "#ramp-top"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "drag",
+          "target": "#solid-cylinder",
+          "to": "#bin-onlyrolls"
+        }
+      ],
+      "missIdea": "a round shape only rolls: the cylinder rolled on its side and went in Only rolls without the block test"
+    }
+  ]
+}

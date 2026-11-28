@@ -1,0 +1,228 @@
+{
+  "id": "stuck-joint",
+  "title": "Stuck Joint",
+  "request": {
+    "topic": "An excavator arm with a stuck joint",
+    "grade": "grade 4",
+    "objective": "Bring the bucket of a two-joint arm to a target, and when one joint is stuck, use the other joint and the digger's position to reach the same place."
+  },
+  "from": "Written by Claude Code (no model call) for CANVAS_SUBSTITUTION_QUEUE CS-1: the jammed job (one joint locked, the others make up for it) from the excavator-arm-simulator dig-site job board.",
+  "program": "program.tsx",
+  "polish": [
+    "Written fresh by Claude Code (no model call). The nearest simpler canvas is boom-reach (park where the arm reaches); this one draws two joints and a drive, so the same ring can be reached by different mixes of the three moves.",
+    "Rings are placed by the spec generator from the arm geometry at a point two different mixes reach, and each play was checked against the same geometry before the gate.",
+    "A stuck joint is drawn rose with a lock and does not answer a tap. Nothing changes when the bucket is on the ring.",
+    "After the first screenshots: problem 5 replaced. Its ring hung behind the digger tracks; it now hangs clear, with mud on the spot that solved problem 4.",
+    "After the first probe run: problem 5 has a fourth spot to stand on. With one joint stuck and one spot mud, three spots left 10 arm positions and random taps passed through the ring in 4 of 8 runs.",
+    "Judge round 1: the lock is drawn centred inside a larger rose joint circle instead of up-left of the joint, so it stays inside the stage when the stuck elbow is at the top (problem 3)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "start": {
+          "tile": 1,
+          "near": 3,
+          "far": 5
+        },
+        "ring": {
+          "x": 225,
+          "y": 188
+        },
+        "stuck": "none",
+        "drive": false
+      },
+      "ask": "Clip the bucket onto the ring.",
+      "goal": "Bend the far joint two steps: the near joint is already right.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#far-joint"
+        },
+        {
+          "do": "click",
+          "target": "#far-joint"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#near-joint"
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": {
+          "tile": 1,
+          "near": 3,
+          "far": 5
+        },
+        "ring": {
+          "x": 315,
+          "y": 188
+        },
+        "stuck": "none",
+        "drive": true
+      },
+      "ask": "The digger can drive now. Clip the bucket onto the ring.",
+      "goal": "Drive one spot forward, then bend the far joint two steps: the ring is out of reach from the first spot.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tile-2",
+          "shot": "driven"
+        },
+        {
+          "do": "click",
+          "target": "#far-joint"
+        },
+        {
+          "do": "click",
+          "target": "#far-joint"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#far-joint"
+        },
+        {
+          "do": "click",
+          "target": "#far-joint"
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": {
+          "tile": 1,
+          "near": 1,
+          "far": 4
+        },
+        "ring": {
+          "x": 270,
+          "y": 157
+        },
+        "stuck": "far",
+        "drive": true
+      },
+      "ask": "The far joint is stuck. Clip the bucket onto the ring.",
+      "goal": "Drive one spot forward and lower the near joint one step. With the far joint free the bucket would reach from the first spot; with it stuck, the drive makes up for it.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tile-2"
+        },
+        {
+          "do": "click",
+          "target": "#near-joint"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#near-joint"
+        },
+        {
+          "do": "click",
+          "target": "#near-joint"
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": {
+          "tile": 1,
+          "near": 3,
+          "far": 1
+        },
+        "ring": {
+          "x": 360,
+          "y": 157
+        },
+        "stuck": "near",
+        "drive": true
+      },
+      "ask": "Now the near joint is stuck. Clip the bucket onto the ring.",
+      "goal": "Drive one spot forward and bend the far joint one step: the far joint and the drive do the work of the stuck near joint.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tile-2"
+        },
+        {
+          "do": "click",
+          "target": "#far-joint"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#far-joint"
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": {
+          "tile": 1,
+          "near": 2,
+          "far": 1
+        },
+        "ring": {
+          "x": 360,
+          "y": 157
+        },
+        "stuck": "near",
+        "drive": true,
+        "mud": [
+          2
+        ],
+        "tiles": 4
+      },
+      "ask": "The near joint is stuck again, and there is mud. Clip the bucket onto the ring.",
+      "goal": "Drive past the mud to the last spot and bend the far joint three steps. The spot that worked last time is mud, and the near joint is stuck higher, so the far joint bends further to make up for it.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tile-3",
+          "shot": "past-the-mud"
+        },
+        {
+          "do": "click",
+          "target": "#far-joint"
+        },
+        {
+          "do": "click",
+          "target": "#far-joint"
+        },
+        {
+          "do": "click",
+          "target": "#far-joint"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tile-2"
+        },
+        {
+          "do": "click",
+          "target": "#far-joint"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "4"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "different joint moves reach the same spot",
+    "summary": "The learner moves the joints of a digger arm and drives the digger to clip the bucket onto a ring when one joint is stuck, which shows that more than one mix of moves reaches the same place."
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "id": "fill-the-truck",
+  "title": "Fill the Truck",
+  "request": {
+    "topic": "Garbage trucks: loading bins of trash bags on bin day",
+    "grade": "grade 1",
+    "objective": "Choose two or three addends that make a given total within 12."
+  },
+  "from": "written by Claude Code for the garbage truck interest topic",
+  "program": "program.tsx",
+  "polish": [
+    "Eval read 11-22: the number of bags the truck holds is drawn once, as \"holds N bags\" under the truck; the same number was also painted on the cab door."
+  ],
+  "problems": [
+    {
+      "params": {
+        "bins": [
+          4,
+          5,
+          2,
+          3
+        ],
+        "holds": 6,
+        "open": true
+      },
+      "ask": "Fill the truck all the way up, with no bags spilling over.",
+      "goal": "The bins tipped in hold 6 bags in all (the 4 and the 2): every place in the hopper is filled and none spill.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bin-1"
+        },
+        {
+          "do": "click",
+          "target": "#bin-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bin-2"
+        },
+        {
+          "do": "click",
+          "target": "#bin-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "bins": [
+          6,
+          3,
+          5,
+          4,
+          2
+        ],
+        "holds": 10,
+        "open": true
+      },
+      "ask": "A bigger truck. Fill it to the top with no bags left over.",
+      "goal": "The bins tipped in make exactly 10 bags (6 and 4, or 3, 5 and 2).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bin-1"
+        },
+        {
+          "do": "click",
+          "target": "#bin-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bin-1"
+        },
+        {
+          "do": "click",
+          "target": "#bin-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "bins": [
+          7,
+          2,
+          5,
+          4,
+          1
+        ],
+        "holds": 10,
+        "open": false
+      },
+      "ask": "This truck is closed, so you cannot see inside. Tip in bins that fill it exactly.",
+      "goal": "The bins tipped in make exactly 10 bags (for example 7, 2 and 1, or 5, 4 and 1) with the load hidden.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bin-3"
+        },
+        {
+          "do": "click",
+          "target": "#bin-4"
+        },
+        {
+          "do": "click",
+          "target": "#bin-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bin-1"
+        },
+        {
+          "do": "click",
+          "target": "#bin-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "bins": [
+          6,
+          5,
+          3,
+          4
+        ],
+        "holds": 12,
+        "open": false
+      },
+      "ask": "No two bins fill this closed truck. Find the bins that do.",
+      "goal": "The 5, 3 and 4 are tipped in (12 bags); no pair of bins makes 12.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bin-2"
+        },
+        {
+          "do": "click",
+          "target": "#bin-3"
+        },
+        {
+          "do": "click",
+          "target": "#bin-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bin-1"
+        },
+        {
+          "do": "click",
+          "target": "#bin-2"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "MATHEMATICS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "addends that make a total",
+    "grades": [
+      "1",
+      "2"
+    ],
+    "summary": "The learner tips bins of trash bags into a garbage truck to fill it exactly, which shows choosing two or three addends that make a given total within 12, first with the load in view and then with it hidden."
+  }
+}

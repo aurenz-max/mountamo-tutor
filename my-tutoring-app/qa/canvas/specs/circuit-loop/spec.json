@@ -1,0 +1,273 @@
+{
+  "id": "circuit-loop",
+  "title": "Electric Circuit: Complete Loop",
+  "request": {
+    "topic": "Electric circuits",
+    "grade": "grade 4",
+    "objective": "Wire a battery, switch and bulb into one complete loop so the switch controls the bulb (4-PS3-2)"
+  },
+  "from": "2026-11-10-circuit",
+  "program": "program.tsx",
+  "polish": [
+    "The saved run had no wrong attempt, which is why the tester refused it: each problem now has a played miss.",
+    "The goal was bulbLit, so a two-wire loop that skipped the switch passed. The goal is now that the switch controls the bulb: closed completes the loop, open breaks it, and the loop runs through the bulb.",
+    "Which way the switch is left no longer affects the goal, so the lit bulb is the world's reaction and not the verdict.",
+    "Removed the Knife Switch, Circuit Loop and Bulb State readouts and the Short Circuit banner: they gave the verdict before Check. A short now makes the battery hot.",
+    "The scene no longer reports isClosedLoop or bulbLit; it holds the switch position, the bulb, the battery and where each wire is.",
+    "The child taps the switch lever itself instead of a button under the picture. Removed the Reset button, because the host has Start over.",
+    "Removed the caption that said to connect a continuous loop, and the current-flow lines drawn on every wire.",
+    "Wire handles have a 44px target; terminals are hit by their ring; battery and bulb labels no longer sit under the terminals; the bulb has visible leads to its two terminals.",
+    "prewired and showNames params: a head start, a fault to repair, and names removed.",
+    "Eval heal: the SWITCH: OPEN/CLOSED word sat under the lever and the Switch A wire end; it now sits under the switch box. The Bulb side name sat under a wire end on that terminal; it moved up. Wire-end hit circles 44px to 48px. The picture is one svg on the stage colour, without its own border and darker background.",
+    "Eval heal: problem 4 ask said the parts are no longer named, but BATTERY, BULB and SWITCH still show; only the contact names are hidden, so the ask now says the contact dots."
+  ],
+  "problems": [
+    {
+      "params": {
+        "prewired": [
+          [
+            "bat_pos",
+            "switch_l"
+          ],
+          null,
+          null
+        ],
+        "showNames": true
+      },
+      "ask": "Finish the circuit so the switch turns the bulb on and off.",
+      "goal": "One loop runs through the battery, the switch and both bulb contacts, so the switch controls the bulb.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#wire2-start",
+          "to": "#term-switch-r"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-end",
+          "to": "#term-bulb-side"
+        },
+        {
+          "do": "drag",
+          "target": "#wire3-start",
+          "to": "#term-bulb-foot"
+        },
+        {
+          "do": "drag",
+          "target": "#wire3-end",
+          "to": "#term-bat-neg"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#wire2-start",
+          "to": "#term-switch-r"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-end",
+          "to": "#term-bulb-side"
+        },
+        {
+          "do": "drag",
+          "target": "#wire3-start",
+          "to": "#term-bulb-side"
+        },
+        {
+          "do": "drag",
+          "target": "#wire3-end",
+          "to": "#term-bat-neg"
+        }
+      ]
+    },
+    {
+      "params": {
+        "prewired": [],
+        "showNames": true
+      },
+      "ask": "Connect the battery, the switch and the bulb so the switch turns the bulb on and off.",
+      "goal": "One loop runs through the battery, the switch and both bulb contacts, so the switch controls the bulb.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#wire1-start",
+          "to": "#term-bat-pos"
+        },
+        {
+          "do": "drag",
+          "target": "#wire1-end",
+          "to": "#term-bulb-side"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-start",
+          "to": "#term-bulb-foot"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-end",
+          "to": "#term-switch-l"
+        },
+        {
+          "do": "drag",
+          "target": "#wire3-start",
+          "to": "#term-switch-r"
+        },
+        {
+          "do": "drag",
+          "target": "#wire3-end",
+          "to": "#term-bat-neg"
+        },
+        {
+          "do": "click",
+          "target": "#switch-lever"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#wire1-start",
+          "to": "#term-bat-pos"
+        },
+        {
+          "do": "drag",
+          "target": "#wire1-end",
+          "to": "#term-bulb-side"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-start",
+          "to": "#term-bulb-foot"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-end",
+          "to": "#term-bat-neg"
+        },
+        {
+          "do": "click",
+          "target": "#switch-lever"
+        }
+      ]
+    },
+    {
+      "params": {
+        "prewired": [
+          [
+            "bat_pos",
+            "switch_l"
+          ],
+          [
+            "switch_r",
+            "bulb_side"
+          ],
+          [
+            "bat_neg",
+            "switch_r"
+          ]
+        ],
+        "showNames": true
+      },
+      "ask": "This circuit does not work. Find what is wrong and fix it so the switch turns the bulb on and off.",
+      "goal": "One loop runs through the battery, the switch and both bulb contacts, so the switch controls the bulb.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#wire3-end",
+          "to": "#term-bulb-foot"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#wire2-end",
+          "to": "#term-bulb-foot"
+        }
+      ]
+    },
+    {
+      "params": {
+        "prewired": [],
+        "showNames": false
+      },
+      "ask": "Connect the battery, the switch and the bulb so the switch turns the bulb on and off. The contact dots are no longer named.",
+      "goal": "One loop runs through the battery, the switch and both bulb contacts, so the switch controls the bulb.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#wire1-start",
+          "to": "#term-bat-neg"
+        },
+        {
+          "do": "drag",
+          "target": "#wire1-end",
+          "to": "#term-bulb-foot"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-start",
+          "to": "#term-bulb-side"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-end",
+          "to": "#term-switch-r"
+        },
+        {
+          "do": "drag",
+          "target": "#wire3-start",
+          "to": "#term-switch-l"
+        },
+        {
+          "do": "drag",
+          "target": "#wire3-end",
+          "to": "#term-bat-pos"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#wire1-start",
+          "to": "#term-bat-pos"
+        },
+        {
+          "do": "drag",
+          "target": "#wire1-end",
+          "to": "#term-bulb-side"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-start",
+          "to": "#term-bulb-foot"
+        },
+        {
+          "do": "drag",
+          "target": "#wire2-end",
+          "to": "#term-bat-neg"
+        },
+        {
+          "do": "drag",
+          "target": "#wire3-start",
+          "to": "#term-bulb-side"
+        },
+        {
+          "do": "drag",
+          "target": "#wire3-end",
+          "to": "#term-switch-l"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "build"
+    ],
+    "mechanism": "complete circuit",
+    "grades": [
+      "4"
+    ],
+    "summary": "The learner wires a battery, a switch and a bulb into one complete loop so the switch turns the bulb on and off, including finding and fixing a broken circuit."
+  }
+}

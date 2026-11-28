@@ -1,0 +1,221 @@
+{
+  "id": "oil-push",
+  "title": "Oil Lift",
+  "request": {
+    "topic": "Hydraulics: oil carries a push; a wide cylinder lifts more but less far",
+    "grade": "grade 2",
+    "objective": "Oil carries a push through a hose. The same oil pushed into a wide cylinder lifts a heavier load but raises it less far than in a thin cylinder."
+  },
+  "from": "Digger Works series (engine, gears, oil, arm, bucket edge), written by Claude Code",
+  "polish": [
+    "Eval heal 11-22 (judge round 1): problem 3 gets the try pump back (testPump true, ask rewritten): the toolbox is a new load, and without a test the child could not see that the thin cylinder cannot hold it. Problem 4 stays the no-pump prediction, with loads already tested."
+  ],
+  "problems": [
+    {
+      "params": {
+        "lifts": [
+          {
+            "load": "boulder",
+            "cups": 4,
+            "shelf": 0
+          }
+        ],
+        "tray": [
+          "thin",
+          "mid",
+          "wide"
+        ],
+        "testPump": true
+      },
+      "ask": "Put a cylinder under the platform that can lift the boulder. Tap the cylinder to pump the oil.",
+      "goal": "The wide cylinder is under the platform: its lift (4) is at least the boulder's weight (4). The thin (1) and middle (2) cylinders cannot push the boulder up, however much oil is in the tank.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cyl-wide",
+          "to": "#lift-1"
+        },
+        {
+          "do": "click",
+          "target": "#cyl-wide"
+        },
+        {
+          "do": "wait",
+          "ms": 1800
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cyl-thin",
+          "to": "#lift-1"
+        },
+        {
+          "do": "click",
+          "target": "#cyl-thin"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "lifts": [
+          {
+            "load": "crate",
+            "cups": 2,
+            "shelf": 8
+          }
+        ],
+        "tray": [
+          "thin",
+          "mid",
+          "wide"
+        ],
+        "testPump": true
+      },
+      "ask": "Lift the crate of feathers up to the shelf. Tap the cylinder to pump the oil.",
+      "goal": "The thin cylinder is under the platform: 2 cups of oil stand 8 marks tall in it, level with the shelf, and its lift (1) is enough for the light crate. The same 2 cups raise the middle cylinder 4 marks and the wide one 2.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cyl-thin",
+          "to": "#lift-1"
+        },
+        {
+          "do": "click",
+          "target": "#cyl-thin"
+        },
+        {
+          "do": "wait",
+          "ms": 1800
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cyl-wide",
+          "to": "#lift-1"
+        },
+        {
+          "do": "click",
+          "target": "#cyl-wide"
+        },
+        {
+          "do": "wait",
+          "ms": 1800
+        }
+      ]
+    },
+    {
+      "params": {
+        "lifts": [
+          {
+            "load": "toolbox",
+            "cups": 3,
+            "shelf": 6
+          }
+        ],
+        "tray": [
+          "thin",
+          "mid",
+          "wide"
+        ],
+        "testPump": true
+      },
+      "ask": "Lift the toolbox up to the shelf. Tap the cylinder to pump the oil.",
+      "goal": "The middle cylinder is under the platform: its lift (2) holds the toolbox (2) and 3 cups raise it 6 marks, level with the shelf. The wide cylinder is strong enough but rises only 3 marks; the thin one cannot lift the toolbox.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cyl-mid",
+          "to": "#lift-1"
+        },
+        {
+          "do": "click",
+          "target": "#cyl-mid"
+        },
+        {
+          "do": "wait",
+          "ms": 1800
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cyl-wide",
+          "to": "#lift-1"
+        },
+        {
+          "do": "click",
+          "target": "#cyl-wide"
+        },
+        {
+          "do": "wait",
+          "ms": 1800
+        }
+      ]
+    },
+    {
+      "params": {
+        "lifts": [
+          {
+            "load": "boulder",
+            "cups": 4,
+            "shelf": 4
+          },
+          {
+            "load": "crate",
+            "cups": 2,
+            "shelf": 8
+          }
+        ],
+        "tray": [
+          "thin",
+          "wide"
+        ],
+        "testPump": false
+      },
+      "ask": "Two lifts, two shelves. Give each lift the cylinder that will raise its load to its shelf.",
+      "goal": "The wide cylinder is under the boulder (lift 4, and 4 cups raise it 4 marks) and the thin one under the crate (2 cups raise it 8 marks). Swapped, the thin cylinder cannot move the boulder and the wide one raises the crate only 2 marks.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cyl-wide",
+          "to": "#lift-1"
+        },
+        {
+          "do": "drag",
+          "target": "#cyl-thin",
+          "to": "#lift-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cyl-thin",
+          "to": "#lift-1"
+        },
+        {
+          "do": "drag",
+          "target": "#cyl-wide",
+          "to": "#lift-2"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "2"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose",
+      "experiment"
+    ],
+    "mechanism": "wide cylinder lifts more, rises less",
+    "summary": "The learner fits a thin, middle or wide cylinder under a platform and pumps oil into it, which shows that oil carries a push and a wider cylinder lifts more but less far."
+  }
+}

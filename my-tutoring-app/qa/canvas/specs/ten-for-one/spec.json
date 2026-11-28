@@ -1,0 +1,1256 @@
+{
+  "id": "ten-for-one",
+  "title": "Ten for One",
+  "rule": "Ten ones make one ten, and a ten counts as ten: 3 tens and 4 ones is thirty-four, not seven.",
+  "request": {
+    "topic": "Making tens from loose ones and saying the two-digit number",
+    "grade": "grade 1",
+    "objective": "Understand that ten ones make one ten and that each ten counts as ten: group loose cubes into tens and say how many there are in all (1.NBT.B.2)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 2, ten-for-one).",
+    "Adapted from ring-the-tens (the record is its grouping action) but rewritten: no stroke rings and no keypad. Cubes lie on seeded cells of an 8 by 7 mat, turned and shifted a little, never in rows of ten; the child taps cubes to pick them up and snaps the picked cubes into a rod of whatever size was picked.",
+    "Nothing prints a count. The number is said (lumina.answer); Check judges only the grouping property: every rod holds ten and fewer than ten cubes are loose, in any order.",
+    "The program computes the misrules: each ten counted as one (14 said 5, 34 and 43 said 7, 40 said 4, 104 said 14) and only the loose cubes counted (4, 3), filtered against the answer and each other.",
+    "104 starts with six tens already made (param madeTens), which cannot be taken apart, so the 44 loose cubes fit the mat with 44px targets. Ten tens stay ten rods; they do not become a hundred flat.",
+    "canvas-eval 11-15: a rod of 11 or 12 drew as long as a ten (cube height shrank to fit 190px). Every cube is now 17px tall, so a rod of 9 is shorter and a rod of 11 longer than a ten; past 12 a rod squeezes to the row height, still longer than a ten.",
+    "Judge round 1: problem 5 is now 67 with 3 tens given (was 104 with 6 given), a two-digit total in the grade 1 range; the child makes 3 tens. Its miss stops after 2 tens with 17 cubes loose."
+  ],
+  "problems": [
+    {
+      "params": {
+        "n": 14,
+        "madeTens": 0,
+        "layout": 1
+      },
+      "ask": "Snap the loose cubes into tens. How many cubes are there?",
+      "goal": "One rod of ten and 4 cubes loose: 14 is one ten and four ones, and the ten counts as ten.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cube-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-2"
+        },
+        {
+          "do": "click",
+          "target": "#cube-3"
+        },
+        {
+          "do": "click",
+          "target": "#cube-4"
+        },
+        {
+          "do": "click",
+          "target": "#cube-5"
+        },
+        {
+          "do": "click",
+          "target": "#cube-6"
+        },
+        {
+          "do": "click",
+          "target": "#cube-7"
+        },
+        {
+          "do": "click",
+          "target": "#cube-8"
+        },
+        {
+          "do": "click",
+          "target": "#cube-9"
+        },
+        {
+          "do": "click",
+          "target": "#snap",
+          "shot": "ten-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cube-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-2"
+        },
+        {
+          "do": "click",
+          "target": "#cube-3"
+        },
+        {
+          "do": "click",
+          "target": "#cube-4"
+        },
+        {
+          "do": "click",
+          "target": "#cube-5"
+        },
+        {
+          "do": "click",
+          "target": "#cube-6"
+        },
+        {
+          "do": "click",
+          "target": "#cube-7"
+        },
+        {
+          "do": "click",
+          "target": "#cube-8"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 34,
+        "madeTens": 0,
+        "layout": 2
+      },
+      "ask": "Make tens with these cubes. How many cubes are there in all?",
+      "goal": "Three rods of ten and 4 cubes loose: 34. Each ten counts as ten, not as one (not seven).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cube-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-2"
+        },
+        {
+          "do": "click",
+          "target": "#cube-3"
+        },
+        {
+          "do": "click",
+          "target": "#cube-4"
+        },
+        {
+          "do": "click",
+          "target": "#cube-5"
+        },
+        {
+          "do": "click",
+          "target": "#cube-6"
+        },
+        {
+          "do": "click",
+          "target": "#cube-7"
+        },
+        {
+          "do": "click",
+          "target": "#cube-8"
+        },
+        {
+          "do": "click",
+          "target": "#cube-9"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        },
+        {
+          "do": "click",
+          "target": "#cube-10"
+        },
+        {
+          "do": "click",
+          "target": "#cube-11"
+        },
+        {
+          "do": "click",
+          "target": "#cube-12"
+        },
+        {
+          "do": "click",
+          "target": "#cube-13"
+        },
+        {
+          "do": "click",
+          "target": "#cube-14"
+        },
+        {
+          "do": "click",
+          "target": "#cube-15"
+        },
+        {
+          "do": "click",
+          "target": "#cube-16"
+        },
+        {
+          "do": "click",
+          "target": "#cube-17"
+        },
+        {
+          "do": "click",
+          "target": "#cube-18"
+        },
+        {
+          "do": "click",
+          "target": "#cube-19"
+        },
+        {
+          "do": "click",
+          "target": "#snap",
+          "shot": "ten-2"
+        },
+        {
+          "do": "click",
+          "target": "#cube-20"
+        },
+        {
+          "do": "click",
+          "target": "#cube-21"
+        },
+        {
+          "do": "click",
+          "target": "#cube-22"
+        },
+        {
+          "do": "click",
+          "target": "#cube-23"
+        },
+        {
+          "do": "click",
+          "target": "#cube-24"
+        },
+        {
+          "do": "click",
+          "target": "#cube-25"
+        },
+        {
+          "do": "click",
+          "target": "#cube-26"
+        },
+        {
+          "do": "click",
+          "target": "#cube-27"
+        },
+        {
+          "do": "click",
+          "target": "#cube-28"
+        },
+        {
+          "do": "click",
+          "target": "#cube-29"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cube-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-2"
+        },
+        {
+          "do": "click",
+          "target": "#cube-3"
+        },
+        {
+          "do": "click",
+          "target": "#cube-4"
+        },
+        {
+          "do": "click",
+          "target": "#cube-5"
+        },
+        {
+          "do": "click",
+          "target": "#cube-6"
+        },
+        {
+          "do": "click",
+          "target": "#cube-7"
+        },
+        {
+          "do": "click",
+          "target": "#cube-8"
+        },
+        {
+          "do": "click",
+          "target": "#cube-9"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        },
+        {
+          "do": "click",
+          "target": "#cube-10"
+        },
+        {
+          "do": "click",
+          "target": "#cube-11"
+        },
+        {
+          "do": "click",
+          "target": "#cube-12"
+        },
+        {
+          "do": "click",
+          "target": "#cube-13"
+        },
+        {
+          "do": "click",
+          "target": "#cube-14"
+        },
+        {
+          "do": "click",
+          "target": "#cube-15"
+        },
+        {
+          "do": "click",
+          "target": "#cube-16"
+        },
+        {
+          "do": "click",
+          "target": "#cube-17"
+        },
+        {
+          "do": "click",
+          "target": "#cube-18"
+        },
+        {
+          "do": "click",
+          "target": "#cube-19"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 43,
+        "madeTens": 0,
+        "layout": 3
+      },
+      "ask": "Put these cubes into tens. How many cubes are there in all?",
+      "goal": "Four rods of ten and 3 cubes loose: 43, the same digits as 34 in the other places, and still not seven.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cube-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-2"
+        },
+        {
+          "do": "click",
+          "target": "#cube-3"
+        },
+        {
+          "do": "click",
+          "target": "#cube-4"
+        },
+        {
+          "do": "click",
+          "target": "#cube-5"
+        },
+        {
+          "do": "click",
+          "target": "#cube-6"
+        },
+        {
+          "do": "click",
+          "target": "#cube-7"
+        },
+        {
+          "do": "click",
+          "target": "#cube-8"
+        },
+        {
+          "do": "click",
+          "target": "#cube-9"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        },
+        {
+          "do": "click",
+          "target": "#cube-10"
+        },
+        {
+          "do": "click",
+          "target": "#cube-11"
+        },
+        {
+          "do": "click",
+          "target": "#cube-12"
+        },
+        {
+          "do": "click",
+          "target": "#cube-13"
+        },
+        {
+          "do": "click",
+          "target": "#cube-14"
+        },
+        {
+          "do": "click",
+          "target": "#cube-15"
+        },
+        {
+          "do": "click",
+          "target": "#cube-16"
+        },
+        {
+          "do": "click",
+          "target": "#cube-17"
+        },
+        {
+          "do": "click",
+          "target": "#cube-18"
+        },
+        {
+          "do": "click",
+          "target": "#cube-19"
+        },
+        {
+          "do": "click",
+          "target": "#snap",
+          "shot": "ten-2"
+        },
+        {
+          "do": "click",
+          "target": "#cube-20"
+        },
+        {
+          "do": "click",
+          "target": "#cube-21"
+        },
+        {
+          "do": "click",
+          "target": "#cube-22"
+        },
+        {
+          "do": "click",
+          "target": "#cube-23"
+        },
+        {
+          "do": "click",
+          "target": "#cube-24"
+        },
+        {
+          "do": "click",
+          "target": "#cube-25"
+        },
+        {
+          "do": "click",
+          "target": "#cube-26"
+        },
+        {
+          "do": "click",
+          "target": "#cube-27"
+        },
+        {
+          "do": "click",
+          "target": "#cube-28"
+        },
+        {
+          "do": "click",
+          "target": "#cube-29"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        },
+        {
+          "do": "click",
+          "target": "#cube-30"
+        },
+        {
+          "do": "click",
+          "target": "#cube-31"
+        },
+        {
+          "do": "click",
+          "target": "#cube-32"
+        },
+        {
+          "do": "click",
+          "target": "#cube-33"
+        },
+        {
+          "do": "click",
+          "target": "#cube-34"
+        },
+        {
+          "do": "click",
+          "target": "#cube-35"
+        },
+        {
+          "do": "click",
+          "target": "#cube-36"
+        },
+        {
+          "do": "click",
+          "target": "#cube-37"
+        },
+        {
+          "do": "click",
+          "target": "#cube-38"
+        },
+        {
+          "do": "click",
+          "target": "#cube-39"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cube-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-2"
+        },
+        {
+          "do": "click",
+          "target": "#cube-3"
+        },
+        {
+          "do": "click",
+          "target": "#cube-4"
+        },
+        {
+          "do": "click",
+          "target": "#cube-5"
+        },
+        {
+          "do": "click",
+          "target": "#cube-6"
+        },
+        {
+          "do": "click",
+          "target": "#cube-7"
+        },
+        {
+          "do": "click",
+          "target": "#cube-8"
+        },
+        {
+          "do": "click",
+          "target": "#cube-9"
+        },
+        {
+          "do": "click",
+          "target": "#cube-10"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        },
+        {
+          "do": "click",
+          "target": "#cube-11"
+        },
+        {
+          "do": "click",
+          "target": "#cube-12"
+        },
+        {
+          "do": "click",
+          "target": "#cube-13"
+        },
+        {
+          "do": "click",
+          "target": "#cube-14"
+        },
+        {
+          "do": "click",
+          "target": "#cube-15"
+        },
+        {
+          "do": "click",
+          "target": "#cube-16"
+        },
+        {
+          "do": "click",
+          "target": "#cube-17"
+        },
+        {
+          "do": "click",
+          "target": "#cube-18"
+        },
+        {
+          "do": "click",
+          "target": "#cube-19"
+        },
+        {
+          "do": "click",
+          "target": "#cube-20"
+        },
+        {
+          "do": "click",
+          "target": "#cube-21"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        },
+        {
+          "do": "click",
+          "target": "#cube-22"
+        },
+        {
+          "do": "click",
+          "target": "#cube-23"
+        },
+        {
+          "do": "click",
+          "target": "#cube-24"
+        },
+        {
+          "do": "click",
+          "target": "#cube-25"
+        },
+        {
+          "do": "click",
+          "target": "#cube-26"
+        },
+        {
+          "do": "click",
+          "target": "#cube-27"
+        },
+        {
+          "do": "click",
+          "target": "#cube-28"
+        },
+        {
+          "do": "click",
+          "target": "#cube-29"
+        },
+        {
+          "do": "click",
+          "target": "#cube-30"
+        },
+        {
+          "do": "click",
+          "target": "#cube-31"
+        },
+        {
+          "do": "click",
+          "target": "#cube-32"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 40,
+        "madeTens": 0,
+        "layout": 4
+      },
+      "ask": "Make every ten you can from these cubes. How many cubes are there?",
+      "goal": "Four rods of ten and no cubes loose: 40 is four tens and zero ones.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cube-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-2"
+        },
+        {
+          "do": "click",
+          "target": "#cube-3"
+        },
+        {
+          "do": "click",
+          "target": "#cube-4"
+        },
+        {
+          "do": "click",
+          "target": "#cube-5"
+        },
+        {
+          "do": "click",
+          "target": "#cube-6"
+        },
+        {
+          "do": "click",
+          "target": "#cube-7"
+        },
+        {
+          "do": "click",
+          "target": "#cube-8"
+        },
+        {
+          "do": "click",
+          "target": "#cube-9"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        },
+        {
+          "do": "click",
+          "target": "#cube-10"
+        },
+        {
+          "do": "click",
+          "target": "#cube-11"
+        },
+        {
+          "do": "click",
+          "target": "#cube-12"
+        },
+        {
+          "do": "click",
+          "target": "#cube-13"
+        },
+        {
+          "do": "click",
+          "target": "#cube-14"
+        },
+        {
+          "do": "click",
+          "target": "#cube-15"
+        },
+        {
+          "do": "click",
+          "target": "#cube-16"
+        },
+        {
+          "do": "click",
+          "target": "#cube-17"
+        },
+        {
+          "do": "click",
+          "target": "#cube-18"
+        },
+        {
+          "do": "click",
+          "target": "#cube-19"
+        },
+        {
+          "do": "click",
+          "target": "#snap",
+          "shot": "ten-2"
+        },
+        {
+          "do": "click",
+          "target": "#cube-20"
+        },
+        {
+          "do": "click",
+          "target": "#cube-21"
+        },
+        {
+          "do": "click",
+          "target": "#cube-22"
+        },
+        {
+          "do": "click",
+          "target": "#cube-23"
+        },
+        {
+          "do": "click",
+          "target": "#cube-24"
+        },
+        {
+          "do": "click",
+          "target": "#cube-25"
+        },
+        {
+          "do": "click",
+          "target": "#cube-26"
+        },
+        {
+          "do": "click",
+          "target": "#cube-27"
+        },
+        {
+          "do": "click",
+          "target": "#cube-28"
+        },
+        {
+          "do": "click",
+          "target": "#cube-29"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        },
+        {
+          "do": "click",
+          "target": "#cube-30"
+        },
+        {
+          "do": "click",
+          "target": "#cube-31"
+        },
+        {
+          "do": "click",
+          "target": "#cube-32"
+        },
+        {
+          "do": "click",
+          "target": "#cube-33"
+        },
+        {
+          "do": "click",
+          "target": "#cube-34"
+        },
+        {
+          "do": "click",
+          "target": "#cube-35"
+        },
+        {
+          "do": "click",
+          "target": "#cube-36"
+        },
+        {
+          "do": "click",
+          "target": "#cube-37"
+        },
+        {
+          "do": "click",
+          "target": "#cube-38"
+        },
+        {
+          "do": "click",
+          "target": "#cube-39"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cube-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-2"
+        },
+        {
+          "do": "click",
+          "target": "#cube-3"
+        },
+        {
+          "do": "click",
+          "target": "#cube-4"
+        },
+        {
+          "do": "click",
+          "target": "#cube-5"
+        },
+        {
+          "do": "click",
+          "target": "#cube-6"
+        },
+        {
+          "do": "click",
+          "target": "#cube-7"
+        },
+        {
+          "do": "click",
+          "target": "#cube-8"
+        },
+        {
+          "do": "click",
+          "target": "#cube-9"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        },
+        {
+          "do": "click",
+          "target": "#cube-10"
+        },
+        {
+          "do": "click",
+          "target": "#cube-11"
+        },
+        {
+          "do": "click",
+          "target": "#cube-12"
+        },
+        {
+          "do": "click",
+          "target": "#cube-13"
+        },
+        {
+          "do": "click",
+          "target": "#cube-14"
+        },
+        {
+          "do": "click",
+          "target": "#cube-15"
+        },
+        {
+          "do": "click",
+          "target": "#cube-16"
+        },
+        {
+          "do": "click",
+          "target": "#cube-17"
+        },
+        {
+          "do": "click",
+          "target": "#cube-18"
+        },
+        {
+          "do": "click",
+          "target": "#cube-19"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        },
+        {
+          "do": "click",
+          "target": "#cube-20"
+        },
+        {
+          "do": "click",
+          "target": "#cube-21"
+        },
+        {
+          "do": "click",
+          "target": "#cube-22"
+        },
+        {
+          "do": "click",
+          "target": "#cube-23"
+        },
+        {
+          "do": "click",
+          "target": "#cube-24"
+        },
+        {
+          "do": "click",
+          "target": "#cube-25"
+        },
+        {
+          "do": "click",
+          "target": "#cube-26"
+        },
+        {
+          "do": "click",
+          "target": "#cube-27"
+        },
+        {
+          "do": "click",
+          "target": "#cube-28"
+        },
+        {
+          "do": "click",
+          "target": "#cube-29"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 67,
+        "madeTens": 3,
+        "layout": 5
+      },
+      "ask": "Some tens are made already. Make tens from the loose cubes too. How many cubes are there in all?",
+      "goal": "Six rods of ten (three given, three made) and 7 cubes loose: 67. The given tens count as ten each, so 67, not 13 or 37.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cube-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-2"
+        },
+        {
+          "do": "click",
+          "target": "#cube-3"
+        },
+        {
+          "do": "click",
+          "target": "#cube-4"
+        },
+        {
+          "do": "click",
+          "target": "#cube-5"
+        },
+        {
+          "do": "click",
+          "target": "#cube-6"
+        },
+        {
+          "do": "click",
+          "target": "#cube-7"
+        },
+        {
+          "do": "click",
+          "target": "#cube-8"
+        },
+        {
+          "do": "click",
+          "target": "#cube-9"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        },
+        {
+          "do": "click",
+          "target": "#cube-10"
+        },
+        {
+          "do": "click",
+          "target": "#cube-11"
+        },
+        {
+          "do": "click",
+          "target": "#cube-12"
+        },
+        {
+          "do": "click",
+          "target": "#cube-13"
+        },
+        {
+          "do": "click",
+          "target": "#cube-14"
+        },
+        {
+          "do": "click",
+          "target": "#cube-15"
+        },
+        {
+          "do": "click",
+          "target": "#cube-16"
+        },
+        {
+          "do": "click",
+          "target": "#cube-17"
+        },
+        {
+          "do": "click",
+          "target": "#cube-18"
+        },
+        {
+          "do": "click",
+          "target": "#cube-19"
+        },
+        {
+          "do": "click",
+          "target": "#snap",
+          "shot": "ten-5"
+        },
+        {
+          "do": "click",
+          "target": "#cube-20"
+        },
+        {
+          "do": "click",
+          "target": "#cube-21"
+        },
+        {
+          "do": "click",
+          "target": "#cube-22"
+        },
+        {
+          "do": "click",
+          "target": "#cube-23"
+        },
+        {
+          "do": "click",
+          "target": "#cube-24"
+        },
+        {
+          "do": "click",
+          "target": "#cube-25"
+        },
+        {
+          "do": "click",
+          "target": "#cube-26"
+        },
+        {
+          "do": "click",
+          "target": "#cube-27"
+        },
+        {
+          "do": "click",
+          "target": "#cube-28"
+        },
+        {
+          "do": "click",
+          "target": "#cube-29"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cube-0"
+        },
+        {
+          "do": "click",
+          "target": "#cube-1"
+        },
+        {
+          "do": "click",
+          "target": "#cube-2"
+        },
+        {
+          "do": "click",
+          "target": "#cube-3"
+        },
+        {
+          "do": "click",
+          "target": "#cube-4"
+        },
+        {
+          "do": "click",
+          "target": "#cube-5"
+        },
+        {
+          "do": "click",
+          "target": "#cube-6"
+        },
+        {
+          "do": "click",
+          "target": "#cube-7"
+        },
+        {
+          "do": "click",
+          "target": "#cube-8"
+        },
+        {
+          "do": "click",
+          "target": "#cube-9"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        },
+        {
+          "do": "click",
+          "target": "#cube-10"
+        },
+        {
+          "do": "click",
+          "target": "#cube-11"
+        },
+        {
+          "do": "click",
+          "target": "#cube-12"
+        },
+        {
+          "do": "click",
+          "target": "#cube-13"
+        },
+        {
+          "do": "click",
+          "target": "#cube-14"
+        },
+        {
+          "do": "click",
+          "target": "#cube-15"
+        },
+        {
+          "do": "click",
+          "target": "#cube-16"
+        },
+        {
+          "do": "click",
+          "target": "#cube-17"
+        },
+        {
+          "do": "click",
+          "target": "#cube-18"
+        },
+        {
+          "do": "click",
+          "target": "#cube-19"
+        },
+        {
+          "do": "click",
+          "target": "#snap"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "count"
+    ],
+    "mechanism": "ten ones make one ten",
+    "summary": "The learner snaps loose cubes into tens and says how many in all, which shows that ten ones make one ten and each ten counts as ten."
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "stars-by-day",
+  "title": "Day and Night Sky",
+  "request": {
+    "topic": "Why we see stars at night but not in the day",
+    "grade": "grade 1",
+    "objective": "Explain that the stars are in the sky in the daytime too, but the bright sky lit by the Sun hides them, so we see them only at night (SCI003-04-a)"
+  },
+  "from": "qa/curriculum-design-review/science-g1-2026-11-10 SCI003-04-a (no canvas or specialist on stars hidden by daylight)",
+  "program": "program.tsx",
+  "polish": [
+    "The sky reaches under the hill (a dark strip showed where the hill dips), Orion is drawn as an hourglass with its shoulders and knees joined, a background star moved off the Orion label, and East and West sit lower so the Sun under the ground does not cover them.",
+    "The star patterns are not drawn at all in full daylight: their labels at opacity 0 read as dim text to the probe.",
+    "Eval heal 11-22: problem 1 goal, drawing and scene share one line: the patterns show in full only once the Sun is 5 degrees under the ground, and just above that they are a faint glimmer; a Sun at the ground edge drew the Dipper at 0.6 yet failed.",
+    "Eval heal 11-22: the pin lands where the child taps and counts anywhere on the pattern (its stars' box plus a 24px margin); it snapped to cell centres and a pin on the Big Dipper's end star was refused.",
+    "Eval heal 11-22 (round 3): a tree, a house, a pine tree and a cow stand on the hill by day and by night, so the child can remember a pattern as over one of them instead of pinning a blank sky from memory.",
+    "Eval heal 11-22 (round 3): a pin on the pattern stays right when the child makes night again to check; the goal needed the Sun up at Check."
+  ],
+  "problems": [
+    {
+      "params": {
+        "sunAt": 90,
+        "want": "night",
+        "patterns": [
+          {
+            "name": "Big Dipper",
+            "kind": "dipper",
+            "x": 470,
+            "y": 110
+          }
+        ]
+      },
+      "ask": "It is the middle of the day. Make it so you can see the Big Dipper.",
+      "goal": "The Sun is under the ground (5 degrees or more below the edge), so the sky is dark and the Big Dipper shows.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#spot-200"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#spot-160"
+        }
+      ]
+    },
+    {
+      "params": {
+        "sunAt": -20,
+        "want": "pin",
+        "find": "Big Dipper",
+        "patterns": [
+          {
+            "name": "Big Dipper",
+            "kind": "dipper",
+            "x": 470,
+            "y": 110
+          }
+        ]
+      },
+      "ask": "It is night. Move the Sun up so it is morning. Then put the pin where the Big Dipper is.",
+      "goal": "The Sun is up and the pin sits on the Big Dipper's place: the stars are still there in the day sky.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#spot-40"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#spot-40"
+        },
+        {
+          "do": "click",
+          "target": "#gone-card"
+        }
+      ]
+    },
+    {
+      "params": {
+        "sunAt": 90,
+        "want": "pin",
+        "find": "Orion",
+        "patterns": [
+          {
+            "name": "Orion",
+            "kind": "orion",
+            "x": 130,
+            "y": 170
+          }
+        ]
+      },
+      "ask": "It is lunchtime. Put the pin where the star pattern Orion is right now.",
+      "goal": "With the Sun up, the pin sits on Orion's place, found by making it night to look and bringing the Sun back up.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#spot-200",
+          "shot": "looked"
+        },
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#spot-90"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#gone-card"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "place"
+    ],
+    "mechanism": "daylight hides the stars",
+    "grades": [
+      "K",
+      "1",
+      "2"
+    ],
+    "summary": "The learner moves the Sun down to make night and see a star pattern, then up to make day and pins where the pattern still is, which shows that stars are in the sky in the daytime too and the bright sky lit by the Sun hides them."
+  }
+}

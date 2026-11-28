@@ -1,0 +1,247 @@
+{
+  "id": "rise-per-run",
+  "title": "Rise and Run",
+  "rule": "Slope is the rise for each one unit of run: count the spaces the line goes up (or down) and the spaces it goes right, and divide the rise by the run.",
+  "request": {
+    "topic": "Slope of a line",
+    "grade": "grade 8",
+    "objective": "Find the slope of a line on a grid or from a table as the rise for each one unit of run, counting spaces between grid corners (8.EE.B.5)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the bracketed slope-two-points spec (not edited). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 6): one rule over five problems.",
+    "The slope-two-points problems kept their slopes (3/4, 2, 1/2, -2/3) but turned around: the line is given and the child finds and says its slope, so the ask no longer prints it. No target slope, no current slope, no rise or run numbers and no pin coordinates are shown.",
+    "The child drags pins A and B onto grid corners of the line; the run (cyan) and the rise (amber) are drawn between them with no numbers, so the child counts the spaces.",
+    "Which half carries the rule: Check tests only that both pins sit on the line at grid corners (problem 5: that the child plotted the table's line); speech carries the rule, the rise for each one unit of run. Problem 5's goal is not a named move: the child must read two rows of the table and plot them.",
+    "Misrules computed by the program: run over rise (4/3, 1/2, 2, -3/2, 2/3), counting grid corners not spaces ((rise+1)/(run+1): 4/5, 3/2, 2/3, -3/4, 4/3), and on the table the rise for each row, not each unit of x (3).",
+    "Problems 2 and 3 are the minimal pair: the same line mirrored across y = x (slope 2 and 1/2), so the run-over-rise answer of one is the key of the other.",
+    "What the picture leaves out: the line is drawn only inside the grid, and the misrule from counting corners assumes the child steps from one corner to the next; a child who picks pins farther apart counts more corners.",
+    "canvas-eval 11-16 heal (principle 6): the pins start off the line, and the run and rise are drawn between them at rest. On problem 2 the starting pins (5, 1) and (7, 5) drew a run of 2 and a rise of 4, slope 2, the key (the proof only slid the same pair onto the line); on problem 1 (2, 5) and (6, 2) drew a run of 4 and a fall of 3, the key's numbers. Problem 1 pin A now starts at (1, 5) (rest steps 5 and 3) and problem 2 pin B at (7, 6) (rest steps 2 and 5); neither rest pair gives a key or a misrule. Rest pairs checked on all five: -3/5, 5/2, -1, 5/6, 1."
+  ],
+  "problems": [
+    {
+      "params": {
+        "rise": 3,
+        "run": 4,
+        "x0": 0,
+        "y0": 1,
+        "ax": 1,
+        "ay": 5,
+        "bx": 6,
+        "by": 2
+      },
+      "ask": "Put pin A and pin B on the line where it crosses grid corners. What is the slope of the line?",
+      "goal": "Both pins sit on grid corners of the line y = 3/4 x + 1; the slope is 3/4.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -49,
+          "dy": 196
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -98,
+          "dy": -98
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -49,
+          "dy": 196
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -49,
+          "dy": -98
+        }
+      ]
+    },
+    {
+      "params": {
+        "rise": 2,
+        "run": 1,
+        "x0": 1,
+        "y0": 0,
+        "ax": 5,
+        "ay": 1,
+        "bx": 7,
+        "by": 6
+      },
+      "ask": "Here is a new line. Put both pins on it at grid corners. What is its slope?",
+      "goal": "Both pins sit on grid corners of the line y = 2x - 2; the slope is 2.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -147,
+          "dy": -49
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -147,
+          "dy": 0
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -147,
+          "dy": -49
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -49,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "params": {
+        "rise": 1,
+        "run": 2,
+        "x0": 0,
+        "y0": 1,
+        "ax": 1,
+        "ay": 5,
+        "bx": 5,
+        "by": 1
+      },
+      "ask": "This line is the last one turned over. Put both pins on it at grid corners. What is its slope?",
+      "goal": "Both pins sit on grid corners of the line y = 1/2 x + 1; the slope is 1/2.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": 49,
+          "dy": 147
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": 49,
+          "dy": -147
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": 49,
+          "dy": 147
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -98,
+          "dy": -147
+        }
+      ]
+    },
+    {
+      "params": {
+        "rise": -2,
+        "run": 3,
+        "x0": 0,
+        "y0": 6,
+        "ax": 1,
+        "ay": 1,
+        "bx": 7,
+        "by": 6
+      },
+      "ask": "Put both pins on this line at grid corners. What is its slope?",
+      "goal": "Both pins sit on grid corners of the line y = -2/3 x + 6; the slope is -2/3.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": 98,
+          "dy": -147
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -49,
+          "dy": 196
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": 98,
+          "dy": -147
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -98,
+          "dy": 245
+        }
+      ]
+    },
+    {
+      "params": {
+        "rise": 3,
+        "run": 2,
+        "x0": 0,
+        "y0": 1,
+        "table": true,
+        "rowStep": 2,
+        "ax": 5,
+        "ay": 2,
+        "bx": 7,
+        "by": 4
+      },
+      "ask": "The table gives points on a line. Plot two of them with the pins. What is the slope of the line?",
+      "goal": "Both pins sit on points of the table's line y = 3/2 x + 1; the slope is 3/2.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -245,
+          "dy": 49
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -245,
+          "dy": 0
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-a",
+          "dx": -245,
+          "dy": 49
+        },
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -294,
+          "dy": 0
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "8"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place",
+      "measure"
+    ],
+    "mechanism": "slope is rise for each unit of run",
+    "summary": "The learner places two pins on a line at grid corners and counts the spaces up and across, which shows that slope is the rise for each one unit of run."
+  }
+}

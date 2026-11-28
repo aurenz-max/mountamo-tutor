@@ -1,0 +1,629 @@
+{
+  "id": "ten-and-some",
+  "title": "Ten and Some",
+  "rule": "A teen number is ten and some more: fourteen is a full ten and four more, not one and four.",
+  "request": {
+    "topic": "Teen numbers as ten and some ones",
+    "grade": "kindergarten",
+    "objective": "Compose and decompose numbers from 11 to 19 into ten ones and some further ones, using a ten frame and loose counters, and say the number (K.NBT.A.1)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (DI_CANVAS_ROADMAP.md wave 5, ten-and-some), adapted from ten-first (ten frames, counters filling in order) with the tiles and keypad dropped: the child drags each counter from a basket into a ten frame or onto a dashed mat beside it.",
+    "Two kinds of problem. Card (14, 20): a numeral card names the number and the basket holds spare counters, so Check carries the rule (a full ten and 4 loose, not 1 in the frame and 4 loose) and speech checks the child reads the card as one number. Count (17, 11, 10): no card, every counter must leave the basket, so speech carries the rule (the total) and Check carries the move.",
+    "Misrules are computed and filtered: a full ten read as one (14 and 17 say five and eight, 11 says two, 10 says one, 20 says two) and only the loose counters counted (4, 7, 1). The misrule differs from the key on all five problems.",
+    "Nothing prints a count: the basket is a jittered heap on seeded cells, the scene names the basket only as empty or not, and the loose mat has staggered spots so loose counters do not read as a second frame.",
+    "Record order 11, 14, 17, P 10, T 20 became 14, 17, 11, 10, 20 so the minimal pair (11 then 10: one loose against none) is adjacent. Each problem has its own counter colour, named in the scene, so the pair differs on the first screen without a count.",
+    "The ask says the frame, never the ten frame, because the key of problem 4 is ten. The picture leaves out that real counters can sit anywhere: a drop into the frame always fills the next empty cell.",
+    "canvas-eval 11-16 (batch 9): the misrule that reads a teen numeral as two small numbers (14 as 1 and 4, five) needs a printed numeral, and only problems 1 and 5 had a card, so it could occur on two problems. Problem 2 (17) is now a card problem too (card 17, 21 counters in the basket, four spare); its miss builds the misrule, 1 in the frame and 7 beside it. Card problems are now 14, 17, 20 (said misrules five, eight, two) and count problems 11, 10 keep the minimal pair. On a card problem the numeral is printed, so speech there checks reading the card as one number and Check carries the rule.",
+    "Judge round 1: new param prefill starts the first frame full; problem 5 (card 20) uses it, so the child builds only the second ten (10 drags, not 20). Its miss is the 2 of 20 read as two counters.",
+    "Blind round 2 (p5 too-hard at 20): problem 5 is now card 18 with one frame and its ten given (prefill), inside the K 11-19 range; the child puts the eight ones beside it. Miss is nine beside (counting on from ten off by one)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "n": 19,
+        "card": 14,
+        "frames": 1,
+        "color": "red"
+      },
+      "ask": "Make the number on the card with counters. Fill the frame first, then put the rest beside it. What number did you make?",
+      "goal": "The frame holds ten and four counters lie beside it (14 built as ten and four more); the five spare counters may stay in the basket.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#c-0",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-1",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-2",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-3",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-4",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-5",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-6",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-7",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-8",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-9",
+          "to": "#frame-0",
+          "shot": "frame-full"
+        },
+        {
+          "do": "drag",
+          "target": "#c-10",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-11",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-12",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-13",
+          "to": "#mat"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#c-0",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-1",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-2",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-3",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-4",
+          "to": "#mat"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 21,
+        "card": 17,
+        "frames": 1,
+        "color": "blue"
+      },
+      "ask": "Build the number on this card with counters: fill the frame, then put the rest beside it. What number is it?",
+      "goal": "The frame holds ten and seven counters lie beside it (17 built as ten and seven more); the four spare counters may stay in the basket.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#c-0",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-1",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-2",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-3",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-4",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-5",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-6",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-7",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-8",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-9",
+          "to": "#frame-0",
+          "shot": "frame-full"
+        },
+        {
+          "do": "drag",
+          "target": "#c-10",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-11",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-12",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-13",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-14",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-15",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-16",
+          "to": "#mat"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#c-0",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-1",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-2",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-3",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-4",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-5",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-6",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-7",
+          "to": "#mat"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 11,
+        "card": 0,
+        "frames": 1,
+        "color": "amber"
+      },
+      "ask": "Fill the frame with counters and put the rest beside it. How many counters are there in all?",
+      "goal": "The basket is empty, the frame holds ten and one lies beside it: 11 is ten and one more.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#c-0",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-1",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-2",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-3",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-4",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-5",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-6",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-7",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-8",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-9",
+          "to": "#frame-0",
+          "shot": "frame-full"
+        },
+        {
+          "do": "drag",
+          "target": "#c-10",
+          "to": "#mat"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#c-0",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-1",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-2",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-3",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-4",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-5",
+          "to": "#mat",
+          "shot": "one-in-frame"
+        },
+        {
+          "do": "drag",
+          "target": "#c-6",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-7",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-8",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-9",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-10",
+          "to": "#mat"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 10,
+        "card": 0,
+        "frames": 1,
+        "color": "green"
+      },
+      "ask": "Fill the frame with counters. If any are left, put them beside it. How many counters are there?",
+      "goal": "The basket is empty, the frame holds ten and nothing lies beside it: 10 is a full ten and no more.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#c-0",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-1",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-2",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-3",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-4",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-5",
+          "to": "#frame-0",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#c-6",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-7",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-8",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-9",
+          "to": "#frame-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#c-0",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-1",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-2",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-3",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-4",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-5",
+          "to": "#frame-0",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#c-6",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-7",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-8",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-9",
+          "to": "#mat"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 22,
+        "card": 18,
+        "frames": 1,
+        "color": "pink",
+        "prefill": true
+      },
+      "ask": "One ten is in the frame already. Make the number on the card. What number did you make?",
+      "goal": "The given frame holds ten and eight counters lie beside it (18 is ten and eight more); the four spare counters may stay in the basket.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#c-10",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-11",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-12",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-13",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-14",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-15",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-16",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-17",
+          "to": "#mat",
+          "shot": "ten-and-eight"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#c-10",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-11",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-12",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-13",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-14",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-15",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-16",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-17",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-18",
+          "to": "#mat"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "count"
+    ],
+    "mechanism": "a teen number is ten and some ones",
+    "summary": "The learner fills a ten frame with counters and puts the rest beside it, which shows that a teen number is a full ten and some more ones."
+  }
+}

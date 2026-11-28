@@ -1,0 +1,55 @@
+{
+ "id": "count-the-spaces",
+ "title": "Number Line Dot",
+ "rule": "On a number line the bottom number is how many equal spaces there are from 0 to 1, and the top number is how many spaces the dot is from 0. Count spaces, not marks.",
+ "request": {
+  "topic": "Fractions on a number line",
+  "grade": "grade 3",
+  "objective": "Name the fraction at a point on a number line by counting the equal spaces from 0 to 1 and the spaces from 0 to the point (3.NF.A.2)."
+ },
+ "program": "program.tsx",
+ "polish": [
+  "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md 1.6): one rule over five problems.",
+  "Only the whole numbers are written on the line: no mark is labelled with a fraction, so the child must count.",
+  "The program computes the misrules: counting marks (3/4 read as 4/5), counting the spaces of the whole line (3/8 on a line to 2), counting from the left end of a line that starts at 1 (1/4 for 5/4).",
+  "Problems 1 and 3 are the minimal pair: the same point on a line that goes on to 2.",
+  "The goal accepts an equal fraction (6/8 for 3/4); the said answer is the fraction in the line's own parts."
+ ],
+ "problems": [
+  {
+   "params": { "parts": 4, "n": 3, "from": 0, "to": 1 },
+   "ask": "What fraction is the dot at?",
+   "goal": "The fraction is 3/4: four equal spaces from 0 to 1, and the dot is three spaces from 0.",
+   "proof": [ { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" } ],
+   "miss": [ { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" } ]
+  },
+  {
+   "params": { "parts": 3, "n": 2, "from": 0, "to": 1 },
+   "ask": "This line is cut a new way. What fraction is the dot at now?",
+   "goal": "The fraction is 2/3.",
+   "proof": [ { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#bottom-plus" } ],
+   "miss": [ { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" } ]
+  },
+  {
+   "params": { "parts": 4, "n": 3, "from": 0, "to": 2 },
+   "ask": "This line goes on past 1. What fraction is the dot at?",
+   "goal": "The fraction is still 3/4: the spaces from 0 to 1 are counted, not the spaces of the whole line.",
+   "proof": [ { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" } ],
+   "miss": [ { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" } ]
+  },
+  {
+   "params": { "parts": 6, "n": 5, "from": 0, "to": 1 },
+   "ask": "Count carefully on this line. What fraction is the dot at?",
+   "goal": "The fraction is 5/6.",
+   "proof": [ { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus", "shot": "top-set" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" } ],
+   "miss": [ { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" } ]
+  },
+  {
+   "params": { "parts": 4, "n": 5, "from": 1, "to": 2 },
+   "ask": "This line starts at 1. What number is the dot at?",
+   "goal": "The fraction is 5/4: one whole is four fourths, and the dot is one more fourth past it.",
+   "proof": [ { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" } ],
+   "miss": [ { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" } ]
+  }
+ ]
+}

@@ -1,0 +1,227 @@
+{
+ "id": "one-more",
+ "title": "Block Tower",
+ "rule": "One more is the next counting number.",
+ "request": {
+  "topic": "One more and one less",
+  "grade": "kindergarten",
+  "objective": "Understand that each successive number name refers to a quantity that is one larger: put one more block on a tower (or take one off) and say the new count (K.CC.B.4c)."
+ },
+ "program": "program.tsx",
+ "polish": [
+  "Written by Claude Code (no model call). A tower of blocks on a plate and a tray of loose yellow blocks beside it. The child drags a loose block onto the tower (it lands on top) or drags the top block off (it goes to the tray). The added block stays yellow, so the one more is visible on the tower.",
+  "No count is printed anywhere: the child counts the tower. The ask never says the starting count; on the make problem it names only the number to build.",
+  "Goal: the tower holds exactly start + 1 (start - 1 on the one-less problem). Adding several blocks fails; a click without a drag does nothing.",
+  "Speech carries the rule on the more and less problems (the ask names the move, so Check is light). Problem 5 is the converse, whose goal is not a named move: build the tower to six and say how many were put on; putting six on fails Check.",
+  "Misrules computed and filtered: one more says the old number or start + 2 (started again from one and counted a block twice); one less says the old number or start + 1; make says the named number.",
+  "The picture leaves out that blocks can fall: the tower is always straight, and a block let go anywhere but the top of the tower or the tray goes back where it came from.",
+  "Tower colour and side change per problem; the minimal pair (problems 3 and 4) keeps one picture.",
+  "The stage is sized per problem to the starting tower plus two blocks of headroom; a tower built taller squeezes its blocks to fit, the same for any overbuild.",
+  "A block goes on only when let go on top of the tower, and off only when put in the tray (first eval: 5 of 8 random plays met the goal when any drop in the tower column counted; now 1-2 of 8, minor).",
+  "canvas-eval 11-22: problem 6 starts at 10, not 12 (blind player read a tower of 13 thin blocks as too hard to count at age 5; the judge offered 10 or 11). It still crosses past ten."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "more",
+    "start": 3,
+    "loose": 5,
+    "side": "left",
+    "color": "blue"
+   },
+   "ask": "Put one more block on the tower. How many blocks are in the tower now?",
+   "goal": "The tower has 4 blocks: 3 and one more.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    },
+    {
+     "do": "drag",
+     "target": "#cube-p1",
+     "to": "#tower-top"
+    }
+   ],
+   "missIs": "Puts on two blocks and loses count."
+  },
+  {
+   "params": {
+    "mode": "more",
+    "start": 9,
+    "loose": 4,
+    "side": "right",
+    "color": "green"
+   },
+   "ask": "Here is a taller tower. Put one more block on it. How many blocks now?",
+   "goal": "The tower has 10 blocks: 9 and one more.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    },
+    {
+     "do": "drag",
+     "target": "#cube-p1",
+     "to": "#tower-top"
+    }
+   ],
+   "missIs": "Puts on two blocks: counts again from one and counts a block twice."
+  },
+  {
+   "params": {
+    "mode": "more",
+    "start": 6,
+    "loose": 5,
+    "side": "left",
+    "color": "purple"
+   },
+   "ask": "Put one more block on this tower. How many blocks are there now?",
+   "goal": "The tower has 7 blocks: 6 and one more.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    },
+    {
+     "do": "drag",
+     "target": "#tower-top",
+     "to": "#pile"
+    }
+   ],
+   "missIs": "Puts a block on and takes it back off: keeps the old number."
+  },
+  {
+   "params": {
+    "mode": "less",
+    "start": 7,
+    "loose": 5,
+    "side": "left",
+    "color": "purple"
+   },
+   "ask": "Now take a block off the top. How many blocks are in the tower now?",
+   "goal": "The tower has 6 blocks: one less than 7.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tower-top",
+     "to": "#pile"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    }
+   ],
+   "missIs": "Puts a block on instead: one more, not one less."
+  },
+  {
+   "params": {
+    "mode": "make",
+    "start": 5,
+    "loose": 6,
+    "side": "right",
+    "color": "orange"
+   },
+   "ask": "Make the tower six blocks tall. How many blocks did you put on?",
+   "goal": "The tower has 6 blocks: one yellow block was put on the 5.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    },
+    {
+     "do": "drag",
+     "target": "#cube-p1",
+     "to": "#tower-top"
+    },
+    {
+     "do": "drag",
+     "target": "#cube-p2",
+     "to": "#tower-top",
+     "shot": "three-on"
+    },
+    {
+     "do": "drag",
+     "target": "#cube-p3",
+     "to": "#tower-top"
+    },
+    {
+     "do": "drag",
+     "target": "#cube-p4",
+     "to": "#tower-top"
+    },
+    {
+     "do": "drag",
+     "target": "#cube-p5",
+     "to": "#tower-top"
+    }
+   ],
+   "missIs": "Puts six blocks on, not counting on from the five already there."
+  },
+  {
+   "params": {
+    "mode": "more",
+    "start": 10,
+    "loose": 4,
+    "side": "left",
+    "color": "red"
+   },
+   "ask": "This is a big tower. Put one more block on it. How many blocks is it now?",
+   "goal": "The tower has 11 blocks: 10 and one more.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    },
+    {
+     "do": "drag",
+     "target": "#cube-p1",
+     "to": "#tower-top"
+    }
+   ],
+   "missIs": "Puts on two blocks and loses count."
+  }
+ ]
+}

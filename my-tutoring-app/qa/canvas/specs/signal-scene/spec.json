@@ -1,0 +1,209 @@
+{
+  "id": "signal-scene",
+  "title": "Signal Across",
+  "request": {
+    "topic": "Sending a message with light or sound",
+    "grade": "grade 1",
+    "objective": "Choose a light signal or a sound signal to send a message across a distance, by what the place between sender and receiver lets through (fog, dark, daylight, noise, a hill). NGSS 1-PS4-4 (SCI001-07-d)"
+  },
+  "from": "qa/curriculum-design-review/science-g1-2026-11-10/panel.json SCI001-07-d",
+  "program": "program.tsx",
+  "polish": [
+    "The dashed drop ring at the sender's hand covered the sender's face, and a placed device hid it: the sender moved 24 px left so the ring sits beside the raised hand.",
+    "The receiver was drawn the same size as the sender, so nothing showed the friend was far away (problem 1 turns on distance): the receiver is now drawn at 70% size.",
+    "Eval heal 11-15: Panel title Signal Across and one how-to caption, and the svg starts with the #0f172a stage rect, per the house look.",
+    "Judge must (11-22): every sound now carries the same (whistle and drum power 3 like the horn), so only noise stops sound; the picture never showed loudness. P1 tray is flag, sign (new seen-only device) and lantern so it still tests light at night; P2 and P4 trays swap the whistle for the lantern so one device works.",
+    "Round 2 judge must: the waterfall cliff was taller than the hill, so it read as a wall that should block light; it is now a low cliff (top at +112, below the line of sight), so only its noise differs from the clear path."
+  ],
+  "problems": [
+    {
+      "params": {
+        "sky": "night",
+        "paths": [
+          {
+            "between": "clear",
+            "distance": 3
+          }
+        ],
+        "tray": [
+          "flag",
+          "sign",
+          "lantern"
+        ]
+      },
+      "ask": "It is night. Send a message to your friend far away.",
+      "goal": "The lantern is on the sender: on a dark night a light can be seen far away, and a flag or a sign cannot be seen in the dark.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dev-lantern",
+          "to": "#sender-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dev-flag",
+          "to": "#sender-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "sky": "night",
+        "paths": [
+          {
+            "between": "fog",
+            "distance": 3
+          }
+        ],
+        "tray": [
+          "lamp",
+          "flag",
+          "horn",
+          "lantern"
+        ]
+      },
+      "ask": "Send a message to your friend across the fog.",
+      "goal": "A sound (the horn) is on the sender: thick fog stops even the big lamp, and sound goes through fog.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dev-horn",
+          "to": "#sender-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dev-lamp",
+          "to": "#sender-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "sky": "night",
+        "paths": [
+          {
+            "between": "waterfall",
+            "distance": 3
+          }
+        ],
+        "tray": [
+          "horn",
+          "drum",
+          "lantern",
+          "flag"
+        ]
+      },
+      "ask": "Send a message to your friend past the waterfall.",
+      "goal": "The lantern is on the sender: the loud waterfall drowns every sound, and a light can be seen across it at night.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dev-lantern",
+          "to": "#sender-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dev-horn",
+          "to": "#sender-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "sky": "night",
+        "paths": [
+          {
+            "between": "hill",
+            "distance": 3
+          }
+        ],
+        "tray": [
+          "lamp",
+          "lantern",
+          "flag",
+          "horn"
+        ]
+      },
+      "ask": "Send a message to your friend on the other side of the hill.",
+      "goal": "The horn is on the sender: the hill blocks every light and the flag, and sound goes over the hill.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dev-horn",
+          "to": "#sender-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dev-lamp",
+          "to": "#sender-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "sky": "night",
+        "paths": [
+          {
+            "between": "fog",
+            "distance": 3
+          },
+          {
+            "between": "crowd",
+            "distance": 3
+          }
+        ],
+        "tray": [
+          "lantern",
+          "horn",
+          "flag",
+          "drum"
+        ]
+      },
+      "ask": "Send a message to both friends.",
+      "goal": "A sound (horn or drum) is on the top sender (fog) and the lantern on the bottom sender (loud crowd): each path gets the signal it lets through.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dev-horn",
+          "to": "#sender-1"
+        },
+        {
+          "do": "drag",
+          "target": "#dev-lantern",
+          "to": "#sender-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dev-lantern",
+          "to": "#sender-1"
+        },
+        {
+          "do": "drag",
+          "target": "#dev-horn",
+          "to": "#sender-2"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "light and sound signals over distance",
+    "grades": [
+      "1"
+    ],
+    "summary": "The learner chooses a light or a sound signal to send a message across fog, dark, noise or a hill, which shows that people use light and sound to communicate over a distance."
+  }
+}

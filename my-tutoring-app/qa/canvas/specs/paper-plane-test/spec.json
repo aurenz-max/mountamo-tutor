@@ -1,0 +1,287 @@
+{
+  "id": "paper-plane-test",
+  "title": "Paper Plane Hall",
+  "request": {
+    "topic": "Design and test a paper airplane",
+    "grade": "grade 3",
+    "objective": "Use the engineering design process on a paper airplane: change the design (wing width, nose weight, tail flaps), test it, and improve it to meet a goal, and run a fair test that changes only one thing at a time"
+  },
+  "from": "replaces paper-airplane-designer (CS-11)",
+  "program": "program.tsx",
+  "polish": [
+    "Each step of wing width is 20 px instead of 24: the widest wing ran off the bottom of the stage.",
+    "canvas-eval: clips in the tray sit 36 px apart with a 46 px hit circle (were 36 px targets).",
+    "Check judges the build, not the test run: a right build is right without tapping the test control (user ruling 11-18).",
+    "canvas-eval read: the caption says a tap on the nose takes a clip off; problem 5 starts with a clip that must come off and nothing on screen said how.",
+    "Eval judge heal: the box is drawn and judged half a metre past each mark, so a right landing on 7 or 8 m sits inside it instead of on its edge (goals unchanged: no off-balance distance falls in the added half metre).",
+    "Eval judge heal: problem 5 has 1 test throw (was 0): no earlier problem flies with flaps down, so the child could not learn that they need no clip.",
+    "Eval judge heal r3: problem 4 has 5 throws and problem 5 has 3 (were 3 and 1): the clip count depends on the flaps and a 7-year-old finds that only by throwing.",
+    "Eval judge heal r3: the five wing-width stops are drawn as grey dots along the tip path, so a width can be set on purpose.",
+    "Eval judge heal r3: the tail flaps and their label moved behind the wing (label left of the flaps), so the narrow wing edge and the tip handle no longer cross them."
+  ],
+  "problems": [
+    {
+      "params": {
+        "start": {
+          "span": 2,
+          "clips": 0,
+          "flaps": "flat"
+        },
+        "box": [
+          8,
+          9
+        ]
+      },
+      "ask": "Change the plane so it lands in the box.",
+      "goal": "Wings 4 or 5 wide and one clip on the nose to balance flat flaps: a balanced plane with wide wings glides 8 or 9 m.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tip",
+          "to": "#span-4"
+        },
+        {
+          "do": "drag",
+          "target": "#clip-0",
+          "to": "#nose"
+        },
+        {
+          "do": "click",
+          "target": "#throw"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tip",
+          "to": "#span-5"
+        },
+        {
+          "do": "click",
+          "target": "#throw"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": {
+          "span": 3,
+          "clips": 0,
+          "flaps": "flat"
+        },
+        "planeA": {
+          "span": 3,
+          "clips": 0,
+          "flaps": "flat"
+        },
+        "fair": "clips"
+      },
+      "ask": "Plane A has already flown. Does a clip on the nose help? Set up plane B and throw it to find out.",
+      "goal": "Plane B is plane A with only the nose clips changed, then thrown: a fair test changes one thing.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#clip-0",
+          "to": "#nose"
+        },
+        {
+          "do": "click",
+          "target": "#throw"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#clip-0",
+          "to": "#nose"
+        },
+        {
+          "do": "drag",
+          "target": "#tip",
+          "to": "#span-5"
+        },
+        {
+          "do": "click",
+          "target": "#throw"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": {
+          "span": 4,
+          "clips": 2,
+          "flaps": "flat"
+        },
+        "planeA": {
+          "span": 4,
+          "clips": 2,
+          "flaps": "flat"
+        },
+        "fair": "flaps"
+      },
+      "ask": "Plane A has already flown. Do the tail flaps change how far it goes? Set up plane B and throw it to find out.",
+      "goal": "Plane B is plane A with only the tail flaps changed, then thrown.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#flaps"
+        },
+        {
+          "do": "click",
+          "target": "#throw"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#flaps"
+        },
+        {
+          "do": "drag",
+          "target": "#tip",
+          "to": "#span-5"
+        },
+        {
+          "do": "click",
+          "target": "#throw"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": {
+          "span": 2,
+          "clips": 0,
+          "flaps": "up"
+        },
+        "box": [
+          7,
+          8
+        ],
+        "throws": 5,
+        "lockFlaps": true
+      },
+      "ask": "The tail flaps are stuck up. You have 5 throws. Make the plane land in the box.",
+      "goal": "Flaps up lift the nose, so it needs 2 clips to glide smoothly; with wings 3 or 4 wide it lands at 7 or 8 m.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#clip-0",
+          "to": "#nose"
+        },
+        {
+          "do": "drag",
+          "target": "#clip-0",
+          "to": "#nose"
+        },
+        {
+          "do": "drag",
+          "target": "#tip",
+          "to": "#span-3"
+        },
+        {
+          "do": "click",
+          "target": "#throw"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#clip-0",
+          "to": "#nose"
+        },
+        {
+          "do": "drag",
+          "target": "#tip",
+          "to": "#span-5"
+        },
+        {
+          "do": "click",
+          "target": "#throw"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": {
+          "span": 1,
+          "clips": 1,
+          "flaps": "down"
+        },
+        "box": [
+          6,
+          7
+        ],
+        "throws": 3,
+        "lockFlaps": true
+      },
+      "ask": "The tail flaps are stuck down. You have 3 test throws. Make the plane land in the box.",
+      "goal": "Flaps down push the nose down, so the plane needs no clip; wings 2 or 3 wide then glide 6 or 7 m. Three test throws let the child see the flaps-down dive and change the clips.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#nose"
+        },
+        {
+          "do": "drag",
+          "target": "#tip",
+          "to": "#span-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tip",
+          "to": "#span-3"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "experiment"
+    ],
+    "mechanism": "design, test and change one variable",
+    "grades": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "summary": "The learner changes a paper plane's wing width, nose clips and tail flaps and throws it down a hallway to land in a box, and sets up a fair test that changes one thing from a plane already thrown, which practises the design-test-improve cycle and controlling variables."
+  }
+}

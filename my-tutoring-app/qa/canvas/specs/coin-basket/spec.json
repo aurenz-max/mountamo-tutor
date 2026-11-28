@@ -1,0 +1,332 @@
+{
+ "id": "coin-basket",
+ "title": "Coin Basket",
+ "request": {
+  "topic": "Needs and wants with a limited amount of money",
+  "grade": "kindergarten",
+  "objective": "With a fixed number of coins, buy what is needed for a situation (a meal, a cold day, a storm, a hot trip) before anything that is only wanted, putting things back when the coins run out. (SS002-01-D, SS002-01-F, SS002-01-H, SS002-03-G, SS002-01-B)"
+ },
+ "from": "qa/curriculum-coverage/social-studies-k/audit.json family F12",
+ "program": "program.tsx",
+ "polish": [
+  "Eval heal 11-15: the Panel gets the house title and one how-to-operate caption (it had neither)."
+ ],
+ "problems": [
+  {
+   "params": {
+    "coins": 5,
+    "story": "buying lunch for the family",
+    "items": [
+     {
+      "id": "bread",
+      "pic": "🍞",
+      "name": "bread",
+      "price": 2,
+      "need": true
+     },
+     {
+      "id": "toy",
+      "pic": "🚗",
+      "name": "toy car",
+      "price": 3,
+      "need": false
+     },
+     {
+      "id": "milk",
+      "pic": "🥛",
+      "name": "milk",
+      "price": 2,
+      "need": true
+     },
+     {
+      "id": "lolly",
+      "pic": "🍭",
+      "name": "lollipop",
+      "price": 1,
+      "need": false
+     }
+    ]
+   },
+   "ask": "We need lunch for the family. Use your coins to shop.",
+   "goal": "Bread and milk are in the basket. A lollipop may join them with the coin that is left; the toy car first leaves too few coins for both foods.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#item-bread",
+     "to": "#basket"
+    },
+    {
+     "do": "drag",
+     "target": "#item-milk",
+     "to": "#basket"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#item-toy",
+     "to": "#basket"
+    },
+    {
+     "do": "drag",
+     "target": "#item-bread",
+     "to": "#basket"
+    },
+    {
+     "do": "drag",
+     "target": "#item-milk",
+     "to": "#basket"
+    }
+   ]
+  },
+  {
+   "params": {
+    "coins": 6,
+    "story": "a snowy, cold day; the child is going outside",
+    "items": [
+     {
+      "id": "sled",
+      "pic": "🛷",
+      "name": "sled",
+      "price": 3,
+      "need": false
+     },
+     {
+      "id": "coat",
+      "pic": "🧥",
+      "name": "warm coat",
+      "price": 3,
+      "need": true
+     },
+     {
+      "id": "balloon",
+      "pic": "🎈",
+      "name": "balloon",
+      "price": 1,
+      "need": false
+     },
+     {
+      "id": "mittens",
+      "pic": "🧤",
+      "name": "mittens",
+      "price": 2,
+      "need": true
+     }
+    ]
+   },
+   "ask": "It is snowing and very cold outside. Shop for what you need to go out.",
+   "goal": "The warm coat and the mittens are in the basket. The sled first leaves too few coins for the coat.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#item-coat",
+     "to": "#basket"
+    },
+    {
+     "do": "drag",
+     "target": "#item-mittens",
+     "to": "#basket"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#item-sled",
+     "to": "#basket"
+    },
+    {
+     "do": "drag",
+     "target": "#item-mittens",
+     "to": "#basket"
+    },
+    {
+     "do": "drag",
+     "target": "#item-coat",
+     "to": "#basket"
+    }
+   ]
+  },
+  {
+   "params": {
+    "coins": 5,
+    "story": "packing an emergency kit in case the lights go out in a storm",
+    "items": [
+     {
+      "id": "water",
+      "pic": "💧",
+      "name": "bottle of water",
+      "price": 2,
+      "need": true
+     },
+     {
+      "id": "game",
+      "pic": "🎮",
+      "name": "video game",
+      "price": 4,
+      "need": false
+     },
+     {
+      "id": "torch",
+      "pic": "🔦",
+      "name": "flashlight",
+      "price": 2,
+      "need": true
+     },
+     {
+      "id": "candy",
+      "pic": "🍬",
+      "name": "candy",
+      "price": 1,
+      "need": false
+     },
+     {
+      "id": "bandage",
+      "pic": "🩹",
+      "name": "bandages",
+      "price": 1,
+      "need": true
+     }
+    ]
+   },
+   "ask": "A big storm is coming. Fill an emergency kit with your coins.",
+   "goal": "Water, the flashlight and bandages are in the basket, which uses all five coins. Candy leaves too few coins for the bandages.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#item-water",
+     "to": "#basket"
+    },
+    {
+     "do": "drag",
+     "target": "#item-torch",
+     "to": "#basket"
+    },
+    {
+     "do": "drag",
+     "target": "#item-bandage",
+     "to": "#basket"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#item-water",
+     "to": "#basket"
+    },
+    {
+     "do": "drag",
+     "target": "#item-torch",
+     "to": "#basket"
+    },
+    {
+     "do": "drag",
+     "target": "#item-candy",
+     "to": "#basket"
+    },
+    {
+     "do": "drag",
+     "target": "#item-bandage",
+     "to": "#basket"
+    }
+   ]
+  },
+  {
+   "params": {
+    "coins": 7,
+    "story": "a hot, sunny day trip to the beach",
+    "items": [
+     {
+      "id": "ball",
+      "pic": "🏐",
+      "name": "beach ball",
+      "price": 2,
+      "need": false
+     },
+     {
+      "id": "hat",
+      "pic": "👒",
+      "name": "sun hat",
+      "price": 2,
+      "need": true
+     },
+     {
+      "id": "icecream",
+      "pic": "🍦",
+      "name": "ice cream",
+      "price": 1,
+      "need": false
+     },
+     {
+      "id": "water",
+      "pic": "💧",
+      "name": "bottle of water",
+      "price": 2,
+      "need": true
+     },
+     {
+      "id": "sunscreen",
+      "pic": "🧴",
+      "name": "sunscreen",
+      "price": 2,
+      "need": true
+     }
+    ]
+   },
+   "ask": "We are going to the beach on a hot, sunny day. Shop for the trip.",
+   "goal": "The sun hat, water and sunscreen are in the basket; with the one coin left the ice cream may join them. The beach ball first leaves too few coins for all three.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#item-hat",
+     "to": "#basket"
+    },
+    {
+     "do": "drag",
+     "target": "#item-water",
+     "to": "#basket"
+    },
+    {
+     "do": "drag",
+     "target": "#item-sunscreen",
+     "to": "#basket"
+    },
+    {
+     "do": "drag",
+     "target": "#item-icecream",
+     "to": "#basket"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#item-ball",
+     "to": "#basket"
+    },
+    {
+     "do": "drag",
+     "target": "#item-water",
+     "to": "#basket"
+    },
+    {
+     "do": "drag",
+     "target": "#item-hat",
+     "to": "#basket"
+    },
+    {
+     "do": "drag",
+     "target": "#item-sunscreen",
+     "to": "#basket"
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "subject": "SOCIAL_STUDIES",
+  "action": ["choose"],
+  "mechanism": "needs before wants on a budget",
+  "grades": [
+   "K"
+  ],
+  "summary": "The child shops with a few coins for a meal, a cold day, a storm kit or a beach trip, buying what the situation needs before what is only wanted and putting things back when the coins run out, which shows needs versus wants and choosing with limited money."
+ }
+}

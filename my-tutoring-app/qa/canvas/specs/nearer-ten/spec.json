@@ -1,0 +1,150 @@
+{
+  "id": "nearer-ten",
+  "title": "Nearer Ten",
+  "rule": "Rounding asks which ten the number is nearer: 37 is 3 away from 40 and 7 away from 30, so it rounds to 40. A number exactly halfway rounds up.",
+  "request": {
+    "topic": "Rounding to the nearest ten and hundred",
+    "grade": "grade 3",
+    "objective": "Round a whole number to the nearest ten or hundred by placing it on a number line between two tens (or hundreds) and naming the end it is nearer; a number exactly halfway rounds up (3.NBT.A.1)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md, wave 2).",
+    "Only the two ends of the line are written; the ticks between them carry no numbers, so the child counts steps to place the card.",
+    "The card snaps to the nearest tick. Only once it is on the line does an arc run from it to each end; the arcs carry no numbers.",
+    "The goal is the card on the number's own tick; the nearer ten is the spoken answer (halfway rounds up), computed from params.",
+    "The program computes and filters the misrules: dropping the ones (32 gives 30, the answer, so it is filtered); on the hundreds line, rounding to the ten first and then rounding that (349 to 350 to 400).",
+    "The halfway tick is drawn a little longer than the others, as on a ruler; on the hundreds line the tens ticks are longer than the ones ticks.",
+    "Eval 11-15: on the hundreds line one step is about 6px, too fine for a drag. A drop within 4 steps of the number now meets the goal if it is on the number's side of halfway (345-349 for 349; 350 is still refused). The tens lines still need the exact tick.",
+    "Eval 11-15: the scene no longer reports steps from each end (the arcs carry no numbers); it reports the tick the card sits on.",
+    "Eval heal 11-22 (judge round 1): the hundreds-line drop window widened from 4 to 8 steps on the number's own side of halfway (341-349 for 349, about 45px), so aim on 5.6px unlabelled ticks is not what Check judges; 350 is still refused."
+  ],
+  "problems": [
+    {
+      "params": {
+        "n": 32,
+        "lo": 30,
+        "place": 10
+      },
+      "ask": "Put 32 on the line. Which ten is it nearer?",
+      "goal": "The card is on 32, two steps from 30: 32 rounds to 30.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#token",
+          "to": "#tick-32"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#token",
+          "to": "#tick-38"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 37,
+        "lo": 30,
+        "place": 10
+      },
+      "ask": "Put 37 on the line. Which ten is it nearer?",
+      "goal": "The card is on 37, three steps from 40 and seven from 30: 37 rounds to 40.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#token",
+          "to": "#tick-37"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#token",
+          "to": "#tick-33"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 35,
+        "lo": 30,
+        "place": 10
+      },
+      "ask": "Put 35 on the line. Which ten does it round to?",
+      "goal": "The card is on 35, exactly halfway: a number halfway rounds up, to 40.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#token",
+          "to": "#tick-35"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#token",
+          "to": "#tick-36"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 96,
+        "lo": 90,
+        "place": 10
+      },
+      "ask": "Put 96 on the line. Which ten is it nearer?",
+      "goal": "The card is on 96, four steps from 100: 96 rounds to 100.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#token",
+          "to": "#tick-96"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#token",
+          "to": "#tick-94"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 349,
+        "lo": 300,
+        "place": 100
+      },
+      "ask": "Put 349 on the line. Round it to the nearest hundred.",
+      "goal": "The card is on 349 or within 8 steps of it on the 300 side of halfway (341-349): 349 is one step short of halfway, so it rounds to 300.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#token",
+          "to": "#tick-349"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#token",
+          "to": "#tick-350"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "round to the nearer ten",
+    "summary": "The learner places a number on a line between two tens and names the nearer one, which shows how rounding to the nearest ten works."
+  }
+}

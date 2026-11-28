@@ -1,0 +1,128 @@
+{
+  "id": "slope-two-points",
+  "title": "Slope as Rise over Run",
+  "request": {
+    "topic": "Slope of a line",
+    "grade": "grade 8",
+    "objective": "Make a line through two points with a given slope, and see slope as rise over run (8.EE.B.5)"
+  },
+  "serves": {
+    "subject": "MATHEMATICS",
+    "action": ["measure", "build"],
+    "mechanism": "slope as rise over run",
+    "grades": [
+      "7",
+      "8"
+    ],
+    "summary": "Slope as rise over run: the learner counts the rise and the run between two points on a coordinate grid and drags the points to build a line with a given slope (positive, whole-number, fractional and negative). Practises finding, calculating and constructing slope."
+  },
+  "from": "2026-11-10-12-13-slope-as-rise-over-run",
+  "program": "program.tsx",
+  "polish": [
+    "The line and the slope readout no longer turn green when the goal is met: the host gives the verdict.",
+    "The scene no longer reports isGoalMet.",
+    "showSlope param: problems 3 and 4 hide the computed slope, so the child works from the rise and the run."
+  ],
+  "problems": [
+    {
+      "params": {
+        "targetRise": 3,
+        "targetRun": 4,
+        "showSlope": true
+      },
+      "ask": "Move the pins so the line has a slope of 3/4.",
+      "goal": "The two pins are at different grid points and rise / run equals 3/4.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": 0,
+          "dy": -80
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": 60,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "params": {
+        "targetRise": 2,
+        "targetRun": 1,
+        "showSlope": true
+      },
+      "ask": "Move the pins so the line has a slope of 2.",
+      "goal": "The two pins are at different grid points and rise / run equals 2.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -132,
+          "dy": -129
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": 0,
+          "dy": -43
+        }
+      ]
+    },
+    {
+      "params": {
+        "targetRise": 1,
+        "targetRun": 2,
+        "showSlope": false
+      },
+      "ask": "Make a line with a slope of 1/2. The canvas no longer shows the slope: use the rise and the run.",
+      "goal": "The two pins are at different grid points and rise / run equals 1/2.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": 0,
+          "dy": -43
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -198,
+          "dy": -43
+        }
+      ]
+    },
+    {
+      "params": {
+        "targetRise": -2,
+        "targetRun": 3,
+        "showSlope": false
+      },
+      "ask": "Make a line with a slope of -2/3.",
+      "goal": "The two pins are at different grid points and rise / run equals -2/3.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -66,
+          "dy": 129
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pin-b",
+          "dx": -66,
+          "dy": -43
+        }
+      ]
+    }
+  ]
+}

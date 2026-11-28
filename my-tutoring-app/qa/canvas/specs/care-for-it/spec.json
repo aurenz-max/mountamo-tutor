@@ -1,0 +1,332 @@
+{
+  "id": "care-for-it",
+  "title": "Care For It",
+  "request": {
+    "topic": "Taking care of shared things and places, and saving water and energy",
+    "grade": "kindergarten",
+    "objective": "Find the things in a classroom, park or home that are not being cared for and fix each one: caps back on, things put where they go, litter in the right bin, water and lights off where nobody needs them, while leaving cared-for things alone. (SS001-01-B, SS001-02-A, SS001-02-G, SS001-05-A, SS002-01-E, SS001-01-E)"
+  },
+  "from": "qa/curriculum-coverage/social-studies-k/audit.json family F11",
+  "program": "program.tsx",
+  "polish": [
+    "TV moved up 40px so Grandma's head no longer touches it (problem 5)",
+    "Loose cap and lid drawn larger so a cap left off is visible beside the marker",
+    "Problem 4 starts with the fridge door already shut, so tapping every thing (all off) opens it: the child must judge each thing, not switch everything (canvas-eval tap-all, 11-15).",
+    "Eval heal 11-15: Panel title names the place (Our Classroom / Our Park / Our House) and one caption says how to work it (tap to change, drag to move only where something can be dragged), per the house look.",
+    "Eval heal 11-22: the kitchen wall is the same warm yellow as the living room when its light is on, so a lit kitchen reads as lit (problems 4-5); off still darkens it."
+  ],
+  "problems": [
+    {
+      "params": {
+        "place": "classroom",
+        "things": [
+          {
+            "id": "marker",
+            "state": "off"
+          },
+          {
+            "id": "glue",
+            "state": "on"
+          },
+          {
+            "id": "crayons",
+            "state": "out"
+          },
+          {
+            "id": "book",
+            "state": "home"
+          }
+        ]
+      },
+      "ask": "Take care of the things in our classroom.",
+      "goal": "The marker has its cap back on and the crayons are in the crayon box; the glue stick stays closed and the book stays on the shelf.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-marker"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-crayons",
+          "to": "#crayon-box"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-crayons",
+          "to": "#crayon-box"
+        }
+      ]
+    },
+    {
+      "params": {
+        "place": "classroom",
+        "things": [
+          {
+            "id": "marker",
+            "state": "on"
+          },
+          {
+            "id": "glue",
+            "state": "on"
+          },
+          {
+            "id": "paint",
+            "state": "off"
+          },
+          {
+            "id": "sink",
+            "state": "on"
+          },
+          {
+            "id": "crayons",
+            "state": "home"
+          },
+          {
+            "id": "book",
+            "state": "out"
+          }
+        ]
+      },
+      "ask": "Take care of our classroom after painting time.",
+      "goal": "The paint pot lid is on, the sink tap is off and the book is on the shelf; the marker and glue stay closed and the crayons stay in their box.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-paint"
+        },
+        {
+          "do": "click",
+          "target": "#thing-sink",
+          "shot": "tap-off"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-book",
+          "to": "#shelf"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-paint"
+        },
+        {
+          "do": "click",
+          "target": "#thing-marker"
+        },
+        {
+          "do": "click",
+          "target": "#thing-sink"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-book",
+          "to": "#shelf"
+        }
+      ]
+    },
+    {
+      "params": {
+        "place": "park",
+        "things": [
+          {
+            "id": "can",
+            "state": "out"
+          },
+          {
+            "id": "paper",
+            "state": "out"
+          },
+          {
+            "id": "peel",
+            "state": "out"
+          },
+          {
+            "id": "fountain",
+            "state": "on"
+          }
+        ]
+      },
+      "ask": "Help take care of our park.",
+      "goal": "The can and the newspaper are in the recycling bin, the banana peel is in the trash bin, and the water fountain is off.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-can",
+          "to": "#recycle"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-paper",
+          "to": "#recycle"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-peel",
+          "to": "#trash",
+          "shot": "sorted"
+        },
+        {
+          "do": "click",
+          "target": "#thing-fountain"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-can",
+          "to": "#trash"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-paper",
+          "to": "#trash"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-peel",
+          "to": "#trash"
+        },
+        {
+          "do": "click",
+          "target": "#thing-fountain"
+        }
+      ]
+    },
+    {
+      "params": {
+        "place": "home",
+        "people": [],
+        "things": [
+          {
+            "id": "tap",
+            "state": "on"
+          },
+          {
+            "id": "fridge",
+            "state": "off"
+          },
+          {
+            "id": "light-kitchen",
+            "state": "on"
+          },
+          {
+            "id": "light-living",
+            "state": "on"
+          },
+          {
+            "id": "tv",
+            "state": "on"
+          }
+        ]
+      },
+      "ask": "Everyone is going out to the park. Save water and energy before we go.",
+      "goal": "The tap is off, the fridge door is shut, both lights are off and the TV is off, because nobody is home to use them.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-tap"
+        },
+        {
+          "do": "click",
+          "target": "#thing-tv"
+        },
+        {
+          "do": "click",
+          "target": "#thing-light-kitchen"
+        },
+        {
+          "do": "click",
+          "target": "#thing-light-living"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-tv"
+        },
+        {
+          "do": "click",
+          "target": "#thing-light-kitchen"
+        },
+        {
+          "do": "click",
+          "target": "#thing-light-living"
+        }
+      ]
+    },
+    {
+      "params": {
+        "place": "home",
+        "people": [
+          "living"
+        ],
+        "things": [
+          {
+            "id": "tap",
+            "state": "on"
+          },
+          {
+            "id": "light-kitchen",
+            "state": "on"
+          },
+          {
+            "id": "light-living",
+            "state": "on"
+          },
+          {
+            "id": "tv",
+            "state": "on"
+          }
+        ]
+      },
+      "ask": "Grandma is reading. Save water and energy in our house.",
+      "goal": "The tap, the kitchen light and the TV are off; the living room light stays on because Grandma is reading there.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-tap"
+        },
+        {
+          "do": "click",
+          "target": "#thing-light-kitchen"
+        },
+        {
+          "do": "click",
+          "target": "#thing-tv"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-tap"
+        },
+        {
+          "do": "click",
+          "target": "#thing-light-kitchen"
+        },
+        {
+          "do": "click",
+          "target": "#thing-tv"
+        },
+        {
+          "do": "click",
+          "target": "#thing-light-living"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "caring for shared places",
+    "grades": [
+      "K"
+    ],
+    "summary": "The child finds what is not being cared for in a classroom, park or home and fixes it (caps on, things put away, litter in the recycling or trash bin, water and lights off where nobody needs them) while leaving cared-for things alone, which shows care for shared materials and places and saving water and energy."
+  }
+}

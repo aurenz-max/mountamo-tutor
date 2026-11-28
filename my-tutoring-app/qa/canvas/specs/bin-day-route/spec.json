@@ -1,0 +1,109 @@
+{
+  "id": "bin-day-route",
+  "title": "Bin Day Route",
+  "request": {
+    "topic": "Garbage trucks: planning the collection route",
+    "grade": "grade 2",
+    "objective": "Plan a route on a street grid that reaches every stop and the end within a set number of blocks, by counting blocks and choosing the order of stops."
+  },
+  "from": "written by Claude Code for the garbage truck interest topic",
+  "program": "program.tsx",
+  "polish": [],
+  "problems": [
+    {
+      "params": { "start": [0, 1], "dump": [4, 1], "bins": [[1, 1], [3, 0]], "fuel": 8, "closed": [] },
+      "ask": "Drive the truck to empty every bin, then finish at the dump.",
+      "goal": "The truck has driven over both bin corners and stands on the dump corner.",
+      "proof": [
+        { "do": "click", "target": "#n-1-1" },
+        { "do": "click", "target": "#n-2-1" },
+        { "do": "click", "target": "#n-3-1" },
+        { "do": "click", "target": "#n-3-0", "shot": "second-bin" },
+        { "do": "click", "target": "#n-4-0" },
+        { "do": "click", "target": "#n-4-1" }
+      ],
+      "miss": [
+        { "do": "click", "target": "#n-1-1" },
+        { "do": "click", "target": "#n-2-1" },
+        { "do": "click", "target": "#n-3-1" },
+        { "do": "click", "target": "#n-4-1" }
+      ]
+    },
+    {
+      "params": { "start": [1, 1], "dump": [4, 1], "bins": [[0, 1], [3, 1]], "fuel": 5, "closed": [] },
+      "ask": "Less fuel today. Empty both bins and get to the dump before the fuel runs out.",
+      "goal": "Both bins emptied and the truck at the dump on 5 blocks: the bin behind the truck is collected first.",
+      "proof": [
+        { "do": "click", "target": "#n-0-1" },
+        { "do": "click", "target": "#n-1-1" },
+        { "do": "click", "target": "#n-2-1" },
+        { "do": "click", "target": "#n-3-1" },
+        { "do": "click", "target": "#n-4-1" }
+      ],
+      "miss": [
+        { "do": "click", "target": "#n-2-1" },
+        { "do": "click", "target": "#n-3-1" },
+        { "do": "click", "target": "#n-2-1" },
+        { "do": "click", "target": "#n-1-1" },
+        { "do": "click", "target": "#n-0-1" }
+      ]
+    },
+    {
+      "params": { "start": [0, 1], "dump": [4, 1], "bins": [[2, 1], [3, 0]], "fuel": 8, "closed": [[1, 1, 2, 1]] },
+      "ask": "One street is closed for road work. Empty every bin and still reach the dump.",
+      "goal": "Both bins emptied and the truck at the dump in 8 blocks, going round the closed street by the short way.",
+      "proof": [
+        { "do": "click", "target": "#n-1-1" },
+        { "do": "click", "target": "#n-1-0" },
+        { "do": "click", "target": "#n-2-0" },
+        { "do": "click", "target": "#n-2-1", "shot": "round-the-road-work" },
+        { "do": "click", "target": "#n-3-1" },
+        { "do": "click", "target": "#n-3-0" },
+        { "do": "click", "target": "#n-4-0" },
+        { "do": "click", "target": "#n-4-1" }
+      ],
+      "miss": [
+        { "do": "click", "target": "#n-1-1" },
+        { "do": "click", "target": "#n-1-2" },
+        { "do": "click", "target": "#n-2-2" },
+        { "do": "click", "target": "#n-3-2" },
+        { "do": "click", "target": "#n-3-1" },
+        { "do": "click", "target": "#n-2-1" },
+        { "do": "click", "target": "#n-3-1" },
+        { "do": "click", "target": "#n-3-0" }
+      ]
+    },
+    {
+      "params": { "start": [2, 1], "dump": [4, 1], "bins": [[1, 1], [2, 0], [3, 2]], "fuel": 8, "closed": [] },
+      "ask": "Three bins all around the truck, and just enough fuel. Empty them all and end at the dump.",
+      "goal": "All three bins emptied and the truck at the dump in 8 blocks: the bins away from the dump come first.",
+      "proof": [
+        { "do": "click", "target": "#n-1-1" },
+        { "do": "click", "target": "#n-1-0" },
+        { "do": "click", "target": "#n-2-0", "shot": "two-bins-done" },
+        { "do": "click", "target": "#n-3-0" },
+        { "do": "click", "target": "#n-3-1" },
+        { "do": "click", "target": "#n-3-2" },
+        { "do": "click", "target": "#n-4-2" },
+        { "do": "click", "target": "#n-4-1" }
+      ],
+      "miss": [
+        { "do": "click", "target": "#n-2-2" },
+        { "do": "click", "target": "#n-3-2" },
+        { "do": "click", "target": "#n-3-1" },
+        { "do": "click", "target": "#n-3-0" },
+        { "do": "click", "target": "#n-2-0" },
+        { "do": "click", "target": "#n-1-0" },
+        { "do": "click", "target": "#n-1-1" },
+        { "do": "click", "target": "#n-2-1" }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "MATHEMATICS",
+    "action": ["build"],
+    "mechanism": "path length on a grid",
+    "grades": ["2", "3"],
+    "summary": "The learner drives a garbage truck corner by corner through a street grid to empty every bin and end at the dump on a set number of blocks, which shows counting the length of a path and choosing the order of stops that makes it shortest."
+  }
+}

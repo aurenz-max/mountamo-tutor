@@ -1,0 +1,440 @@
+{
+  "id": "map-maker",
+  "title": "Map Maker",
+  "request": {
+    "topic": "Making and reading simple maps with symbols and a legend",
+    "grade": "kindergarten",
+    "objective": "Turn a picture of a classroom or a town block into a map seen from above: put each legend symbol where its thing is in the picture, and read a finished map to find where a hidden thing is. (SS001-02-H, SS001-04-E, SS003-02-B, SS003-03-E)"
+  },
+  "from": "qa/curriculum-coverage/social-studies-k/audit.json family F07",
+  "program": "program.tsx",
+  "polish": [
+    "Problem 4: the star gets its own legend column (it overlapped the chair) and the ball starts there under it, not in a tray over the back wall",
+    "Eval heal 11-15: Panel title and one how-to caption (drag a symbol from the key onto the map / drag the ball into the picture), per the house look.",
+    "Eval heal 11-22 (judge): problems 1 and 3 on 3 columns, so the trash can and the park tree sit in a true middle (on 4 columns a tree drawn near the middle was refused one cell over)"
+  ],
+  "problems": [
+    {
+      "params": {
+        "task": "make",
+        "place": "room",
+        "legend": [
+          {
+            "kind": "plant",
+            "pic": "🪴",
+            "name": "plant",
+            "shape": "circle",
+            "color": "#22c55e"
+          },
+          {
+            "kind": "books",
+            "pic": "📚",
+            "name": "bookshelf",
+            "shape": "bar",
+            "color": "#3b82f6"
+          },
+          {
+            "kind": "bin",
+            "pic": "🗑️",
+            "name": "trash can",
+            "shape": "triangle",
+            "color": "#94a3b8"
+          }
+        ],
+        "things": [
+          {
+            "kind": "plant",
+            "c": 0,
+            "r": 0
+          },
+          {
+            "kind": "books",
+            "c": 2,
+            "r": 0
+          },
+          {
+            "kind": "bin",
+            "c": 1,
+            "r": 2
+          }
+        ],
+        "cols": 3
+      },
+      "ask": "Here is a picture of our classroom. Make a map of it with the symbols.",
+      "goal": "The plant symbol is at the back on the left, the bookshelf symbol at the back on the right and the trash can symbol at the front in the middle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#legend-plant",
+          "to": "#cell-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-books",
+          "to": "#cell-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-bin",
+          "to": "#cell-1-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#legend-plant",
+          "to": "#cell-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-books",
+          "to": "#cell-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-bin",
+          "to": "#cell-2-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "make",
+        "place": "room",
+        "legend": [
+          {
+            "kind": "plant",
+            "pic": "🪴",
+            "name": "plant",
+            "shape": "circle",
+            "color": "#22c55e"
+          },
+          {
+            "kind": "books",
+            "pic": "📚",
+            "name": "bookshelf",
+            "shape": "bar",
+            "color": "#3b82f6"
+          },
+          {
+            "kind": "bin",
+            "pic": "🗑️",
+            "name": "trash can",
+            "shape": "triangle",
+            "color": "#94a3b8"
+          },
+          {
+            "kind": "chair",
+            "pic": "🪑",
+            "name": "chair",
+            "shape": "square",
+            "color": "#f97316"
+          },
+          {
+            "kind": "computer",
+            "pic": "🖥️",
+            "name": "computer",
+            "shape": "diamond",
+            "color": "#a855f7"
+          }
+        ],
+        "things": [
+          {
+            "kind": "computer",
+            "c": 0,
+            "r": 0
+          },
+          {
+            "kind": "books",
+            "c": 3,
+            "r": 0
+          },
+          {
+            "kind": "chair",
+            "c": 1,
+            "r": 1
+          },
+          {
+            "kind": "chair",
+            "c": 2,
+            "r": 1
+          },
+          {
+            "kind": "plant",
+            "c": 0,
+            "r": 2
+          }
+        ]
+      },
+      "ask": "This classroom has more things in it. Make a map of it with the symbols.",
+      "goal": "Five symbols, each in its thing's place: computer back left, bookshelf back right, two chairs in the middle, plant front left. The trash can symbol is not used.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#legend-computer",
+          "to": "#cell-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-books",
+          "to": "#cell-3-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-chair",
+          "to": "#cell-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-chair",
+          "to": "#cell-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-plant",
+          "to": "#cell-0-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#legend-computer",
+          "to": "#cell-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-books",
+          "to": "#cell-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-chair",
+          "to": "#cell-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-chair",
+          "to": "#cell-3-2"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-plant",
+          "to": "#cell-0-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "make",
+        "place": "block",
+        "legend": [
+          {
+            "kind": "school",
+            "pic": "🏫",
+            "name": "school",
+            "shape": "square",
+            "color": "#f97316"
+          },
+          {
+            "kind": "library",
+            "pic": "🏛️",
+            "name": "library",
+            "shape": "bar",
+            "color": "#3b82f6"
+          },
+          {
+            "kind": "park",
+            "pic": "🌳",
+            "name": "park tree",
+            "shape": "circle",
+            "color": "#16a34a"
+          },
+          {
+            "kind": "pond",
+            "pic": "💧",
+            "name": "pond",
+            "shape": "diamond",
+            "color": "#38bdf8"
+          },
+          {
+            "kind": "fire",
+            "pic": "🚒",
+            "name": "fire station",
+            "shape": "cross",
+            "color": "#ef4444"
+          }
+        ],
+        "things": [
+          {
+            "kind": "school",
+            "c": 0,
+            "r": 0
+          },
+          {
+            "kind": "library",
+            "c": 2,
+            "r": 0
+          },
+          {
+            "kind": "park",
+            "c": 1,
+            "r": 1
+          },
+          {
+            "kind": "pond",
+            "c": 0,
+            "r": 2
+          },
+          {
+            "kind": "fire",
+            "c": 2,
+            "r": 2
+          }
+        ],
+        "cols": 3
+      },
+      "ask": "Here is a picture of a town block. Make a map of it with the symbols.",
+      "goal": "School back left, library back right, park tree in the middle, pond front left, fire station front right, each with its own symbol.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#legend-school",
+          "to": "#cell-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-library",
+          "to": "#cell-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-park",
+          "to": "#cell-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-pond",
+          "to": "#cell-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-fire",
+          "to": "#cell-2-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#legend-school",
+          "to": "#cell-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-library",
+          "to": "#cell-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-park",
+          "to": "#cell-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-pond",
+          "to": "#cell-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-fire",
+          "to": "#cell-2-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "read",
+        "place": "room",
+        "legend": [
+          {
+            "kind": "plant",
+            "pic": "🪴",
+            "name": "plant",
+            "shape": "circle",
+            "color": "#22c55e"
+          },
+          {
+            "kind": "books",
+            "pic": "📚",
+            "name": "bookshelf",
+            "shape": "bar",
+            "color": "#3b82f6"
+          },
+          {
+            "kind": "bin",
+            "pic": "🗑️",
+            "name": "trash can",
+            "shape": "triangle",
+            "color": "#94a3b8"
+          },
+          {
+            "kind": "chair",
+            "pic": "🪑",
+            "name": "chair",
+            "shape": "square",
+            "color": "#f97316"
+          }
+        ],
+        "things": [
+          {
+            "kind": "plant",
+            "c": 0,
+            "r": 0
+          },
+          {
+            "kind": "books",
+            "c": 3,
+            "r": 0
+          },
+          {
+            "kind": "chair",
+            "c": 1,
+            "r": 1
+          }
+        ],
+        "hidden": {
+          "pic": "⚽",
+          "name": "ball",
+          "c": 3,
+          "r": 2
+        }
+      },
+      "ask": "The map shows where the ball is hiding. Put the ball in the picture where the map says.",
+      "goal": "The ball is at the front on the right of the classroom picture, where the star is on the map.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hidden-thing",
+          "to": "#spot-3-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hidden-thing",
+          "to": "#spot-0-2"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "place"
+    ],
+    "mechanism": "map symbols and a view from above",
+    "grades": [
+      "K"
+    ],
+    "summary": "The child makes a map seen from above of a pictured classroom or town block by putting each legend symbol where its thing is, and reads a finished map to put a hidden thing in the right place in the picture, which shows making and reading simple maps with symbols and a legend."
+  }
+}

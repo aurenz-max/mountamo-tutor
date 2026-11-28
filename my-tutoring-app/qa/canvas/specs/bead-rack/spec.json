@@ -1,0 +1,177 @@
+{
+  "id": "bead-rack",
+  "title": "Bead Rack",
+  "request": {
+    "topic": "Numbers to 20 on a bead rack, by fives and tens",
+    "grade": "grade 1",
+    "objective": "Show numbers to 20 on a two-row bead rack in as few pushes as possible by using its fives and tens, and make a ten from two rows without changing the total."
+  },
+  "from": "hopper",
+  "program": "program.tsx",
+  "polish": [
+    "Widened the wire gap (bead spacing 46 to 44, wire 60-620) so the slid group and the rest read as two groups; the card rack widened to match.",
+    "Eval heal: asks for problems 3 and 4 shortened to 18 and 17 words (were 25 and 22) for the K-1 reading budget; the task and limits are unchanged.",
+    "Judge heal 11-22: problem 3 keeps the number card up (showCard true), so a K child regroups 8 and 7 into ten and five against a number they can see instead of one they must count and hold; the ask names the card.",
+    "Judge heal 11-22: problem 4 flashes the picture card for 5 s (was 2.5 s) and draws its beads at radius 10 on a wider card (were radius 7), so a K child can see the fives and count the rest before it turns over."
+  ],
+  "problems": [
+    {
+      "params": {
+        "target": 7,
+        "pushLimit": 1,
+        "showCard": true
+      },
+      "ask": "Show this number on the rack with one push.",
+      "goal": "The rack shows 7 beads on the left after one push: the top row's 5 red and 2 white slid over together.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bead-0-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bead-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#bead-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#bead-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#bead-0-3"
+        },
+        {
+          "do": "click",
+          "target": "#bead-0-4"
+        },
+        {
+          "do": "click",
+          "target": "#bead-0-5"
+        },
+        {
+          "do": "click",
+          "target": "#bead-0-6"
+        }
+      ]
+    },
+    {
+      "params": {
+        "target": 13,
+        "pushLimit": 2,
+        "showCard": true
+      },
+      "ask": "Show this number on the rack with no more than two pushes.",
+      "goal": "The two rows together show 13 on the left, in at most two pushes (a full ten and 3, or any two-row split such as 5 and 8). The miss reads the digits: 1 on top and 3 below.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bead-0-9"
+        },
+        {
+          "do": "click",
+          "target": "#bead-1-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bead-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#bead-1-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "target": 15,
+        "pushLimit": 2,
+        "start": [
+          8,
+          7
+        ],
+        "topTen": true,
+        "showCard": true
+      },
+      "ask": "Make the top row a full ten. Keep this number on the rack. Two pushes at most.",
+      "goal": "Top row 10 and bottom row 5 (still 15 in all), in at most two pushes: two beads go back on the bottom and two more slide over on top. The miss fills the top row and leaves the bottom alone, making 17.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bead-1-5"
+        },
+        {
+          "do": "click",
+          "target": "#bead-0-9"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bead-0-9"
+        }
+      ]
+    },
+    {
+      "params": {
+        "target": 13,
+        "pushLimit": 2,
+        "showCard": false,
+        "flashMs": 5000,
+        "flashRows": [
+          7,
+          6
+        ]
+      },
+      "ask": "Look at the card before it turns over. Show the same number with two pushes at most.",
+      "goal": "The card shows 7 on top and 6 below for 2.5 seconds, then turns over; the rack must show 13 in all in at most two pushes. The miss is one bead short on the bottom row (12), a miscount of the whites.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 5300
+        },
+        {
+          "do": "click",
+          "target": "#bead-0-6"
+        },
+        {
+          "do": "click",
+          "target": "#bead-1-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 5300
+        },
+        {
+          "do": "click",
+          "target": "#bead-0-6"
+        },
+        {
+          "do": "click",
+          "target": "#bead-1-4"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "groups of five and ten",
+    "grades": [
+      "K",
+      "1"
+    ],
+    "summary": "The learner shows numbers to 20 on a two-row bead rack in as few pushes as possible, using its groups of five and ten instead of counting by ones, and moves beads between rows to make a ten while keeping the total."
+  }
+}

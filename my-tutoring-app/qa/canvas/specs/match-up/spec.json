@@ -1,0 +1,375 @@
+{
+  "id": "match-up",
+  "title": "Match Up",
+  "rule": "Match the two groups one to one: the group with some left over, with no partner, has more. If none is left over, they are the same. Bigger things or a longer row do not make more.",
+  "request": {
+    "topic": "Comparing two groups by matching one to one",
+    "grade": "kindergarten",
+    "objective": "Tie each thing in one group to one thing in the other group, then say which group has more, or that they are the same, from what is left over; how many more is how many are left over (K.CC.C.6)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). Principle 7 redesign of the record: the record's 'first, second or same' over two drawn groups can be answered by eye. Here the child ties strings one to one (each thing holds at most one string; a new string replaces the old one, dragging a tied thing onto nothing unties it), and the goal is every possible match drawn: as many strings as the smaller group.",
+    "The picture is built to mislead the eye: on every 'which' problem the group with fewer things has the bigger things or the longer row, so the misrule (bigger or longer is more) gives a different answer from the key. Only the matching shows which group has some left over.",
+    "Check carries the matching (every possible one-to-one string, the method of K.CC.C.6); speech carries the rule (which group has more, or the same; on the last problem how many more). The ask names the group words as choices, so the said answer is computed by the program: the group with more, else 'same'; the misrule is the bigger-things group, or the longer-row group when sizes match, filtered when it equals the key.",
+    "No count, no number and no verdict colour is printed. A tied thing's disc turns a little lighter, the same for every tied thing whether or not the goal is met, so the child can see which ones still have no partner (that is the child's own work, not the key). The scene names each row's look (big or small, close together or spread apart) and the strings tied, never how many are in a group or left over.",
+    "Problems (record order kept except the minimal pair, written as 6 v 6 then 6 v 7 shown as 7 v 6, so the pair differs only in one more fish and the group with more moves to the top row): 4 big dogs in a long row v 6 small bones (key bones, misrule dogs); 5 apples spread far apart v 5 worms close together, all small (key same, misrule apples: the longer row); 7 small fish v 6 big boats (key fish, top row, misrule boats); 6 small fish v 6 big boats (key same, misrule boats); transfer: 5 big leaves spread out v 8 small ladybugs, how many more ladybugs (key 3, misrules 8: counted every ladybug, and 5: counted the leaves).",
+    "Each miss is the child holding the misrule: strings tied only straight down where things line up, so the ends of the long or big row look left over and the goal (every possible match) is unmet.",
+    "What the picture leaves out: real matching is often by sharing out one at a time; here any thing can be tied to any thing, in any order, and nothing is counted on screen."
+  ],
+  "problems": [
+    {
+      "params": {
+        "top": {
+          "pic": "🐕",
+          "name": "dogs",
+          "one": "dog",
+          "n": 4,
+          "size": "big",
+          "gap": 150
+        },
+        "bottom": {
+          "pic": "🦴",
+          "name": "bones",
+          "one": "bone",
+          "n": 6,
+          "size": "small",
+          "gap": 58
+        },
+        "ask": "which"
+      },
+      "ask": "Tie each dog to a bone with a string. Which are more: the dogs or the bones? Or are they the same?",
+      "goal": "4 strings, each dog tied to its own bone; 2 bones are left over, so the bones are more.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#top-0",
+          "to": "#bottom-0"
+        },
+        {
+          "do": "drag",
+          "target": "#top-1",
+          "to": "#bottom-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bottom-2",
+          "to": "#top-2"
+        },
+        {
+          "do": "drag",
+          "target": "#top-3",
+          "to": "#bottom-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#top-1",
+          "to": "#bottom-1"
+        },
+        {
+          "do": "drag",
+          "target": "#top-2",
+          "to": "#bottom-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "top": {
+          "pic": "🍎",
+          "name": "apples",
+          "one": "apple",
+          "n": 5,
+          "size": "small",
+          "gap": 125
+        },
+        "bottom": {
+          "pic": "🐛",
+          "name": "worms",
+          "one": "worm",
+          "n": 5,
+          "size": "small",
+          "gap": 58
+        },
+        "ask": "which"
+      },
+      "ask": "Tie each worm to an apple with a string. Which are more: the apples or the worms? Or are they the same?",
+      "goal": "5 strings, each apple tied to its own worm; none is left over, so they are the same.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bottom-0",
+          "to": "#top-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bottom-1",
+          "to": "#top-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bottom-2",
+          "to": "#top-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bottom-3",
+          "to": "#top-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bottom-4",
+          "to": "#top-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#top-1",
+          "to": "#bottom-0"
+        },
+        {
+          "do": "drag",
+          "target": "#top-2",
+          "to": "#bottom-2"
+        },
+        {
+          "do": "drag",
+          "target": "#top-3",
+          "to": "#bottom-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "top": {
+          "pic": "🐟",
+          "name": "fish",
+          "one": "fish",
+          "n": 6,
+          "size": "small",
+          "gap": 58
+        },
+        "bottom": {
+          "pic": "⛵",
+          "name": "boats",
+          "one": "boat",
+          "n": 6,
+          "size": "big",
+          "gap": 108
+        },
+        "ask": "which"
+      },
+      "ask": "Tie each fish to a boat with a string. Which are more: the fish or the boats? Or are they the same?",
+      "goal": "6 strings, each fish tied to its own boat; none is left over, so they are the same.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#top-0",
+          "to": "#bottom-0"
+        },
+        {
+          "do": "drag",
+          "target": "#top-1",
+          "to": "#bottom-1"
+        },
+        {
+          "do": "drag",
+          "target": "#top-2",
+          "to": "#bottom-2",
+          "shot": "three-tied"
+        },
+        {
+          "do": "drag",
+          "target": "#top-3",
+          "to": "#bottom-3"
+        },
+        {
+          "do": "drag",
+          "target": "#top-4",
+          "to": "#bottom-4"
+        },
+        {
+          "do": "drag",
+          "target": "#top-5",
+          "to": "#bottom-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#top-0",
+          "to": "#bottom-1"
+        },
+        {
+          "do": "drag",
+          "target": "#top-2",
+          "to": "#bottom-2"
+        },
+        {
+          "do": "drag",
+          "target": "#top-4",
+          "to": "#bottom-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "top": {
+          "pic": "🐟",
+          "name": "fish",
+          "one": "fish",
+          "n": 7,
+          "size": "small",
+          "gap": 58
+        },
+        "bottom": {
+          "pic": "⛵",
+          "name": "boats",
+          "one": "boat",
+          "n": 6,
+          "size": "big",
+          "gap": 108
+        },
+        "ask": "which"
+      },
+      "ask": "Tie each boat to a fish with a string. Which are more: the fish or the boats? Or are they the same?",
+      "goal": "6 strings, each boat tied to its own fish; 1 fish is left over, so the fish are more.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bottom-0",
+          "to": "#top-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bottom-1",
+          "to": "#top-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bottom-2",
+          "to": "#top-1",
+          "shot": "three-tied"
+        },
+        {
+          "do": "drag",
+          "target": "#bottom-3",
+          "to": "#top-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bottom-4",
+          "to": "#top-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bottom-5",
+          "to": "#top-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#top-0",
+          "to": "#bottom-1"
+        },
+        {
+          "do": "drag",
+          "target": "#top-2",
+          "to": "#bottom-2"
+        },
+        {
+          "do": "drag",
+          "target": "#top-4",
+          "to": "#bottom-3"
+        },
+        {
+          "do": "drag",
+          "target": "#top-6",
+          "to": "#bottom-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "top": {
+          "pic": "🍃",
+          "name": "leaves",
+          "one": "leaf",
+          "n": 5,
+          "size": "big",
+          "gap": 130
+        },
+        "bottom": {
+          "pic": "🐞",
+          "name": "ladybugs",
+          "one": "ladybug",
+          "n": 8,
+          "size": "small",
+          "gap": 58
+        },
+        "ask": "howMany"
+      },
+      "ask": "Tie each leaf to a ladybug with a string. How many more ladybugs are there than leaves?",
+      "goal": "5 strings, each leaf tied to its own ladybug; 3 ladybugs are left over, so there are 3 more ladybugs.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#top-0",
+          "to": "#bottom-0"
+        },
+        {
+          "do": "drag",
+          "target": "#top-1",
+          "to": "#bottom-2"
+        },
+        {
+          "do": "drag",
+          "target": "#top-2",
+          "to": "#bottom-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bottom-5",
+          "to": "#top-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bottom-7",
+          "to": "#top-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#top-1",
+          "to": "#bottom-1"
+        },
+        {
+          "do": "drag",
+          "target": "#top-2",
+          "to": "#bottom-3"
+        },
+        {
+          "do": "drag",
+          "target": "#top-3",
+          "to": "#bottom-6"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "one-to-one matching shows which is more",
+    "summary": "The learner ties each thing in one group to a thing in another group, which shows that the group with some left over has more."
+  }
+}

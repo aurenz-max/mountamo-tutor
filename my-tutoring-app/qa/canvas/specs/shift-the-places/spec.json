@@ -1,0 +1,144 @@
+{
+  "id": "shift-the-places",
+  "title": "Place Chart",
+  "rule": "Multiplying by ten moves every digit one place to the left; dividing by ten moves every digit one place to the right. 2.5 times 10 is 25, not 2.50.",
+  "request": {
+    "topic": "Multiplying and dividing by 10 and 100 moves the digits",
+    "grade": "grade 5",
+    "objective": "Recognise that multiplying by ten moves every digit one place to the left and dividing by ten moves every digit one place to the right, with the decimal point fixed: slide a number's digit tiles on a place-value chart to show the product or quotient and say the new number (4.NBT.A.1, 5.NBT.A.2)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 2, shift-the-places): the child moves the digits, the thing the rule is about; the decimal point never moves.",
+    "The child cannot add a tile. A 0 is drawn only where it holds a place between the last digit and the point or between the point and the first digit, so 'add a zero' is not an action the chart offers.",
+    "The chart runs thousands to thousandths on every problem so the wrong-way attempt can be played on each (2500, 0.025, 0.034).",
+    "The program computes the misrules and drops any equal in amount to the key: 'add a zero' (agrees on 25 x 10, so not named there), moving the wrong way, and on times 100 moving only one place.",
+    "An arrow dims and does nothing when the digits would leave the chart. Column headers are place names only; no number is printed apart from the tiles.",
+    "Eval 11-15: the asks no longer say how (\"by moving the digits\" removed); the caption says how to operate the chart.",
+    "Eval 11-15: the add-a-zero misrule now says that a zero after the point leaves the number the same (0.25 times 10 said 0.250).",
+    "Eval 11-15: the arrows moved apart so the word move no longer touches them."
+  ],
+  "problems": [
+    {
+      "params": {
+        "start": "25",
+        "op": "times",
+        "places": 1
+      },
+      "ask": "Multiply 25 by 10. What number do you get?",
+      "goal": "The tiles show 250: every digit moved one place to the left, and a 0 holds the ones place.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#shift-left"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#shift-right"
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": "2.5",
+        "op": "times",
+        "places": 1
+      },
+      "ask": "Multiply 2.5 by 10. What number do you get?",
+      "goal": "The tiles show 25: every digit moved one place to the left, not 2.50.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#shift-left"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#shift-right"
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": "0.25",
+        "op": "times",
+        "places": 1
+      },
+      "ask": "Multiply 0.25 by 10. What number do you get?",
+      "goal": "The tiles show 2.5: every digit moved one place to the left.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#shift-left"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#shift-right"
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": "250",
+        "op": "divide",
+        "places": 1
+      },
+      "ask": "Divide 250 by 10. What number do you get?",
+      "goal": "The tiles show 25: every digit moved one place to the right.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#shift-right"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#shift-left"
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": "3.4",
+        "op": "times",
+        "places": 2
+      },
+      "ask": "Multiply 3.4 by 100. What number do you get?",
+      "goal": "The tiles show 340: every digit moved two places to the left, one for each ten.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#shift-left",
+          "shot": "one-place"
+        },
+        {
+          "do": "click",
+          "target": "#shift-left"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#shift-left"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "5"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "times ten moves each digit one place",
+    "summary": "The learner slides digit tiles across a place-value chart to multiply or divide by 10 and 100, which shows that every digit moves one place while the decimal point stays fixed."
+  }
+}

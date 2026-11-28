@@ -1,0 +1,496 @@
+{
+  "id": "egg-orders",
+  "title": "Egg Orders",
+  "request": {
+    "topic": "Tens and ones in a two-digit number",
+    "grade": "grade 1",
+    "objective": "Use the tens and ones of a written two-digit number to make that amount, and tell which written number names a set of tens and ones."
+  },
+  "program": "program.tsx",
+  "practice": {
+    "bloom": "apply",
+    "knows": "a teen number is ten ones and some more ones, and in a two-digit number the left digit counts tens"
+  },
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "tens and ones in a written number",
+    "summary": "The learner packs a van with cartons of ten and loose eggs to match a written two-digit number, then picks the written number for a packed van, where the order of the digits decides the amount."
+  },
+  "polish": [
+    "From hopper entry egg-orders (apply-math-K-1). Only 9 loose eggs are on the shelf, so no order from 10 up can be packed by ones.",
+    "The entry's two-slip problem (13 and 31 on one van) is one slip of 31 that follows 13: the reversed-digit load is its miss, and a van holding two orders at once would be an addition task.",
+    "A carton's lid shows 10. The help on the pick problem opens the cartons so the ten eggs are in view.",
+    "Levers: every numeral-only problem has a help that adds the picture of the order to the slip (same load), and a simplify with a smaller order.",
+    "Problem 6 is an explain item: Mo holds the reversal (41 and 14 are the same order).",
+    "Eval heal 11-23: on the pick problem a chosen slip moves from the list to its place, so its number is drawn once (bar 9); a tap on the place puts it back.",
+    "Judge 11-23: P2-4 gain a second help that opens the cartons, since nothing tied the box marked 10 to a row of ten eggs; the P4 simplify keeps the picture the help showed; the explain item is scored none/tempting (no picture, the reversal case).",
+    "Judge 11-23, not done: P5 as digit tiles placed on a blank slip, and a second van bay on the explain item so 41 and 14 can be seen together."
+  ],
+  "problems": [
+    {
+      "params": {
+        "order": 14,
+        "showPicture": true
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "The slip shows an order of eggs. Pack the van with this order.",
+      "goal": "The van holds 1 carton and 4 loose eggs. The slip shows the numeral and a picture: one full row of ten and four more.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#carton-0"
+        },
+        {
+          "do": "click",
+          "target": "#egg-0"
+        },
+        {
+          "do": "click",
+          "target": "#egg-1"
+        },
+        {
+          "do": "click",
+          "target": "#egg-2"
+        },
+        {
+          "do": "click",
+          "target": "#egg-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#egg-0"
+        },
+        {
+          "do": "click",
+          "target": "#egg-1"
+        },
+        {
+          "do": "click",
+          "target": "#egg-2"
+        },
+        {
+          "do": "click",
+          "target": "#egg-3"
+        },
+        {
+          "do": "click",
+          "target": "#egg-4"
+        },
+        {
+          "do": "click",
+          "target": "#egg-5"
+        },
+        {
+          "do": "click",
+          "target": "#egg-6"
+        },
+        {
+          "do": "click",
+          "target": "#egg-7"
+        },
+        {
+          "do": "click",
+          "target": "#egg-8"
+        }
+      ],
+      "missIdea": "packs loose eggs only, copying the picture one egg at a time, and runs out at 9"
+    },
+    {
+      "params": {
+        "order": 13
+      },
+      "demand": {
+        "support": "none",
+        "case": "familiar"
+      },
+      "ask": "Pack the van with this order.",
+      "goal": "The van holds 1 carton and 3 loose eggs. The slip shows the numeral only.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#carton-0"
+        },
+        {
+          "do": "click",
+          "target": "#egg-0"
+        },
+        {
+          "do": "click",
+          "target": "#egg-1"
+        },
+        {
+          "do": "click",
+          "target": "#egg-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#carton-0"
+        },
+        {
+          "do": "click",
+          "target": "#carton-1"
+        },
+        {
+          "do": "click",
+          "target": "#carton-2"
+        },
+        {
+          "do": "click",
+          "target": "#egg-0"
+        }
+      ],
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner packs the digits the wrong way round",
+          "says": "The slip now shows a picture of the eggs in this order.",
+          "params": {
+            "showPicture": true
+          }
+        },
+        {
+          "kind": "help",
+          "when": "the learner runs out of loose eggs, or does not use a carton",
+          "says": "The cartons are open now, so you can see the eggs inside each one.",
+          "params": {
+            "openCartons": true
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the picture did not help",
+          "says": "Here is a smaller order, with its picture.",
+          "params": {
+            "order": 11,
+            "showPicture": true
+          },
+          "demand": {
+            "support": "shown",
+            "case": "familiar"
+          },
+          "ask": "Pack the van with this smaller order.",
+          "goal": "The van holds 1 carton and 1 loose egg.",
+          "proof": [
+            {
+              "do": "click",
+              "target": "#carton-0"
+            },
+            {
+              "do": "click",
+              "target": "#egg-0"
+            }
+          ],
+          "miss": [
+            {
+              "do": "click",
+              "target": "#egg-0"
+            },
+            {
+              "do": "click",
+              "target": "#egg-1"
+            }
+          ]
+        }
+      ],
+      "missIdea": "packs 31: 3 cartons and 1 egg, the digits the wrong way round"
+    },
+    {
+      "params": {
+        "order": 20
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "A new order. Pack the van.",
+      "goal": "The van holds 2 cartons and no loose eggs: the order has no ones.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#carton-0"
+        },
+        {
+          "do": "click",
+          "target": "#carton-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#egg-0"
+        },
+        {
+          "do": "click",
+          "target": "#egg-1"
+        }
+      ],
+      "missIdea": "reads the 2 as two eggs and the 0 as nothing",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner packs loose eggs for this order",
+          "says": "The slip now shows a picture of the eggs in this order.",
+          "params": {
+            "showPicture": true
+          }
+        },
+        {
+          "kind": "help",
+          "when": "the learner runs out of loose eggs, or does not use a carton",
+          "says": "The cartons are open now, so you can see the eggs inside each one.",
+          "params": {
+            "openCartons": true
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the picture did not help",
+          "says": "Here is a smaller order, with its picture.",
+          "params": {
+            "order": 10,
+            "showPicture": true
+          },
+          "demand": {
+            "support": "shown",
+            "case": "varied"
+          },
+          "ask": "Pack the van with this smaller order.",
+          "goal": "The van holds 1 carton and no loose eggs.",
+          "proof": [
+            {
+              "do": "click",
+              "target": "#carton-0"
+            }
+          ],
+          "miss": [
+            {
+              "do": "click",
+              "target": "#egg-0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": 31
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Here is the next order. Pack the van.",
+      "goal": "The van holds 3 cartons and 1 loose egg. It has the digits of 13, so packing 1 carton and 3 eggs again is the tempting rule.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#carton-0"
+        },
+        {
+          "do": "click",
+          "target": "#carton-1"
+        },
+        {
+          "do": "click",
+          "target": "#carton-2"
+        },
+        {
+          "do": "click",
+          "target": "#egg-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#carton-0"
+        },
+        {
+          "do": "click",
+          "target": "#egg-0"
+        },
+        {
+          "do": "click",
+          "target": "#egg-1"
+        },
+        {
+          "do": "click",
+          "target": "#egg-2"
+        }
+      ],
+      "missIdea": "packs 13: the same digits, in the other order",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner packs 1 carton and 3 eggs",
+          "says": "The slip now shows a picture of the eggs in this order.",
+          "params": {
+            "showPicture": true
+          }
+        },
+        {
+          "kind": "help",
+          "when": "the learner runs out of loose eggs, or does not use a carton",
+          "says": "The cartons are open now, so you can see the eggs inside each one.",
+          "params": {
+            "openCartons": true
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the picture did not help",
+          "says": "Here is a smaller order, with its picture.",
+          "params": {
+            "order": 21,
+            "showPicture": true
+          },
+          "demand": {
+            "support": "shown",
+            "case": "familiar"
+          },
+          "ask": "Pack the van with this smaller order.",
+          "goal": "The van holds 2 cartons and 1 loose egg.",
+          "proof": [
+            {
+              "do": "click",
+              "target": "#carton-0"
+            },
+            {
+              "do": "click",
+              "target": "#carton-1"
+            },
+            {
+              "do": "click",
+              "target": "#egg-0"
+            }
+          ],
+          "miss": [
+            {
+              "do": "click",
+              "target": "#carton-0"
+            },
+            {
+              "do": "click",
+              "target": "#egg-0"
+            },
+            {
+              "do": "click",
+              "target": "#egg-1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "pick",
+        "load": {
+          "cartons": 2,
+          "eggs": 6
+        },
+        "slips": [
+          26,
+          62,
+          8,
+          206
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "reversed"
+      },
+      "ask": "This van is already packed. Tap the slip that goes with it.",
+      "goal": "The slip picked is 26. The task runs backwards, from the load to the written number.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#slip-26"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#slip-62"
+        }
+      ],
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner picks 62, 8 or 206",
+          "says": "The cartons are open now, so you can see the eggs inside each one.",
+          "params": {
+            "openCartons": true
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the open cartons did not help",
+          "says": "Here is a smaller van, with the cartons open.",
+          "params": {
+            "load": {
+              "cartons": 1,
+              "eggs": 2
+            },
+            "slips": [
+              12,
+              21,
+              3
+            ],
+            "openCartons": true
+          },
+          "demand": {
+            "support": "shown",
+            "case": "reversed"
+          },
+          "ask": "Tap the slip that goes with this smaller van.",
+          "goal": "The slip picked is 12.",
+          "proof": [
+            {
+              "do": "click",
+              "target": "#slip-12"
+            }
+          ],
+          "miss": [
+            {
+              "do": "click",
+              "target": "#slip-21"
+            }
+          ]
+        }
+      ],
+      "missIdea": "picks 62: reads the loose eggs as the tens"
+    },
+    {
+      "params": {
+        "order": 41,
+        "also": 14
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Mo thinks 41 and 14 are the same order. Tell Mo what you think.",
+      "goal": "The learner explains that the first digit counts the cartons of ten, so 41 is far more than 14.",
+      "teach": {
+        "character": "Mo",
+        "holds": "Forty-one and fourteen are the same order, because both have a four and a one.",
+        "idea": "The first digit tells how many cartons of ten, so forty-one is much more.",
+        "presses": [
+          "But they have the same two numbers in them."
+        ]
+      }
+    }
+  ]
+}

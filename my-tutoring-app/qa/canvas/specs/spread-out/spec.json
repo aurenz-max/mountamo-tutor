@@ -1,0 +1,502 @@
+{
+  "id": "spread-out",
+  "title": "Spread Out",
+  "rule": "Moving things apart, or pushing them together, does not change how many there are.",
+  "request": {
+    "topic": "Counting: moving things does not change how many",
+    "grade": "kindergarten",
+    "objective": "Count to tell how many: spread a row of shells out, or push it together, to match a row of ladybugs, then say how many shells are in the row, knowing that a longer row is not more (K.CC.B.4, K.CC.B.5)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 5, K.CC.B.4, K.CC.B.5), for kindergarten pre-readers: no words or numbers on the stage; the tutor reads the ask.",
+    "Principle 7 redesign: the record compared two drawn rows by eye (\"which has more\"). Here the child drags their own shells apart or together until their row is as long as a row of ladybugs (both ends under the end ladybugs), then says how many shells are in the row. The ladybug count differs from the shell count on problems 2-5 and 7, so the misrule (a longer row is more: as long as the ladybugs means as many) says the ladybug count, a different number.",
+    "Which half carries the rule: on the match problems (1-5, 7) the ask names the move, so Check is light and speech carries the rule. Problem 6 is a goal that is not a length move: put as many shells on the sand as there are ladybugs (12 in a basket). There Check carries the rule: the misrule build lays shells close until the row is as long as the ladybug row, 11 shells, and the goal refuses it.",
+    "The goal checks only that every shell is in the row, no shell sits on another, and the two end shells are within 20 of the end ladybugs (36 under the leaf, so lining up with the leaf edge counts). Even spacing is not required. A tap without a drag moves nothing.",
+    "No count is printed or put in the scene. The scene names how the ladybugs and the shells start (close, spread, left, right, ring, basket, under a leaf), the number of moves, whether every shell is in the row, and whether shells sit on each other.",
+    "Misrules are computed and filtered against the key: the ladybug count on match problems (filtered on problem 1, where both are 5), and the close-row-as-long count on problem 6.",
+    "Deviations from the record: problem 2 is 7 spread against 9 close (not 6 and 6) so the misrule gives a different answer; problem 1 keeps the equal case (5 and 5). The minimal pair (3, 4) keeps the same ladybug row and changes only how many shells the child has (6, then 4): the same length gives more one time and fewer the next. The ring is the child's start shape. The transfer hides the ladybugs under a leaf and the ask says how many are under it; the child matches the leaf and counts. A problem 6 (basket) was added for the Check half.",
+    "What the picture leaves out: shells and ladybugs are drawn the same size; the row is a single line on the sand, so a shell dropped anywhere above the basket lands on that line.",
+    "canvas-eval 11-16 (batch 9): on the match problems the key is a count of the child's own shells, and the misrule (the ladybug count) needed the child to count the ladybugs instead, so it could not bite. The asks of problems 2-5 now say how many ladybugs there are (nine, five, five, six), as problem 7 already did; a child who thinks as long means as many says that number. Problem 1 keeps no number, since its ladybug count is its key.",
+    "Trimmed 11-16 by the coordinator to 6 problems (a canvas lesson holds at most 6): dropped the 5-and-5 opener, whose misrule agreed with the key.",
+    "Judge round 1: in match mode a shell dropped within 30 (60 under the leaf) of a ladybug-row end snaps onto it, and a shell dropped on another moves to the nearest free place on the sand, so a row that looks right passes Check.",
+    "Judge round 2 (blind fail on problem 1): the dropped shell keeps its place and a shell it lands on moves to the nearest free place toward the middle of the row, so the end shell can be dropped on an occupied end without first clearing it.",
+    "Judge round 3: asks of problems 1, 2, 4 and 6 say where the row goes (from under the first ladybug to under the last; from one end of the leaf to the other), since the goal checks the ends, not only the length; scene narration dropped."
+  ],
+  "problems": [
+    {
+      "params": {
+        "topCount": 9,
+        "topGap": 50,
+        "topX": 230,
+        "myCount": 7,
+        "myGap": 90,
+        "myX": 50
+      },
+      "ask": "Nine ladybugs sit on the leaf. Put your shells in a row from under the first ladybug to under the last. How many shells are in your row?",
+      "goal": "The shells are pushed together into a row from under the first ladybug to under the last. Still 7 shells, though the ladybug row of 9 is just as long.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#shell-6",
+          "dx": 40,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-5",
+          "dx": 63,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-4",
+          "dx": 87,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-3",
+          "dx": 110,
+          "dy": 0,
+          "shot": "pushing"
+        },
+        {
+          "do": "drag",
+          "target": "#shell-2",
+          "dx": 133,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-1",
+          "dx": 157,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": 180,
+          "dy": 0
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#shell-6",
+          "dx": 40,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-5",
+          "dx": 63,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "params": {
+        "topCount": 5,
+        "topGap": 110,
+        "topX": 120,
+        "myCount": 6,
+        "myGap": 50,
+        "myX": 360
+      },
+      "ask": "Five ladybugs sit on the leaf. Put your shells in a row from under the first ladybug to under the last. How many shells are in your row?",
+      "goal": "Six shells in a row as long as the row of 5 ladybugs. The rows are the same length but the shells are more.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": -240,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-1",
+          "dx": -202,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-2",
+          "dx": -164,
+          "dy": 0,
+          "shot": "moving"
+        },
+        {
+          "do": "drag",
+          "target": "#shell-3",
+          "dx": -126,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-4",
+          "dx": -88,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-5",
+          "dx": -50,
+          "dy": 0
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": -240,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-1",
+          "dx": -202,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-2",
+          "dx": -164,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "params": {
+        "topCount": 5,
+        "topGap": 110,
+        "topX": 120,
+        "myCount": 4,
+        "myGap": 50,
+        "myX": 280
+      },
+      "ask": "The same five ladybugs. Stretch your shells out under them. How many shells are in your row now?",
+      "goal": "Four shells in a row as long as the same row of 5 ladybugs. Same length again, but now the shells are fewer.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": -160,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-3",
+          "dx": 130,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-1",
+          "dx": -63,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-2",
+          "dx": 33,
+          "dy": 0
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": -160,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": "ring",
+        "topCount": 6,
+        "topGap": 100,
+        "topX": 80,
+        "myCount": 8,
+        "ringX": 520
+      },
+      "ask": "Six ladybugs sit on the leaf. Put all your shells in a row from under the first ladybug to under the last. How many shells are in your row?",
+      "goal": "All 8 shells from the ring now make a row from under the first ladybug to under the last. A ring or a row, still 8.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#shell-6",
+          "dx": -374,
+          "dy": -122
+        },
+        {
+          "do": "drag",
+          "target": "#shell-5",
+          "dx": -322,
+          "dy": -169
+        },
+        {
+          "do": "drag",
+          "target": "#shell-7",
+          "dx": -250,
+          "dy": -75
+        },
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": -226,
+          "dy": -56,
+          "shot": "half-out"
+        },
+        {
+          "do": "drag",
+          "target": "#shell-4",
+          "dx": -154,
+          "dy": -188
+        },
+        {
+          "do": "drag",
+          "target": "#shell-1",
+          "dx": -130,
+          "dy": -75
+        },
+        {
+          "do": "drag",
+          "target": "#shell-3",
+          "dx": -58,
+          "dy": -169
+        },
+        {
+          "do": "drag",
+          "target": "#shell-2",
+          "dx": -6,
+          "dy": -122
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#shell-6",
+          "dx": -374,
+          "dy": -122
+        },
+        {
+          "do": "drag",
+          "target": "#shell-5",
+          "dx": -293,
+          "dy": -169
+        },
+        {
+          "do": "drag",
+          "target": "#shell-7",
+          "dx": -193,
+          "dy": -75
+        },
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": -140,
+          "dy": -56
+        },
+        {
+          "do": "drag",
+          "target": "#shell-4",
+          "dx": -40,
+          "dy": -188
+        },
+        {
+          "do": "drag",
+          "target": "#shell-1",
+          "dx": 13,
+          "dy": -75
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "same",
+        "topCount": 7,
+        "topGap": 85,
+        "topX": 70,
+        "myCount": 12
+      },
+      "ask": "Put as many shells on the sand as there are ladybugs. How many shells is that?",
+      "goal": "Seven shells on the sand, as many as the 7 ladybugs, however far apart they sit. Laying shells close until the row is as long as the ladybug row gives 11.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": -116,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-1",
+          "dx": -94,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-2",
+          "dx": -72,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-3",
+          "dx": -50,
+          "dy": -98,
+          "shot": "some-out"
+        },
+        {
+          "do": "drag",
+          "target": "#shell-4",
+          "dx": -28,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-5",
+          "dx": -6,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-6",
+          "dx": 364,
+          "dy": -152
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": -126,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-1",
+          "dx": -134,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-2",
+          "dx": -142,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-3",
+          "dx": -150,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-4",
+          "dx": -158,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-5",
+          "dx": -166,
+          "dy": -98,
+          "shot": "close-row"
+        },
+        {
+          "do": "drag",
+          "target": "#shell-6",
+          "dx": 174,
+          "dy": -152
+        },
+        {
+          "do": "drag",
+          "target": "#shell-7",
+          "dx": 166,
+          "dy": -152
+        },
+        {
+          "do": "drag",
+          "target": "#shell-8",
+          "dx": 158,
+          "dy": -152
+        },
+        {
+          "do": "drag",
+          "target": "#shell-9",
+          "dx": 150,
+          "dy": -152
+        },
+        {
+          "do": "drag",
+          "target": "#shell-10",
+          "dx": 142,
+          "dy": -152
+        }
+      ]
+    },
+    {
+      "params": {
+        "cover": true,
+        "topCount": 5,
+        "topGap": 110,
+        "topX": 140,
+        "myCount": 6,
+        "myGap": 50,
+        "myX": 60
+      },
+      "ask": "Five ladybugs hide under the leaf. Put your shells in a row from one end of the leaf to the other. How many shells are in your row?",
+      "goal": "Six shells in a row as long as the leaf over 5 ladybugs. The rows match in length but there are 6 shells.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#shell-5",
+          "dx": 270,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-4",
+          "dx": 232,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-3",
+          "dx": 194,
+          "dy": 0,
+          "shot": "spreading"
+        },
+        {
+          "do": "drag",
+          "target": "#shell-2",
+          "dx": 156,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-1",
+          "dx": 118,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": 80,
+          "dy": 0
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#shell-5",
+          "dx": 270,
+          "dy": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,681 @@
+{
+  "id": "treasure-map",
+  "title": "Treasure Map",
+  "request": {
+    "topic": "Following position words to trace a route",
+    "grade": "kindergarten",
+    "objective": "Listen to position clues (next to, between, around, through, across) and trace a route on a map that follows every clue in order to the treasure. (LA004-05-F, LA004-05-H)"
+  },
+  "from": "qa/curriculum-coverage/la-k/audit.json family GR14",
+  "program": "program.tsx",
+  "polish": [
+    "A many-square landmark draws its picture once (the pond read as four ducks); the river and hill keep one per square",
+    "Clues drawn as numbered picture cards above the map (handoff H5: a kindergartner hears the ask once); the cards show the relation, never the squares"
+  ],
+  "serves": {
+    "subject": "LANGUAGE_ARTS",
+    "action": ["build"],
+    "mechanism": "position words in spoken directions",
+    "grades": [
+      "K"
+    ],
+    "summary": "The child hears position clues (next to, between, around, through, across) and taps squares on a map to walk a route that follows every clue in order to the treasure, which shows understanding and following position words and prepositions in spoken directions."
+  },
+  "problems": [
+    {
+      "params": {
+        "rows": 5,
+        "cols": 8,
+        "start": [
+          2,
+          0
+        ],
+        "treasure": [
+          2,
+          7
+        ],
+        "landmarks": [
+          {
+            "id": "rock",
+            "name": "big rock",
+            "pic": "🪨",
+            "cells": [
+              [
+                0,
+                4
+              ]
+            ]
+          },
+          {
+            "id": "bush",
+            "name": "bush",
+            "pic": "🌿",
+            "cells": [
+              [
+                4,
+                2
+              ]
+            ]
+          }
+        ],
+        "clues": [
+          {
+            "rel": "next",
+            "ref": [
+              "rock"
+            ]
+          }
+        ]
+      },
+      "ask": "Walk to the treasure. On the way, walk next to the big rock.",
+      "goal": "The path ends on the treasure and passes a square beside the rock (above it is off the map, so beside or below).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cell-2-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-3"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-4",
+          "shot": "by-the-rock"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-5"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-5"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cell-2-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-3"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-4"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-5"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-7"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": 5,
+        "cols": 8,
+        "start": [
+          1,
+          0
+        ],
+        "treasure": [
+          4,
+          7
+        ],
+        "landmarks": [
+          {
+            "id": "house",
+            "name": "house",
+            "pic": "🏠",
+            "cells": [
+              [
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "id": "tree1",
+            "name": "tree",
+            "pic": "🌳",
+            "cells": [
+              [
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "id": "tree2",
+            "name": "tree",
+            "pic": "🌳",
+            "cells": [
+              [
+                3,
+                6
+              ]
+            ]
+          }
+        ],
+        "clues": [
+          {
+            "rel": "next",
+            "ref": [
+              "house"
+            ]
+          },
+          {
+            "rel": "between",
+            "ref": [
+              "tree1",
+              "tree2"
+            ]
+          }
+        ]
+      },
+      "ask": "Walk to the treasure. First walk next to the house, then walk between the two trees.",
+      "goal": "The path touches the house, then steps on the one square between the trees, then ends on the treasure. Passing beside one tree does not count.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cell-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-3"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-4"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-5"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-5",
+          "shot": "halfway"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-5"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-5"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cell-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-3"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-4"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-5"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-7"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-7"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-7"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-7"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": 5,
+        "cols": 8,
+        "start": [
+          2,
+          0
+        ],
+        "treasure": [
+          0,
+          7
+        ],
+        "landmarks": [
+          {
+            "id": "rock",
+            "name": "big rock",
+            "pic": "🪨",
+            "cells": [
+              [
+                4,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "pond",
+            "name": "pond",
+            "pic": "🦆",
+            "cells": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "ground": "water"
+          },
+          {
+            "id": "tree1",
+            "name": "tree",
+            "pic": "🌳",
+            "cells": [
+              [
+                0,
+                6
+              ]
+            ]
+          },
+          {
+            "id": "tree2",
+            "name": "tree",
+            "pic": "🌳",
+            "cells": [
+              [
+                2,
+                6
+              ]
+            ]
+          }
+        ],
+        "clues": [
+          {
+            "rel": "next",
+            "ref": [
+              "rock"
+            ]
+          },
+          {
+            "rel": "around",
+            "ref": [
+              "pond"
+            ]
+          },
+          {
+            "rel": "between",
+            "ref": [
+              "tree1",
+              "tree2"
+            ]
+          }
+        ]
+      },
+      "ask": "Walk to the treasure. Walk next to the big rock, then around the pond, then between the two trees.",
+      "goal": "The path touches the rock, goes past the pond without stepping in, steps between the trees, and ends on the treasure.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cell-3-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-3"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-4"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-5",
+          "shot": "halfway"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-5"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-5"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-7"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cell-3-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-3"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-4"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-5"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-5"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-7"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-7"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": 5,
+        "cols": 8,
+        "start": [
+          2,
+          0
+        ],
+        "treasure": [
+          0,
+          7
+        ],
+        "landmarks": [
+          {
+            "id": "hill",
+            "name": "hill",
+            "pic": "⛰️",
+            "cells": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "ground": "hill",
+            "picEach": true
+          },
+          {
+            "id": "tunnel",
+            "name": "tunnel",
+            "pic": "🕳️",
+            "cells": [
+              [
+                2,
+                2
+              ]
+            ],
+            "ground": "hill"
+          },
+          {
+            "id": "river",
+            "name": "river",
+            "pic": "🌊",
+            "cells": [
+              [
+                0,
+                5
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                5
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "ground": "water",
+            "picEach": true
+          },
+          {
+            "id": "bridge",
+            "name": "bridge",
+            "pic": "🌉",
+            "cells": [
+              [
+                3,
+                5
+              ]
+            ]
+          }
+        ],
+        "clues": [
+          {
+            "rel": "through",
+            "ref": [
+              "tunnel"
+            ]
+          },
+          {
+            "rel": "across",
+            "ref": [
+              "bridge"
+            ]
+          }
+        ]
+      },
+      "ask": "Walk to the treasure. Go through the tunnel, then across the bridge.",
+      "goal": "The path enters the tunnel square, then the bridge square, never steps in the river, and ends on the treasure. Going around the hill is not through it.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cell-2-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-2",
+          "shot": "halfway"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-3"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-4"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-4"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-5"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cell-3-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-3"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-3"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-4"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-5"
+        },
+        {
+          "do": "click",
+          "target": "#cell-3-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-7"
+        }
+      ]
+    }
+  ]
+}

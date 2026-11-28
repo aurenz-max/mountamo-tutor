@@ -1,0 +1,321 @@
+{
+  "id": "not-enough",
+  "title": "Not Enough Toys",
+  "request": {
+    "topic": "Scarcity: not enough for everyone",
+    "grade": "kindergarten",
+    "objective": "Scarcity means there is not enough for everyone, so a choice is made: deal toys to friends, one each, and say how many go without; plan turns when there are not enough bikes."
+  },
+  "rule": "Scarcity means there is not enough for everyone, so a choice is made.",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call), adapted from class-vote: its turns mode (drag a child into a turn box) is reused as the transfer, now with several bikes a turn; the deal mode is new. For pre-readers: no words or numbers on the stage, emoji targets 60px, the tutor reads the ask.",
+    "Which half carries the rule: Check carries the dealing (every toy that can go out is out, each with a different friend: no doubling up, no toy held back) and on the transfer the turn plan (every friend rides once, top rows first, no bike empty while a friend waits). Speech carries the scarcity count, which can be counted off the screen (friends with an empty place), so speech tests the rule only through its lures (theme 20).",
+    "Misrules, computed and filtered against the key: 0 (everyone can have one; a word, needs no number), the toy count (counted the toys given out; counted in the box), the friend count (counted every friend; counted). On the transfer: 1 (everyone rides at once), the friend count (one rider a turn), friends minus bikes (the friends who wait on the first turn, the deal answer carried over); all counted on screen. Misrules land on all 5 problems; on problem 2 (5 for 5) the everyone-has-one misrule agrees with the key and is filtered, leaving 5.",
+    "Rest values: the box holds the toys and every friend place is empty, so no count of friends without a toy is drawn at rest; the toy count and friend count (both lures) are drawn. On the transfer 5 turn rows are drawn for a key of 3, so the rows do not give the key; all riders wait in the top line.",
+    "Record order kept (3 for 5, 5 for 5, 4 for 5, then a new look, then the transfer): keys 2, 0, 1, 4, 3. Minimal pair is problems 2 and 3 (same five friends, same box on the right, one toy fewer). Problem 4 is the case that looks different: six friends in two rows, two toys, the box in the middle. The box moves left, right, middle so the layout carries nothing.",
+    "Problem 5 transfer: 6 friends, 2 bikes, 5 turn rows; key 3 turns (said as a number, sayable). The record says only taking turns, how many turns; the bike count and turn rows were chosen here.",
+    "Not drawn: why one friend and not another gets the toy (any choice of who goes without passes; the choice is the child's), and that turns take time. A toy dropped off a friend and off the box goes back where it was; a tap moves nothing. The world cannot react after Check.",
+    "Eval heal 11-16: problems 1-4 said \"give out the toys so it is fair\". A K teacher would dispute that: with 3 toys for 5 friends, the fair answer in most K classrooms is sharing or taking turns, which Check refused. The ask now states the scene's limit (\"no friend may have a second toy\") and drops \"fair\"; problem 5 keeps \"fair\" for turns, where taking turns is the fair plan."
+  ],
+  "problems": [
+    {
+      "params": {
+        "friends": 5,
+        "toys": 3,
+        "boxSide": "left",
+        "toyKinds": [
+          "🧸",
+          "🚗",
+          "⚽"
+        ]
+      },
+      "ask": "The friends all want a toy, and no friend may have a second toy. Give out the toys in the box. How many friends get no toy?",
+      "goal": "Each of the 3 toys is with a different friend; 2 of the 5 friends have none.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#friend-0"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#friend-2"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-2",
+          "to": "#friend-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#friend-0"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#friend-1"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-2",
+          "to": "#friend-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": 5,
+        "toys": 5,
+        "boxSide": "right",
+        "toyKinds": [
+          "🪀",
+          "🎈",
+          "🧩",
+          "🦆",
+          "🪁"
+        ]
+      },
+      "ask": "The friends all want a toy, and no friend may have a second toy. Give out the toys in this box. How many friends get no toy now?",
+      "goal": "All 5 toys are out, one with each friend; nobody goes without.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#friend-0"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#friend-1"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-2",
+          "to": "#friend-2"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-3",
+          "to": "#friend-3"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-4",
+          "to": "#friend-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#friend-0"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#friend-1"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-2",
+          "to": "#friend-2"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-3",
+          "to": "#friend-3"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-4",
+          "to": "#friend-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": 5,
+        "toys": 4,
+        "boxSide": "right",
+        "toyKinds": [
+          "🪀",
+          "🎈",
+          "🧩",
+          "🦆"
+        ]
+      },
+      "ask": "The same friends all want a toy, and no friend may have a second toy. Give out the toys in this box. How many friends get no toy now?",
+      "goal": "All 4 toys are out, each with a different friend; 1 friend goes without.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#friend-1"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#friend-2"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-2",
+          "to": "#friend-3"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-3",
+          "to": "#friend-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#friend-1"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#friend-2"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-2",
+          "to": "#friend-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": 6,
+        "toys": 2,
+        "rows": 2,
+        "boxSide": "middle",
+        "toyKinds": [
+          "⚽",
+          "🧸"
+        ]
+      },
+      "ask": "More friends all want a toy, and no friend may have a second toy. Give out the toys in the box. How many friends get no toy?",
+      "goal": "Both toys are out, with two different friends; 4 of the 6 friends go without.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#friend-5"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#friend-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#friend-3"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#friend-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "turns",
+        "friends": 6,
+        "seats": 2,
+        "turnRows": 5,
+        "ride": "🚲"
+      },
+      "ask": "The friends all want a bike ride, so they take turns. Plan the turns so it is fair. How many turns does it take for every friend to ride?",
+      "goal": "All 6 friends are on bikes in the top 3 rows, 2 a turn, no empty bike while someone waits.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#kid-0",
+          "to": "#seat-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-1",
+          "to": "#seat-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-2",
+          "to": "#seat-1-0",
+          "shot": "two-turns"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-3",
+          "to": "#seat-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-4",
+          "to": "#seat-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-5",
+          "to": "#seat-2-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#kid-0",
+          "to": "#seat-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-1",
+          "to": "#seat-1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-2",
+          "to": "#seat-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-3",
+          "to": "#seat-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-4",
+          "to": "#seat-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#kid-5",
+          "to": "#seat-3-0"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "count",
+      "choose"
+    ],
+    "mechanism": "too few for everyone forces a choice",
+    "summary": "The learner deals toys one each to friends and plans turns on too few bikes, which shows that scarcity means not everyone can have one."
+  }
+}

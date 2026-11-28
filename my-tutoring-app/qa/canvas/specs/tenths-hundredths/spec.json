@@ -1,0 +1,336 @@
+{
+  "id": "tenths-hundredths",
+  "title": "Hundred Grids",
+  "rule": "Each place to the right is ten times smaller: a tenth is a whole column of ten small squares, so 0.3 is 30 hundredths, and 0.03 is 3.",
+  "request": {
+    "topic": "Tenths and hundredths",
+    "grade": "grade 4",
+    "objective": "Use decimal notation for tenths and hundredths: shade a decimal on hundred grids and say how many hundredths (small squares) it is, seeing that one tenth is ten hundredths (4.NF.C.6)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call), adapting decimal-garden's plot (column tabs that shade a whole tenth, tap or drag to shade single squares). Its trophy and order tasks are dropped; decimal-garden is unchanged.",
+    "A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md, wave 2). Two hundred grids, each one whole, are on screen on every problem, so 1.4 needs no new screen and 0.3 can be shaded in either grid.",
+    "The goal counts shaded squares, in any arrangement within a grid; the amount must sit in one grid, or one grid is full and the rest is in the other (coordinator 11-15: each grid is one whole, so 7 + 7 columns is not 1.4 and 0.25 split over two grids is refused; 0.3 is accepted in either grid). Nothing prints a count or the decimal of what is shaded; the card shows only the amount to shade.",
+    "The decimal is printed on the card, not in the ask: the ask tokenizer splits \"0.30\" into \"0\" and \"30\", so an ask saying 0.30 or 0.25 would say the answer.",
+    "Misrules are computed from the card: digits after the point as single squares (0.3 says 3, 0.30 says 3, 1.4 says 104), the zero after the point skipped (0.03 says 30), the point ignored (1.4 says 14). Each digit after the point counted as that many squares and added (0.25 says 7).",
+    "canvas-eval 11-15: the goal refused 0.3 shaded in the second grid (the polish said either grid): it now accepts the amount in either grid, and still refuses an amount split over two grids unless one is full.",
+    "canvas-eval 11-15: p4 (0.25) had no misrule and its miss (5 columns and 2 squares) was not a child error. New misrule: each digit counted as that many single squares, added (says 7); the miss shades 7 squares."
+  ],
+  "problems": [
+    {
+      "params": {
+        "amount": "0.3"
+      },
+      "ask": "Shade the amount on the card. How many small squares are shaded?",
+      "goal": "30 small squares are shaded, in any arrangement (3 columns, or any 30 squares).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#col-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cell-0-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-0-2"
+        }
+      ],
+      "missIs": "Reads 0.3 as 3 hundredths and shades 3 small squares."
+    },
+    {
+      "params": {
+        "amount": "0.03"
+      },
+      "ask": "Shade this amount. How many small squares did you shade?",
+      "goal": "3 small squares are shaded.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cell-0-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-0-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#col-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-2"
+        }
+      ],
+      "missIs": "Skips the zero after the point and shades 3 columns (30 squares), as for 0.3."
+    },
+    {
+      "params": {
+        "amount": "0.30"
+      },
+      "ask": "Shade the amount on the card. How many small squares is that?",
+      "goal": "30 small squares are shaded: 0.30 is the same amount as 0.3.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#col-0-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-5"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cell-0-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-0-2"
+        }
+      ],
+      "missIs": "Drops the end zero, reads the 3 as 3 small squares."
+    },
+    {
+      "params": {
+        "amount": "0.25"
+      },
+      "ask": "Shade the amount on the card. How many small squares are shaded now?",
+      "goal": "25 small squares are shaded (2 columns and 5 more, or any 25).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#col-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-1",
+          "shot": "tenths"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-2-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-2-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-2-3"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-2-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cell-0-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-0-3"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-0-4"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-0-5"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-0-6"
+        }
+      ],
+      "missIs": "Swaps the places: 5 columns and 2 squares is 0.52."
+    },
+    {
+      "params": {
+        "amount": "1.4"
+      },
+      "ask": "Shade the amount on the card. How many small squares in all?",
+      "goal": "140 small squares are shaded: one whole grid and 4 columns of the next.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#col-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-5"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-6"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-7"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-8"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-9",
+          "shot": "whole"
+        },
+        {
+          "do": "click",
+          "target": "#col-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#col-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#col-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#col-1-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#col-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-5"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-6"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-7"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-8"
+        },
+        {
+          "do": "click",
+          "target": "#col-0-9"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-0-3"
+        }
+      ],
+      "missIs": "Shades one whole and 4 small squares: reads the 4 as 4 hundredths (104)."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "4"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "count"
+    ],
+    "mechanism": "one tenth is ten hundredths",
+    "summary": "The learner shades a decimal on hundred grids and counts the small squares, which shows that one tenth is a column of ten hundredths."
+  }
+}

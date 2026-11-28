@@ -1,0 +1,681 @@
+{
+  "id": "still-there",
+  "title": "Kitchen Scale",
+  "rule": "Matter that dissolves is still there, and the weight is unchanged.",
+  "request": {
+    "topic": "Conservation of matter when dissolving",
+    "grade": "grade 5",
+    "objective": "Measure and show that when one substance dissolves in another (sugar or salt in water), or ice melts, the total weight of matter is conserved (5-PS1-2)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md, still-there, 5-PS1-2).",
+    "Principle 7: the child builds the mix. They weigh each part on the scale, put the cup of water on the scale, tip the dish into the cup and stir with the spoon (each side-to-side drag in the cup is a stroke; four strokes and the grains are gone from sight, sand stays, ice melts).",
+    "The scale reads one thing at a time: the water alone or a dish alone. Two things, or the cup with anything mixed in, reads '? g', so the weight after mixing is never printed. The Weighed card lists only what the scale has shown.",
+    "Goal: water and the dish both weighed, the dish stirred into the cup, the cup alone on the scale, four strokes. Every miss but problem 5 is the misrule's picture: the water is weighed, the dish is tipped in and stirred, but the dish is never weighed because the child thinks it will be gone.",
+    "Which half carries the rule: speech on problems 1-4 and 6 (the ask names the build, so Check confirms the build and the said weight tests the rule). Problem 5's goal is not a move: the child must pick, from three dishes, the one whose sugar makes the mix the given weight, which only the rule gives.",
+    "Misrule computed (weight = the water alone) only for a material that dissolves or melts; sand gets none, since the sand is plainly still there.",
+    "Problems: sugar 100 + 10; sugar 200 + 25; minimal pair salt 150 + 20 then sand 150 + 20 (only the material changes); make 130 g from 100 g water and dishes of 20, 30, 45 (key 30); transfer: ice 40 melting in 120 water (key 160).",
+    "Judge round 1: the cup dropped on the pan sends any dish left there back to the tray, so a correct mix is no longer refused on problem 5 because another dish stayed on the pan.",
+    "Judge round 1: the spoon resting in the cup covers it, so a drag from the cup onto the pan that grabs the spoon now carries the cup (with the spoon) to the pan instead of sending the spoon home.",
+    "Judge round 2: sand (neither dissolves nor melts, so nothing changes as it is stirred) counts as stirred after one stroke; sugar, salt and ice still need four."
+  ],
+  "problems": [
+    {
+      "params": {
+        "water": 100,
+        "material": "sugar",
+        "scoops": [
+          10
+        ]
+      },
+      "ask": "Weigh the water and the sugar, then stir the sugar into the water on the scale. How many grams does the sugar water weigh?",
+      "goal": "Water and sugar each weighed, the sugar stirred into the cup on the scale until it is gone from sight: 110 g.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "dx": -300,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#beaker",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "to": "#beaker",
+          "shot": "poured"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#beaker",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "params": {
+        "water": 200,
+        "material": "sugar",
+        "scoops": [
+          25
+        ]
+      },
+      "ask": "Here is more water and more sugar. Weigh each one, then stir the sugar into the water on the scale. How many grams is the sugar water now?",
+      "goal": "Water and sugar each weighed, the sugar stirred into the cup on the scale: 225 g.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "dx": -300,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#beaker",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "to": "#beaker",
+          "shot": "poured"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#beaker",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "params": {
+        "water": 150,
+        "material": "salt",
+        "scoops": [
+          20
+        ]
+      },
+      "ask": "Weigh the water and the salt, then stir the salt into the water on the scale. How many grams is the salt water?",
+      "goal": "Water and salt each weighed, the salt stirred into the cup on the scale until it is gone from sight: 170 g.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "dx": -300,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#beaker",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "to": "#beaker",
+          "shot": "poured"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#beaker",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "params": {
+        "water": 150,
+        "material": "sand",
+        "scoops": [
+          20
+        ]
+      },
+      "ask": "This time it is sand. Weigh the water and the sand, then stir the sand into the water on the scale. How many grams is the sandy water?",
+      "goal": "Water and sand each weighed, the sand stirred into the cup on the scale; it settles and stays in sight: 170 g, the same as the salt water.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "dx": -300,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#beaker",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "to": "#beaker",
+          "shot": "poured"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#beaker",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "params": {
+        "water": 100,
+        "material": "sugar",
+        "scoops": [
+          20,
+          30,
+          45
+        ],
+        "target": 130
+      },
+      "ask": "Make sugar water that weighs 130 grams on the scale, using one dish of sugar. How many grams of sugar do you stir in?",
+      "goal": "The water and dish B weighed, dish B stirred into the cup on the scale: 100 g + 30 g makes 130 g.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#scoop-1",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-1",
+          "dx": -300,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#beaker",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-1",
+          "to": "#beaker",
+          "shot": "poured"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "dx": -300,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#beaker",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "params": {
+        "water": 120,
+        "material": "ice",
+        "scoops": [
+          40
+        ]
+      },
+      "ask": "Weigh the water and the ice, then put the ice in the water on the scale and stir until it melts. How many grams is the water now?",
+      "goal": "Water and ice each weighed, the ice melted into the cup on the scale: 160 g.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "dx": -300,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#beaker",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "to": "#beaker",
+          "shot": "poured"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#beaker",
+          "to": "#pan"
+        },
+        {
+          "do": "drag",
+          "target": "#scoop-0",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "to": "#beaker"
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": 50,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#spoon",
+          "dx": -50,
+          "dy": 0
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "5"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "measure",
+      "experiment"
+    ],
+    "mechanism": "dissolved matter keeps its weight",
+    "summary": "The learner weighs water and sugar on a kitchen scale and then stirs the sugar in, which shows that dissolved matter is still there and the total weight is unchanged."
+  }
+}

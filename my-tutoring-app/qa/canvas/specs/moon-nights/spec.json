@@ -1,0 +1,176 @@
+{
+ "id": "moon-nights",
+ "title": "Moon Nights",
+ "request": {
+  "topic": "Moon phases: predicting how the Moon will look next",
+  "grade": "grade 1",
+  "objective": "Predict what the Moon will look like a few nights from now from what it looks like tonight (SCI003-03-d)"
+ },
+ "from": "qa/curriculum-design-review/science-g1-2026-11-10 panel SCI003-03-d; replaces moon-phases-lab (CS-16)",
+ "program": "program.tsx",
+ "polish": [
+  "The space view moved up 50 px and the stage shrank to 480 px: a 90 px empty band sat between the night cards and the picture.",
+  "The last card shows a question mark until the Moon is moved: at rest it repeated tonight's Moon, the same look drawn twice.",
+  "User play 11-17: the principle did not land and problem 5 felt hard. The space view now marks the Moon's Earth-facing half (dashed outline, tinted) with a sight line from Earth, so the bright part inside the outline is the card's shape; the way arrow and 1/2/3-week marks from tonight's place show on every problem; problem 5 asks for one week (count one mark), the look still hidden.",
+  "The way arrow sits inside the path so it never covers the Moon; week labels fit the stage (500 px tall); the Moon's text label is gone (it sat on Earth's label at the bottom of the path, and the Moon is the one thing to drag).",
+  "Week labels anchor away from the path on the left and right, so the Moon sitting on a mark no longer covers its label.",
+  "Eval 11-22 judge musts: the way arrow pointed straight at the next spot, so problems 2-4 hide it (showWay false; problem 1 keeps it as the teaching case); problem 4 shows before cards (left half, left sliver) so shrink-then-return is on the screen; problem 5 hid the look and asked for one week while the 1 week label sat on the answer, so a new showWeeks param hides the week marks there and the last card shows the look (the child predicts one week on as a look). Ask 16 words.",
+  "Eval 11-22 judge round 2 musts: problem 5 put no week on the screen; a beforeLabel param names the earlier cards, and problem 5 shows dark 'a week ago', right half tonight, ? 'a week later', a pattern at one-week steps the child can continue. Ask cut to 14 words."
+ ],
+ "problems": [
+  {
+   "params": {
+    "before": [
+     1,
+     2
+    ],
+    "tonight": 3,
+    "steps": 1,
+    "laterLabel": "next"
+   },
+   "ask": "The Moon has been getting bigger. Move the Moon to show how it will look next.",
+   "goal": "The Moon sits on the far side of Earth from the Sun, so it looks full: the look after nearly full while it is growing.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-2"
+    }
+   ]
+  },
+  {
+   "params": {
+    "before": [
+     4
+    ],
+    "tonight": 5,
+    "steps": 1,
+    "laterLabel": "next",
+    "showWay": false
+   },
+   "ask": "Tonight the Moon looks like this. Move the Moon to show how it will look next.",
+   "goal": "The Moon sits three quarters of the way round, so the left half is bright: after full the Moon shrinks, it does not grow again.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-4"
+    }
+   ]
+  },
+  {
+   "params": {
+    "before": [
+     6
+    ],
+    "tonight": 7,
+    "steps": 1,
+    "laterLabel": "next",
+    "showWay": false
+   },
+   "ask": "Tonight the Moon is a thin sliver. Move the Moon to show how it will look next.",
+   "goal": "The Moon sits between Earth and the Sun, so it looks dark: after the last thin sliver comes the dark Moon, not a full one.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-4"
+    }
+   ]
+  },
+  {
+   "params": {
+    "before": [
+     6,
+     7
+    ],
+    "tonight": 0,
+    "steps": 1,
+    "laterLabel": "next",
+    "showWay": false
+   },
+   "ask": "Tonight you cannot see the Moon. Move the Moon to show how it will look next.",
+   "goal": "The Moon sits an eighth of the way round, a thin sliver bright on the right; the sliver on the left comes at the end of the month.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-7"
+    }
+   ]
+  },
+  {
+   "params": {
+    "before": [
+     0
+    ],
+    "tonight": 2,
+    "steps": 2,
+    "laterLabel": "a week later",
+    "showLook": true,
+    "showWeeks": false,
+    "beforeLabel": "a week ago"
+   },
+   "ask": "Tonight the right half is bright. Show how the Moon will look a week later.",
+   "goal": "The Moon sits a quarter of the way round from tonight, on the far side of Earth from the Sun: full. One look on (nearly full) is only a few nights.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-3"
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "place",
+   "predict"
+  ],
+  "mechanism": "Moon phases from its orbit",
+  "grades": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "summary": "The learner sees tonight's Moon and moves the Moon around Earth to show how it will look next or a week later, which shows the order of the Moon's phases and that they come from where the Moon is on its path around Earth."
+ }
+}

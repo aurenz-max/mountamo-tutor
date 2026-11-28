@@ -1,0 +1,496 @@
+{
+  "id": "need-or-want",
+  "title": "Five Coins",
+  "rule": "A need is something a person must have to live and stay safe.",
+  "request": {
+    "topic": "Needs and wants: a need is what you must have to live and stay safe",
+    "grade": "kindergarten",
+    "objective": "Tell needs from wants in a situation (food when hungry, a coat in the snow unless you already have coats, water on a hot walk, a life jacket on a boat), spending five coins on the needs, and say how many of the things are needs."
+  },
+  "from": "qa/canvas/DI_CANVAS_ROADMAP.md record need-or-want [coin-basket]",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md, need-or-want), adapted from coin-basket: the purse and the shelf are kept, the basket is replaced by coin rings on each thing, so the child's hand puts each coin on the thing it pays for.",
+    "Check carries the rule: the goal is met only when every need is fully paid and no coin is on anything else (coins left in the purse are fine). Speech carries it too: the said answer is how many of the things are needs.",
+    "Misrule: things I like a lot are needs. Computed per problem as the count of needs plus the things a child likes a lot (toys, sweets, a sled, a kite); each of those is drawn on the shelf, so the misrule's number is counted from the picture (theme 18). Present on all five problems and different from the key on each.",
+    "The count of things on the shelf is the lure on problems 2, 4 and 5 (it equals the misrule there); on problem 3 the extra coat is neither a need nor a liked thing, so the misrule (3) differs from the shelf count (4) and from the key (1).",
+    "Nothing on a thing says need or want: every card has the same colour, a picture, a name and dashed price rings. The deciding fact is drawn in the picture of where we are (an empty plate, snow and an empty or full coat hook, the sun, a boat on water), never said in the ask.",
+    "Rest values: the purse holds 5 coins; prices are 1-3 rings; the shelf shows 2, 4, 4, 4 and 6 things. None of these is the key (1, 2, 1, 1, 3) except by chance of a price ring count, which is a price, not a count of needs.",
+    "Minimal pair: problems 2 and 3 have the same ask, the same snow and the same shelf in the same order; only the coat hook differs (empty, then three coats on it). The coat flips from need to not needed and the key goes from 2 to 1.",
+    "Record order kept. Problem 1 is the record's food and a toy (a sandwich and a toy car, both 3 coins, so five coins cannot buy both). Problem 4 is the record's water, on a hot walk with three wanted things. Problem 5 (transfer) is a new set: a boat trip with a life jacket, water and a sandwich among three toys and treats, on two shelf rows.",
+    "What the picture leaves out: real needs also include shelter and sleep; prices are simplified to one to three coins; a coat hook stands for 'I already own coats'.",
+    "Trial path: the world never reacts to which things are paid, so no colour or sound before Check shows a need; only Check and Start over reveal the verdict.",
+    "Eval heal 11-16: the question was 'How many of these things are needs?'. On problem 3 a K teacher would call a coat a need (it is one; you already have it), so the key 1 was disputable. The question on all five problems is now 'How many of these things do you need to buy?', which matches the coins and makes the hook decide the coat.",
+    "Eval heal 11-16: problem 3 gains a second misrule, 2 (counts the coat though three coats hang on the hook), the likeliest wrong answer on the minimal pair. Items take an optional owned flag; the program computes it."
+  ],
+  "problems": [
+    {
+      "params": {
+        "place": "lunch time: an empty plate on the table",
+        "where": [
+          "🍽️",
+          "🕛"
+        ],
+        "items": [
+          {
+            "id": "car",
+            "pic": "🚗",
+            "name": "toy car",
+            "price": 3,
+            "need": false,
+            "liked": true
+          },
+          {
+            "id": "sandwich",
+            "pic": "🥪",
+            "name": "sandwich",
+            "price": 3,
+            "need": true,
+            "liked": false
+          }
+        ]
+      },
+      "ask": "It is lunch time and your tummy is rumbling. Put your coins on what you need. How many of these things do you need to buy?",
+      "goal": "Three coins are on the sandwich and none on the toy car.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#coin-1",
+          "to": "#thing-sandwich"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-2",
+          "to": "#thing-sandwich"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-3",
+          "to": "#thing-sandwich"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#coin-1",
+          "to": "#thing-car"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-2",
+          "to": "#thing-car"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-3",
+          "to": "#thing-car"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-4",
+          "to": "#thing-sandwich"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-5",
+          "to": "#thing-sandwich"
+        }
+      ]
+    },
+    {
+      "params": {
+        "place": "snow is falling outside; the coat hook by the door is empty",
+        "where": [
+          "🌨️"
+        ],
+        "hook": 0,
+        "items": [
+          {
+            "id": "sled",
+            "pic": "🛷",
+            "name": "sled",
+            "price": 2,
+            "need": false,
+            "liked": true
+          },
+          {
+            "id": "coat",
+            "pic": "🧥",
+            "name": "coat",
+            "price": 3,
+            "need": true,
+            "liked": false
+          },
+          {
+            "id": "lolly",
+            "pic": "🍭",
+            "name": "lollipop",
+            "price": 1,
+            "need": false,
+            "liked": true
+          },
+          {
+            "id": "mittens",
+            "pic": "🧤",
+            "name": "mittens",
+            "price": 2,
+            "need": true,
+            "liked": false
+          }
+        ]
+      },
+      "ask": "It is snowing, and you are going outside to play. Put your coins on what you need. How many of these things do you need to buy?",
+      "goal": "The coat and the mittens are paid (all five coins) and nothing else has a coin.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#coin-1",
+          "to": "#thing-coat"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-2",
+          "to": "#thing-coat"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-3",
+          "to": "#thing-coat"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-4",
+          "to": "#thing-mittens"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-5",
+          "to": "#thing-mittens"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#coin-1",
+          "to": "#thing-sled"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-2",
+          "to": "#thing-sled"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-3",
+          "to": "#thing-coat"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-4",
+          "to": "#thing-coat"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-5",
+          "to": "#thing-coat"
+        }
+      ]
+    },
+    {
+      "params": {
+        "place": "snow is falling outside; three coats already hang on the coat hook by the door",
+        "where": [
+          "🌨️"
+        ],
+        "hook": 3,
+        "items": [
+          {
+            "id": "sled",
+            "pic": "🛷",
+            "name": "sled",
+            "price": 2,
+            "need": false,
+            "liked": true
+          },
+          {
+            "id": "coat",
+            "pic": "🧥",
+            "name": "coat",
+            "price": 3,
+            "need": false,
+            "liked": false,
+            "owned": true
+          },
+          {
+            "id": "lolly",
+            "pic": "🍭",
+            "name": "lollipop",
+            "price": 1,
+            "need": false,
+            "liked": true
+          },
+          {
+            "id": "mittens",
+            "pic": "🧤",
+            "name": "mittens",
+            "price": 2,
+            "need": true,
+            "liked": false
+          }
+        ]
+      },
+      "ask": "It is snowing, and you are going outside to play. Put your coins on what you need. How many of these things do you need to buy?",
+      "goal": "The mittens are paid and nothing else has a coin; the other three coins stay in the purse.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#coin-1",
+          "to": "#thing-mittens"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-2",
+          "to": "#thing-mittens"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#coin-1",
+          "to": "#thing-mittens"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-2",
+          "to": "#thing-mittens"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-3",
+          "to": "#thing-sled"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-4",
+          "to": "#thing-sled"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-5",
+          "to": "#thing-lolly"
+        }
+      ]
+    },
+    {
+      "params": {
+        "place": "a hot, sunny day on a long walk up a hill",
+        "where": [
+          "☀️",
+          "⛰️"
+        ],
+        "items": [
+          {
+            "id": "kite",
+            "pic": "🪁",
+            "name": "kite",
+            "price": 2,
+            "need": false,
+            "liked": true
+          },
+          {
+            "id": "icecream",
+            "pic": "🍦",
+            "name": "ice cream",
+            "price": 1,
+            "need": false,
+            "liked": true
+          },
+          {
+            "id": "water",
+            "pic": "💧",
+            "name": "water",
+            "price": 2,
+            "need": true,
+            "liked": false
+          },
+          {
+            "id": "balloon",
+            "pic": "🎈",
+            "name": "balloon",
+            "price": 1,
+            "need": false,
+            "liked": true
+          }
+        ]
+      },
+      "ask": "It is a hot, sunny day, and you are going on a long walk. Put your coins on what you need. How many of these things do you need to buy?",
+      "goal": "The water is paid and nothing else has a coin; the other three coins stay in the purse.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#coin-1",
+          "to": "#thing-water"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-2",
+          "to": "#thing-water"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#coin-1",
+          "to": "#thing-water"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-2",
+          "to": "#thing-water"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-3",
+          "to": "#thing-icecream"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-4",
+          "to": "#thing-kite"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-5",
+          "to": "#thing-kite"
+        }
+      ]
+    },
+    {
+      "params": {
+        "place": "a boat trip out on deep water",
+        "where": [
+          "⛵",
+          "🌊"
+        ],
+        "items": [
+          {
+            "id": "robot",
+            "pic": "🤖",
+            "name": "toy robot",
+            "price": 2,
+            "need": false,
+            "liked": true
+          },
+          {
+            "id": "vest",
+            "pic": "🦺",
+            "name": "life jacket",
+            "price": 2,
+            "need": true,
+            "liked": false
+          },
+          {
+            "id": "candy",
+            "pic": "🍬",
+            "name": "candy",
+            "price": 1,
+            "need": false,
+            "liked": true
+          },
+          {
+            "id": "water",
+            "pic": "💧",
+            "name": "water",
+            "price": 1,
+            "need": true,
+            "liked": false
+          },
+          {
+            "id": "ball",
+            "pic": "🏐",
+            "name": "beach ball",
+            "price": 2,
+            "need": false,
+            "liked": true
+          },
+          {
+            "id": "sandwich",
+            "pic": "🥪",
+            "name": "sandwich",
+            "price": 2,
+            "need": true,
+            "liked": false
+          }
+        ]
+      },
+      "ask": "You are going on a boat trip all day. Put your coins on what you need. How many of these things do you need to buy?",
+      "goal": "The life jacket, the water and the sandwich are paid (all five coins) and nothing else has a coin.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#coin-1",
+          "to": "#thing-vest"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-2",
+          "to": "#thing-vest"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-3",
+          "to": "#thing-water",
+          "shot": "jacket-and-water"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-4",
+          "to": "#thing-sandwich"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-5",
+          "to": "#thing-sandwich"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#coin-1",
+          "to": "#thing-vest"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-2",
+          "to": "#thing-vest"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-3",
+          "to": "#thing-water"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-4",
+          "to": "#thing-robot"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-5",
+          "to": "#thing-robot"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a need is what you must have",
+    "summary": "The learner spends five coins on the things needed in a situation, which shows that a need is what a person must have to live and stay safe."
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "id": "compare-pieces",
+  "title": "Beat the Card",
+  "rule": "To compare fractions, think about the size of the parts, not just the numbers: with parts of the same size, more parts is more; with the same number of parts, bigger parts is more. A bigger top number alone does not make a bigger fraction.",
+  "request": {
+    "topic": "Comparing fractions by the size of their parts",
+    "grade": "grade 3",
+    "objective": "Compare fractions of the same whole by reasoning about the size of the parts, not the numbers alone: shade the fewest equal parts of a bar that make more than a fraction written on a card (3.NF.A.3d)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). Rebuild of Beat the Bar after the 11-15 eval rejection: two bars from one left edge were compared by eye, and with no number on screen the named misrule could not occur.",
+    "The first amount is now only a written fraction on a card (top number over bottom number); there is no bar, tick or length for it, so the child cannot line anything up. The child's bar is the only picture.",
+    "Parts are shaded by tapping, each part on its own, in any order; the goal is the count (the fewest parts that make more than the card), so every correct set of parts is accepted.",
+    "No count, no fraction readout of the shaded amount and no verdict colour; the scene names the card's fraction (it is printed), the bar's parts and how many are shaded.",
+    "Misrules are computed: 'compared only the top numbers' (card top + 1) and 'the bigger bottom number makes the bigger fraction' (card top, only when the bar has more parts than the card), filtered against the key and each other and kept to the bar's parts.",
+    "Problems: like denominators (1/8 on eighths, key 2; the top-number misrule agrees and is filtered); the minimal pair (1/8 on fourths: only the bar's part count changes, bigger parts, key 1, misrule 2: the same-top-number comparison of 3.NF.A.3d); smaller parts (3/4 on eighths, key 7, misrules 4 and 3); a half on eighths (key 5, misrules 2 and 1); transfer to thirds and sixths (2/3 on sixths, key 5, misrules 3 and 2).",
+    "Keys sit away from half the bar where possible (the first draft used 3/8 on eighths and on fourths, key 4 of 8 and 2 of 4): random tapping ends near half the parts shaded, and the monkey probe met those goals 7 of 8 times."
+  ],
+  "problems": [
+    {
+      "params": {
+        "cardTop": 1,
+        "cardBottom": 8,
+        "parts": 8
+      },
+      "ask": "Shade the fewest parts of your bar that make more than the card. How many parts did you shade?",
+      "goal": "2 of 8 parts are shaded: with parts of the same size, 2 eighths is the fewest that is more than 1 eighth.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#part-5"
+        },
+        {
+          "do": "click",
+          "target": "#part-1"
+        },
+        {
+          "do": "click",
+          "target": "#part-5"
+        },
+        {
+          "do": "click",
+          "target": "#part-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#part-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cardTop": 1,
+        "cardBottom": 8,
+        "parts": 4
+      },
+      "ask": "Shade the fewest parts of your bar that make more than the card. How many parts did you shade?",
+      "goal": "1 of 4 parts is shaded: a fourth is 2 eighths, more than 1 eighth; with the same top number, bigger parts is more.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#part-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#part-0"
+        },
+        {
+          "do": "click",
+          "target": "#part-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cardTop": 3,
+        "cardBottom": 4,
+        "parts": 8
+      },
+      "ask": "Shade the fewest parts of your bar that make more than the card. How many parts did you shade?",
+      "goal": "7 of 8 parts are shaded: 3 fourths is 6 eighths, so 7 eighths is the fewest that is more.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#part-0"
+        },
+        {
+          "do": "click",
+          "target": "#part-1"
+        },
+        {
+          "do": "click",
+          "target": "#part-2"
+        },
+        {
+          "do": "click",
+          "target": "#part-3",
+          "shot": "four-eighths"
+        },
+        {
+          "do": "click",
+          "target": "#part-4"
+        },
+        {
+          "do": "click",
+          "target": "#part-5"
+        },
+        {
+          "do": "click",
+          "target": "#part-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#part-0"
+        },
+        {
+          "do": "click",
+          "target": "#part-1"
+        },
+        {
+          "do": "click",
+          "target": "#part-2"
+        },
+        {
+          "do": "click",
+          "target": "#part-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cardTop": 1,
+        "cardBottom": 2,
+        "parts": 8
+      },
+      "ask": "Shade the fewest parts of your bar that make more than the card. How many parts did you shade?",
+      "goal": "5 of 8 parts are shaded: a half is 4 eighths, so 5 eighths is the fewest that is more.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#part-7"
+        },
+        {
+          "do": "click",
+          "target": "#part-0"
+        },
+        {
+          "do": "click",
+          "target": "#part-5"
+        },
+        {
+          "do": "click",
+          "target": "#part-2"
+        },
+        {
+          "do": "click",
+          "target": "#part-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#part-0"
+        },
+        {
+          "do": "click",
+          "target": "#part-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cardTop": 2,
+        "cardBottom": 3,
+        "parts": 6
+      },
+      "ask": "Shade the fewest parts of your bar that make more than the card. How many parts did you shade?",
+      "goal": "5 of 6 parts are shaded: 2 thirds is 4 sixths, so 5 sixths is the fewest that is more.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#part-0"
+        },
+        {
+          "do": "click",
+          "target": "#part-1"
+        },
+        {
+          "do": "click",
+          "target": "#part-2"
+        },
+        {
+          "do": "click",
+          "target": "#part-3"
+        },
+        {
+          "do": "click",
+          "target": "#part-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#part-0"
+        },
+        {
+          "do": "click",
+          "target": "#part-1"
+        },
+        {
+          "do": "click",
+          "target": "#part-2"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "part size decides fraction size",
+    "summary": "The learner shades the fewest parts of a bar to beat a fraction card, which shows that fractions compare by the size of their parts."
+  }
+}

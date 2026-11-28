@@ -1,0 +1,501 @@
+{
+  "id": "two-ways",
+  "program": "program.tsx",
+  "polish": [
+    "Rebuilt as a bond tree per way: two piles join a first node, the third pile joins at in all; replaces the duplicate pile row and work area",
+    "One way on screen at a time; Way cards replaced by two pills; a side-by-side look at both trees when Way 2 is done",
+    "Keypad one row and dimmed when nothing can be typed; Redo this way moved to the header row",
+    "Redo this way is 44px tall (was 40px, under the touch-target size)."
+  ],
+  "title": "Two Ways",
+  "request": {
+    "topic": "Grouping three addends two different ways",
+    "grade": "grade 1",
+    "objective": "Add three numbers by putting two together first, then add them again with a different two first, and see that the total stays the same."
+  },
+  "problems": [
+    {
+      "params": {
+        "numbers": [
+          2,
+          3,
+          4
+        ],
+        "given": [
+          0,
+          1
+        ],
+        "predict": false,
+        "showDots": true
+      },
+      "ask": "Way 1 starts with 2 and 3. Finish it, then add the three piles a different way.",
+      "goal": "(2+3)+4 and (3+4)+2 both finished with 9 in all.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#key-5"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok",
+          "shot": "way1-half"
+        },
+        {
+          "do": "click",
+          "target": "#key-9"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#pile-2",
+          "shot": "way2-picked"
+        },
+        {
+          "do": "click",
+          "target": "#key-7"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok",
+          "shot": "way2-half"
+        },
+        {
+          "do": "click",
+          "target": "#key-9"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#key-5"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        },
+        {
+          "do": "click",
+          "target": "#key-9"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#pile-2"
+        },
+        {
+          "do": "click",
+          "target": "#key-7"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        },
+        {
+          "do": "click",
+          "target": "#key-8"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        }
+      ]
+    },
+    {
+      "params": {
+        "numbers": [
+          1,
+          5,
+          2
+        ],
+        "given": null,
+        "predict": false,
+        "showDots": true
+      },
+      "ask": "Add these three numbers two different ways. Pick which two go together first each time.",
+      "goal": "Two different first pairs, each with its right first box and 8 in all.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-6"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok",
+          "shot": "way1-half"
+        },
+        {
+          "do": "click",
+          "target": "#key-8"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#pile-2",
+          "shot": "way2-picked"
+        },
+        {
+          "do": "click",
+          "target": "#key-7"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok",
+          "shot": "way2-half"
+        },
+        {
+          "do": "click",
+          "target": "#key-8"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-6"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        },
+        {
+          "do": "click",
+          "target": "#key-8"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#key-6"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        },
+        {
+          "do": "click",
+          "target": "#key-8"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        }
+      ]
+    },
+    {
+      "params": {
+        "numbers": [
+          6,
+          5,
+          4
+        ],
+        "given": null,
+        "predict": false,
+        "showDots": true
+      },
+      "ask": "Add these three numbers two different ways. Can one way make a ten first?",
+      "goal": "Two different first pairs (one is 6 and 4), each finished with 15 in all.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-2"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-0"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok",
+          "shot": "way1-half"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-5"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1",
+          "shot": "way2-picked"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok",
+          "shot": "way2-half"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-5"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-2"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-0"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-5"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        },
+        {
+          "do": "click",
+          "target": "#pile-0"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        }
+      ]
+    },
+    {
+      "params": {
+        "numbers": [
+          4,
+          2,
+          3
+        ],
+        "given": [
+          0,
+          1
+        ],
+        "predict": true,
+        "showDots": false
+      },
+      "ask": "Finish Way 1. For Way 2, put 2 and 3 together, and say how many in all before you add.",
+      "goal": "Way 1 makes 9; Way 2 total typed as 9 before its first box, which is 5.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#key-6"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok",
+          "shot": "way1-half"
+        },
+        {
+          "do": "click",
+          "target": "#key-9"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#pile-2",
+          "shot": "way2-picked"
+        },
+        {
+          "do": "click",
+          "target": "#key-9"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok",
+          "shot": "way2-half"
+        },
+        {
+          "do": "click",
+          "target": "#key-5"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#key-6"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        },
+        {
+          "do": "click",
+          "target": "#key-9"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        },
+        {
+          "do": "click",
+          "target": "#pile-1"
+        },
+        {
+          "do": "click",
+          "target": "#pile-2"
+        },
+        {
+          "do": "click",
+          "target": "#key-8"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        },
+        {
+          "do": "click",
+          "target": "#key-5"
+        },
+        {
+          "do": "click",
+          "target": "#key-ok"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "MATHEMATICS",
+    "action": ["build"],
+    "mechanism": "associative property of addition",
+    "grades": [
+      "1"
+    ],
+    "summary": "The learner adds three piles two different ways, choosing which two go together first, and sees that the total stays the same, which shows the associative property of addition."
+  }
+}

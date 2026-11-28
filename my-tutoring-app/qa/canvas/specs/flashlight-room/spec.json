@@ -1,0 +1,356 @@
+{
+  "id": "flashlight-room",
+  "title": "Lights Out",
+  "request": {
+    "topic": "Light is needed to see",
+    "grade": "grade 1",
+    "objective": "Predict which objects can be seen in a dark room: only those that light reaches, or that make their own light (1-PS4-2, SCI001-04-d)"
+  },
+  "from": "qa/curriculum-design-review/science-g1-2026-11-10/panel.json SCI001-04-d",
+  "program": "program.tsx",
+  "polish": [
+    "The eye badge was an emoji that rendered dark on the dark badge; it is now a drawn white eye that can be read on every toy.",
+    "Judge heal 11-22: from problem 3 the beam start is 140px and fades out along its axis (was a 58px hard-ended cone), so it reads as light going on in that direction, not light that stops.",
+    "Judge heal 11-22: problem 2 draws the whole beam faint (showBeam faint), a bridge between the full beam of problem 1 and the fading start of problems 3-5.",
+    "Judge heal 11-22 (round 3): problems 3-5 draw the whole beam faint, like problem 2; the fading start read as light that stops short of every toy and left problems 3 and 5 unsolvable in blind play. The stretch in 3-5 is the white ball, the box and the glow lamp.",
+    "Judge heal 11-22 (round 3): the beam is masked by the box's shadow, so the light visibly stops at the box face and the toy behind it stays dark."
+  ],
+  "problems": [
+    {
+      "params": {
+        "showBeam": true,
+        "light": {
+          "x": 70,
+          "y": 110,
+          "angle": 25,
+          "spread": 13
+        },
+        "box": null,
+        "toys": [
+          {
+            "id": "bear",
+            "kind": "bear",
+            "x": 330,
+            "y": 231
+          },
+          {
+            "id": "duck",
+            "kind": "duck",
+            "x": 500,
+            "y": 300
+          },
+          {
+            "id": "ball",
+            "kind": "ball",
+            "x": 200,
+            "y": 320
+          },
+          {
+            "id": "car",
+            "kind": "car",
+            "x": 560,
+            "y": 120
+          }
+        ]
+      },
+      "ask": "The big light is going off. Put an eye on every toy you will still see.",
+      "goal": "The bear and the duck, the two toys in the beam, have an eye; the ball and the car do not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#toy-bear"
+        },
+        {
+          "do": "click",
+          "target": "#toy-duck"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#toy-bear"
+        },
+        {
+          "do": "click",
+          "target": "#toy-duck"
+        },
+        {
+          "do": "click",
+          "target": "#toy-ball"
+        },
+        {
+          "do": "click",
+          "target": "#toy-car"
+        }
+      ]
+    },
+    {
+      "params": {
+        "showBeam": "faint",
+        "light": {
+          "x": 610,
+          "y": 90,
+          "angle": 150,
+          "spread": 13
+        },
+        "box": null,
+        "toys": [
+          {
+            "id": "car",
+            "kind": "car",
+            "x": 350,
+            "y": 240
+          },
+          {
+            "id": "bear",
+            "kind": "bear",
+            "x": 120,
+            "y": 330
+          },
+          {
+            "id": "duck",
+            "kind": "duck",
+            "x": 560,
+            "y": 320
+          },
+          {
+            "id": "ball",
+            "kind": "ball",
+            "x": 150,
+            "y": 120
+          }
+        ]
+      },
+      "ask": "Only the flashlight will be on. Put an eye on every toy you will still see.",
+      "goal": "The car and the bear, in line with the flashlight, have an eye; the duck and the ball do not. The beam is not drawn.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#toy-car"
+        },
+        {
+          "do": "click",
+          "target": "#toy-bear"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#toy-car"
+        },
+        {
+          "do": "click",
+          "target": "#toy-bear"
+        },
+        {
+          "do": "click",
+          "target": "#toy-duck"
+        },
+        {
+          "do": "click",
+          "target": "#toy-ball"
+        }
+      ]
+    },
+    {
+      "params": {
+        "showBeam": "faint",
+        "light": {
+          "x": 70,
+          "y": 300,
+          "angle": -20,
+          "spread": 13
+        },
+        "box": null,
+        "toys": [
+          {
+            "id": "bear",
+            "kind": "bear",
+            "x": 330,
+            "y": 205
+          },
+          {
+            "id": "duck",
+            "kind": "duck",
+            "x": 560,
+            "y": 125
+          },
+          {
+            "id": "white",
+            "kind": "white",
+            "x": 560,
+            "y": 330
+          },
+          {
+            "id": "car",
+            "kind": "car",
+            "x": 200,
+            "y": 110
+          }
+        ]
+      },
+      "ask": "The room will be dark except for the flashlight. Put an eye on each toy you will still see.",
+      "goal": "The bear and the duck have an eye. The white ball is out of the light and has none.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#toy-bear"
+        },
+        {
+          "do": "click",
+          "target": "#toy-duck"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#toy-bear"
+        },
+        {
+          "do": "click",
+          "target": "#toy-duck"
+        },
+        {
+          "do": "click",
+          "target": "#toy-white"
+        }
+      ]
+    },
+    {
+      "params": {
+        "showBeam": "faint",
+        "light": {
+          "x": 70,
+          "y": 110,
+          "angle": 22,
+          "spread": 13
+        },
+        "box": {
+          "x": 300,
+          "y": 150,
+          "w": 80,
+          "h": 140
+        },
+        "toys": [
+          {
+            "id": "duck",
+            "kind": "duck",
+            "x": 240,
+            "y": 180
+          },
+          {
+            "id": "bear",
+            "kind": "bear",
+            "x": 520,
+            "y": 290
+          },
+          {
+            "id": "car",
+            "kind": "car",
+            "x": 560,
+            "y": 100
+          },
+          {
+            "id": "ball",
+            "kind": "ball",
+            "x": 150,
+            "y": 330
+          }
+        ]
+      },
+      "ask": "A box is in the room now. Put an eye on every toy you will still see in the dark.",
+      "goal": "Only the duck has an eye. The bear is in line with the flashlight but behind the box.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#toy-duck"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#toy-duck"
+        },
+        {
+          "do": "click",
+          "target": "#toy-bear"
+        }
+      ]
+    },
+    {
+      "params": {
+        "showBeam": "faint",
+        "light": {
+          "x": 610,
+          "y": 300,
+          "angle": 200,
+          "spread": 13
+        },
+        "box": null,
+        "toys": [
+          {
+            "id": "bear",
+            "kind": "bear",
+            "x": 330,
+            "y": 198
+          },
+          {
+            "id": "car",
+            "kind": "car",
+            "x": 150,
+            "y": 110
+          },
+          {
+            "id": "glow",
+            "kind": "glow",
+            "x": 560,
+            "y": 110
+          },
+          {
+            "id": "ball",
+            "kind": "ball",
+            "x": 130,
+            "y": 330
+          }
+        ]
+      },
+      "ask": "One toy is a glow lamp. Put an eye on everything you will still see in the dark.",
+      "goal": "The bear and the car (in the flashlight light) and the glow lamp (its own light) have an eye; the ball does not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#toy-bear"
+        },
+        {
+          "do": "click",
+          "target": "#toy-car"
+        },
+        {
+          "do": "click",
+          "target": "#toy-glow"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#toy-bear"
+        },
+        {
+          "do": "click",
+          "target": "#toy-car"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "predict"
+    ],
+    "mechanism": "light is needed to see",
+    "grades": [
+      "1"
+    ],
+    "summary": "The learner predicts which toys can still be seen in a dark room by marking the ones the flashlight reaches or that make their own light, which shows that light is needed to see."
+  }
+}

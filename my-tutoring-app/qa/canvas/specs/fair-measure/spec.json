@@ -1,0 +1,251 @@
+{
+  "id": "fair-measure",
+  "program": "program.tsx",
+  "polish": [
+    "Eval read 11-22: problem 2 lays 7 overlapping clips that reach the end line (was 6 that stopped short), so the miss is typing 7, the laid count; before, the unfixed row's count was already the right length, 6.",
+    "Problem 2: six clips laid clean end to end plus one stray clip lying over two of them, so the fix is one tap, not a chain of small slides into a gap smaller than a clip (judge: too fiddly at 6)",
+    "Units drawn 1.5x (block 120px, clip 60px, ribbons 480 and 360) so clips pass the 44px touch target and overlaps are easy to see; snap widened to 24px; tray pictures stay at the old size (judge)"
+  ],
+  "title": "Fair Measure",
+  "request": {
+    "topic": "Measuring length fairly with same-sized units",
+    "grade": "grade 1",
+    "objective": "Measure a length with same-sized units laid end to end, with no gaps or overlaps, and say why mixed units give a wrong count."
+  },
+  "problems": [
+    {
+      "params": {
+        "ribbon": 480,
+        "tray": [
+          "block"
+        ],
+        "laid": [
+          {
+            "kind": "block",
+            "x": 0
+          },
+          {
+            "kind": "block",
+            "x": 120
+          },
+          {
+            "kind": "block",
+            "x": 300
+          }
+        ]
+      },
+      "ask": "Someone tried to measure this ribbon with blocks, but it is not a fair measure yet. Fix it, then type how many blocks long the ribbon is.",
+      "goal": "Four blocks end to end from the start line to the end line, and 4 typed. The laid blocks have a gap.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#unit-2",
+          "dx": -60,
+          "dy": 0
+        },
+        {
+          "do": "click",
+          "target": "#add-block"
+        },
+        {
+          "do": "click",
+          "target": "#key-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#key-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "ribbon": 360,
+        "tray": [
+          "clip"
+        ],
+        "laid": [
+          {
+            "kind": "clip",
+            "x": 0
+          },
+          {
+            "kind": "clip",
+            "x": 60
+          },
+          {
+            "kind": "clip",
+            "x": 120
+          },
+          {
+            "kind": "clip",
+            "x": 180
+          },
+          {
+            "kind": "clip",
+            "x": 240
+          },
+          {
+            "kind": "clip",
+            "x": 300
+          },
+          {
+            "kind": "clip",
+            "x": 90
+          }
+        ]
+      },
+      "ask": "These clips do not make a fair measure yet. Fix them, then type how many clips long the ribbon is.",
+      "goal": "Six clips end to end across the ribbon, and 6 typed. Seven clips are laid, one lying over two others, so counting the laid clips gives 7.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#unit-6"
+        },
+        {
+          "do": "click",
+          "target": "#key-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#key-7"
+        }
+      ]
+    },
+    {
+      "params": {
+        "ribbon": 480,
+        "tray": [
+          "block",
+          "clip"
+        ],
+        "laid": [
+          {
+            "kind": "block",
+            "x": 0
+          },
+          {
+            "kind": "clip",
+            "x": 120
+          },
+          {
+            "kind": "clip",
+            "x": 180
+          },
+          {
+            "kind": "block",
+            "x": 240
+          },
+          {
+            "kind": "block",
+            "x": 360
+          }
+        ]
+      },
+      "ask": "This row reaches the end of the ribbon, but it is not a fair measure. Fix it, then type how long the ribbon is.",
+      "goal": "One kind of unit end to end across the ribbon, and that number typed. The laid row mixes blocks and clips and has no gaps.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#unit-1"
+        },
+        {
+          "do": "click",
+          "target": "#unit-2"
+        },
+        {
+          "do": "click",
+          "target": "#add-block"
+        },
+        {
+          "do": "click",
+          "target": "#key-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#key-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "ribbon": 480,
+        "tray": [
+          "block",
+          "clip"
+        ],
+        "laid": []
+      },
+      "ask": "Measure this ribbon fairly with the units in the tray, then type how long it is.",
+      "goal": "Four blocks or eight clips end to end, and that number typed. Mixed units do not count.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#add-block"
+        },
+        {
+          "do": "click",
+          "target": "#add-block"
+        },
+        {
+          "do": "click",
+          "target": "#add-block"
+        },
+        {
+          "do": "click",
+          "target": "#add-block"
+        },
+        {
+          "do": "click",
+          "target": "#key-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#add-block"
+        },
+        {
+          "do": "click",
+          "target": "#add-block"
+        },
+        {
+          "do": "click",
+          "target": "#add-clip"
+        },
+        {
+          "do": "click",
+          "target": "#add-clip"
+        },
+        {
+          "do": "click",
+          "target": "#add-clip"
+        },
+        {
+          "do": "click",
+          "target": "#add-clip"
+        },
+        {
+          "do": "click",
+          "target": "#key-6"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "MATHEMATICS",
+    "action": [
+      "measure"
+    ],
+    "mechanism": "equal units with no gaps or overlaps",
+    "grades": [
+      "1"
+    ],
+    "summary": "The learner fixes a row of units under a ribbon so they are the same size, end to end, with no gaps or overlaps, then types the length, which shows they can measure length fairly with same-sized units."
+  }
+}

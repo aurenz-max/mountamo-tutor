@@ -1,0 +1,186 @@
+{
+  "id": "wholes-as-fractions",
+  "title": "Cut the Wholes",
+  "rule": "A whole number is a fraction. Cutting every whole into the same number of equal parts does not change the amount: 3 wholes are 6 halves.",
+  "request": {
+    "topic": "Whole numbers as fractions",
+    "grade": "grade 3",
+    "objective": "Express whole numbers as fractions: cut every whole into the same number of equal parts and count the parts in all, so 3 wholes are 6 halves and 1 whole is 4 fourths (3.NF.A.3c)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md 1.8): one rule over five problems.",
+    "The child sets how many equal parts every whole is cut into with one minus/plus stepper; all bars redraw together. No count is printed: the stepper shows only its signs and the word 'parts'.",
+    "The program computes the misrules from params: saying the number of wholes, and saying the parts in one whole; each is kept only when it differs from the answer.",
+    "Problems 3 and 4 are the minimal pair: the same 3 wholes, cut into thirds then into halves. Problem 4 starts in fourths and problem 5 in thirds, so no two first screens are the same.",
+    "Roadmap transfer item (4 on a number line in fourths) is not drawn by this program; the transfer here is 2 wholes as sixths, the largest count.",
+    "Heal (canvas-eval 11-15): p2 started uncut, one plus from halves, so tapping every control met the goal; p3 started two steps from thirds and 5 of 8 random plays met it. p2 now starts cut into fifths and p3 into sevenths, so the named cut takes several deliberate steps. Their misses were plus then minus (no misconception); now each is the cut into the number of parts in all (p2: 4, p3: 9), the how-many-in-all count taken for the cut."
+  ],
+  "problems": [
+    {
+      "params": {
+        "wholes": 1,
+        "parts": 4,
+        "startParts": 1
+      },
+      "ask": "Cut the whole into fourths. How many fourths are there in all?",
+      "goal": "The whole is cut into 4 fourths: 1 whole is 4/4.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "wholes": 2,
+        "parts": 2,
+        "startParts": 5
+      },
+      "ask": "Cut every whole into halves. How many halves are there in all?",
+      "goal": "Each whole is cut into 2 halves: 2 wholes are 4 halves, 4/2.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "wholes": 3,
+        "parts": 3,
+        "startParts": 7
+      },
+      "ask": "Cut every whole into thirds. How many thirds are there in all?",
+      "goal": "Each whole is cut into 3 thirds: 3 wholes are 9 thirds, 9/3.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "wholes": 3,
+        "parts": 2,
+        "startParts": 4
+      },
+      "ask": "The same wholes, cut a new way. Cut every whole into halves. How many halves are there in all?",
+      "goal": "Each whole is cut into 2 halves: 3 wholes are 6 halves, 6/2.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        }
+      ]
+    },
+    {
+      "params": {
+        "wholes": 2,
+        "parts": 6,
+        "startParts": 3
+      },
+      "ask": "Cut every whole into sixths. How many sixths are there in all?",
+      "goal": "Each whole is cut into 6 sixths: 2 wholes are 12 sixths, 12/6.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        },
+        {
+          "do": "click",
+          "target": "#parts-plus"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parts-minus"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "count"
+    ],
+    "mechanism": "whole numbers are fractions",
+    "summary": "The learner cuts every whole into the same number of equal parts and counts the parts, which shows that a whole number can be written as a fraction."
+  }
+}

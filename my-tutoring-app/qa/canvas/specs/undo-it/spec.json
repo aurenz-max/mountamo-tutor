@@ -1,0 +1,409 @@
+{
+  "id": "undo-it",
+  "title": "Backwards Machine",
+  "rule": "Adding and subtracting undo each other: to find the number that went into a machine, run what came out back through the opposite steps, last step first.",
+  "request": {
+    "topic": "Addition and subtraction undo each other",
+    "grade": "grade 1",
+    "objective": "Use the inverse relation of addition and subtraction to find an unknown start: a machine added or took away and printed what came out; build the machine that runs backwards and say the number that went in (1.OA.B.4, 2.OA.A.1)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call), fresh, not a copy of zero-machine: zero-machine finds a hidden rule from tried inputs; here the rule and the output are printed, the input is hidden, and the child builds the backwards machine. Its look (indigo machine box, In and Out boxes, arrows) is kept so the two read as one world.",
+    "Principle 7: the child sets each backwards step (an operation card and an amount) and runs it. Setting the same step again (+ 3 under + 3) is possible and fails Check.",
+    "The goal is that the backwards machine undoes the forward one for every start from 0 to 20, not only this output, and that it was run. A lucky mix that fits only this number (half then + 2 on 12) is refused; on two steps of adding and taking away, the two backwards steps in either order undo the machine and are accepted.",
+    "The number that went in is never printed. The backwards machine shows its own result only after Run, and any change to a step clears it.",
+    "The program computes the misrules: the machine run again on the output; on two steps, only the last or only the first step undone; on doubling, two taken away. Each is filtered to whole numbers, against the answer and against the others.",
+    "The operation cards are always the same four (double, half, +, −), so the cards say nothing about the problem. The amount arrows and Run dim when they cannot act.",
+    "Check judges the build, not the test run: a right build is right without tapping the test control (user ruling 11-18).",
+    "canvas-eval judge 11-22: problem 5 was a doubling machine (outside grade 1 and outside add and take away undo each other); it is now a take-away-then-add machine whose answer crosses ten (14 out, 12 in). Hiding the double and half cards was tried and reverted: with two cards random play met problem 1 four times in 8."
+  ],
+  "problems": [
+    {
+      "params": {
+        "stages": [
+          {
+            "op": "+",
+            "n": 3
+          }
+        ],
+        "out": 8
+      },
+      "ask": "8 came out of this machine. What number went in?",
+      "goal": "The backwards step is − 3 and was run: 8 take away 3 gives the 5 that went in.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#op-minus"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#op-plus"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        }
+      ]
+    },
+    {
+      "params": {
+        "stages": [
+          {
+            "op": "+",
+            "n": 5
+          }
+        ],
+        "out": 12
+      },
+      "ask": "This machine gave 12. What number went into it?",
+      "goal": "The backwards step is − 5 and was run: 12 take away 5 gives the 7 that went in.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#op-minus"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#op-plus"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        }
+      ]
+    },
+    {
+      "params": {
+        "stages": [
+          {
+            "op": "-",
+            "n": 4
+          }
+        ],
+        "out": 6
+      },
+      "ask": "This machine takes away. 6 came out. What number went in?",
+      "goal": "The backwards step is + 4 and was run: 6 and 4 more gives the 10 that went in.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#op-plus"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#op-minus"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        }
+      ]
+    },
+    {
+      "params": {
+        "stages": [
+          {
+            "op": "+",
+            "n": 6
+          },
+          {
+            "op": "-",
+            "n": 2
+          }
+        ],
+        "out": 12
+      },
+      "ask": "This machine has two steps, and 12 came out. What number went in?",
+      "goal": "Under − 2 the backwards step is + 2, under + 6 it is − 6, and it was run: 12, then 14, then the 8 that went in. The two backwards steps in the other order also undo the machine.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#op-plus"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up",
+          "shot": "last-step-undone"
+        },
+        {
+          "do": "click",
+          "target": "#back-step-0"
+        },
+        {
+          "do": "click",
+          "target": "#op-minus"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#op-minus"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#back-step-0"
+        },
+        {
+          "do": "click",
+          "target": "#op-plus"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        }
+      ]
+    },
+    {
+      "params": {
+        "stages": [
+          {
+            "op": "-",
+            "n": 3
+          },
+          {
+            "op": "+",
+            "n": 5
+          }
+        ],
+        "out": 14
+      },
+      "ask": "This machine takes away, then adds. 14 came out. What number went in?",
+      "goal": "Under + 5 the backwards step is − 5, under − 3 it is + 3, and it was run: 14, then 9, then the 12 that went in. The two backwards steps in the other order also undo the machine.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#op-minus"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#back-step-0"
+        },
+        {
+          "do": "click",
+          "target": "#op-plus"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#op-plus"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#back-step-0"
+        },
+        {
+          "do": "click",
+          "target": "#op-minus"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#amt-up"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "adding and subtracting undo each other",
+    "summary": "The learner sets the steps of a backwards machine and runs a machine's output back through it, which shows that addition and subtraction undo each other."
+  }
+}

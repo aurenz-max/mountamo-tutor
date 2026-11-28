@@ -1,0 +1,650 @@
+{
+  "id": "growing-bean",
+  "title": "Growing Bean",
+  "request": {
+    "topic": "Measuring a growing plant over several days",
+    "grade": "kindergarten",
+    "objective": "Measure a growing plant with cubes on several days, record each day's count, and tell which day it was tallest and how it changed."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Leaves only on the left of the stem and the cube spot moved right, so cubes no longer cover leaves.",
+    "A placed star shrinks to an icon above its bar; chart cubes enlarged to 44x27 so the grew problem's taps are reachable.",
+    "Eval heal: the grew problem accepted any 5 cubes on the last day (the bottom 5 too); the goal now requires the marked cubes to be the ones above Day 1's height, as the goal text says.",
+    "Judge 11-22: problem 4 cut to heights 2, 3, 5 (10 cube drags, grows 3) with a 16-word ask; the miss marks the whole Day 3 stack as growth.",
+    "Judge 11-22: a Take Day N off the chart button returns the newest day to the bean, shown only when no new cubes, star or marks would be lost, so one wrong stack is redone without Start over.",
+    "Judge 11-22 round 3: a dashed place shows where the next cube goes, and a drop within one cube of it lands there (20px-off drops used to float a cube). A drop two or more cubes clear still leaves a gap, so the problem 1 miss now starts Day 2 two cubes up."
+  ],
+  "problems": [
+    {
+      "params": {
+        "heights": [
+          2,
+          4
+        ],
+        "answer": "record"
+      },
+      "ask": "Measure the bean with cubes on Day 1 and on Day 2, and put each day on the chart.",
+      "goal": "Day 1 is 2 cubes and Day 2 is 4 cubes, each stack starting on the soil with no gaps, both on the chart.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1",
+          "shot": "day1-cubes"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-3",
+          "shot": "day2-cubes"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-4"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        }
+      ]
+    },
+    {
+      "params": {
+        "heights": [
+          3,
+          5,
+          4
+        ],
+        "answer": "tallest",
+        "nibbleDay": 2,
+        "starWord": "Tallest"
+      },
+      "ask": "A rabbit nibbled the bean one night. Measure the bean each day, then put the star on the day it was tallest.",
+      "goal": "3, 5 and 4 cubes on the chart; the star on Day 2. The last day is not the tallest because the top was nibbled.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2",
+          "shot": "day1-cubes"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-4",
+          "shot": "day2-cubes"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-3",
+          "shot": "day3-cubes"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#bar-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-4"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-3"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#bar-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "heights": [
+          1,
+          3,
+          3,
+          5
+        ],
+        "answer": "nogrowth",
+        "starWord": "Did not grow"
+      },
+      "ask": "Measure the bean on all four days. On which day did it not grow at all? Put the star there.",
+      "goal": "1, 3, 3 and 5 cubes on the chart; the star on Day 3, the day it stayed as tall as Day 2.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0",
+          "shot": "day1-cubes"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2",
+          "shot": "day2-cubes"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2",
+          "shot": "day3-cubes"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-4",
+          "shot": "day4-cubes"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#bar-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-4"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#bar-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "heights": [
+          2,
+          3,
+          5
+        ],
+        "answer": "grew"
+      },
+      "ask": "Measure the bean each day. Then tap the cubes it grew from Day 1 to Day 3.",
+      "goal": "2, 3 and 5 cubes on the chart; 3 cubes marked on Day 3, the part above Day 1 height.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-4"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "click",
+          "target": "#chart-2-2"
+        },
+        {
+          "do": "click",
+          "target": "#chart-2-3"
+        },
+        {
+          "do": "click",
+          "target": "#chart-2-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#slot-4"
+        },
+        {
+          "do": "click",
+          "target": "#record"
+        },
+        {
+          "do": "click",
+          "target": "#chart-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#chart-2-1"
+        },
+        {
+          "do": "click",
+          "target": "#chart-2-2"
+        },
+        {
+          "do": "click",
+          "target": "#chart-2-3"
+        },
+        {
+          "do": "click",
+          "target": "#chart-2-4"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "MATHEMATICS",
+    "action": [
+      "measure"
+    ],
+    "mechanism": "measuring growth and reading a chart",
+    "grades": [
+      "K"
+    ],
+    "summary": "The child stacks cubes beside a bean plant each day, puts each day's height on a cube chart, then finds the tallest day, the day it did not grow, or how many cubes it grew."
+  }
+}

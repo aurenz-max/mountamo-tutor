@@ -1,0 +1,217 @@
+{
+ "id": "year-trip",
+ "title": "Around the Sun",
+ "request": {
+  "topic": "Planets orbit the Sun; one trip around is a year",
+  "grade": "grade 2",
+  "objective": "Show that Earth goes around the Sun and that one whole trip is one year (half a trip is half a year), and that planets farther from the Sun take longer to go around: in one Earth year Mars gets only about half way around and Jupiter only a little way"
+ },
+ "from": "solar system for young learners (USER 11-21): night-sky-orbit uses Earth's orbit for star patterns, not for the year itself or for farther planets being slower",
+ "program": "program.tsx",
+ "polish": [
+  "Problem 2 starts Earth on the right of the Sun: it had the same first screen as problem 1.",
+  "Earth's path is drawn bigger when Earth is the only planet: the first two problems left most of the stage empty.",
+  "Stage cut to 540 high: it was 656px on the page, over the 640 bar.",
+  "Eval 11-22 judge: problem 1 asked where Earth is on the next birthday, which leaving Earth on the ring answers; it now asks for Earth's trip until the next birthday.",
+  "Eval 11-22 judge: problem 4's goal needed Mars at 90-270 and Jupiter at 8-80 degrees, which only the planets' periods (never shown) give; with both planets the goal is now the relation: Mars on its way but short of a full trip, Jupiter on its way and less far than Mars. Problem 3 keeps about half for Mars.",
+  "Eval 11-22 judge: Jupiter's path (245) ran off the bottom of the stage; it is 215 and the Sun moved down 10px.",
+  "Jupiter's name is drawn beside it, not above: with the smaller path it covered Mars at the bottom start.",
+  "Eval 11-22 judge round 2: problem 3 refused any Mars short of about half, a share only Mars's period gives. The ask now states the period (two Earth years, 17 words), so half a trip follows from problem 2's half year; the goal stays about half.",
+  "Eval 11-22 judge round 3: problem 4's ask (21 words) read as needing Jupiter's period; it now names the fact the picture shows (Jupiter is farther out than Mars) in 18 words, and the goal is the order."
+ ],
+ "problems": [
+  {
+   "params": {
+    "move": [
+     "Earth"
+    ],
+    "want": "year"
+   },
+   "ask": "Earth is at the dashed ring on your birthday. Show Earth's trip until your next birthday.",
+   "goal": "Earth has gone the way of the arrow all the way around the Sun once (330-390 degrees) and is back at its start: one year is one trip around the Sun.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-0"
+    },
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-90"
+    },
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-180"
+    },
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-270"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-0"
+    },
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-90"
+    }
+   ]
+  },
+  {
+   "params": {
+    "move": [
+     "Earth"
+    ],
+    "want": "half",
+    "start": 0
+   },
+   "ask": "Summer starts with Earth at the dashed ring. Move Earth to where it is half a year later.",
+   "goal": "Earth has gone half way around the Sun (150-210 degrees), to the far side of the Sun, not all the way around.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-90"
+    },
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-180"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-90"
+    },
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-180"
+    },
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-270"
+    },
+    {
+     "do": "drag",
+     "target": "#earth",
+     "to": "#earth-at-0"
+    }
+   ]
+  },
+  {
+   "params": {
+    "move": [
+     "Mars"
+    ],
+    "earthDone": true,
+    "want": "oneEarthYear"
+   },
+   "ask": "Mars needs two Earth years to go around once. Earth went around once. Where did Mars get to?",
+   "goal": "Mars has gone about half way around (90-270 degrees): a farther planet goes slower on a longer path, so it does not get all the way around in one Earth year.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-0"
+    },
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-90"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-0"
+    },
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-90"
+    },
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-180"
+    },
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-270"
+    }
+   ]
+  },
+  {
+   "params": {
+    "move": [
+     "Mars",
+     "Jupiter"
+    ],
+    "earthDone": true,
+    "want": "oneEarthYear"
+   },
+   "ask": "Jupiter is even farther out than Mars. Earth went around once. Move Mars and Jupiter to where they got.",
+   "goal": "Mars has gone part of the way but not all the way around (20-300 degrees) and Jupiter has moved on (8 degrees or more) but less far than Mars: the farther out, the slower, not the bigger, the faster.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-0"
+    },
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-90"
+    },
+    {
+     "do": "drag",
+     "target": "#jupiter",
+     "to": "#jupiter-at-300"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mars",
+     "to": "#mars-at-300"
+    },
+    {
+     "do": "drag",
+     "target": "#jupiter",
+     "to": "#jupiter-at-0"
+    },
+    {
+     "do": "drag",
+     "target": "#jupiter",
+     "to": "#jupiter-at-90"
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "a year is one orbit",
+  "grades": [
+   "1",
+   "2",
+   "3"
+  ],
+  "summary": "The learner drags Earth around the Sun to show one year and half a year, then moves Mars and Jupiter to where they get in one Earth year, which shows that planets orbit the Sun, that one trip of Earth around the Sun is a year, and that planets farther from the Sun take longer to go around."
+ }
+}

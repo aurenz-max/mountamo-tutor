@@ -1,0 +1,249 @@
+{
+  "id": "footing-pads",
+  "title": "Footing Yard",
+  "request": {
+    "topic": "Foundations spread a building's weight",
+    "grade": "grade 3",
+    "objective": "Design a foundation: a wider footing spreads a building's weight over more ground so each part of the soil carries less (pressure = weight / area), weaker soils need wider footings, and very soft ground needs piles down to rock"
+  },
+  "from": "replaces foundation-builder (CS-14)",
+  "program": "program.tsx",
+  "polish": [
+    "Check judges the build, not the test run: a right build is right without tapping the test control (user ruling 11-18).",
+    "Eval read 11-22: serves grades raised from 1-5 to 3-5: problems 3 and 5 need weight / squares against what each soil square holds (15 / 4, 12 / 3), the request is grade 3, and a grade 1 child cannot do that division without a test build."
+  ],
+  "problems": [
+    {
+      "params": {
+        "lots": [
+          {
+            "load": 12,
+            "soil": "sand",
+            "start": 2
+          }
+        ]
+      },
+      "ask": "When you build, this house sinks into the sand. Change the footing so the house stays up.",
+      "goal": "The footing is 6 or more squares wide, so 12 blocks of house share out to 2 or less per square of sand.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#edge-0",
+          "to": "#w-0-6"
+        },
+        {
+          "do": "click",
+          "target": "#build"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#edge-0",
+          "to": "#w-0-4"
+        },
+        {
+          "do": "click",
+          "target": "#build"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "lots": [
+          {
+            "load": 8,
+            "soil": "sand",
+            "start": 2
+          },
+          {
+            "load": 8,
+            "soil": "gravel",
+            "start": 2
+          }
+        ],
+        "concrete": 6
+      },
+      "ask": "Two houses weigh the same. You have 6 squares of concrete. Make both houses stay up.",
+      "goal": "Sand holds less, so the sand house gets 4 squares and the gravel house 2: the same house needs a wider footing on weaker soil.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#edge-0",
+          "to": "#w-0-4"
+        },
+        {
+          "do": "click",
+          "target": "#build"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#edge-0",
+          "to": "#w-0-3"
+        },
+        {
+          "do": "drag",
+          "target": "#edge-1",
+          "to": "#w-1-3"
+        },
+        {
+          "do": "click",
+          "target": "#build"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "lots": [
+          {
+            "load": 15,
+            "soil": "gravel",
+            "start": 8
+          }
+        ],
+        "want": "smallest",
+        "showNumbers": true
+      },
+      "ask": "Concrete costs a lot. Make the smallest footing that still holds this house up.",
+      "goal": "15 / 4 is more than 3, so 3 squares carry too much; 4 squares carry 3.75 each, under the 4 gravel holds.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#edge-0",
+          "to": "#w-0-4"
+        },
+        {
+          "do": "click",
+          "target": "#build"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#edge-0",
+          "to": "#w-0-3"
+        },
+        {
+          "do": "click",
+          "target": "#build"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "lots": [
+          {
+            "load": 12,
+            "soil": "mud",
+            "start": 3
+          }
+        ],
+        "maxW": 6,
+        "piles": true,
+        "rockDepth": 3
+      },
+      "ask": "This lot is soft mud and has room for only a narrow footing. Make the house stay up.",
+      "goal": "The pile goes down through the mud to the rock, which carries the house; even the widest footing leaves 2 per square on mud that holds 1.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pile-0",
+          "to": "#d-0-3"
+        },
+        {
+          "do": "click",
+          "target": "#build"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#edge-0",
+          "to": "#w-0-6"
+        },
+        {
+          "do": "click",
+          "target": "#build"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "lots": [
+          {
+            "load": 12,
+            "soil": "clay",
+            "start": 1
+          }
+        ],
+        "want": "smallest",
+        "showNumbers": true,
+        "tests": 0
+      },
+      "ask": "No test build this time. Make the smallest footing that will hold this house up on clay.",
+      "goal": "12 / 3 = 4: four squares of clay carry 3 each, exactly what clay holds; 3 squares would carry 4 each.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#edge-0",
+          "to": "#w-0-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#edge-0",
+          "to": "#w-0-3"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "spreading weight over area",
+    "grades": [
+      "3",
+      "4",
+      "5"
+    ],
+    "summary": "The learner widens a house's concrete footing, shares concrete between houses on different soils, finds the smallest footing that holds, and pushes a pile to rock in mud, which shows that a wider footing spreads weight so each square of soil carries less, that weaker soil needs a wider footing, and that piles carry a house on soft ground."
+  }
+}

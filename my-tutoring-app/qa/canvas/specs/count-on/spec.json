@@ -1,0 +1,363 @@
+{
+  "id": "count-on",
+  "title": "Cup Count",
+  "rule": "Start from the pile already counted and count on: say the number on the cup, then count only the loose counters. Put the cup on the bigger pile so there are fewer to count on.",
+  "request": {
+    "topic": "Adding by counting on",
+    "grade": "grade 1",
+    "objective": "Add by counting on from the number of a pile already counted, tapping only the loose counters (1.OA.C.5)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 5): one rule over five problems, grade 1, few printed words.",
+    "The cup shows only the number of the pile under it. No running count, no total and no counter numbers are printed: a tapped counter gets a ring, and the child says the count.",
+    "Check carries the move: the cup down on the bigger pile and exactly the loose counters tapped. Lifting the cup to peek and tapping the pile under it (counting all from one) leaves the goal unmet, and so does tapping the cup. Speech carries the total.",
+    "Misrules are computed: counting only the counters that can be seen (the loose pile at rest), and saying the cup's number on the first loose counter (one too few). Starting from one gives the right total, so it is a Check miss, not a said misrule.",
+    "Problems 2 and 3 are the minimal pair: the same two piles in the same places, with the cup on the bigger pile, then on the smaller one. On problem 3 the child drags the cup to the 8 (dragging the cup clears the taps, a fresh count).",
+    "The cup sits on the left pile on problems 1, 3 and 4 and on the right pile on 2 and 5.",
+    "Peeking raises the cup a little and makes it see-through, so the stage needs only a short band above the table; the hidden counters can then be tapped (the count-all miss) and putting the cup down clears their rings.",
+    "Left out: the counters are all the same size and the cup is sized to cover the bigger pile, so its size does not tell how many are under it.",
+    "Problem 3: the ask now names the aim (tap as few counters as you can), so a child who counts on from the 3 knows why Check wants the cup on the 8; before, a correct count-on from 3 failed with nothing on screen saying why. The cup move is still left for the child to find."
+  ],
+  "problems": [
+    {
+      "params": {
+        "left": 5,
+        "right": 2,
+        "cup": "left"
+      },
+      "ask": "The cup is hiding some counters. How many counters are there in all?",
+      "goal": "Cup down on the 5; both loose counters tapped once. The total is 7.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#counter-R0"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cup"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L0"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L1"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L2"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L3"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L4"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R0"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "left": 3,
+        "right": 8,
+        "cup": "right"
+      },
+      "ask": "A new table. How many counters in all?",
+      "goal": "Cup down on the 8; the 3 loose counters tapped once each. The total is 11.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#counter-L0"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L1"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cup"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R0"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R1"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R2"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R3"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R4"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R5"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R6"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R7"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L0"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L1"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "left": 3,
+        "right": 8,
+        "cup": "left"
+      },
+      "ask": "Same counters, but the cup is on the small pile now. How many in all? Tap as few counters as you can.",
+      "goal": "The cup is moved onto the 8 and the 3 loose counters are tapped once each (start from the bigger pile). The total is 11.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cup",
+          "dx": 340,
+          "dy": 0,
+          "shot": "cup-moved"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L0"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L1"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#counter-R0"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R1"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R2"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R3"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R4"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R5"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R6"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R7"
+        }
+      ]
+    },
+    {
+      "params": {
+        "left": 9,
+        "right": 4,
+        "cup": "left"
+      },
+      "ask": "How many counters are there altogether?",
+      "goal": "Cup down on the 9; the 4 loose counters tapped once each. The total is 13.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#counter-R0"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R1"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R2"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cup"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L0"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L1"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L2"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L3"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L4"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L5"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L6"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L7"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L8"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R0"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R1"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R2"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "left": 3,
+        "right": 18,
+        "cup": "right"
+      },
+      "ask": "A big pile is under this cup! How many counters in all?",
+      "goal": "Cup down on the 18; the 3 loose counters tapped once each. The total is 21.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#counter-L0"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L1"
+        },
+        {
+          "do": "click",
+          "target": "#counter-L2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cup"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R0"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R1"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R2"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R3"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R4"
+        },
+        {
+          "do": "click",
+          "target": "#counter-R5"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "count on from the counted pile",
+    "summary": "The learner adds by starting from the number on a cup and tapping only the loose counters, which shows counting on from a known amount."
+  }
+}

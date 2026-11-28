@@ -1,0 +1,247 @@
+{
+  "id": "left-is-less",
+  "title": "Flag the Line",
+  "rule": "On the number line, further left is less.",
+  "request": {
+    "topic": "Ordering positive and negative numbers on a number line",
+    "grade": "grade 6",
+    "objective": "Place positive and negative numbers on a number line and use their positions to say which is less: further left is less, so -7 is less than -3 (6.NS.C.7)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 6), redesigned for principle 7: the record compared two points already drawn; here the child places the numbers. Each number is a flag in a tray, and the child drags it onto a mark of a number line that has a mark for every whole number but only two numbers written under it (0 and 1, or 2 and 3 on problem 4).",
+    "The goal checks placement: every flag on the mark of its own number. Placing is where the rule lives (a negative goes left of 0, further left the bigger its digit), so Check carries the rule; speech carries the comparison read from the placed line. The ask names the move, but the move is not light: the misrule child puts -7 to the right of -3, or the negatives right of 0.",
+    "The said answer is the smallest number, computed as the minimum of the flags. The misrule is computed: the bigger digit is the bigger number with the sign ignored, so its 'smallest' is the flag nearest 0 (-3 for -3 v -7, 1 for -2 v 1, 0 for 0 v -5, 2 for -4, 2, -6). It agrees with the key on problem 1 and is filtered there; its number is printed on a flag in every problem.",
+    "Each miss builds the misrule's picture: the negatives placed by their digits on the right of 0 (a mirror). Problem 1's miss counts from the written 1 instead of 0 (3 put on the mark for 4).",
+    "Nothing printed answers it: no unwritten mark is labelled, a placed flag looks the same right or wrong, and the scene says where each flag sits relative to a written number, not which number its mark is.",
+    "Problems 1 and 2 are the minimal pair: the same line, 3 and 7 then -3 and -7. Problem 4 looks different: 0 is a flag and the written numbers are 2 and 3, so the child finds 0 too. Problem 5 is the transfer: three flags, say the smallest.",
+    "The tray order varies (the smaller flag sits left on problems 1 and 3, right on 2, 4 and 5) so the tray does not carry the key.",
+    "What the picture leaves out: only whole numbers, and the line's arrows are drawn but never used; the record's 'or the middle' option on the transfer item is dropped because the digit misrule gives the same middle (-4) as the rule."
+  ],
+  "problems": [
+    {
+      "params": {
+        "nums": [
+          3,
+          7
+        ],
+        "from": -8,
+        "to": 8,
+        "labels": [
+          0,
+          1
+        ]
+      },
+      "ask": "Put each flag on the mark where its number goes on the line. Which number is smaller?",
+      "goal": "3 sits on the third mark right of 0 and 7 on the seventh; 3 is further left, so 3 is smaller.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#flag-1",
+          "to": "#mark-7"
+        },
+        {
+          "do": "drag",
+          "target": "#flag-0",
+          "to": "#mark-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#flag-0",
+          "to": "#mark-4"
+        },
+        {
+          "do": "drag",
+          "target": "#flag-1",
+          "to": "#mark-7"
+        }
+      ]
+    },
+    {
+      "params": {
+        "nums": [
+          -3,
+          -7
+        ],
+        "from": -8,
+        "to": 8,
+        "labels": [
+          0,
+          1
+        ]
+      },
+      "ask": "Put each flag on the mark where its number goes on the line. Which number is smaller?",
+      "goal": "-3 sits three marks left of 0 and -7 seven marks left; -7 is further left, so -7 is smaller.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#flag-0",
+          "to": "#mark-m3"
+        },
+        {
+          "do": "drag",
+          "target": "#flag-1",
+          "to": "#mark-m7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#flag-0",
+          "to": "#mark-3"
+        },
+        {
+          "do": "drag",
+          "target": "#flag-1",
+          "to": "#mark-7"
+        }
+      ]
+    },
+    {
+      "params": {
+        "nums": [
+          -2,
+          1
+        ],
+        "from": -6,
+        "to": 6,
+        "labels": [
+          0,
+          1
+        ]
+      },
+      "ask": "Put each flag on the mark where its number goes on this line. Which number is smaller?",
+      "goal": "-2 sits two marks left of 0 and 1 on the written 1; -2 is further left, so -2 is smaller.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#flag-1",
+          "to": "#mark-1"
+        },
+        {
+          "do": "drag",
+          "target": "#flag-0",
+          "to": "#mark-m2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#flag-0",
+          "to": "#mark-2"
+        },
+        {
+          "do": "drag",
+          "target": "#flag-1",
+          "to": "#mark-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "nums": [
+          0,
+          -5
+        ],
+        "from": -7,
+        "to": 5,
+        "labels": [
+          2,
+          3
+        ]
+      },
+      "ask": "Only two numbers are written on this line. Put each flag on the mark where its number goes. Which number is smaller?",
+      "goal": "0 sits two marks left of the written 2 and -5 five marks left of 0; -5 is further left, so -5 is smaller.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#flag-0",
+          "to": "#mark-0"
+        },
+        {
+          "do": "drag",
+          "target": "#flag-1",
+          "to": "#mark-m5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#flag-0",
+          "to": "#mark-0"
+        },
+        {
+          "do": "drag",
+          "target": "#flag-1",
+          "to": "#mark-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "nums": [
+          -4,
+          2,
+          -6
+        ],
+        "from": -8,
+        "to": 6,
+        "labels": [
+          0,
+          1
+        ]
+      },
+      "ask": "Now there are three flags. Put each one on the mark where its number goes. Which number is the smallest?",
+      "goal": "-6, -4 and 2 sit in that order from the left; -6 is furthest left, so -6 is the smallest.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#flag-1",
+          "to": "#mark-2"
+        },
+        {
+          "do": "drag",
+          "target": "#flag-0",
+          "to": "#mark-m4",
+          "shot": "two-placed"
+        },
+        {
+          "do": "drag",
+          "target": "#flag-2",
+          "to": "#mark-m6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#flag-0",
+          "to": "#mark-4"
+        },
+        {
+          "do": "drag",
+          "target": "#flag-1",
+          "to": "#mark-2"
+        },
+        {
+          "do": "drag",
+          "target": "#flag-2",
+          "to": "#mark-6"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "6"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place",
+      "order"
+    ],
+    "mechanism": "further left on the line is less",
+    "summary": "The learner puts number flags on a number line with negatives, which shows that a number further left is less."
+  }
+}

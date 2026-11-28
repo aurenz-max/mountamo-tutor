@@ -1,0 +1,426 @@
+{
+  "id": "smaller-unit-more",
+  "title": "Tile the Ribbon",
+  "rule": "A smaller unit gives a bigger count for the same length.",
+  "request": {
+    "topic": "Measuring one length with two different units",
+    "grade": "grade 2",
+    "objective": "Measure the length of an object twice, using length units of different lengths for the two measurements; describe how the two measurements relate to the size of the unit chosen (2.MD.A.2)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the wave 4 record. The child lays long tiles end to end, picks more or fewer for the short tiles (the short row stays dim until a pick), then lays the short tiles.",
+    "No count is printed: tiles are laid one at a time and a row may run past the end line, so the child sees where the row ends, not a number or a verdict. The add button stops at a fixed 12-unit row, not at the ribbon, so it carries no answer.",
+    "Said answer: the short-tile count on problems 1-4 (the stronger key); more or fewer is shown by the pick, which the goal requires. Misrules: one fewer than the long count (a bigger tile gives a bigger number, so expects fewer) and the long count (the count stays the same), filtered against the key.",
+    "Transfer: the rows are Ana's and Ben's; each row takes either tile, and the child lays the row each child must have laid. Said answer Ana with choices Ana and Ben; misrule Ben.",
+    "Added a fifth problem the record did not list (long 4, short 2 on a longer ribbon: neither tile is the smallest) as the case that looks different; the P pair is problems 3 and 4 (same tiles, ribbon 6 then 9)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "ribbon": 6,
+        "long": 2,
+        "short": 1
+      },
+      "ask": "Lay long tiles along the ribbon. Will short tiles take more or fewer? Choose, then lay them. How many short tiles long is the ribbon?",
+      "goal": "3 long tiles reach the end line, more is picked, and 6 short tiles reach the end line.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#predict-more",
+          "shot": "predicted"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#predict-fewer"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        }
+      ]
+    },
+    {
+      "params": {
+        "ribbon": 8,
+        "long": 4,
+        "short": 2
+      },
+      "ask": "Measure the ribbon with the long tiles, choose more or fewer for the short tiles, then measure with the short tiles. How many short tiles long is it?",
+      "goal": "2 long tiles reach the end line, more is picked, and 4 short tiles reach the end line.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#predict-more",
+          "shot": "predicted"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#predict-fewer"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        }
+      ]
+    },
+    {
+      "params": {
+        "ribbon": 6,
+        "long": 3,
+        "short": 1
+      },
+      "ask": "Lay the long tiles, then choose more or fewer before you lay the short tiles. How many short tiles fit along the ribbon?",
+      "goal": "2 long tiles reach the end line, more is picked, and 6 short tiles reach the end line.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#predict-more",
+          "shot": "predicted"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#predict-fewer"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        }
+      ]
+    },
+    {
+      "params": {
+        "ribbon": 9,
+        "long": 3,
+        "short": 1
+      },
+      "ask": "The same tiles, and a longer ribbon. Lay the long tiles, choose more or fewer, then lay the short tiles. How many short tiles long is this ribbon?",
+      "goal": "3 long tiles reach the end line, more is picked, and 9 short tiles reach the end line.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#predict-more",
+          "shot": "predicted"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#predict-more"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        }
+      ]
+    },
+    {
+      "params": {
+        "ribbon": 8,
+        "long": 2,
+        "short": 1,
+        "names": [
+          "Ana",
+          "Ben"
+        ]
+      },
+      "ask": "Ana counted 4 tiles along this ribbon and Ben counted 8. Lay Ana's row and Ben's row the way they did. Whose tile is bigger, Ana's or Ben's?",
+      "goal": "Ana's row is 4 long tiles and Ben's row is 8 short tiles, both reaching the end line.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short",
+          "shot": "ana-laid"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-short"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#add-1-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-1-short"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-long"
+        },
+        {
+          "do": "click",
+          "target": "#add-2-long"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "2"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "measure",
+      "predict"
+    ],
+    "mechanism": "a smaller unit gives a bigger count",
+    "summary": "The learner lays long tiles and then short tiles along a ribbon after predicting more or fewer, which shows that a smaller unit gives a bigger count for the same length."
+  }
+}

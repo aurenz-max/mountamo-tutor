@@ -1,0 +1,256 @@
+{
+  "id": "ten-first",
+  "title": "Ten First",
+  "request": {
+    "topic": "Adding three numbers by making a ten first",
+    "grade": "grade 1",
+    "objective": "Add three numbers with a total within 20 by finding the two that make a ten, adding those first, then adding the third."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Problem 4 drew two empty frames beside a caption about frames: with counters off the frames are gone and the caption names the row.",
+    "Eval heal 11-22: problem 1 numbers are 5, 7, 3 so the ten pair sits side by side but not first; tapping in reading order (the real misconception) is now the miss, where 7, 3, 5 passed by reading order alone."
+  ],
+  "problems": [
+    {
+      "params": {
+        "numbers": [
+          5,
+          7,
+          3
+        ],
+        "showDots": true,
+        "showCounters": true
+      },
+      "ask": "Add these three numbers. Find the two that make a ten and put them on the frames first. Then put on the last number and type how many in all.",
+      "goal": "The first two numbers placed are 7 and 3 in either order, then 5, and the typed total is 15. The ten pair sits side by side, but not first in the row.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tile-1"
+        },
+        {
+          "do": "click",
+          "target": "#tile-2"
+        },
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#tile-1"
+        },
+        {
+          "do": "click",
+          "target": "#tile-2"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-5"
+        }
+      ],
+      "missIdea": "adds left to right: puts 5 and 7 on the frames first, so no ten is made"
+    },
+    {
+      "params": {
+        "numbers": [
+          6,
+          5,
+          4
+        ],
+        "showDots": true,
+        "showCounters": true
+      },
+      "ask": "Add these three numbers. Make a ten first, then put on the last number and type how many in all.",
+      "goal": "The first two numbers placed are 6 and 4, then 5, and the typed total is 15. The ten pair is split by the number between them.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#tile-2"
+        },
+        {
+          "do": "click",
+          "target": "#tile-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#tile-1"
+        },
+        {
+          "do": "click",
+          "target": "#tile-2"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "numbers": [
+          9,
+          4,
+          6
+        ],
+        "showDots": false,
+        "showCounters": true
+      },
+      "ask": "Add these three numbers. Make a ten first, then finish and type how many in all.",
+      "goal": "The first two numbers placed are 4 and 6, then 9, and the typed total is 19. The numbers carry no dots, and 9 is a tempting start that makes no ten with either other number.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tile-1"
+        },
+        {
+          "do": "click",
+          "target": "#tile-2"
+        },
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-9"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tile-1"
+        },
+        {
+          "do": "click",
+          "target": "#tile-2"
+        },
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "numbers": [
+          8,
+          9,
+          2
+        ],
+        "showDots": false,
+        "showCounters": false
+      },
+      "ask": "Add these three numbers without counters this time. Make a ten first, then finish and type how many in all.",
+      "goal": "The first two numbers placed are 8 and 2, then 9, and the typed total is 19. No counters are drawn, so the ten and the total come from reasoning about the numbers.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#tile-2"
+        },
+        {
+          "do": "click",
+          "target": "#tile-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-9"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#tile-2"
+        },
+        {
+          "do": "click",
+          "target": "#tile-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-8"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "make a ten with three addends",
+    "grades": [
+      "1"
+    ],
+    "summary": "The learner adds three numbers within 20 by putting the two that make a ten on ten frames first, then adding the third, which shows the make-a-ten strategy for three addends."
+  }
+}

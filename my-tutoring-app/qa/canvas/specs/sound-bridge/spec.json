@@ -1,0 +1,197 @@
+{
+  "id": "sound-bridge",
+  "title": "Tap Bridge",
+  "request": {
+    "topic": "Materials that carry sound",
+    "grade": "grade 1",
+    "objective": "Predict which material will carry a soft tap to a listener and which will not: hard solids such as metal and wood carry it, soft materials such as sponge and blanket do not, and metal carries it farther than wood. NGSS 1-PS4-1 (SCI001-03-b)"
+  },
+  "from": "qa/curriculum-design-review/science-g1-2026-11-10c/panel.json SCI001-03-b",
+  "program": "program.tsx",
+  "polish": [
+    "Eval heal: the Panel had no title or caption; it now has the house title and one line on how to move the bridges. The picture sits on the stage colour and each lane is a card (#1e293b with a border) instead of a darker-than-stage band.",
+    "Judge must (11-22): the wire is labelled Metal wire and drawn in the steel of the Metal bar, so p4 rests on the p3 idea (metal carries far), not a guess."
+  ],
+  "problems": [
+    {
+      "params": {
+        "lanes": [
+          {
+            "want": "hear",
+            "far": false
+          }
+        ],
+        "tray": [
+          "foam",
+          "wood",
+          "cloth"
+        ]
+      },
+      "ask": "The squirrel taps very softly. Help the bunny hear the taps.",
+      "goal": "The wood bridge is in the gap: wood carries the tap to the bunny's post. Sponge and blanket soak it up, and the air in an empty gap is not enough for a soft tap.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mat-wood",
+          "to": "#gap-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mat-foam",
+          "to": "#gap-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "lanes": [
+          {
+            "want": "quiet",
+            "far": false
+          }
+        ],
+        "tray": [
+          "metal",
+          "foam",
+          "wood"
+        ]
+      },
+      "ask": "Build a bridge that will not carry the taps to the sleeping cat.",
+      "goal": "The sponge bridge is in the gap: it soaks up the tap. Metal and wood would carry it to the cat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mat-foam",
+          "to": "#gap-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mat-metal",
+          "to": "#gap-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "lanes": [
+          {
+            "want": "hear",
+            "far": true
+          }
+        ],
+        "tray": [
+          "wood",
+          "cloth",
+          "metal"
+        ]
+      },
+      "ask": "The bunny is far away now. Help the bunny hear the soft taps.",
+      "goal": "The metal bridge is in the gap: metal carries the tap the whole long way. Wood loses too much over this distance.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mat-metal",
+          "to": "#gap-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mat-wood",
+          "to": "#gap-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "lanes": [
+          {
+            "want": "hear",
+            "far": true
+          }
+        ],
+        "tray": [
+          "fatfoam",
+          "wire",
+          "wood"
+        ]
+      },
+      "ask": "Help the far-away bunny hear the soft taps.",
+      "goal": "The thin wire is in the gap: a tight metal wire carries the tap far. The big sponge is thick but soaks the tap up.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mat-wire",
+          "to": "#gap-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mat-fatfoam",
+          "to": "#gap-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "lanes": [
+          {
+            "want": "hear",
+            "far": true
+          },
+          {
+            "want": "quiet",
+            "far": false
+          }
+        ],
+        "tray": [
+          "metal",
+          "foam",
+          "wood"
+        ]
+      },
+      "ask": "The bunny wants to hear the taps. The cat must stay asleep. Build both bridges.",
+      "goal": "Metal is in the top gap (it carries the tap the long way) and sponge is in the bottom gap (it soaks the tap up).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mat-metal",
+          "to": "#gap-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mat-foam",
+          "to": "#gap-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mat-foam",
+          "to": "#gap-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mat-metal",
+          "to": "#gap-2"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "action": [
+      "build"
+    ],
+    "mechanism": "solids carry sound",
+    "grades": [
+      "1"
+    ],
+    "summary": "The learner builds a bridge from metal, wood, sponge or blanket so a soft tap reaches a listener or does not, which shows that hard solids carry sound and soft materials do not."
+  }
+}

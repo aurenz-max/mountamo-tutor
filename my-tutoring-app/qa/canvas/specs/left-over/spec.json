@@ -1,0 +1,631 @@
+{
+  "id": "left-over",
+  "title": "Apple Packing",
+  "rule": "The remainder is what cannot make another full group.",
+  "request": {
+    "topic": "Remainders",
+    "grade": "grade 3",
+    "objective": "Divide a set into equal groups of a given size and find the remainder: the things left over are fewer than one full group, so they cannot make another group (3.OA, 4.OA.A.3)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written fresh by Claude Code (no model call), not copied from remainder-depot: there the containers fill in order and a +/- stepper prints the count, so a short group cannot be built and the child never chooses a group. Here the child fills each basket one tap at a time and can take one out, so the misrule build (a short last basket) is possible.",
+    "Five baskets on every apple problem and six cars on the transfer: more than any build needs, so the count of baskets tells nothing. Nothing is printed: no counts, no numbers.",
+    "The program computes the misrules: a short last basket (\"none left\", said 0) and the number of full baskets; on the transfer, the children left over and the full cars only.",
+    "Problems: 13 in fours, then 14 in fours (the minimal pair: one more apple, one more left over), 12 in fours (none left: the misrule build cannot happen, only the count of baskets), 14 in fives (same apples, bigger group), then children in cars (the remainder forces one more car)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "items": 13,
+        "per": 4,
+        "groups": 5
+      },
+      "ask": "Pack 13 apples into baskets of 4. How many apples are left over?",
+      "goal": "Three full baskets; the last apple cannot fill another basket, so 1 is left over.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1",
+          "shot": "two-full"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-3"
+        }
+      ],
+      "missIs": "Puts the last apple in a short fourth basket and says none are left over."
+    },
+    {
+      "params": {
+        "items": 14,
+        "per": 4,
+        "groups": 5
+      },
+      "ask": "Pack 14 apples into baskets of 4. How many apples are left over?",
+      "goal": "Three full baskets; the 2 apples left cannot fill another basket.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2",
+          "shot": "three-full"
+        },
+        {
+          "do": "click",
+          "target": "#box-3"
+        },
+        {
+          "do": "click",
+          "target": "#item-3-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-3"
+        },
+        {
+          "do": "click",
+          "target": "#box-3"
+        }
+      ],
+      "missIs": "Puts the last 2 apples in a short fourth basket and says none are left over."
+    },
+    {
+      "params": {
+        "items": 12,
+        "per": 4,
+        "groups": 5
+      },
+      "ask": "Pack 12 apples into baskets of 4. How many apples are left over?",
+      "goal": "Three full baskets use every apple: none are left over.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#box-4"
+        },
+        {
+          "do": "click",
+          "target": "#box-4"
+        },
+        {
+          "do": "click",
+          "target": "#box-4"
+        },
+        {
+          "do": "click",
+          "target": "#box-4"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2",
+          "shot": "two-full"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        }
+      ],
+      "missIs": "Stops at two baskets and calls the 4 loose apples left over, though they make a full basket."
+    },
+    {
+      "params": {
+        "items": 14,
+        "per": 5,
+        "groups": 5
+      },
+      "ask": "Pack 14 apples into baskets of 5. How many apples are left over?",
+      "goal": "Two full baskets; the 4 apples left cannot fill another basket of 5.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0",
+          "shot": "one-full"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        }
+      ],
+      "missIs": "Puts the last 4 apples in a short third basket and says none are left over."
+    },
+    {
+      "params": {
+        "story": "cars",
+        "items": 18,
+        "per": 4,
+        "groups": 6
+      },
+      "ask": "18 children are going to the park. Each car has seats for 4 children. How many cars do they need?",
+      "goal": "Every child rides in the fewest cars: 4 full cars leave 2 children, who need a fifth car.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1",
+          "shot": "two-cars"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-3"
+        },
+        {
+          "do": "click",
+          "target": "#box-3"
+        },
+        {
+          "do": "click",
+          "target": "#box-3"
+        },
+        {
+          "do": "click",
+          "target": "#box-3",
+          "shot": "four-cars"
+        },
+        {
+          "do": "click",
+          "target": "#box-4"
+        },
+        {
+          "do": "click",
+          "target": "#box-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-0"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-1"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-2"
+        },
+        {
+          "do": "click",
+          "target": "#box-3"
+        },
+        {
+          "do": "click",
+          "target": "#box-3"
+        },
+        {
+          "do": "click",
+          "target": "#box-3"
+        },
+        {
+          "do": "click",
+          "target": "#box-3"
+        }
+      ],
+      "missIs": "Fills 4 cars and leaves the 2 left-over children behind (says 4 cars)."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "a remainder cannot make a full group",
+    "summary": "The learner packs apples into baskets of a set size, which shows that the leftover apples are fewer than one full group."
+  }
+}
