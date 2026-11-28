@@ -193,7 +193,7 @@ const PlanCard: React.FC<{ plan: StudioPlan; onOpen: () => void }> = ({ plan, on
       <button type="button" onClick={onOpen} aria-label={`Open ${plan.title}`} className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
         <div className="ps-thumb relative flex aspect-[3/2] items-center justify-center gap-2 overflow-hidden bg-[#0f172a] p-4">
           {!frame?.displays.length && <span className="text-xs text-slate-500">{frame ? 'No picture on this step' : 'This plan does not fill'}</span>}
-          {frame?.displays.map((d, i) => <KitDisplay key={`${index}-${i}`} display={d} className={`min-w-0 flex-1 ${d.kind === 'system' ? 'ps-system' : ''}`} />)}
+          {frame?.displays.map((d, i) => <KitDisplay key={`${index}-${i}`} display={d} className="min-w-0 flex-1" />)}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-slate-950/90 to-transparent" />
           {frame && <span className="pointer-events-none absolute bottom-2 left-3 text-[11px] font-medium text-slate-100">Step {index + 1} of {frames.length}: {frame.role}</span>}
         </div>
@@ -222,7 +222,7 @@ const PlanGallery: React.FC<{ grade: string; setGrade: (g: string) => void; sear
     ...GRADES.map(g => ({ id: g, label: g === 'K' ? 'Kindergarten' : `Grade ${g}`, count: STUDIO_PLANS.filter(p => p.serves.grades.includes(g)).length })).filter(t => t.count)];
   return (
     <section aria-label="Studio plans" className="space-y-4">
-      <style>{`${DISPLAY_CSS}.ps-thumb .ks-svg svg{max-height:150px}.ps-thumb .ps-system{zoom:.55;align-self:flex-start}.ps-thumb .ks-table{font-size:11px}`}</style>
+      <style>{`${DISPLAY_CSS}.ps-thumb .ks-svg svg{max-height:150px}.ps-thumb .ks-sys-parts,.ps-thumb .ks-sys-results,.ps-thumb .ks-sys-how{display:none}.ps-thumb .ks-table{font-size:11px}`}</style>
       <div className="flex flex-wrap items-center gap-3">
         <div role="tablist" aria-label="Which grade" className="flex rounded-full border border-white/10 bg-slate-900/50 p-1 text-xs">
           {tabs.map(t => (

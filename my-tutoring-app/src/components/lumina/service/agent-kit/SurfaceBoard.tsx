@@ -91,11 +91,13 @@ export const SurfaceBoard: React.FC<{ item: SurfaceItem; board: SurfaceAnswerSta
   const controls = boardNow ? setControls(item, boardNow) : [];
   // A system board carries its own controls: ◀ ▶ in each part's row, and the scene piece a part moves is a handle.
   const onDrawing = boardNow?.kind === 'system';
+  // Whether the child has opened the model's rules in words. The model is redrawn on every change, so the host keeps it.
+  const [how, setHow] = useState(false);
   const systemHtml = useMemo(() => {
     if (!boardDrawn || boardDrawn.kind !== 'system') return null;
-    const html = displayHtml({ ...boardDrawn, controls: !locked } as Display);
+    const html = displayHtml({ ...boardDrawn, controls: !locked, how } as Display);
     return { __html: html.replace(/data-step="([^"]+)" data-dir="(-?1)"/g, (all, field: string, dir: string) => `${all} data-pip-object="${setTarget(field, Number(dir) as 1 | -1)}"`) };
-  }, [boardDrawn, locked]);
+  }, [boardDrawn, locked, how]);
   const drag = useRef<{ field: string; start: Display; steps: number; at: DOMPoint; inv: DOMMatrix; move?: [number, number]; turn?: number; pivot?: [number, number] } | null>(null);
   const stepFrom = (start: Display, field: string, n: number) => {
     let b = start;
@@ -136,6 +138,7 @@ export const SurfaceBoard: React.FC<{ item: SurfaceItem; board: SurfaceAnswerSta
   };
   const onBoardUp = () => { drag.current = null; };
   const onBoardStep = (target: EventTarget | null) => {
+    if ((target as Element | null)?.closest?.('[data-how]')) { setHow(h => !h); return; }
     const el = (target as Element | null)?.closest?.('[data-step]');
     if (el) tapBoard(el.getAttribute('data-step')!, Number(el.getAttribute('data-dir')) < 0 ? -1 : 1);
   };
@@ -186,7 +189,7 @@ export const SurfaceBoard: React.FC<{ item: SurfaceItem; board: SurfaceAnswerSta
               ))}
             </div>
           )}
-          {onDrawing && !locked && <p className="text-xs text-slate-400">Drag the moving piece, or use ◀ ▶ beside each amount.</p>}
+          {onDrawing && !locked && <p className="text-xs text-slate-400">Drag the moving piece, or tap the arrows.</p>}
           {!onDrawing && controls.filter(c => c.kind === 'step').map(c => (
             <div key={c.id} className="flex items-center gap-2 text-sm text-slate-100">
               <button type="button" disabled={locked} aria-label={`${c.label} back`} data-pip-object={setTarget(c.id, -1)} onClick={() => tapBoard(c.id, -1)} className="h-11 w-11 rounded-lg border-2 border-slate-500 text-lg hover:border-cyan-300">◀</button>

@@ -19,7 +19,9 @@ export type SystemOp = typeof SYSTEM_OPS[number];
 export interface SystemRule { id: string; label: string; unit?: string; op: SystemOp; of: Array<string | number> }
 export interface SystemDisplay { kind: 'system'; title?: string; parts: SystemPart[]; rules: SystemRule[]; /** The author's drawing, moved by `data-bind` attributes. */ scene?: string; /** True shows the results; otherwise they are "?". */ run?: boolean;
   /** Set by the host of a set board, never by an author: each changeable part gets ◀ ▶ in its own row, and its piece of the scene can be dragged. */
-  controls?: boolean }
+  controls?: boolean;
+  /** Set by the host with `controls`: the child opened "How it works", so the rules in words are drawn. Without `controls` they always are. */
+  how?: boolean }
 
 type Value = number | boolean;
 const YES_NO: readonly SystemOp[] = ['at_least', 'more_than', 'equal'];
@@ -145,51 +147,43 @@ export function systemShortcuts(d: SystemDisplay, goal: readonly string[]): stri
   return flags;
 }
 
-const INK = { text: '#e2e8f0', muted: '#94a3b8', line: 'rgba(255,255,255,0.18)', track: 'rgba(255,255,255,0.1)', cyan: '#22d3ee', amber: '#fbbf24', yes: '#34d399', no: '#f87171' };
+const INK = { text: '#e2e8f0', muted: '#94a3b8', yes: '#34d399', no: '#f87171' };
+/** The widest the model is drawn. The scene takes all of it: the scene is the thing the child works on. */
+const SYSTEM_WIDTH = 720;
 
-/** The model drawn: the author's scene moved to the values, then a row per part and a row per result. */
+/**
+ * The model drawn (rebuilt 2026-11-27): the author's scene at the full width, then a card per part (the child's
+ * controls sit in the cards of the parts they may change), then a chip per result. The rules in words stay on the
+ * screen, so a child can work a result out, but on a board the child sets they sit behind "How it works" (`how`):
+ * thirteen studio plans were a small picture over a table of sentences.
+ */
 export function systemDrawn(d: SystemDisplay, sanitize: (svg: string) => string): string {
   const values = systemValues(d), run = d.run === true, ruleIds = new Set(d.rules.map(r => r.id));
-  const W = 420, ROW = 32, RULE = 42, top = d.title ? 28 : 8, gap = 22;
-  const H = top + d.parts.length * ROW + gap + d.rules.length * RULE + 6;
   const label = (x: string | number) => (typeof x === 'number' ? String(x) : [...d.parts, ...d.rules].find(y => y.id === x)?.label ?? x);
   const live = (p: SystemPart) => d.controls === true && finite(p.min) && finite(p.max);
-  let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="${d.controls ? 'group' : 'img'}" aria-label="${esc(d.title ?? 'a working model')}">`;
-  if (d.title) g += `<text x="${W / 2}" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="${INK.text}">${esc(d.title)}</text>`;
-  d.parts.forEach((p, i) => {
-    const y = top + i * ROW + ROW / 2;
-    g += `<text x="10" y="${y + 5}" font-size="16">${esc(p.icon ?? '')}</text><text x="${p.icon ? 36 : 10}" y="${y + 4}" font-size="12" fill="${INK.text}">${esc(p.label)}</text>`;
-    // The bar sits beside a short label; a long one takes its room.
-    const on = live(p), bx = on ? 230 : 212, bw = on ? 84 : 110;
-    if (finite(p.min) && finite(p.max) && p.label.length <= 26) {
-      const fill = Math.max(0, Math.min(1, (p.value - p.min) / (p.max - p.min)));
-      g += `<rect x="${bx}" y="${y - 5}" width="${bw}" height="10" rx="5" fill="${INK.track}"/><rect x="${bx}" y="${y - 5}" width="${r2(Math.max(6, bw * fill))}" height="10" rx="5" fill="${INK.cyan}"/>`;
-    }
-    // The child's controls sit in the part's own row, beside its bar, not in a row of buttons under the drawing.
-    if (on) {
-      const step = (x: number, dir: 1 | -1) => {
-        const atEnd = dir < 0 ? p.value <= p.min! : p.value >= p.max!;
-        return `<g data-step="parts[${i}].value" data-dir="${dir}" role="button" tabindex="0" aria-label="${esc(`${p.label} ${dir < 0 ? 'back' : 'forward'}`)}" style="cursor:pointer;opacity:${atEnd ? 0.35 : 1}">`
-          + `<rect x="${x - 16}" y="${y - 15}" width="32" height="30" fill="#000" fill-opacity="0"/>`
-          + `<circle cx="${x}" cy="${y}" r="12" fill="rgba(34,211,238,0.12)" stroke="${INK.cyan}" stroke-width="1.5"/>`
-          + `<path d="${dir < 0 ? `M${x + 3} ${y - 5} L${x - 4} ${y} L${x + 3} ${y + 5} Z` : `M${x - 3} ${y - 5} L${x + 4} ${y} L${x - 3} ${y + 5} Z`}" fill="${INK.cyan}"/></g>`;
-      };
-      g += step(212, -1) + step(332, 1);
-    }
-    g += `<text x="${W - 10}" y="${y + 4}" font-size="13" font-weight="600" text-anchor="end" fill="${INK.text}">${esc(amount(p.value, p.unit))}</text>`;
-  });
-  const mid = top + d.parts.length * ROW + gap / 2;
-  g += `<line x1="10" x2="${W - 10}" y1="${mid}" y2="${mid}" stroke="${INK.line}"/><path d="M${W / 2 - 7} ${mid - 3} L${W / 2 + 7} ${mid - 3} L${W / 2} ${mid + 6} Z" fill="${INK.muted}"/>`;
-  d.rules.forEach((r, i) => {
-    const y = top + d.parts.length * ROW + gap + i * RULE + RULE / 2, v = values[r.id];
-    // The rule is on the screen in words: a child works a result out from it, and cannot from a label alone.
-    g += `<text x="10" y="${y - 3}" font-size="12" fill="${INK.amber}">${esc(r.label)}</text><text x="10" y="${y + 11}" font-size="10" fill="${INK.muted}">${esc(`${YES_NO.includes(r.op) ? 'when' : '='} ${OP_WORDS[r.op](r.of.map(label))}`)}</text>`;
+  const parts = d.parts.map((p, i) => {
+    const on = live(p), ranged = finite(p.min) && finite(p.max);
+    const step = (dir: 1 | -1) => {
+      const atEnd = dir < 0 ? p.value <= p.min! : p.value >= p.max!;
+      return `<span class="ks-sys-step" data-step="parts[${i}].value" data-dir="${dir}" role="button" tabindex="0" aria-label="${esc(`${p.label} ${dir < 0 ? 'back' : 'forward'}`)}" style="opacity:${atEnd ? 0.35 : 1}">`
+        + `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="${dir < 0 ? 'M11 3 L4 8 L11 13 Z' : 'M5 3 L12 8 L5 13 Z'}" fill="#22d3ee"/></svg></span>`;
+    };
+    const fill = ranged ? Math.max(0, Math.min(1, (p.value - p.min!) / (p.max! - p.min!))) : 0;
+    return `<div class="ks-sys-part${on ? ' ks-sys-live' : ''}"><div class="ks-sys-name">${p.icon ? `<span aria-hidden="true">${esc(p.icon)}</span>` : ''}<span>${esc(p.label)}</span></div>`
+      + `<div class="ks-sys-row">${on ? step(-1) : ''}<b class="ks-sys-val">${esc(amount(p.value, p.unit))}</b>${on ? step(1) : ''}</div>`
+      + `${ranged ? `<div class="ks-sys-bar"><i style="width:${r2(Math.max(4, fill * 100))}%"></i></div>` : ''}</div>`;
+  }).join('');
+  const results = d.rules.map(r => {
+    const v = values[r.id];
     const shown = !run ? '?' : typeof v === 'boolean' ? (v ? 'Yes' : 'No') : amount(v, r.unit);
     const color = !run ? INK.muted : typeof v === 'boolean' ? (v ? INK.yes : INK.no) : INK.text;
-    const pw = Math.max(34, shown.length * 8 + 16);
-    g += `<rect x="${W - 10 - pw}" y="${y - 11}" width="${pw}" height="22" rx="11" fill="none" stroke="${color}"/><text x="${W - 10 - pw / 2}" y="${y + 4}" font-size="13" font-weight="600" text-anchor="middle" fill="${color}">${esc(shown)}</text>`;
-  });
-  g += '</svg>';
+    return `<div class="ks-sys-result"><span>${esc(r.label)}</span><b class="ks-sys-pill" style="color:${color};border-color:${color}">${esc(shown)}</b></div>`;
+  }).join('');
+  // The rule is on the screen in words: a child works a result out from it, and cannot from a label alone.
+  const rules = `<div class="ks-sys-how">${d.rules.map(r => `<p><b>${esc(r.label)}</b> <span>${esc(`${YES_NO.includes(r.op) ? 'when' : '='} ${OP_WORDS[r.op](r.of.map(label))}`)}</span></p>`).join('')}</div>`;
+  const how = d.controls
+    ? `<span class="ks-sys-howbtn" data-how="" role="button" tabindex="0" aria-expanded="${d.how === true}">${d.how ? 'Hide how it works' : 'How it works'}</span>${d.how ? rules : ''}`
+    : rules;
   let drawn = d.scene ? bindScene(sanitize(d.scene), values, id => run || !ruleIds.has(id)) : '';
   // A piece the author bound to a changeable part (data-move or data-turn) is a handle: the child drags it along its own path.
   if (drawn && d.controls) {
@@ -199,8 +193,9 @@ export function systemDrawn(d: SystemDisplay, sanitize: (svg: string) => string)
       return `<${tag}${attrs} data-drag="parts[${at}].value" role="slider" tabindex="-1" aria-label="${esc(`drag ${d.parts[at].label}`)}" aria-valuenow="${d.parts[at].value}"${close}>`;
     });
   }
-  const scene = drawn ? `<div class="ks-svg" style="margin-bottom:6px;touch-action:${d.controls ? 'none' : 'auto'}">${drawn}</div>` : '';
-  return `<div class="ks-system" style="max-width:${W}px">${scene}${g}</div>`;
+  const scene = drawn ? `<div class="ks-svg ks-sys-scene" style="touch-action:${d.controls ? 'none' : 'auto'}">${drawn}</div>` : '';
+  const title = d.title ? `<p class="ks-sys-title">${esc(d.title)}</p>` : '';
+  return `<div class="ks-system" style="max-width:${SYSTEM_WIDTH}px" role="${d.controls ? 'group' : 'img'}" aria-label="${esc(d.title ?? 'a working model')}">${title}${scene}<div class="ks-sys-parts">${parts}</div><div class="ks-sys-results">${results}</div>${how}</div>`;
 }
 
 /** As a `set` board: every rule and part is a fact a goal can name, and a part with a range is a control. */
@@ -223,4 +218,4 @@ export function readSystem(raw: Record<string, unknown>): SystemDisplay {
   };
 }
 
-export const SYSTEM_PROMPT = `{kind:"system", title, parts:[{id, label, icon:"one emoji" (optional), value, unit (optional), min, max, step}], rules:[{id, label, unit (optional), op:"add"|"subtract"|"multiply"|"divide"|"least"|"most"|"at_least"|"more_than"|"equal", of:[2-4 part ids, earlier rule ids or numbers]}], scene:"<svg ...>" (optional), run:true to show the results}: a working model of anything with a cause and an effect (a machine, a ramp, a circuit, a recipe, a garden, a shop). parts are its amounts; give min and max to each part the child may change. Each rule works one result out from parts, earlier rules or numbers; at_least, more_than and equal give yes or no ({id:"lifts", label:"Lifts the rock", op:"at_least", of:["force","load"]}). Code prints each rule in words under its result and shows the result as "?" until the model is run, so the child works it out from the amounts on the model. A yes/no result compares with a part on the model (a fixed part with no min and max: the rock's weight, the trench's depth), never with a bare number. As the board of a set item the child changes the parts and Check runs it: leave controls out, and put a result in the goal ({lifts: true}, {reach: {min: 6}}). Labels are a few words. scene is your plain side-view drawing of the thing, a dozen shapes at most and under 1500 characters, and code moves it: on an element put data-bind="a part or rule id" with data-turn="degrees for each 1" and data-pivot="x,y", or data-move="dx,dy" (for each 1), or data-show="yes"|"no" (drawn only when that yes/no result is run and is that). Bind the piece that each changeable part moves, so the drawing answers every tap. Use the topic's real rules with small whole numbers a child of the grade can work out.`;
+export const SYSTEM_PROMPT = `{kind:"system", title, parts:[{id, label, icon:"one emoji" (optional), value, unit (optional), min, max, step}], rules:[{id, label, unit (optional), op:"add"|"subtract"|"multiply"|"divide"|"least"|"most"|"at_least"|"more_than"|"equal", of:[2-4 part ids, earlier rule ids or numbers]}], scene:"<svg ...>" (optional), run:true to show the results}: a working model of anything with a cause and an effect (a machine, a ramp, a circuit, a recipe, a garden, a shop). parts are its amounts; give min and max to each part the child may change. Each rule works one result out from parts, earlier rules or numbers; at_least, more_than and equal give yes or no ({id:"lifts", label:"Lifts the rock", op:"at_least", of:["force","load"]}). Code shows each rule in words (on a board the child sets, behind a "How it works" button) and shows the result as "?" until the model is run, so the child works it out from the amounts on the model. A yes/no result compares with a part on the model (a fixed part with no min and max: the rock's weight, the trench's depth), never with a bare number. As the board of a set item the child changes the parts and Check runs it: leave controls out, and put a result in the goal ({lifts: true}, {reach: {min: 6}}). Labels are a few words. scene is your plain side-view drawing of the thing, a dozen shapes at most and under 1500 characters, and code moves it: on an element put data-bind="a part or rule id" with data-turn="degrees for each 1" and data-pivot="x,y", or data-move="dx,dy" (for each 1), or data-show="yes"|"no" (drawn only when that yes/no result is run and is that). Bind the piece that each changeable part moves, so the drawing answers every tap. Use the topic's real rules with small whole numbers a child of the grade can work out.`;
