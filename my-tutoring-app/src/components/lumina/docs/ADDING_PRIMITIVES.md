@@ -1110,12 +1110,12 @@ All four checks should return results.
 
 ### 5. Curriculum-fit check (does a curriculum skill route to this primitive?)
 
-Registration only proves the primitive *exists*; it doesn't prove the adaptive engine has any reason to serve it. Run the **`/curriculum-fit <primitive-id>`** skill — it embeds the catalog `description` and uses the live retrieval path to find the curriculum skill(s) that map to the primitive at its target grade(s).
+Registration only proves the primitive *exists*; it doesn't prove the adaptive engine has any reason to serve it. Run the **`/curriculum curriculum-fit <primitive-id>`** skill — it embeds the catalog `description` and uses the live retrieval path to find the curriculum skill(s) that map to the primitive at its target grade(s).
 
 - **MATCH** → that's the skill students earn credit on.
-- **MISS** → a **curriculum gap** (author the skill via `/curriculum-author`), a **thin description** (tighten the catalog `description`, re-run), or a **scoping/data issue** (grade not published). A primitive with no curriculum home mis-attributes or abstains in production — don't ship it homeless.
+- **MISS** → a **curriculum gap** (author the skill via `/curriculum curriculum-author`), a **thin description** (tighten the catalog `description`, re-run), or a **scoping/data issue** (grade not published). A primitive with no curriculum home mis-attributes or abstains in production — don't ship it homeless.
 
-Engine: `backend/scripts/curriculum_fit_probe.py` · Skill: `.claude/skills/curriculum-fit/SKILL.md` · Origin: `docs/QA_curriculum_mapping_misattribution.md`.
+Engine: `backend/scripts/curriculum_fit_probe.py` · Skill: `.claude/skills/curriculum/capabilities/curriculum-fit.md` · Origin: `docs/QA_curriculum_mapping_misattribution.md`.
 
 **Note:** Type-check with the project-local compiler: `cd "<abs>/my-tutoring-app" && ./node_modules/.bin/tsc --noEmit` (bare `npx tsc` from repo root false-passes without compiling). Pre-existing errors elsewhere are fine — the bar is **zero NEW errors vs. baseline, and zero in your files** — but never skip the check.
 

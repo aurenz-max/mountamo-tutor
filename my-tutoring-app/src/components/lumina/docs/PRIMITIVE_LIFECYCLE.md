@@ -24,8 +24,8 @@ Every Lumina primitive is built in **layers**, not in one pass. `/primitive` bir
 - **After L0:** `/eval-test <id>` — single core mode, G1/G2/G4/G5 sync rules (G3 is N/A until L1).
 - **After L1:** `/eval-test <id> <mode>` for every mode (+ the Auto/mixed path for Fork A pool-service generators — the SP-21 blind spot per-mode testing can't see).
 - **After L3/L4:** the tier sweep — `…&difficulty=easy|medium|hard` per mode; confirm tiers actually differ (L3) and the shape hardens while magnitude holds (L4).
-- **Findings** route through `/eval-fix` (structured fix workflow) — not ad-hoc patches.
-- Reports land in `my-tutoring-app/qa/eval-reports/<id>-<date>.md`; intent honoring is `/topic-fidelity`'s job.
+- **Findings** route through `/eval-test eval-fix` (structured fix workflow) — not ad-hoc patches.
+- Reports land in `my-tutoring-app/qa/eval-reports/<id>-<date>.md`; intent honoring is `/eval-test topic-fidelity`'s job.
 
 ## The birth certificate
 

@@ -26,12 +26,12 @@ place. Second-order outcome: the contract's **Catalog projection** section drive
 `description`/`constraints`/`evalModes[].description` fields toward what the primitive
 is *actually* best at, which is what the manifest curator routes on.
 
-**Position in the skill family:** `/topic-trace` samples what the manifest routes for
-ONE topic; `/topic-fidelity` verdicts ONE generator against ONE topic+intent;
-`/reader-fit` audits ONE band. Each produces evidence and then the session forgets it.
+**Position in the skill family:** `/eval-test topic-trace` samples what the manifest routes for
+ONE topic; `/eval-test topic-fidelity` verdicts ONE generator against ONE topic+intent;
+`/eval-test reader-fit` audits ONE band. Each produces evidence and then the session forgets it.
 `/primitive primitive-contract` is the **cross-consumer memory**: it aggregates what all of those
 learned about one primitive into a single requirements doc, and is the doc every
-fix skill (`/eval-fix`, `/reader-fit --fix`, `/topic-fidelity`, `/add-*`) reads before
+fix skill (`/eval-test eval-fix`, `/eval-test reader-fit --fix`, `/eval-test topic-fidelity`, `/add-*`) reads before
 touching that primitive. Runtime routing is untouched — this is edit-time discipline
 only, fed by data the other skills already generate.
 
@@ -44,7 +44,7 @@ only, fed by data the other skills already generate.
   probes for every requirement whose consumer isn't the one you're editing for, and
   emit a verdict.
 - `/primitive primitive-contract sorting-station --census 1` — refresh consumer evidence with a
-  fresh manifest census at that grade (batched `/topic-trace` POSTs, `manifestOnly`),
+  fresh manifest census at that grade (batched `/eval-test topic-trace` POSTs, `manifestOnly`),
   then re-derive. Use when the consumer set may have changed (new curriculum, new
   eval modes, catalog description edits).
 
@@ -59,7 +59,7 @@ contract is the **reverse** edge, maintained at edit time only:
 RUNTIME (unchanged)   topic/skill ──► manifest ──► primitive ──► content
                                           │
 EDIT TIME (this skill)                    ▼ evidence channels
-  [1] census: batched /topic-trace, manifestOnly, fixed objectives   (live routing)
+  [1] census: batched /eval-test topic-trace, manifestOnly, fixed objectives   (live routing)
   [2] QA registers: qa/topic-fidelity/, qa/reader-fit/, EVAL_TRACKER (judged demands)
   [3] authored map: GET /api/curriculum/primitive-mappings/{subject} (dormant/long-tail)
   [4] student data: GET /api/calibration/items?primitive_type=<id>   (real usage)
@@ -150,7 +150,7 @@ detection is a first-class output**, not a failure of the derivation. A contract
 carrying an open conflict means the next edit in that zone MUST fork.
 
 Attach to every OBSERVED requirement a **probe** — a concrete re-verification recipe,
-usually an eval-test route call (the same battery `/topic-fidelity` uses:
+usually an eval-test route call (the same battery `/eval-test topic-fidelity` uses:
 honored + discrimination + no-regression) or a saved topic-trace `replay` body.
 A requirement without a probe is an opinion.
 

@@ -5,25 +5,25 @@ description: >-
   subskills — through the authoring service, then build and validate the
   prerequisite graph. This is the operational workhorse for hands-on authoring,
   review, and publish. Not for exploring existing published content
-  (/curriculum) or diagnosing an established graph's health (/curriculum-graph).
+  (/curriculum) or diagnosing an established graph's health (/curriculum curriculum-graph).
 ---
 
 # Curriculum Author — Operational Authoring & Graph Building Skill
 
 Create, review, and manage curriculum content (subjects, units, skills, subskills) via the authoring service, then build and validate the prerequisite graph. This is the operational workhorse for hands-on authoring — `/curriculum` is the reference skill, this is the doing skill.
 
-**Arguments:** `/curriculum-author [command] [args]`
+**Arguments:** `/curriculum curriculum-author [command] [args]`
 
 ## Commands
 
 | Command | Example | Purpose |
 |---------|---------|---------|
-| `author` | `/curriculum-author author GRADE_01.md Language Arts` | Author units from a PRD |
-| `add-skill` | `/curriculum-author add-skill LA001 "Digraphs" 3` | Add/append a skill with N subskills to an existing unit |
-| `review` | `/curriculum-author review LANGUAGE_ARTS_G1` | Review all authored units — detect issues, suggest fixes |
-| `graph` | `/curriculum-author graph LANGUAGE_ARTS_G1` | Build graph edges (pairwise) + validate |
-| `status` | `/curriculum-author status LANGUAGE_ARTS_G1` | Show authoring progress and graph health |
-| `publish` | `/curriculum-author publish MATHEMATICS_G1` | Publish drafts + deploy to curriculum_published |
+| `author` | `/curriculum curriculum-author author GRADE_01.md Language Arts` | Author units from a PRD |
+| `add-skill` | `/curriculum curriculum-author add-skill LA001 "Digraphs" 3` | Add/append a skill with N subskills to an existing unit |
+| `review` | `/curriculum curriculum-author review LANGUAGE_ARTS_G1` | Review all authored units — detect issues, suggest fixes |
+| `graph` | `/curriculum curriculum-author graph LANGUAGE_ARTS_G1` | Build graph edges (pairwise) + validate |
+| `status` | `/curriculum curriculum-author status LANGUAGE_ARTS_G1` | Show authoring progress and graph health |
+| `publish` | `/curriculum curriculum-author publish MATHEMATICS_G1` | Publish drafts + deploy to curriculum_published |
 
 ---
 

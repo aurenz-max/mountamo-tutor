@@ -5,7 +5,7 @@ description: >-
   intent, and optionally grade — then fix it via an escalating ladder, or
   return a clear wrong-fit verdict. Use for a single generator, one topic at a
   time. Not for watching a topic propagate across many primitives
-  (/topic-trace) or checking a mode for outright brokenness (/eval-test).
+  (/eval-test topic-trace) or checking a mode for outright brokenness (/eval-test).
 ---
 
 # Topic Fidelity — Does One Generator Honor Its topic + intent (+ grade)?
@@ -24,17 +24,17 @@ the characteristic bug is a generator running forever on its hardcoded fallback
 grade (poetry-lab emitted grade-4 content for every lesson, including K).
 
 **This is the per-generator, fix-capable companion to the two assess-only skills:**
-- `/topic-trace` watches a topic propagate through the manifest into MANY primitives (finds the broken link).
+- `/eval-test topic-trace` watches a topic propagate through the manifest into MANY primitives (finds the broken link).
 - `/eval-test` checks ONE primitive's modes for brokenness (crash / leak / impossible).
-- `/topic-fidelity` takes ONE generator and asks "does topic+intent reach the output?" — and **applies the fix** when it doesn't.
+- `/eval-test topic-fidelity` takes ONE generator and asks "does topic+intent reach the output?" — and **applies the fix** when it doesn't.
 
-**Arguments:** `/topic-fidelity <generator-id> [topic] [gradeLevel]`
-- `/topic-fidelity number-line "Counting to 10" kindergarten`
+**Arguments:** `/eval-test topic-fidelity <generator-id> [topic] [gradeLevel]`
+- `/eval-test topic-fidelity number-line "Counting to 10" kindergarten`
 - Omit the topic and the skill picks a scope-bearing probe topic for the primitive's domain.
 - The topic SHOULD carry real scope or theme language ("to 10", "within 5", "about animals") — otherwise there is nothing to honor and every result looks fine.
 
-**Grade modality:** `/topic-fidelity <generator-id> --grade [topic]`
-- `/topic-fidelity poetry-lab --grade "rhyming words"`
+**Grade modality:** `/eval-test topic-fidelity <generator-id> --grade [topic]`
+- `/eval-test topic-fidelity poetry-lab --grade "rhyming words"`
 - Runs the GRADE probes/fix ladder (see "Grade modality" section) instead of the topic/intent ones. Run both modalities on a generator you're fully auditing.
 
 ## The core distinction: fidelity bug vs. primitive-fit mismatch
@@ -45,7 +45,7 @@ Not every "topic didn't land" is a failure. Classify into exactly one:
 |---|---|---|
 | **HONORED** | Output respects topic+intent (scope + theme) | Done — report PASS |
 | **FIDELITY BUG** | The topic asks for something the primitive *can* represent, but the output ignores it (e.g. "to 10" but the line goes to 20; "frogs" but content is generic) | Run the fix ladder |
-| **WRONG PRIMITIVE** | The topic is outside what this primitive can pedagogically represent (e.g. "counting within 200" on `ten-frame`, which tops out at 10/20 by design) | **Not a failure.** Report it as a routing observation; the manifest simply shouldn't send this topic here. Optionally run `/curriculum-fit`. |
+| **WRONG PRIMITIVE** | The topic is outside what this primitive can pedagogically represent (e.g. "counting within 200" on `ten-frame`, which tops out at 10/20 by design) | **Not a failure.** Report it as a routing observation; the manifest simply shouldn't send this topic here. Optionally run `/curriculum curriculum-fit`. |
 
 The bug signature is asymmetric: a topic asking for **less** than the default while
 the generator emits **more** (number-line "to 10" → 0–20) is a FIDELITY BUG. A

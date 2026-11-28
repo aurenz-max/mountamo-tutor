@@ -10,7 +10,7 @@ description: >-
   ("Morning vs Afternoon" on a weather lesson, a chair on a farm). Not for numbers
   or answers (/primitive add-item-space, /primitive add-word-space, /primitive add-number-pool-service), a new
   judgment rule or interaction (/add-eval-modes, /primitive), or wrong pool content
-  (/eval-fix).
+  (/eval-test eval-fix).
 ---
 
 # Add a Context Axis

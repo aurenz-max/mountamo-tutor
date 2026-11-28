@@ -52,5 +52,5 @@ requires checking curriculum presence, scope and catalog wording before proposin
 curriculum gap. For challenge-level parity, extend/replay the probe with production
 challenge/mode inputs rather than hand-editing a query until it matches.
 
-Curriculum authoring and publishing remain separate work through `/curriculum-author`.
+Curriculum authoring and publishing remain separate work through `/curriculum curriculum-author`.
 Do not write target_primitive assignments as the output of a fit review.

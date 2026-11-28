@@ -76,7 +76,7 @@ Shared helpers do the rest:
   `learnerProgress`. Do not add a per-host or per-primitive copy.
 - **Mode -> content:** the generator owns it (schema enum or code-built `challengeType`). The
   live hosts check only that the pin names catalog modes (`pinnedModes.ts`); do not add a
-  runtime re-check of generated content. An off-mode payload is a generator defect for `/oracle-test`.
+  runtime re-check of generated content. An off-mode payload is a generator defect for `/eval-test oracle-test`.
 - **Scripted drill or separate teaching component:** `runtime/withTeachingWorkspace.tsx(id,
   Teaching, Scripted)`, deciding from the catalog. Only for a family that still has a scripted
   drill and a separate `*Teaching` component; a new binding uses `withWorkspaceController`. The four spoken DI

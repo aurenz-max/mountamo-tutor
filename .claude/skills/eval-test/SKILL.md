@@ -1,18 +1,31 @@
 ---
 name: eval-test
 description: >-
-  Test that a primitive's generated data works with its component across every
-  eval mode and difficulty tier, reporting only what's actually broken
-  (agent-judged). Use to close a layer of the primitive lifecycle — birth, eval
-  modes, or tiers. Not for code-judged content contracts (/oracle-test) or
-  fixing what it finds (/eval-fix).
+  QA for native primitives' generated content. Default: test that one primitive's generated data works with its component across every eval mode and difficulty tier, reporting only what is broken (agent-judged); closes a lifecycle layer. Or run ONE capability by name — `/eval-test <capability> <id>`: eval-fix (fix a confirmed finding), oracle-test (code-judged content contract, CI-able), topic-fidelity (one generator honors topic, intent, grade), topic-trace (a topic through the whole lesson pipeline), reader-fit (a reading band can complete it). Not for canvases (/canvas-eval).
 ---
+
+## Route first
+
+| Request | Read |
+|---|---|
+| `/eval-test <capability> ...`, or the task names one capability below | `capabilities/<capability>.md` and nothing else in this folder. |
+| `/eval-test <id>` with no capability named | This file, below. |
+
+**One capability per run.** A capability file is the whole instruction for its job; do not read the others for completeness.
+
+| Capability | Does |
+|---|---|
+| `eval-fix` | diagnose and fix a confirmed finding: trace the failed learning contract to its cause, repair the responsible layer, verify the failure family |
+| `oracle-test` | code-judged content contract run N times against real generations (answer-key desync, scope overrun, leaks, clustering); CI-able |
+| `topic-fidelity` | one generator, one topic: does the output honor the lesson's topic, intent and grade; fix by an escalating ladder or return wrong-fit |
+| `topic-trace` | one topic through the real lesson pipeline (brief, manifest, generators): where scope is lost |
+| `reader-fit` | can a pre-reader, emerging or developing reader complete it; fix, visual check and re-audit until READY |
 
 # Eval Test — Quick QA for Lumina Primitives
 
 Test that a primitive's generated data works with its component. Report only what's actually broken.
 
-**This is the QA loop of the primitive lifecycle** (`my-tutoring-app/src/components/lumina/docs/PRIMITIVE_LIFECYCLE.md`): a layer only counts as done when eval-test passes at that layer — single-mode at birth (L0), per-mode + the Auto/mixed path after `/add-eval-modes` (L1), tier sweep (`&difficulty=`) after `/add-support-tiers` (L3/L4). Findings route through `/eval-fix`.
+**This is the QA loop of the primitive lifecycle** (`my-tutoring-app/src/components/lumina/docs/PRIMITIVE_LIFECYCLE.md`): a layer only counts as done when eval-test passes at that layer — single-mode at birth (L0), per-mode + the Auto/mixed path after `/add-eval-modes` (L1), tier sweep (`&difficulty=`) after `/add-support-tiers` (L3/L4). Findings route through `/eval-test eval-fix`.
 
 **Arguments:** `/eval-test <primitive-id> [eval-mode]`
 - Omit eval-mode to test all modes for that primitive

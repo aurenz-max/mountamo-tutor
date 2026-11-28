@@ -1,12 +1,23 @@
 ---
 name: curriculum
 description: >-
-  Explore the published curriculum hierarchy — list subjects, drill into a unit,
-  look up a subskill's position, or view coverage stats — and author new units
-  via the AI authoring service. Use for read-only lookups and light authoring.
-  Not for operational authoring or graph building at scale (/curriculum-author),
-  or diagnosing an existing graph (/curriculum-graph).
+  Published curriculum: explore the hierarchy (subjects, units, a subskill's position, coverage stats) and do light authoring, or run ONE capability by name — `/curriculum <capability>`: curriculum-author (operational authoring, review, publish, graph build), curriculum-graph (Jev prerequisite graph, Pulse edge health), curriculum-fit (one primitive's curriculum homes). Not for a subject-and-grade audit against Lumina (/curriculum-lumina-audit) or a sampled panel that builds canvases (/curriculum-design-review).
 ---
+
+## Route first
+
+| Request | Read |
+|---|---|
+| `/curriculum <capability> ...`, or the task names one capability below | `capabilities/<capability>.md` and nothing else in this folder. |
+| A read-only lookup or light authoring | This file, below. |
+
+**One capability per run.** A capability file is the whole instruction for its job; do not read the others for completeness.
+
+| Capability | Does |
+|---|---|
+| `curriculum-author` | create, review and publish subjects, units, skills and subskills through the authoring service; build and validate the prerequisite graph |
+| `curriculum-graph` | build and validate the Jev prerequisite graph; diagnose, simulate and add edges on the published graph Pulse uses |
+| `curriculum-fit` | review the curriculum homes of one primitive and its modes on the coverage atlas |
 
 # Curriculum — Hierarchical Content Explorer & Authoring Tool
 
