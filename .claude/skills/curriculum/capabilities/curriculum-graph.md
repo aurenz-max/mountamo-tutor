@@ -6,7 +6,7 @@ description: >-
   published typed-edge graph that Pulse uses for variety — diagnose, simulate,
   suggest, and add edges. Use when a subject needs its prerequisite graph
   scored or checked, or when Pulse repetition, weak discovery, or graph health
-  looks off. Not for authoring new curriculum content (/curriculum-author).
+  looks off. Not for authoring new curriculum content (/curriculum curriculum-author).
 ---
 
 # Curriculum Graph — Diagnostic & Improvement Skill
@@ -26,17 +26,17 @@ Two graph layers live here, with different jobs:
    (Jev found 33/36 related literacy pairs vs 11/36 published); the soft
    builds_on/reinforces/parallel edges stay as the variety layer.
 
-**Arguments:** `/curriculum-graph [command] [subject_id]`
-- `/curriculum-graph jev-estimate MATHEMATICS` — pairs still to score and their cost
-- `/curriculum-graph jev-build MATHEMATICS G3 G4 G5` — score those target grades with Jev
-- `/curriculum-graph jev-validate MATHEMATICS` — AUC against a hand-labelled sheet (makes the sheet if none)
-- `/curriculum-graph diagnose Mathematics` — full structural diagnosis + health score
-- `/curriculum-graph pulse-sim Mathematics` — simulate Pulse candidate pools across sessions
-- `/curriculum-graph suggest Mathematics` — generate Gemini-powered edge suggestions (bulk pipeline)
-- `/curriculum-graph scoped-suggest SKILL_ID1 SKILL_ID2` — lightweight scoped edge suggestions (1-2 Gemini calls, < 5s)
-- `/curriculum-graph connect-skills SOURCE_SKILL TARGET_SKILL` — pairwise subskill connections (including cross-grade)
-- `/curriculum-graph add-edge SOURCE TARGET [relationship]` — create a typed edge (with validation)
-- `/curriculum-graph compare Mathematics` — before/after impact comparison
+**Arguments:** `/curriculum curriculum-graph [command] [subject_id]`
+- `/curriculum curriculum-graph jev-estimate MATHEMATICS` — pairs still to score and their cost
+- `/curriculum curriculum-graph jev-build MATHEMATICS G3 G4 G5` — score those target grades with Jev
+- `/curriculum curriculum-graph jev-validate MATHEMATICS` — AUC against a hand-labelled sheet (makes the sheet if none)
+- `/curriculum curriculum-graph diagnose Mathematics` — full structural diagnosis + health score
+- `/curriculum curriculum-graph pulse-sim Mathematics` — simulate Pulse candidate pools across sessions
+- `/curriculum curriculum-graph suggest Mathematics` — generate Gemini-powered edge suggestions (bulk pipeline)
+- `/curriculum curriculum-graph scoped-suggest SKILL_ID1 SKILL_ID2` — lightweight scoped edge suggestions (1-2 Gemini calls, < 5s)
+- `/curriculum curriculum-graph connect-skills SOURCE_SKILL TARGET_SKILL` — pairwise subskill connections (including cross-grade)
+- `/curriculum curriculum-graph add-edge SOURCE TARGET [relationship]` — create a typed edge (with validation)
+- `/curriculum curriculum-graph compare Mathematics` — before/after impact comparison
 
 ---
 
@@ -412,7 +412,7 @@ curl -s http://localhost:8001/api/agent/{subject_id}/impact-preview
 
 Lightweight scoped edge suggestions — the primary inline authoring tool. Runs 1-2 Gemini calls against a narrow, author-defined scope instead of the bulk 5-phase pipeline.
 
-**Syntax:** `/curriculum-graph scoped-suggest SKILL_ID1 [SKILL_ID2 ...] [--subject SUBJECT_ID]`
+**Syntax:** `/curriculum curriculum-graph scoped-suggest SKILL_ID1 [SKILL_ID2 ...] [--subject SUBJECT_ID]`
 
 Defaults: `subject_id` inferred from skill ID prefix if possible.
 
@@ -475,7 +475,7 @@ Both create draft edges via EdgeManager (same dual-write, same on_mutation hooks
 
 Find all subskill-level connections between exactly two skills. Supports cross-grade connections.
 
-**Syntax:** `/curriculum-graph connect-skills SOURCE_SKILL TARGET_SKILL [--source-subject SID] [--target-subject SID]`
+**Syntax:** `/curriculum curriculum-graph connect-skills SOURCE_SKILL TARGET_SKILL [--source-subject SID] [--target-subject SID]`
 
 ### Step 1: Call the connect-skills endpoint
 
@@ -547,7 +547,7 @@ The LLM receives grade context (from `source_grade`/`target_grade`) and consider
 
 Create a typed edge via the EdgeManager API. Now supports all relationship types.
 
-**Syntax:** `/curriculum-graph add-edge SOURCE TARGET [relationship] [strength] [is_prerequisite]`
+**Syntax:** `/curriculum curriculum-graph add-edge SOURCE TARGET [relationship] [strength] [is_prerequisite]`
 
 Defaults: `relationship=builds_on`, `strength=0.8`, `is_prerequisite=false`
 

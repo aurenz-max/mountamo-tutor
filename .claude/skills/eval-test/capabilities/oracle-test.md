@@ -23,12 +23,12 @@ Give a primitive a machine-checkable guarantee that its generated content honors
 1. **Generation tap** — `GET /api/lumina/oracle-test` calls `generateComponentContent` directly (the same call the real pipeline and `/eval-test` use), N times per invocation. Nothing per-primitive here; it exists already.
 2. **Calculation engine per primitive** — a pure `ContentOracle` in `my-tutoring-app/src/components/lumina/service/qa/oracles/` that re-derives the answer **independently** from the data and checks the shipped key agrees. This is the only per-primitive work, and the registry (`oracles/index.ts`) is its single source of truth.
 
-**Division of labor vs. the other QA skills:** `/eval-test` is agent-judged and qualitative (pedagogy, feel, one-off structure reads); `/oracle-test` is code-judged and quantitative (contract violations, flakiness rates, N runs). They complement — a primitive at any lifecycle layer can have both. Spoken/production modalities are judge-owned, not oracle-able: bench those with fixture clips in the Blend Judge Lab instead.
+**Division of labor vs. the other QA skills:** `/eval-test` is agent-judged and qualitative (pedagogy, feel, one-off structure reads); `/eval-test oracle-test` is code-judged and quantitative (contract violations, flakiness rates, N runs). They complement — a primitive at any lifecycle layer can have both. Spoken/production modalities are judge-owned, not oracle-able: bench those with fixture clips in the Blend Judge Lab instead.
 
-**Arguments:** `/oracle-test <componentId> [evalMode] [runs] [topic]`
-- `/oracle-test vocabulary-explorer recall 5 "Weather and Seasons"`
-- `/oracle-test coverage` — which of the ~127 evaluable primitives have an oracle
-- `/oracle-test <componentId> --write` — author the oracle for an uncovered primitive
+**Arguments:** `/eval-test oracle-test <componentId> [evalMode] [runs] [topic]`
+- `/eval-test oracle-test vocabulary-explorer recall 5 "Weather and Seasons"`
+- `/eval-test oracle-test coverage` — which of the ~127 evaluable primitives have an oracle
+- `/eval-test oracle-test <componentId> --write` — author the oracle for an uncovered primitive
 
 ## The route
 
@@ -65,12 +65,12 @@ For each eval mode (and each difficulty tier if the generator honors `config.dif
 curl -s "http://localhost:3001/api/lumina/oracle-test?componentId=<id>&evalMode=<mode>&gradeLevel=<g>&topic=<scope-bearing topic>&runs=5"
 ```
 
-Use a **scope-bearing topic** ("Counting to 10") when the primitive has a numeric target — otherwise the scope check has nothing to bite on (same principle as `/topic-fidelity`).
+Use a **scope-bearing topic** ("Counting to 10") when the primitive has a numeric target — otherwise the scope check has nothing to bite on (same principle as `/eval-test topic-fidelity`).
 
 ### Phase 3 — Interpret
 
-- **Violations** → real content bugs. Hand the JSON evidence (`violationsByCheck`, `&includeData=1` payload) to `/eval-fix`. `answer-key-desync` is always CRITICAL — it marks correct students wrong.
-- **`flakinessRate` > 0** → the generator crashes on some generations (malformed Gemini JSON, no retry). Note the rate; a persistent >10% earns an `/eval-fix` of its own (retry/fallback in the generator).
+- **Violations** → real content bugs. Hand the JSON evidence (`violationsByCheck`, `&includeData=1` payload) to `/eval-test eval-fix`. `answer-key-desync` is always CRITICAL — it marks correct students wrong.
+- **`flakinessRate` > 0** → the generator crashes on some generations (malformed Gemini JSON, no retry). Note the rate; a persistent >10% earns an `/eval-test eval-fix` of its own (retry/fallback in the generator).
 - **`uncheckedTypes` non-empty** → the oracle has a coverage gap for types the generator actually emits. Extend the oracle or record the gap in the report — never read PASS as covering types the oracle skipped.
 
 ### Phase 4 — Verify & report
@@ -94,5 +94,5 @@ Use a **scope-bearing topic** ("Counting to 10") when the primitive has a numeri
 - [ ] Registered in `CONTENT_ORACLES`; `uncheckedTypes` used for anything not checked
 - [ ] Seeded-violation tests added and green (`npm test`) — every check class proven to fire
 - [ ] Live runs: ≥5 per mode with a scope-bearing topic; tiers swept where wired
-- [ ] Violations routed to `/eval-fix` with JSON evidence; flakiness rate reported
+- [ ] Violations routed to `/eval-test eval-fix` with JSON evidence; flakiness rate reported
 - [ ] `npm run typecheck:lumina` 0 errors; report includes coverage delta

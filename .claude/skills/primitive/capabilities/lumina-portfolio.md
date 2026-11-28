@@ -633,10 +633,10 @@ This skill is the strategic layer. It identifies what to do. Other skills do the
 | Need eval modes on existing primitive | `/add-eval-modes {name}` |
 | Need to densify eval mode ladder | `/primitive lumina-densify-primitives {name}` |
 | Need to test a primitive | `/eval-test {name}` |
-| Need to fix eval test failures | `/eval-fix {name}` |
+| Need to fix eval test failures | `/eval-test eval-fix {name}` |
 | Need to audit curriculum↔primitive alignment | `/curriculum-lumina-audit audit {subject}` |
-| Need to author curriculum for new domain | `/curriculum-author` |
-| Need to check curriculum graph structure | `/curriculum-graph diagnose` |
+| Need to author curriculum for new domain | `/curriculum curriculum-author` |
+| Need to check curriculum graph structure | `/curriculum curriculum-graph diagnose` |
 | Need to simulate student journeys | `/pulse-agent` |
 
 ---

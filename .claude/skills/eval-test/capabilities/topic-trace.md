@@ -5,21 +5,21 @@ description: >-
   generators — and report where its scope is lost as it flows into each
   selected primitive. Use to evaluate generator prompts across a whole lesson,
   not one generator in isolation. Not for fixing one generator's fidelity,
-  which is /topic-fidelity.
+  which is /eval-test topic-fidelity.
 ---
 
 # Topic Trace — How a Topic Shapes Scope in Downstream Primitives
 
 Insert a topic, run the real lesson pipeline (curator brief → manifest → generators), and assess how the topic's scope flows into the content each primitive actually generates. Use this to evaluate generator prompts. Report only where scope is actually lost — not style.
 
-**Arguments:** `/topic-trace "<topic>" [gradeLevel] [componentId]`
-- `/topic-trace "Counting to 10"` — trace every primitive the manifest selects for this topic
-- `/topic-trace "Counting to 10" kindergarten` — set the grade level (default `elementary`)
-- `/topic-trace "Place value to 1000" elementary place-value-chart` — trace only one generator
-- `/topic-trace "Counting to 20" --student 1004` — personalized trace: A/B the manifest with and without that student's IRT/mastery context (see "Personalized traces" below)
+**Arguments:** `/eval-test topic-trace "<topic>" [gradeLevel] [componentId]`
+- `/eval-test topic-trace "Counting to 10"` — trace every primitive the manifest selects for this topic
+- `/eval-test topic-trace "Counting to 10" kindergarten` — set the grade level (default `elementary`)
+- `/eval-test topic-trace "Place value to 1000" elementary place-value-chart` — trace only one generator
+- `/eval-test topic-trace "Counting to 20" --student 1004` — personalized trace: A/B the manifest with and without that student's IRT/mastery context (see "Personalized traces" below)
 - Topic is required and should carry real scope language ("to 10", "within 5", "1–100", "two-digit") so there's a scope to honor.
 
-This is the topic-side companion to `/eval-test`. `/eval-test` fixes a topic and tests one primitive's modes; `/topic-trace` fixes a topic and watches it propagate through the manifest into many primitives.
+This is the topic-side companion to `/eval-test`. `/eval-test` fixes a topic and tests one primitive's modes; `/eval-test topic-trace` fixes a topic and watches it propagate through the manifest into many primitives.
 
 ## Workflow
 
@@ -144,7 +144,7 @@ Scope intended by the topic: <e.g. "values ≤ 10">
 
 After saving, tell the user the file path and a one-line summary (e.g. "5 components, 1 scope drop in number-line — GENERATOR link").
 
-**Do NOT fix code unless the user explicitly asks.** This skill assesses prompts; `/eval-fix` and the `scopeContext.ts` rollout do the fixing.
+**Do NOT fix code unless the user explicitly asks.** This skill assesses prompts; `/eval-test eval-fix` and the `scopeContext.ts` rollout do the fixing.
 
 ## Key Files
 

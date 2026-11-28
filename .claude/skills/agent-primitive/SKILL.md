@@ -12,7 +12,21 @@ description: >-
   agent primitive, when an agent primitive feels no stronger than an on-rails schema, to wire or rewire one to the
   tutor, or to audit one. Not for which primitive a lesson gets (the manifest owns that), a schema generator with no
   tool loop (/primitive, /add-eval-modes), or levers alone (/add-support-tiers).
+  Review one against these invariants with `/agent-primitive review-agent-primitive <id>` (read-only).
 ---
+
+## Route first
+
+| Request | Read |
+|---|---|
+| `/agent-primitive <capability> ...`, or the task names one capability below | `capabilities/<capability>.md` and nothing else in this folder. |
+| Design, build or revise an agent primitive | This file, below. |
+
+**One capability per run.** A capability file is the whole instruction for its job; do not read the others for completeness.
+
+| Capability | Does |
+|---|---|
+| `review-agent-primitive` | read-only review of one agent primitive, the current diff, or every agent author against the kit and the invariants here; names the exact change each gap needs |
 
 # Agent Primitives
 
@@ -194,7 +208,7 @@ look, revise and ship are the kit's, with the trace, cost and run record (`agent
 `look` (what the child sees first) and never its own blind reader or screenshot path. A new lesson about authoring goes
 into a stage or a guard, so every author gains it. Primitive code or a paragraph here does not close it.
 *Check:* `agentKit.guard.test.ts` fails an author with no look stage that is not in `NO_LOOK` (which only shrinks);
-`/review-agent-primitive <id>` closes the work.
+`/agent-primitive review-agent-primitive <id>` closes the work.
 
 **I15. Displays come from the kit, chosen per primitive (USER 11-08).** The agent picks a display and writes its values;
 code checks them, draws them, reads them for leaks and tells the tutor. A primitive states which displays fit it and

@@ -5,7 +5,7 @@ description: >-
   learner does, what proves it, the real misconceptions, the progression), route each record to a specialist
   primitive or a new canvas, build the canvases through /canvas-primitive, and score the panel. Use to grow Lumina's
   coverage from curriculum demand, or to re-score an existing panel. Not for a full coverage audit
-  (/curriculum-lumina-audit), a single primitive's curriculum homes (/curriculum-fit), or a native primitive build
+  (/curriculum-lumina-audit), a single primitive's curriculum homes (/curriculum curriculum-fit), or a native primitive build
   (/primitive).
 ---
 

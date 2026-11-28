@@ -4,18 +4,18 @@ description: >-
   Fix bugs identified by a /pulse-agent report, tracing the engine's diagnostic
   trail to root cause before changing code, and re-running the agent to verify.
   Use with a report file or finding number from /pulse-agent. Not for primitive
-  content findings, which route to /eval-fix.
+  content findings, which route to /eval-test eval-fix.
 ---
 
 # Pulse Fix — Structured Fix Workflow for Pulse Agent Findings
 
 Fix bugs identified by `/pulse-agent` reports, with deep root-cause analysis before code changes. Follows the Pulse Agent's diagnostic trail through the engine to understand *what happened*, *why it's a problem*, and *how to fix it* without breaking other archetypes.
 
-**Arguments:** `/pulse-fix [report-file | finding-number]`
-- `/pulse-fix` — load the most recent report from `backend/reports/`
-- `/pulse-fix 2` — fix only Finding 2 from the most recent report
-- `/pulse-fix backend/reports/pulse-agent-2026-03-21.md` — load a specific report
-- `/pulse-fix backend/reports/pulse-agent-2026-03-21.md 1,2` — fix Findings 1 and 2 from that report
+**Arguments:** `/pulse-agent pulse-fix [report-file | finding-number]`
+- `/pulse-agent pulse-fix` — load the most recent report from `backend/reports/`
+- `/pulse-agent pulse-fix 2` — fix only Finding 2 from the most recent report
+- `/pulse-agent pulse-fix backend/reports/pulse-agent-2026-03-21.md` — load a specific report
+- `/pulse-agent pulse-fix backend/reports/pulse-agent-2026-03-21.md 1,2` — fix Findings 1 and 2 from that report
 
 ## Core Principles
 

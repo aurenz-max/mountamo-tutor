@@ -13,7 +13,7 @@ Restore the intended learning task and close the mechanism that broke it. Choose
 the smallest coherent repair that satisfies the contract; patch size and familiar
 SP-* recipes are not evidence of correctness.
 
-**Arguments:** `/eval-fix <primitive-id | issue-id | report-path>`.
+**Arguments:** `/eval-test eval-fix <primitive-id | issue-id | report-path>`.
 When asked to review the workflow or propose improvements, stay in that scope;
 do not fix application findings merely because they are the example.
 
@@ -223,5 +223,5 @@ when only a narrow probe ran.
 ## Case reference
 
 For a worked source review, read
-[di-spoken-practice](references/di-spoken-practice.md). Apply its method, not its
+[di-spoken-practice](eval-fix/references/di-spoken-practice.md). Apply its method, not its
 particular symbols or proposed implementation, to other primitives.

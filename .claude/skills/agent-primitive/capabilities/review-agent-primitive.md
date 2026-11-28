@@ -27,8 +27,8 @@ Two limits on that:
 - Its outline contract, in-order reader and shapes live only in its own files. When another primitive needs one, the
   change is to move it into the kit (a Framework gap), never to copy it (I14, I16).
 
-**Arguments:** `/review-agent-primitive <primitive-id>` · `/review-agent-primitive changed` (every agent author the
-working tree touches) · `/review-agent-primitive all` (one row per author). Read-only. Free: no model calls.
+**Arguments:** `/agent-primitive review-agent-primitive <primitive-id>` · `/agent-primitive review-agent-primitive changed` (every agent author the
+working tree touches) · `/agent-primitive review-agent-primitive all` (one row per author). Read-only. Free: no model calls.
 
 ## 1. Gather (free)
 
@@ -127,7 +127,7 @@ Give each item a verdict: **PASS**, **CHANGE** (state the edit: file, what goes,
 ## 3. Report
 
 One table per primitive: `# | item | verdict | change`. Then:
-- **Next executor:** `/agent-primitive <id>` for the build, `/add-live-tutor-tools <id>` for tutor mechanics, `/eval-fix`
+- **Next executor:** `/agent-primitive <id>` for the build, `/add-live-tutor-tools <id>` for tutor mechanics, `/eval-test eval-fix`
   for content. If the user asked for the fix in the same request, run the executor yourself; otherwise queue it (`/pm`).
 - **Framework gaps:** a lesson that lives only in one primitive, or only as a sentence in a skill. **A lesson is closed
   when it is a kit stage or a guard** (USER 2026-11-08). Name the stage or guard it should become.

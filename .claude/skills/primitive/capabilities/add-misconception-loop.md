@@ -69,7 +69,7 @@ tier and explicit anchors — never the meaning of an observation.
 - A requested batch of primitives.
 
 **Not for:** verifying an existing loop (`/primitive misconception-test`); changing a
-primitive's grading or score (`/eval-fix`); strength/support observations driving
+primitive's grading or score (`/eval-test eval-fix`); strength/support observations driving
 generation (not implemented — don't claim it); expanding a resolution or retest
 policy without a user ruling.
 
@@ -114,7 +114,7 @@ content lever; answer judged in code; blocked by a named defect.
    response); the shared gate applies its `< 60` threshold to it. The judged
    runner sets it for every pack (`hooks/judgedRunEvidence.ts`); only a
    non-judged primitive sets it itself. Queue the
-   scoring defect to `/eval-fix` — do not change the score in this slice.
+   scoring defect to `/eval-test eval-fix` — do not change the score in this slice.
 3. **Judged-runner primitives build no evidence.** The runner assembles it in
    `hooks/judgedRunEvidence.ts`: `firstResponseScore`, every item's first wrong
    attempt ahead of later ones under the 12-phase cap, the pack's session

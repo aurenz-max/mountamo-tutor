@@ -423,7 +423,7 @@ Math primitives use `challenges.items.properties.type`. Literacy primitives use 
 
 22. **Remind the user to test**
     - In the Primitives Tester: select each eval mode (explicit pin) → verify all challenges match.
-    - Via `/topic-trace` on a topic whose objective implies one skill → verify intent resolves to the right single mode (this is the path the Tester can't exercise, since it pins `targetEvalMode`).
+    - Via `/eval-test topic-trace` on a topic whose objective implies one skill → verify intent resolves to the right single mode (this is the path the Tester can't exercise, since it pins `targetEvalMode`).
     - Select no eval mode → verify mixed is unchanged.
     - Check console logs for the resolved modes + schema enum.
 
@@ -461,7 +461,7 @@ Ten Frame is the reference. Read these files for the complete pattern:
 - [ ] Backend `PROBLEM_TYPE_REGISTRY` in `problem_type_registry.py` updated with matching β priors (or confirmed existing entries match)
 - [ ] **Within-mode difficulty = STRUCTURAL support tier, NOT numeric.** (See [[structural-difficulty-not-numeric]] — the older POOL-SERVICE numeric band pattern in `service/difficulty/difficultyContext.ts` is RETIRED; numeric jitter changes the numbers, not the difficulty.) `config.difficulty` ('easy'|'medium'|'hard') withdraws on-screen SCAFFOLDING within a single pinned mode — ten-frame's `resolveSupportStructure` is the reference (showCount/showEquation off as tier hardens, subitize flash window shrinks), applied DETERMINISTICALLY post-generation, never touching target numbers (the scope owns those). Apply ONLY when `resolution.modes.length === 1` (a blend has no single tier surface). Define the structural changes per-primitive (more steps, harder unknown position, plausible-distractor). mode = WHICH SKILL (resolved from intent); difficulty = HOW MUCH SUPPORT within it.
 - [ ] TypeScript compiles without errors
-- [ ] Reminded user to test each mode in Primitives Tester (explicit pin) + `/topic-trace` for intent resolution, then run the `/eval-test` Step 2b sweep (support tier easy/med/hard + scope-conflict case)
+- [ ] Reminded user to test each mode in Primitives Tester (explicit pin) + `/eval-test topic-trace` for intent resolution, then run the `/eval-test` Step 2b sweep (support tier easy/med/hard + scope-conflict case)
 
 ### Multi-Mode Only (additional steps)
 

@@ -21,7 +21,7 @@ is the build half (PRD §5.1).
 
 **This is the student-state companion to the content skills:**
 - `/eval-test` asserts about CONTENT (generator → agent judges soundness — no student).
-- `/topic-fidelity` asserts about VALUE ORIGIN (does topic/intent/grade reach the output).
+- `/eval-test topic-fidelity` asserts about VALUE ORIGIN (does topic/intent/grade reach the output).
 - `/primitive misconception-test` asserts about a STATEFUL ROUND TRIP: wrong-rule persona →
   capture → distill → store → exposure → remediation generation → resolution.
 

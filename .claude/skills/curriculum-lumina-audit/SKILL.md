@@ -7,7 +7,7 @@ description: >-
   into a specialist primitive instead of more canvases (literacy is the usual case: it needs the word library, the
   mic and tutor wiring that an HTML+JS canvas does not have). Use for a thorough view of one subject, or to decide
   where canvas work stops and native work starts. Not for a sampled panel that builds as it goes
-  (/curriculum-design-review), one primitive's curriculum homes (/curriculum-fit), or the build itself
+  (/curriculum-design-review), one primitive's curriculum homes (/curriculum curriculum-fit), or the build itself
   (/canvas-primitive, /primitive, /add-eval-modes).
 ---
 
@@ -31,7 +31,7 @@ The audit answers three questions a panel cannot:
 
 Nothing here maps a subskill to a primitive or canvas for serving. `audit.json` is a QA record; the manifest and the
 canvas library's summaries choose at run time. The audit never edits curriculum: changes go through
-`/curriculum-author` (draft, lineage-check, publish).
+`/curriculum curriculum-author` (draft, lineage-check, publish).
 
 Arguments: `audit <subject> <grade> [unit]`, `canvases` (re-rank the build list), `converge` (re-read the
 convergence list), `verify <subskill-id>` (raise one subskill's level with evidence).
@@ -87,11 +87,11 @@ catalog domains before deciding nothing fits.
 |---|---|---|
 | A primitive mode whose task is the action and whose scoring is the evidence | `specialist` | none; record what was read |
 | A primitive with the right world and hands but no mode for this task | `add-mode` | `/add-eval-modes` |
-| A specialist has the action but a defect or a cap blocks this grade | `repair` | `/eval-fix` (also `EVAL_TRACKER.md`) |
+| A specialist has the action but a defect or a cap blocks this grade | `repair` | `/eval-test eval-fix` (also `EVAL_TRACKER.md`) |
 | A canvas spec with the same action | `canvas-existing` | `/canvas-primitive` (add problems) |
 | Nothing has the action and a child can do it with taps, drags and values | `canvas-new` | `/canvas-primitive` |
 | Nothing has the action and it meets a convergence signal (step 5) | `native` | step 5 decides the target |
-| The curriculum text does not say what the learner does | `ambiguous` | `/curriculum-author`, user decision |
+| The curriculum text does not say what the learner does | `ambiguous` | `/curriculum curriculum-author`, user decision |
 
 A topic match is not a fit. Record `routeWhy` with the file read and what it showed.
 

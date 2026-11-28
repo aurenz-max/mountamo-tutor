@@ -5,7 +5,7 @@ description: >-
   can actually complete a primitive or lesson: no undecodable load-bearing text,
   a sufficient voice-carried tutoring scaffold, cognitive load within the band.
   Fix-capable: loops fix, visual check, and re-audit until READY, or routes the
-  finding on. Not for topic/intent/grade scope, which is /topic-fidelity.
+  finding on. Not for topic/intent/grade scope, which is /eval-test topic-fidelity.
 ---
 
 > **Paid Gemini runs are the user's (USER RULING 2026-10-17).** Wherever this skill says to run a Live journey (`run_*.py`) or `tutor_replay.py`, do not run it: a hook blocks it. Finish the free checks, then give the user the exact command, its request count, and the question it answers. See `backend/tests/tutor_live/LIVE_TESTING.md`.
@@ -27,16 +27,16 @@ the fix lives.
 **Position in the skill family:**
 - `/eval-test` asks "does the generated content work with the component?" (L1)
 - `/primitive tutor-test` asks "does the scaffold *reach* the tutor intact?" (L2 plumbing)
-- `/topic-fidelity` asks "does topic/intent/grade shape the *content*?"
-- `/reader-fit` asks "can the *child in front of it* actually do it?" — text
+- `/eval-test topic-fidelity` asks "does topic/intent/grade shape the *content*?"
+- `/eval-test reader-fit` asks "can the *child in front of it* actually do it?" — text
   load, scaffold **sufficiency** (not just resolution), and cognitive load,
-  judged against a developmental band. It is fix-capable, like `/topic-fidelity`.
+  judged against a developmental band. It is fix-capable, like `/eval-test topic-fidelity`.
 
 **Arguments:**
-- `/reader-fit <primitive-id> [band] [--fix]` — audit one primitive (band
+- `/eval-test reader-fit <primitive-id> [band] [--fix]` — audit one primitive (band
   defaults from the primitive's lowest supported grade; `--fix` enters the loop)
-- `/reader-fit --lesson "<topic>" <gradeLevel>` — generate a real lesson via the
-  `/topic-trace` pipeline and audit every section in it at that grade's band
+- `/eval-test reader-fit --lesson "<topic>" <gradeLevel>` — generate a real lesson via the
+  `/eval-test topic-trace` pipeline and audit every section in it at that grade's band
 - Backlog lives at `my-tutoring-app/qa/reader-fit/BACKLOG.md` — with no
   arguments, work the top backlog item.
 
@@ -226,7 +226,7 @@ Work findings in severity order, one slice per iteration:
    - **Tier 3 — generator constraints**: if the generated content itself is the
      text load (option labels as sentences, too many items), bound it per band
      in the generator prompt/schema — same pilot-then-sweep discipline as
-     `/topic-fidelity`.
+     `/eval-test topic-fidelity`.
    - **REBUILD** items do not enter the loop — they go to the backlog with a
      one-paragraph instrument sketch (what mechanic replaces the quiz).
 2. **Type check** — `cd "<abs>/my-tutoring-app" && ./node_modules/.bin/tsc
@@ -243,7 +243,7 @@ Work findings in severity order, one slice per iteration:
 
 ### Lesson mode (`--lesson`)
 
-1. Run the `/topic-trace` pipeline for the topic + grade to get a REAL manifest
+1. Run the `/eval-test topic-trace` pipeline for the topic + grade to get a REAL manifest
    and per-section generator output (this is what the student actually gets —
    the screenshot-level view).
 2. For each section (including knowledge checks and deep-dive blocks), run

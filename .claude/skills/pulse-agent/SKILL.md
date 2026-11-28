@@ -1,14 +1,21 @@
 ---
 name: pulse-agent
 description: >-
-  Run synthetic student profiles through the adaptive engine — scripted
-  archetypes, a latent-ability truth model, the full day-by-day student-data
-  loop, or the learner-model lab that compares today's engine with the
-  two-layer graph model (real-data replay, primitive-shaped simulated attempts,
-  frontier selection) — without a real student or browser. Use to stress-test
-  the adaptive machinery or judge a learner-model change, and produce findings.
-  Not for fixing what it finds (/pulse-fix).
+  Run synthetic student profiles through the adaptive engine — scripted archetypes, a latent-ability truth model, the full day-by-day student-data loop, or the learner-model lab (real-data replay, primitive-shaped simulated attempts, frontier selection) — without a real student or browser, and produce findings. Also fixes them: `/pulse-agent pulse-fix <report or finding>`. Use to stress-test the adaptive machinery or judge a learner-model change. Primitive content findings route to /eval-test eval-fix.
 ---
+
+## Route first
+
+| Request | Read |
+|---|---|
+| `/pulse-agent <capability> ...`, or the task names one capability below | `capabilities/<capability>.md` and nothing else in this folder. |
+| Run profiles and produce findings | This file, below. |
+
+**One capability per run.** A capability file is the whole instruction for its job; do not read the others for completeness.
+
+| Capability | Does |
+|---|---|
+| `pulse-fix` | fix a finding from a pulse-agent report: trace the engine's diagnostic trail to root cause, change code, re-run the agent |
 
 # Pulse Agent — Synthetic Student Journey Simulator
 
@@ -203,7 +210,7 @@ Before modifying the framework, read:
 
 **DO NOT use this skill for:**
 - Frontend/UI rendering (use `/eval-test`)
-- Individual primitives or generators (use `/eval-test`, `/oracle-test`)
+- Individual primitives or generators (use `/eval-test`, `/eval-test oracle-test`)
 
 ## Workflow
 
@@ -379,7 +386,7 @@ planner and MasteryLifecycleEngine follow `store.virtual_now` when set.)
 | `backend/tests/pulse_agent/run_scenarios.py` | CLI entry point |
 | `backend/scripts/backfill_daily_rollups.py` | `aggregate_student` = the L2 parity oracle |
 | `backend/app/services/pulse_engine.py` | Engine under test |
-| `backend/scripts/learner_model_lab/graph.py` | Subskill graph from Jev scores (`/curriculum-graph jev-*`) |
+| `backend/scripts/learner_model_lab/graph.py` | Subskill graph from Jev scores (`/curriculum curriculum-graph jev-*`) |
 | `backend/scripts/learner_model_lab/layered.py` | Two-layer model: IRT per subskill + graph, interface, frontier selector |
 | `backend/scripts/learner_model_lab/bayes.py` | Graph layer: Gibbs over mastery + φ, frontier, unlock value |
 | `backend/scripts/learner_model_lab/baseline.py` | `today`: production θ update + Fisher × σ² |

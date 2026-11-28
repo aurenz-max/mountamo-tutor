@@ -41,7 +41,7 @@ birth certificate (Phase 8) lists the capabilities that come later.
 | `lumina-portfolio` | native portfolio planning (canvas and studio demand lives in the hoppers) |
 
 Still their own skills: `/add-eval-modes`, `/add-support-tiers`, `/add-live-tutor-tools`,
-`/eval-test`, `/eval-fix`, `/oracle-test`, `/review-live-wiring`.
+`/eval-test`, `/eval-test eval-fix`, `/eval-test oracle-test`, `/review-live-wiring`.
 
 ## Standing rules for native primitives (moved from CLAUDE.md 2026-11-28)
 
@@ -98,7 +98,7 @@ Phase 3: Mechanical registration (2-3 parallel subagents — types, catalog, eva
 Phase 4: Generator             (FOCUSED agent — schema, prompt, post-validation)
 Phase 5: Type check            (main agent — compile everything)
 Phase 6: QA                    (FOCUSED agent — eval-test + G1/G2/G4/G5 sync rules)
-Phase 7: Report / Fix loop     (main agent — incl. /curriculum-fit home check)
+Phase 7: Report / Fix loop     (main agent — incl. /curriculum curriculum-fit home check)
 Phase 8: Birth certificate     (main agent — lifecycle L0 record + follow-up queue)
 ```
 
@@ -435,7 +435,7 @@ Tasks:
 3. Interactive only: add the matching prior to `backend/app/services/calibration/problem_type_registry.py` (`"<id>": { "<coreType>": PriorConfig(<prior>, "<label>") }`), and write the card `<x>.card.ts` (facts; it imports only types, `live-activity/boss` and other cards) and the boss `<x>.boss.ts` beside the component, on its preset (`spokenBoss` / `tapBoss` / bespoke `defineBoss`). Register it with `bossAdapter(<x>Boss)` in `activityContract.ts` and `bossJourney(<x>Boss)` in `liveJourneySpec.ts`. No `adapters/<x>Live.ts` and no hand-written journey row. Check it with `node scripts/boss-card.mjs <id>` and `/review-live-wiring <id>`; `boss.test.ts` fails on a missed registration.
 
 Rules:
-- `description` is the retrieval surface for BOTH manifest selection and /curriculum-fit — name the skill taught, the grade band, and the subject explicitly.
+- `description` is the retrieval surface for BOTH manifest selection and /curriculum curriculum-fit — name the skill taught, the grade band, and the subject explicitly.
 - `evalModes` holds the core mode ONLY. Every further mode is /add-eval-modes' layer (it owns the ladder, `resolveEvalModes` and the mixed path).
 - Do NOT add a `tutoring` field. A workspace-only family sends `tutoring: null`, so a block would reach no tutor. The tutor's primitive-specific text is the card's `words`.
 ```
@@ -904,14 +904,14 @@ After QA passes, report to the user:
 
 **If QA found and fixed issues**, mention what was caught and how. This validates the phased approach.
 
-### Curriculum-Fit Check (run `/curriculum-fit <id>`)
+### Curriculum-Fit Check (run `/curriculum curriculum-fit <id>`)
 
-A new primitive only earns its place if a real curriculum skill routes to it. Run **`/curriculum-fit <primitive-id>`** now — it embeds the catalog `description` and checks, via the live retrieval path, whether a curriculum skill at the primitive's target grade(s) actually maps to it.
+A new primitive only earns its place if a real curriculum skill routes to it. Run **`/curriculum curriculum-fit <primitive-id>`** now — it embeds the catalog `description` and checks, via the live retrieval path, whether a curriculum skill at the primitive's target grade(s) actually maps to it.
 
 - **MATCH** → note the resolved skill in the report (this is the skill students will get credit on).
-- **MISS** → the skill tells you which: a **curriculum gap** (→ `/curriculum-author` to add the skill), a **thin description** (→ tighten the catalog `description` and re-run), or a **scoping/data issue** (→ grade not published). Surface it — a primitive with no curriculum home will mis-attribute or abstain in production. Do **not** silently ship a homeless primitive.
+- **MISS** → the skill tells you which: a **curriculum gap** (→ `/curriculum curriculum-author` to add the skill), a **thin description** (→ tighten the catalog `description` and re-run), or a **scoping/data issue** (→ grade not published). Surface it — a primitive with no curriculum home will mis-attribute or abstain in production. Do **not** silently ship a homeless primitive.
 
-This is report-only; it won't edit curriculum or catalog. See `.claude/skills/curriculum-fit/SKILL.md`.
+This is report-only; it won't edit curriculum or catalog. See `.claude/skills/curriculum/capabilities/curriculum-fit.md`.
 
 ---
 
@@ -943,7 +943,7 @@ Print it in the report AND save a copy to `my-tutoring-app/qa/eval-reports/<id>-
 | 2 | `/add-support-tiers` | L3 levered | Why learners fail each mode, as seen in this birth's QA: <...>; help/simplify lever candidates: <...> |
 | 3 | `/primitive add-sound` | L5 polished | 2-4 candidate sound points: <manipulation handlers, check-answer moments> |
 | 4 | `/primitive add-voice-control` | L5 polished | <only if a spoken-production primitive; else omit this row. Doctrine + push-to-talk reference: `docs/SPOKEN_INTERACTION_DOCTRINE.md`> |
-| ✓ | `/eval-test <id>` | QA loop | Run after EVERY layer lands (`/eval-fix` for findings) — a layer only counts when eval-test passes at that layer |
+| ✓ | `/eval-test <id>` | QA loop | Run after EVERY layer lands (`/eval-test eval-fix` for findings) — a layer only counts when eval-test passes at that layer |
 ```
 
 Rules:
