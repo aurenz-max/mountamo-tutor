@@ -26,7 +26,7 @@ the owning queue, `qa/<lane>/` or the commit message, never here.
 | Content | 168 canvas specs; eval ledger: 132 cleared, 16 ready, 13 heal; 135 in the lesson library, 21 in the pilot tier. 22 studio plans |
 | Backlogs | Canvas hopper 288 entries; studio hopper 108 seeds |
 | Coverage | 3 of 24 subject-grades audited (`la-k`, `math-k`, `social-studies-k`); the other 21 are not counted |
-| Gates | `typecheck:lumina` 0 (11-28); full tsc baseline 770 (09-29); tsc to re-measure. CI: `.github/workflows/lumina-gates.yml` (11-28, not yet run on GitHub) |
+| Gates | `typecheck:lumina` 0 (11-28); full tsc baseline 770 (09-29); tsc to re-measure. Local gate before every push: `npm run gates` (`.githooks/pre-push`); GitHub repeats typecheck and guards |
 | Skills | 20 skills since 11-28; older queue files name retired slash commands, now `/<host> <capability>` |
 
 ## Active

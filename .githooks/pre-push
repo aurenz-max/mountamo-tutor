@@ -1,0 +1,6 @@
+#!/bin/sh
+# Local gate before every push (USER 2026-11-28: gates run locally, not in CI).
+# Enabled per clone with:  git config core.hooksPath .githooks
+# Skips itself when nothing under my-tutoring-app/ changed. Bypass for one push: git push --no-verify
+cd "$(git rev-parse --show-toplevel)/my-tutoring-app" || exit 1
+exec node scripts/gates.mjs --committed
