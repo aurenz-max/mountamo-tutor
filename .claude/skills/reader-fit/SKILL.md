@@ -26,7 +26,7 @@ the fix lives.
 
 **Position in the skill family:**
 - `/eval-test` asks "does the generated content work with the component?" (L1)
-- `/tutor-test` asks "does the scaffold *reach* the tutor intact?" (L2 plumbing)
+- `/primitive tutor-test` asks "does the scaffold *reach* the tutor intact?" (L2 plumbing)
 - `/topic-fidelity` asks "does topic/intent/grade shape the *content*?"
 - `/reader-fit` asks "can the *child in front of it* actually do it?" — text
   load, scaffold **sufficiency** (not just resolution), and cognitive load,
@@ -140,7 +140,7 @@ COVERED / UNCOVERED. Any UNCOVERED load-bearing string fails Audit A.
 
 ### Phase 2 — Audit B: scaffold sufficiency (the eyes-free walkthrough)
 
-`/tutor-test` proves the scaffold *resolves*; this audit proves it *suffices*.
+`/primitive tutor-test` proves the scaffold *resolves*; this audit proves it *suffices*.
 Walk the full challenge sequence as a non-reader — using ONLY the prompt preview
 plus what the screen shows a non-reader (pictures, layout, animation). At every
 step the scaffold must answer five questions. This is the **Sufficiency
@@ -292,7 +292,7 @@ Findings → fix layer: ...
   block in a catalog tutoring string is a bug (comparison-builder's
   `taskDescription` has them). Flag on sight.
 - **Scaffold resolution ≠ sufficiency.** A scaffold can be 100% green on
-  `/tutor-test` (every key resolves) and still strand a non-reader. Never skip
+  `/primitive tutor-test` (every key resolves) and still strand a non-reader. Never skip
   Audit B because tutor-test passed.
 - **Standalone can pass while lesson strands the child.** The lesson greeting and
   `[PRIMITIVE SWITCH]` cap the tutor at "one sentence / keep it brief", so a
@@ -307,7 +307,7 @@ Findings → fix layer: ...
   multi-part construction destroys the task identity; tap=choose applies only
   where the selection is atomic. When unsure, the fix is band-gating, not
   deletion.
-- **Answer-leak discipline carries over from `/tutor-test`:** answer keys in
+- **Answer-leak discipline carries over from `/primitive tutor-test`:** answer keys in
   contextKeys are fine (tutor reference); the same key in any spoken line is a
   leak. A read-the-stimulus beat must read the STORY, not the equation solution.
 - **Voice primitives:** an open mic doesn't exempt the primitive — the child

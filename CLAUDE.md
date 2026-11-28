@@ -6,16 +6,21 @@ This is Lumina — an adaptive learning platform where students interact with vi
 
 **What matters most, in order:**
 1. **Pedagogy** — Every primitive must teach something real. Never reveal answers in placeholder text, labels, or default UI state. Students should not be able to trivially solve challenges from visual layout or default values. If a primitive isn't pedagogically sound, it ships nothing.
-2. **Primitive quality** — Tight interaction loops, clear feedback, smooth difficulty progression. Use `/primitive` to build, `/add-eval-modes` to wire IRT difficulty, `/eval-test` to verify.
+2. **Primitive quality** — Tight interaction loops, clear feedback, smooth difficulty progression, and tasks a child of the target age can actually do.
 3. **Content density** — The adaptive engine only works when there's enough content to route through. More primitives with fine-grained eval modes > more backend sophistication.
 
-**Key architectural principle:** The curriculum defines *what* to teach (skills, standards, prerequisites). The manifest resolves *how* to teach it (which primitive, which eval mode) at runtime from the live catalog. Never pre-map primitives into curriculum data — it creates a maintenance treadmill every time a primitive is added or changed.
+**Key architectural principle:** The curriculum defines *what* to teach (skills, standards, prerequisites). The manifest resolves *how* to teach it at runtime from the live catalog. Content built for one subskill is wanted: backlogs and audits record which subskills each canvas or plan covers. That link is a QA record and is never read when a lesson is served.
 
 **Lesson-entry principle:** Every Lumina lesson launches through `useExhibitSession.generate`, scoped by `preBuiltObjectives`. New lesson-selection intelligence ships as a Lesson Builder fill mode (a producer of `preBuiltObjectives`) — never as a new launch surface, page, or endpoint without a consumer. Contract + deprecation ledger: `.claude/skills/student-data-loop/SKILL.md` §7.
 
-## Agent primitive design
+## Building content
 
-Agent primitives must be agent-led. Give the agent a world, a goal, general tools, and domain-specific capabilities and displays. Do not add hardcoded per-mode menus, fixed task/layout grids, fixed response-channel menus, or per-primitive lever logic. Before proposing a design, check it against /agent-primitive and identify every choice being taken away from the agent.
+New hands-on content is a canvas or a studio plan, not a native primitive.
+
+- **Canvas:** `/canvas-backlog` → `/canvas-primitive` → `/canvas-eval`. One spec (`qa/canvas/specs/<id>/`), one gate (`scripts/canvas-check.mjs`), for both authors (Gemini live, Claude Code offline).
+- **Studio plan:** `/studio-backlog` → `/practice-studio`.
+- **Agent-authored content stays agent-led:** the agent authors, code checks, and shared capabilities are built once in `service/agent-kit/`. Invariants: `/agent-primitive`; closed by `/review-agent-primitive`.
+- **Native primitives** are for model-filled content schemas and for maintaining the existing catalog. `/primitive` holds the birth checklist, the standing rules and every per-primitive capability (`/primitive <capability> <id>`).
 
 ## Commands (verbatim — these exist because the obvious form false-passes)
 
@@ -39,54 +44,22 @@ cd "<abs>/backend" && venv/Scripts/python -m uvicorn app.main:app --reload --rel
 - **Multi-line commit messages:** the Bash tool is bash, not PowerShell. Write the message to a file and `git commit -F <file>`; a PowerShell here-string leaks `@` into the subject.
 - **`.env` files are pure ASCII.** python-dotenv reads strict UTF-8; PowerShell `Add-Content` writes ANSI, and one em-dash in a comment crashes backend boot with `UnicodeDecodeError`.
 
-## Primitives
-
-Every primitive gets a registered generator — never hardcode test data in the component or tester. The generator need not call Gemini: a **code-only generator** (Fork C in `/primitive`) builds every item from eval mode, difficulty and a seed, and is the first choice when code can author the content well (a simulation, a world, an item space). Whatever the fork, content must vary across runs and fit the lesson it is placed in; a code-only primitive gets topic fit from a catalog entry scoped to the skills it was built for. Follow the established registration pattern: component, types, catalog entry, generator, and tester. `/primitive` is the executable checklist; `ADDING_PRIMITIVES.md` is the human reference behind it, not a second list to follow. Create all files before moving to verification.
-
-When Gemini schemas are too complex (6+ types, deeply nested), the LLM will produce malformed JSON. Simplify schemas proactively to 3-4 types max and reduce redundancy.
-
-**Lifecycle:** primitives are built in layers, not one pass — `/primitive` births L0, each `/add-*` skill raises one layer (L5 voice = `/add-live-tutor-tools`, the shared tutor/JEV workspace; it owns migrating the legacy `/add-di-loop` packs and may edit them in place), `/eval-test` closes every layer. Ladder, detection signals, and which skill owns which rung: `my-tutoring-app/src/components/lumina/docs/PRIMITIVE_LIFECYCLE.md`.
-
-**Key skills:** `/primitive` (birth L0), `/add-eval-modes` (wire IRT), `/eval-test` (verify, agent-judged), `/oracle-test` (verify, code-judged content contracts — CI-able), `/eval-fix` (fix issues), `/review-live-wiring` (check a primitive's tutor wiring against the boss framework: `<x>.card.ts` + `<x>.boss.ts` on a preset, guarded by `live-activity/boss.test.ts`).
-
-**Contract-first edits:** one primitive serves many skills; an edit for skill N must not ablate what skills 1..N−1 depend on. Before modifying an existing primitive's component or generator, read `my-tutoring-app/src/components/lumina/docs/contracts/<primitive-id>.md` if it exists (`/primitive-contract` derives/refreshes it; `--check` runs the edit guard). If the new demand contradicts an existing requirement, fork (eval-mode split → band gate → config axis → variant) — never edit in place over a conflict.
-
-**Key docs:** `my-tutoring-app/src/components/lumina/docs/ADDING_PRIMITIVES.md`, `PRIMITIVE_LIFECYCLE.md`
-
-### Agent primitives (USER 11-07)
-
-An agent primitive's generator is a model in a tool loop under code checks (wonder-walk, deep-dive, annotated-example, practice-studio). The lifecycle above is written for schema primitives, where each `/add-*` skill writes a per-primitive table in app code. For an agent primitive that is the bug: a lever menu, word list, respond menu or task menu in app code is rails one level down.
-
-- **The agent authors; code checks.** The agent designs the item, how the child answers, and the item's help and simplify levers, in the primitive's own blocks. Code rebuilds what it wrote, derives every key, names the mode, scores difficulty, blocks shortcuts and refuses what does not fit. Invariants: `/agent-primitive` (`.claude/skills/agent-primitive/SKILL.md`).
-- **Capabilities are built once, in the kit.** `service/agent-kit/` holds the author loop (`runAuthor`) and the shared capabilities; a primitive supplies its blocks, its checks and its renderer. A new capability (levers, respond, a lookup into the word library) is added to the kit and every agent primitive gains it, never re-implemented inside one primitive.
-- **No new loops.** `agentKit.guard.test.ts` fails a new tool loop outside the kit; its legacy list only shrinks.
-- **A lesson is closed when it is a kit stage or a guard (USER 11-08).** `runAuthor` owns write, code checks, look, revise and ship, with the trace, cost and run record built in; a primitive says only what the child sees. `/review-agent-primitive <id>` closes agent-primitive work, the way `/review-live-wiring` closes tutor wiring.
-- **Canvas primitives (USER 11-10):** a canvas is an HTML+JS program hosted by `agent-canvas`; Gemini (live) and Claude Code write to one spec (`qa/canvas/specs/<id>/`) and pass one gate (`scripts/canvas-check.mjs`). `/canvas-primitive` is the checklist; `/canvas-eval` sweeps every canvas (gate + function and look probes + screenshot read + heal) and builds the sheet the user plays from.
-- **General agent primitives (USER 11-08): an eval mode is a capability, not a task.** `practice-studio` has one mode; the agent assembles each item from kit answer surfaces (`surfaces.ts`), displays (`displays.ts`) and the write-look-revise loop (`itemLoop.ts`, `look.ts`). Add a surface or display to the kit, never a per-primitive mode for one task.
-
 ## Project Management
 
-Work is managed as **tasks in queues, executed by skills** — not ad-hoc orchestration.
-Sessions answering "what's next" read `WORKSTREAMS.md` and pull the TOP item of an
-ACTIVE stream's queue. New findings get QUEUED in the owning register with an executor
-skill named — not fixed inline unless they are the active task. Whoever closes work
-updates the owning queue AND `WORKSTREAMS.md` in the same slice. Queues are authority
-over memory and over stale reports. Mechanics + registers: `/pm`.
+Work is pulled from a backlog by a skill, usually in a `/loop`.
+
+- **Canvas:** hopper (`my-tutoring-app/qa/canvas/hopper/`, page `hopper.html`) → `/canvas-primitive` → `/canvas-eval`; results in `qa/canvas/eval/ledger.json`.
+- **Studio:** hopper (`my-tutoring-app/qa/studio/hopper/`) → `/practice-studio`.
+- **Coverage** is counted per audited subskill (`qa/curriculum-coverage/demand.mjs`, audits from `/curriculum-lumina-audit`).
+- **Everything else:** `WORKSTREAMS.md` indexes the queues; `/pm` reconciles it. Queues are authority over that file, and that file over memory.
+
+A new finding goes into the owning backlog or queue with its executor skill named. Fix it inline only when it is the active task.
 
 ## Development Workflow
 
-### Build over ceremony
+**Build over ceremony:** the measure of a slice is what reaches the student. If comments, tests and report outweigh the production code, say so, and when your own residual names an in-scope next step, do it in the same push instead of reporting it.
 
-**The measure of a slice is what reaches the student, and the user reads the diff log.** Reports, queue entries, birth certificates and memories exist to make the *next* slice cheaper — when they outweigh the slice itself, overhead is being counted as output.
-
-- **Check the ratio before writing the report.** If comments + tests + report dwarf production code, say so plainly rather than letting a well-documented small move read as a large one (one rung shipped 66 production lines under 187 of comments, 449 of tests, a 132-line report).
-- **This is not anti-testing and does not touch the Verification Doctrine below** — gates still run per slice, and rationale docblocks still earn their space. It re-orders where the *remaining* effort goes: the next lever, not a fifth paragraph about this one.
-- **If your own residual names the next executor skill and it is in scope, run it in the same push.** Naming a gap in a report is not closing it. Queue it only when it genuinely needs a separate decision, new data, or a user ruling.
-- **A lever that only toggles text is low-yield.** `/add-support-tiers` builds levers the tutor can pull on the current item — help (the representation does more) and simplify (the same task, one step simpler). A tier that changes only help text and leaves the screen the same is not the outcome.
-
-### Plain prose
-
-**Say what you mean.** Mannered prose substitutes metaphor and flourish for direct statement: "a dial worth turning" for "a parameter worth varying", "this point earns its keep" for "this point still matters". The phrase exists to display the writer, not to convey the idea, and readers can tell. It makes the reader work harder so the writer can perform, and it is imprecise — metaphors drag in connotations the writer did not choose and cannot control. When a literal phrase is available, use it. This applies to everything written for a human reader: chat replies, reports, queue entries, commit messages, memories, skill docs, and docblocks.
+**Plain prose:** say it literally. No metaphor or flourish where a direct phrase exists, in anything written for a human reader.
 
 ### Verification Doctrine
 
@@ -97,8 +70,6 @@ A change is "fixed" or "done" only after the affected flow has been **exercised 
 - **If you cannot exercise the flow yourself,** say so explicitly: report *"should work — needs a browser check on \<flow\>"*, never "fixed and verified". A fix the user has to bounce back with "same issue" was not verified.
 - **Close the channel, not the symptom:** when a fix removes a symptom, hunt the mechanism that produced it (index fallbacks, positional bindings, object-identity effect keys) before declaring done — otherwise it regresses.
 - **Pilot-then-sweep:** never roll a pattern across generators/primitives via workflow until the pilot has been exercised at runtime, not just type-checked.
-
-When editing React components, prefer writing complete replacement files over incremental multi-step edits. Partial edits with missing closing tags or broken JSX structure have caused repeated issues.
 
 ## UI / Styling
 

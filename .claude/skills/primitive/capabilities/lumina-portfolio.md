@@ -11,7 +11,7 @@ description: >-
 
 Product portfolio manager for Lumina primitives. Strategic layer for deciding *what* to build next, then handing off to `/primitive`, `/add-eval-modes`, or other skills to do the building.
 
-**Arguments:** `/lumina-portfolio [command] [options]`
+**Arguments:** `/primitive lumina-portfolio [command] [options]`
 
 ## When No Command Is Specified
 
@@ -39,16 +39,16 @@ Wait for the user's choice before scanning any files. This prevents wasted work 
 
 | Command | Example | Purpose |
 |---------|---------|---------|
-| `dashboard` | `/lumina-portfolio dashboard` | Full portfolio overview: all PRDs, all domains, implementation status |
-| `audit` | `/lumina-portfolio audit physics` | Deep audit of a specific PRD or domain — what's built, what's missing, what's broken |
-| `audit` | `/lumina-portfolio audit --all` | Audit every domain, produce cross-domain summary |
-| `gaps` | `/lumina-portfolio gaps` | Pedagogical gap analysis across all domains — where are the biggest holes? |
-| `gaps` | `/lumina-portfolio gaps K-2` | Gap analysis filtered to a grade band |
-| `roadmap` | `/lumina-portfolio roadmap` | Prioritized build plan based on pedagogical impact, coverage gaps, and effort |
-| `prd` | `/lumina-portfolio prd chemistry` | Develop or enhance a PRD — guided PRD authoring workflow |
-| `health` | `/lumina-portfolio health math` | Technical health check — generators, registry, eval modes, type safety |
-| `compare` | `/lumina-portfolio compare math literacy` | Side-by-side maturity comparison between two domains |
-| `scope` | `/lumina-portfolio scope push-pull-arena` | Generate a paste-ready scope of work for building a specific primitive or completing a specific action, designed to be handed off to a new chat window |
+| `dashboard` | `/primitive lumina-portfolio dashboard` | Full portfolio overview: all PRDs, all domains, implementation status |
+| `audit` | `/primitive lumina-portfolio audit physics` | Deep audit of a specific PRD or domain — what's built, what's missing, what's broken |
+| `audit` | `/primitive lumina-portfolio audit --all` | Audit every domain, produce cross-domain summary |
+| `gaps` | `/primitive lumina-portfolio gaps` | Pedagogical gap analysis across all domains — where are the biggest holes? |
+| `gaps` | `/primitive lumina-portfolio gaps K-2` | Gap analysis filtered to a grade band |
+| `roadmap` | `/primitive lumina-portfolio roadmap` | Prioritized build plan based on pedagogical impact, coverage gaps, and effort |
+| `prd` | `/primitive lumina-portfolio prd chemistry` | Develop or enhance a PRD — guided PRD authoring workflow |
+| `health` | `/primitive lumina-portfolio health math` | Technical health check — generators, registry, eval modes, type safety |
+| `compare` | `/primitive lumina-portfolio compare math literacy` | Side-by-side maturity comparison between two domains |
+| `scope` | `/primitive lumina-portfolio scope push-pull-arena` | Generate a paste-ready scope of work for building a specific primitive or completing a specific action, designed to be handed off to a new chat window |
 
 ---
 
@@ -223,7 +223,7 @@ For each planned primitive, check:
 | Primitive | Modes Planned | Modes Wired | Max Beta Gap | Densification Needed? |
 |-----------|--------------|-------------|-------------|----------------------|
 | lever-lab | 4 | 4 | 0.8 | No |
-| pulley-system | 3 | 2 | 1.5 | Yes — use /lumina-densify-primitives |
+| pulley-system | 3 | 2 | 1.5 | Yes — use /primitive lumina-densify-primitives |
 
 ### Standards Coverage
 | Standard | Substandards | Covered by Primitives | Gaps |
@@ -286,7 +286,7 @@ For each gap found:
 | **Proposed solution** | New primitive / Eval mode addition / PRD needed / Extend existing |
 | **Effort** | SMALL (1-2 files) / MEDIUM (full primitive) / LARGE (new domain) |
 | **Pedagogical impact** | HIGH / MEDIUM / LOW — {why} |
-| **Next action** | `/primitive {name}` / `/add-eval-modes {name}` / `/lumina-portfolio prd {domain}` |
+| **Next action** | `/primitive {name}` / `/add-eval-modes {name}` / `/primitive lumina-portfolio prd {domain}` |
 ```
 
 ### Phase 3: Prioritization Matrix
@@ -367,7 +367,7 @@ Organize into waves based on:
 | # | Task | Domain | Impact | Effort | Action |
 |---|------|--------|--------|--------|--------|
 | 1 | Eval modes for biology display primitives | biology | 5 subskills unblocked | MEDIUM | `/add-eval-modes` |
-| 2 | Densify math eval mode ladders | math | smoother IRT curves | MEDIUM | `/lumina-densify-primitives` |
+| 2 | Densify math eval mode ladders | math | smoother IRT curves | MEDIUM | `/primitive lumina-densify-primitives` |
 | 3 | Calibrate engineering primitives | engineering | 6 uncalibrated | SMALL | Backend registry |
 
 ### Wave 3: Expand (this sprint — weeks)
@@ -616,7 +616,7 @@ When prioritizing what to build, apply these in order:
 
 5. **DO NOT make roadmap recommendations without reading the actual catalog and PRDs.** Every recommendation must be grounded in what you read, not what you assume.
 
-6. **DO NOT present gaps without proposed solutions.** Every gap should have a "next action" that references a specific skill (`/primitive`, `/add-eval-modes`, `/lumina-densify-primitives`, `/lumina-portfolio prd`).
+6. **DO NOT present gaps without proposed solutions.** Every gap should have a "next action" that references a specific skill (`/primitive`, `/add-eval-modes`, `/primitive lumina-densify-primitives`, `/primitive lumina-portfolio prd`).
 
 7. **DO NOT ignore the living simulation pattern.** Physics, chemistry, and engineering primitives should prioritize canvas-based physics simulations over static SVG/label-based displays. Reference `memory/feedback_living-simulation-pattern.md`.
 
@@ -628,10 +628,10 @@ This skill is the strategic layer. It identifies what to do. Other skills do the
 
 | Decision | Hand Off To |
 |----------|-------------|
-| Need a self-contained scope for a new chat | `/lumina-portfolio scope {name}` |
+| Need a self-contained scope for a new chat | `/primitive lumina-portfolio scope {name}` |
 | Need a new primitive | `/primitive {name}` |
 | Need eval modes on existing primitive | `/add-eval-modes {name}` |
-| Need to densify eval mode ladder | `/lumina-densify-primitives {name}` |
+| Need to densify eval mode ladder | `/primitive lumina-densify-primitives {name}` |
 | Need to test a primitive | `/eval-test {name}` |
 | Need to fix eval test failures | `/eval-fix {name}` |
 | Need to audit curriculum↔primitive alignment | `/curriculum-lumina-audit audit {subject}` |

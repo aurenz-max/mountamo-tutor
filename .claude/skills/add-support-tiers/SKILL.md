@@ -6,7 +6,7 @@ description: >-
   same task, one step simpler in shape) — designed from why learners fail that primitive. Also
   sets where the levers start from config.difficulty. Use when a primitive's live workspace
   offers the tutor nothing but begin_help, or its tiers only toggle text. Not for a new task
-  identity or harder-than-full content (/add-eval-modes, /lumina-densify-primitives).
+  identity or harder-than-full content (/add-eval-modes, /primitive lumina-densify-primitives).
 ---
 
 > **Paid Gemini runs are the user's (USER RULING 2026-10-17).** Wherever this skill says to run a Live journey (`run_*.py`) or `tutor_replay.py`, do not run it: a hook blocks it. Finish the free checks, then give the user the exact command, its request count, and the question it answers. See `backend/tests/tutor_live/LIVE_TESTING.md`.
@@ -26,7 +26,7 @@ Two kinds of lever, one skill:
 | **help** | The representation shows or does more. The problem is unchanged. | Numbered hops on the learner's own arc; each reference slice split into k parts; a picture beside the spoken word; a denser tick-label window. |
 | **simplify** | The problem asks for less, in the same mode and skill. Code builds it. | One operation instead of two; two choices with a far foil instead of three; a far-apart comparison pair; a denominator that is a multiple of the reference. |
 
-`config.difficulty` from the manifest only sets **where the levers start**: easy starts with some help levers pulled, hard starts with all of them released. This skill never makes an item harder than the manifest chose, and adds no within-mode β or routing. Harder content is a harder eval mode, owned by `/add-eval-modes` and `/lumina-densify-primitives`.
+`config.difficulty` from the manifest only sets **where the levers start**: easy starts with some help levers pulled, hard starts with all of them released. This skill never makes an item harder than the manifest chose, and adds no within-mode β or routing. Harder content is a harder eval mode, owned by `/add-eval-modes` and `/primitive lumina-densify-primitives`.
 
 The tutor decides when to pull a lever and says it in its own words. There are no scripted responses. A missing prerequisite is not this skill's job: it is a lesson-level finding, acted on in the next lesson.
 
@@ -68,12 +68,12 @@ generator (Phase 6)                    config.difficulty → which levers start 
 ## When to use / not
 
 - **Use** when a primitive's live workspace gives the tutor nothing to do on the screen (the tutor's only choice is `begin_help`), or its tiers only toggle text, or a pre-reader band gets no working support.
-- **Not** for a new task identity: `/add-eval-modes`. Not for spacing between modes: `/lumina-densify-primitives`. Not for tutor wiring of an unbound primitive: `/add-live-tutor-tools` first. Not for text hints routed by misstep: `runtime/liveScaffolds.ts` already owns those, and they are the weakest help lever. Prefer a lever that changes the representation.
+- **Not** for a new task identity: `/add-eval-modes`. Not for spacing between modes: `/primitive lumina-densify-primitives`. Not for tutor wiring of an unbound primitive: `/add-live-tutor-tools` first. Not for text hints routed by misstep: `runtime/liveScaffolds.ts` already owns those, and they are the weakest help lever. Prefer a lever that changes the representation.
 - **Pilot-then-sweep:** never fan this out across primitives until one pilot has passed Phase 7 at runtime and the user has seen it.
 
 ## Phase 1: Failure inventory (per mode)
 
-1. Run `/primitive-contract` for the primitive, or read `docs/contracts/<id>.md`. Levers must not break what other consuming skills depend on.
+1. Run `/primitive primitive-contract` for the primitive, or read `docs/contracts/<id>.md`. Levers must not break what other consuming skills depend on.
 2. List every eval mode from the catalog entry (what it asks, its β, its defining property).
 3. For each mode, list why learners fail it, and tag each failure with an **evidence class**:
 
@@ -126,7 +126,7 @@ The table's "failure" column is only useful if code can see it. For every failur
 
 ## Phase 3: Contract check
 
-Write the new requirements into `docs/contracts/<id>.md` (`/primitive-contract`, then `--check` on your edit). Each lever adds: its leak rule, its assistance record, and, for simplify, its mode floor.
+Write the new requirements into `docs/contracts/<id>.md` (`/primitive primitive-contract`, then `--check` on your edit). Each lever adds: its leak rule, its assistance record, and, for simplify, its mode floor.
 
 ## Phase 4: Build help levers
 

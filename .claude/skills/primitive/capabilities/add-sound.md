@@ -5,7 +5,7 @@ description: >-
   steppers, per-challenge answer feedback — into an existing primitive via the
   shared SoundManager. Use when a primitive feels silent during interaction. Not
   for new primitives (fold into /primitive), or AI voice/phonics audio, which is
-  Gemini Live (/add-tutoring-scaffold).
+  Gemini Live (/primitive add-tutoring-scaffold).
 ---
 
 # Add Sound to a Primitive
@@ -27,7 +27,7 @@ Use this skill when:
 
 **DO NOT use this skill for:**
 - Creating new primitives — fold these steps into the `/primitive` build instead
-- AI voice tutoring / phonics audio — that is Gemini Live (`/add-tutoring-scaffold`), a completely separate system
+- AI voice tutoring / phonics audio — that is Gemini Live (`/primitive add-tutoring-scaffold`), a completely separate system
 - Adding new dev tools or pages
 
 ## Architecture Overview

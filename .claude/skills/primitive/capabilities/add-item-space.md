@@ -124,7 +124,7 @@ Both meet the same interface.
 
 **Not a fit:** strands with no computable answer (explain a strategy, describe a pattern in words),
 and most non-math strands. K-2 word-level literacy (sounds, rhyme, syllables, decoding, spelling,
-word sorts) has its own skill, `/add-word-space`, over the shared word library. For prose tasks the open
+word sorts) has its own skill, `/primitive add-word-space`, over the shared word library. For prose tasks the open
 design is generate-and-select (the LLM writes a pool, code and narrow judgments score features, code picks
 by target); it is not built yet.
 
@@ -163,7 +163,7 @@ These are starting points; read the strand's research before setting weights.
   `addSub20.ts` (a listed space), `index.ts` (registry, resolver, `TIER_BANDS`, `difficultyBand`),
   `service/knowledge-check/itemSpaceProblems.ts` (a consumer).
 - The contract of every consumer you will wire (`docs/contracts/<id>.md`); run
-  `/primitive-contract --check` before editing a generator.
+  `/primitive primitive-contract --check` before editing a generator.
 
 ### 0b. Measure the consumer before building
 **A primitive means every eval mode it has** (user ruling 2026-10-13). List the modes from the catalog
