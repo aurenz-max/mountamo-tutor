@@ -1,0 +1,423 @@
+{
+  "id": "partial-rows",
+  "title": "Split the Rows",
+  "idea": "A big product can be split into a tens part and a ones part, and the two smaller products add up to the whole.",
+  "serves": {
+    "grades": [
+      "4"
+    ],
+    "objective": "NBT004-05: multiply a two-digit number by a one-digit number (14 x 6) by splitting the array into a tens part and a ones part and adding the two partial products; then find a missing part from the whole"
+  },
+  "world": {
+    "grid": {
+      "kind": "system",
+      "title": "An array split into tens and ones",
+      "parts": [
+        {
+          "id": "rows",
+          "label": "Rows",
+          "icon": "↕️",
+          "value": "{{r1}}"
+        },
+        {
+          "id": "tens",
+          "label": "Columns in the tens part",
+          "icon": "🟦",
+          "value": 0,
+          "min": 0,
+          "max": 30,
+          "step": 10
+        },
+        {
+          "id": "ones",
+          "label": "Columns in the ones part",
+          "icon": "🟧",
+          "value": 0,
+          "min": 0,
+          "max": 9
+        }
+      ],
+      "rules": [
+        {
+          "id": "cols",
+          "label": "Columns in all",
+          "op": "add",
+          "of": [
+            "tens",
+            "ones"
+          ]
+        },
+        {
+          "id": "tens_n",
+          "label": "In the tens part",
+          "op": "multiply",
+          "of": [
+            "rows",
+            "tens"
+          ]
+        },
+        {
+          "id": "ones_n",
+          "label": "In the ones part",
+          "op": "multiply",
+          "of": [
+            "rows",
+            "ones"
+          ]
+        },
+        {
+          "id": "total",
+          "label": "In all",
+          "op": "add",
+          "of": [
+            "tens_n",
+            "ones_n"
+          ]
+        }
+      ],
+      "scene": "<svg viewBox='0 0 320 96' xmlns='http://www.w3.org/2000/svg'><rect x='40' y='14' width='240' height='70' rx='4' fill='#1e293b' stroke='#475569'/><text x='30' y='54' font-size='11' fill='#334155' text-anchor='end'>rows</text><line x1='40' y1='8' x2='40' y2='90' stroke='#e2e8f0' stroke-width='3'/><g data-bind='tens' data-move='5,0'><line x1='40' y1='8' x2='40' y2='90' stroke='#38bdf8' stroke-width='3' stroke-dasharray='6 3'/><text x='44' y='10' font-size='10' fill='#0369a1'>split</text><g data-bind='ones' data-move='8,0'><line x1='40' y1='8' x2='40' y2='90' stroke='#f59e0b' stroke-width='3'/></g></g></svg>"
+    }
+  },
+  "steps": [
+    {
+      "role": "setup",
+      "draft": {
+        "tier": "easy",
+        "surface": "set",
+        "prompt": "Build an array of {{r1}} rows with {{c1}} in each row: set the tens part and the ones part so the columns come to {{c1}}.",
+        "board": {
+          "$use": "grid",
+          "parts": {
+            "rows": {
+              "value": "{{r1}}"
+            }
+          }
+        },
+        "goal": {
+          "cols": "{{c1}}"
+        },
+        "help": {
+          "says": "Here is the tens part worked out with ten columns. Ten in every row is easy to count; the ones part is what is left of each row.",
+          "add_stimulus": [
+            {
+              "$use": "grid",
+              "parts": {
+                "rows": {
+                  "value": "{{r1}}"
+                },
+                "tens": {
+                  "value": 10
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I set the tens part for you. Now set the ones part.",
+          "board": {
+            "$use": "grid",
+            "parts": {
+              "rows": {
+                "value": "{{r1}}"
+              },
+              "tens": {
+                "value": "{{st1}}"
+              }
+            }
+          }
+        },
+        "why": "The child splits a two-digit factor into tens and ones on the array, so each part is a product of its own."
+      }
+    },
+    {
+      "role": "predict",
+      "draft": {
+        "tier": "medium",
+        "surface": "choose",
+        "prompt": "A new array: {{r2}} rows of {{n2}}, split at {{t2}} columns. Before you run it: what are the two parts?",
+        "stimulus": [
+          {
+            "$use": "grid",
+            "parts": {
+              "rows": {
+                "value": "{{r2}}"
+              },
+              "tens": {
+                "value": "{{t2}}",
+                "min": null,
+                "max": null
+              },
+              "ones": {
+                "value": "{{ones2}}",
+                "min": null,
+                "max": null
+              }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "a",
+            "label": "{{oa}}"
+          },
+          {
+            "id": "b",
+            "label": "{{ob}}"
+          },
+          {
+            "id": "c",
+            "label": "{{oc}}"
+          },
+          {
+            "id": "d",
+            "label": "{{od}}"
+          }
+        ],
+        "key": "{{key}}",
+        "help": {
+          "says": "Here is the tens part worked out on its own. Work out the ones part the same way: rows times its columns.",
+          "add_stimulus": [
+            {
+              "$use": "grid",
+              "parts": {
+                "rows": {
+                  "value": "{{r2}}"
+                },
+                "tens": {
+                  "value": "{{t2}}",
+                  "min": null,
+                  "max": null
+                },
+                "ones": {
+                  "value": 0,
+                  "min": null,
+                  "max": null
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "One of these is out.",
+          "remove_options": [
+            "{{drop}}"
+          ]
+        },
+        "why": "The child commits to both partial products; the wrong options leave the ones unmultiplied, write the tens part as tens, or forget the rows on the tens."
+      }
+    },
+    {
+      "role": "test",
+      "draft": {
+        "tier": "medium",
+        "surface": "set",
+        "prompt": "Now build it: {{r2}} rows of {{n2}}, split at {{t2}}. Set the two parts and run it to see each part and the whole.",
+        "board": {
+          "$use": "grid",
+          "parts": {
+            "rows": {
+              "value": "{{r2}}"
+            }
+          }
+        },
+        "goal": {
+          "cols": "{{n2}}",
+          "tens_n": "{{tn2}}"
+        },
+        "help": {
+          "says": "Here is the tens part worked out. The ones part is the columns that are left in each row.",
+          "add_stimulus": [
+            {
+              "$use": "grid",
+              "parts": {
+                "rows": {
+                  "value": "{{r2}}"
+                },
+                "tens": {
+                  "value": "{{t2}}"
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I set the tens part and some of the ones part for you.",
+          "board": {
+            "$use": "grid",
+            "parts": {
+              "rows": {
+                "value": "{{r2}}"
+              },
+              "tens": {
+                "value": "{{t2}}"
+              },
+              "ones": {
+                "value": "{{so2}}"
+              }
+            }
+          }
+        },
+        "why": "The prediction played out on the same array: the run shows the two parts and the whole they make."
+      }
+    },
+    {
+      "role": "harder",
+      "draft": {
+        "tier": "hard",
+        "surface": "set",
+        "prompt": "An array has {{r3}} rows and {{tot3}} in all. Its tens part is {{t3}} columns. Set the ones part that is missing.",
+        "board": {
+          "$use": "grid",
+          "parts": {
+            "rows": {
+              "value": "{{r3}}"
+            },
+            "tens": {
+              "value": "{{t3}}",
+              "min": null,
+              "max": null
+            }
+          }
+        },
+        "goal": {
+          "total": "{{tot3}}"
+        },
+        "help": {
+          "says": "Here is the tens part worked out, with one column in the ones part. How many are still missing from the whole, and how many rows share them?",
+          "add_stimulus": [
+            {
+              "$use": "grid",
+              "parts": {
+                "rows": {
+                  "value": "{{r3}}"
+                },
+                "tens": {
+                  "value": "{{t3}}",
+                  "min": null,
+                  "max": null
+                },
+                "ones": {
+                  "value": 1
+                }
+              },
+              "run": true
+            }
+          ]
+        },
+        "simplify": {
+          "says": "I set some of the ones part for you.",
+          "board": {
+            "$use": "grid",
+            "parts": {
+              "rows": {
+                "value": "{{r3}}"
+              },
+              "tens": {
+                "value": "{{t3}}",
+                "min": null,
+                "max": null
+              },
+              "ones": {
+                "value": "{{so3}}"
+              }
+            }
+          }
+        },
+        "why": "A new idea on the same array: the whole and the tens part are known, so the missing ones part is the whole take away the tens part, shared over the rows."
+      }
+    }
+  ],
+  "problems": [
+    {
+      "r1": 6,
+      "c1": 14,
+      "st1": 10,
+      "r2": 4,
+      "c2": 23,
+      "t2": 20,
+      "n2": 23,
+      "oa": "80 and 12",
+      "ob": "80 and 3",
+      "oc": "8 and 12",
+      "od": "20 and 12",
+      "key": "a",
+      "drop": "b",
+      "r3": 6,
+      "t3": 10,
+      "tot3": 108,
+      "so3": 6,
+      "ones2": 3,
+      "so2": 0,
+      "tn2": 80
+    },
+    {
+      "r1": 3,
+      "c1": 15,
+      "st1": 10,
+      "r2": 7,
+      "c2": 31,
+      "t2": 30,
+      "n2": 31,
+      "oa": "210 and 1",
+      "ob": "21 and 7",
+      "oc": "30 and 7",
+      "od": "210 and 7",
+      "key": "d",
+      "drop": "a",
+      "r3": 4,
+      "t3": 20,
+      "tot3": 96,
+      "so3": 2,
+      "ones2": 1,
+      "so2": 0,
+      "tn2": 210
+    },
+    {
+      "r1": 5,
+      "c1": 23,
+      "st1": 20,
+      "r2": 5,
+      "c2": 19,
+      "t2": 10,
+      "n2": 19,
+      "oa": "5 and 45",
+      "ob": "10 and 45",
+      "oc": "50 and 45",
+      "od": "50 and 9",
+      "key": "c",
+      "drop": "d",
+      "r3": 7,
+      "t3": 10,
+      "tot3": 119,
+      "so3": 5,
+      "ones2": 9,
+      "so2": 5,
+      "tn2": 50
+    },
+    {
+      "r1": 8,
+      "c1": 12,
+      "st1": 10,
+      "r2": 6,
+      "c2": 14,
+      "t2": 10,
+      "n2": 14,
+      "oa": "10 and 24",
+      "ob": "60 and 24",
+      "oc": "60 and 4",
+      "od": "6 and 24",
+      "key": "b",
+      "drop": "c",
+      "r3": 3,
+      "t3": 30,
+      "tot3": 105,
+      "so3": 3,
+      "ones2": 4,
+      "so2": 0,
+      "tn2": 60
+    }
+  ]
+}
