@@ -1,6 +1,7 @@
 [
  {
   "id": "pet-shop-tanks",
+  "covers": ["math-k:COUNT001-03-A", "math-k:COUNT001-03-B", "math-k:MEAS001-02-B"],
   "title": "Pet Shop Tanks",
   "lane": "curriculum",
   "bloom": "apply",
@@ -29,6 +30,7 @@
  },
  {
   "id": "party-chairs",
+  "covers": ["math-k:COUNT001-02-D"],
   "title": "Party Chairs",
   "lane": "curriculum",
   "bloom": "apply",
@@ -57,6 +59,7 @@
  },
  {
   "id": "egg-orders",
+  "covers": ["math-k:CC21"],
   "title": "Egg Orders",
   "lane": "curriculum",
   "bloom": "apply",
@@ -113,6 +116,7 @@
  },
  {
   "id": "window-fixer",
+  "covers": ["math-k:G7"],
   "title": "Window Fixer",
   "lane": "curriculum",
   "bloom": "apply",

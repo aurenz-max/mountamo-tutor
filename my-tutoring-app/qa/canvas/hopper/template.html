@@ -69,6 +69,23 @@ h2{font:600 22px var(--display);margin:0 0 4px}
 .body ol{padding-left:20px}
 .id{font:500 12px var(--mono);color:var(--soft);overflow-wrap:anywhere}
 .empty{color:var(--soft)}
+.dem{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.dem>summary{cursor:pointer;padding:10px 14px;display:grid;gap:6px}
+.dem .top{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.dem .top b{font:600 17px var(--display)}
+.dem .top span{font:500 12px var(--mono);color:var(--soft)}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--chip)}
+.bar i{display:block}
+.s-built{background:var(--science)} .s-entry{background:var(--math)} .s-notfit{background:var(--soft)} .s-untaught{background:var(--literacy)} .s-open{background:var(--fill)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 12px var(--mono);color:var(--soft);margin:0 0 10px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.tw{overflow-x:auto;border-top:1px solid var(--line)}
+.dem table{border-collapse:collapse;width:100%;font-size:13px}
+.dem th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--soft);text-align:left;padding:6px 10px;white-space:nowrap}
+.dem td{padding:6px 10px;border-top:1px solid var(--line);vertical-align:top}
+.dem td.m{font:500 12px var(--mono);white-space:nowrap}
+.dem td small{color:var(--soft);display:block}
+.unaud{color:var(--soft);font-size:14px;margin:8px 0 0}
 @media (max-width:560px){.cov.cur{grid-template-columns:90px repeat(4,1fr)}}
 @media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--soft)}}
 </style>
@@ -77,6 +94,8 @@ h2{font:600 22px var(--display);margin:0 0 4px}
   <p class="lede" id="about"></p>
   <div class="stats" id="stats"></div>
   <details class="rules"><summary>What every entry must respect</summary><ul id="rules"></ul></details>
+  <h3>Curriculum demand: audited subskills and what the hopper holds for them</h3>
+  <div id="demand"></div>
   <h3>Curriculum: entries per subject and grade band</h3>
   <div class="cov cur" id="covcur"></div>
   <h3>Interest: entries per topic</h3>
@@ -164,6 +183,23 @@ function draw(){
     `<section><h2>${esc(name)}</h2><p class="mdesc">${esc(desc)} · ${list.length}</p><div class="grid">${list.map(card).join('')}</div></section>`).join('');
   $('#list').innerHTML = out || '<p class="empty">No entries match.</p>';
 }
+function drawDemand(){
+  const seg = (n, total, c) => n ? `<i class="s-${c}" style="width:${100 * n / total}%"></i>` : '';
+  const key = '<p class="key"><span><i class="s-built"></i>canvas built</span><span><i class="s-entry"></i>entry, not built</span><span><i class="s-notfit"></i>not a canvas (reason given)</span><span><i class="s-untaught"></i>open, below level 2: nothing teaches it today</span><span><i class="s-open"></i>open, taught by a native primitive</span></p>';
+  const scopes = (H.demand || []).map(sc => {
+    const t = sc.totals, taught = t.open - sc.untaught;
+    const rows = sc.families.map(f => {
+      const lv = [0,1,2,3,4].map(l => [l, f.subs.filter(s => s.level === l).length]).filter(x => x[1]).map(x => `L${x[0]}×${x[1]}`).join(' ');
+      return `<tr><td class="m">${esc(f.id)}</td><td>${esc(f.name || f.action)}<small>${esc(f.action)}</small></td><td class="m">${f.subs.length - f.open}/${f.subs.length}</td><td class="m">${lv}</td><td>${esc(f.route)}<small>${esc(f.target)}</small></td><td>${esc(f.access)}</td><td class="m">${f.by.map(esc).join('<br>') || (f.subs[0].notfit ? 'not a canvas' : '')}<small>${esc(f.subs[0].notfit || '')}</small></td></tr>`;
+    }).join('');
+    return `<details class="dem"><summary><div class="top"><b>${esc(H.subjects[sc.subject] || sc.subject)} ${esc(sc.grade)}</b><span>${sc.total} subskills</span><span>${t.built} built</span><span>${t.entry} entry</span><span>${t.notfit} not a canvas</span><span>${sc.untaught} open and untaught</span><span>${taught} open, taught natively</span><span>audit ${esc(sc.auditedAt).slice(0, 10)}</span></div>
+      <div class="bar">${seg(t.built, sc.total, 'built')}${seg(t.entry, sc.total, 'entry')}${seg(t.notfit, sc.total, 'notfit')}${seg(sc.untaught, sc.total, 'untaught')}${seg(taught, sc.total, 'open')}</div></summary>
+      <div class="tw"><table><tr><th>Family</th><th>What the learner does</th><th>Covered</th><th>Levels</th><th>Audit route</th><th>Access</th><th>Hopper</th></tr>${rows}</table></div></details>`;
+  }).join('');
+  const un = (H.unaudited || []).length ? `<p class="unaud">No audit, so not counted: ${H.unaudited.map(esc).join(' · ')}. Run /curriculum-lumina-audit for a scope to add it.</p>` : '';
+  $('#demand').innerHTML = key + scopes + un;
+}
+drawDemand();
 function redraw(){ drawCov(); drawFilters(); draw(); }
 redraw();
 </script>

@@ -1,0 +1,4032 @@
+{
+  "scope": "la-k",
+  "subject": "LANGUAGE_ARTS",
+  "grade": "K",
+  "auditedAt": "2026-11-10",
+  "snapshotSha256": "7cf30220367b985e3daaa1ba7c9f44e9bec7392a2654959a49a4534b28e6a0bb",
+  "method": "Actions and families written by the main session from the 191 subskill texts. Level 2 rests on four read-only code reads (generator plus domain, card, boss or component), no generation and no play. The September atlas (review.json) was read as a hint only.",
+  "modelSpendUsd": 0,
+  "subskills": [
+    {
+      "n": 1,
+      "id": "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759890862269-wi7duwcds-1759891079384-1c0fmvdz0",
+      "unit": "Phonological & Phonemic Awareness",
+      "skill": "Rhyme Recognition & Production",
+      "text": "Recognize if two spoken words rhyme (e.g., \"Do 'cat' and 'hat' rhyme?\")",
+      "family": "PA1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 2,
+      "id": "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759890862269-wi7duwcds-1759891391758-d81wh1iyj",
+      "unit": "Phonological & Phonemic Awareness",
+      "skill": "Rhyme Recognition & Production",
+      "text": "Identify the rhyming word from a spoken set of three (e.g., \"Which word rhymes with 'cat': 'dog' or 'hat'?\")",
+      "family": "PA2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 3,
+      "id": "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759890862269-wi7duwcds-1759891656589-zkt9m9dvw",
+      "unit": "Phonological & Phonemic Awareness",
+      "skill": "Rhyme Recognition & Production",
+      "text": "Produce a word that rhymes with a given spoken word (e.g., \"Tell me a word that rhymes with 'sun'.\")",
+      "family": "PA3",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 4,
+      "id": "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759892796584-kahj6kjfp-1759892949714-mjs5r6soc",
+      "unit": "Phonological & Phonemic Awareness",
+      "skill": "Syllable Blending & Segmentation",
+      "text": "Blend two or three spoken syllables to form a word (e.g., \"What word is 'cow'...'boy'?\")",
+      "family": "PA5",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 5,
+      "id": "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759892796584-kahj6kjfp-1759893001368-0fkezo1j7",
+      "unit": "Phonological & Phonemic Awareness",
+      "skill": "Syllable Blending & Segmentation",
+      "text": "Segment a spoken two or three-syllable word into its parts (e.g., \"How many parts in 'butterfly'? Let's clap it.\")",
+      "family": "PA6",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 6,
+      "id": "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759893531512-mruutzaat-1759893580666-q4j0gp4z1",
+      "unit": "Phonological & Phonemic Awareness",
+      "skill": "Onset-Rime Blending & Segmentation",
+      "text": "Blend onset and rime (/c/ + /at/ -> cat)",
+      "family": "PA7",
+      "route": "add-mode",
+      "level": 1
+    },
+    {
+      "n": 7,
+      "id": "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759893531512-mruutzaat-1759893604917-yyruvwv8q",
+      "unit": "Phonological & Phonemic Awareness",
+      "skill": "Onset-Rime Blending & Segmentation",
+      "text": "Isolate onset and rime (cat -> /c/ + /at/)",
+      "family": "PA8",
+      "route": "add-mode",
+      "level": 0
+    },
+    {
+      "n": 8,
+      "id": "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759893648419-uaxot7g1e-1759893773042-dsvn8cf78",
+      "unit": "Phonological & Phonemic Awareness",
+      "skill": "Phoneme Isolation",
+      "text": "Identify the beginning sound in a word (/c/ in cat)",
+      "family": "PA9",
+      "route": "repair",
+      "level": 1
+    },
+    {
+      "n": 9,
+      "id": "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759893648419-uaxot7g1e-1759893962696-r8o64k057",
+      "unit": "Phonological & Phonemic Awareness",
+      "skill": "Phoneme Isolation",
+      "text": "Identify the ending sound in a word (/t/ in cat)",
+      "family": "PA10",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 10,
+      "id": "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759893648419-uaxot7g1e-1759893982742-qjrqi2rzn",
+      "unit": "Phonological & Phonemic Awareness",
+      "skill": "Phoneme Isolation",
+      "text": "Identify the medial sound in a word (/a/ in cat)",
+      "family": "PA11",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 11,
+      "id": "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759894056254-8j978mv9m-1759894166754-vpuuyo6oo",
+      "unit": "Phonological & Phonemic Awareness",
+      "skill": "Phoneme Blending & Segmentation",
+      "text": "Blend three phonemes into a CVC word (/d/ /o/ /g/ -> dog).",
+      "family": "PA12",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 12,
+      "id": "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759894056254-8j978mv9m-1759894202976-bjxozxpf2",
+      "unit": "Phonological & Phonemic Awareness",
+      "skill": "Phoneme Blending & Segmentation",
+      "text": "Segment a CVC word into three phonemes (dog -> /d/ /o/ /g/).",
+      "family": "PA13",
+      "route": "add-mode",
+      "level": 0
+    },
+    {
+      "n": 13,
+      "id": "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759894251607-206ii0872-1759894295397-sqd5vehl9",
+      "unit": "Phonological & Phonemic Awareness",
+      "skill": "Phoneme Manipulation",
+      "text": "Add a phoneme to a word or word part.",
+      "family": "PA14",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 14,
+      "id": "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759894251607-206ii0872-1759894315151-dxcrrc3re",
+      "unit": "Phonological & Phonemic Awareness",
+      "skill": "Phoneme Manipulation",
+      "text": "Delete a phoneme from a word.",
+      "family": "PA14",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 15,
+      "id": "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759894251607-206ii0872-1759894337819-5p4aaqfjl",
+      "unit": "Phonological & Phonemic Awareness",
+      "skill": "Phoneme Manipulation",
+      "text": "Substitute one phoneme for another.",
+      "family": "PA14",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 16,
+      "id": "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1759981508842-oqxxd334r-1760799101964-1722qk9rw",
+      "unit": "The Alphabet",
+      "skill": "Letter Recognition",
+      "text": "Letter Group 1: s, a, t, i, p, n",
+      "family": "AL1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 17,
+      "id": "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1759981508842-oqxxd334r-1759981601103-mom86mx2s",
+      "unit": "The Alphabet",
+      "skill": "Letter Recognition",
+      "text": "Letter Group 2: c, k, e, h, r, m, d",
+      "family": "AL1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 18,
+      "id": "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1759981508842-oqxxd334r-1759981636116-uef9lnfjv",
+      "unit": "The Alphabet",
+      "skill": "Letter Recognition",
+      "text": "Letter Group 3: g, o, u, l, f, b",
+      "family": "AL1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 19,
+      "id": "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1759981508842-oqxxd334r-1759981695758-qaft5lhrx",
+      "unit": "The Alphabet",
+      "skill": "Letter Recognition",
+      "text": "Letter Group 4 (Final): j, z, w, v, y, x, q",
+      "family": "AL1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 20,
+      "id": "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760799187620-rng2mqi5w-1760799526213-qiw0u6nh9",
+      "unit": "The Alphabet",
+      "skill": "Letter-Sound Correspondence",
+      "text": "Letter-Sound Group 1: s, a, t, i, p, n",
+      "family": "AL2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 21,
+      "id": "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760799187620-rng2mqi5w-1760800254700-4p435buil",
+      "unit": "The Alphabet",
+      "skill": "Letter-Sound Correspondence",
+      "text": "Letter-Sound Group 2: c, k, e, h, r, m, d",
+      "family": "AL2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 22,
+      "id": "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760799187620-rng2mqi5w-1760800328901-57eoonn7e",
+      "unit": "The Alphabet",
+      "skill": "Letter-Sound Correspondence",
+      "text": "Letter-Sound Group 3: g, o, u, l, f, b",
+      "family": "AL2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 23,
+      "id": "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760799187620-rng2mqi5w-1760800444663-9kwcg9gy1",
+      "unit": "The Alphabet",
+      "skill": "Letter-Sound Correspondence",
+      "text": "Letter-Sound Group 4 (Final): j, z, w, v, y, x, q",
+      "family": "AL2",
+      "route": "specialist",
+      "level": 1
+    },
+    {
+      "n": 24,
+      "id": "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760800643043-wbpkouvg5-1760800702280-4ydx8kdjo",
+      "unit": "The Alphabet",
+      "skill": "Letter Formation",
+      "text": "Letter Formation Group 1: s, a, t, i, p, n",
+      "family": "AL3",
+      "route": "repair",
+      "level": 1
+    },
+    {
+      "n": 25,
+      "id": "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760800643043-wbpkouvg5-1760800722776-oukhhpfgf",
+      "unit": "The Alphabet",
+      "skill": "Letter Formation",
+      "text": "Letter Formation Group 2: c, k, e, h, r, m, d",
+      "family": "AL3",
+      "route": "repair",
+      "level": 1
+    },
+    {
+      "n": 26,
+      "id": "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760800643043-wbpkouvg5-1760800754456-0gn2dt6jx",
+      "unit": "The Alphabet",
+      "skill": "Letter Formation",
+      "text": "Letter Formation Group 3: g, o, u, l, f, b",
+      "family": "AL3",
+      "route": "repair",
+      "level": 1
+    },
+    {
+      "n": 27,
+      "id": "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760800643043-wbpkouvg5-1760800776650-y2fm5tl6a",
+      "unit": "The Alphabet",
+      "skill": "Letter Formation",
+      "text": "Letter Formation Group 4 (Final): j, z, w, v, y, x, q",
+      "family": "AL3",
+      "route": "repair",
+      "level": 1
+    },
+    {
+      "n": 28,
+      "id": "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760822839482-19crw91ok-1760823003565-cd4fvgbub",
+      "unit": "Phonics & Word Recognition",
+      "skill": "Decoding CVC Words (Reading)",
+      "text": "Decode CVC words with Short 'a' (e.g., cat, map, van)",
+      "family": "PH1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 29,
+      "id": "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760822839482-19crw91ok-1760823236853-3r5jzhwge",
+      "unit": "Phonics & Word Recognition",
+      "skill": "Decoding CVC Words (Reading)",
+      "text": "Decode CVC words with Short 'e' (e.g., hen, wet, leg)",
+      "family": "PH1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 30,
+      "id": "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760822839482-19crw91ok-1760823626266-e42ywekcw",
+      "unit": "Phonics & Word Recognition",
+      "skill": "Decoding CVC Words (Reading)",
+      "text": "Decode CVC words with Short 'i' (e.g., pig, sit, fin)",
+      "family": "PH1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 31,
+      "id": "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760822839482-19crw91ok-1760823888146-yw9p4scyi",
+      "unit": "Phonics & Word Recognition",
+      "skill": "Decoding CVC Words (Reading)",
+      "text": "Decode CVC words with Short 'o'",
+      "family": "PH1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 32,
+      "id": "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760822839482-19crw91ok-1760823938634-a5k7iz5hs",
+      "unit": "Phonics & Word Recognition",
+      "skill": "Decoding CVC Words (Reading)",
+      "text": "Decode CVC words with Short 'u'",
+      "family": "PH1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 33,
+      "id": "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760822839482-19crw91ok-1760823984365-e8ygg3bn4",
+      "unit": "Phonics & Word Recognition",
+      "skill": "Decoding CVC Words (Reading)",
+      "text": "Decode CVC words with Mixed Short Vowels (e.g., cat, hen, pig)",
+      "family": "PH1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 34,
+      "id": "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760823512648-v409wkeud",
+      "unit": "Phonics & Word Recognition",
+      "skill": "Encoding CVC Words (Spelling)",
+      "text": "Encode CVC words with Short 'a'",
+      "family": "PH2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 35,
+      "id": "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760824038874-zmdv6z9zk",
+      "unit": "Phonics & Word Recognition",
+      "skill": "Encoding CVC Words (Spelling)",
+      "text": "Encode CVC words with Short 'e'",
+      "family": "PH2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 36,
+      "id": "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760823729451-bbdsv1vew",
+      "unit": "Phonics & Word Recognition",
+      "skill": "Encoding CVC Words (Spelling)",
+      "text": "Encode CVC words with Short 'i'",
+      "family": "PH2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 37,
+      "id": "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760824110585-svywqtmer",
+      "unit": "Phonics & Word Recognition",
+      "skill": "Encoding CVC Words (Spelling)",
+      "text": "Encode CVC words with Short 'o'",
+      "family": "PH2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 38,
+      "id": "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760824164207-ev93fnk9j",
+      "unit": "Phonics & Word Recognition",
+      "skill": "Encoding CVC Words (Spelling)",
+      "text": "Encode CVC words with Short 'u'",
+      "family": "PH2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 39,
+      "id": "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760824244843-pxqtvibjx-1760824269642-jnlj9x6ph",
+      "unit": "Phonics & Word Recognition",
+      "skill": "Application of CVC Word Knowledge",
+      "text": "Discriminate between Real & Nonsense CVC Words",
+      "family": "PH3",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 40,
+      "id": "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760824244843-pxqtvibjx-1760824451950-wyqvgah7n",
+      "unit": "Phonics & Word Recognition",
+      "skill": "Application of CVC Word Knowledge",
+      "text": "Read CVC Words in Decodable Phrases & Sentences",
+      "family": "PH4",
+      "route": "repair",
+      "level": 1
+    },
+    {
+      "n": 41,
+      "id": "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760824244843-pxqtvibjx-1760824564620-680ydkkz1",
+      "unit": "Phonics & Word Recognition",
+      "skill": "Application of CVC Word Knowledge",
+      "text": "Build Fluency with CVC Word Lists & Chains",
+      "family": "PH5",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 42,
+      "id": "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760824244843-pxqtvibjx-1760824630693-ilken2g1e",
+      "unit": "Phonics & Word Recognition",
+      "skill": "Application of CVC Word Knowledge",
+      "text": "Match CVC Words to Pictures",
+      "family": "PH6",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 43,
+      "id": "LA001-01-C",
+      "unit": "Reading Foundations",
+      "skill": "Print Concepts",
+      "text": "Follow text directionality (left-to-right, top-to-bottom, page-by-page)",
+      "family": "PR1",
+      "route": "canvas-new",
+      "level": 2
+    },
+    {
+      "n": 44,
+      "id": "LA001-01-D",
+      "unit": "Reading Foundations",
+      "skill": "Print Concepts",
+      "text": "Distinguish between letters, words, and spaces in printed text",
+      "family": "PR2",
+      "route": "canvas-new",
+      "level": 2
+    },
+    {
+      "n": 45,
+      "id": "LA001-01-G",
+      "unit": "Reading Foundations",
+      "skill": "Print Concepts",
+      "text": "Recognize and count words within printed sentences",
+      "family": "PR2",
+      "route": "canvas-new",
+      "level": 2
+    },
+    {
+      "n": 46,
+      "id": "LA001-03-A",
+      "unit": "Reading Foundations",
+      "skill": "Phonics and Word Recognition",
+      "text": "Match and identify uppercase and lowercase letters in text",
+      "family": "AL1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 47,
+      "id": "LA001-03-B",
+      "unit": "Reading Foundations",
+      "skill": "Phonics and Word Recognition",
+      "text": "Demonstrate one-to-one letter-sound correspondences for consonants and vowels",
+      "family": "AL2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 48,
+      "id": "LA001-03-C",
+      "unit": "Reading Foundations",
+      "skill": "Phonics and Word Recognition",
+      "text": "Distinguish between long and short vowel sounds in single-syllable words",
+      "family": "PH7",
+      "route": "add-mode",
+      "level": 0
+    },
+    {
+      "n": 49,
+      "id": "LA001-03-D",
+      "unit": "Reading Foundations",
+      "skill": "Phonics and Word Recognition",
+      "text": "Blend and segment individual sounds (phonemes) in simple CVC words using manipulatives",
+      "family": "PA13",
+      "route": "add-mode",
+      "level": 1
+    },
+    {
+      "n": 50,
+      "id": "LA001-03-E",
+      "unit": "Reading Foundations",
+      "skill": "Phonics and Word Recognition",
+      "text": "Read common high-frequency sight words in isolation and simple text",
+      "family": "PH8",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 51,
+      "id": "LA001-03-F",
+      "unit": "Reading Foundations",
+      "skill": "Phonics and Word Recognition",
+      "text": "Identify and read common consonant digraphs (sh, ch, th, wh) and blends (st, pl, br)",
+      "family": "PH9",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 52,
+      "id": "LA001-03-G",
+      "unit": "Reading Foundations",
+      "skill": "Phonics and Word Recognition",
+      "text": "Read and comprehend words with common endings (-s, -ing, -ed) and compound words",
+      "family": "PH10",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 53,
+      "id": "LA001-03-H",
+      "unit": "Reading Foundations",
+      "skill": "Phonics and Word Recognition",
+      "text": "Apply phonics skills to distinguish between similarly spelled words in context",
+      "family": "PH11",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 54,
+      "id": "LA003-01-A",
+      "unit": "Speaking and Listening",
+      "skill": "Comprehension and Collaboration",
+      "text": "Follow two-step verbal instructions during classroom activities with 90% accuracy",
+      "family": "VO12",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/do-two-things: canvas-check 5/5 both ways (one step on the right animal; two steps, miss = only the last; open the box then the ball, a closed box sends the ball back; look-alike cups by size and colour; three steps in order); goal reads the action log in order; screenshots read; pilot tier; user play owed"
+    },
+    {
+      "n": 55,
+      "id": "LA003-01-D",
+      "unit": "Speaking and Listening",
+      "skill": "Comprehension and Collaboration",
+      "text": "Ask and answer simple questions to get help or clarify understanding",
+      "family": "SP2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 56,
+      "id": "LA003-01-E",
+      "unit": "Speaking and Listening",
+      "skill": "Comprehension and Collaboration",
+      "text": "Demonstrate understanding of oral presentations by recalling 3 key details",
+      "family": "SP3",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 57,
+      "id": "LA003-01-F",
+      "unit": "Speaking and Listening",
+      "skill": "Comprehension and Collaboration",
+      "text": "Express agreement or disagreement with peers using complete sentences and reasons",
+      "family": "SP4",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 58,
+      "id": "LA003-01-J",
+      "unit": "Speaking and Listening",
+      "skill": "Comprehension and Collaboration",
+      "text": "Form specific questions when additional information is needed for understanding",
+      "family": "SP2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 59,
+      "id": "LA003-02-B",
+      "unit": "Speaking and Listening",
+      "skill": "Presentation of Knowledge and Ideas",
+      "text": "Speak audibly and clearly when sharing information with the class",
+      "family": "SP7",
+      "route": "not-screen",
+      "level": 0
+    },
+    {
+      "n": 60,
+      "id": "LA003-02-C",
+      "unit": "Speaking and Listening",
+      "skill": "Presentation of Knowledge and Ideas",
+      "text": "Describe familiar people, places, things, and events using complete sentences",
+      "family": "SP5",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 61,
+      "id": "LA003-02-E",
+      "unit": "Speaking and Listening",
+      "skill": "Presentation of Knowledge and Ideas",
+      "text": "Sequence 3-4 events using transition words (first, next, last) when sharing personal stories",
+      "family": "SP6",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 62,
+      "id": "LA003-02-G",
+      "unit": "Speaking and Listening",
+      "skill": "Presentation of Knowledge and Ideas",
+      "text": "Engage in presentation dialogue by asking and answering relevant questions",
+      "family": "SP2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 63,
+      "id": "LA003-02-H",
+      "unit": "Speaking and Listening",
+      "skill": "Presentation of Knowledge and Ideas",
+      "text": "Deliver a focused 2-minute presentation comparing two objects or experiences",
+      "family": "SP7",
+      "route": "not-screen",
+      "level": 0
+    },
+    {
+      "n": 64,
+      "id": "LA004-01-A",
+      "unit": "Grammar Basics",
+      "skill": "Parts of Speech",
+      "text": "Sort basic nouns (people, places, things) and action verbs using picture cards with 90% accuracy",
+      "family": "GR1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 65,
+      "id": "LA004-01-C",
+      "unit": "Grammar Basics",
+      "skill": "Parts of Speech",
+      "text": "Use simple descriptive adjectives to enhance nouns (big ball, red car) during guided activities",
+      "family": "GR3",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 66,
+      "id": "LA004-01-D",
+      "unit": "Grammar Basics",
+      "skill": "Parts of Speech",
+      "text": "Distinguish between common and proper nouns using familiar examples (dog vs. Spot, city vs. Boston)",
+      "family": "GR1b",
+      "route": "repair",
+      "level": 1
+    },
+    {
+      "n": 67,
+      "id": "LA004-01-E",
+      "unit": "Grammar Basics",
+      "skill": "Parts of Speech",
+      "text": "Use basic pronouns (I, my, your) and articles (a, an, the) in simple sentences",
+      "family": "GR8",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 68,
+      "id": "LA004-01-F",
+      "unit": "Grammar Basics",
+      "skill": "Parts of Speech",
+      "text": "Apply prepositions (in, on, under, between) to describe object locations during hands-on activities",
+      "family": "GR12",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 69,
+      "id": "LA004-01-G",
+      "unit": "Grammar Basics",
+      "skill": "Parts of Speech",
+      "text": "Create simple sentences using nouns, verbs, and adjectives with picture support",
+      "family": "GR2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 70,
+      "id": "LA004-01-H",
+      "unit": "Grammar Basics",
+      "skill": "Parts of Speech",
+      "text": "Use basic adverbs (quickly, slowly, loudly) to modify actions through movement activities",
+      "family": "GR17",
+      "route": "not-screen",
+      "level": 0
+    },
+    {
+      "n": 71,
+      "id": "LA004-01-I",
+      "unit": "Grammar Basics",
+      "skill": "Parts of Speech",
+      "text": "Connect ideas using simple conjunctions (and, but) in guided storytelling",
+      "family": "GR4",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 72,
+      "id": "LA004-01-K",
+      "unit": "Grammar Basics",
+      "skill": "Parts of Speech",
+      "text": "Build complete sentences using mixed parts of speech with manipulative word cards",
+      "family": "GR2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 73,
+      "id": "LA004-01-L",
+      "unit": "Grammar Basics",
+      "skill": "Parts of Speech",
+      "text": "Participate in interactive grammar games combining multiple parts of speech concepts",
+      "family": "GR18",
+      "route": "ambiguous",
+      "level": 0
+    },
+    {
+      "n": 74,
+      "id": "LA004-02-A",
+      "unit": "Grammar Basics",
+      "skill": "Sentence Structure",
+      "text": "Identify subject and action in spoken sentences through interactive games and songs",
+      "family": "GR7",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 75,
+      "id": "LA004-02-B",
+      "unit": "Grammar Basics",
+      "skill": "Sentence Structure",
+      "text": "Match subject-verb picture cards to create basic sentences (e.g., \"Dog runs\")",
+      "family": "GR2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 76,
+      "id": "LA004-02-C",
+      "unit": "Grammar Basics",
+      "skill": "Sentence Structure",
+      "text": "Arrange word cards to form simple subject-verb-object sentences (e.g., \"Cat drinks milk\")",
+      "family": "GR2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 77,
+      "id": "LA004-02-D",
+      "unit": "Grammar Basics",
+      "skill": "Sentence Structure",
+      "text": "Distinguish between complete sentences and fragments using picture-word prompts",
+      "family": "GR5",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 78,
+      "id": "LA004-02-E",
+      "unit": "Grammar Basics",
+      "skill": "Sentence Structure",
+      "text": "Add appropriate ending punctuation (., ?, !) to given sentences",
+      "family": "GR6",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 79,
+      "id": "LA004-02-F",
+      "unit": "Grammar Basics",
+      "skill": "Sentence Structure",
+      "text": "Create simple questions with correct word order and punctuation (e.g., \"Can I play?\")",
+      "family": "GR6",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 80,
+      "id": "LA004-02-G",
+      "unit": "Grammar Basics",
+      "skill": "Sentence Structure",
+      "text": "Expand simple sentences by adding descriptive words (e.g., \"The big cat sleeps softly\")",
+      "family": "GR3",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 81,
+      "id": "LA004-02-H",
+      "unit": "Grammar Basics",
+      "skill": "Sentence Structure",
+      "text": "Connect related ideas using basic conjunctions (and, but) to form compound sentences",
+      "family": "GR4",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 82,
+      "id": "LA004-03-A",
+      "unit": "Grammar Basics",
+      "skill": "Plurals and Articles",
+      "text": "Identify singular and plural nouns through listening activities and physical objects",
+      "family": "GR1",
+      "route": "specialist",
+      "level": 1
+    },
+    {
+      "n": 83,
+      "id": "LA004-03-B",
+      "unit": "Grammar Basics",
+      "skill": "Plurals and Articles",
+      "text": "Sort physical objects and picture cards into singular/plural categories",
+      "family": "GR1",
+      "route": "specialist",
+      "level": 1
+    },
+    {
+      "n": 84,
+      "id": "LA004-03-C",
+      "unit": "Grammar Basics",
+      "skill": "Plurals and Articles",
+      "text": "Match basic singular-plural pairs using picture cards (-s endings only)",
+      "family": "GR11b",
+      "route": "add-mode",
+      "level": 0
+    },
+    {
+      "n": 85,
+      "id": "LA004-03-D",
+      "unit": "Grammar Basics",
+      "skill": "Plurals and Articles",
+      "text": "Identify and use articles \"a\" and \"the\" with singular nouns using picture prompts",
+      "family": "GR8",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 86,
+      "id": "LA004-03-E",
+      "unit": "Grammar Basics",
+      "skill": "Plurals and Articles",
+      "text": "Distinguish between \"a\" and \"an\" usage based on beginning sounds",
+      "family": "GR8",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 87,
+      "id": "LA004-03-F",
+      "unit": "Grammar Basics",
+      "skill": "Plurals and Articles",
+      "text": "Form regular plurals with both -s and -es endings using picture supports",
+      "family": "GR11",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 88,
+      "id": "LA004-03-G",
+      "unit": "Grammar Basics",
+      "skill": "Plurals and Articles",
+      "text": "Recognize and match common irregular plural pairs (e.g., mouse/mice, tooth/teeth)",
+      "family": "GR11b",
+      "route": "add-mode",
+      "level": 0
+    },
+    {
+      "n": 89,
+      "id": "LA004-03-H",
+      "unit": "Grammar Basics",
+      "skill": "Plurals and Articles",
+      "text": "Use articles in simple sentences with picture support (e.g., \"I see a cat.\")",
+      "family": "GR8",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 90,
+      "id": "LA004-03-I",
+      "unit": "Grammar Basics",
+      "skill": "Plurals and Articles",
+      "text": "Create plural forms in guided speaking activities and games",
+      "family": "GR11",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 91,
+      "id": "LA004-03-J",
+      "unit": "Grammar Basics",
+      "skill": "Plurals and Articles",
+      "text": "Distinguish between definite and indefinite articles in context",
+      "family": "GR8",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 92,
+      "id": "LA004-03-K",
+      "unit": "Grammar Basics",
+      "skill": "Plurals and Articles",
+      "text": "Use irregular plurals in guided speaking and storytelling activities",
+      "family": "GR11",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 93,
+      "id": "LA004-04-A",
+      "unit": "Grammar Basics",
+      "skill": "Basic Pronouns",
+      "text": "Identify basic pronouns (I, you, he, she) in pictures and spoken language",
+      "family": "GR9",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 94,
+      "id": "LA004-04-B",
+      "unit": "Grammar Basics",
+      "skill": "Basic Pronouns",
+      "text": "Use personal pronouns (I, you) correctly during daily classroom routines and conversations",
+      "family": "GR10",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 95,
+      "id": "LA004-04-C",
+      "unit": "Grammar Basics",
+      "skill": "Basic Pronouns",
+      "text": "Match singular pronouns (he, she) to corresponding pictures and people",
+      "family": "GR9",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 96,
+      "id": "LA004-04-F",
+      "unit": "Grammar Basics",
+      "skill": "Basic Pronouns",
+      "text": "Replace simple nouns with appropriate pronouns in sentences using pictures and spoken language",
+      "family": "GR9",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 97,
+      "id": "LA004-04-G",
+      "unit": "Grammar Basics",
+      "skill": "Basic Pronouns",
+      "text": "Use advanced possessive pronouns (his, her, their) to describe relationships and ownership",
+      "family": "GR9",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 98,
+      "id": "LA004-04-H",
+      "unit": "Grammar Basics",
+      "skill": "Basic Pronouns",
+      "text": "Distinguish between subject and object pronouns through interactive activities",
+      "family": "GR9",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 99,
+      "id": "LA004-04-I",
+      "unit": "Grammar Basics",
+      "skill": "Basic Pronouns",
+      "text": "Create simple sentences using mixed pronouns with magnetic words and illustrations",
+      "family": "GR2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 100,
+      "id": "LA004-04-J",
+      "unit": "Grammar Basics",
+      "skill": "Basic Pronouns",
+      "text": "Use basic reflexive pronouns (myself, yourself) in guided speaking activities",
+      "family": "GR10",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 101,
+      "id": "LA004-05-B",
+      "unit": "Grammar Basics",
+      "skill": "Prepositions",
+      "text": "Follow single-step instructions using common prepositions in classroom activities (e.g., \"Put the pencil in the box\")",
+      "family": "GR12",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 102,
+      "id": "LA004-05-C",
+      "unit": "Grammar Basics",
+      "skill": "Prepositions",
+      "text": "Sort objects and pictures based on basic positional relationships (above/below, in front/behind)",
+      "family": "GR13b",
+      "route": "add-mode",
+      "level": 0
+    },
+    {
+      "n": 103,
+      "id": "LA004-05-D",
+      "unit": "Grammar Basics",
+      "skill": "Prepositions",
+      "text": "Match preposition cards to corresponding pictures showing spatial relationships",
+      "family": "GR13",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 104,
+      "id": "LA004-05-E",
+      "unit": "Grammar Basics",
+      "skill": "Prepositions",
+      "text": "Use prepositions to describe locations of objects in self-created scenes or block structures",
+      "family": "GR13b",
+      "route": "add-mode",
+      "level": 1
+    },
+    {
+      "n": 105,
+      "id": "LA004-05-F",
+      "unit": "Grammar Basics",
+      "skill": "Prepositions",
+      "text": "Follow and create simple treasure maps using prepositional clues (next to, between, beside)",
+      "family": "GR14",
+      "route": "canvas-new",
+      "level": 3,
+      "levelWhy": "USER PLAY 11-14: approved, promoted to the lesson library. qa/canvas/specs/treasure-map: canvas-check 4/4 both ways (next to; next to then between; rock, around the pond, between; through the tunnel, across the bridge); clue picture cards; screenshots read; user play owed"
+    },
+    {
+      "n": 106,
+      "id": "LA004-05-H",
+      "unit": "Grammar Basics",
+      "skill": "Prepositions",
+      "text": "Create and follow multi-step instructions using directional prepositions (through, around, across)",
+      "family": "GR14",
+      "route": "canvas-new",
+      "level": 3,
+      "levelWhy": "USER PLAY 11-14: approved, promoted to the lesson library. qa/canvas/specs/treasure-map: canvas-check 4/4 both ways (next to; next to then between; rock, around the pond, between; through the tunnel, across the bridge); clue picture cards; screenshots read; user play owed"
+    },
+    {
+      "n": 107,
+      "id": "LA004-05-I",
+      "unit": "Grammar Basics",
+      "skill": "Prepositions",
+      "text": "Identify and categorize prepositions as location or direction words in spoken and written contexts",
+      "family": "GR1b",
+      "route": "repair",
+      "level": 1
+    },
+    {
+      "n": 108,
+      "id": "LA004-06-A",
+      "unit": "Grammar Basics",
+      "skill": "Verb Forms",
+      "text": "Identify action verbs in familiar songs and nursery rhymes (e.g., \"row,\" \"jump,\" \"sing\")",
+      "family": "GR1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 109,
+      "id": "LA004-06-C",
+      "unit": "Grammar Basics",
+      "skill": "Verb Forms",
+      "text": "Distinguish between action verbs and linking verbs (is, are, am) using picture cards",
+      "family": "GR1b",
+      "route": "repair",
+      "level": 1
+    },
+    {
+      "n": 110,
+      "id": "LA004-06-D",
+      "unit": "Grammar Basics",
+      "skill": "Verb Forms",
+      "text": "Use present tense verbs correctly in simple spoken sentences with picture prompts",
+      "family": "GR15",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 111,
+      "id": "LA004-06-E",
+      "unit": "Grammar Basics",
+      "skill": "Verb Forms",
+      "text": "Apply basic subject-verb agreement in present tense (singular/plural subjects)",
+      "family": "GR15",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 112,
+      "id": "LA004-06-F",
+      "unit": "Grammar Basics",
+      "skill": "Verb Forms",
+      "text": "Differentiate between present and past tense using regular -ed endings",
+      "family": "GR16",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 113,
+      "id": "LA004-06-G",
+      "unit": "Grammar Basics",
+      "skill": "Verb Forms",
+      "text": "Match common irregular past tense verbs to their present forms (run/ran, go/went)",
+      "family": "GR16",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 114,
+      "id": "LA004-06-H",
+      "unit": "Grammar Basics",
+      "skill": "Verb Forms",
+      "text": "Construct simple future tense statements using \"will\" with picture prompts",
+      "family": "GR15",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 115,
+      "id": "LA004-06-I",
+      "unit": "Grammar Basics",
+      "skill": "Verb Forms",
+      "text": "Create simple sentences using helping verbs (is, are, am) with continuous actions",
+      "family": "GR15",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 116,
+      "id": "LA004-06-J",
+      "unit": "Grammar Basics",
+      "skill": "Verb Forms",
+      "text": "Apply verb tenses (present, past, future) in guided storytelling activities",
+      "family": "GR15",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 117,
+      "id": "LA005-01-A",
+      "unit": "Vocabulary Development",
+      "skill": "Word Meaning",
+      "text": "Match basic vocabulary words to corresponding pictures in common categories (e.g., animals, foods, colors)",
+      "family": "VO1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 118,
+      "id": "LA005-01-B",
+      "unit": "Vocabulary Development",
+      "skill": "Word Meaning",
+      "text": "Sort vocabulary words into basic categories (e.g., animals, foods, colors) with 85% accuracy",
+      "family": "VO2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 119,
+      "id": "LA005-01-C",
+      "unit": "Vocabulary Development",
+      "skill": "Word Meaning",
+      "text": "Use new vocabulary words in complete oral sentences during guided activities",
+      "family": "VO11",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 120,
+      "id": "LA005-01-D",
+      "unit": "Vocabulary Development",
+      "skill": "Word Meaning",
+      "text": "Group words by function and use (e.g., \"things we eat,\" \"things we wear,\" \"places we go\")",
+      "family": "VO2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 121,
+      "id": "LA005-01-E",
+      "unit": "Vocabulary Development",
+      "skill": "Word Meaning",
+      "text": "Identify and match basic opposite pairs using picture cards (e.g., big/small, hot/cold)",
+      "family": "VO3",
+      "route": "specialist",
+      "level": 1
+    },
+    {
+      "n": 122,
+      "id": "LA005-01-F",
+      "unit": "Vocabulary Development",
+      "skill": "Word Meaning",
+      "text": "Use descriptive words for physical properties (e.g., texture, size, shape) during hands-on activities",
+      "family": "VO11",
+      "route": "specialist",
+      "level": 1
+    },
+    {
+      "n": 123,
+      "id": "LA005-01-G",
+      "unit": "Vocabulary Development",
+      "skill": "Word Meaning",
+      "text": "Match emotion vocabulary to situations and facial expressions using various media",
+      "family": "VO4",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/feeling-faces: canvas-check 5/5 both ways (sad vs happy; mad vs sad; dropped ice cream; dog: happy and scared on two children; surprised and worried among six faces); screenshots read; in pilot tier; user play owed"
+    },
+    {
+      "n": 124,
+      "id": "LA005-01-H",
+      "unit": "Vocabulary Development",
+      "skill": "Word Meaning",
+      "text": "Identify and use gradable concept words (e.g., tiny/small/big/huge, freezing/cold/cool/warm/hot)",
+      "family": "VO5",
+      "route": "canvas-new",
+      "level": 3,
+      "levelWhy": "USER PLAY 11-14: approved, promoted to the lesson library. qa/canvas/specs/picture-chain: canvas-check 5/5 both ways (fish sizes, animals drawn against their size, freezing to hot, seed to bee, egg to hen with an apple left out); screenshots read; user play owed"
+    },
+    {
+      "n": 125,
+      "id": "LA005-02-A",
+      "unit": "Vocabulary Development",
+      "skill": "Context Clues",
+      "text": "Use picture clues in storybooks to predict meanings of unfamiliar words",
+      "family": "VO6",
+      "route": "add-mode",
+      "level": 0
+    },
+    {
+      "n": 126,
+      "id": "LA005-02-D",
+      "unit": "Vocabulary Development",
+      "skill": "Context Clues",
+      "text": "Match vocabulary words to corresponding story scene illustrations",
+      "family": "VO6",
+      "route": "add-mode",
+      "level": 0
+    },
+    {
+      "n": 127,
+      "id": "LA005-02-F",
+      "unit": "Vocabulary Development",
+      "skill": "Context Clues",
+      "text": "Create simple sentences using newly learned vocabulary words from stories",
+      "family": "VO11",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 128,
+      "id": "LA005-02-G",
+      "unit": "Vocabulary Development",
+      "skill": "Context Clues",
+      "text": "Identify and demonstrate multiple meanings of common words (e.g., \"bat,\" \"run\")",
+      "family": "VO7",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/two-meanings: canvas-check 4/4 both ways (bat, ring, bow, mouse; misses ball, donut, gift, rat); screenshots read; pilot tier; user play owed"
+    },
+    {
+      "n": 129,
+      "id": "LA005-02-H",
+      "unit": "Vocabulary Development",
+      "skill": "Context Clues",
+      "text": "Use sentence context and picture clues to determine appropriate word meanings",
+      "family": "VO6",
+      "route": "add-mode",
+      "level": 0
+    },
+    {
+      "n": 130,
+      "id": "LA005-02-I",
+      "unit": "Vocabulary Development",
+      "skill": "Context Clues",
+      "text": "Solve simple word riddles using context clues and prior vocabulary knowledge",
+      "family": "VO8",
+      "route": "add-mode",
+      "level": 1
+    },
+    {
+      "n": 131,
+      "id": "LA005-03-A",
+      "unit": "Vocabulary Development",
+      "skill": "Word Relationships",
+      "text": "Match basic pairs of related objects from visual cards (e.g., sock/shoe, spoon/fork)",
+      "family": "VO9",
+      "route": "specialist",
+      "level": 1
+    },
+    {
+      "n": 132,
+      "id": "LA005-03-B",
+      "unit": "Vocabulary Development",
+      "skill": "Word Relationships",
+      "text": "Sort common objects into basic categories (e.g., food, animals, clothes)",
+      "family": "VO2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 133,
+      "id": "LA005-03-C",
+      "unit": "Vocabulary Development",
+      "skill": "Word Relationships",
+      "text": "Create simple rhyming pairs using picture support (e.g., cat/hat, dog/log)",
+      "family": "PA3",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 134,
+      "id": "LA005-03-D",
+      "unit": "Vocabulary Development",
+      "skill": "Word Relationships",
+      "text": "Match objects to their typical locations (e.g., bed/bedroom, book/library)",
+      "family": "VO9",
+      "route": "specialist",
+      "level": 1
+    },
+    {
+      "n": 135,
+      "id": "LA005-03-E",
+      "unit": "Vocabulary Development",
+      "skill": "Word Relationships",
+      "text": "Build three-word rhyming families with common endings (e.g., cat/hat/mat)",
+      "family": "PA4",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 136,
+      "id": "LA005-03-F",
+      "unit": "Vocabulary Development",
+      "skill": "Word Relationships",
+      "text": "Create simple thematic word webs with 3-4 related items (e.g., farm: cow, pig, barn)",
+      "family": "VO10",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/picture-web: canvas-check 4/4 both ways (farm with a far outsider; pets with a wolf; sea with 4 members and 2 outsiders; topic not named, school vs beach in the centre); screenshots read; pilot tier; user play owed"
+    },
+    {
+      "n": 137,
+      "id": "LA005-03-G",
+      "unit": "Vocabulary Development",
+      "skill": "Word Relationships",
+      "text": "Sort words and pictures by seasonal categories with reasoning (e.g., \"mittens go in winter because...\")",
+      "family": "VO2",
+      "route": "specialist",
+      "level": 1
+    },
+    {
+      "n": 138,
+      "id": "LA005-03-H",
+      "unit": "Vocabulary Development",
+      "skill": "Word Relationships",
+      "text": "Build sequential word chains with logical connections (e.g., seed → plant → flower → bee)",
+      "family": "VO5",
+      "route": "canvas-new",
+      "level": 3,
+      "levelWhy": "USER PLAY 11-14: approved, promoted to the lesson library. qa/canvas/specs/picture-chain: canvas-check 5/5 both ways (fish sizes, animals drawn against their size, freezing to hot, seed to bee, egg to hen with an apple left out); screenshots read; user play owed"
+    },
+    {
+      "n": 139,
+      "id": "LA005-04-B",
+      "unit": "Vocabulary Development",
+      "skill": "Word Usage",
+      "text": "Match vocabulary words to physical objects or pictures in classroom scavenger hunts",
+      "family": "VO1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 140,
+      "id": "LA005-04-C",
+      "unit": "Vocabulary Development",
+      "skill": "Word Usage",
+      "text": "Use basic action words in following and giving classroom commands",
+      "family": "VO12",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/do-two-things: canvas-check 5/5 both ways (one step on the right animal; two steps, miss = only the last; open the box then the ball, a closed box sends the ball back; look-alike cups by size and colour; three steps in order); goal reads the action log in order; screenshots read; pilot tier; user play owed"
+    },
+    {
+      "n": 141,
+      "id": "LA005-04-F",
+      "unit": "Vocabulary Development",
+      "skill": "Word Usage",
+      "text": "Apply vocabulary in structured activities (weather reports, counting exercises, simple experiments)",
+      "family": "VO13",
+      "route": "ambiguous",
+      "level": 0
+    },
+    {
+      "n": 142,
+      "id": "LA005-04-G",
+      "unit": "Vocabulary Development",
+      "skill": "Word Usage",
+      "text": "Create simple sentences using new vocabulary with magnetic words or writing tools",
+      "family": "GR2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 143,
+      "id": "LA005-04-I",
+      "unit": "Vocabulary Development",
+      "skill": "Word Usage",
+      "text": "Describe images or scenarios using multiple vocabulary words from a word bank",
+      "family": "VO11",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 144,
+      "id": "LA005-04-J",
+      "unit": "Vocabulary Development",
+      "skill": "Word Usage",
+      "text": "Generate rhyming words and simple poems using target vocabulary",
+      "family": "PA3",
+      "route": "specialist",
+      "level": 1
+    },
+    {
+      "n": 145,
+      "id": "LA005-04-K",
+      "unit": "Vocabulary Development",
+      "skill": "Word Usage",
+      "text": "Participate in guided writing activities using new vocabulary (class stories, recipes)",
+      "family": "VO11",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 146,
+      "id": "LA006-01-A",
+      "unit": "Reading Comprehension",
+      "skill": "Story Elements",
+      "text": "Identify main characters in stories using picture clues and name their basic traits using emotion cards",
+      "family": "CO1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 147,
+      "id": "LA006-01-B",
+      "unit": "Reading Comprehension",
+      "skill": "Story Elements",
+      "text": "Match story settings to illustrations and identify key location changes throughout the story",
+      "family": "CO1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 148,
+      "id": "LA006-01-C",
+      "unit": "Reading Comprehension",
+      "skill": "Story Elements",
+      "text": "Sequence 3-4 major story events using picture cards and label beginning, middle, and end",
+      "family": "CO2",
+      "route": "specialist",
+      "level": 1
+    },
+    {
+      "n": 149,
+      "id": "LA006-01-D",
+      "unit": "Reading Comprehension",
+      "skill": "Story Elements",
+      "text": "Identify problems and match appropriate solutions in simple stories using picture prompts",
+      "family": "CO3",
+      "route": "native",
+      "level": 0
+    },
+    {
+      "n": 150,
+      "id": "LA006-01-E",
+      "unit": "Reading Comprehension",
+      "skill": "Story Elements",
+      "text": "Recognize and use story patterns, including repeated phrases and predictable sequences",
+      "family": "CO4",
+      "route": "native",
+      "level": 0
+    },
+    {
+      "n": 151,
+      "id": "LA006-01-F",
+      "unit": "Reading Comprehension",
+      "skill": "Story Elements",
+      "text": "Connect illustrations to story meaning, including mood, character feelings, and plot clues",
+      "family": "CO5",
+      "route": "native",
+      "level": 0
+    },
+    {
+      "n": 152,
+      "id": "LA006-01-H",
+      "unit": "Reading Comprehension",
+      "skill": "Story Elements",
+      "text": "Make predictions and identify simple morals or lessons in stories",
+      "family": "CO6",
+      "route": "native",
+      "level": 0
+    },
+    {
+      "n": 153,
+      "id": "LA006-02-A",
+      "unit": "Reading Comprehension",
+      "skill": "Inference Making",
+      "text": "Match basic emotions to character expressions in picture books (e.g., smiling=happy, crying=sad)",
+      "family": "VO4",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/feeling-faces: canvas-check 5/5 both ways (sad vs happy; mad vs sad; dropped ice cream; dog: happy and scared on two children; surprised and worried among six faces); screenshots read; in pilot tier; user play owed"
+    },
+    {
+      "n": 154,
+      "id": "LA006-02-B",
+      "unit": "Reading Comprehension",
+      "skill": "Inference Making",
+      "text": "Use picture clues to identify character feelings and environmental settings",
+      "family": "CO5",
+      "route": "native",
+      "level": 0
+    },
+    {
+      "n": 155,
+      "id": "LA006-02-C",
+      "unit": "Reading Comprehension",
+      "skill": "Inference Making",
+      "text": "Predict simple story outcomes using visual prompts and prior knowledge",
+      "family": "CO6",
+      "route": "native",
+      "level": 0
+    },
+    {
+      "n": 156,
+      "id": "LA006-02-D",
+      "unit": "Reading Comprehension",
+      "skill": "Inference Making",
+      "text": "Answer \"why\" questions about character actions in read-alouds using evidence",
+      "family": "CO7",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 157,
+      "id": "LA006-02-E",
+      "unit": "Reading Comprehension",
+      "skill": "Inference Making",
+      "text": "Connect story events to personal experiences during guided discussions",
+      "family": "CO12",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 158,
+      "id": "LA006-02-F",
+      "unit": "Reading Comprehension",
+      "skill": "Inference Making",
+      "text": "Identify basic cause-effect relationships in stories using verbal and visual clues",
+      "family": "CO7",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 159,
+      "id": "LA006-02-H",
+      "unit": "Reading Comprehension",
+      "skill": "Inference Making",
+      "text": "Differentiate between explicitly stated details and those requiring inference",
+      "family": "CO8",
+      "route": "ambiguous",
+      "level": 0
+    },
+    {
+      "n": 160,
+      "id": "LA006-02-I",
+      "unit": "Reading Comprehension",
+      "skill": "Inference Making",
+      "text": "Infer character thoughts and feelings from dialogue and actions",
+      "family": "CO5",
+      "route": "native",
+      "level": 2
+    },
+    {
+      "n": 161,
+      "id": "LA006-02-J",
+      "unit": "Reading Comprehension",
+      "skill": "Inference Making",
+      "text": "Predict and discuss alternative story outcomes using \"What if?\" scenarios",
+      "family": "SP8",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 162,
+      "id": "LA006-03-A",
+      "unit": "Reading Comprehension",
+      "skill": "Main Idea and Details",
+      "text": "Identify the main topic of a familiar story using picture clues and simple stories",
+      "family": "CO9",
+      "route": "native",
+      "level": 1
+    },
+    {
+      "n": 163,
+      "id": "LA006-03-B",
+      "unit": "Reading Comprehension",
+      "skill": "Main Idea and Details",
+      "text": "Select the main idea from three choices after listening to a read-aloud story",
+      "family": "CO9",
+      "route": "native",
+      "level": 1
+    },
+    {
+      "n": 164,
+      "id": "LA006-03-D",
+      "unit": "Reading Comprehension",
+      "skill": "Main Idea and Details",
+      "text": "Sort picture cards into 'Main Idea' and 'Supporting Details' categories",
+      "family": "CO10",
+      "route": "native",
+      "level": 0
+    },
+    {
+      "n": 165,
+      "id": "LA006-03-E",
+      "unit": "Reading Comprehension",
+      "skill": "Main Idea and Details",
+      "text": "Use a simple web graphic organizer to connect main idea with supporting details",
+      "family": "CO10",
+      "route": "native",
+      "level": 0
+    },
+    {
+      "n": 166,
+      "id": "LA006-03-F",
+      "unit": "Reading Comprehension",
+      "skill": "Main Idea and Details",
+      "text": "Participate in interactive storytelling to demonstrate main idea and details through movement or puppetry",
+      "family": "CO13",
+      "route": "not-screen",
+      "level": 0
+    },
+    {
+      "n": 167,
+      "id": "LA006-03-H",
+      "unit": "Reading Comprehension",
+      "skill": "Main Idea and Details",
+      "text": "Use digital tools to organize and match details with corresponding main ideas",
+      "family": "CO10",
+      "route": "native",
+      "level": 0
+    },
+    {
+      "n": 168,
+      "id": "LA006-03-I",
+      "unit": "Reading Comprehension",
+      "skill": "Main Idea and Details",
+      "text": "Sequence story events to show how details build toward the main idea",
+      "family": "CO2",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 169,
+      "id": "LA006-03-J",
+      "unit": "Reading Comprehension",
+      "skill": "Main Idea and Details",
+      "text": "Compare main ideas between two simple stories using guided discussion and visual aids",
+      "family": "CO11",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 170,
+      "id": "LA006-04-A",
+      "unit": "Reading Comprehension",
+      "skill": "Comparing Texts",
+      "text": "Identify basic story elements (main character, setting) in a single story using picture prompts",
+      "family": "CO1",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 171,
+      "id": "LA006-04-B",
+      "unit": "Reading Comprehension",
+      "skill": "Comparing Texts",
+      "text": "Match similar characters from different stories using visual aids",
+      "family": "CO11",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 172,
+      "id": "LA006-04-C",
+      "unit": "Reading Comprehension",
+      "skill": "Comparing Texts",
+      "text": "Match similar settings from different stories using visual aids",
+      "family": "CO11",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 173,
+      "id": "LA006-04-D",
+      "unit": "Reading Comprehension",
+      "skill": "Comparing Texts",
+      "text": "Use simple words to describe how two characters are alike",
+      "family": "CO11",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 174,
+      "id": "LA006-04-E",
+      "unit": "Reading Comprehension",
+      "skill": "Comparing Texts",
+      "text": "Use simple words to describe how two characters are different",
+      "family": "CO11",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 175,
+      "id": "LA006-04-F",
+      "unit": "Reading Comprehension",
+      "skill": "Comparing Texts",
+      "text": "Complete a teacher-guided Venn diagram comparing two characters",
+      "family": "CO11",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 176,
+      "id": "LA006-04-G",
+      "unit": "Reading Comprehension",
+      "skill": "Comparing Texts",
+      "text": "Express story preferences using \"I like\" statements with one reason",
+      "family": "SP8",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 177,
+      "id": "LA006-04-H",
+      "unit": "Reading Comprehension",
+      "skill": "Comparing Texts",
+      "text": "Compare two stories' main events using sequence cards",
+      "family": "CO11",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 178,
+      "id": "LA006-04-I",
+      "unit": "Reading Comprehension",
+      "skill": "Comparing Texts",
+      "text": "Express story preferences using multiple reasons with \"because\"",
+      "family": "SP8",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 179,
+      "id": "LA006-06-A",
+      "unit": "Reading Comprehension",
+      "skill": "Text Features",
+      "text": "Recognize that books have titles on their covers",
+      "family": "PR3",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 180,
+      "id": "LA006-06-B",
+      "unit": "Reading Comprehension",
+      "skill": "Text Features",
+      "text": "Point to and name basic text features (title, author name, pictures)",
+      "family": "PR3",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 181,
+      "id": "LA006-06-C",
+      "unit": "Reading Comprehension",
+      "skill": "Text Features",
+      "text": "Identify page numbers and explain their purpose",
+      "family": "PR3",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 182,
+      "id": "LA006-06-D",
+      "unit": "Reading Comprehension",
+      "skill": "Text Features",
+      "text": "Locate headings in simple nonfiction texts",
+      "family": "PR3",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 183,
+      "id": "LA006-06-E",
+      "unit": "Reading Comprehension",
+      "skill": "Text Features",
+      "text": "Match simple labels to parts of pictures or diagrams",
+      "family": "PR4",
+      "route": "add-mode",
+      "level": 0
+    },
+    {
+      "n": 184,
+      "id": "LA006-06-F",
+      "unit": "Reading Comprehension",
+      "skill": "Text Features",
+      "text": "Use picture captions to understand images with teacher support",
+      "family": "PR3",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 185,
+      "id": "LA006-06-G",
+      "unit": "Reading Comprehension",
+      "skill": "Text Features",
+      "text": "Find specific information using simple tables of contents",
+      "family": "PR4",
+      "route": "add-mode",
+      "level": 0
+    },
+    {
+      "n": 186,
+      "id": "LA007-01-A",
+      "unit": "Creative Expression",
+      "skill": "Imaginative Storytelling",
+      "text": "Listen to and retell a simple story in own words using sequential terms (first, next, last)",
+      "family": "SP6",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 187,
+      "id": "LA007-01-B",
+      "unit": "Creative Expression",
+      "skill": "Imaginative Storytelling",
+      "text": "Create simple verbal stories using provided story starter prompts",
+      "family": "SP6",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 188,
+      "id": "LA007-01-D",
+      "unit": "Creative Expression",
+      "skill": "Imaginative Storytelling",
+      "text": "Draw and describe an original character with at least two distinct traits",
+      "family": "CR2",
+      "route": "none",
+      "level": 0
+    },
+    {
+      "n": 189,
+      "id": "LA007-01-H",
+      "unit": "Creative Expression",
+      "skill": "Imaginative Storytelling",
+      "text": "Develop and perform original stories incorporating setting, characters, and basic plot",
+      "family": "SP6",
+      "route": "specialist",
+      "level": 2
+    },
+    {
+      "n": 190,
+      "id": "LA007-02-B",
+      "unit": "Creative Expression",
+      "skill": "Dramatic Play",
+      "text": "Imitate familiar character voices from read-aloud stories",
+      "family": "CR3",
+      "route": "specialist",
+      "level": 0
+    },
+    {
+      "n": 191,
+      "id": "LA007-02-E",
+      "unit": "Creative Expression",
+      "skill": "Dramatic Play",
+      "text": "Create simple dialogue between two characters in guided dramatic play",
+      "family": "CR3",
+      "route": "specialist",
+      "level": 2
+    }
+  ],
+  "families": [
+    {
+      "id": "PA1",
+      "strand": "phonological",
+      "action": "hears two spoken words, says whether they rhyme",
+      "evidence": "yes/no matches the rhyme computed from phonemes",
+      "access": "audio stimulus, spoken answer",
+      "route": "specialist",
+      "target": "rhyme-studio:recognition",
+      "routeWhy": "rhymeSpaces.ts:66-90 computes doesRhyme; rhymeStudioDomain.ts:172-176 rechecks it",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759890862269-wi7duwcds-1759891079384-1c0fmvdz0"
+      ],
+      "subskillNumbers": [
+        1
+      ]
+    },
+    {
+      "id": "PA2",
+      "strand": "phonological",
+      "action": "hears a target and spoken picture choices, says the one that rhymes",
+      "evidence": "chosen card shares the rime",
+      "access": "audio stimulus, spoken answer",
+      "route": "specialist",
+      "target": "rhyme-studio:identification",
+      "routeWhy": "rhymeSpaces.ts:92-125; K gets two read-aloud picture choices",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759890862269-wi7duwcds-1759891391758-d81wh1iyj"
+      ],
+      "subskillNumbers": [
+        2
+      ]
+    },
+    {
+      "id": "PA3",
+      "strand": "phonological",
+      "action": "says a word that rhymes with a given word",
+      "evidence": "any real word with the rime; tutor-judged, code holds a rule not an answer",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "rhyme-studio:production, pair_build",
+      "routeWhy": "rhymeStudioDomain.ts:181-183 open production; pair_build taps two of eight pictures, code-checked. Subskill 144 also asks for simple poems, which no surface holds",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759890862269-wi7duwcds-1759891656589-zkt9m9dvw",
+        "LA005-03-C",
+        "LA005-04-J"
+      ],
+      "subskillNumbers": [
+        3,
+        133,
+        144
+      ]
+    },
+    {
+      "id": "PA4",
+      "strand": "phonological",
+      "action": "says three words in one rhyme family",
+      "evidence": "three different credited words with the rime",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "rhyme-studio:collection",
+      "routeWhy": "rhymeStudioDomain.ts:184-190; earlier words excluded in the key",
+      "subskillIds": [
+        "LA005-03-E"
+      ],
+      "subskillNumbers": [
+        135
+      ]
+    },
+    {
+      "id": "PA5",
+      "strand": "phonological",
+      "action": "hears syllables, says the word",
+      "evidence": "spoken word matches",
+      "access": "audio stimulus, spoken answer",
+      "route": "specialist",
+      "target": "syllable-clapper:blend_syllables",
+      "routeWhy": "syllableClapperDomain.ts:381-385; nothing printed before credit",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759892796584-kahj6kjfp-1759892949714-mjs5r6soc"
+      ],
+      "subskillNumbers": [
+        4
+      ]
+    },
+    {
+      "id": "PA6",
+      "strand": "phonological",
+      "action": "hears a word, claps it, says how many parts",
+      "evidence": "count matches the syllable count",
+      "access": "audio stimulus, spoken answer",
+      "route": "specialist",
+      "target": "syllable-clapper:count_parts",
+      "routeWhy": "syllableClapperDomain.ts:390-394. Claps are not sensed; the number is the only evidence",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759892796584-kahj6kjfp-1759893001368-0fkezo1j7"
+      ],
+      "subskillNumbers": [
+        5
+      ]
+    },
+    {
+      "id": "PA7",
+      "strand": "phonological",
+      "action": "hears onset and rime, says the word",
+      "evidence": "spoken word matches",
+      "access": "audio stimulus, spoken answer",
+      "route": "add-mode",
+      "target": "phoneme-explorer",
+      "routeWhy": "K blend is three single phonemes only (phonemeSpaces.ts:200-218). wonder-walk blend with onset-rime parts exists but the agent chooses the parts and the answer is a closed picture pick",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759893531512-mruutzaat-1759893580666-q4j0gp4z1"
+      ],
+      "subskillNumbers": [
+        6
+      ]
+    },
+    {
+      "id": "PA8",
+      "strand": "phonological",
+      "action": "hears a word, produces its onset and its rime",
+      "evidence": "two parts in order",
+      "access": "audio stimulus; spoken or placed answer",
+      "route": "add-mode",
+      "target": "phoneme-explorer",
+      "routeWhy": "no mode produces a sub-word unit; the card states never a bare sound (phonemeExplorer.card.ts:41). Needs a two-token placement",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759893531512-mruutzaat-1759893604917-yyruvwv8q"
+      ],
+      "subskillNumbers": [
+        7
+      ]
+    },
+    {
+      "id": "PA9",
+      "strand": "phonological",
+      "action": "hears a word, says its first sound",
+      "evidence": "the sound matches the first phoneme",
+      "access": "audio stimulus, spoken answer",
+      "route": "repair",
+      "target": "di-letter-sounds:first_sound_in_word",
+      "routeWhy": "diLetterSoundsDomain.ts:153 rejects stops and short vowels, so /c/ in cat cannot be asked. phoneme-explorer:isolate runs the other way (sound given, pick a card)",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759893648419-uaxot7g1e-1759893773042-dsvn8cf78"
+      ],
+      "subskillNumbers": [
+        8
+      ]
+    },
+    {
+      "id": "PA10",
+      "strand": "phonological",
+      "action": "hears a word, says the picture with the same last sound",
+      "evidence": "card shares only the final phoneme",
+      "access": "audio stimulus, spoken answer",
+      "route": "specialist",
+      "target": "phoneme-explorer:ending",
+      "routeWhy": "phonemeSpaces.ts:103-143. A pick: the sound itself is never produced",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759893648419-uaxot7g1e-1759893962696-r8o64k057"
+      ],
+      "subskillNumbers": [
+        9
+      ]
+    },
+    {
+      "id": "PA11",
+      "strand": "phonological",
+      "action": "hears a word, says the picture with the same middle sound",
+      "evidence": "card shares the vowel",
+      "access": "audio stimulus, spoken answer",
+      "route": "specialist",
+      "target": "phoneme-explorer:medial",
+      "routeWhy": "phonemeSpaces.ts:146-196. The four card words are printed",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759893648419-uaxot7g1e-1759893982742-qjrqi2rzn"
+      ],
+      "subskillNumbers": [
+        10
+      ]
+    },
+    {
+      "id": "PA12",
+      "strand": "phonological",
+      "action": "hears three phonemes, says the word",
+      "evidence": "spoken word matches",
+      "access": "audio stimulus, spoken answer",
+      "route": "specialist",
+      "target": "phoneme-explorer:blend",
+      "routeWhy": "phonemeExplorerDomain.ts:331-340 open production",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759894056254-8j978mv9m-1759894166754-vpuuyo6oo"
+      ],
+      "subskillNumbers": [
+        11
+      ]
+    },
+    {
+      "id": "PA13",
+      "strand": "phonological",
+      "action": "hears a CVC word, gives its sounds in order",
+      "evidence": "one token per phoneme in order",
+      "access": "audio stimulus; placed or spoken answer",
+      "route": "add-mode",
+      "target": "phoneme-explorer",
+      "routeWhy": "segment scores a count of sounds only (phonemeExplorerDomain.ts:343-355); the counters are an unscored lever. Subskill 49 pairs blending (covered) with segmenting (not)",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759894056254-8j978mv9m-1759894202976-bjxozxpf2",
+        "LA001-03-D"
+      ],
+      "subskillNumbers": [
+        12,
+        49
+      ]
+    },
+    {
+      "id": "PA14",
+      "strand": "phonological",
+      "action": "hears a word and a change (add, delete, swap a sound), says the new word",
+      "evidence": "spoken word matches the computed result",
+      "access": "audio stimulus, spoken answer",
+      "route": "specialist",
+      "target": "sound-swap:addition, deletion, substitution",
+      "routeWhy": "soundSwapSpaces.ts:51-111 computes the pair. The start word and tiles are printed; the generator is pin-only",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759894251607-206ii0872-1759894295397-sqd5vehl9",
+        "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759894251607-206ii0872-1759894315151-dxcrrc3re",
+        "LANGUAGE_ARTS-U1759890612122-ura6j995z-1759894251607-206ii0872-1759894337819-5p4aaqfjl"
+      ],
+      "subskillNumbers": [
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "AL1",
+      "strand": "alphabet",
+      "action": "hears a letter name and taps the letter; matches a capital to its lowercase",
+      "evidence": "tapped cell is the letter, inside the cumulative group",
+      "access": "audio stimulus, tap",
+      "route": "specialist",
+      "target": "letter-spotter:find_it, match_it",
+      "routeWhy": "letterSpotterDomain.ts:136-185; group read from the objective text. No see-a-letter-say-its-name mode; find_it is uppercase only; subskill 46 names no group and defaults to group 1",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1759981508842-oqxxd334r-1760799101964-1722qk9rw",
+        "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1759981508842-oqxxd334r-1759981601103-mom86mx2s",
+        "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1759981508842-oqxxd334r-1759981636116-uef9lnfjv",
+        "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1759981508842-oqxxd334r-1759981695758-qaft5lhrx",
+        "LA001-03-A"
+      ],
+      "subskillNumbers": [
+        16,
+        17,
+        18,
+        19,
+        46
+      ]
+    },
+    {
+      "id": "AL2",
+      "strand": "alphabet",
+      "action": "sees a letter and says its sound; hears a sound and taps the letter",
+      "evidence": "sound matches the letter; letter name is the named miss",
+      "access": "spoken answer, tap",
+      "route": "specialist",
+      "target": "letter-sound-link:see_hear, hear_see",
+      "routeWhy": "letterSoundLinkDomain.ts:454-493. j, w, y, x, qu cannot be asked for production, so group 4 has production evidence for v and z only",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760799187620-rng2mqi5w-1760799526213-qiw0u6nh9",
+        "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760799187620-rng2mqi5w-1760800254700-4p435buil",
+        "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760799187620-rng2mqi5w-1760800328901-57eoonn7e",
+        "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760799187620-rng2mqi5w-1760800444663-9kwcg9gy1",
+        "LA001-03-B"
+      ],
+      "subskillNumbers": [
+        20,
+        21,
+        22,
+        23,
+        47
+      ]
+    },
+    {
+      "id": "AL3",
+      "strand": "alphabet",
+      "action": "traces, then writes the letter from its name",
+      "evidence": "strokes cover the form with the right start, direction and count",
+      "access": "handwriting",
+      "route": "repair",
+      "target": "letter-workshop:trace, copy, write",
+      "routeWhy": "trace is scored by geometry (letterWorkshopGeometry.ts:137-220). copy and write submit as provisional and are excluded from adaptive updates (literacy.ts:207), so independent writing gives no mastery evidence",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760800643043-wbpkouvg5-1760800702280-4ydx8kdjo",
+        "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760800643043-wbpkouvg5-1760800722776-oukhhpfgf",
+        "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760800643043-wbpkouvg5-1760800754456-0gn2dt6jx",
+        "LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760800643043-wbpkouvg5-1760800776650-y2fm5tl6a"
+      ],
+      "subskillNumbers": [
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "id": "PH1",
+      "strand": "phonics",
+      "action": "sees a CVC word, reads it aloud",
+      "evidence": "spoken word matches",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "di-word-reading:cvc_reading; phonics-blender:cvc",
+      "routeWhy": "diWordReadingSpaces.ts:57-82, scope from the objective. scope.ts:114 reads only vowels directly after \"short\", so subskill 31 gets o+a. Subskill 33 hear-then-pick-print minimal pairs has no mode",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760822839482-19crw91ok-1760823003565-cd4fvgbub",
+        "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760822839482-19crw91ok-1760823236853-3r5jzhwge",
+        "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760822839482-19crw91ok-1760823626266-e42ywekcw",
+        "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760822839482-19crw91ok-1760823888146-yw9p4scyi",
+        "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760822839482-19crw91ok-1760823938634-a5k7iz5hs",
+        "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760822839482-19crw91ok-1760823984365-e8ygg3bn4"
+      ],
+      "subskillNumbers": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ]
+    },
+    {
+      "id": "PH2",
+      "strand": "phonics",
+      "action": "hears a CVC word, places letters to spell it",
+      "evidence": "three boxes hold the word",
+      "access": "audio stimulus, tap",
+      "route": "specialist",
+      "target": "cvc-speller:spell_word",
+      "routeWhy": "cvcSpellerSpaces.ts:40-62; CvcSpeller.tsx:319-339. Letter group defaults to 3, so the curriculum examples van, wet, win, jet, fox are out of scope",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760823512648-v409wkeud",
+        "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760824038874-zmdv6z9zk",
+        "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760823729451-bbdsv1vew",
+        "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760824110585-svywqtmer",
+        "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760824164207-ev93fnk9j"
+      ],
+      "subskillNumbers": [
+        34,
+        35,
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "id": "PH3",
+      "strand": "phonics",
+      "action": "reads a real and a nonsense word, says the real one",
+      "evidence": "chosen word is the library word",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "word-workout:real_vs_nonsense",
+      "routeWhy": "wordWorkoutSpaces.ts:48-74. The spoken answer needs a different first letter, so vowel pairs (map/mep, fin/fip) are never made; that tier needs a tap",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760824244843-pxqtvibjx-1760824269642-jnlj9x6ph"
+      ],
+      "subskillNumbers": [
+        39
+      ]
+    },
+    {
+      "id": "PH4",
+      "strand": "phonics",
+      "action": "reads a decodable sentence aloud, then answers a question about it",
+      "evidence": "words read; answer matches the sentence",
+      "access": "spoken answer",
+      "route": "repair",
+      "target": "di-sentence-reading:decodable_sentence",
+      "routeWhy": "scope-checked sentences read word by word, no question (diSentenceReadingModes.ts:20-28). word-workout:sentence_reading has the question but model-written sentences and a Grade 1 floor",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760824244843-pxqtvibjx-1760824451950-wyqvgah7n"
+      ],
+      "subskillNumbers": [
+        40
+      ]
+    },
+    {
+      "id": "PH5",
+      "strand": "phonics",
+      "action": "reads a word chain or list, each word aloud",
+      "evidence": "each word read correctly",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "word-workout:word_chains",
+      "routeWhy": "wordWorkoutSpaces.ts:108-140. No timer exists (consistent with the no-timer ruling). Chains are four words; no 5-10 word list",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760824244843-pxqtvibjx-1760824564620-680ydkkz1"
+      ],
+      "subskillNumbers": [
+        41
+      ]
+    },
+    {
+      "id": "PH6",
+      "strand": "phonics",
+      "action": "reads a word, taps its picture among close-sounding pictures",
+      "evidence": "tapped picture is the word",
+      "access": "tap",
+      "route": "specialist",
+      "target": "word-workout:picture_match",
+      "routeWhy": "wordWorkoutSpaces.ts:76-105; hard tier is one vowel off",
+      "subskillIds": [
+        "LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760824244843-pxqtvibjx-1760824630693-ilken2g1e"
+      ],
+      "subskillNumbers": [
+        42
+      ]
+    },
+    {
+      "id": "PH7",
+      "strand": "phonics",
+      "action": "hears or reads a one-syllable word, says whether the vowel is long or short",
+      "evidence": "long/short matches the word",
+      "access": "audio stimulus",
+      "route": "add-mode",
+      "target": "cvc-speller",
+      "routeWhy": "no mode asks long or short. scope.ts:132-135 already admits CVC/CVCe pairs; word_sort is the nearest host",
+      "subskillIds": [
+        "LA001-03-C"
+      ],
+      "subskillNumbers": [
+        48
+      ]
+    },
+    {
+      "id": "PH8",
+      "strand": "phonics",
+      "action": "reads high-frequency words aloud",
+      "evidence": "spoken word matches",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "di-word-reading:sight_word; di-sentence-reading:sight_phrase_sentence",
+      "routeWhy": "diWordReadingSpaces.ts:85-171",
+      "subskillIds": [
+        "LA001-03-E"
+      ],
+      "subskillNumbers": [
+        50
+      ]
+    },
+    {
+      "id": "PH9",
+      "strand": "phonics",
+      "action": "reads digraph and blend words aloud",
+      "evidence": "spoken word matches",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "phonics-blender:digraph, cvce_blend",
+      "routeWhy": "phonicsSpaces.ts:108-114. One pattern per session; \"(st, pl, br)\" is not parsed as a blend list; no point-to-the-digraph task",
+      "subskillIds": [
+        "LA001-03-F"
+      ],
+      "subskillNumbers": [
+        51
+      ]
+    },
+    {
+      "id": "PH10",
+      "strand": "phonics",
+      "action": "reads words with -s, -ing, -ed and compound words",
+      "evidence": "spoken word matches; meaning turn when asked",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "word-workout:read_inflected, read_compound",
+      "routeWhy": "wordWorkoutEarlyDecoding.ts:25-90. Small hand tables (12 inflected words)",
+      "subskillIds": [
+        "LA001-03-G"
+      ],
+      "subskillNumbers": [
+        52
+      ]
+    },
+    {
+      "id": "PH11",
+      "strand": "phonics",
+      "action": "reads two near-spelled words, says which fits the sentence",
+      "evidence": "choice fits",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "word-workout:choose_in_context",
+      "routeWhy": "wordWorkoutSpaces.ts:144-156. Small trial table",
+      "subskillIds": [
+        "LA001-03-H"
+      ],
+      "subskillNumbers": [
+        53
+      ]
+    },
+    {
+      "id": "PR1",
+      "strand": "print",
+      "action": "shows where reading starts and which way it goes on a page",
+      "evidence": "taps follow left to right, top to bottom, then the next page",
+      "access": "tap",
+      "route": "canvas-new",
+      "target": "print-page",
+      "routeWhy": "interactive-book has five feature kinds and no direction task (InteractiveBook.tsx:67) Built 2026-11-10: spec qa/canvas/specs/print-page (5 problems), canvas-check passed, screenshots read; user play with the tutor owed.",
+      "subskillIds": [
+        "LA001-01-C"
+      ],
+      "subskillNumbers": [
+        43
+      ],
+      "record": {
+        "objective": "Show that print is read left to right and top to bottom, and that a sentence is made of separate words with spaces between them.",
+        "notCredit": "A single tap on the first word; a count typed without touching the words; taps in any order that happen to cover every word.",
+        "misconceptions": [
+          {
+            "idea": "Reading can start anywhere on the page",
+            "wrongAction": "taps a word in the middle or the picture first"
+          },
+          {
+            "idea": "After a line ends, reading goes on from the right edge of the next line",
+            "wrongAction": "taps the last word of line two after the last word of line one"
+          },
+          {
+            "idea": "Each letter is a word",
+            "wrongAction": "taps every letter, or counts letters when asked how many words"
+          },
+          {
+            "idea": "A long word is two words",
+            "wrongAction": "taps a long word twice, count comes out one too many"
+          }
+        ],
+        "progression": [
+          "One line of three words: tap the first word",
+          "One line: tap every word in reading order",
+          "Two lines: tap every word, with the return to the left",
+          "A sentence of four or five words of mixed length: tap each word, then say how many",
+          "Two pages: finish the left page, then start the right"
+        ]
+      }
+    },
+    {
+      "id": "PR2",
+      "strand": "print",
+      "action": "taps each word in a printed sentence; says how many words; tells a letter from a word from a space",
+      "evidence": "one tap per word; count matches",
+      "access": "tap",
+      "route": "canvas-new",
+      "target": "print-page",
+      "routeWhy": "no tap-each-word or count-words task anywhere Built 2026-11-10: spec qa/canvas/specs/print-page (5 problems), canvas-check passed, screenshots read; user play with the tutor owed.",
+      "subskillIds": [
+        "LA001-01-D",
+        "LA001-01-G"
+      ],
+      "subskillNumbers": [
+        44,
+        45
+      ],
+      "record": {
+        "objective": "Show that print is read left to right and top to bottom, and that a sentence is made of separate words with spaces between them.",
+        "notCredit": "A single tap on the first word; a count typed without touching the words; taps in any order that happen to cover every word.",
+        "misconceptions": [
+          {
+            "idea": "Reading can start anywhere on the page",
+            "wrongAction": "taps a word in the middle or the picture first"
+          },
+          {
+            "idea": "After a line ends, reading goes on from the right edge of the next line",
+            "wrongAction": "taps the last word of line two after the last word of line one"
+          },
+          {
+            "idea": "Each letter is a word",
+            "wrongAction": "taps every letter, or counts letters when asked how many words"
+          },
+          {
+            "idea": "A long word is two words",
+            "wrongAction": "taps a long word twice, count comes out one too many"
+          }
+        ],
+        "progression": [
+          "One line of three words: tap the first word",
+          "One line: tap every word in reading order",
+          "Two lines: tap every word, with the return to the left",
+          "A sentence of four or five words of mixed length: tap each word, then say how many",
+          "Two pages: finish the left page, then start the right"
+        ]
+      }
+    },
+    {
+      "id": "PR3",
+      "strand": "print",
+      "action": "taps the title, author, page number, heading or caption when named",
+      "evidence": "tapped part is the named kind",
+      "access": "audio stimulus, tap",
+      "route": "specialist",
+      "target": "interactive-book:find-feature",
+      "routeWhy": "gemini-interactive-book.ts:214,235. No label kind and no table of contents",
+      "subskillIds": [
+        "LA006-06-A",
+        "LA006-06-B",
+        "LA006-06-C",
+        "LA006-06-D",
+        "LA006-06-F"
+      ],
+      "subskillNumbers": [
+        179,
+        180,
+        181,
+        182,
+        184
+      ]
+    },
+    {
+      "id": "PR4",
+      "strand": "print",
+      "action": "matches a label to a part of a picture; finds a page from a contents list",
+      "evidence": "label sits on its part; page chosen matches",
+      "access": "tap",
+      "route": "add-mode",
+      "target": "interactive-book",
+      "routeWhy": "find-feature has no label kind and no contents page",
+      "subskillIds": [
+        "LA006-06-E",
+        "LA006-06-G"
+      ],
+      "subskillNumbers": [
+        183,
+        185
+      ]
+    },
+    {
+      "id": "GR1",
+      "strand": "grammar",
+      "action": "hears a word with its picture, says which of two groups it belongs to (person/place/thing vs action; one vs many)",
+      "evidence": "group matches the key",
+      "access": "audio stimulus, spoken answer",
+      "route": "specialist",
+      "target": "word-sorter:binary_sort; wonder-walk one-many",
+      "routeWhy": "gemini-word-sorter.ts:636-665. Grammar keys are model-authored (the word space skips them, line 879). One vs many runs on wonder-walk (words.ts:245-259), named from catalog and source only",
+      "subskillIds": [
+        "LA004-01-A",
+        "LA004-06-A",
+        "LA004-03-A",
+        "LA004-03-B"
+      ],
+      "subskillNumbers": [
+        64,
+        82,
+        83,
+        108
+      ]
+    },
+    {
+      "id": "GR1b",
+      "strand": "grammar",
+      "action": "sorts words by a grammatical fact with no picture (common vs proper, action vs linking, location vs direction)",
+      "evidence": "group matches the key",
+      "access": "audio stimulus",
+      "route": "repair",
+      "target": "word-sorter:binary_sort",
+      "routeWhy": "no picturable card and no code-checked key: the word library holds no proper, linking or direction facts",
+      "subskillIds": [
+        "LA004-01-D",
+        "LA004-05-I",
+        "LA004-06-C"
+      ],
+      "subskillNumbers": [
+        66,
+        107,
+        109
+      ]
+    },
+    {
+      "id": "GR2",
+      "strand": "grammar",
+      "action": "arranges picture-word cards into a sentence",
+      "evidence": "order is a listed sentence",
+      "access": "non-reader",
+      "route": "specialist",
+      "target": "wonder-walk:sentence",
+      "routeWhy": "order by sentence: the cards go on a track in the sentence order; words that are not cards are already in place. Built 2026-11-10: service/core/wonder-walk/words.ts (sentenceShape, sentenceHeard), wonderWalkWords.ts (fills, part, order by sentence); own tests and test:primitive pass; two real generations read (w1-payloads/wonder-walk.sentence*.json). No browser look and no Live sample yet",
+      "subskillIds": [
+        "LA004-01-G",
+        "LA004-01-K",
+        "LA004-02-B",
+        "LA004-02-C",
+        "LA004-04-I",
+        "LA005-04-G"
+      ],
+      "subskillNumbers": [
+        69,
+        72,
+        75,
+        76,
+        99,
+        142
+      ]
+    },
+    {
+      "id": "GR3",
+      "strand": "grammar",
+      "action": "adds a describing word to a noun or sentence",
+      "evidence": "sentence holds a fitting describing word",
+      "access": "non-reader",
+      "route": "specialist",
+      "target": "wonder-walk:sentence",
+      "routeWhy": "a describing word is a card to place, or the one word a sentence lacks. Built 2026-11-10: service/core/wonder-walk/words.ts (sentenceShape, sentenceHeard), wonderWalkWords.ts (fills, part, order by sentence); own tests and test:primitive pass; two real generations read (w1-payloads/wonder-walk.sentence*.json). No browser look and no Live sample yet",
+      "subskillIds": [
+        "LA004-01-C",
+        "LA004-02-G"
+      ],
+      "subskillNumbers": [
+        65,
+        80
+      ]
+    },
+    {
+      "id": "GR4",
+      "strand": "grammar",
+      "action": "joins two ideas with and or but",
+      "evidence": "joined sentence uses the fitting joiner",
+      "access": "non-reader",
+      "route": "specialist",
+      "target": "wonder-walk:sentence",
+      "routeWhy": "the joining word is the one word left out; and and but can both be cards. Built 2026-11-10: service/core/wonder-walk/words.ts (sentenceShape, sentenceHeard), wonderWalkWords.ts (fills, part, order by sentence); own tests and test:primitive pass; two real generations read (w1-payloads/wonder-walk.sentence*.json). No browser look and no Live sample yet",
+      "subskillIds": [
+        "LA004-01-I",
+        "LA004-02-H"
+      ],
+      "subskillNumbers": [
+        71,
+        81
+      ]
+    },
+    {
+      "id": "GR5",
+      "strand": "grammar",
+      "action": "judges whether a string is a whole sentence",
+      "evidence": "yes/no matches",
+      "access": "audio stimulus",
+      "route": "specialist",
+      "target": "wonder-walk:sentence",
+      "routeWhy": "the who or the does is left out; the child taps or says the word that makes it whole. Built 2026-11-10: service/core/wonder-walk/words.ts (sentenceShape, sentenceHeard), wonderWalkWords.ts (fills, part, order by sentence); own tests and test:primitive pass; two real generations read (w1-payloads/wonder-walk.sentence*.json). No browser look and no Live sample yet",
+      "subskillIds": [
+        "LA004-02-D"
+      ],
+      "subskillNumbers": [
+        77
+      ]
+    },
+    {
+      "id": "GR6",
+      "strand": "grammar",
+      "action": "chooses . ? ! for a sentence; builds a question in order",
+      "evidence": "mark matches the sentence kind; question starts right",
+      "access": "non-reader",
+      "route": "specialist",
+      "target": "wonder-walk:sentence",
+      "routeWhy": "the end mark is the token left out (? against . or !); a question is built with the asking word first. Built 2026-11-10: service/core/wonder-walk/words.ts (sentenceShape, sentenceHeard), wonderWalkWords.ts (fills, part, order by sentence); own tests and test:primitive pass; two real generations read (w1-payloads/wonder-walk.sentence*.json). No browser look and no Live sample yet",
+      "subskillIds": [
+        "LA004-02-E",
+        "LA004-02-F"
+      ],
+      "subskillNumbers": [
+        78,
+        79
+      ]
+    },
+    {
+      "id": "GR7",
+      "strand": "grammar",
+      "action": "hears a sentence, names who and what they do",
+      "evidence": "who and action match",
+      "access": "audio stimulus, spoken answer",
+      "route": "specialist",
+      "target": "wonder-walk:sentence",
+      "routeWhy": "the tutor says the sentence; the child taps or says who it is about or what they do. Built 2026-11-10: service/core/wonder-walk/words.ts (sentenceShape, sentenceHeard), wonderWalkWords.ts (fills, part, order by sentence); own tests and test:primitive pass; two real generations read (w1-payloads/wonder-walk.sentence*.json). No browser look and no Live sample yet",
+      "subskillIds": [
+        "LA004-02-A"
+      ],
+      "subskillNumbers": [
+        74
+      ]
+    },
+    {
+      "id": "GR8",
+      "strand": "grammar",
+      "action": "completes a pictured spoken sentence with a, an or the",
+      "evidence": "word matches the key",
+      "access": "audio stimulus, spoken answer",
+      "route": "specialist",
+      "target": "di-spoken-practice:article_choice",
+      "routeWhy": "H1 built 2026-11-10: code-built frames from new word-library grammar facts, one generation read per mode; one user Live sample owed. (Levels restored 2026-11-10 from WORKSTREAMS row 22 after the main session rebuilt this file over the handoff session's edit; that session's own routeWhy wording was lost.)",
+      "subskillIds": [
+        "LA004-01-E",
+        "LA004-03-D",
+        "LA004-03-E",
+        "LA004-03-H",
+        "LA004-03-J"
+      ],
+      "subskillNumbers": [
+        67,
+        85,
+        86,
+        89,
+        91
+      ]
+    },
+    {
+      "id": "GR9",
+      "strand": "grammar",
+      "action": "says the pronoun for a picture or to replace a noun (he/she, his/her/their, subject vs object)",
+      "evidence": "pronoun matches the key",
+      "access": "audio stimulus, spoken answer",
+      "route": "specialist",
+      "target": "di-spoken-practice:pronoun_choice",
+      "routeWhy": "H1 built 2026-11-10: code-built frames from new word-library grammar facts, one generation read per mode; one user Live sample owed. (Levels restored 2026-11-10 from WORKSTREAMS row 22 after the main session rebuilt this file over the handoff session's edit; that session's own routeWhy wording was lost.)",
+      "subskillIds": [
+        "LA004-04-A",
+        "LA004-04-C",
+        "LA004-04-F",
+        "LA004-04-G",
+        "LA004-04-H"
+      ],
+      "subskillNumbers": [
+        93,
+        95,
+        96,
+        97,
+        98
+      ]
+    },
+    {
+      "id": "GR10",
+      "strand": "grammar",
+      "action": "plays a speaker and says the sentence with I, you, myself or yourself",
+      "evidence": "subject pronoun fits the speaker",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "you-and-me:describe_action, describe_independent_action",
+      "routeWhy": "youAndMe.boss.ts:22-32; code assigns actor and speaker. Browser and mic acceptance still owed (build-status.md)",
+      "subskillIds": [
+        "LA004-04-B",
+        "LA004-04-J"
+      ],
+      "subskillNumbers": [
+        94,
+        100
+      ]
+    },
+    {
+      "id": "GR11",
+      "strand": "grammar",
+      "action": "sees one then many, says the plural",
+      "evidence": "spoken form matches the code-derived key",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "word-flip:plural_s, plural_es, irregulars",
+      "routeWhy": "wordFlipSpaces.ts:38-75; WordFlip.tsx:304-336",
+      "subskillIds": [
+        "LA004-03-F",
+        "LA004-03-I",
+        "LA004-03-K"
+      ],
+      "subskillNumbers": [
+        87,
+        90,
+        92
+      ]
+    },
+    {
+      "id": "GR11b",
+      "strand": "grammar",
+      "action": "matches a singular picture-word to its plural",
+      "evidence": "pair is one word in two forms",
+      "access": "audio stimulus, tap",
+      "route": "add-mode",
+      "target": "word-flip",
+      "routeWhy": "no matching action; word-sorter:match_pairs is Grade 1 printed",
+      "subskillIds": [
+        "LA004-03-C",
+        "LA004-03-G"
+      ],
+      "subskillNumbers": [
+        84,
+        88
+      ]
+    },
+    {
+      "id": "GR12",
+      "strand": "grammar",
+      "action": "hears a placing instruction with a position word, puts the object there",
+      "evidence": "object sits where the word holds",
+      "access": "audio stimulus, tap",
+      "route": "specialist",
+      "target": "spatial-scene:place, place_in, place_between",
+      "routeWhy": "gemini-spatial-scene.ts:665-758 code builds instruction and key",
+      "subskillIds": [
+        "LA004-01-F",
+        "LA004-05-B"
+      ],
+      "subskillNumbers": [
+        68,
+        101
+      ]
+    },
+    {
+      "id": "GR13",
+      "strand": "grammar",
+      "action": "sees a scene, says or taps the position word",
+      "evidence": "word holds for the scene",
+      "access": "spoken answer or tap",
+      "route": "specialist",
+      "target": "spatial-scene:identify, describe",
+      "routeWhy": "spatialScene.boss.ts:24. Option buttons are text; the spoken path suits a non-reader",
+      "subskillIds": [
+        "LA004-05-D"
+      ],
+      "subskillNumbers": [
+        103
+      ]
+    },
+    {
+      "id": "GR13b",
+      "strand": "grammar",
+      "action": "sorts pictures by relation; describes a scene the child made",
+      "evidence": "bin matches relation; said word holds for the built scene",
+      "access": "",
+      "route": "add-mode",
+      "target": "spatial-scene",
+      "routeWhy": "no sort-by-relation and no self-made scene",
+      "subskillIds": [
+        "LA004-05-C",
+        "LA004-05-E"
+      ],
+      "subskillNumbers": [
+        102,
+        104
+      ]
+    },
+    {
+      "id": "GR14",
+      "strand": "grammar",
+      "action": "follows several position clues to trace a route on a map",
+      "evidence": "route passes each clue in order",
+      "access": "audio stimulus, tap or drag",
+      "route": "canvas-new",
+      "target": "treasure-map (built 11-14, user played and approved 11-14, in the lesson library)",
+      "routeWhy": "spatial-path:choose_route is one relation per item; follow_directions is 2-3 placements",
+      "subskillIds": [
+        "LA004-05-F",
+        "LA004-05-H"
+      ],
+      "subskillNumbers": [
+        105,
+        106
+      ],
+      "record": {
+        "objective": "Follow position clues in order to trace a route on a map.",
+        "notCredit": "Reaching the treasure by a route that skips a clue; the right squares in the wrong order.",
+        "misconceptions": [
+          {
+            "idea": "Between means next to one of them",
+            "wrongAction": "stops beside one tree, not between the two"
+          },
+          {
+            "idea": "Around and through are the same",
+            "wrongAction": "walks through the pond"
+          },
+          {
+            "idea": "Only the last clue matters",
+            "wrongAction": "goes straight to the treasure"
+          }
+        ],
+        "progression": [
+          "One clue: next to",
+          "Two clues: next to, then between",
+          "Three clues with around",
+          "Through and across on one map",
+          "The child lays a clue card for a route already drawn"
+        ]
+      },
+      "built": "qa/canvas/specs/treasure-map: canvas-check 4/4 both ways (next to; next to then between; rock, around the pond, between; through the tunnel, across the bridge); clue picture cards; screenshots read; user play owed"
+    },
+    {
+      "id": "GR15",
+      "strand": "grammar",
+      "action": "says a sentence about a picture in the right form (present, agreement, will, is/are + -ing)",
+      "evidence": "verb form matches the key",
+      "access": "audio stimulus, spoken answer",
+      "route": "specialist",
+      "target": "di-spoken-practice:verb_form, verb_tense",
+      "routeWhy": "H1 built 2026-11-10: code-built frames from new word-library grammar facts, one generation read per mode; one user Live sample owed. (Levels restored 2026-11-10 from WORKSTREAMS row 22 after the main session rebuilt this file over the handoff session's edit; that session's own routeWhy wording was lost.)",
+      "subskillIds": [
+        "LA004-06-D",
+        "LA004-06-H",
+        "LA004-06-E",
+        "LA004-06-I",
+        "LA004-06-J"
+      ],
+      "subskillNumbers": [
+        110,
+        111,
+        114,
+        115,
+        116
+      ]
+    },
+    {
+      "id": "GR16",
+      "strand": "grammar",
+      "action": "tells present from past; matches run to ran",
+      "evidence": "choice matches the tense; pair is one verb",
+      "access": "audio stimulus",
+      "route": "specialist",
+      "target": "di-spoken-practice:verb_tense",
+      "routeWhy": "H1 built 2026-11-10: code-built frames from new word-library grammar facts, one generation read per mode; one user Live sample owed. (Levels restored 2026-11-10 from WORKSTREAMS row 22 after the main session rebuilt this file over the handoff session's edit; that session's own routeWhy wording was lost.)",
+      "subskillIds": [
+        "LA004-06-F",
+        "LA004-06-G"
+      ],
+      "subskillNumbers": [
+        112,
+        113
+      ]
+    },
+    {
+      "id": "GR17",
+      "strand": "grammar",
+      "action": "acts out quickly, slowly, loudly",
+      "evidence": "movement",
+      "access": "body",
+      "route": "not-screen",
+      "target": "",
+      "routeWhy": "a tablet cannot observe movement",
+      "subskillIds": [
+        "LA004-01-H"
+      ],
+      "subskillNumbers": [
+        70
+      ]
+    },
+    {
+      "id": "GR18",
+      "strand": "grammar",
+      "action": "none named",
+      "evidence": "none",
+      "access": "",
+      "route": "ambiguous",
+      "target": "",
+      "routeWhy": "\"participate in grammar games\" names no learner action or evidence",
+      "subskillIds": [
+        "LA004-01-L"
+      ],
+      "subskillNumbers": [
+        73
+      ]
+    },
+    {
+      "id": "VO1",
+      "strand": "vocabulary",
+      "action": "hears a word, taps its picture",
+      "evidence": "tapped picture is the word",
+      "access": "audio stimulus, tap",
+      "route": "specialist",
+      "target": "picture-vocabulary:receptive_match",
+      "routeWhy": "gemini-picture-vocabulary.ts:645,1103 code picks nouns and wrong pictures",
+      "subskillIds": [
+        "LA005-01-A",
+        "LA005-04-B"
+      ],
+      "subskillNumbers": [
+        117,
+        139
+      ]
+    },
+    {
+      "id": "VO2",
+      "strand": "vocabulary",
+      "action": "sorts pictures into category bins",
+      "evidence": "each card in its category",
+      "access": "tap or spoken",
+      "route": "specialist",
+      "target": "wonder-walk word-kinds; word-sorter:binary_sort, ternary_sort",
+      "routeWhy": "wonder-walk words.ts:354-365 code key; word-sorter spoken. No season category (categorySpaces.ts:20) and nothing captures the \"because\" in 137",
+      "subskillIds": [
+        "LA005-01-B",
+        "LA005-01-D",
+        "LA005-03-B",
+        "LA005-03-G"
+      ],
+      "subskillNumbers": [
+        118,
+        120,
+        132,
+        137
+      ]
+    },
+    {
+      "id": "VO3",
+      "strand": "vocabulary",
+      "action": "matches opposites",
+      "evidence": "pair are opposites",
+      "access": "tap or spoken",
+      "route": "specialist",
+      "target": "picture-vocabulary:pair_build, opposite",
+      "routeWhy": "card and catalog only (pictureVocabulary.card.ts:43-47)",
+      "subskillIds": [
+        "LA005-01-E"
+      ],
+      "subskillNumbers": [
+        121
+      ]
+    },
+    {
+      "id": "VO4",
+      "strand": "vocabulary",
+      "action": "matches a feeling word to a face or situation picture",
+      "evidence": "face fits the feeling",
+      "access": "audio stimulus, tap",
+      "route": "canvas-new",
+      "target": "feeling-faces",
+      "routeWhy": "story-talk:feeling_check is audio only with a spoken word and no faces; picture-vocabulary excludes feeling words",
+      "subskillIds": [
+        "LA005-01-G",
+        "LA006-02-A"
+      ],
+      "subskillNumbers": [
+        123,
+        153
+      ],
+      "record": {
+        "objective": "Match a feeling to the face that shows it and to the situation that causes it.",
+        "notCredit": "A match reached by trying every face; smiling picked for every happy-coloured scene.",
+        "misconceptions": [
+          {
+            "idea": "Crying always means sad",
+            "wrongAction": "picks sad for a face crying with laughter or a hurt knee (hurt)"
+          },
+          {
+            "idea": "The feeling is whatever I would feel",
+            "wrongAction": "picks happy for a child facing a dog when the child in the picture backs away"
+          },
+          {
+            "idea": "Mad and sad are the same",
+            "wrongAction": "swaps the angry and sad faces"
+          }
+        ],
+        "progression": [
+          "Happy and sad: face to face",
+          "Four faces: happy, sad, mad, scared",
+          "Situation picture to face (a dropped ice cream)",
+          "Two children in one scene who feel differently",
+          "Surprised and worried added"
+        ]
+      }
+    },
+    {
+      "id": "VO5",
+      "strand": "vocabulary",
+      "action": "orders pictures along a scale (tiny to huge) or a chain (seed to bee)",
+      "evidence": "order matches",
+      "access": "tap or drag",
+      "route": "canvas-new",
+      "target": "picture-chain (built 11-14, user played and approved 11-14, in the lesson library)",
+      "routeWhy": "picture-vocabulary:gradable_scale prints the rung words and asks for one missing rung, no ordering",
+      "subskillIds": [
+        "LA005-01-H",
+        "LA005-03-H"
+      ],
+      "subskillNumbers": [
+        124,
+        138
+      ],
+      "record": {
+        "objective": "Put pictures in order along a scale or a sequence where each step leads to the next.",
+        "notCredit": "Ends right with the middle swapped; order copied from the tray layout.",
+        "misconceptions": [
+          {
+            "idea": "Only the ends matter",
+            "wrongAction": "places smallest and biggest, drops the middle ones in any order"
+          },
+          {
+            "idea": "Bigger picture means bigger thing",
+            "wrongAction": "orders by drawn size, not by what the thing is"
+          },
+          {
+            "idea": "A chain can start anywhere",
+            "wrongAction": "starts the seed-to-bee chain at the flower"
+          }
+        ],
+        "progression": [
+          "Three sizes of one thing",
+          "Four steps from tiny to huge with all pictures drawn the same size",
+          "A temperature scale: freezing to hot",
+          "A cause chain: seed, plant, flower, bee",
+          "A chain with one picture that does not belong"
+        ]
+      },
+      "built": "qa/canvas/specs/picture-chain: canvas-check 5/5 both ways (fish sizes, animals drawn against their size, freezing to hot, seed to bee, egg to hen with an apple left out); screenshots read; user play owed"
+    },
+    {
+      "id": "VO6",
+      "strand": "vocabulary",
+      "action": "uses the picture and sentence to pick what a new word means",
+      "evidence": "picked picture is the meaning",
+      "access": "audio stimulus, tap",
+      "route": "add-mode",
+      "target": "picture-vocabulary",
+      "routeWhy": "sentence_frame is a cloze on known words; no unfamiliar-word task",
+      "subskillIds": [
+        "LA005-02-A",
+        "LA005-02-D",
+        "LA005-02-H"
+      ],
+      "subskillNumbers": [
+        125,
+        126,
+        129
+      ]
+    },
+    {
+      "id": "VO7",
+      "strand": "vocabulary",
+      "action": "shows two meanings of one word",
+      "evidence": "both pictures are meanings of the word",
+      "access": "audio stimulus, tap",
+      "route": "canvas-new",
+      "target": "two-meanings",
+      "routeWhy": "wonder-walk words.ts:20-21 lists L.K.4a as not built",
+      "subskillIds": [
+        "LA005-02-G"
+      ],
+      "subskillNumbers": [
+        128
+      ],
+      "record": {
+        "objective": "Hear a word with two meanings and show both meanings by picking the two pictures it names.",
+        "notCredit": "One meaning plus a picture that only goes with it; two pictures of the same meaning.",
+        "misconceptions": [
+          {
+            "idea": "A thing used with the word is the word",
+            "wrongAction": "picks the ball for bat, the gift for bow"
+          },
+          {
+            "idea": "Something shaped like it is it",
+            "wrongAction": "picks the donut for ring"
+          },
+          {
+            "idea": "The same kind of thing is the other meaning",
+            "wrongAction": "picks the rat for mouse"
+          }
+        ],
+        "progression": [
+          "bat: one go-with distractor",
+          "ring: a look-alike shape",
+          "bow: two go-with distractors",
+          "mouse: three distractors including the same kind of animal"
+        ]
+      }
+    },
+    {
+      "id": "VO8",
+      "strand": "vocabulary",
+      "action": "hears a riddle, says or taps the answer",
+      "evidence": "answer matches",
+      "access": "audio stimulus",
+      "route": "add-mode",
+      "target": "picture-vocabulary",
+      "routeWhy": "di-spoken-practice:say_answer could carry it; no riddle content contract",
+      "subskillIds": [
+        "LA005-02-I"
+      ],
+      "subskillNumbers": [
+        130
+      ]
+    },
+    {
+      "id": "VO9",
+      "strand": "vocabulary",
+      "action": "matches things that go together (sock/shoe, bed/bedroom)",
+      "evidence": "pair fits the rule",
+      "access": "tap or spoken",
+      "route": "specialist",
+      "target": "picture-vocabulary:association, pair_build",
+      "routeWhy": "card and catalog only; object-to-place pairs not confirmed in the rule",
+      "subskillIds": [
+        "LA005-03-A",
+        "LA005-03-D"
+      ],
+      "subskillNumbers": [
+        131,
+        134
+      ]
+    },
+    {
+      "id": "VO10",
+      "strand": "vocabulary",
+      "action": "builds a web of things that belong to a topic and leaves out what does not",
+      "evidence": "web holds every member and no outsider",
+      "access": "tap or drag",
+      "route": "canvas-new",
+      "target": "picture-web",
+      "routeWhy": "no web display in the kit (displays.ts:20-39)",
+      "subskillIds": [
+        "LA005-03-F"
+      ],
+      "subskillNumbers": [
+        136
+      ],
+      "record": {
+        "objective": "Build a group of things that belong to one topic and leave out the things that do not.",
+        "notCredit": "Every picture dragged in; the web filled while an outsider is also in it.",
+        "misconceptions": [
+          {
+            "idea": "Anything seen near the topic belongs",
+            "wrongAction": "adds the tractor driver's lunch box to farm animals"
+          },
+          {
+            "idea": "Things that look alike go together",
+            "wrongAction": "adds a wolf to pets because it looks like the dog"
+          },
+          {
+            "idea": "The web is full when the slots are full",
+            "wrongAction": "fills the last slot with whatever is left"
+          }
+        ],
+        "progression": [
+          "Farm: three members, one far outsider",
+          "Same topic, a near outsider that looks alike",
+          "Four members, two outsiders",
+          "Topic not named: the centre is empty and the child picks which of two topic pictures fits the members"
+        ]
+      }
+    },
+    {
+      "id": "VO11",
+      "strand": "vocabulary",
+      "action": "says a whole sentence using the target words",
+      "evidence": "sentence uses both words with meaning",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "oral-sentence-studio:describe_scene, use_story_words, guided_writing_rehearsal",
+      "routeWhy": "gemini-oral-sentence-studio.ts:57-62; misses words_listed, fragment, word_missing, word_misused. The two target words are printed beside an emoji; no property-word axis (122)",
+      "subskillIds": [
+        "LA005-01-C",
+        "LA005-02-F",
+        "LA005-04-I",
+        "LA005-04-K",
+        "LA005-01-F"
+      ],
+      "subskillNumbers": [
+        119,
+        122,
+        127,
+        143,
+        145
+      ]
+    },
+    {
+      "id": "VO12",
+      "strand": "vocabulary",
+      "action": "hears an action instruction and does it on screen (two steps in order)",
+      "evidence": "both actions done in order",
+      "access": "audio stimulus, tap or drag",
+      "route": "canvas-new",
+      "target": "do-two-things",
+      "routeWhy": "spatial-scene:follow_directions gives and checks each step separately with printed step text",
+      "subskillIds": [
+        "LA003-01-A",
+        "LA005-04-C"
+      ],
+      "subskillNumbers": [
+        54,
+        140
+      ],
+      "record": {
+        "objective": "Listen to a two-step instruction once, then do both actions in the order given.",
+        "notCredit": "Both actions done in the wrong order; the second step done after hearing it again; one action done twice.",
+        "misconceptions": [
+          {
+            "idea": "The last thing heard is the thing to do",
+            "wrongAction": "does only the second action"
+          },
+          {
+            "idea": "Order does not matter",
+            "wrongAction": "does the second action first"
+          },
+          {
+            "idea": "Any object of that kind will do",
+            "wrongAction": "puts the hat on the wrong animal"
+          }
+        ],
+        "progression": [
+          "One action on one object",
+          "Two actions on two different objects",
+          "Two actions where the order changes the result (open the box, then put the ball in)",
+          "Two actions among look-alike objects (the small red cup)",
+          "Three actions"
+        ]
+      }
+    },
+    {
+      "id": "VO13",
+      "strand": "vocabulary",
+      "action": "none named",
+      "evidence": "none",
+      "access": "",
+      "route": "ambiguous",
+      "target": "",
+      "routeWhy": "\"apply vocabulary in structured activities\" lists contexts, not an action",
+      "subskillIds": [
+        "LA005-04-F"
+      ],
+      "subskillNumbers": [
+        141
+      ]
+    },
+    {
+      "id": "CO1",
+      "strand": "comprehension",
+      "action": "after a read-aloud, says or taps who and where",
+      "evidence": "answer matches the story",
+      "access": "audio stimulus",
+      "route": "specialist",
+      "target": "story-talk:who_what_where; wonder-walk story-detail",
+      "routeWhy": "gemini-story-talk.ts:74-80; wonder-walk words.ts:403-411 code key. Traits (146) and setting changes (147) are not asked",
+      "subskillIds": [
+        "LA006-01-A",
+        "LA006-01-B",
+        "LA006-04-A"
+      ],
+      "subskillNumbers": [
+        146,
+        147,
+        170
+      ]
+    },
+    {
+      "id": "CO2",
+      "strand": "comprehension",
+      "action": "orders story pictures; labels beginning, middle, end",
+      "evidence": "order matches the story",
+      "access": "tap",
+      "route": "specialist",
+      "target": "wonder-walk story-order",
+      "routeWhy": "words.ts:378-380, three events at most, no B/M/E labels. story-map:bme has labels but a printed passage",
+      "subskillIds": [
+        "LA006-03-I",
+        "LA006-01-C"
+      ],
+      "subskillNumbers": [
+        148,
+        168
+      ]
+    },
+    {
+      "id": "CO3",
+      "strand": "comprehension",
+      "action": "matches the story problem to its solution",
+      "evidence": "pair matches the story",
+      "access": "audio stimulus, tap",
+      "route": "native",
+      "target": "illustrated story world (C3)",
+      "routeWhy": "story-planner conflict_resolution is typed, Grade 2+",
+      "subskillIds": [
+        "LA006-01-D"
+      ],
+      "subskillNumbers": [
+        149
+      ]
+    },
+    {
+      "id": "CO4",
+      "strand": "comprehension",
+      "action": "joins in or predicts the repeated phrase",
+      "evidence": "phrase matches",
+      "access": "audio stimulus, spoken answer",
+      "route": "native",
+      "target": "illustrated story world (C3)",
+      "routeWhy": "decodable-reader:read_along has literal questions only",
+      "subskillIds": [
+        "LA006-01-E"
+      ],
+      "subskillNumbers": [
+        150
+      ]
+    },
+    {
+      "id": "CO5",
+      "strand": "comprehension",
+      "action": "reads a feeling or mood from an illustration",
+      "evidence": "feeling fits the picture",
+      "access": "picture stimulus",
+      "route": "native",
+      "target": "illustrated story world (C3)",
+      "routeWhy": "story-talk:feeling_check infers a feeling from audio only (covers 160); no picture stimulus",
+      "subskillIds": [
+        "LA006-02-I",
+        "LA006-01-F",
+        "LA006-02-B"
+      ],
+      "subskillNumbers": [
+        151,
+        154,
+        160
+      ]
+    },
+    {
+      "id": "CO6",
+      "strand": "comprehension",
+      "action": "predicts what happens next before the end",
+      "evidence": "prediction fits the story so far",
+      "access": "audio stimulus",
+      "route": "native",
+      "target": "illustrated story world (C3)",
+      "routeWhy": "no predict mode in the literacy catalog",
+      "subskillIds": [
+        "LA006-01-H",
+        "LA006-02-C"
+      ],
+      "subskillNumbers": [
+        152,
+        155
+      ]
+    },
+    {
+      "id": "CO7",
+      "strand": "comprehension",
+      "action": "says why a character did something",
+      "evidence": "cause matches the story",
+      "access": "audio stimulus, spoken answer",
+      "route": "specialist",
+      "target": "story-talk:why_because",
+      "routeWhy": "gemini-story-talk.ts:91-97",
+      "subskillIds": [
+        "LA006-02-D",
+        "LA006-02-F"
+      ],
+      "subskillNumbers": [
+        156,
+        158
+      ]
+    },
+    {
+      "id": "CO8",
+      "strand": "comprehension",
+      "action": "tells stated details from inferred ones",
+      "evidence": "none computable at K",
+      "access": "",
+      "route": "ambiguous",
+      "target": "",
+      "routeWhy": "no primitive has it and the distinction is above K reach; curriculum question",
+      "subskillIds": [
+        "LA006-02-H"
+      ],
+      "subskillNumbers": [
+        159
+      ]
+    },
+    {
+      "id": "CO9",
+      "strand": "comprehension",
+      "action": "after a read-aloud, picks the main topic from pictured choices",
+      "evidence": "first tap is the topic",
+      "access": "audio stimulus, tap",
+      "route": "native",
+      "target": "illustrated story world (C3)",
+      "routeWhy": "media-player:listen_and_look is eliminate-until-correct; decodable-reader:main_idea makes the child decode the story",
+      "subskillIds": [
+        "LA006-03-A",
+        "LA006-03-B"
+      ],
+      "subskillNumbers": [
+        162,
+        163
+      ]
+    },
+    {
+      "id": "CO10",
+      "strand": "comprehension",
+      "action": "sorts story cards into main idea and details; fills a web",
+      "evidence": "main idea in the centre, details around",
+      "access": "tap or drag",
+      "route": "native",
+      "target": "illustrated story world (C3)",
+      "routeWhy": "needs the story first; practice-studio categorize is tagged emerging reader",
+      "subskillIds": [
+        "LA006-03-D",
+        "LA006-03-E",
+        "LA006-03-H"
+      ],
+      "subskillNumbers": [
+        164,
+        165,
+        167
+      ]
+    },
+    {
+      "id": "CO11",
+      "strand": "comprehension",
+      "action": "matches characters and settings across two stories; says how they are alike and different; places facts in a Venn",
+      "evidence": "taps checked; spoken comparison names both stories",
+      "access": "audio stimulus",
+      "route": "specialist",
+      "target": "story-bridge: match_character, match_setting, say_alike, say_different, venn_place, sequence_two, main_idea_compare",
+      "routeWhy": "gemini-story-bridge.ts:24-90; storyBridge.card.ts:33-48. Browser and mic sitting still owed",
+      "subskillIds": [
+        "LA006-03-J",
+        "LA006-04-B",
+        "LA006-04-C",
+        "LA006-04-D",
+        "LA006-04-E",
+        "LA006-04-F",
+        "LA006-04-H"
+      ],
+      "subskillNumbers": [
+        169,
+        171,
+        172,
+        173,
+        174,
+        175,
+        177
+      ]
+    },
+    {
+      "id": "CO12",
+      "strand": "comprehension",
+      "action": "links a story moment to their own life",
+      "evidence": "names a moment and a connection",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "story-ribbon:story_to_experience",
+      "routeWhy": "storyRibbon.card.ts:16,32",
+      "subskillIds": [
+        "LA006-02-E"
+      ],
+      "subskillNumbers": [
+        157
+      ]
+    },
+    {
+      "id": "CO13",
+      "strand": "comprehension",
+      "action": "acts a story out with movement or puppets",
+      "evidence": "movement",
+      "access": "body",
+      "route": "not-screen",
+      "target": "",
+      "routeWhy": "not observable",
+      "subskillIds": [
+        "LA006-03-F"
+      ],
+      "subskillNumbers": [
+        166
+      ]
+    },
+    {
+      "id": "SP2",
+      "strand": "speaking",
+      "action": "asks a question to get help or more information",
+      "evidence": "a real question that fits the situation",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "oral-sentence-studio:ask_question",
+      "routeWhy": "H2 built 2026-11-10: tutor-judged open speech with no code key, one generation read per mode; user Live samples owed. (Levels restored 2026-11-10 from WORKSTREAMS row 22 after the main session rebuilt this file over the handoff session's edit; that session's own routeWhy wording was lost.)",
+      "subskillIds": [
+        "LA003-01-D",
+        "LA003-01-J",
+        "LA003-02-G"
+      ],
+      "subskillNumbers": [
+        55,
+        58,
+        62
+      ]
+    },
+    {
+      "id": "SP3",
+      "strand": "speaking",
+      "action": "after listening, recalls details",
+      "evidence": "answers match",
+      "access": "audio stimulus, spoken answer",
+      "route": "specialist",
+      "target": "decodable-reader:read_along",
+      "routeWhy": "gemini-decodable-reader.ts:433 three one-word answers, not one free recall",
+      "subskillIds": [
+        "LA003-01-E"
+      ],
+      "subskillNumbers": [
+        56
+      ]
+    },
+    {
+      "id": "SP4",
+      "strand": "speaking",
+      "action": "agrees or disagrees and gives a reason",
+      "evidence": "position plus a reason",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "oral-sentence-studio:say_why",
+      "routeWhy": "H2 built 2026-11-10: tutor-judged open speech with no code key, one generation read per mode; user Live samples owed. (Levels restored 2026-11-10 from WORKSTREAMS row 22 after the main session rebuilt this file over the handoff session's edit; that session's own routeWhy wording was lost.)",
+      "subskillIds": [
+        "LA003-01-F"
+      ],
+      "subskillNumbers": [
+        57
+      ]
+    },
+    {
+      "id": "SP5",
+      "strand": "speaking",
+      "action": "describes a scene in a whole sentence",
+      "evidence": "sentence is whole and fits",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "oral-sentence-studio:describe_scene",
+      "routeWhy": "as VO11",
+      "subskillIds": [
+        "LA003-02-C"
+      ],
+      "subskillNumbers": [
+        60
+      ]
+    },
+    {
+      "id": "SP6",
+      "strand": "speaking",
+      "action": "retells a heard story, or tells their own, in order with first, next, last",
+      "evidence": "events in order, connected",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "story-ribbon:listen_retell, tell_own",
+      "routeWhy": "H2 built 2026-11-10: tutor-judged open speech with no code key, one generation read per mode; user Live samples owed. (Levels restored 2026-11-10 from WORKSTREAMS row 22 after the main session rebuilt this file over the handoff session's edit; that session's own routeWhy wording was lost.)",
+      "subskillIds": [
+        "LA007-01-A",
+        "LA003-02-E",
+        "LA007-01-B",
+        "LA007-01-H"
+      ],
+      "subskillNumbers": [
+        61,
+        186,
+        187,
+        189
+      ]
+    },
+    {
+      "id": "SP7",
+      "strand": "speaking",
+      "action": "speaks audibly to a class; gives a two-minute talk",
+      "evidence": "audibility, duration",
+      "access": "classroom",
+      "route": "not-screen",
+      "target": "",
+      "routeWhy": "no audibility judge",
+      "subskillIds": [
+        "LA003-02-B",
+        "LA003-02-H"
+      ],
+      "subskillNumbers": [
+        59,
+        63
+      ]
+    },
+    {
+      "id": "SP8",
+      "strand": "speaking",
+      "action": "says what they like about a story and why; answers a what-if",
+      "evidence": "opinion plus a reason",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "oral-sentence-studio:say_why",
+      "routeWhy": "H2 built 2026-11-10: tutor-judged open speech with no code key, one generation read per mode; user Live samples owed. (Levels restored 2026-11-10 from WORKSTREAMS row 22 after the main session rebuilt this file over the handoff session's edit; that session's own routeWhy wording was lost.)",
+      "subskillIds": [
+        "LA006-04-G",
+        "LA006-04-I",
+        "LA006-02-J"
+      ],
+      "subskillNumbers": [
+        161,
+        176,
+        178
+      ]
+    },
+    {
+      "id": "CR2",
+      "strand": "creative",
+      "action": "draws a character and describes two traits",
+      "evidence": "drawing plus two said traits",
+      "access": "drawing",
+      "route": "none",
+      "target": "",
+      "routeWhy": "no draw surface in literacy; character_setting is typed, Grade 2+",
+      "subskillIds": [
+        "LA007-01-D"
+      ],
+      "subskillNumbers": [
+        188
+      ]
+    },
+    {
+      "id": "CR3",
+      "strand": "creative",
+      "action": "makes up lines for two characters; copies a character voice",
+      "evidence": "two turns of dialogue",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "oral-sentence-studio:two_voices",
+      "routeWhy": "H2 built 2026-11-10: tutor-judged open speech with no code key, one generation read per mode; user Live samples owed. (Levels restored 2026-11-10 from WORKSTREAMS row 22 after the main session rebuilt this file over the handoff session's edit; that session's own routeWhy wording was lost.)",
+      "subskillIds": [
+        "LA007-02-E",
+        "LA007-02-B"
+      ],
+      "subskillNumbers": [
+        190,
+        191
+      ]
+    }
+  ],
+  "canvases": [
+    {
+      "rank": 1,
+      "canvas": "print-page",
+      "families": [
+        "PR1",
+        "PR2"
+      ],
+      "cost": "new program",
+      "subskillNumbers": [
+        43,
+        44,
+        45
+      ]
+    },
+    {
+      "rank": 2,
+      "canvas": "picture-chain",
+      "families": [
+        "VO5"
+      ],
+      "cost": "new program",
+      "subskillNumbers": [
+        124,
+        138
+      ],
+      "built": "11-14",
+      "promoted": "11-14"
+    },
+    {
+      "rank": 3,
+      "canvas": "feeling-faces",
+      "families": [
+        "VO4"
+      ],
+      "cost": "new program",
+      "subskillNumbers": [
+        123,
+        153
+      ],
+      "built": "11-14"
+    },
+    {
+      "rank": 4,
+      "canvas": "treasure-map",
+      "families": [
+        "GR14"
+      ],
+      "cost": "new program",
+      "subskillNumbers": [
+        105,
+        106
+      ],
+      "built": "11-14",
+      "promoted": "11-14"
+    },
+    {
+      "rank": 5,
+      "canvas": "do-two-things",
+      "families": [
+        "VO12"
+      ],
+      "cost": "new program",
+      "subskillNumbers": [
+        54,
+        140
+      ],
+      "built": "11-14"
+    },
+    {
+      "rank": 6,
+      "canvas": "picture-web",
+      "families": [
+        "VO10"
+      ],
+      "cost": "new program",
+      "subskillNumbers": [
+        136
+      ],
+      "built": "11-14"
+    },
+    {
+      "rank": 7,
+      "canvas": "two-meanings",
+      "families": [
+        "VO7"
+      ],
+      "cost": "new program",
+      "subskillNumbers": [
+        128
+      ],
+      "built": "11-14"
+    }
+  ],
+  "convergence": [
+    {
+      "id": "C1",
+      "strand": "K sentence building (Grammar: Parts of Speech, Sentence Structure)",
+      "families": [
+        "GR2",
+        "GR3",
+        "GR4",
+        "GR5",
+        "GR6",
+        "GR7"
+      ],
+      "signals": [
+        "open value space: cards are words from the library with pictures",
+        "voice and audio: a non-reader needs every card tappable to hear, and says the sentence",
+        "levers: fewer cards, a model sentence",
+        "frequency: 14 subskills",
+        "one world, six families"
+      ],
+      "target": "BUILT 2026-11-10: wonder-walk mode `sentence` (order by sentence, fills, part)",
+      "executor": "/agent-primitive",
+      "alternative": "give sentence-builder pictures, per-tile audio and a K rung (/eval-fix, atlas work item k-sentence-builder)",
+      "acceptance": [
+        "\"Dog runs\" from two picture cards",
+        "\"Cat drinks milk\" from three",
+        "choose ? for \"Can I play\"",
+        "add \"big\" to \"The cat sleeps\"",
+        "join two pictures with \"and\""
+      ],
+      "canvasesAbsorbed": [],
+      "subskillNumbers": [
+        65,
+        69,
+        71,
+        72,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        99,
+        142
+      ]
+    },
+    {
+      "id": "C2",
+      "strand": "K spoken grammar choice with a picture (articles, pronouns, verb forms, tense)",
+      "families": [
+        "GR8",
+        "GR9",
+        "GR15",
+        "GR16",
+        "GR1b"
+      ],
+      "signals": [
+        "open value space: frames over library nouns and actions",
+        "voice: the answer is one spoken word in a heard sentence",
+        "named misses: said \"a\" for \"an\", said \"he\" for \"she\"",
+        "frequency: 20 subskills"
+      ],
+      "target": "di-spoken-practice gains code-built frames (a/an/the, he/she/his/her/their, will, is/are + -ing, today/yesterday), with the word library gaining the grammatical facts they need",
+      "executor": "/add-eval-modes, /add-word-space",
+      "alternative": null,
+      "acceptance": [
+        "picture of an apple: \"I see ___ apple\" -> an",
+        "picture of a girl running: \"___ is running\" -> she",
+        "\"Tomorrow the dog ___ run\" -> will",
+        "run/ran: which one is yesterday"
+      ],
+      "canvasesAbsorbed": [],
+      "subskillNumbers": [
+        66,
+        67,
+        85,
+        86,
+        89,
+        91,
+        93,
+        95,
+        96,
+        97,
+        98,
+        107,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116
+      ]
+    },
+    {
+      "id": "C3",
+      "strand": "Illustrated read-aloud story (Reading Comprehension: Story Elements, Inference, Main Idea)",
+      "families": [
+        "CO3",
+        "CO4",
+        "CO5",
+        "CO6",
+        "CO9",
+        "CO10",
+        "CO2"
+      ],
+      "signals": [
+        "audio: the story is read aloud",
+        "open value space: a new story per lesson",
+        "levers: reread a page, point at the picture",
+        "frequency: 14 subskills",
+        "one world, seven families"
+      ],
+      "target": "the wonder-walk story world gains four-event stories, beginning/middle/end labels, and answer conditions for problem-solution, what-next, main topic and feeling-from-picture",
+      "executor": "/agent-primitive",
+      "alternative": "story-talk gains pictures and a card and boss (it is on the legacy script runner)",
+      "acceptance": [
+        "three pictured choices for the main topic, first tap scored",
+        "stop before the last page: tap what happens next",
+        "match the problem picture to its fix",
+        "tap the face the character has on this page"
+      ],
+      "canvasesAbsorbed": [],
+      "subskillNumbers": [
+        148,
+        149,
+        150,
+        151,
+        152,
+        154,
+        155,
+        160,
+        162,
+        163,
+        164,
+        165,
+        167,
+        168
+      ]
+    },
+    {
+      "id": "C4",
+      "strand": "Open speech (Speaking and Listening, Creative Expression, story preferences)",
+      "families": [
+        "SP2",
+        "SP4",
+        "SP6",
+        "SP8",
+        "CR3"
+      ],
+      "signals": [
+        "voice: the answer is free speech",
+        "named misses: a statement where a question was asked, an opinion with no reason",
+        "frequency: 13 subskills"
+      ],
+      "target": "oral-sentence-studio gains ask-a-question and say-why modes; story-ribbon gains listen-then-retell and tell-your-own",
+      "executor": "/add-eval-modes",
+      "alternative": null,
+      "acceptance": [
+        "a picture of a locked box: the child asks a question about it",
+        "\"I like the fox because ...\"",
+        "hear a three-event story, retell it with first, next, last"
+      ],
+      "canvasesAbsorbed": [],
+      "subskillNumbers": [
+        55,
+        57,
+        58,
+        61,
+        62,
+        161,
+        176,
+        178,
+        186,
+        187,
+        189,
+        190,
+        191
+      ]
+    }
+  ]
+}
