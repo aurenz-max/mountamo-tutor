@@ -1,0 +1,2362 @@
+{
+  "scope": "social-studies-k",
+  "subject": "SOCIAL_STUDIES",
+  "grade": "K",
+  "auditedAt": "2026-11-11",
+  "snapshotSha256": "bd1905d82fe439cf98c724415649bd67f4a06a8199f44b2e4cd740cc9c2739ba",
+  "method": "Main session wrote action, evidence and access for all 159 subskills into 23 families and routed them from the live catalog, the canvas specs and the agent kit; one read-only agent read the generators of 11 candidate specialists (paths and lines in routeWhy). Level 2 rests on a generator read or a passing canvas-check with screenshots read. No generation, no play. No SS-K panel existed to carry over.",
+  "modelSpendUsd": 0,
+  "subskills": [
+    {
+      "id": "SS001-01-A",
+      "unit": "Civics and Government",
+      "skill": "SS001-01 Rules and Responsibilities",
+      "text": "Follow basic 3-step classroom routines independently (entering, storing belongings, starting assigned task)",
+      "family": "F03",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-time-sequencer.ts: before-after floored to K (L41-45), match-time-of-day (L35-39), sequence-events; intent injected as THIS ACTIVITY'S SPECIFIC FOCUS (L1433-1439)"
+    },
+    {
+      "id": "SS001-01-B",
+      "unit": "Civics and Government",
+      "skill": "SS001-01 Rules and Responsibilities",
+      "text": "Identify and demonstrate proper care of shared classroom materials and spaces",
+      "family": "F11",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/care-for-it: canvas-check 5/5 both ways (classroom caps and put-away, classroom water, park recycling vs trash, empty house, Grandma reading); rest, proof and miss screenshots read."
+    },
+    {
+      "id": "SS001-01-C",
+      "unit": "Civics and Government",
+      "skill": "SS001-01 Rules and Responsibilities",
+      "text": "Sort safe and unsafe behaviors using picture scenarios in different settings (home, school, community)",
+      "family": "F01",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626)"
+    },
+    {
+      "id": "SS001-01-D",
+      "unit": "Civics and Government",
+      "skill": "SS001-01 Rules and Responsibilities",
+      "text": "Explain the purpose of 3-4 essential rules in different settings (home, school, playground)",
+      "family": "F10",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family: the screen form is choosing the reason. Same knowledge-check K read as F09. A spoken reason (oral-sentence-studio say_why) refuses factual claims, so it does not serve these."
+    },
+    {
+      "id": "SS001-01-E",
+      "unit": "Civics and Government",
+      "skill": "SS001-01 Rules and Responsibilities",
+      "text": "Identify personal responsibilities and their importance at home and school through visual representations",
+      "family": "F11",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/care-for-it: canvas-check 5/5 both ways (classroom caps and put-away, classroom water, park recycling vs trash, empty house, Grandma reading); rest, proof and miss screenshots read."
+    },
+    {
+      "id": "SS001-01-F",
+      "unit": "Civics and Government",
+      "skill": "SS001-01 Rules and Responsibilities",
+      "text": "Demonstrate respectful communication skills using \"I-messages\" and appropriate group entry strategies",
+      "family": "F16",
+      "route": "native",
+      "level": 0,
+      "levelWhy": "oral-sentence-studio (catalog literacy.ts) has a scene and one judged spoken sentence; no social-conflict task. story-talk \"How did they feel?\" names a feeling but does not produce an I-message."
+    },
+    {
+      "id": "SS001-01-G",
+      "unit": "Civics and Government",
+      "skill": "SS001-01 Rules and Responsibilities",
+      "text": "Recognize authority figures' roles and responsibilities in maintaining community safety and order",
+      "family": "F09",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-"
+    },
+    {
+      "id": "SS001-01-H",
+      "unit": "Civics and Government",
+      "skill": "SS001-01 Rules and Responsibilities",
+      "text": "Apply basic conflict resolution strategies through guided role-play and puppet scenarios",
+      "family": "F16",
+      "route": "native",
+      "level": 0,
+      "levelWhy": "oral-sentence-studio (catalog literacy.ts) has a scene and one judged spoken sentence; no social-conflict task. story-talk \"How did they feel?\" names a feeling but does not produce an I-message."
+    },
+    {
+      "id": "SS001-01-I",
+      "unit": "Civics and Government",
+      "skill": "SS001-01 Rules and Responsibilities",
+      "text": "Connect actions to consequences through real-world scenarios and collaborative discussion",
+      "family": "F10",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family: the screen form is choosing the reason. Same knowledge-check K read as F09. A spoken reason (oral-sentence-studio say_why) refuses factual claims, so it does not serve these."
+    },
+    {
+      "id": "SS001-01-J",
+      "unit": "Civics and Government",
+      "skill": "SS001-01 Rules and Responsibilities",
+      "text": "Participate in creating and following simple class agreements through group consensus",
+      "family": "F23",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "Participation with peers in a classroom (pledge, discussion, town meeting, crafts, role-play): not observable on a screen."
+    },
+    {
+      "id": "SS001-02-A",
+      "unit": "Civics and Government",
+      "skill": "SS001-02 Citizenship",
+      "text": "Demonstrate basic classroom citizenship behaviors (sharing materials, following routines, listening quietly)",
+      "family": "F11",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/care-for-it: canvas-check 5/5 both ways (classroom caps and put-away, classroom water, park recycling vs trash, empty house, Grandma reading); rest, proof and miss screenshots read."
+    },
+    {
+      "id": "SS001-02-B",
+      "unit": "Civics and Government",
+      "skill": "SS001-02 Citizenship",
+      "text": "Identify and explain the roles of common community helpers (police, firefighters, teachers, etc.)",
+      "family": "F09",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-"
+    },
+    {
+      "id": "SS001-02-C",
+      "unit": "Civics and Government",
+      "skill": "SS001-02 Citizenship",
+      "text": "Recognize and explain the meaning of basic American symbols (flag, Statue of Liberty, state symbols)",
+      "family": "F09",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-"
+    },
+    {
+      "id": "SS001-02-D",
+      "unit": "Civics and Government",
+      "skill": "SS001-02 Citizenship",
+      "text": "Demonstrate appropriate participation in patriotic activities (Pledge of Allegiance, songs, ceremonies)",
+      "family": "F23",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "Participation with peers in a classroom (pledge, discussion, town meeting, crafts, role-play): not observable on a screen."
+    },
+    {
+      "id": "SS001-02-E",
+      "unit": "Civics and Government",
+      "skill": "SS001-02 Citizenship",
+      "text": "Practice classroom democracy through voting and job responsibilities",
+      "family": "F17",
+      "route": "canvas-new",
+      "level": 3,
+      "levelWhy": "USER PLAY 11-14: approved, promoted to the lesson library. qa/canvas/specs/class-vote: canvas-check 4/4 both ways (2-choice vote into a picture graph; 3 choices with the fewest votes drawn biggest; a tie; fair swing turn"
+    },
+    {
+      "id": "SS001-02-F",
+      "unit": "Civics and Government",
+      "skill": "SS001-02 Citizenship",
+      "text": "Apply conflict resolution strategies using \"I\" statements and active listening",
+      "family": "F16",
+      "route": "native",
+      "level": 0,
+      "levelWhy": "oral-sentence-studio (catalog literacy.ts) has a scene and one judged spoken sentence; no social-conflict task. story-talk \"How did they feel?\" names a feeling but does not produce an I-message."
+    },
+    {
+      "id": "SS001-02-G",
+      "unit": "Civics and Government",
+      "skill": "SS001-02 Citizenship",
+      "text": "Demonstrate environmental and community stewardship (recycling, conservation, helping others)",
+      "family": "F11",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/care-for-it: canvas-check 5/5 both ways (classroom caps and put-away, classroom water, park recycling vs trash, empty house, Grandma reading); rest, proof and miss screenshots read."
+    },
+    {
+      "id": "SS001-02-H",
+      "unit": "Civics and Government",
+      "skill": "SS001-02 Citizenship",
+      "text": "Create and interpret simple maps of classroom and school community",
+      "family": "F07",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/map-maker: canvas-check 4/4 both ways (classroom 3 things, classroom 5 with two chairs, town block, read a map to hide the ball); screenshots read. map-explorer has no make-a-map task and no legend (mapMo"
+    },
+    {
+      "id": "SS001-02-I",
+      "unit": "Civics and Government",
+      "skill": "SS001-02 Citizenship",
+      "text": "Identify and respond appropriately to safety signs and emergency procedures",
+      "family": "F20",
+      "route": "canvas-new",
+      "level": 0,
+      "levelWhy": "Nothing walks a character past signs."
+    },
+    {
+      "id": "SS001-03-A",
+      "unit": "Civics and Government",
+      "skill": "SS001-03 Government",
+      "text": "Identify the American flag and demonstrate appropriate behavior during the Pledge of Allegiance",
+      "family": "F09",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-"
+    },
+    {
+      "id": "SS001-03-B",
+      "unit": "Civics and Government",
+      "skill": "SS001-03 Government",
+      "text": "Identify and locate basic government buildings in their community (city hall, post office, library)",
+      "family": "F06",
+      "route": "add-mode",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/primitives/visual-primitives/history/map/mapModel.ts: PLACE_KINDS (L30-32) has school, park, library, fire station, post office, police station, hospital (no city hall); tasks are fi"
+    },
+    {
+      "id": "SS001-03-C",
+      "unit": "Civics and Government",
+      "skill": "SS001-03 Government",
+      "text": "Match community helpers with their government roles and explain their basic duties",
+      "family": "F02",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/core/gemini-fast-fact.ts: one cue, pick its partner; K options must be a single emoji (L853-856); Gemini writes correctAnswer; nobody reads the options aloud (L847-851). Help"
+    },
+    {
+      "id": "SS001-03-D",
+      "unit": "Civics and Government",
+      "skill": "SS001-03 Government",
+      "text": "Distinguish between classroom rules and community laws using real-world examples",
+      "family": "F01",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626)"
+    },
+    {
+      "id": "SS001-03-E",
+      "unit": "Civics and Government",
+      "skill": "SS001-03 Government",
+      "text": "Participate in classroom voting activities and explain why voting is important",
+      "family": "F17",
+      "route": "canvas-new",
+      "level": 3,
+      "levelWhy": "USER PLAY 11-14: approved, promoted to the lesson library. qa/canvas/specs/class-vote: canvas-check 4/4 both ways (2-choice vote into a picture graph; 3 choices with the fewest votes drawn biggest; a tie; fair swing turn"
+    },
+    {
+      "id": "SS001-03-F",
+      "unit": "Civics and Government",
+      "skill": "SS001-03 Government",
+      "text": "Identify the three main community leaders (mayor, governor, president) and their basic roles",
+      "family": "F09",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-"
+    },
+    {
+      "id": "SS001-03-G",
+      "unit": "Civics and Government",
+      "skill": "SS001-03 Government",
+      "text": "Explain how governments help meet community needs through services and buildings",
+      "family": "F10",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family: the screen form is choosing the reason. Same knowledge-check K read as F09. A spoken reason (oral-sentence-studio say_why) refuses factual claims, so it does not serve these."
+    },
+    {
+      "id": "SS001-03-H",
+      "unit": "Civics and Government",
+      "skill": "SS001-03 Government",
+      "text": "Demonstrate ways families can participate in community government (voting, meetings, events)",
+      "family": "F23",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "Participation with peers in a classroom (pledge, discussion, town meeting, crafts, role-play): not observable on a screen."
+    },
+    {
+      "id": "SS001-03-I",
+      "unit": "Civics and Government",
+      "skill": "SS001-03 Government",
+      "text": "Create a simple visual representation showing how taxes help pay for community services",
+      "family": "F10",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family: the screen form is choosing the reason. Same knowledge-check K read as F09. A spoken reason (oral-sentence-studio say_why) refuses factual claims, so it does not serve these."
+    },
+    {
+      "id": "SS001-04-A",
+      "unit": "Civics and Government",
+      "skill": "SS001-04 Local Governance",
+      "text": "Identify common public places in the community (library, park, school)",
+      "family": "F09",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-"
+    },
+    {
+      "id": "SS001-04-B",
+      "unit": "Civics and Government",
+      "skill": "SS001-04 Local Governance",
+      "text": "Match community helpers to their workplace locations",
+      "family": "F02",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/core/gemini-fast-fact.ts: one cue, pick its partner; K options must be a single emoji (L853-856); Gemini writes correctAnswer; nobody reads the options aloud (L847-851). Help"
+    },
+    {
+      "id": "SS001-04-C",
+      "unit": "Civics and Government",
+      "skill": "SS001-04 Local Governance",
+      "text": "Explain how public spaces help people in the community",
+      "family": "F10",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family: the screen form is choosing the reason. Same knowledge-check K read as F09. A spoken reason (oral-sentence-studio say_why) refuses factual claims, so it does not serve these."
+    },
+    {
+      "id": "SS001-04-D",
+      "unit": "Civics and Government",
+      "skill": "SS001-04 Local Governance",
+      "text": "Sort community services into basic categories (safety, education, recreation)",
+      "family": "F01",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626)"
+    },
+    {
+      "id": "SS001-04-E",
+      "unit": "Civics and Government",
+      "skill": "SS001-04 Local Governance",
+      "text": "Create simple maps showing locations of local public services",
+      "family": "F07",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/map-maker: canvas-check 4/4 both ways (classroom 3 things, classroom 5 with two chairs, town block, read a map to hide the ball); screenshots read. map-explorer has no make-a-map task and no legend (mapMo"
+    },
+    {
+      "id": "SS001-04-F",
+      "unit": "Civics and Government",
+      "skill": "SS001-04 Local Governance",
+      "text": "Build and describe a model of a public space using blocks",
+      "family": "F18",
+      "route": "specialist",
+      "level": 0,
+      "levelWhy": "No park or library scene; kitten-shade is practice-only and cannot be picked (gemini-open-builder.ts L211)."
+    },
+    {
+      "id": "SS001-04-G",
+      "unit": "Civics and Government",
+      "skill": "SS001-04 Local Governance",
+      "text": "Participate in group discussions about community improvements",
+      "family": "F23",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "Participation with peers in a classroom (pledge, discussion, town meeting, crafts, role-play): not observable on a screen."
+    },
+    {
+      "id": "SS001-04-H",
+      "unit": "Civics and Government",
+      "skill": "SS001-04 Local Governance",
+      "text": "Role-play a simple town meeting with assigned community roles",
+      "family": "F23",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "Participation with peers in a classroom (pledge, discussion, town meeting, crafts, role-play): not observable on a screen."
+    },
+    {
+      "id": "SS001-05-A",
+      "unit": "Civics and Government",
+      "skill": "SS001-05 Community Problem-Solving",
+      "text": "Identify common community problems in familiar settings (classroom, playground, neighborhood)",
+      "family": "F11",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/care-for-it: canvas-check 5/5 both ways (classroom caps and put-away, classroom water, park recycling vs trash, empty house, Grandma reading); rest, proof and miss screenshots read."
+    },
+    {
+      "id": "SS001-05-B",
+      "unit": "Civics and Government",
+      "skill": "SS001-05 Community Problem-Solving",
+      "text": "Match community helpers to the problems they help solve (e.g., firefighter-fire, doctor-illness)",
+      "family": "F02",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/core/gemini-fast-fact.ts: one cue, pick its partner; K options must be a single emoji (L853-856); Gemini writes correctAnswer; nobody reads the options aloud (L847-851). Help"
+    },
+    {
+      "id": "SS001-05-C",
+      "unit": "Civics and Government",
+      "skill": "SS001-05 Community Problem-Solving",
+      "text": "Sort and categorize tools used by different community helpers",
+      "family": "F02",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/core/gemini-fast-fact.ts: one cue, pick its partner; K options must be a single emoji (L853-856); Gemini writes correctAnswer; nobody reads the options aloud (L847-851). Help"
+    },
+    {
+      "id": "SS001-05-D",
+      "unit": "Civics and Government",
+      "skill": "SS001-05 Community Problem-Solving",
+      "text": "Identify basic conflict resolution vocabulary (share, take turns, apologize, listen)",
+      "family": "F16",
+      "route": "native",
+      "level": 0,
+      "levelWhy": "oral-sentence-studio (catalog literacy.ts) has a scene and one judged spoken sentence; no social-conflict task. story-talk \"How did they feel?\" names a feeling but does not produce an I-message."
+    },
+    {
+      "id": "SS001-05-E",
+      "unit": "Civics and Government",
+      "skill": "SS001-05 Community Problem-Solving",
+      "text": "Use \"I feel\" statements to express needs in conflict situations",
+      "family": "F16",
+      "route": "native",
+      "level": 0,
+      "levelWhy": "oral-sentence-studio (catalog literacy.ts) has a scene and one judged spoken sentence; no social-conflict task. story-talk \"How did they feel?\" names a feeling but does not produce an I-message."
+    },
+    {
+      "id": "SS001-05-F",
+      "unit": "Civics and Government",
+      "skill": "SS001-05 Community Problem-Solving",
+      "text": "Practice active listening skills during peer conversations",
+      "family": "F16",
+      "route": "native",
+      "level": 0,
+      "levelWhy": "oral-sentence-studio (catalog literacy.ts) has a scene and one judged spoken sentence; no social-conflict task. story-talk \"How did they feel?\" names a feeling but does not produce an I-message."
+    },
+    {
+      "id": "SS001-05-G",
+      "unit": "Civics and Government",
+      "skill": "SS001-05 Community Problem-Solving",
+      "text": "Participate in simple peer mediation scenarios with teacher guidance",
+      "family": "F16",
+      "route": "native",
+      "level": 0,
+      "levelWhy": "oral-sentence-studio (catalog literacy.ts) has a scene and one judged spoken sentence; no social-conflict task. story-talk \"How did they feel?\" names a feeling but does not produce an I-message."
+    },
+    {
+      "id": "SS001-05-H",
+      "unit": "Civics and Government",
+      "skill": "SS001-05 Community Problem-Solving",
+      "text": "Create simple solutions for classroom problems (making rules, sharing schedules)",
+      "family": "F17",
+      "route": "canvas-new",
+      "level": 3,
+      "levelWhy": "USER PLAY 11-14: approved, promoted to the lesson library. qa/canvas/specs/class-vote: canvas-check 4/4 both ways (2-choice vote into a picture graph; 3 choices with the fewest votes drawn biggest; a tie; fair swing turn"
+    },
+    {
+      "id": "SS001-05-I",
+      "unit": "Civics and Government",
+      "skill": "SS001-05 Community Problem-Solving",
+      "text": "Design basic visual aids (drawings, posters) to promote positive classroom behavior",
+      "family": "F22",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "The text names a product about the learner's own family or class (drawing, collage, poster, collection) and not what makes it correct."
+    },
+    {
+      "id": "SS001-05-J",
+      "unit": "Civics and Government",
+      "skill": "SS001-05 Community Problem-Solving",
+      "text": "Collaborate with peers to implement a simple classroom improvement project",
+      "family": "F23",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "Participation with peers in a classroom (pledge, discussion, town meeting, crafts, role-play): not observable on a screen."
+    },
+    {
+      "id": "SS002-01-A",
+      "unit": "Economics",
+      "skill": "SS002-01 Needs and Wants",
+      "text": "Sort basic items into categories of \"needs\" (survival) versus \"wants\" (nice to have) using picture cards",
+      "family": "F01",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626)"
+    },
+    {
+      "id": "SS002-01-B",
+      "unit": "Economics",
+      "skill": "SS002-01 Needs and Wants",
+      "text": "Identify and compare seasonal needs versus wants in daily life (clothing, activities, supplies)",
+      "family": "F01",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626)"
+    },
+    {
+      "id": "SS002-01-C",
+      "unit": "Economics",
+      "skill": "SS002-01 Needs and Wants",
+      "text": "Match community helpers and jobs to the basic needs they help fulfill (food, shelter, health)",
+      "family": "F02",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/core/gemini-fast-fact.ts: one cue, pick its partner; K options must be a single emoji (L853-856); Gemini writes correctAnswer; nobody reads the options aloud (L847-851). Help"
+    },
+    {
+      "id": "SS002-01-D",
+      "unit": "Economics",
+      "skill": "SS002-01 Needs and Wants",
+      "text": "Create a simple picture-based spending plan dividing resources between needs and wants",
+      "family": "F12",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/coin-basket: canvas-check 4/4 (lunch, cold day, storm kit, beach trip); screenshots read. coin-counter has no budget or choose-what-to-buy mode (catalog math.ts L3174-3237)."
+    },
+    {
+      "id": "SS002-01-E",
+      "unit": "Economics",
+      "skill": "SS002-01 Needs and Wants",
+      "text": "Demonstrate resource conservation by identifying and illustrating ways to save water, food, and energy",
+      "family": "F11",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/care-for-it: canvas-check 5/5 both ways (classroom caps and put-away, classroom water, park recycling vs trash, empty house, Grandma reading); rest, proof and miss screenshots read."
+    },
+    {
+      "id": "SS002-01-F",
+      "unit": "Economics",
+      "skill": "SS002-01 Needs and Wants",
+      "text": "Role-play shopping scenarios making choices with limited resources",
+      "family": "F12",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/coin-basket: canvas-check 4/4 (lunch, cold day, storm kit, beach trip); screenshots read. coin-counter has no budget or choose-what-to-buy mode (catalog math.ts L3174-3237)."
+    },
+    {
+      "id": "SS002-01-G",
+      "unit": "Economics",
+      "skill": "SS002-01 Needs and Wants",
+      "text": "Compare needs and wants across different families and cultures using visual aids",
+      "family": "F15",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "sorting-station takes objective-named bins (3 at K), so a same/different sort is reachable, but no generation has shown a Venn-style \"both\" bin; content is cultural facts (open value space), so not a canvas."
+    },
+    {
+      "id": "SS002-01-H",
+      "unit": "Economics",
+      "skill": "SS002-01 Needs and Wants",
+      "text": "Plan and prioritize needs versus wants for a specific event (party, trip, emergency kit) within given constraints",
+      "family": "F12",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/coin-basket: canvas-check 4/4 (lunch, cold day, storm kit, beach trip); screenshots read. coin-counter has no budget or choose-what-to-buy mode (catalog math.ts L3174-3237)."
+    },
+    {
+      "id": "SS002-01-I",
+      "unit": "Economics",
+      "skill": "SS002-01 Needs and Wants",
+      "text": "Demonstrate understanding of how sharing and trading helps communities meet everyone's needs",
+      "family": "F14",
+      "route": "canvas-new",
+      "level": 3,
+      "levelWhy": "USER PLAY 11-14: thumbs up, promoted to the lesson library. qa/canvas/specs/trade-day: canvas-check 4/4 both ways (one swap; a ring of three needing two trades; farmer, baker, fisher; a neighbour with nothing to trade is"
+    },
+    {
+      "id": "SS002-02-A",
+      "unit": "Economics",
+      "skill": "SS002-02 Goods and Services",
+      "text": "Identify basic goods (toys, food, clothes) from pictures",
+      "family": "F09",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-"
+    },
+    {
+      "id": "SS002-02-B",
+      "unit": "Economics",
+      "skill": "SS002-02 Goods and Services",
+      "text": "Identify common service providers (teacher, doctor, firefighter) from pictures",
+      "family": "F09",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-"
+    },
+    {
+      "id": "SS002-02-C",
+      "unit": "Economics",
+      "skill": "SS002-02 Goods and Services",
+      "text": "Sort items into 'goods' and 'services' categories using picture cards",
+      "family": "F01",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626)"
+    },
+    {
+      "id": "SS002-02-D",
+      "unit": "Economics",
+      "skill": "SS002-02 Goods and Services",
+      "text": "Match community helpers to their tools and workplaces",
+      "family": "F02",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/core/gemini-fast-fact.ts: one cue, pick its partner; K options must be a single emoji (L853-856); Gemini writes correctAnswer; nobody reads the options aloud (L847-851). Help"
+    },
+    {
+      "id": "SS002-02-E",
+      "unit": "Economics",
+      "skill": "SS002-02 Goods and Services",
+      "text": "Connect specific services to the goods they help create or provide",
+      "family": "F10",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family: the screen form is choosing the reason. Same knowledge-check K read as F09. A spoken reason (oral-sentence-studio say_why) refuses factual claims, so it does not serve these."
+    },
+    {
+      "id": "SS002-02-F",
+      "unit": "Economics",
+      "skill": "SS002-02 Goods and Services",
+      "text": "Role-play simple service provider scenarios using props and costumes",
+      "family": "F23",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "Participation with peers in a classroom (pledge, discussion, town meeting, crafts, role-play): not observable on a screen."
+    },
+    {
+      "id": "SS002-02-G",
+      "unit": "Economics",
+      "skill": "SS002-02 Goods and Services",
+      "text": "Identify and draw three ways people use money in the community",
+      "family": "F22",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "The text names a product about the learner's own family or class (drawing, collage, poster, collection) and not what makes it correct."
+    },
+    {
+      "id": "SS002-02-H",
+      "unit": "Economics",
+      "skill": "SS002-02 Goods and Services",
+      "text": "Create and operate a basic classroom marketplace with both goods and services",
+      "family": "F12",
+      "route": "canvas-new",
+      "level": 1,
+      "levelWhy": "Goods and services in one marketplace: needs a coin-basket problem mixing a haircut or a bus ride with goods."
+    },
+    {
+      "id": "SS002-03-A",
+      "unit": "Economics",
+      "skill": "SS002-03 Marketplace and Trade",
+      "text": "Role-play making a product (e.g., paper bracelets) and trading with peers",
+      "family": "F14",
+      "route": "canvas-new",
+      "level": 3,
+      "levelWhy": "USER PLAY 11-14: thumbs up, promoted to the lesson library. qa/canvas/specs/trade-day: canvas-check 4/4 both ways (one swap; a ring of three needing two trades; farmer, baker, fisher; a neighbour with nothing to trade is"
+    },
+    {
+      "id": "SS002-03-B",
+      "unit": "Economics",
+      "skill": "SS002-03 Marketplace and Trade",
+      "text": "Sort pictures of producers (farmers, bakers) and consumers (shoppers, families)",
+      "family": "F01",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626)"
+    },
+    {
+      "id": "SS002-03-C",
+      "unit": "Economics",
+      "skill": "SS002-03 Marketplace and Trade",
+      "text": "Create a classroom 'business' to sell handmade goods using play money",
+      "family": "F14",
+      "route": "canvas-new",
+      "level": 3,
+      "levelWhy": "USER PLAY 11-14: thumbs up, promoted to the lesson library. qa/canvas/specs/trade-day: canvas-check 4/4 both ways (one swap; a ring of three needing two trades; farmer, baker, fisher; a neighbour with nothing to trade is"
+    },
+    {
+      "id": "SS002-03-D",
+      "unit": "Economics",
+      "skill": "SS002-03 Marketplace and Trade",
+      "text": "Discuss why producers need consumers and vice versa using simple scenarios",
+      "family": "F10",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family: the screen form is choosing the reason. Same knowledge-check K read as F09. A spoken reason (oral-sentence-studio say_why) refuses factual claims, so it does not serve these."
+    },
+    {
+      "id": "SS002-03-E",
+      "unit": "Economics",
+      "skill": "SS002-03 Marketplace and Trade",
+      "text": "Collaborate to create a class business plan (e.g., product name, roles)",
+      "family": "F23",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "Participation with peers in a classroom (pledge, discussion, town meeting, crafts, role-play): not observable on a screen."
+    },
+    {
+      "id": "SS002-03-F",
+      "unit": "Economics",
+      "skill": "SS002-03 Marketplace and Trade",
+      "text": "Use play money to 'pay' peers for helping with a classroom task",
+      "family": "F12",
+      "route": "canvas-new",
+      "level": 1,
+      "levelWhy": "Paying a helper for a task is a service bought, not a good: needs a coin-basket problem with a helper on the shelf."
+    },
+    {
+      "id": "SS002-03-G",
+      "unit": "Economics",
+      "skill": "SS002-03 Marketplace and Trade",
+      "text": "Use play money to purchase goods in a classroom store setting",
+      "family": "F12",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/coin-basket: canvas-check 4/4 (lunch, cold day, storm kit, beach trip); screenshots read. coin-counter has no budget or choose-what-to-buy mode (catalog math.ts L3174-3237)."
+    },
+    {
+      "id": "SS002-03-H",
+      "unit": "Economics",
+      "skill": "SS002-03 Marketplace and Trade",
+      "text": "Sort items into 'goods we make' (crafts) and 'goods we grow' (plants)",
+      "family": "F01",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626)"
+    },
+    {
+      "id": "SS002-03-I",
+      "unit": "Economics",
+      "skill": "SS002-03 Marketplace and Trade",
+      "text": "Role-play a farmer selling crops at a market and a buyer negotiating prices",
+      "family": "F14",
+      "route": "canvas-new",
+      "level": 3,
+      "levelWhy": "USER PLAY 11-14: thumbs up, promoted to the lesson library. qa/canvas/specs/trade-day: canvas-check 4/4 both ways (one swap; a ring of three needing two trades; farmer, baker, fisher; a neighbour with nothing to trade is"
+    },
+    {
+      "id": "SS002-04-A",
+      "unit": "Economics",
+      "skill": "SS002-04 Supply and Demand",
+      "text": "Use a pretend lemonade stand to explore scarcity (e.g., 'What if lemons run out?')",
+      "family": "F13",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/market-stall: canvas-check 6/6 both ways (rainy stock, hot-day swap, restock from yesterday, sale day, scarce umbrella, two shops); screenshots read. No primitive simulates demand changing with weather or"
+    },
+    {
+      "id": "SS002-04-B",
+      "unit": "Economics",
+      "skill": "SS002-04 Supply and Demand",
+      "text": "Sort items into 'high demand' (toys) and 'low demand' (broken pencils) categories",
+      "family": "F01",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626)"
+    },
+    {
+      "id": "SS002-04-C",
+      "unit": "Economics",
+      "skill": "SS002-04 Supply and Demand",
+      "text": "Simulate a market where prices change based on availability (e.g., rainy day vs. sunny day)",
+      "family": "F13",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/market-stall: canvas-check 6/6 both ways (rainy stock, hot-day swap, restock from yesterday, sale day, scarce umbrella, two shops); screenshots read. No primitive simulates demand changing with weather or"
+    },
+    {
+      "id": "SS002-04-D",
+      "unit": "Economics",
+      "skill": "SS002-04 Supply and Demand",
+      "text": "Draw a picture showing what happens when everyone wants the same toy",
+      "family": "F17",
+      "route": "canvas-new",
+      "level": 3,
+      "levelWhy": "USER PLAY 11-14: approved, promoted to the lesson library. qa/canvas/specs/class-vote: canvas-check 4/4 both ways (2-choice vote into a picture graph; 3 choices with the fewest votes drawn biggest; a tie; fair swing turn"
+    },
+    {
+      "id": "SS002-04-E",
+      "unit": "Economics",
+      "skill": "SS002-04 Supply and Demand",
+      "text": "Predict what happens when a popular toy is scarce using a voting activity",
+      "family": "F13",
+      "route": "canvas-new",
+      "level": 1,
+      "levelWhy": "A vote on a scarce toy is a class vote, not a stall: class-vote counts votes but has no scarce-toy problem yet (new params)."
+    },
+    {
+      "id": "SS002-04-F",
+      "unit": "Economics",
+      "skill": "SS002-04 Supply and Demand",
+      "text": "Use a pictograph to show how weather affects demand for items (umbrellas on rainy days)",
+      "family": "F13",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/market-stall: canvas-check 6/6 both ways (rainy stock, hot-day swap, restock from yesterday, sale day, scarce umbrella, two shops); screenshots read. No primitive simulates demand changing with weather or"
+    },
+    {
+      "id": "SS002-04-G",
+      "unit": "Economics",
+      "skill": "SS002-04 Supply and Demand",
+      "text": "Design a poster advertising a 'limited edition' classroom item to increase demand",
+      "family": "F22",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "The text names a product about the learner's own family or class (drawing, collage, poster, collection) and not what makes it correct."
+    },
+    {
+      "id": "SS002-04-H",
+      "unit": "Economics",
+      "skill": "SS002-04 Supply and Demand",
+      "text": "Compare prices of the same item in different pretend stores (e.g., toy vs. grocery shop)",
+      "family": "F13",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/market-stall: canvas-check 6/6 both ways (rainy stock, hot-day swap, restock from yesterday, sale day, scarce umbrella, two shops); screenshots read. No primitive simulates demand changing with weather or"
+    },
+    {
+      "id": "SS002-04-I",
+      "unit": "Economics",
+      "skill": "SS002-04 Supply and Demand",
+      "text": "Simulate a 'sale day' where discounts are applied to less popular items",
+      "family": "F13",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/market-stall: canvas-check 6/6 both ways (rainy stock, hot-day swap, restock from yesterday, sale day, scarce umbrella, two shops); screenshots read. No primitive simulates demand changing with weather or"
+    },
+    {
+      "id": "SS003-02-A",
+      "unit": "Geography",
+      "skill": "SS003-02 Places and Environments",
+      "text": "Use basic directional words (left, right, up, down) to describe locations of objects in familiar spaces",
+      "family": "F08",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-spatial-scene.ts VALID_POSITIONS (L213-216) has above, below, left_of, right_of; place/follow_directions are tap, reader none. Up/down are said as above/below."
+    },
+    {
+      "id": "SS003-02-B",
+      "unit": "Geography",
+      "skill": "SS003-02 Places and Environments",
+      "text": "Create simple maps of the classroom and playground using basic symbols and a legend",
+      "family": "F07",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/map-maker: canvas-check 4/4 both ways (classroom 3 things, classroom 5 with two chairs, town block, read a map to hide the ball); screenshots read. map-explorer has no make-a-map task and no legend (mapMo"
+    },
+    {
+      "id": "SS003-02-C",
+      "unit": "Geography",
+      "skill": "SS003-02 Places and Environments",
+      "text": "Identify common buildings in the community and explain their basic purposes",
+      "family": "F09",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-"
+    },
+    {
+      "id": "SS003-02-D",
+      "unit": "Geography",
+      "skill": "SS003-02 Places and Environments",
+      "text": "Recognize and describe basic landforms and natural features in the local environment",
+      "family": "F09",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-"
+    },
+    {
+      "id": "SS003-02-E",
+      "unit": "Geography",
+      "skill": "SS003-02 Places and Environments",
+      "text": "Compare characteristics of different living environments (urban, suburban, rural) and the types of homes found in each",
+      "family": "F01",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626)"
+    },
+    {
+      "id": "SS003-02-F",
+      "unit": "Geography",
+      "skill": "SS003-02 Places and Environments",
+      "text": "Connect weather conditions to appropriate clothing, activities, and transportation methods",
+      "family": "F01",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626)"
+    },
+    {
+      "id": "SS003-02-G",
+      "unit": "Geography",
+      "skill": "SS003-02 Places and Environments",
+      "text": "Observe and describe how seasonal changes affect people, plants, and animals in the local environment",
+      "family": "F01",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "Four seasons need 4 bins; K cap is 3 (gradeBinCap L184)."
+    },
+    {
+      "id": "SS003-02-H",
+      "unit": "Geography",
+      "skill": "SS003-02 Places and Environments",
+      "text": "Identify ways people use and protect natural resources in their environment",
+      "family": "F10",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family: the screen form is choosing the reason. Same knowledge-check K read as F09. A spoken reason (oral-sentence-studio say_why) refuses factual claims, so it does not serve these."
+    },
+    {
+      "id": "SS003-02-I",
+      "unit": "Geography",
+      "skill": "SS003-02 Places and Environments",
+      "text": "Compare how people adapt to different environments using various tools and technologies",
+      "family": "F15",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "sorting-station takes objective-named bins (3 at K), so a same/different sort is reachable, but no generation has shown a Venn-style \"both\" bin; content is cultural facts (open value space), so not a canvas."
+    },
+    {
+      "id": "SS003-03-A",
+      "unit": "Geography",
+      "skill": "SS003-03 Natural vs. Human-Made",
+      "text": "Identify basic natural features in pictures (trees, mountains, rivers)",
+      "family": "F09",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-"
+    },
+    {
+      "id": "SS003-03-B",
+      "unit": "Geography",
+      "skill": "SS003-03 Natural vs. Human-Made",
+      "text": "Identify basic human-made features in pictures (houses, roads, bridges)",
+      "family": "F09",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-"
+    },
+    {
+      "id": "SS003-03-C",
+      "unit": "Geography",
+      "skill": "SS003-03 Natural vs. Human-Made",
+      "text": "Sort pictures into natural and human-made categories using a simple T-chart",
+      "family": "F01",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626)"
+    },
+    {
+      "id": "SS003-03-D",
+      "unit": "Geography",
+      "skill": "SS003-03 Natural vs. Human-Made",
+      "text": "Match natural resources to their human-made products (trees→paper, rocks→bricks)",
+      "family": "F02",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/core/gemini-fast-fact.ts: one cue, pick its partner; K options must be a single emoji (L853-856); Gemini writes correctAnswer; nobody reads the options aloud (L847-851). Help"
+    },
+    {
+      "id": "SS003-03-E",
+      "unit": "Geography",
+      "skill": "SS003-03 Natural vs. Human-Made",
+      "text": "Create a simple map showing both natural and human-made features in the classroom",
+      "family": "F07",
+      "route": "canvas-new",
+      "level": 2,
+      "levelWhy": "qa/canvas/specs/map-maker: canvas-check 4/4 both ways (classroom 3 things, classroom 5 with two chairs, town block, read a map to hide the ball); screenshots read. map-explorer has no make-a-map task and no legend (mapMo"
+    },
+    {
+      "id": "SS003-03-F",
+      "unit": "Geography",
+      "skill": "SS003-03 Natural vs. Human-Made",
+      "text": "Explain how human-made structures help people use natural features (bridges cross rivers, tunnels go through mountains)",
+      "family": "F10",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family: the screen form is choosing the reason. Same knowledge-check K read as F09. A spoken reason (oral-sentence-studio say_why) refuses factual claims, so it does not serve these."
+    },
+    {
+      "id": "SS003-03-G",
+      "unit": "Geography",
+      "skill": "SS003-03 Natural vs. Human-Made",
+      "text": "Create a collage comparing natural and human-made features in their neighborhood",
+      "family": "F22",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "The text names a product about the learner's own family or class (drawing, collage, poster, collection) and not what makes it correct."
+    },
+    {
+      "id": "SS003-03-H",
+      "unit": "Geography",
+      "skill": "SS003-03 Natural vs. Human-Made",
+      "text": "Design and explain a simple solution to interact with a natural feature (shade structure for playground, bridge for stream)",
+      "family": "F18",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/primitives/visual-primitives/creation/openBuilderModel.ts L60-62: menu scenes include bridge (stream practice); goal judged by Gemini vision (gemini-open-builder-judge.ts L16-17)."
+    },
+    {
+      "id": "SS004-01-A",
+      "unit": "History",
+      "skill": "SS004-01 Personal History",
+      "text": "Identify basic time markers in a day (morning, afternoon, evening) and sequence daily activities",
+      "family": "F03",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-time-sequencer.ts: before-after floored to K (L41-45), match-time-of-day (L35-39), sequence-events; intent injected as THIS ACTIVITY'S SPECIFIC FOCUS (L1433-1439)"
+    },
+    {
+      "id": "SS004-01-B",
+      "unit": "History",
+      "skill": "SS004-01 Personal History",
+      "text": "Compare physical changes using personal photographs from different ages (baby, toddler, current)",
+      "family": "F04",
+      "route": "add-mode",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/calendar/gemini-timeline-builder.ts: K lands in the K-1 band (L50) but labels are text only; sequence-yearly asks for exactly 5 events (L312, L318), four seasons only in the "
+    },
+    {
+      "id": "SS004-01-C",
+      "unit": "History",
+      "skill": "SS004-01 Personal History",
+      "text": "Match family members' roles with their responsibilities in the household",
+      "family": "F02",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/core/gemini-fast-fact.ts: one cue, pick its partner; K options must be a single emoji (L853-856); Gemini writes correctAnswer; nobody reads the options aloud (L847-851). Help"
+    },
+    {
+      "id": "SS004-01-D",
+      "unit": "History",
+      "skill": "SS004-01 Personal History",
+      "text": "Create a personal timeline using 3-4 major life events with pictures and dates",
+      "family": "F04",
+      "route": "add-mode",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/calendar/gemini-timeline-builder.ts: K lands in the K-1 band (L50) but labels are text only; sequence-yearly asks for exactly 5 events (L312, L318), four seasons only in the "
+    },
+    {
+      "id": "SS004-01-E",
+      "unit": "History",
+      "skill": "SS004-01 Personal History",
+      "text": "Draw and label a basic family tree showing three generations",
+      "family": "F19",
+      "route": "canvas-new",
+      "level": 0,
+      "levelWhy": "Nothing places people into generations."
+    },
+    {
+      "id": "SS004-01-F",
+      "unit": "History",
+      "skill": "SS004-01 Personal History",
+      "text": "Identify and describe personal growth through measurable changes (height, abilities, independence)",
+      "family": "F04",
+      "route": "add-mode",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/calendar/gemini-timeline-builder.ts: K lands in the K-1 band (L50) but labels are text only; sequence-yearly asks for exactly 5 events (L312, L318), four seasons only in the "
+    },
+    {
+      "id": "SS004-01-G",
+      "unit": "History",
+      "skill": "SS004-01 Personal History",
+      "text": "Explore and describe family traditions and how they have changed or stayed the same",
+      "family": "F05",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "Family traditions: era_sort is tied to one named historical era, not the learner's family."
+    },
+    {
+      "id": "SS004-01-H",
+      "unit": "History",
+      "skill": "SS004-01 Personal History",
+      "text": "Compare aspects of their own life with those of their parents' childhood",
+      "family": "F05",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "Parents' childhood is not a named era; era-explorer has no such era."
+    },
+    {
+      "id": "SS004-01-I",
+      "unit": "History",
+      "skill": "SS004-01 Personal History",
+      "text": "Create and present a memory collection that represents significant personal moments",
+      "family": "F22",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "The text names a product about the learner's own family or class (drawing, collage, poster, collection) and not what makes it correct."
+    },
+    {
+      "id": "SS004-01-J",
+      "unit": "History",
+      "skill": "SS004-01 Personal History",
+      "text": "Analyze and describe how their immediate environment has changed over time",
+      "family": "F05",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "The learner's own surroundings changing: no era fits."
+    },
+    {
+      "id": "SS004-02-A",
+      "unit": "History",
+      "skill": "SS004-02 Historical Figures and Events",
+      "text": "Sort common objects and pictures into \"past\" and \"present\" categories with 80% accuracy",
+      "family": "F01",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626)"
+    },
+    {
+      "id": "SS004-02-B",
+      "unit": "History",
+      "skill": "SS004-02 Historical Figures and Events",
+      "text": "Identify 3 basic American symbols (flag, Liberty Bell, bald eagle) and explain their importance",
+      "family": "F09",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-"
+    },
+    {
+      "id": "SS004-02-C",
+      "unit": "History",
+      "skill": "SS004-02 Historical Figures and Events",
+      "text": "Sequence 3-4 personal or familiar events using a simple timeline (e.g., morning routine, seasons)",
+      "family": "F03",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-time-sequencer.ts: before-after floored to K (L41-45), match-time-of-day (L35-39), sequence-events; intent injected as THIS ACTIVITY'S SPECIFIC FOCUS (L1433-1439)"
+    },
+    {
+      "id": "SS004-02-D",
+      "unit": "History",
+      "skill": "SS004-02 Historical Figures and Events",
+      "text": "Compare basic life aspects (clothing, toys, transportation) between past and present using visual aids",
+      "family": "F05",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/history/gemini-era-explorer.ts: K mapped (L110), K steer to lens_id and era_sort (L144); era_sort judges a present-tense life detail as era/today/both with code-built bins (S"
+    },
+    {
+      "id": "SS004-02-E",
+      "unit": "History",
+      "skill": "SS004-02 Historical Figures and Events",
+      "text": "Recognize and explain the significance of 3 major national holidays (Thanksgiving, Independence Day, MLK Jr. Day)",
+      "family": "F09",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-"
+    },
+    {
+      "id": "SS004-02-F",
+      "unit": "History",
+      "skill": "SS004-02 Historical Figures and Events",
+      "text": "Create a simple three-generation family tree and discuss how family life has changed over time",
+      "family": "F19",
+      "route": "canvas-new",
+      "level": 0,
+      "levelWhy": "Nothing places people into generations."
+    },
+    {
+      "id": "SS004-02-G",
+      "unit": "History",
+      "skill": "SS004-02 Historical Figures and Events",
+      "text": "Match 4 historical figures (Washington, Lincoln, MLK Jr., Parks) to their main achievements using pictures and stories",
+      "family": "F02",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/core/gemini-fast-fact.ts: one cue, pick its partner; K options must be a single emoji (L853-856); Gemini writes correctAnswer; nobody reads the options aloud (L847-851). Help"
+    },
+    {
+      "id": "SS004-02-H",
+      "unit": "History",
+      "skill": "SS004-02 Historical Figures and Events",
+      "text": "Compare schools and education between past and present using 3 specific examples",
+      "family": "F05",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/history/gemini-era-explorer.ts: K mapped (L110), K steer to lens_id and era_sort (L144); era_sort judges a present-tense life detail as era/today/both with code-built bins (S"
+    },
+    {
+      "id": "SS004-02-I",
+      "unit": "History",
+      "skill": "SS004-02 Historical Figures and Events",
+      "text": "Demonstrate understanding of a historical figure's life through simple role-play and storytelling",
+      "family": "F23",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "Participation with peers in a classroom (pledge, discussion, town meeting, crafts, role-play): not observable on a screen."
+    },
+    {
+      "id": "SS004-02-J",
+      "unit": "History",
+      "skill": "SS004-02 Historical Figures and Events",
+      "text": "Identify how 2 basic technologies or tools (communication, transportation) have evolved from past to present",
+      "family": "F04",
+      "route": "add-mode",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/calendar/gemini-timeline-builder.ts: K lands in the K-1 band (L50) but labels are text only; sequence-yearly asks for exactly 5 events (L312, L318), four seasons only in the "
+    },
+    {
+      "id": "SS004-03-A",
+      "unit": "History",
+      "skill": "SS004-03 Understanding Timelines",
+      "text": "Identify \"before\" and \"after\" in daily classroom activities",
+      "family": "F03",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-time-sequencer.ts: before-after floored to K (L41-45), match-time-of-day (L35-39), sequence-events; intent injected as THIS ACTIVITY'S SPECIFIC FOCUS (L1433-1439)"
+    },
+    {
+      "id": "SS004-03-B",
+      "unit": "History",
+      "skill": "SS004-03 Understanding Timelines",
+      "text": "Sequence 3 events from a familiar story using picture cards",
+      "family": "F03",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "Story events, not a routine: nearest is the wonder-walk story-order stop (RL.K.2), not read for this objective."
+    },
+    {
+      "id": "SS004-03-C",
+      "unit": "History",
+      "skill": "SS004-03 Understanding Timelines",
+      "text": "Order daily activities using a picture schedule (morning, afternoon, evening)",
+      "family": "F03",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-time-sequencer.ts: before-after floored to K (L41-45), match-time-of-day (L35-39), sequence-events; intent injected as THIS ACTIVITY'S SPECIFIC FOCUS (L1433-1439)"
+    },
+    {
+      "id": "SS004-03-D",
+      "unit": "History",
+      "skill": "SS004-03 Understanding Timelines",
+      "text": "Place yesterday, today, and tomorrow events on a 3-day timeline",
+      "family": "F04",
+      "route": "add-mode",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/calendar/gemini-timeline-builder.ts: K lands in the K-1 band (L50) but labels are text only; sequence-yearly asks for exactly 5 events (L312, L318), four seasons only in the "
+    },
+    {
+      "id": "SS004-03-E",
+      "unit": "History",
+      "skill": "SS004-03 Understanding Timelines",
+      "text": "Sort seasonal events into a four-seasons timeline",
+      "family": "F04",
+      "route": "add-mode",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/calendar/gemini-timeline-builder.ts: K lands in the K-1 band (L50) but labels are text only; sequence-yearly asks for exactly 5 events (L312, L318), four seasons only in the "
+    },
+    {
+      "id": "SS004-03-F",
+      "unit": "History",
+      "skill": "SS004-03 Understanding Timelines",
+      "text": "Create a personal timeline showing 5 key life events",
+      "family": "F04",
+      "route": "add-mode",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/calendar/gemini-timeline-builder.ts: K lands in the K-1 band (L50) but labels are text only; sequence-yearly asks for exactly 5 events (L312, L318), four seasons only in the "
+    },
+    {
+      "id": "SS004-03-G",
+      "unit": "History",
+      "skill": "SS004-03 Understanding Timelines",
+      "text": "Construct a class timeline of monthly school events using photos",
+      "family": "F04",
+      "route": "add-mode",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/calendar/gemini-timeline-builder.ts: K lands in the K-1 band (L50) but labels are text only; sequence-yearly asks for exactly 5 events (L312, L318), four seasons only in the "
+    },
+    {
+      "id": "SS004-03-H",
+      "unit": "History",
+      "skill": "SS004-03 Understanding Timelines",
+      "text": "Compare events on personal timeline with a family member's timeline",
+      "family": "F15",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "sorting-station takes objective-named bins (3 at K), so a same/different sort is reachable, but no generation has shown a Venn-style \"both\" bin; content is cultural facts (open value space), so not a canvas."
+    },
+    {
+      "id": "SS004-04-A",
+      "unit": "History",
+      "skill": "SS004-04 Past vs. Present",
+      "text": "Identify whether common objects are from the past or present when shown pictures",
+      "family": "F01",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626)"
+    },
+    {
+      "id": "SS004-04-B",
+      "unit": "History",
+      "skill": "SS004-04 Past vs. Present",
+      "text": "Match pairs of related objects from past and present (e.g., candle/lightbulb)",
+      "family": "F02",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/core/gemini-fast-fact.ts: one cue, pick its partner; K options must be a single emoji (L853-856); Gemini writes correctAnswer; nobody reads the options aloud (L847-851). Help"
+    },
+    {
+      "id": "SS004-04-C",
+      "unit": "History",
+      "skill": "SS004-04 Past vs. Present",
+      "text": "Sort everyday items into \"past\" and \"present\" categories using picture cards",
+      "family": "F01",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626)"
+    },
+    {
+      "id": "SS004-04-D",
+      "unit": "History",
+      "skill": "SS004-04 Past vs. Present",
+      "text": "Explain basic differences between past and present versions of common tools",
+      "family": "F05",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/history/gemini-era-explorer.ts: K mapped (L110), K steer to lens_id and era_sort (L144); era_sort judges a present-tense life detail as era/today/both with code-built bins (S"
+    },
+    {
+      "id": "SS004-04-E",
+      "unit": "History",
+      "skill": "SS004-04 Past vs. Present",
+      "text": "Demonstrate simple daily tasks as done in past vs. present (e.g., washing clothes)",
+      "family": "F05",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/history/gemini-era-explorer.ts: K mapped (L110), K steer to lens_id and era_sort (L144); era_sort judges a present-tense life detail as era/today/both with code-built bins (S"
+    },
+    {
+      "id": "SS004-04-F",
+      "unit": "History",
+      "skill": "SS004-04 Past vs. Present",
+      "text": "Compare transportation methods from past to present using pictures and discussion",
+      "family": "F05",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/history/gemini-era-explorer.ts: K mapped (L110), K steer to lens_id and era_sort (L144); era_sort judges a present-tense life detail as era/today/both with code-built bins (S"
+    },
+    {
+      "id": "SS004-04-G",
+      "unit": "History",
+      "skill": "SS004-04 Past vs. Present",
+      "text": "Create before/after timeline cards showing how specific objects have changed over time",
+      "family": "F04",
+      "route": "add-mode",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/calendar/gemini-timeline-builder.ts: K lands in the K-1 band (L50) but labels are text only; sequence-yearly asks for exactly 5 events (L312, L318), four seasons only in the "
+    },
+    {
+      "id": "SS004-04-H",
+      "unit": "History",
+      "skill": "SS004-04 Past vs. Present",
+      "text": "Build simple models comparing past and present homes using basic materials",
+      "family": "F18",
+      "route": "specialist",
+      "level": 0,
+      "levelWhy": "No old-and-new home scene."
+    },
+    {
+      "id": "SS004-05-A",
+      "unit": "History",
+      "skill": "SS004-05 Cultural Heritage",
+      "text": "Identify personal family traditions through simple drawings",
+      "family": "F22",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "The text names a product about the learner's own family or class (drawing, collage, poster, collection) and not what makes it correct."
+    },
+    {
+      "id": "SS004-05-B",
+      "unit": "History",
+      "skill": "SS004-05 Cultural Heritage",
+      "text": "Match cultural symbols to their meanings using picture cards",
+      "family": "F02",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/core/gemini-fast-fact.ts: one cue, pick its partner; K options must be a single emoji (L853-856); Gemini writes correctAnswer; nobody reads the options aloud (L847-851). Help"
+    },
+    {
+      "id": "SS004-05-C",
+      "unit": "History",
+      "skill": "SS004-05 Cultural Heritage",
+      "text": "Share a family photograph and describe one cultural element",
+      "family": "F22",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "The text names a product about the learner's own family or class (drawing, collage, poster, collection) and not what makes it correct."
+    },
+    {
+      "id": "SS004-05-D",
+      "unit": "History",
+      "skill": "SS004-05 Cultural Heritage",
+      "text": "Create basic cultural symbols representing family heritage",
+      "family": "F22",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "The text names a product about the learner's own family or class (drawing, collage, poster, collection) and not what makes it correct."
+    },
+    {
+      "id": "SS004-05-E",
+      "unit": "History",
+      "skill": "SS004-05 Cultural Heritage",
+      "text": "Compare traditional foods from two different cultures",
+      "family": "F15",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "sorting-station takes objective-named bins (3 at K), so a same/different sort is reachable, but no generation has shown a Venn-style \"both\" bin; content is cultural facts (open value space), so not a canvas."
+    },
+    {
+      "id": "SS004-05-F",
+      "unit": "History",
+      "skill": "SS004-05 Cultural Heritage",
+      "text": "Demonstrate a simple cultural practice or tradition",
+      "family": "F23",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "Participation with peers in a classroom (pledge, discussion, town meeting, crafts, role-play): not observable on a screen."
+    },
+    {
+      "id": "SS004-05-G",
+      "unit": "History",
+      "skill": "SS004-05 Cultural Heritage",
+      "text": "Explain how family celebrations connect to cultural heritage",
+      "family": "F10",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family: the screen form is choosing the reason. Same knowledge-check K read as F09. A spoken reason (oral-sentence-studio say_why) refuses factual claims, so it does not serve these."
+    },
+    {
+      "id": "SS004-05-H",
+      "unit": "History",
+      "skill": "SS004-05 Cultural Heritage",
+      "text": "Create and present a family traditions collage",
+      "family": "F22",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "The text names a product about the learner's own family or class (drawing, collage, poster, collection) and not what makes it correct."
+    },
+    {
+      "id": "SS005-01-A",
+      "unit": "Culture and Diversity",
+      "skill": "SS005-01 Cultural Awareness",
+      "text": "Recognize that people have different cultures through stories and pictures",
+      "family": "F09",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-"
+    },
+    {
+      "id": "SS005-01-B",
+      "unit": "Culture and Diversity",
+      "skill": "SS005-01 Cultural Awareness",
+      "text": "Demonstrate basic cultural greetings and gestures from 3 different cultures",
+      "family": "F21",
+      "route": "add-mode",
+      "level": 0,
+      "levelWhy": "One voice task in the strand: route to a spoken specialist, not a converge. di-spoken-practice judges spoken frames; a non-English phrase is not in the word library, unverified."
+    },
+    {
+      "id": "SS005-01-C",
+      "unit": "Culture and Diversity",
+      "skill": "SS005-01 Cultural Awareness",
+      "text": "Sort and categorize cultural items (food, clothing, toys) from different cultures",
+      "family": "F01",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626)"
+    },
+    {
+      "id": "SS005-01-D",
+      "unit": "Culture and Diversity",
+      "skill": "SS005-01 Cultural Awareness",
+      "text": "Identify and describe traditional homes, foods, and clothing from 3 cultures",
+      "family": "F09",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-"
+    },
+    {
+      "id": "SS005-01-E",
+      "unit": "Culture and Diversity",
+      "skill": "SS005-01 Cultural Awareness",
+      "text": "Participate in cultural activities (games, crafts, songs) from 2 different cultures",
+      "family": "F23",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "Participation with peers in a classroom (pledge, discussion, town meeting, crafts, role-play): not observable on a screen."
+    },
+    {
+      "id": "SS005-01-F",
+      "unit": "Culture and Diversity",
+      "skill": "SS005-01 Cultural Awareness",
+      "text": "Compare family celebrations and traditions between 2 cultures",
+      "family": "F15",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "sorting-station takes objective-named bins (3 at K), so a same/different sort is reachable, but no generation has shown a Venn-style \"both\" bin; content is cultural facts (open value space), so not a canvas."
+    },
+    {
+      "id": "SS005-01-G",
+      "unit": "Culture and Diversity",
+      "skill": "SS005-01 Cultural Awareness",
+      "text": "Identify similarities and differences in daily life across cultures",
+      "family": "F15",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "sorting-station takes objective-named bins (3 at K), so a same/different sort is reachable, but no generation has shown a Venn-style \"both\" bin; content is cultural facts (open value space), so not a canvas."
+    },
+    {
+      "id": "SS005-01-H",
+      "unit": "Culture and Diversity",
+      "skill": "SS005-01 Cultural Awareness",
+      "text": "Demonstrate respect for cultural differences through stories and role-play",
+      "family": "F16",
+      "route": "native",
+      "level": 0,
+      "levelWhy": "oral-sentence-studio (catalog literacy.ts) has a scene and one judged spoken sentence; no social-conflict task. story-talk \"How did they feel?\" names a feeling but does not produce an I-message."
+    },
+    {
+      "id": "SS005-01-I",
+      "unit": "Culture and Diversity",
+      "skill": "SS005-01 Cultural Awareness",
+      "text": "Create and explain simple cultural artifacts representing different celebrations",
+      "family": "F22",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "The text names a product about the learner's own family or class (drawing, collage, poster, collection) and not what makes it correct."
+    },
+    {
+      "id": "SS005-02-A",
+      "unit": "Culture and Diversity",
+      "skill": "SS005-02 Global Connections",
+      "text": "Locate their continent on a simplified world map and recognize that the world contains many different countries",
+      "family": "F06",
+      "route": "add-mode",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/primitives/visual-primitives/history/map/mapModel.ts: PLACE_KINDS (L30-32) has school, park, library, fire station, post office, police station, hospital (no city hall); tasks are fi"
+    },
+    {
+      "id": "SS005-02-B",
+      "unit": "Culture and Diversity",
+      "skill": "SS005-02 Global Connections",
+      "text": "Demonstrate basic cultural greetings through gestures and simple phrases from three different cultures",
+      "family": "F21",
+      "route": "add-mode",
+      "level": 0,
+      "levelWhy": "One voice task in the strand: route to a spoken specialist, not a converge. di-spoken-practice judges spoken frames; a non-English phrase is not in the word library, unverified."
+    },
+    {
+      "id": "SS005-02-C",
+      "unit": "Culture and Diversity",
+      "skill": "SS005-02 Global Connections",
+      "text": "Match climate types to appropriate clothing and housing styles from different regions of the world",
+      "family": "F01",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626)"
+    },
+    {
+      "id": "SS005-02-D",
+      "unit": "Culture and Diversity",
+      "skill": "SS005-02 Global Connections",
+      "text": "Identify and compare common transportation methods used in different parts of the world",
+      "family": "F09",
+      "route": "specialist",
+      "level": 2,
+      "levelWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-"
+    },
+    {
+      "id": "SS005-02-E",
+      "unit": "Culture and Diversity",
+      "skill": "SS005-02 Global Connections",
+      "text": "Connect traditional foods and clothing to their countries of origin using picture matching",
+      "family": "F02",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "my-tutoring-app/src/components/lumina/service/core/gemini-fast-fact.ts: one cue, pick its partner; K options must be a single emoji (L853-856); Gemini writes correctAnswer; nobody reads the options aloud (L847-851). Help"
+    },
+    {
+      "id": "SS005-02-F",
+      "unit": "Culture and Diversity",
+      "skill": "SS005-02 Global Connections",
+      "text": "Participate in cultural expression through songs, games, and simple art projects from different cultures",
+      "family": "F23",
+      "route": "ambiguous",
+      "level": 0,
+      "levelWhy": "Participation with peers in a classroom (pledge, discussion, town meeting, crafts, role-play): not observable on a screen."
+    },
+    {
+      "id": "SS005-02-G",
+      "unit": "Culture and Diversity",
+      "skill": "SS005-02 Global Connections",
+      "text": "Compare daily routines and school activities between their own culture and another culture",
+      "family": "F15",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "sorting-station takes objective-named bins (3 at K), so a same/different sort is reachable, but no generation has shown a Venn-style \"both\" bin; content is cultural facts (open value space), so not a canvas."
+    },
+    {
+      "id": "SS005-02-H",
+      "unit": "Culture and Diversity",
+      "skill": "SS005-02 Global Connections",
+      "text": "Recognize and explain how people around the world have both similarities and differences in their celebrations, languages, and ways of life",
+      "family": "F15",
+      "route": "specialist",
+      "level": 1,
+      "levelWhy": "sorting-station takes objective-named bins (3 at K), so a same/different sort is reachable, but no generation has shown a Venn-style \"both\" bin; content is cultural facts (open value space), so not a canvas."
+    }
+  ],
+  "families": [
+    {
+      "key": "F01",
+      "name": "Sort pictures into named social categories",
+      "subskillIds": [
+        "SS001-01-C",
+        "SS001-03-D",
+        "SS001-04-D",
+        "SS002-01-A",
+        "SS002-01-B",
+        "SS002-02-C",
+        "SS002-03-B",
+        "SS002-03-H",
+        "SS002-04-B",
+        "SS003-02-E",
+        "SS003-02-F",
+        "SS003-03-C",
+        "SS004-02-A",
+        "SS004-04-A",
+        "SS004-04-C",
+        "SS005-01-C",
+        "SS005-02-C",
+        "SS003-02-G"
+      ],
+      "kind": "action",
+      "action": "Say or place each picture card in one of 2-3 named groups (needs/wants, past/present, natural/human-made, goods/services, producers/consumers, safe/unsafe, rule/law)",
+      "evidence": "Every card sits in the group the key assigns; the key comes from the item, not the layout",
+      "access": "non-reader; spoken answer at K",
+      "route": "specialist",
+      "target": "sorting-station/sort_one",
+      "routeWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-sorting-station.ts: resolveNamedCategories (L675-700) takes the bins the objective names (needs/wants is its own example); buildSortingObjectiveSection (L615-626) routes meaning-based groups to sortingAttribute \"category\"; K bin cap 3 (gradeBinCap L184), 4-6 cards; every answer spoken, reader none. Key is the Gemini-written card category, filtered by binLeak/sortChallengeFault.",
+      "executor": null
+    },
+    {
+      "key": "F02",
+      "name": "Match each item to its partner",
+      "subskillIds": [
+        "SS001-03-C",
+        "SS001-04-B",
+        "SS001-05-B",
+        "SS001-05-C",
+        "SS002-01-C",
+        "SS002-02-D",
+        "SS003-03-D",
+        "SS004-01-C",
+        "SS004-02-G",
+        "SS004-04-B",
+        "SS004-05-B",
+        "SS005-02-E"
+      ],
+      "kind": "action",
+      "action": "Pair each card with its partner: helper to tool, workplace, problem or need; resource to product; figure to deed; symbol to meaning; food to country; past object to present object",
+      "evidence": "Each pair formed matches the key; one card per partner",
+      "access": "non-reader; needs a picture",
+      "route": "specialist",
+      "target": "fast-fact/recognize",
+      "routeWhy": "my-tutoring-app/src/components/lumina/service/core/gemini-fast-fact.ts: one cue, pick its partner; K options must be a single emoji (L853-856); Gemini writes correctAnswer; nobody reads the options aloud (L847-851). Helper-tool and tree-paper fit as emoji; figure-achievement and symbol-meaning do not.",
+      "executor": "/eval-fix (K options not voiced) then CV1"
+    },
+    {
+      "key": "F03",
+      "name": "Order a day: routines, before/after, time of day",
+      "subskillIds": [
+        "SS001-01-A",
+        "SS004-01-A",
+        "SS004-02-C",
+        "SS004-03-A",
+        "SS004-03-B",
+        "SS004-03-C"
+      ],
+      "kind": "action",
+      "action": "Put 3-5 picture cards of a routine or a short story in the order they happen; say whether one happens before or after another",
+      "evidence": "The order placed equals the event order; before/after answers match it",
+      "access": "non-reader",
+      "route": "specialist",
+      "target": "time-sequencer/sequence-3, before-after, time-of-day",
+      "routeWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-time-sequencer.ts: before-after floored to K (L41-45), match-time-of-day (L35-39), sequence-events; intent injected as THIS ACTIVITY'S SPECIFIC FOCUS (L1433-1439). Order key is Gemini correctOrderCsv (L912-928); a random SCENARIO_THEMES value (L540-547) can pull classroom-routine events off topic.",
+      "executor": null
+    },
+    {
+      "key": "F04",
+      "name": "Place events on a longer timeline",
+      "subskillIds": [
+        "SS004-03-D",
+        "SS004-03-E",
+        "SS004-03-F",
+        "SS004-03-G",
+        "SS004-01-D",
+        "SS004-04-G",
+        "SS004-02-J",
+        "SS004-01-B",
+        "SS004-01-F"
+      ],
+      "kind": "action",
+      "action": "Drag events onto a timeline with marked slots: yesterday/today/tomorrow, four seasons, months, life stages, versions of one object",
+      "evidence": "Each card is in the slot whose time it belongs to",
+      "access": "non-reader; personal events need a generic child, not the learner's own photos",
+      "route": "add-mode",
+      "target": "timeline-builder",
+      "routeWhy": "my-tutoring-app/src/components/lumina/service/calendar/gemini-timeline-builder.ts: K lands in the K-1 band (L50) but labels are text only; sequence-yearly asks for exactly 5 events (L312, L318), four seasons only in the fallback (L445-452); no yesterday/today/tomorrow layout; correctPosition is Gemini-written (L108-113).",
+      "executor": "/add-eval-modes timeline-builder (three_days); /eval-fix (K picture labels, four-season layout)"
+    },
+    {
+      "key": "F05",
+      "name": "Then, now or both",
+      "subskillIds": [
+        "SS004-02-D",
+        "SS004-02-H",
+        "SS004-04-D",
+        "SS004-04-E",
+        "SS004-04-F",
+        "SS004-01-G",
+        "SS004-01-H",
+        "SS004-01-J"
+      ],
+      "kind": "action",
+      "action": "For one detail of daily life (clothing, toys, transport, school, homes, chores, tools, traditions), say whether it was true long ago, today, or both",
+      "evidence": "Each answer matches the coded time; 'both' details are not called old because they look old",
+      "access": "spoken answer",
+      "route": "specialist",
+      "target": "era-explorer/era_sort",
+      "routeWhy": "my-tutoring-app/src/components/lumina/service/history/gemini-era-explorer.ts: K mapped (L110), K steer to lens_id and era_sort (L144); era_sort judges a present-tense life detail as era/today/both with code-built bins (SORT_SLOTS L89); easy tier asks for concrete objects (L410). Spoken, reader none.",
+      "executor": null
+    },
+    {
+      "key": "F06",
+      "name": "Find a place on a map",
+      "subskillIds": [
+        "SS005-02-A",
+        "SS001-03-B"
+      ],
+      "kind": "action",
+      "action": "Tap a named continent on the globe, or a named public building on a town map",
+      "evidence": "The tapped place is the named one",
+      "access": "non-reader; names spoken",
+      "route": "add-mode",
+      "target": "map-explorer",
+      "routeWhy": "my-tutoring-app/src/components/lumina/primitives/visual-primitives/history/map/mapModel.ts: PLACE_KINDS (L30-32) has school, park, library, fire station, post office, police station, hospital (no city hall); tasks are find_by_direction, name_direction, build_route, find_on_globe, world_direction (L21); find_on_globe picks a random continent (L228-235). The world has the hands; no find-the-named-place task.",
+      "executor": "/add-eval-modes map-explorer (find_place: tap the named building; home continent)"
+    },
+    {
+      "key": "F07",
+      "name": "Make a map with symbols and a legend",
+      "subskillIds": [
+        "SS001-02-H",
+        "SS001-04-E",
+        "SS003-02-B",
+        "SS003-03-E"
+      ],
+      "kind": "action",
+      "action": "Put symbols for the things in a pictured room or block (door, rug, park, library, tree, river) onto a bird's-eye plan in the same places, using the legend",
+      "evidence": "Each symbol is on the plan where its thing is in the picture; every legend symbol used means what the legend says",
+      "access": "non-reader",
+      "route": "canvas-new",
+      "target": "map-maker (built 11-11)",
+      "routeWhy": "qa/canvas/specs/map-maker: canvas-check 4/4 both ways (classroom 3 things, classroom 5 with two chairs, town block, read a map to hide the ball); screenshots read. map-explorer has no make-a-map task and no legend (mapModel.ts L21); the agent-kit map display has a legend (displays.ts) but is a display, not a placing task. Nothing has the action.",
+      "executor": "/canvas-primitive",
+      "record": {
+        "objective": "Turn a picture of a room or block into a bird's-eye map: each symbol where its thing is, read through the legend.",
+        "notCredit": "Symbols anywhere on the plan; a symbol whose meaning is not the legend's.",
+        "misconceptions": [
+          "a map is a side-view picture",
+          "left and right swap when looking down",
+          "symbols can be any size or place as long as they are all there"
+        ],
+        "progression": "3 things in a room with the legend shown -> 5 things, two of one kind -> a block with park, library, school -> read a finished map: which picture does it show"
+      }
+    },
+    {
+      "key": "F08",
+      "name": "Direction words",
+      "subskillIds": [
+        "SS003-02-A"
+      ],
+      "kind": "action",
+      "action": "Place or find an object by left, right, up, down",
+      "evidence": "The object is where the direction word puts it",
+      "access": "non-reader",
+      "route": "specialist",
+      "target": "spatial-scene/place",
+      "routeWhy": "my-tutoring-app/src/components/lumina/service/math/gemini-spatial-scene.ts VALID_POSITIONS (L213-216) has above, below, left_of, right_of; place/follow_directions are tap, reader none. Up/down are said as above/below.",
+      "executor": null
+    },
+    {
+      "key": "F09",
+      "name": "Name or pick the pictured thing (knowledge)",
+      "subskillIds": [
+        "SS001-02-B",
+        "SS001-02-C",
+        "SS001-03-A",
+        "SS001-03-F",
+        "SS001-01-G",
+        "SS001-04-A",
+        "SS002-02-A",
+        "SS002-02-B",
+        "SS003-02-C",
+        "SS003-02-D",
+        "SS003-03-A",
+        "SS003-03-B",
+        "SS004-02-B",
+        "SS004-02-E",
+        "SS005-01-D",
+        "SS005-02-D",
+        "SS005-01-A"
+      ],
+      "kind": "knowledge",
+      "action": "Tap the picture that is the named place, good, helper, feature, symbol, leader, holiday or sign, or say what it is for",
+      "evidence": "The chosen picture is the named one; recall only",
+      "access": "non-reader; KNOWLEDGE-CHECK FAMILY, not a canvas brief",
+      "route": "specialist",
+      "target": "knowledge-check/recall; foundation-explorer",
+      "routeWhy": "Knowledge family. my-tutoring-app/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts: K allows MC/TF only (L222), question read aloud, one emoji per option (L229-245); MultipleChoiceProblem.tsx L142-144 sends QUIZ_READ_ALOUD with the choices. foundation-explorer adds optionEmojis (L69-73) and preReadAloudFor reads every option (FoundationExplorer.tsx L386-397). Key is Gemini's.",
+      "executor": "CV1 for depth"
+    },
+    {
+      "key": "F10",
+      "name": "Explain why (purpose and consequence)",
+      "subskillIds": [
+        "SS001-01-D",
+        "SS001-01-I",
+        "SS001-04-C",
+        "SS001-03-G",
+        "SS001-03-I",
+        "SS003-03-F",
+        "SS002-03-D",
+        "SS002-02-E",
+        "SS004-05-G",
+        "SS003-02-H"
+      ],
+      "kind": "knowledge",
+      "action": "Say why a rule, public space, vote, service, tax or structure helps, or what a choice leads to",
+      "evidence": "The reason given names the purpose; choosing a statement only",
+      "access": "spoken answer; KNOWLEDGE-CHECK FAMILY unless built as a world",
+      "route": "specialist",
+      "target": "knowledge-check/apply",
+      "routeWhy": "Knowledge family: the screen form is choosing the reason. Same knowledge-check K read as F09. A spoken reason (oral-sentence-studio say_why) refuses factual claims, so it does not serve these.",
+      "executor": null
+    },
+    {
+      "key": "F11",
+      "name": "Spot and fix the problem in a scene",
+      "subskillIds": [
+        "SS001-01-B",
+        "SS001-01-E",
+        "SS001-02-A",
+        "SS001-02-G",
+        "SS001-05-A",
+        "SS002-01-E"
+      ],
+      "kind": "action",
+      "action": "In a classroom, playground or home scene, tap each thing that is wrong (open marker, running tap, toys on the path, litter, lights on in an empty room) and move it to its fix",
+      "evidence": "Every problem in the scene is fixed with its own fix; things that are fine are left alone",
+      "access": "non-reader",
+      "route": "canvas-new",
+      "target": "care-for-it (built 11-11)",
+      "routeWhy": "qa/canvas/specs/care-for-it: canvas-check 5/5 both ways (classroom caps and put-away, classroom water, park recycling vs trash, empty house, Grandma reading); rest, proof and miss screenshots read.",
+      "executor": "/canvas-primitive",
+      "record": {
+        "objective": "Find what is not cared for in a shared place and fix each thing with its own fix, leaving cared-for things alone.",
+        "notCredit": "Tapping every thing; tidying only what is on the floor; switching off a light where someone is.",
+        "misconceptions": [
+          "only loose things count as mess (cap left off, tap left running)",
+          "everything goes in the trash",
+          "save energy means everything off, even where someone is reading"
+        ],
+        "progression": "classroom put-away and caps -> water left running -> park bins (recycle vs trash) -> empty house -> Grandma reading (one light must stay on)"
+      }
+    },
+    {
+      "key": "F12",
+      "name": "Shop with a fixed budget, needs first",
+      "subskillIds": [
+        "SS002-01-D",
+        "SS002-01-F",
+        "SS002-01-H",
+        "SS002-03-G",
+        "SS002-03-F",
+        "SS002-02-H"
+      ],
+      "kind": "action",
+      "action": "With a fixed number of coins, choose what to buy for a family, a trip or an emergency kit; drag coins to the seller",
+      "evidence": "Total spent is no more than the coins; every need on the list is bought before any want",
+      "access": "non-reader; coins counted to 10",
+      "route": "canvas-new",
+      "target": "coin-basket (built 11-11)",
+      "routeWhy": "qa/canvas/specs/coin-basket: canvas-check 4/4 (lunch, cold day, storm kit, beach trip); screenshots read. coin-counter has no budget or choose-what-to-buy mode (catalog math.ts L3174-3237).",
+      "executor": "/canvas-primitive",
+      "record": {
+        "objective": "With a fixed number of coins, buy what the situation needs before what is only wanted.",
+        "notCredit": "Buying everything affordable in shelf order; a want first so a need no longer fits.",
+        "misconceptions": [
+          "the thing I like most is a need",
+          "there will be coins left for everything",
+          "a need is the same in every situation (a coat on a beach day)"
+        ],
+        "progression": "lunch with spare coin -> cold day (sled tempts) -> storm kit, budget exact -> beach trip, a want fits after all needs"
+      }
+    },
+    {
+      "key": "F13",
+      "name": "Stock the stall for the day's demand",
+      "subskillIds": [
+        "SS002-04-A",
+        "SS002-04-C",
+        "SS002-04-E",
+        "SS002-04-F",
+        "SS002-04-I",
+        "SS002-04-H"
+      ],
+      "kind": "action",
+      "action": "Pick the weather or event, then stock a market stall with what people will want; see what sells out",
+      "evidence": "Stocked items match the day's demand; the prediction of what runs out matches the stock and buyers",
+      "access": "non-reader",
+      "route": "canvas-new",
+      "target": "market-stall (built 11-11)",
+      "routeWhy": "qa/canvas/specs/market-stall: canvas-check 6/6 both ways (rainy stock, hot-day swap, restock from yesterday, sale day, scarce umbrella, two shops); screenshots read. No primitive simulates demand changing with weather or scarcity; coin-counter \"things to buy\" are flavour (gemini-coin-counter.ts L804-813).",
+      "executor": "/canvas-primitive",
+      "record": {
+        "objective": "Predict what people will want on a given day and stock a stall with it; when something runs out, the price or the queue shows scarcity.",
+        "notCredit": "Stocking the same things every day; choosing by what the child likes.",
+        "misconceptions": [
+          "people want the same things whatever the weather",
+          "running out means nobody wanted it",
+          "a cheaper price means a thing is worse"
+        ],
+        "progression": "rainy vs sunny (umbrellas, sunglasses) -> hot day (lemonade sells out) -> only 3 lemons, 6 buyers: who gets one -> sale day: lower the price of what is not selling"
+      }
+    },
+    {
+      "key": "F14",
+      "name": "Trade so everyone has what they need",
+      "subskillIds": [
+        "SS002-03-A",
+        "SS002-01-I",
+        "SS002-03-I",
+        "SS002-03-C"
+      ],
+      "kind": "action",
+      "action": "Each neighbour has extra of one thing and needs another; drag trades between them",
+      "evidence": "Every neighbour ends with what they need; no one is left without",
+      "access": "non-reader",
+      "route": "canvas-new",
+      "target": "trade-day (built 11-14, user played and approved 11-14, in the lesson library)",
+      "routeWhy": "USER PLAY 11-14: thumbs up, promoted to the lesson library. qa/canvas/specs/trade-day: canvas-check 4/4 both ways (one swap; a ring of three needing two trades; farmer, baker, fisher; a neighbour with nothing to trade is given a share); screenshots read. Nothing else has a trade between holders.",
+      "executor": "/canvas-primitive",
+      "record": {
+        "objective": "Trade surpluses between neighbours so every one ends with what they need.",
+        "notCredit": "Giving everything to one neighbour; a trade that leaves someone without.",
+        "misconceptions": [
+          "trading means losing",
+          "every trade must be the same thing for the same thing",
+          "one trade fixes everyone"
+        ],
+        "progression": "2 neighbours, one swap -> 3 neighbours in a ring (A has B's need, B has C's, C has A's) -> farmer and baker: wheat for bread -> a neighbour with nothing to trade: share"
+      }
+    },
+    {
+      "key": "F15",
+      "name": "Same and different across families and cultures",
+      "subskillIds": [
+        "SS002-01-G",
+        "SS003-02-I",
+        "SS004-05-E",
+        "SS005-01-F",
+        "SS005-01-G",
+        "SS005-02-G",
+        "SS005-02-H",
+        "SS004-03-H"
+      ],
+      "kind": "action",
+      "action": "Put details of two families' or places' ways of life into only-here, both, only-there",
+      "evidence": "Each detail in the region the key assigns; 'both' used for shared needs",
+      "access": "non-reader; spoken answer",
+      "route": "specialist",
+      "target": "sorting-station/sort_one with only-A / both / only-B bins",
+      "routeWhy": "sorting-station takes objective-named bins (3 at K), so a same/different sort is reachable, but no generation has shown a Venn-style \"both\" bin; content is cultural facts (open value space), so not a canvas.",
+      "executor": "/eval-test sorting-station on SS005-01-G"
+    },
+    {
+      "key": "F16",
+      "name": "Say it kindly: I-messages and conflict words",
+      "subskillIds": [
+        "SS001-01-F",
+        "SS001-01-H",
+        "SS001-02-F",
+        "SS001-05-D",
+        "SS001-05-E",
+        "SS001-05-F",
+        "SS001-05-G",
+        "SS005-01-H"
+      ],
+      "kind": "action",
+      "action": "In a pictured conflict, say what you would say: an I-feel sentence, a turn-taking offer, an apology, or a listening reply",
+      "evidence": "The spoken sentence names the speaker's feeling and the cause (not 'you'), or uses the named strategy; judged from the audio",
+      "access": "spoken answer; voice judged",
+      "route": "native",
+      "target": "CV2 oral-sentence-studio i_message",
+      "routeWhy": "oral-sentence-studio (catalog literacy.ts) has a scene and one judged spoken sentence; no social-conflict task. story-talk \"How did they feel?\" names a feeling but does not produce an I-message.",
+      "executor": "/add-eval-modes oral-sentence-studio"
+    },
+    {
+      "key": "F17",
+      "name": "Count a class vote / share turns",
+      "subskillIds": [
+        "SS001-02-E",
+        "SS001-03-E",
+        "SS001-05-H",
+        "SS002-04-D"
+      ],
+      "kind": "action",
+      "action": "Count the votes for each choice and say which wins; give each child a turn on a shared thing",
+      "evidence": "Tally per choice and the winner match the votes; every child gets a turn, no one twice before all once",
+      "access": "non-reader; counts to 10",
+      "route": "canvas-new",
+      "target": "class-vote (built 11-14, user played and approved 11-14, in the lesson library)",
+      "routeWhy": "USER PLAY 11-14: approved, promoted to the lesson library. qa/canvas/specs/class-vote: canvas-check 4/4 both ways (2-choice vote into a picture graph; 3 choices with the fewest votes drawn biggest; a tie; fair swing turns for 4 children); screenshots read. sorting-station tally_record has no vote or turn schedule.",
+      "executor": "/canvas-primitive",
+      "record": {
+        "objective": "Count a class vote to find the winner, and plan turns so everyone gets one on a shared thing.",
+        "notCredit": "Choosing the winner by the child's favourite; a schedule where one child goes twice.",
+        "misconceptions": [
+          "the first choice called wins",
+          "the biggest pile of pictures wins even when pictures are different sizes",
+          "fair means the first in line goes again"
+        ],
+        "progression": "2 choices, 7 votes -> 3 choices -> a tie: vote again -> 4 children, 1 swing, 3 turns each"
+      }
+    },
+    {
+      "key": "F18",
+      "name": "Build to a goal with blocks",
+      "subskillIds": [
+        "SS001-04-F",
+        "SS003-03-H",
+        "SS004-04-H"
+      ],
+      "kind": "action",
+      "action": "Build a public space, a bridge over a stream, a shade, or a home from blocks so it does the job",
+      "evidence": "The build does the job the goal names",
+      "access": "non-reader",
+      "route": "specialist",
+      "target": "open-builder/build_to_goal",
+      "routeWhy": "my-tutoring-app/src/components/lumina/primitives/visual-primitives/creation/openBuilderModel.ts L60-62: menu scenes include bridge (stream practice); goal judged by Gemini vision (gemini-open-builder-judge.ts L16-17).",
+      "executor": "/add-eval-modes open-builder (park, library, old and new home scenes)"
+    },
+    {
+      "key": "F19",
+      "name": "Family tree from a story",
+      "subskillIds": [
+        "SS004-01-E",
+        "SS004-02-F"
+      ],
+      "kind": "action",
+      "action": "Place grandparent, parent and child cards from a told family story into three generation rows",
+      "evidence": "Each person is in their generation row and under their own parent",
+      "access": "non-reader; a told family, not the learner's own",
+      "route": "canvas-new",
+      "target": "family-tree (not built)",
+      "routeWhy": "Nothing places people into generations.",
+      "executor": "/canvas-primitive"
+    },
+    {
+      "key": "F20",
+      "name": "Obey safety signs on a walk",
+      "subskillIds": [
+        "SS001-02-I"
+      ],
+      "kind": "action",
+      "action": "Walk a character through a street or school with stop signs, crosswalks, exit signs and a fire drill; stop, cross or exit where the sign says",
+      "evidence": "The character stops at each stop sign, crosses only at the crosswalk on walk, leaves by the exit route",
+      "access": "non-reader",
+      "route": "canvas-new",
+      "target": "sign-walk (not built)",
+      "routeWhy": "Nothing walks a character past signs.",
+      "executor": "/canvas-primitive"
+    },
+    {
+      "key": "F21",
+      "name": "Greetings and phrases from other cultures",
+      "subskillIds": [
+        "SS005-01-B",
+        "SS005-02-B"
+      ],
+      "kind": "action",
+      "action": "Hear a greeting from another culture and say it back with its gesture",
+      "evidence": "The spoken phrase matches the model; judged from the audio",
+      "access": "spoken answer; audio stimulus",
+      "route": "add-mode",
+      "target": "di-spoken-practice (repeat a greeting)",
+      "routeWhy": "One voice task in the strand: route to a spoken specialist, not a converge. di-spoken-practice judges spoken frames; a non-English phrase is not in the word library, unverified.",
+      "executor": "/add-eval-modes di-spoken-practice"
+    },
+    {
+      "key": "F22",
+      "name": "Make a personal artifact (drawing, collage, poster, collection)",
+      "subskillIds": [
+        "SS004-01-I",
+        "SS004-05-A",
+        "SS004-05-C",
+        "SS004-05-D",
+        "SS004-05-H",
+        "SS005-01-I",
+        "SS001-05-I",
+        "SS002-04-G",
+        "SS003-03-G",
+        "SS002-02-G"
+      ],
+      "kind": "action",
+      "action": "Draw or assemble something about the learner's own family, traditions or classroom",
+      "evidence": "Not stated: the curriculum names the product, not what makes it correct",
+      "access": "handwriting/drawing; learner's own family data",
+      "route": "ambiguous",
+      "target": null,
+      "routeWhy": "The text names a product about the learner's own family or class (drawing, collage, poster, collection) and not what makes it correct.",
+      "executor": "/curriculum-author (user decision)"
+    },
+    {
+      "key": "F23",
+      "name": "Take part in a group or ceremony",
+      "subskillIds": [
+        "SS001-01-J",
+        "SS001-02-D",
+        "SS001-03-H",
+        "SS001-04-G",
+        "SS001-04-H",
+        "SS001-05-J",
+        "SS004-02-I",
+        "SS004-05-F",
+        "SS005-01-E",
+        "SS005-02-F",
+        "SS002-03-E",
+        "SS002-02-F"
+      ],
+      "kind": "action",
+      "action": "Take part in a classroom activity with others: pledge, songs, class agreement, discussion, town meeting, project, cultural games and crafts, role-play",
+      "evidence": "Not stated: participation with peers, observed by a teacher",
+      "access": "in-person group activity",
+      "route": "ambiguous",
+      "target": null,
+      "routeWhy": "Participation with peers in a classroom (pledge, discussion, town meeting, crafts, role-play): not observable on a screen.",
+      "executor": "/curriculum-author (user decision)"
+    }
+  ],
+  "canvases": [
+    {
+      "rank": 4,
+      "canvas": "class-vote (new params: a scarce toy)",
+      "families": [
+        "F13"
+      ],
+      "cost": "new params",
+      "subskillIds": [
+        "SS002-04-E"
+      ]
+    },
+    {
+      "rank": 5,
+      "canvas": "coin-basket (new params)",
+      "families": [
+        "F12"
+      ],
+      "cost": "new params",
+      "subskillIds": [
+        "SS002-03-F",
+        "SS002-02-H"
+      ]
+    },
+    {
+      "rank": 6,
+      "canvas": "family-tree (new)",
+      "families": [
+        "F19"
+      ],
+      "cost": "new program",
+      "subskillIds": [
+        "SS004-01-E",
+        "SS004-02-F"
+      ]
+    },
+    {
+      "rank": 7,
+      "canvas": "sign-walk (new)",
+      "families": [
+        "F20"
+      ],
+      "cost": "new program",
+      "subskillIds": [
+        "SS001-02-I"
+      ]
+    }
+  ],
+  "built": [
+    {
+      "canvas": "care-for-it",
+      "families": [
+        "F11"
+      ],
+      "subskillIds": [
+        "SS001-01-B",
+        "SS001-01-E",
+        "SS001-02-A",
+        "SS001-02-G",
+        "SS001-05-A",
+        "SS002-01-E"
+      ],
+      "check": "5/5"
+    },
+    {
+      "canvas": "coin-basket",
+      "families": [
+        "F12"
+      ],
+      "subskillIds": [
+        "SS002-01-D",
+        "SS002-01-F",
+        "SS002-01-H",
+        "SS002-03-G"
+      ],
+      "check": "4/4"
+    },
+    {
+      "canvas": "market-stall",
+      "families": [
+        "F13"
+      ],
+      "subskillIds": [
+        "SS002-04-A",
+        "SS002-04-C",
+        "SS002-04-F",
+        "SS002-04-H",
+        "SS002-04-I"
+      ],
+      "check": "6/6"
+    },
+    {
+      "canvas": "map-maker",
+      "families": [
+        "F07"
+      ],
+      "subskillIds": [
+        "SS001-02-H",
+        "SS001-04-E",
+        "SS003-02-B",
+        "SS003-03-E"
+      ],
+      "check": "4/4"
+    },
+    {
+      "canvas": "trade-day",
+      "families": [
+        "F14"
+      ],
+      "subskillIds": [
+        "SS002-03-A",
+        "SS002-01-I",
+        "SS002-03-I",
+        "SS002-03-C"
+      ],
+      "check": "4/4"
+    },
+    {
+      "canvas": "class-vote",
+      "families": [
+        "F17"
+      ],
+      "subskillIds": [
+        "SS001-02-E",
+        "SS001-03-E",
+        "SS001-05-H",
+        "SS002-04-D"
+      ],
+      "check": "4/4"
+    }
+  ],
+  "convergence": [
+    {
+      "id": "CV1",
+      "strand": "K social-studies knowledge with pictures: helpers, tools, places, symbols, goods, features, partners (F02 + F09)",
+      "families": [
+        "F02",
+        "F09"
+      ],
+      "subskillIds": [
+        "SS001-03-C",
+        "SS001-04-B",
+        "SS001-05-B",
+        "SS001-05-C",
+        "SS002-01-C",
+        "SS002-02-D",
+        "SS003-03-D",
+        "SS004-01-C",
+        "SS004-02-G",
+        "SS004-04-B",
+        "SS004-05-B",
+        "SS005-02-E",
+        "SS001-02-B",
+        "SS001-02-C",
+        "SS001-03-A",
+        "SS001-03-F",
+        "SS001-01-G",
+        "SS001-04-A",
+        "SS002-02-A",
+        "SS002-02-B",
+        "SS003-02-C",
+        "SS003-02-D",
+        "SS003-03-A",
+        "SS003-03-B",
+        "SS004-02-B",
+        "SS004-02-E",
+        "SS005-01-D",
+        "SS005-02-D",
+        "SS005-01-A"
+      ],
+      "signals": [
+        "open value space: helpers, tools, workplaces, buildings, symbols, resources and products are a large set, each item a picture with a fact",
+        "frequency: 29 of 159 subskills (18%) across all five units",
+        "same world, two families: a picture, a narrated idea, tap which picture fits or which is its partner",
+        "non-reader: fast-fact K options are never read aloud (gemini-fast-fact.ts L847-851); a pre-reader needs the narration wonder-walk already has"
+      ],
+      "target": "wonder-walk gains a social-studies walk (helpers and their tools, places in town, symbols, goods and services, natural and human-made) through /agent-primitive, the way LA C1/C3 added worlds",
+      "executor": "/agent-primitive",
+      "absorbs": "none built; knowledge-check and fast-fact keep serving until it is at level 2",
+      "acceptance": [
+        "helper to tool: the tutor names a firefighter, the child taps the hose among 3 pictures; the shown example is never an option",
+        "place purpose: \"where do we borrow books?\" taps the library among library, park, post office",
+        "resource to product: tree -> paper, sheep -> sweater, with a new pair each stop",
+        "no printed words on any card (wonder-walk constraint)"
+      ]
+    },
+    {
+      "id": "CV2",
+      "strand": "Conflict resolution and respectful talk (F16)",
+      "families": [
+        "F16"
+      ],
+      "subskillIds": [
+        "SS001-01-F",
+        "SS001-01-H",
+        "SS001-02-F",
+        "SS001-05-D",
+        "SS001-05-E",
+        "SS001-05-F",
+        "SS001-05-G",
+        "SS005-01-H"
+      ],
+      "signals": [
+        "voice: the answer is a sentence the child says (\"I feel sad when you take my blocks\")",
+        "levers and named misses: a \"you\" blame sentence, a feeling with no cause, a cause with no feeling",
+        "frequency: 8 subskills across two skills of Unit 1",
+        "open value space: scenarios (taking turns, being left out, a broken toy) vary every run"
+      ],
+      "target": "oral-sentence-studio gains an i_message mode: a pictured conflict, the child says what they would say; the tutor judges feeling + cause + no blame; a turn-taking/apology/listening variant",
+      "executor": "/add-eval-modes oral-sentence-studio",
+      "absorbs": "none",
+      "acceptance": [
+        "credit \"I feel sad when you take my truck\"; refuse \"You are mean\"",
+        "credit \"Can I have a turn after you?\" on a turn-taking scene",
+        "a listening reply repeats what the friend said (\"You are sad because...\")"
+      ]
+    }
+  ]
+}

@@ -2,16 +2,24 @@
 //   node qa/canvas/hopper/build.mjs                    validate, build, print the next cell to fill
 //   node qa/canvas/hopper/build.mjs --have=science:2-3 list what exists for a curriculum cell (subject:band)
 //   node qa/canvas/hopper/build.mjs --have=dinosaurs   list what exists for an interest topic
+//   node qa/canvas/hopper/build.mjs --demand=math-k     list the audited subskills of a scope that no entry covers
+//   node qa/canvas/hopper/build.mjs --demand=math-k:30  the same, 30 families instead of 12
+// Demand joins entries (covers) to the audits in qa/curriculum-coverage/*/audit.json. It is a QA record: nothing
+// here is read when a lesson is served.
 // Status is derived from the spec folders and the library, never stored in an entry.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { loadDemand, auditedFor, printScope } from '../../curriculum-coverage/demand.mjs';
 
 const dir = fileURLToPath(new URL('.', import.meta.url));
 const canvasDir = join(dir, '..');
 const libDir = join(dir, '../../../src/components/lumina/service/core/agent-canvas/library');
 const cfg = JSON.parse(readFileSync(join(dir, 'hopper.json'), 'utf8'));
 const have = (process.argv.find(a => a.startsWith('--have=')) || '').slice(7);
+const want = (process.argv.find(a => a.startsWith('--demand=')) || '').slice(9);
+// Entries added from this date must say which audited subskills they cover, where an audit exists for their scope.
+const COVERS_FROM = '2026-11-28';
 
 const REQUIRED = ['id', 'title', 'lane', 'subject', 'grades', 'modality', 'idea', 'hands', 'draws', 'ladder', 'miss', 'goal', 'nearest', 'size'];
 const GRADES = Object.values(cfg.bands).flat();
@@ -70,6 +78,18 @@ for (const e of entries) {
     : specIds.includes(e.id) ? 'spec' : 'idea';
 }
 
+// Demand: every audited subskill and what covers it. not-canvas.json holds the families the sandbox cannot hold.
+const notCanvasFile = join(dir, 'not-canvas.json');
+const notFit = existsSync(notCanvasFile) ? JSON.parse(readFileSync(notCanvasFile, 'utf8')) : {};
+const statusOfId = id => has(libDir, id) ? 'library' : has(join(libDir, 'pilot'), id) ? 'pilot' : has(canvasDir, id) ? 'checked' : specIds.includes(id) ? 'spec' : 'idea';
+const demand = loadDemand({ entries, builtIds: specIds, statusOf: statusOfId, notFit, subjects: Object.keys(cfg.subjects) });
+errors.push(...demand.errors);
+for (const e of entries) {
+  if (e.lane !== 'curriculum' || e.covers !== undefined || !e.added || e.added < COVERS_FROM) continue;
+  const scopes = auditedFor(demand, e);
+  if (scopes.length) errors.push(`${e.id}: missing covers (audited: ${scopes.join(', ')}). Use [] when no audited subskill asks for it`);
+}
+
 // Coverage: a curriculum entry counts in every band its grades touch; an interest entry counts in its topic.
 const bandsOf = e => Object.entries(cfg.bands).filter(([, gs]) => e.grades.some(g => gs.includes(g))).map(([b]) => b);
 const cells = [];
@@ -103,7 +123,15 @@ if (have) {
   process.exit(0);
 }
 
-const data = { ...cfg, entries, cells, built: new Date().toISOString().slice(0, 10) };
+if (want) {
+  const [name, n] = want.split(':');
+  const sc = demand.scopes.find(s => s.scope === name);
+  if (!sc) { console.error(`no audit for ${name}. Audited: ${demand.scopes.map(s => s.scope).join(' ')}. Run /curriculum-lumina-audit first.`); process.exit(1); }
+  printScope(sc, Number(n) || 12);
+  process.exit(0);
+}
+
+const data = { ...cfg, entries, cells, demand: demand.scopes, unaudited: demand.unaudited, built: new Date().toISOString().slice(0, 10) };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 writeFileSync(join(dir, 'hopper.html'), readFileSync(join(dir, 'template.html'), 'utf8').replace('/*HOPPER*/null', json));
 
@@ -123,3 +151,7 @@ const applyOpen = cells.filter(c => c.kind === 'curriculum' && !late(c) && c.app
   .sort((a, b) => (cfg.applyOrder || []).indexOf(a.key.split(':')[0]) - (cfg.applyOrder || []).indexOf(b.key.split(':')[0]));
 console.log(`apply practice: ${entries.filter(e => e.bloom === 'apply').length} entries; ${applyOpen[0] ? `NEXT APPLY: ${applyOpen[0].key} (${applyOpen[0].apply}/${cfg.target.apply})` : 'every curriculum cell is at its apply target'}`);
 console.log(next ? `NEXT:${next.key} (${next.kind}, ${next.n}/${next.target})` : 'NEXT: none. Every cell is at its target: add topics or raise target in hopper.json.');
+// Demand: audited subskills with nothing in the hopper. This outranks cell counts for the curriculum lane.
+for (const sc of demand.scopes) console.log(`demand ${sc.scope}: ${sc.total} subskills · ${sc.totals.built} built · ${sc.totals.entry} entry only · ${sc.totals.notfit} not a canvas · ${sc.totals.open} open (${sc.untaught} below level 2)`);
+console.log(`no audit (not counted): ${demand.unaudited.join(' ') || 'none'}`);
+console.log(demand.next ? `NEXT DEMAND:${demand.next}` : 'NEXT DEMAND: none. Every audited subskill has an entry, a canvas or a reason.');

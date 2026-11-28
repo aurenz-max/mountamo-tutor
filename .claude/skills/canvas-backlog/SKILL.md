@@ -1,10 +1,11 @@
 ---
 name: canvas-backlog
 description: >-
-  Grow the canvas hopper: the backlog of canvas ideas that /canvas-primitive builds from. One run fills one cell
-  (a subject and grade band, or one "learn about X" interest topic) with 6-10 design seeds, each with a sketch of
-  the first screen, and rebuilds the HTML page the user reads. Writes no program, no spec and runs no gate. Made to be
-  looped (`/loop /canvas-backlog`) until every cell is at its target, with a goal in the hundreds. Use to add backlog
+  Grow the canvas hopper: the backlog of canvas ideas that /canvas-primitive builds from. One run takes the open
+  subskills of one audited scope (or one "learn about X" interest topic, or a cell with no audit yet) and writes
+  6-10 design seeds, each with a sketch of the first screen and the subskills it covers, then rebuilds the HTML page
+  the user reads. Writes no program, no spec and runs no gate. Made to be
+  looped (`/loop /canvas-backlog`) until every audited subskill has an entry, a canvas or a reason. Use to add backlog
   entries, add an interest topic, or backfill sketches. Not for building a canvas (/canvas-primitive), checking one
   (/canvas-eval), or deciding which native sims retire (the substitution queue).
 ---
@@ -18,11 +19,38 @@ Free: no model call, no browser, no dev server. One file in, one page out.
 | Config: rules, subjects, grade bands, modalities, interest topics, targets | `hopper.json` |
 | Entries, one file per cell or batch | `entries/*.json` (each a JSON array) |
 | Validator, coverage and page builder | `build.mjs` |
+| Families the sandbox cannot hold, each with a reason | `not-canvas.json` (`{"<scope>:<family id>": "why"}`) |
+| The join to the audits (shared with the studio hopper) | `qa/curriculum-coverage/demand.mjs` |
 | The page the user reads | `hopper.html` (generated; never edit by hand) |
 
-**Arguments:** `/canvas-backlog` fills the cell `build.mjs` names as NEXT · `/canvas-backlog science:2-3` or
+**Arguments:** `/canvas-backlog` takes the scope `build.mjs` names as NEXT DEMAND, or the NEXT cell when demand is
+closed · `/canvas-backlog math-k` takes that audited scope · `/canvas-backlog link` adds `covers` to 15 older entries
+that have none · `/canvas-backlog science:2-3` or
 `/canvas-backlog volcanoes` fills that cell · `/canvas-backlog topic "<name>"` adds an interest topic to `hopper.json`
 and fills it · `/canvas-backlog sketch` adds sketches to 10 entries that have none.
+
+## Demand comes from the audit (USER 11-28)
+
+A full cell says nothing about the curriculum: 20 entries in `math:K-1` can all sit on the same six subskills. The
+count that matters is per subskill, and `/curriculum-lumina-audit` is the only record that has it. So a curriculum
+entry names the audited subskills it covers (`covers`), and the build counts every audited subskill as one of:
+
+| State | Meaning |
+|---|---|
+| built | a canvas that covers it exists (spec, checked, pilot or library) |
+| entry | a hopper entry covers it; nothing built |
+| not a canvas | `not-canvas.json` gives the reason (rule 4: mic, word library, open speech, model-written content) |
+| open | nothing in the hopper. Below level 2 it is also untaught today; at level 2+ a native primitive teaches it |
+
+The loop closes when no audited subskill is open. Untaught ones go first, but a subskill a native primitive already
+teaches still gets its own canvas entry (rule 1; the user wants content made for each subskill, not one generic
+primitive stretched over many).
+
+`covers` is a QA record that says what to build. It is never read at serve time: the manifest and the library
+summaries still choose what a lesson gets. Never copy it into curriculum data or a spec's serving fields.
+
+A scope with no audit is listed as "no audit (not counted)". This skill does not guess its subskills: run
+`/curriculum-lumina-audit <subject> <grade>` first, or fill the cell by count as before and `link` it later.
 
 ## Rules of the backlog
 
@@ -50,13 +78,26 @@ and fills it · `/canvas-backlog sketch` adds sketches to 10 entries that have n
 
 ## One run
 
-### 1. Pick the cell
+### 1. Pick the work
 
 ```bash
 cd "<abs>/my-tutoring-app" && node qa/canvas/hopper/build.mjs
+cd "<abs>/my-tutoring-app" && node qa/canvas/hopper/build.mjs --demand=<scope>
 ```
 
-It prints `NEXT: <cell>`: the lane (curriculum or interest) with the lower fill, then its emptiest cell. Use the
+`NEXT DEMAND:<scope>` outranks `NEXT:<cell>` unless the argument names a cell or topic. `--demand` lists the scope's
+open families in order (untaught first, then families the audit routed to a canvas), each with the audit's action,
+evidence, access and its open subskills. Take the top 6-10 families. For each one, decide:
+
+- **An entry.** One entry per family is the default; write a second when the family's subskills ask for different
+  actions. `covers` holds the family token (`math-k:PS5`) when the entry does every member's action, or the subskill
+  tokens it really does (`math-k:PTRN001-01-E`). Do not claim a family for an entry that does one member.
+- **Not a canvas.** The action needs what rule 4 excludes (a spoken answer judged by the tutor, phonemes, the word
+  library, body movement, handwriting judged for form). Add `"<scope>:<family id>": "<reason>"` to `not-canvas.json`.
+  A family the audit routes to a specialist is not for that reason "not a canvas": the test is the sandbox, not the
+  catalog. A spoken-answer family often still has a canvas in it, where the child shows the value instead of saying it.
+
+With no open demand, or with a cell or topic as the argument, the build's `NEXT: <cell>` applies: the lane (curriculum or interest) with the lower fill, then its emptiest cell. Use the
 argument instead when one was given. Bands in `hopper.json` `deferBands` (6-8: no published curriculum on 11-22) are
 picked only after every other curriculum cell is full.
 
@@ -108,7 +149,8 @@ Append to `entries/<lane>-<cell>.json` (create it; `science:2-3` becomes `curric
 | `miss` | the wrong attempt a child holding a real misconception makes |
 | `goal` | what code checks. Computed from what the child built, never from a test button having been tapped |
 | `says` | optional: the one value a child could say (`lumina.answer`), or which problems are shown only |
-| `homes` | optional: a published subskill id read from a source above, or the standard in words |
+| `covers` | required on a curriculum entry whose subject and grade have an audit: tokens `<scope>:<family id>` or `<scope>:<subskill id>`, read from `--demand`. `[]` when no audited subskill asks for it. The build refuses an id it cannot find |
+| `homes` | optional: the standard in words, for a grade with no audit |
 | `nearest` | catalog and canvas ids covering the same concept, each marked `(native)` or `(canvas)`. A fact, not a reason to skip |
 | `size` | `S` one screen and one action · `M` a small model with state · `L` a simulation or several phases |
 | `added` | today's date |
@@ -138,7 +180,8 @@ numbers. Open `hopper.html` in the browser pane after the first batch of a sessi
 
 ### 6. Report
 
-Three lines: the cell and how many entries were added (ids), the totals line the build printed, and the NEXT cell.
+Four lines: the scope or cell and how many entries were added (ids), the families marked not a canvas, the scope's
+`demand` line the build printed, and what is NEXT.
 No table, no file dump. Nothing is committed unless the user asks (`/ship`).
 
 ## Apply practice entries (USER 11-22)
@@ -169,8 +212,8 @@ The eight entries in `entries/apply-math-K-1.json` are the model.
 
 ## Looped
 
-`/loop /canvas-backlog` runs one cell per turn. Nothing external is being waited on, so the next turn starts at the
-shortest delay. Stop the loop when the build prints `NEXT: none`, or after a build error that a second attempt does
+`/loop /canvas-backlog` runs one batch of families (or one cell) per turn. Nothing external is being waited on, so the next turn starts at the
+shortest delay. Stop the loop when the build prints `NEXT DEMAND: none` and `NEXT: none`, or after a build error that a second attempt does
 not clear. When every cell is full and the user wants more: add topics (`topics` in `hopper.json`), or raise
 `target.cell` and `target.topic`. Targets on 11-22: 20 per curriculum cell (16 cells) and 6 per topic (40 topics),
 which is 560 entries.
@@ -178,6 +221,12 @@ which is 560 entries.
 Every tenth run, spend the run on `/canvas-backlog sketch` if entries without a sketch remain (the build prints the
 count). Write the ten sketches as one JSON map of entry id to SVG in the scratchpad, then
 `node qa/canvas/hopper/add-sketches.mjs <map.json>` and build.
+
+## Link older entries
+
+`/canvas-backlog link`: entries written before 11-28 have no `covers`. Take 15 curriculum entries whose subject and
+grade have an audit, read that scope's families (`--demand=<scope>:200`), and add `covers` to each: the families or
+subskills whose action the entry's `hands` performs, or `[]`. Match on the action, not the topic word.
 
 ## Handoff to the build
 

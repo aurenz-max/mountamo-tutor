@@ -1,6 +1,7 @@
 [
  {
   "id": "family-tree-story",
+  "covers": ["social-studies-k:F19"],
   "title": "Family Tree",
   "lane": "curriculum",
   "subject": "social-studies",
@@ -26,6 +27,7 @@
  },
  {
   "id": "safe-walk",
+  "covers": ["social-studies-k:F20"],
   "title": "Walk to School",
   "lane": "curriculum",
   "subject": "social-studies",
@@ -51,6 +53,7 @@
  },
  {
   "id": "my-day-strip",
+  "covers": ["social-studies-k:SS004-01-A", "social-studies-k:SS004-02-C", "social-studies-k:SS004-03-C"],
   "title": "My Day",
   "lane": "curriculum",
   "subject": "social-studies",
@@ -76,6 +79,7 @@
  },
  {
   "id": "then-and-now",
+  "covers": ["social-studies-k:SS004-02-D", "social-studies-k:SS004-04-B"],
   "title": "Then and Now",
   "lane": "curriculum",
   "subject": "social-studies",
@@ -101,6 +105,7 @@
  },
  {
   "id": "who-helps",
+  "covers": ["social-studies-k:SS001-05-B"],
   "title": "Who Can Help?",
   "lane": "curriculum",
   "subject": "social-studies",
@@ -203,6 +208,7 @@
  },
  {
   "id": "year-wheel",
+  "covers": ["social-studies-k:SS004-03-E", "social-studies-k:SS004-03-G"],
   "title": "Year Wheel",
   "lane": "curriculum",
   "subject": "social-studies",
@@ -251,5 +257,293 @@
   "size": "M",
   "added": "2026-11-22",
   "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='8' y='8' width='70' height='96' rx='5' fill='#0c4a6e' stroke='none'/><rect x='85' y='8' width='70' height='96' rx='5' fill='#e2e8f0' stroke='none' opacity='.25'/><rect x='162' y='8' width='70' height='96' rx='5' fill='#a16207' stroke='none' opacity='.5'/><g stroke='#7dd3fc'><path d='M20 16 v8 M36 20 v8 M52 16 v8 M66 22 v8'/></g><path d='M8 92 h70 v12 h-70z' fill='#38bdf8' stroke='none' opacity='.7'/><path d='M26 92 v-22 M60 92 v-22' stroke='#a8a29e' stroke-width='3'/><rect x='22' y='48' width='42' height='22' fill='#fde68a' stroke='none'/><path d='M16 48 l27-18 l27 18z' fill='#b45309' stroke='none'/><g stroke='#e2e8f0' stroke-dasharray='4 3'><rect x='100' y='62' width='40' height='30'/><path d='M96 62 l24-22 l24 22'/><rect x='178' y='60' width='40' height='32'/></g><circle cx='212' cy='24' r='9' fill='#facc15' stroke='none'/><g fill='#f8fafc' stroke='none'><circle cx='100' cy='20' r='2'/><circle cx='120' cy='28' r='2'/><circle cx='140' cy='18' r='2'/></g><g><rect x='8' y='116' width='40' height='36' rx='5' fill='#334155'/><rect x='54' y='116' width='40' height='36' rx='5' fill='#334155'/><rect x='100' y='116' width='40' height='36' rx='5' fill='#334155'/><rect x='146' y='116' width='40' height='36' rx='5' fill='#334155'/></g><path d='M14 142 l14-16 l14 16z' fill='#b45309' stroke='none'/><rect x='60' y='134' width='28' height='6' fill='#b45309' stroke='none'/><path d='M110 146 v-20 M130 146 v-20' stroke='#a8a29e' stroke-width='3'/><rect x='154' y='124' width='24' height='22' fill='#fde68a' stroke='#a16207' stroke-width='4'/></svg>"
+ },
+ {
+  "id": "calm-the-corner",
+  "title": "Calm the Corner",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "modality": "world-sim",
+  "covers": [
+   "social-studies-k:SS001-05-D",
+   "social-studies-k:SS001-01-H"
+  ],
+  "idea": "A fight over one thing ends when the fix is fair to both children: taking turns, sharing what can be split, giving back and mending, or making room. Each fix fits a different kind of problem.",
+  "hands": "A play corner shows two children and a problem (one ball, a box of crayons, a knocked-down tower, a child left outside a game). The child drags one fix from a tray onto the scene: a sand timer for turns, a divider that splits a pile, a give-back arrow, an extra seat. The scene plays out and each child's face shows how they end up.",
+  "draws": "Nearest is class-vote (share turns on one swing) and care-for-it (fix what is wrong in a room). Neither has two children who each need to end up content, or a tray where three of the four fixes leave one child worse off. The spoken I-message work stays with the tutor; this is the part where the child chooses and applies the strategy and sees who it is fair to.",
+  "ladder": [
+   "One ball, two children: the timer gives each a turn",
+   "A box of crayons: the divider works and the timer wastes time, because crayons can be split and a ball cannot",
+   "A tower was knocked down: give-back alone leaves the builder sad until the blocks are stacked again, so two fixes in order",
+   "Three children and a game for two: the extra seat, not the timer",
+   "Two problems in one corner where the fix for the first does not fit the second"
+  ],
+  "miss": "Hands the thing to the child who is crying loudest, which leaves the other child without it, or uses the timer on everything.",
+  "goal": "Every child in the scene ends with content true, computed from the fix placed and the problem's kind (splittable, single, broken, left out) in params.",
+  "homes": "K civics: conflict words share, take turns, apologize, listen; guided conflict resolution.",
+  "nearest": "class-vote (canvas), care-for-it (canvas), oral-sentence-studio (native, spoken I-messages)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='8' y='8' width='224' height='98' rx='6' fill='#1e293b' stroke='none'/><circle cx='78' cy='48' r='13' fill='#fcd34d' stroke='none'/><path d='M72 53 q6 -5 12 0' stroke='#0f172a'/><circle cx='162' cy='48' r='13' fill='#fdba74' stroke='none'/><path d='M156 53 q6 -5 12 0' stroke='#0f172a'/><path d='M66 64 v26 M90 64 v26 M150 64 v26 M174 64 v26' stroke='#94a3b8'/><circle cx='120' cy='74' r='12' fill='#ef4444' stroke='none'/><path d='M92 74 h14 M134 74 h14' stroke='#94a3b8' stroke-dasharray='3 3'/><circle cx='120' cy='74' r='20' stroke='#e2e8f0' stroke-dasharray='4 3'/><g fill='#334155' stroke='none'><rect x='14' y='116' width='46' height='38' rx='6'/><rect x='70' y='116' width='46' height='38' rx='6'/><rect x='126' y='116' width='46' height='38' rx='6'/><rect x='182' y='116' width='46' height='38' rx='6'/></g><path d='M28 124 h18 l-9 11 l9 11 h-18 l9 -11z' stroke='#38bdf8'/><path d='M93 122 v26 M82 128 h8 M82 136 h8 M96 128 h8 M96 136 h8' stroke='#38bdf8'/><path d='M160 128 h-22 l6 -6 M138 142 h22 l-6 6' stroke='#38bdf8'/><rect x='194' y='134' width='22' height='8' fill='#38bdf8' stroke='none'/><path d='M197 142 v8 M213 142 v8' stroke='#38bdf8'/></svg>",
+  "lane": "curriculum",
+  "subject": "social-studies",
+  "added": "2026-11-28"
+ },
+ {
+  "id": "park-planner",
+  "title": "Plan the Park",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "modality": "place",
+  "covers": [
+   "social-studies-k:SS001-04-F"
+  ],
+  "idea": "A public space is planned for everyone who uses it: where each thing goes decides whether a person can use the space at all.",
+  "hands": "An empty lot with a gate, one big tree and a pond. Visitor cards show who is coming and what they need in pictures (a grandfather: a seat in shade; a pushchair: a path from the gate to the swings; a picnic: a table and a bin beside it). The child drags benches, path tiles, bins, swings and a lamp onto the lot, then opens the gate and the visitors walk in.",
+  "draws": "Nearest is open-builder build_to_goal (native: stack blocks to meet one goal) and map-maker (copy a room onto a plan). Here several people need different things from the same ground, a bench in the sun fails the grandfather though the bench is there, and the test is each visitor reaching and using what they came for.",
+  "ladder": [
+   "One visitor, one need: a seat in the shade of the tree",
+   "Two visitors whose needs do not touch",
+   "The pushchair cannot cross grass: the path must join the gate to the swings without a gap",
+   "Three visitors and only one bench: put it where two of them can use it",
+   "A visitor arrives at night: what is missing"
+  ],
+  "miss": "Places every item once, anywhere, so the park looks full while the bench sits in the sun and the path stops short of the swings.",
+  "goal": "Every visitor in params has each need met by position rules: seat inside the shade area, unbroken path from gate to target, bin adjacent to table, lamp within reach of the night visitor.",
+  "homes": "K civics: build and describe a model of a public space; how public spaces help people.",
+  "nearest": "open-builder (native), map-maker (canvas), brace-it (canvas)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='8' y='8' width='160' height='144' rx='6' fill='#14532d' stroke='none' opacity='.6'/><path d='M8 120 h10 M8 136 h10' stroke='#e2e8f0' stroke-width='3'/><circle cx='56' cy='46' r='24' fill='#166534' stroke='none'/><path d='M56 60 v18' stroke='#a16207' stroke-width='4'/><ellipse cx='56' cy='86' rx='30' ry='8' fill='#0f172a' stroke='none' opacity='.45'/><ellipse cx='130' cy='40' rx='24' ry='14' fill='#0ea5e9' stroke='none' opacity='.7'/><path d='M124 118 v-30 h28 v30 M130 88 v20 M146 88 v20' stroke='#cbd5e1'/><g stroke='#e2e8f0' stroke-dasharray='4 3'><rect x='22' y='122' width='20' height='16'/><rect x='46' y='122' width='20' height='16'/><rect x='40' y='80' width='32' height='12'/></g><g fill='#334155' stroke='none'><rect x='176' y='8' width='56' height='44' rx='6'/><rect x='176' y='58' width='56' height='44' rx='6'/><rect x='176' y='108' width='56' height='44' rx='6'/></g><circle cx='190' cy='24' r='7' fill='#e5e7eb' stroke='none'/><path d='M204 36 h20 M206 36 v8 M222 36 v8' stroke='#94a3b8'/><rect x='184' y='70' width='18' height='14' rx='4' stroke='#94a3b8'/><circle cx='188' cy='90' r='3' stroke='#94a3b8'/><circle cx='200' cy='90' r='3' stroke='#94a3b8'/><path d='M210 82 h16' stroke='#94a3b8' stroke-dasharray='3 2'/><rect x='186' y='128' width='36' height='10' fill='#38bdf8' stroke='none'/><path d='M190 138 v8 M218 138 v8' stroke='#38bdf8'/></svg>",
+  "lane": "curriculum",
+  "subject": "social-studies",
+  "added": "2026-11-28"
+ },
+ {
+  "id": "tool-run",
+  "title": "Tool Run",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "modality": "place",
+  "covers": [
+   "social-studies-k:SS001-05-C",
+   "social-studies-k:SS002-02-D",
+   "social-studies-k:SS001-04-B"
+  ],
+  "idea": "Each community helper works in a particular place with tools made for that job, and the job cannot start until the helper, the place and the tools are together.",
+  "hands": "A street of four buildings shown by what is inside them (ovens, a fire pole and hoses, shelves of books, an exam bed). Helpers wait at a bus stop and a cart holds their tools. The child drags each helper into a building and each tool to a helper. When helper, place and tools match, that building lights up and starts working.",
+  "draws": "Nearest is who-helps in this hopper (send the right helper to a problem) and fast-fact recognize (native: pick the partner of a card). Those ask for one pairing at a time. Here three things must agree, a tool two helpers could use has only one copy, and the buildings carry no name, so the child reads the place from what is in it.",
+  "ladder": [
+   "Three helpers, three places, one tool each",
+   "Two tools per helper",
+   "One ladder on the cart and two helpers who could use it: one of them has another tool that does the job",
+   "A mail carrier has no building: the work place is the street",
+   "A need card arrives (a family needs bread, a cat is stuck): light the right building for it"
+  ],
+  "miss": "Matches by colour of clothes, or gives the ladder to the first helper met and leaves the firefighter unable to work.",
+  "goal": "Every building that params marks as needed is working: its helper, place and full tool set match the table.",
+  "homes": "K civics and economics: match community helpers to their tools and workplaces.",
+  "nearest": "who-helps (hopper), fast-fact (native), foundation-explorer (native)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M8 96 h224' stroke='#94a3b8'/><g fill='#1e293b' stroke='#94a3b8'><rect x='10' y='30' width='50' height='66'/><rect x='66' y='30' width='50' height='66'/><rect x='122' y='30' width='50' height='66'/><rect x='178' y='30' width='50' height='66'/></g><path d='M10 30 l25 -16 l25 16 M66 30 l25 -16 l25 16 M122 30 l25 -16 l25 16 M178 30 l25 -16 l25 16' stroke='#94a3b8'/><rect x='20' y='44' width='14' height='12' fill='#f97316' stroke='none'/><rect x='38' y='44' width='14' height='12' fill='#f97316' stroke='none'/><path d='M91 36 v44' stroke='#ef4444' stroke-width='3'/><path d='M100 70 q8 -10 0 -18' stroke='#ef4444'/><path d='M130 46 h34 M130 58 h34 M130 70 h34' stroke='#a78bfa' stroke-width='4'/><rect x='186' y='60' width='34' height='10' fill='#e2e8f0' stroke='none'/><path d='M203 40 v12 M197 46 h12' stroke='#ef4444' stroke-width='3'/><g stroke='#e2e8f0' stroke-dasharray='4 3'><circle cx='35' cy='82' r='8'/><circle cx='91' cy='86' r='6'/><circle cx='147' cy='84' r='8'/><circle cx='203' cy='84' r='8'/></g><g fill='#fcd34d' stroke='none'><circle cx='24' cy='120' r='8'/><circle cx='48' cy='120' r='8'/><circle cx='72' cy='120' r='8'/></g><path d='M16 150 v-14 h16 v14 M40 150 v-14 h16 v14 M64 150 v-14 h16 v14' stroke='#94a3b8'/><rect x='120' y='116' width='104' height='26' rx='4' fill='#334155' stroke='none'/><circle cx='136' cy='146' r='5' stroke='#94a3b8'/><circle cx='208' cy='146' r='5' stroke='#94a3b8'/><path d='M132 122 v14 M140 122 v14 M132 126 h8 M132 132 h8' stroke='#38bdf8'/><path d='M158 124 q10 6 0 12' stroke='#38bdf8'/><rect x='178' y='122' width='14' height='12' stroke='#38bdf8'/><path d='M204 122 v14 M198 129 h12' stroke='#38bdf8'/></svg>",
+  "lane": "curriculum",
+  "subject": "social-studies",
+  "added": "2026-11-28"
+ },
+ {
+  "id": "made-from",
+  "title": "Made From",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "modality": "machine",
+  "covers": [
+   "social-studies-k:SS003-03-D"
+  ],
+  "idea": "The things people use are made from natural resources: paper from trees, wool from sheep, bread from wheat, glass from sand. Every product can be traced back to something that came from the land.",
+  "hands": "A workshop with a hopper on the left, a machine in the middle and an order shelf on the right. The child drags a resource (tree, sheep, wheat, sand, cow, rock) into the hopper and pulls the lever. The machine shows the work (sawing, spinning, grinding, melting) and one product slides out. Orders on the shelf show the products wanted, in pictures.",
+  "draws": "Nearest is fast-fact recognize (native: match resource to product cards) and picture-chain (canvas: order a chain of pictures). Matching cards gives a pair to remember. Here the child starts from the order and works backwards to the resource, sees one resource give two products, and chains two machines when the product needs two steps.",
+  "ladder": [
+   "One order, three resources, with a faint picture trail from resource to product",
+   "Three orders, no trail",
+   "Two orders that come from the same resource (paper and a chair from trees): the hopper needs two trees",
+   "A two-step order: wheat to flour, flour to bread, through two machines",
+   "An order whose resource looks nothing like it: a glass jar from sand"
+  ],
+  "miss": "Chooses the resource that looks most like the product (rock for the glass jar, cow for the wool) or feeds one tree for two tree orders.",
+  "goal": "The products on the shelf equal the orders, each made from the resource the params table gives, with the count of resources used equal to the count needed.",
+  "homes": "K geography: match natural resources to their human-made products.",
+  "nearest": "fast-fact (native), sorting-station (native), picture-chain (canvas)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M20 30 h44 l-10 26 h-24z' fill='#334155' stroke='#94a3b8'/><path d='M22 30 h40' stroke='#e2e8f0' stroke-dasharray='4 3'/><rect x='26' y='56' width='32' height='30' fill='#1e293b' stroke='#94a3b8'/><rect x='58' y='62' width='84' height='40' rx='6' fill='#1e293b' stroke='#94a3b8'/><circle cx='84' cy='82' r='11' stroke='#cbd5e1'/><circle cx='116' cy='82' r='11' stroke='#cbd5e1'/><path d='M84 71 v22 M73 82 h22 M116 71 v22 M105 82 h22' stroke='#cbd5e1'/><path d='M142 90 h34 v12 h-34' stroke='#94a3b8'/><path d='M128 62 v-24' stroke='#94a3b8' stroke-width='3'/><circle cx='128' cy='34' r='7' fill='#38bdf8' stroke='none'/><rect x='184' y='20' width='48' height='86' rx='5' fill='#1e293b' stroke='#94a3b8'/><path d='M184 48 h48 M184 76 h48' stroke='#94a3b8'/><rect x='198' y='26' width='16' height='18' fill='#f8fafc' stroke='none'/><path d='M196 70 q12 -18 24 0z' fill='#d97706' stroke='none'/><path d='M200 82 h16 v18 h-16z' stroke='#7dd3fc'/><g fill='#334155' stroke='none'><rect x='8' y='116' width='34' height='36' rx='5'/><rect x='48' y='116' width='34' height='36' rx='5'/><rect x='88' y='116' width='34' height='36' rx='5'/><rect x='128' y='116' width='34' height='36' rx='5'/></g><circle cx='25' cy='128' r='8' fill='#16a34a' stroke='none'/><path d='M25 136 v10' stroke='#a16207' stroke-width='3'/><ellipse cx='65' cy='134' rx='10' ry='7' fill='#f1f5f9' stroke='none'/><path d='M105 146 v-22 M99 128 l6 6 l6 -6 M99 136 l6 6 l6 -6' stroke='#facc15'/><path d='M132 146 q13 -22 26 0z' fill='#fde68a' stroke='none'/></svg>",
+  "lane": "curriculum",
+  "subject": "social-studies",
+  "added": "2026-11-28"
+ },
+ {
+  "id": "pen-pal-day",
+  "title": "Pen Pal Day",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "modality": "manipulate",
+  "covers": [
+   "social-studies-k:SS005-01-G",
+   "social-studies-k:SS005-02-G",
+   "social-studies-k:SS002-01-G"
+  ],
+  "idea": "Children in different places do the same things each day, eat, learn, travel, play, sleep, in ways that can look very different. What they need is the same; how they meet it differs.",
+  "hands": "Two rows of picture cards show one day for two children in different places (breakfast of rice and soup, breakfast of toast; a boat to school, a bus to school; a hammock, a bed). The child stretches a string from a card in the top row to the card in the bottom row that meets the same need. A joined pair shows its need as a picture (a plate, a book, a bed).",
+  "draws": "Nearest is sorting-station with only-here / both / only-there bins (native) and homes-around-world in this hopper (build a house for a climate). Bins ask where a detail belongs. The strings ask what two different-looking moments are for, so the child ends with a day in which every moment has a partner, which is the claim that daily life is alike underneath.",
+  "ladder": [
+   "Four pairs that look alike (two breakfasts at a table)",
+   "Four pairs that look different (boat and bus, hammock and bed)",
+   "The cards are out of time order, so matching by position fails",
+   "Two cards share an object but not a need: a bowl at breakfast and a bowl used for washing",
+   "One child has a moment the other does not (a midday rest): say it has no partner, and find the need it meets"
+  ],
+  "miss": "Joins the cards that look alike (both show a bowl, both show water) and leaves the boat and the bus unjoined.",
+  "goal": "Every string joins two cards with the same need tag in params, every need that both children have is joined once, and a card with no partner is left unjoined.",
+  "homes": "K culture: similarities and differences in daily life and school routines across cultures; compare needs across families.",
+  "nearest": "sorting-station (native), homes-around-world (hopper), my-day-strip (hopper)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><circle cx='20' cy='40' r='10' fill='#fcd34d' stroke='none'/><circle cx='20' cy='116' r='10' fill='#fdba74' stroke='none'/><g fill='#1e293b' stroke='#94a3b8'><rect x='40' y='16' width='42' height='48' rx='5'/><rect x='90' y='16' width='42' height='48' rx='5'/><rect x='140' y='16' width='42' height='48' rx='5'/><rect x='190' y='16' width='42' height='48' rx='5'/><rect x='40' y='92' width='42' height='48' rx='5'/><rect x='90' y='92' width='42' height='48' rx='5'/><rect x='140' y='92' width='42' height='48' rx='5'/><rect x='190' y='92' width='42' height='48' rx='5'/></g><path d='M50 44 q11 12 22 0z' fill='#e2e8f0' stroke='none'/><path d='M98 46 h26 l-5 8 h-16z' fill='#a16207' stroke='none'/><path d='M96 58 q5 -4 10 0 q5 4 10 0 q5 -4 10 0' stroke='#38bdf8'/><rect x='150' y='30' width='22' height='18' stroke='#a78bfa'/><path d='M198 34 q13 16 26 0' stroke='#e2e8f0'/><rect x='148' y='108' width='26' height='14' rx='3' fill='#facc15' stroke='none'/><circle cx='154' cy='126' r='3' stroke='#94a3b8'/><circle cx='168' cy='126' r='3' stroke='#94a3b8'/><rect x='50' y='112' width='22' height='16' stroke='#a78bfa'/><rect x='98' y='114' width='26' height='10' fill='#e2e8f0' stroke='none'/><path d='M98 124 v8 M124 124 v8' stroke='#e2e8f0'/><rect x='200' y='110' width='22' height='14' rx='2' fill='#fde68a' stroke='none'/><circle cx='111' cy='64' r='4' fill='#38bdf8' stroke='none'/><path d='M111 64 q20 20 50 28' stroke='#38bdf8'/><circle cx='161' cy='92' r='4' fill='#38bdf8' stroke='none'/><g fill='#e2e8f0' stroke='none'><circle cx='61' cy='64' r='3'/><circle cx='161' cy='64' r='3'/><circle cx='211' cy='64' r='3'/><circle cx='61' cy='92' r='3'/><circle cx='111' cy='92' r='3'/><circle cx='211' cy='92' r='3'/></g></svg>",
+  "lane": "curriculum",
+  "subject": "social-studies",
+  "added": "2026-11-28"
+ },
+ {
+  "id": "growing-up-line",
+  "title": "Growing Up",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "modality": "place",
+  "covers": [
+   "social-studies-k:SS004-01-B",
+   "social-studies-k:SS004-01-D",
+   "social-studies-k:SS004-01-F",
+   "social-studies-k:SS004-03-F"
+  ],
+  "idea": "A life can be laid out as a line: a person changes in size and in what they can do, and each event has a place before or after the others.",
+  "hands": "A line with age marks from baby to seven. Photos of one child, Sam, at different ages lie in a pile, with event cards (first steps, first tooth out, first day of school, learned to ride a bike). The child drags photos onto the line in order, then hangs each event under the photo of the age when it happened, reading clues in the pictures (a backpack, a gap in the teeth, a height mark on the door).",
+  "draws": "Nearest is timeline-builder (native: order dated events) and my-day-strip in this hopper (order one day). A dated timeline is read from its numbers. Here nothing is dated: the order comes from evidence in the pictures, and the same line holds both how Sam looked and what Sam could do. It uses one made-up child, so no family photos are needed.",
+  "ladder": [
+   "Three photos far apart in age",
+   "Five photos, two of them close in age: the height mark on the door decides",
+   "Hang four events under the photos",
+   "An event that could fit two ages until a second clue is found (a missing tooth and a school backpack in the same picture)",
+   "Start from Sam today and build the line backwards"
+  ],
+  "miss": "Orders by how big the photo card is drawn, or hangs every event under the newest photo because Sam can do all of them now.",
+  "goal": "Photo order equals the age order in params, and each event hangs under the age slot the table gives.",
+  "homes": "K history: personal timeline of life events; compare physical changes and growth across ages.",
+  "nearest": "timeline-builder (native), time-sequencer (native), my-day-strip (hopper)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M14 70 h212' stroke='#94a3b8' stroke-width='2'/><path d='M30 64 v12 M80 64 v12 M130 64 v12 M180 64 v12 M220 64 v12' stroke='#94a3b8'/><g stroke='#e2e8f0' stroke-dasharray='4 3'><rect x='14' y='20' width='32' height='38' rx='4'/><rect x='114' y='20' width='32' height='38' rx='4'/><rect x='164' y='20' width='32' height='38' rx='4'/><rect x='66' y='82' width='28' height='20' rx='3'/><rect x='166' y='82' width='28' height='20' rx='3'/></g><rect x='64' y='20' width='32' height='38' rx='4' fill='#1e293b' stroke='#94a3b8'/><circle cx='80' cy='34' r='6' fill='#fcd34d' stroke='none'/><path d='M80 40 v10 M74 54 l6 -4 l6 4' stroke='#fcd34d'/><path d='M92 24 v30 M89 44 h6' stroke='#64748b'/><g fill='#334155' stroke='none'><rect x='8' y='112' width='36' height='42' rx='5'/><rect x='50' y='112' width='36' height='42' rx='5'/><rect x='92' y='112' width='36' height='42' rx='5'/><rect x='150' y='118' width='38' height='30' rx='5'/><rect x='194' y='118' width='38' height='30' rx='5'/></g><circle cx='26' cy='138' r='5' fill='#fcd34d' stroke='none'/><path d='M18 146 h16' stroke='#fcd34d' stroke-width='3'/><circle cx='68' cy='126' r='6' fill='#fcd34d' stroke='none'/><path d='M68 132 v14 M62 152 l6 -6 l6 6' stroke='#fcd34d'/><rect x='70' y='134' width='7' height='9' fill='#38bdf8' stroke='none'/><circle cx='110' cy='130' r='6' fill='#fcd34d' stroke='none'/><path d='M110 136 v8 M104 150 l6 -6 l6 6' stroke='#fcd34d'/><circle cx='162' cy='138' r='6' stroke='#38bdf8'/><circle cx='178' cy='138' r='6' stroke='#38bdf8'/><path d='M162 138 l8 -10 l8 10' stroke='#38bdf8'/><path d='M204 128 h18 v8 q-9 10 -18 0z' stroke='#38bdf8'/></svg>",
+  "lane": "curriculum",
+  "subject": "social-studies",
+  "added": "2026-11-28"
+ },
+ {
+  "id": "three-day-board",
+  "title": "Yesterday, Today, Tomorrow",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "modality": "place",
+  "covers": [
+   "social-studies-k:SS004-03-D"
+  ],
+  "idea": "Yesterday, today and tomorrow are places measured from now. When a night passes the words move on, and the events stay on the days they happened.",
+  "hands": "A board of three day panels with a marker that says today. Event cards in pictures (went to the dentist, painting at school, grandma is coming) are dragged onto a day. Then the child pulls the moon across the board: a night passes, the today marker moves one panel on, and a new empty day slides in. The child is asked to point to where the dentist visit is now.",
+  "draws": "Nearest is time-sequencer (native: order cards, before and after) and my-day-strip in this hopper (order inside one day). Those keep now fixed. Here the child makes the night pass and watches what was tomorrow become today, which is the part of these three words that ordering cards never shows.",
+  "ladder": [
+   "Place three events, one per day, from clues in each picture",
+   "Two events on the same day and an empty day",
+   "A night passes: tap where the dentist visit is now (it is one more day back)",
+   "A card shows something that has not happened yet, drawn the same as the others: only its clue says tomorrow",
+   "Two nights pass: one event leaves the board, and the child says which"
+  ],
+  "miss": "After the night passes, moves the event cards along with the today marker, so the dentist visit is always yesterday.",
+  "goal": "Each card sits on the day index params gives, counted from the current position of the today marker, and after a night the tapped panel equals the event's unchanged day.",
+  "homes": "K history: place yesterday, today and tomorrow events on a 3-day timeline.",
+  "nearest": "time-sequencer (native), my-day-strip (hopper), year-wheel (hopper)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><g fill='#1e293b' stroke='#94a3b8'><rect x='10' y='34' width='68' height='66' rx='6'/><rect x='86' y='34' width='68' height='66' rx='6'/><rect x='162' y='34' width='68' height='66' rx='6'/></g><path d='M104 30 l16 -14 l16 14z' fill='#facc15' stroke='none'/><circle cx='120' cy='48' r='7' fill='#facc15' stroke='none'/><g stroke='#e2e8f0' stroke-dasharray='4 3'><rect x='24' y='58' width='40' height='32' rx='4'/><rect x='176' y='58' width='40' height='32' rx='4'/></g><rect x='100' y='58' width='40' height='32' rx='4' fill='#334155' stroke='none'/><path d='M110 82 q10 -18 20 0' stroke='#f472b6' stroke-width='3'/><circle cx='214' cy='18' r='9' fill='#38bdf8' stroke='none'/><circle cx='218' cy='15' r='8' fill='#0f172a' stroke='none'/><path d='M200 18 h-40 l6 -5 M160 18 l6 5' stroke='#38bdf8' stroke-dasharray='3 3'/><g fill='#334155' stroke='none'><rect x='30' y='112' width='48' height='40' rx='5'/><rect x='96' y='112' width='48' height='40' rx='5'/><rect x='162' y='112' width='48' height='40' rx='5'/></g><path d='M44 126 h20 v10 q-10 12 -20 0z' fill='#f8fafc' stroke='none'/><circle cx='120' cy='126' r='7' fill='#e5e7eb' stroke='none'/><path d='M110 146 q10 -14 20 0' stroke='#e5e7eb'/><rect x='174' y='122' width='24' height='18' fill='#fde68a' stroke='none'/><path d='M174 122 l12 9 l12 -9' stroke='#a16207'/></svg>",
+  "lane": "curriculum",
+  "subject": "social-studies",
+  "added": "2026-11-28"
+ },
+ {
+  "id": "how-it-changed",
+  "title": "How It Changed",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "modality": "place",
+  "covers": [
+   "social-studies-k:SS004-02-J",
+   "social-studies-k:SS004-04-G"
+  ],
+  "idea": "Tools change step by step over time. Each newer version keeps the job and changes how it is done, so the versions can be put in order by what each one can do.",
+  "hands": "Four versions of one tool lie in a tray (a phone with a crank on the wall, a dial phone, a cordless phone, a phone with a screen). The child drags them onto a line from long ago to now. Tapping a version shows it in use: who holds it, where they must stand, what they can do with it.",
+  "draws": "Nearest is then-and-now in this hopper (place objects in a long-ago scene or a today scene) and era-explorer era_sort (native: then, now or both). Two bins say old or new. A line of four says what came between, and the child orders by evidence from each tool in use (tied to the wall, needs a helper, fits in a pocket), not by how worn the picture looks.",
+  "ladder": [
+   "Three versions of the phone",
+   "Four versions, two that look alike from outside",
+   "A second tool on a second line (walking, horse cart, steam train, car): put it in order too",
+   "One slot on the line is empty and three cards could fill it",
+   "Two lines side by side: which phone was in the house when the horse cart was in the street"
+  ],
+  "miss": "Orders by size, biggest first, or puts the plainest-looking version first whatever it can do.",
+  "goal": "Each version sits in the slot whose era index params gives; for the paired lines, the joined cards share an era index.",
+  "homes": "K history: how technologies and tools have changed from past to present; before and after cards for one object.",
+  "nearest": "then-and-now (hopper), era-explorer (native), timeline-builder (native)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M14 84 h212' stroke='#94a3b8' stroke-width='2'/><path d='M226 84 l-8 -5 M226 84 l-8 5' stroke='#94a3b8'/><g stroke='#e2e8f0' stroke-dasharray='4 3'><rect x='18' y='28' width='44' height='48' rx='5'/><rect x='70' y='28' width='44' height='48' rx='5'/><rect x='174' y='28' width='44' height='48' rx='5'/></g><rect x='122' y='28' width='44' height='48' rx='5' fill='#1e293b' stroke='#94a3b8'/><rect x='136' y='36' width='16' height='32' rx='4' fill='#cbd5e1' stroke='none'/><path d='M144 36 v-6' stroke='#cbd5e1'/><text x='18' y='100' fill='#94a3b8' stroke='none' font-size='10'>long ago</text><text x='206' y='100' fill='#94a3b8' stroke='none' font-size='10'>now</text><g fill='#334155' stroke='none'><rect x='30' y='110' width='48' height='44' rx='5'/><rect x='96' y='110' width='48' height='44' rx='5'/><rect x='162' y='110' width='48' height='44' rx='5'/></g><rect x='42' y='116' width='24' height='30' rx='2' fill='#a16207' stroke='none'/><path d='M66 130 h8 v8' stroke='#38bdf8' stroke-width='2'/><circle cx='54' cy='126' r='4' fill='#0f172a' stroke='none'/><rect x='106' y='134' width='28' height='12' rx='3' fill='#0f172a' stroke='#cbd5e1'/><circle cx='120' cy='126' r='8' stroke='#cbd5e1'/><circle cx='120' cy='126' r='2' fill='#cbd5e1' stroke='none'/><rect x='176' y='116' width='20' height='32' rx='4' fill='#0f172a' stroke='#38bdf8'/><rect x='180' y='121' width='12' height='18' fill='#38bdf8' stroke='none' opacity='.6'/></svg>",
+  "lane": "curriculum",
+  "subject": "social-studies",
+  "added": "2026-11-28"
+ },
+ {
+  "id": "town-errands",
+  "title": "Town Errands",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "modality": "place",
+  "covers": [
+   "social-studies-k:SS001-03-B"
+  ],
+  "idea": "A town has public buildings that each do one job for everyone, the post office, the library, the town hall, and a map shows where each one is so you can get to it.",
+  "hands": "A town map seen from above with roads and buildings. An errand card shows a picture of what needs doing (a letter to send, a book to give back, a question for the mayor). The child drags a walker along the roads to the building that does that job and taps its door. On later maps the buildings are plain shapes and a legend at the side holds the symbols.",
+  "draws": "Nearest is map-explorer (native: a real globe and streets), map-maker (canvas: put symbols on a plan) and who-helps in this hopper (send a helper to a problem). The child here is given a need, not a name, and has to know which public building answers it and then find that building on a map by its symbol.",
+  "ladder": [
+   "Three buildings drawn as pictures, one errand",
+   "Three errands in a row",
+   "The buildings are plain blocks with a legend of symbols at the side",
+   "Two errands in one trip: visit both without walking any road twice",
+   "An errand no public building does (buy bread): the walker goes to a shop, and the child marks which buildings belong to everyone"
+  ],
+  "miss": "Walks to the biggest or nearest building, or takes the letter to the library because both have paper.",
+  "goal": "The door tapped for each errand is the building params assigns to that job, and the walker's path stays on road cells.",
+  "homes": "K civics: identify and locate basic government buildings in the community (city hall, post office, library).",
+  "nearest": "map-explorer (native), map-maker (canvas), who-helps (hopper), safe-walk (hopper)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='8' y='8' width='170' height='144' rx='6' fill='#1e293b' stroke='none'/><path d='M8 80 h170 M92 8 v144' stroke='#475569' stroke-width='12'/><path d='M8 80 h170 M92 8 v144' stroke='#94a3b8' stroke-dasharray='6 6' stroke-width='1'/><rect x='22' y='24' width='44' height='34' fill='#334155' stroke='#94a3b8'/><path d='M34 34 h20 v14 h-20z M34 34 l10 8 l10 -8' stroke='#e2e8f0'/><rect x='116' y='22' width='48' height='38' fill='#334155' stroke='#94a3b8'/><path d='M126 34 h28 M126 42 h28 M126 50 h28' stroke='#a78bfa' stroke-width='3'/><rect x='116' y='100' width='48' height='38' fill='#334155' stroke='#94a3b8'/><path d='M124 110 l16 -8 l16 8 M128 112 v20 M140 112 v20 M152 112 v20' stroke='#e2e8f0'/><rect x='22' y='104' width='40' height='30' fill='#334155' stroke='#94a3b8' stroke-dasharray='4 3'/><circle cx='70' cy='80' r='7' fill='#38bdf8' stroke='none'/><path d='M78 80 h10 v-18' stroke='#38bdf8' stroke-dasharray='3 3'/><rect x='186' y='8' width='46' height='60' rx='6' fill='#334155' stroke='none'/><rect x='196' y='24' width='26' height='18' fill='#fde68a' stroke='none'/><path d='M196 24 l13 10 l13 -10' stroke='#a16207'/><path d='M200 54 h18' stroke='#94a3b8'/><rect x='186' y='76' width='46' height='76' rx='6' stroke='#94a3b8' stroke-dasharray='4 3'/><path d='M194 92 h12 v8 h-12z M194 114 h12 M194 118 h12 M194 136 l6 -4 l6 4' stroke='#94a3b8'/></svg>",
+  "lane": "curriculum",
+  "subject": "social-studies",
+  "added": "2026-11-28"
  }
 ]
