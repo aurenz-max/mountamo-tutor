@@ -7,6 +7,7 @@
 //   node scripts/canvas-check.mjs --spec=<spec id>                              play every problem both ways
 //   node scripts/canvas-check.mjs --spec=<spec id>                              ...on a pass, a spec with serves enters the pilot tier
 //   node scripts/canvas-check.mjs --spec=<spec id> --promote                    ...and, on a pass, put it in the lesson library
+//   node scripts/canvas-check.mjs --spec=<spec id> --verify                     the gate: play it, write no tier file, fail when its tier entry is missing or stale
 //   node scripts/canvas-check.mjs --reindex                                     copy each spec's serves into its tier entry and rewrite both indexes (no browser)
 //
 // --spec plays each problem at rest, through its proof and through its miss, saves the three screenshots to
@@ -256,7 +257,14 @@ try {
       mkdirSync(pilot, { recursive: true });
       const promote = process.argv.includes('--promote');
       const entry = `${JSON.stringify({ id, title: spec.title, serves, ...(practice ? { practice } : {}), request: spec.request ?? {}, source, problems }, null, 1)}\n`;
-      if (promote) {
+      if (process.argv.includes('--verify')) {
+        // The gate's mode (scripts/canvas-ci.mjs): write no tier file. The entry a lesson is served must already be
+        // what this spec builds, so a spec changed without re-running the check cannot serve an old program.
+        const at = [resolve(lib, `${id}.json`), resolve(pilot, `${id}.json`)].find(p => existsSync(p));
+        const same = !!at && readFileSync(at, 'utf8').split(String.fromCharCode(13)).join('') === entry;
+        if (!same) failed = true;
+        console.log(same ? `TIER ENTRY CURRENT: ${id}` : `${at ? 'STALE TIER ENTRY' : 'NO TIER ENTRY'}: ${id}. Run: node scripts/canvas-check.mjs --spec=${id}  then commit the library files it writes.`);
+      } else if (promote) {
         writeFileSync(resolve(lib, `${id}.json`), entry);
         if (existsSync(resolve(pilot, `${id}.json`))) rmSync(resolve(pilot, `${id}.json`));
       } else if (existsSync(resolve(lib, `${id}.json`))) {
@@ -264,9 +272,9 @@ try {
       } else {
         writeFileSync(resolve(pilot, `${id}.json`), entry);
       }
-      const n = writeIndex(lib, 'CANVAS_LIBRARY', LIB_WHAT);
-      const m = writeIndex(pilot, 'CANVAS_PILOT', PILOT_WHAT, PILOT_IMPORT);
-      console.log(promote || existsSync(resolve(lib, `${id}.json`)) ? `PROMOTED: ${id} is in the lesson library (${n} canvas(es); ${m} in the pilot).` : `PILOT: ${id} is in the pilot tier (${m} canvas(es)); a thumbs up in a lesson promotes it.`);
+      const n = process.argv.includes('--verify') ? 0 : writeIndex(lib, 'CANVAS_LIBRARY', LIB_WHAT);
+      const m = process.argv.includes('--verify') ? 0 : writeIndex(pilot, 'CANVAS_PILOT', PILOT_WHAT, PILOT_IMPORT);
+      if (!process.argv.includes('--verify')) console.log(promote ||existsSync(resolve(lib, `${id}.json`)) ? `PROMOTED: ${id} is in the lesson library (${n} canvas(es); ${m} in the pilot).` : `PILOT: ${id} is in the pilot tier (${m} canvas(es)); a thumbs up in a lesson promotes it.`);
     }
   }
 } finally {

@@ -1,15 +1,14 @@
 name: Lumina gates
 
-# The gates CLAUDE.md asks agents to run by hand, run on every push so a skipped gate is visible.
-# Free: no step calls a model. No secrets are needed.
+# A backstop only. The real gate is local: .githooks/pre-push runs `npm run gates` (typecheck, guard tests and
+# the canvas gate) before every push. This job repeats the typecheck and guard tests on Linux. The canvas gate is
+# not run here (USER 2026-11-28). Free: no step calls a model. No secrets are needed.
 on:
   push:
     branches: [main, 'ship/**']
     paths: ['my-tutoring-app/**', '.github/workflows/lumina-gates.yml']
   pull_request:
     paths: ['my-tutoring-app/**', '.github/workflows/lumina-gates.yml']
-  schedule:
-    - cron: '0 9 * * 1'   # Mondays: every canvas spec
   workflow_dispatch:
 
 concurrency:
@@ -44,33 +43,3 @@ jobs:
           src/components/lumina/components/live-activity/boss.test.ts
           src/components/lumina/service/componentMastery/registry.guard.test.ts
 
-  canvas:
-    name: Canvas gate
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: my-tutoring-app/package-lock.json
-      - run: npm ci --no-audit --no-fund
-      - name: Pick the specs to check
-        id: pick
-        env:
-          EVENT: ${{ github.event_name }}
-          BEFORE: ${{ github.event.before }}
-          BASE_REF: ${{ github.base_ref }}
-        run: |
-          case "$EVENT" in
-            schedule|workflow_dispatch) echo "args=--all" >> "$GITHUB_OUTPUT" ;;
-            pull_request) echo "args=--changed=origin/${BASE_REF}..HEAD" >> "$GITHUB_OUTPUT" ;;
-            *) echo "args=--changed=${BEFORE}..HEAD" >> "$GITHUB_OUTPUT" ;;
-          esac
-      - name: Install Chromium
-        run: npx playwright-core install --with-deps chromium
-      - name: canvas-check on the picked specs
-        run: node scripts/canvas-ci.mjs ${{ steps.pick.outputs.args }}

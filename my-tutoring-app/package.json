@@ -11,7 +11,8 @@
     "audit:intent-contract": "node scripts/audit-intent-consumption.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:primitive": "node scripts/test-primitive.mjs"
+    "test:primitive": "node scripts/test-primitive.mjs",
+    "gates": "node scripts/gates.mjs"
   },
   "dependencies": {
     "@chenglou/pretext": "^0.0.4",
