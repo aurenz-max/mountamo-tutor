@@ -1,0 +1,83 @@
+{
+  "id": "trade-ten-ones",
+  "title": "Ten Ones Make a Rod",
+  "idea": "When the ones in a sum reach ten or more, ten of them make one ten, so the tens grow by one and the ones keep what is left over.",
+  "serves": { "grades": ["2"], "objective": "OPS002-01-b: add two two-digit numbers where the ones make a new ten (38 + 25), trading ten ones for a ten rod; then find a missing addend" },
+  "world": {
+    "a": { "kind": "base_ten", "hundreds": 0, "tens": "{{a_t}}", "ones": "{{a_o}}" },
+    "b": { "kind": "base_ten", "hundreds": 0, "tens": "{{b_t}}", "ones": "{{b_o}}" },
+    "build": { "kind": "base_ten", "hundreds": 0, "tens": 0, "ones": 1 }
+  },
+  "steps": [
+    {
+      "role": "setup",
+      "draft": {
+        "tier": "easy",
+        "surface": "set",
+        "prompt": "The blocks at the top show {{n1a}} and {{n1b}}. Put them together: build the total with your blocks, any way you like.",
+        "stimulus": [{ "$use": "a" }, { "$use": "b" }],
+        "board": { "$use": "build" },
+        "controls": [{ "field": "tens", "min": 0, "max": 9 }, { "field": "ones", "min": 0, "max": 20 }],
+        "goal": { "value": "{{g1}}" },
+        "help": { "says": "Put the rods together first, then the loose ones. Count the rods by tens and the loose ones by ones.", "add_stimulus": [{ "$use": "a", "highlight": "tens" }, { "$use": "b", "highlight": "tens" }] },
+        "simplify": { "says": "I put out some of the blocks for you.", "board": { "$use": "build", "tens": "{{s1_t}}", "ones": "{{s1_o}}" } },
+        "why": "The child puts two numbers together as blocks, loose ones allowed, so the pile of more than nine ones is in front of them."
+      }
+    },
+    {
+      "role": "predict",
+      "draft": {
+        "tier": "medium",
+        "surface": "choose",
+        "prompt": "These blocks show {{n2a}} and {{n2b}}. Before you build: every ten loose ones become one rod. How many rods will the total have?",
+        "stimulus": [{ "$use": "a", "tens": "{{p_at}}", "ones": "{{p_ao}}" }, { "$use": "b", "tens": "{{p_bt}}", "ones": "{{p_bo}}" }],
+        "options": [
+          { "id": "a", "label": "{{oa}} rods" },
+          { "id": "b", "label": "{{ob}} rods" },
+          { "id": "c", "label": "{{oc}} rods" },
+          { "id": "d", "label": "{{od}} rods" }
+        ],
+        "key": "{{key}}",
+        "help": { "says": "Here are all the loose ones from both numbers in one pile. Are there ten or more to make one more rod?", "add_stimulus": [{ "$use": "a", "tens": 0, "ones": "{{p_so}}", "highlight": "ones" }] },
+        "simplify": { "says": "One of these is out.", "remove_options": ["{{drop}}"] },
+        "why": "The child commits to the tens before building; the wrong options are the rods with no trade, a trade that did not happen, and the ones total read as rods."
+      }
+    },
+    {
+      "role": "test",
+      "draft": {
+        "tier": "medium",
+        "surface": "set",
+        "prompt": "Now build the total of {{n2a}} and {{n2b}}. Make every ten loose ones into a rod, so no more than nine loose ones are left.",
+        "stimulus": [{ "$use": "a", "tens": "{{p_at}}", "ones": "{{p_ao}}" }, { "$use": "b", "tens": "{{p_bt}}", "ones": "{{p_bo}}" }],
+        "board": { "$use": "build" },
+        "controls": [{ "field": "tens", "min": 0, "max": 9 }, { "field": "ones", "min": 0, "max": 20 }],
+        "goal": { "tens": "{{g2_t}}", "ones": "{{g2_o}}" },
+        "help": { "says": "Here are all the loose ones from both numbers in one pile. If there are ten or more, take ten of them away and add one rod.", "add_stimulus": [{ "$use": "a", "tens": 0, "ones": "{{p_so}}", "highlight": "ones" }] },
+        "simplify": { "says": "I put out some of the blocks for you.", "board": { "$use": "build", "tens": "{{s2_t}}", "ones": "{{s2_o}}" } },
+        "why": "The prediction played out: the board only takes the total with nine or fewer loose ones, so the child makes the trade and sees whether the rods match the choice."
+      }
+    },
+    {
+      "role": "harder",
+      "draft": {
+        "tier": "hard",
+        "surface": "set",
+        "prompt": "The blocks show {{n3a}}. Build the number you add to {{n3a}} to make {{n3t}}.",
+        "stimulus": [{ "$use": "a", "tens": "{{h_at}}", "ones": "{{h_ao}}" }],
+        "board": { "$use": "build" },
+        "controls": [{ "field": "tens", "min": 0, "max": 9 }, { "field": "ones", "min": 0, "max": 20 }],
+        "goal": { "value": "{{g3}}" },
+        "help": { "says": "Here are the blocks after a few more ones make the next ten. Count from there: the ones you added, then rods up to the total, then the last ones.", "add_stimulus": [{ "$use": "a", "tens": "{{h_nt}}", "ones": 0, "highlight": "tens" }] },
+        "simplify": { "says": "I put out some rods for you.", "board": { "$use": "build", "tens": "{{s3_t}}", "ones": "{{s3_o}}" } },
+        "why": "The sum run the other way on the same blocks: the total is known and one part is missing, and the missing part makes a new ten with the ones of the start."
+      }
+    }
+  ],
+  "problems": [
+    {"n1a": 38, "n1b": 25, "a_t": 3, "a_o": 8, "b_t": 2, "b_o": 5, "g1": 63, "s1_t": 5, "n2a": 46, "n2b": 27, "p_at": 4, "p_ao": 6, "p_bt": 2, "p_bo": 7, "oa": "6", "ob": "7", "oc": "8", "od": "13", "key": "b", "drop": "d", "g2_t": 7, "g2_o": 3, "s2_t": 6, "n3a": 47, "n3t": 72, "h_at": 4, "h_ao": 7, "g3": 25, "s3_t": 2, "s1_o": 0, "s2_o": 0, "s3_o": 0, "p_so": 13, "h_nt": 5},
+    {"n1a": 29, "n1b": 16, "a_t": 2, "a_o": 9, "b_t": 1, "b_o": 6, "g1": 45, "s1_t": 4, "n2a": 58, "n2b": 24, "p_at": 5, "p_ao": 8, "p_bt": 2, "p_bo": 4, "oa": "7", "ob": "9", "oc": "8", "od": "12", "key": "c", "drop": "b", "g2_t": 8, "g2_o": 2, "s2_t": 7, "n3a": 36, "n3t": 81, "h_at": 3, "h_ao": 6, "g3": 45, "s3_t": 4, "s1_o": 0, "s2_o": 0, "s3_o": 0, "p_so": 12, "h_nt": 4},
+    {"n1a": 54, "n1b": 19, "a_t": 5, "a_o": 4, "b_t": 1, "b_o": 9, "g1": 73, "s1_t": 6, "n2a": 27, "n2b": 41, "p_at": 2, "p_ao": 7, "p_bt": 4, "p_bo": 1, "oa": "6", "ob": "7", "oc": "5", "od": "8", "key": "a", "drop": "d", "g2_t": 6, "g2_o": 8, "s2_t": 6, "n3a": 28, "n3t": 60, "h_at": 2, "h_ao": 8, "g3": 32, "s3_t": 3, "s1_o": 0, "s2_o": 4, "s3_o": 0, "p_so": 8, "h_nt": 3},
+    {"n1a": 59, "n1b": 9, "a_t": 5, "a_o": 9, "b_t": 0, "b_o": 9, "g1": 68, "s1_t": 6, "n2a": 36, "n2b": 54, "p_at": 3, "p_ao": 6, "p_bt": 5, "p_bo": 4, "oa": "8", "ob": "10", "oc": "0", "od": "9", "key": "d", "drop": "c", "g2_t": 9, "g2_o": 0, "s2_t": 8, "n3a": 65, "n3t": 93, "h_at": 6, "h_ao": 5, "g3": 28, "s3_t": 2, "s1_o": 5, "s2_o": 0, "s3_o": 5, "p_so": 10, "h_nt": 7}
+  ]
+}
