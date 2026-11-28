@@ -47,5 +47,7 @@ describe('studio plans (the gate every plan passes)', () => {
     expect(keysOf('sticker-compare')).toEqual(['8 stickers', '13 stickers', '11 stickers', '9 stickers']);
     // ten-more-blocks: a hand-written key (no keyFrom on base ten), held here so a problem edit cannot move it.
     expect(keysOf('ten-more-blocks')).toEqual(['68', '81', '49', '90']);
+    // trade-ten-ones: the rods after the trade; problem 3 has no trade, so 6 (not 7) is the key.
+    expect(keysOf('trade-ten-ones')).toEqual(['7 rods', '8 rods', '6 rods', '9 rods']);
   });
 });
