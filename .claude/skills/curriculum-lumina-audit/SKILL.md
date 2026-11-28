@@ -133,7 +133,7 @@ recorded with its evidence:
 
 | Signal | Why a canvas falls short |
 |---|---|
-| **Open value space.** The items come from a large set with a computable answer: words, letter-sound pairs, facts, numbers | A canvas holds a fixed list of about five problems. A word space or item space gives every run new items at a requested difficulty with code-computed keys and wrong options (`/add-word-space`, `/add-item-space`) |
+| **Open value space.** The items come from a large set with a computable answer: words, letter-sound pairs, facts, numbers | A canvas holds a fixed list of about five problems. A word space or item space gives every run new items at a requested difficulty with code-computed keys and wrong options (`/primitive add-word-space`, `/primitive add-item-space`) |
 | **Voice or audio.** The child says the answer, or the stimulus is a sound, a phoneme or a read-aloud | The spoken loop, the shared spoken key and judged misses live on the boss framework (`spokenBoss`), and the word library carries the phonemes. A canvas reports taps, drops and its goal |
 | **Levers and named misses.** The tutor has to change the item for a child who is stuck | Help and simplify levers and per-miss teaching are wired per primitive (`/add-support-tiers`, `/add-live-tutor-tools`) |
 | **Tracked below the subskill.** Mastery is tallied per letter, sound or fact | Component mastery reads a primitive's items, not a program's goal |

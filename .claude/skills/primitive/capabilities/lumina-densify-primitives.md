@@ -38,18 +38,18 @@ Audit → find gaps/mispricing
 
 **Audit a domain:**
 ```
-/lumina-densify-primitives --audit math
-/lumina-densify-primitives --audit all
+/primitive lumina-densify-primitives --audit math
+/primitive lumina-densify-primitives --audit all
 ```
 
 **Fix a specific primitive:**
 ```
-/lumina-densify-primitives regrouping-workbench
+/primitive lumina-densify-primitives regrouping-workbench
 ```
 
 **Batch from PRD:**
 ```
-/lumina-densify-primitives PRD_K3_CONTENT_DENSITY.md section=4.2 priority=HIGH
+/primitive lumina-densify-primitives PRD_K3_CONTENT_DENSITY.md section=4.2 priority=HIGH
 ```
 
 ---

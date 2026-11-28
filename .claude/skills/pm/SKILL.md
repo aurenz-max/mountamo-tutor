@@ -58,7 +58,7 @@ re-implementing.
 
 | The finding… | Home |
 |---|---|
-| changes how the next slice is DONE | the executor skill (`/add-di-loop`, `/reader-fit`, …) |
+| changes how the next slice is DONE | the executor skill (`/primitive add-di-loop`, `/reader-fit`, …) |
 | is true about ONE primitive | `docs/contracts/<id>.md` |
 | is a defect CLASS | its own queue item (18d, 19h-i-c, SP-31) |
 | is evidence of a run | `qa/tutor-reports/`, `qa/<lane>/` |
@@ -74,12 +74,12 @@ whose reader could not act on any of them.*
 |---|---|---|---|
 | `my-tutoring-app/qa/reader-fit/BACKLOG.md` | band accessibility per primitive | `/reader-fit [--fix]` | closer moves item to Done w/ evidence, same slice |
 | `my-tutoring-app/qa/EVAL_TRACKER.md` | eval-mode/content defects per primitive | `/eval-test`, `/eval-fix`, `/oracle-test` | `/eval-test` writes rows; fixes strike rows |
-| SP-27: `docs/PRD_TUTORING_CONTEXT_INTEGRITY.md` + `qa/tutor-reports/` | scaffold contract per primitive | `/tutor-test`, `/add-tutoring-scaffold` | phase gates in the PRD; batch reports |
+| SP-27: `docs/PRD_TUTORING_CONTEXT_INTEGRITY.md` + `qa/tutor-reports/` | scaffold contract per primitive | `/primitive tutor-test`, `/primitive add-tutoring-scaffold` | phase gates in the PRD; batch reports |
 | `qa/topic-traces/` + `qa/topic-fidelity/` | scope/intent fidelity per generator | `/topic-trace`, `/topic-fidelity`, `/eval-fix` | census reports seed the other queues |
-| `qa/primitive-contracts/BACKLOG.md` + `docs/contracts/` | per-primitive requirements contracts | `/primitive-contract [--check\|--census]` | derivations move queue items to Done; every `--check` appends the contract changelog; `derived_at` older than newest census = stale |
+| `qa/primitive-contracts/BACKLOG.md` + `docs/contracts/` | per-primitive requirements contracts | `/primitive primitive-contract [--check\|--census]` | derivations move queue items to Done; every `--check` appends the contract changelog; `derived_at` older than newest census = stale |
 | `qa/HUMAN-CHECKS.md` | human-only browser/pixel checks | the USER (only they can close these) | strike here + in owning report |
 | `my-tutoring-app/qa/lever-bench/QUEUE.md` | Live lever bench misses (after-run reviewer) | executor named per row (`/add-live-tutor-tools`, `/add-support-tiers`, `/eval-fix`) | Close the row with its commit AND its class check (a shared check over every primitive it could affect, with its hit count, or why none is possible; `/add-live-tutor-tools` §5). Re-run Live only if the fix changes narration or timing |
-| Lifecycle follow-up queues (birth certificates) | layer raises per primitive | `/add-eval-modes`, `/add-support-tiers`, `/add-tutoring-scaffold`, `/add-sound`, `/add-voice-control`, `/migrate-primitive` | `PRIMITIVE_LIFECYCLE.md` ladder |
+| Lifecycle follow-up queues (birth certificates) | layer raises per primitive | `/add-eval-modes`, `/add-support-tiers`, `/primitive add-tutoring-scaffold`, `/primitive add-sound`, `/primitive add-voice-control`, `/primitive migrate-primitive` | `PRIMITIVE_LIFECYCLE.md` ladder |
 | `WORKSTREAMS.md` (repo root) | the portfolio itself | `/pm` | every closing session updates "last touched" |
 
 ### Discovery routing

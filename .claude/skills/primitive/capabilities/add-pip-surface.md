@@ -7,8 +7,8 @@ description: >-
   tutor session required. Use when an existing primitive should share its
   workspace with Pip, for one primitive or a batch; new primitives get this at
   birth in /primitive Phase 2d, which follows this skill. Not for
-  LLM-driven animation, tutor speech or hints (/add-tutoring-scaffold), or the
-  judged spoken loop (/add-di-loop).
+  LLM-driven animation, tutor speech or hints (/primitive add-tutoring-scaffold), or the
+  judged spoken loop (/primitive add-di-loop).
 argument-hint: "<primitive-id> [more ids...] — e.g. ten-frame"
 ---
 
@@ -56,7 +56,7 @@ Under `my-tutoring-app/src/components/lumina/` — read before editing; search b
 
 Tests to copy: `pip/<Primitive>.surface.test.tsx`, `pip/PipSurfaceStore.test.ts`, `pip/MathPrimitivesTester.surface.test.tsx`.
 
-**Contract first.** Read `docs/contracts/<primitive-id>.md` if it exists (`/primitive-contract --check` guards the edit). Pip wiring must not change learning behavior, support tiers, eval modes, or attempt gates.
+**Contract first.** Read `docs/contracts/<primitive-id>.md` if it exists (`/primitive primitive-contract --check` guards the edit). Pip wiring must not change learning behavior, support tiers, eval modes, or attempt gates.
 
 **Shared working tree.** Other sessions may be editing the same primitive. Re-read a file immediately before patching it; many files are CRLF, so patch with the Edit tool or normalize line endings in scripts.
 
@@ -102,7 +102,7 @@ cd "<abs>/my-tutoring-app" && ./node_modules/.bin/tsc --noEmit   # count vs base
 
 1. **Phase tests (the primary evidence)** — `pip/<Primitive>.surface.test.tsx`: mock `useJudgedScriptRunner` (or `useLuminaAI` for classic) into each phase and assert `store.getActive()?.pose` for: the cue per eval mode (including where Pip must NOT point), a child touch → `look`, a hands judgement → `receive`, a confirmed result → `celebrating`, an item change dropping the touch, hidden targets absent, unmount clearing the store. Classic: speech for another block is ignored. Runner mocks need `onItemOpened` called on item change when the primitive lays out its board there; evaluation mocks need `useEvaluationContext` if a feedback card renders.
 2. **Attach test** — `pip/MathPrimitivesTester.surface.test.tsx` renders the real helper, companion, and actor with no session; it must stay green.
-3. **Layout drive (real browser, no tutor)** — needs the dev server on :3000 (never start a second one; if nothing listens, start one) and the backend on :8000. Copy `scripts/pipdrive.mjs` and `scripts/summarize.mjs` from this skill into your scratchpad, `npm install playwright-core@1.52.0` there, then:
+3. **Layout drive (real browser, no tutor)** — needs the dev server on :3000 (never start a second one; if nothing listens, start one) and the backend on :8000. Copy `add-pip-surface/scripts/pipdrive.mjs` and `add-pip-surface/scripts/summarize.mjs` (beside this file) into your scratchpad, `npm install playwright-core@1.52.0` there, then:
    ```bash
    node pipdrive.mjs "<Helper label>" "<Eval mode label or empty>" 1400 20 'wait:;click:[data-pip-object="…"]'
    node summarize.mjs <printed out dir>/log.json

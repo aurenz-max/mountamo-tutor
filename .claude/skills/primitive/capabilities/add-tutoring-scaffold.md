@@ -5,7 +5,7 @@ description: >-
   responses) on a LEGACY primitive that has no teachingWorkspace, when its tutor
   responses feel generic. Not for new primitives (/primitive binds the teaching
   workspace at birth), for a primitive that declares teachingWorkspace (the tutor
-  never receives the block; see references/workspace-migration.md), or for the
+  never receives the block; see add-tutoring-scaffold/references/workspace-migration.md), or for the
   shared tutor workspace itself (/add-live-tutor-tools).
 ---
 
@@ -24,7 +24,7 @@ Check the component's export before writing anything:
 
 - **No `teachingWorkspace` in the catalog entry:** this skill applies. Continue below.
 - **`withWorkspaceOnly`:** the block is dead. Do not add or edit one; delete an existing one with
-  `/add-live-tutor-tools` (field-by-field mapping: [references/workspace-migration.md](references/workspace-migration.md)).
+  `/add-live-tutor-tools` (field-by-field mapping: [add-tutoring-scaffold/references/workspace-migration.md](add-tutoring-scaffold/references/workspace-migration.md)).
 - **`withWorkspaceController`:** the block serves only the scripted fallback. Fix only a defect
   that fallback actually shows; new teaching goes into the workspace.
 
@@ -264,7 +264,7 @@ Adding scaffolding is a **frontend-only** task. No backend changes needed.
 
 ### Phase 5: Verify the Connection
 
-16. **Run `/tutor-test <primitive-id>`** (curl `http://localhost:3000/api/lumina/tutor-test?componentId=<id>`)
+16. **Run `/primitive tutor-test <primitive-id>`** (curl `http://localhost:3000/api/lumina/tutor-test?componentId=<id>`)
     - This is the L2 QA gate — the scaffold isn't "wired" until it passes.
     - Tier 1 (static, free) confirms: the hook is wired, every `{{key}}` and
       contextKey resolves against the component's `aiPrimitiveData`, tagged
@@ -272,7 +272,7 @@ Adding scaffolding is a **frontend-only** task. No backend changes needed.
       answer key is interpolated into spoken scaffold text.
     - Add `&probe=1` (Tier 2) to see the assembled system-prompt section built
       from real generated content — any literal `(not set)` is a break.
-    - Fix HIGH findings before reporting done. See `.claude/skills/tutor-test/SKILL.md`.
+    - Fix HIGH findings before reporting done. See `.claude/skills/primitive/capabilities/tutor-test.md`.
 
 17. **Remind the user to do the Tier-3 live check** (behavior, not connection)
     - Use the **Lumina Tutor Tester** to verify:
@@ -342,7 +342,7 @@ Add tutoring to the appropriate domain file:
 - [ ] Each `sendText` includes context (answers, attempt count) and brief instructions
 - [ ] Special tags documented in `aiDirectives` if they require non-default AI behavior
 - [ ] Project-local `tsc --noEmit` holds baseline (absolute path; never bare `npx tsc`)
-- [ ] `/tutor-test <id>` passes (no HIGH findings) — the L2 connection gate
+- [ ] `/primitive tutor-test <id>` passes (no HIGH findings) — the L2 connection gate
 - [ ] Reminded user to do the Tier-3 live check with Lumina Tutor Tester
 
 ## Important Notes
@@ -359,6 +359,6 @@ Add tutoring to the appropriate domain file:
 - Types: `my-tutoring-app/src/components/lumina/types.ts` — `TutoringScaffold` interface
 - Catalog lookup: `my-tutoring-app/src/components/lumina/service/manifest/catalog/index.ts`
 - AI context: `my-tutoring-app/src/contexts/LuminaAIContext.tsx`
-- Workspace primitives, and what replaces each scaffold field: [references/workspace-migration.md](references/workspace-migration.md)
+- Workspace primitives, and what replaces each scaffold field: [add-tutoring-scaffold/references/workspace-migration.md](add-tutoring-scaffold/references/workspace-migration.md)
 - Backend formatter: `backend/app/api/endpoints/lumina_tutor.py`
 - Example primitive with scaffolding: PhonicsBlender in `catalog/literacy.ts`

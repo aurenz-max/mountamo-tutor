@@ -6,7 +6,7 @@ description: >-
   capture, scoped delivery, an executable teaching capability, and real-engine
   verification. Use for one primitive or a requested batch, or a
   DEAD-FIELD/NOT-WIRED finding. Not for verification alone, which is the paired
-  /misconception-test.
+  /primitive misconception-test.
 ---
 
 # Add Misconception Loop
@@ -17,7 +17,7 @@ content built to contrast that error — so a learner who writes 30 × 40 as 120
 gets a model where 20 × 30 = 600 sits beside 3 × 2 = 6, without the lesson's
 objective, difficulty, mode, count or script changing.
 
-This is the build half of the campaign pair; `/misconception-test` is the verify
+This is the build half of the campaign pair; `/primitive misconception-test` is the verify
 half (PRD §5.1).
 
 ## How the loop works
@@ -65,10 +65,10 @@ tier and explicit anchors — never the meaning of an observation.
 ## When to use
 
 - A primitive should adapt to saved observations, or should start producing them.
-- A `/misconception-test` or `/eval-test` finding says a loop field is dead or not wired.
+- A `/primitive misconception-test` or `/eval-test` finding says a loop field is dead or not wired.
 - A requested batch of primitives.
 
-**Not for:** verifying an existing loop (`/misconception-test`); changing a
+**Not for:** verifying an existing loop (`/primitive misconception-test`); changing a
 primitive's grading or score (`/eval-fix`); strength/support observations driving
 generation (not implemented — don't claim it); expanding a resolution or retest
 policy without a user ruling.
@@ -307,7 +307,7 @@ attempts, competencies or calibration.
    `node artifacts/math-pedagogy-review/build-review.cjs` and `check-review.cjs`.
    If the build fails on another plan's deleted file, repair the path, not that
    plan's claims.
-5. Hand off to `/misconception-test <id>` for the station inventory. For a batch,
+5. Hand off to `/primitive misconception-test <id>` for the station inventory. For a batch,
    report per primitive, never a blanket PASS.
 
 Do not call a consumer complete when only its planner test passes, and do not

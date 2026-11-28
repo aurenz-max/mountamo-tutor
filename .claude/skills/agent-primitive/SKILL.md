@@ -425,7 +425,7 @@ Live tutor journeys stay with the user (`backend/tests/tutor_live/LIVE_TESTING.m
    invariant pass/fail with the file and line. If I1 or I3 fails, the revision is a redesign of the tool surface; do
    not add another writer.
 2. **Design** the blocks (steps 2-4 above), keeping every passing behaviour (read the primitive's contract first:
-   `docs/contracts/<id>.md`, `/primitive-contract --check`).
+   `docs/contracts/<id>.md`, `/primitive primitive-contract --check`).
 3. **Build** code first (blocks, solver, difficulty, variety, key derivation), then the tool and prompt (with
    `respond`/`speak`), then the component and workspace, then the card and boss ("Wiring to the tutor"), then
    catalog, priors and tester.

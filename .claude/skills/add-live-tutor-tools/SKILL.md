@@ -40,7 +40,7 @@ before/after measurement is the gate.
 - **In scope without a new ruling:** every workspace adapter's guidance, the shared
   doctrine in `adapters/adapterContract.ts`, the shared observer and its criterion, DI
   packs (`*Script.ts`, `*Modes.ts`, their stages), catalog tutoring directives, the
-  `/add-di-loop` skill, and contract requirements that encode scripted control.
+  `/primitive add-di-loop` skill, and contract requirements that encode scripted control.
 - **A framework correction is made once and applied to every adopter.** When a finding
   recurs in two or more adopters, or the fix is a sentence the adopters share, change the
   shared layer and every adopter in the same slice. Do not tune per-adopter variants or
@@ -175,7 +175,7 @@ below instead of step 2; steps 1, 3, 4, 5 and the checks are the same.
    The `tutoring` block follows the export: with `withWorkspaceOnly` no session receives it, so move
    anything still true into guidance, misses or levers and delete it in this slice; with
    `withWorkspaceController` the scripted fallback still sends it, so keep it until that fallback is
-   retired. Mapping and test re-base: `.claude/skills/add-tutoring-scaffold/references/workspace-migration.md`
+   retired. Mapping and test re-base: `.claude/skills/primitive/capabilities/add-tutoring-scaffold/references/workspace-migration.md`
    (WB-5: a block left "alone" stayed a month after word-builder went workspace-only). Guidance is the
    boss card's facts only; a sentence the rotation already says is not repeated in `special`.
 5. **Journey row**: `bossJourney(<x>Boss)` in `liveJourneySpec.ts`. It finds the current item in `items(data)` by

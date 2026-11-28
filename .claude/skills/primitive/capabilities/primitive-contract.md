@@ -29,21 +29,21 @@ is *actually* best at, which is what the manifest curator routes on.
 **Position in the skill family:** `/topic-trace` samples what the manifest routes for
 ONE topic; `/topic-fidelity` verdicts ONE generator against ONE topic+intent;
 `/reader-fit` audits ONE band. Each produces evidence and then the session forgets it.
-`/primitive-contract` is the **cross-consumer memory**: it aggregates what all of those
+`/primitive primitive-contract` is the **cross-consumer memory**: it aggregates what all of those
 learned about one primitive into a single requirements doc, and is the doc every
 fix skill (`/eval-fix`, `/reader-fit --fix`, `/topic-fidelity`, `/add-*`) reads before
 touching that primitive. Runtime routing is untouched — this is edit-time discipline
 only, fed by data the other skills already generate.
 
-**Arguments:** `/primitive-contract <primitive-id> [--check | --census <grade>]`
+**Arguments:** `/primitive primitive-contract <primitive-id> [--check | --census <grade>]`
 
-- `/primitive-contract sorting-station` — derive (or refresh) the contract from all
+- `/primitive primitive-contract sorting-station` — derive (or refresh) the contract from all
   evidence channels; write/update the contract doc + catalog projection diff.
-- `/primitive-contract sorting-station --check` — edit guard. BEFORE an edit: load the
+- `/primitive primitive-contract sorting-station --check` — edit guard. BEFORE an edit: load the
   contract + blast radius into context. AFTER the edit: run the scoped regression
   probes for every requirement whose consumer isn't the one you're editing for, and
   emit a verdict.
-- `/primitive-contract sorting-station --census 1` — refresh consumer evidence with a
+- `/primitive primitive-contract sorting-station --census 1` — refresh consumer evidence with a
   fresh manifest census at that grade (batched `/topic-trace` POSTs, `manifestOnly`),
   then re-derive. Use when the consumer set may have changed (new curriculum, new
   eval modes, catalog description edits).

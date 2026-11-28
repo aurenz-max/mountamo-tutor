@@ -3,7 +3,7 @@ name: misconception-test
 description: >-
   Verify one primitive's misconception loop end-to-end with real engines —
   honest diagnosis, leak-free remediation content, and a scripted student
-  journey from diagnosed to resolved. Use after /add-misconception-loop builds
+  journey from diagnosed to resolved. Use after /primitive add-misconception-loop builds
   the loop, as its verification half. Not for general content QA with no
   student state (/eval-test).
 ---
@@ -16,17 +16,17 @@ signatures (Probe D), the generator turns an active diagnosis into
 misconception-consistent content without leaking it (Probe G), and a scripted
 student journey closes — diagnosed → remediated → resolved → gone (Probe R).
 Outcome: a per-probe verdict table and a PASS/FAIL gate, saved as a dated QA
-report. This is the verify half of the campaign pair; `/add-misconception-loop`
+report. This is the verify half of the campaign pair; `/primitive add-misconception-loop`
 is the build half (PRD §5.1).
 
 **This is the student-state companion to the content skills:**
 - `/eval-test` asserts about CONTENT (generator → agent judges soundness — no student).
 - `/topic-fidelity` asserts about VALUE ORIGIN (does topic/intent/grade reach the output).
-- `/misconception-test` asserts about a STATEFUL ROUND TRIP: wrong-rule persona →
+- `/primitive misconception-test` asserts about a STATEFUL ROUND TRIP: wrong-rule persona →
   capture → distill → store → exposure → remediation generation → resolution.
 
-**Arguments:** `/misconception-test <primitive-id> [primitive-id ...]`
-- `/misconception-test cvc-speller letter-sound-link`
+**Arguments:** `/primitive misconception-test <primitive-id> [primitive-id ...]`
+- `/primitive misconception-test cvc-speller letter-sound-link`
 - Batch is normal: probes D and G are per-primitive HTTP calls; Probe R's pytest
   file covers all wired families in one run.
 
@@ -126,7 +126,7 @@ content on noise. Every Probe G run needs its negative controls (Phase 3b).
 ### Phase 0 — Wiring inventory (static, ~2 min, no engines)
 
 For each primitive, confirm all five stations are wired. Any miss → verdict
-**NOT-WIRED** for that primitive; stop there and route to `/add-misconception-loop`
+**NOT-WIRED** for that primitive; stop there and route to `/primitive add-misconception-loop`
 (or wire by hand mirroring the cvc-speller pilot) — probes on an unwired
 primitive only prove the obvious.
 

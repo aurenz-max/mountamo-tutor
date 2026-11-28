@@ -2,7 +2,7 @@
 
 Lumina has a UI kit at `my-tutoring-app/src/components/lumina/ui/` (glass aesthetic) — see `ui/index.ts` for the component list and `ui/tokens.ts` for design tokens.
 
-**IMPORTANT: build primitive UI from the Lumina kit — not raw shadcn, not custom div patterns.** `/migrate-primitive` exists to move older raw-shadcn primitives onto the kit; never author new code that would need migrating.
+**IMPORTANT: build primitive UI from the Lumina kit — not raw shadcn, not custom div patterns.** `/primitive migrate-primitive` exists to move older raw-shadcn primitives onto the kit; never author new code that would need migrating.
 
 **The kit is the frame only, never the interaction surface.** Headers, cards, buttons, feedback, counters, prompts come from the kit; the core manipulative (canvas, draggable objects, simulation) is bespoke per primitive.
 

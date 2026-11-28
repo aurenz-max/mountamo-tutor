@@ -21,10 +21,10 @@ differ) is filled from evidence, the consistency test passes, and the A/B shows 
 tag changed selection in the intended direction without costing supply. Nothing is
 ever removed from the catalog — an untagged primitive renders exactly as before.
 
-**Arguments:** `/add-affordances <primitive-id> [<primitive-id> ...]`
-- `/add-affordances number-line` — tag one primitive
-- `/add-affordances --coverage` — print the ledger (`scripts/affordance-coverage.mjs`)
-- `/add-affordances --ab` — run the A/B only (`scripts/affordance-ab.mjs`)
+**Arguments:** `/primitive add-affordances <primitive-id> [<primitive-id> ...]`
+- `/primitive add-affordances number-line` — tag one primitive
+- `/primitive add-affordances --coverage` — print the ledger (`scripts/affordance-coverage.mjs`)
+- `/primitive add-affordances --ab` — run the A/B only (`scripts/affordance-ab.mjs`)
 
 ## Why affordances and not grade bands (read before filling anything)
 

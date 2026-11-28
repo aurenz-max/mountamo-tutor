@@ -12,7 +12,7 @@ So the block's status follows from how the component is exported:
 
 | Export | Can a session be unbound? | The block |
 |---|---|---|
-| no `teachingWorkspace` in the catalog | always unbound | the tutor's only primitive-specific text. `/add-tutoring-scaffold` owns it. |
+| no `teachingWorkspace` in the catalog | always unbound | the tutor's only primitive-specific text. `/primitive add-tutoring-scaffold` owns it. |
 | `withWorkspaceOnly('<id>', ...)` | no: an unbound mount shows the needs-the-tutor card and opens no session | dead. Delete it. |
 | `withWorkspaceController('<id>', ...)` | yes: the scripted fallback runs when the binding refuses (no pin match, not exactly one objective, empty pool) | live on that fallback. Keep it until the fallback is retired, then delete it. |
 
@@ -21,7 +21,7 @@ Read the component's export, not the catalog: both kinds declare `teachingWorksp
 
 ## Do not add a block to a workspace primitive
 
-If the catalog entry declares `teachingWorkspace`, `/add-tutoring-scaffold` does not apply. A
+If the catalog entry declares `teachingWorkspace`, `/primitive add-tutoring-scaffold` does not apply. A
 workspace-only family needs no block at all. A tutor that sounds generic on the workspace path is
 fixed in the workspace (task, scene facts, guidance, levers), never by adding scaffold text the
 session does not receive.

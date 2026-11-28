@@ -4,7 +4,7 @@ description: >-
   Review one primitive's live-tutor wiring (or the current diff, or every family) against the boss framework —
   card and boss files, preset, registration, spoken key, lever set, words, leak tokens, dead legacy wiring, ratchets
   and verification — and name the exact change each gap needs. Use after any live-wiring work (/primitive,
-  /add-live-tutor-tools, /add-support-tiers, /add-di-loop) or before moving a legacy family onto a boss. Read-only:
+  /add-live-tutor-tools, /add-support-tiers, /primitive add-di-loop) or before moving a legacy family onto a boss. Read-only:
   fixes go through /add-live-tutor-tools (levers: /add-support-tiers).
 ---
 

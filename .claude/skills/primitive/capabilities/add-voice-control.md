@@ -5,7 +5,7 @@ description: >-
   answer or select by voice, consuming one controller hook (useVoiceAnswer or
   useVoiceChoice) rather than rebuilding capture. Use when a primitive should
   support spoken answers or choices with tap as fallback. Not for the
-  tutor-judged DI loop (/add-di-loop) or building new capture layers, which
+  tutor-judged DI loop (/primitive add-di-loop) or building new capture layers, which
   already exist.
 ---
 

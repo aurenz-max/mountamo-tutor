@@ -8,7 +8,7 @@ description: >-
   every number and answer. Use when a design review, fit-ledger row or probe shows
   a primitive serving its birth skill's content on another skill's lesson
   ("Morning vs Afternoon" on a weather lesson, a chair on a farm). Not for numbers
-  or answers (/add-item-space, /add-word-space, /add-number-pool-service), a new
+  or answers (/primitive add-item-space, /primitive add-word-space, /primitive add-number-pool-service), a new
   judgment rule or interaction (/add-eval-modes, /primitive), or wrong pool content
   (/eval-fix).
 ---
@@ -106,7 +106,7 @@ draws show (capitalization, unrealistic counts) and probe again.
 
 - If tutor-facing wording or labels changed, one Live run of that mode is due
   (`backend/tests/tutor_live/LIVE_TESTING.md`); say so if you did not run it.
-- Add the axis to the primitive's contract (`/primitive-contract`): the pool, the axis id,
+- Add the axis to the primitive's contract (`/primitive primitive-contract`): the pool, the axis id,
   what the fallback guarantees.
 - Add a row to the status table in `docs/CONTEXT_AXES.md`, with the probe evidence and
   known limits.

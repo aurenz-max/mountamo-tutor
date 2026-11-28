@@ -11,11 +11,11 @@ description: >-
 
 # Tutor Test — Verify the AI Tutoring Connection for a Primitive
 
-Confirm that a primitive's tutoring scaffold actually reaches the AI tutor intact: the catalog block is wired to a live `useLuminaAI` hook, every `{{key}}` and contextKey resolves against the component's real `primitiveData` bag, pedagogical moments fire, and nothing in the scaffold leaks answers. This is the QA gate for the L2 layer (`/add-tutoring-scaffold`), the way `/eval-test` gates L1.
+Confirm that a primitive's tutoring scaffold actually reaches the AI tutor intact: the catalog block is wired to a live `useLuminaAI` hook, every `{{key}}` and contextKey resolves against the component's real `primitiveData` bag, pedagogical moments fire, and nothing in the scaffold leaks answers. This is the QA gate for the L2 layer (`/primitive add-tutoring-scaffold`), the way `/eval-test` gates L1.
 
 **Why this exists:** the backend renders any unresolvable `{{key}}` as the literal string `(not set)` — no error, no log (`interpolate_template`, `lumina_tutor.py`). A broken scaffold degrades invisibly into a vague, context-blind tutor. Type checks catch none of it.
 
-**Arguments:** `/tutor-test <primitive-id> [--probe] [--di] [--di-bench]`
+**Arguments:** `/primitive tutor-test <primitive-id> [--probe] [--di] [--di-bench]`
 - Omit the id to sweep every catalog entry with a `tutoring:` block
 - `--probe` adds Tier 2 (real generated content + assembled prompt preview)
 - `--di` runs Tier 3-DI on a judged-loop port (see below) — the only tier that exercises the JUDGE
@@ -64,7 +64,7 @@ Nothing in the journey is authored in Python: `/api/lumina/tutor-test?...&di=1` 
 from the port's own script module (real `itemFromChallenge` gates, real `itemCue`, real judging
 contract, the runner's opening/how-to-play policy), so the harness cannot drift from production.
 It also runs `checkPackGates` over a pack built from LIVE generated content — the sentinel scan
-over generated words that `/add-di-loop` step 7.3 otherwise buys with a delete-after-run file.
+over generated words that `/primitive add-di-loop` step 7.3 otherwise buys with a delete-after-run file.
 
 **Judged cues ride clean of the state block (`scripted: true`, 2026-08-14).** The runner and the
 harness both send judged cues with `scripted: true`, which stops the backend prepending its
@@ -226,7 +226,7 @@ Severity semantics (mirror eval-test discipline — only flag what's actually br
 | `data-bag-unparsed` / dynamic-bag downgrades | WARN | static analysis couldn't see the key set | verify via `--probe` or Tutor Tester |
 
 `staleHookIds` in the sweep = `primitiveType` literals that match no catalog id — the auth message ships `tutoring: null`. Always HIGH.
-`hookNoScaffold` = wired but scaffold-less (generic tutor). That's the expected L0/L1 state, not a bug — it's the `/add-tutoring-scaffold` queue.
+`hookNoScaffold` = wired but scaffold-less (generic tutor). That's the expected L0/L1 state, not a bug — it's the `/primitive add-tutoring-scaffold` queue.
 
 **Which side to fix:** if the value exists in the component but under another name (e.g. scaffold says `{{dataCount}}`, bag has `dataPoints`), prefer adding the derived key to `aiPrimitiveData` over rewording the catalog — the scaffold copy is usually the pedagogically-reviewed artifact.
 

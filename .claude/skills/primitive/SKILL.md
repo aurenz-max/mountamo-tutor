@@ -1,11 +1,66 @@
 ---
 name: primitive
 description: >-
-  Birth a new Lumina primitive at L0 — component, types, catalog entry, generator
-  (code-only or Gemini), and tester — in phases. Use when a curriculum demand has no primitive
-  or the user asks to build, scaffold, or add a visual primitive. Not for raising an
-  existing primitive's layer (the /add-* skills) or kit migration (/migrate-primitive).
+  Native Lumina primitives: birth a new one at L0 (component, types, catalog entry, generator,
+  tester), or run ONE capability on an existing one by name — `/primitive <capability> <id>`:
+  add-sound, add-voice-control, add-pip-surface, add-di-loop, add-tutoring-scaffold, tutor-test,
+  add-misconception-loop, misconception-test, add-item-space, add-word-space,
+  add-number-pool-service, add-context-axis, add-affordances, lumina-densify-primitives,
+  primitive-contract, migrate-primitive, lumina-portfolio. Use for a model-filled content-schema
+  primitive or maintenance of an existing native primitive. New hands-on content is a canvas
+  (/canvas-primitive) or a studio plan (/practice-studio), not a native primitive.
 ---
+
+## Route first
+
+| Request | Read |
+|---|---|
+| `/primitive <capability> <id>`, or the task names one capability below | `capabilities/<capability>.md` and nothing else in this folder. Skip the birth checklist. |
+| Birth a new native primitive | This file from "Add New Lumina Primitive" down. Open a capability file only when a phase below names it. |
+
+**One capability per run.** A capability file is the whole instruction for its layer. Do not read
+the others "for completeness" and do not fold their steps into a birth: birth ships L0, and the
+birth certificate (Phase 8) lists the capabilities that come later.
+
+| Capability | Does |
+|---|---|
+| `add-sound` | UI sound through the shared SoundManager |
+| `add-voice-control` | spoken answer or choice through `useVoiceAnswer` / `useVoiceChoice` |
+| `add-pip-surface` | Pip looks, points and celebrates on the primitive's own surface |
+| `add-di-loop` | legacy spoken Direct Instruction loop (migration owned by `/add-live-tutor-tools`) |
+| `add-tutoring-scaffold` | catalog tutoring block on a LEGACY primitive with no teachingWorkspace |
+| `tutor-test` | headless check that a tutoring block reaches the Live tutor |
+| `add-misconception-loop` / `misconception-test` | observation-driven adaptation, and its verification |
+| `add-item-space` / `add-word-space` | code-owned math problems / K-2 words with computed difficulty |
+| `add-number-pool-service` | numeric variety across runs |
+| `add-context-axis` | lesson-supplied themes and settings over a code pool |
+| `add-affordances` | catalog facts a curator places by |
+| `lumina-densify-primitives` | eval-mode ladder gaps over 1.0 beta |
+| `primitive-contract` | what one primitive must keep true for every consumer; `--check` guards an edit |
+| `migrate-primitive` | hand-written glass or raw shadcn onto the Lumina kit |
+| `lumina-portfolio` | native portfolio planning (canvas and studio demand lives in the hoppers) |
+
+Still their own skills: `/add-eval-modes`, `/add-support-tiers`, `/add-live-tutor-tools`,
+`/eval-test`, `/eval-fix`, `/oracle-test`, `/review-live-wiring`.
+
+## Standing rules for native primitives (moved from CLAUDE.md 2026-11-28)
+
+- **Every primitive gets a registered generator.** Never hardcode test data in the component or
+  tester. A code-only generator (Fork C) is the first choice when code can author the content
+  well. Content must vary across runs and fit the lesson it is placed in.
+- **Registration pattern:** component, types, catalog entry, generator, tester. Create all files
+  before verification. `ADDING_PRIMITIVES.md` is the human reference behind this checklist.
+- **Keep Gemini schemas small.** Past about 6 types or deep nesting the model has returned
+  malformed JSON; aim for 3-4 types and remove redundancy. (Written for an older Gemini; not
+  re-tested.)
+- **Lifecycle:** primitives are built in layers. This skill births L0, each capability or `/add-*`
+  skill raises one layer, `/eval-test` closes every layer. Ladder:
+  `my-tutoring-app/src/components/lumina/docs/PRIMITIVE_LIFECYCLE.md`.
+- **Contract-first edits:** one primitive serves many skills. Before modifying an existing
+  primitive's component or generator, read
+  `my-tutoring-app/src/components/lumina/docs/contracts/<primitive-id>.md` if it exists
+  (`primitive-contract` derives it). If the new demand contradicts an existing requirement, fork
+  (eval-mode split → band gate → config axis → variant); never edit in place over a conflict.
 
 > **Paid Gemini runs are the user's (USER RULING 2026-10-17).** Wherever this skill says to run a Live journey (`run_*.py`) or `tutor_replay.py`, do not run it: a hook blocks it. Finish the free checks, then give the user the exact command, its request count, and the question it answers. See `backend/tests/tutor_live/LIVE_TESTING.md`.
 
@@ -27,7 +82,7 @@ This skill builds **L0 of the primitive lifecycle** (ladder: [PRIMITIVE_LIFECYCL
 
 **Deliberately NOT built at birth** (deferred to layers):
 - **Eval-mode ladder** — every mode beyond the core one, their β priors, `resolveEvalModes`, mixed-path (SP-21) handling → `/add-eval-modes`
-- **Support tiers, sound, voice control** → their skills, in the ladder order the birth certificate prints (Phase 8). Spoken-production primitives wire voice with `/add-voice-control` (open-mic answer/choice); its doctrine — asymmetric grading + quiet-tutor laws, plus the push-to-talk reference — lives in `docs/SPOKEN_INTERACTION_DOCTRINE.md`.
+- **Support tiers, sound, voice control** → their skills, in the ladder order the birth certificate prints (Phase 8). Spoken-production primitives wire voice with `/primitive add-voice-control` (open-mic answer/choice); its doctrine — asymmetric grading + quiet-tutor laws, plus the push-to-talk reference — lives in `docs/SPOKEN_INTERACTION_DOCTRINE.md`.
 
 **Never deferred** (expensive or impossible to retrofit — the reason this skill front-loads them):
 multi-instance schema (`challenges[]` required), a challenge-type field in the schema (even with one value — it's what makes densification cheap later), the Fork C/A/B generator decision, the answer-leak gating audit, Lumina-kit chrome, `onEvaluationSubmit` wiring, the Pip surface (Phase 2d — where Pip may point is an answer-leak decision, and the dock is a layout decision, both made while the component is written), and **the tutor: the teaching-workspace binding** (Phase 2b). A primitive is born on the canonical tutor path: the live tutor teaches from the workspace, the observer or the primitive's own check commits, the runtime owns progression. It is never born on the legacy channel (`useLuminaAI` + bracket-tag `sendText` + a catalog `tutoring:` block), which `/add-live-tutor-tools` would then have to tear out. The binding needs one catalog eval mode to pin, so birth declares the core mode, and only that one. A primitive that leaks answers or emits one binary signal is not "a lower rung" — it's debt (the Bucket A lesson).
@@ -296,10 +351,10 @@ This manifest is passed to the Generator Agent in Phase 4. It prevents the #1 so
 
 ### 2d. Wire the Pip surface
 
-Every interactive primitive is born on a boss, and **on a boss Pip is framework**: the workspace runner publishes it, and the component only renders `<PipDock />` (above the answer surface, below the instruction) and `<PipWorkspace>` around the answer surface (`pip/WorkspacePip.tsx`; `../review-live-wiring/references/boss-framework.md`). No Pip hook, no policy file, no surface test of its own: `pip/WorkspacePip.surface.test.tsx` covers every boss that marks the layout, and `boss.test.ts` fails a boss that wires Pip by hand. Steps 1-4 below apply only when the answer-leak audit shows the whole-region point is wrong for this primitive; then follow `/add-pip-surface` and say why in the birth certificate.
+Every interactive primitive is born on a boss, and **on a boss Pip is framework**: the workspace runner publishes it, and the component only renders `<PipDock />` (above the answer surface, below the instruction) and `<PipWorkspace>` around the answer surface (`pip/WorkspacePip.tsx`; `../review-live-wiring/references/boss-framework.md`). No Pip hook, no policy file, no surface test of its own: `pip/WorkspacePip.surface.test.tsx` covers every boss that marks the layout, and `boss.test.ts` fails a boss that wires Pip by hand. Steps 1-4 below apply only when the answer-leak audit shows the whole-region point is wrong for this primitive; then follow `/primitive add-pip-surface` and say why in the birth certificate.
 
 1. **Decide targeting with the answer-leak audit.** For the core task, write down where Pip may point (where the child works — a gap, the object the ask names, a whole region) and where it must never point (anything that could be the answer). If every tappable thing is an answer choice, Pip points only at the region that holds them.
-2. **Policy** — pick the family reference from `/add-pip-surface` (judged spoken, judged hands, classic synchronous, classic async) and write `lumina/pip/<id>PipPose.ts` on `pipPhasePose`.
+2. **Policy** — pick the family reference from `/primitive add-pip-surface` (judged spoken, judged hands, classic synchronous, classic async) and write `lumina/pip/<id>PipPose.ts` on `pipPhasePose`.
 3. **Component** — `usePipTargets` refs plus `data-pip-object` markers on eligible elements, `pip.look` in the child's existing handlers, an inline `usePipSurface` builder, and the dock placed between the cue target and the answer surfaces.
 4. **Test** — `lumina/pip/<Name>.surface.test.tsx`: mock the phase inputs and assert the pose for the cue (including where Pip must not point), a child touch, a confirmed result, and unmount clearing the store.
 
@@ -715,7 +770,7 @@ Fix any errors. Common issues:
 - Import path typos
 - Metrics not added to PrimitiveMetrics union
 
-Then run the Pip surface test: `cd "<abs>/my-tutoring-app" && npm test -- src/components/lumina/pip/WorkspacePip.surface.test.tsx` (it covers every boss that marks the layout; a primitive that took 2d's steps 1-4 also runs its own `pip/<Name>.surface.test.tsx`). A layout check in the browser is optional at birth — `/add-pip-surface` Phase 3 has the script.
+Then run the Pip surface test: `cd "<abs>/my-tutoring-app" && npm test -- src/components/lumina/pip/WorkspacePip.surface.test.tsx` (it covers every boss that marks the layout; a primitive that took 2d's steps 1-4 also runs its own `pip/<Name>.surface.test.tsx`). A layout check in the browser is optional at birth — `/primitive add-pip-surface` Phase 3 has the script.
 
 ### 5b. Workspace checks (interactive only)
 
@@ -886,8 +941,8 @@ Print it in the report AND save a copy to `my-tutoring-app/qa/eval-reports/<id>-
 |---|-------|-------|----------------------|
 | 1 | `/add-eval-modes` | L1 eval-dense | Ladder candidates: <types the design/PRD implied beyond `<coreType>`, or "design from scratch"> |
 | 2 | `/add-support-tiers` | L3 levered | Why learners fail each mode, as seen in this birth's QA: <...>; help/simplify lever candidates: <...> |
-| 3 | `/add-sound` | L5 polished | 2-4 candidate sound points: <manipulation handlers, check-answer moments> |
-| 4 | `/add-voice-control` | L5 polished | <only if a spoken-production primitive; else omit this row. Doctrine + push-to-talk reference: `docs/SPOKEN_INTERACTION_DOCTRINE.md`> |
+| 3 | `/primitive add-sound` | L5 polished | 2-4 candidate sound points: <manipulation handlers, check-answer moments> |
+| 4 | `/primitive add-voice-control` | L5 polished | <only if a spoken-production primitive; else omit this row. Doctrine + push-to-talk reference: `docs/SPOKEN_INTERACTION_DOCTRINE.md`> |
 | ✓ | `/eval-test <id>` | QA loop | Run after EVERY layer lands (`/eval-fix` for findings) — a layer only counts when eval-test passes at that layer |
 ```
 
@@ -935,7 +990,7 @@ When adding a **new domain** (not new primitive in existing domain), also update
 9. **Mode-specific answer-leak audit before declaring done**: walk every label, tooltip, panel, stats display in the rendered UI — would it disclose the current mode's correct answer? Fix by gating visibility on `currentChallenge.challengeType`. See [PRD §5 rule 7](../../../my-tutoring-app/src/components/lumina/docs/PRD_WITHIN_MODE_INSTANCE_DENSITY.md#5-the-playbook-refactor-rules).
 10. **No hardcoded mock fixtures in the tester** — they mask all generator changes. Always spread the generator's `data` via `...(data as Parameters<...>[0]['data'])`. See [SHIPPED_LOG §6k #4](../../../my-tutoring-app/src/components/lumina/docs/SHIPPED_LOG.md).
 11. **Birth ends with a birth certificate** (Phase 8). One core task identity at birth; the eval-mode ladder, support tiers, sound and voice are layered by the add- skills in the printed queue order. Never inline another skill's template here — one source of truth per layer, or the copies drift.
-12. **Born with a Pip surface** (Phase 2d) — on a boss Pip is framework (`<PipDock />` + `<PipWorkspace>`); targeting is decided with the answer-leak audit, and `/add-pip-surface` is followed only when the whole-region point is wrong.
+12. **Born with a Pip surface** (Phase 2d) — on a boss Pip is framework (`<PipDock />` + `<PipWorkspace>`); targeting is decided with the answer-leak audit, and `/primitive add-pip-surface` is followed only when the whole-region point is wrong.
 13. **Learner notes have a channel** (Phase 4 rule 11) — scope section, themed focus line, intent tail or picker; none is a reported gap.
 
 ## PRD Reference

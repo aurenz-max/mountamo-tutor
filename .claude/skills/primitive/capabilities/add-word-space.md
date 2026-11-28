@@ -9,7 +9,7 @@ description: >-
   "s a t i p n" leaks other sounds, or its answer keys are trusted from the model. Covers growing the
   library, adding a mode's space, and wiring a generator. For words inside model-written prose (a book's focus
   words, a passage) it builds no space: the tier becomes a structural ladder the prompt follows and code counts.
-  Not for math strands (/add-item-space), help/simplify levers (/add-support-tiers), or a new task identity
+  Not for math strands (/primitive add-item-space), help/simplify levers (/add-support-tiers), or a new task identity
   (/add-eval-modes).
 ---
 
@@ -136,7 +136,7 @@ file is regenerated from the review page, so say in the report that the same rej
 
 ### 0. Read before touching
 - `phonemeSpaces.ts` and its test (the reference), `pick.ts`, the pilot REPORT.
-- The primitive's contract (`docs/contracts/<id>.md`); run `/primitive-contract --check` before editing its
+- The primitive's contract (`docs/contracts/<id>.md`); run `/primitive primitive-contract --check` before editing its
   generator. Find its component-side build gates (the phoneme-explorer equivalent is `itemFromChallenge` /
   `itemsFromChallenges` in `phonemeExplorerScript.ts`). Your test will run every space item through them.
 
