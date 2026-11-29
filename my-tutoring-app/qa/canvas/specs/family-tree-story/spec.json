@@ -1,0 +1,526 @@
+{
+  "id": "family-tree-story",
+  "title": "Family Tree",
+  "request": {
+    "topic": "Family tree from a story: parents, children, brothers and sisters, grandparents",
+    "grade": "kindergarten",
+    "objective": "Read a short family story and put each person in an empty family tree so parents sit above their children, brothers and sisters sit side by side, and a grandparent is a parent's parent. (social-studies-k F19)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-social-studies-K-1.json entry family-tree-story",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The story is printed in a card above the tree (the canvas has no audio); the lesson reads it aloud with the ask.",
+    "Code checks each person's parent link from the story, not a stored seat: Mia must sit under whoever is in Sam's circle, and a person with no parent in the story sits at the top.",
+    "Faces show age (grandma, dad, children). Problems 4 and 5 are where age alone is not enough: two children, and an aunt who is a grown-up but not Mia's parent.",
+    "Shown only: the answer is a tree.",
+    "Misses: the child on top; people laid in the order they were named; the grandparent below because named last; the aunt above Mia.",
+    "canvas-eval 11-29: faces and circles 40 to 34 radius, generations 128 to 116 apart, tray step 100 to 86: P4-5 stood 656px tall (bar 640) and each tray name tag touched the next face."
+  ],
+  "problems": [
+    {
+      "params": {
+        "story": [
+          "Mia lives with her dad, Sam."
+        ],
+        "people": {
+          "Sam": {
+            "face": "👨"
+          },
+          "Mia": {
+            "face": "👧",
+            "parent": "Sam"
+          }
+        },
+        "slots": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "ask": "Read the story. Put each person in the family tree.",
+      "goal": "Sam on top, Mia under Sam.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#person-Sam"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#person-Mia"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#person-Mia"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#person-Sam"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        }
+      ],
+      "missIs": "Puts Mia on top because she was named first."
+    },
+    {
+      "params": {
+        "story": [
+          "Mia and Leo are sister and brother.",
+          "Their dad is Sam."
+        ],
+        "people": {
+          "Sam": {
+            "face": "👨"
+          },
+          "Mia": {
+            "face": "👧",
+            "parent": "Sam"
+          },
+          "Leo": {
+            "face": "👦",
+            "parent": "Sam"
+          }
+        },
+        "slots": [
+          [
+            0,
+            0.5,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "ask": "Put the people from this story in the tree.",
+      "goal": "Sam on top; Mia and Leo side by side under him.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#person-Sam"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#person-Mia"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#person-Leo"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#person-Mia"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#person-Leo"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#person-Sam"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        }
+      ],
+      "missIs": "Lays the people out in the order they were named: Mia on top, Leo and Sam below."
+    },
+    {
+      "params": {
+        "story": [
+          "Mia lives with her dad, Sam.",
+          "Sam's mum is Rosa.",
+          "Rosa is Mia's grandma."
+        ],
+        "people": {
+          "Rosa": {
+            "face": "👵"
+          },
+          "Sam": {
+            "face": "👨",
+            "parent": "Rosa"
+          },
+          "Mia": {
+            "face": "👧",
+            "parent": "Sam"
+          }
+        },
+        "slots": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1
+          ]
+        ]
+      },
+      "ask": "This family has three people in a line. Build the tree.",
+      "goal": "Rosa on top, Sam in the middle, Mia at the bottom.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#person-Rosa"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#person-Sam"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#person-Mia"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#person-Mia"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#person-Sam"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#person-Rosa"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        }
+      ],
+      "missIs": "Puts the people top to bottom in the order the story names them: Mia, Sam, Rosa."
+    },
+    {
+      "params": {
+        "story": [
+          "Mia and Leo are sister and brother.",
+          "Their dad is Sam.",
+          "Sam's mum is Rosa."
+        ],
+        "people": {
+          "Mia": {
+            "face": "👧",
+            "parent": "Sam"
+          },
+          "Leo": {
+            "face": "👦",
+            "parent": "Sam"
+          },
+          "Sam": {
+            "face": "👨",
+            "parent": "Rosa"
+          },
+          "Rosa": {
+            "face": "👵"
+          }
+        },
+        "slots": [
+          [
+            0,
+            0.5,
+            -1
+          ],
+          [
+            1,
+            0.5,
+            0
+          ],
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ]
+        ]
+      },
+      "ask": "Read the whole story first, then build the tree.",
+      "goal": "Rosa on top, Sam under Rosa, Mia and Leo under Sam.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#person-Rosa"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#person-Sam"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#person-Mia"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        },
+        {
+          "do": "click",
+          "target": "#person-Leo"
+        },
+        {
+          "do": "click",
+          "target": "#slot-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#person-Sam"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#person-Rosa"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#person-Mia"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        },
+        {
+          "do": "click",
+          "target": "#person-Leo"
+        },
+        {
+          "do": "click",
+          "target": "#slot-3"
+        }
+      ],
+      "missIs": "Puts Rosa in the middle because she is named last, with Sam on top."
+    },
+    {
+      "params": {
+        "story": [
+          "Mia lives with her dad, Sam.",
+          "Sam has a sister, Ana.",
+          "Rosa is the mum of Sam and Ana."
+        ],
+        "people": {
+          "Rosa": {
+            "face": "👵"
+          },
+          "Sam": {
+            "face": "👨",
+            "parent": "Rosa"
+          },
+          "Ana": {
+            "face": "👩",
+            "parent": "Rosa"
+          },
+          "Mia": {
+            "face": "👧",
+            "parent": "Sam"
+          }
+        },
+        "slots": [
+          [
+            0,
+            0.5,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            1
+          ]
+        ]
+      },
+      "ask": "Ana is Mia's aunt. Put everyone in the tree.",
+      "goal": "Rosa on top; Sam and Ana side by side under Rosa; Mia under Sam.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#person-Rosa"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#person-Sam"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#person-Ana"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        },
+        {
+          "do": "click",
+          "target": "#person-Mia"
+        },
+        {
+          "do": "click",
+          "target": "#slot-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#person-Rosa"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#person-Ana"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#person-Sam"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        },
+        {
+          "do": "click",
+          "target": "#person-Mia"
+        },
+        {
+          "do": "click",
+          "target": "#slot-3"
+        }
+      ],
+      "missIs": "Puts aunt Ana in the circle above Mia, as if she were Mia's parent."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a family tree from stated relations",
+    "summary": "The learner reads a short family story and puts each person in an empty family tree so parents sit above their children, brothers and sisters side by side, a grandma above a dad, and an aunt beside the dad, which shows building a family tree and naming family relations."
+  }
+}

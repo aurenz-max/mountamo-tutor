@@ -1,0 +1,345 @@
+{
+ "id": "stepping-stones",
+ "title": "Stepping Stones",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "order"
+  ],
+  "mechanism": "each number is one past the last",
+  "summary": "The learner drops numbered stones into the gaps of a counting row within 20, forwards from 1, from 7, two gaps side by side, and backwards from 10 to 0, which shows knowing the number before and after and counting back."
+ },
+ "request": {
+  "topic": "Number order: the number before and after, missing numbers, counting back",
+  "grade": "kindergarten",
+  "objective": "Put the missing numbers back into a counting row within 20, forwards and backwards, starting anywhere. (COUNT001-01-D, COUNT001-03-F, COUNT001-02-H)"
+ },
+ "source": "function Display({ params, lumina }) {\r\n  // A row of numbered stepping stones across a stream, read in the frog's walking direction (left to right), with\r\n  // some stones missing. Loose numbered stones lie on the bank. The child drops a loose stone into each gap.\r\n  // params.row: the numerals in walking order (ascending or descending). params.gaps: positions (from 0) that start\r\n  // empty. params.bank: the numerals of the loose stones, in the order they lie on the bank.\r\n  // Nothing shows whether a stone is the right one: the lesson's Check does that.\r\n  const row = (Array.isArray(params.row) && params.row.length ? params.row : [1, 2, 3, 4, 5]).map(Number).slice(0, 11);\r\n  const gaps = (Array.isArray(params.gaps) ? params.gaps : [3]).map(Number).filter(i => i >= 0 && i < row.length);\r\n  const bank = (Array.isArray(params.bank) && params.bank.length ? params.bank : [row[gaps[0]] ?? 4, 2, 6]).map(Number).slice(0, 6);\r\n\r\n  const [put, setPut] = useState({}); // gap position -> bank index\r\n  const [drag, setDrag] = useState(null);\r\n  const svgRef = useRef(null);\r\n\r\n  const goalMet = gaps.every(i => put[i] !== undefined && bank[put[i]] === row[i]);\r\n\r\n  useEffect(() => {\r\n    if (gaps.length === 1) {\r\n      const g = gaps[0], want = row[g];\r\n      const rules = [];\r\n      const before = row[g - 1];\r\n      if (before !== undefined && before !== want) rules.push({ says: before, because: 'copied the stone before the gap' });\r\n      const fromOne = g + 1;\r\n      if (row[0] !== 1 && row[0] !== 0 && fromOne !== want && fromOne !== before) rules.push({ says: fromOne, because: 'counted the stones from one instead of reading them' });\r\n      lumina.answer(want, rules.slice(0, 3));\r\n    }\r\n  }, []);\r\n\r\n  useEffect(() => {\r\n    lumina.goal(goalMet);\r\n    const onRow = new Set(Object.values(put));\r\n    lumina.scene({\r\n      stonesInWalkingOrder: row.map((n, i) => (gaps.includes(i) ? (put[i] !== undefined ? String(bank[put[i]]) : 'empty') : String(n))).join(', '),\r\n      looseStonesOnBank: bank.filter((_, k) => !onRow.has(k)).join(', ') || 'none',\r\n      frogStarts: 'left bank, walks right',\r\n    });\r\n  }, [put, goalMet]);\r\n\r\n  const W = 680, H = 340, R = 25, SY = 150, BY = 282;\r\n  const n = row.length;\r\n  const GAP = Math.min(72, 540 / Math.max(1, n - 1));\r\n  const RX = Math.min(R + 2, GAP / 2 - 3);\r\n  const sx = i => W / 2 + (i - (n - 1) / 2) * GAP;\r\n  const bx = k => W / 2 + (k - (bank.length - 1) / 2) * 78;\r\n  const used = new Set(Object.values(put));\r\n\r\n  const pointOf = e => svgPoint(svgRef.current, e);\r\n  const grab = (what, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ ...what, x: p.x, y: p.y }); };\r\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\r\n  const onUp = e => {\r\n    if (!drag || !svgRef.current) return;\r\n    const p = pointOf(e), d = drag;\r\n    setDrag(null);\r\n    const near = gaps.filter(i => Math.abs(p.y - SY) <= 50 && Math.abs(p.x - sx(i)) <= Math.max(GAP / 2, 30))\r\n      .sort((a, b) => Math.abs(p.x - sx(a)) - Math.abs(p.x - sx(b)))[0];\r\n    setPut(m => {\r\n      const next = { ...m };\r\n      if (d.from !== undefined) delete next[d.from];\r\n      if (near !== undefined) next[near] = d.k; // a stone already there goes back to the bank\r\n      return next;\r\n    });\r\n  };\r\n\r\n  const stone = (x, y, num) => <g style={{ pointerEvents: 'none' }}>\r\n    <ellipse cx={x} cy={y + 4} rx={RX} ry={R - 4} fill=\"#1e293b\" opacity=\"0.6\" />\r\n    <ellipse cx={x} cy={y} rx={RX} ry={R - 2} fill=\"#78716c\" stroke=\"#a8a29e\" strokeWidth=\"2.5\" />\r\n    <text x={x} y={y + 1} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"22\" fontWeight=\"700\" fill=\"#f8fafc\">{num}</text>\r\n  </g>;\r\n  const grabbable = (id, what, x, y, num) => <g key={id} id={id} style={{ cursor: 'grab', touchAction: 'none' }}\r\n    onPointerDown={e => grab(what, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>\r\n    <circle cx={x} cy={y} r={R + 6} fill=\"transparent\" />\r\n    {stone(x, y, num)}\r\n  </g>;\r\n\r\n  const spot = i => {\r\n    const x = sx(i);\r\n    if (!gaps.includes(i)) return <g key={i} id={'stone-' + i}>{stone(x, SY, row[i])}</g>;\r\n    const k = put[i];\r\n    const held = drag && drag.from === i;\r\n    return <g key={i}>\r\n      <ellipse id={'gap-' + i} cx={x} cy={SY} rx={RX} ry={R - 2} fill=\"#0c4a6e\" stroke=\"#475569\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" />\r\n      {k !== undefined && grabbable('placed-' + i, { k, from: i }, held ? drag.x : x, held ? drag.y : SY, bank[k])}\r\n    </g>;\r\n  };\r\n\r\n  return (\r\n    <Panel title=\"Stepping Stones\" caption=\"Drag a stone from the bank into a gap. Drag it out again to take it back.\">\r\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\r\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\r\n        <rect x=\"0\" y=\"92\" width={W} height=\"116\" fill=\"#075985\" />\r\n        <path d={`M 0 112 Q 170 104 340 112 T ${W} 112`} stroke=\"#38bdf8\" strokeWidth=\"2\" fill=\"none\" opacity=\"0.5\" />\r\n        <path d={`M 0 192 Q 170 184 340 192 T ${W} 192`} stroke=\"#38bdf8\" strokeWidth=\"2\" fill=\"none\" opacity=\"0.5\" />\r\n        <rect x=\"0\" y=\"92\" width=\"34\" height=\"116\" fill=\"#166534\" />\r\n        <rect x={W - 34} y=\"92\" width=\"34\" height=\"116\" fill=\"#166534\" />\r\n        <text x=\"18\" y=\"70\" textAnchor=\"middle\" fontSize=\"36\">🐸</text>\r\n        <text x={W - 18} y=\"70\" textAnchor=\"middle\" fontSize=\"34\">🪷</text>\r\n        <path d=\"M 44 60 L 76 60\" stroke=\"#94a3b8\" strokeWidth=\"3\" strokeLinecap=\"round\" />\r\n        <path d=\"M 68 53 L 77 60 L 68 67\" stroke=\"#94a3b8\" strokeWidth=\"3\" fill=\"none\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\r\n        {row.map((_, i) => spot(i))}\r\n        <rect x=\"20\" y=\"236\" width={W - 40} height=\"94\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\r\n        {bank.map((num, k) => {\r\n          if (used.has(k)) return null;\r\n          const held = drag && drag.k === k && drag.from === undefined;\r\n          return grabbable('loose-' + k, { k }, held ? drag.x : bx(k), held ? drag.y : BY, num);\r\n        })}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "row": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "gaps": [
+     3
+    ],
+    "bank": [
+     6,
+     4,
+     2
+    ]
+   },
+   "ask": "One stone is missing. Put in the stone that goes there so the frog can cross.",
+   "goal": "The gap between 3 and 5 holds 4.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#loose-1",
+     "to": "#gap-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#loose-2",
+     "to": "#gap-3"
+    }
+   ],
+   "scene": {
+    "stonesInWalkingOrder": "1, 2, 3, empty, 5",
+    "looseStonesOnBank": "6, 4, 2",
+    "frogStarts": "left bank, walks right"
+   },
+   "proofScene": {
+    "stonesInWalkingOrder": "1, 2, 3, 4, 5",
+    "looseStonesOnBank": "6, 2",
+    "frogStarts": "left bank, walks right"
+   },
+   "missScene": {
+    "stonesInWalkingOrder": "1, 2, 3, 2, 5",
+    "looseStonesOnBank": "6, 4",
+    "frogStarts": "left bank, walks right"
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "copied the stone before the gap"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "row": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "gaps": [
+     2,
+     6
+    ],
+    "bank": [
+     3,
+     7,
+     6,
+     8
+    ]
+   },
+   "ask": "Two stones are missing. Fill both gaps.",
+   "goal": "The gaps hold 3 and 7.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#loose-0",
+     "to": "#gap-2"
+    },
+    {
+     "do": "drag",
+     "target": "#loose-1",
+     "to": "#gap-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#loose-0",
+     "to": "#gap-2"
+    },
+    {
+     "do": "drag",
+     "target": "#loose-2",
+     "to": "#gap-6"
+    }
+   ],
+   "scene": {
+    "stonesInWalkingOrder": "1, 2, empty, 4, 5, 6, empty, 8, 9, 10",
+    "looseStonesOnBank": "3, 7, 6, 8",
+    "frogStarts": "left bank, walks right"
+   },
+   "proofScene": {
+    "stonesInWalkingOrder": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10",
+    "looseStonesOnBank": "6, 8",
+    "frogStarts": "left bank, walks right"
+   },
+   "missScene": {
+    "stonesInWalkingOrder": "1, 2, 3, 4, 5, 6, 6, 8, 9, 10",
+    "looseStonesOnBank": "7, 8",
+    "frogStarts": "left bank, walks right"
+   }
+  },
+  {
+   "params": {
+    "row": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "gaps": [
+     2
+    ],
+    "bank": [
+     3,
+     9,
+     8,
+     10
+    ]
+   },
+   "ask": "This row starts at 7. Put in the missing stone.",
+   "goal": "The gap between 8 and 10 holds 9.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#loose-1",
+     "to": "#gap-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#loose-0",
+     "to": "#gap-2"
+    }
+   ],
+   "scene": {
+    "stonesInWalkingOrder": "7, 8, empty, 10, 11, 12",
+    "looseStonesOnBank": "3, 9, 8, 10",
+    "frogStarts": "left bank, walks right"
+   },
+   "proofScene": {
+    "stonesInWalkingOrder": "7, 8, 9, 10, 11, 12",
+    "looseStonesOnBank": "3, 8, 10",
+    "frogStarts": "left bank, walks right"
+   },
+   "missScene": {
+    "stonesInWalkingOrder": "7, 8, 3, 10, 11, 12",
+    "looseStonesOnBank": "9, 8, 10",
+    "frogStarts": "left bank, walks right"
+   },
+   "spoken": {
+    "answer": 9,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "copied the stone before the gap"
+     },
+     {
+      "says": 3,
+      "because": "counted the stones from one instead of reading them"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "row": [
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "gaps": [
+     3,
+     7
+    ],
+    "bank": [
+     5,
+     7,
+     3,
+     9
+    ]
+   },
+   "ask": "The frog counts down on this crossing. Fill the gaps.",
+   "goal": "The gaps hold 7 and 3.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#loose-1",
+     "to": "#gap-3"
+    },
+    {
+     "do": "drag",
+     "target": "#loose-2",
+     "to": "#gap-7"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#loose-1",
+     "to": "#gap-3"
+    },
+    {
+     "do": "drag",
+     "target": "#loose-0",
+     "to": "#gap-7"
+    }
+   ],
+   "scene": {
+    "stonesInWalkingOrder": "10, 9, 8, empty, 6, 5, 4, empty, 2, 1, 0",
+    "looseStonesOnBank": "5, 7, 3, 9",
+    "frogStarts": "left bank, walks right"
+   },
+   "proofScene": {
+    "stonesInWalkingOrder": "10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0",
+    "looseStonesOnBank": "5, 9",
+    "frogStarts": "left bank, walks right"
+   },
+   "missScene": {
+    "stonesInWalkingOrder": "10, 9, 8, 7, 6, 5, 4, 5, 2, 1, 0",
+    "looseStonesOnBank": "3, 9",
+    "frogStarts": "left bank, walks right"
+   }
+  },
+  {
+   "params": {
+    "row": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "gaps": [
+     2,
+     3
+    ],
+    "bank": [
+     15,
+     14,
+     13,
+     16
+    ]
+   },
+   "ask": "Two stones next to each other are missing. Fill both gaps.",
+   "goal": "The gaps hold 14, then 15.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#loose-1",
+     "to": "#gap-2"
+    },
+    {
+     "do": "drag",
+     "target": "#loose-0",
+     "to": "#gap-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#loose-0",
+     "to": "#gap-2"
+    },
+    {
+     "do": "drag",
+     "target": "#loose-1",
+     "to": "#gap-3"
+    }
+   ],
+   "scene": {
+    "stonesInWalkingOrder": "12, 13, empty, empty, 16, 17",
+    "looseStonesOnBank": "15, 14, 13, 16",
+    "frogStarts": "left bank, walks right"
+   },
+   "proofScene": {
+    "stonesInWalkingOrder": "12, 13, 14, 15, 16, 17",
+    "looseStonesOnBank": "13, 16",
+    "frogStarts": "left bank, walks right"
+   },
+   "missScene": {
+    "stonesInWalkingOrder": "12, 13, 15, 14, 16, 17",
+    "looseStonesOnBank": "13, 16",
+    "frogStarts": "left bank, walks right"
+   }
+  }
+ ]
+}

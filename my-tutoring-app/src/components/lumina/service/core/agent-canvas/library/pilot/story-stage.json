@@ -1,0 +1,503 @@
+{
+ "id": "story-stage",
+ "title": "Story Stage",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "a number sentence tells a story",
+  "summary": "The learner acts out written addition and subtraction sentences within 10 by bringing ducks on stage and walking them off in two parts, and writes the sentence for a story already acted, which shows creating addition and subtraction stories from number sentences."
+ },
+ "request": {
+  "topic": "Number sentences are stories: acting out addition and subtraction",
+  "grade": "kindergarten",
+  "objective": "Act out a written addition or subtraction sentence within 10 with ducks on a stage, and write the sentence for a story already acted. (OPS001-01-G)"
+ },
+ "source": "function Display({ params, lumina }) {\r\n  // A stage with a pond, ducks waiting in the wings, and a card with a number sentence. Act mode: the child taps a duck\r\n  // in the wings to bring it on and a duck on stage to walk it off; the clapperboard ends the first part of the story,\r\n  // and the moves after it are the second part. \"Play it back\" replays the two parts. Write mode: the stage shows a\r\n  // story already acted (some ducks on the bank, more swimming in or walking away) and the child builds the card from\r\n  // numeral and sign tiles.\r\n  // params.mode: 'act' | 'write'. params.a, params.op ('+' | '-'), params.b: the sentence. params.dots: dot groups under\r\n  // the numerals on the card (act mode).\r\n  // Nothing shows whether the story or card is right: the lesson's Check does that.\r\n  const mode = params.mode === 'write' ? 'write' : 'act';\r\n  const a = Math.max(0, Math.min(9, Number(params.a) || 3));\r\n  const b = Math.max(0, Math.min(9, Number(params.b) || 2));\r\n  const op = params.op === '-' ? '-' : '+';\r\n  const dots = params.dots === true;\r\n  const N = 10;\r\n\r\n  const [onStage, setOnStage] = useState([]); // duck ids on stage, in arrival order\r\n  const [log, setLog] = useState([]); // [{ part, on: true | false }]\r\n  const [part, setPart] = useState(1);\r\n  const [show, setShow] = useState(null); // playback: null, 0, 1, 2\r\n  const [snap, setSnap] = useState([]); // the stage when the first part ended\r\n  const [card, setCard] = useState([null, null, null]);\r\n  const [pickTile, setPickTile] = useState(null);\r\n  const timers = useRef([]);\r\n\r\n  const tally = p => { const m = log.filter(x => x.part === p); return { on: m.filter(x => x.on).length, off: m.filter(x => !x.on).length }; };\r\n  const p1 = tally(1), p2 = tally(2);\r\n  const goalMet = mode === 'write'\r\n    ? card[0] === a && card[1] === op && card[2] === b\r\n    : part === 2 && p1.off === 0 && p1.on === a\r\n      && (op === '+' ? (p2.on === b && p2.off === 0) : (p2.off === b && p2.on === 0));\r\n\r\n  useEffect(() => {\r\n    lumina.goal(goalMet);\r\n    lumina.scene(mode === 'write'\r\n      ? {\r\n        stage: `${a} ducks stand on the bank and ${b} ${op === '+' ? 'more swim in to join them' : 'of them walk away'}`,\r\n        card: card.map(v => (v === null ? '_' : v)).join(' '),\r\n      }\r\n      : {\r\n        card: `${a} ${op} ${b}`,\r\n        ducksOnStage: onStage.length,\r\n        ducksInWings: N - onStage.length,\r\n        storyPart: part,\r\n        firstPart: `${p1.on} came on${p1.off ? `, ${p1.off} walked off` : ''}`,\r\n        secondPart: part === 2 ? `${p2.on} came on, ${p2.off} walked off` : 'not started',\r\n      });\r\n  }, [onStage, part, card, goalMet]);\r\n  useEffect(() => () => timers.current.forEach(clearTimeout), []);\r\n\r\n  const tapWing = id => { if (show !== null) return; setOnStage(s => [...s, id]); setLog(l => [...l, { part, on: true }]); };\r\n  const tapStage = id => { if (show !== null) return; setOnStage(s => s.filter(x => x !== id)); setLog(l => [...l, { part, on: false }]); };\r\n  const clap = () => { if (part === 1 && log.length) { setSnap(onStage); setPart(2); } };\r\n  const playBack = () => {\r\n    timers.current.forEach(clearTimeout);\r\n    setShow(0);\r\n    timers.current = [setTimeout(() => setShow(1), 900), setTimeout(() => setShow(2), 2100), setTimeout(() => setShow(null), 3400)];\r\n  };\r\n\r\n  const W = 680, H = 420;\r\n  const STAGE = { x: 190, y: 128, w: 470, h: 190 };\r\n  const stagePos = k => ({ x: STAGE.x + 60 + (k % 6) * 70, y: STAGE.y + 60 + Math.floor(k / 6) * 70 });\r\n  const wingPos = id => ({ x: 62 + (id % 2) * 62, y: 150 + Math.floor(id / 2) * 50 });\r\n  // What playback shows: the stage after part 1, then after part 2.\r\n  const shown = show === null || show === 2 ? onStage : show === 0 ? [] : snap;\r\n\r\n  const numeral = (v, x, y, withDots) => <g>\r\n    <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"44\" fontWeight=\"700\" fill=\"#0f172a\">{v}</text>\r\n    {withDots && typeof v === 'number' && Array.from({ length: v }, (_, k) => <circle key={k} cx={x - ((Math.min(v, 5) - 1) * 12) / 2 + (k % 5) * 12} cy={y + 34 + Math.floor(k / 5) * 12} r=\"4.5\" fill=\"#0f172a\" />)}\r\n  </g>;\r\n\r\n  const cardBox = <g>\r\n    <rect x=\"230\" y=\"12\" width=\"220\" height={dots ? 106 : 82} rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" strokeWidth=\"2\" />\r\n    {mode === 'act'\r\n      ? <g>{numeral(a, 285, 50, dots)}{numeral(op, 340, 50, false)}{numeral(b, 395, 50, dots)}</g>\r\n      : [0, 1, 2].map(k => {\r\n        const x = 285 + k * 55;\r\n        return <g key={k} id={'slot-' + k} onClick={() => { if (pickTile !== null) { setCard(c => c.map((v, j) => (j === k ? pickTile : v))); setPickTile(null); } else setCard(c => c.map((v, j) => (j === k ? null : v))); }} style={{ cursor: 'pointer' }}>\r\n          <rect x={x - 24} y=\"24\" width=\"48\" height=\"54\" rx=\"8\" fill={card[k] === null ? '#e2e8f0' : '#f8fafc'} stroke=\"#64748b\" strokeWidth=\"2\" strokeDasharray={card[k] === null ? '6 5' : 'none'} />\r\n          {card[k] !== null && numeral(card[k], x, 51, false)}\r\n        </g>;\r\n      })}\r\n  </g>;\r\n\r\n  const duck = (key, x, y, onClick, id) => <g key={key} id={id} onClick={onClick} style={{ cursor: onClick ? 'pointer' : 'default' }}>\r\n    <circle cx={x} cy={y} r=\"24\" fill=\"transparent\" />\r\n    <text x={x} y={y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"36\">🦆</text>\r\n  </g>;\r\n\r\n  return (\r\n    <Panel title=\"Story Stage\" caption={mode === 'act'\r\n      ? 'Tap a duck in the wings to bring it on, tap a duck on stage to walk it off. Clap to start the next part.'\r\n      : 'Tap a tile, then a box on the card. Tap a box to clear it.'}>\r\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\r\n        {cardBox}\r\n        <rect x={STAGE.x} y={STAGE.y} width={STAGE.w} height={STAGE.h} rx=\"14\" fill=\"#14532d\" />\r\n        <ellipse cx={STAGE.x + STAGE.w / 2} cy={STAGE.y + STAGE.h / 2 + 10} rx={STAGE.w / 2 - 20} ry={STAGE.h / 2 - 22} fill=\"#0369a1\" opacity=\"0.75\" />\r\n        {mode === 'act' && <g>\r\n          <rect x=\"20\" y=\"120\" width=\"160\" height=\"282\" rx=\"12\" fill=\"#7f1d1d\" stroke=\"#991b1b\" strokeWidth=\"3\" />\r\n          <text x=\"100\" y=\"140\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#fecaca\">wings</text>\r\n          {Array.from({ length: N }, (_, id) => id).filter(id => !shown.includes(id)).map(id => { const p = wingPos(id); return duck('w' + id, p.x, p.y + 14, () => tapWing(id), 'duck-' + id); })}\r\n          {shown.map((id, k) => { const p = stagePos(k); return duck('s' + id, p.x, p.y, () => tapStage(id), 'duck-' + id); })}\r\n          <g id=\"clap\" onClick={clap} style={{ cursor: part === 1 && log.length ? 'pointer' : 'default' }} opacity={part === 1 && log.length ? 1 : 0.35}>\r\n            <rect x=\"190\" y=\"338\" width=\"200\" height=\"56\" rx=\"12\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\r\n            <text x=\"290\" y=\"367\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"18\" fill=\"#e2e8f0\">🎬 Next part</text>\r\n          </g>\r\n          <g id=\"playback\" onClick={playBack} style={{ cursor: log.length ? 'pointer' : 'default' }} opacity={log.length ? 1 : 0.35}>\r\n            <rect x=\"410\" y=\"338\" width=\"200\" height=\"56\" rx=\"12\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\r\n            <text x=\"510\" y=\"367\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"18\" fill=\"#e2e8f0\">▶ Play it back</text>\r\n          </g>\r\n          <text x=\"646\" y=\"150\" textAnchor=\"end\" fontSize=\"16\" fill=\"#e2e8f0\">part {part}</text>\r\n        </g>}\r\n        {mode === 'write' && <g>\r\n          {Array.from({ length: a }, (_, k) => duck('bank' + k, STAGE.x + 50 + (k % 3) * 52, STAGE.y + 50 + Math.floor(k / 3) * 56, null))}\r\n          {Array.from({ length: b }, (_, k) => {\r\n            const x = op === '+' ? STAGE.x + 330 + (k % 3) * 52 : STAGE.x + 330 + (k % 3) * 52;\r\n            const y = STAGE.y + 80 + Math.floor(k / 3) * 56;\r\n            return <g key={'mv' + k}>\r\n              {duck('mv' + k, x, y, null)}\r\n              <path d={op === '+' ? `M ${x + 24} ${y + 4} l 18 0` : `M ${x - 24} ${y + 4} l -18 0`} stroke=\"#bae6fd\" strokeWidth=\"3\" strokeDasharray=\"5 4\" />\r\n            </g>;\r\n          })}\r\n          <path d={op === '+' ? `M ${STAGE.x + 320} ${STAGE.y + 36} L ${STAGE.x + 220} ${STAGE.y + 36}` : `M ${STAGE.x + 220} ${STAGE.y + 36} L ${STAGE.x + 320} ${STAGE.y + 36}`} stroke=\"#fbbf24\" strokeWidth=\"4\" markerEnd=\"url(#arrowhead)\" />\r\n          <defs><marker id=\"arrowhead\" markerUnits=\"userSpaceOnUse\" markerWidth=\"18\" markerHeight=\"18\" refX=\"9\" refY=\"9\" orient=\"auto\"><path d=\"M 0 0 L 18 9 L 0 18 Z\" fill=\"#fbbf24\" /></marker></defs>\r\n          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, '+', '-'].map((v, k) => {\r\n            const x = 52 + k * 52, on = pickTile === v;\r\n            return <g key={'t' + k} id={'tile-' + (v === '+' ? 'plus' : v === '-' ? 'minus' : v)} onClick={() => setPickTile(p => (p === v ? null : v))} style={{ cursor: 'pointer' }}>\r\n              <rect x={x - 23} y=\"338\" width=\"46\" height=\"56\" rx=\"8\" fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />\r\n              <text x={x} y=\"367\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"26\" fill=\"#e2e8f0\">{v}</text>\r\n            </g>;\r\n          })}\r\n        </g>}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "mode": "act",
+    "a": 3,
+    "op": "+",
+    "b": 2,
+    "dots": true
+   },
+   "ask": "Act out the card with the ducks.",
+   "goal": "First part: 3 ducks come on. Second part: 2 more come on.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#duck-0"
+    },
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    },
+    {
+     "do": "click",
+     "target": "#clap",
+     "shot": "first-part"
+    },
+    {
+     "do": "click",
+     "target": "#duck-3"
+    },
+    {
+     "do": "click",
+     "target": "#duck-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#duck-0"
+    },
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    },
+    {
+     "do": "click",
+     "target": "#duck-3"
+    },
+    {
+     "do": "click",
+     "target": "#duck-4"
+    },
+    {
+     "do": "click",
+     "target": "#clap"
+    }
+   ],
+   "scene": {
+    "card": "3 + 2",
+    "ducksOnStage": 0,
+    "ducksInWings": 10,
+    "storyPart": 1,
+    "firstPart": "0 came on",
+    "secondPart": "not started"
+   },
+   "proofScene": {
+    "card": "3 + 2",
+    "ducksOnStage": 5,
+    "ducksInWings": 5,
+    "storyPart": 2,
+    "firstPart": "3 came on",
+    "secondPart": "2 came on, 0 walked off"
+   },
+   "missScene": {
+    "card": "3 + 2",
+    "ducksOnStage": 5,
+    "ducksInWings": 5,
+    "storyPart": 2,
+    "firstPart": "5 came on",
+    "secondPart": "0 came on, 0 walked off"
+   }
+  },
+  {
+   "params": {
+    "mode": "act",
+    "a": 3,
+    "op": "+",
+    "b": 2
+   },
+   "ask": "Act out this card. It has no dots this time.",
+   "goal": "First part: 3 ducks come on. Second part: 2 more come on.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#duck-0"
+    },
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    },
+    {
+     "do": "click",
+     "target": "#clap"
+    },
+    {
+     "do": "click",
+     "target": "#duck-3"
+    },
+    {
+     "do": "click",
+     "target": "#duck-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#duck-0"
+    },
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#clap"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    },
+    {
+     "do": "click",
+     "target": "#duck-3"
+    },
+    {
+     "do": "click",
+     "target": "#duck-4"
+    }
+   ],
+   "scene": {
+    "card": "3 + 2",
+    "ducksOnStage": 0,
+    "ducksInWings": 10,
+    "storyPart": 1,
+    "firstPart": "0 came on",
+    "secondPart": "not started"
+   },
+   "proofScene": {
+    "card": "3 + 2",
+    "ducksOnStage": 5,
+    "ducksInWings": 5,
+    "storyPart": 2,
+    "firstPart": "3 came on",
+    "secondPart": "2 came on, 0 walked off"
+   },
+   "missScene": {
+    "card": "3 + 2",
+    "ducksOnStage": 5,
+    "ducksInWings": 5,
+    "storyPart": 2,
+    "firstPart": "2 came on",
+    "secondPart": "3 came on, 0 walked off"
+   }
+  },
+  {
+   "params": {
+    "mode": "act",
+    "a": 5,
+    "op": "-",
+    "b": 2
+   },
+   "ask": "Act out this card with the ducks.",
+   "goal": "First part: 5 ducks come on. Second part: 2 of them walk off.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#duck-0"
+    },
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    },
+    {
+     "do": "click",
+     "target": "#duck-3"
+    },
+    {
+     "do": "click",
+     "target": "#duck-4"
+    },
+    {
+     "do": "click",
+     "target": "#clap"
+    },
+    {
+     "do": "click",
+     "target": "#duck-0"
+    },
+    {
+     "do": "click",
+     "target": "#duck-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#duck-0"
+    },
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    },
+    {
+     "do": "click",
+     "target": "#duck-3"
+    },
+    {
+     "do": "click",
+     "target": "#duck-4"
+    },
+    {
+     "do": "click",
+     "target": "#clap"
+    },
+    {
+     "do": "click",
+     "target": "#duck-5"
+    },
+    {
+     "do": "click",
+     "target": "#duck-6"
+    }
+   ],
+   "scene": {
+    "card": "5 - 2",
+    "ducksOnStage": 0,
+    "ducksInWings": 10,
+    "storyPart": 1,
+    "firstPart": "0 came on",
+    "secondPart": "not started"
+   },
+   "proofScene": {
+    "card": "5 - 2",
+    "ducksOnStage": 3,
+    "ducksInWings": 7,
+    "storyPart": 2,
+    "firstPart": "5 came on",
+    "secondPart": "0 came on, 2 walked off"
+   },
+   "missScene": {
+    "card": "5 - 2",
+    "ducksOnStage": 7,
+    "ducksInWings": 3,
+    "storyPart": 2,
+    "firstPart": "5 came on",
+    "secondPart": "2 came on, 0 walked off"
+   }
+  },
+  {
+   "params": {
+    "mode": "act",
+    "a": 7,
+    "op": "-",
+    "b": 3
+   },
+   "ask": "Act out this card. Then play your story back.",
+   "goal": "First part: 7 ducks come on. Second part: 3 of them walk off.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#duck-0"
+    },
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    },
+    {
+     "do": "click",
+     "target": "#duck-3"
+    },
+    {
+     "do": "click",
+     "target": "#duck-4"
+    },
+    {
+     "do": "click",
+     "target": "#duck-5"
+    },
+    {
+     "do": "click",
+     "target": "#duck-6"
+    },
+    {
+     "do": "click",
+     "target": "#clap"
+    },
+    {
+     "do": "click",
+     "target": "#duck-0"
+    },
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#duck-0"
+    },
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    },
+    {
+     "do": "click",
+     "target": "#duck-3"
+    },
+    {
+     "do": "click",
+     "target": "#duck-4"
+    },
+    {
+     "do": "click",
+     "target": "#duck-5"
+    },
+    {
+     "do": "click",
+     "target": "#duck-6"
+    },
+    {
+     "do": "click",
+     "target": "#clap"
+    },
+    {
+     "do": "click",
+     "target": "#duck-0"
+    },
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    },
+    {
+     "do": "click",
+     "target": "#duck-3"
+    }
+   ],
+   "scene": {
+    "card": "7 - 3",
+    "ducksOnStage": 0,
+    "ducksInWings": 10,
+    "storyPart": 1,
+    "firstPart": "0 came on",
+    "secondPart": "not started"
+   },
+   "proofScene": {
+    "card": "7 - 3",
+    "ducksOnStage": 4,
+    "ducksInWings": 6,
+    "storyPart": 2,
+    "firstPart": "7 came on",
+    "secondPart": "0 came on, 3 walked off"
+   },
+   "missScene": {
+    "card": "7 - 3",
+    "ducksOnStage": 3,
+    "ducksInWings": 7,
+    "storyPart": 2,
+    "firstPart": "7 came on",
+    "secondPart": "0 came on, 4 walked off"
+   }
+  },
+  {
+   "params": {
+    "mode": "write",
+    "a": 4,
+    "op": "+",
+    "b": 3
+   },
+   "ask": "This story has been acted already. Make the card that tells it.",
+   "goal": "The card reads 4 + 3.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-4"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#tile-plus"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-3"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tile-4"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#tile-minus"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-3"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    }
+   ],
+   "scene": {
+    "stage": "4 ducks stand on the bank and 3 more swim in to join them",
+    "card": "_ _ _"
+   },
+   "proofScene": {
+    "stage": "4 ducks stand on the bank and 3 more swim in to join them",
+    "card": "4 + 3"
+   },
+   "missScene": {
+    "stage": "4 ducks stand on the bank and 3 more swim in to join them",
+    "card": "4 - 3"
+   }
+  }
+ ]
+}

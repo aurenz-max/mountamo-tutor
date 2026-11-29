@@ -1,0 +1,493 @@
+{
+ "id": "sticker-chart",
+ "title": "Sticker Chart",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "count",
+   "build"
+  ],
+  "mechanism": "one sticker for each thing",
+  "summary": "The learner presses one sticker per fruit into each kind's row of a picture chart, with mixed piles, an empty row, fruits of very different sizes and a chart to fix, which shows building a simple pictograph by one-to-one marks."
+ },
+ "request": {
+  "topic": "Picture charts: one sticker for each thing",
+  "grade": "kindergarten",
+  "objective": "Make a sticker chart of a pile of fruit: one sticker for each fruit in its kind's row, no more and no fewer, lined up from the start of the row. (MD19)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A pile of fruit, a crate, and a chart with one row per kind of fruit and a row of empty squares. The child taps a\n  // fruit to move it from the pile into the crate (or back), and taps a square to press a sticker on it (or peel it off).\n  // No numbers are printed. Squares are all one size, so a row of big fruit is no longer than a row of small fruit.\n  // params.kinds: the fruit of each chart row, top first. params.pile: the fruits, in pile order.\n  // params.big: fruits drawn large. params.inCrate: true starts every fruit in the crate.\n  // params.stickers: { row: [square, ...] } stickers already on the chart.\n  // Nothing shows whether the chart is right: the lesson's Check does that.\n  const NAME = { '🍎': 'apple', '🍌': 'banana', '🍇': 'grapes', '🍐': 'pear', '🍊': 'orange', '🍉': 'watermelon', '🍓': 'strawberry', '🍋': 'lemon' };\n  const kinds = (Array.isArray(params.kinds) && params.kinds.length ? params.kinds : ['🍎', '🍌']).slice(0, 3);\n  const pile = (Array.isArray(params.pile) && params.pile.length ? params.pile : ['🍎', '🍎', '🍌']).slice(0, 10);\n  const big = Array.isArray(params.big) ? params.big : [];\n  const SQUARES = 6;\n  const start = {};\n  if (params.stickers && typeof params.stickers === 'object') for (const [r, list] of Object.entries(params.stickers)) for (const j of list) start[r + '-' + j] = true;\n\n  const [crate, setCrate] = useState(() => (params.inCrate === true ? pile.map((_, i) => i) : [])); // pile indices in the crate, in the order moved\n  const [stuck, setStuck] = useState(start); // 'row-square' -> true\n\n  const want = kinds.map(k => pile.filter(f => f === k).length);\n  const rowSquares = r => Array.from({ length: SQUARES }, (_, j) => j).filter(j => stuck[r + '-' + j]);\n  const goalMet = kinds.every((_, r) => { const s = rowSquares(r); return s.length === want[r] && s.every((j, k) => j === k); });\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    const inCrate = new Set(crate);\n    const left = pile.filter((_, i) => !inCrate.has(i));\n    const tally = list => kinds.map(k => `${NAME[k] || k} ${list.filter(f => f === k).length}`).join(', ');\n    lumina.scene({\n      fruitStillInPile: left.length ? tally(left) : 'none',\n      fruitInCrate: crate.length ? tally(crate.map(i => pile[i])) : 'none',\n      chartRows: kinds.map((k, r) => `${NAME[k] || k}: stickers on squares ${rowSquares(r).map(j => j + 1).join(', ') || 'none'} of ${SQUARES}`).join('; '),\n    });\n  }, [crate, stuck, goalMet]);\n\n  const toggleFruit = i => setCrate(c => (c.includes(i) ? c.filter(x => x !== i) : [...c, i]));\n  const toggleSquare = (r, j) => setStuck(s => { const n = { ...s }; if (n[r + '-' + j]) delete n[r + '-' + j]; else n[r + '-' + j] = true; return n; });\n\n  const W = 680, H = 360;\n  const PILE = { x: 20, y: 20, w: 250, h: 180 }, CRATE = { x: 20, y: 216, w: 250, h: 124 };\n  const CH = { x: 292, y: 40 }, SQ = 48, ROW = 70;\n  const pilePos = i => ({ x: PILE.x + 38 + (i % 4) * 58 + (Math.floor(i / 4) % 2) * 18, y: PILE.y + 44 + Math.floor(i / 4) * 56 });\n  const cratePos = k => ({ x: CRATE.x + 30 + (k % 5) * 47, y: CRATE.y + 36 + Math.floor(k / 5) * 46 });\n  const inCrate = new Set(crate);\n\n  const fruit = i => {\n    const k = crate.indexOf(i);\n    const p = k >= 0 ? cratePos(k) : pilePos(i);\n    const size = big.includes(pile[i]) ? (k >= 0 ? 40 : 52) : (k >= 0 ? 26 : 30);\n    return <g key={i} id={'fruit-' + i} onClick={() => toggleFruit(i)} style={{ cursor: 'pointer' }}>\n      <circle cx={p.x} cy={p.y} r=\"24\" fill=\"transparent\" />\n      <text x={p.x} y={p.y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={size}>{pile[i]}</text>\n    </g>;\n  };\n\n  return (\n    <Panel title=\"Sticker Chart\" caption=\"Tap a fruit to put it in the crate. Tap a square to press a sticker on it, tap again to peel it off.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        <ellipse cx={PILE.x + PILE.w / 2} cy={PILE.y + PILE.h - 12} rx={PILE.w / 2 - 6} ry=\"16\" fill=\"#1e293b\" />\n        <text x={PILE.x + 6} y={PILE.y + 8} fontSize=\"15\" fill=\"#cbd5e1\">pile</text>\n        <rect x={CRATE.x} y={CRATE.y} width={CRATE.w} height={CRATE.h} rx=\"10\" fill=\"#78350f\" stroke=\"#a16207\" strokeWidth=\"3\" />\n        {[1, 2].map(k => <line key={k} x1={CRATE.x} x2={CRATE.x + CRATE.w} y1={CRATE.y + k * CRATE.h / 3} y2={CRATE.y + k * CRATE.h / 3} stroke=\"#92400e\" strokeWidth=\"2\" />)}\n        <text x={CRATE.x + CRATE.w - 10} y={CRATE.y + CRATE.h - 10} textAnchor=\"end\" fontSize=\"15\" fill=\"#fde68a\">crate</text>\n        <rect x={CH.x - 12} y={CH.y - 24} width={W - CH.x - 8} height={kinds.length * ROW + 34} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {kinds.map((k, r) => <g key={'row' + r}>\n          <text x={CH.x + 24} y={CH.y + r * ROW + SQ / 2 + 4} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"34\">{k}</text>\n          {Array.from({ length: SQUARES }, (_, j) => {\n            const x = CH.x + 58 + j * (SQ + 2), y = CH.y + r * ROW + 4;\n            const on = stuck[r + '-' + j];\n            return <g key={j} id={`sq-${r}-${j}`} onClick={() => toggleSquare(r, j)} style={{ cursor: 'pointer' }}>\n              <rect x={x} y={y} width={SQ} height={SQ} fill=\"#0f172a\" stroke=\"#64748b\" strokeWidth=\"2\" />\n              {on && <circle cx={x + SQ / 2} cy={y + SQ / 2} r=\"19\" fill=\"#f472b6\" stroke=\"#fbcfe8\" strokeWidth=\"2\" />}\n              {on && <text x={x + SQ / 2} y={y + SQ / 2 + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"20\" style={{ pointerEvents: 'none' }}>⭐</text>}\n            </g>;\n          })}\n        </g>)}\n        {pile.map((_, i) => fruit(i))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "kinds": [
+     "🍎",
+     "🍌"
+    ],
+    "pile": [
+     "🍎",
+     "🍎",
+     "🍎",
+     "🍌",
+     "🍌"
+    ]
+   },
+   "ask": "Make a sticker chart of the fruit in the pile.",
+   "goal": "Apple row has 3 stickers, banana row has 2, each from the left.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#fruit-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#fruit-1"
+    },
+    {
+     "do": "click",
+     "target": "#sq-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#fruit-2"
+    },
+    {
+     "do": "click",
+     "target": "#sq-0-2",
+     "shot": "apples"
+    },
+    {
+     "do": "click",
+     "target": "#fruit-3"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#fruit-4"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sq-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#sq-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-3"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-4"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-5"
+    }
+   ],
+   "scene": {
+    "fruitStillInPile": "apple 3, banana 2",
+    "fruitInCrate": "none",
+    "chartRows": "apple: stickers on squares none of 6; banana: stickers on squares none of 6"
+   },
+   "proofScene": {
+    "fruitStillInPile": "none",
+    "fruitInCrate": "apple 3, banana 2",
+    "chartRows": "apple: stickers on squares 1, 2, 3 of 6; banana: stickers on squares 1, 2 of 6"
+   },
+   "missScene": {
+    "fruitStillInPile": "apple 3, banana 2",
+    "fruitInCrate": "none",
+    "chartRows": "apple: stickers on squares 1, 2, 3 of 6; banana: stickers on squares 1, 2, 3, 4, 5, 6 of 6"
+   }
+  },
+  {
+   "params": {
+    "kinds": [
+     "🍎",
+     "🍌",
+     "🍇"
+    ],
+    "pile": [
+     "🍇",
+     "🍎",
+     "🍌",
+     "🍇",
+     "🍎",
+     "🍇",
+     "🍌",
+     "🍇"
+    ]
+   },
+   "ask": "This pile is all mixed up. Make a sticker chart of it.",
+   "goal": "Apple 2, banana 2, grapes 4, each from the left.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#sq-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#sq-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#sq-2-2"
+    },
+    {
+     "do": "click",
+     "target": "#sq-2-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sq-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#sq-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#sq-2-2"
+    }
+   ],
+   "scene": {
+    "fruitStillInPile": "apple 2, banana 2, grapes 4",
+    "fruitInCrate": "none",
+    "chartRows": "apple: stickers on squares none of 6; banana: stickers on squares none of 6; grapes: stickers on squares none of 6"
+   },
+   "proofScene": {
+    "fruitStillInPile": "apple 2, banana 2, grapes 4",
+    "fruitInCrate": "none",
+    "chartRows": "apple: stickers on squares 1, 2 of 6; banana: stickers on squares 1, 2 of 6; grapes: stickers on squares 1, 2, 3, 4 of 6"
+   },
+   "missScene": {
+    "fruitStillInPile": "apple 2, banana 2, grapes 4",
+    "fruitInCrate": "none",
+    "chartRows": "apple: stickers on squares 1, 2 of 6; banana: stickers on squares 1, 2 of 6; grapes: stickers on squares 1, 2, 3 of 6"
+   }
+  },
+  {
+   "params": {
+    "kinds": [
+     "🍎",
+     "🍐",
+     "🍊"
+    ],
+    "pile": [
+     "🍎",
+     "🍊",
+     "🍎",
+     "🍊",
+     "🍊"
+    ]
+   },
+   "ask": "Make a sticker chart of the fruit in the pile.",
+   "goal": "Apple 2, pear none, orange 3, each from the left.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#sq-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#sq-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#sq-2-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sq-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#sq-2-2"
+    }
+   ],
+   "scene": {
+    "fruitStillInPile": "apple 2, pear 0, orange 3",
+    "fruitInCrate": "none",
+    "chartRows": "apple: stickers on squares none of 6; pear: stickers on squares none of 6; orange: stickers on squares none of 6"
+   },
+   "proofScene": {
+    "fruitStillInPile": "apple 2, pear 0, orange 3",
+    "fruitInCrate": "none",
+    "chartRows": "apple: stickers on squares 1, 2 of 6; pear: stickers on squares none of 6; orange: stickers on squares 1, 2, 3 of 6"
+   },
+   "missScene": {
+    "fruitStillInPile": "apple 2, pear 0, orange 3",
+    "fruitInCrate": "none",
+    "chartRows": "apple: stickers on squares 1, 2 of 6; pear: stickers on squares 1 of 6; orange: stickers on squares 1, 2, 3 of 6"
+   }
+  },
+  {
+   "params": {
+    "kinds": [
+     "🍉",
+     "🍓"
+    ],
+    "pile": [
+     "🍉",
+     "🍓",
+     "🍓",
+     "🍉",
+     "🍓",
+     "🍓",
+     "🍉",
+     "🍓"
+    ],
+    "big": [
+     "🍉"
+    ]
+   },
+   "ask": "Make a sticker chart of the fruit in the pile.",
+   "goal": "Watermelon 3, strawberry 5, each from the left with no gaps.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#sq-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#sq-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-3"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sq-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#sq-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-3"
+    },
+    {
+     "do": "click",
+     "target": "#sq-1-4"
+    }
+   ],
+   "scene": {
+    "fruitStillInPile": "watermelon 3, strawberry 5",
+    "fruitInCrate": "none",
+    "chartRows": "watermelon: stickers on squares none of 6; strawberry: stickers on squares none of 6"
+   },
+   "proofScene": {
+    "fruitStillInPile": "watermelon 3, strawberry 5",
+    "fruitInCrate": "none",
+    "chartRows": "watermelon: stickers on squares 1, 2, 3 of 6; strawberry: stickers on squares 1, 2, 3, 4, 5 of 6"
+   },
+   "missScene": {
+    "fruitStillInPile": "watermelon 3, strawberry 5",
+    "fruitInCrate": "none",
+    "chartRows": "watermelon: stickers on squares 1, 3, 5 of 6; strawberry: stickers on squares 1, 2, 3, 4, 5 of 6"
+   }
+  },
+  {
+   "params": {
+    "kinds": [
+     "🍎",
+     "🍌",
+     "🍇"
+    ],
+    "pile": [
+     "🍎",
+     "🍇",
+     "🍎",
+     "🍌",
+     "🍇",
+     "🍎",
+     "🍇",
+     "🍇"
+    ],
+    "inCrate": true,
+    "stickers": {
+     "0": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "1": [
+      0
+     ],
+     "2": [
+      0,
+      1,
+      2
+     ]
+    }
+   },
+   "ask": "Someone made this chart from the fruit in the crate, and two rows are wrong. Fix the chart.",
+   "goal": "Apple 3, banana 1, grapes 4, each from the left.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#sq-0-3"
+    },
+    {
+     "do": "click",
+     "target": "#sq-2-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sq-2-3"
+    }
+   ],
+   "scene": {
+    "fruitStillInPile": "none",
+    "fruitInCrate": "apple 3, banana 1, grapes 4",
+    "chartRows": "apple: stickers on squares 1, 2, 3, 4 of 6; banana: stickers on squares 1 of 6; grapes: stickers on squares 1, 2, 3 of 6"
+   },
+   "proofScene": {
+    "fruitStillInPile": "none",
+    "fruitInCrate": "apple 3, banana 1, grapes 4",
+    "chartRows": "apple: stickers on squares 1, 2, 3 of 6; banana: stickers on squares 1 of 6; grapes: stickers on squares 1, 2, 3, 4 of 6"
+   },
+   "missScene": {
+    "fruitStillInPile": "none",
+    "fruitInCrate": "apple 3, banana 1, grapes 4",
+    "chartRows": "apple: stickers on squares 1, 2, 3, 4 of 6; banana: stickers on squares 1 of 6; grapes: stickers on squares 1, 2, 3, 4 of 6"
+   }
+  }
+ ]
+}

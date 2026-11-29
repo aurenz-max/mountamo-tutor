@@ -1,0 +1,897 @@
+{
+  "id": "sort-it-again",
+  "title": "Sort It Again",
+  "request": {
+    "topic": "Sorting: choose a rule, label the groups, sort again a new way",
+    "grade": "kindergarten",
+    "objective": "Choose a rule and label two or three trays before sorting buttons, sort the same kind of buttons again by a rule not used yet, and leave out a button that fits no label. (PTRN001-02-E, MEAS001-02-F, MEAS001-02-G)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-math-K-1.json entry sort-it-again",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The bell and the emptying trays are the next problem: each later problem greys out the rules already used, so the child must choose a new one.",
+    "Labels are made from rule chips before sorting; every tray must get at least one button, so a label nobody fits is not a sort.",
+    "Problem 4 gives the labels (red and blue) and a green button, which belongs on the table.",
+    "The last ladder step (three trays labelled by use: sew on, thread, glue) became three trays by colour: use is not something the child can see on a button.",
+    "Shown only: a sort has many buttons.",
+    "Misses: one button in the wrong tray; shape labels with a colour sort; a 4-hole button with the 2-hole ones; the green button forced into a tray; two colour labels and a shape label."
+  ],
+  "problems": [
+    {
+      "params": {
+        "buttons": [
+          "red-round-2",
+          "blue-round-2",
+          "blue-round-2",
+          "red-round-2",
+          "blue-round-2",
+          "red-round-2"
+        ]
+      },
+      "ask": "Make a label for each tray, then sort the buttons.",
+      "goal": "Trays labelled red and blue; every button in the tray of its colour.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#chip-red"
+        },
+        {
+          "do": "click",
+          "target": "#label-0"
+        },
+        {
+          "do": "click",
+          "target": "#chip-blue"
+        },
+        {
+          "do": "click",
+          "target": "#label-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-0"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-1"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-2"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-3"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0",
+          "shot": "half"
+        },
+        {
+          "do": "click",
+          "target": "#btn-4"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-5"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#chip-red"
+        },
+        {
+          "do": "click",
+          "target": "#label-0"
+        },
+        {
+          "do": "click",
+          "target": "#chip-blue"
+        },
+        {
+          "do": "click",
+          "target": "#label-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-0"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-1"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-2"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-3"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-4"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-5"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        }
+      ],
+      "missIs": "Labels the trays and puts one blue button with the red ones."
+    },
+    {
+      "params": {
+        "buttons": [
+          "red-round-2",
+          "blue-square-2",
+          "red-square-2",
+          "blue-round-2",
+          "red-round-2",
+          "blue-square-2",
+          "red-square-2",
+          "blue-round-2"
+        ],
+        "used": [
+          "colour"
+        ]
+      },
+      "ask": "Sort these buttons a new way. Colour is used up.",
+      "goal": "Trays labelled round and square; every button in the tray of its shape.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#chip-round"
+        },
+        {
+          "do": "click",
+          "target": "#label-0"
+        },
+        {
+          "do": "click",
+          "target": "#chip-square"
+        },
+        {
+          "do": "click",
+          "target": "#label-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-0"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-1"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-2"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-3"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-4"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-5"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-6"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-7"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#chip-round"
+        },
+        {
+          "do": "click",
+          "target": "#label-0"
+        },
+        {
+          "do": "click",
+          "target": "#chip-square"
+        },
+        {
+          "do": "click",
+          "target": "#label-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-0"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-1"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-2"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-3"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-4"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-5"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-6"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-7"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        }
+      ],
+      "missIs": "Makes shape labels and then sorts by colour again."
+    },
+    {
+      "params": {
+        "buttons": [
+          "red-round-2",
+          "blue-square-4",
+          "red-square-4",
+          "blue-round-2",
+          "blue-round-4",
+          "red-square-2",
+          "red-round-4",
+          "blue-square-2"
+        ],
+        "used": [
+          "colour",
+          "shape"
+        ]
+      },
+      "ask": "Sort these buttons a third way. Colour and shape are used up.",
+      "goal": "Trays labelled 2 holes and 4 holes; every button in the tray of its holes.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#chip-holes2"
+        },
+        {
+          "do": "click",
+          "target": "#label-0"
+        },
+        {
+          "do": "click",
+          "target": "#chip-holes4"
+        },
+        {
+          "do": "click",
+          "target": "#label-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-0"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-1"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-2"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-3"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-4"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-5"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-6"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-7"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#chip-holes2"
+        },
+        {
+          "do": "click",
+          "target": "#label-0"
+        },
+        {
+          "do": "click",
+          "target": "#chip-holes4"
+        },
+        {
+          "do": "click",
+          "target": "#label-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-0"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-1"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-2"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-3"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-4"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-5"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-6"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-7"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        }
+      ],
+      "missIs": "Puts a round 4-hole button with the 2-hole ones because it looks like them."
+    },
+    {
+      "params": {
+        "buttons": [
+          "red-round-2",
+          "blue-round-2",
+          "green-round-2",
+          "red-round-2",
+          "blue-round-2",
+          "red-round-2",
+          "blue-round-2"
+        ],
+        "labels": [
+          "red",
+          "blue"
+        ]
+      },
+      "ask": "The trays already have labels. Sort the buttons.",
+      "goal": "Red buttons in the red tray, blue in the blue tray, the green button left on the table.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#btn-0"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-1"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-3"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-4"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-5"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-6"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#btn-0"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-1"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-2"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-3"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-4"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-5"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-6"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        }
+      ],
+      "missIs": "Forces the green button into the nearer tray."
+    },
+    {
+      "params": {
+        "buttons": [
+          "red-round-2",
+          "green-square-2",
+          "blue-square-2",
+          "green-round-2",
+          "red-square-2",
+          "blue-round-2",
+          "green-round-2",
+          "red-round-2",
+          "blue-square-2"
+        ],
+        "trays": 3,
+        "used": [
+          "shape"
+        ]
+      },
+      "ask": "Make labels for three trays and sort the buttons. Shape is used up.",
+      "goal": "Trays labelled red, blue and green; every button in the tray of its colour.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#chip-red"
+        },
+        {
+          "do": "click",
+          "target": "#label-0"
+        },
+        {
+          "do": "click",
+          "target": "#chip-blue"
+        },
+        {
+          "do": "click",
+          "target": "#label-1"
+        },
+        {
+          "do": "click",
+          "target": "#chip-green"
+        },
+        {
+          "do": "click",
+          "target": "#label-2",
+          "shot": "labels"
+        },
+        {
+          "do": "click",
+          "target": "#btn-0"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-1"
+        },
+        {
+          "do": "click",
+          "target": "#tray-2"
+        },
+        {
+          "do": "click",
+          "target": "#btn-2"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-3"
+        },
+        {
+          "do": "click",
+          "target": "#tray-2"
+        },
+        {
+          "do": "click",
+          "target": "#btn-4"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-5"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-6"
+        },
+        {
+          "do": "click",
+          "target": "#tray-2"
+        },
+        {
+          "do": "click",
+          "target": "#btn-7"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-8"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#chip-red"
+        },
+        {
+          "do": "click",
+          "target": "#label-0"
+        },
+        {
+          "do": "click",
+          "target": "#chip-blue"
+        },
+        {
+          "do": "click",
+          "target": "#label-1"
+        },
+        {
+          "do": "click",
+          "target": "#chip-square"
+        },
+        {
+          "do": "click",
+          "target": "#label-2"
+        },
+        {
+          "do": "click",
+          "target": "#btn-0"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-1"
+        },
+        {
+          "do": "click",
+          "target": "#tray-2"
+        },
+        {
+          "do": "click",
+          "target": "#btn-2"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-3"
+        },
+        {
+          "do": "click",
+          "target": "#tray-2"
+        },
+        {
+          "do": "click",
+          "target": "#btn-4"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-5"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        },
+        {
+          "do": "click",
+          "target": "#btn-6"
+        },
+        {
+          "do": "click",
+          "target": "#tray-2"
+        },
+        {
+          "do": "click",
+          "target": "#btn-7"
+        },
+        {
+          "do": "click",
+          "target": "#tray-0"
+        },
+        {
+          "do": "click",
+          "target": "#btn-8"
+        },
+        {
+          "do": "click",
+          "target": "#tray-1"
+        }
+      ],
+      "missIs": "Labels two trays by colour and the third by shape."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "a sort starts with a chosen rule",
+    "summary": "The learner labels trays with a rule they choose and sorts buttons by colour, then again by shape and by number of holes when earlier rules are used up, leaving out a button that fits no label, which shows creating categories and reclassifying the same objects."
+  }
+}

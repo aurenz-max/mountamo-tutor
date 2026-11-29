@@ -1,0 +1,410 @@
+{
+  "id": "story-stage",
+  "title": "Story Stage",
+  "request": {
+    "topic": "Number sentences are stories: acting out addition and subtraction",
+    "grade": "kindergarten",
+    "objective": "Act out a written addition or subtraction sentence within 10 with ducks on a stage, and write the sentence for a story already acted. (OPS001-01-G)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-math-K-1.json entry story-stage",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The story has two parts split by a clapperboard, so putting the answer on stage in one go is a one-part story and is seen for what it is.",
+    "Each tap moves one duck: on from the wings, or off the stage. Play it back shows the empty stage, the stage when the first part ended, then the end.",
+    "The ladder step with two cards and two stages became 7 - 3 on one stage: a second stage doubles the screen without a new idea.",
+    "The last problem runs the other way: the stage is drawn already acted (ducks on the bank, more swimming in) and the child builds the card from numeral and sign tiles.",
+    "Shown only: the answer is a story or a card.",
+    "Misses: the answer put on in one part; the two parts swapped; ducks brought on for a minus; ducks walked off until the second number is left; the sign written backwards."
+  ],
+  "problems": [
+    {
+      "params": {
+        "mode": "act",
+        "a": 3,
+        "op": "+",
+        "b": 2,
+        "dots": true
+      },
+      "ask": "Act out the card with the ducks.",
+      "goal": "First part: 3 ducks come on. Second part: 2 more come on.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#duck-0"
+        },
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#clap",
+          "shot": "first-part"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#duck-0"
+        },
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        },
+        {
+          "do": "click",
+          "target": "#clap"
+        }
+      ],
+      "missIs": "Puts the 5 ducks of the answer on stage in one part."
+    },
+    {
+      "params": {
+        "mode": "act",
+        "a": 3,
+        "op": "+",
+        "b": 2
+      },
+      "ask": "Act out this card. It has no dots this time.",
+      "goal": "First part: 3 ducks come on. Second part: 2 more come on.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#duck-0"
+        },
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#clap"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#duck-0"
+        },
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#clap"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        }
+      ],
+      "missIs": "Acts the parts the other way round: 2 first, then 3."
+    },
+    {
+      "params": {
+        "mode": "act",
+        "a": 5,
+        "op": "-",
+        "b": 2
+      },
+      "ask": "Act out this card with the ducks.",
+      "goal": "First part: 5 ducks come on. Second part: 2 of them walk off.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#duck-0"
+        },
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        },
+        {
+          "do": "click",
+          "target": "#clap"
+        },
+        {
+          "do": "click",
+          "target": "#duck-0"
+        },
+        {
+          "do": "click",
+          "target": "#duck-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#duck-0"
+        },
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        },
+        {
+          "do": "click",
+          "target": "#clap"
+        },
+        {
+          "do": "click",
+          "target": "#duck-5"
+        },
+        {
+          "do": "click",
+          "target": "#duck-6"
+        }
+      ],
+      "missIs": "Brings 2 more ducks on for a minus."
+    },
+    {
+      "params": {
+        "mode": "act",
+        "a": 7,
+        "op": "-",
+        "b": 3
+      },
+      "ask": "Act out this card. Then play your story back.",
+      "goal": "First part: 7 ducks come on. Second part: 3 of them walk off.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#duck-0"
+        },
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        },
+        {
+          "do": "click",
+          "target": "#duck-5"
+        },
+        {
+          "do": "click",
+          "target": "#duck-6"
+        },
+        {
+          "do": "click",
+          "target": "#clap"
+        },
+        {
+          "do": "click",
+          "target": "#duck-0"
+        },
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#duck-0"
+        },
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        },
+        {
+          "do": "click",
+          "target": "#duck-5"
+        },
+        {
+          "do": "click",
+          "target": "#duck-6"
+        },
+        {
+          "do": "click",
+          "target": "#clap"
+        },
+        {
+          "do": "click",
+          "target": "#duck-0"
+        },
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        }
+      ],
+      "missIs": "Walks ducks off until 3 are left, reading the 3 as what stays."
+    },
+    {
+      "params": {
+        "mode": "write",
+        "a": 4,
+        "op": "+",
+        "b": 3
+      },
+      "ask": "This story has been acted already. Make the card that tells it.",
+      "goal": "The card reads 4 + 3.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tile-4"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#tile-plus"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#tile-3"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tile-4"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#tile-minus"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#tile-3"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        }
+      ],
+      "missIs": "Writes a minus because the ducks are moving."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a number sentence tells a story",
+    "summary": "The learner acts out written addition and subtraction sentences within 10 by bringing ducks on stage and walking them off in two parts, and writes the sentence for a story already acted, which shows creating addition and subtraction stories from number sentences."
+  }
+}

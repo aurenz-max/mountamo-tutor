@@ -1,0 +1,302 @@
+{
+  "id": "pet-shop-tanks",
+  "title": "Pet Shop Tanks",
+  "request": {
+    "topic": "Compare groups by counting: make two or three groups the same, or one 2 more",
+    "grade": "kindergarten",
+    "objective": "Change groups of fish until the tanks match a sign (the same, or 2 more in one tank), deciding by the count and not by how big the fish are or how spread out they swim. (COUNT001-03-A, COUNT001-03-B, MEAS001-02-B)"
+  },
+  "from": "qa/canvas/hopper/entries/apply-math-K-1.json entry pet-shop-tanks",
+  "program": "program.tsx",
+  "practice": {
+    "bloom": "apply",
+    "knows": "Counting a group to 10 and saying which of two groups has more, fewer or the same."
+  },
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Big and small fish are the same emoji at two sizes, so size is the only difference and a tank of 4 big fish looks as full as one of 8 small.",
+    "Rows (problem 1 and every help lever) use the same spacing in every tank, so fish line up one to one across tanks; loose fish sit in a fixed shuffled set of cells, so a fish that leaves never makes the others jump.",
+    "Fewest moves counts fish no longer in the tank they started in, so a fish moved and moved back costs nothing.",
+    "Shown only: the answer is an arrangement.",
+    "Misses: moves the whole difference across; moves 2 for \"2 more\"; stops when the big-fish tank looks as full; passes fish along the row of three tanks."
+  ],
+  "problems": [
+    {
+      "params": {
+        "tanks": [
+          "ssssss",
+          "ssss"
+        ],
+        "layout": "rows"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "The sign says the same. Move fish so the tanks match the sign.",
+      "goal": "Blue and green tanks have 5 fish each.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#fish-0",
+          "to": "#tank-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#fish-0",
+          "to": "#tank-1"
+        },
+        {
+          "do": "drag",
+          "target": "#fish-1",
+          "to": "#tank-1"
+        }
+      ],
+      "missIs": "Moves the whole difference across: 6 and 4 become 4 and 6."
+    },
+    {
+      "params": {
+        "tanks": [
+          "sssssss",
+          "sss"
+        ],
+        "layout": "loose"
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner moves the whole difference across, or stops before the tanks have the same count",
+          "says": "The fish are resting in rows now.",
+          "params": {
+            "layout": "rows"
+          }
+        }
+      ],
+      "ask": "New fish came in. Make the tanks match the sign again.",
+      "goal": "Blue and green tanks have 5 fish each.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#fish-0",
+          "to": "#tank-1"
+        },
+        {
+          "do": "drag",
+          "target": "#fish-1",
+          "to": "#tank-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#fish-0",
+          "to": "#tank-1"
+        },
+        {
+          "do": "drag",
+          "target": "#fish-1",
+          "to": "#tank-1"
+        },
+        {
+          "do": "drag",
+          "target": "#fish-2",
+          "to": "#tank-1"
+        },
+        {
+          "do": "drag",
+          "target": "#fish-3",
+          "to": "#tank-1"
+        }
+      ],
+      "missIs": "Moves the whole difference of 4 across: 7 and 3 become 3 and 7."
+    },
+    {
+      "params": {
+        "tanks": [
+          "sssss",
+          "sssss"
+        ],
+        "layout": "loose",
+        "rule": "more",
+        "more": 2
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner moves 2 fish because the sign says 2",
+          "says": "The fish are resting in rows now.",
+          "params": {
+            "layout": "rows"
+          }
+        }
+      ],
+      "ask": "The sign changed. Move fish so the tanks match it.",
+      "goal": "Blue has 6 fish and green has 4.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#fish-5",
+          "to": "#tank-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#fish-5",
+          "to": "#tank-0"
+        },
+        {
+          "do": "drag",
+          "target": "#fish-6",
+          "to": "#tank-0"
+        }
+      ],
+      "missIs": "Moves 2 fish because the sign says 2: blue 7, green 3."
+    },
+    {
+      "params": {
+        "tanks": [
+          "bbbb",
+          "ssssssss"
+        ],
+        "layout": "loose"
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner stops when the tanks look equally full",
+          "says": "The fish are resting in rows now.",
+          "params": {
+            "layout": "rows"
+          }
+        }
+      ],
+      "ask": "Make these two tanks match the sign.",
+      "goal": "Blue and green tanks have 6 fish each (4 big and 2 small in blue).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#fish-4",
+          "to": "#tank-0"
+        },
+        {
+          "do": "drag",
+          "target": "#fish-5",
+          "to": "#tank-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#fish-4",
+          "to": "#tank-0"
+        }
+      ],
+      "missIs": "Stops when the tanks look equally full: 4 big and 1 small against 7 small."
+    },
+    {
+      "params": {
+        "tanks": [
+          "sssssssss",
+          "ssssss",
+          "sss"
+        ],
+        "layout": "loose",
+        "fewest": true
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner passes fish along from tank to tank",
+          "says": "The fish are resting in rows now.",
+          "params": {
+            "layout": "rows"
+          }
+        }
+      ],
+      "ask": "Three tanks now. Make them match the sign, moving as few fish as you can.",
+      "goal": "Every tank has 6 fish, with 3 fish moved.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#fish-0",
+          "to": "#tank-2"
+        },
+        {
+          "do": "drag",
+          "target": "#fish-1",
+          "to": "#tank-2"
+        },
+        {
+          "do": "drag",
+          "target": "#fish-2",
+          "to": "#tank-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#fish-0",
+          "to": "#tank-1"
+        },
+        {
+          "do": "drag",
+          "target": "#fish-1",
+          "to": "#tank-1"
+        },
+        {
+          "do": "drag",
+          "target": "#fish-2",
+          "to": "#tank-1"
+        },
+        {
+          "do": "drag",
+          "target": "#fish-9",
+          "to": "#tank-2"
+        },
+        {
+          "do": "drag",
+          "target": "#fish-10",
+          "to": "#tank-2"
+        },
+        {
+          "do": "drag",
+          "target": "#fish-11",
+          "to": "#tank-2"
+        }
+      ],
+      "missIs": "Passes fish along the row: 3 from blue to green, then 3 from green to orange, 6 moves."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "count"
+    ],
+    "mechanism": "the count decides more, fewer, same",
+    "summary": "The learner moves fish between pet shop tanks until they match a sign (the same in each, or 2 more in the blue tank), with big and small fish swimming loose, which shows comparing two or three groups by counting rather than by how full they look."
+  }
+}

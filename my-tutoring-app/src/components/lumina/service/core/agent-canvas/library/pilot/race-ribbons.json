@@ -1,0 +1,375 @@
+{
+ "id": "race-ribbons",
+ "title": "Race Ribbons",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "order",
+   "place"
+  ],
+  "mechanism": "place counted from where the order starts",
+  "summary": "The learner pins 1st to 10th ribbons on animals by their finishing place in a race and their place in a ticket queue that may face either way, which shows using ordinal numbers and finding the place just before and just after one."
+ },
+ "request": {
+  "topic": "Ordinal numbers: first to tenth, before and after a place",
+  "grade": "kindergarten",
+  "objective": "Name the place of each animal in a race and in a queue with ordinal numbers first to tenth, counting from where the order starts, and find the place just before and just after one. (COUNT001-04-A, -B, -D, -E, PTRN001-03-A)"
+ },
+ "source": "function Display({ params, lumina }) {\r\n  // Ordinal places. In a race the animals run in lanes and stop past the finish line, the first one across furthest\r\n  // ahead; the race can be run again. In a queue the animals stand in a line facing a ticket window, and first is the\r\n  // one at the window, which may be on the right. The child drags ribbons (1st, 2nd...) from the rack onto animals.\r\n  // params.mode: 'race' | 'queue'. params.animals: emoji, top lane first (race) or left to right (queue).\r\n  // params.finish (race): the finishing place of each animal, in the same order. params.window (queue): 'left' | 'right'.\r\n  // params.ribbons: the places on the rack. params.pinned: { place: animal index } ribbons already on an animal.\r\n  // Nothing shows whether a ribbon is on the right animal: the lesson's Check does that.\r\n  const NAME = { '🐘': 'elephant', '🐇': 'rabbit', '🦊': 'fox', '🐢': 'turtle', '🐿️': 'squirrel', '🦔': 'hedgehog', '🐻': 'bear', '🐷': 'pig', '🐔': 'hen', '🦆': 'duck', '🐑': 'sheep', '🐐': 'goat', '🐶': 'dog', '🐱': 'cat', '🐕': 'dog', '🐈': 'cat', '🐖': 'pig', '🐓': 'rooster', '🐄': 'cow', '🐁': 'mouse' };\r\n  const BIG = { '🐘': 46, '🐻': 42 };\r\n  const mode = params.mode === 'queue' ? 'queue' : 'race';\r\n  const animals = (Array.isArray(params.animals) && params.animals.length ? params.animals : ['🐘', '🐇', '🐢']).slice(0, 10);\r\n  const n = animals.length;\r\n  const side = params.window === 'left' ? 'left' : 'right';\r\n  const placeOf = i => mode === 'race'\r\n    ? Number((params.finish || [])[i]) || i + 1\r\n    : (side === 'left' ? i + 1 : n - i);\r\n  const ribbons = (Array.isArray(params.ribbons) && params.ribbons.length ? params.ribbons : Array.from({ length: n }, (_, i) => i + 1)).map(Number);\r\n  const pinned = params.pinned && typeof params.pinned === 'object' ? params.pinned : {};\r\n  const ORD = r => r + (r % 10 === 1 && r !== 11 ? 'st' : r % 10 === 2 && r !== 12 ? 'nd' : r % 10 === 3 && r !== 13 ? 'rd' : 'th');\r\n\r\n  const [on, setOn] = useState({}); // ribbon place -> animal index\r\n  const [drag, setDrag] = useState(null);\r\n  const [t, setT] = useState(1); // race clock, 0..1; the picture rests on the finished race\r\n  const svgRef = useRef(null);\r\n  const timer = useRef(null);\r\n\r\n  const goalMet = ribbons.every(r => on[r] !== undefined && placeOf(on[r]) === r);\r\n\r\n  const ribbonOn = i => {\r\n    for (const [r, a] of Object.entries(pinned)) if (Number(a) === i) return { r: Number(r), fixed: true };\r\n    for (const [r, a] of Object.entries(on)) if (a === i) return { r: Number(r), fixed: false };\r\n    return null;\r\n  };\r\n\r\n  // Layout\r\n  const W = 680;\r\n  const LANE = 54, TOP = 64, LINE_X = 372, START_X = 70;\r\n  const H = mode === 'race' ? TOP + n * LANE + 120 : 360;\r\n  const endX = i => 630 - (placeOf(i) - 1) * 46;\r\n  const raceX = i => { const speed = (endX(i) - START_X); return START_X + speed * Math.min(1, t); };\r\n  const QY = 150;\r\n  const qGap = Math.min(96, 540 / Math.max(1, n));\r\n  const qx = i => (side === 'left' ? 130 : 550 - (n - 1) * qGap) + i * qGap;\r\n  const posOf = i => mode === 'race' ? { x: raceX(i), y: TOP + i * LANE + LANE / 2 } : { x: qx(i), y: QY };\r\n  const RACK_Y = H - 52;\r\n  const rackX = k => W / 2 + (k - (ribbons.length - 1) / 2) * 76;\r\n\r\n  useEffect(() => {\r\n    lumina.goal(goalMet);\r\n    const ribbonText = i => { const b = ribbonOn(i); return b ? ORD(b.r) + ' ribbon' : 'no ribbon'; };\r\n    lumina.scene(mode === 'race'\r\n      ? {\r\n        place: 'a race with a finish line; every animal has stopped past it',\r\n        lanesTopToBottom: animals.map((a, i) => `${NAME[a] || a}, ${Math.round((endX(i) - LINE_X) / 23)} steps past the line, ${ribbonText(i)}`).join('; '),\r\n        ribbonsOnRack: ribbons.filter(r => on[r] === undefined).map(ORD).join(', ') || 'none',\r\n      }\r\n      : {\r\n        place: `a queue facing a ticket window on the ${side}`,\r\n        queueLeftToRight: animals.map((a, i) => `${NAME[a] || a}, ${ribbonText(i)}`).join('; '),\r\n        ribbonsOnRack: ribbons.filter(r => on[r] === undefined).map(ORD).join(', ') || 'none',\r\n      });\r\n  }, [on, goalMet]);\r\n\r\n  useEffect(() => () => clearInterval(timer.current), []);\r\n  const replay = () => {\r\n    clearInterval(timer.current);\r\n    setT(0);\r\n    const t0 = Date.now();\r\n    timer.current = setInterval(() => {\r\n      const v = (Date.now() - t0) / 2600;\r\n      setT(Math.min(1, v));\r\n      if (v >= 1) clearInterval(timer.current);\r\n    }, 40);\r\n  };\r\n\r\n  const pointOf = e => svgPoint(svgRef.current, e);\r\n  const grab = (r, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ r, x: p.x, y: p.y }); };\r\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\r\n  const onUp = e => {\r\n    if (!drag || !svgRef.current) return;\r\n    const p = pointOf(e), r = drag.r;\r\n    setDrag(null);\r\n    const target = animals.map((_, i) => i)\r\n      .filter(i => !Object.values(pinned).map(Number).includes(i))\r\n      .map(i => ({ i, d: Math.hypot(posOf(i).x - p.x, posOf(i).y - p.y) }))\r\n      .filter(c => c.d < 46).sort((a, b) => a.d - b.d)[0];\r\n    setOn(m => {\r\n      const next = { ...m };\r\n      delete next[r];\r\n      if (target) {\r\n        for (const [k, a] of Object.entries(next)) if (a === target.i) delete next[k]; // one ribbon per animal\r\n        next[r] = target.i;\r\n      }\r\n      return next;\r\n    });\r\n  };\r\n\r\n  const rosette = (x, y, r, big) => {\r\n    const s = big ? 1 : 0.86;\r\n    return <g transform={`translate(${x}, ${y}) scale(${s})`} style={{ pointerEvents: 'none' }}>\r\n      <path d=\"M -12 10 L -18 40 L -6 32 L 0 42 L 2 12 Z\" fill=\"#2563eb\" />\r\n      <path d=\"M 12 10 L 18 40 L 6 32 L 0 42 L -2 12 Z\" fill=\"#1d4ed8\" />\r\n      <circle r=\"24\" fill=\"#fbbf24\" stroke=\"#b45309\" strokeWidth=\"3\" />\r\n      <circle r=\"17\" fill=\"#fde68a\" />\r\n      <text y=\"1\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"17\" fontWeight=\"800\" fill=\"#0f172a\">{ORD(r)}</text>\r\n    </g>;\r\n  };\r\n  const ribbonGrab = (r, x, y, big) => <g key={'rb' + r} id={'ribbon-' + r} style={{ cursor: 'grab', touchAction: 'none' }}\r\n    onPointerDown={e => grab(r, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>\r\n    <circle cx={x} cy={y} r=\"26\" fill=\"transparent\" />\r\n    {rosette(x, y, r, big)}\r\n  </g>;\r\n  const pinAt = (x, y) => (mode === 'race' ? { x: x - 46, y } : { x, y: y + 48 });\r\n\r\n  const animal = i => {\r\n    const { x, y } = posOf(i);\r\n    const a = animals[i], size = BIG[a] || 34;\r\n    const flip = mode === 'queue' ? side === 'right' : true; // emoji face left; flip to face the way they go\r\n    const b = ribbonOn(i);\r\n    const held = b && drag && drag.r === b.r;\r\n    return <g key={i}>\r\n      <g id={'animal-' + i}>\r\n        <circle cx={x} cy={y} r=\"28\" fill=\"transparent\" />\r\n        <text x={0} y={0} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={size}\r\n          transform={`translate(${x}, ${y + 2}) scale(${flip ? -1 : 1}, 1)`}>{a}</text>\r\n      </g>\r\n      {b && b.fixed && rosette(pinAt(x, y).x, pinAt(x, y).y, b.r, false)}\r\n      {b && !b.fixed && ribbonGrab(b.r, held ? drag.x : pinAt(x, y).x, held ? drag.y : pinAt(x, y).y, held)}\r\n    </g>;\r\n  };\r\n\r\n  return (\r\n    <Panel title={mode === 'race' ? 'Race Ribbons' : 'Ticket Queue'} caption=\"Drag a ribbon onto an animal. Drag it off to take it back.\">\r\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\r\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\r\n        {mode === 'race' && <g>\r\n          <rect x=\"24\" y={TOP} width={W - 48} height={n * LANE} rx=\"10\" fill=\"#7c4a1e\" opacity=\"0.55\" />\r\n          {animals.map((_, i) => i > 0 && <line key={'l' + i} x1=\"24\" x2={W - 24} y1={TOP + i * LANE} y2={TOP + i * LANE} stroke=\"#e2e8f0\" strokeWidth=\"1.5\" opacity=\"0.5\" />)}\r\n          <line x1={START_X - 26} x2={START_X - 26} y1={TOP} y2={TOP + n * LANE} stroke=\"#cbd5e1\" strokeWidth=\"3\" strokeDasharray=\"6 5\" />\r\n          {Array.from({ length: Math.ceil(n * LANE / 12) }, (_, k) => <rect key={'f' + k} x={LINE_X - 6} y={TOP + k * 12} width=\"12\" height=\"12\" fill={k % 2 ? '#0f172a' : '#f8fafc'} />)}\r\n          <text x={LINE_X} y={TOP - 14} textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\">finish</text>\r\n          <g id=\"replay\" onClick={replay} style={{ cursor: 'pointer' }}>\r\n            <rect x=\"24\" y=\"10\" width=\"160\" height=\"44\" rx=\"12\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\r\n            <text x=\"104\" y=\"33\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"17\" fill=\"#e2e8f0\">▶ Run it again</text>\r\n          </g>\r\n        </g>}\r\n        {mode === 'queue' && <g>\r\n          <rect x=\"24\" y={QY + 30} width={W - 48} height=\"12\" rx=\"6\" fill=\"#475569\" />\r\n          <g transform={`translate(${side === 'left' ? 30 : W - 110}, ${QY - 86})`}>\r\n            <rect width=\"80\" height=\"116\" rx=\"8\" fill=\"#7c2d12\" stroke=\"#fbbf24\" strokeWidth=\"2\" />\r\n            <rect x=\"12\" y=\"24\" width=\"56\" height=\"40\" rx=\"4\" fill=\"#1e293b\" />\r\n            <text x=\"40\" y=\"16\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#fde68a\">tickets</text>\r\n            <text x=\"40\" y=\"48\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"26\">🎟️</text>\r\n          </g>\r\n        </g>}\r\n        {animals.map((_, i) => animal(i))}\r\n        <rect x=\"24\" y={RACK_Y - 40} width={W - 48} height=\"84\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\r\n        {ribbons.map((r, k) => {\r\n          if (on[r] !== undefined) return null;\r\n          const held = drag && drag.r === r;\r\n          return ribbonGrab(r, held ? drag.x : rackX(k), held ? drag.y : RACK_Y - 6, true);\r\n        })}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "mode": "race",
+    "animals": [
+     "🐘",
+     "🐇",
+     "🐢"
+    ],
+    "finish": [
+     2,
+     1,
+     3
+    ],
+    "ribbons": [
+     1,
+     3
+    ]
+   },
+   "ask": "Give the 1st ribbon and the 3rd ribbon to the right animals.",
+   "goal": "The rabbit has 1st and the turtle has 3rd.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ribbon-1",
+     "to": "#animal-1"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-3",
+     "to": "#animal-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#ribbon-1",
+     "to": "#animal-0"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-3",
+     "to": "#animal-2"
+    }
+   ],
+   "scene": {
+    "place": "a race with a finish line; every animal has stopped past it",
+    "lanesTopToBottom": "elephant, 9 steps past the line, no ribbon; rabbit, 11 steps past the line, no ribbon; turtle, 7 steps past the line, no ribbon",
+    "ribbonsOnRack": "1st, 3rd"
+   },
+   "proofScene": {
+    "place": "a race with a finish line; every animal has stopped past it",
+    "lanesTopToBottom": "elephant, 9 steps past the line, no ribbon; rabbit, 11 steps past the line, 1st ribbon; turtle, 7 steps past the line, 3rd ribbon",
+    "ribbonsOnRack": "none"
+   },
+   "missScene": {
+    "place": "a race with a finish line; every animal has stopped past it",
+    "lanesTopToBottom": "elephant, 9 steps past the line, 1st ribbon; rabbit, 11 steps past the line, no ribbon; turtle, 7 steps past the line, 3rd ribbon",
+    "ribbonsOnRack": "none"
+   }
+  },
+  {
+   "params": {
+    "mode": "race",
+    "animals": [
+     "🦊",
+     "🐻",
+     "🐢",
+     "🐇",
+     "🦔"
+    ],
+    "finish": [
+     3,
+     2,
+     5,
+     1,
+     4
+    ],
+    "ribbons": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "ask": "Five animals ran. Give every animal its ribbon.",
+   "goal": "Rabbit 1st, bear 2nd, fox 3rd, hedgehog 4th, turtle 5th.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ribbon-1",
+     "to": "#animal-3"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-2",
+     "to": "#animal-1"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-3",
+     "to": "#animal-0",
+     "shot": "three"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-4",
+     "to": "#animal-4"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-5",
+     "to": "#animal-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#ribbon-1",
+     "to": "#animal-0"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-2",
+     "to": "#animal-1"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-3",
+     "to": "#animal-2"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-4",
+     "to": "#animal-3"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-5",
+     "to": "#animal-4"
+    }
+   ],
+   "scene": {
+    "place": "a race with a finish line; every animal has stopped past it",
+    "lanesTopToBottom": "fox, 7 steps past the line, no ribbon; bear, 9 steps past the line, no ribbon; turtle, 3 steps past the line, no ribbon; rabbit, 11 steps past the line, no ribbon; hedgehog, 5 steps past the line, no ribbon",
+    "ribbonsOnRack": "1st, 2nd, 3rd, 4th, 5th"
+   },
+   "proofScene": {
+    "place": "a race with a finish line; every animal has stopped past it",
+    "lanesTopToBottom": "fox, 7 steps past the line, 3rd ribbon; bear, 9 steps past the line, 2nd ribbon; turtle, 3 steps past the line, 5th ribbon; rabbit, 11 steps past the line, 1st ribbon; hedgehog, 5 steps past the line, 4th ribbon",
+    "ribbonsOnRack": "none"
+   },
+   "missScene": {
+    "place": "a race with a finish line; every animal has stopped past it",
+    "lanesTopToBottom": "fox, 7 steps past the line, 1st ribbon; bear, 9 steps past the line, 2nd ribbon; turtle, 3 steps past the line, 3rd ribbon; rabbit, 11 steps past the line, 4th ribbon; hedgehog, 5 steps past the line, 5th ribbon",
+    "ribbonsOnRack": "none"
+   }
+  },
+  {
+   "params": {
+    "mode": "queue",
+    "window": "right",
+    "animals": [
+     "🐖",
+     "🐓",
+     "🦆",
+     "🐑",
+     "🐐"
+    ],
+    "ribbons": [
+     1,
+     2,
+     3
+    ]
+   },
+   "ask": "The animals are waiting for tickets. Give the 1st, 2nd and 3rd ribbons to the right animals.",
+   "goal": "Goat 1st, sheep 2nd, duck 3rd.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ribbon-1",
+     "to": "#animal-4"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-2",
+     "to": "#animal-3"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-3",
+     "to": "#animal-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#ribbon-1",
+     "to": "#animal-0"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-2",
+     "to": "#animal-1"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-3",
+     "to": "#animal-2"
+    }
+   ],
+   "scene": {
+    "place": "a queue facing a ticket window on the right",
+    "queueLeftToRight": "pig, no ribbon; rooster, no ribbon; duck, no ribbon; sheep, no ribbon; goat, no ribbon",
+    "ribbonsOnRack": "1st, 2nd, 3rd"
+   },
+   "proofScene": {
+    "place": "a queue facing a ticket window on the right",
+    "queueLeftToRight": "pig, no ribbon; rooster, no ribbon; duck, 3rd ribbon; sheep, 2nd ribbon; goat, 1st ribbon",
+    "ribbonsOnRack": "none"
+   },
+   "missScene": {
+    "place": "a queue facing a ticket window on the right",
+    "queueLeftToRight": "pig, 1st ribbon; rooster, 2nd ribbon; duck, 3rd ribbon; sheep, no ribbon; goat, no ribbon",
+    "ribbonsOnRack": "none"
+   }
+  },
+  {
+   "params": {
+    "mode": "queue",
+    "window": "left",
+    "animals": [
+     "🐕",
+     "🐈",
+     "🐿️",
+     "🦔",
+     "🐇"
+    ],
+    "ribbons": [
+     2,
+     4
+    ],
+    "pinned": {
+     "3": 2
+    }
+   },
+   "ask": "The squirrel is 3rd. Give the 2nd ribbon and the 4th ribbon to the right animals.",
+   "goal": "Cat 2nd, hedgehog 4th.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ribbon-2",
+     "to": "#animal-1"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-4",
+     "to": "#animal-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#ribbon-2",
+     "to": "#animal-3"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-4",
+     "to": "#animal-1"
+    }
+   ],
+   "scene": {
+    "place": "a queue facing a ticket window on the left",
+    "queueLeftToRight": "dog, no ribbon; cat, no ribbon; squirrel, 3rd ribbon; hedgehog, no ribbon; rabbit, no ribbon",
+    "ribbonsOnRack": "2nd, 4th"
+   },
+   "proofScene": {
+    "place": "a queue facing a ticket window on the left",
+    "queueLeftToRight": "dog, no ribbon; cat, 2nd ribbon; squirrel, 3rd ribbon; hedgehog, 4th ribbon; rabbit, no ribbon",
+    "ribbonsOnRack": "none"
+   },
+   "missScene": {
+    "place": "a queue facing a ticket window on the left",
+    "queueLeftToRight": "dog, no ribbon; cat, 4th ribbon; squirrel, 3rd ribbon; hedgehog, 2nd ribbon; rabbit, no ribbon",
+    "ribbonsOnRack": "none"
+   }
+  },
+  {
+   "params": {
+    "mode": "queue",
+    "window": "left",
+    "animals": [
+     "🐖",
+     "🐓",
+     "🦆",
+     "🐑",
+     "🐐",
+     "🐕",
+     "🐈",
+     "🐄",
+     "🐁",
+     "🐇"
+    ],
+    "ribbons": [
+     7,
+     10
+    ]
+   },
+   "ask": "Ten animals are waiting. Give the 7th ribbon and the 10th ribbon to the right animals.",
+   "goal": "Cat 7th, rabbit 10th.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ribbon-7",
+     "to": "#animal-6"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-10",
+     "to": "#animal-9"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#ribbon-7",
+     "to": "#animal-7"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon-10",
+     "to": "#animal-9"
+    }
+   ],
+   "scene": {
+    "place": "a queue facing a ticket window on the left",
+    "queueLeftToRight": "pig, no ribbon; rooster, no ribbon; duck, no ribbon; sheep, no ribbon; goat, no ribbon; dog, no ribbon; cat, no ribbon; cow, no ribbon; mouse, no ribbon; rabbit, no ribbon",
+    "ribbonsOnRack": "7th, 10th"
+   },
+   "proofScene": {
+    "place": "a queue facing a ticket window on the left",
+    "queueLeftToRight": "pig, no ribbon; rooster, no ribbon; duck, no ribbon; sheep, no ribbon; goat, no ribbon; dog, no ribbon; cat, 7th ribbon; cow, no ribbon; mouse, no ribbon; rabbit, 10th ribbon",
+    "ribbonsOnRack": "none"
+   },
+   "missScene": {
+    "place": "a queue facing a ticket window on the left",
+    "queueLeftToRight": "pig, no ribbon; rooster, no ribbon; duck, no ribbon; sheep, no ribbon; goat, no ribbon; dog, no ribbon; cat, no ribbon; cow, 7th ribbon; mouse, no ribbon; rabbit, 10th ribbon",
+    "ribbonsOnRack": "none"
+   }
+  }
+ ]
+}

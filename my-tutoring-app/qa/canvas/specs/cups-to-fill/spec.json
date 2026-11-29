@@ -1,0 +1,608 @@
+{
+  "id": "cups-to-fill",
+  "title": "Cups to Fill",
+  "request": {
+    "topic": "Full, empty, more and less: measuring with cups",
+    "grade": "kindergarten",
+    "objective": "Fill jars with a cup to make them full, hold more, or hold the same, and compare how much two differently shaped jars hold by counting cups. (MD11, MEAS001-08-F)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-math-K-1.json entry cups-to-fill",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "A jar is drawn from its width and how many cups it holds, so a thin jar that holds fewer cups stands taller than a wide one that holds more.",
+    "A tally mark is the record of each cup that went in. A cup tipped into a full jar spills on the floor and gets no mark.",
+    "The order card names what each jar should be in words; nothing changes when the jars match it.",
+    "Problem 4 is said or shown: which jar took more cups, chosen from the tall jar, the wide jar or the same; the wrong rule is judging by how high the water is.",
+    "The first ladder step (fill then empty) was cut to fill only: a goal read from the end state cannot tell a jar that was filled and emptied from one never touched. Tip out stays for fixing a jar.",
+    "Misses: stops a cup short of full; pours the same into both; one cup short of the same; stops the wide jar before it is full; pours the wide jar until its water looks low enough."
+  ],
+  "problems": [
+    {
+      "params": {
+        "jars": [
+          {
+            "name": "flower",
+            "width": 120,
+            "cap": 4
+          }
+        ],
+        "rule": "full",
+        "card": [
+          "full"
+        ]
+      },
+      "ask": "Fill the jar with the cup until it is full.",
+      "goal": "The jar holds 4 cups: full.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0",
+          "shot": "full"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        }
+      ],
+      "missIs": "Stops when the jar looks nearly full."
+    },
+    {
+      "params": {
+        "jars": [
+          {
+            "name": "left",
+            "width": 110,
+            "cap": 5
+          },
+          {
+            "name": "right",
+            "width": 110,
+            "cap": 5
+          }
+        ],
+        "rule": "more-left",
+        "card": [
+          "more",
+          "less"
+        ]
+      },
+      "ask": "Make the left jar hold more water than the right jar.",
+      "goal": "The left jar has more cups than the right jar.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        }
+      ],
+      "missIs": "Pours the same into both."
+    },
+    {
+      "params": {
+        "jars": [
+          {
+            "name": "left",
+            "width": 110,
+            "cap": 5
+          },
+          {
+            "name": "right",
+            "width": 110,
+            "cap": 5
+          }
+        ],
+        "rule": "same",
+        "card": [
+          "the same",
+          "the same"
+        ]
+      },
+      "ask": "Make the two jars hold the same amount of water.",
+      "goal": "Both jars have the same number of cups, more than none.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        }
+      ],
+      "missIs": "Stops one cup short on the second jar."
+    },
+    {
+      "params": {
+        "jars": [
+          {
+            "name": "tall",
+            "width": 64,
+            "cap": 3
+          },
+          {
+            "name": "wide",
+            "width": 200,
+            "cap": 6
+          }
+        ],
+        "rule": "both-full",
+        "card": [
+          "full",
+          "full"
+        ]
+      },
+      "ask": "Fill both jars until they are full. Which jar took more cups: the tall jar, the wide jar, or the same?",
+      "goal": "Both jars are full: the tall jar took 3 cups and the wide jar took 6.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        }
+      ],
+      "missIs": "Stops the wide jar early because its water looks low next to the tall jar."
+    },
+    {
+      "params": {
+        "jars": [
+          {
+            "name": "tall",
+            "width": 64,
+            "cap": 3
+          },
+          {
+            "name": "wide",
+            "width": 200,
+            "cap": 8
+          }
+        ],
+        "rule": "more-but-lower",
+        "card": [
+          "full",
+          "more cups"
+        ]
+      },
+      "ask": "Fill the tall jar. Then make the wide jar hold more cups than the tall jar, with its water lower.",
+      "goal": "The tall jar holds 3 cups; the wide jar holds more than 3 cups and its water is lower.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        }
+      ],
+      "missIs": "Keeps the wide jar water lower by pouring fewer cups, judging by level."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "measure"
+    ],
+    "mechanism": "capacity counted in cups",
+    "summary": "The learner pours cups of water into jars to make one full, one hold more, two hold the same, and to compare a tall thin jar with a short wide one by counting cups, which shows comparing capacity with a non-standard unit."
+  }
+}

@@ -1,0 +1,586 @@
+{
+ "id": "family-tree-story",
+ "title": "Family Tree",
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "place"
+  ],
+  "mechanism": "a family tree from stated relations",
+  "summary": "The learner reads a short family story and puts each person in an empty family tree so parents sit above their children, brothers and sisters side by side, a grandma above a dad, and an aunt beside the dad, which shows building a family tree and naming family relations."
+ },
+ "request": {
+  "topic": "Family tree from a story: parents, children, brothers and sisters, grandparents",
+  "grade": "kindergarten",
+  "objective": "Read a short family story and put each person in an empty family tree so parents sit above their children, brothers and sisters sit side by side, and a grandparent is a parent's parent. (social-studies-k F19)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A short family story, an empty family tree of linked circles (parents above their children, brothers and sisters\n  // side by side under one parent) and face cards in a tray. The child taps a face, then a circle (or the tray).\n  // params.story: lines of the story. params.people: { name: { face, parent } } (parent is a name in the story or absent).\n  // params.slots: [generation 0-2, column 0-3, parent slot index or -1], one circle per person.\n  // Nothing shows whether a person is in the right circle: the lesson's Check does that.\n  const people = params.people && typeof params.people === 'object' && Object.keys(params.people).length\n    ? params.people : { Sam: { face: '👨' }, Mia: { face: '👧', parent: 'Sam' } };\n  const names = Object.keys(people).slice(0, 5);\n  const slots = (Array.isArray(params.slots) && params.slots.length === names.length ? params.slots : names.map((_, i) => [i, 0, i - 1]))\n    .map(s => ({ gen: Number(s[0]) || 0, col: Number(s[1]) || 0, parent: Number(s[2]) }));\n  const story = (Array.isArray(params.story) ? params.story : ['Mia lives with her dad, Sam.']).map(String).slice(0, 4);\n\n  const [at, setAt] = useState(() => { const a = {}; for (const n of names) a[n] = null; return a; });\n  const [pick, setPick] = useState(null);\n\n  const whoIn = k => names.find(n => at[n] === k) || null;\n  const goalMet = names.every(n => at[n] !== null) && names.every(n => {\n    const par = people[n].parent;\n    const up = slots[at[n]].parent;\n    if (!par || !people[par]) return up < 0;\n    return up >= 0 && whoIn(up) === par;\n  });\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    const rel = k => { const p = slots[k].parent; return p >= 0 ? `under circle ${p + 1}` : 'at the top'; };\n    lumina.scene({\n      story: story.join(' '),\n      circles: slots.map((s, k) => `circle ${k + 1} (${rel(k)}): ${whoIn(k) || 'empty'}`).join('; '),\n      inTray: names.filter(n => at[n] === null).join(', ') || 'nobody',\n    });\n  }, [at, goalMet]);\n\n  const tapCard = n => setPick(p => (p === n ? null : n));\n  const tapSlot = k => {\n    if (!pick) { const n = whoIn(k); if (n) setPick(n); return; }\n    setAt(A => { const B = { ...A }, here = names.find(n => A[n] === k); if (here && here !== pick) B[here] = A[pick]; B[pick] = k; return B; });\n    setPick(null);\n  };\n  const tapTray = () => { if (pick) { setAt(A => ({ ...A, [pick]: null })); setPick(null); } };\n\n  const W = 680;\n  const STORY_H = 26 + story.length * 26;\n  const TREE_X = 20, TREE_W = 470, GEN_H = 116;\n  const maxGen = Math.max(...slots.map(s => s.gen));\n  const TREE_Y = STORY_H + 30;\n  const TREE_H = (maxGen + 1) * GEN_H + 10;\n  const maxCol = Math.max(...slots.map(s => s.col));\n  const colW = Math.min(150, (TREE_W - 40) / (maxCol + 1));\n  const slotXY = k => ({ x: TREE_X + TREE_W / 2 + (slots[k].col - maxCol / 2) * colW, y: TREE_Y + 60 + slots[k].gen * GEN_H });\n  const TRAY_X = 510, TRAY_W = 150;\n  const H = Math.max(TREE_Y + TREE_H, TREE_Y + names.length * 86 + 10) + 16;\n  const tray = names.filter(n => at[n] === null);\n  const R = 34;\n\n  const face = (n, x, y) => {\n    const on = pick === n;\n    return <g key={n} id={'person-' + n} onClick={e => { e.stopPropagation(); at[n] === null ? tapCard(n) : tapSlot(at[n]); }} style={{ cursor: 'pointer' }}>\n      <circle cx={x} cy={y} r={R - 4} fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />\n      <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"34\" style={{ pointerEvents: 'none' }}>{people[n].face || '🙂'}</text>\n      <rect x={x - 34} y={y + R - 2} width=\"68\" height=\"24\" rx=\"8\" fill=\"#0f172a\" stroke=\"#475569\" />\n      <text x={x} y={y + R + 15} textAnchor=\"middle\" fontSize=\"16\" fill=\"#e2e8f0\" style={{ pointerEvents: 'none' }}>{n}</text>\n    </g>;\n  };\n\n  return (\n    <Panel title=\"Family Tree\" caption=\"Tap a person, then a circle. Tap the tray to take someone back.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect id=\"story\" x=\"20\" y=\"12\" width={W - 40} height={STORY_H} rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {story.map((l, i) => <text key={'l' + i} x=\"40\" y={42 + i * 26} fontSize=\"18\" fill=\"#e2e8f0\">{l}</text>)}\n        <rect x={TREE_X} y={TREE_Y} width={TREE_W} height={TREE_H} rx=\"14\" fill=\"#14532d\" fillOpacity=\"0.25\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {slots.map((s, k) => {\n          if (s.parent < 0 || !slots[s.parent]) return null;\n          const a = slotXY(s.parent), b = slotXY(k), mid = (a.y + b.y) / 2 + 6;\n          return <path key={'e' + k} d={`M${a.x} ${a.y + R + 22} V${mid} H${b.x} V${b.y - R}`} fill=\"none\" stroke=\"#a16207\" strokeWidth=\"4\" strokeLinejoin=\"round\" />;\n        })}\n        {slots.map((s, k) => {\n          const p = slotXY(k), n = whoIn(k);\n          return <g key={'s' + k}>\n            <g id={'slot-' + k} onClick={() => tapSlot(k)} style={{ cursor: 'pointer' }}>\n              <circle cx={p.x} cy={p.y} r={R} fill=\"#0f172a\" stroke=\"#94a3b8\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n            </g>\n            {n && face(n, p.x, p.y)}\n          </g>;\n        })}\n        <g id=\"tray\" onClick={tapTray}>\n          <rect x={TRAY_X} y={TREE_Y} width={TRAY_W} height={H - TREE_Y - 16} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        </g>\n        {tray.map((n, j) => face(n, TRAY_X + TRAY_W / 2, TREE_Y + 44 + j * 86))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "story": [
+     "Mia lives with her dad, Sam."
+    ],
+    "people": {
+     "Sam": {
+      "face": "👨"
+     },
+     "Mia": {
+      "face": "👧",
+      "parent": "Sam"
+     }
+    },
+    "slots": [
+     [
+      0,
+      0,
+      -1
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ]
+   },
+   "ask": "Read the story. Put each person in the family tree.",
+   "goal": "Sam on top, Mia under Sam.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#person-Sam"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#person-Mia"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#person-Mia"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#person-Sam"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    }
+   ],
+   "scene": {
+    "story": "Mia lives with her dad, Sam.",
+    "circles": "circle 1 (at the top): empty; circle 2 (under circle 1): empty",
+    "inTray": "Sam, Mia"
+   },
+   "proofScene": {
+    "story": "Mia lives with her dad, Sam.",
+    "circles": "circle 1 (at the top): Sam; circle 2 (under circle 1): Mia",
+    "inTray": "nobody"
+   },
+   "missScene": {
+    "story": "Mia lives with her dad, Sam.",
+    "circles": "circle 1 (at the top): Mia; circle 2 (under circle 1): Sam",
+    "inTray": "nobody"
+   }
+  },
+  {
+   "params": {
+    "story": [
+     "Mia and Leo are sister and brother.",
+     "Their dad is Sam."
+    ],
+    "people": {
+     "Sam": {
+      "face": "👨"
+     },
+     "Mia": {
+      "face": "👧",
+      "parent": "Sam"
+     },
+     "Leo": {
+      "face": "👦",
+      "parent": "Sam"
+     }
+    },
+    "slots": [
+     [
+      0,
+      0.5,
+      -1
+     ],
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0
+     ]
+    ]
+   },
+   "ask": "Put the people from this story in the tree.",
+   "goal": "Sam on top; Mia and Leo side by side under him.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#person-Sam"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#person-Mia"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#person-Leo"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#person-Mia"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#person-Leo"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#person-Sam"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    }
+   ],
+   "scene": {
+    "story": "Mia and Leo are sister and brother. Their dad is Sam.",
+    "circles": "circle 1 (at the top): empty; circle 2 (under circle 1): empty; circle 3 (under circle 1): empty",
+    "inTray": "Sam, Mia, Leo"
+   },
+   "proofScene": {
+    "story": "Mia and Leo are sister and brother. Their dad is Sam.",
+    "circles": "circle 1 (at the top): Sam; circle 2 (under circle 1): Mia; circle 3 (under circle 1): Leo",
+    "inTray": "nobody"
+   },
+   "missScene": {
+    "story": "Mia and Leo are sister and brother. Their dad is Sam.",
+    "circles": "circle 1 (at the top): Mia; circle 2 (under circle 1): Leo; circle 3 (under circle 1): Sam",
+    "inTray": "nobody"
+   }
+  },
+  {
+   "params": {
+    "story": [
+     "Mia lives with her dad, Sam.",
+     "Sam's mum is Rosa.",
+     "Rosa is Mia's grandma."
+    ],
+    "people": {
+     "Rosa": {
+      "face": "👵"
+     },
+     "Sam": {
+      "face": "👨",
+      "parent": "Rosa"
+     },
+     "Mia": {
+      "face": "👧",
+      "parent": "Sam"
+     }
+    },
+    "slots": [
+     [
+      0,
+      0,
+      -1
+     ],
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      1
+     ]
+    ]
+   },
+   "ask": "This family has three people in a line. Build the tree.",
+   "goal": "Rosa on top, Sam in the middle, Mia at the bottom.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#person-Rosa"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#person-Sam"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#person-Mia"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#person-Mia"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#person-Sam"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#person-Rosa"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    }
+   ],
+   "scene": {
+    "story": "Mia lives with her dad, Sam. Sam's mum is Rosa. Rosa is Mia's grandma.",
+    "circles": "circle 1 (at the top): empty; circle 2 (under circle 1): empty; circle 3 (under circle 2): empty",
+    "inTray": "Rosa, Sam, Mia"
+   },
+   "proofScene": {
+    "story": "Mia lives with her dad, Sam. Sam's mum is Rosa. Rosa is Mia's grandma.",
+    "circles": "circle 1 (at the top): Rosa; circle 2 (under circle 1): Sam; circle 3 (under circle 2): Mia",
+    "inTray": "nobody"
+   },
+   "missScene": {
+    "story": "Mia lives with her dad, Sam. Sam's mum is Rosa. Rosa is Mia's grandma.",
+    "circles": "circle 1 (at the top): Mia; circle 2 (under circle 1): Sam; circle 3 (under circle 2): Rosa",
+    "inTray": "nobody"
+   }
+  },
+  {
+   "params": {
+    "story": [
+     "Mia and Leo are sister and brother.",
+     "Their dad is Sam.",
+     "Sam's mum is Rosa."
+    ],
+    "people": {
+     "Mia": {
+      "face": "👧",
+      "parent": "Sam"
+     },
+     "Leo": {
+      "face": "👦",
+      "parent": "Sam"
+     },
+     "Sam": {
+      "face": "👨",
+      "parent": "Rosa"
+     },
+     "Rosa": {
+      "face": "👵"
+     }
+    },
+    "slots": [
+     [
+      0,
+      0.5,
+      -1
+     ],
+     [
+      1,
+      0.5,
+      0
+     ],
+     [
+      2,
+      0,
+      1
+     ],
+     [
+      2,
+      1,
+      1
+     ]
+    ]
+   },
+   "ask": "Read the whole story first, then build the tree.",
+   "goal": "Rosa on top, Sam under Rosa, Mia and Leo under Sam.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#person-Rosa"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#person-Sam"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#person-Mia"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    },
+    {
+     "do": "click",
+     "target": "#person-Leo"
+    },
+    {
+     "do": "click",
+     "target": "#slot-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#person-Sam"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#person-Rosa"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#person-Mia"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    },
+    {
+     "do": "click",
+     "target": "#person-Leo"
+    },
+    {
+     "do": "click",
+     "target": "#slot-3"
+    }
+   ],
+   "scene": {
+    "story": "Mia and Leo are sister and brother. Their dad is Sam. Sam's mum is Rosa.",
+    "circles": "circle 1 (at the top): empty; circle 2 (under circle 1): empty; circle 3 (under circle 2): empty; circle 4 (under circle 2): empty",
+    "inTray": "Mia, Leo, Sam, Rosa"
+   },
+   "proofScene": {
+    "story": "Mia and Leo are sister and brother. Their dad is Sam. Sam's mum is Rosa.",
+    "circles": "circle 1 (at the top): Rosa; circle 2 (under circle 1): Sam; circle 3 (under circle 2): Mia; circle 4 (under circle 2): Leo",
+    "inTray": "nobody"
+   },
+   "missScene": {
+    "story": "Mia and Leo are sister and brother. Their dad is Sam. Sam's mum is Rosa.",
+    "circles": "circle 1 (at the top): Sam; circle 2 (under circle 1): Rosa; circle 3 (under circle 2): Mia; circle 4 (under circle 2): Leo",
+    "inTray": "nobody"
+   }
+  },
+  {
+   "params": {
+    "story": [
+     "Mia lives with her dad, Sam.",
+     "Sam has a sister, Ana.",
+     "Rosa is the mum of Sam and Ana."
+    ],
+    "people": {
+     "Rosa": {
+      "face": "👵"
+     },
+     "Sam": {
+      "face": "👨",
+      "parent": "Rosa"
+     },
+     "Ana": {
+      "face": "👩",
+      "parent": "Rosa"
+     },
+     "Mia": {
+      "face": "👧",
+      "parent": "Sam"
+     }
+    },
+    "slots": [
+     [
+      0,
+      0.5,
+      -1
+     ],
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0
+     ],
+     [
+      2,
+      0,
+      1
+     ]
+    ]
+   },
+   "ask": "Ana is Mia's aunt. Put everyone in the tree.",
+   "goal": "Rosa on top; Sam and Ana side by side under Rosa; Mia under Sam.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#person-Rosa"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#person-Sam"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#person-Ana"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    },
+    {
+     "do": "click",
+     "target": "#person-Mia"
+    },
+    {
+     "do": "click",
+     "target": "#slot-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#person-Rosa"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#person-Ana"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#person-Sam"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    },
+    {
+     "do": "click",
+     "target": "#person-Mia"
+    },
+    {
+     "do": "click",
+     "target": "#slot-3"
+    }
+   ],
+   "scene": {
+    "story": "Mia lives with her dad, Sam. Sam has a sister, Ana. Rosa is the mum of Sam and Ana.",
+    "circles": "circle 1 (at the top): empty; circle 2 (under circle 1): empty; circle 3 (under circle 1): empty; circle 4 (under circle 2): empty",
+    "inTray": "Rosa, Sam, Ana, Mia"
+   },
+   "proofScene": {
+    "story": "Mia lives with her dad, Sam. Sam has a sister, Ana. Rosa is the mum of Sam and Ana.",
+    "circles": "circle 1 (at the top): Rosa; circle 2 (under circle 1): Sam; circle 3 (under circle 1): Ana; circle 4 (under circle 2): Mia",
+    "inTray": "nobody"
+   },
+   "missScene": {
+    "story": "Mia lives with her dad, Sam. Sam has a sister, Ana. Rosa is the mum of Sam and Ana.",
+    "circles": "circle 1 (at the top): Rosa; circle 2 (under circle 1): Ana; circle 3 (under circle 1): Sam; circle 4 (under circle 2): Mia",
+    "inTray": "nobody"
+   }
+  }
+ ]
+}

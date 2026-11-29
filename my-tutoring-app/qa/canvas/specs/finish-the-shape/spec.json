@@ -1,0 +1,331 @@
+{
+  "id": "finish-the-shape",
+  "title": "Finish the Shape",
+  "request": {
+    "topic": "Squares, triangles and rectangles: corners and sides",
+    "grade": "kindergarten",
+    "objective": "Finish a half-built shape on a pegboard so it has the right number of corners and sides: a square, a triangle, a rectangle that is not a square, a shape that matches across a fold, and a square with a peg too many. (GEOM001-02-D)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-math-K-1.json entry finish-the-shape",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The band is the convex hull of the pegs, as a real rubber band is: a peg inside it is not a corner, and three pegs of a square already show as a triangle.",
+    "No dots mark where the corners go, and the picture card is drawn turned, so it cannot be copied by position.",
+    "There is no done button: the lesson's Check reads the band. Pegs given by the problem are grey and stay put, except on the last problem where one of them is the extra.",
+    "A rectangle must keep the given side as its long side and must not be a square.",
+    "Shown only: the answer is a placement.",
+    "Misses: the fourth corner one hole off; two pegs where the triangle needs one; a square on the rectangle side; the mirror peg one column out; the wrong peg taken off."
+  ],
+  "problems": [
+    {
+      "params": {
+        "shape": "square",
+        "given": [
+          [
+            2,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "card": {
+          "pts": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "turn": 30
+        }
+      },
+      "ask": "Finish the square.",
+      "goal": "The band goes round a square with corners (2,1), (5,1), (5,4), (2,4).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#hole-2-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#hole-2-5"
+        }
+      ],
+      "missIs": "Puts the fourth corner by eye, one hole too low, so the sides are not the same."
+    },
+    {
+      "params": {
+        "shape": "triangle",
+        "given": [
+          [
+            2,
+            4
+          ],
+          [
+            6,
+            4
+          ]
+        ],
+        "card": {
+          "pts": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "turn": 200
+        }
+      },
+      "ask": "Make a triangle with this band.",
+      "goal": "The band goes round exactly three corners.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#hole-3-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#hole-3-1"
+        },
+        {
+          "do": "click",
+          "target": "#hole-5-1"
+        }
+      ],
+      "missIs": "Adds pegs until the band looks closed, making four corners."
+    },
+    {
+      "params": {
+        "shape": "rectangle",
+        "given": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "card": {
+          "pts": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "turn": 90
+        }
+      },
+      "ask": "Finish the rectangle. The side that is there is a long side.",
+      "goal": "A rectangle with the given side as its long side, not a square.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#hole-1-3"
+        },
+        {
+          "do": "click",
+          "target": "#hole-5-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#hole-1-5"
+        },
+        {
+          "do": "click",
+          "target": "#hole-5-5"
+        }
+      ],
+      "missIs": "Makes a square: four sides the same."
+    },
+    {
+      "params": {
+        "shape": "mirror",
+        "corners": 5,
+        "given": [
+          [
+            4,
+            0
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "fold": 4,
+        "card": {
+          "pts": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "turn": 0
+        }
+      },
+      "ask": "This is half a house. Finish it so both halves match across the fold.",
+      "goal": "A five-corner house whose corners mirror across column 4.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#hole-6-2"
+        },
+        {
+          "do": "click",
+          "target": "#hole-6-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#hole-6-2"
+        },
+        {
+          "do": "click",
+          "target": "#hole-7-5"
+        }
+      ],
+      "missIs": "Puts the bottom corner one column out, so the halves do not match."
+    },
+    {
+      "params": {
+        "shape": "square",
+        "removable": true,
+        "given": [
+          [
+            2,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "card": {
+          "pts": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "turn": 15
+        }
+      },
+      "ask": "This should be a square, but there is one peg too many. Take the right one out.",
+      "goal": "The band goes round the square (2,1), (5,1), (5,4), (2,4).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#peg-3-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#peg-5-4"
+        }
+      ],
+      "missIs": "Takes out a corner of the square instead of the extra peg."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "corners and equal sides fix a shape",
+    "summary": "The learner puts pegs in a pegboard so a rubber band finishes a square, a triangle, a rectangle that is not a square and a house matching across a fold, and takes out an extra peg, which shows completing basic shapes by their corners and sides."
+  }
+}

@@ -1,0 +1,595 @@
+{
+ "id": "my-day-strip",
+ "title": "My Day",
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "order",
+   "place"
+  ],
+  "mechanism": "a day ordered by time and clues",
+  "summary": "The learner puts picture cards of a day (wake up, school, play, dinner, bed) on a strip under the sky of the right part of the day, in the order clues with first, last, before and after give, which shows sequencing daily routines and using before and after."
+ },
+ "request": {
+  "topic": "Order a day: morning, day, evening, night; first, last, before and after",
+  "grade": "kindergarten",
+  "objective": "Put picture cards of a day on a strip under the sky of the right part of the day, in the order that clues with first, last, before and after give, including a day that is not the child's own. (SS004-01-A, SS004-02-C, SS004-03-C)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A day strip: a row of places under the sky of that part of the day (morning, day, evening, night). Picture cards\n  // of a day wait in a tray. Clue cards above say the order with first, last, before and after. The child taps a card,\n  // then a place on the strip (or the tray to take it back).\n  // params.cards: card keys. params.skies: the sky over each place, left to right. params.clues: [a, 'before'|'after', b]\n  // or ['first'|'last', a]. params.parts: { card: sky } a card that belongs to a part of the day. params.start: { card: place }\n  // cards already on the strip. params.who: whose day it is (a name on the strip).\n  // Nothing shows whether the order is right: the lesson's Check does that.\n  const CARD = {\n    wake: { e: '⏰', w: 'wake up' }, breakfast: { e: '🥣', w: 'breakfast' }, school: { e: '🏫', w: 'school' },\n    lunch: { e: '🥪', w: 'lunch' }, play: { e: '⚽', w: 'play' }, bath: { e: '🛁', w: 'bath' }, bed: { e: '🛏️', w: 'bed' },\n    dinner: { e: '🍝', w: 'dinner' }, sleep: { e: '😴', w: 'sleep' }, shop: { e: '🛒', w: 'shop' }, work: { e: '🏭', w: 'work' },\n  };\n  const SKY = {\n    morning: { fill: '#9a3412', top: '#fdba74', sun: '🌅', w: 'morning' },\n    day: { fill: '#0369a1', top: '#7dd3fc', sun: '☀️', w: 'day' },\n    evening: { fill: '#6b21a8', top: '#f0abfc', sun: '🌇', w: 'evening' },\n    night: { fill: '#1e1b4b', top: '#312e81', sun: '🌙', w: 'night' },\n  };\n  const cards = (Array.isArray(params.cards) && params.cards.length ? params.cards : ['wake', 'school', 'bed']).filter(c => CARD[c]).slice(0, 5);\n  const n = cards.length;\n  const skies = (Array.isArray(params.skies) && params.skies.length === n ? params.skies : cards.map((_, i) => (i === n - 1 ? 'night' : i === 0 ? 'morning' : 'day'))).map(s => (SKY[s] ? s : 'day'));\n  const clues = Array.isArray(params.clues) ? params.clues : [];\n  const parts = params.parts && typeof params.parts === 'object' ? params.parts : {};\n  const start = params.start && typeof params.start === 'object' ? params.start : {};\n  const who = params.who ? String(params.who) : '';\n\n  const [place, setPlace] = useState(() => { const p = {}; for (const c of cards) p[c] = start[c] !== undefined ? Number(start[c]) : null; return p; });\n  const [pick, setPick] = useState(null);\n\n  const cardAt = k => cards.find(c => place[c] === k) || null;\n  const clueHolds = cl => {\n    if (cl[0] === 'first') return place[cl[1]] === 0;\n    if (cl[0] === 'last') return place[cl[1]] === n - 1;\n    const a = place[cl[0]], b = place[cl[2]];\n    if (a === null || b === null) return false;\n    return cl[1] === 'before' ? a < b : a > b;\n  };\n  const goalMet = cards.every(c => place[c] !== null)\n    && clues.every(clueHolds)\n    && cards.every(c => !parts[c] || skies[place[c]] === parts[c]);\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      whoseDay: who || 'a child',\n      clues: clues.map(cl => (cl[0] === 'first' || cl[0] === 'last' ? `${cl[0]}: ${CARD[cl[1]].w}` : `${CARD[cl[0]].w} ${cl[1]} ${CARD[cl[2]].w}`)).join('; ') || 'none',\n      stripLeftToRight: skies.map((s, k) => `${SKY[s].w}: ${cardAt(k) ? CARD[cardAt(k)].w : 'empty'}`).join('; '),\n      inTray: cards.filter(c => place[c] === null).map(c => CARD[c].w).join(', ') || 'nothing',\n    });\n  }, [place, goalMet]);\n\n  const tapCard = c => setPick(p => (p === c ? null : c));\n  const tapSlot = k => {\n    if (!pick) { const c = cardAt(k); if (c) setPick(c); return; }\n    setPlace(P => {\n      const Q = { ...P }, here = cards.find(c => P[c] === k);\n      if (here && here !== pick) Q[here] = P[pick];\n      Q[pick] = k;\n      return Q;\n    });\n    setPick(null);\n  };\n  const tapTray = () => { if (pick) { setPlace(P => ({ ...P, [pick]: null })); setPick(null); } };\n\n  const W = 680;\n  const SW = 112, SG = 14;\n  const sx = k => (W - (n * SW + (n - 1) * SG)) / 2 + k * (SW + SG);\n  const CLUE_Y = 18, SKY_Y = clues.length ? 92 : 30, SLOT_Y = SKY_Y + 66, SLOT_H = 104;\n  const TRAY_Y = SLOT_Y + SLOT_H + 28, TRAY_H = 120;\n  const H = TRAY_Y + TRAY_H + 16;\n  const trayCards = cards.filter(c => place[c] === null);\n  const trayX = j => W / 2 + (j - (trayCards.length - 1) / 2) * 120;\n\n  const face = (c, x, y, w, h, id) => {\n    const on = pick === c;\n    return <g key={c} id={id} onClick={e => { e.stopPropagation(); place[c] === null ? tapCard(c) : tapSlot(place[c]); }} style={{ cursor: 'pointer' }}>\n      <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx=\"12\" fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />\n      <text x={x} y={y - 10} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"38\" style={{ pointerEvents: 'none' }}>{CARD[c].e}</text>\n      <text x={x} y={y + 30} textAnchor=\"middle\" fontSize=\"15\" fill=\"#cbd5e1\" style={{ pointerEvents: 'none' }}>{CARD[c].w}</text>\n    </g>;\n  };\n  const clueW = cl => (cl[0] === 'first' || cl[0] === 'last' ? 120 : 152); // four pair clues fit the 680 stage\n  const clueXs = (() => { const ws = clues.map(clueW), tot = ws.reduce((a, b) => a + b, 0) + Math.max(0, ws.length - 1) * 12; let x = (W - tot) / 2; return ws.map(w => { const at = x; x += w + 12; return at; }); })();\n\n  return (\n    <Panel title={who ? `${who}'s Day` : 'My Day'} caption=\"Tap a card, then a place on the day strip. Tap the tray to take a card back.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {clues.map((cl, j) => {\n          const x = clueXs[j], w = clueW(cl), y = CLUE_Y;\n          const one = cl[0] === 'first' || cl[0] === 'last';\n          return <g key={'c' + j} id={'clue-' + j}>\n            <rect x={x} y={y} width={w} height=\"56\" rx=\"10\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n            {one\n              ? <g><text x={x + 38} y={y + 34} textAnchor=\"middle\" fontSize=\"16\" fill=\"#e2e8f0\">{cl[0]}</text>\n                <text x={x + 90} y={y + 30} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"30\">{CARD[cl[1]].e}</text></g>\n              : <g><text x={x + 30} y={y + 30} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"30\">{CARD[cl[0]].e}</text>\n                <text x={x + w / 2} y={y + 34} textAnchor=\"middle\" fontSize=\"16\" fill=\"#e2e8f0\">{cl[1]}</text>\n                <text x={x + w - 30} y={y + 30} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"30\">{CARD[cl[2]].e}</text></g>}\n          </g>;\n        })}\n        <rect x={sx(0) - 10} y={SLOT_Y - 8} width={n * SW + (n - 1) * SG + 20} height={SLOT_H + 16} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {skies.map((s, k) => {\n          const x = sx(k), S = SKY[s], c = cardAt(k);\n          return <g key={'s' + k}>\n            <rect x={x} y={SKY_Y} width={SW} height=\"56\" rx=\"10\" fill={S.fill} />\n            <rect x={x} y={SKY_Y} width={SW} height=\"14\" rx=\"7\" fill={S.top} opacity=\"0.5\" />\n            <text x={x + SW / 2} y={SKY_Y + 32} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"30\">{S.sun}</text>\n            <g id={'slot-' + k} onClick={() => tapSlot(k)} style={{ cursor: 'pointer' }}>\n              <rect x={x} y={SLOT_Y} width={SW} height={SLOT_H} rx=\"12\" fill=\"#0f172a\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n            </g>\n            {c && face(c, x + SW / 2, SLOT_Y + SLOT_H / 2, SW - 10, SLOT_H - 10, 'card-' + c)}\n          </g>;\n        })}\n        <g id=\"tray\" onClick={tapTray}>\n          <rect x=\"20\" y={TRAY_Y} width={W - 40} height={TRAY_H} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        </g>\n        {trayCards.map((c, j) => face(c, trayX(j), TRAY_Y + TRAY_H / 2, 104, 100, 'card-' + c))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "cards": [
+     "wake",
+     "school",
+     "bed"
+    ],
+    "skies": [
+     "morning",
+     "day",
+     "night"
+    ],
+    "parts": {
+     "wake": "morning",
+     "school": "day",
+     "bed": "night"
+    }
+   },
+   "ask": "Put each card under the right sky.",
+   "goal": "Wake up under the morning sky, school under the day sky, bed under the moon.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-wake"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-school"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-bed"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-bed"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-school"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-wake"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    }
+   ],
+   "scene": {
+    "whoseDay": "a child",
+    "clues": "none",
+    "stripLeftToRight": "morning: empty; day: empty; night: empty",
+    "inTray": "wake up, school, bed"
+   },
+   "proofScene": {
+    "whoseDay": "a child",
+    "clues": "none",
+    "stripLeftToRight": "morning: wake up; day: school; night: bed",
+    "inTray": "nothing"
+   },
+   "missScene": {
+    "whoseDay": "a child",
+    "clues": "none",
+    "stripLeftToRight": "morning: bed; day: school; night: wake up",
+    "inTray": "nothing"
+   }
+  },
+  {
+   "params": {
+    "cards": [
+     "wake",
+     "breakfast",
+     "school",
+     "play",
+     "bed"
+    ],
+    "skies": [
+     "morning",
+     "morning",
+     "day",
+     "evening",
+     "night"
+    ],
+    "clues": [
+     [
+      "first",
+      "wake"
+     ],
+     [
+      "last",
+      "bed"
+     ],
+     [
+      "breakfast",
+      "before",
+      "school"
+     ],
+     [
+      "play",
+      "after",
+      "school"
+     ]
+    ]
+   },
+   "ask": "Read the clues. Put the five cards in order.",
+   "goal": "wake up, breakfast, school, play, bed.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-wake"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-breakfast"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-school"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    },
+    {
+     "do": "click",
+     "target": "#card-play"
+    },
+    {
+     "do": "click",
+     "target": "#slot-3"
+    },
+    {
+     "do": "click",
+     "target": "#card-bed"
+    },
+    {
+     "do": "click",
+     "target": "#slot-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-wake"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-breakfast"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-play"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    },
+    {
+     "do": "click",
+     "target": "#card-school"
+    },
+    {
+     "do": "click",
+     "target": "#slot-3"
+    },
+    {
+     "do": "click",
+     "target": "#card-bed"
+    },
+    {
+     "do": "click",
+     "target": "#slot-4"
+    }
+   ],
+   "scene": {
+    "whoseDay": "a child",
+    "clues": "first: wake up; last: bed; breakfast before school; play after school",
+    "stripLeftToRight": "morning: empty; morning: empty; day: empty; evening: empty; night: empty",
+    "inTray": "wake up, breakfast, school, play, bed"
+   },
+   "proofScene": {
+    "whoseDay": "a child",
+    "clues": "first: wake up; last: bed; breakfast before school; play after school",
+    "stripLeftToRight": "morning: wake up; morning: breakfast; day: school; evening: play; night: bed",
+    "inTray": "nothing"
+   },
+   "missScene": {
+    "whoseDay": "a child",
+    "clues": "first: wake up; last: bed; breakfast before school; play after school",
+    "stripLeftToRight": "morning: wake up; morning: breakfast; day: play; evening: school; night: bed",
+    "inTray": "nothing"
+   }
+  },
+  {
+   "params": {
+    "cards": [
+     "breakfast",
+     "school",
+     "lunch",
+     "play",
+     "bath"
+    ],
+    "skies": [
+     "morning",
+     "day",
+     "day",
+     "evening",
+     "night"
+    ],
+    "clues": [
+     [
+      "breakfast",
+      "before",
+      "school"
+     ],
+     [
+      "lunch",
+      "after",
+      "school"
+     ],
+     [
+      "lunch",
+      "before",
+      "play"
+     ],
+     [
+      "bath",
+      "after",
+      "play"
+     ]
+    ]
+   },
+   "ask": "Use the before and after clues to order this day.",
+   "goal": "breakfast, school, lunch, play, bath.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-breakfast"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-school"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-lunch"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    },
+    {
+     "do": "click",
+     "target": "#card-play"
+    },
+    {
+     "do": "click",
+     "target": "#slot-3"
+    },
+    {
+     "do": "click",
+     "target": "#card-bath"
+    },
+    {
+     "do": "click",
+     "target": "#slot-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-breakfast"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-school"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-play"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    },
+    {
+     "do": "click",
+     "target": "#card-lunch"
+    },
+    {
+     "do": "click",
+     "target": "#slot-3"
+    },
+    {
+     "do": "click",
+     "target": "#card-bath"
+    },
+    {
+     "do": "click",
+     "target": "#slot-4"
+    }
+   ],
+   "scene": {
+    "whoseDay": "a child",
+    "clues": "breakfast before school; lunch after school; lunch before play; bath after play",
+    "stripLeftToRight": "morning: empty; day: empty; day: empty; evening: empty; night: empty",
+    "inTray": "breakfast, school, lunch, play, bath"
+   },
+   "proofScene": {
+    "whoseDay": "a child",
+    "clues": "breakfast before school; lunch after school; lunch before play; bath after play",
+    "stripLeftToRight": "morning: breakfast; day: school; day: lunch; evening: play; night: bath",
+    "inTray": "nothing"
+   },
+   "missScene": {
+    "whoseDay": "a child",
+    "clues": "breakfast before school; lunch after school; lunch before play; bath after play",
+    "stripLeftToRight": "morning: breakfast; day: school; day: play; evening: lunch; night: bath",
+    "inTray": "nothing"
+   }
+  },
+  {
+   "params": {
+    "cards": [
+     "breakfast",
+     "school",
+     "dinner",
+     "bed"
+    ],
+    "skies": [
+     "morning",
+     "day",
+     "evening",
+     "night"
+    ],
+    "parts": {
+     "breakfast": "morning",
+     "dinner": "evening",
+     "bed": "night"
+    },
+    "start": {
+     "school": 1,
+     "dinner": 2,
+     "breakfast": 3
+    }
+   },
+   "ask": "Someone made this day strip. Fix it.",
+   "goal": "breakfast, school, dinner, bed.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-breakfast"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-bed"
+    },
+    {
+     "do": "click",
+     "target": "#slot-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-bed"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    }
+   ],
+   "scene": {
+    "whoseDay": "a child",
+    "clues": "none",
+    "stripLeftToRight": "morning: empty; day: school; evening: dinner; night: breakfast",
+    "inTray": "bed"
+   },
+   "proofScene": {
+    "whoseDay": "a child",
+    "clues": "none",
+    "stripLeftToRight": "morning: breakfast; day: school; evening: dinner; night: bed",
+    "inTray": "nothing"
+   },
+   "missScene": {
+    "whoseDay": "a child",
+    "clues": "none",
+    "stripLeftToRight": "morning: bed; day: school; evening: dinner; night: breakfast",
+    "inTray": "nothing"
+   }
+  },
+  {
+   "params": {
+    "who": "Dad",
+    "cards": [
+     "sleep",
+     "shop",
+     "dinner",
+     "work"
+    ],
+    "skies": [
+     "morning",
+     "day",
+     "evening",
+     "night"
+    ],
+    "parts": {
+     "work": "night"
+    },
+    "clues": [
+     [
+      "first",
+      "sleep"
+     ],
+     [
+      "dinner",
+      "after",
+      "shop"
+     ]
+    ]
+   },
+   "ask": "Dad works at night. Use the clues to build his day.",
+   "goal": "sleep, shop, dinner, work.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-sleep"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-shop"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-dinner"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    },
+    {
+     "do": "click",
+     "target": "#card-work"
+    },
+    {
+     "do": "click",
+     "target": "#slot-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-shop"
+    },
+    {
+     "do": "click",
+     "target": "#slot-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-dinner"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-work"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    },
+    {
+     "do": "click",
+     "target": "#card-sleep"
+    },
+    {
+     "do": "click",
+     "target": "#slot-3"
+    }
+   ],
+   "scene": {
+    "whoseDay": "Dad",
+    "clues": "first: sleep; dinner after shop",
+    "stripLeftToRight": "morning: empty; day: empty; evening: empty; night: empty",
+    "inTray": "sleep, shop, dinner, work"
+   },
+   "proofScene": {
+    "whoseDay": "Dad",
+    "clues": "first: sleep; dinner after shop",
+    "stripLeftToRight": "morning: sleep; day: shop; evening: dinner; night: work",
+    "inTray": "nothing"
+   },
+   "missScene": {
+    "whoseDay": "Dad",
+    "clues": "first: sleep; dinner after shop",
+    "stripLeftToRight": "morning: shop; day: dinner; evening: work; night: sleep",
+    "inTray": "nothing"
+   }
+  }
+ ]
+}

@@ -1,0 +1,406 @@
+{
+ "id": "finish-the-shape",
+ "title": "Finish the Shape",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "corners and equal sides fix a shape",
+  "summary": "The learner puts pegs in a pegboard so a rubber band finishes a square, a triangle, a rectangle that is not a square and a house matching across a fold, and takes out an extra peg, which shows completing basic shapes by their corners and sides."
+ },
+ "request": {
+  "topic": "Squares, triangles and rectangles: corners and sides",
+  "grade": "kindergarten",
+  "objective": "Finish a half-built shape on a pegboard so it has the right number of corners and sides: a square, a triangle, a rectangle that is not a square, a shape that matches across a fold, and a square with a peg too many. (GEOM001-02-D)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A pegboard with a rubber band stretched round every peg on it (the band is the convex hull of the pegs, so a peg\n  // inside the band is not a corner). Some pegs are already in. The child taps a hole to put a peg in and taps a peg\n  // they placed to take it out. A picture card shows the whole shape small and turned.\n  // params.shape: 'square' | 'triangle' | 'rectangle' | 'mirror'. params.corners: corners the shape has.\n  // params.given: [[col, row], ...] pegs already in. params.removable: true lets the child take given pegs out too.\n  // params.fold: the column of a fold line (mirror). params.card: { pts: [[x, y], ...], turn: degrees } the picture.\n  // Nothing shows whether the band makes the shape: the lesson's Check does that.\n  const COLS = 9, ROWS = 6, S = 50, OX = 56, OY = 48;\n  const shape = String(params.shape || 'square');\n  const corners = Number(params.corners) || (shape === 'triangle' ? 3 : shape === 'mirror' ? 5 : 4);\n  const given = (Array.isArray(params.given) ? params.given : [[2, 1], [5, 1], [5, 4]]).map(p => p[0] + ',' + p[1]);\n  const removable = params.removable === true;\n  const fold = params.fold === undefined ? null : Number(params.fold);\n  const card = params.card && Array.isArray(params.card.pts) ? params.card : { pts: [[0, 0], [1, 0], [1, 1], [0, 1]], turn: 30 };\n\n  const [pegs, setPegs] = useState(given);\n  const pts = pegs.map(k => k.split(',').map(Number));\n\n  // Convex hull (monotone chain), collinear points dropped: the band's corners.\n  const hull = (() => {\n    const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);\n    if (p.length < 3) return p;\n    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);\n    const lo = [], hi = [];\n    for (const q of p) { while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }\n    for (const q of p.slice().reverse()) { while (hi.length >= 2 && cross(hi[hi.length - 2], hi[hi.length - 1], q) <= 0) hi.pop(); hi.push(q); }\n    const h = lo.slice(0, -1).concat(hi.slice(0, -1));\n    return h.length >= 3 ? h : p.length ? [p[0], p[p.length - 1]] : [];\n  })();\n\n  const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;\n  const sides = hull.length >= 3 ? hull.map((a, i) => d2(a, hull[(i + 1) % hull.length])) : [];\n  const rightAngles = hull.length >= 3 && hull.every((b, i) => {\n    const a = hull[(i + hull.length - 1) % hull.length], c = hull[(i + 1) % hull.length];\n    return (a[0] - b[0]) * (c[0] - b[0]) + (a[1] - b[1]) * (c[1] - b[1]) === 0;\n  });\n  const givenPts = given.map(k => k.split(',').map(Number));\n  const hasSide = (a, b) => hull.some((p, i) => { const q = hull[(i + 1) % hull.length]; return (d2(p, a) === 0 && d2(q, b) === 0) || (d2(p, b) === 0 && d2(q, a) === 0); });\n\n  const goalMet = (() => {\n    if (hull.length !== corners) return false;\n    if (shape === 'triangle') return true;\n    if (shape === 'square') return rightAngles && sides.every(s => s === sides[0]);\n    if (shape === 'rectangle') return rightAngles && !sides.every(s => s === sides[0]) && givenPts.length >= 2 && hasSide(givenPts[0], givenPts[1]) && d2(givenPts[0], givenPts[1]) === Math.max(...sides);\n    if (shape === 'mirror') {\n      if (fold === null) return false;\n      const key = p => p[0] + ',' + p[1];\n      const set = new Set(hull.map(key));\n      return hull.every(p => set.has(key([2 * fold - p[0], p[1]])));\n    }\n    return false;\n  })();\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      pegs: pts.map(p => `(${p[0]}, ${p[1]})`).join(' ') + ' (column, row; row 0 is the top)',\n      bandGoesRound: hull.length >= 3 ? `${hull.length} pegs: ` + hull.map(p => `(${p[0]}, ${p[1]})`).join(' ') : 'a straight line',\n      pictureCard: shape === 'mirror' ? 'a house shape' : shape,\n      foldLine: fold === null ? 'none' : `down column ${fold}`,\n    });\n  }, [pegs, goalMet]);\n\n  const tapHole = (c, r) => setPegs(p => [...p, c + ',' + r]);\n  const tapPeg = k => { if (removable || !given.includes(k)) setPegs(p => p.filter(x => x !== k)); };\n\n  const X = c => OX + c * S, Y = r => OY + r * S;\n  const W = 680, H = 340;\n\n  // The picture card: the target drawn small, turned.\n  const cp = card.pts, minX = Math.min(...cp.map(p => p[0])), maxX = Math.max(...cp.map(p => p[0])), minY = Math.min(...cp.map(p => p[1])), maxY = Math.max(...cp.map(p => p[1]));\n  const sc = 70 / Math.max(maxX - minX, maxY - minY, 1);\n  const cardPath = cp.map((p, i) => `${i ? 'L' : 'M'} ${(p[0] - (minX + maxX) / 2) * sc} ${(p[1] - (minY + maxY) / 2) * sc}`).join(' ') + ' Z';\n\n  return (\n    <Panel title=\"Pegboard\" caption=\"Tap a hole to put a peg in. Tap a peg you put in to take it out.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        <rect x={OX - 36} y={OY - 34} width={(COLS - 1) * S + 72} height={(ROWS - 1) * S + 68} rx=\"14\" fill=\"#a16207\" stroke=\"#78350f\" strokeWidth=\"3\" />\n        {fold !== null && <line x1={X(fold)} x2={X(fold)} y1={OY - 30} y2={Y(ROWS - 1) + 30} stroke=\"#fef3c7\" strokeWidth=\"2.5\" strokeDasharray=\"8 6\" />}\n        {Array.from({ length: COLS * ROWS }, (_, k) => {\n          const c = k % COLS, r = Math.floor(k / COLS), key = c + ',' + r;\n          if (pegs.includes(key)) return null;\n          return <g key={key} id={`hole-${c}-${r}`} onClick={() => tapHole(c, r)} style={{ cursor: 'pointer' }}>\n            <circle cx={X(c)} cy={Y(r)} r=\"23\" fill=\"transparent\" />\n            <circle cx={X(c)} cy={Y(r)} r=\"6\" fill=\"#422006\" />\n          </g>;\n        })}\n        {hull.length >= 2 && <path d={hull.map((p, i) => `${i ? 'L' : 'M'} ${X(p[0])} ${Y(p[1])}`).join(' ') + (hull.length >= 3 ? ' Z' : '')}\n          fill=\"none\" stroke=\"#22d3ee\" strokeWidth=\"6\" strokeLinejoin=\"round\" style={{ pointerEvents: 'none' }} />}\n        {pegs.map(k => {\n          const [c, r] = k.split(',').map(Number);\n          const fixed = given.includes(k) && !removable;\n          return <g key={k} id={`peg-${c}-${r}`} onClick={() => tapPeg(k)} style={{ cursor: fixed ? 'default' : 'pointer' }}>\n            <circle cx={X(c)} cy={Y(r)} r=\"23\" fill=\"transparent\" />\n            <circle cx={X(c)} cy={Y(r)} r=\"11\" fill={fixed ? '#94a3b8' : '#e2e8f0'} stroke=\"#1e293b\" strokeWidth=\"3\" />\n          </g>;\n        })}\n        <rect x=\"518\" y=\"34\" width=\"144\" height=\"160\" rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <g transform={`translate(590, 112) rotate(${Number(card.turn) || 0})`}>\n          <path d={cardPath} fill=\"none\" stroke=\"#22d3ee\" strokeWidth=\"4\" strokeLinejoin=\"round\" />\n        </g>\n        {fold !== null && <line x1=\"590\" x2=\"590\" y1=\"52\" y2=\"176\" stroke=\"#fef3c7\" strokeWidth=\"1.5\" strokeDasharray=\"5 4\" />}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "shape": "square",
+    "given": [
+     [
+      2,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      4
+     ]
+    ],
+    "card": {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "turn": 30
+    }
+   },
+   "ask": "Finish the square.",
+   "goal": "The band goes round a square with corners (2,1), (5,1), (5,4), (2,4).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hole-2-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hole-2-5"
+    }
+   ],
+   "scene": {
+    "pegs": "(2, 1) (5, 1) (5, 4) (column, row; row 0 is the top)",
+    "bandGoesRound": "3 pegs: (2, 1) (5, 1) (5, 4)",
+    "pictureCard": "square",
+    "foldLine": "none"
+   },
+   "proofScene": {
+    "pegs": "(2, 1) (5, 1) (5, 4) (2, 4) (column, row; row 0 is the top)",
+    "bandGoesRound": "4 pegs: (2, 1) (5, 1) (5, 4) (2, 4)",
+    "pictureCard": "square",
+    "foldLine": "none"
+   },
+   "missScene": {
+    "pegs": "(2, 1) (5, 1) (5, 4) (2, 5) (column, row; row 0 is the top)",
+    "bandGoesRound": "4 pegs: (2, 1) (5, 1) (5, 4) (2, 5)",
+    "pictureCard": "square",
+    "foldLine": "none"
+   }
+  },
+  {
+   "params": {
+    "shape": "triangle",
+    "given": [
+     [
+      2,
+      4
+     ],
+     [
+      6,
+      4
+     ]
+    ],
+    "card": {
+     "pts": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "turn": 200
+    }
+   },
+   "ask": "Make a triangle with this band.",
+   "goal": "The band goes round exactly three corners.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hole-3-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hole-3-1"
+    },
+    {
+     "do": "click",
+     "target": "#hole-5-1"
+    }
+   ],
+   "scene": {
+    "pegs": "(2, 4) (6, 4) (column, row; row 0 is the top)",
+    "bandGoesRound": "a straight line",
+    "pictureCard": "triangle",
+    "foldLine": "none"
+   },
+   "proofScene": {
+    "pegs": "(2, 4) (6, 4) (3, 1) (column, row; row 0 is the top)",
+    "bandGoesRound": "3 pegs: (2, 4) (3, 1) (6, 4)",
+    "pictureCard": "triangle",
+    "foldLine": "none"
+   },
+   "missScene": {
+    "pegs": "(2, 4) (6, 4) (3, 1) (5, 1) (column, row; row 0 is the top)",
+    "bandGoesRound": "4 pegs: (2, 4) (3, 1) (5, 1) (6, 4)",
+    "pictureCard": "triangle",
+    "foldLine": "none"
+   }
+  },
+  {
+   "params": {
+    "shape": "rectangle",
+    "given": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ],
+    "card": {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "turn": 90
+    }
+   },
+   "ask": "Finish the rectangle. The side that is there is a long side.",
+   "goal": "A rectangle with the given side as its long side, not a square.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hole-1-3"
+    },
+    {
+     "do": "click",
+     "target": "#hole-5-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hole-1-5"
+    },
+    {
+     "do": "click",
+     "target": "#hole-5-5"
+    }
+   ],
+   "scene": {
+    "pegs": "(1, 1) (5, 1) (column, row; row 0 is the top)",
+    "bandGoesRound": "a straight line",
+    "pictureCard": "rectangle",
+    "foldLine": "none"
+   },
+   "proofScene": {
+    "pegs": "(1, 1) (5, 1) (1, 3) (5, 3) (column, row; row 0 is the top)",
+    "bandGoesRound": "4 pegs: (1, 1) (5, 1) (5, 3) (1, 3)",
+    "pictureCard": "rectangle",
+    "foldLine": "none"
+   },
+   "missScene": {
+    "pegs": "(1, 1) (5, 1) (1, 5) (5, 5) (column, row; row 0 is the top)",
+    "bandGoesRound": "4 pegs: (1, 1) (5, 1) (5, 5) (1, 5)",
+    "pictureCard": "rectangle",
+    "foldLine": "none"
+   }
+  },
+  {
+   "params": {
+    "shape": "mirror",
+    "corners": 5,
+    "given": [
+     [
+      4,
+      0
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      5
+     ]
+    ],
+    "fold": 4,
+    "card": {
+     "pts": [
+      [
+       2,
+       0
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "turn": 0
+    }
+   },
+   "ask": "This is half a house. Finish it so both halves match across the fold.",
+   "goal": "A five-corner house whose corners mirror across column 4.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hole-6-2"
+    },
+    {
+     "do": "click",
+     "target": "#hole-6-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hole-6-2"
+    },
+    {
+     "do": "click",
+     "target": "#hole-7-5"
+    }
+   ],
+   "scene": {
+    "pegs": "(4, 0) (2, 2) (2, 5) (column, row; row 0 is the top)",
+    "bandGoesRound": "3 pegs: (2, 2) (4, 0) (2, 5)",
+    "pictureCard": "a house shape",
+    "foldLine": "down column 4"
+   },
+   "proofScene": {
+    "pegs": "(4, 0) (2, 2) (2, 5) (6, 2) (6, 5) (column, row; row 0 is the top)",
+    "bandGoesRound": "5 pegs: (2, 2) (4, 0) (6, 2) (6, 5) (2, 5)",
+    "pictureCard": "a house shape",
+    "foldLine": "down column 4"
+   },
+   "missScene": {
+    "pegs": "(4, 0) (2, 2) (2, 5) (6, 2) (7, 5) (column, row; row 0 is the top)",
+    "bandGoesRound": "5 pegs: (2, 2) (4, 0) (6, 2) (7, 5) (2, 5)",
+    "pictureCard": "a house shape",
+    "foldLine": "down column 4"
+   }
+  },
+  {
+   "params": {
+    "shape": "square",
+    "removable": true,
+    "given": [
+     [
+      2,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "card": {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "turn": 15
+    }
+   },
+   "ask": "This should be a square, but there is one peg too many. Take the right one out.",
+   "goal": "The band goes round the square (2,1), (5,1), (5,4), (2,4).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#peg-3-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#peg-5-4"
+    }
+   ],
+   "scene": {
+    "pegs": "(2, 1) (5, 1) (5, 4) (2, 4) (3, 0) (column, row; row 0 is the top)",
+    "bandGoesRound": "5 pegs: (2, 1) (3, 0) (5, 1) (5, 4) (2, 4)",
+    "pictureCard": "square",
+    "foldLine": "none"
+   },
+   "proofScene": {
+    "pegs": "(2, 1) (5, 1) (5, 4) (2, 4) (column, row; row 0 is the top)",
+    "bandGoesRound": "4 pegs: (2, 1) (5, 1) (5, 4) (2, 4)",
+    "pictureCard": "square",
+    "foldLine": "none"
+   },
+   "missScene": {
+    "pegs": "(2, 1) (5, 1) (2, 4) (3, 0) (column, row; row 0 is the top)",
+    "bandGoesRound": "4 pegs: (2, 1) (3, 0) (5, 1) (2, 4)",
+    "pictureCard": "square",
+    "foldLine": "none"
+   }
+  }
+ ]
+}
