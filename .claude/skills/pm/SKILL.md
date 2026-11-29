@@ -113,7 +113,7 @@ cross-references, never two competing entries.
    If a row will not fit in 400 chars, the overflow is a finding and belongs in one
    of the homes in the routing table — not in a longer cell.
 7. **Ship-hygiene nudge.** If the uncommitted surface spans >1 stream, propose
-   `/ship` slices (shared files — EVAL_TRACKER, BACKLOG, harness — in their own
+   `/ship-slices` slices (shared files — EVAL_TRACKER, BACKLOG, harness — in their own
    slice).
 8. **Output: a plan, not a report.** End with (a) 1-line health per ACTIVE
    stream, (b) staleness corrections made, (c) the next 3 concrete moves with

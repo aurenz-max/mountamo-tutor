@@ -239,7 +239,7 @@ Work findings in severity order, one slice per iteration:
    that was not exercised at runtime is not fixed (Verification Doctrine).
 4. **Re-audit** — re-run the failed audit (A/B/C) for the touched modes. Loop to
    step 1 until READY.
-5. **Ship** — `/ship` the slice; update report + backlog + memory.
+5. **Ship** — `/ship-slices` the slice; update report + backlog + memory.
 
 ### Lesson mode (`--lesson`)
 
