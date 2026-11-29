@@ -1,0 +1,263 @@
+{
+  "id": "hundred-hops",
+  "title": "Frog Hops",
+  "request": {
+    "topic": "10 more, 10 less, 100 more and 100 less than a three-digit number",
+    "grade": "grade 2",
+    "objective": "Find 10 more, 10 less, 100 more and 100 less than a three-digit number as hops on a number line (453 and 200 more, 382 and 30 more, 806 and 20 less)."
+  },
+  "program": "program.tsx",
+  "practice": {
+    "bloom": "apply",
+    "knows": "three-digit numbers have hundreds, tens and ones, and counting by tens and by hundreds"
+  },
+  "serves": {
+    "grades": [
+      "2"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place",
+      "predict"
+    ],
+    "mechanism": "hops of ten and a hundred on a number line",
+    "summary": "The learner hops a frog along a number line by tens and hundreds to the number that is some tens or hundreds more or less than a three-digit start, including past a hundred, which shows they can find 10 or 100 more or less than a number within 1000."
+  },
+  "polish": [
+    "Written by Claude Code (no model call). CANVAS_SUBSTITUTION_QUEUE CS-43: the hundred-hops studio plan rebuilt as a canvas. The plan put the start, the hop counts, \"hopped in all\" and the landing number in cards beside a line with no numbers; here the frog hops on a line with a tick at every ten and a number under every hundred, each hop leaves an arc, and the landing number is never printed.",
+    "The child taps where the frog lands: four dashed rings on the line are the places one hop reaches (10 or 100, forward or back). A ten is 20px on the line, so each ring has an unseen larger shape to tap it by. A hop straight back over the last hop takes it away.",
+    "The ask gives \"30 more\" or \"200 less\", not the hops, so choosing the hop size and the direction is the child's work. Check judges where the frog is, by any hops.",
+    "Five problems, not the plan's four, so each adds one thing: hops of 100; hops of 10; tens that pass a hundred; back, passing a hundred; the hundreds numbers hidden. The plan's fewest-hops trip has no single said answer and is left out.",
+    "Misrules are computed: the hundreds digit kept when the tens pass 9 or 0, the wrong place changed, the ones changed.",
+    "Stylebook: number line in text colour, ticks at every step, a filled cyan point at the start, arcs drawn when made. Arc colours follow base ten (ten cyan, hundred indigo). Numbers are under the hundreds only: a number under every ten would not fit at this scale and would let the child read off the answer.",
+    "Blind play round 1, 11-28: problems 1, 2, 3 and 5 drew only one far ring because the other landed off the line, which gave the direction of a hundred hop away. Every line now starts far enough left and right that all four rings show at the start. Problem 2 is 20 more so its wrong build (2 big hops) stays on the line.",
+    "Judge round 1, 11-28: the kept-the-hundreds misrule is now reported only when ten hops pass a hundred (problems 3 and 4); before, problems 1 and 5 reported the start number under that reason. The frog sits above its hops on a short amber stem with an amber point on the line, and ten arcs are taller, so every hop the child made can be counted. Problem 1 starts at 453, off a tick like the rest, so problem 2 changes only the hop size.",
+    "Near: nearer-ten (grade 3, rounding on a line between two tens), shift-the-places. This one moves by a place value.",
+    "Redesign 11-28 after the user's play (\"strange circles\", \"the question is disjointed from the label on the line\"): the four dashed rings on the line, which looked like empty slots and moved after every hop, are gone. Four lily pads in a pond under the line stay in one place and are labelled in the ask's own words: \"100 less\", \"10 less\", \"10 more\", \"100 more\", so \"30 more\" reads as three taps of \"10 more\". Each hop's arc is labelled +10, -10, +100 or -100 in its pad's colour. Each number the frog lands on is written under the line where it lands (amber for where it is now, grey for passed stops, cyan for the start), so the child sees 392, 402, 412 appear and never counts ticks. A ten is now 25px (was 20px) so the labels fit; the line shows 256 numbers and each problem's lo moved so its proof and miss stay on it. The ask says \"What number does it land on?\". New param trail: problem 4 hides the written landings (support partial; the child says the number), problem 5 hides them and the hundreds numbers (none). A pad whose hop would leave the line is dimmed and does nothing (problem 1: 100 less; never the right-direction pad of the wrong size, so the miss stays possible).",
+    "Stylebook pass 11-28 after the user's play (\"doesn't follow the stylebook, function good\"): the green lily-pad ellipses with accent outlines and a dark notch on their own pond band are now four raised cards (#334155, #64748b border, rx 12) on the stage, less on the left and more on the right, each with a small arc in its hop's colour; the pond band is gone; landing numbers are plain text under the line, not boxed; ten-arc labels went from 13px to 15px and alternate height so side-by-side +10s stay apart; the caption only says how to work the controls. Plays and ids unchanged."
+  ],
+  "problems": [
+    {
+      "params": {
+        "start": 453,
+        "change": 200,
+        "lo": 420,
+        "labels": true
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "The frog is at 453. Hop it to 200 more. What number does it land on?",
+      "goal": "The frog is on 653: two hops of 100 forward (or any hops that land there).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#hop-f100"
+        },
+        {
+          "do": "click",
+          "target": "#hop-f100"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#hop-f10"
+        },
+        {
+          "do": "click",
+          "target": "#hop-f10"
+        }
+      ],
+      "missIdea": "makes 2 small hops, changing the tens instead of the hundreds (473)"
+    },
+    {
+      "params": {
+        "start": 228,
+        "change": 20,
+        "lo": 200,
+        "labels": true
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "The frog is at 228. Hop it to 20 more. What number does it land on?",
+      "goal": "The frog is on 248: two hops of 10 forward. The hops are now tens.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#hop-f10"
+        },
+        {
+          "do": "click",
+          "target": "#hop-f10"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#hop-f100"
+        },
+        {
+          "do": "click",
+          "target": "#hop-f100"
+        }
+      ],
+      "missIdea": "makes 2 big hops, changing the hundreds instead of the tens (428)"
+    },
+    {
+      "params": {
+        "start": 382,
+        "change": 30,
+        "lo": 300,
+        "labels": true
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "The frog is at 382. Hop it to 30 more. What number does it land on?",
+      "goal": "The frog is on 412: three hops of 10 forward, past the 400 mark, so the hundreds change too.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#hop-f10"
+        },
+        {
+          "do": "click",
+          "target": "#hop-f10",
+          "shot": "past-400"
+        },
+        {
+          "do": "click",
+          "target": "#hop-f10"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#hop-f10"
+        },
+        {
+          "do": "click",
+          "target": "#hop-f10"
+        }
+      ],
+      "missIdea": "stops one hop short, on the hop that passes 400 (402)"
+    },
+    {
+      "params": {
+        "start": 806,
+        "change": -20,
+        "lo": 600,
+        "labels": true,
+        "trail": false
+      },
+      "demand": {
+        "support": "partial",
+        "case": "reversed"
+      },
+      "ask": "The frog is at 806. Hop it to 20 less. What number does it land on?",
+      "goal": "The frog is on 786: two hops of 10 back, past the 800 mark. The landing numbers are no longer written, so the child works out the number the frog is on.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#hop-b10"
+        },
+        {
+          "do": "click",
+          "target": "#hop-b10"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#hop-b100"
+        },
+        {
+          "do": "click",
+          "target": "#hop-b100"
+        }
+      ],
+      "missIdea": "makes 2 big hops back, changing the hundreds instead of the tens (606)"
+    },
+    {
+      "params": {
+        "start": 913,
+        "change": -200,
+        "lo": 700,
+        "labels": false,
+        "trail": false
+      },
+      "demand": {
+        "support": "none",
+        "case": "reversed"
+      },
+      "ask": "The frog is at 913. Hop it to 200 less. What number does it land on?",
+      "goal": "The frog is on 713: two hops of 100 back. No landing numbers and no numbers under the hundreds, so the child works the number out.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#hop-b100"
+        },
+        {
+          "do": "click",
+          "target": "#hop-b100"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#hop-b10"
+        },
+        {
+          "do": "click",
+          "target": "#hop-b10"
+        }
+      ],
+      "missIdea": "makes 2 small hops back, changing the tens instead of the hundreds (893)",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner makes small hops, hops forward, or says a number that is not 713",
+          "says": "I put the numbers back under the hundreds. Look at which mark the frog is near after each hop.",
+          "params": {
+            "labels": true
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the numbers under the line did not help",
+          "says": "Here is one hop, and the number it lands on is written.",
+          "params": {
+            "start": 913,
+            "change": -100,
+            "lo": 700,
+            "labels": true,
+            "trail": true
+          },
+          "demand": {
+            "support": "shown",
+            "case": "reversed"
+          },
+          "ask": "The frog is at 913. Hop it to 100 less. What number does it land on?",
+          "goal": "The frog is on 813: one hop of 100 back.",
+          "proof": [
+            {
+              "do": "click",
+              "target": "#hop-b100"
+            }
+          ],
+          "miss": [
+            {
+              "do": "click",
+              "target": "#hop-b10"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

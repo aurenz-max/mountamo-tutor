@@ -1,0 +1,643 @@
+{
+ "id": "hundred-hops",
+ "title": "Frog Hops",
+ "serves": {
+  "grades": [
+   "2"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "place",
+   "predict"
+  ],
+  "mechanism": "hops of ten and a hundred on a number line",
+  "summary": "The learner hops a frog along a number line by tens and hundreds to the number that is some tens or hundreds more or less than a three-digit start, including past a hundred, which shows they can find 10 or 100 more or less than a number within 1000."
+ },
+ "practice": {
+  "bloom": "apply",
+  "knows": "three-digit numbers have hundreds, tens and ones, and counting by tens and by hundreds"
+ },
+ "request": {
+  "topic": "10 more, 10 less, 100 more and 100 less than a three-digit number",
+  "grade": "grade 2",
+  "objective": "Find 10 more, 10 less, 100 more and 100 less than a three-digit number as hops on a number line (453 and 200 more, 382 and 30 more, 806 and 20 less)."
+ },
+ "source": "// Hundred hops (2.NBT.B.8: 10 or 100 more or less than a three-digit number). A number line with a tick at every ten\n// and a number under every hundred, a frog on its start number, and four hop cards below it that stay in one place:\n// \"100 less\", \"10 less\", \"10 more\", \"100 more\" (the words of the ask), the two \"less\" cards on the left and the two\n// \"more\" cards on the right. Tapping a card makes the frog hop that far. Each hop leaves an arc labelled +10, -10, +100\n// or -100 (cyan for a ten, indigo for a hundred, like the small arc on its card) and, when params.trail is on, the\n// number the frog landed on is written under the line where it landed. A hop straight back over the last hop takes\n// that hop away. Nothing says whether the frog is on the right number.\n// params.start: the frog's start. params.change: the asked change (+30, -200), read only for the said answer.\n// params.lo: the first number on the line (the line shows 256). params.labels: numbers under the hundreds.\n// params.trail: write each landing number as the frog reaches it.\nfunction Display({ params, lumina }) {\n  const start = Number(params.start) || 450;\n  const change = Number(params.change) || 100;\n  const lo = Number(params.lo) || Math.floor(start / 100) * 100 - 100;\n  const labels = params.labels !== false;\n  const trail = params.trail !== false;\n  const SPAN = 256, hi = lo + SPAN;\n  const [hops, setHops] = useState([]);\n  const target = start + change;\n  const pos = hops.reduce((a, d) => a + d, start);\n\n  useEffect(() => {\n    const dir = change < 0 ? -1 : 1, place = Math.abs(change) % 100 === 0 ? 100 : 10, k = Math.abs(change) / place;\n    const kept = Math.floor(start / 100) * 100 + (((target % 100) + 100) % 100);\n    const crosses = place === 10 && Math.floor(target / 100) !== Math.floor(start / 100);\n    const misrules = [\n      { says: crosses ? kept : target, because: 'kept the hundreds digit the same when the tens went past ' + (dir > 0 ? '9' : '0') },\n      place === 10\n        ? { says: start + dir * k * 100, because: 'changed the hundreds digit instead of the tens digit' }\n        : { says: start + dir * k * 10, because: 'changed the tens digit instead of the hundreds digit' },\n      { says: start + dir * k, because: 'changed the ones digit' },\n    ].filter((m, i, all) => m.says !== target && m.says > 0 && m.says < 1000 && all.findIndex(o => o.says === m.says) === i);\n    lumina.answer(target, misrules);\n  }, []);\n\n  // Every number the frog has stood on, in order: the start, then each landing.\n  const stops = hops.reduce((a, d) => [...a, a[a.length - 1] + d], [start]);\n\n  useEffect(() => {\n    lumina.goal(pos === target);\n    const count = d => hops.filter(h => h === d).length;\n    lumina.scene({\n      numberOnTheStartSign: start,\n      hopsOfTenMore: count(10), hopsOfTenLess: count(-10), hopsOfHundredMore: count(100), hopsOfHundredLess: count(-100),\n      frogIsOnItsStart: pos === start,\n      ...(trail ? { landingNumbersWritten: stops.slice(1).join(', ') || 'none yet' } : {}),\n      landingNumbersUnderTheLine: trail ? 'written' : 'not written',\n      numbersUnderTheHundreds: labels ? 'shown' : 'hidden',\n    });\n  }, [hops]);\n\n  const legal = d => pos + d >= lo && pos + d <= hi;\n  const hop = d => {\n    if (!legal(d)) return;\n    setHops(h => (h.length && h[h.length - 1] === -d ? h.slice(0, -1) : [...h, d]));\n  };\n\n  const X = v => 20 + (v - lo) * 2.5, Y = 160;\n  const ticks = [];\n  for (let v = Math.ceil(lo / 10) * 10; v <= hi; v += 10) ticks.push(v);\n  const CYAN = '#22d3ee', INDIGO = '#818cf8', AMBER = '#fbbf24';\n\n  // Ten arcs alternate their label height so +10 +10 +10 side by side stay apart.\n  const arcs = () => stops.slice(1).map((b0, i) => {\n    const a0 = stops[i], d = b0 - a0, big = Math.abs(d) === 100;\n    const a = X(a0), b = X(b0), lift = big ? 200 : 120, colour = big ? INDIGO : CYAN;\n    return (\n      <g key={i} style={{ pointerEvents: 'none' }}>\n        <path d={'M ' + a + ' ' + (Y - 4) + ' Q ' + (a + b) / 2 + ' ' + (Y - lift) + ' ' + b + ' ' + (Y - 4)} fill=\"none\" stroke={colour} strokeWidth=\"3.5\" strokeLinecap=\"round\" />\n        <text x={(a + b) / 2} y={Y - lift / 2 - 10 - (big ? 0 : (i % 2) * 18)} textAnchor=\"middle\" fontSize={big ? 18 : 15} fontWeight=\"700\" fill={colour}>{(d > 0 ? '+' : '−') + Math.abs(d)}</text>\n      </g>\n    );\n  });\n\n  // The landing numbers, written under the line where each was reached, in two rows so tens 25px apart never overlap.\n  const tag = (v, i) => {\n    const now = i === stops.length - 1, first = i === 0;\n    if (!first && !trail) return null;\n    const y = Y + (labels ? 54 : 34) + (i % 2) * 26, colour = first ? CYAN : now ? AMBER : '#94a3b8';\n    return (\n      <g key={'t' + i} style={{ pointerEvents: 'none' }}>\n        <line x1={X(v)} x2={X(v)} y1={Y + 8} y2={y - 13} stroke={colour} strokeWidth=\"1.5\" strokeDasharray={first || now ? '' : '3 3'} />\n        <text x={X(v)} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"17\" fontWeight=\"700\" fill={first || now ? colour : '#cbd5e1'}>{v}</text>\n      </g>\n    );\n  };\n\n  // A hop card: a raised card with a small arc in its hop's colour, so the card matches the arcs it draws on the line.\n  const pad = (d, id, x) => {\n    const big = Math.abs(d) === 100, colour = big ? INDIGO : CYAN, can = legal(d), w = 140, h = 58, y = 276;\n    const ax = x + w / 2, aw = big ? 22 : 13;\n    return (\n      <g key={id} id={id} onPointerDown={() => hop(d)} style={{ cursor: can ? 'pointer' : 'default', opacity: can ? 1 : 0.35 }}>\n        <rect x={x} y={y} width={w} height={h} rx=\"12\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n        <path d={'M ' + (ax - aw) + ' ' + (y + 18) + ' Q ' + ax + ' ' + (y + 18 - (big ? 20 : 13)) + ' ' + (ax + aw) + ' ' + (y + 18)} fill=\"none\" stroke={colour} strokeWidth=\"3\" strokeLinecap=\"round\" />\n        <text x={ax} y={y + 40} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"20\" fontWeight=\"700\" fill=\"#e2e8f0\" style={{ pointerEvents: 'none' }}>{Math.abs(d) + (d > 0 ? ' more' : ' less')}</text>\n      </g>\n    );\n  };\n\n  return (\n    <Panel title=\"Frog Hops\" caption=\"Tap a hop card to make the frog hop.\">\n      <svg viewBox=\"0 0 680 350\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"350\" fill=\"#0f172a\" />\n        <line x1=\"12\" x2=\"668\" y1={Y} y2={Y} stroke=\"#e2e8f0\" strokeWidth=\"3\" strokeLinecap=\"round\" />\n        {ticks.map(v => {\n          const h = v % 100 === 0, m = v % 50 === 0;\n          return (\n            <g key={v}>\n              <line x1={X(v)} x2={X(v)} y1={Y - (h ? 12 : m ? 9 : 6)} y2={Y + (h ? 12 : m ? 9 : 6)} stroke={h ? '#e2e8f0' : '#94a3b8'} strokeWidth={h ? 3 : 1.5} />\n              {h && labels && <text x={X(v)} y={Y + 32} textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#e2e8f0\">{v}</text>}\n            </g>\n          );\n        })}\n        <circle cx={X(start)} cy={Y} r=\"6\" fill={CYAN} />\n        {arcs()}\n        {stops.map(tag)}\n        {pad(-100, 'hop-b100', 24)}\n        {pad(-10, 'hop-b10', 176)}\n        {pad(10, 'hop-f10', 364)}\n        {pad(100, 'hop-f100', 516)}\n        <g style={{ pointerEvents: 'none', transform: 'translateX(' + X(pos) + 'px)', transition: 'transform 0.25s ease-out' }}>\n          <circle cx={0} cy={Y} r=\"5\" fill={AMBER} />\n          <text x={0} y={Y - 20} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\">🐸</text>\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "start": 453,
+    "change": 200,
+    "lo": 420,
+    "labels": true
+   },
+   "ask": "The frog is at 453. Hop it to 200 more. What number does it land on?",
+   "goal": "The frog is on 653: two hops of 100 forward (or any hops that land there).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hop-f100"
+    },
+    {
+     "do": "click",
+     "target": "#hop-f100"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hop-f10"
+    },
+    {
+     "do": "click",
+     "target": "#hop-f10"
+    }
+   ],
+   "scene": {
+    "numberOnTheStartSign": 453,
+    "hopsOfTenMore": 0,
+    "hopsOfTenLess": 0,
+    "hopsOfHundredMore": 0,
+    "hopsOfHundredLess": 0,
+    "frogIsOnItsStart": true,
+    "landingNumbersWritten": "none yet",
+    "landingNumbersUnderTheLine": "written",
+    "numbersUnderTheHundreds": "shown"
+   },
+   "proofScene": {
+    "numberOnTheStartSign": 453,
+    "hopsOfTenMore": 0,
+    "hopsOfTenLess": 0,
+    "hopsOfHundredMore": 2,
+    "hopsOfHundredLess": 0,
+    "frogIsOnItsStart": false,
+    "landingNumbersWritten": "553, 653",
+    "landingNumbersUnderTheLine": "written",
+    "numbersUnderTheHundreds": "shown"
+   },
+   "missScene": {
+    "numberOnTheStartSign": 453,
+    "hopsOfTenMore": 2,
+    "hopsOfTenLess": 0,
+    "hopsOfHundredMore": 0,
+    "hopsOfHundredLess": 0,
+    "frogIsOnItsStart": false,
+    "landingNumbersWritten": "463, 473",
+    "landingNumbersUnderTheLine": "written",
+    "numbersUnderTheHundreds": "shown"
+   },
+   "spoken": {
+    "answer": 653,
+    "misrules": [
+     {
+      "says": 473,
+      "because": "changed the tens digit instead of the hundreds digit"
+     },
+     {
+      "says": 455,
+      "because": "changed the ones digit"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.15,
+    "reasons": [
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": 228,
+    "change": 20,
+    "lo": 200,
+    "labels": true
+   },
+   "ask": "The frog is at 228. Hop it to 20 more. What number does it land on?",
+   "goal": "The frog is on 248: two hops of 10 forward. The hops are now tens.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hop-f10"
+    },
+    {
+     "do": "click",
+     "target": "#hop-f10"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hop-f100"
+    },
+    {
+     "do": "click",
+     "target": "#hop-f100"
+    }
+   ],
+   "scene": {
+    "numberOnTheStartSign": 228,
+    "hopsOfTenMore": 0,
+    "hopsOfTenLess": 0,
+    "hopsOfHundredMore": 0,
+    "hopsOfHundredLess": 0,
+    "frogIsOnItsStart": true,
+    "landingNumbersWritten": "none yet",
+    "landingNumbersUnderTheLine": "written",
+    "numbersUnderTheHundreds": "shown"
+   },
+   "proofScene": {
+    "numberOnTheStartSign": 228,
+    "hopsOfTenMore": 2,
+    "hopsOfTenLess": 0,
+    "hopsOfHundredMore": 0,
+    "hopsOfHundredLess": 0,
+    "frogIsOnItsStart": false,
+    "landingNumbersWritten": "238, 248",
+    "landingNumbersUnderTheLine": "written",
+    "numbersUnderTheHundreds": "shown"
+   },
+   "missScene": {
+    "numberOnTheStartSign": 228,
+    "hopsOfTenMore": 0,
+    "hopsOfTenLess": 0,
+    "hopsOfHundredMore": 2,
+    "hopsOfHundredLess": 0,
+    "frogIsOnItsStart": false,
+    "landingNumbersWritten": "328, 428",
+    "landingNumbersUnderTheLine": "written",
+    "numbersUnderTheHundreds": "shown"
+   },
+   "spoken": {
+    "answer": 248,
+    "misrules": [
+     {
+      "says": 428,
+      "because": "changed the hundreds digit instead of the tens digit"
+     },
+     {
+      "says": 230,
+      "because": "changed the ones digit"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.75,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": 382,
+    "change": 30,
+    "lo": 300,
+    "labels": true
+   },
+   "ask": "The frog is at 382. Hop it to 30 more. What number does it land on?",
+   "goal": "The frog is on 412: three hops of 10 forward, past the 400 mark, so the hundreds change too.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hop-f10"
+    },
+    {
+     "do": "click",
+     "target": "#hop-f10",
+     "shot": "past-400"
+    },
+    {
+     "do": "click",
+     "target": "#hop-f10"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hop-f10"
+    },
+    {
+     "do": "click",
+     "target": "#hop-f10"
+    }
+   ],
+   "scene": {
+    "numberOnTheStartSign": 382,
+    "hopsOfTenMore": 0,
+    "hopsOfTenLess": 0,
+    "hopsOfHundredMore": 0,
+    "hopsOfHundredLess": 0,
+    "frogIsOnItsStart": true,
+    "landingNumbersWritten": "none yet",
+    "landingNumbersUnderTheLine": "written",
+    "numbersUnderTheHundreds": "shown"
+   },
+   "proofScene": {
+    "numberOnTheStartSign": 382,
+    "hopsOfTenMore": 3,
+    "hopsOfTenLess": 0,
+    "hopsOfHundredMore": 0,
+    "hopsOfHundredLess": 0,
+    "frogIsOnItsStart": false,
+    "landingNumbersWritten": "392, 402, 412",
+    "landingNumbersUnderTheLine": "written",
+    "numbersUnderTheHundreds": "shown"
+   },
+   "missScene": {
+    "numberOnTheStartSign": 382,
+    "hopsOfTenMore": 2,
+    "hopsOfTenLess": 0,
+    "hopsOfHundredMore": 0,
+    "hopsOfHundredLess": 0,
+    "frogIsOnItsStart": false,
+    "landingNumbersWritten": "392, 402",
+    "landingNumbersUnderTheLine": "written",
+    "numbersUnderTheHundreds": "shown"
+   },
+   "spoken": {
+    "answer": 412,
+    "misrules": [
+     {
+      "says": 312,
+      "because": "kept the hundreds digit the same when the tens went past 9"
+     },
+     {
+      "says": 682,
+      "because": "changed the hundreds digit instead of the tens digit"
+     },
+     {
+      "says": 385,
+      "because": "changed the ones digit"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.3,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": 806,
+    "change": -20,
+    "lo": 600,
+    "labels": true,
+    "trail": false
+   },
+   "ask": "The frog is at 806. Hop it to 20 less. What number does it land on?",
+   "goal": "The frog is on 786: two hops of 10 back, past the 800 mark. The landing numbers are no longer written, so the child works out the number the frog is on.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hop-b10"
+    },
+    {
+     "do": "click",
+     "target": "#hop-b10"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hop-b100"
+    },
+    {
+     "do": "click",
+     "target": "#hop-b100"
+    }
+   ],
+   "scene": {
+    "numberOnTheStartSign": 806,
+    "hopsOfTenMore": 0,
+    "hopsOfTenLess": 0,
+    "hopsOfHundredMore": 0,
+    "hopsOfHundredLess": 0,
+    "frogIsOnItsStart": true,
+    "landingNumbersUnderTheLine": "not written",
+    "numbersUnderTheHundreds": "shown"
+   },
+   "proofScene": {
+    "numberOnTheStartSign": 806,
+    "hopsOfTenMore": 0,
+    "hopsOfTenLess": 2,
+    "hopsOfHundredMore": 0,
+    "hopsOfHundredLess": 0,
+    "frogIsOnItsStart": false,
+    "landingNumbersUnderTheLine": "not written",
+    "numbersUnderTheHundreds": "shown"
+   },
+   "missScene": {
+    "numberOnTheStartSign": 806,
+    "hopsOfTenMore": 0,
+    "hopsOfTenLess": 0,
+    "hopsOfHundredMore": 0,
+    "hopsOfHundredLess": 2,
+    "frogIsOnItsStart": false,
+    "landingNumbersUnderTheLine": "not written",
+    "numbersUnderTheHundreds": "shown"
+   },
+   "spoken": {
+    "answer": 786,
+    "misrules": [
+     {
+      "says": 886,
+      "because": "kept the hundreds digit the same when the tens went past 0"
+     },
+     {
+      "says": 606,
+      "because": "changed the hundreds digit instead of the tens digit"
+     },
+     {
+      "says": 804,
+      "because": "changed the ones digit"
+     }
+    ]
+   },
+   "demand": {
+    "support": "partial",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.05,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the task runs backwards or is newly arranged +1.3",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": 913,
+    "change": -200,
+    "lo": 700,
+    "labels": false,
+    "trail": false
+   },
+   "ask": "The frog is at 913. Hop it to 200 less. What number does it land on?",
+   "goal": "The frog is on 713: two hops of 100 back. No landing numbers and no numbers under the hundreds, so the child works the number out.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hop-b100"
+    },
+    {
+     "do": "click",
+     "target": "#hop-b100"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hop-b10"
+    },
+    {
+     "do": "click",
+     "target": "#hop-b10"
+    }
+   ],
+   "scene": {
+    "numberOnTheStartSign": 913,
+    "hopsOfTenMore": 0,
+    "hopsOfTenLess": 0,
+    "hopsOfHundredMore": 0,
+    "hopsOfHundredLess": 0,
+    "frogIsOnItsStart": true,
+    "landingNumbersUnderTheLine": "not written",
+    "numbersUnderTheHundreds": "hidden"
+   },
+   "proofScene": {
+    "numberOnTheStartSign": 913,
+    "hopsOfTenMore": 0,
+    "hopsOfTenLess": 0,
+    "hopsOfHundredMore": 0,
+    "hopsOfHundredLess": 2,
+    "frogIsOnItsStart": false,
+    "landingNumbersUnderTheLine": "not written",
+    "numbersUnderTheHundreds": "hidden"
+   },
+   "missScene": {
+    "numberOnTheStartSign": 913,
+    "hopsOfTenMore": 0,
+    "hopsOfTenLess": 2,
+    "hopsOfHundredMore": 0,
+    "hopsOfHundredLess": 0,
+    "frogIsOnItsStart": false,
+    "landingNumbersUnderTheLine": "not written",
+    "numbersUnderTheHundreds": "hidden"
+   },
+   "spoken": {
+    "answer": 713,
+    "misrules": [
+     {
+      "says": 893,
+      "because": "changed the tens digit instead of the hundreds digit"
+     },
+     {
+      "says": 911,
+      "because": "changed the ones digit"
+     }
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.65,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the task runs backwards or is newly arranged +1.3",
+     "2 actions to build the answer +0.15"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner makes small hops, hops forward, or says a number that is not 713",
+     "says": "I put the numbers back under the hundreds. Look at which mark the frog is near after each hop.",
+     "params": {
+      "start": 913,
+      "change": -200,
+      "lo": 700,
+      "labels": true,
+      "trail": false
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#hop-b100"
+      },
+      {
+       "do": "click",
+       "target": "#hop-b100"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#hop-b10"
+      },
+      {
+       "do": "click",
+       "target": "#hop-b10"
+      }
+     ],
+     "scene": {
+      "numberOnTheStartSign": 913,
+      "hopsOfTenMore": 0,
+      "hopsOfTenLess": 0,
+      "hopsOfHundredMore": 0,
+      "hopsOfHundredLess": 0,
+      "frogIsOnItsStart": true,
+      "landingNumbersUnderTheLine": "not written",
+      "numbersUnderTheHundreds": "shown"
+     },
+     "proofScene": {
+      "numberOnTheStartSign": 913,
+      "hopsOfTenMore": 0,
+      "hopsOfTenLess": 0,
+      "hopsOfHundredMore": 0,
+      "hopsOfHundredLess": 2,
+      "frogIsOnItsStart": false,
+      "landingNumbersUnderTheLine": "not written",
+      "numbersUnderTheHundreds": "shown"
+     },
+     "missScene": {
+      "numberOnTheStartSign": 913,
+      "hopsOfTenMore": 0,
+      "hopsOfTenLess": 2,
+      "hopsOfHundredMore": 0,
+      "hopsOfHundredLess": 0,
+      "frogIsOnItsStart": false,
+      "landingNumbersUnderTheLine": "not written",
+      "numbersUnderTheHundreds": "shown"
+     },
+     "spoken": {
+      "answer": 713,
+      "misrules": [
+       {
+        "says": 893,
+        "because": "changed the tens digit instead of the hundreds digit"
+       },
+       {
+        "says": 911,
+        "because": "changed the ones digit"
+       }
+      ]
+     },
+     "difficulty": {
+      "band": "hard",
+      "score": 2.65,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "the task runs backwards or is newly arranged +1.3",
+       "2 actions to build the answer +0.15"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the numbers under the line did not help",
+     "says": "Here is one hop, and the number it lands on is written.",
+     "params": {
+      "start": 913,
+      "change": -100,
+      "lo": 700,
+      "labels": true,
+      "trail": true
+     },
+     "ask": "The frog is at 913. Hop it to 100 less. What number does it land on?",
+     "goal": "The frog is on 813: one hop of 100 back.",
+     "proof": [
+      {
+       "do": "click",
+       "target": "#hop-b100"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#hop-b10"
+      }
+     ],
+     "scene": {
+      "numberOnTheStartSign": 913,
+      "hopsOfTenMore": 0,
+      "hopsOfTenLess": 0,
+      "hopsOfHundredMore": 0,
+      "hopsOfHundredLess": 0,
+      "frogIsOnItsStart": true,
+      "landingNumbersWritten": "none yet",
+      "landingNumbersUnderTheLine": "written",
+      "numbersUnderTheHundreds": "shown"
+     },
+     "proofScene": {
+      "numberOnTheStartSign": 913,
+      "hopsOfTenMore": 0,
+      "hopsOfTenLess": 0,
+      "hopsOfHundredMore": 0,
+      "hopsOfHundredLess": 1,
+      "frogIsOnItsStart": false,
+      "landingNumbersWritten": "813",
+      "landingNumbersUnderTheLine": "written",
+      "numbersUnderTheHundreds": "shown"
+     },
+     "missScene": {
+      "numberOnTheStartSign": 913,
+      "hopsOfTenMore": 0,
+      "hopsOfTenLess": 1,
+      "hopsOfHundredMore": 0,
+      "hopsOfHundredLess": 0,
+      "frogIsOnItsStart": false,
+      "landingNumbersWritten": "903",
+      "landingNumbersUnderTheLine": "written",
+      "numbersUnderTheHundreds": "shown"
+     },
+     "spoken": {
+      "answer": 813,
+      "misrules": [
+       {
+        "says": 903,
+        "because": "changed the tens digit instead of the hundreds digit"
+       },
+       {
+        "says": 912,
+        "because": "changed the ones digit"
+       }
+      ]
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 1.3,
+      "reasons": [
+       "the task runs backwards or is newly arranged +1.3"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

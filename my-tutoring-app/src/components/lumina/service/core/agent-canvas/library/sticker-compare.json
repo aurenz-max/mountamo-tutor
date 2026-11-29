@@ -1,0 +1,790 @@
+{
+ "id": "sticker-compare",
+ "title": "Sticker Strips",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "count"
+  ],
+  "mechanism": "more than as a gap between two amounts",
+  "summary": "The learner sticks one child's row of stickers beside the other child's row so that one has a given number more, which shows they can find the bigger amount, and then the smaller amount, in a \"more than\" compare story within 10."
+ },
+ "practice": {
+  "bloom": "apply",
+  "knows": "adding and taking away within 10, and that \"3 more than\" means the same amount and 3 extra"
+ },
+ "request": {
+  "topic": "Compare stories with the bigger or the smaller amount unknown",
+  "grade": "grade 1",
+  "objective": "Solve compare stories with the bigger or the smaller amount unknown (Ben has 5, Mia has 3 more than Ben; Mia has 7, that is 3 more than Ben has)."
+ },
+ "source": "// Sticker compare (1.OA.A.1, compare stories with the bigger or the smaller amount unknown). Two sticker strips, one\n// above the other and lined up at the left: Ben's on top, Mia's below. Mia always has more. find 'bigger': Ben's\n// stickers are drawn and the child sticks Mia's. find 'smaller': Mia's are drawn and the child sticks Ben's. The known\n// strip can be inside an envelope with its number on it, so the child cannot match one to one. The \"more\" amount is\n// only in the story: no gap is printed and nothing changes when the rows fit the story.\nfunction Display({ params, lumina }) {\n  const find = params.find === 'smaller' ? 'smaller' : 'bigger';\n  const known = Number(params.known) || 4;\n  const more = Number(params.more) || 2;\n  const hidden = params.hide === 'known';\n  const PLACES = 12;\n  const [made, setMade] = useState(0);\n  const answer = find === 'bigger' ? known + more : known - more;\n\n  useEffect(() => {\n    const misrules = (find === 'bigger'\n      ? [\n        { says: more, because: 'gave the \"more\" number as Mia\\'s stickers' },\n        { says: known - more, because: 'took the \"more\" number away from Ben\\'s stickers' },\n      ]\n      : [\n        { says: known + more, because: 'added because the story says more' },\n        { says: more, because: 'gave the \"more\" number as Ben\\'s stickers' },\n      ]).filter((m, k, all) => m.says !== answer && m.says > 0 && all.findIndex(o => o.says === m.says) === k);\n    lumina.answer(answer, misrules);\n  }, []);\n\n  useEffect(() => {\n    lumina.goal(made === answer);\n    const fixed = hidden ? 'in an envelope that says ' + known : known;\n    lumina.scene(find === 'bigger'\n      ? { bensStickers: fixed, stickersTheChildPutOnMiasStrip: made, emptyPlacesOnMiasStrip: PLACES - made }\n      : { miasStickers: fixed, stickersTheChildPutOnBensStrip: made, emptyPlacesOnBensStrip: PLACES - made });\n  }, [made]);\n\n  const add = () => setMade(n => Math.min(n + 1, PLACES));\n  const take = () => setMade(n => Math.max(0, n - 1));\n\n  // Stickers in fives, with a wider gap after each fifth. Both strips start at the same x so they can be matched.\n  const sx = i => 96 + i * 46 + Math.floor(i / 5) * 10;\n  const ROW = { ben: 92, mia: 212 };\n  const COLOR = { ben: '#22d3ee', mia: '#fbbf24' };\n\n  const sticker = (x, y, color) => (\n    <g>\n      <circle cx={x} cy={y} r=\"22\" fill={color} fillOpacity=\"0.18\" stroke={color} strokeWidth=\"2.5\" />\n      <text x={x} y={y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\">⭐</text>\n    </g>\n  );\n\n  const strip = (who, face, name) => {\n    const y = ROW[who], color = COLOR[who];\n    const mine = (who === 'mia') === (find === 'bigger');\n    return (\n      <g>\n        <text x=\"36\" y={y - 8} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"32\">{face}</text>\n        <text x=\"36\" y={y + 26} textAnchor=\"middle\" fontSize=\"16\" fontWeight=\"700\" fill=\"#e2e8f0\">{name}</text>\n        {!mine && hidden ? (\n          <g>\n            <rect x=\"70\" y={y - 34} width=\"250\" height=\"68\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#78350f\" strokeWidth=\"2\" />\n            <polyline points={'70,' + (y - 34) + ' 195,' + (y + 4) + ' 320,' + (y - 34)} fill=\"none\" stroke=\"#78350f\" strokeWidth=\"2\" />\n            <text x=\"150\" y={y + 14} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\" fontWeight=\"800\" fill=\"#451a03\">{known}</text>\n            <text x=\"222\" y={y + 15} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#78350f\">stickers</text>\n          </g>\n        ) : (\n          <g>\n            <rect x=\"68\" y={y - 32} width=\"584\" height=\"64\" rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n            {Array.from({ length: PLACES }, (_, i) => {\n              const x = sx(i);\n              if (!mine) return i < known ? <g key={i}>{sticker(x, y, color)}</g> : null;\n              const full = i < made;\n              return (\n                <g key={i} id={full ? 'sticker-' + i : 'place-' + i} onPointerDown={full ? take : add} style={{ cursor: 'pointer' }}>\n                  <rect x={x - 23} y={y - 30} width=\"46\" height=\"60\" fill=\"#000\" fillOpacity=\"0\" />\n                  {full ? sticker(x, y, color) : <circle cx={x} cy={y} r=\"20\" fill=\"none\" stroke=\"#64748b\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />}\n                </g>\n              );\n            })}\n          </g>\n        )}\n      </g>\n    );\n  };\n\n  return (\n    <Panel title=\"Sticker Strips\" caption=\"Tap a place to put a sticker there. Tap a sticker to take it off.\">\n      <svg viewBox=\"0 0 680 290\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"290\" fill=\"#0f172a\" />\n        {strip('ben', '🧒', 'Ben')}\n        {strip('mia', '👧', 'Mia')}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "find": "bigger",
+    "known": 5,
+    "more": 3,
+    "hide": "none"
+   },
+   "ask": "Ben has 5 stickers. Mia has 3 more than Ben. How many stickers does Mia have?",
+   "goal": "8 stickers are on Mia's strip: as many as Ben and 3 more. Ben's 5 are drawn above.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#place-0"
+    },
+    {
+     "do": "click",
+     "target": "#place-1"
+    },
+    {
+     "do": "click",
+     "target": "#place-2"
+    },
+    {
+     "do": "click",
+     "target": "#place-3"
+    },
+    {
+     "do": "click",
+     "target": "#place-4"
+    },
+    {
+     "do": "click",
+     "target": "#place-5"
+    },
+    {
+     "do": "click",
+     "target": "#place-6"
+    },
+    {
+     "do": "click",
+     "target": "#place-7"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#place-0"
+    },
+    {
+     "do": "click",
+     "target": "#place-1"
+    },
+    {
+     "do": "click",
+     "target": "#place-2"
+    }
+   ],
+   "scene": {
+    "bensStickers": 5,
+    "stickersTheChildPutOnMiasStrip": 0,
+    "emptyPlacesOnMiasStrip": 12
+   },
+   "proofScene": {
+    "bensStickers": 5,
+    "stickersTheChildPutOnMiasStrip": 8,
+    "emptyPlacesOnMiasStrip": 4
+   },
+   "missScene": {
+    "bensStickers": 5,
+    "stickersTheChildPutOnMiasStrip": 3,
+    "emptyPlacesOnMiasStrip": 9
+   },
+   "spoken": {
+    "answer": 8,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "gave the \"more\" number as Mia's stickers"
+     },
+     {
+      "says": 2,
+      "because": "took the \"more\" number away from Ben's stickers"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.9,
+    "reasons": [
+     "8 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "find": "bigger",
+    "known": 7,
+    "more": 2,
+    "hide": "known"
+   },
+   "ask": "Ben has 7 stickers. Mia has 2 more than Ben. How many stickers does Mia have?",
+   "goal": "9 stickers are on Mia's strip. Ben's are in an envelope that says 7, so the child counts on from 7.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#place-0"
+    },
+    {
+     "do": "click",
+     "target": "#place-1"
+    },
+    {
+     "do": "click",
+     "target": "#place-2"
+    },
+    {
+     "do": "click",
+     "target": "#place-3"
+    },
+    {
+     "do": "click",
+     "target": "#place-4"
+    },
+    {
+     "do": "click",
+     "target": "#place-5"
+    },
+    {
+     "do": "click",
+     "target": "#place-6",
+     "shot": "as-many-as-ben"
+    },
+    {
+     "do": "click",
+     "target": "#place-7"
+    },
+    {
+     "do": "click",
+     "target": "#place-8"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#place-0"
+    },
+    {
+     "do": "click",
+     "target": "#place-1"
+    }
+   ],
+   "scene": {
+    "bensStickers": "in an envelope that says 7",
+    "stickersTheChildPutOnMiasStrip": 0,
+    "emptyPlacesOnMiasStrip": 12
+   },
+   "proofScene": {
+    "bensStickers": "in an envelope that says 7",
+    "stickersTheChildPutOnMiasStrip": 9,
+    "emptyPlacesOnMiasStrip": 3
+   },
+   "missScene": {
+    "bensStickers": "in an envelope that says 7",
+    "stickersTheChildPutOnMiasStrip": 2,
+    "emptyPlacesOnMiasStrip": 10
+   },
+   "spoken": {
+    "answer": 9,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "gave the \"more\" number as Mia's stickers"
+     },
+     {
+      "says": 5,
+      "because": "took the \"more\" number away from Ben's stickers"
+     }
+    ]
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.1,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "9 actions to build the answer +0.9"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner gives Mia 2 stickers, or starts counting from one",
+     "says": "I took Ben's stickers out of the envelope. Give Mia as many as Ben first.",
+     "params": {
+      "find": "bigger",
+      "known": 7,
+      "more": 2,
+      "hide": "none"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#place-0"
+      },
+      {
+       "do": "click",
+       "target": "#place-1"
+      },
+      {
+       "do": "click",
+       "target": "#place-2"
+      },
+      {
+       "do": "click",
+       "target": "#place-3"
+      },
+      {
+       "do": "click",
+       "target": "#place-4"
+      },
+      {
+       "do": "click",
+       "target": "#place-5"
+      },
+      {
+       "do": "click",
+       "target": "#place-6",
+       "shot": "as-many-as-ben"
+      },
+      {
+       "do": "click",
+       "target": "#place-7"
+      },
+      {
+       "do": "click",
+       "target": "#place-8"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#place-0"
+      },
+      {
+       "do": "click",
+       "target": "#place-1"
+      }
+     ],
+     "scene": {
+      "bensStickers": 7,
+      "stickersTheChildPutOnMiasStrip": 0,
+      "emptyPlacesOnMiasStrip": 12
+     },
+     "proofScene": {
+      "bensStickers": 7,
+      "stickersTheChildPutOnMiasStrip": 9,
+      "emptyPlacesOnMiasStrip": 3
+     },
+     "missScene": {
+      "bensStickers": 7,
+      "stickersTheChildPutOnMiasStrip": 2,
+      "emptyPlacesOnMiasStrip": 10
+     },
+     "spoken": {
+      "answer": 9,
+      "misrules": [
+       {
+        "says": 2,
+        "because": "gave the \"more\" number as Mia's stickers"
+       },
+       {
+        "says": 5,
+        "because": "took the \"more\" number away from Ben's stickers"
+       }
+      ]
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 2.1,
+      "reasons": [
+       "part of the structure is drawn +0.6",
+       "the case looks different from the taught one +0.6",
+       "9 actions to build the answer +0.9"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "find": "smaller",
+    "known": 7,
+    "more": 3,
+    "hide": "none"
+   },
+   "ask": "Mia has 7 stickers. That is 3 more than Ben has. How many stickers does Ben have?",
+   "goal": "4 stickers are on Ben's strip: Mia's 7 are 3 more than 4. The unknown is now the smaller amount, and the story still says \"more\".",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#place-0"
+    },
+    {
+     "do": "click",
+     "target": "#place-1"
+    },
+    {
+     "do": "click",
+     "target": "#place-2"
+    },
+    {
+     "do": "click",
+     "target": "#place-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#place-0"
+    },
+    {
+     "do": "click",
+     "target": "#place-1"
+    },
+    {
+     "do": "click",
+     "target": "#place-2"
+    },
+    {
+     "do": "click",
+     "target": "#place-3"
+    },
+    {
+     "do": "click",
+     "target": "#place-4"
+    },
+    {
+     "do": "click",
+     "target": "#place-5"
+    },
+    {
+     "do": "click",
+     "target": "#place-6"
+    },
+    {
+     "do": "click",
+     "target": "#place-7"
+    },
+    {
+     "do": "click",
+     "target": "#place-8"
+    },
+    {
+     "do": "click",
+     "target": "#place-9"
+    }
+   ],
+   "scene": {
+    "miasStickers": 7,
+    "stickersTheChildPutOnBensStrip": 0,
+    "emptyPlacesOnBensStrip": 12
+   },
+   "proofScene": {
+    "miasStickers": 7,
+    "stickersTheChildPutOnBensStrip": 4,
+    "emptyPlacesOnBensStrip": 8
+   },
+   "missScene": {
+    "miasStickers": 7,
+    "stickersTheChildPutOnBensStrip": 10,
+    "emptyPlacesOnBensStrip": 2
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "added because the story says more"
+     },
+     {
+      "says": 3,
+      "because": "gave the \"more\" number as Ben's stickers"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.45,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "find": "smaller",
+    "known": 9,
+    "more": 2,
+    "hide": "known"
+   },
+   "ask": "Mia has 9 stickers. That is 2 more than Ben has. How many stickers does Ben have?",
+   "goal": "7 stickers are on Ben's strip. Mia's are in an envelope that says 9.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#place-0"
+    },
+    {
+     "do": "click",
+     "target": "#place-1"
+    },
+    {
+     "do": "click",
+     "target": "#place-2"
+    },
+    {
+     "do": "click",
+     "target": "#place-3"
+    },
+    {
+     "do": "click",
+     "target": "#place-4",
+     "shot": "first-five"
+    },
+    {
+     "do": "click",
+     "target": "#place-5"
+    },
+    {
+     "do": "click",
+     "target": "#place-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#place-0"
+    },
+    {
+     "do": "click",
+     "target": "#place-1"
+    },
+    {
+     "do": "click",
+     "target": "#place-2"
+    },
+    {
+     "do": "click",
+     "target": "#place-3"
+    },
+    {
+     "do": "click",
+     "target": "#place-4"
+    },
+    {
+     "do": "click",
+     "target": "#place-5"
+    },
+    {
+     "do": "click",
+     "target": "#place-6"
+    },
+    {
+     "do": "click",
+     "target": "#place-7"
+    },
+    {
+     "do": "click",
+     "target": "#place-8"
+    },
+    {
+     "do": "click",
+     "target": "#place-9"
+    },
+    {
+     "do": "click",
+     "target": "#place-10"
+    }
+   ],
+   "scene": {
+    "miasStickers": "in an envelope that says 9",
+    "stickersTheChildPutOnBensStrip": 0,
+    "emptyPlacesOnBensStrip": 12
+   },
+   "proofScene": {
+    "miasStickers": "in an envelope that says 9",
+    "stickersTheChildPutOnBensStrip": 7,
+    "emptyPlacesOnBensStrip": 5
+   },
+   "missScene": {
+    "miasStickers": "in an envelope that says 9",
+    "stickersTheChildPutOnBensStrip": 11,
+    "emptyPlacesOnBensStrip": 1
+   },
+   "spoken": {
+    "answer": 7,
+    "misrules": [
+     {
+      "says": 11,
+      "because": "added because the story says more"
+     },
+     {
+      "says": 2,
+      "because": "gave the \"more\" number as Ben's stickers"
+     }
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 3.1,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1",
+     "7 actions to build the answer +0.9"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner gives Ben 11 or 2 stickers, or guesses",
+     "says": "I took Mia's stickers out of the envelope. Mia has more, so Ben's row is the shorter one.",
+     "params": {
+      "find": "smaller",
+      "known": 9,
+      "more": 2,
+      "hide": "none"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#place-0"
+      },
+      {
+       "do": "click",
+       "target": "#place-1"
+      },
+      {
+       "do": "click",
+       "target": "#place-2"
+      },
+      {
+       "do": "click",
+       "target": "#place-3"
+      },
+      {
+       "do": "click",
+       "target": "#place-4",
+       "shot": "first-five"
+      },
+      {
+       "do": "click",
+       "target": "#place-5"
+      },
+      {
+       "do": "click",
+       "target": "#place-6"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#place-0"
+      },
+      {
+       "do": "click",
+       "target": "#place-1"
+      },
+      {
+       "do": "click",
+       "target": "#place-2"
+      },
+      {
+       "do": "click",
+       "target": "#place-3"
+      },
+      {
+       "do": "click",
+       "target": "#place-4"
+      },
+      {
+       "do": "click",
+       "target": "#place-5"
+      },
+      {
+       "do": "click",
+       "target": "#place-6"
+      },
+      {
+       "do": "click",
+       "target": "#place-7"
+      },
+      {
+       "do": "click",
+       "target": "#place-8"
+      },
+      {
+       "do": "click",
+       "target": "#place-9"
+      },
+      {
+       "do": "click",
+       "target": "#place-10"
+      }
+     ],
+     "scene": {
+      "miasStickers": 9,
+      "stickersTheChildPutOnBensStrip": 0,
+      "emptyPlacesOnBensStrip": 12
+     },
+     "proofScene": {
+      "miasStickers": 9,
+      "stickersTheChildPutOnBensStrip": 7,
+      "emptyPlacesOnBensStrip": 5
+     },
+     "missScene": {
+      "miasStickers": 9,
+      "stickersTheChildPutOnBensStrip": 11,
+      "emptyPlacesOnBensStrip": 1
+     },
+     "spoken": {
+      "answer": 7,
+      "misrules": [
+       {
+        "says": 11,
+        "because": "added because the story says more"
+       },
+       {
+        "says": 2,
+        "because": "gave the \"more\" number as Ben's stickers"
+       }
+      ]
+     },
+     "difficulty": {
+      "band": "hard",
+      "score": 3.1,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "a neighbouring rule fits the screen +1",
+       "7 actions to build the answer +0.9"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the open envelope did not help",
+     "says": "Here is a smaller sticker story, with no envelope.",
+     "params": {
+      "find": "smaller",
+      "known": 6,
+      "more": 2,
+      "hide": "none"
+     },
+     "ask": "Mia has 6 stickers. That is 2 more than Ben has. How many stickers does Ben have?",
+     "goal": "4 stickers are on Ben's strip.",
+     "proof": [
+      {
+       "do": "click",
+       "target": "#place-0"
+      },
+      {
+       "do": "click",
+       "target": "#place-1"
+      },
+      {
+       "do": "click",
+       "target": "#place-2"
+      },
+      {
+       "do": "click",
+       "target": "#place-3"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#place-0"
+      },
+      {
+       "do": "click",
+       "target": "#place-1"
+      },
+      {
+       "do": "click",
+       "target": "#place-2"
+      },
+      {
+       "do": "click",
+       "target": "#place-3"
+      },
+      {
+       "do": "click",
+       "target": "#place-4"
+      },
+      {
+       "do": "click",
+       "target": "#place-5"
+      },
+      {
+       "do": "click",
+       "target": "#place-6"
+      },
+      {
+       "do": "click",
+       "target": "#place-7"
+      }
+     ],
+     "scene": {
+      "miasStickers": 6,
+      "stickersTheChildPutOnBensStrip": 0,
+      "emptyPlacesOnBensStrip": 12
+     },
+     "proofScene": {
+      "miasStickers": 6,
+      "stickersTheChildPutOnBensStrip": 4,
+      "emptyPlacesOnBensStrip": 8
+     },
+     "missScene": {
+      "miasStickers": 6,
+      "stickersTheChildPutOnBensStrip": 8,
+      "emptyPlacesOnBensStrip": 4
+     },
+     "spoken": {
+      "answer": 4,
+      "misrules": [
+       {
+        "says": 8,
+        "because": "added because the story says more"
+       },
+       {
+        "says": 2,
+        "because": "gave the \"more\" number as Ben's stickers"
+       }
+      ]
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 1.45,
+      "reasons": [
+       "a neighbouring rule fits the screen +1",
+       "4 actions to build the answer +0.45"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

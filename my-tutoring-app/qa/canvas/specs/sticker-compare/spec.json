@@ -1,0 +1,419 @@
+{
+  "id": "sticker-compare",
+  "title": "Sticker Strips",
+  "request": {
+    "topic": "Compare stories with the bigger or the smaller amount unknown",
+    "grade": "grade 1",
+    "objective": "Solve compare stories with the bigger or the smaller amount unknown (Ben has 5, Mia has 3 more than Ben; Mia has 7, that is 3 more than Ben has)."
+  },
+  "program": "program.tsx",
+  "practice": {
+    "bloom": "apply",
+    "knows": "adding and taking away within 10, and that \"3 more than\" means the same amount and 3 extra"
+  },
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "count"
+    ],
+    "mechanism": "more than as a gap between two amounts",
+    "summary": "The learner sticks one child's row of stickers beside the other child's row so that one has a given number more, which shows they can find the bigger amount, and then the smaller amount, in a \"more than\" compare story within 10."
+  },
+  "polish": [
+    "Written by Claude Code (no model call). CANVAS_SUBSTITUTION_QUEUE CS-42: the sticker-compare studio plan rebuilt as a canvas. The plan drew one star per row and put Ben, \"more\" and Mia in three number cards with a \"rows match the story\" line; here every sticker is drawn on two strips lined up at the left, and the gap is only in the story.",
+    "The child builds the unknown row. With both strips open the child can match one to one and see the extra stickers stick out; the known strip in an envelope with its number takes that away.",
+    "Session arc from the plan: bigger unknown with Ben's stickers drawn; bigger unknown with Ben's in an envelope (count on); smaller unknown with Mia's drawn (the story still says \"more\"); smaller unknown with Mia's in an envelope. Each problem has a said answer.",
+    "Misrules are computed: the \"more\" number given as the amount, the numbers taken away (bigger unknown), the numbers added because the story says more (smaller unknown).",
+    "Avoided from the bus-stop judge: no answer is 5 or 10 (strips are in fives), each strip has 12 places and every wrong build is under 12, no answer equals its \"more\" number, each problem adds one thing, the only numeral is on the envelope in that child's row, stickers are radius 22.",
+    "Near: match-up (K, which group has more by pairing), bus-stop and snack-jar (change stories). This one compares two amounts that both stay."
+  ],
+  "problems": [
+    {
+      "params": {
+        "find": "bigger",
+        "known": 5,
+        "more": 3,
+        "hide": "none"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Ben has 5 stickers. Mia has 3 more than Ben. How many stickers does Mia have?",
+      "goal": "8 stickers are on Mia's strip: as many as Ben and 3 more. Ben's 5 are drawn above.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-4"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        },
+        {
+          "do": "click",
+          "target": "#place-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-2"
+        }
+      ],
+      "missIdea": "gives Mia only the \"more\" number, 3 stickers"
+    },
+    {
+      "params": {
+        "find": "bigger",
+        "known": 7,
+        "more": 2,
+        "hide": "known"
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Ben has 7 stickers. Mia has 2 more than Ben. How many stickers does Mia have?",
+      "goal": "9 stickers are on Mia's strip. Ben's are in an envelope that says 7, so the child counts on from 7.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-4"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#place-6",
+          "shot": "as-many-as-ben"
+        },
+        {
+          "do": "click",
+          "target": "#place-7"
+        },
+        {
+          "do": "click",
+          "target": "#place-8"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        }
+      ],
+      "missIdea": "gives Mia only the \"more\" number, 2 stickers",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner gives Mia 2 stickers, or starts counting from one",
+          "says": "I took Ben's stickers out of the envelope. Give Mia as many as Ben first.",
+          "params": {
+            "hide": "none"
+          }
+        }
+      ]
+    },
+    {
+      "params": {
+        "find": "smaller",
+        "known": 7,
+        "more": 3,
+        "hide": "none"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Mia has 7 stickers. That is 3 more than Ben has. How many stickers does Ben have?",
+      "goal": "4 stickers are on Ben's strip: Mia's 7 are 3 more than 4. The unknown is now the smaller amount, and the story still says \"more\".",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-4"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        },
+        {
+          "do": "click",
+          "target": "#place-7"
+        },
+        {
+          "do": "click",
+          "target": "#place-8"
+        },
+        {
+          "do": "click",
+          "target": "#place-9"
+        }
+      ],
+      "missIdea": "adds because the story says more, so Ben gets 10"
+    },
+    {
+      "params": {
+        "find": "smaller",
+        "known": 9,
+        "more": 2,
+        "hide": "known"
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Mia has 9 stickers. That is 2 more than Ben has. How many stickers does Ben have?",
+      "goal": "7 stickers are on Ben's strip. Mia's are in an envelope that says 9.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-4",
+          "shot": "first-five"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-4"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        },
+        {
+          "do": "click",
+          "target": "#place-7"
+        },
+        {
+          "do": "click",
+          "target": "#place-8"
+        },
+        {
+          "do": "click",
+          "target": "#place-9"
+        },
+        {
+          "do": "click",
+          "target": "#place-10"
+        }
+      ],
+      "missIdea": "adds because the story says more, so Ben gets 11",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner gives Ben 11 or 2 stickers, or guesses",
+          "says": "I took Mia's stickers out of the envelope. Mia has more, so Ben's row is the shorter one.",
+          "params": {
+            "hide": "none"
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the open envelope did not help",
+          "says": "Here is a smaller sticker story, with no envelope.",
+          "params": {
+            "find": "smaller",
+            "known": 6,
+            "more": 2,
+            "hide": "none"
+          },
+          "demand": {
+            "support": "shown",
+            "case": "tempting"
+          },
+          "ask": "Mia has 6 stickers. That is 2 more than Ben has. How many stickers does Ben have?",
+          "goal": "4 stickers are on Ben's strip.",
+          "proof": [
+            {
+              "do": "click",
+              "target": "#place-0"
+            },
+            {
+              "do": "click",
+              "target": "#place-1"
+            },
+            {
+              "do": "click",
+              "target": "#place-2"
+            },
+            {
+              "do": "click",
+              "target": "#place-3"
+            }
+          ],
+          "miss": [
+            {
+              "do": "click",
+              "target": "#place-0"
+            },
+            {
+              "do": "click",
+              "target": "#place-1"
+            },
+            {
+              "do": "click",
+              "target": "#place-2"
+            },
+            {
+              "do": "click",
+              "target": "#place-3"
+            },
+            {
+              "do": "click",
+              "target": "#place-4"
+            },
+            {
+              "do": "click",
+              "target": "#place-5"
+            },
+            {
+              "do": "click",
+              "target": "#place-6"
+            },
+            {
+              "do": "click",
+              "target": "#place-7"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

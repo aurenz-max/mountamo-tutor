@@ -1,0 +1,350 @@
+{
+  "id": "snack-jar",
+  "title": "Snack Jar",
+  "request": {
+    "topic": "Take-from stories with the amount taken or the start unknown",
+    "grade": "grade 1",
+    "objective": "Find the amount taken away in a take-from story where the start and the result are known (7 crackers, some get eaten, 4 are left), then find a missing start."
+  },
+  "program": "program.tsx",
+  "practice": {
+    "bloom": "apply",
+    "knows": "adding and taking away within 10, and counting on and back from a number"
+  },
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "the amount taken between a start and what is left",
+    "summary": "The learner takes crackers out of a jar until it holds the number a note says are left, which shows they can find the missing amount taken away, and then fills a jar to find the missing start, in a take-from story within 10."
+  },
+  "polish": [
+    "Written by Claude Code (no model call). CANVAS_SUBSTITUTION_QUEUE CS-41: the snack-jar studio plan rebuilt as a canvas. The plan drew three crackers and put the start, the eaten and the note in three number cards with a \"matches the note\" line; here every cracker is drawn and counted and nothing says whether the jar matches.",
+    "The only numerals are on things that carry one: the note stuck on the jar (\"4 left\") and the paper label of a wrapped jar (\"10 crackers\").",
+    "Amount taken unknown: the child taps crackers out of the jar onto the plate. Start unknown: the plate has one dark spot per cracker that gets eaten, the child fills the jar the way it was at the start, and Eat runs the story so the child can count what is left against the note. Check judges the jar the child filled, whether or not Eat was tapped.",
+    "Session arc from the plan: set up with every cracker drawn; the jar wrapped in its label (count back from the number); the start unknown with Eat; the start unknown with no Eat. Each problem has a said answer, so the child can say it before building it.",
+    "Misrules are computed: the note's number given as the answer, the two numbers added (amount taken unknown), and the two numbers taken away (start unknown).",
+    "Avoided from the bus-stop judge: no answer and no \"left\" amount is 5 or 10 (rows are in fives), the jar and the 15 places are larger than every wrong build, each problem adds one thing, the note is on the jar it counts, crackers are radius 22.",
+    "Every problem stays within 10, so the wrapper and the missing start are each the only new thing. The jar has 15 places and the params allow teen starts; none is in the spec yet.",
+    "Judge round 1, 11-28: the plate's spots for the eaten crackers were dashed circles like the jar's places but could not be tapped; they are now dark filled spots, so only the jar reads as a place to put a cracker. A tap on the jar after Eat now puts the crackers back and also adds or takes one. The whole jar, with its note, takes a tap on problems 1 and 2.",
+    "Near: bus-stop (add-to, change and start unknown), party-chairs (missing part of a whole). This one is a take-from story."
+  ],
+  "problems": [
+    {
+      "params": {
+        "find": "eaten",
+        "start": 7,
+        "left": 4,
+        "hide": "none"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "The jar has 7 crackers. Some get eaten. Then 4 are left. How many get eaten?",
+      "goal": "3 crackers are on the plate and 4 are left in the jar. Every cracker is drawn.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#jar"
+        },
+        {
+          "do": "click",
+          "target": "#jar"
+        },
+        {
+          "do": "click",
+          "target": "#jar"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#jar"
+        },
+        {
+          "do": "click",
+          "target": "#jar"
+        },
+        {
+          "do": "click",
+          "target": "#jar"
+        },
+        {
+          "do": "click",
+          "target": "#jar"
+        }
+      ],
+      "missIdea": "takes out as many crackers as the note says, so 4 are on the plate and 3 are left"
+    },
+    {
+      "params": {
+        "find": "eaten",
+        "start": 10,
+        "left": 6,
+        "hide": "jar"
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "The jar has 10 crackers. Some get eaten. Then 6 are left. How many get eaten?",
+      "goal": "4 crackers are on the plate. The jar is wrapped in its label, which says 10, so the child counts back from 10 (or up from 6).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#jar"
+        },
+        {
+          "do": "click",
+          "target": "#jar"
+        },
+        {
+          "do": "click",
+          "target": "#jar"
+        },
+        {
+          "do": "click",
+          "target": "#jar"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#jar"
+        },
+        {
+          "do": "click",
+          "target": "#jar"
+        },
+        {
+          "do": "click",
+          "target": "#jar"
+        },
+        {
+          "do": "click",
+          "target": "#jar"
+        },
+        {
+          "do": "click",
+          "target": "#jar"
+        },
+        {
+          "do": "click",
+          "target": "#jar"
+        }
+      ],
+      "missIdea": "takes out as many crackers as the note says",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner takes out 6 crackers, or loses count",
+          "says": "I took the paper off the jar. Watch how many are left as each cracker comes out.",
+          "params": {
+            "hide": "none"
+          }
+        }
+      ]
+    },
+    {
+      "params": {
+        "find": "start",
+        "eaten": 2,
+        "left": 4,
+        "eat": true
+      },
+      "demand": {
+        "support": "shown",
+        "case": "reversed"
+      },
+      "ask": "2 crackers get eaten. Then 4 are left. How many were in the jar at the start?",
+      "goal": "6 crackers are put in the jar: when 2 are eaten, 4 are left. The unknown is now the start. Eat runs the story; the goal reads the jar the child filled.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-4"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#eat",
+          "shot": "eaten"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#eat",
+          "shot": "eaten"
+        }
+      ],
+      "missIdea": "fills the jar with the note's number, the crackers that are left"
+    },
+    {
+      "params": {
+        "find": "start",
+        "eaten": 3,
+        "left": 6,
+        "eat": false
+      },
+      "demand": {
+        "support": "none",
+        "case": "reversed"
+      },
+      "ask": "3 crackers get eaten. Then 6 are left. How many were in the jar at the start?",
+      "goal": "9 crackers are put in the jar. There is no Eat button, so the child puts the eaten crackers together with the ones left.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-4",
+          "shot": "first-five"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        },
+        {
+          "do": "click",
+          "target": "#place-7"
+        },
+        {
+          "do": "click",
+          "target": "#place-8"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-2"
+        }
+      ],
+      "missIdea": "puts in only as many crackers as the plate has places, the ones that get eaten",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner fills the jar with 6 or 3 crackers, or guesses",
+          "says": "Here is an Eat button. Fill the jar, tap Eat, and count what is left.",
+          "params": {
+            "eat": true
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the Eat button did not help",
+          "says": "Here is a smaller jar story, with the Eat button.",
+          "params": {
+            "find": "start",
+            "eaten": 1,
+            "left": 3,
+            "eat": true
+          },
+          "demand": {
+            "support": "shown",
+            "case": "reversed"
+          },
+          "ask": "1 cracker gets eaten. Then 3 are left. How many were in the jar at the start?",
+          "goal": "4 crackers are put in the jar.",
+          "proof": [
+            {
+              "do": "click",
+              "target": "#place-0"
+            },
+            {
+              "do": "click",
+              "target": "#place-1"
+            },
+            {
+              "do": "click",
+              "target": "#place-2"
+            },
+            {
+              "do": "click",
+              "target": "#place-3"
+            }
+          ],
+          "miss": [
+            {
+              "do": "click",
+              "target": "#place-0"
+            },
+            {
+              "do": "click",
+              "target": "#place-1"
+            },
+            {
+              "do": "click",
+              "target": "#place-2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
