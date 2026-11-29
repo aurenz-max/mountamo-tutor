@@ -14,7 +14,7 @@ import type { AgentCanvasData } from '../../../primitives/visual-primitives/core
 import { canvasLesson, pickProblems, type CanvasProblem } from './canvasLesson';
 import type { CanvasBand } from '../../agent-kit/canvas/canvasPractice';
 import { CANVAS_LIBRARY, type CanvasLibraryEntry } from './library';
-import { canvasLine, findCanvas } from './canvasCandidates';
+import { canvasLine, findCanvas, gradesFor } from './canvasCandidates';
 
 /** A lesson shows at most this many problems of one canvas, in the spec's order (its progression). A canvas with more
  *  shows the run nearest the asked difficulty band, when its problems carry a computed difficulty. */
@@ -22,17 +22,24 @@ const MAX_PROBLEMS = 5;
 /** The most items a canvas lesson holds (`validateAgentCanvasData`). */
 const MAX_ITEMS = 6;
 
+/** The most ids a response enum holds. Past this the id is free text and code checks it against the pool. */
+const MAX_ENUM = 60;
+
 interface LibraryCanvas { id: string; title: string; source: string; problems: CanvasProblem[] }
 
 const gradeWords = (g?: string) => (!g ? 'elementary' : g.toUpperCase() === 'K' ? 'Kindergarten' : /^\d+$/.test(g) ? `grade ${g}` : g);
 
 /** The library canvas that teaches this objective, or null. The model reads the objective; code only offers what exists. */
-export async function pickCanvas(ask: { topic: string; grade: string; objective: string }, library: readonly CanvasLibraryEntry[] = CANVAS_LIBRARY): Promise<CanvasLibraryEntry | null> {
+export async function pickCanvas(ask: { topic: string; grade: string; objective: string }, all: readonly CanvasLibraryEntry[] = CANVAS_LIBRARY): Promise<CanvasLibraryEntry | null> {
+  // Code filters by grade, as the manifest path does (canvasCandidates.ts). An enum of the whole library (137 ids on
+  // 11-28) is refused by the API as a schema with too much branching, so every unplaced serve failed.
+  const at = gradesFor(ask.grade, ask.grade);
+  const library = at ? all.filter(c => c.grades.some(g => at.includes(g.toUpperCase()))) : all;
   if (!library.length) return null;
   const schema: Schema = {
     type: Type.OBJECT,
     properties: {
-      canvas: { type: Type.STRING, enum: [...library.map(c => c.id), 'none'], description: 'The id of the canvas that teaches this objective, or none.' },
+      canvas: { type: Type.STRING, ...(library.length <= MAX_ENUM ? { enum: [...library.map(c => c.id), 'none'] } : {}), description: 'The id of the canvas that teaches this objective, or none.' },
       why: { type: Type.STRING, description: 'One sentence.' },
     },
     required: ['canvas', 'why'],
