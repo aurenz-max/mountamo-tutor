@@ -22,14 +22,15 @@
    "One empty knot at the end of a red-blue string",
    "One empty knot in the middle",
    "Two empty knots that are not side by side",
-   "A three-bead repeat (red, blue, green) with a gap where both neighbours are the same colour as in another place on the string"
+   "The first knot is empty, and one more"
   ],
   "miss": "Threads the same colour as the bead just before the gap, or the colour there are most of in the bowl.",
   "goal": "Every knot holds the colour the repeating part in params puts at that position.",
   "homes": "K patterns: copy an AB pattern; identify missing elements within AB patterns.",
   "nearest": "pattern-builder (native), picture-chain (canvas)",
   "size": "S",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M14 50 q106 30 212 0' stroke='#94a3b8'/><circle cx='30' cy='58' r='10' fill='#ef4444' stroke='none'/><circle cx='56' cy='58' r='10' fill='#3b82f6' stroke='none'/><circle cx='82' cy='58' r='10' fill='#ef4444' stroke='none'/><circle cx='108' cy='58' r='10' stroke='#e2e8f0' stroke-dasharray='4 3'/><circle cx='134' cy='58' r='10' fill='#ef4444' stroke='none'/><circle cx='160' cy='58' r='10' fill='#3b82f6' stroke='none'/><circle cx='186' cy='58' r='10' stroke='#e2e8f0' stroke-dasharray='4 3'/><circle cx='212' cy='58' r='10' fill='#3b82f6' stroke='none'/><path d='M40 112 q80 44 160 0z' fill='#334155' stroke='#94a3b8'/><circle cx='84' cy='124' r='9' fill='#ef4444' stroke='none'/><circle cx='106' cy='124' r='9' fill='#3b82f6' stroke='none'/><circle cx='128' cy='124' r='9' fill='#22c55e' stroke='none'/><circle cx='150' cy='124' r='9' fill='#ef4444' stroke='none'/><circle cx='96' cy='138' r='9' fill='#3b82f6' stroke='none'/><circle cx='118' cy='138' r='9' fill='#ef4444' stroke='none'/><circle cx='140' cy='138' r='9' fill='#22c55e' stroke='none'/><circle cx='128' cy='124' r='12' stroke='#38bdf8'/><path d='M124 110 l-12 -34' stroke='#38bdf8' stroke-dasharray='3 3'/></svg>"
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M14 50 q106 30 212 0' stroke='#94a3b8'/><circle cx='30' cy='58' r='10' fill='#ef4444' stroke='none'/><circle cx='56' cy='58' r='10' fill='#3b82f6' stroke='none'/><circle cx='82' cy='58' r='10' fill='#ef4444' stroke='none'/><circle cx='108' cy='58' r='10' stroke='#e2e8f0' stroke-dasharray='4 3'/><circle cx='134' cy='58' r='10' fill='#ef4444' stroke='none'/><circle cx='160' cy='58' r='10' fill='#3b82f6' stroke='none'/><circle cx='186' cy='58' r='10' stroke='#e2e8f0' stroke-dasharray='4 3'/><circle cx='212' cy='58' r='10' fill='#3b82f6' stroke='none'/><path d='M40 112 q80 44 160 0z' fill='#334155' stroke='#94a3b8'/><circle cx='84' cy='124' r='9' fill='#ef4444' stroke='none'/><circle cx='106' cy='124' r='9' fill='#3b82f6' stroke='none'/><circle cx='128' cy='124' r='9' fill='#22c55e' stroke='none'/><circle cx='150' cy='124' r='9' fill='#ef4444' stroke='none'/><circle cx='96' cy='138' r='9' fill='#3b82f6' stroke='none'/><circle cx='118' cy='138' r='9' fill='#ef4444' stroke='none'/><circle cx='140' cy='138' r='9' fill='#22c55e' stroke='none'/><circle cx='128' cy='124' r='12' stroke='#38bdf8'/><path d='M124 110 l-12 -34' stroke='#38bdf8' stroke-dasharray='3 3'/></svg>",
+  "built": "Built 11-28: the string is never pulled tight (that would show the verdict); the three-colour repeat was cut (the covered subskills are AB patterns) and the last problem takes away the first bead instead."
  },
  {
   "lane": "curriculum",
@@ -49,18 +50,18 @@
   "hands": "Three frames in a row. The first and last hold pictures (a whole egg and a fried egg; a seed in soil and a flower; a bare table and a set table). The middle frame is empty. A tray holds four cards from the same event at other moments. The child drags one into the middle and presses play: the three frames run as a short film.",
   "draws": "Nearest is time-sequencer (native: put three cards in order) and what-happens-next items in knowledge-check. Ordering three given cards can be done by spotting the first and last. Here those are fixed and the tray holds cards that belong to the same event but come before the start or after the end, so the child has to reason from both sides.",
   "ladder": [
-   "The middle card shows the first picture half changed (the egg cracked into a pan)",
-   "Two tray cards are from this event: one is the middle, one comes after the last frame",
-   "The first and last frames look alike and only the middle shows what happened (a full glass, an empty glass: it was drunk, not spilled, because the table is dry)",
-   "Two empty frames between the first and the last",
-   "The last frame is empty instead of the middle"
+   "One tray card is from this event: the first picture half changed (an egg hatching)",
+   "Two tray cards are from this event: one is the middle, one comes after the last frame (seed, shoot, tree; a log)",
+   "Every tray card is from this event: one before the start, the middle, one after the end (baking a cake)",
+   "Two empty frames between the first and the last (egg to rooster)"
   ],
   "miss": "Chooses the card that looks most like the last frame, which is a step that comes after it.",
   "goal": "The card in each empty frame is the one whose step index in params lies at that position between the fixed frames.",
   "homes": "K patterns and sequences: identify the missing middle step in a familiar 3-step sequence.",
   "nearest": "time-sequencer (native), picture-chain (canvas), my-day-strip (hopper)",
   "size": "S",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><g fill='#1e293b' stroke='#94a3b8'><rect x='10' y='20' width='66' height='76' rx='5'/><rect x='164' y='20' width='66' height='76' rx='5'/></g><rect x='87' y='20' width='66' height='76' rx='5' stroke='#e2e8f0' stroke-dasharray='5 4'/><ellipse cx='43' cy='58' rx='14' ry='18' fill='#fef3c7' stroke='none'/><ellipse cx='197' cy='62' rx='24' ry='14' fill='#f8fafc' stroke='none'/><circle cx='197' cy='62' r='8' fill='#facc15' stroke='none'/><path d='M78 58 h7 M155 58 h7' stroke='#94a3b8'/><g fill='#334155' stroke='none'><rect x='8' y='116' width='50' height='38' rx='5'/><rect x='66' y='116' width='50' height='38' rx='5'/><rect x='124' y='116' width='50' height='38' rx='5'/><rect x='182' y='116' width='50' height='38' rx='5'/></g><path d='M22 144 h26 M48 144 l8 -6' stroke='#38bdf8'/><ellipse cx='35' cy='134' rx='9' ry='4' stroke='#38bdf8'/><path d='M76 128 l8 8 l-6 2 l8 8' stroke='#38bdf8'/><ellipse cx='150' cy='136' rx='14' ry='8' stroke='#38bdf8'/><path d='M196 140 h24 M200 132 v8 M216 132 v8' stroke='#38bdf8'/></svg>"
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><g fill='#1e293b' stroke='#94a3b8'><rect x='10' y='20' width='66' height='76' rx='5'/><rect x='164' y='20' width='66' height='76' rx='5'/></g><rect x='87' y='20' width='66' height='76' rx='5' stroke='#e2e8f0' stroke-dasharray='5 4'/><ellipse cx='43' cy='58' rx='14' ry='18' fill='#fef3c7' stroke='none'/><ellipse cx='197' cy='62' rx='24' ry='14' fill='#f8fafc' stroke='none'/><circle cx='197' cy='62' r='8' fill='#facc15' stroke='none'/><path d='M78 58 h7 M155 58 h7' stroke='#94a3b8'/><g fill='#334155' stroke='none'><rect x='8' y='116' width='50' height='38' rx='5'/><rect x='66' y='116' width='50' height='38' rx='5'/><rect x='124' y='116' width='50' height='38' rx='5'/><rect x='182' y='116' width='50' height='38' rx='5'/></g><path d='M22 144 h26 M48 144 l8 -6' stroke='#38bdf8'/><ellipse cx='35' cy='134' rx='9' ry='4' stroke='#38bdf8'/><path d='M76 128 l8 8 l-6 2 l8 8' stroke='#38bdf8'/><ellipse cx='150' cy='136' rx='14' ry='8' stroke='#38bdf8'/><path d='M196 140 h24 M200 132 v8 M216 132 v8' stroke='#38bdf8'/></svg>",
+  "built": "Built 11-28: no play button (the film would show the verdict); the look-alike first and last frames (full glass, empty glass) and the empty last frame were cut for K."
  },
  {
   "lane": "curriculum",

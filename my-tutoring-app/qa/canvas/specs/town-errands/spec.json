@@ -1,0 +1,394 @@
+{
+  "id": "town-errands",
+  "title": "Town Errands",
+  "request": {
+    "topic": "Public buildings in a town and finding them on a map",
+    "grade": "kindergarten",
+    "objective": "Know which public building does a job (post office, library, town hall) and find it on a simple map, first by its picture and then by a symbol and a key. (SS001-03-B)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-social-studies-K-1.json entry town-errands",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Age fit (K): the walker dragged along the roads and the door tap were cut. Keeping a finger on a road is an aiming task, not the objective, so the child carries the errand card straight to the building. The two-errands-without-repeating-a-road step was cut for the same reason.",
+    "Five buildings on every map (post office, library, town hall, a shop, a house), so a guess is one in five. Problems 3 and 4 draw them as plain blocks with a shape, and a key at the side shows what each shape is.",
+    "The last problem has an errand a public building does not do (bread to buy), which goes to the shop. Marking which buildings belong to everyone was cut.",
+    "Check wants each errand on the building that does that job. A card on a building looks the same right or wrong.",
+    "Misses: the letter taken to the library (both are paper); the book taken to the shop; the key ignored and two errands swapped; the old key carried over to the new map (book on the triangle, letter on the diamond).",
+    "Eval heal 11-28 (judge): the problem 1 ask said \"Where in town does it go?\", and a letter does go to a house in the end; it now asks where Sam takes it. The bread is a baguette (the loaf read as a parcel when small).",
+    "Shown only: the answer is a placement."
+  ],
+  "problems": [
+    {
+      "params": {
+        "key": false,
+        "buildings": [
+          {
+            "id": "library",
+            "kind": "library",
+            "pic": "📚",
+            "name": "the library",
+            "shape": "circle"
+          },
+          {
+            "id": "house",
+            "kind": "house",
+            "pic": "🏠",
+            "name": "a house",
+            "shape": "triangle"
+          },
+          {
+            "id": "post",
+            "kind": "post",
+            "pic": "📮",
+            "name": "the post office",
+            "shape": "square"
+          },
+          {
+            "id": "hall",
+            "kind": "hall",
+            "pic": "🏛️",
+            "name": "the town hall",
+            "shape": "star"
+          },
+          {
+            "id": "shop",
+            "kind": "shop",
+            "pic": "🏪",
+            "name": "a shop",
+            "shape": "diamond"
+          }
+        ],
+        "errands": [
+          {
+            "id": "letter",
+            "pic": "✉️",
+            "name": "a letter to send",
+            "goes": "post"
+          }
+        ]
+      },
+      "ask": "Sam has a letter to send. Where does Sam take it?",
+      "goal": "The letter is on the post office.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#errand-letter",
+          "to": "#bldg-post"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#errand-letter",
+          "to": "#bldg-library"
+        }
+      ]
+    },
+    {
+      "params": {
+        "key": false,
+        "buildings": [
+          {
+            "id": "hall",
+            "kind": "hall",
+            "pic": "🏛️",
+            "name": "the town hall",
+            "shape": "circle"
+          },
+          {
+            "id": "post",
+            "kind": "post",
+            "pic": "📮",
+            "name": "the post office",
+            "shape": "triangle"
+          },
+          {
+            "id": "shop",
+            "kind": "shop",
+            "pic": "🏪",
+            "name": "a shop",
+            "shape": "square"
+          },
+          {
+            "id": "library",
+            "kind": "library",
+            "pic": "📚",
+            "name": "the library",
+            "shape": "star"
+          },
+          {
+            "id": "house",
+            "kind": "house",
+            "pic": "🏠",
+            "name": "a house",
+            "shape": "diamond"
+          }
+        ],
+        "errands": [
+          {
+            "id": "mayor",
+            "pic": "🙋",
+            "name": "a question for the mayor",
+            "goes": "hall"
+          },
+          {
+            "id": "letter",
+            "pic": "✉️",
+            "name": "a letter to send",
+            "goes": "post"
+          },
+          {
+            "id": "book",
+            "pic": "📕",
+            "name": "a book to give back",
+            "goes": "library"
+          }
+        ]
+      },
+      "ask": "Three jobs today: a letter to send, a book to give back, a question for the mayor.",
+      "goal": "Letter on the post office, book on the library, question on the town hall.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#errand-letter",
+          "to": "#bldg-post"
+        },
+        {
+          "do": "drag",
+          "target": "#errand-book",
+          "to": "#bldg-library"
+        },
+        {
+          "do": "drag",
+          "target": "#errand-mayor",
+          "to": "#bldg-hall"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#errand-letter",
+          "to": "#bldg-post"
+        },
+        {
+          "do": "drag",
+          "target": "#errand-book",
+          "to": "#bldg-shop"
+        },
+        {
+          "do": "drag",
+          "target": "#errand-mayor",
+          "to": "#bldg-hall"
+        }
+      ]
+    },
+    {
+      "params": {
+        "key": true,
+        "buildings": [
+          {
+            "id": "shop",
+            "kind": "shop",
+            "pic": "🏪",
+            "name": "a shop",
+            "shape": "circle"
+          },
+          {
+            "id": "library",
+            "kind": "library",
+            "pic": "📚",
+            "name": "the library",
+            "shape": "triangle"
+          },
+          {
+            "id": "house",
+            "kind": "house",
+            "pic": "🏠",
+            "name": "a house",
+            "shape": "square"
+          },
+          {
+            "id": "hall",
+            "kind": "hall",
+            "pic": "🏛️",
+            "name": "the town hall",
+            "shape": "star"
+          },
+          {
+            "id": "post",
+            "kind": "post",
+            "pic": "📮",
+            "name": "the post office",
+            "shape": "diamond"
+          }
+        ],
+        "errands": [
+          {
+            "id": "book",
+            "pic": "📕",
+            "name": "a book to give back",
+            "goes": "library"
+          },
+          {
+            "id": "letter",
+            "pic": "✉️",
+            "name": "a letter to send",
+            "goes": "post"
+          },
+          {
+            "id": "mayor",
+            "pic": "🙋",
+            "name": "a question for the mayor",
+            "goes": "hall"
+          }
+        ]
+      },
+      "ask": "This map uses shapes. The key shows what each shape is. Do all three jobs.",
+      "goal": "Book on the triangle (library), letter on the diamond (post office), question on the star (town hall).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#errand-book",
+          "to": "#bldg-library"
+        },
+        {
+          "do": "drag",
+          "target": "#errand-letter",
+          "to": "#bldg-post"
+        },
+        {
+          "do": "drag",
+          "target": "#errand-mayor",
+          "to": "#bldg-hall"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#errand-book",
+          "to": "#bldg-post"
+        },
+        {
+          "do": "drag",
+          "target": "#errand-letter",
+          "to": "#bldg-library"
+        },
+        {
+          "do": "drag",
+          "target": "#errand-mayor",
+          "to": "#bldg-hall"
+        }
+      ]
+    },
+    {
+      "params": {
+        "key": true,
+        "buildings": [
+          {
+            "id": "post",
+            "kind": "post",
+            "pic": "📮",
+            "name": "the post office",
+            "shape": "star"
+          },
+          {
+            "id": "hall",
+            "kind": "hall",
+            "pic": "🏛️",
+            "name": "the town hall",
+            "shape": "circle"
+          },
+          {
+            "id": "library",
+            "kind": "library",
+            "pic": "📚",
+            "name": "the library",
+            "shape": "diamond"
+          },
+          {
+            "id": "house",
+            "kind": "house",
+            "pic": "🏠",
+            "name": "a house",
+            "shape": "square"
+          },
+          {
+            "id": "shop",
+            "kind": "shop",
+            "pic": "🏪",
+            "name": "a shop",
+            "shape": "triangle"
+          }
+        ],
+        "errands": [
+          {
+            "id": "bread",
+            "pic": "🥖",
+            "name": "bread to buy",
+            "goes": "shop"
+          },
+          {
+            "id": "letter",
+            "pic": "✉️",
+            "name": "a letter to send",
+            "goes": "post"
+          },
+          {
+            "id": "book",
+            "pic": "📕",
+            "name": "a book to give back",
+            "goes": "library"
+          }
+        ]
+      },
+      "ask": "New map, new key. Bread to buy, a letter to send, a book to give back.",
+      "goal": "Bread on the triangle (shop), letter on the star (post office), book on the diamond (library).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#errand-bread",
+          "to": "#bldg-shop"
+        },
+        {
+          "do": "drag",
+          "target": "#errand-letter",
+          "to": "#bldg-post"
+        },
+        {
+          "do": "drag",
+          "target": "#errand-book",
+          "to": "#bldg-library"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#errand-bread",
+          "to": "#bldg-shop"
+        },
+        {
+          "do": "drag",
+          "target": "#errand-book",
+          "to": "#bldg-shop"
+        },
+        {
+          "do": "drag",
+          "target": "#errand-letter",
+          "to": "#bldg-library"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "place"
+    ],
+    "mechanism": "public buildings each do one job",
+    "summary": "The learner carries errands (a letter to send, a book to give back, a question for the mayor) to the post office, library or town hall on a town map, first by picture and then by a symbol and a key, which shows identifying and locating public buildings in the community."
+  }
+}

@@ -1,0 +1,549 @@
+{
+  "id": "tool-run",
+  "title": "Tool Run",
+  "request": {
+    "topic": "Community helpers: where they work and the tools they use",
+    "grade": "kindergarten",
+    "objective": "Match each community helper to the place they work and to the tool for the job, reading the place from what is in it. (SS001-05-C, SS002-02-D, SS001-04-B)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-social-studies-K-1.json entry tool-run",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "No place lights up or starts working when it is right: that would be a verdict before Check.",
+    "Age fit (K): the two matchings are met one at a time before they are met together. Problem 1 is helpers to places with no tools; problem 2 has the helpers already at work and only tools to give; problems 3 and 4 need both. Three places per problem, one tool per helper. The two-tools step and the need card (who-helps covers it) were cut, and the mail carrier with no building became a farmer in a field and a builder on a site.",
+    "Places carry no name: a bakery is bread and cakes, a clinic is a bed and bandages. A tool goes to the place, beside the helper, so every drag has the same kind of target.",
+    "Check wants each place to hold the helper who works there and a tool that helper uses. The ladder suits two helpers; the goal accepts it with either, and only one way round leaves every place with a usable tool.",
+    "Misses: the doctor and the baker swapped (both in white); the fishing rod given to the baker (fish is food); the bucket taken to the fire engine as water, which leaves the farmer the extinguisher; the one ladder given to the builder, which leaves the firefighter a hammer.",
+    "Shown only: the answer is a placement.",
+    "Eval heal 11-28 (judge): problem 3 marked a tractor at the garage wrong, and a mechanic does fix tractors. The farmer tool is now a milk bucket and the spare tool is a bowl. Problem 1 has a spare helper and problem 3 a spare tool, so the last drag is not forced. The clinic shows a syringe and bandages (a bed read as a bedroom) and the garage a toolbox (the oil drum was not recognisable). Helper pictures are larger.",
+    "Eval heal 11-28 (blind play and judge, round 2): on problem 3 the spare bowl made bucket-to-the-fire-engine plus bowl-to-the-cows a fair-looking answer. The spare is now a fishing rod, which fits nowhere. Problem 4 has a spare wrench so its last drag is not forced.",
+    "Eval heal 11-28 (judge, round 3): the spare wrench on problem 4 was a fair tool for the builder and Check refused it; the spare is now a mixing bowl, which fits no place there. The problem 1 ask says one helper has no place."
+  ],
+  "problems": [
+    {
+      "params": {
+        "places": [
+          {
+            "id": "bakery",
+            "inside": [
+              "🥖",
+              "🧁"
+            ],
+            "name": "bread and cakes",
+            "helper": "baker"
+          },
+          {
+            "id": "fire",
+            "inside": [
+              "🚒"
+            ],
+            "name": "a fire engine",
+            "helper": "fire"
+          },
+          {
+            "id": "clinic",
+            "inside": [
+              "💉",
+              "🩹"
+            ],
+            "name": "a syringe and bandages",
+            "helper": "doctor"
+          }
+        ],
+        "helpers": [
+          {
+            "id": "doctor",
+            "pic": "👩‍⚕️",
+            "name": "the doctor"
+          },
+          {
+            "id": "baker",
+            "pic": "👩‍🍳",
+            "name": "the baker"
+          },
+          {
+            "id": "fire",
+            "pic": "👨‍🚒",
+            "name": "the firefighter"
+          },
+          {
+            "id": "mech",
+            "pic": "🧑‍🔧",
+            "name": "the mechanic"
+          }
+        ],
+        "tools": []
+      },
+      "ask": "The helpers are going to work. Put them where they work. One has no place today.",
+      "goal": "The baker is with the bread, the firefighter with the fire engine and the doctor with the bandages; the mechanic stays on the tray.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#helper-doctor",
+          "to": "#hspot-clinic"
+        },
+        {
+          "do": "drag",
+          "target": "#helper-baker",
+          "to": "#hspot-bakery"
+        },
+        {
+          "do": "drag",
+          "target": "#helper-fire",
+          "to": "#hspot-fire"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#helper-doctor",
+          "to": "#hspot-bakery"
+        },
+        {
+          "do": "drag",
+          "target": "#helper-baker",
+          "to": "#hspot-clinic"
+        },
+        {
+          "do": "drag",
+          "target": "#helper-fire",
+          "to": "#hspot-fire"
+        }
+      ]
+    },
+    {
+      "params": {
+        "places": [
+          {
+            "id": "clinic",
+            "inside": [
+              "💉",
+              "🩹"
+            ],
+            "name": "a syringe and bandages",
+            "helper": "doctor",
+            "has": "doctor"
+          },
+          {
+            "id": "garage",
+            "inside": [
+              "🚗",
+              "🧰"
+            ],
+            "name": "a car and a toolbox",
+            "helper": "mech",
+            "has": "mech"
+          },
+          {
+            "id": "bakery",
+            "inside": [
+              "🥖",
+              "🧁"
+            ],
+            "name": "bread and cakes",
+            "helper": "baker",
+            "has": "baker"
+          }
+        ],
+        "helpers": [
+          {
+            "id": "doctor",
+            "pic": "👩‍⚕️",
+            "name": "the doctor"
+          },
+          {
+            "id": "mech",
+            "pic": "🧑‍🔧",
+            "name": "the mechanic"
+          },
+          {
+            "id": "baker",
+            "pic": "👩‍🍳",
+            "name": "the baker"
+          }
+        ],
+        "tools": [
+          {
+            "id": "wrench",
+            "pic": "🔧",
+            "name": "a wrench",
+            "for": [
+              "mech"
+            ]
+          },
+          {
+            "id": "bowl",
+            "pic": "🥣",
+            "name": "a mixing bowl",
+            "for": [
+              "baker"
+            ]
+          },
+          {
+            "id": "rod",
+            "pic": "🎣",
+            "name": "a fishing rod",
+            "for": []
+          },
+          {
+            "id": "scope",
+            "pic": "🩺",
+            "name": "a stethoscope",
+            "for": [
+              "doctor"
+            ]
+          }
+        ]
+      },
+      "ask": "Everyone is at work. Give each helper the tool for the job.",
+      "goal": "The stethoscope is at the clinic, the wrench at the garage and the bowl at the bakery.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tool-scope",
+          "to": "#tspot-clinic"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-wrench",
+          "to": "#tspot-garage"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-bowl",
+          "to": "#tspot-bakery"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tool-scope",
+          "to": "#tspot-clinic"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-wrench",
+          "to": "#tspot-garage"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-rod",
+          "to": "#tspot-bakery"
+        }
+      ]
+    },
+    {
+      "params": {
+        "places": [
+          {
+            "id": "fire",
+            "inside": [
+              "🚒"
+            ],
+            "name": "a fire engine",
+            "helper": "fire"
+          },
+          {
+            "id": "field",
+            "inside": [
+              "🐄",
+              "🌾"
+            ],
+            "name": "cows and wheat",
+            "outdoor": true,
+            "helper": "farmer"
+          },
+          {
+            "id": "garage",
+            "inside": [
+              "🚗",
+              "🧰"
+            ],
+            "name": "a car and a toolbox",
+            "helper": "mech"
+          }
+        ],
+        "helpers": [
+          {
+            "id": "farmer",
+            "pic": "👨‍🌾",
+            "name": "the farmer"
+          },
+          {
+            "id": "mech",
+            "pic": "🧑‍🔧",
+            "name": "the mechanic"
+          },
+          {
+            "id": "fire",
+            "pic": "👨‍🚒",
+            "name": "the firefighter"
+          }
+        ],
+        "tools": [
+          {
+            "id": "ext",
+            "pic": "🧯",
+            "name": "a fire extinguisher",
+            "for": [
+              "fire"
+            ]
+          },
+          {
+            "id": "rod",
+            "pic": "🎣",
+            "name": "a fishing rod",
+            "for": []
+          },
+          {
+            "id": "bucket",
+            "pic": "🪣",
+            "name": "a milk bucket",
+            "for": [
+              "farmer"
+            ]
+          },
+          {
+            "id": "wrench",
+            "pic": "🔧",
+            "name": "a wrench",
+            "for": [
+              "mech"
+            ]
+          }
+        ]
+      },
+      "ask": "New day. Get each place ready: its helper, and the tool for the job.",
+      "goal": "Firefighter and extinguisher at the fire engine, farmer and milk bucket in the field, mechanic and wrench at the garage; the fishing rod stays on the tray.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#helper-fire",
+          "to": "#hspot-fire"
+        },
+        {
+          "do": "drag",
+          "target": "#helper-farmer",
+          "to": "#hspot-field"
+        },
+        {
+          "do": "drag",
+          "target": "#helper-mech",
+          "to": "#hspot-garage",
+          "shot": "helpers"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-ext",
+          "to": "#tspot-fire"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-bucket",
+          "to": "#tspot-field"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-wrench",
+          "to": "#tspot-garage"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#helper-fire",
+          "to": "#hspot-fire"
+        },
+        {
+          "do": "drag",
+          "target": "#helper-farmer",
+          "to": "#hspot-field"
+        },
+        {
+          "do": "drag",
+          "target": "#helper-mech",
+          "to": "#hspot-garage"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-bucket",
+          "to": "#tspot-fire"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-wrench",
+          "to": "#tspot-garage"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-ext",
+          "to": "#tspot-field"
+        }
+      ]
+    },
+    {
+      "params": {
+        "places": [
+          {
+            "id": "site",
+            "inside": [
+              "🧱",
+              "🏗️"
+            ],
+            "name": "bricks and a crane",
+            "outdoor": true,
+            "helper": "builder"
+          },
+          {
+            "id": "fire",
+            "inside": [
+              "🚒"
+            ],
+            "name": "a fire engine",
+            "helper": "fire"
+          },
+          {
+            "id": "clinic",
+            "inside": [
+              "💉",
+              "🩹"
+            ],
+            "name": "a syringe and bandages",
+            "helper": "doctor"
+          }
+        ],
+        "helpers": [
+          {
+            "id": "fire",
+            "pic": "👨‍🚒",
+            "name": "the firefighter"
+          },
+          {
+            "id": "doctor",
+            "pic": "👩‍⚕️",
+            "name": "the doctor"
+          },
+          {
+            "id": "builder",
+            "pic": "👷",
+            "name": "the builder"
+          }
+        ],
+        "tools": [
+          {
+            "id": "ladder",
+            "pic": "🪜",
+            "name": "a ladder",
+            "for": [
+              "fire",
+              "builder"
+            ]
+          },
+          {
+            "id": "hammer",
+            "pic": "🔨",
+            "name": "a hammer",
+            "for": [
+              "builder"
+            ]
+          },
+          {
+            "id": "scope",
+            "pic": "🩺",
+            "name": "a stethoscope",
+            "for": [
+              "doctor"
+            ]
+          },
+          {
+            "id": "bowl",
+            "pic": "🥣",
+            "name": "a mixing bowl",
+            "for": [
+              "baker"
+            ]
+          }
+        ]
+      },
+      "ask": "There is only one ladder today. Get every place ready for work.",
+      "goal": "The ladder is with the firefighter, the hammer with the builder and the stethoscope with the doctor. The bowl stays on the tray.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#helper-builder",
+          "to": "#hspot-site"
+        },
+        {
+          "do": "drag",
+          "target": "#helper-fire",
+          "to": "#hspot-fire"
+        },
+        {
+          "do": "drag",
+          "target": "#helper-doctor",
+          "to": "#hspot-clinic",
+          "shot": "helpers"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-ladder",
+          "to": "#tspot-fire"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-hammer",
+          "to": "#tspot-site"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-scope",
+          "to": "#tspot-clinic"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#helper-builder",
+          "to": "#hspot-site"
+        },
+        {
+          "do": "drag",
+          "target": "#helper-fire",
+          "to": "#hspot-fire"
+        },
+        {
+          "do": "drag",
+          "target": "#helper-doctor",
+          "to": "#hspot-clinic"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-ladder",
+          "to": "#tspot-site"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-hammer",
+          "to": "#tspot-fire"
+        },
+        {
+          "do": "drag",
+          "target": "#tool-scope",
+          "to": "#tspot-clinic"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a helper, a work place and a tool go together",
+    "summary": "The learner drags community helpers (baker, firefighter, doctor, mechanic, farmer, builder) to the places they work and gives each the tool for the job, which shows matching community helpers to their workplaces and tools."
+  }
+}

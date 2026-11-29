@@ -1,0 +1,408 @@
+{
+ "id": "e-on-the-end",
+ "title": "E on the End",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "final e changes the vowel and the word",
+  "summary": "The learner slides an e tile onto or off the end of three-letter words (pin and pine, cub and cube, kit and kite, cap and cape) so each word names the pictured thing, which shows telling short-vowel words from long-vowel words in print."
+ },
+ "request": {
+  "topic": "The e on the end: short and long vowel words",
+  "grade": "kindergarten",
+  "objective": "Tell a short-vowel word from its long-vowel partner in print: put an e on the end, take it off, or leave the word alone so it says the thing wanted (pin and pine, cub and cube, kit and kite, cap and cape). (LA001-03-C)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Two word rails. Each rail holds three letter tiles and one place after them for an e tile. A child beside the\n  // rail shows a picture of the thing they want. The learner slides an e on or off so each word says that thing.\n  // params.rails: [{ id, word (three letters), e (true: the e is on at the start),\n  //   short: { pic, name }, long: { pic, name } (what the word means without and with the e),\n  //   want: 'short' | 'long' (which one the child's bubble shows) }]\n  // params.window: true draws, above each word, the picture of the word as it is spelled now.\n  const rails = (Array.isArray(params.rails) ? params.rails : [\n    { id: 'a', word: 'pin', e: false, short: { pic: '📌', name: 'a pin' }, long: { pic: '🌲', name: 'a pine tree' }, want: 'long' },\n    { id: 'b', word: 'cub', e: false, short: { pic: '🐻', name: 'a bear cub' }, long: { pic: '🧊', name: 'an ice cube' }, want: 'short' },\n  ]).slice(0, 2);\n  const showWindow = params.window === true;\n\n  const [on, setOn] = useState(() => { const m = {}; rails.forEach(r => { m[r.id] = !!r.e; }); return m; });\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const goalMet = rails.every(r => on[r.id] === (r.want === 'long'));\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      rails: rails.map((r, i) => 'rail ' + (i + 1) + ': the tiles spell \"' + r.word + (on[r.id] ? 'e' : '') + '\"; the child beside it shows a picture of ' + (r.want === 'long' ? r.long : r.short).name\n        + (showWindow ? '; the window over the word shows ' + (on[r.id] ? r.long : r.short).name : '')),\n      tray: 'an e tile',\n    });\n  }, [on, goalMet]);\n\n  const W = 680, RH = 132, TRAY_Y = 14 + rails.length * (RH + 10), H = TRAY_Y + 86, T = 64;\n  const railY = i => 14 + i * (RH + 10);\n  const tileX = k => 150 + k * (T + 8);\n  const slot = i => ({ x: tileX(3), y: railY(i) + 34 });\n  const TRAY = { x: W / 2 - T / 2, y: TRAY_Y + 11 };\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (from, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ from, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), d = drag;\n    setDrag(null);\n    const i = rails.findIndex((_, k) => p.y >= railY(k) && p.y <= railY(k) + RH && p.x >= 130 && p.x <= 520);\n    const hit = i >= 0 ? rails[i].id : null;\n    setOn(m => { const n = { ...m }; if (d.from && d.from !== hit) n[d.from] = false; if (hit) n[hit] = true; return n; });\n  };\n\n  const drawing = (pic, x, y, size) => pic === 'cape'\n    ? <g transform={`translate(${x}, ${y}) scale(${size / 56})`}><path d=\"M -10 -24 Q 0 -16 10 -24 L 26 24 Q 0 14 -26 24 Z\" fill=\"#dc2626\" stroke=\"#7f1d1d\" strokeWidth=\"3\" /><path d=\"M -10 -24 Q 0 -30 10 -24\" fill=\"none\" stroke=\"#fde68a\" strokeWidth=\"4\" strokeLinecap=\"round\" /></g>\n    : <text x={x} y={y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={size} style={{ pointerEvents: 'none' }}>{pic}</text>;\n  const tile = (x, y, text, amber) => <g>\n    <rect x={x} y={y} width={T} height={T} rx=\"10\" fill={amber ? '#fde68a' : '#f8fafc'} stroke={amber ? '#ca8a04' : '#94a3b8'} strokeWidth=\"2.5\" />\n    <text x={x + T / 2} y={y + T / 2 + 3} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"40\" fontWeight=\"700\" fill=\"#0f172a\" style={{ pointerEvents: 'none' }}>{text}</text>\n  </g>;\n  const grabbable = (id, from, body) => <g key={id} id={id} style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(from, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>{body}</g>;\n\n  const railPic = (r, i) => {\n    const y = railY(i), s = slot(i), held = drag && drag.from === r.id, want = r.want === 'long' ? r.long : r.short, now = on[r.id] ? r.long : r.short;\n    return <g key={r.id}>\n      <rect id={'rail-' + r.id} x=\"16\" y={y} width={W - 32} height={RH} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n      {showWindow && <g id={'window-' + r.id}>\n        <rect x=\"30\" y={y + 20} width=\"96\" height=\"92\" rx=\"12\" fill=\"#0f172a\" stroke=\"#94a3b8\" strokeWidth=\"3\" />\n        {drawing(now.pic, 78, y + 66, 56)}\n      </g>}\n      <rect x=\"138\" y={y + 104} width=\"300\" height=\"8\" rx=\"4\" fill=\"#64748b\" />\n      {String(r.word).slice(0, 3).split('').map((c, k) => <g key={k}>{tile(tileX(k), y + 34, c)}</g>)}\n      <rect id={'slot-' + r.id} x={s.x} y={s.y} width={T} height={T} rx=\"10\" fill=\"none\" stroke=\"#fde68a\" strokeWidth=\"2.5\" strokeDasharray=\"7 6\" />\n      {on[r.id] && grabbable('e-on-' + r.id, r.id, held ? tile(drag.x - T / 2, drag.y - T / 2, 'e', true) : tile(s.x, s.y, 'e', true))}\n      <text x=\"618\" y={y + 92} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"50\">{i % 2 ? '👦' : '👧'}</text>\n      <path d={`M 596 ${y + 62} l -14 -12 l 18 2 Z`} fill=\"#f8fafc\" />\n      <rect x=\"486\" y={y + 8} width=\"104\" height=\"58\" rx=\"20\" fill=\"#f8fafc\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n      <g id={'want-' + r.id}>{drawing(want.pic, 538, y + 37, 44)}</g>\n    </g>;\n  };\n\n  return (\n    <Panel title=\"E on the End\" caption=\"Drag the e tile onto the end of a word. Drag it off to take it away.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {rails.map(railPic)}\n        <rect x={W / 2 - 90} y={TRAY_Y} width=\"180\" height=\"86\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {grabbable('tray-e', null, drag && !drag.from ? tile(drag.x - T / 2, drag.y - T / 2, 'e', true) : tile(TRAY.x, TRAY.y, 'e', true))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "window": true,
+    "rails": [
+     {
+      "id": "a",
+      "word": "pin",
+      "e": false,
+      "short": {
+       "pic": "📌",
+       "name": "a pin"
+      },
+      "long": {
+       "pic": "🌲",
+       "name": "a pine tree"
+      },
+      "want": "long"
+     },
+     {
+      "id": "b",
+      "word": "cub",
+      "e": false,
+      "short": {
+       "pic": "🐻",
+       "name": "a bear cub"
+      },
+      "long": {
+       "pic": "🧊",
+       "name": "an ice cube"
+      },
+      "want": "short"
+     }
+    ]
+   },
+   "ask": "Each child wants the thing in their bubble. Make each word say it.",
+   "goal": "The first rail reads pine and the second still reads cub.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tray-e",
+     "to": "#slot-a"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tray-e",
+     "to": "#slot-a"
+    },
+    {
+     "do": "drag",
+     "target": "#tray-e",
+     "to": "#slot-b"
+    }
+   ],
+   "scene": {
+    "rails": [
+     "rail 1: the tiles spell \"pin\"; the child beside it shows a picture of a pine tree; the window over the word shows a pin",
+     "rail 2: the tiles spell \"cub\"; the child beside it shows a picture of a bear cub; the window over the word shows a bear cub"
+    ],
+    "tray": "an e tile"
+   },
+   "proofScene": {
+    "rails": [
+     "rail 1: the tiles spell \"pine\"; the child beside it shows a picture of a pine tree; the window over the word shows a pine tree",
+     "rail 2: the tiles spell \"cub\"; the child beside it shows a picture of a bear cub; the window over the word shows a bear cub"
+    ],
+    "tray": "an e tile"
+   },
+   "missScene": {
+    "rails": [
+     "rail 1: the tiles spell \"pine\"; the child beside it shows a picture of a pine tree; the window over the word shows a pine tree",
+     "rail 2: the tiles spell \"cube\"; the child beside it shows a picture of a bear cub; the window over the word shows an ice cube"
+    ],
+    "tray": "an e tile"
+   }
+  },
+  {
+   "params": {
+    "window": true,
+    "rails": [
+     {
+      "id": "a",
+      "word": "kit",
+      "e": true,
+      "short": {
+       "pic": "🧰",
+       "name": "a tool kit"
+      },
+      "long": {
+       "pic": "🪁",
+       "name": "a kite"
+      },
+      "want": "short"
+     },
+     {
+      "id": "b",
+      "word": "cap",
+      "e": false,
+      "short": {
+       "pic": "🧢",
+       "name": "a cap"
+      },
+      "long": {
+       "pic": "cape",
+       "name": "a cape"
+      },
+      "want": "long"
+     }
+    ]
+   },
+   "ask": "Two new words. Make each word say what its child wants.",
+   "goal": "The first rail reads kit (the e taken off) and the second reads cape.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#e-on-a",
+     "to": "#tray-e"
+    },
+    {
+     "do": "drag",
+     "target": "#tray-e",
+     "to": "#slot-b"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#e-on-a",
+     "to": "#tray-e"
+    }
+   ],
+   "scene": {
+    "rails": [
+     "rail 1: the tiles spell \"kite\"; the child beside it shows a picture of a tool kit; the window over the word shows a kite",
+     "rail 2: the tiles spell \"cap\"; the child beside it shows a picture of a cape; the window over the word shows a cap"
+    ],
+    "tray": "an e tile"
+   },
+   "proofScene": {
+    "rails": [
+     "rail 1: the tiles spell \"kit\"; the child beside it shows a picture of a tool kit; the window over the word shows a tool kit",
+     "rail 2: the tiles spell \"cape\"; the child beside it shows a picture of a cape; the window over the word shows a cape"
+    ],
+    "tray": "an e tile"
+   },
+   "missScene": {
+    "rails": [
+     "rail 1: the tiles spell \"kit\"; the child beside it shows a picture of a tool kit; the window over the word shows a tool kit",
+     "rail 2: the tiles spell \"cap\"; the child beside it shows a picture of a cape; the window over the word shows a cap"
+    ],
+    "tray": "an e tile"
+   }
+  },
+  {
+   "params": {
+    "window": false,
+    "rails": [
+     {
+      "id": "a",
+      "word": "cub",
+      "e": false,
+      "short": {
+       "pic": "🐻",
+       "name": "a bear cub"
+      },
+      "long": {
+       "pic": "🧊",
+       "name": "an ice cube"
+      },
+      "want": "long"
+     },
+     {
+      "id": "b",
+      "word": "kit",
+      "e": false,
+      "short": {
+       "pic": "🧰",
+       "name": "a tool kit"
+      },
+      "long": {
+       "pic": "🪁",
+       "name": "a kite"
+      },
+      "want": "short"
+     }
+    ]
+   },
+   "ask": "The windows are gone. Read each word, and make it say what its child wants.",
+   "goal": "The first rail reads cube and the second still reads kit.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tray-e",
+     "to": "#slot-a"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tray-e",
+     "to": "#slot-a"
+    },
+    {
+     "do": "drag",
+     "target": "#tray-e",
+     "to": "#slot-b"
+    }
+   ],
+   "scene": {
+    "rails": [
+     "rail 1: the tiles spell \"cub\"; the child beside it shows a picture of an ice cube",
+     "rail 2: the tiles spell \"kit\"; the child beside it shows a picture of a tool kit"
+    ],
+    "tray": "an e tile"
+   },
+   "proofScene": {
+    "rails": [
+     "rail 1: the tiles spell \"cube\"; the child beside it shows a picture of an ice cube",
+     "rail 2: the tiles spell \"kit\"; the child beside it shows a picture of a tool kit"
+    ],
+    "tray": "an e tile"
+   },
+   "missScene": {
+    "rails": [
+     "rail 1: the tiles spell \"cube\"; the child beside it shows a picture of an ice cube",
+     "rail 2: the tiles spell \"kite\"; the child beside it shows a picture of a tool kit"
+    ],
+    "tray": "an e tile"
+   }
+  },
+  {
+   "params": {
+    "window": false,
+    "rails": [
+     {
+      "id": "a",
+      "word": "pin",
+      "e": true,
+      "short": {
+       "pic": "📌",
+       "name": "a pin"
+      },
+      "long": {
+       "pic": "🌲",
+       "name": "a pine tree"
+      },
+      "want": "long"
+     },
+     {
+      "id": "b",
+      "word": "cap",
+      "e": true,
+      "short": {
+       "pic": "🧢",
+       "name": "a cap"
+      },
+      "long": {
+       "pic": "cape",
+       "name": "a cape"
+      },
+      "want": "short"
+     }
+    ]
+   },
+   "ask": "Both words have an e now. Make each word say what its child wants.",
+   "goal": "The first rail still reads pine and the second reads cap.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#e-on-b",
+     "to": "#tray-e"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#e-on-a",
+     "to": "#tray-e"
+    },
+    {
+     "do": "drag",
+     "target": "#e-on-b",
+     "to": "#tray-e"
+    }
+   ],
+   "scene": {
+    "rails": [
+     "rail 1: the tiles spell \"pine\"; the child beside it shows a picture of a pine tree",
+     "rail 2: the tiles spell \"cape\"; the child beside it shows a picture of a cap"
+    ],
+    "tray": "an e tile"
+   },
+   "proofScene": {
+    "rails": [
+     "rail 1: the tiles spell \"pine\"; the child beside it shows a picture of a pine tree",
+     "rail 2: the tiles spell \"cap\"; the child beside it shows a picture of a cap"
+    ],
+    "tray": "an e tile"
+   },
+   "missScene": {
+    "rails": [
+     "rail 1: the tiles spell \"pin\"; the child beside it shows a picture of a pine tree",
+     "rail 2: the tiles spell \"cap\"; the child beside it shows a picture of a cap"
+    ],
+    "tray": "an e tile"
+   }
+  },
+  {
+   "params": {
+    "window": false,
+    "rails": [
+     {
+      "id": "a",
+      "word": "kit",
+      "e": false,
+      "short": {
+       "pic": "🧰",
+       "name": "a tool kit"
+      },
+      "long": {
+       "pic": "🪁",
+       "name": "a kite"
+      },
+      "want": "long"
+     },
+     {
+      "id": "b",
+      "word": "cub",
+      "e": true,
+      "short": {
+       "pic": "🐻",
+       "name": "a bear cub"
+      },
+      "long": {
+       "pic": "🧊",
+       "name": "an ice cube"
+      },
+      "want": "short"
+     }
+    ]
+   },
+   "ask": "Look at both bubbles. Make each word say what its child wants.",
+   "goal": "The first rail reads kite and the second reads cub.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tray-e",
+     "to": "#slot-a"
+    },
+    {
+     "do": "drag",
+     "target": "#e-on-b",
+     "to": "#tray-e"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tray-e",
+     "to": "#slot-a"
+    }
+   ],
+   "scene": {
+    "rails": [
+     "rail 1: the tiles spell \"kit\"; the child beside it shows a picture of a kite",
+     "rail 2: the tiles spell \"cube\"; the child beside it shows a picture of a bear cub"
+    ],
+    "tray": "an e tile"
+   },
+   "proofScene": {
+    "rails": [
+     "rail 1: the tiles spell \"kite\"; the child beside it shows a picture of a kite",
+     "rail 2: the tiles spell \"cub\"; the child beside it shows a picture of a bear cub"
+    ],
+    "tray": "an e tile"
+   },
+   "missScene": {
+    "rails": [
+     "rail 1: the tiles spell \"kite\"; the child beside it shows a picture of a kite",
+     "rail 2: the tiles spell \"cube\"; the child beside it shows a picture of a bear cub"
+    ],
+    "tray": "an e tile"
+   }
+  }
+ ]
+}

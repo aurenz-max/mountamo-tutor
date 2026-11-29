@@ -1,0 +1,422 @@
+{
+  "id": "what-is-a-zib",
+  "title": "Pim's Word",
+  "request": {
+    "topic": "Working out a word you do not know from the clues around it",
+    "grade": "kindergarten",
+    "objective": "Work out what an unknown (made-up) word names from picture-and-sentence clues that use it, using every clue and not only the first, and bring the thing it names. (LA005-02-A, LA005-02-H)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry what-is-a-zib",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The word is made up, so the only way to the thing is the clues. Each clue is a picture with the thing behind a question ring and one sentence that uses the word; the tutor reads the sentence for a non-reader (it is in the scene once the clue is opened, never before).",
+    "Check needs the thing that fits every clue. The fits flags are never drawn or in the scene. Opening clues is not judged: a child who knows from two clues may bring it.",
+    "Said answer: the name of the thing. Misrule on problems 2-4: the thing that fits the first clue only (stopped reading after one clue). Problem 1 has one clue and no misrule.",
+    "Age fit (K): the entry's step 4 (the word names an action) and step 5 (a clue about what the word is not) were cut; the ladder is one clue, two clues where the first leaves two things, three clues where the best fit to the first two is wrong, then six things where no single clue is enough.",
+    "Nothing reacts when a thing is brought: Pim does not smile and no clue lights up."
+  ],
+  "problems": [
+    {
+      "params": {
+        "word": "zib",
+        "clues": [
+          {
+            "pics": [
+              "🌧️",
+              "?",
+              "🙂"
+            ],
+            "says": "Rain falls. Pim is dry under the zib."
+          }
+        ],
+        "things": [
+          {
+            "id": "ball",
+            "pic": "⚽",
+            "name": "ball",
+            "fits": [
+              false
+            ]
+          },
+          {
+            "id": "umbrella",
+            "pic": "☂️",
+            "name": "umbrella",
+            "fits": [
+              true
+            ]
+          },
+          {
+            "id": "apple",
+            "pic": "🍎",
+            "name": "apple",
+            "fits": [
+              false
+            ]
+          }
+        ]
+      },
+      "ask": "Pim wants the zib. What is a zib? Find out and bring it to Pim.",
+      "goal": "The umbrella is with Pim.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#clue-1"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-umbrella",
+          "to": "#pim-hands"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-ball",
+          "to": "#pim-hands"
+        }
+      ]
+    },
+    {
+      "params": {
+        "word": "dax",
+        "clues": [
+          {
+            "pics": [
+              "❄️",
+              "?",
+              "🚪"
+            ],
+            "says": "It is cold. Pim puts on the dax to go out."
+          },
+          {
+            "pics": [
+              "?",
+              "🤖"
+            ],
+            "says": "The dax sits on top of Pim's head."
+          }
+        ],
+        "things": [
+          {
+            "id": "scarf",
+            "pic": "🧣",
+            "name": "scarf",
+            "fits": [
+              true,
+              false
+            ]
+          },
+          {
+            "id": "ball",
+            "pic": "⚽",
+            "name": "ball",
+            "fits": [
+              false,
+              false
+            ]
+          },
+          {
+            "id": "hat",
+            "pic": "🧢",
+            "name": "hat",
+            "fits": [
+              true,
+              true
+            ]
+          },
+          {
+            "id": "mittens",
+            "pic": "🧤",
+            "name": "mittens",
+            "fits": [
+              true,
+              false
+            ]
+          }
+        ]
+      },
+      "ask": "Pim wants the dax. What is a dax? Find out and bring it to Pim.",
+      "goal": "The hat is with Pim.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#clue-1"
+        },
+        {
+          "do": "click",
+          "target": "#clue-2",
+          "shot": "both-clues"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-hat",
+          "to": "#pim-hands"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#clue-1"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-scarf",
+          "to": "#pim-hands"
+        }
+      ]
+    },
+    {
+      "params": {
+        "word": "fep",
+        "clues": [
+          {
+            "pics": [
+              "?",
+              "🌊"
+            ],
+            "says": "The fep is on the water."
+          },
+          {
+            "pics": [
+              "?",
+              "💦"
+            ],
+            "says": "The fep swims and splashes."
+          },
+          {
+            "pics": [
+              "?",
+              "🪶"
+            ],
+            "says": "The fep has soft feathers."
+          }
+        ],
+        "things": [
+          {
+            "id": "boat",
+            "pic": "⛵",
+            "name": "boat",
+            "fits": [
+              true,
+              false,
+              false
+            ]
+          },
+          {
+            "id": "fish",
+            "pic": "🐟",
+            "name": "fish",
+            "fits": [
+              true,
+              true,
+              false
+            ]
+          },
+          {
+            "id": "hen",
+            "pic": "🐔",
+            "name": "hen",
+            "fits": [
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "id": "duck",
+            "pic": "🦆",
+            "name": "duck",
+            "fits": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "id": "cat",
+            "pic": "🐈",
+            "name": "cat",
+            "fits": [
+              false,
+              false,
+              false
+            ]
+          }
+        ]
+      },
+      "ask": "Pim wants the fep. What is a fep? Find out and bring it to Pim.",
+      "goal": "The duck is with Pim.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#clue-1"
+        },
+        {
+          "do": "click",
+          "target": "#clue-2"
+        },
+        {
+          "do": "click",
+          "target": "#clue-3",
+          "shot": "three-clues"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-duck",
+          "to": "#pim-hands"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#clue-1"
+        },
+        {
+          "do": "click",
+          "target": "#clue-2"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-fish",
+          "to": "#pim-hands"
+        }
+      ]
+    },
+    {
+      "params": {
+        "word": "mip",
+        "clues": [
+          {
+            "pics": [
+              "?",
+              "🛞"
+            ],
+            "says": "The mip rolls on wheels."
+          },
+          {
+            "pics": [
+              "?",
+              "🏫"
+            ],
+            "says": "Children ride the mip to school."
+          },
+          {
+            "pics": [
+              "🚗",
+              "?"
+            ],
+            "says": "The mip is much bigger than a car."
+          }
+        ],
+        "things": [
+          {
+            "id": "car",
+            "pic": "🚗",
+            "name": "car",
+            "fits": [
+              true,
+              true,
+              false
+            ]
+          },
+          {
+            "id": "boat",
+            "pic": "⛵",
+            "name": "boat",
+            "fits": [
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "id": "bike",
+            "pic": "🚲",
+            "name": "bike",
+            "fits": [
+              true,
+              true,
+              false
+            ]
+          },
+          {
+            "id": "bus",
+            "pic": "🚌",
+            "name": "bus",
+            "fits": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "id": "horse",
+            "pic": "🐎",
+            "name": "horse",
+            "fits": [
+              false,
+              false,
+              false
+            ]
+          },
+          {
+            "id": "truck",
+            "pic": "🚚",
+            "name": "truck",
+            "fits": [
+              true,
+              false,
+              true
+            ]
+          }
+        ]
+      },
+      "ask": "Pim wants the mip. What is a mip? Find out and bring it to Pim.",
+      "goal": "The bus is with Pim.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#clue-1"
+        },
+        {
+          "do": "click",
+          "target": "#clue-2"
+        },
+        {
+          "do": "click",
+          "target": "#clue-3",
+          "shot": "three-clues"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-bus",
+          "to": "#pim-hands"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#clue-1"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-car",
+          "to": "#pim-hands"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "context clues give an unknown word its meaning",
+    "summary": "The learner works out what a made-up word names by opening picture and sentence clues that use the word and bringing the one thing that fits every clue, which shows using context to find the meaning of an unknown word."
+  }
+}

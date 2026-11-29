@@ -1,0 +1,497 @@
+{
+ "id": "calm-the-corner",
+ "title": "Play Corner",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a fair fix fits the problem",
+  "summary": "The learner solves a conflict between children by placing the fix that is fair to everyone in it: taking turns with one ball, sharing out crayons, rebuilding a knocked tower together, or making room for a child left out."
+ },
+ "request": {
+  "topic": "Solving a conflict fairly: take turns, share, fix it together, make room",
+  "grade": "kindergarten",
+  "objective": "Choose and apply a fix for a conflict between children that is fair to everyone in it: taking turns with one thing, sharing out what can be split, mending what was broken together, making room for a child left out. (SS001-05-D, SS001-01-H)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A play corner with one or two problems between children, and a tray of fixes. The child drags a fix onto a\n  // problem; the corner then shows what each child has. Faces never change and nothing says whether the fix is fair.\n  // params.spots: [{ id, kind: 'single' | 'pile' | 'broken' | 'leftout', thing (emoji), thingName, kids: [{ pic, name }] }]\n  // params.tray: fix ids offered, in order.\n  const FIXES = {\n    turns: { pic: '⏳', name: 'take turns' },\n    share: { pic: '🤲', name: 'share it out' },\n    one: { pic: '👉', name: 'one keeps it' },\n    away: { pic: '🚫', name: 'take it away' },\n    rebuild: { pic: '🧱', name: 'fix it together' },\n    room: { pic: '🪑', name: 'make room' },\n    leave: { pic: '🚶', name: 'walk away' },\n  };\n  // Which fixes leave every child in a problem of this kind with what they came for.\n  const FITS = { single: ['turns'], pile: ['share', 'turns'], broken: ['rebuild'], leftout: ['room'] };\n  const spots = (Array.isArray(params.spots) ? params.spots : [\n    { id: 'ball', kind: 'single', thing: '⚽', thingName: 'ball', kids: [{ pic: '👧', name: 'Ana' }, { pic: '👦', name: 'Ben' }] },\n  ]).slice(0, 2);\n  const tray = (Array.isArray(params.tray) ? params.tray : ['turns', 'one']).filter(f => FIXES[f]).slice(0, 4);\n\n  const [fixes, setFixes] = useState({}); // spot id -> fix id\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const settled = s => (FITS[s.kind] || []).includes(fixes[s.id]);\n  const goalMet = spots.every(settled);\n\n  // What the corner shows for a problem after a fix, in words (for the tutor) — facts on screen, never fairness.\n  const nowWords = s => {\n    const f = fixes[s.id], a = s.kids[0].name, b = s.kids[1].name, c = s.kids[2] ? s.kids[2].name : '', t = s.thingName || 'thing';\n    if (s.kind === 'single' || s.kind === 'pile') {\n      const all = s.kind === 'pile' ? 'all the ' + t : 'the ' + t;\n      if (f === 'turns') return a + ' has ' + all + ' first, then the timer passes it to ' + b;\n      if (f === 'share') return s.kind === 'pile' ? a + ' and ' + b + ' each have half of the ' + t : 'the ' + t + ' cannot be split; it is still between them';\n      if (f === 'one') return a + ' has ' + all + '; ' + b + ' has nothing';\n      if (f === 'away') return 'the ' + t + ' is up on the shelf; nobody has it';\n      return 'the ' + t + ' is between ' + a + ' and ' + b + '; both are reaching for it';\n    }\n    if (s.kind === 'broken') {\n      if (f === 'rebuild') return a + ' and ' + b + ' have stacked the tower up again together';\n      if (f === 'leave') return b + ' has walked away; the tower is still knocked down';\n      return a + \"'s tower is knocked down; \" + b + ' knocked it over';\n    }\n    if (f === 'room') return 'there are three chairs; ' + a + ', ' + b + ' and ' + c + ' all sit at the table';\n    if (f === 'leave') return c + ' has walked away; ' + a + ' and ' + b + ' sit at the table';\n    if (f === 'away') return 'the chairs are gone; all three children stand';\n    return a + ' and ' + b + ' sit on the two chairs; ' + c + ' stands with no chair';\n  };\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      fixesOnTray: tray.map(f => FIXES[f].name),\n      corner: spots.map(s => ({\n        children: s.kids.map(k => k.name).join(', '),\n        fixPlaced: fixes[s.id] ? FIXES[fixes[s.id]].name : 'none yet',\n        now: nowWords(s),\n      })),\n    });\n  }, [fixes, goalMet]);\n\n  const W = 680, TOP = 14, SH = 236, TRAY_Y = 268, TW = 136, TH = 104, H = 388;\n  const sw = spots.length === 1 ? 640 : 312;\n  const spotBox = i => ({ x: 20 + i * (sw + 16), y: TOP, w: sw, h: SH });\n  const trayAt = k => ({ x: (W - (tray.length * TW + (tray.length - 1) * 16)) / 2 + k * (TW + 16), y: TRAY_Y });\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (f, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ f, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), f = drag.f;\n    setDrag(null);\n    const hit = spots.findIndex((s, i) => { const b = spotBox(i); return p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h; });\n    if (hit >= 0) setFixes(m => ({ ...m, [spots[hit].id]: f }));\n  };\n\n  const em = (x, y, pic, size, key, opacity) => (\n    <text key={key} x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={size} opacity={opacity || 1}>{pic}</text>\n  );\n  const nameTag = (x, y, name, key) => <text key={key} x={x} y={y} textAnchor=\"middle\" fontSize=\"15\" fill=\"#cbd5e1\">{name}</text>;\n  const passArrow = (x1, x2, y) => (\n    <g>\n      <line x1={x1} y1={y} x2={x2 - 8} y2={y} stroke=\"#94a3b8\" strokeWidth=\"3\" strokeDasharray=\"6 5\" />\n      <path d={`M ${x2 - 14} ${y - 8} L ${x2} ${y} L ${x2 - 14} ${y + 8}`} fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"3\" />\n      {em((x1 + x2) / 2, y - 24, '⏳', 28, 'tm')}\n    </g>\n  );\n  const shelf = (cx, y, pic, n) => (\n    <g>\n      <rect x={cx - 60} y={y + 20} width=\"120\" height=\"8\" rx=\"3\" fill=\"#92400e\" />\n      {em(cx, y, pic, n > 1 ? 30 : 38, 'sh')}\n      {n > 1 && em(cx + 28, y, pic, 30, 'sh2')}\n    </g>\n  );\n  const crayons = (cx, cy, n, key) => Array.from({ length: n }, (_, k) => em(cx + ((k % 3) - 1) * 26, cy + (Math.floor(k / 3) - (n > 3 ? 0.5 : 0)) * 34, '🖍️', 30, key + k));\n  const BLOCKS = ['#ef4444', '#3b82f6', '#eab308', '#22c55e'];\n  const tower = (cx, base, up) => BLOCKS.map((c, k) => up\n    ? <rect key={k} x={cx - 22} y={base - 34 - k * 34} width=\"44\" height=\"32\" rx=\"5\" fill={c} stroke=\"#0f172a\" strokeWidth=\"2\" />\n    : <rect key={k} x={cx - 80 + k * 42 + (k % 2) * 6} y={base - 30 + (k % 2) * 6} width=\"44\" height=\"32\" rx=\"5\" fill={c} stroke=\"#0f172a\" strokeWidth=\"2\" transform={`rotate(${[-18, 12, -8, 22][k]} ${cx - 58 + k * 42} ${base - 14})`} />);\n\n  const spotPic = (s, i) => {\n    const b = spotBox(i), f = fixes[s.id], cx = b.x + b.w / 2, ax = b.x + 54, bx = b.x + b.w - 54, ky = b.y + 120, ny = b.y + 166;\n    const kidA = s.kids[0], kidB = s.kids[1], kidC = s.kids[2];\n    let inner = null;\n    if (s.kind === 'single' || s.kind === 'pile') {\n      const pile = s.kind === 'pile';\n      const thingAt = (x, y, n, key) => (pile ? crayons(x, y, n, key) : em(x, y, s.thing, 46, key));\n      const nearA = ax + (pile ? 84 : 62), nearB = bx - (pile ? 84 : 62);\n      inner = <g>\n        {em(ax, ky, kidA.pic, 54, 'a')}{nameTag(ax, ny, kidA.name, 'an')}\n        {em(bx, ky, kidB.pic, 54, 'b')}{nameTag(bx, ny, kidB.name, 'bn')}\n        {f === 'turns' && <g>{thingAt(nearA, ky, 6, 't')}{passArrow(nearA + (pile ? 50 : 34), nearB + 10, ky)}</g>}\n        {f === 'share' && pile && <g>{thingAt(nearA, ky, 3, 'l')}{thingAt(nearB, ky, 3, 'r')}</g>}\n        {f === 'one' && thingAt(nearA, ky, 6, 't')}\n        {f === 'away' && shelf(cx, b.y + 44, pile ? '🖍️' : s.thing, pile ? 2 : 1)}\n        {(!f || (f === 'share' && !pile) || f === 'rebuild' || f === 'room' || f === 'leave') && thingAt(cx, ky, 6, 't')}\n      </g>;\n    } else if (s.kind === 'broken') {\n      const gone = f === 'leave';\n      inner = <g>\n        {em(ax, ky, kidA.pic, 54, 'a')}{nameTag(ax, ny, kidA.name, 'an')}\n        {em(bx, ky, gone ? '🚶' : kidB.pic, 54, 'b', gone ? 0.55 : 1)}{nameTag(bx, ny, kidB.name, 'bn')}\n        {tower(cx, f === 'rebuild' ? b.y + 176 : b.y + 218, f === 'rebuild')}\n      </g>;\n    } else {\n      const xs = [b.x + b.w * 0.2, b.x + b.w * 0.42, b.x + b.w * 0.8];\n      const chairs = f === 'away' ? 0 : f === 'room' ? 3 : 2, gone = f === 'leave';\n      inner = <g>\n        {em(b.x + b.w * 0.31, b.y + 56, '🍎', 30, 'sn')}\n        <rect x={b.x + b.w * 0.12} y={b.y + 74} width={b.w * (f === 'room' ? 0.76 : 0.38)} height=\"8\" rx=\"3\" fill=\"#92400e\" />\n        {[kidA, kidB, kidC].map((k, n) => <g key={n}>\n          {n < chairs && em(xs[n], ky + 58, '🪑', 40, 'c' + n)}\n          {em(xs[n], ky + (n < chairs ? 4 : 14), gone && n === 2 ? '🚶' : k.pic, 50, 'k' + n, gone && n === 2 ? 0.55 : 1)}\n          {nameTag(xs[n], b.y + 222, k.name, 'n' + n)}\n        </g>)}\n      </g>;\n    }\n    return <g key={s.id} id={'spot-' + s.id}>\n      <rect x={b.x} y={b.y} width={b.w} height={b.h} rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n      {inner}\n      {f && <g>\n        <circle cx={b.x + 36} cy={b.y + 36} r=\"24\" fill=\"#334155\" stroke=\"#22d3ee\" strokeWidth=\"2.5\" />\n        {em(b.x + 36, b.y + 37, FIXES[f].pic, 26, 'badge')}\n      </g>}\n    </g>;\n  };\n\n  const fixCard = (f, k) => {\n    const held = drag && drag.f === f, t = trayAt(k);\n    const x = held ? drag.x - TW / 2 : t.x, y = held ? drag.y - TH / 2 : t.y;\n    return <g key={f} id={'fix-' + f} transform={`translate(${x}, ${y})`} style={{ cursor: 'grab', touchAction: 'none' }}\n      onPointerDown={e => grab(f, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>\n      <rect width={TW} height={TH} rx=\"14\" fill={held ? '#334155' : '#1e293b'} stroke=\"#64748b\" strokeWidth=\"2\" />\n      <text x={TW / 2} y=\"44\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"44\">{FIXES[f].pic}</text>\n      <text x={TW / 2} y=\"88\" textAnchor=\"middle\" fontSize=\"16\" fill=\"#e2e8f0\">{FIXES[f].name}</text>\n    </g>;\n  };\n  const order = tray.map((f, k) => [f, k]).sort((a, b) => (drag && drag.f === a[0] ? 1 : drag && drag.f === b[0] ? -1 : 0));\n\n  return (\n    <Panel title=\"Play Corner\" caption=\"Drag a card onto the children to try it. Drag another card to change it.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {spots.map(spotPic)}\n        {order.map(([f, k]) => fixCard(f, k))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "spots": [
+     {
+      "id": "ball",
+      "kind": "single",
+      "thing": "⚽",
+      "thingName": "ball",
+      "kids": [
+       {
+        "pic": "👧",
+        "name": "Ana"
+       },
+       {
+        "pic": "👦",
+        "name": "Ben"
+       }
+      ]
+     }
+    ],
+    "tray": [
+     "one",
+     "turns",
+     "away"
+    ]
+   },
+   "ask": "Ana and Ben both want the ball. Make it fair for both of them.",
+   "goal": "The take turns card is on the ball problem.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#fix-turns",
+     "to": "#spot-ball"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#fix-one",
+     "to": "#spot-ball"
+    }
+   ],
+   "scene": {
+    "fixesOnTray": [
+     "one keeps it",
+     "take turns",
+     "take it away"
+    ],
+    "corner": [
+     {
+      "children": "Ana, Ben",
+      "fixPlaced": "none yet",
+      "now": "the ball is between Ana and Ben; both are reaching for it"
+     }
+    ]
+   },
+   "proofScene": {
+    "fixesOnTray": [
+     "one keeps it",
+     "take turns",
+     "take it away"
+    ],
+    "corner": [
+     {
+      "children": "Ana, Ben",
+      "fixPlaced": "take turns",
+      "now": "Ana has the ball first, then the timer passes it to Ben"
+     }
+    ]
+   },
+   "missScene": {
+    "fixesOnTray": [
+     "one keeps it",
+     "take turns",
+     "take it away"
+    ],
+    "corner": [
+     {
+      "children": "Ana, Ben",
+      "fixPlaced": "one keeps it",
+      "now": "Ana has the ball; Ben has nothing"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "spots": [
+     {
+      "id": "crayons",
+      "kind": "pile",
+      "thing": "🖍️",
+      "thingName": "crayons",
+      "kids": [
+       {
+        "pic": "👧",
+        "name": "Ana"
+       },
+       {
+        "pic": "👦",
+        "name": "Ben"
+       }
+      ]
+     }
+    ],
+    "tray": [
+     "away",
+     "one",
+     "share"
+    ]
+   },
+   "ask": "Ana and Ben both want the crayons. Make it fair for both of them.",
+   "goal": "The share it out card is on the crayons, so each child has three.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#fix-share",
+     "to": "#spot-crayons"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#fix-one",
+     "to": "#spot-crayons"
+    }
+   ],
+   "scene": {
+    "fixesOnTray": [
+     "take it away",
+     "one keeps it",
+     "share it out"
+    ],
+    "corner": [
+     {
+      "children": "Ana, Ben",
+      "fixPlaced": "none yet",
+      "now": "the crayons is between Ana and Ben; both are reaching for it"
+     }
+    ]
+   },
+   "proofScene": {
+    "fixesOnTray": [
+     "take it away",
+     "one keeps it",
+     "share it out"
+    ],
+    "corner": [
+     {
+      "children": "Ana, Ben",
+      "fixPlaced": "share it out",
+      "now": "Ana and Ben each have half of the crayons"
+     }
+    ]
+   },
+   "missScene": {
+    "fixesOnTray": [
+     "take it away",
+     "one keeps it",
+     "share it out"
+    ],
+    "corner": [
+     {
+      "children": "Ana, Ben",
+      "fixPlaced": "one keeps it",
+      "now": "Ana has all the crayons; Ben has nothing"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "spots": [
+     {
+      "id": "tower",
+      "kind": "broken",
+      "thing": "🧱",
+      "thingName": "tower",
+      "kids": [
+       {
+        "pic": "👧",
+        "name": "Ana"
+       },
+       {
+        "pic": "👦",
+        "name": "Ben"
+       }
+      ]
+     }
+    ],
+    "tray": [
+     "turns",
+     "rebuild",
+     "leave"
+    ]
+   },
+   "ask": "Oh no. Ben knocked down Ana's tower. Help them make it right.",
+   "goal": "The fix it together card is on the tower, so it stands again.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#fix-rebuild",
+     "to": "#spot-tower"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#fix-turns",
+     "to": "#spot-tower"
+    }
+   ],
+   "scene": {
+    "fixesOnTray": [
+     "take turns",
+     "fix it together",
+     "walk away"
+    ],
+    "corner": [
+     {
+      "children": "Ana, Ben",
+      "fixPlaced": "none yet",
+      "now": "Ana's tower is knocked down; Ben knocked it over"
+     }
+    ]
+   },
+   "proofScene": {
+    "fixesOnTray": [
+     "take turns",
+     "fix it together",
+     "walk away"
+    ],
+    "corner": [
+     {
+      "children": "Ana, Ben",
+      "fixPlaced": "fix it together",
+      "now": "Ana and Ben have stacked the tower up again together"
+     }
+    ]
+   },
+   "missScene": {
+    "fixesOnTray": [
+     "take turns",
+     "fix it together",
+     "walk away"
+    ],
+    "corner": [
+     {
+      "children": "Ana, Ben",
+      "fixPlaced": "take turns",
+      "now": "Ana's tower is knocked down; Ben knocked it over"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "spots": [
+     {
+      "id": "table",
+      "kind": "leftout",
+      "thing": "🪑",
+      "thingName": "chairs",
+      "kids": [
+       {
+        "pic": "👧",
+        "name": "Ana"
+       },
+       {
+        "pic": "👦",
+        "name": "Ben"
+       },
+       {
+        "pic": "🧒",
+        "name": "Kai"
+       }
+      ]
+     }
+    ],
+    "tray": [
+     "leave",
+     "room",
+     "away"
+    ]
+   },
+   "ask": "Three friends want to sit for snack, and there are two chairs. Make it fair for all three.",
+   "goal": "The make room card is on the table, so there are three chairs.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#fix-room",
+     "to": "#spot-table"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#fix-leave",
+     "to": "#spot-table"
+    }
+   ],
+   "scene": {
+    "fixesOnTray": [
+     "walk away",
+     "make room",
+     "take it away"
+    ],
+    "corner": [
+     {
+      "children": "Ana, Ben, Kai",
+      "fixPlaced": "none yet",
+      "now": "Ana and Ben sit on the two chairs; Kai stands with no chair"
+     }
+    ]
+   },
+   "proofScene": {
+    "fixesOnTray": [
+     "walk away",
+     "make room",
+     "take it away"
+    ],
+    "corner": [
+     {
+      "children": "Ana, Ben, Kai",
+      "fixPlaced": "make room",
+      "now": "there are three chairs; Ana, Ben and Kai all sit at the table"
+     }
+    ]
+   },
+   "missScene": {
+    "fixesOnTray": [
+     "walk away",
+     "make room",
+     "take it away"
+    ],
+    "corner": [
+     {
+      "children": "Ana, Ben, Kai",
+      "fixPlaced": "walk away",
+      "now": "Kai has walked away; Ana and Ben sit at the table"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "spots": [
+     {
+      "id": "ball",
+      "kind": "single",
+      "thing": "⚽",
+      "thingName": "ball",
+      "kids": [
+       {
+        "pic": "👧🏽",
+        "name": "Mia"
+       },
+       {
+        "pic": "👦🏻",
+        "name": "Sam"
+       }
+      ]
+     },
+     {
+      "id": "tower",
+      "kind": "broken",
+      "thing": "🧱",
+      "thingName": "tower",
+      "kids": [
+       {
+        "pic": "👧",
+        "name": "Ana"
+       },
+       {
+        "pic": "👦",
+        "name": "Ben"
+       }
+      ]
+     }
+    ],
+    "tray": [
+     "room",
+     "turns",
+     "leave",
+     "rebuild"
+    ]
+   },
+   "ask": "There are two problems in the play corner today. Make each one right.",
+   "goal": "Take turns is on the ball and fix it together is on the tower.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#fix-turns",
+     "to": "#spot-ball"
+    },
+    {
+     "do": "drag",
+     "target": "#fix-rebuild",
+     "to": "#spot-tower"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#fix-turns",
+     "to": "#spot-ball"
+    },
+    {
+     "do": "drag",
+     "target": "#fix-turns",
+     "to": "#spot-tower"
+    }
+   ],
+   "scene": {
+    "fixesOnTray": [
+     "make room",
+     "take turns",
+     "walk away",
+     "fix it together"
+    ],
+    "corner": [
+     {
+      "children": "Mia, Sam",
+      "fixPlaced": "none yet",
+      "now": "the ball is between Mia and Sam; both are reaching for it"
+     },
+     {
+      "children": "Ana, Ben",
+      "fixPlaced": "none yet",
+      "now": "Ana's tower is knocked down; Ben knocked it over"
+     }
+    ]
+   },
+   "proofScene": {
+    "fixesOnTray": [
+     "make room",
+     "take turns",
+     "walk away",
+     "fix it together"
+    ],
+    "corner": [
+     {
+      "children": "Mia, Sam",
+      "fixPlaced": "take turns",
+      "now": "Mia has the ball first, then the timer passes it to Sam"
+     },
+     {
+      "children": "Ana, Ben",
+      "fixPlaced": "fix it together",
+      "now": "Ana and Ben have stacked the tower up again together"
+     }
+    ]
+   },
+   "missScene": {
+    "fixesOnTray": [
+     "make room",
+     "take turns",
+     "walk away",
+     "fix it together"
+    ],
+    "corner": [
+     {
+      "children": "Mia, Sam",
+      "fixPlaced": "take turns",
+      "now": "Mia has the ball first, then the timer passes it to Sam"
+     },
+     {
+      "children": "Ana, Ben",
+      "fixPlaced": "take turns",
+      "now": "Ana's tower is knocked down; Ben knocked it over"
+     }
+    ]
+   }
+  }
+ ]
+}

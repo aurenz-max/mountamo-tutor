@@ -1,0 +1,345 @@
+{
+ "id": "bead-string",
+ "title": "Bead String",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "the repeating part decides every bead",
+  "summary": "The learner threads beads onto empty knots of a two-colour bead string, first copying a whole string and then filling gaps at the end, middle and start, which shows copying an AB pattern and finding its missing elements."
+ },
+ "request": {
+  "topic": "Repeating patterns: copy one and find the missing bead",
+  "grade": "kindergarten",
+  "objective": "Copy a two-colour repeating pattern, and put the missing bead back at the end, in the middle and at the start of one. (PS5, PS2)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A string of beads in a repeating pattern with some empty knots, and a bowl of loose beads. The child threads a\n  // bead onto each empty knot. Nothing shows whether a bead is the right one.\n  // params.core: the part that repeats, as colour names (['red', 'blue']).\n  // params.length: how many knots the string has. params.gaps: the knot numbers (from 0) that start empty.\n  // params.copy: true draws a full model string above and leaves every knot of the work string empty.\n  // params.bowl: the colours in the bowl.\n  const HEX = { red: '#ef4444', blue: '#3b82f6', green: '#22c55e', yellow: '#facc15' };\n  const core = (Array.isArray(params.core) && params.core.length ? params.core : ['red', 'blue']).filter(c => HEX[c]);\n  const length = Math.max(3, Math.min(8, Number(params.length) || 6));\n  const copy = params.copy === true;\n  const want = Array.from({ length }, (_, i) => core[i % core.length]);\n  const gaps = copy ? want.map((_, i) => i) : (Array.isArray(params.gaps) ? params.gaps : [length - 1]).filter(i => i >= 0 && i < length);\n  const bowl = (Array.isArray(params.bowl) ? params.bowl : ['red', 'blue', 'green']).filter(c => HEX[c]);\n\n  const [put, setPut] = useState({}); // knot number -> colour threaded by the child\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const goalMet = gaps.every(i => put[i] === want[i]);\n\n  useEffect(() => {\n    if (!copy && gaps.length === 1) {\n      const g = gaps[0], beside = want[g > 0 ? g - 1 : g + 1];\n      lumina.answer(want[g], beside !== want[g] ? [{ says: beside, because: 'copied the bead next to the empty knot' }] : []);\n    }\n  }, []);\n  useEffect(() => {\n    lumina.goal(goalMet);\n    const row = want.map((c, i) => (gaps.includes(i) ? put[i] || 'empty' : c));\n    lumina.scene(copy\n      ? { topString: want.join(', '), bottomString: row.join(', '), bowl: bowl.join(', ') }\n      : { string: row.join(', '), bowl: bowl.join(', ') });\n  }, [put, goalMet]);\n\n  const W = 680, H = 360, R = 27, GAP = 78, SY = copy ? 176 : 124, MY = 62, BY = 290;\n  const kx = i => W / 2 + (i - (length - 1) / 2) * GAP;\n  const bx = k => W / 2 + (k - (bowl.length - 1) / 2) * 110;\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (what, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ ...what, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), d = drag;\n    setDrag(null);\n    const near = gaps.filter(i => Math.abs(p.y - SY) <= 52 && Math.abs(p.x - kx(i)) <= GAP / 2).sort((a, b) => Math.abs(p.x - kx(a)) - Math.abs(p.x - kx(b)))[0];\n    setPut(m => { const n = { ...m }; if (d.from !== undefined) delete n[d.from]; if (near !== undefined) n[near] = d.colour; return n; });\n  };\n\n  const bead = (x, y, colour, r) => <g>\n    <circle cx={x} cy={y} r={r} fill={HEX[colour]} stroke=\"#0f172a\" strokeWidth=\"3\" />\n    <circle cx={x - r * 0.32} cy={y - r * 0.34} r={r * 0.22} fill=\"#ffffff\" opacity=\"0.55\" style={{ pointerEvents: 'none' }} />\n  </g>;\n  const grabbable = (id, what, body) => <g key={id} id={id} style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(what, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>{body}</g>;\n\n  const knot = i => {\n    const x = kx(i);\n    if (!gaps.includes(i)) return <g key={i} id={'given-' + i}>{bead(x, SY, want[i], R)}</g>;\n    const held = drag && drag.from === i;\n    return <g key={i}>\n      <circle id={'knot-' + i} cx={x} cy={SY} r={R} fill=\"#0f172a\" stroke=\"#e2e8f0\" strokeWidth=\"2.5\" strokeDasharray=\"7 6\" />\n      <circle cx={x} cy={SY} r=\"5\" fill=\"#94a3b8\" style={{ pointerEvents: 'none' }} />\n      {put[i] && grabbable('bead-' + i, { colour: put[i], from: i }, held ? bead(drag.x, drag.y, put[i], R) : bead(x, SY, put[i], R))}\n    </g>;\n  };\n\n  return (\n    <Panel title=\"Bead String\" caption=\"Drag a bead from the bowl onto an empty knot. Drag a bead back to the bowl to take it off.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {copy && <g id=\"model-string\">\n          <line x1={kx(0) - 50} y1={MY} x2={kx(length - 1) + 50} y2={MY} stroke=\"#94a3b8\" strokeWidth=\"4\" strokeLinecap=\"round\" />\n          {want.map((c, i) => <g key={i}>{bead(kx(i), MY, c, R)}</g>)}\n        </g>}\n        <line x1={kx(0) - 50} y1={SY} x2={kx(length - 1) + 50} y2={SY} stroke=\"#94a3b8\" strokeWidth=\"4\" strokeLinecap=\"round\" />\n        {want.map((_, i) => knot(i))}\n        <path id=\"bowl\" d={`M ${W / 2 - 210} ${BY - 40} H ${W / 2 + 210} Q ${W / 2 + 190} ${BY + 54} ${W / 2 + 110} ${BY + 54} H ${W / 2 - 110} Q ${W / 2 - 190} ${BY + 54} ${W / 2 - 210} ${BY - 40} Z`} fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2.5\" />\n        {bowl.map((c, k) => grabbable('bowl-' + c, { colour: c }, bead(bx(k), BY, c, R)))}\n        {drag && drag.from === undefined && <g style={{ pointerEvents: 'none' }}>{bead(drag.x, drag.y, drag.colour, R)}</g>}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "copy": true,
+    "core": [
+     "red",
+     "blue"
+    ],
+    "length": 6,
+    "gaps": [],
+    "bowl": [
+     "red",
+     "blue",
+     "green"
+    ]
+   },
+   "ask": "Make the bottom string just like the top one.",
+   "goal": "The bottom string reads red, blue, red, blue, red, blue.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bowl-red",
+     "to": "#knot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-blue",
+     "to": "#knot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-red",
+     "to": "#knot-2",
+     "shot": "half"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-blue",
+     "to": "#knot-3"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-red",
+     "to": "#knot-4"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-blue",
+     "to": "#knot-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bowl-red",
+     "to": "#knot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-blue",
+     "to": "#knot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-red",
+     "to": "#knot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-blue",
+     "to": "#knot-3"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-blue",
+     "to": "#knot-4"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-red",
+     "to": "#knot-5"
+    }
+   ],
+   "scene": {
+    "topString": "red, blue, red, blue, red, blue",
+    "bottomString": "empty, empty, empty, empty, empty, empty",
+    "bowl": "red, blue, green"
+   },
+   "proofScene": {
+    "topString": "red, blue, red, blue, red, blue",
+    "bottomString": "red, blue, red, blue, red, blue",
+    "bowl": "red, blue, green"
+   },
+   "missScene": {
+    "topString": "red, blue, red, blue, red, blue",
+    "bottomString": "red, blue, red, blue, blue, red",
+    "bowl": "red, blue, green"
+   }
+  },
+  {
+   "params": {
+    "copy": false,
+    "core": [
+     "red",
+     "blue"
+    ],
+    "length": 6,
+    "gaps": [
+     5
+    ],
+    "bowl": [
+     "red",
+     "blue",
+     "green"
+    ]
+   },
+   "ask": "The last bead is missing. Thread on the bead that goes there.",
+   "goal": "The last knot holds a blue bead.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bowl-blue",
+     "to": "#knot-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bowl-red",
+     "to": "#knot-5"
+    }
+   ],
+   "scene": {
+    "string": "red, blue, red, blue, red, empty",
+    "bowl": "red, blue, green"
+   },
+   "proofScene": {
+    "string": "red, blue, red, blue, red, blue",
+    "bowl": "red, blue, green"
+   },
+   "missScene": {
+    "string": "red, blue, red, blue, red, red",
+    "bowl": "red, blue, green"
+   },
+   "spoken": {
+    "answer": "blue",
+    "misrules": [
+     {
+      "says": "red",
+      "because": "copied the bead next to the empty knot"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "copy": false,
+    "core": [
+     "green",
+     "yellow"
+    ],
+    "length": 7,
+    "gaps": [
+     3
+    ],
+    "bowl": [
+     "yellow",
+     "red",
+     "green"
+    ]
+   },
+   "ask": "A bead fell off the middle. Thread on the bead that goes there.",
+   "goal": "The middle knot holds a yellow bead.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bowl-yellow",
+     "to": "#knot-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bowl-green",
+     "to": "#knot-3"
+    }
+   ],
+   "scene": {
+    "string": "green, yellow, green, empty, green, yellow, green",
+    "bowl": "yellow, red, green"
+   },
+   "proofScene": {
+    "string": "green, yellow, green, yellow, green, yellow, green",
+    "bowl": "yellow, red, green"
+   },
+   "missScene": {
+    "string": "green, yellow, green, green, green, yellow, green",
+    "bowl": "yellow, red, green"
+   },
+   "spoken": {
+    "answer": "yellow",
+    "misrules": [
+     {
+      "says": "green",
+      "because": "copied the bead next to the empty knot"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "copy": false,
+    "core": [
+     "blue",
+     "red"
+    ],
+    "length": 8,
+    "gaps": [
+     2,
+     5
+    ],
+    "bowl": [
+     "red",
+     "yellow",
+     "blue"
+    ]
+   },
+   "ask": "Two beads fell off. Thread on the beads that go there.",
+   "goal": "The third knot holds blue and the sixth holds red.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bowl-blue",
+     "to": "#knot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-red",
+     "to": "#knot-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bowl-red",
+     "to": "#knot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-blue",
+     "to": "#knot-5"
+    }
+   ],
+   "scene": {
+    "string": "blue, red, empty, red, blue, empty, blue, red",
+    "bowl": "red, yellow, blue"
+   },
+   "proofScene": {
+    "string": "blue, red, blue, red, blue, red, blue, red",
+    "bowl": "red, yellow, blue"
+   },
+   "missScene": {
+    "string": "blue, red, red, red, blue, blue, blue, red",
+    "bowl": "red, yellow, blue"
+   }
+  },
+  {
+   "params": {
+    "copy": false,
+    "core": [
+     "yellow",
+     "green"
+    ],
+    "length": 8,
+    "gaps": [
+     0,
+     5
+    ],
+    "bowl": [
+     "green",
+     "blue",
+     "yellow"
+    ]
+   },
+   "ask": "The first bead is gone, and one more. Fix the string.",
+   "goal": "The first knot holds yellow and the sixth holds green.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bowl-yellow",
+     "to": "#knot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-green",
+     "to": "#knot-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bowl-green",
+     "to": "#knot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-green",
+     "to": "#knot-5"
+    }
+   ],
+   "scene": {
+    "string": "empty, green, yellow, green, yellow, empty, yellow, green",
+    "bowl": "green, blue, yellow"
+   },
+   "proofScene": {
+    "string": "yellow, green, yellow, green, yellow, green, yellow, green",
+    "bowl": "green, blue, yellow"
+   },
+   "missScene": {
+    "string": "green, green, yellow, green, yellow, green, yellow, green",
+    "bowl": "green, blue, yellow"
+   }
+  }
+ ]
+}

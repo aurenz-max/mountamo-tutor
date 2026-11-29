@@ -33,7 +33,7 @@ the owning queue, `qa/<lane>/` or the commit message, never here.
 
 | # | Lane | Queue · executor | Next pull |
 |---|---|---|---|
-| 28 | Canvas backlog from audited demand | `my-tutoring-app/qa/canvas/hopper/` (`hopper.html`) · `/canvas-backlog`, `/canvas-primitive` | `/loop /canvas-backlog` on the scope `build.mjs` prints as NEXT DEMAND; build with `/canvas-primitive <entry id>`. Then the same `covers` join on the studio hopper, and a serve check per subskill |
+| 28 | Canvas backlog from audited demand | `my-tutoring-app/qa/canvas/hopper/` (`hopper.html`) · `/canvas-backlog`, `/canvas-primitive` | `/loop /canvas-backlog` on the NEXT DEMAND scope of `build.mjs`; build with `/canvas-primitive <entry id>`, 5 at a time, then `/canvas-eval` (20 K entries built; next `sticker-chart`). Then the `covers` join on the studio hopper; a serve check per subskill |
 | 29 | Audit the remaining 21 subject-grades | `my-tutoring-app/qa/curriculum-coverage/` · `/curriculum-lumina-audit` | Science K, then Science G1, then Math G1. Read-only, no model call |
 | 27 | Canvases replace legacy sims | `my-tutoring-app/qa/canvas/CANVAS_SUBSTITUTION_QUEUE.md` · `/canvas-primitive`, `/canvas-eval` | CS-1 to CS-17 built. Clear through `/canvas-eval` (user audits about 1 in 10), promote, `canvas-manifest-bench` per native, then retire slices |
 | 30 | Clear and promote built canvases | `my-tutoring-app/qa/canvas/eval/ledger.json`, `eval/sheet.html` · `/canvas-eval` | Heal the 13 at `heal`; move `ready` to `cleared`; promote the 21 pilot canvases once cleared (135 of 168 are in the library) |

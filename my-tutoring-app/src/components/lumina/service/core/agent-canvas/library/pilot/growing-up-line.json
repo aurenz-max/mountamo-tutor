@@ -1,0 +1,434 @@
+{
+ "id": "growing-up-line",
+ "title": "Growing Up",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "order",
+   "place"
+  ],
+  "mechanism": "a life laid out as a line",
+  "summary": "The learner puts photos of one child in the order they grew, reading height against a stick, and hangs life events (bottle, first day of school, riding a bike) under the right photo, which shows building a personal timeline and comparing growth across ages."
+ },
+ "request": {
+  "topic": "A personal timeline: how one child grew and when things happened",
+  "grade": "kindergarten",
+  "objective": "Put photos of one child in the order they grew, using how tall the child stands against a height stick, and place life events with the age they happened. (SS004-01-B, SS004-01-D, SS004-01-F, SS004-03-F)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A line of photo places from long ago to now. Photos show one child, Sam, at different ages, each beside the same\n  // height stick. The child drags photos onto the line in the order Sam grew. In an events problem the photos are\n  // already on the line and the child hangs each event card under the photo from the time it happened.\n  // params.photos: [{ id, h (how tall Sam is drawn, 40 to 120), prop (a picture beside Sam), helmet, name,\n  //   at (a place number from 0 where this photo is fixed at the start) }]\n  // params.events: [{ id, pic, name, with: <photo id> }] (with is never drawn or put in the scene).\n  const photos = (Array.isArray(params.photos) ? params.photos : [{ id: 'a', h: 46, prop: '🍼', name: 'Sam as a baby' }, { id: 'b', h: 110, prop: '🎒', name: 'Sam with a school bag' }]).slice(0, 4);\n  const events = (Array.isArray(params.events) ? params.events : []).slice(0, 4);\n  const n = photos.length;\n  const fixed = {}; photos.forEach(p => { if (Number.isInteger(p.at) && p.at >= 0 && p.at < n) fixed[p.at] = p.id; });\n\n  const [photoAt, setPhotoAt] = useState(fixed); // place number -> photo id\n  const [eventAt, setEventAt] = useState({});     // place number -> event id\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const byAge = [...photos].sort((a, b) => a.h - b.h).map(p => p.id);\n  const goalMet = byAge.every((id, i) => photoAt[i] === id) && events.every(ev => { const i = Object.keys(eventAt).find(k => eventAt[k] === ev.id); return i !== undefined && photoAt[i] === ev.with; });\n  const photoOf = id => photos.find(p => p.id === id), eventOf = id => events.find(e => e.id === id);\n  const placeOf = (map, id) => { const k = Object.keys(map).find(i => map[i] === id); return k === undefined ? -1 : Number(k); };\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      line: Array.from({ length: n }, (_, i) => 'place ' + (i + 1) + ': ' + (photoAt[i] ? photoOf(photoAt[i]).name : 'empty') + (events.length ? '; card under it: ' + (eventAt[i] ? eventOf(eventAt[i]).name : 'none') : '')),\n      onTray: [...photos.filter(p => placeOf(photoAt, p.id) < 0).map(p => p.name), ...events.filter(e => placeOf(eventAt, e.id) < 0).map(e => e.name)],\n    });\n  }, [photoAt, eventAt, goalMet]);\n\n  const W = 680, PW = 140, PH = 150, GAP = 158, PY = 12, EY = PY + PH + 30, EH = 64, anyLoose = photos.some(p => fixed[p.at] !== p.id);\n  const TY = events.length ? EY + EH + 18 : PY + PH + 40, TH = anyLoose ? PH + 20 : 88, H = TY + TH + 6;\n  const sx = i => W / 2 + (i - (n - 1) / 2) * GAP;\n  const loosePhotos = photos.filter(p => fixed[p.at] !== p.id);\n  const trayX = (k, m) => W / 2 + (k - (m - 1) / 2) * (anyLoose ? GAP : 150);\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (what, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ ...what, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), d = drag;\n    setDrag(null);\n    const i = Array.from({ length: n }, (_, k) => k).find(k => Math.abs(p.x - sx(k)) <= GAP / 2 && p.y >= PY - 8 && p.y <= (events.length ? EY + EH + 8 : PY + PH + 24));\n    const move = (m, lock) => { const next = {}; Object.keys(m).forEach(k => { if (m[k] !== d.id) next[k] = m[k]; }); if (i !== undefined && !(lock && lock[i])) next[i] = d.id; return next; };\n    if (d.kind === 'photo') setPhotoAt(m => move(m, fixed)); else setEventAt(m => move(m));\n  };\n\n  const sam = p => {\n    const h = Math.max(40, Math.min(120, Number(p.h) || 60)), floor = PH / 2 - 14, top = floor - h, bw = 22 + h * 0.1;\n    return <g style={{ pointerEvents: 'none' }}>\n      <line x1=\"-50\" y1={floor} x2=\"-50\" y2={floor - 124} stroke=\"#fde68a\" strokeWidth=\"5\" />\n      {Array.from({ length: 9 }, (_, k) => <line key={k} x1=\"-56\" y1={floor - k * 15.5} x2=\"-44\" y2={floor - k * 15.5} stroke=\"#fde68a\" strokeWidth=\"2.5\" />)}\n      <line x1=\"-62\" y1={floor} x2=\"62\" y2={floor} stroke=\"#94a3b8\" strokeWidth=\"3\" />\n      <rect x={4 - bw / 2} y={top + 26} width={bw} height={h - 26} rx=\"8\" fill=\"#38bdf8\" />\n      <circle cx=\"4\" cy={top + 15} r=\"15\" fill=\"#fcd34d\" />\n      <path d={`M -10 ${top + 10} Q 4 ${top - 6} 18 ${top + 10}`} fill=\"none\" stroke={p.helmet ? '#dc2626' : '#92400e'} strokeWidth={p.helmet ? 9 : 5} strokeLinecap=\"round\" />\n      <circle cx=\"-1\" cy={top + 14} r=\"2.2\" fill=\"#0f172a\" /><circle cx=\"9\" cy={top + 14} r=\"2.2\" fill=\"#0f172a\" />\n      <path d={`M -1 ${top + 21} q 5 4 10 0`} fill=\"none\" stroke=\"#0f172a\" strokeWidth=\"1.8\" />\n      {p.prop && <text x=\"44\" y={floor - 18} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\">{p.prop}</text>}\n    </g>;\n  };\n  const place = i => <g key={i}>\n    <rect id={'pslot-' + (i + 1)} x={sx(i) - PW / 2} y={PY} width={PW} height={PH} rx=\"14\" fill=\"#0f172a\" stroke=\"#e2e8f0\" strokeWidth=\"2.5\" strokeDasharray=\"8 6\" />\n    {events.length > 0 && <rect id={'eslot-' + (i + 1)} x={sx(i) - PW / 2} y={EY} width={PW} height={EH} rx=\"12\" fill=\"#0f172a\" stroke=\"#fde68a\" strokeWidth=\"2.5\" strokeDasharray=\"7 6\" />}\n  </g>;\n  const photo = (p, k) => {\n    const held = drag && drag.kind === 'photo' && drag.id === p.id, at = placeOf(photoAt, p.id), lock = fixed[p.at] === p.id;\n    const c = held ? drag : at >= 0 ? { x: sx(at), y: PY + PH / 2 } : { x: trayX(k, loosePhotos.length), y: TY + 10 + PH / 2 };\n    return <g key={p.id} id={'photo-' + p.id} transform={`translate(${c.x}, ${c.y})`} style={lock ? undefined : { cursor: 'grab', touchAction: 'none' }}\n      onPointerDown={lock ? undefined : e => grab({ kind: 'photo', id: p.id }, e)} onPointerUp={lock ? undefined : onUp} onPointerCancel={() => setDrag(null)}>\n      <rect x={-PW / 2} y={-PH / 2} width={PW} height={PH} rx=\"14\" fill=\"#1e3a5f\" stroke={lock ? '#475569' : '#94a3b8'} strokeWidth=\"2.5\" />\n      {sam(p)}\n    </g>;\n  };\n  const eventCard = (ev, k) => {\n    const held = drag && drag.kind === 'event' && drag.id === ev.id, at = placeOf(eventAt, ev.id);\n    const c = held ? drag : at >= 0 ? { x: sx(at), y: EY + EH / 2 } : { x: trayX(k, events.length), y: TY + TH / 2 };\n    return <g key={ev.id} id={'event-' + ev.id} transform={`translate(${c.x}, ${c.y})`} style={{ cursor: 'grab', touchAction: 'none' }}\n      onPointerDown={e => grab({ kind: 'event', id: ev.id }, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>\n      <rect x=\"-56\" y=\"-28\" width=\"112\" height=\"56\" rx=\"12\" fill=\"#1e293b\" stroke=\"#ca8a04\" strokeWidth=\"2\" />\n      <text y=\"2\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"38\">{ev.pic}</text>\n    </g>;\n  };\n  const top = (list, key) => list.map((x, k) => [x, k]).sort((a, b) => (drag && drag.kind === key && drag.id === a[0].id ? 1 : drag && drag.kind === key && drag.id === b[0].id ? -1 : 0));\n  const AY = PY + PH + 14;\n\n  return (\n    <Panel title=\"Growing Up\" caption={events.length ? 'Drag a card under a photo. Drag it back to the tray to take it off.' : 'Drag a photo onto the line. Drag it back to the tray to take it off.'}>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        <path d={`M ${sx(0) - PW / 2} ${AY} H ${sx(n - 1) + PW / 2} m -9 -7 l 9 7 l -9 7`} fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"3\" strokeLinecap=\"round\" />\n        <rect x=\"16\" y={TY} width={W - 32} height={TH} rx=\"14\" fill=\"#111c33\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {Array.from({ length: n }, (_, i) => place(i))}\n        {photos.filter(p => fixed[p.at] === p.id).map(p => photo(p, 0))}\n        {top(loosePhotos, 'photo').map(([p, k]) => photo(p, k))}\n        {top(events, 'event').map(([ev, k]) => eventCard(ev, k))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "photos": [
+     {
+      "id": "big",
+      "h": 112,
+      "prop": "🎒",
+      "name": "Sam with a school bag, tall against the stick"
+     },
+     {
+      "id": "baby",
+      "h": 46,
+      "prop": "🍼",
+      "name": "Sam as a baby with a bottle"
+     },
+     {
+      "id": "mid",
+      "h": 78,
+      "prop": "🧸",
+      "name": "Sam with a teddy, half way up the stick"
+     }
+    ],
+    "events": []
+   },
+   "ask": "These are photos of Sam. Put them in order, from baby to big.",
+   "goal": "Baby, then teddy, then school bag.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#photo-baby",
+     "to": "#pslot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#photo-mid",
+     "to": "#pslot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#photo-big",
+     "to": "#pslot-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#photo-big",
+     "to": "#pslot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#photo-mid",
+     "to": "#pslot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#photo-baby",
+     "to": "#pslot-3"
+    }
+   ],
+   "scene": {
+    "line": [
+     "place 1: empty",
+     "place 2: empty",
+     "place 3: empty"
+    ],
+    "onTray": [
+     "Sam with a school bag, tall against the stick",
+     "Sam as a baby with a bottle",
+     "Sam with a teddy, half way up the stick"
+    ]
+   },
+   "proofScene": {
+    "line": [
+     "place 1: Sam as a baby with a bottle",
+     "place 2: Sam with a teddy, half way up the stick",
+     "place 3: Sam with a school bag, tall against the stick"
+    ],
+    "onTray": []
+   },
+   "missScene": {
+    "line": [
+     "place 1: Sam with a school bag, tall against the stick",
+     "place 2: Sam with a teddy, half way up the stick",
+     "place 3: Sam as a baby with a bottle"
+    ],
+    "onTray": []
+   }
+  },
+  {
+   "params": {
+    "photos": [
+     {
+      "id": "c",
+      "h": 90,
+      "prop": "⚽",
+      "name": "Sam with a ball, a little taller"
+     },
+     {
+      "id": "d",
+      "h": 116,
+      "prop": "🎒",
+      "name": "Sam with a school bag, tallest"
+     },
+     {
+      "id": "a",
+      "h": 46,
+      "prop": "🍼",
+      "name": "Sam as a baby with a bottle"
+     },
+     {
+      "id": "b",
+      "h": 76,
+      "prop": "⚽",
+      "name": "Sam with a ball, a little shorter"
+     }
+    ],
+    "events": []
+   },
+   "ask": "Two photos look almost the same. Put all four in order, from baby to big.",
+   "goal": "Baby, the shorter ball photo, the taller ball photo, school bag.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#photo-a",
+     "to": "#pslot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#photo-b",
+     "to": "#pslot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#photo-c",
+     "to": "#pslot-3",
+     "shot": "three"
+    },
+    {
+     "do": "drag",
+     "target": "#photo-d",
+     "to": "#pslot-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#photo-a",
+     "to": "#pslot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#photo-c",
+     "to": "#pslot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#photo-b",
+     "to": "#pslot-3"
+    },
+    {
+     "do": "drag",
+     "target": "#photo-d",
+     "to": "#pslot-4"
+    }
+   ],
+   "scene": {
+    "line": [
+     "place 1: empty",
+     "place 2: empty",
+     "place 3: empty",
+     "place 4: empty"
+    ],
+    "onTray": [
+     "Sam with a ball, a little taller",
+     "Sam with a school bag, tallest",
+     "Sam as a baby with a bottle",
+     "Sam with a ball, a little shorter"
+    ]
+   },
+   "proofScene": {
+    "line": [
+     "place 1: Sam as a baby with a bottle",
+     "place 2: Sam with a ball, a little shorter",
+     "place 3: Sam with a ball, a little taller",
+     "place 4: Sam with a school bag, tallest"
+    ],
+    "onTray": []
+   },
+   "missScene": {
+    "line": [
+     "place 1: Sam as a baby with a bottle",
+     "place 2: Sam with a ball, a little taller",
+     "place 3: Sam with a ball, a little shorter",
+     "place 4: Sam with a school bag, tallest"
+    ],
+    "onTray": []
+   }
+  },
+  {
+   "params": {
+    "photos": [
+     {
+      "id": "a",
+      "h": 46,
+      "prop": "",
+      "name": "Sam as a baby",
+      "at": 0
+     },
+     {
+      "id": "b",
+      "h": 86,
+      "prop": "🎒",
+      "name": "Sam with a school bag",
+      "at": 1
+     },
+     {
+      "id": "c",
+      "h": 114,
+      "prop": "",
+      "name": "Sam, taller, in a bike helmet",
+      "at": 2,
+      "helmet": true
+     }
+    ],
+    "events": [
+     {
+      "id": "bike",
+      "pic": "🚲",
+      "name": "learned to ride a bike",
+      "with": "c"
+     },
+     {
+      "id": "bottle",
+      "pic": "🍼",
+      "name": "drank from a bottle",
+      "with": "a"
+     },
+     {
+      "id": "school",
+      "pic": "🏫",
+      "name": "first day of school",
+      "with": "b"
+     }
+    ]
+   },
+   "ask": "When did each thing happen? Hang each card under the photo from that time.",
+   "goal": "Bottle under the baby, school under the school bag, bike under the helmet.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#event-bottle",
+     "to": "#eslot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#event-school",
+     "to": "#eslot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#event-bike",
+     "to": "#eslot-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#event-bottle",
+     "to": "#eslot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#event-bike",
+     "to": "#eslot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#event-school",
+     "to": "#eslot-3"
+    }
+   ],
+   "scene": {
+    "line": [
+     "place 1: Sam as a baby; card under it: none",
+     "place 2: Sam with a school bag; card under it: none",
+     "place 3: Sam, taller, in a bike helmet; card under it: none"
+    ],
+    "onTray": [
+     "learned to ride a bike",
+     "drank from a bottle",
+     "first day of school"
+    ]
+   },
+   "proofScene": {
+    "line": [
+     "place 1: Sam as a baby; card under it: drank from a bottle",
+     "place 2: Sam with a school bag; card under it: first day of school",
+     "place 3: Sam, taller, in a bike helmet; card under it: learned to ride a bike"
+    ],
+    "onTray": []
+   },
+   "missScene": {
+    "line": [
+     "place 1: Sam as a baby; card under it: drank from a bottle",
+     "place 2: Sam with a school bag; card under it: learned to ride a bike",
+     "place 3: Sam, taller, in a bike helmet; card under it: first day of school"
+    ],
+    "onTray": []
+   }
+  },
+  {
+   "params": {
+    "photos": [
+     {
+      "id": "now",
+      "h": 118,
+      "prop": "🚲",
+      "name": "Sam today, with a bike",
+      "at": 3
+     },
+     {
+      "id": "y",
+      "h": 72,
+      "prop": "🧸",
+      "name": "Sam with a teddy"
+     },
+     {
+      "id": "z",
+      "h": 96,
+      "prop": "🎒",
+      "name": "Sam with a school bag"
+     },
+     {
+      "id": "x",
+      "h": 48,
+      "prop": "🍼",
+      "name": "Sam as a baby with a bottle"
+     }
+    ],
+    "events": []
+   },
+   "ask": "The last photo is Sam today. Fill in the photos that came before.",
+   "goal": "Baby, teddy, school bag, then Sam today.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#photo-z",
+     "to": "#pslot-3"
+    },
+    {
+     "do": "drag",
+     "target": "#photo-y",
+     "to": "#pslot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#photo-x",
+     "to": "#pslot-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#photo-z",
+     "to": "#pslot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#photo-y",
+     "to": "#pslot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#photo-x",
+     "to": "#pslot-3"
+    }
+   ],
+   "scene": {
+    "line": [
+     "place 1: empty",
+     "place 2: empty",
+     "place 3: empty",
+     "place 4: Sam today, with a bike"
+    ],
+    "onTray": [
+     "Sam with a teddy",
+     "Sam with a school bag",
+     "Sam as a baby with a bottle"
+    ]
+   },
+   "proofScene": {
+    "line": [
+     "place 1: Sam as a baby with a bottle",
+     "place 2: Sam with a teddy",
+     "place 3: Sam with a school bag",
+     "place 4: Sam today, with a bike"
+    ],
+    "onTray": []
+   },
+   "missScene": {
+    "line": [
+     "place 1: Sam with a school bag",
+     "place 2: Sam with a teddy",
+     "place 3: Sam as a baby with a bottle",
+     "place 4: Sam today, with a bike"
+    ],
+    "onTray": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,428 @@
+{
+  "id": "picture-clues",
+  "title": "Picture Clues",
+  "request": {
+    "topic": "Using the pictures in a story to tell how a character feels and when the story happens",
+    "grade": "kindergarten",
+    "objective": "Find the parts of an illustration that show how a character feels or when the story takes place (a face, a body, what just happened, the window and the lamp), pin them as clues, and give the answer they show. (LA006-01-F, LA006-02-B)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry picture-clues",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Evidence first: Check needs the keyed answer, at least one clue pinned, and no part pinned that is not a clue. A right answer with the balloon pinned is not met, so a child who picks by the bright thing is seen.",
+    "Said answer with choices (happy, sad, mad; day, night): the ask says every choice. Misrule: the answer read from the wrong part (a sunny day or a balloon means happy; the smile that belongs to the other child; a toy on the floor means day).",
+    "Every part looks the same when tapped (a dashed cyan ring, the child's own mark) whether or not it is a clue; the clue flag is never drawn or in the scene.",
+    "Age fit (K): the entry's dial is three (or two) big picture buttons with a word under each; the entry's step 5 (the same character in two pictures) was cut. Clue sets are one or two parts and each is plainly a clue: no part a teacher would argue about is in a picture (the bed was left out of the night room because a child in bed also says night).",
+    "Eval heal 11-28: asks cut to the K-1 budget of 18 words (age-ask).",
+    "Eval heal 11-28 (blind play): the goal asked for every clue pinned, so a child with the right answer and one true clue got a wrong verdict with no reason. One true clue is now enough; a pinned part that is not a clue still fails.",
+    "Eval heal 11-28 (judge): problem 1's loose balloon read as a balloon that flew away (a fair clue that was refused); it is now a butterfly. Problem 2 drew a bowing figure with a calm face under an ask that said the face cannot be seen; Mia is now drawn from behind (hair, no face), the ask says she has turned away, and the dropped ice cream has a spill under it. Ben's face on problem 4 is a different sad face from the answer button. The lamp glow is stronger.",
+    "Eval heal 11-28 (judge, round 2): problem 2 offered mad, which nothing drawn separates from sad when the face is hidden; its choices are now happy and sad. A figure with a body is tappable all over, its ring goes round the whole figure, and a pinned figure seen from behind shows on the clue board."
+  ],
+  "problems": [
+    {
+      "params": {
+        "setting": "park",
+        "question": "How does Mia feel?",
+        "options": [
+          {
+            "id": "happy",
+            "pic": "😀",
+            "name": "happy"
+          },
+          {
+            "id": "sad",
+            "pic": "😢",
+            "name": "sad"
+          },
+          {
+            "id": "mad",
+            "pic": "😠",
+            "name": "mad"
+          }
+        ],
+        "answer": "sad",
+        "lure": "happy",
+        "lureWhy": "a butterfly and a sunny day mean happy",
+        "parts": [
+          {
+            "id": "sun",
+            "pic": "☀️",
+            "name": "sun",
+            "x": 60,
+            "y": 50,
+            "size": 50,
+            "clue": false
+          },
+          {
+            "id": "tree",
+            "pic": "🌳",
+            "name": "tree",
+            "x": 370,
+            "y": 150,
+            "size": 90,
+            "clue": false
+          },
+          {
+            "id": "face",
+            "pic": "😢",
+            "name": "Mia's face",
+            "x": 190,
+            "y": 130,
+            "size": 62,
+            "clue": true,
+            "body": "#f472b6",
+            "label": "Mia"
+          },
+          {
+            "id": "butterfly",
+            "pic": "🦋",
+            "name": "butterfly",
+            "x": 275,
+            "y": 80,
+            "size": 48,
+            "clue": false
+          }
+        ]
+      },
+      "ask": "Look at the picture. How does Mia feel: happy, sad or mad? Pin the clue that shows you.",
+      "goal": "Only Mia's face is pinned and sad is picked.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#part-face"
+        },
+        {
+          "do": "click",
+          "target": "#answer-sad"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#part-butterfly"
+        },
+        {
+          "do": "click",
+          "target": "#answer-happy"
+        }
+      ]
+    },
+    {
+      "params": {
+        "setting": "park",
+        "question": "How does Mia feel?",
+        "options": [
+          {
+            "id": "happy",
+            "pic": "😀",
+            "name": "happy"
+          },
+          {
+            "id": "sad",
+            "pic": "😢",
+            "name": "sad"
+          }
+        ],
+        "answer": "sad",
+        "lure": "happy",
+        "lureWhy": "a sunny day and flowers mean happy",
+        "parts": [
+          {
+            "id": "sun",
+            "pic": "☀️",
+            "name": "sun",
+            "x": 380,
+            "y": 50,
+            "size": 50,
+            "clue": false
+          },
+          {
+            "id": "flower",
+            "pic": "🌼",
+            "name": "flower",
+            "x": 70,
+            "y": 250,
+            "size": 46,
+            "clue": false
+          },
+          {
+            "id": "body",
+            "pic": "",
+            "name": "Mia, turned away with her head down",
+            "x": 170,
+            "y": 150,
+            "size": 60,
+            "clue": true,
+            "label": "Mia",
+            "hair": "#92400e",
+            "body": "#f472b6"
+          },
+          {
+            "id": "icecream",
+            "pic": "🍦",
+            "name": "ice cream dropped on the ground",
+            "x": 290,
+            "y": 250,
+            "size": 56,
+            "clue": true,
+            "rot": 160,
+            "splat": true
+          },
+          {
+            "id": "bird",
+            "pic": "🐦",
+            "name": "bird",
+            "x": 300,
+            "y": 90,
+            "size": 44,
+            "clue": false
+          }
+        ]
+      },
+      "ask": "Mia has turned away. How does Mia feel: happy or sad? Pin the clues.",
+      "goal": "Mia turned away or the dropped ice cream (or both) is pinned, nothing else, and sad is picked.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#part-body"
+        },
+        {
+          "do": "click",
+          "target": "#part-icecream"
+        },
+        {
+          "do": "click",
+          "target": "#answer-sad"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#part-sun"
+        },
+        {
+          "do": "click",
+          "target": "#answer-happy"
+        }
+      ]
+    },
+    {
+      "params": {
+        "setting": "room",
+        "question": "When is it?",
+        "options": [
+          {
+            "id": "day",
+            "pic": "☀️",
+            "name": "day"
+          },
+          {
+            "id": "night",
+            "pic": "🌙",
+            "name": "night"
+          }
+        ],
+        "answer": "night",
+        "lure": "day",
+        "lureWhy": "the child is awake and playing, so it is day",
+        "parts": [
+          {
+            "id": "window",
+            "pic": "🌃",
+            "name": "window, dark with stars",
+            "x": 90,
+            "y": 80,
+            "size": 64,
+            "clue": true,
+            "frame": true
+          },
+          {
+            "id": "lamp",
+            "pic": "💡",
+            "name": "lamp, switched on",
+            "x": 350,
+            "y": 90,
+            "size": 50,
+            "clue": true,
+            "glow": true
+          },
+          {
+            "id": "teddy",
+            "pic": "🧸",
+            "name": "teddy bear",
+            "x": 110,
+            "y": 255,
+            "size": 54,
+            "clue": false
+          },
+          {
+            "id": "ball",
+            "pic": "⚽",
+            "name": "ball",
+            "x": 370,
+            "y": 262,
+            "size": 46,
+            "clue": false
+          },
+          {
+            "id": "kid",
+            "pic": "🧒",
+            "name": "Sam's face",
+            "x": 235,
+            "y": 160,
+            "size": 60,
+            "clue": false,
+            "body": "#818cf8",
+            "label": "Sam"
+          }
+        ]
+      },
+      "ask": "Sam is playing in his room. When is it: day or night? Pin the clues that show you.",
+      "goal": "The dark window or the lit lamp (or both) is pinned, nothing else, and night is picked.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#part-window"
+        },
+        {
+          "do": "click",
+          "target": "#part-lamp"
+        },
+        {
+          "do": "click",
+          "target": "#answer-night"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#part-kid"
+        },
+        {
+          "do": "click",
+          "target": "#part-teddy"
+        },
+        {
+          "do": "click",
+          "target": "#answer-day"
+        }
+      ]
+    },
+    {
+      "params": {
+        "setting": "park",
+        "question": "How does Ben feel?",
+        "options": [
+          {
+            "id": "happy",
+            "pic": "😀",
+            "name": "happy"
+          },
+          {
+            "id": "sad",
+            "pic": "😢",
+            "name": "sad"
+          },
+          {
+            "id": "mad",
+            "pic": "😠",
+            "name": "mad"
+          }
+        ],
+        "answer": "sad",
+        "lure": "happy",
+        "lureWhy": "the smile in the picture is Ana's, not Ben's",
+        "parts": [
+          {
+            "id": "sun",
+            "pic": "☀️",
+            "name": "sun",
+            "x": 220,
+            "y": 44,
+            "size": 46,
+            "clue": false
+          },
+          {
+            "id": "ana",
+            "pic": "😄",
+            "name": "Ana's face",
+            "x": 100,
+            "y": 120,
+            "size": 60,
+            "clue": false,
+            "body": "#f472b6",
+            "label": "Ana"
+          },
+          {
+            "id": "balloon",
+            "pic": "🎈",
+            "name": "Ana's balloon",
+            "x": 40,
+            "y": 70,
+            "size": 50,
+            "clue": false
+          },
+          {
+            "id": "ben",
+            "pic": "😞",
+            "name": "Ben's face",
+            "x": 320,
+            "y": 120,
+            "size": 60,
+            "clue": true,
+            "body": "#34d399",
+            "label": "Ben"
+          },
+          {
+            "id": "kite",
+            "pic": "🪁",
+            "name": "Ben's kite, broken on the ground",
+            "x": 395,
+            "y": 262,
+            "size": 52,
+            "clue": true,
+            "rot": 150
+          }
+        ]
+      },
+      "ask": "How does Ben feel: happy, sad or mad? Pin the clues that show you.",
+      "goal": "Ben's face or his broken kite (or both) is pinned, nothing else, and sad is picked.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#part-ben"
+        },
+        {
+          "do": "click",
+          "target": "#part-kite"
+        },
+        {
+          "do": "click",
+          "target": "#answer-sad"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#part-ana"
+        },
+        {
+          "do": "click",
+          "target": "#answer-happy"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "illustrations show feeling and setting",
+    "summary": "The learner pins the parts of a story picture that show how a character feels or whether it is day or night, then gives the answer, which shows using illustrations as evidence for character feelings and setting."
+  }
+}

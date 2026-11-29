@@ -18,18 +18,18 @@
   "hands": "A character asks for a made-up thing by name: \"Bring me the zib.\" Three clue pictures can be opened one at a time, each showing the zib in use with the thing itself hidden behind a cloud (rain is falling and someone is dry under it; it hangs folded by the door; wind turns it inside out). A shelf holds six objects. The child drags one to the character.",
   "draws": "Nearest is picture-vocabulary (native: hear a known word, tap its picture) and two-meanings (canvas: one word, two meanings). Those test words the child already has. A made-up word has no meaning to remember, so the only way to the answer is the clues, and each clue picture removes objects from the running: the child can be seen to guess after one clue or wait for the third.",
   "ladder": [
-   "One clue is enough: only one object on the shelf fits it",
-   "Two objects fit the first clue; the second clue separates them",
-   "Three clues, and the object that fits the first two best is wrong",
-   "The made-up word names an action, not a thing: make the character do it",
-   "The clue is in what the word is not: \"this is not a zib, it has no handle\""
+   "One clue is enough: only one thing on the shelf fits it",
+   "Two things fit the first clue; the second clue separates them",
+   "Three clues, and the thing that fits the first two is wrong",
+   "Six things, and no single clue is enough"
   ],
   "miss": "Brings the object that matches the first clue picture and never opens the others, or picks by the look of the word.",
   "goal": "The object delivered is the one that satisfies every clue in params; the clue count opened is recorded but not judged.",
   "homes": "K vocabulary: use picture and sentence context to work out the meaning of an unfamiliar word.",
   "nearest": "picture-vocabulary (native), two-meanings (canvas), feeling-faces (canvas)",
   "size": "M",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><circle cx='34' cy='44' r='14' fill='#fcd34d' stroke='none'/><path d='M22 64 h24 v30 h-24z' fill='#475569' stroke='none'/><path d='M54 30 h46 v22 h-34 l-8 8 v-8 h-4z' fill='#1e293b' stroke='#94a3b8'/><text x='62' y='45' fill='#e2e8f0' stroke='none' font-size='12'>zib?</text><circle cx='34' cy='104' r='10' stroke='#e2e8f0' stroke-dasharray='4 3'/><g fill='#1e293b' stroke='#94a3b8'><rect x='116' y='10' width='36' height='44' rx='4'/><rect x='156' y='10' width='36' height='44' rx='4'/><rect x='196' y='10' width='36' height='44' rx='4'/></g><path d='M122 18 v8 M132 16 v8 M142 20 v8' stroke='#7dd3fc'/><ellipse cx='134' cy='36' rx='12' ry='7' fill='#cbd5e1' stroke='none'/><circle cx='134' cy='48' r='4' fill='#fcd34d' stroke='none'/><text x='170' y='38' fill='#94a3b8' stroke='none' font-size='16'>?</text><text x='210' y='38' fill='#94a3b8' stroke='none' font-size='16'>?</text><path d='M112 70 h120' stroke='#94a3b8'/><g fill='#334155' stroke='none'><rect x='8' y='116' width='30.666666666666664' height='38' rx='5'/><rect x='46.666666666666664' y='116' width='30.666666666666664' height='38' rx='5'/><rect x='85.33333333333333' y='116' width='30.666666666666664' height='38' rx='5'/><rect x='124' y='116' width='30.666666666666664' height='38' rx='5'/><rect x='162.66666666666666' y='116' width='30.666666666666664' height='38' rx='5'/><rect x='201.33333333333331' y='116' width='30.666666666666664' height='38' rx='5'/></g><path d='M16 140 q10 -18 20 0z M26 140 v8' stroke='#38bdf8'/><rect x='52' y='128' width='16' height='16' stroke='#38bdf8'/><circle cx='98' cy='136' r='8' stroke='#38bdf8'/><path d='M128 144 l8 -18 l8 18z' stroke='#38bdf8'/><path d='M168 128 v16 h12' stroke='#38bdf8'/><path d='M204 130 h16 M212 130 v14' stroke='#38bdf8'/></svg>"
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><circle cx='34' cy='44' r='14' fill='#fcd34d' stroke='none'/><path d='M22 64 h24 v30 h-24z' fill='#475569' stroke='none'/><path d='M54 30 h46 v22 h-34 l-8 8 v-8 h-4z' fill='#1e293b' stroke='#94a3b8'/><text x='62' y='45' fill='#e2e8f0' stroke='none' font-size='12'>zib?</text><circle cx='34' cy='104' r='10' stroke='#e2e8f0' stroke-dasharray='4 3'/><g fill='#1e293b' stroke='#94a3b8'><rect x='116' y='10' width='36' height='44' rx='4'/><rect x='156' y='10' width='36' height='44' rx='4'/><rect x='196' y='10' width='36' height='44' rx='4'/></g><path d='M122 18 v8 M132 16 v8 M142 20 v8' stroke='#7dd3fc'/><ellipse cx='134' cy='36' rx='12' ry='7' fill='#cbd5e1' stroke='none'/><circle cx='134' cy='48' r='4' fill='#fcd34d' stroke='none'/><text x='170' y='38' fill='#94a3b8' stroke='none' font-size='16'>?</text><text x='210' y='38' fill='#94a3b8' stroke='none' font-size='16'>?</text><path d='M112 70 h120' stroke='#94a3b8'/><g fill='#334155' stroke='none'><rect x='8' y='116' width='30.666666666666664' height='38' rx='5'/><rect x='46.666666666666664' y='116' width='30.666666666666664' height='38' rx='5'/><rect x='85.33333333333333' y='116' width='30.666666666666664' height='38' rx='5'/><rect x='124' y='116' width='30.666666666666664' height='38' rx='5'/><rect x='162.66666666666666' y='116' width='30.666666666666664' height='38' rx='5'/><rect x='201.33333333333331' y='116' width='30.666666666666664' height='38' rx='5'/></g><path d='M16 140 q10 -18 20 0z M26 140 v8' stroke='#38bdf8'/><rect x='52' y='128' width='16' height='16' stroke='#38bdf8'/><circle cx='98' cy='136' r='8' stroke='#38bdf8'/><path d='M128 144 l8 -18 l8 18z' stroke='#38bdf8'/><path d='M168 128 v16 h12' stroke='#38bdf8'/><path d='M204 130 h16 M212 130 v14' stroke='#38bdf8'/></svg>",
+  "built": "Built 11-28: the action-word and what-it-is-not steps were cut for K."
  },
  {
   "lane": "curriculum",
@@ -51,17 +51,17 @@
   "draws": "Nearest is feeling-faces (canvas: match a feeling word to a face or a situation) and knowledge-check (native: choose the statement). Those take the answer. This takes the evidence first: the dropped ice cream and the slumped shoulders are pinned before the face is set, and a child who pins the red balloon because it is bright has shown what they were looking at.",
   "ladder": [
    "One clue, the face itself",
-   "The face is turned away: the clues are the body and what just happened",
-   "Where and when: clues are in the background (a lamp is on, the window is dark)",
-   "Two characters in one picture feel differently, and each has its own clues",
-   "The same character in two pictures: pin what changed"
+   "The face is hidden: the clues are the body and what just happened",
+   "When: clues are in the background (the window is dark, a lamp is on)",
+   "Two characters feel differently, and each has its own clues"
   ],
   "miss": "Pins the biggest or brightest thing in the picture, or sets the dial from the character's smile on a picture where the smile belongs to someone else.",
   "goal": "The pinned set equals the clue set for the question in params (no part tagged as no-clue pinned), and the dial equals the keyed answer.",
   "homes": "K comprehension: connect illustrations to mood, character feelings and setting.",
   "nearest": "feeling-faces (canvas), knowledge-check (native), interactive-book (native)",
   "size": "M",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='8' y='8' width='150' height='144' rx='6' fill='#1e293b' stroke='#94a3b8'/><rect x='18' y='18' width='34' height='40' fill='#0f172a' stroke='#94a3b8'/><circle cx='42' cy='28' r='5' fill='#fde68a' stroke='none'/><path d='M8 120 h150' stroke='#94a3b8'/><circle cx='96' cy='62' r='14' fill='#fcd34d' stroke='none'/><path d='M88 86 q8 -6 16 0 l4 34 h-24z' fill='#64748b' stroke='none'/><path d='M84 90 l-12 22 M108 90 l10 22' stroke='#fcd34d' stroke-width='3'/><path d='M126 122 l8 16 h-16z' fill='#fdba74' stroke='none'/><circle cx='130' cy='140' r='7' fill='#f472b6' stroke='none'/><path d='M134 30 v40' stroke='#94a3b8'/><ellipse cx='134' cy='24' rx='9' ry='11' fill='#ef4444' stroke='none'/><rect x='166' y='8' width='66' height='84' rx='6' stroke='#e2e8f0' stroke-dasharray='4 3'/><path d='M176 22 h8 M176 44 h8 M176 66 h8' stroke='#94a3b8'/><rect x='166' y='100' width='66' height='52' rx='6' fill='#334155' stroke='none'/><circle cx='199' cy='126' r='16' stroke='#38bdf8'/><path d='M193 122 h1 M204 122 h1' stroke='#38bdf8' stroke-width='3'/><path d='M192 132 h14' stroke='#38bdf8' stroke-dasharray='2 2'/></svg>"
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='8' y='8' width='150' height='144' rx='6' fill='#1e293b' stroke='#94a3b8'/><rect x='18' y='18' width='34' height='40' fill='#0f172a' stroke='#94a3b8'/><circle cx='42' cy='28' r='5' fill='#fde68a' stroke='none'/><path d='M8 120 h150' stroke='#94a3b8'/><circle cx='96' cy='62' r='14' fill='#fcd34d' stroke='none'/><path d='M88 86 q8 -6 16 0 l4 34 h-24z' fill='#64748b' stroke='none'/><path d='M84 90 l-12 22 M108 90 l10 22' stroke='#fcd34d' stroke-width='3'/><path d='M126 122 l8 16 h-16z' fill='#fdba74' stroke='none'/><circle cx='130' cy='140' r='7' fill='#f472b6' stroke='none'/><path d='M134 30 v40' stroke='#94a3b8'/><ellipse cx='134' cy='24' rx='9' ry='11' fill='#ef4444' stroke='none'/><rect x='166' y='8' width='66' height='84' rx='6' stroke='#e2e8f0' stroke-dasharray='4 3'/><path d='M176 22 h8 M176 44 h8 M176 66 h8' stroke='#94a3b8'/><rect x='166' y='100' width='66' height='52' rx='6' fill='#334155' stroke='none'/><circle cx='199' cy='126' r='16' stroke='#38bdf8'/><path d='M193 122 h1 M204 122 h1' stroke='#38bdf8' stroke-width='3'/><path d='M192 132 h14' stroke='#38bdf8' stroke-dasharray='2 2'/></svg>",
+  "built": "Built 11-28: the dial is picture buttons; one true clue with the right answer passes; the two-pictures step was cut."
  },
  {
   "lane": "curriculum",
@@ -84,17 +84,17 @@
   "draws": "Nearest is picture-web (canvas: given a topic, build its web and leave out what does not belong) and main-idea-table in this hopper (grades 3-5, in print). In picture-web the topic is handed over. Here the child must find which card is the whole, and the wrong choice is a real detail, usually the most exciting one, so the web shows the difference between about and in.",
   "ladder": [
    "One card plainly shows everything in the others",
-   "The middle card is no bigger or brighter than the details",
-   "No card shows it all: pick the middle from three small summary pictures",
-   "Two sets shuffled together: build two webs",
-   "The middle is given; one detail on the web belongs to a different story and must come off"
+   "One card from another story to leave out",
+   "Two strays, one of them a busy four-picture card from another story",
+   "The web is built with one wrong detail on it and one missing: fix it"
   ],
   "miss": "Puts the cake in the middle because it is the best part, or puts every card on the web including the sleeping dog.",
   "goal": "The centre card is the one tagged main in params, every card tagged detail is on an outer ring, and no card tagged stray is on the web.",
   "homes": "K comprehension: sort cards into main idea and supporting details; connect them on a web.",
   "nearest": "picture-web (canvas), main-idea-table (hopper), sorting-station (native)",
   "size": "S",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><circle cx='120' cy='56' r='24' stroke='#e2e8f0' stroke-dasharray='5 4'/><g stroke='#e2e8f0' stroke-dasharray='4 3'><circle cx='50' cy='28' r='14'/><circle cx='50' cy='84' r='14'/><circle cx='190' cy='28' r='14'/><circle cx='190' cy='84' r='14'/></g><path d='M97 47 l-34 -14 M97 65 l-34 14 M143 47 l34 -14 M143 65 l34 14' stroke='#94a3b8'/><g fill='#334155' stroke='none'><rect x='8' y='116' width='38.4' height='38' rx='5'/><rect x='54.4' y='116' width='38.4' height='38' rx='5'/><rect x='100.8' y='116' width='38.4' height='38' rx='5'/><rect x='147.2' y='116' width='38.4' height='38' rx='5'/><rect x='193.6' y='116' width='38.4' height='38' rx='5'/></g><path d='M18 144 h20 v-10 h-20z M22 134 v-6 M28 134 v-6 M34 134 v-6' stroke='#38bdf8'/><ellipse cx='74' cy='130' rx='7' ry='9' stroke='#38bdf8'/><path d='M74 139 v9' stroke='#38bdf8'/><rect x='110' y='128' width='20' height='16' stroke='#38bdf8'/><path d='M120 128 v16 M110 136 h20' stroke='#38bdf8'/><rect x='154' y='124' width='28' height='22' fill='#0f172a' stroke='#38bdf8'/><path d='M158 142 h20 M162 136 v-5 M168 136 v-5 M174 136 v-5' stroke='#38bdf8'/><path d='M200 142 q10 -14 20 0z' stroke='#38bdf8'/></svg>"
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><circle cx='120' cy='56' r='24' stroke='#e2e8f0' stroke-dasharray='5 4'/><g stroke='#e2e8f0' stroke-dasharray='4 3'><circle cx='50' cy='28' r='14'/><circle cx='50' cy='84' r='14'/><circle cx='190' cy='28' r='14'/><circle cx='190' cy='84' r='14'/></g><path d='M97 47 l-34 -14 M97 65 l-34 14 M143 47 l34 -14 M143 65 l34 14' stroke='#94a3b8'/><g fill='#334155' stroke='none'><rect x='8' y='116' width='38.4' height='38' rx='5'/><rect x='54.4' y='116' width='38.4' height='38' rx='5'/><rect x='100.8' y='116' width='38.4' height='38' rx='5'/><rect x='147.2' y='116' width='38.4' height='38' rx='5'/><rect x='193.6' y='116' width='38.4' height='38' rx='5'/></g><path d='M18 144 h20 v-10 h-20z M22 134 v-6 M28 134 v-6 M34 134 v-6' stroke='#38bdf8'/><ellipse cx='74' cy='130' rx='7' ry='9' stroke='#38bdf8'/><path d='M74 139 v9' stroke='#38bdf8'/><rect x='110' y='128' width='20' height='16' stroke='#38bdf8'/><path d='M120 128 v16 M110 136 h20' stroke='#38bdf8'/><rect x='154' y='124' width='28' height='22' fill='#0f172a' stroke='#38bdf8'/><path d='M158 142 h20 M162 136 v-5 M168 136 v-5 M174 136 v-5' stroke='#38bdf8'/><path d='M200 142 q10 -14 20 0z' stroke='#38bdf8'/></svg>",
+  "built": "Built 11-28: the summary-picture and two-webs steps were cut for K."
  },
  {
   "lane": "curriculum",
@@ -114,18 +114,18 @@
   "hands": "A closed book about animals with a contents page: each line has a small picture, a word and a page numeral. A visitor holds up a picture of what they want to read about. The child sets the page number on a turn wheel under the book and opens it once. The book opens at that page and shows what is there.",
   "draws": "Nearest is interactive-book (native: page through a model-written book) and the text-features items in knowledge-check. Paging until the frogs appear always works and teaches nothing. Here the book opens once at the number the child set, so the only way to the frogs is to find their line and carry its numeral across.",
   "ladder": [
-   "Four lines with pictures; the visitor shows the same picture",
-   "The visitor shows a different picture of the same animal",
+   "Four lines with pictures; the reader shows the same picture",
+   "The reader shows a different picture of the same animal",
    "The lines have words only, each starting with a different letter",
-   "The page wanted is in the middle of a part: page 9 is inside the part that starts on 7",
-   "Run it backwards: the book is open at a page, and the child says which part it is in by tapping its line"
+   "A different book with five lines, where the line count is also a real page"
   ],
   "miss": "Counts down the list and opens page 3 for the third line, whose part starts on page 12.",
   "goal": "The page number set equals the start page of the keyed line (or, on the backwards problem, the tapped line is the one whose page range holds the open page).",
   "homes": "K informational text: find specific information using a simple table of contents.",
   "nearest": "contents-page (hopper, grades 2-3 in print), interactive-book (native), knowledge-check (native)",
   "size": "S",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='14' y='12' width='96' height='122' rx='4' fill='#f8fafc' stroke='none'/><g stroke='#0f172a'><circle cx='28' cy='34' r='6'/><path d='M40 34 h30'/><path d='M22 62 h12 l-6 -10z'/><path d='M40 60 h36'/><rect x='22' y='78' width='12' height='10'/><path d='M40 84 h26'/><path d='M22 112 q6 -10 12 0'/><path d='M40 110 h32'/></g><g fill='#0f172a' stroke='none' font-size='12'><text x='90' y='38'>2</text><text x='90' y='64'>7</text><text x='86' y='88'>12</text><text x='86' y='114'>16</text></g><rect x='130' y='20' width='58' height='78' rx='4' fill='#7c3aed' stroke='none'/><path d='M136 20 v78' stroke='#a78bfa'/><circle cx='162' cy='56' r='12' stroke='#e2e8f0'/><rect x='136' y='110' width='46' height='34' rx='6' fill='#334155' stroke='none'/><text x='153' y='133' fill='#e2e8f0' stroke='none' font-size='16'>1</text><path d='M146 116 l-6 10 l6 10 M172 116 l6 10 l-6 10' stroke='#38bdf8' stroke-width='2'/><circle cx='214' cy='44' r='11' fill='#fcd34d' stroke='none'/><rect x='200' y='62' width='28' height='24' rx='3' fill='#1e293b' stroke='#94a3b8'/><path d='M206 80 q8 -12 16 0' stroke='#86efac'/></svg>"
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='14' y='12' width='96' height='122' rx='4' fill='#f8fafc' stroke='none'/><g stroke='#0f172a'><circle cx='28' cy='34' r='6'/><path d='M40 34 h30'/><path d='M22 62 h12 l-6 -10z'/><path d='M40 60 h36'/><rect x='22' y='78' width='12' height='10'/><path d='M40 84 h26'/><path d='M22 112 q6 -10 12 0'/><path d='M40 110 h32'/></g><g fill='#0f172a' stroke='none' font-size='12'><text x='90' y='38'>2</text><text x='90' y='64'>7</text><text x='86' y='88'>12</text><text x='86' y='114'>16</text></g><rect x='130' y='20' width='58' height='78' rx='4' fill='#7c3aed' stroke='none'/><path d='M136 20 v78' stroke='#a78bfa'/><circle cx='162' cy='56' r='12' stroke='#e2e8f0'/><rect x='136' y='110' width='46' height='34' rx='6' fill='#334155' stroke='none'/><text x='153' y='133' fill='#e2e8f0' stroke='none' font-size='16'>1</text><path d='M146 116 l-6 10 l6 10 M172 116 l6 10 l-6 10' stroke='#38bdf8' stroke-width='2'/><circle cx='214' cy='44' r='11' fill='#fcd34d' stroke='none'/><rect x='200' y='62' width='28' height='24' rx='3' fill='#1e293b' stroke='#94a3b8'/><path d='M206 80 q8 -12 16 0' stroke='#86efac'/></svg>",
+  "built": "Built 11-28: the book never opens (a bookmark goes on a page tab); the middle-of-a-part and backwards steps were cut (between on numerals)."
  },
  {
   "lane": "curriculum",
@@ -146,9 +146,8 @@
   "draws": "Nearest is interactive-book (native) and build-read entries in this hopper such as recipe-card. Matching a word card to a whole picture is vocabulary. Here the word must be read and then pinned to one part among several, and the pointer tip is checked, so a tag reading leg dropped near the tail is seen as the reading or the pointing that went wrong.",
   "ladder": [
    "Three tags, three parts that are far apart",
-   "Two parts that sit close together, so the pointer tip matters",
-   "Four legs and one leg tag: any leg is right, and the tum is not",
-   "One tag in the tray names nothing in this picture and must stay in the tray",
+   "Parts that sit close together, so the pointer tip matters; any of four legs is right",
+   "One tag names nothing in this picture and must stay at rest",
    "A diagram already labelled with one wrong label: move its pointer"
   ],
   "miss": "Drops each tag near the picture without pulling the pointer to a part, or matches by first letter only (tum on the tail).",
@@ -156,7 +155,8 @@
   "homes": "K informational text: match simple labels to parts of pictures or diagrams.",
   "nearest": "interactive-book (native), recipe-card (hopper), map-key (canvas)",
   "size": "S",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><ellipse cx='100' cy='70' rx='40' ry='22' fill='#64748b' stroke='none'/><circle cx='150' cy='48' r='16' fill='#64748b' stroke='none'/><path d='M140 36 l-2 -12 l10 6 M160 36 l4 -12 l-11 6' stroke='#64748b' stroke-width='4'/><path d='M76 88 v20 M92 90 v20 M112 90 v20 M126 88 v20' stroke='#64748b' stroke-width='5'/><path d='M60 66 q-22 -8 -18 -30' stroke='#64748b' stroke-width='5'/><rect x='176' y='86' width='40' height='20' rx='4' fill='#f8fafc' stroke='none'/><text x='186' y='101' fill='#0f172a' stroke='none' font-size='13'>leg</text><path d='M176 98 l-44 8' stroke='#38bdf8'/><circle cx='130' cy='106' r='4' fill='#38bdf8' stroke='none'/><g stroke='#e2e8f0' stroke-dasharray='4 3'><rect x='8' y='12' width='40' height='20' rx='4'/><rect x='186' y='14' width='40' height='20' rx='4'/></g><g fill='#334155' stroke='none'><rect x='8' y='116' width='50' height='38' rx='5'/><rect x='66' y='116' width='50' height='38' rx='5'/><rect x='124' y='116' width='50' height='38' rx='5'/><rect x='182' y='116' width='50' height='38' rx='5'/></g><g fill='#e2e8f0' stroke='none' font-size='13'><text x='22' y='140'>tum</text><text x='82' y='140'>ear</text><text x='140' y='140'>hat</text><text x='198' y='140'>tip</text></g></svg>"
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><ellipse cx='100' cy='70' rx='40' ry='22' fill='#64748b' stroke='none'/><circle cx='150' cy='48' r='16' fill='#64748b' stroke='none'/><path d='M140 36 l-2 -12 l10 6 M160 36 l4 -12 l-11 6' stroke='#64748b' stroke-width='4'/><path d='M76 88 v20 M92 90 v20 M112 90 v20 M126 88 v20' stroke='#64748b' stroke-width='5'/><path d='M60 66 q-22 -8 -18 -30' stroke='#64748b' stroke-width='5'/><rect x='176' y='86' width='40' height='20' rx='4' fill='#f8fafc' stroke='none'/><text x='186' y='101' fill='#0f172a' stroke='none' font-size='13'>leg</text><path d='M176 98 l-44 8' stroke='#38bdf8'/><circle cx='130' cy='106' r='4' fill='#38bdf8' stroke='none'/><g stroke='#e2e8f0' stroke-dasharray='4 3'><rect x='8' y='12' width='40' height='20' rx='4'/><rect x='186' y='14' width='40' height='20' rx='4'/></g><g fill='#334155' stroke='none'><rect x='8' y='116' width='50' height='38' rx='5'/><rect x='66' y='116' width='50' height='38' rx='5'/><rect x='124' y='116' width='50' height='38' rx='5'/><rect x='182' y='116' width='50' height='38' rx='5'/></g><g fill='#e2e8f0' stroke='none' font-size='13'><text x='22' y='140'>tum</text><text x='82' y='140'>ear</text><text x='140' y='140'>hat</text><text x='198' y='140'>tip</text></g></svg>",
+  "built": "Built 11-28: the child drags only the pointer dot; the tag stays in place."
  },
  {
   "lane": "curriculum",
@@ -177,18 +177,18 @@
   "hands": "A pen holds animals or things and a sign above it shows a word built from letter tiles (c a t). A bell adds one more animal to the pen or takes one away. The child fixes the sign to match the pen: slides an s tile onto the end, pulls it off, or for some words swaps the whole word tile for another from the rack (mouse, mice).",
   "draws": "Nearest is word-flip (planned native mode: match a singular card to its plural) and wonder-walk one-many (native: say one or many). Matching pairs shows the two forms side by side. Here the count changes while the sign stays, so the child makes the form from the number in front of them, and the s tile does nothing useful on mouse, which is the reason some words are learned whole.",
   "ladder": [
-   "One cat becomes three: add the s",
-   "Three dogs become one: take the s off",
-   "A pen with two things in it and a sign that already has s: leave it alone",
-   "One mouse becomes two: the s tile makes a word that is not on the rack, and the whole tile must be swapped",
-   "Mixed pens, regular and not, with tooth, foot and man on the rack"
+   "Three cats and one dog: add s to one sign only",
+   "One dog with an s to take off; two hens to leave alone",
+   "Two mice: the s tile is wrong, swap the whole word tile",
+   "One mouse under a sign that says mice (swap the word back) beside three hens (add s)"
   ],
   "miss": "Adds s every time more arrive (mouses, foots), or adds s whenever the bell rings, even when one was taken away.",
   "goal": "For each pen, the word on the sign equals the form params gives for that noun at the current count (singular for one, plural otherwise).",
   "homes": "K grammar: match singular and plural pairs with -s; recognise common irregular plurals.",
   "nearest": "word-flip (native), wonder-walk (native), suffix-press (hopper), contraction-press (hopper)",
   "size": "S",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='20' y='60' width='130' height='50' rx='6' fill='#14532d' stroke='#94a3b8' opacity='.8'/><path d='M20 76 h130 M46 60 v50 M72 60 v50 M98 60 v50 M124 60 v50' stroke='#94a3b8' opacity='.5'/><g fill='#cbd5e1' stroke='none'><ellipse cx='52' cy='90' rx='12' ry='8'/><circle cx='64' cy='82' r='6'/><ellipse cx='108' cy='92' rx='12' ry='8'/><circle cx='120' cy='84' r='6'/></g><g fill='#f8fafc' stroke='none'><rect x='36' y='16' width='24' height='28' rx='4'/><rect x='64' y='16' width='24' height='28' rx='4'/><rect x='92' y='16' width='24' height='28' rx='4'/></g><g fill='#0f172a' stroke='none' font-size='18'><text x='43' y='37'>c</text><text x='71' y='37'>a</text><text x='100' y='37'>t</text></g><rect x='120' y='16' width='24' height='28' rx='4' stroke='#e2e8f0' stroke-dasharray='4 3'/><rect x='176' y='16' width='24' height='28' rx='4' fill='#38bdf8' stroke='none'/><text x='183' y='37' fill='#0f172a' stroke='none' font-size='18'>s</text><path d='M172 30 h-22' stroke='#38bdf8' stroke-dasharray='3 3'/><circle cx='196' cy='84' r='16' fill='#facc15' stroke='none'/><path d='M196 100 v8' stroke='#facc15' stroke-width='3'/><text x='189' y='90' fill='#0f172a' stroke='none' font-size='16'>+1</text><g fill='#334155' stroke='none'><rect x='20' y='122' width='60' height='30' rx='5'/><rect x='90' y='122' width='60' height='30' rx='5'/></g><g fill='#e2e8f0' stroke='none' font-size='13'><text x='30' y='142'>mouse</text><text x='106' y='142'>mice</text></g></svg>"
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='20' y='60' width='130' height='50' rx='6' fill='#14532d' stroke='#94a3b8' opacity='.8'/><path d='M20 76 h130 M46 60 v50 M72 60 v50 M98 60 v50 M124 60 v50' stroke='#94a3b8' opacity='.5'/><g fill='#cbd5e1' stroke='none'><ellipse cx='52' cy='90' rx='12' ry='8'/><circle cx='64' cy='82' r='6'/><ellipse cx='108' cy='92' rx='12' ry='8'/><circle cx='120' cy='84' r='6'/></g><g fill='#f8fafc' stroke='none'><rect x='36' y='16' width='24' height='28' rx='4'/><rect x='64' y='16' width='24' height='28' rx='4'/><rect x='92' y='16' width='24' height='28' rx='4'/></g><g fill='#0f172a' stroke='none' font-size='18'><text x='43' y='37'>c</text><text x='71' y='37'>a</text><text x='100' y='37'>t</text></g><rect x='120' y='16' width='24' height='28' rx='4' stroke='#e2e8f0' stroke-dasharray='4 3'/><rect x='176' y='16' width='24' height='28' rx='4' fill='#38bdf8' stroke='none'/><text x='183' y='37' fill='#0f172a' stroke='none' font-size='18'>s</text><path d='M172 30 h-22' stroke='#38bdf8' stroke-dasharray='3 3'/><circle cx='196' cy='84' r='16' fill='#facc15' stroke='none'/><path d='M196 100 v8' stroke='#facc15' stroke-width='3'/><text x='189' y='90' fill='#0f172a' stroke='none' font-size='16'>+1</text><g fill='#334155' stroke='none'><rect x='20' y='122' width='60' height='30' rx='5'/><rect x='90' y='122' width='60' height='30' rx='5'/></g><g fill='#e2e8f0' stroke='none' font-size='13'><text x='30' y='142'>mouse</text><text x='106' y='142'>mice</text></g></svg>",
+  "built": "Built 11-28: no bell; each problem starts with the pens as they are and two signs to judge. Two irregular words at once (mouse and feet) was too hard in blind play and was cut."
  },
  {
   "lane": "curriculum",
@@ -208,18 +208,18 @@
   "hands": "A model picture at the top shows two things in one relation (a ball under a table) with no word on it. Below are three other pairs with the small thing loose (a cat and a chair, a boat and a bridge, a star and a cloud). The child drags each loose thing to where it makes the same relation as the model.",
   "draws": "Nearest is spatial-scene place (native: put the object where the spoken word says) and treasure-map (canvas: follow position clues along a route). Both hand over the word. Here no word is given: the child takes the relation off one picture and carries it to things of other shapes and sizes, which is what sorting pictures by relation asks for, done by making them instead of binning them.",
   "ladder": [
-   "Above or below, with pairs that look like the model",
-   "In front or behind, where behind hides part of the small thing",
-   "Pairs of very different sizes (an ant and a hill)",
-   "The model is turned: the big thing is on its side, and beside must not be read as above",
-   "Two models at once: make the top row match one and the bottom row match the other"
+   "Above, with pairs that look like the model",
+   "Below",
+   "Beside, with pairs of very different sizes (a ladybug and a mountain)",
+   "Two models at once: make each row match its own model"
   ],
   "miss": "Copies the model's screen position (the ball was low on the left, so the cat goes low on the left) without looking at the chair.",
   "goal": "For every pair, the relation computed from the two shapes' boxes and layer order equals the model's relation in params.",
   "homes": "K grammar: sort objects and pictures by positional relationships (above/below, in front/behind).",
   "nearest": "spatial-scene (native), treasure-map (canvas), do-two-things (canvas)",
   "size": "S",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='84' y='8' width='72' height='52' rx='6' fill='#1e293b' stroke='#94a3b8'/><path d='M100 28 h40 M104 28 v24 M136 28 v24' stroke='#cbd5e1' stroke-width='2'/><circle cx='120' cy='44' r='6' fill='#ef4444' stroke='none'/><g fill='#1e293b' stroke='#94a3b8'><rect x='8' y='70' width='70' height='82' rx='6'/><rect x='85' y='70' width='70' height='82' rx='6'/><rect x='162' y='70' width='70' height='82' rx='6'/></g><path d='M30 104 v28 M30 118 h24 v14 M30 104 v-12' stroke='#cbd5e1' stroke-width='2'/><ellipse cx='60' cy='84' rx='8' ry='5' fill='#38bdf8' stroke='none'/><circle cx='67' cy='80' r='4' fill='#38bdf8' stroke='none'/><path d='M96 122 q24 -26 48 0 M96 122 v12 M144 122 v12' stroke='#cbd5e1' stroke-width='2'/><path d='M100 84 h18 l-4 8 h-10z' fill='#38bdf8' stroke='none'/><ellipse cx='197' cy='112' rx='22' ry='10' fill='#cbd5e1' stroke='none'/><path d='M214 80 l3 6 l6 1 l-5 4 l1 6 l-5 -3 l-5 3 l1 -6 l-5 -4 l6 -1z' fill='#38bdf8' stroke='none'/></svg>"
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='84' y='8' width='72' height='52' rx='6' fill='#1e293b' stroke='#94a3b8'/><path d='M100 28 h40 M104 28 v24 M136 28 v24' stroke='#cbd5e1' stroke-width='2'/><circle cx='120' cy='44' r='6' fill='#ef4444' stroke='none'/><g fill='#1e293b' stroke='#94a3b8'><rect x='8' y='70' width='70' height='82' rx='6'/><rect x='85' y='70' width='70' height='82' rx='6'/><rect x='162' y='70' width='70' height='82' rx='6'/></g><path d='M30 104 v28 M30 118 h24 v14 M30 104 v-12' stroke='#cbd5e1' stroke-width='2'/><ellipse cx='60' cy='84' rx='8' ry='5' fill='#38bdf8' stroke='none'/><circle cx='67' cy='80' r='4' fill='#38bdf8' stroke='none'/><path d='M96 122 q24 -26 48 0 M96 122 v12 M144 122 v12' stroke='#cbd5e1' stroke-width='2'/><path d='M100 84 h18 l-4 8 h-10z' fill='#38bdf8' stroke='none'/><ellipse cx='197' cy='112' rx='22' ry='10' fill='#cbd5e1' stroke='none'/><path d='M214 80 l3 6 l6 1 l-5 4 l1 6 l-5 -3 l-5 3 l1 -6 l-5 -4 l6 -1z' fill='#38bdf8' stroke='none'/></svg>",
+  "built": "Built 11-28: above, below, beside only; in front and behind and the turned model were cut (a flat drag cannot show behind)."
  },
  {
   "lane": "curriculum",
@@ -240,17 +240,17 @@
   "draws": "Nearest is who-helps in this hopper (send a community helper to a problem) and the story natives (interactive-book, wonder-walk story-order). Ordering the pictures shows a child can follow a story. Dropping a solution into it shows they know what the problem was: the tray holds the ladder for the kite and also a net, which reaches nothing, and a wrong choice plays out so the child sees why.",
   "ladder": [
    "One problem, three things, one of which plainly fits",
-   "Two things could work (a ladder, a tall friend) and both are accepted; one cannot",
-   "The problem is a feeling, not an object: a friend is left out",
-   "The story stops earlier, before the problem is shown, and the child marks the panel where it starts",
-   "A solved story is shown with the wrong ending panel: swap in the one that fits the problem"
+   "Two things could work (boots, a log to walk over) and both are accepted; the umbrella and the hat cannot",
+   "The problem is a feeling: a friend is left out",
+   "The whole story is shown: tap the picture where the problem starts"
   ],
   "miss": "Drags in the thing the character is looking at or the nicest object in the tray, whatever the problem is.",
   "goal": "The item placed is in the set params lists as solving this story's problem; on the marking problem, the tapped panel is the one tagged problem.",
   "homes": "K comprehension: identify the problem in a simple story and match a solution to it.",
   "nearest": "who-helps (hopper), calm-the-corner (hopper), wonder-walk (native), interactive-book (native)",
   "size": "M",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><g fill='#1e293b' stroke='#94a3b8'><rect x='8' y='10' width='70' height='92' rx='5'/><rect x='85' y='10' width='70' height='92' rx='5'/></g><rect x='162' y='10' width='70' height='92' rx='5' stroke='#e2e8f0' stroke-dasharray='5 4'/><circle cx='30' cy='70' r='8' fill='#fcd34d' stroke='none'/><path d='M30 78 v16' stroke='#fcd34d' stroke-width='3'/><path d='M36 66 l26 -34' stroke='#94a3b8'/><path d='M62 22 l8 10 l-8 10 l-8 -10z' fill='#f472b6' stroke='none'/><circle cx='126' cy='40' r='20' fill='#166534' stroke='none'/><path d='M126 58 v40' stroke='#a16207' stroke-width='5'/><path d='M128 26 l7 8 l-7 8 l-7 -8z' fill='#f472b6' stroke='none'/><circle cx='98' cy='78' r='8' fill='#fcd34d' stroke='none'/><path d='M98 86 v12 M92 72 l-2 -6 M104 72 l2 -6' stroke='#fcd34d' stroke-width='2'/><text x='190' y='64' fill='#94a3b8' stroke='none' font-size='22'>?</text><g fill='#334155' stroke='none'><rect x='8' y='116' width='38.4' height='38' rx='5'/><rect x='54.4' y='116' width='38.4' height='38' rx='5'/><rect x='100.8' y='116' width='38.4' height='38' rx='5'/><rect x='147.2' y='116' width='38.4' height='38' rx='5'/><rect x='193.6' y='116' width='38.4' height='38' rx='5'/></g><path d='M22 148 v-26 M34 148 v-26 M22 128 h12 M22 136 h12 M22 144 h12' stroke='#38bdf8'/><circle cx='74' cy='128' r='8' stroke='#38bdf8'/><path d='M74 136 v12' stroke='#38bdf8'/><path d='M108 144 h24 l-4 -10 h-16z' stroke='#38bdf8'/><path d='M158 126 q10 14 20 0 M168 136 v10' stroke='#38bdf8'/><rect x='204' y='128' width='18' height='14' stroke='#38bdf8'/></svg>"
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><g fill='#1e293b' stroke='#94a3b8'><rect x='8' y='10' width='70' height='92' rx='5'/><rect x='85' y='10' width='70' height='92' rx='5'/></g><rect x='162' y='10' width='70' height='92' rx='5' stroke='#e2e8f0' stroke-dasharray='5 4'/><circle cx='30' cy='70' r='8' fill='#fcd34d' stroke='none'/><path d='M30 78 v16' stroke='#fcd34d' stroke-width='3'/><path d='M36 66 l26 -34' stroke='#94a3b8'/><path d='M62 22 l8 10 l-8 10 l-8 -10z' fill='#f472b6' stroke='none'/><circle cx='126' cy='40' r='20' fill='#166534' stroke='none'/><path d='M126 58 v40' stroke='#a16207' stroke-width='5'/><path d='M128 26 l7 8 l-7 8 l-7 -8z' fill='#f472b6' stroke='none'/><circle cx='98' cy='78' r='8' fill='#fcd34d' stroke='none'/><path d='M98 86 v12 M92 72 l-2 -6 M104 72 l2 -6' stroke='#fcd34d' stroke-width='2'/><text x='190' y='64' fill='#94a3b8' stroke='none' font-size='22'>?</text><g fill='#334155' stroke='none'><rect x='8' y='116' width='38.4' height='38' rx='5'/><rect x='54.4' y='116' width='38.4' height='38' rx='5'/><rect x='100.8' y='116' width='38.4' height='38' rx='5'/><rect x='147.2' y='116' width='38.4' height='38' rx='5'/><rect x='193.6' y='116' width='38.4' height='38' rx='5'/></g><path d='M22 148 v-26 M34 148 v-26 M22 128 h12 M22 136 h12 M22 144 h12' stroke='#38bdf8'/><circle cx='74' cy='128' r='8' stroke='#38bdf8'/><path d='M74 136 v12' stroke='#38bdf8'/><path d='M108 144 h24 l-4 -10 h-16z' stroke='#38bdf8'/><path d='M158 126 q10 14 20 0 M168 136 v10' stroke='#38bdf8'/><rect x='204' y='128' width='18' height='14' stroke='#38bdf8'/></svg>",
+  "built": "Built 11-28: the story does not play on after the drop (it would show the verdict); the swap-the-ending step was cut."
  },
  {
   "lane": "curriculum",
@@ -270,11 +270,11 @@
   "hands": "A word of three letter tiles sits on a rail with one empty place after it (c a p), and a window above shows the picture for the word as spelled. An e tile can be slid on and off the end. A customer shows a picture of what they want (a cape). The child sets the word so the window matches, then rings the bell.",
   "draws": "Nearest is cvc-speller (native: build a heard CVC word) and suffix-press in this hopper (add an ending that changes meaning). Sorting words into long and short is a label on the vowel. Here the same three letters make two things, a cap and a cape, a kit and a kite, and the child chooses between them by what the customer wants, so the vowel change has a consequence they can see.",
   "ladder": [
-   "The window and the customer's picture differ: add the e (cap to cape)",
-   "The word starts with the e on and the customer wants the short one: take it off (kite to kit)",
-   "The word already matches: ring the bell and change nothing",
-   "Three rails at once, some needing the e and some not",
-   "A rail where the e makes no word (dog): the window goes blank, so the e must come off"
+   "Two rails, each with a picture window over the word: one needs the e (pin to pine), one is already right (cub)",
+   "A rail that starts with the e on and needs it off (kite to kit), beside one that needs it on (cap to cape)",
+   "The windows are gone: read the word (cub to cube, kit stays)",
+   "Both rails start with an e: one keeps it (pine), one loses it (cape to cap)",
+   "One rail needs the e on and the other needs it off (kit to kite, cube to cub)"
   ],
   "miss": "Slides the e on every rail because the game is about e, or leaves it off because the first three letters already spell the word they know.",
   "goal": "For each rail, the spelled word equals the word params ties to the customer's picture, and no rail shows a spelling outside the word table.",
@@ -282,6 +282,7 @@
   "homes": "K phonics: distinguish long and short vowel sounds in one-syllable words (in print: the final e).",
   "nearest": "cvc-speller (native), suffix-press (hopper), type-case (hopper), phonics-blender (native)",
   "size": "S",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='60' y='8' width='74' height='50' rx='6' fill='#1e293b' stroke='#94a3b8'/><path d='M80 44 q17 -30 34 0z' fill='#f97316' stroke='none'/><path d='M110 44 h14' stroke='#f97316' stroke-width='4'/><path d='M20 104 h170' stroke='#94a3b8' stroke-width='3'/><g fill='#f8fafc' stroke='none'><rect x='26' y='70' width='30' height='34' rx='4'/><rect x='62' y='70' width='30' height='34' rx='4'/><rect x='98' y='70' width='30' height='34' rx='4'/></g><g fill='#0f172a' stroke='none' font-size='22'><text x='35' y='95'>c</text><text x='71' y='95'>a</text><text x='107' y='95'>p</text></g><rect x='134' y='70' width='30' height='34' rx='4' stroke='#e2e8f0' stroke-dasharray='4 3'/><rect x='150' y='118' width='30' height='34' rx='4' fill='#38bdf8' stroke='none'/><text x='159' y='143' fill='#0f172a' stroke='none' font-size='22'>e</text><path d='M160 116 l-8 -10' stroke='#38bdf8' stroke-dasharray='3 3'/><circle cx='210' cy='30' r='12' fill='#fcd34d' stroke='none'/><rect x='194' y='48' width='34' height='30' rx='4' fill='#1e293b' stroke='#94a3b8'/><path d='M202 54 h18 l6 20 h-30z' fill='#a78bfa' stroke='none'/><circle cx='40' cy='134' r='12' fill='#facc15' stroke='none'/><path d='M40 146 v6' stroke='#facc15' stroke-width='3'/></svg>"
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='60' y='8' width='74' height='50' rx='6' fill='#1e293b' stroke='#94a3b8'/><path d='M80 44 q17 -30 34 0z' fill='#f97316' stroke='none'/><path d='M110 44 h14' stroke='#f97316' stroke-width='4'/><path d='M20 104 h170' stroke='#94a3b8' stroke-width='3'/><g fill='#f8fafc' stroke='none'><rect x='26' y='70' width='30' height='34' rx='4'/><rect x='62' y='70' width='30' height='34' rx='4'/><rect x='98' y='70' width='30' height='34' rx='4'/></g><g fill='#0f172a' stroke='none' font-size='22'><text x='35' y='95'>c</text><text x='71' y='95'>a</text><text x='107' y='95'>p</text></g><rect x='134' y='70' width='30' height='34' rx='4' stroke='#e2e8f0' stroke-dasharray='4 3'/><rect x='150' y='118' width='30' height='34' rx='4' fill='#38bdf8' stroke='none'/><text x='159' y='143' fill='#0f172a' stroke='none' font-size='22'>e</text><path d='M160 116 l-8 -10' stroke='#38bdf8' stroke-dasharray='3 3'/><circle cx='210' cy='30' r='12' fill='#fcd34d' stroke='none'/><rect x='194' y='48' width='34' height='30' rx='4' fill='#1e293b' stroke='#94a3b8'/><path d='M202 54 h18 l6 20 h-30z' fill='#a78bfa' stroke='none'/><circle cx='40' cy='134' r='12' fill='#facc15' stroke='none'/><path d='M40 146 v6' stroke='#facc15' stroke-width='3'/></svg>",
+  "built": "Built 11-28: two rails per problem and four word pairs; no bell; the picture window is on for problems 1-2 only (later it would let the child match two pictures); the three-rails step and the rail where e makes no word were cut."
  }
 ]

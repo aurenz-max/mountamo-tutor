@@ -1,0 +1,312 @@
+{
+  "id": "what-came-between",
+  "title": "What Came Between?",
+  "request": {
+    "topic": "The missing step in a short sequence of events",
+    "grade": "kindergarten",
+    "objective": "Find the missing middle step of a familiar sequence: the picture that follows from the first frame and leads to the last. (PS9)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-math-K-1.json entry what-came-between",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "No play button: running the frames as a film would show whether the card fits before Check.",
+    "Age fit (K): the step where the first and last frames look alike and the child infers what happened from a dry table was cut, and so was the empty last frame (that is a what-happens-next task). The ladder is: one card from the event; a card from after the end; every card from the event; two empty frames.",
+    "Check compares the card in each empty frame with the step that belongs there. A card in a frame looks the same whether it fits or not.",
+    "Misses: the card that looks like the first frame but is another event (a fried egg); the step after the last frame (a log, a slice of cake); two right cards in the wrong order.",
+    "Shown only: the answer is a placement.",
+    "Eval heal 11-28 (blind play): on problem 3 the empty plate could fairly go between the bowl and the slice (you fetch a plate before you eat). It became a shopping trolley, so both wrong cards come before the first frame.",
+    "Eval heal 11-28 (second blind play): with a bowl first, the egg and milk could fairly go in the middle (bowl, add the egg and milk, cake). The story now runs egg and milk, [the bowl of mix], whole cake; the tray holds a trolley (before the start), the bowl, and a slice (after the end)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "frames": [
+          {
+            "pics": [
+              {
+                "pic": "🥚",
+                "x": 104,
+                "y": 86,
+                "size": 76
+              }
+            ],
+            "name": "a whole egg"
+          },
+          {
+            "takes": "hatch"
+          },
+          {
+            "pics": [
+              {
+                "pic": "🐥",
+                "x": 104,
+                "y": 86,
+                "size": 76
+              }
+            ],
+            "name": "a chick"
+          }
+        ],
+        "tray": [
+          {
+            "id": "fried",
+            "pic": "🍳",
+            "name": "a fried egg"
+          },
+          {
+            "id": "hatch",
+            "pic": "🐣",
+            "name": "a chick breaking out of its egg"
+          },
+          {
+            "id": "flower",
+            "pic": "🌷",
+            "name": "a flower"
+          }
+        ]
+      },
+      "ask": "Something happened between these two pictures. Put in the card that shows it.",
+      "goal": "The middle frame holds the chick breaking out of its egg.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-hatch",
+          "to": "#frame-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-fried",
+          "to": "#frame-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "frames": [
+          {
+            "pics": [
+              {
+                "pic": "🌰",
+                "x": 104,
+                "y": 122,
+                "size": 34
+              }
+            ],
+            "ground": true,
+            "name": "a seed in the soil"
+          },
+          {
+            "takes": "shoot"
+          },
+          {
+            "pics": [
+              {
+                "pic": "🌳",
+                "x": 104,
+                "y": 84,
+                "size": 104
+              }
+            ],
+            "ground": true,
+            "name": "a tall tree"
+          }
+        ],
+        "tray": [
+          {
+            "id": "log",
+            "pic": "🪵",
+            "name": "a log"
+          },
+          {
+            "id": "fish",
+            "pic": "🐟",
+            "name": "a fish"
+          },
+          {
+            "id": "shoot",
+            "pic": "🌱",
+            "name": "a small green shoot"
+          }
+        ]
+      },
+      "ask": "First a seed, and at the end a tall tree. Put in what came between.",
+      "goal": "The middle frame holds the small green shoot.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-shoot",
+          "to": "#frame-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-log",
+          "to": "#frame-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "frames": [
+          {
+            "pics": [
+              {
+                "pic": "🥚",
+                "x": 70,
+                "y": 86,
+                "size": 60
+              },
+              {
+                "pic": "🥛",
+                "x": 138,
+                "y": 86,
+                "size": 60
+              }
+            ],
+            "name": "an egg and milk on the table"
+          },
+          {
+            "takes": "mix"
+          },
+          {
+            "pics": [
+              {
+                "pic": "🎂",
+                "x": 104,
+                "y": 86,
+                "size": 76
+              }
+            ],
+            "name": "a whole cake"
+          }
+        ],
+        "tray": [
+          {
+            "id": "cart",
+            "pic": "🛒",
+            "name": "a shopping trolley"
+          },
+          {
+            "id": "slice",
+            "pic": "🍰",
+            "name": "one slice of cake"
+          },
+          {
+            "id": "mix",
+            "pic": "🥣",
+            "name": "cake mix stirred in a bowl"
+          }
+        ]
+      },
+      "ask": "All these cards are from baking day. Put in the one that came between.",
+      "goal": "The middle frame holds the bowl of cake mix.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-mix",
+          "to": "#frame-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-slice",
+          "to": "#frame-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "frames": [
+          {
+            "pics": [
+              {
+                "pic": "🥚",
+                "x": 104,
+                "y": 86,
+                "size": 88
+              }
+            ],
+            "name": "a whole egg"
+          },
+          {
+            "takes": "hatch"
+          },
+          {
+            "takes": "chick"
+          },
+          {
+            "pics": [
+              {
+                "pic": "🐓",
+                "x": 104,
+                "y": 86,
+                "size": 88
+              }
+            ],
+            "name": "a grown rooster"
+          }
+        ],
+        "tray": [
+          {
+            "id": "chick",
+            "pic": "🐥",
+            "name": "a chick"
+          },
+          {
+            "id": "fried",
+            "pic": "🍳",
+            "name": "a fried egg"
+          },
+          {
+            "id": "hatch",
+            "pic": "🐣",
+            "name": "a chick breaking out of its egg"
+          }
+        ]
+      },
+      "ask": "Two pictures are missing now. Put them in, in the order they happened.",
+      "goal": "Frame 2 holds the chick breaking out and frame 3 holds the chick.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-hatch",
+          "to": "#frame-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-chick",
+          "to": "#frame-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-chick",
+          "to": "#frame-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-hatch",
+          "to": "#frame-3"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place",
+      "order"
+    ],
+    "mechanism": "the middle step follows the first and leads to the last",
+    "summary": "The learner drags a picture card into the empty frame between a first and a last picture (egg to chick, seed to tree, an egg and milk to a cake), which shows finding the missing middle step of a familiar sequence."
+  }
+}

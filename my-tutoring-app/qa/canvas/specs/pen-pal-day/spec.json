@@ -1,0 +1,415 @@
+{
+  "id": "pen-pal-day",
+  "title": "Pen Pal Day",
+  "request": {
+    "topic": "Daily life in two places: the same needs met in different ways",
+    "grade": "kindergarten",
+    "objective": "Compare one day for two children in different places: join the moments that are for the same thing (eating, getting to school, playing, washing, a home) even when they look different. (SS005-01-G, SS005-02-G, SS002-01-G)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-social-studies-K-1.json entry pen-pal-day",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "A joined pair does not show its need as a picture: in the entry that picture appeared for a right pair, which is a verdict before Check.",
+    "Age fit (K): three cards a row at first, four later; the bottom row is never in the same order as the top row, so joining straight down is wrong from problem 1.",
+    "Check wants every top card joined to the bottom card for the same thing, and a top card with no partner left alone. The need is never drawn or put in the scene; the scene names what each card shows.",
+    "Misses: the boat left unjoined because nothing looks like it; the shower joined to swimming because both are water; the midday rest joined to something because every card seems to need a string.",
+    "Shown only: the answer is a set of strings."
+  ],
+  "problems": [
+    {
+      "params": {
+        "kids": [
+          {
+            "pic": "👧",
+            "name": "Mai"
+          },
+          {
+            "pic": "👦",
+            "name": "Tom"
+          }
+        ],
+        "top": [
+          {
+            "id": "toast",
+            "pic": "🍞",
+            "name": "eats toast",
+            "need": "eat"
+          },
+          {
+            "id": "bus",
+            "pic": "🚌",
+            "name": "goes to school by bus",
+            "need": "travel"
+          },
+          {
+            "id": "ball",
+            "pic": "⚽",
+            "name": "plays football",
+            "need": "play"
+          }
+        ],
+        "bottom": [
+          {
+            "id": "hoop",
+            "pic": "🏀",
+            "name": "plays basketball",
+            "need": "play"
+          },
+          {
+            "id": "porridge",
+            "pic": "🥣",
+            "name": "eats porridge",
+            "need": "eat"
+          },
+          {
+            "id": "tram",
+            "pic": "🚃",
+            "name": "goes to school by tram",
+            "need": "travel"
+          }
+        ]
+      },
+      "ask": "Mai and Tom each have a day. Join each thing Mai does to Tom's same thing.",
+      "goal": "Toast to porridge, bus to tram, football to basketball.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#peg-toast",
+          "to": "#card-porridge"
+        },
+        {
+          "do": "drag",
+          "target": "#peg-bus",
+          "to": "#card-tram"
+        },
+        {
+          "do": "drag",
+          "target": "#peg-ball",
+          "to": "#card-hoop"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#peg-toast",
+          "to": "#card-hoop"
+        },
+        {
+          "do": "drag",
+          "target": "#peg-bus",
+          "to": "#card-porridge"
+        },
+        {
+          "do": "drag",
+          "target": "#peg-ball",
+          "to": "#card-tram"
+        }
+      ]
+    },
+    {
+      "params": {
+        "kids": [
+          {
+            "pic": "👧",
+            "name": "Mai"
+          },
+          {
+            "pic": "👦",
+            "name": "Tom"
+          }
+        ],
+        "top": [
+          {
+            "id": "rice",
+            "pic": "🍚",
+            "name": "eats rice",
+            "need": "eat"
+          },
+          {
+            "id": "canoe",
+            "pic": "🛶",
+            "name": "goes to school by boat",
+            "need": "travel"
+          },
+          {
+            "id": "kite",
+            "pic": "🪁",
+            "name": "flies a kite",
+            "need": "play"
+          },
+          {
+            "id": "hut",
+            "pic": "🛖",
+            "name": "lives in a hut",
+            "need": "home"
+          }
+        ],
+        "bottom": [
+          {
+            "id": "house",
+            "pic": "🏠",
+            "name": "lives in a house",
+            "need": "home"
+          },
+          {
+            "id": "toast",
+            "pic": "🍞",
+            "name": "eats toast",
+            "need": "eat"
+          },
+          {
+            "id": "bus",
+            "pic": "🚌",
+            "name": "goes to school by bus",
+            "need": "travel"
+          },
+          {
+            "id": "ball",
+            "pic": "⚽",
+            "name": "plays football",
+            "need": "play"
+          }
+        ]
+      },
+      "ask": "Now their days look different. Join what Mai does to what Tom does for the same reason.",
+      "goal": "Rice to toast, boat to bus, kite to football, hut to house.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#peg-rice",
+          "to": "#card-toast"
+        },
+        {
+          "do": "drag",
+          "target": "#peg-canoe",
+          "to": "#card-bus"
+        },
+        {
+          "do": "drag",
+          "target": "#peg-kite",
+          "to": "#card-ball"
+        },
+        {
+          "do": "drag",
+          "target": "#peg-hut",
+          "to": "#card-house"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#peg-rice",
+          "to": "#card-toast"
+        },
+        {
+          "do": "drag",
+          "target": "#peg-kite",
+          "to": "#card-ball"
+        },
+        {
+          "do": "drag",
+          "target": "#peg-hut",
+          "to": "#card-house"
+        }
+      ]
+    },
+    {
+      "params": {
+        "kids": [
+          {
+            "pic": "👧",
+            "name": "Mai"
+          },
+          {
+            "pic": "👦",
+            "name": "Tom"
+          }
+        ],
+        "top": [
+          {
+            "id": "shower",
+            "pic": "🚿",
+            "name": "washes in a shower",
+            "need": "wash"
+          },
+          {
+            "id": "kite",
+            "pic": "🪁",
+            "name": "flies a kite",
+            "need": "play"
+          },
+          {
+            "id": "rice",
+            "pic": "🍚",
+            "name": "eats rice",
+            "need": "eat"
+          }
+        ],
+        "bottom": [
+          {
+            "id": "swim",
+            "pic": "🏊",
+            "name": "goes swimming for fun",
+            "need": "play"
+          },
+          {
+            "id": "sandwich",
+            "pic": "🥪",
+            "name": "eats a sandwich",
+            "need": "eat"
+          },
+          {
+            "id": "bath",
+            "pic": "🛁",
+            "name": "washes in a bath",
+            "need": "wash"
+          }
+        ]
+      },
+      "ask": "Think about what each thing is for. Join what Mai does to what Tom does.",
+      "goal": "Shower to bath, kite to swimming, rice to sandwich.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#peg-shower",
+          "to": "#card-bath"
+        },
+        {
+          "do": "drag",
+          "target": "#peg-kite",
+          "to": "#card-swim"
+        },
+        {
+          "do": "drag",
+          "target": "#peg-rice",
+          "to": "#card-sandwich"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#peg-shower",
+          "to": "#card-swim"
+        },
+        {
+          "do": "drag",
+          "target": "#peg-rice",
+          "to": "#card-sandwich"
+        },
+        {
+          "do": "drag",
+          "target": "#peg-kite",
+          "to": "#card-bath"
+        }
+      ]
+    },
+    {
+      "params": {
+        "kids": [
+          {
+            "pic": "👧",
+            "name": "Mai"
+          },
+          {
+            "pic": "👦",
+            "name": "Tom"
+          }
+        ],
+        "top": [
+          {
+            "id": "rice",
+            "pic": "🍚",
+            "name": "eats rice",
+            "need": "eat"
+          },
+          {
+            "id": "canoe",
+            "pic": "🛶",
+            "name": "goes to school by boat",
+            "need": "travel"
+          },
+          {
+            "id": "nap",
+            "pic": "😴",
+            "name": "has a rest at midday",
+            "need": "rest"
+          },
+          {
+            "id": "kite",
+            "pic": "🪁",
+            "name": "flies a kite",
+            "need": "play"
+          }
+        ],
+        "bottom": [
+          {
+            "id": "ball",
+            "pic": "⚽",
+            "name": "plays football",
+            "need": "play"
+          },
+          {
+            "id": "bus",
+            "pic": "🚌",
+            "name": "goes to school by bus",
+            "need": "travel"
+          },
+          {
+            "id": "toast",
+            "pic": "🍞",
+            "name": "eats toast",
+            "need": "eat"
+          }
+        ]
+      },
+      "ask": "Mai does one thing that Tom does not. Join the others and leave that one alone.",
+      "goal": "Rice to toast, boat to bus, kite to football; the midday rest has no string.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#peg-rice",
+          "to": "#card-toast"
+        },
+        {
+          "do": "drag",
+          "target": "#peg-canoe",
+          "to": "#card-bus"
+        },
+        {
+          "do": "drag",
+          "target": "#peg-kite",
+          "to": "#card-ball"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#peg-rice",
+          "to": "#card-toast"
+        },
+        {
+          "do": "drag",
+          "target": "#peg-canoe",
+          "to": "#card-bus"
+        },
+        {
+          "do": "drag",
+          "target": "#peg-nap",
+          "to": "#card-ball"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "place"
+    ],
+    "mechanism": "the same needs are met in different ways",
+    "summary": "The learner joins moments from two children's days in different places (rice and toast, a boat and a bus to school, a hut and a house) by what each is for, which shows comparing daily life and needs across cultures."
+  }
+}

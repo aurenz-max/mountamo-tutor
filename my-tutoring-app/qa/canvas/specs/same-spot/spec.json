@@ -1,0 +1,358 @@
+{
+  "id": "same-spot",
+  "title": "Same Spot",
+  "request": {
+    "topic": "Position words: above, below and beside are the same whatever the things are",
+    "grade": "kindergarten",
+    "objective": "Take a position (above, below, beside) off a model picture with no word on it and make the same position with other pairs of things, of other shapes and sizes. (LA004-05-C)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry same-spot",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "No position word is on screen. The relation is read by direction from the big thing: more up-and-down than sideways is above or below, otherwise beside (either side); only a drop right on top of the big thing is neither. A young hand does not need to land on a mark.",
+    "Age fit (K): above, below and beside only. The entry's in front and behind (layer order, a small thing half hidden) and its turned model were cut; a kindergartner cannot show behind with a flat drag.",
+    "Ladder: above with pairs like the model; below; beside with pairs of very different sizes (a ladybug and a mountain); then two rows at once with two different models.",
+    "Misses: the position from the problem before (above when the model shows below), a drop on the wrong side of level, and on the two-row problem making every pair like the first model.",
+    "Shown only: the answer is a placement. The scene names each relation as drawn, which is on screen.",
+    "Eval heal 11-28 (age-precision): the diagonal gap between above and beside was removed and the on-top radius cut from 34px to 22px, because a drop 20px off its mark was refused."
+  ],
+  "problems": [
+    {
+      "params": {
+        "rows": [
+          {
+            "model": {
+              "big": "🌳",
+              "small": "🐦",
+              "bigName": "tree",
+              "smallName": "bird",
+              "rel": "above"
+            },
+            "pairs": [
+              {
+                "id": "star",
+                "big": "🏠",
+                "small": "⭐",
+                "bigName": "house",
+                "smallName": "star"
+              },
+              {
+                "id": "balloon",
+                "big": "🧒",
+                "small": "🎈",
+                "bigName": "child",
+                "smallName": "balloon"
+              },
+              {
+                "id": "bee",
+                "big": "🌻",
+                "small": "🐝",
+                "bigName": "flower",
+                "smallName": "bee"
+              }
+            ]
+          }
+        ]
+      },
+      "ask": "Look where the bird is. Put each small thing in the same spot by its big thing.",
+      "goal": "The star, balloon and bee are each above their big thing.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#small-star",
+          "to": "#place-star-above"
+        },
+        {
+          "do": "drag",
+          "target": "#small-balloon",
+          "to": "#place-balloon-above"
+        },
+        {
+          "do": "drag",
+          "target": "#small-bee",
+          "to": "#place-bee-above"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#small-star",
+          "to": "#place-star-above"
+        },
+        {
+          "do": "drag",
+          "target": "#small-balloon",
+          "to": "#place-balloon-right"
+        },
+        {
+          "do": "drag",
+          "target": "#small-bee",
+          "to": "#place-bee-below"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": [
+          {
+            "model": {
+              "big": "🚙",
+              "small": "⚽",
+              "bigName": "car",
+              "smallName": "ball",
+              "rel": "below"
+            },
+            "pairs": [
+              {
+                "id": "fish",
+                "big": "⛵",
+                "small": "🐟",
+                "bigName": "boat",
+                "smallName": "fish"
+              },
+              {
+                "id": "mouse",
+                "big": "🛏️",
+                "small": "🐭",
+                "bigName": "bed",
+                "smallName": "mouse"
+              },
+              {
+                "id": "worm",
+                "big": "🍄",
+                "small": "🪱",
+                "bigName": "mushroom",
+                "smallName": "worm"
+              }
+            ]
+          }
+        ]
+      },
+      "ask": "Look where the ball is. Put each small thing in the same spot by its big thing.",
+      "goal": "The fish, mouse and worm are each below their big thing.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#small-fish",
+          "to": "#place-fish-below"
+        },
+        {
+          "do": "drag",
+          "target": "#small-mouse",
+          "to": "#place-mouse-below"
+        },
+        {
+          "do": "drag",
+          "target": "#small-worm",
+          "to": "#place-worm-below"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#small-fish",
+          "to": "#place-fish-above"
+        },
+        {
+          "do": "drag",
+          "target": "#small-mouse",
+          "to": "#place-mouse-above"
+        },
+        {
+          "do": "drag",
+          "target": "#small-worm",
+          "to": "#place-worm-above"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": [
+          {
+            "model": {
+              "big": "🏠",
+              "small": "🐕",
+              "bigName": "house",
+              "smallName": "dog",
+              "rel": "beside"
+            },
+            "pairs": [
+              {
+                "id": "ladybug",
+                "big": "⛰️",
+                "small": "🐞",
+                "bigName": "mountain",
+                "smallName": "ladybug",
+                "bigSize": 64
+              },
+              {
+                "id": "car",
+                "big": "🚌",
+                "small": "🚗",
+                "bigName": "bus",
+                "smallName": "car"
+              },
+              {
+                "id": "cup",
+                "big": "🫖",
+                "small": "☕",
+                "bigName": "teapot",
+                "smallName": "cup"
+              }
+            ]
+          }
+        ]
+      },
+      "ask": "Look where the dog is. Put each small thing in the same spot by its big thing.",
+      "goal": "The ladybug, car and cup are each beside their big thing.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#small-ladybug",
+          "to": "#place-ladybug-right"
+        },
+        {
+          "do": "drag",
+          "target": "#small-car",
+          "to": "#place-car-left"
+        },
+        {
+          "do": "drag",
+          "target": "#small-cup",
+          "to": "#place-cup-right"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#small-ladybug",
+          "to": "#place-ladybug-above"
+        },
+        {
+          "do": "drag",
+          "target": "#small-car",
+          "to": "#place-car-right"
+        },
+        {
+          "do": "drag",
+          "target": "#small-cup",
+          "to": "#place-cup-right"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": [
+          {
+            "model": {
+              "big": "☁️",
+              "small": "🪁",
+              "bigName": "cloud",
+              "smallName": "kite",
+              "rel": "below"
+            },
+            "pairs": [
+              {
+                "id": "cat",
+                "big": "🛋️",
+                "small": "🐱",
+                "bigName": "sofa",
+                "smallName": "cat"
+              },
+              {
+                "id": "shell",
+                "big": "🌊",
+                "small": "🐚",
+                "bigName": "wave",
+                "smallName": "shell"
+              }
+            ]
+          },
+          {
+            "model": {
+              "big": "🚌",
+              "small": "🧒",
+              "bigName": "bus",
+              "smallName": "child",
+              "rel": "beside"
+            },
+            "pairs": [
+              {
+                "id": "duck",
+                "big": "🛁",
+                "small": "🦆",
+                "bigName": "bath",
+                "smallName": "duck"
+              },
+              {
+                "id": "boot",
+                "big": "🚪",
+                "small": "🥾",
+                "bigName": "door",
+                "smallName": "boot"
+              }
+            ]
+          }
+        ]
+      },
+      "ask": "Two rows now. Make each row match its own first picture.",
+      "goal": "The cat and shell are below their big things; the duck and boot are beside theirs.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#small-cat",
+          "to": "#place-cat-below"
+        },
+        {
+          "do": "drag",
+          "target": "#small-shell",
+          "to": "#place-shell-below"
+        },
+        {
+          "do": "drag",
+          "target": "#small-duck",
+          "to": "#place-duck-right"
+        },
+        {
+          "do": "drag",
+          "target": "#small-boot",
+          "to": "#place-boot-left"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#small-cat",
+          "to": "#place-cat-below"
+        },
+        {
+          "do": "drag",
+          "target": "#small-shell",
+          "to": "#place-shell-below"
+        },
+        {
+          "do": "drag",
+          "target": "#small-duck",
+          "to": "#place-duck-below"
+        },
+        {
+          "do": "drag",
+          "target": "#small-boot",
+          "to": "#place-boot-below"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a position relation holds across things",
+    "summary": "The learner reads a position (above, below or beside) from a model picture and drags small things to the same position against other big things, which shows understanding positional relationships between objects."
+  }
+}

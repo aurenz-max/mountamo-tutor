@@ -1,0 +1,227 @@
+{
+  "id": "one-and-many",
+  "title": "Pen Signs",
+  "request": {
+    "topic": "One and more than one: naming words that add s and a few that change",
+    "grade": "kindergarten",
+    "objective": "Make a naming word match how many there are: add s for more than one, take it off for one, leave a right sign alone, and swap the whole word where s is wrong (mouse and mice). (LA004-03-C, LA004-03-G)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry one-and-many",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Two pens on every problem, one whose sign needs a change and one that is already right (or needs a different change), so adding s to everything is a wrong answer from problem 1.",
+    "Age fit (K): the entry's bell (animals arriving and leaving while the child watches) was cut; each problem starts with the pens as they are and the child fixes the signs. Counts are 1 to 3.",
+    "Check reads each sign as its word plus the s tile if it is on, and compares it with the word for that count. The right words are never drawn or in the scene. A sign reading \"mouses\" looks like any other sign.",
+    "Misses: s on both signs; s off both signs; s on mouse (mouses); the regular sign fixed and mice left on a pen with one mouse.",
+    "Shown only. The tutor may ask the child to read a sign they made.",
+    "Eval heal 11-28 (blind play): the asks on problems 3 and 4 said the words mice and feet, which are the answers; they now only tell the child to look.",
+    "Eval heal 11-28 (blind play: problem 4 too hard): two irregular words at once (mouse and feet, with three word tiles to read) was cut. Problem 4 now reuses the one irregular pair the child met on problem 3, run backwards (one mouse under a sign that says mice), beside a regular sign."
+  ],
+  "problems": [
+    {
+      "params": {
+        "pens": [
+          {
+            "id": "a",
+            "pic": "🐱",
+            "count": 3,
+            "word": "cat",
+            "s": false,
+            "one": "cat",
+            "many": "cats"
+          },
+          {
+            "id": "b",
+            "pic": "🐶",
+            "count": 1,
+            "word": "dog",
+            "s": false,
+            "one": "dog",
+            "many": "dogs"
+          }
+        ],
+        "rack": []
+      },
+      "ask": "Look in each pen. Make each sign say what is in its pen.",
+      "goal": "The first sign reads cats and the second reads dog.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#rack-s",
+          "to": "#sign-a"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#rack-s",
+          "to": "#sign-a"
+        },
+        {
+          "do": "drag",
+          "target": "#rack-s",
+          "to": "#sign-b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "pens": [
+          {
+            "id": "a",
+            "pic": "🐶",
+            "count": 1,
+            "word": "dog",
+            "s": true,
+            "one": "dog",
+            "many": "dogs"
+          },
+          {
+            "id": "b",
+            "pic": "🐔",
+            "count": 2,
+            "word": "hen",
+            "s": true,
+            "one": "hen",
+            "many": "hens"
+          }
+        ],
+        "rack": []
+      },
+      "ask": "One sign is wrong now. Make each sign say what is in its pen.",
+      "goal": "The first sign reads dog and the second still reads hens.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#s-on-a",
+          "to": "#pen-a"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#s-on-a",
+          "to": "#pen-a"
+        },
+        {
+          "do": "drag",
+          "target": "#s-on-b",
+          "to": "#pen-b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "pens": [
+          {
+            "id": "a",
+            "pic": "🐭",
+            "count": 2,
+            "word": "mouse",
+            "s": false,
+            "one": "mouse",
+            "many": "mice"
+          },
+          {
+            "id": "b",
+            "pic": "🐱",
+            "count": 2,
+            "word": "cat",
+            "s": false,
+            "one": "cat",
+            "many": "cats"
+          }
+        ],
+        "rack": [
+          "mice"
+        ]
+      },
+      "ask": "New animals in the pens. Make each sign say what is in its pen.",
+      "goal": "The first sign reads mice (the whole word swapped) and the second reads cats.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#word-mice",
+          "to": "#sign-a"
+        },
+        {
+          "do": "drag",
+          "target": "#rack-s",
+          "to": "#sign-b"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#rack-s",
+          "to": "#sign-a"
+        },
+        {
+          "do": "drag",
+          "target": "#rack-s",
+          "to": "#sign-b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "pens": [
+          {
+            "id": "a",
+            "pic": "🐭",
+            "count": 1,
+            "word": "mice",
+            "s": false,
+            "one": "mouse",
+            "many": "mice"
+          },
+          {
+            "id": "b",
+            "pic": "🐔",
+            "count": 3,
+            "word": "hen",
+            "s": false,
+            "one": "hen",
+            "many": "hens"
+          }
+        ],
+        "rack": [
+          "mouse"
+        ]
+      },
+      "ask": "Look closely at both pens. Make each sign say what is in its pen.",
+      "goal": "The first sign reads mouse (the whole word swapped back) and the second reads hens.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#word-mouse",
+          "to": "#sign-a"
+        },
+        {
+          "do": "drag",
+          "target": "#rack-s",
+          "to": "#sign-b"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#rack-s",
+          "to": "#sign-b"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "plural nouns add s or change",
+    "summary": "The learner fixes the word on each pen's sign to match how many are inside by adding or removing an s tile or swapping the whole word (mouse, mice), which shows forming regular and irregular plural nouns."
+  }
+}

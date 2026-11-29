@@ -1,0 +1,313 @@
+{
+  "id": "e-on-the-end",
+  "title": "E on the End",
+  "request": {
+    "topic": "The e on the end: short and long vowel words",
+    "grade": "kindergarten",
+    "objective": "Tell a short-vowel word from its long-vowel partner in print: put an e on the end, take it off, or leave the word alone so it says the thing wanted (pin and pine, cub and cube, kit and kite, cap and cape). (LA001-03-C)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry e-on-the-end",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Two rails on every problem, and one of them is already right or needs the other change, so putting an e on everything is a wrong answer from problem 1.",
+    "The window (the picture of the word as spelled) is on for problems 1 and 2, where it teaches what the e does to each word, and off from problem 3, where it would let the child slide the e until two pictures match. Problems 3 to 5 reuse the four word pairs met with the window.",
+    "Age fit (K): no bell and no customer leaving (the host Check is the bell). The three-rails step and the rail where e makes no word were cut: two rails and four word pairs are enough to hold.",
+    "Check compares each rail (e on or off) with the picture in that child bubble. Nothing on screen changes when a rail is right.",
+    "Misses: e on both rails; e taken off both rails; one rail fixed and the other left as it was.",
+    "Shown only. The tutor may ask the child to read a word they made."
+  ],
+  "problems": [
+    {
+      "params": {
+        "window": true,
+        "rails": [
+          {
+            "id": "a",
+            "word": "pin",
+            "e": false,
+            "short": {
+              "pic": "📌",
+              "name": "a pin"
+            },
+            "long": {
+              "pic": "🌲",
+              "name": "a pine tree"
+            },
+            "want": "long"
+          },
+          {
+            "id": "b",
+            "word": "cub",
+            "e": false,
+            "short": {
+              "pic": "🐻",
+              "name": "a bear cub"
+            },
+            "long": {
+              "pic": "🧊",
+              "name": "an ice cube"
+            },
+            "want": "short"
+          }
+        ]
+      },
+      "ask": "Each child wants the thing in their bubble. Make each word say it.",
+      "goal": "The first rail reads pine and the second still reads cub.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tray-e",
+          "to": "#slot-a"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tray-e",
+          "to": "#slot-a"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-e",
+          "to": "#slot-b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "window": true,
+        "rails": [
+          {
+            "id": "a",
+            "word": "kit",
+            "e": true,
+            "short": {
+              "pic": "🧰",
+              "name": "a tool kit"
+            },
+            "long": {
+              "pic": "🪁",
+              "name": "a kite"
+            },
+            "want": "short"
+          },
+          {
+            "id": "b",
+            "word": "cap",
+            "e": false,
+            "short": {
+              "pic": "🧢",
+              "name": "a cap"
+            },
+            "long": {
+              "pic": "cape",
+              "name": "a cape"
+            },
+            "want": "long"
+          }
+        ]
+      },
+      "ask": "Two new words. Make each word say what its child wants.",
+      "goal": "The first rail reads kit (the e taken off) and the second reads cape.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#e-on-a",
+          "to": "#tray-e"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-e",
+          "to": "#slot-b"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#e-on-a",
+          "to": "#tray-e"
+        }
+      ]
+    },
+    {
+      "params": {
+        "window": false,
+        "rails": [
+          {
+            "id": "a",
+            "word": "cub",
+            "e": false,
+            "short": {
+              "pic": "🐻",
+              "name": "a bear cub"
+            },
+            "long": {
+              "pic": "🧊",
+              "name": "an ice cube"
+            },
+            "want": "long"
+          },
+          {
+            "id": "b",
+            "word": "kit",
+            "e": false,
+            "short": {
+              "pic": "🧰",
+              "name": "a tool kit"
+            },
+            "long": {
+              "pic": "🪁",
+              "name": "a kite"
+            },
+            "want": "short"
+          }
+        ]
+      },
+      "ask": "The windows are gone. Read each word, and make it say what its child wants.",
+      "goal": "The first rail reads cube and the second still reads kit.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tray-e",
+          "to": "#slot-a"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tray-e",
+          "to": "#slot-a"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-e",
+          "to": "#slot-b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "window": false,
+        "rails": [
+          {
+            "id": "a",
+            "word": "pin",
+            "e": true,
+            "short": {
+              "pic": "📌",
+              "name": "a pin"
+            },
+            "long": {
+              "pic": "🌲",
+              "name": "a pine tree"
+            },
+            "want": "long"
+          },
+          {
+            "id": "b",
+            "word": "cap",
+            "e": true,
+            "short": {
+              "pic": "🧢",
+              "name": "a cap"
+            },
+            "long": {
+              "pic": "cape",
+              "name": "a cape"
+            },
+            "want": "short"
+          }
+        ]
+      },
+      "ask": "Both words have an e now. Make each word say what its child wants.",
+      "goal": "The first rail still reads pine and the second reads cap.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#e-on-b",
+          "to": "#tray-e"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#e-on-a",
+          "to": "#tray-e"
+        },
+        {
+          "do": "drag",
+          "target": "#e-on-b",
+          "to": "#tray-e"
+        }
+      ]
+    },
+    {
+      "params": {
+        "window": false,
+        "rails": [
+          {
+            "id": "a",
+            "word": "kit",
+            "e": false,
+            "short": {
+              "pic": "🧰",
+              "name": "a tool kit"
+            },
+            "long": {
+              "pic": "🪁",
+              "name": "a kite"
+            },
+            "want": "long"
+          },
+          {
+            "id": "b",
+            "word": "cub",
+            "e": true,
+            "short": {
+              "pic": "🐻",
+              "name": "a bear cub"
+            },
+            "long": {
+              "pic": "🧊",
+              "name": "an ice cube"
+            },
+            "want": "short"
+          }
+        ]
+      },
+      "ask": "Look at both bubbles. Make each word say what its child wants.",
+      "goal": "The first rail reads kite and the second reads cub.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tray-e",
+          "to": "#slot-a"
+        },
+        {
+          "do": "drag",
+          "target": "#e-on-b",
+          "to": "#tray-e"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tray-e",
+          "to": "#slot-a"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "final e changes the vowel and the word",
+    "summary": "The learner slides an e tile onto or off the end of three-letter words (pin and pine, cub and cube, kit and kite, cap and cape) so each word names the pictured thing, which shows telling short-vowel words from long-vowel words in print."
+  }
+}

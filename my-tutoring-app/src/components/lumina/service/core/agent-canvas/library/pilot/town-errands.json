@@ -1,0 +1,559 @@
+{
+ "id": "town-errands",
+ "title": "Town Errands",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "place"
+  ],
+  "mechanism": "public buildings each do one job",
+  "summary": "The learner carries errands (a letter to send, a book to give back, a question for the mayor) to the post office, library or town hall on a town map, first by picture and then by a symbol and a key, which shows identifying and locating public buildings in the community."
+ },
+ "request": {
+  "topic": "Public buildings in a town and finding them on a map",
+  "grade": "kindergarten",
+  "objective": "Know which public building does a job (post office, library, town hall) and find it on a simple map, first by its picture and then by a symbol and a key. (SS001-03-B)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A town map seen from above: roads and five buildings. Errand cards wait on a tray, each a picture of a job to do\n  // (a letter to send, a book to give back). The child drags each errand to the building that does that job.\n  // params.buildings: [{ id, kind, pic, name, shape }] in map order (three along the top road side, the rest below).\n  // params.key: true draws every building as a plain block with its shape, and a key at the side (shape = picture).\n  // params.errands: [{ id, pic, name, goes: <building kind> }] (goes is never drawn or put in the scene).\n  const buildings = (Array.isArray(params.buildings) ? params.buildings : [\n    { id: 'post', kind: 'post', pic: '📮', name: 'the post office', shape: 'circle' },\n    { id: 'lib', kind: 'library', pic: '📚', name: 'the library', shape: 'square' },\n  ]).slice(0, 5);\n  const useKey = params.key === true;\n  const errands = (Array.isArray(params.errands) ? params.errands : [{ id: 'letter', pic: '✉️', name: 'a letter to send', goes: 'post' }]).slice(0, 4);\n\n  const [at, setAt] = useState({}); // errand id -> building id\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const goalMet = errands.every(e => (buildings.find(b => b.id === at[e.id]) || {}).kind === e.goes);\n  const SHAPE_NAME = { circle: 'a pink circle', triangle: 'a yellow triangle', square: 'a blue square', star: 'a purple star', diamond: 'an orange diamond' };\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      map: buildings.map(b => (useKey ? 'a block marked with ' + SHAPE_NAME[b.shape] : b.name) + ': ' + (errands.filter(e => at[e.id] === b.id).map(e => e.name).join(' and ') || 'no errand here')),\n      ...(useKey ? { key: buildings.map(b => SHAPE_NAME[b.shape] + ' means ' + b.name) } : {}),\n      errandsOnTray: errands.filter(e => !at[e.id]).map(e => e.name),\n    });\n  }, [at, goalMet]);\n\n  const W = 680, MX = 16, MY = 12, MW = useKey ? 484 : 648, MH = 244, TY = 268, H = 362, BW = 96, BH = 70;\n  const bxy = k => (k < 3 ? { x: MX + MW * (1 + 2 * k) / 6, y: MY + 52 } : { x: MX + MW * (k === 3 ? 2 : 4) / 6, y: MY + MH - 52 });\n  const trayXY = k => ({ x: W / 2 + (k - (errands.length - 1) / 2) * 104, y: TY + 46 });\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (id, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ id, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), id = drag.id;\n    setDrag(null);\n    const k = buildings.findIndex((_, i) => { const c = bxy(i); return Math.abs(p.x - c.x) <= BW / 2 + 14 && Math.abs(p.y - c.y) <= BH / 2 + 14; });\n    setAt(m => { const next = { ...m }; if (k >= 0) next[id] = buildings[k].id; else delete next[id]; return next; });\n  };\n\n  const shape = (s, x, y, r) => s === 'circle' ? <circle cx={x} cy={y} r={r} fill=\"#f472b6\" />\n    : s === 'triangle' ? <polygon points={`${x},${y - r} ${x + r},${y + r * 0.85} ${x - r},${y + r * 0.85}`} fill=\"#facc15\" />\n    : s === 'square' ? <rect x={x - r * 0.9} y={y - r * 0.9} width={r * 1.8} height={r * 1.8} fill=\"#38bdf8\" />\n    : s === 'star' ? <polygon points={Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.45 : r * 1.1; return (x + q * Math.cos(a)) + ',' + (y + q * Math.sin(a)); }).join(' ')} fill=\"#a78bfa\" />\n    : <polygon points={`${x},${y - r * 1.1} ${x + r},${y} ${x},${y + r * 1.1} ${x - r},${y}`} fill=\"#fb923c\" />;\n\n  const building = (b, k) => {\n    const c = bxy(k), up = k < 3;\n    return <g key={b.id} id={'bldg-' + b.id}>\n      <rect x={c.x - 9} y={up ? c.y + BH / 2 : MY + MH / 2} width=\"18\" height={up ? MY + MH / 2 - c.y - BH / 2 : c.y - BH / 2 - MY - MH / 2} fill=\"#475569\" />\n      <rect x={c.x - BW / 2} y={c.y - BH / 2} width={BW} height={BH} rx=\"8\" fill={useKey ? '#334155' : '#1e3a5f'} stroke=\"#94a3b8\" strokeWidth=\"2.5\" />\n      {useKey ? shape(b.shape, c.x, c.y, 18) : <text x={c.x} y={c.y + 3} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"44\" style={{ pointerEvents: 'none' }}>{b.pic}</text>}\n    </g>;\n  };\n  const errand = (e, k) => {\n    const held = drag && drag.id === e.id, bi = buildings.findIndex(b => b.id === at[e.id]);\n    const stack = bi >= 0 ? errands.filter(q => at[q.id] === at[e.id]).findIndex(q => q.id === e.id) : 0;\n    const p = held ? drag : bi >= 0 ? { x: bxy(bi).x + BW / 2 - 6 - stack * 30, y: bxy(bi).y + (bi < 3 ? -BH / 2 + 4 : BH / 2 - 4) } : trayXY(k);\n    const small = bi >= 0 && !held;\n    return <g key={e.id} id={'errand-' + e.id} transform={`translate(${p.x}, ${p.y})`} style={{ cursor: 'grab', touchAction: 'none' }}\n      onPointerDown={ev => grab(e.id, ev)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>\n      <rect x={small ? -24 : -34} y={small ? -24 : -34} width={small ? 48 : 68} height={small ? 48 : 68} rx=\"12\" fill=\"#fef3c7\" stroke=\"#ca8a04\" strokeWidth=\"2.5\" />\n      <text y=\"2\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={small ? 30 : 42}>{e.pic}</text>\n    </g>;\n  };\n  const order = errands.map((e, k) => [e, k]).sort((a, b) => (drag && drag.id === a[0].id ? 1 : drag && drag.id === b[0].id ? -1 : 0));\n\n  return (\n    <Panel title=\"Town Errands\" caption=\"Drag an errand card onto a building on the map. Drag it back to the tray to take it off.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        <rect x={MX} y={MY} width={MW} height={MH} rx=\"14\" fill=\"#1a2e1f\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <rect x={MX} y={MY + MH / 2 - 11} width={MW} height=\"22\" fill=\"#475569\" />\n        <line x1={MX + 10} y1={MY + MH / 2} x2={MX + MW - 10} y2={MY + MH / 2} stroke=\"#e2e8f0\" strokeWidth=\"2\" strokeDasharray=\"12 10\" />\n        {buildings.map(building)}\n        {useKey && <g id=\"map-key\">\n          <rect x=\"512\" y={MY} width=\"152\" height={MH} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n          {buildings.map((b, k) => <g key={b.id}>\n            {shape(b.shape, 548, MY + 30 + k * 46, 13)}\n            <text x=\"590\" y={MY + 31 + k * 46} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#e2e8f0\">=</text>\n            <text x=\"632\" y={MY + 32 + k * 46} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"32\">{b.pic}</text>\n          </g>)}\n        </g>}\n        <rect x=\"16\" y={TY} width={W - 32} height=\"90\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {order.map(([e, k]) => errand(e, k))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "key": false,
+    "buildings": [
+     {
+      "id": "library",
+      "kind": "library",
+      "pic": "📚",
+      "name": "the library",
+      "shape": "circle"
+     },
+     {
+      "id": "house",
+      "kind": "house",
+      "pic": "🏠",
+      "name": "a house",
+      "shape": "triangle"
+     },
+     {
+      "id": "post",
+      "kind": "post",
+      "pic": "📮",
+      "name": "the post office",
+      "shape": "square"
+     },
+     {
+      "id": "hall",
+      "kind": "hall",
+      "pic": "🏛️",
+      "name": "the town hall",
+      "shape": "star"
+     },
+     {
+      "id": "shop",
+      "kind": "shop",
+      "pic": "🏪",
+      "name": "a shop",
+      "shape": "diamond"
+     }
+    ],
+    "errands": [
+     {
+      "id": "letter",
+      "pic": "✉️",
+      "name": "a letter to send",
+      "goes": "post"
+     }
+    ]
+   },
+   "ask": "Sam has a letter to send. Where does Sam take it?",
+   "goal": "The letter is on the post office.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#errand-letter",
+     "to": "#bldg-post"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#errand-letter",
+     "to": "#bldg-library"
+    }
+   ],
+   "scene": {
+    "map": [
+     "the library: no errand here",
+     "a house: no errand here",
+     "the post office: no errand here",
+     "the town hall: no errand here",
+     "a shop: no errand here"
+    ],
+    "errandsOnTray": [
+     "a letter to send"
+    ]
+   },
+   "proofScene": {
+    "map": [
+     "the library: no errand here",
+     "a house: no errand here",
+     "the post office: a letter to send",
+     "the town hall: no errand here",
+     "a shop: no errand here"
+    ],
+    "errandsOnTray": []
+   },
+   "missScene": {
+    "map": [
+     "the library: a letter to send",
+     "a house: no errand here",
+     "the post office: no errand here",
+     "the town hall: no errand here",
+     "a shop: no errand here"
+    ],
+    "errandsOnTray": []
+   }
+  },
+  {
+   "params": {
+    "key": false,
+    "buildings": [
+     {
+      "id": "hall",
+      "kind": "hall",
+      "pic": "🏛️",
+      "name": "the town hall",
+      "shape": "circle"
+     },
+     {
+      "id": "post",
+      "kind": "post",
+      "pic": "📮",
+      "name": "the post office",
+      "shape": "triangle"
+     },
+     {
+      "id": "shop",
+      "kind": "shop",
+      "pic": "🏪",
+      "name": "a shop",
+      "shape": "square"
+     },
+     {
+      "id": "library",
+      "kind": "library",
+      "pic": "📚",
+      "name": "the library",
+      "shape": "star"
+     },
+     {
+      "id": "house",
+      "kind": "house",
+      "pic": "🏠",
+      "name": "a house",
+      "shape": "diamond"
+     }
+    ],
+    "errands": [
+     {
+      "id": "mayor",
+      "pic": "🙋",
+      "name": "a question for the mayor",
+      "goes": "hall"
+     },
+     {
+      "id": "letter",
+      "pic": "✉️",
+      "name": "a letter to send",
+      "goes": "post"
+     },
+     {
+      "id": "book",
+      "pic": "📕",
+      "name": "a book to give back",
+      "goes": "library"
+     }
+    ]
+   },
+   "ask": "Three jobs today: a letter to send, a book to give back, a question for the mayor.",
+   "goal": "Letter on the post office, book on the library, question on the town hall.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#errand-letter",
+     "to": "#bldg-post"
+    },
+    {
+     "do": "drag",
+     "target": "#errand-book",
+     "to": "#bldg-library"
+    },
+    {
+     "do": "drag",
+     "target": "#errand-mayor",
+     "to": "#bldg-hall"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#errand-letter",
+     "to": "#bldg-post"
+    },
+    {
+     "do": "drag",
+     "target": "#errand-book",
+     "to": "#bldg-shop"
+    },
+    {
+     "do": "drag",
+     "target": "#errand-mayor",
+     "to": "#bldg-hall"
+    }
+   ],
+   "scene": {
+    "map": [
+     "the town hall: no errand here",
+     "the post office: no errand here",
+     "a shop: no errand here",
+     "the library: no errand here",
+     "a house: no errand here"
+    ],
+    "errandsOnTray": [
+     "a question for the mayor",
+     "a letter to send",
+     "a book to give back"
+    ]
+   },
+   "proofScene": {
+    "map": [
+     "the town hall: a question for the mayor",
+     "the post office: a letter to send",
+     "a shop: no errand here",
+     "the library: a book to give back",
+     "a house: no errand here"
+    ],
+    "errandsOnTray": []
+   },
+   "missScene": {
+    "map": [
+     "the town hall: a question for the mayor",
+     "the post office: a letter to send",
+     "a shop: a book to give back",
+     "the library: no errand here",
+     "a house: no errand here"
+    ],
+    "errandsOnTray": []
+   }
+  },
+  {
+   "params": {
+    "key": true,
+    "buildings": [
+     {
+      "id": "shop",
+      "kind": "shop",
+      "pic": "🏪",
+      "name": "a shop",
+      "shape": "circle"
+     },
+     {
+      "id": "library",
+      "kind": "library",
+      "pic": "📚",
+      "name": "the library",
+      "shape": "triangle"
+     },
+     {
+      "id": "house",
+      "kind": "house",
+      "pic": "🏠",
+      "name": "a house",
+      "shape": "square"
+     },
+     {
+      "id": "hall",
+      "kind": "hall",
+      "pic": "🏛️",
+      "name": "the town hall",
+      "shape": "star"
+     },
+     {
+      "id": "post",
+      "kind": "post",
+      "pic": "📮",
+      "name": "the post office",
+      "shape": "diamond"
+     }
+    ],
+    "errands": [
+     {
+      "id": "book",
+      "pic": "📕",
+      "name": "a book to give back",
+      "goes": "library"
+     },
+     {
+      "id": "letter",
+      "pic": "✉️",
+      "name": "a letter to send",
+      "goes": "post"
+     },
+     {
+      "id": "mayor",
+      "pic": "🙋",
+      "name": "a question for the mayor",
+      "goes": "hall"
+     }
+    ]
+   },
+   "ask": "This map uses shapes. The key shows what each shape is. Do all three jobs.",
+   "goal": "Book on the triangle (library), letter on the diamond (post office), question on the star (town hall).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#errand-book",
+     "to": "#bldg-library"
+    },
+    {
+     "do": "drag",
+     "target": "#errand-letter",
+     "to": "#bldg-post"
+    },
+    {
+     "do": "drag",
+     "target": "#errand-mayor",
+     "to": "#bldg-hall"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#errand-book",
+     "to": "#bldg-post"
+    },
+    {
+     "do": "drag",
+     "target": "#errand-letter",
+     "to": "#bldg-library"
+    },
+    {
+     "do": "drag",
+     "target": "#errand-mayor",
+     "to": "#bldg-hall"
+    }
+   ],
+   "scene": {
+    "map": [
+     "a block marked with a pink circle: no errand here",
+     "a block marked with a yellow triangle: no errand here",
+     "a block marked with a blue square: no errand here",
+     "a block marked with a purple star: no errand here",
+     "a block marked with an orange diamond: no errand here"
+    ],
+    "key": [
+     "a pink circle means a shop",
+     "a yellow triangle means the library",
+     "a blue square means a house",
+     "a purple star means the town hall",
+     "an orange diamond means the post office"
+    ],
+    "errandsOnTray": [
+     "a book to give back",
+     "a letter to send",
+     "a question for the mayor"
+    ]
+   },
+   "proofScene": {
+    "map": [
+     "a block marked with a pink circle: no errand here",
+     "a block marked with a yellow triangle: a book to give back",
+     "a block marked with a blue square: no errand here",
+     "a block marked with a purple star: a question for the mayor",
+     "a block marked with an orange diamond: a letter to send"
+    ],
+    "key": [
+     "a pink circle means a shop",
+     "a yellow triangle means the library",
+     "a blue square means a house",
+     "a purple star means the town hall",
+     "an orange diamond means the post office"
+    ],
+    "errandsOnTray": []
+   },
+   "missScene": {
+    "map": [
+     "a block marked with a pink circle: no errand here",
+     "a block marked with a yellow triangle: a letter to send",
+     "a block marked with a blue square: no errand here",
+     "a block marked with a purple star: a question for the mayor",
+     "a block marked with an orange diamond: a book to give back"
+    ],
+    "key": [
+     "a pink circle means a shop",
+     "a yellow triangle means the library",
+     "a blue square means a house",
+     "a purple star means the town hall",
+     "an orange diamond means the post office"
+    ],
+    "errandsOnTray": []
+   }
+  },
+  {
+   "params": {
+    "key": true,
+    "buildings": [
+     {
+      "id": "post",
+      "kind": "post",
+      "pic": "📮",
+      "name": "the post office",
+      "shape": "star"
+     },
+     {
+      "id": "hall",
+      "kind": "hall",
+      "pic": "🏛️",
+      "name": "the town hall",
+      "shape": "circle"
+     },
+     {
+      "id": "library",
+      "kind": "library",
+      "pic": "📚",
+      "name": "the library",
+      "shape": "diamond"
+     },
+     {
+      "id": "house",
+      "kind": "house",
+      "pic": "🏠",
+      "name": "a house",
+      "shape": "square"
+     },
+     {
+      "id": "shop",
+      "kind": "shop",
+      "pic": "🏪",
+      "name": "a shop",
+      "shape": "triangle"
+     }
+    ],
+    "errands": [
+     {
+      "id": "bread",
+      "pic": "🥖",
+      "name": "bread to buy",
+      "goes": "shop"
+     },
+     {
+      "id": "letter",
+      "pic": "✉️",
+      "name": "a letter to send",
+      "goes": "post"
+     },
+     {
+      "id": "book",
+      "pic": "📕",
+      "name": "a book to give back",
+      "goes": "library"
+     }
+    ]
+   },
+   "ask": "New map, new key. Bread to buy, a letter to send, a book to give back.",
+   "goal": "Bread on the triangle (shop), letter on the star (post office), book on the diamond (library).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#errand-bread",
+     "to": "#bldg-shop"
+    },
+    {
+     "do": "drag",
+     "target": "#errand-letter",
+     "to": "#bldg-post"
+    },
+    {
+     "do": "drag",
+     "target": "#errand-book",
+     "to": "#bldg-library"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#errand-bread",
+     "to": "#bldg-shop"
+    },
+    {
+     "do": "drag",
+     "target": "#errand-book",
+     "to": "#bldg-shop"
+    },
+    {
+     "do": "drag",
+     "target": "#errand-letter",
+     "to": "#bldg-library"
+    }
+   ],
+   "scene": {
+    "map": [
+     "a block marked with a purple star: no errand here",
+     "a block marked with a pink circle: no errand here",
+     "a block marked with an orange diamond: no errand here",
+     "a block marked with a blue square: no errand here",
+     "a block marked with a yellow triangle: no errand here"
+    ],
+    "key": [
+     "a purple star means the post office",
+     "a pink circle means the town hall",
+     "an orange diamond means the library",
+     "a blue square means a house",
+     "a yellow triangle means a shop"
+    ],
+    "errandsOnTray": [
+     "bread to buy",
+     "a letter to send",
+     "a book to give back"
+    ]
+   },
+   "proofScene": {
+    "map": [
+     "a block marked with a purple star: a letter to send",
+     "a block marked with a pink circle: no errand here",
+     "a block marked with an orange diamond: a book to give back",
+     "a block marked with a blue square: no errand here",
+     "a block marked with a yellow triangle: bread to buy"
+    ],
+    "key": [
+     "a purple star means the post office",
+     "a pink circle means the town hall",
+     "an orange diamond means the library",
+     "a blue square means a house",
+     "a yellow triangle means a shop"
+    ],
+    "errandsOnTray": []
+   },
+   "missScene": {
+    "map": [
+     "a block marked with a purple star: no errand here",
+     "a block marked with a pink circle: no errand here",
+     "a block marked with an orange diamond: a letter to send",
+     "a block marked with a blue square: no errand here",
+     "a block marked with a yellow triangle: bread to buy and a book to give back"
+    ],
+    "key": [
+     "a purple star means the post office",
+     "a pink circle means the town hall",
+     "an orange diamond means the library",
+     "a blue square means a house",
+     "a yellow triangle means a shop"
+    ],
+    "errandsOnTray": []
+   }
+  }
+ ]
+}
