@@ -7,8 +7,9 @@
  *
  * One pure module for both authors' gates (`canvasAuthor.ts`, `scripts/canvas-check.mjs`), the boss and the tests.
  */
-import { askLeaks, type SpokenKey } from '../../../components/live-activity/spokenKey';
+import { askLeaks, containsPhrase, type SpokenKey } from '../../../components/live-activity/spokenKey';
 import { spokenNumber, type KnownMiss } from '../../../components/live-activity/runtime/spokenMissContract';
+import { sayAnyAnswer, sayAnyRuleText, useInSentenceMeaning, type SayAnyRule, type UseInSentence } from '../sayAny';
 
 /** A wrong answer a child holding one misrule says, and the misrule in a few words. */
 export interface CanvasMisrule { says: string | number; because: string }
@@ -17,7 +18,43 @@ export interface CanvasMisrule { says: string | number; because: string }
  * What a canvas problem's page reported with `lumina.answer`. `choices` are the words the ask offers ("first",
  * "second", "same"; "yes", "no"): the answer and every misrule are among them, and the ask says them all.
  */
-export interface CanvasSpoken { answer: string | number; misrules?: CanvasMisrule[]; choices?: string[] }
+export interface CanvasSpoken {
+  answer: string | number; misrules?: CanvasMisrule[]; choices?: string[];
+  /** An open answer (2026-11-29): any word the rule holds for, or a sentence that uses a word. `answer` is then the
+   *  key's description ("any real word that rhymes with cat") or the sentence's example. */
+  open?: CanvasOpen;
+  /** Library words the rule holds for, written by the gate (`sayAnyWords.ts`), never by the program. */
+  examples?: string[];
+}
+
+/**
+ * What a program passes to `lumina.answer` when many words are right: `{ any: 'rhymes', with: 'cat' }`,
+ * `{ any: 'same-sound', at: 'first', as: 'sun' }`, `{ any: 'kind', is: 'animal' }`, or a sentence that uses a word,
+ * `{ use: 'huge', means: 'very big', example: 'The elephant is huge.' }`. Stored as `CanvasOpen`.
+ */
+export type CanvasOpen = { say: SayAnyRule } | { use: UseInSentence; example: string };
+
+/** The word library's kinds a child can name many of. */
+export const SAY_ANY_KINDS: ReadonlySet<string> = new Set(['animal', 'food', 'action', 'vehicle', 'clothing', 'toy', 'body', 'color', 'weather', 'nature', 'person', 'place', 'tool', 'drink', 'shape', 'number', 'sport', 'music', 'feeling', 'home', 'school', 'describing']);
+const word1 = (v: unknown) => (typeof v === 'string' && /^[a-z][a-z' -]{0,20}$/i.test(v.trim()) ? v.trim().toLowerCase() : null);
+const sayToReport = (r: SayAnyRule) => (r.type === 'rhymes' ? { any: 'rhymes', with: r.word }
+  : r.type === 'same-sound' ? { any: 'same-sound', at: r.at, as: r.word } : { any: 'kind', is: r.is });
+
+/** The open answer a page reported (or a stored problem holds), or null. */
+export function readOpen(v: unknown): CanvasOpen | null {
+  const o = v as Record<string, unknown> | null;
+  if (!o || typeof o !== 'object') return null;
+  if (o.say && typeof o.say === 'object') return readOpen(sayToReport(o.say as SayAnyRule));
+  if (o.use && typeof o.use === 'object') { const u = o.use as UseInSentence; return readOpen({ use: u.word, means: u.means, example: o.example }); }
+  if (o.any === 'rhymes' && word1(o.with)) return { say: { type: 'rhymes', word: word1(o.with)! } };
+  if (o.any === 'same-sound' && (o.at === 'first' || o.at === 'last') && word1(o.as)) return { say: { type: 'same-sound', at: o.at, word: word1(o.as)! } };
+  if (o.any === 'kind' && typeof o.is === 'string' && SAY_ANY_KINDS.has(o.is)) return { say: { type: 'kind', is: o.is } };
+  const means = typeof o.means === 'string' ? o.means.trim() : '', example = typeof o.example === 'string' ? o.example.trim() : '';
+  if (word1(o.use) && means && means.length <= 80 && example && example.length <= 120) return { use: { word: word1(o.use)!, means }, example };
+  return null;
+}
+/** The key's answer line for an open answer. */
+const openAnswer = (o: CanvasOpen) => ('say' in o ? sayAnyAnswer(o.say) : o.example);
 
 /** The miss ids a canvas can name from speech, in the order the program lists its misrules. */
 export const MISRULE_IDS = ['misrule_first', 'misrule_second', 'misrule_third'] as const;
@@ -29,15 +66,20 @@ const same = (a: unknown, b: unknown) => String(a).trim().toLowerCase() === Stri
 
 /** The page's report as a `CanvasSpoken`, or null when it reported none or one that cannot be read. */
 export function readSpoken(reported: unknown): CanvasSpoken | null {
-  const r = reported as { value?: unknown; answer?: unknown; misrules?: unknown; choices?: unknown } | null;
-  const value = r && typeof r === 'object' ? r.value ?? r.answer : undefined;
-  if (!sayable(value)) return null;
+  const r = reported as { value?: unknown; answer?: unknown; misrules?: unknown; choices?: unknown; open?: unknown; examples?: unknown } | null;
+  const raw = r && typeof r === 'object' ? r.value ?? r.answer : undefined;
+  // An open answer: the page passes the rule as the value; a stored problem holds it as `open`.
+  const open = r && typeof r === 'object' ? readOpen(r.open) ?? readOpen(raw) : null;
+  const value = open ? openAnswer(open) : raw;
+  if (!(open ? typeof value === 'string' && !!value : sayable(value))) return null;
   const misrules = (Array.isArray(r!.misrules) ? r!.misrules : []).flatMap((m): CanvasMisrule[] => {
     const says = (m as CanvasMisrule | null)?.says, because = (m as CanvasMisrule | null)?.because;
     return sayable(says) && typeof because === 'string' && because.trim() ? [{ says: typeof says === 'string' ? says.trim() : says, because: because.trim().slice(0, 200) }] : [];
   });
   const choices = Array.isArray(r!.choices) ? r!.choices.filter(sayable).map(c => String(c).trim()) : [];
-  return { answer: typeof value === 'string' ? value.trim() : value, ...(misrules.length ? { misrules } : {}), ...(choices.length ? { choices } : {}) };
+  const examples = open && Array.isArray(r!.examples) ? r!.examples.filter((x): x is string => typeof x === 'string' && !!x.trim()).slice(0, 8) : [];
+  return { answer: typeof value === 'string' ? value.trim() : value as number, ...(misrules.length ? { misrules } : {}), ...(choices.length ? { choices } : {}),
+    ...(open ? { open } : {}), ...(examples.length ? { examples } : {}) };
 }
 
 const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
@@ -135,6 +177,10 @@ function equalFractionForms(v: string | number): string[] {
 
 /** The key the tutor judges by. Never written by an author: read from what the page reported. */
 export function canvasSpokenKey(s: CanvasSpoken): SpokenKey {
+  if (s.open) {
+    if ('use' in s.open) return { answer: s.open.example, alsoAccept: [], meaning: useInSentenceMeaning(s.open.use) };
+    return { answer: sayAnyAnswer(s.open.say), alsoAccept: s.examples ?? [], ...sayAnyRuleText(s.open.say) };
+  }
   const [answer, ...alsoAccept] = forms(s.answer);
   const equal = equalFractionForms(s.answer).filter(x => x !== answer && !alsoAccept.includes(x));
   return { answer, alsoAccept: [...alsoAccept, ...equal], ...(s.choices?.length ? { menu: s.choices } : {}) };
@@ -142,13 +188,18 @@ export function canvasSpokenKey(s: CanvasSpoken): SpokenKey {
 
 /** The known wrong answers of this problem, one per misrule the program named. */
 export function canvasSpokenMisses(s: CanvasSpoken): KnownMiss[] {
+  // An open answer's misses carry no examples: with no closed set of options, the blind hearing must not run on it.
   return (s.misrules ?? []).slice(0, MISRULE_IDS.length).map((m, i) => ({
-    id: MISRULE_IDS[i], pattern: `The learner's answer is ${String(m.says)}: ${m.because}.`, examples: forms(m.says).slice(-1),
+    id: MISRULE_IDS[i], pattern: `The learner's answer is ${String(m.says)}: ${m.because}.`, ...(s.open ? {} : { examples: forms(m.says).slice(-1) }),
   }));
 }
 
 /** The harness's spoken answers: the key's own words, and a misrule's answer or a plainly different one. */
 export function canvasSay(s: CanvasSpoken): { correct: string; plainWrong: string } {
+  if (s.open) {
+    const ref = 'use' in s.open ? s.open.use.word : s.open.say.type === 'kind' ? 'blue' : s.open.say.word;
+    return { correct: 'use' in s.open ? s.open.example : s.examples?.[0] ?? '', plainWrong: String(s.misrules?.[0]?.says ?? ref) };
+  }
   const wrong = s.misrules?.[0]?.says ?? s.choices?.find(c => !same(c, s.answer)) ?? (typeof s.answer === 'number' ? s.answer + 1 : 'banana');
   return { correct: forms(s.answer).at(-1)!, plainWrong: forms(wrong).at(-1)! };
 }
@@ -160,8 +211,13 @@ export function canvasSay(s: CanvasSpoken): { correct: string; plainWrong: strin
 export function spokenIssues(ask: string, rest: unknown, reports: readonly unknown[] = []): string[] {
   if (rest == null) return reports.some(r => r != null) ? ['lumina.answer is reported only after the child acts: report it from the first render, from params'] : [];
   const s = readSpoken(rest);
-  if (!s) return ['lumina.answer takes one value a child can say: a number or a few words (under 40 characters)'];
+  if (!s) return ["lumina.answer takes one value a child can say (a number or a few words, under 40 characters), or an open answer: { any: 'rhymes', with }, { any: 'same-sound', at: 'first' | 'last', as }, { any: 'kind', is }, or { use, means, example }"];
   const e: string[] = [];
+  if (s.open) {
+    if ((rest as { choices?: unknown }).choices != null) e.push('an open answer takes no choices: any word that fits is right');
+    if ('use' in s.open && !containsPhrase(s.open.example, s.open.use.word)) e.push(`the example sentence does not use "${s.open.use.word}"`);
+    if ('use' in s.open && containsPhrase(ask, s.open.example)) e.push('the ask says the example sentence');
+  }
   // The assignment is fixed when the problem opens, so the said answer cannot depend on what the child does.
   if (reports.some(r => !same(readSpoken(r)?.answer, s.answer)))
     e.push('the said answer changed when the child acted: lumina.answer must be the one answer to the ask for these params, computed from params, not from the child\'s work');

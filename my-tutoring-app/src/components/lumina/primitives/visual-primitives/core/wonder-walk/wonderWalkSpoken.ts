@@ -20,6 +20,7 @@
 import type { KnownMiss } from '../../../../components/live-activity/runtime/spokenMissContract';
 import { numberMisses, spokenNumber } from '../../../../components/live-activity/runtime/spokenMissContract';
 import type { SpokenKey } from '../../../../components/live-activity/spokenKey';
+import { sayAnyRuleText, type SayAnyAt } from '../../../../service/agent-kit/sayAny';
 import type { WonderWalkStop } from './WonderWalk';
 import { countIn } from './wonderWalkWorld';
 import { stopCardsLine } from './wonderWalkWorkspace';
@@ -89,13 +90,12 @@ function anyRule(stop: WonderWalkStop): { acceptRule: string; signatureError?: s
   const refWord = (id: string) => ww.refs.find(r => r.id === id)?.word ?? thingOf(ww, id)?.word ?? '';
   const sound = (phone: string) => `"${ww.say ?? phone}" (the sound the scene's saySounds says)`;
   switch (rule.type) {
-    case 'rhymes': return { acceptRule: `Any real word that rhymes with "${refWord(rule.with)}" counts, made up by the learner or one of the cards.`,
-      signatureError: `"${refWord(rule.with)}" itself, or a word that only starts the same way, is not a rhyme.` };
+    case 'rhymes': return sayAnyRuleText({ type: 'rhymes', word: refWord(rule.with) });
     case 'sound': return { acceptRule: `Any real word whose ${rule.at} sound is ${sound(rule.is)} counts, made up by the learner or one of the cards.`,
       signatureError: `A word that has the sound somewhere else, or only shares the letter, is not right.` };
-    case 'same-sound': return { acceptRule: `Any real word whose ${rule.at} sound is the ${rule.at} sound of "${refWord(rule.as)}" counts, made up by the learner or one of the cards.`,
-      signatureError: `"${refWord(rule.as)}" itself does not count, and neither does a word that only has the sound somewhere else.` };
-    case 'kind': return { acceptRule: `Any real ${rule.is === 'action' ? 'doing-word (something you do)' : `${rule.is} (a kind of ${rule.is})`} counts, named by the learner or one of the cards.` };
+    // middle is refused by respondError before a key is made.
+    case 'same-sound': return sayAnyRuleText({ type: 'same-sound', at: rule.at as SayAnyAt, word: refWord(rule.as) });
+    case 'kind': return sayAnyRuleText({ type: 'kind', is: rule.is });
     default: return null;
   }
 }

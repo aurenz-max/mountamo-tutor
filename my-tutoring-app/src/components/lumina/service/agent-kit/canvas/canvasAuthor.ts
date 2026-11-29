@@ -157,6 +157,7 @@ Every canvas is shown: the child works the canvas and presses Check. Decide by t
 - Write a fraction as the text 'a/b' ('3/4') and a decimal as a number or its text (0.35): code knows how each is said. Write other answers as the word a child would say.
 - When the ask offers words to choose from ("Which has more shaded: the first, the second, or are they the same?"), pass them as a third argument: lumina.answer('second', misrules, ['first', 'second', 'same']). The answer and every misrule are among them, and the ask says every one.
 - misrules (optional, at most 3): [{ says, because }], the wrong value a child holding one wrong rule would say, computed from params, and that wrong rule in a few words ("counted the shaded parts, not the parts in each whole"). List only wrong answers real children give.
+- When the child says ANY word a rule holds for, or uses a word in a sentence, pass the rule instead of a value: lumina.answer({ any: 'rhymes', with: 'cat' }, misrules), { any: 'same-sound', at: 'first', as: 'sun' }, { any: 'kind', is: 'animal' }, or { use: 'huge', means: 'very big', example: 'The elephant is huge.' }. Code writes what the tutor accepts. A misrule is a word that does not fit (cap for cat: same start, not a rhyme).
 - When many finished canvases are right (build a bridge that holds, split five any way), or the answer is a placement or an arrangement, do not call lumina.answer: the canvas is shown only.
 - The value never appears on the screen, in the ask or in the scene.
 

@@ -1,0 +1,92 @@
+{
+  "id": "rhyme-house",
+  "title": "The Rhyme House",
+  "request": {
+    "topic": "Rhyming words: hear which words rhyme, and say a word that rhymes",
+    "grade": "kindergarten",
+    "objective": "Fill a house with the pictures whose names rhyme with the word at the door, passing over pictures that only start the same way or go with it in meaning, or say any real word that rhymes with it. (la-k PA3)"
+  },
+  "from": "pilot of open spoken answers (2026-11-29): lumina.answer({ any: 'rhymes', with })",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) as the pilot of open spoken answers: the page reports { any: 'rhymes', with: <door word> } and the gate adds the library words that rhyme as the judge's examples.",
+    "Decoys are a picture that starts like the door word and one that goes with it in meaning: the two wrong ideas of rhyme a K child holds. The misrules are computed from the tray.",
+    "The house shows the door word's picture on its roof, never its ending spelled out.",
+    "Problems 3 and 4 hide the words under the pictures, so the child goes by the sound of each name.",
+    "The clock family is left out: the word library rhymes clock with talk and walk, which many children do not hear as a rhyme."
+  ],
+  "problems": [
+    {
+      "params": { "word": "cat", "cards": ["hat", "can", "bat", "dog"], "rhymes": ["hat", "bat"] },
+      "demand": { "support": "shown", "case": "familiar" },
+      "ask": "Which pictures rhyme with cat? Put them in the house, or say a word that rhymes with cat.",
+      "goal": "hat and bat are in the house; can and dog are not.",
+      "proof": [
+        { "do": "click", "target": "#pic-hat" }, { "do": "click", "target": "#house" },
+        { "do": "click", "target": "#pic-bat" }, { "do": "click", "target": "#house" }
+      ],
+      "miss": [
+        { "do": "click", "target": "#pic-hat" }, { "do": "click", "target": "#house" },
+        { "do": "click", "target": "#pic-can" }, { "do": "click", "target": "#house" }
+      ],
+      "missIs": "Puts in can, which starts like cat: same first sound taken for a rhyme."
+    },
+    {
+      "params": { "word": "sun", "cards": ["sock", "bun", "star", "run"], "rhymes": ["bun", "run"] },
+      "demand": { "support": "shown", "case": "tempting" },
+      "ask": "Which pictures rhyme with sun? Put them in the house, or say a word that rhymes with sun.",
+      "goal": "bun and run are in the house; sock and star are not.",
+      "proof": [
+        { "do": "click", "target": "#pic-bun" }, { "do": "click", "target": "#house" },
+        { "do": "click", "target": "#pic-run" }, { "do": "click", "target": "#house" }
+      ],
+      "miss": [
+        { "do": "click", "target": "#pic-bun" }, { "do": "click", "target": "#house" },
+        { "do": "click", "target": "#pic-sock" }, { "do": "click", "target": "#house" },
+        { "do": "click", "target": "#pic-star" }, { "do": "click", "target": "#house" }
+      ],
+      "missIs": "Puts in sock and star with bun: every word that starts with /s/ taken for a rhyme."
+    },
+    {
+      "params": { "word": "dog", "cards": ["frog", "duck", "log", "cat", "hog"], "rhymes": ["frog", "log", "hog"], "labels": false },
+      "demand": { "support": "none", "case": "tempting" },
+      "ask": "Which pictures rhyme with dog? Put them in the house, or say a word that rhymes with dog.",
+      "goal": "frog, log and hog are in the house; duck and cat are not.",
+      "proof": [
+        { "do": "click", "target": "#pic-frog" }, { "do": "click", "target": "#house" },
+        { "do": "click", "target": "#pic-log" }, { "do": "click", "target": "#house" },
+        { "do": "click", "target": "#pic-hog" }, { "do": "click", "target": "#house" }
+      ],
+      "miss": [
+        { "do": "click", "target": "#pic-frog" }, { "do": "click", "target": "#house" },
+        { "do": "click", "target": "#pic-cat" }, { "do": "click", "target": "#house" },
+        { "do": "click", "target": "#pic-hog" }, { "do": "click", "target": "#house" }
+      ],
+      "missIs": "Puts in cat with the animals: a word that goes with dog in meaning taken for a rhyme."
+    },
+    {
+      "params": { "word": "pan", "cards": ["fan", "pie", "van", "pot", "man"], "rhymes": ["fan", "van", "man"], "labels": false },
+      "demand": { "support": "none", "case": "tempting" },
+      "ask": "Which pictures rhyme with pan? Put them in the house, or say a word that rhymes with pan.",
+      "goal": "fan, van and man are in the house; pie and pot are not.",
+      "proof": [
+        { "do": "click", "target": "#pic-fan" }, { "do": "click", "target": "#house" },
+        { "do": "click", "target": "#pic-van" }, { "do": "click", "target": "#house" },
+        { "do": "click", "target": "#pic-man" }, { "do": "click", "target": "#house" }
+      ],
+      "miss": [
+        { "do": "click", "target": "#pic-fan" }, { "do": "click", "target": "#house" },
+        { "do": "click", "target": "#pic-pot" }, { "do": "click", "target": "#house" },
+        { "do": "click", "target": "#pic-van" }, { "do": "click", "target": "#house" }
+      ],
+      "missIs": "Puts in pot, which starts like pan and goes with it in the kitchen, and leaves out man."
+    }
+  ],
+  "serves": {
+    "grades": ["K"],
+    "subject": "LANGUAGE_ARTS",
+    "action": ["sort", "choose"],
+    "mechanism": "words that end the same rhyme",
+    "summary": "The learner fills a house with the pictures whose names rhyme with the word at the door, passing over pictures that only start the same way or go with it in meaning, or says any real word that rhymes, which shows hearing and producing rhymes."
+  }
+}
