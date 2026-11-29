@@ -1,5 +1,5 @@
 ---
-name: ship
+name: ship-slices
 description: >-
   Turn the working tree into verified, sliced, pushed commits and keep main fresh.
   Use when the user says ship, commit, or push, or asks what is uncommitted. Runs the
@@ -10,18 +10,18 @@ description: >-
 
 Turn the working tree into pushed, coherent, verified commits — and keep `main` fresh. The outcome: every slice of work lands as a commit that one sentence can describe, that `git revert` can undo alone, that passed the real gates before it was written, and that `main` receives within days, not weeks.
 
-This skill exists because a month-long retrospective (2026-07-05) found the repo's three ship-time failure modes: work piling up uncommitted or on a stale branch (a full month lived on one branch while `main` aged 33 days), omnibus commits (167-file commits that can't be bisected or reverted), and "fixed" claims committed without the flow ever being exercised. `/ship` is the enforcement point for all three.
+This skill exists because a month-long retrospective (2026-07-05) found the repo's three ship-time failure modes: work piling up uncommitted or on a stale branch (a full month lived on one branch while `main` aged 33 days), omnibus commits (167-file commits that can't be bisected or reverted), and "fixed" claims committed without the flow ever being exercised. `/ship-slices` is the enforcement point for all three.
 
 ## When to Use This Skill
 
-- The user says "commit this", "ship it", "let's commit what we have", or `/ship`
+- The user says "commit this", "ship it", "let's commit what we have", or `/ship-slices`
 - A slice of work is done and verified and needs to land
 - The working tree has accumulated several unrelated changes that need to be untangled into commits
 
 **DO NOT use this skill for:**
-- Verifying that a change works (that's `/verify` or the skill's own Phase 1 gates — `/ship` consumes verification, it doesn't replace it)
+- Verifying that a change works (that's `/verify` or the skill's own Phase 1 gates — `/ship-slices` consumes verification, it doesn't replace it)
 - Publishing curriculum (draft → lineage-check → publish pipeline; see Curriculum Rules in CLAUDE.md)
-- Anything requiring `--no-verify`, `--force`, or amending pushed commits — `/ship` never does these
+- Anything requiring `--no-verify`, `--force`, or amending pushed commits — `/ship-slices` never does these
 
 ## The Gates (what "verified" means here)
 

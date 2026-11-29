@@ -183,7 +183,7 @@ numbers. Open `hopper.html` in the browser pane after the first batch of a sessi
 
 Four lines: the scope or cell and how many entries were added (ids), the families marked not a canvas, the scope's
 `demand` line the build printed, and what is NEXT.
-No table, no file dump. Nothing is committed unless the user asks (`/ship`).
+No table, no file dump. Nothing is committed unless the user asks (`/ship-slices`).
 
 ## Apply practice entries (USER 11-22)
 

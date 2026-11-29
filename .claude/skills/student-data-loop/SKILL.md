@@ -399,7 +399,7 @@ Before building ANY next-activity/recommendation feature, read this list.
 - Scripts touching Firestore MUST get their client via
   `FirestoreService().client` — hand-rolled clients hit 403s.
 - Frontend: run the tsc line from CLAUDE.md **Commands** and compare against the
-  count before your change; `typecheck:lumina` must stay at 0 (`/ship` owns the gate).
+  count before your change; `typecheck:lumina` must stay at 0 (`/ship-slices` owns the gate).
 
 ## Known Rough Edges (checked 2026-07-02)
 
