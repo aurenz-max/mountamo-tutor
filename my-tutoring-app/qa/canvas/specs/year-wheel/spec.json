@@ -1,0 +1,460 @@
+{
+  "id": "year-wheel",
+  "title": "Year Wheel",
+  "request": {
+    "topic": "A year is a circle: months, seasons and counting months to a special day",
+    "grade": "kindergarten",
+    "objective": "Put the seasons and months in order round a year ring, place events in their season, and count the months from now to a special day, counting on past December into January. (SS004-03-E, SS004-03-G)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-social-studies-K-1.json entry year-wheel",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "January sits at the top and the year goes round clockwise; an arrow over the top shows the way round. Seasons are northern-hemisphere (winter at the top).",
+    "Counting is done with footprints the child taps onto each month passed, so the count round the join (December to January) is drawn, and the said answer is checked by the tutor.",
+    "The month names are three letters (Jan, Feb) inside the wedges and in full on the cards.",
+    "Said: problem 4 three months, problem 5 eleven. Problems 1-3 are shown only.",
+    "Misses: summer and autumn swapped; June and August swapped; pumpkins in spring; footprints counted back the other way; footprints that stop at December."
+  ],
+  "problems": [
+    {
+      "params": {
+        "mode": "seasons",
+        "given": [
+          "winter"
+        ]
+      },
+      "ask": "Winter is at the top. Put the other seasons round the year in order.",
+      "goal": "Spring on the right, summer at the bottom, autumn on the left.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#slot-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#slot-3"
+        }
+      ],
+      "missIs": "Swaps summer and autumn."
+    },
+    {
+      "params": {
+        "mode": "months",
+        "given": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      },
+      "ask": "Some months are missing. Put each one in its place.",
+      "goal": "February, April, June, August, October and December each between the months that come before and after it.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-5"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-7"
+        },
+        {
+          "do": "click",
+          "target": "#card-4"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-9"
+        },
+        {
+          "do": "click",
+          "target": "#card-5"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-11"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-5"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-7"
+        },
+        {
+          "do": "click",
+          "target": "#card-4"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-9"
+        },
+        {
+          "do": "click",
+          "target": "#card-5"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-11"
+        }
+      ],
+      "missIs": "Swaps June and August."
+    },
+    {
+      "params": {
+        "mode": "events",
+        "shade": true,
+        "events": [
+          [
+            "⛄",
+            "snow day",
+            "winter"
+          ],
+          [
+            "🌱",
+            "planting",
+            "spring"
+          ],
+          [
+            "🏖️",
+            "beach day",
+            "summer"
+          ],
+          [
+            "🎃",
+            "pumpkins",
+            "autumn"
+          ]
+        ]
+      },
+      "ask": "Put each day out on the ring in a month when it could happen.",
+      "goal": "Snow day in a winter month, planting in spring, beach day in summer, pumpkins in autumn.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-6"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-9"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-6"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-9"
+        }
+      ],
+      "missIs": "Puts the pumpkins in spring and the planting in autumn."
+    },
+    {
+      "params": {
+        "mode": "count",
+        "now": 10,
+        "target": 1,
+        "mark": "🎂",
+        "shade": true,
+        "misrules": [
+          {
+            "says": 9,
+            "because": "counts back the other way round the year"
+          },
+          {
+            "says": 4,
+            "because": "counts this month too"
+          }
+        ]
+      },
+      "ask": "It is November now. The birthday is in February. How many months until the birthday?",
+      "goal": "Footprints on December, January and February; says three.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#wedge-11"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#wedge-9"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-8"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-7"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-6"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-5"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-4"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-1"
+        }
+      ],
+      "missIs": "Counts back the other way round the year and marks nine months."
+    },
+    {
+      "params": {
+        "mode": "count",
+        "now": 10,
+        "target": 9,
+        "mark": "🎂",
+        "shade": true,
+        "misrules": [
+          {
+            "says": 1,
+            "because": "counts back to last month"
+          },
+          {
+            "says": 12,
+            "because": "counts a whole year"
+          }
+        ]
+      },
+      "ask": "The birthday was last month, in October. How many months until it comes again?",
+      "goal": "Footprints on every month from December round to October; says eleven.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#wedge-11"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-4"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-5"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-6"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-7"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-8"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-9"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#wedge-9"
+        }
+      ],
+      "missIs": "Puts one footprint back on October, last month."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "order",
+      "count"
+    ],
+    "mechanism": "a year is a ring that comes round",
+    "summary": "The learner puts seasons and months in order round a year ring, places events (snow day, beach day, pumpkins) in their season, and counts months from now to a birthday by stepping round the ring past December into January, which shows the months and seasons repeat in order each year."
+  }
+}

@@ -1,0 +1,562 @@
+{
+ "id": "year-wheel",
+ "title": "Year Wheel",
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "order",
+   "count"
+  ],
+  "mechanism": "a year is a ring that comes round",
+  "summary": "The learner puts seasons and months in order round a year ring, places events (snow day, beach day, pumpkins) in their season, and counts months from now to a birthday by stepping round the ring past December into January, which shows the months and seasons repeat in order each year."
+ },
+ "request": {
+  "topic": "A year is a circle: months, seasons and counting months to a special day",
+  "grade": "kindergarten",
+  "objective": "Put the seasons and months in order round a year ring, place events in their season, and count the months from now to a special day, counting on past December into January. (SS004-03-E, SS004-03-G)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A year drawn as a ring of twelve month wedges, January at the top, going round clockwise, with the four seasons\n  // shaded behind them. Four ways to work it (params.mode):\n  //   'seasons': tap a season card, then a quarter of the ring. params.given: seasons already in place.\n  //   'months': tap a month card, then a wedge. params.given: month numbers (0 = January) already written in.\n  //   'events': tap an event card, then a wedge. params.events: [emoji, word, season].\n  //   'count': 'now' points at params.now; params.mark (emoji) sits on month params.target; tap wedges to put a\n  //            footprint on each month you pass on the way. Footprints are the child's own counting marks.\n  // params.shade: draw the season colours behind the wedges.\n  // Nothing shows whether the ring is right: the lesson's Check does that.\n  const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];\n  const SHORT = MONTH.map(m => m.slice(0, 3));\n  const SEASON = { winter: { e: '❄️', c: '#bae6fd', q: 0 }, spring: { e: '🌷', c: '#86efac', q: 1 }, summer: { e: '☀️', c: '#fde047', q: 2 }, autumn: { e: '🍂', c: '#fdba74', q: 3 } };\n  const SEASONS = ['winter', 'spring', 'summer', 'autumn'];\n  const seasonOf = k => SEASONS[Math.floor(((k + 1) % 12) / 3)];\n  const mode = ['seasons', 'months', 'events', 'count'].includes(params.mode) ? params.mode : 'months';\n  const given = Array.isArray(params.given) ? params.given : [];\n  const shade = !!params.shade;\n  const events = Array.isArray(params.events) ? params.events.filter(e => Array.isArray(e) && SEASON[e[2]]) : [];\n  const now = Number(params.now) || 0, target = Number(params.target) || 0;\n  const markE = params.mark ? String(params.mark) : '🎂';\n  const showMonths = mode !== 'months' && mode !== 'seasons' ? true : false;\n\n  // What the child moves: season cards, month cards, event cards, or footprints.\n  const cardsInit = mode === 'seasons' ? SEASONS.filter(s => !given.includes(s))\n    : mode === 'months' ? MONTH.map((_, k) => k).filter(k => !given.includes(k))\n    : mode === 'events' ? events.map((_, i) => i) : [];\n  const [place, setPlace] = useState(() => cardsInit.map(() => null)); // quarter or wedge index\n  const [steps, setSteps] = useState([]);\n  const [pick, setPick] = useState(null);\n\n  const forward = []; for (let k = (now + 1) % 12; ; k = (k + 1) % 12) { forward.push(k); if (k === target) break; if (forward.length > 12) break; }\n  const sayAnswer = mode === 'count' ? forward.length : null;\n  useEffect(() => {\n    if (mode !== 'count') return;\n    const back = (now - target + 12) % 12;\n    const rules = Array.isArray(params.misrules) ? params.misrules : [{ says: back, because: 'counts back the other way round the year' }];\n    lumina.answer(sayAnswer, rules);\n  }, []);\n\n  const placedAt = slot => cardsInit.findIndex((_, i) => place[i] === slot);\n  const goalMet = mode === 'seasons' ? cardsInit.every((s, i) => place[i] === SEASON[s].q)\n    : mode === 'months' ? cardsInit.every((k, i) => place[i] === k)\n    : mode === 'events' ? events.every((e, i) => place[i] !== null && seasonOf(place[i]) === e[2])\n    : steps.length === forward.length && forward.every(k => steps.includes(k));\n\n  const cardWord = i => (mode === 'seasons' ? cardsInit[i] : mode === 'months' ? MONTH[cardsInit[i]] : events[i][1]);\n  useEffect(() => {\n    lumina.goal(goalMet);\n    const wedgeText = k => {\n      const bits = [];\n      if (showMonths || given.includes(k) && mode === 'months') bits.push(MONTH[k]);\n      if (mode === 'months') { const i = placedAt(k); if (i >= 0) bits.push(MONTH[cardsInit[i]] + ' (placed)'); }\n      if (mode === 'events') cardsInit.forEach((_, i) => { if (place[i] === k) bits.push(events[i][1]); });\n      if (mode === 'count') { if (k === now) bits.push('now'); if (k === target) bits.push(markE === '🎂' ? 'birthday cake' : 'the special day'); if (steps.includes(k)) bits.push('footprint'); }\n      return bits.join(', ');\n    };\n    const sc = {\n      ring: 'twelve wedges, one per month, going round clockwise from the top',\n      seasonColours: shade ? 'winter at the top, spring on the right, summer at the bottom, autumn on the left' : 'not shown',\n    };\n    if (mode === 'seasons') sc.quarters = [0, 1, 2, 3].map(q => { const g = SEASONS.find(s => given.includes(s) && SEASON[s].q === q); const i = placedAt(q); return `${['top', 'right', 'bottom', 'left'][q]}: ${g || (i >= 0 ? cardsInit[i] : 'empty')}`; }).join('; ');\n    else sc.wedgesFromTheTop = Array.from({ length: 12 }, (_, k) => `${k + 1}: ${wedgeText(k) || 'empty'}`).join('; ');\n    sc.cardsInTray = cardsInit.filter((_, i) => place[i] === null).map((_, i) => i).length ? cardsInit.map((_, i) => i).filter(i => place[i] === null).map(cardWord).join(', ') : 'none';\n    if (mode === 'count') { sc.footprints = steps.length; delete sc.cardsInTray; }\n    lumina.scene(sc);\n  }, [place, steps, goalMet]);\n\n  const CX = 240, CY = 262, RO = 214, RI = 92;\n  const W = 680, H = 500;\n  const ang = k => (-90 + k * 30) * Math.PI / 180;\n  const pt = (a, r) => [CX + r * Math.cos(a), CY + r * Math.sin(a)];\n  const wedgePath = (a0, a1, ro, ri) => {\n    const [x0, y0] = pt(a0, ro), [x1, y1] = pt(a1, ro), [x2, y2] = pt(a1, ri), [x3, y3] = pt(a0, ri);\n    const big = a1 - a0 > Math.PI ? 1 : 0;\n    return `M${x0} ${y0} A${ro} ${ro} 0 ${big} 1 ${x1} ${y1} L${x2} ${y2} A${ri} ${ri} 0 ${big} 0 ${x3} ${y3} Z`;\n  };\n  const half = 15 * Math.PI / 180;\n\n  const tapCard = i => setPick(p => (p === i ? null : i));\n  const tapSlot = s => {\n    if (mode === 'count') { setSteps(S => (S.includes(s) ? S.filter(x => x !== s) : [...S, s])); return; }\n    if (pick === null) { const i = placedAt(s); if (i >= 0) setPick(i); return; }\n    if (mode === 'seasons' && SEASONS.some(g => given.includes(g) && SEASON[g].q === s)) return;\n    if (mode === 'months' && given.includes(s)) return;\n    setPlace(P => P.map((v, i) => (i === pick ? s : mode !== 'events' && v === s ? P[pick] : v)));\n    setPick(null);\n  };\n  const tapTray = () => { if (pick !== null) { setPlace(P => P.map((v, i) => (i === pick ? null : v))); setPick(null); } };\n\n  const TX = 470, TW = 196;\n  const tray = cardsInit.map((_, i) => i).filter(i => place[i] === null);\n  const cardH = mode === 'events' ? 70 : 46;\n  const perCol = mode === 'months' ? 2 : 1;\n  const cardPos = j => ({ x: TX + 12 + (j % perCol) * (TW - 24) / perCol, y: 52 + Math.floor(j / perCol) * (cardH + 10), w: (TW - 24) / perCol - (perCol > 1 ? 6 : 0) });\n  const card = (i, x, y, w, h) => {\n    const on = pick === i;\n    return <g key={'k' + i} id={'card-' + i} onClick={e => { e.stopPropagation(); tapCard(i); }} style={{ cursor: 'pointer' }}>\n      <rect x={x} y={y} width={w} height={h} rx=\"10\" fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />\n      {mode === 'events'\n        ? <g><text x={x + 30} y={y + h / 2} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"32\">{events[i][0]}</text>\n          <text x={x + 56} y={y + h / 2 + 5} fontSize=\"15\" fill=\"#e2e8f0\">{events[i][1]}</text></g>\n        : mode === 'seasons'\n          ? <g><text x={x + 28} y={y + h / 2} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"24\">{SEASON[cardsInit[i]].e}</text>\n            <text x={x + 52} y={y + h / 2 + 6} fontSize=\"17\" fill=\"#e2e8f0\">{cardsInit[i]}</text></g>\n          : <text x={x + w / 2} y={y + h / 2 + 6} textAnchor=\"middle\" fontSize=\"15\" fill=\"#e2e8f0\">{MONTH[cardsInit[i]]}</text>}\n    </g>;\n  };\n\n  return (\n    <Panel title=\"Year Wheel\" caption={mode === 'count' ? 'Tap a month to put a footprint on it. Tap again to take it off.' : 'Tap a card, then a place on the ring. Tap the tray to take a card back.'}>\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {mode === 'seasons'\n          ? [0, 1, 2, 3].map(q => {\n            const a0 = ang(q * 3) - 3 * half, a1 = ang(q * 3) + 3 * half;\n            const g = SEASONS.find(s => given.includes(s) && SEASON[s].q === q), i = placedAt(q), s = g || (i >= 0 ? cardsInit[i] : null);\n            const [lx, ly] = pt(ang(q * 3), (RO + RI) / 2);\n            return <g key={'q' + q}>\n              <path id={'slot-' + q} d={wedgePath(a0, a1, RO, RI)} fill={s ? '#1e293b' : '#0f172a'} stroke=\"#94a3b8\" strokeWidth=\"2\" strokeDasharray={s ? 'none' : '6 5'} onClick={() => tapSlot(q)} style={{ cursor: 'pointer' }} />\n              {s && <g onClick={() => tapSlot(q)} style={{ cursor: 'pointer' }}>\n                <text x={lx} y={ly - 10} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"30\">{SEASON[s].e}</text>\n                <text x={lx} y={ly + 22} textAnchor=\"middle\" fontSize=\"16\" fill={pick === i && !g ? '#22d3ee' : '#e2e8f0'}>{s}</text></g>}\n            </g>;\n          })\n          : Array.from({ length: 12 }, (_, k) => {\n            const a = ang(k), [lx, ly] = pt(a, RO - 34), [ex, ey] = pt(a, RI + 42);\n            const i = mode === 'months' ? placedAt(k) : -1;\n            const label = mode === 'months' ? (given.includes(k) ? SHORT[k] : i >= 0 ? SHORT[cardsInit[i]] : null) : SHORT[k];\n            const evs = mode === 'events' ? cardsInit.map((_, j) => j).filter(j => place[j] === k) : [];\n            return <g key={'w' + k} id={'wedge-' + k} onClick={() => tapSlot(k)} style={{ cursor: 'pointer' }}>\n              <path d={wedgePath(a - half, a + half, RO, RI)} fill={shade ? SEASON[seasonOf(k)].c : '#1e293b'} fillOpacity={shade ? 0.28 : 1} stroke=\"#475569\" strokeWidth=\"2\" />\n              {label\n                ? <text x={lx} y={ly} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"16\" fontWeight={given.includes(k) || mode !== 'months' ? 400 : 600} fill={mode === 'months' && i >= 0 && pick === i ? '#22d3ee' : '#e2e8f0'}>{label}</text>\n                : <circle cx={lx} cy={ly} r=\"16\" fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"1.5\" strokeDasharray=\"4 4\" />}\n              {evs.map((j, n) => <text key={'e' + j} x={ex + n * 14} y={ey} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"28\">{events[j][0]}</text>)}\n              {mode === 'count' && k === target && <text x={ex} y={ey} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"30\">{markE}</text>}\n              {mode === 'count' && steps.includes(k) && k !== target && <text x={ex} y={ey} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"26\">👣</text>}\n              {mode === 'count' && steps.includes(k) && k === target && <text x={ex + 22} y={ey + 18} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"20\">👣</text>}\n            </g>;\n          })}\n        <circle cx={CX} cy={CY} r={RI - 6} fill=\"#0f172a\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <path d={`M${CX - 46} ${CY - RO - 18} A ${RO + 18} ${RO + 18} 0 0 1 ${CX + 46} ${CY - RO - 18}`} fill=\"none\" stroke=\"#64748b\" strokeWidth=\"3\" />\n        <path d={`M${CX + 46} ${CY - RO - 18} l-12 -6 m12 6 l-6 11`} stroke=\"#64748b\" strokeWidth=\"3\" fill=\"none\" />\n        {mode === 'count' && (() => { const [px, py] = pt(ang(now), RO - 58); return <g>\n          <path d={`M${CX} ${CY} L${px} ${py}`} stroke=\"#22d3ee\" strokeWidth=\"5\" strokeLinecap=\"round\" />\n          <circle cx={CX} cy={CY} r=\"8\" fill=\"#22d3ee\" />\n          <text x={CX} y={CY + 30} textAnchor=\"middle\" fontSize=\"16\" fill=\"#e2e8f0\">now</text></g>; })()}\n        {mode !== 'count' && <g id=\"tray\" onClick={tapTray}>\n          <rect x={TX} y=\"36\" width={TW} height={H - 56} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        </g>}\n        {tray.map((i, j) => { const p = cardPos(j); return card(i, p.x, p.y, p.w, cardH); })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "mode": "seasons",
+    "given": [
+     "winter"
+    ]
+   },
+   "ask": "Winter is at the top. Put the other seasons round the year in order.",
+   "goal": "Spring on the right, summer at the bottom, autumn on the left.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "click",
+     "target": "#slot-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "click",
+     "target": "#slot-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "click",
+     "target": "#slot-2"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "click",
+     "target": "#slot-3"
+    }
+   ],
+   "scene": {
+    "ring": "twelve wedges, one per month, going round clockwise from the top",
+    "seasonColours": "not shown",
+    "quarters": "top: winter; right: empty; bottom: empty; left: empty",
+    "cardsInTray": "spring, summer, autumn"
+   },
+   "proofScene": {
+    "ring": "twelve wedges, one per month, going round clockwise from the top",
+    "seasonColours": "not shown",
+    "quarters": "top: winter; right: spring; bottom: summer; left: autumn",
+    "cardsInTray": "none"
+   },
+   "missScene": {
+    "ring": "twelve wedges, one per month, going round clockwise from the top",
+    "seasonColours": "not shown",
+    "quarters": "top: winter; right: spring; bottom: autumn; left: summer",
+    "cardsInTray": "none"
+   }
+  },
+  {
+   "params": {
+    "mode": "months",
+    "given": [
+     0,
+     2,
+     4,
+     6,
+     8,
+     10
+    ]
+   },
+   "ask": "Some months are missing. Put each one in its place.",
+   "goal": "February, April, June, August, October and December each between the months that come before and after it.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-3"
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-5"
+    },
+    {
+     "do": "click",
+     "target": "#card-3"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-7"
+    },
+    {
+     "do": "click",
+     "target": "#card-4"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-9"
+    },
+    {
+     "do": "click",
+     "target": "#card-5"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-11"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-3"
+    },
+    {
+     "do": "click",
+     "target": "#card-3"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-5"
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-7"
+    },
+    {
+     "do": "click",
+     "target": "#card-4"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-9"
+    },
+    {
+     "do": "click",
+     "target": "#card-5"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-11"
+    }
+   ],
+   "scene": {
+    "ring": "twelve wedges, one per month, going round clockwise from the top",
+    "seasonColours": "not shown",
+    "wedgesFromTheTop": "1: January; 2: empty; 3: March; 4: empty; 5: May; 6: empty; 7: July; 8: empty; 9: September; 10: empty; 11: November; 12: empty",
+    "cardsInTray": "February, April, June, August, October, December"
+   },
+   "proofScene": {
+    "ring": "twelve wedges, one per month, going round clockwise from the top",
+    "seasonColours": "not shown",
+    "wedgesFromTheTop": "1: January; 2: February (placed); 3: March; 4: April (placed); 5: May; 6: June (placed); 7: July; 8: August (placed); 9: September; 10: October (placed); 11: November; 12: December (placed)",
+    "cardsInTray": "none"
+   },
+   "missScene": {
+    "ring": "twelve wedges, one per month, going round clockwise from the top",
+    "seasonColours": "not shown",
+    "wedgesFromTheTop": "1: January; 2: February (placed); 3: March; 4: April (placed); 5: May; 6: August (placed); 7: July; 8: June (placed); 9: September; 10: October (placed); 11: November; 12: December (placed)",
+    "cardsInTray": "none"
+   }
+  },
+  {
+   "params": {
+    "mode": "events",
+    "shade": true,
+    "events": [
+     [
+      "⛄",
+      "snow day",
+      "winter"
+     ],
+     [
+      "🌱",
+      "planting",
+      "spring"
+     ],
+     [
+      "🏖️",
+      "beach day",
+      "summer"
+     ],
+     [
+      "🎃",
+      "pumpkins",
+      "autumn"
+     ]
+    ]
+   },
+   "ask": "Put each day out on the ring in a month when it could happen.",
+   "goal": "Snow day in a winter month, planting in spring, beach day in summer, pumpkins in autumn.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-3"
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-6"
+    },
+    {
+     "do": "click",
+     "target": "#card-3"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-9"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-3"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-3"
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-6"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-9"
+    }
+   ],
+   "scene": {
+    "ring": "twelve wedges, one per month, going round clockwise from the top",
+    "seasonColours": "winter at the top, spring on the right, summer at the bottom, autumn on the left",
+    "wedgesFromTheTop": "1: January; 2: February; 3: March; 4: April; 5: May; 6: June; 7: July; 8: August; 9: September; 10: October; 11: November; 12: December",
+    "cardsInTray": "snow day, planting, beach day, pumpkins"
+   },
+   "proofScene": {
+    "ring": "twelve wedges, one per month, going round clockwise from the top",
+    "seasonColours": "winter at the top, spring on the right, summer at the bottom, autumn on the left",
+    "wedgesFromTheTop": "1: January, snow day; 2: February; 3: March; 4: April, planting; 5: May; 6: June; 7: July, beach day; 8: August; 9: September; 10: October, pumpkins; 11: November; 12: December",
+    "cardsInTray": "none"
+   },
+   "missScene": {
+    "ring": "twelve wedges, one per month, going round clockwise from the top",
+    "seasonColours": "winter at the top, spring on the right, summer at the bottom, autumn on the left",
+    "wedgesFromTheTop": "1: January, snow day; 2: February; 3: March; 4: April, pumpkins; 5: May; 6: June; 7: July, beach day; 8: August; 9: September; 10: October, planting; 11: November; 12: December",
+    "cardsInTray": "none"
+   }
+  },
+  {
+   "params": {
+    "mode": "count",
+    "now": 10,
+    "target": 1,
+    "mark": "🎂",
+    "shade": true,
+    "misrules": [
+     {
+      "says": 9,
+      "because": "counts back the other way round the year"
+     },
+     {
+      "says": 4,
+      "because": "counts this month too"
+     }
+    ]
+   },
+   "ask": "It is November now. The birthday is in February. How many months until the birthday?",
+   "goal": "Footprints on December, January and February; says three.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#wedge-11"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-0"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#wedge-9"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-8"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-7"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-6"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-5"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-4"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-3"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-2"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-1"
+    }
+   ],
+   "scene": {
+    "ring": "twelve wedges, one per month, going round clockwise from the top",
+    "seasonColours": "winter at the top, spring on the right, summer at the bottom, autumn on the left",
+    "wedgesFromTheTop": "1: January; 2: February, birthday cake; 3: March; 4: April; 5: May; 6: June; 7: July; 8: August; 9: September; 10: October; 11: November, now; 12: December",
+    "footprints": 0
+   },
+   "proofScene": {
+    "ring": "twelve wedges, one per month, going round clockwise from the top",
+    "seasonColours": "winter at the top, spring on the right, summer at the bottom, autumn on the left",
+    "wedgesFromTheTop": "1: January, footprint; 2: February, birthday cake, footprint; 3: March; 4: April; 5: May; 6: June; 7: July; 8: August; 9: September; 10: October; 11: November, now; 12: December, footprint",
+    "footprints": 3
+   },
+   "missScene": {
+    "ring": "twelve wedges, one per month, going round clockwise from the top",
+    "seasonColours": "winter at the top, spring on the right, summer at the bottom, autumn on the left",
+    "wedgesFromTheTop": "1: January; 2: February, birthday cake, footprint; 3: March, footprint; 4: April, footprint; 5: May, footprint; 6: June, footprint; 7: July, footprint; 8: August, footprint; 9: September, footprint; 10: October, footprint; 11: November, now; 12: December",
+    "footprints": 9
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 9,
+      "because": "counts back the other way round the year"
+     },
+     {
+      "says": 4,
+      "because": "counts this month too"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "count",
+    "now": 10,
+    "target": 9,
+    "mark": "🎂",
+    "shade": true,
+    "misrules": [
+     {
+      "says": 1,
+      "because": "counts back to last month"
+     },
+     {
+      "says": 12,
+      "because": "counts a whole year"
+     }
+    ]
+   },
+   "ask": "The birthday was last month, in October. How many months until it comes again?",
+   "goal": "Footprints on every month from December round to October; says eleven.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#wedge-11"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-0"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-1"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-2"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-3"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-4"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-5"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-6"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-7"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-8"
+    },
+    {
+     "do": "click",
+     "target": "#wedge-9"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#wedge-9"
+    }
+   ],
+   "scene": {
+    "ring": "twelve wedges, one per month, going round clockwise from the top",
+    "seasonColours": "winter at the top, spring on the right, summer at the bottom, autumn on the left",
+    "wedgesFromTheTop": "1: January; 2: February; 3: March; 4: April; 5: May; 6: June; 7: July; 8: August; 9: September; 10: October, birthday cake; 11: November, now; 12: December",
+    "footprints": 0
+   },
+   "proofScene": {
+    "ring": "twelve wedges, one per month, going round clockwise from the top",
+    "seasonColours": "winter at the top, spring on the right, summer at the bottom, autumn on the left",
+    "wedgesFromTheTop": "1: January, footprint; 2: February, footprint; 3: March, footprint; 4: April, footprint; 5: May, footprint; 6: June, footprint; 7: July, footprint; 8: August, footprint; 9: September, footprint; 10: October, birthday cake, footprint; 11: November, now; 12: December, footprint",
+    "footprints": 11
+   },
+   "missScene": {
+    "ring": "twelve wedges, one per month, going round clockwise from the top",
+    "seasonColours": "winter at the top, spring on the right, summer at the bottom, autumn on the left",
+    "wedgesFromTheTop": "1: January; 2: February; 3: March; 4: April; 5: May; 6: June; 7: July; 8: August; 9: September; 10: October, birthday cake, footprint; 11: November, now; 12: December",
+    "footprints": 1
+   },
+   "spoken": {
+    "answer": 11,
+    "misrules": [
+     {
+      "says": 1,
+      "because": "counts back to last month"
+     },
+     {
+      "says": 12,
+      "because": "counts a whole year"
+     }
+    ]
+   }
+  }
+ ]
+}

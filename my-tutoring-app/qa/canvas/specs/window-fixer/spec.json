@@ -1,0 +1,728 @@
+{
+  "id": "window-fixer",
+  "title": "Window Fixer",
+  "request": {
+    "topic": "Compose shapes: fill a hole with smaller shapes",
+    "grade": "kindergarten",
+    "objective": "Fill a broken window pane exactly with glass pieces when the tray never holds the hole's own shape, turning pieces to fit and finding two different ways to fill the same shape. (math-k G7: K.G.6 compose simple shapes to form larger shapes)"
+  },
+  "from": "qa/canvas/hopper/entries/apply-math-K-1.json entry window-fixer",
+  "program": "program.tsx",
+  "practice": {
+    "bloom": "apply",
+    "knows": "The names of flat shapes, and that two shapes joined along a side make a new shape."
+  },
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Every shape is made of quarter-panes (the four triangles a pane's diagonals cut), so code checks cover exactly: every quarter of the hole covered once, nothing on the good glass, nothing outside the frame.",
+    "Tap a piece, then a pane: the piece's top-left corner goes in that pane. A turn button inside the picture turns the picked piece; it is dimmed when nothing is picked.",
+    "The tray never holds the hole's shape; problems 1, 3 and 4 also hold a rectangle that does not fit.",
+    "Shown only: the answer is an arrangement.",
+    "Misses: one triangle and a corner left open; a triangle where a square goes; two triangles placed the same way round; triangles not turned on a trapezoid; both six-sided holes filled the same way.",
+    "Faint guide lines are the help lever; no problem starts with them.",
+    "Eval 11-29: problem 1 no longer starts with guide lines. They drew the two triangles inside the square, which is the answer."
+  ],
+  "problems": [
+    {
+      "params": {
+        "cols": 3,
+        "rows": 2,
+        "holeName": "a square",
+        "holes": [
+          [
+            [
+              1,
+              0,
+              "NESW"
+            ]
+          ]
+        ],
+        "tray": [
+          [
+            "tri",
+            0
+          ],
+          [
+            "tri",
+            2
+          ],
+          [
+            "rect",
+            0
+          ]
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Fix the broken window with glass from the tray.",
+      "goal": "Two triangles cover the square hole.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#piece-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#piece-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#piece-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-0"
+        }
+      ],
+      "missIs": "Puts in one triangle and leaves half the pane open."
+    },
+    {
+      "params": {
+        "cols": 3,
+        "rows": 2,
+        "holeName": "a rectangle",
+        "holes": [
+          [
+            [
+              0,
+              1,
+              "NESW"
+            ],
+            [
+              1,
+              1,
+              "NESW"
+            ]
+          ]
+        ],
+        "tray": [
+          [
+            "sq",
+            0
+          ],
+          [
+            "sq",
+            0
+          ],
+          [
+            "tri",
+            0
+          ],
+          [
+            "tri",
+            1
+          ]
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "familiar"
+      },
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner leaves part of the hole open",
+          "says": "Faint lines now show where the edges of the pieces can go.",
+          "params": {
+            "guide": [
+              [
+                "sq",
+                0,
+                0,
+                1
+              ],
+              [
+                "sq",
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        }
+      ],
+      "ask": "This window has a long hole. Fix it.",
+      "goal": "Two squares cover the rectangle hole.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#piece-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#piece-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#piece-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#piece-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-1"
+        }
+      ],
+      "missIs": "Fills one half with a square and the other with a triangle, leaving a gap."
+    },
+    {
+      "params": {
+        "cols": 3,
+        "rows": 2,
+        "holeName": "a square",
+        "holes": [
+          [
+            [
+              2,
+              0,
+              "NESW"
+            ]
+          ]
+        ],
+        "tray": [
+          [
+            "tri",
+            0
+          ],
+          [
+            "tri",
+            0
+          ],
+          [
+            "rect",
+            0
+          ]
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner places both triangles the same way round",
+          "says": "Faint lines now show where the edges of the pieces can go.",
+          "params": {
+            "guide": [
+              [
+                "tri",
+                0,
+                2,
+                0
+              ],
+              [
+                "tri",
+                2,
+                2,
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "ask": "There is no square in the tray. Fix the square hole anyway.",
+      "goal": "Two triangles, one turned half way round, cover the square hole.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#piece-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#piece-1"
+        },
+        {
+          "do": "click",
+          "target": "#turn"
+        },
+        {
+          "do": "click",
+          "target": "#turn"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#piece-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#piece-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-0"
+        }
+      ],
+      "missIs": "Puts both triangles in the same way round: they overlap and half the pane stays open."
+    },
+    {
+      "params": {
+        "cols": 3,
+        "rows": 2,
+        "holeName": "a trapezoid",
+        "holes": [
+          [
+            [
+              0,
+              1,
+              "ES"
+            ],
+            [
+              1,
+              1,
+              "NESW"
+            ],
+            [
+              2,
+              1,
+              "SW"
+            ]
+          ]
+        ],
+        "tray": [
+          [
+            "sq",
+            0
+          ],
+          [
+            "tri",
+            0
+          ],
+          [
+            "tri",
+            0
+          ],
+          [
+            "rect",
+            0
+          ]
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner does not turn the triangles",
+          "says": "Faint lines now show where the edges of the pieces can go.",
+          "params": {
+            "guide": [
+              [
+                "tri",
+                1,
+                0,
+                1
+              ],
+              [
+                "sq",
+                0,
+                1,
+                1
+              ],
+              [
+                "tri",
+                2,
+                2,
+                1
+              ]
+            ]
+          }
+        }
+      ],
+      "ask": "Fix this hole. You may need to turn some pieces.",
+      "goal": "A square in the middle and a triangle turned to fit each slanted end.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#piece-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#piece-1"
+        },
+        {
+          "do": "click",
+          "target": "#turn"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#piece-2"
+        },
+        {
+          "do": "click",
+          "target": "#turn"
+        },
+        {
+          "do": "click",
+          "target": "#turn"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#piece-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#piece-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#piece-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-1"
+        }
+      ],
+      "missIs": "Puts the triangles in without turning them, so they stick out onto the good glass."
+    },
+    {
+      "params": {
+        "cols": 7,
+        "rows": 2,
+        "holeName": "two six-sided holes",
+        "different": true,
+        "holes": [
+          [
+            [
+              0,
+              0,
+              "ES"
+            ],
+            [
+              1,
+              0,
+              "NESW"
+            ],
+            [
+              2,
+              0,
+              "SW"
+            ],
+            [
+              0,
+              1,
+              "NE"
+            ],
+            [
+              1,
+              1,
+              "NESW"
+            ],
+            [
+              2,
+              1,
+              "WN"
+            ]
+          ],
+          [
+            [
+              4,
+              0,
+              "ES"
+            ],
+            [
+              5,
+              0,
+              "NESW"
+            ],
+            [
+              6,
+              0,
+              "SW"
+            ],
+            [
+              4,
+              1,
+              "NE"
+            ],
+            [
+              5,
+              1,
+              "NESW"
+            ],
+            [
+              6,
+              1,
+              "WN"
+            ]
+          ]
+        ],
+        "tray": [
+          [
+            "trap",
+            0
+          ],
+          [
+            "trap",
+            2
+          ],
+          [
+            "sq",
+            0
+          ],
+          [
+            "sq",
+            0
+          ],
+          [
+            "tri",
+            0
+          ],
+          [
+            "tri",
+            1
+          ],
+          [
+            "tri",
+            2
+          ],
+          [
+            "tri",
+            3
+          ]
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner fills both holes the same way",
+          "says": "Faint lines now show where the edges of the pieces can go.",
+          "params": {
+            "guide": [
+              [
+                "trap",
+                0,
+                0,
+                0
+              ],
+              [
+                "trap",
+                2,
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      ],
+      "ask": "Two holes are the same shape. Fill them in two different ways.",
+      "goal": "One hole filled with two trapezoids, the other with two squares and four triangles (or any two different sets).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#piece-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#piece-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-1",
+          "shot": "first-hole"
+        },
+        {
+          "do": "click",
+          "target": "#piece-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-0"
+        },
+        {
+          "do": "click",
+          "target": "#piece-3"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-1"
+        },
+        {
+          "do": "click",
+          "target": "#piece-4"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-1"
+        },
+        {
+          "do": "click",
+          "target": "#piece-5"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-0"
+        },
+        {
+          "do": "click",
+          "target": "#piece-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-6-0"
+        },
+        {
+          "do": "click",
+          "target": "#piece-7"
+        },
+        {
+          "do": "click",
+          "target": "#cell-6-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#piece-0"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#piece-2"
+        },
+        {
+          "do": "click",
+          "target": "#cell-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#piece-4"
+        },
+        {
+          "do": "click",
+          "target": "#cell-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#piece-7"
+        },
+        {
+          "do": "click",
+          "target": "#cell-2-1"
+        },
+        {
+          "do": "click",
+          "target": "#piece-1"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-1"
+        },
+        {
+          "do": "click",
+          "target": "#piece-3"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5-0"
+        },
+        {
+          "do": "click",
+          "target": "#piece-5"
+        },
+        {
+          "do": "click",
+          "target": "#cell-4-0"
+        },
+        {
+          "do": "click",
+          "target": "#piece-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-6-0"
+        }
+      ],
+      "missIs": "Fills each hole with a trapezoid, a square and two triangles: the same way twice."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a shape made from smaller shapes",
+    "summary": "The learner fixes a broken window by fitting glass triangles, squares and trapezoids into the hole, turning pieces to fit, when the tray never holds the hole's own shape, and fills two same-shaped holes in two different ways, which shows composing larger shapes from smaller ones."
+  }
+}

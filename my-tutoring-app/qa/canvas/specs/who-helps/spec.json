@@ -1,0 +1,459 @@
+{
+  "id": "who-helps",
+  "title": "Who Can Help?",
+  "request": {
+    "topic": "Community helpers: who helps with which problem, from where, with which tool",
+    "grade": "kindergarten",
+    "objective": "Send the community helper whose job fits a problem at a house (firefighter, doctor, plumber, mail carrier, vet) from their building, with the right tool, along the town roads, including two problems at once, a problem that needs two helpers in order, and a closed road. (SS001-05-B)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-social-studies-K-1.json entry who-helps",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The town is a grid of road tiles and lots; a helper's way is drawn by tapping or sliding over road tiles from next to the building, and the helper arrives when the child taps the house beside the end of the way.",
+    "The way can be drawn over a closed road (the barrier does not stop the finger), so going through it is a real miss; code checks the way never uses a closed tile.",
+    "Problem 1 gives each helper its own tool; later problems use a tool shelf that is dimmed until a helper is being sent.",
+    "Each problem shows its sign on the house (fire, water, bandage, letter, cat). The plumber's building is a toolbox; the vet's is a paw.",
+    "Shown only: the answer is who went where.",
+    "Misses: the doctor sent because the clinic is nearest; the firefighter sent to a burst pipe; mail carrier and doctor sent to each other's houses; the vet before the ladder; the way through the closed road.",
+    "Eval 11-29: problem 4's ask cut from 21 to 17 words.",
+    "Eval 11-29: the tool shelf is not drawn when the problem has no tools (problem 1), so no empty panel shows."
+  ],
+  "problems": [
+    {
+      "params": {
+        "toolGiven": true,
+        "problems": [
+          {
+            "at": "2-2",
+            "sign": "🔥",
+            "word": "smoke",
+            "needs": [
+              [
+                "fire",
+                "hose"
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "There is smoke at a house. Send the helper who can help.",
+      "goal": "The firefighter goes from the fire station to the smoking house along the road.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#lot-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#road-1-0",
+          "to": "#road-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#lot-2-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#lot-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#road-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#lot-2-2"
+        }
+      ],
+      "missIs": "Sends the doctor because the clinic is nearest the house."
+    },
+    {
+      "params": {
+        "tools": [
+          "hose",
+          "wrench",
+          "bandage"
+        ],
+        "problems": [
+          {
+            "at": "2-4",
+            "sign": "💧",
+            "word": "a burst pipe",
+            "needs": [
+              [
+                "plumber",
+                "wrench"
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "Water is pouring out of a pipe in this house. Send a helper with the right tool.",
+      "goal": "The plumber goes with the wrench.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#lot-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#tool-wrench"
+        },
+        {
+          "do": "drag",
+          "target": "#road-1-0",
+          "to": "#road-1-4"
+        },
+        {
+          "do": "click",
+          "target": "#lot-2-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#lot-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#tool-hose"
+        },
+        {
+          "do": "drag",
+          "target": "#road-1-0",
+          "to": "#road-1-4"
+        },
+        {
+          "do": "click",
+          "target": "#lot-2-4"
+        }
+      ],
+      "missIs": "Sends the firefighter with the hose to every problem with water."
+    },
+    {
+      "params": {
+        "tools": [
+          "bandage",
+          "letter",
+          "hose",
+          "wrench"
+        ],
+        "problems": [
+          {
+            "at": "0-6",
+            "sign": "🩹",
+            "word": "a hurt knee",
+            "needs": [
+              [
+                "doctor",
+                "bandage"
+              ]
+            ]
+          },
+          {
+            "at": "4-2",
+            "sign": "✉️",
+            "word": "a lost letter",
+            "needs": [
+              [
+                "post",
+                "letter"
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "Two houses need help at once. Send a helper to each.",
+      "goal": "The doctor with a bandage to the hurt knee; the mail carrier with the letter to the other house.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#lot-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#tool-bandage"
+        },
+        {
+          "do": "drag",
+          "target": "#road-1-2",
+          "to": "#road-1-6"
+        },
+        {
+          "do": "click",
+          "target": "#lot-0-6"
+        },
+        {
+          "do": "click",
+          "target": "#lot-0-4"
+        },
+        {
+          "do": "click",
+          "target": "#tool-letter"
+        },
+        {
+          "do": "drag",
+          "target": "#road-1-4",
+          "to": "#road-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#road-2-3",
+          "to": "#road-3-3"
+        },
+        {
+          "do": "click",
+          "target": "#road-3-2"
+        },
+        {
+          "do": "click",
+          "target": "#lot-4-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#lot-0-4"
+        },
+        {
+          "do": "click",
+          "target": "#tool-letter"
+        },
+        {
+          "do": "click",
+          "target": "#road-0-5"
+        },
+        {
+          "do": "click",
+          "target": "#lot-0-6"
+        },
+        {
+          "do": "click",
+          "target": "#lot-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#tool-bandage"
+        },
+        {
+          "do": "drag",
+          "target": "#road-1-2",
+          "to": "#road-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#road-2-3",
+          "to": "#road-3-3"
+        },
+        {
+          "do": "click",
+          "target": "#road-3-2"
+        },
+        {
+          "do": "click",
+          "target": "#lot-4-2"
+        }
+      ],
+      "missIs": "Sends the mail carrier to the hurt knee because the post office is next door, and the doctor to the letter."
+    },
+    {
+      "params": {
+        "tools": [
+          "ladder",
+          "bandage",
+          "hose"
+        ],
+        "problems": [
+          {
+            "at": "2-6",
+            "sign": "🐱",
+            "word": "a cat stuck in a tree with a hurt paw",
+            "needs": [
+              [
+                "fire",
+                "ladder"
+              ],
+              [
+                "vet",
+                "bandage"
+              ]
+            ],
+            "order": true
+          }
+        ]
+      },
+      "ask": "A cat is stuck up a tree with a hurt paw. Send the helpers it needs, in order.",
+      "goal": "First the firefighter with the ladder, then the vet with a bandage.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#lot-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#tool-ladder"
+        },
+        {
+          "do": "drag",
+          "target": "#road-1-0",
+          "to": "#road-1-6"
+        },
+        {
+          "do": "click",
+          "target": "#lot-2-6"
+        },
+        {
+          "do": "click",
+          "target": "#lot-4-0"
+        },
+        {
+          "do": "click",
+          "target": "#tool-bandage"
+        },
+        {
+          "do": "drag",
+          "target": "#road-3-0",
+          "to": "#road-3-6"
+        },
+        {
+          "do": "click",
+          "target": "#lot-2-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#lot-4-0"
+        },
+        {
+          "do": "click",
+          "target": "#tool-bandage"
+        },
+        {
+          "do": "drag",
+          "target": "#road-3-0",
+          "to": "#road-3-6"
+        },
+        {
+          "do": "click",
+          "target": "#lot-2-6"
+        },
+        {
+          "do": "click",
+          "target": "#lot-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#tool-ladder"
+        },
+        {
+          "do": "drag",
+          "target": "#road-1-0",
+          "to": "#road-1-6"
+        },
+        {
+          "do": "click",
+          "target": "#lot-2-6"
+        }
+      ],
+      "missIs": "Sends the vet first, while the cat is still up the tree."
+    },
+    {
+      "params": {
+        "tools": [
+          "hose",
+          "ladder",
+          "wrench"
+        ],
+        "closed": [
+          "2-5"
+        ],
+        "problems": [
+          {
+            "at": "4-6",
+            "sign": "🔥",
+            "word": "smoke",
+            "needs": [
+              [
+                "fire",
+                "hose"
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "There is smoke at a house far away, and a road is closed. Send help.",
+      "goal": "The firefighter with the hose, on a way that does not use the closed road.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#lot-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#tool-hose"
+        },
+        {
+          "do": "drag",
+          "target": "#road-1-0",
+          "to": "#road-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#road-2-3",
+          "to": "#road-3-3"
+        },
+        {
+          "do": "drag",
+          "target": "#road-3-4",
+          "to": "#road-3-6"
+        },
+        {
+          "do": "click",
+          "target": "#lot-4-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#lot-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#tool-hose"
+        },
+        {
+          "do": "drag",
+          "target": "#road-1-0",
+          "to": "#road-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#road-2-5",
+          "to": "#road-4-5"
+        },
+        {
+          "do": "click",
+          "target": "#lot-4-6"
+        }
+      ],
+      "missIs": "Drives straight down the closed road."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "choose",
+      "place"
+    ],
+    "mechanism": "each helper has a job, a place and tools",
+    "summary": "The learner sends the right community helper (firefighter, doctor, plumber, mail carrier, vet) from their building with the right tool along the town roads to a house with a problem, including two problems at once and a cat that needs two helpers in order, which shows matching community helpers to the jobs they do."
+  }
+}

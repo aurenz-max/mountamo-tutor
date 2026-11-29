@@ -1,0 +1,303 @@
+{
+  "id": "safe-walk",
+  "title": "Walk to School",
+  "request": {
+    "topic": "Safety signs and signals on the walk to school",
+    "grade": "kindergarten",
+    "objective": "Draw a walk from home to school that crosses the road only at a striped crossing, waits for the walk signal and for a car rolling through a stop sign, takes the longer way to reach the crossing, and stays off the bike lane. (social-studies-k F20)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-social-studies-K-1.json entry safe-walk",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The cars on a timer became a wait step: when the walker reaches the kerb of a crossing with a signal or a car, a Wait button shows beside them; waiting turns the hand to the walking figure and lets the car go by. Code replays the walk: a crossing entered before waiting counts as crossing on the red hand.",
+    "The walk can be drawn across the road or along the bike lane (the finger is not stopped), so those are real misses; code checks every tile.",
+    "The friend on a bike of the last ladder step became a bike lane that is the shortest way to the crossing; the walker keeps to the pavement.",
+    "The signal changing colour is the world (a walk light), not a verdict: it changes when the child waits, whether or not the walk is right.",
+    "Shown only: the answer is a route.",
+    "Misses: straight across the road; crossing on the red hand with no car in sight; the short way across the middle of the road; stepping out as the car rolls through the stop sign; walking down the bike lane.",
+    "Eval 11-29: every tile shows a pointer cursor, so the map reads as something to touch.",
+    "Eval 11-29: the lit walk signal glows white (a real walk light), not green, so no success colour appears only on a right walk."
+  ],
+  "problems": [
+    {
+      "params": {
+        "map": [
+          "H........",
+          ".........",
+          "rrrrzrrrr",
+          ".........",
+          "........S"
+        ]
+      },
+      "ask": "Draw the walk from home to school.",
+      "goal": "The walk crosses the road only on the striped crossing.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tile-0-0",
+          "to": "#tile-0-4"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-1-4",
+          "to": "#tile-4-4"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-4-5",
+          "to": "#tile-4-8"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tile-0-0",
+          "to": "#tile-4-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-4-1",
+          "to": "#tile-4-8"
+        }
+      ],
+      "missIs": "Walks straight down across the road where there is no crossing."
+    },
+    {
+      "params": {
+        "map": [
+          "H........",
+          ".........",
+          "rrrrzrrrr",
+          ".........",
+          "........S"
+        ],
+        "waits": {
+          "2-4": "signal"
+        }
+      },
+      "ask": "This crossing has a walk signal. Draw a safe walk to school.",
+      "goal": "The walker waits at the kerb until the signal shows walk, then crosses on the stripes.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tile-0-0",
+          "to": "#tile-0-4"
+        },
+        {
+          "do": "click",
+          "target": "#tile-1-4"
+        },
+        {
+          "do": "click",
+          "target": "#wait"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-2-4",
+          "to": "#tile-4-4"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-4-5",
+          "to": "#tile-4-8"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tile-0-0",
+          "to": "#tile-0-4"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-1-4",
+          "to": "#tile-4-4"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-4-5",
+          "to": "#tile-4-8"
+        }
+      ],
+      "missIs": "Crosses on the red hand because no car is in sight."
+    },
+    {
+      "params": {
+        "map": [
+          ".H.......",
+          ".........",
+          "rrrrrrrzr",
+          ".........",
+          ".S......."
+        ]
+      },
+      "ask": "The school is just across the road. Draw a safe walk there.",
+      "goal": "The walk goes along to the striped crossing and back, never across the middle of the road.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tile-0-1",
+          "to": "#tile-0-7"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-1-7",
+          "to": "#tile-4-7"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-4-6",
+          "to": "#tile-4-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tile-0-1",
+          "to": "#tile-4-1"
+        }
+      ],
+      "missIs": "Takes the short way straight across the middle of the road."
+    },
+    {
+      "params": {
+        "map": [
+          "H........",
+          ".........",
+          "rrrrrzrrr",
+          ".........",
+          "........S"
+        ],
+        "waits": {
+          "2-5": "stop"
+        }
+      },
+      "ask": "Cars have a stop sign here, and a car is rolling up. Draw a safe walk.",
+      "goal": "The walker waits at the kerb until the car has gone by, then crosses on the stripes.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tile-0-0",
+          "to": "#tile-0-5"
+        },
+        {
+          "do": "click",
+          "target": "#tile-1-5"
+        },
+        {
+          "do": "click",
+          "target": "#wait"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-2-5",
+          "to": "#tile-4-5"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-4-6",
+          "to": "#tile-4-8"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tile-0-0",
+          "to": "#tile-0-5"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-1-5",
+          "to": "#tile-4-5"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-4-6",
+          "to": "#tile-4-8"
+        }
+      ],
+      "missIs": "Steps out because cars must stop, while the car rolls through."
+    },
+    {
+      "params": {
+        "map": [
+          "Hbbbbb...",
+          ".........",
+          "rrrrrzrrr",
+          ".........",
+          "........S"
+        ],
+        "waits": {
+          "2-5": "signal"
+        }
+      },
+      "ask": "The green strip is for bikes. Draw a safe walk to school.",
+      "goal": "The walk keeps to the pavement, waits for the walk signal and crosses on the stripes.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tile-0-0",
+          "to": "#tile-1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-1-1",
+          "to": "#tile-1-5"
+        },
+        {
+          "do": "click",
+          "target": "#wait"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-2-5",
+          "to": "#tile-4-5"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-4-6",
+          "to": "#tile-4-8"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tile-0-0",
+          "to": "#tile-0-5"
+        },
+        {
+          "do": "click",
+          "target": "#tile-1-5"
+        },
+        {
+          "do": "click",
+          "target": "#wait"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-2-5",
+          "to": "#tile-4-5"
+        },
+        {
+          "do": "drag",
+          "target": "#tile-4-6",
+          "to": "#tile-4-8"
+        }
+      ],
+      "missIs": "Walks down the bike lane because it goes straight to the crossing."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "place"
+    ],
+    "mechanism": "signs and signals keep walkers safe",
+    "summary": "The learner draws a walk from home to school that crosses only at a striped crossing, waits for the walk signal and for a car at a stop sign, goes the longer way to the crossing, and keeps off the bike lane, which shows following safety rules, signs and signals in the community."
+  }
+}
