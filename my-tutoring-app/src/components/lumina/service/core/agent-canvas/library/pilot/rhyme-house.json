@@ -1,0 +1,503 @@
+{
+ "id": "rhyme-house",
+ "title": "The Rhyme House",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "sort",
+   "choose"
+  ],
+  "mechanism": "words that end the same rhyme",
+  "summary": "The learner fills a house with the pictures whose names rhyme with the word at the door, passing over pictures that only start the same way or go with it in meaning, or says any real word that rhymes, which shows hearing and producing rhymes."
+ },
+ "request": {
+  "topic": "Rhyming words: hear which words rhyme, and say a word that rhymes",
+  "grade": "kindergarten",
+  "objective": "Fill a house with the pictures whose names rhyme with the word at the door, passing over pictures that only start the same way or go with it in meaning, or say any real word that rhymes with it. (la-k PA3)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // The rhyme house: a picture word stands at the door of a house. Picture cards wait in a tray: some rhyme with the\n  // door word, some only start the same way or go with it in meaning. The child taps a card, then the house, to move it\n  // in (tap a card in the house to send it back). The child may instead just say any word that rhymes.\n  // params.word: the door word. params.cards: the tray's words. params.rhymes: which of them rhyme with the door word.\n  // params.labels: false hides the words under the pictures (the child goes by the sound of the name alone).\n  // Nothing shows whether a card rhymes: the lesson's Check does that.\n  const PIC = {\n    cat: '🐱', hat: '🎩', bat: '🦇', rat: '🐀', can: '🥫', dog: '🐶', sun: '☀️', bun: '🍞', run: '🏃', sock: '🧦',\n    star: '⭐', frog: '🐸', log: '🪵', hog: '🐗', door: '🚪', duck: '🦆', pan: '🍳', fan: '🪭', van: '🚐', man: '👨',\n    pie: '🥧', pot: '🍲', jet: '✈️', net: '🥅', vet: '🩺', wet: '💧', jar: '🫙', fox: '🦊', box: '📦', car: '🚗',\n  };\n  const word = PIC[params.word] ? params.word : 'cat';\n  const cards = (Array.isArray(params.cards) && params.cards.length ? params.cards : ['hat', 'can', 'bat', 'dog']).filter(c => PIC[c]).slice(0, 6);\n  const rhymes = new Set(Array.isArray(params.rhymes) ? params.rhymes : ['hat', 'bat']);\n  const labels = params.labels !== false;\n\n  const [inHouse, setInHouse] = useState([]);\n  const [pick, setPick] = useState(null);\n\n  const goalMet = cards.every(c => rhymes.has(c) === inHouse.includes(c));\n  useEffect(() => {\n    lumina.answer({ any: 'rhymes', with: word }, misrules);\n  }, []);\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      doorWord: word,\n      inTheHouse: inHouse.join(', ') || 'nothing',\n      inTheTray: cards.filter(c => !inHouse.includes(c)).join(', ') || 'nothing',\n      wordsUnderPictures: labels ? 'shown' : 'hidden',\n    });\n  }, [inHouse, goalMet]);\n  // The wrong answers a child holding a wrong idea of rhyme says: a tray word that only starts like the door word, and\n  // one that goes with it in meaning.\n  const misrules = [\n    ...cards.filter(c => !rhymes.has(c) && c[0] === word[0]).slice(0, 1).map(c => ({ says: c, because: `starts like ${word} but does not end the same` })),\n    ...cards.filter(c => !rhymes.has(c) && c[0] !== word[0]).slice(0, 1).map(c => ({ says: c, because: `goes with ${word} in meaning, but does not sound the same at the end` })),\n  ];\n\n  // The picked card lives in a ref as well, so a tap on the house right after a tap on a card sees it before React\n  // re-renders.\n  const picked = useRef(null);\n  const choose = c => { picked.current = c; setPick(c); };\n  const tapCard = c => {\n    if (inHouse.includes(c)) { setInHouse(H => H.filter(x => x !== c)); choose(null); return; }\n    choose(picked.current === c ? null : c);\n  };\n  const tapHouse = () => {\n    const c = picked.current;\n    if (c) { setInHouse(H => (H.includes(c) ? H : [...H, c])); choose(null); }\n  };\n\n  const W = 680;\n  const CW = 100, CH = labels ? 112 : 96;\n  const DOOR_X = 40, DOOR_Y = 24;\n  const HX = 230, HY = 24, HW = 410, HH = 330;\n  const TRAY_Y = HY + HH + 30, TRAY_H = CH + 28;\n  const H = TRAY_Y + TRAY_H + 14;\n  const tray = cards.filter(c => !inHouse.includes(c));\n  const trayX = j => W / 2 + (j - (tray.length - 1) / 2) * (CW + 10);\n  const houseX = j => HX + 30 + (j % 3) * (CW + 22) + CW / 2;\n  const houseY = j => HY + 92 + Math.floor(j / 3) * (CH - 4) + (CH - 12) / 2;\n\n  const card = (c, x, y, w, h) => {\n    const on = pick === c;\n    return <g key={c} onClick={e => { e.stopPropagation(); tapCard(c); }} style={{ cursor: 'pointer' }}>\n      <rect id={'pic-' + c} x={x - w / 2} y={y - h / 2} width={w} height={h} rx=\"12\" fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />\n      <text x={x} y={labels ? y - 12 : y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"44\" style={{ pointerEvents: 'none' }}>{PIC[c]}</text>\n      {labels && <text x={x} y={y + 36} textAnchor=\"middle\" fontSize=\"18\" fill=\"#e2e8f0\" style={{ pointerEvents: 'none' }}>{c}</text>}\n    </g>;\n  };\n\n  return (\n    <Panel title=\"The Rhyme House\" caption=\"Tap a picture, then the house to move it in. Tap a picture in the house to send it back.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <g>\n          <rect x={DOOR_X} y={DOOR_Y + 40} width=\"150\" height=\"170\" rx=\"16\" fill=\"#1e293b\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n          <text x={DOOR_X + 75} y={DOOR_Y + 112} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"76\">{PIC[word]}</text>\n          <text x={DOOR_X + 75} y={DOOR_Y + 186} textAnchor=\"middle\" fontSize=\"24\" fill=\"#f8fafc\" fontWeight=\"600\">{word}</text>\n        </g>\n        <g onClick={tapHouse} style={{ cursor: pick ? 'pointer' : 'default' }}>\n          <path d={`M${HX - 10} ${HY + 70} L${HX + HW / 2} ${HY} L${HX + HW + 10} ${HY + 70} Z`} fill=\"#7c2d12\" stroke=\"#fdba74\" strokeWidth=\"2\" />\n          <rect x={HX} y={HY + 70} width={HW} height={HH - 70} rx=\"10\" fill=\"#1e293b\" stroke=\"#fdba74\" strokeWidth=\"2\" />\n          <rect id=\"house\" x={HX + 14} y={HY + 82} width={HW - 28} height={HH - 94} rx=\"10\" fill=\"#0f172a\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n          <text x={HX + HW / 2} y={HY + 50} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"30\">{PIC[word]}</text>\n        </g>\n        {inHouse.map((c, j) => card(c, houseX(j), houseY(j), CW, CH - 12))}\n        <rect x=\"20\" y={TRAY_Y} width={W - 40} height={TRAY_H} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {tray.map((c, j) => card(c, trayX(j), TRAY_Y + TRAY_H / 2, CW, CH))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "word": "cat",
+    "cards": [
+     "hat",
+     "can",
+     "bat",
+     "dog"
+    ],
+    "rhymes": [
+     "hat",
+     "bat"
+    ]
+   },
+   "ask": "Which pictures rhyme with cat? Put them in the house, or say a word that rhymes with cat.",
+   "goal": "hat and bat are in the house; can and dog are not.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-hat"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    },
+    {
+     "do": "click",
+     "target": "#pic-bat"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-hat"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    },
+    {
+     "do": "click",
+     "target": "#pic-can"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    }
+   ],
+   "scene": {
+    "doorWord": "cat",
+    "inTheHouse": "nothing",
+    "inTheTray": "hat, can, bat, dog",
+    "wordsUnderPictures": "shown"
+   },
+   "proofScene": {
+    "doorWord": "cat",
+    "inTheHouse": "hat, bat",
+    "inTheTray": "can, dog",
+    "wordsUnderPictures": "shown"
+   },
+   "missScene": {
+    "doorWord": "cat",
+    "inTheHouse": "hat, can",
+    "inTheTray": "bat, dog",
+    "wordsUnderPictures": "shown"
+   },
+   "spoken": {
+    "answer": "any real word that rhymes with cat",
+    "misrules": [
+     {
+      "says": "can",
+      "because": "starts like cat but does not end the same"
+     },
+     {
+      "says": "dog",
+      "because": "goes with cat in meaning, but does not sound the same at the end"
+     }
+    ],
+    "open": {
+     "say": {
+      "type": "rhymes",
+      "word": "cat"
+     }
+    },
+    "examples": [
+     "at",
+     "bat",
+     "chat",
+     "fat",
+     "hat",
+     "pat",
+     "rat",
+     "sat"
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.45,
+    "reasons": [
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "word": "sun",
+    "cards": [
+     "sock",
+     "bun",
+     "star",
+     "run"
+    ],
+    "rhymes": [
+     "bun",
+     "run"
+    ]
+   },
+   "ask": "Which pictures rhyme with sun? Put them in the house, or say a word that rhymes with sun.",
+   "goal": "bun and run are in the house; sock and star are not.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-bun"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    },
+    {
+     "do": "click",
+     "target": "#pic-run"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-bun"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    },
+    {
+     "do": "click",
+     "target": "#pic-sock"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    },
+    {
+     "do": "click",
+     "target": "#pic-star"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    }
+   ],
+   "scene": {
+    "doorWord": "sun",
+    "inTheHouse": "nothing",
+    "inTheTray": "sock, bun, star, run",
+    "wordsUnderPictures": "shown"
+   },
+   "proofScene": {
+    "doorWord": "sun",
+    "inTheHouse": "bun, run",
+    "inTheTray": "sock, star",
+    "wordsUnderPictures": "shown"
+   },
+   "missScene": {
+    "doorWord": "sun",
+    "inTheHouse": "bun, sock, star",
+    "inTheTray": "run",
+    "wordsUnderPictures": "shown"
+   },
+   "spoken": {
+    "answer": "any real word that rhymes with sun",
+    "misrules": [
+     {
+      "says": "sock",
+      "because": "starts like sun but does not end the same"
+     }
+    ],
+    "open": {
+     "say": {
+      "type": "rhymes",
+      "word": "sun"
+     }
+    },
+    "examples": [
+     "bun",
+     "fun",
+     "run",
+     "son"
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.45,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "word": "dog",
+    "cards": [
+     "frog",
+     "duck",
+     "log",
+     "cat",
+     "hog"
+    ],
+    "rhymes": [
+     "frog",
+     "log",
+     "hog"
+    ],
+    "labels": false
+   },
+   "ask": "Which pictures rhyme with dog? Put them in the house, or say a word that rhymes with dog.",
+   "goal": "frog, log and hog are in the house; duck and cat are not.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-frog"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    },
+    {
+     "do": "click",
+     "target": "#pic-log"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    },
+    {
+     "do": "click",
+     "target": "#pic-hog"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-frog"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    },
+    {
+     "do": "click",
+     "target": "#pic-cat"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    },
+    {
+     "do": "click",
+     "target": "#pic-hog"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    }
+   ],
+   "scene": {
+    "doorWord": "dog",
+    "inTheHouse": "nothing",
+    "inTheTray": "frog, duck, log, cat, hog",
+    "wordsUnderPictures": "hidden"
+   },
+   "proofScene": {
+    "doorWord": "dog",
+    "inTheHouse": "frog, log, hog",
+    "inTheTray": "duck, cat",
+    "wordsUnderPictures": "hidden"
+   },
+   "missScene": {
+    "doorWord": "dog",
+    "inTheHouse": "frog, cat, hog",
+    "inTheTray": "duck, log",
+    "wordsUnderPictures": "hidden"
+   },
+   "spoken": {
+    "answer": "any real word that rhymes with dog",
+    "misrules": [
+     {
+      "says": "duck",
+      "because": "starts like dog but does not end the same"
+     },
+     {
+      "says": "cat",
+      "because": "goes with dog in meaning, but does not sound the same at the end"
+     }
+    ],
+    "open": {
+     "say": {
+      "type": "rhymes",
+      "word": "dog"
+     }
+    },
+    "examples": [
+     "fog",
+     "frog",
+     "hog",
+     "jog",
+     "log"
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.95,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1",
+     "6 actions to build the answer +0.75"
+    ]
+   }
+  },
+  {
+   "params": {
+    "word": "pan",
+    "cards": [
+     "fan",
+     "pie",
+     "van",
+     "pot",
+     "man"
+    ],
+    "rhymes": [
+     "fan",
+     "van",
+     "man"
+    ],
+    "labels": false
+   },
+   "ask": "Which pictures rhyme with pan? Put them in the house, or say a word that rhymes with pan.",
+   "goal": "fan, van and man are in the house; pie and pot are not.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-fan"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    },
+    {
+     "do": "click",
+     "target": "#pic-van"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    },
+    {
+     "do": "click",
+     "target": "#pic-man"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-fan"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    },
+    {
+     "do": "click",
+     "target": "#pic-pot"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    },
+    {
+     "do": "click",
+     "target": "#pic-van"
+    },
+    {
+     "do": "click",
+     "target": "#house"
+    }
+   ],
+   "scene": {
+    "doorWord": "pan",
+    "inTheHouse": "nothing",
+    "inTheTray": "fan, pie, van, pot, man",
+    "wordsUnderPictures": "hidden"
+   },
+   "proofScene": {
+    "doorWord": "pan",
+    "inTheHouse": "fan, van, man",
+    "inTheTray": "pie, pot",
+    "wordsUnderPictures": "hidden"
+   },
+   "missScene": {
+    "doorWord": "pan",
+    "inTheHouse": "fan, pot, van",
+    "inTheTray": "pie, man",
+    "wordsUnderPictures": "hidden"
+   },
+   "spoken": {
+    "answer": "any real word that rhymes with pan",
+    "misrules": [
+     {
+      "says": "pie",
+      "because": "starts like pan but does not end the same"
+     }
+    ],
+    "open": {
+     "say": {
+      "type": "rhymes",
+      "word": "pan"
+     }
+    },
+    "examples": [
+     "an",
+     "can",
+     "fan",
+     "man",
+     "ran",
+     "tan",
+     "van"
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.95,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1",
+     "6 actions to build the answer +0.75"
+    ]
+   }
+  }
+ ]
+}

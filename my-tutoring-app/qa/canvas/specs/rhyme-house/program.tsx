@@ -1,0 +1,95 @@
+function Display({ params, lumina }) {
+  // The rhyme house: a picture word stands at the door of a house. Picture cards wait in a tray: some rhyme with the
+  // door word, some only start the same way or go with it in meaning. The child taps a card, then the house, to move it
+  // in (tap a card in the house to send it back). The child may instead just say any word that rhymes.
+  // params.word: the door word. params.cards: the tray's words. params.rhymes: which of them rhyme with the door word.
+  // params.labels: false hides the words under the pictures (the child goes by the sound of the name alone).
+  // Nothing shows whether a card rhymes: the lesson's Check does that.
+  const PIC = {
+    cat: '🐱', hat: '🎩', bat: '🦇', rat: '🐀', can: '🥫', dog: '🐶', sun: '☀️', bun: '🍞', run: '🏃', sock: '🧦',
+    star: '⭐', frog: '🐸', log: '🪵', hog: '🐗', door: '🚪', duck: '🦆', pan: '🍳', fan: '🪭', van: '🚐', man: '👨',
+    pie: '🥧', pot: '🍲', jet: '✈️', net: '🥅', vet: '🩺', wet: '💧', jar: '🫙', fox: '🦊', box: '📦', car: '🚗',
+  };
+  const word = PIC[params.word] ? params.word : 'cat';
+  const cards = (Array.isArray(params.cards) && params.cards.length ? params.cards : ['hat', 'can', 'bat', 'dog']).filter(c => PIC[c]).slice(0, 6);
+  const rhymes = new Set(Array.isArray(params.rhymes) ? params.rhymes : ['hat', 'bat']);
+  const labels = params.labels !== false;
+
+  const [inHouse, setInHouse] = useState([]);
+  const [pick, setPick] = useState(null);
+
+  const goalMet = cards.every(c => rhymes.has(c) === inHouse.includes(c));
+  useEffect(() => {
+    lumina.answer({ any: 'rhymes', with: word }, misrules);
+  }, []);
+  useEffect(() => {
+    lumina.goal(goalMet);
+    lumina.scene({
+      doorWord: word,
+      inTheHouse: inHouse.join(', ') || 'nothing',
+      inTheTray: cards.filter(c => !inHouse.includes(c)).join(', ') || 'nothing',
+      wordsUnderPictures: labels ? 'shown' : 'hidden',
+    });
+  }, [inHouse, goalMet]);
+  // The wrong answers a child holding a wrong idea of rhyme says: a tray word that only starts like the door word, and
+  // one that goes with it in meaning.
+  const misrules = [
+    ...cards.filter(c => !rhymes.has(c) && c[0] === word[0]).slice(0, 1).map(c => ({ says: c, because: `starts like ${word} but does not end the same` })),
+    ...cards.filter(c => !rhymes.has(c) && c[0] !== word[0]).slice(0, 1).map(c => ({ says: c, because: `goes with ${word} in meaning, but does not sound the same at the end` })),
+  ];
+
+  // The picked card lives in a ref as well, so a tap on the house right after a tap on a card sees it before React
+  // re-renders.
+  const picked = useRef(null);
+  const choose = c => { picked.current = c; setPick(c); };
+  const tapCard = c => {
+    if (inHouse.includes(c)) { setInHouse(H => H.filter(x => x !== c)); choose(null); return; }
+    choose(picked.current === c ? null : c);
+  };
+  const tapHouse = () => {
+    const c = picked.current;
+    if (c) { setInHouse(H => (H.includes(c) ? H : [...H, c])); choose(null); }
+  };
+
+  const W = 680;
+  const CW = 100, CH = labels ? 112 : 96;
+  const DOOR_X = 40, DOOR_Y = 24;
+  const HX = 230, HY = 24, HW = 410, HH = 330;
+  const TRAY_Y = HY + HH + 30, TRAY_H = CH + 28;
+  const H = TRAY_Y + TRAY_H + 14;
+  const tray = cards.filter(c => !inHouse.includes(c));
+  const trayX = j => W / 2 + (j - (tray.length - 1) / 2) * (CW + 10);
+  const houseX = j => HX + 30 + (j % 3) * (CW + 22) + CW / 2;
+  const houseY = j => HY + 92 + Math.floor(j / 3) * (CH - 4) + (CH - 12) / 2;
+
+  const card = (c, x, y, w, h) => {
+    const on = pick === c;
+    return <g key={c} onClick={e => { e.stopPropagation(); tapCard(c); }} style={{ cursor: 'pointer' }}>
+      <rect id={'pic-' + c} x={x - w / 2} y={y - h / 2} width={w} height={h} rx="12" fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />
+      <text x={x} y={labels ? y - 12 : y} textAnchor="middle" dominantBaseline="central" fontSize="44" style={{ pointerEvents: 'none' }}>{PIC[c]}</text>
+      {labels && <text x={x} y={y + 36} textAnchor="middle" fontSize="18" fill="#e2e8f0" style={{ pointerEvents: 'none' }}>{c}</text>}
+    </g>;
+  };
+
+  return (
+    <Panel title="The Rhyme House" caption="Tap a picture, then the house to move it in. Tap a picture in the house to send it back.">
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <rect width={W} height={H} fill="#0f172a" />
+        <g>
+          <rect x={DOOR_X} y={DOOR_Y + 40} width="150" height="170" rx="16" fill="#1e293b" stroke="#94a3b8" strokeWidth="2" />
+          <text x={DOOR_X + 75} y={DOOR_Y + 112} textAnchor="middle" dominantBaseline="central" fontSize="76">{PIC[word]}</text>
+          <text x={DOOR_X + 75} y={DOOR_Y + 186} textAnchor="middle" fontSize="24" fill="#f8fafc" fontWeight="600">{word}</text>
+        </g>
+        <g onClick={tapHouse} style={{ cursor: pick ? 'pointer' : 'default' }}>
+          <path d={`M${HX - 10} ${HY + 70} L${HX + HW / 2} ${HY} L${HX + HW + 10} ${HY + 70} Z`} fill="#7c2d12" stroke="#fdba74" strokeWidth="2" />
+          <rect x={HX} y={HY + 70} width={HW} height={HH - 70} rx="10" fill="#1e293b" stroke="#fdba74" strokeWidth="2" />
+          <rect id="house" x={HX + 14} y={HY + 82} width={HW - 28} height={HH - 94} rx="10" fill="#0f172a" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
+          <text x={HX + HW / 2} y={HY + 50} textAnchor="middle" dominantBaseline="central" fontSize="30">{PIC[word]}</text>
+        </g>
+        {inHouse.map((c, j) => card(c, houseX(j), houseY(j), CW, CH - 12))}
+        <rect x="20" y={TRAY_Y} width={W - 40} height={TRAY_H} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+        {tray.map((c, j) => card(c, trayX(j), TRAY_Y + TRAY_H / 2, CW, CH))}
+      </svg>
+    </Panel>
+  );
+}

@@ -124,6 +124,7 @@ try {
   const { styleNotes } = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasStyle.ts');
   const { readSpoken, spokenIssues, ruleIssues, canvasSpokenKey } = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasSpoken.ts');
   const { spokenKeyText } = await runner.import('/src/components/lumina/components/live-activity/spokenKey.ts');
+  const { sayAnyExamplesFor, sayAnyIssues } = await runner.import('/src/components/lumina/service/agent-kit/sayAnyWords.ts');
   const { canvasDifficulty, demandIssues, explainIssues, leverIssues, leverShapeIssues, practiceIssues, readPractice, readTeach } = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasPractice.ts');
   const compiled = compileDisplay(source);
   if (!compiled.ok) throw new Error(`the program does not compile: ${compiled.errors.join('; ')}`);
@@ -168,7 +169,14 @@ try {
       // Say and show: a problem whose page reports lumina.answer can be answered out loud (the Gemini author's rules).
       // An explain item is judged on meaning, so the page's one-value answer is not its key.
       if (!teach) issues.push(...spokenIssues(p.ask ?? spec.ask ?? '', rest.answer, [proof.after.answer, miss.after.answer]));
-      const spoken = teach ? null : readSpoken(rest.answer);
+      let spoken = teach ? null : readSpoken(rest.answer);
+      // An open answer (any word a rule holds for): the gate finds the library words it holds for and stores them as the
+      // judge's examples (sayAnyWords.ts); the program never writes them.
+      if (spoken?.open && 'say' in spoken.open) {
+        const examples = sayAnyExamplesFor(spoken.open.say, p.ask ?? spec.ask ?? '', spec.serves?.grades?.[0]);
+        issues.push(...sayAnyIssues(spoken.open.say, examples, (spoken.misrules ?? []).map(m => String(m.says))).map(x => `open answer: ${x}`));
+        spoken = { ...spoken, examples };
+      }
       issues.push(...explainIssues(p.teach, p.ask ?? spec.ask ?? '', rest.text));
       // Difficulty: code scores the author's two stated facts and the proof it just ran (canvasPractice.ts).
       issues.push(...demandIssues(p.demand));
@@ -189,7 +197,9 @@ try {
         if (!lMiss.length) playIssues.push('no miss steps');
         else if (b.stepErrors.length || b.after.errors.length) playIssues.push(`its miss did not run: ${[...b.stepErrors, ...b.after.errors].slice(0, 2).join('; ')}`);
         else if (b.after.goal !== false) playIssues.push('its wrong attempt meets the goal');
-        const lSpoken = readSpoken(a.rest.answer);
+        const lRead = readSpoken(a.rest.answer);
+        // A lever keeps its problem's open answer, and so its library examples.
+        const lSpoken = lRead?.open && spoken?.examples ? { ...lRead, examples: spoken.examples } : lRead;
         const lDifficulty = canvasDifficulty({ demand: l.demand ?? p.demand, proof: lProof });
         const refused = leverIssues(l, { ask: p.ask ?? spec.ask ?? '', spoken, difficulty },
           { playIssues, sameScreen: Buffer.compare(a.restPng, proof.restPng) === 0, spoken: lSpoken, difficulty: lDifficulty });
