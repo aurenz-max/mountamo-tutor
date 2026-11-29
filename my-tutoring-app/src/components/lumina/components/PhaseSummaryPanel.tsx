@@ -266,9 +266,18 @@ const PhaseSummaryPanel: React.FC<PhaseSummaryPanelProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // The panel replaces the activity, which shrinks the page: the child is left scrolled below it, looking at the last
+  // item's feedback. Bring its top into view when it appears, below the app's sticky header (scroll-margin).
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => rootRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+    return () => cancelAnimationFrame(id);
+  }, []);
+
   return (
     <Card
-      className={`backdrop-blur-xl bg-slate-900/40 border-white/10 shadow-2xl overflow-hidden relative transition-all duration-500 ${
+      ref={rootRef}
+      className={`scroll-mt-24 backdrop-blur-xl bg-slate-900/40 border-white/10 shadow-2xl overflow-hidden relative transition-all duration-500 ${
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
       } ${className || ''}`}
     >
