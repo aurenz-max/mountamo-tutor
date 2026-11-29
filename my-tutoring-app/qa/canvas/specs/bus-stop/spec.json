@@ -1,0 +1,415 @@
+{
+  "id": "bus-stop",
+  "title": "Bus Stop",
+  "request": {
+    "topic": "Add-to stories with the change or the start unknown",
+    "grade": "grade 1",
+    "objective": "Find the missing change in an add-to story where the start and the end are known (5 on the bus, some get on, now 8), then find a missing start."
+  },
+  "program": "program.tsx",
+  "practice": {
+    "bloom": "apply",
+    "knows": "adding and taking away within 20, and counting on from a number"
+  },
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "the change between a start and an end",
+    "summary": "The learner puts riders on a bus until it holds the number the driver counted, which shows they can find the missing change, and then the missing start, in an add-to story within 20."
+  },
+  "polish": [
+    "Written by Claude Code (no model call). Pilot for CANVAS_SUBSTITUTION_QUEUE CS-40: the bus-stop studio plan rebuilt as a canvas. The plan drew one face and put 5, 0 and 8 in three cards with two \"?\" chips; here every rider is drawn and counted.",
+    "First canvas written against CANVAS_MANIPULATIVES (11-28): a counted amount is that many things, seats in fives with a wider gap, the first group cyan and the second amber. The only numerals are on things that carry one: the driver's board and the sign on a curtain.",
+    "Two decks keep the two parts of the story apart: riders on before the stop sit on top, riders who got on sit below. No total is printed and nothing changes when the bus holds the driver's count.",
+    "Session arc from the plan: set up with every rider drawn; the start behind a curtain with its number (count on); the start unknown with the riders who got on drawn; the start unknown with the riders who got on behind a curtain. Each problem has a said answer, so the child can say it before building it.",
+    "Misrules are computed: the driver's count given as the answer, and the two numbers of the story added.",
+    "Levers: the two curtain problems have a help that opens the curtain (same answer), and the last has a simplify with small numbers and no curtain.",
+    "Judge round 1, 11-28: problem 3's ask said the driver forgot to count while the board showed 9; it now states the count. The queue is longer than the driver's count on problems 1 and 2, so putting everyone on and putting on the driver's count are different wrong builds. Problem 2 stays within ten. A door on the bottom deck and 'on top' in the first ask say which deck is which. Riders are radius 22 with 30px faces and the bus has 12 seats a deck (stylebook sizes).",
+    "Near: party-chairs (missing part of a whole, grade 1). This one is a change over time with the start or the change unknown."
+  ],
+  "problems": [
+    {
+      "params": {
+        "find": "change",
+        "start": 5,
+        "count": 8,
+        "waiting": 10,
+        "hide": "none"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "5 riders are on top. Some get on. Now there are 8. How many got on?",
+      "goal": "3 people are put on the bottom deck: 5 and 3 more make 8. Every rider is drawn.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        }
+      ],
+      "missIdea": "puts on as many people as the driver's count"
+    },
+    {
+      "params": {
+        "find": "change",
+        "start": 6,
+        "count": 10,
+        "waiting": 11,
+        "hide": "start"
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "6 riders are on top. Some get on. Now the driver counts 10. How many got on?",
+      "goal": "4 people are put on the bottom deck. The top deck is behind a curtain with a 6 on it, so the child counts on from 6. The sum stays within ten, so the curtain is the only new thing.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        },
+        {
+          "do": "click",
+          "target": "#waiting-0"
+        }
+      ],
+      "missIdea": "puts on as many people as the driver's count",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner puts on 10 people, or starts counting from one",
+          "says": "I opened the curtain. Count the riders on top, then keep counting as more get on.",
+          "params": {
+            "hide": "none"
+          }
+        }
+      ]
+    },
+    {
+      "params": {
+        "find": "start",
+        "boarded": 4,
+        "count": 9,
+        "hide": "none"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "reversed"
+      },
+      "ask": "4 riders got on. Now the driver counts 9. How many were on before?",
+      "goal": "5 riders are sat on the top deck: 5 and the 4 who got on make 9. The unknown is now the start.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#seat-0"
+        },
+        {
+          "do": "click",
+          "target": "#seat-1"
+        },
+        {
+          "do": "click",
+          "target": "#seat-2"
+        },
+        {
+          "do": "click",
+          "target": "#seat-3"
+        },
+        {
+          "do": "click",
+          "target": "#seat-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#seat-0"
+        },
+        {
+          "do": "click",
+          "target": "#seat-1"
+        },
+        {
+          "do": "click",
+          "target": "#seat-2"
+        },
+        {
+          "do": "click",
+          "target": "#seat-3"
+        },
+        {
+          "do": "click",
+          "target": "#seat-4",
+          "shot": "first-five"
+        },
+        {
+          "do": "click",
+          "target": "#seat-5"
+        },
+        {
+          "do": "click",
+          "target": "#seat-6"
+        },
+        {
+          "do": "click",
+          "target": "#seat-7"
+        },
+        {
+          "do": "click",
+          "target": "#seat-8"
+        }
+      ],
+      "missIdea": "sits as many riders on top as the driver's count, leaving out the ones who got on"
+    },
+    {
+      "params": {
+        "find": "start",
+        "boarded": 3,
+        "count": 10,
+        "hide": "boarded"
+      },
+      "demand": {
+        "support": "none",
+        "case": "reversed"
+      },
+      "ask": "3 riders got on at the stop. Now the driver counts 10. How many were on before?",
+      "goal": "7 riders are sat on the top deck. The riders who got on are behind a curtain with a 3 on it.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#seat-0"
+        },
+        {
+          "do": "click",
+          "target": "#seat-1"
+        },
+        {
+          "do": "click",
+          "target": "#seat-2"
+        },
+        {
+          "do": "click",
+          "target": "#seat-3"
+        },
+        {
+          "do": "click",
+          "target": "#seat-4",
+          "shot": "first-five"
+        },
+        {
+          "do": "click",
+          "target": "#seat-5"
+        },
+        {
+          "do": "click",
+          "target": "#seat-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#seat-0"
+        },
+        {
+          "do": "click",
+          "target": "#seat-1"
+        },
+        {
+          "do": "click",
+          "target": "#seat-2"
+        },
+        {
+          "do": "click",
+          "target": "#seat-3"
+        },
+        {
+          "do": "click",
+          "target": "#seat-4",
+          "shot": "first-five"
+        },
+        {
+          "do": "click",
+          "target": "#seat-5"
+        },
+        {
+          "do": "click",
+          "target": "#seat-6"
+        },
+        {
+          "do": "click",
+          "target": "#seat-7"
+        },
+        {
+          "do": "click",
+          "target": "#seat-8"
+        },
+        {
+          "do": "click",
+          "target": "#seat-9"
+        }
+      ],
+      "missIdea": "sits as many riders on top as the driver's count",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner sits 10 riders on top, or guesses",
+          "says": "I opened the curtain. The riders who got on are already on the bus.",
+          "params": {
+            "hide": "none"
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the open curtain did not help",
+          "says": "Here is a smaller bus, with no curtain.",
+          "params": {
+            "find": "start",
+            "boarded": 2,
+            "count": 5,
+            "hide": "none"
+          },
+          "demand": {
+            "support": "shown",
+            "case": "reversed"
+          },
+          "ask": "2 riders got on. Now there are 5. How many were on before?",
+          "goal": "3 riders are sat on the top deck.",
+          "proof": [
+            {
+              "do": "click",
+              "target": "#seat-0"
+            },
+            {
+              "do": "click",
+              "target": "#seat-1"
+            },
+            {
+              "do": "click",
+              "target": "#seat-2"
+            }
+          ],
+          "miss": [
+            {
+              "do": "click",
+              "target": "#seat-0"
+            },
+            {
+              "do": "click",
+              "target": "#seat-1"
+            },
+            {
+              "do": "click",
+              "target": "#seat-2"
+            },
+            {
+              "do": "click",
+              "target": "#seat-3"
+            },
+            {
+              "do": "click",
+              "target": "#seat-4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

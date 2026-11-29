@@ -1,0 +1,802 @@
+{
+ "id": "bus-stop",
+ "title": "Bus Stop",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "count"
+  ],
+  "mechanism": "the change between a start and an end",
+  "summary": "The learner puts riders on a bus until it holds the number the driver counted, which shows they can find the missing change, and then the missing start, in an add-to story within 20."
+ },
+ "practice": {
+  "bloom": "apply",
+  "knows": "adding and taking away within 20, and counting on from a number"
+ },
+ "request": {
+  "topic": "Add-to stories with the change or the start unknown",
+  "grade": "grade 1",
+  "objective": "Find the missing change in an add-to story where the start and the end are known (5 on the bus, some get on, now 8), then find a missing start."
+ },
+ "source": "// Bus stop (1.OA.A.1, change unknown and start unknown). A double-decker bus: the riders who were on before the stop\n// sit on the top deck, the riders who get on come in by the door and sit on the bottom deck, and the driver's board\n// shows the count after the stop. find 'change': the child taps people at the stop onto the bus. find 'start': the\n// riders who got on are seated and the child seats the riders who were on before. A curtain can hide one deck behind\n// a number sign (count on from it). No total is printed: the child counts the riders.\nfunction Display({ params, lumina }) {\n  const find = params.find === 'start' ? 'start' : 'change';\n  const count = Number(params.count) || 8;\n  const known = find === 'change' ? (Number(params.start) || 5) : (Number(params.boarded) || 4);\n  const waiting = find === 'change' ? (Number(params.waiting) || count) : 0;\n  const hide = params.hide === 'start' || params.hide === 'boarded' ? params.hide : 'none';\n  const SEATS = 12;\n  const [made, setMade] = useState(0);\n  const unknown = count - known;\n\n  useEffect(() => {\n    const misrules = [\n      { says: count, because: 'gave the driver\\'s count, which is everyone on the bus after the stop' },\n      { says: known + count, because: 'added the two numbers in the story' },\n    ].filter(m => m.says !== unknown);\n    lumina.answer(unknown, misrules);\n  }, []);\n\n  const curtained = find === 'change' ? hide === 'start' : hide === 'boarded';\n  useEffect(() => {\n    lumina.goal(made === unknown);\n    const fixed = curtained ? 'behind a curtain with a sign that says ' + known : known;\n    lumina.scene(find === 'change'\n      ? { ridersOnTopDeckBeforeTheStop: fixed, ridersTheChildPutOnTheBottomDeck: made, peopleStillWaitingAtTheStop: waiting - made, numberOnTheDriversBoard: count }\n      : { ridersOnBottomDeckWhoGotOn: fixed, ridersTheChildSatOnTheTopDeck: made, numberOnTheDriversBoard: count });\n  }, [made]);\n\n  const add = () => setMade(n => Math.min(n + 1, find === 'change' ? Math.min(waiting, SEATS) : SEATS));\n  const take = () => setMade(n => Math.max(0, n - 1));\n\n  // Seats in fives, with a wider gap after each fifth. The door takes the left end of the bottom deck.\n  const seatX = i => 96 + i * 46 + Math.floor(i / 5) * 10;\n  const DECK = { top: 50, bottom: 124 };\n  const topCount = find === 'change' ? known : made, bottomCount = find === 'change' ? made : known;\n  const topMine = find === 'start', bottomMine = find === 'change';\n\n  const person = (x, y, color) => (\n    <g>\n      <circle cx={x} cy={y} r=\"22\" fill={color} fillOpacity=\"0.18\" stroke={color} strokeWidth=\"2.5\" />\n      <text x={x} y={y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\">🧒</text>\n    </g>\n  );\n\n  const deck = (which, n, mine, color, hidden) => {\n    const y = DECK[which], x0 = 66, w = 594;\n    if (hidden) {\n      return (\n        <g>\n          <rect x={x0} y={y - 30} width={w} height=\"60\" rx=\"10\" fill=\"#7f1d1d\" stroke=\"#450a0a\" strokeWidth=\"2\" />\n          {Array.from({ length: 13 }, (_, k) => <line key={k} x1={x0 + 22 + k * 46} x2={x0 + 22 + k * 46} y1={y - 28} y2={y + 28} stroke=\"#450a0a\" strokeWidth=\"2\" opacity=\"0.6\" />)}\n          <rect x=\"327\" y={y - 24} width=\"72\" height=\"48\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#78350f\" strokeWidth=\"2\" />\n          <text x=\"363\" y={y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\" fontWeight=\"800\" fill=\"#451a03\">{n}</text>\n        </g>\n      );\n    }\n    return (\n      <g>\n        <rect x={x0} y={y - 30} width={w} height=\"60\" rx=\"10\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {Array.from({ length: SEATS }, (_, i) => {\n          const x = seatX(i), full = i < n;\n          if (!mine) return full ? <g key={i}>{person(x, y, color)}</g> : null;\n          return (\n            <g key={i} id={full ? 'rider-' + i : 'seat-' + i} onPointerDown={full ? take : add} style={{ cursor: 'pointer' }}>\n              <rect x={x - 23} y={y - 28} width=\"46\" height=\"56\" fill=\"#000\" fillOpacity=\"0\" />\n              {full ? person(x, y, color) : <rect x={x - 20} y={y - 24} width=\"40\" height=\"48\" rx=\"10\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />}\n            </g>\n          );\n        })}\n      </g>\n    );\n  };\n\n  const queueX = j => 96 + j * 48;\n  const left = waiting - made;\n\n  return (\n    <Panel title=\"Bus Stop\" caption={find === 'change' ? 'Tap a person to put them on the bus. Tap a rider to take them off.' : 'Tap a seat to sit a rider there. Tap a rider to take them off.'}>\n      <svg viewBox=\"0 0 680 322\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"322\" fill=\"#0f172a\" />\n        <rect x=\"10\" y=\"10\" width=\"660\" height=\"156\" rx=\"18\" fill=\"#ca8a04\" stroke=\"#854d0e\" strokeWidth=\"3\" />\n        <rect x=\"10\" y=\"84\" width=\"660\" height=\"6\" fill=\"#854d0e\" />\n        <rect x=\"20\" y=\"20\" width=\"38\" height=\"60\" rx=\"8\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <rect x=\"20\" y=\"94\" width=\"38\" height=\"70\" rx=\"6\" fill=\"#0f172a\" stroke=\"#fef3c7\" strokeWidth=\"2.5\" />\n        <line x1=\"39\" x2=\"39\" y1=\"96\" y2=\"162\" stroke=\"#fef3c7\" strokeWidth=\"2\" />\n        {deck('top', topCount, topMine, '#22d3ee', find === 'change' && curtained)}\n        {deck('bottom', bottomCount, bottomMine, '#fbbf24', find === 'start' && curtained)}\n        <circle cx=\"150\" cy=\"172\" r=\"18\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"3\" />\n        <circle cx=\"570\" cy=\"172\" r=\"18\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"3\" />\n        <rect x=\"0\" y=\"198\" width=\"680\" height=\"124\" fill=\"#1e293b\" />\n        <line x1=\"0\" x2=\"680\" y1=\"198\" y2=\"198\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <rect x=\"36\" y=\"220\" width=\"5\" height=\"88\" fill=\"#94a3b8\" />\n        <rect x=\"16\" y=\"210\" width=\"46\" height=\"26\" rx=\"5\" fill=\"#38bdf8\" />\n        <text x=\"39\" y=\"224\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"14\" fontWeight=\"800\" fill=\"#0f172a\">BUS</text>\n        {Array.from({ length: Math.max(0, left) }, (_, j) => (\n          <g key={j} id={'waiting-' + j} onPointerDown={add} style={{ cursor: 'pointer' }}>\n            <rect x={queueX(j) - 24} y=\"232\" width=\"48\" height=\"60\" fill=\"#000\" fillOpacity=\"0\" />\n            <circle cx={queueX(j)} cy=\"262\" r=\"22\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n            <text x={queueX(j)} y=\"264\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\">🧒</text>\n          </g>\n        ))}\n        <g>\n          <text x=\"640\" y=\"288\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"34\">🧑‍✈️</text>\n          <rect x=\"612\" y=\"210\" width=\"56\" height=\"50\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#78350f\" strokeWidth=\"2\" />\n          <text x=\"640\" y=\"237\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\" fontWeight=\"800\" fill=\"#451a03\">{count}</text>\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "find": "change",
+    "start": 5,
+    "count": 8,
+    "waiting": 10,
+    "hide": "none"
+   },
+   "ask": "5 riders are on top. Some get on. Now there are 8. How many got on?",
+   "goal": "3 people are put on the bottom deck: 5 and 3 more make 8. Every rider is drawn.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    }
+   ],
+   "scene": {
+    "ridersOnTopDeckBeforeTheStop": 5,
+    "ridersTheChildPutOnTheBottomDeck": 0,
+    "peopleStillWaitingAtTheStop": 10,
+    "numberOnTheDriversBoard": 8
+   },
+   "proofScene": {
+    "ridersOnTopDeckBeforeTheStop": 5,
+    "ridersTheChildPutOnTheBottomDeck": 3,
+    "peopleStillWaitingAtTheStop": 7,
+    "numberOnTheDriversBoard": 8
+   },
+   "missScene": {
+    "ridersOnTopDeckBeforeTheStop": 5,
+    "ridersTheChildPutOnTheBottomDeck": 8,
+    "peopleStillWaitingAtTheStop": 2,
+    "numberOnTheDriversBoard": 8
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "gave the driver's count, which is everyone on the bus after the stop"
+     },
+     {
+      "says": 13,
+      "because": "added the two numbers in the story"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.3,
+    "reasons": [
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "find": "change",
+    "start": 6,
+    "count": 10,
+    "waiting": 11,
+    "hide": "start"
+   },
+   "ask": "6 riders are on top. Some get on. Now the driver counts 10. How many got on?",
+   "goal": "4 people are put on the bottom deck. The top deck is behind a curtain with a 6 on it, so the child counts on from 6. The sum stays within ten, so the curtain is the only new thing.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    },
+    {
+     "do": "click",
+     "target": "#waiting-0"
+    }
+   ],
+   "scene": {
+    "ridersOnTopDeckBeforeTheStop": "behind a curtain with a sign that says 6",
+    "ridersTheChildPutOnTheBottomDeck": 0,
+    "peopleStillWaitingAtTheStop": 11,
+    "numberOnTheDriversBoard": 10
+   },
+   "proofScene": {
+    "ridersOnTopDeckBeforeTheStop": "behind a curtain with a sign that says 6",
+    "ridersTheChildPutOnTheBottomDeck": 4,
+    "peopleStillWaitingAtTheStop": 7,
+    "numberOnTheDriversBoard": 10
+   },
+   "missScene": {
+    "ridersOnTopDeckBeforeTheStop": "behind a curtain with a sign that says 6",
+    "ridersTheChildPutOnTheBottomDeck": 10,
+    "peopleStillWaitingAtTheStop": 1,
+    "numberOnTheDriversBoard": 10
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "gave the driver's count, which is everyone on the bus after the stop"
+     },
+     {
+      "says": 16,
+      "because": "added the two numbers in the story"
+     }
+    ]
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.65,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "4 actions to build the answer +0.45"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner puts on 10 people, or starts counting from one",
+     "says": "I opened the curtain. Count the riders on top, then keep counting as more get on.",
+     "params": {
+      "find": "change",
+      "start": 6,
+      "count": 10,
+      "waiting": 11,
+      "hide": "none"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#waiting-0"
+      },
+      {
+       "do": "click",
+       "target": "#waiting-0"
+      },
+      {
+       "do": "click",
+       "target": "#waiting-0"
+      },
+      {
+       "do": "click",
+       "target": "#waiting-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#waiting-0"
+      },
+      {
+       "do": "click",
+       "target": "#waiting-0"
+      },
+      {
+       "do": "click",
+       "target": "#waiting-0"
+      },
+      {
+       "do": "click",
+       "target": "#waiting-0"
+      },
+      {
+       "do": "click",
+       "target": "#waiting-0"
+      },
+      {
+       "do": "click",
+       "target": "#waiting-0"
+      },
+      {
+       "do": "click",
+       "target": "#waiting-0"
+      },
+      {
+       "do": "click",
+       "target": "#waiting-0"
+      },
+      {
+       "do": "click",
+       "target": "#waiting-0"
+      },
+      {
+       "do": "click",
+       "target": "#waiting-0"
+      }
+     ],
+     "scene": {
+      "ridersOnTopDeckBeforeTheStop": 6,
+      "ridersTheChildPutOnTheBottomDeck": 0,
+      "peopleStillWaitingAtTheStop": 11,
+      "numberOnTheDriversBoard": 10
+     },
+     "proofScene": {
+      "ridersOnTopDeckBeforeTheStop": 6,
+      "ridersTheChildPutOnTheBottomDeck": 4,
+      "peopleStillWaitingAtTheStop": 7,
+      "numberOnTheDriversBoard": 10
+     },
+     "missScene": {
+      "ridersOnTopDeckBeforeTheStop": 6,
+      "ridersTheChildPutOnTheBottomDeck": 10,
+      "peopleStillWaitingAtTheStop": 1,
+      "numberOnTheDriversBoard": 10
+     },
+     "spoken": {
+      "answer": 4,
+      "misrules": [
+       {
+        "says": 10,
+        "because": "gave the driver's count, which is everyone on the bus after the stop"
+       },
+       {
+        "says": 16,
+        "because": "added the two numbers in the story"
+       }
+      ]
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.65,
+      "reasons": [
+       "part of the structure is drawn +0.6",
+       "the case looks different from the taught one +0.6",
+       "4 actions to build the answer +0.45"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "find": "start",
+    "boarded": 4,
+    "count": 9,
+    "hide": "none"
+   },
+   "ask": "4 riders got on. Now the driver counts 9. How many were on before?",
+   "goal": "5 riders are sat on the top deck: 5 and the 4 who got on make 9. The unknown is now the start.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#seat-0"
+    },
+    {
+     "do": "click",
+     "target": "#seat-1"
+    },
+    {
+     "do": "click",
+     "target": "#seat-2"
+    },
+    {
+     "do": "click",
+     "target": "#seat-3"
+    },
+    {
+     "do": "click",
+     "target": "#seat-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#seat-0"
+    },
+    {
+     "do": "click",
+     "target": "#seat-1"
+    },
+    {
+     "do": "click",
+     "target": "#seat-2"
+    },
+    {
+     "do": "click",
+     "target": "#seat-3"
+    },
+    {
+     "do": "click",
+     "target": "#seat-4",
+     "shot": "first-five"
+    },
+    {
+     "do": "click",
+     "target": "#seat-5"
+    },
+    {
+     "do": "click",
+     "target": "#seat-6"
+    },
+    {
+     "do": "click",
+     "target": "#seat-7"
+    },
+    {
+     "do": "click",
+     "target": "#seat-8"
+    }
+   ],
+   "scene": {
+    "ridersOnBottomDeckWhoGotOn": 4,
+    "ridersTheChildSatOnTheTopDeck": 0,
+    "numberOnTheDriversBoard": 9
+   },
+   "proofScene": {
+    "ridersOnBottomDeckWhoGotOn": 4,
+    "ridersTheChildSatOnTheTopDeck": 5,
+    "numberOnTheDriversBoard": 9
+   },
+   "missScene": {
+    "ridersOnBottomDeckWhoGotOn": 4,
+    "ridersTheChildSatOnTheTopDeck": 9,
+    "numberOnTheDriversBoard": 9
+   },
+   "spoken": {
+    "answer": 5,
+    "misrules": [
+     {
+      "says": 9,
+      "because": "gave the driver's count, which is everyone on the bus after the stop"
+     },
+     {
+      "says": 13,
+      "because": "added the two numbers in the story"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.9,
+    "reasons": [
+     "the task runs backwards or is newly arranged +1.3",
+     "5 actions to build the answer +0.6"
+    ]
+   }
+  },
+  {
+   "params": {
+    "find": "start",
+    "boarded": 3,
+    "count": 10,
+    "hide": "boarded"
+   },
+   "ask": "3 riders got on at the stop. Now the driver counts 10. How many were on before?",
+   "goal": "7 riders are sat on the top deck. The riders who got on are behind a curtain with a 3 on it.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#seat-0"
+    },
+    {
+     "do": "click",
+     "target": "#seat-1"
+    },
+    {
+     "do": "click",
+     "target": "#seat-2"
+    },
+    {
+     "do": "click",
+     "target": "#seat-3"
+    },
+    {
+     "do": "click",
+     "target": "#seat-4",
+     "shot": "first-five"
+    },
+    {
+     "do": "click",
+     "target": "#seat-5"
+    },
+    {
+     "do": "click",
+     "target": "#seat-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#seat-0"
+    },
+    {
+     "do": "click",
+     "target": "#seat-1"
+    },
+    {
+     "do": "click",
+     "target": "#seat-2"
+    },
+    {
+     "do": "click",
+     "target": "#seat-3"
+    },
+    {
+     "do": "click",
+     "target": "#seat-4",
+     "shot": "first-five"
+    },
+    {
+     "do": "click",
+     "target": "#seat-5"
+    },
+    {
+     "do": "click",
+     "target": "#seat-6"
+    },
+    {
+     "do": "click",
+     "target": "#seat-7"
+    },
+    {
+     "do": "click",
+     "target": "#seat-8"
+    },
+    {
+     "do": "click",
+     "target": "#seat-9"
+    }
+   ],
+   "scene": {
+    "ridersOnBottomDeckWhoGotOn": "behind a curtain with a sign that says 3",
+    "ridersTheChildSatOnTheTopDeck": 0,
+    "numberOnTheDriversBoard": 10
+   },
+   "proofScene": {
+    "ridersOnBottomDeckWhoGotOn": "behind a curtain with a sign that says 3",
+    "ridersTheChildSatOnTheTopDeck": 7,
+    "numberOnTheDriversBoard": 10
+   },
+   "missScene": {
+    "ridersOnBottomDeckWhoGotOn": "behind a curtain with a sign that says 3",
+    "ridersTheChildSatOnTheTopDeck": 10,
+    "numberOnTheDriversBoard": 10
+   },
+   "spoken": {
+    "answer": 7,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "gave the driver's count, which is everyone on the bus after the stop"
+     },
+     {
+      "says": 13,
+      "because": "added the two numbers in the story"
+     }
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 3.4,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the task runs backwards or is newly arranged +1.3",
+     "7 actions to build the answer +0.9"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner sits 10 riders on top, or guesses",
+     "says": "I opened the curtain. The riders who got on are already on the bus.",
+     "params": {
+      "find": "start",
+      "boarded": 3,
+      "count": 10,
+      "hide": "none"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#seat-0"
+      },
+      {
+       "do": "click",
+       "target": "#seat-1"
+      },
+      {
+       "do": "click",
+       "target": "#seat-2"
+      },
+      {
+       "do": "click",
+       "target": "#seat-3"
+      },
+      {
+       "do": "click",
+       "target": "#seat-4",
+       "shot": "first-five"
+      },
+      {
+       "do": "click",
+       "target": "#seat-5"
+      },
+      {
+       "do": "click",
+       "target": "#seat-6"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#seat-0"
+      },
+      {
+       "do": "click",
+       "target": "#seat-1"
+      },
+      {
+       "do": "click",
+       "target": "#seat-2"
+      },
+      {
+       "do": "click",
+       "target": "#seat-3"
+      },
+      {
+       "do": "click",
+       "target": "#seat-4",
+       "shot": "first-five"
+      },
+      {
+       "do": "click",
+       "target": "#seat-5"
+      },
+      {
+       "do": "click",
+       "target": "#seat-6"
+      },
+      {
+       "do": "click",
+       "target": "#seat-7"
+      },
+      {
+       "do": "click",
+       "target": "#seat-8"
+      },
+      {
+       "do": "click",
+       "target": "#seat-9"
+      }
+     ],
+     "scene": {
+      "ridersOnBottomDeckWhoGotOn": 3,
+      "ridersTheChildSatOnTheTopDeck": 0,
+      "numberOnTheDriversBoard": 10
+     },
+     "proofScene": {
+      "ridersOnBottomDeckWhoGotOn": 3,
+      "ridersTheChildSatOnTheTopDeck": 7,
+      "numberOnTheDriversBoard": 10
+     },
+     "missScene": {
+      "ridersOnBottomDeckWhoGotOn": 3,
+      "ridersTheChildSatOnTheTopDeck": 10,
+      "numberOnTheDriversBoard": 10
+     },
+     "spoken": {
+      "answer": 7,
+      "misrules": [
+       {
+        "says": 10,
+        "because": "gave the driver's count, which is everyone on the bus after the stop"
+       },
+       {
+        "says": 13,
+        "because": "added the two numbers in the story"
+       }
+      ]
+     },
+     "difficulty": {
+      "band": "hard",
+      "score": 3.4,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "the task runs backwards or is newly arranged +1.3",
+       "7 actions to build the answer +0.9"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the open curtain did not help",
+     "says": "Here is a smaller bus, with no curtain.",
+     "params": {
+      "find": "start",
+      "boarded": 2,
+      "count": 5,
+      "hide": "none"
+     },
+     "ask": "2 riders got on. Now there are 5. How many were on before?",
+     "goal": "3 riders are sat on the top deck.",
+     "proof": [
+      {
+       "do": "click",
+       "target": "#seat-0"
+      },
+      {
+       "do": "click",
+       "target": "#seat-1"
+      },
+      {
+       "do": "click",
+       "target": "#seat-2"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#seat-0"
+      },
+      {
+       "do": "click",
+       "target": "#seat-1"
+      },
+      {
+       "do": "click",
+       "target": "#seat-2"
+      },
+      {
+       "do": "click",
+       "target": "#seat-3"
+      },
+      {
+       "do": "click",
+       "target": "#seat-4"
+      }
+     ],
+     "scene": {
+      "ridersOnBottomDeckWhoGotOn": 2,
+      "ridersTheChildSatOnTheTopDeck": 0,
+      "numberOnTheDriversBoard": 5
+     },
+     "proofScene": {
+      "ridersOnBottomDeckWhoGotOn": 2,
+      "ridersTheChildSatOnTheTopDeck": 3,
+      "numberOnTheDriversBoard": 5
+     },
+     "missScene": {
+      "ridersOnBottomDeckWhoGotOn": 2,
+      "ridersTheChildSatOnTheTopDeck": 5,
+      "numberOnTheDriversBoard": 5
+     },
+     "spoken": {
+      "answer": 3,
+      "misrules": [
+       {
+        "says": 5,
+        "because": "gave the driver's count, which is everyone on the bus after the stop"
+       },
+       {
+        "says": 7,
+        "because": "added the two numbers in the story"
+       }
+      ]
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.6,
+      "reasons": [
+       "the task runs backwards or is newly arranged +1.3",
+       "3 actions to build the answer +0.3"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

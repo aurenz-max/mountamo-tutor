@@ -75,13 +75,37 @@ the core displays); the worlds built 10-15 to 11-06 (dioramas, `buoyancy-harbor`
 `volcano-island`, `marble-run-park`, `wave-tank`, `machine-workshop`, `skid-steer-yard`, `body-workshop`,
 `train-yard`); symbolic work (`equation-balancer`, `stoichiometry-lab`).
 
+## E. Studio plans on the `system` display (USER 11-28) · `/canvas-primitive`, then `/canvas-eval`
+
+Ruling 11-28: canvas is the modality for anything the child operates. `system` (parts, rules, three scene bindings)
+cannot draw an amount, so its 13 plans show numbers in cards. No new `system` plans. Each plan below is rebuilt as a
+canvas that carries the plan's objective, its four-step arc and its levers (skill stages 4 and 4b); the plan JSON is
+deleted when its canvas is cleared. The 8 plans on standard displays (clock, base ten, coins, graphs) stay.
+Pilot first (`bus-stop`), then batches of 3-4 with `/canvas-eval` between batches.
+
+| ID | Plan (grade) | State |
+|---|---|---|
+| CS-40 | `bus-stop` (1), missing change in an add-to story | **BUILT 11-28: canvas `bus-stop`** (4 problems, said answers, 3 levers, Apply practice; `canvas-check` 4/4; `/canvas-eval` cleared after 2 rounds). Report `qa/canvas/eval/report-2026-11-28-bus-stop.md`. **DONE 11-28 (USER): promoted to the library; `plans/bus-stop.json`, its import and its test line deleted.** Left: the `bus-stop` entry in `qa/studio/hopper/entries/math-K-1.json` still lists it as a `system` plan |
+| CS-41 | `snack-jar` (1), missing amount taken away | **BUILT 11-28: canvas `snack-jar`** (4 problems, said answers, 3 levers, Apply practice; `canvas-check` 4/4; `/canvas-eval` cleared after 2 rounds). Report `qa/canvas/eval/report-2026-11-28-batch-1.md`. **DONE 11-28 (USER): promoted; plan deleted** |
+| CS-42 | `sticker-compare` (1), compare stories | **BUILT 11-28: canvas `sticker-compare`** (4 problems, said answers, 3 levers, Apply practice; `canvas-check` 4/4; `/canvas-eval` cleared after 1 round, fit hard on P3-4). Report `qa/canvas/eval/report-2026-11-28-batch-1.md`. **DONE 11-28 (USER): promoted; plan deleted** |
+| CS-43 | `hundred-hops` (2), 10 and 100 more or less on a number line | **BUILT 11-28: canvas `hundred-hops`** (5 problems, said answers, 2 levers, Apply practice; `canvas-check` 5/5; `/canvas-eval` cleared after 3 blind rounds and 2 judge rounds; pilot tier). The plan's fewest-hops trip is not carried. Report `qa/canvas/eval/report-2026-11-28-batch-1.md`. **DONE 11-28 (USER): promoted; plan deleted** |
+| CS-44 | `tens-times` (3), one digit times a multiple of 10 | No canvas |
+| CS-45 | `save-for-it` (3), two-step money problems | No canvas |
+| CS-46 | `every-rectangle` (4), factor pairs as rectangles | No canvas |
+| CS-47 | `pattern-steps` (4), number pattern from a rule | No canvas |
+| CS-48 | `partial-rows` (4), 2-digit by 1-digit as a tens part and a ones part | Check `split-the-array` first (its spec has no `serves`) |
+| CS-49 | `split-the-tray` (3), distributive property on an array | Check `split-the-array` first |
+| CS-50 | `lever-lift` (4) | Check `lever-trade` covers the objective; if so add the plan's arc and levers there and delete the plan |
+| CS-51 | `stream-settle` (4) | Check `sediment-settling`; same |
+| CS-52 | `truck-trips` (1) | Canvas `truck-trips` exists; same |
+
 ## C. Not a canvas: route elsewhere
 
 | # | Finding | Executor |
 |---|---|---|
 | CS-18 | `microscope-viewer`, `dna-explorer`, `protein-folder`, `inheritance-lab`, `evolution-timeline`, `scale-comparator`, `propulsion-timeline` are unwired and show model-written content per topic. Decide whether `deep-dive` or `wonder-walk` covers them | `/lumina-portfolio` |
 | CS-19 | `matrix-display`, `systems-equations-visualizer`, `two-way-table`, `equation-workspace` are typed-answer, not hands-on. Candidates for a general `practice-studio` surface | `/agent-primitive` |
-| CS-20 | Read the 13 fraction and 8 place-value canvas programs for repeated drawing code (bars, pies, blocks). What repeats goes into the kit's displays. Not yet read | `/agent-primitive` |
+| CS-20 | Read the 13 fraction and 8 place-value canvas programs for repeated drawing code (bars, pies, blocks). What repeats is written as a drawing convention in `canvasStyle.ts` `CANVAS_MANIPULATIVES` (USER 11-28: prose, never a component). Not yet read | `/agent-primitive` |
 
 ## Keep native (decided 11-16, not queued)
 

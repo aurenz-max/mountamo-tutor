@@ -41,18 +41,12 @@ describe('studio plans (the gate every plan passes)', () => {
     expect(keysOf('save-for-it')).toEqual(['5 weeks', '3 weeks', '6 weeks', '4 weeks']);
     expect(keysOf('pattern-steps')).toEqual(['Step 6', 'Step 7', 'Step 5', 'Step 3']);
     expect(keysOf('rain-graph')).toEqual(['7 inches', '9 inches', '4 inches', '8 inches']);
-    // bus-stop: the change, never the count or the sum, which sit among the options.
-    expect(keysOf('bus-stop')).toEqual(['4 riders', '7 riders', '2 riders', '5 riders']);
-    expect(keysOf('snack-jar')).toEqual(['7 crackers', '2 crackers', '9 crackers', '6 crackers']);
-    expect(keysOf('sticker-compare')).toEqual(['8 stickers', '13 stickers', '11 stickers', '9 stickers']);
     // ten-more-blocks: a hand-written key (no keyFrom on base ten), held here so a problem edit cannot move it.
     expect(keysOf('ten-more-blocks')).toEqual(['68', '81', '49', '90']);
     // trade-ten-ones: the rods after the trade; problem 3 has no trade, so 6 (not 7) is the key.
     expect(keysOf('trade-ten-ones')).toEqual(['7 rods', '8 rods', '6 rods', '9 rods']);
     // open-a-ten: loose ones before the take-away; problem 3 opens no rod, so 9 (not 19) is the key.
     expect(keysOf('open-a-ten')).toEqual(['13 ones', '10 ones', '9 ones', '14 ones']);
-    // hundred-hops: every landing crosses a hundred, so the hundreds-kept option is always wrong.
-    expect(keysOf('hundred-hops')).toEqual(['412', '610', '786', '391']);
     // five-minute-hand: hand-written keys (no keyFrom on a clock); 11:55 sits beside 12:55, the next-hour misread.
     expect(keysOf('five-minute-hand')).toEqual(['7:40', '6:05', '11:55', '9:20']);
     // end-time: every predict crosses the hour; 11:50 + 25 ends at 12:15, never 13:15.
