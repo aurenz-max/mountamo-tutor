@@ -1,0 +1,406 @@
+{
+ "id": "safe-walk",
+ "title": "Walk to School",
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "place"
+  ],
+  "mechanism": "signs and signals keep walkers safe",
+  "summary": "The learner draws a walk from home to school that crosses only at a striped crossing, waits for the walk signal and for a car at a stop sign, goes the longer way to the crossing, and keeps off the bike lane, which shows following safety rules, signs and signals in the community."
+ },
+ "request": {
+  "topic": "Safety signs and signals on the walk to school",
+  "grade": "kindergarten",
+  "objective": "Draw a walk from home to school that crosses the road only at a striped crossing, waits for the walk signal and for a car rolling through a stop sign, takes the longer way to reach the crossing, and stays off the bike lane. (social-studies-k F20)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A street map of tiles: pavement, road, striped crossings, a bike lane, home and school. The child draws the walk\n  // from home to school by sliding (or tapping) over tiles, one next to another. At a crossing with a signal or a car\n  // coming, a Wait button shows beside the walker when they reach the kerb: waiting lets the light change and the car\n  // go by. Drawing onto the crossing without waiting is allowed: the walk just went on the red hand.\n  // params.map: rows of 'H' home, 'S' school, '.' pavement, 'r' road, 'z' crossing, 'b' bike lane, 'x' wall.\n  // params.waits: { 'r-c': 'signal' | 'car' | 'stop' } crossings where the walker must wait. Cars come from the right.\n  // Nothing shows whether the walk is safe: the lesson's Check does that.\n  const map = (Array.isArray(params.map) && params.map.length ? params.map : ['H........', '.........', 'rrrrzrrrr', '.........', '........S']).map(String);\n  const ROWS = map.length, COLS = Math.max(...map.map(r => r.length));\n  const at = k => { const [r, c] = k.split('-').map(Number); return (map[r] || '')[c] || 'x'; };\n  const waits = params.waits && typeof params.waits === 'object' ? params.waits : {};\n  let home = null, school = null;\n  map.forEach((row, r) => row.split('').forEach((ch, c) => { if (ch === 'H') home = r + '-' + c; if (ch === 'S') school = r + '-' + c; }));\n  const rc = k => k.split('-').map(Number);\n  const adj = (a, b) => { const [r1, c1] = rc(a), [r2, c2] = rc(b); return Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1; };\n\n  const [route, setRoute] = useState([]); // [{ k, onRed }]\n  const [waited, setWaited] = useState({});\n  const drawing = useRef(false);\n  const svgRef = useRef(null);\n\n  const keys = route.map(s => s.k);\n  const last = keys[keys.length - 1];\n  const reached = last === school;\n  const onRoad = keys.filter(k => at(k) === 'r').length;\n  const onBike = keys.filter(k => at(k) === 'b').length;\n  const redCross = route.filter(s => s.onRed).length;\n  const goalMet = reached && onRoad === 0 && onBike === 0 && redCross === 0;\n\n  const kerbOf = Object.keys(waits).find(z => last && !reached && adj(last, z) && at(last) !== 'r' && !waited[z] && !keys.includes(z));\n  useEffect(() => {\n    lumina.goal(goalMet);\n    const zebras = keys.filter(k => at(k) === 'z');\n    const zs = []; map.forEach((row, r) => row.split('').forEach((ch, c) => { if (ch === 'z') zs.push(c + 1); }));\n    lumina.scene({\n      places: `home at column ${home ? rc(home)[1] + 1 : '?'} above the road, school at column ${school ? rc(school)[1] + 1 : '?'} below it, striped crossing at column ${zs.join(' and ') || 'none'}`,\n      walk: keys.length ? `${keys.length} tiles drawn from home${reached ? ', reaches the school' : ''}` : 'not started',\n      crossesTheRoadAt: [...zebras.map(() => 'the striped crossing'), ...(onRoad ? ['the road with no crossing'] : [])].join(', ') || 'nowhere yet',\n      walksOnTheBikeLane: onBike ? 'yes' : 'no',\n      crossings: Object.keys(waits).map(z => `${waits[z] === 'signal' ? 'a crossing with a walk signal' : waits[z] === 'stop' ? 'a crossing by a stop sign with a car rolling up' : 'a crossing with a car coming'}: ${waited[z] ? 'the walker waited; the signal shows walk and the car has gone by' : waits[z] === 'signal' ? 'the signal shows the red hand' : 'the car is still coming'}${route.some(s => s.k === z && s.onRed) ? '; the walker stepped out before waiting' : ''}`).join('; ') || 'no signals',\n      walkerAtTheKerbOfASignal: kerbOf ? 'yes' : 'no',\n    });\n  }, [route, waited, goalMet]);\n\n  const add = (k, fromDown) => {\n    const ch = at(k);\n    if (ch === 'x') return;\n    setRoute(R => {\n      const ks = R.map(s => s.k);\n      if (!ks.length) return k === home ? [{ k, onRed: false }] : R;\n      const tail = ks[ks.length - 1];\n      if (tail === school) return R;\n      const i = ks.indexOf(k);\n      if (i >= 0) return fromDown ? R.slice(0, i + 1) : R;\n      if (!adj(tail, k)) return R;\n      const hazard = waits[k] && !waited[k];\n      return [...R, { k, onRed: !!hazard }];\n    });\n  };\n  const tileAt = e => { const p = svgPoint(svgRef.current, e); const c = Math.floor((p.x - MX) / T), r = Math.floor((p.y - MY) / T); return r >= 0 && r < ROWS && c >= 0 && c < COLS ? r + '-' + c : null; };\n  const down = e => { const k = tileAt(e); if (!k) return; drawing.current = true; add(k, true); };\n  const move = e => { if (!drawing.current) return; const k = tileAt(e); if (k) add(k, false); };\n  const up = () => { drawing.current = false; };\n\n  const T = 64, W = 680;\n  const MX = (W - COLS * T) / 2, MY = 16;\n  const H = MY + ROWS * T + 16;\n  const ctr = k => { const [r, c] = rc(k); return [MX + c * T + T / 2, MY + r * T + T / 2]; };\n  const FILL = { '.': '#475569', r: '#1f2937', z: '#1f2937', b: '#166534', H: '#475569', S: '#475569', x: '#0f172a' };\n\n  const tiles = [];\n  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {\n    const k = r + '-' + c, ch = at(k), x = MX + c * T, y = MY + r * T;\n    tiles.push(<g key={k} id={'tile-' + k} style={{ cursor: ch === 'x' ? 'default' : 'pointer' }}>\n      <rect x={x} y={y} width={T} height={T} fill={FILL[ch] || '#475569'} stroke={ch === '.' || ch === 'H' || ch === 'S' ? '#334155' : 'none'} strokeWidth=\"1\" />\n      {ch === 'r' && at((r) + '-' + (c + 1)) !== 'x' && <path d={`M${x + 8} ${y + T / 2} H${x + T - 8}`} stroke=\"#fbbf24\" strokeWidth=\"3\" strokeDasharray=\"12 10\" />}\n      {ch === 'z' && [0, 1, 2, 3, 4].map(i => <rect key={i} x={x + 6 + i * 11} y={y + 4} width=\"7\" height={T - 8} fill=\"#f8fafc\" />)}\n      {ch === 'b' && <text x={x + T / 2} y={y + T / 2} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"24\" opacity=\"0.8\">🚲</text>}\n      {ch === 'H' && <text x={x + T / 2} y={y + T / 2} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"38\">🏠</text>}\n      {ch === 'S' && <text x={x + T / 2} y={y + T / 2} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"38\">🏫</text>}\n    </g>);\n  }\n  const extras = Object.keys(waits).map(z => {\n    const [r, c] = rc(z), kind = waits[z], done = !!waited[z];\n    const sx = MX + (c + 1) * T + 6, sy = MY + (r - 1) * T + 6;\n    const carX = done ? MX + (c - 3) * T + T / 2 : MX + (c + 2) * T + T / 2, carY = MY + r * T + T / 2;\n    return <g key={'w' + z} style={{ pointerEvents: 'none' }}>\n      {kind === 'signal' && <g>\n        <rect x={sx} y={sy} width=\"34\" height=\"50\" rx=\"6\" fill=\"#0f172a\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n        <text x={sx + 17} y={sy + 25} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"24\">{done ? '🚶' : '✋'}</text>\n        <rect x={sx + 3} y={sy + 3} width=\"28\" height=\"44\" rx=\"5\" fill={done ? '#f8fafc' : '#ef4444'} opacity=\"0.25\" />\n      </g>}\n      {kind === 'stop' && <text x={sx + 18} y={sy + 26} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"32\">🛑</text>}\n      {(kind === 'car' || kind === 'stop') && <text x={carX} y={carY} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"40\" style={{ transition: 'all 1.2s' }}>🚗</text>}\n    </g>;\n  });\n\n  const pts = keys.map(ctr);\n  const end = pts[pts.length - 1];\n  return (\n    <Panel title=\"Walk to School\" caption=\"Slide from home along the tiles to draw the walk. Tap a tile on the walk to go back to it.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {tiles}\n        {extras}\n        {pts.length > 1 && <polyline points={pts.map(p => p.join(',')).join(' ')} fill=\"none\" stroke=\"#22d3ee\" strokeWidth=\"7\" strokeLinecap=\"round\" strokeLinejoin=\"round\" opacity=\"0.85\" style={{ pointerEvents: 'none' }} />}\n        {end && !reached && <text x={end[0]} y={end[1]} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"34\" style={{ pointerEvents: 'none' }}>🚶</text>}\n        {kerbOf && (() => { const [kx, ky] = ctr(last); const bx = Math.min(W - 110, kx + 26), by = ky - 22;\n          return <g id=\"wait\" onPointerDown={e => { e.stopPropagation(); setWaited(W0 => ({ ...W0, [kerbOf]: true })); }} style={{ cursor: 'pointer' }}>\n            <rect x={bx} y={by} width=\"92\" height=\"44\" rx=\"12\" fill=\"#334155\" stroke=\"#e2e8f0\" strokeWidth=\"2\" />\n            <text x={bx + 46} y={by + 28} textAnchor=\"middle\" fontSize=\"17\" fill=\"#e2e8f0\">wait</text>\n          </g>; })()}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "map": [
+     "H........",
+     ".........",
+     "rrrrzrrrr",
+     ".........",
+     "........S"
+    ]
+   },
+   "ask": "Draw the walk from home to school.",
+   "goal": "The walk crosses the road only on the striped crossing.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tile-0-0",
+     "to": "#tile-0-4"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-1-4",
+     "to": "#tile-4-4"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-4-5",
+     "to": "#tile-4-8"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tile-0-0",
+     "to": "#tile-4-0"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-4-1",
+     "to": "#tile-4-8"
+    }
+   ],
+   "scene": {
+    "places": "home at column 1 above the road, school at column 9 below it, striped crossing at column 5",
+    "walk": "not started",
+    "crossesTheRoadAt": "nowhere yet",
+    "walksOnTheBikeLane": "no",
+    "crossings": "no signals",
+    "walkerAtTheKerbOfASignal": "no"
+   },
+   "proofScene": {
+    "places": "home at column 1 above the road, school at column 9 below it, striped crossing at column 5",
+    "walk": "13 tiles drawn from home, reaches the school",
+    "crossesTheRoadAt": "the striped crossing",
+    "walksOnTheBikeLane": "no",
+    "crossings": "no signals",
+    "walkerAtTheKerbOfASignal": "no"
+   },
+   "missScene": {
+    "places": "home at column 1 above the road, school at column 9 below it, striped crossing at column 5",
+    "walk": "13 tiles drawn from home, reaches the school",
+    "crossesTheRoadAt": "the road with no crossing",
+    "walksOnTheBikeLane": "no",
+    "crossings": "no signals",
+    "walkerAtTheKerbOfASignal": "no"
+   }
+  },
+  {
+   "params": {
+    "map": [
+     "H........",
+     ".........",
+     "rrrrzrrrr",
+     ".........",
+     "........S"
+    ],
+    "waits": {
+     "2-4": "signal"
+    }
+   },
+   "ask": "This crossing has a walk signal. Draw a safe walk to school.",
+   "goal": "The walker waits at the kerb until the signal shows walk, then crosses on the stripes.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tile-0-0",
+     "to": "#tile-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#tile-1-4"
+    },
+    {
+     "do": "click",
+     "target": "#wait"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-2-4",
+     "to": "#tile-4-4"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-4-5",
+     "to": "#tile-4-8"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tile-0-0",
+     "to": "#tile-0-4"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-1-4",
+     "to": "#tile-4-4"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-4-5",
+     "to": "#tile-4-8"
+    }
+   ],
+   "scene": {
+    "places": "home at column 1 above the road, school at column 9 below it, striped crossing at column 5",
+    "walk": "not started",
+    "crossesTheRoadAt": "nowhere yet",
+    "walksOnTheBikeLane": "no",
+    "crossings": "a crossing with a walk signal: the signal shows the red hand",
+    "walkerAtTheKerbOfASignal": "no"
+   },
+   "proofScene": {
+    "places": "home at column 1 above the road, school at column 9 below it, striped crossing at column 5",
+    "walk": "13 tiles drawn from home, reaches the school",
+    "crossesTheRoadAt": "the striped crossing",
+    "walksOnTheBikeLane": "no",
+    "crossings": "a crossing with a walk signal: the walker waited; the signal shows walk and the car has gone by",
+    "walkerAtTheKerbOfASignal": "no"
+   },
+   "missScene": {
+    "places": "home at column 1 above the road, school at column 9 below it, striped crossing at column 5",
+    "walk": "13 tiles drawn from home, reaches the school",
+    "crossesTheRoadAt": "the striped crossing",
+    "walksOnTheBikeLane": "no",
+    "crossings": "a crossing with a walk signal: the signal shows the red hand; the walker stepped out before waiting",
+    "walkerAtTheKerbOfASignal": "no"
+   }
+  },
+  {
+   "params": {
+    "map": [
+     ".H.......",
+     ".........",
+     "rrrrrrrzr",
+     ".........",
+     ".S......."
+    ]
+   },
+   "ask": "The school is just across the road. Draw a safe walk there.",
+   "goal": "The walk goes along to the striped crossing and back, never across the middle of the road.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tile-0-1",
+     "to": "#tile-0-7"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-1-7",
+     "to": "#tile-4-7"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-4-6",
+     "to": "#tile-4-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tile-0-1",
+     "to": "#tile-4-1"
+    }
+   ],
+   "scene": {
+    "places": "home at column 2 above the road, school at column 2 below it, striped crossing at column 8",
+    "walk": "not started",
+    "crossesTheRoadAt": "nowhere yet",
+    "walksOnTheBikeLane": "no",
+    "crossings": "no signals",
+    "walkerAtTheKerbOfASignal": "no"
+   },
+   "proofScene": {
+    "places": "home at column 2 above the road, school at column 2 below it, striped crossing at column 8",
+    "walk": "17 tiles drawn from home, reaches the school",
+    "crossesTheRoadAt": "the striped crossing",
+    "walksOnTheBikeLane": "no",
+    "crossings": "no signals",
+    "walkerAtTheKerbOfASignal": "no"
+   },
+   "missScene": {
+    "places": "home at column 2 above the road, school at column 2 below it, striped crossing at column 8",
+    "walk": "5 tiles drawn from home, reaches the school",
+    "crossesTheRoadAt": "the road with no crossing",
+    "walksOnTheBikeLane": "no",
+    "crossings": "no signals",
+    "walkerAtTheKerbOfASignal": "no"
+   }
+  },
+  {
+   "params": {
+    "map": [
+     "H........",
+     ".........",
+     "rrrrrzrrr",
+     ".........",
+     "........S"
+    ],
+    "waits": {
+     "2-5": "stop"
+    }
+   },
+   "ask": "Cars have a stop sign here, and a car is rolling up. Draw a safe walk.",
+   "goal": "The walker waits at the kerb until the car has gone by, then crosses on the stripes.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tile-0-0",
+     "to": "#tile-0-5"
+    },
+    {
+     "do": "click",
+     "target": "#tile-1-5"
+    },
+    {
+     "do": "click",
+     "target": "#wait"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-2-5",
+     "to": "#tile-4-5"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-4-6",
+     "to": "#tile-4-8"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tile-0-0",
+     "to": "#tile-0-5"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-1-5",
+     "to": "#tile-4-5"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-4-6",
+     "to": "#tile-4-8"
+    }
+   ],
+   "scene": {
+    "places": "home at column 1 above the road, school at column 9 below it, striped crossing at column 6",
+    "walk": "not started",
+    "crossesTheRoadAt": "nowhere yet",
+    "walksOnTheBikeLane": "no",
+    "crossings": "a crossing by a stop sign with a car rolling up: the car is still coming",
+    "walkerAtTheKerbOfASignal": "no"
+   },
+   "proofScene": {
+    "places": "home at column 1 above the road, school at column 9 below it, striped crossing at column 6",
+    "walk": "13 tiles drawn from home, reaches the school",
+    "crossesTheRoadAt": "the striped crossing",
+    "walksOnTheBikeLane": "no",
+    "crossings": "a crossing by a stop sign with a car rolling up: the walker waited; the signal shows walk and the car has gone by",
+    "walkerAtTheKerbOfASignal": "no"
+   },
+   "missScene": {
+    "places": "home at column 1 above the road, school at column 9 below it, striped crossing at column 6",
+    "walk": "13 tiles drawn from home, reaches the school",
+    "crossesTheRoadAt": "the striped crossing",
+    "walksOnTheBikeLane": "no",
+    "crossings": "a crossing by a stop sign with a car rolling up: the car is still coming; the walker stepped out before waiting",
+    "walkerAtTheKerbOfASignal": "no"
+   }
+  },
+  {
+   "params": {
+    "map": [
+     "Hbbbbb...",
+     ".........",
+     "rrrrrzrrr",
+     ".........",
+     "........S"
+    ],
+    "waits": {
+     "2-5": "signal"
+    }
+   },
+   "ask": "The green strip is for bikes. Draw a safe walk to school.",
+   "goal": "The walk keeps to the pavement, waits for the walk signal and crosses on the stripes.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tile-0-0",
+     "to": "#tile-1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-1-1",
+     "to": "#tile-1-5"
+    },
+    {
+     "do": "click",
+     "target": "#wait"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-2-5",
+     "to": "#tile-4-5"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-4-6",
+     "to": "#tile-4-8"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tile-0-0",
+     "to": "#tile-0-5"
+    },
+    {
+     "do": "click",
+     "target": "#tile-1-5"
+    },
+    {
+     "do": "click",
+     "target": "#wait"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-2-5",
+     "to": "#tile-4-5"
+    },
+    {
+     "do": "drag",
+     "target": "#tile-4-6",
+     "to": "#tile-4-8"
+    }
+   ],
+   "scene": {
+    "places": "home at column 1 above the road, school at column 9 below it, striped crossing at column 6",
+    "walk": "not started",
+    "crossesTheRoadAt": "nowhere yet",
+    "walksOnTheBikeLane": "no",
+    "crossings": "a crossing with a walk signal: the signal shows the red hand",
+    "walkerAtTheKerbOfASignal": "no"
+   },
+   "proofScene": {
+    "places": "home at column 1 above the road, school at column 9 below it, striped crossing at column 6",
+    "walk": "13 tiles drawn from home, reaches the school",
+    "crossesTheRoadAt": "the striped crossing",
+    "walksOnTheBikeLane": "no",
+    "crossings": "a crossing with a walk signal: the walker waited; the signal shows walk and the car has gone by",
+    "walkerAtTheKerbOfASignal": "no"
+   },
+   "missScene": {
+    "places": "home at column 1 above the road, school at column 9 below it, striped crossing at column 6",
+    "walk": "13 tiles drawn from home, reaches the school",
+    "crossesTheRoadAt": "the striped crossing",
+    "walksOnTheBikeLane": "yes",
+    "crossings": "a crossing with a walk signal: the walker waited; the signal shows walk and the car has gone by",
+    "walkerAtTheKerbOfASignal": "no"
+   }
+  }
+ ]
+}

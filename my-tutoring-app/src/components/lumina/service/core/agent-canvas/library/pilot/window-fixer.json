@@ -1,0 +1,1568 @@
+{
+ "id": "window-fixer",
+ "title": "Window Fixer",
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "a shape made from smaller shapes",
+  "summary": "The learner fixes a broken window by fitting glass triangles, squares and trapezoids into the hole, turning pieces to fit, when the tray never holds the hole's own shape, and fills two same-shaped holes in two different ways, which shows composing larger shapes from smaller ones."
+ },
+ "practice": {
+  "bloom": "apply",
+  "knows": "The names of flat shapes, and that two shapes joined along a side make a new shape."
+ },
+ "request": {
+  "topic": "Compose shapes: fill a hole with smaller shapes",
+  "grade": "kindergarten",
+  "objective": "Fill a broken window pane exactly with glass pieces when the tray never holds the hole's own shape, turning pieces to fit and finding two different ways to fill the same shape. (math-k G7: K.G.6 compose simple shapes to form larger shapes)"
+ },
+ "source": "function Display({ params, lumina }) {\r\n  // A window of square panes with a broken part (the hole) and a tray of glass pieces. The child taps a piece, then a\r\n  // pane to put it there (its top-left corner goes in that pane); \"turn\" turns the picked piece a quarter turn; tapping a\r\n  // placed piece picks it up again, and tapping the tray puts a picked piece back.\r\n  // Shapes are made of quarter-panes (the four triangles a pane's two diagonals make: N, E, S, W).\r\n  // params.cols, params.rows: panes in the window. params.holes: one list per hole of [col, row, 'NESW' quarters].\r\n  // params.tray: [kind, turns] pieces (tri, sq, rect, trap). params.guide: [kind, turns, col, row] faint outlines.\r\n  // params.different: with two holes, the two must be filled with different sets of pieces.\r\n  // Nothing shows whether the hole is filled: the lesson's Check does that.\r\n  const Q = ['N', 'E', 'S', 'W'];\r\n  const BASE = {\r\n    tri: [[0, 0, 'NE']], sq: [[0, 0, 'NESW']], rect: [[0, 0, 'NESW'], [1, 0, 'NESW']],\r\n    trap: [[0, 0, 'ES'], [1, 0, 'NESW'], [2, 0, 'SW']],\r\n  };\r\n  const NAME = { tri: 'triangle', sq: 'square', rect: 'rectangle', trap: 'trapezoid' };\r\n  const TINT = { tri: '#22a3b8', sq: '#6d72d9', rect: '#b8922a', trap: '#c2649a' };\r\n  const cols = Math.max(1, Math.min(8, Number(params.cols) || 3));\r\n  const rows = Math.max(1, Math.min(3, Number(params.rows) || 2));\r\n  const holes = (Array.isArray(params.holes) && params.holes.length ? params.holes : [[[1, 0, 'NESW']]]);\r\n  const trayDef = (Array.isArray(params.tray) && params.tray.length ? params.tray : [['tri', 0], ['tri', 2]]).filter(p => BASE[p[0]]);\r\n  const guide = Array.isArray(params.guide) ? params.guide.filter(g => BASE[g[0]]) : [];\r\n  const different = !!params.different;\r\n\r\n  // Quarters of a kind turned t quarter turns clockwise, moved so the top-left of its box is (0, 0).\r\n  const shape = (kind, t) => {\r\n    let qs = [];\r\n    for (const [c, r, s] of BASE[kind]) for (const q of s) qs.push([c, r, q]);\r\n    for (let k = 0; k < ((t % 4) + 4) % 4; k++) qs = qs.map(([c, r, q]) => [-r, c, Q[(Q.indexOf(q) + 1) % 4]]);\r\n    const mc = Math.min(...qs.map(x => x[0])), mr = Math.min(...qs.map(x => x[1]));\r\n    return qs.map(([c, r, q]) => [c - mc, r - mr, q]);\r\n  };\r\n  const key = (c, r, q) => c + ',' + r + ',' + q;\r\n  const holeKeys = holes.map(h => new Set(h.flatMap(([c, r, s]) => s.split('').map(q => key(c, r, q)))));\r\n  const allHole = new Set(holeKeys.flatMap(s => [...s]));\r\n\r\n  const [pieces, setPieces] = useState(() => trayDef.map(([kind, t]) => ({ kind, t: Number(t) || 0, at: null })));\r\n  const [pick, setPick] = useState(null);\r\n\r\n  const quartersOf = p => (p.at ? shape(p.kind, p.t).map(([c, r, q]) => [c + p.at[0], r + p.at[1], q]) : []);\r\n  const cover = {};\r\n  let outside = false;\r\n  for (const p of pieces) for (const [c, r, q] of quartersOf(p)) {\r\n    if (c >= cols || r >= rows) outside = true;\r\n    cover[key(c, r, q)] = (cover[key(c, r, q)] || 0) + 1;\r\n  }\r\n  const open = [...allHole].filter(k => !cover[k]).length;\r\n  const overlap = Object.values(cover).some(n => n > 1);\r\n  const onGlass = Object.keys(cover).some(k => !allHole.has(k));\r\n  const setOf = h => pieces.filter(p => p.at && quartersOf(p).every(([c, r, q]) => holeKeys[h].has(key(c, r, q)))).map(p => p.kind).sort().join('+');\r\n  const goalMet = open === 0 && !overlap && !onGlass && !outside\r\n    && (!different || holes.length < 2 || setOf(0) !== setOf(1));\r\n\r\n  useEffect(() => {\r\n    lumina.goal(goalMet);\r\n    lumina.scene({\r\n      window: `${cols} panes across and ${rows} down, ${holes.length === 1 ? 'one broken part' : holes.length + ' broken parts'}`,\r\n      holeShape: String(params.holeName || 'a hole'),\r\n      holePanes: holes.map(h => [...new Set(h.map(([c, r]) => `row ${r + 1} pane ${c + 1}`))].join(' and ')).join('; '),\r\n      guideLines: guide.length ? 'faint lines show where piece edges go' : 'none',\r\n      piecesInTray: pieces.filter(p => !p.at).map(p => NAME[p.kind]).join(', ') || 'none',\r\n      piecesInWindow: pieces.filter(p => p.at).map(p => NAME[p.kind]).join(', ') || 'none',\r\n      holeStillOpen: open > 0 ? 'some of the hole is still open' : 'no open part of the hole',\r\n      piecesOverlapOrSitOnGoodGlass: overlap || onGlass || outside ? 'yes' : 'no',\r\n      pickedPiece: pick === null ? 'none' : NAME[pieces[pick].kind],\r\n    });\r\n  }, [pieces, pick, goalMet]);\r\n\r\n  const W = 680, S = 64;\r\n  const GX = (W - cols * S) / 2, GY = 36;\r\n  const TRAY_Y = GY + rows * S + 40;\r\n  // Tray layout: a flow of pieces at full size, wrapping at 520px; the turn button sits at the right.\r\n  const tray = [];\r\n  { let x = 40, y = TRAY_Y + 16, rowH = 0;\r\n    pieces.forEach((p, i) => {\r\n      if (p.at) return;\r\n      const qs = shape(p.kind, p.t), w = (Math.max(...qs.map(q => q[0])) + 1) * S, h = (Math.max(...qs.map(q => q[1])) + 1) * S;\r\n      if (x + w > 560) { x = 40; y += rowH + 16; rowH = 0; }\r\n      tray.push({ i, x, y }); x += w + 20; rowH = Math.max(rowH, h);\r\n    });\r\n    var TRAY_H = Math.max(S + 32, y + rowH + 16 - TRAY_Y); }\r\n  const H = TRAY_Y + TRAY_H + 16;\r\n\r\n  const tri = (x, y, q) => {\r\n    const cx = x + S / 2, cy = y + S / 2;\r\n    const pts = { N: [[x, y], [x + S, y]], E: [[x + S, y], [x + S, y + S]], S: [[x + S, y + S], [x, y + S]], W: [[x, y + S], [x, y]] }[q];\r\n    return `${pts[0][0]},${pts[0][1]} ${pts[1][0]},${pts[1][1]} ${cx},${cy}`;\r\n  };\r\n  // The outline of a set of quarters: the triangle edges that are not shared inside the set.\r\n  const outline = (qs, ox, oy) => {\r\n    const seen = {};\r\n    for (const [c, r, q] of qs) {\r\n      const x = 2 * c, y = 2 * r, m = [x + 1, y + 1];\r\n      const corner = { N: [[x, y], [x + 2, y]], E: [[x + 2, y], [x + 2, y + 2]], S: [[x + 2, y + 2], [x, y + 2]], W: [[x, y + 2], [x, y]] }[q];\r\n      for (const [a, b] of [[corner[0], corner[1]], [corner[1], m], [m, corner[0]]]) {\r\n        const k = [a.join(':'), b.join(':')].sort().join('|');\r\n        seen[k] = seen[k] ? { n: seen[k].n + 1, a, b } : { n: 1, a, b };\r\n      }\r\n    }\r\n    return Object.values(seen).filter(e => e.n === 1).map(e => `M${ox + e.a[0] * S / 2} ${oy + e.a[1] * S / 2} L${ox + e.b[0] * S / 2} ${oy + e.b[1] * S / 2}`).join(' ');\r\n  };\r\n\r\n  const drawPiece = (i, ox, oy) => {\r\n    const p = pieces[i], qs = shape(p.kind, p.t), on = pick === i;\r\n    return <g key={'p' + i} id={'piece-' + i} onClick={e => { if (pick === null || !p.at) { e.stopPropagation(); setPick(on ? null : i); } }} style={{ cursor: 'pointer' }}>\r\n      <g opacity=\"0.88\">{qs.map(([c, r, q], k) => <polygon key={k} points={tri(ox + c * S, oy + r * S, q)} fill={TINT[p.kind]} stroke={TINT[p.kind]} strokeWidth=\"1.5\" />)}</g>\r\n      <path d={outline(qs, ox, oy)} fill=\"none\" stroke={on ? '#22d3ee' : '#e2e8f0'} strokeWidth={on ? 4 : 2} strokeLinejoin=\"round\" />\r\n    </g>;\r\n  };\r\n\r\n  const tapGrid = e => {\r\n    if (pick === null) return;\r\n    const pt = svgPoint(e.currentTarget.ownerSVGElement || e.currentTarget, e);\r\n    const c = Math.floor((pt.x - GX) / S), r = Math.floor((pt.y - GY) / S);\r\n    if (c < 0 || r < 0 || c >= cols || r >= rows) return;\r\n    setPieces(P => P.map((p, j) => (j === pick ? { ...p, at: [c, r] } : p)));\r\n    setPick(null);\r\n  };\r\n  const tapTray = () => { if (pick !== null) { setPieces(P => P.map((p, j) => (j === pick ? { ...p, at: null } : p))); setPick(null); } };\r\n  const turn = () => { if (pick !== null) setPieces(P => P.map((p, j) => (j === pick ? { ...p, t: (p.t + 1) % 4 } : p))); };\r\n\r\n  const glassQuarters = [];\r\n  for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) for (const q of Q) if (!allHole.has(key(c, r, q))) glassQuarters.push([c, r, q]);\r\n\r\n  return (\r\n    <Panel title=\"Window Fixer\" caption=\"Tap a glass piece, then a pane. Turn turns the piece you picked.\">\r\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n        <rect width={W} height={H} fill=\"#0f172a\" />\r\n        <rect x={GX - 16} y={GY - 16} width={cols * S + 32} height={rows * S + 32} rx=\"6\" fill=\"#78350f\" stroke=\"#a16207\" strokeWidth=\"3\" />\r\n        <g id=\"window\" onClick={tapGrid}>\r\n          <rect x={GX} y={GY} width={cols * S} height={rows * S} fill=\"#0b1120\" />\r\n          {glassQuarters.map(([c, r, q], k) => <polygon key={'g' + k} points={tri(GX + c * S, GY + r * S, q)} fill=\"#3b5b7a\" stroke=\"#3b5b7a\" strokeWidth=\"1.5\" />)}\r\n          {holes.map((h, k) => <path key={'h' + k} d={outline(h.flatMap(([c, r, s]) => s.split('').map(q => [c, r, q])), GX, GY)} fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" />)}\r\n          {Array.from({ length: cols - 1 }, (_, c) => <path key={'v' + c} d={`M${GX + (c + 1) * S} ${GY} V${GY + rows * S}`} stroke=\"#a16207\" strokeWidth=\"3\" opacity=\"0.7\" />)}\r\n          {Array.from({ length: rows - 1 }, (_, r) => <path key={'hz' + r} d={`M${GX} ${GY + (r + 1) * S} H${GX + cols * S}`} stroke=\"#a16207\" strokeWidth=\"3\" opacity=\"0.7\" />)}\r\n          {guide.map(([kind, t, c, r], k) => <path key={'gd' + k} d={outline(shape(kind, t), GX + c * S, GY + r * S)} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"1.5\" strokeDasharray=\"3 5\" />)}\r\n          {Array.from({ length: cols * rows }, (_, k) => { const c = k % cols, r = Math.floor(k / cols); return <rect key={'c' + k} id={`cell-${c}-${r}`} x={GX + c * S} y={GY + r * S} width={S} height={S} fill=\"transparent\" />; })}\r\n          {pieces.map((p, i) => (p.at ? drawPiece(i, GX + p.at[0] * S, GY + p.at[1] * S) : null))}\r\n        </g>\r\n        <g id=\"tray\" onClick={tapTray}>\r\n          <rect x=\"20\" y={TRAY_Y} width={W - 40} height={TRAY_H} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\r\n        </g>\r\n        {tray.map(o => drawPiece(o.i, o.x, o.y))}\r\n        <g id=\"turn\" onClick={turn} opacity={pick === null ? 0.3 : 1} style={{ cursor: pick === null ? 'default' : 'pointer' }}>\r\n          <circle cx={W - 72} cy={TRAY_Y + TRAY_H / 2} r=\"34\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\r\n          <text x={W - 72} y={TRAY_Y + TRAY_H / 2 - 4} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"28\" fill=\"#e2e8f0\">⟳</text>\r\n          <text x={W - 72} y={TRAY_Y + TRAY_H / 2 + 20} textAnchor=\"middle\" fontSize=\"14\" fill=\"#cbd5e1\">turn</text>\r\n        </g>\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "cols": 3,
+    "rows": 2,
+    "holeName": "a square",
+    "holes": [
+     [
+      [
+       1,
+       0,
+       "NESW"
+      ]
+     ]
+    ],
+    "tray": [
+     [
+      "tri",
+      0
+     ],
+     [
+      "tri",
+      2
+     ],
+     [
+      "rect",
+      0
+     ]
+    ]
+   },
+   "ask": "Fix the broken window with glass from the tray.",
+   "goal": "Two triangles cover the square hole.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#piece-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0"
+    },
+    {
+     "do": "click",
+     "target": "#piece-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#piece-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-0"
+    }
+   ],
+   "scene": {
+    "window": "3 panes across and 2 down, one broken part",
+    "holeShape": "a square",
+    "holePanes": "row 1 pane 2",
+    "guideLines": "none",
+    "piecesInTray": "triangle, triangle, rectangle",
+    "piecesInWindow": "none",
+    "holeStillOpen": "some of the hole is still open",
+    "piecesOverlapOrSitOnGoodGlass": "no",
+    "pickedPiece": "none"
+   },
+   "proofScene": {
+    "window": "3 panes across and 2 down, one broken part",
+    "holeShape": "a square",
+    "holePanes": "row 1 pane 2",
+    "guideLines": "none",
+    "piecesInTray": "rectangle",
+    "piecesInWindow": "triangle, triangle",
+    "holeStillOpen": "no open part of the hole",
+    "piecesOverlapOrSitOnGoodGlass": "no",
+    "pickedPiece": "none"
+   },
+   "missScene": {
+    "window": "3 panes across and 2 down, one broken part",
+    "holeShape": "a square",
+    "holePanes": "row 1 pane 2",
+    "guideLines": "none",
+    "piecesInTray": "triangle, rectangle",
+    "piecesInWindow": "triangle",
+    "holeStillOpen": "some of the hole is still open",
+    "piecesOverlapOrSitOnGoodGlass": "no",
+    "pickedPiece": "none"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.45,
+    "reasons": [
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "cols": 3,
+    "rows": 2,
+    "holeName": "a rectangle",
+    "holes": [
+     [
+      [
+       0,
+       1,
+       "NESW"
+      ],
+      [
+       1,
+       1,
+       "NESW"
+      ]
+     ]
+    ],
+    "tray": [
+     [
+      "sq",
+      0
+     ],
+     [
+      "sq",
+      0
+     ],
+     [
+      "tri",
+      0
+     ],
+     [
+      "tri",
+      1
+     ]
+    ]
+   },
+   "ask": "This window has a long hole. Fix it.",
+   "goal": "Two squares cover the rectangle hole.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#piece-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#piece-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#piece-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#piece-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1"
+    }
+   ],
+   "scene": {
+    "window": "3 panes across and 2 down, one broken part",
+    "holeShape": "a rectangle",
+    "holePanes": "row 2 pane 1 and row 2 pane 2",
+    "guideLines": "none",
+    "piecesInTray": "square, square, triangle, triangle",
+    "piecesInWindow": "none",
+    "holeStillOpen": "some of the hole is still open",
+    "piecesOverlapOrSitOnGoodGlass": "no",
+    "pickedPiece": "none"
+   },
+   "proofScene": {
+    "window": "3 panes across and 2 down, one broken part",
+    "holeShape": "a rectangle",
+    "holePanes": "row 2 pane 1 and row 2 pane 2",
+    "guideLines": "none",
+    "piecesInTray": "triangle, triangle",
+    "piecesInWindow": "square, square",
+    "holeStillOpen": "no open part of the hole",
+    "piecesOverlapOrSitOnGoodGlass": "no",
+    "pickedPiece": "none"
+   },
+   "missScene": {
+    "window": "3 panes across and 2 down, one broken part",
+    "holeShape": "a rectangle",
+    "holePanes": "row 2 pane 1 and row 2 pane 2",
+    "guideLines": "none",
+    "piecesInTray": "square, triangle",
+    "piecesInWindow": "square, triangle",
+    "holeStillOpen": "some of the hole is still open",
+    "piecesOverlapOrSitOnGoodGlass": "no",
+    "pickedPiece": "none"
+   },
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.65,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "4 actions to build the answer +0.45"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner leaves part of the hole open",
+     "says": "Faint lines now show where the edges of the pieces can go.",
+     "params": {
+      "cols": 3,
+      "rows": 2,
+      "holeName": "a rectangle",
+      "holes": [
+       [
+        [
+         0,
+         1,
+         "NESW"
+        ],
+        [
+         1,
+         1,
+         "NESW"
+        ]
+       ]
+      ],
+      "tray": [
+       [
+        "sq",
+        0
+       ],
+       [
+        "sq",
+        0
+       ],
+       [
+        "tri",
+        0
+       ],
+       [
+        "tri",
+        1
+       ]
+      ],
+      "guide": [
+       [
+        "sq",
+        0,
+        0,
+        1
+       ],
+       [
+        "sq",
+        0,
+        1,
+        1
+       ]
+      ]
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#piece-0"
+      },
+      {
+       "do": "click",
+       "target": "#cell-0-1"
+      },
+      {
+       "do": "click",
+       "target": "#piece-1"
+      },
+      {
+       "do": "click",
+       "target": "#cell-1-1"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#piece-0"
+      },
+      {
+       "do": "click",
+       "target": "#cell-0-1"
+      },
+      {
+       "do": "click",
+       "target": "#piece-2"
+      },
+      {
+       "do": "click",
+       "target": "#cell-1-1"
+      }
+     ],
+     "scene": {
+      "window": "3 panes across and 2 down, one broken part",
+      "holeShape": "a rectangle",
+      "holePanes": "row 2 pane 1 and row 2 pane 2",
+      "guideLines": "faint lines show where piece edges go",
+      "piecesInTray": "square, square, triangle, triangle",
+      "piecesInWindow": "none",
+      "holeStillOpen": "some of the hole is still open",
+      "piecesOverlapOrSitOnGoodGlass": "no",
+      "pickedPiece": "none"
+     },
+     "proofScene": {
+      "window": "3 panes across and 2 down, one broken part",
+      "holeShape": "a rectangle",
+      "holePanes": "row 2 pane 1 and row 2 pane 2",
+      "guideLines": "faint lines show where piece edges go",
+      "piecesInTray": "triangle, triangle",
+      "piecesInWindow": "square, square",
+      "holeStillOpen": "no open part of the hole",
+      "piecesOverlapOrSitOnGoodGlass": "no",
+      "pickedPiece": "none"
+     },
+     "missScene": {
+      "window": "3 panes across and 2 down, one broken part",
+      "holeShape": "a rectangle",
+      "holePanes": "row 2 pane 1 and row 2 pane 2",
+      "guideLines": "faint lines show where piece edges go",
+      "piecesInTray": "square, triangle",
+      "piecesInWindow": "square, triangle",
+      "holeStillOpen": "some of the hole is still open",
+      "piecesOverlapOrSitOnGoodGlass": "no",
+      "pickedPiece": "none"
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.65,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "4 actions to build the answer +0.45"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "cols": 3,
+    "rows": 2,
+    "holeName": "a square",
+    "holes": [
+     [
+      [
+       2,
+       0,
+       "NESW"
+      ]
+     ]
+    ],
+    "tray": [
+     [
+      "tri",
+      0
+     ],
+     [
+      "tri",
+      0
+     ],
+     [
+      "rect",
+      0
+     ]
+    ]
+   },
+   "ask": "There is no square in the tray. Fix the square hole anyway.",
+   "goal": "Two triangles, one turned half way round, cover the square hole.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#piece-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#piece-1"
+    },
+    {
+     "do": "click",
+     "target": "#turn"
+    },
+    {
+     "do": "click",
+     "target": "#turn"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#piece-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-0"
+    },
+    {
+     "do": "click",
+     "target": "#piece-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-0"
+    }
+   ],
+   "scene": {
+    "window": "3 panes across and 2 down, one broken part",
+    "holeShape": "a square",
+    "holePanes": "row 1 pane 3",
+    "guideLines": "none",
+    "piecesInTray": "triangle, triangle, rectangle",
+    "piecesInWindow": "none",
+    "holeStillOpen": "some of the hole is still open",
+    "piecesOverlapOrSitOnGoodGlass": "no",
+    "pickedPiece": "none"
+   },
+   "proofScene": {
+    "window": "3 panes across and 2 down, one broken part",
+    "holeShape": "a square",
+    "holePanes": "row 1 pane 3",
+    "guideLines": "none",
+    "piecesInTray": "rectangle",
+    "piecesInWindow": "triangle, triangle",
+    "holeStillOpen": "no open part of the hole",
+    "piecesOverlapOrSitOnGoodGlass": "no",
+    "pickedPiece": "none"
+   },
+   "missScene": {
+    "window": "3 panes across and 2 down, one broken part",
+    "holeShape": "a square",
+    "holePanes": "row 1 pane 3",
+    "guideLines": "none",
+    "piecesInTray": "rectangle",
+    "piecesInWindow": "triangle, triangle",
+    "holeStillOpen": "some of the hole is still open",
+    "piecesOverlapOrSitOnGoodGlass": "yes",
+    "pickedPiece": "none"
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.95,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1",
+     "6 actions to build the answer +0.75"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner places both triangles the same way round",
+     "says": "Faint lines now show where the edges of the pieces can go.",
+     "params": {
+      "cols": 3,
+      "rows": 2,
+      "holeName": "a square",
+      "holes": [
+       [
+        [
+         2,
+         0,
+         "NESW"
+        ]
+       ]
+      ],
+      "tray": [
+       [
+        "tri",
+        0
+       ],
+       [
+        "tri",
+        0
+       ],
+       [
+        "rect",
+        0
+       ]
+      ],
+      "guide": [
+       [
+        "tri",
+        0,
+        2,
+        0
+       ],
+       [
+        "tri",
+        2,
+        2,
+        0
+       ]
+      ]
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#piece-0"
+      },
+      {
+       "do": "click",
+       "target": "#cell-2-0"
+      },
+      {
+       "do": "click",
+       "target": "#piece-1"
+      },
+      {
+       "do": "click",
+       "target": "#turn"
+      },
+      {
+       "do": "click",
+       "target": "#turn"
+      },
+      {
+       "do": "click",
+       "target": "#cell-2-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#piece-0"
+      },
+      {
+       "do": "click",
+       "target": "#cell-2-0"
+      },
+      {
+       "do": "click",
+       "target": "#piece-1"
+      },
+      {
+       "do": "click",
+       "target": "#cell-2-0"
+      }
+     ],
+     "scene": {
+      "window": "3 panes across and 2 down, one broken part",
+      "holeShape": "a square",
+      "holePanes": "row 1 pane 3",
+      "guideLines": "faint lines show where piece edges go",
+      "piecesInTray": "triangle, triangle, rectangle",
+      "piecesInWindow": "none",
+      "holeStillOpen": "some of the hole is still open",
+      "piecesOverlapOrSitOnGoodGlass": "no",
+      "pickedPiece": "none"
+     },
+     "proofScene": {
+      "window": "3 panes across and 2 down, one broken part",
+      "holeShape": "a square",
+      "holePanes": "row 1 pane 3",
+      "guideLines": "faint lines show where piece edges go",
+      "piecesInTray": "rectangle",
+      "piecesInWindow": "triangle, triangle",
+      "holeStillOpen": "no open part of the hole",
+      "piecesOverlapOrSitOnGoodGlass": "no",
+      "pickedPiece": "none"
+     },
+     "missScene": {
+      "window": "3 panes across and 2 down, one broken part",
+      "holeShape": "a square",
+      "holePanes": "row 1 pane 3",
+      "guideLines": "faint lines show where piece edges go",
+      "piecesInTray": "rectangle",
+      "piecesInWindow": "triangle, triangle",
+      "holeStillOpen": "some of the hole is still open",
+      "piecesOverlapOrSitOnGoodGlass": "yes",
+      "pickedPiece": "none"
+     },
+     "difficulty": {
+      "band": "hard",
+      "score": 2.95,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "a neighbouring rule fits the screen +1",
+       "6 actions to build the answer +0.75"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "cols": 3,
+    "rows": 2,
+    "holeName": "a trapezoid",
+    "holes": [
+     [
+      [
+       0,
+       1,
+       "ES"
+      ],
+      [
+       1,
+       1,
+       "NESW"
+      ],
+      [
+       2,
+       1,
+       "SW"
+      ]
+     ]
+    ],
+    "tray": [
+     [
+      "sq",
+      0
+     ],
+     [
+      "tri",
+      0
+     ],
+     [
+      "tri",
+      0
+     ],
+     [
+      "rect",
+      0
+     ]
+    ]
+   },
+   "ask": "Fix this hole. You may need to turn some pieces.",
+   "goal": "A square in the middle and a triangle turned to fit each slanted end.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#piece-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#piece-1"
+    },
+    {
+     "do": "click",
+     "target": "#turn"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#piece-2"
+    },
+    {
+     "do": "click",
+     "target": "#turn"
+    },
+    {
+     "do": "click",
+     "target": "#turn"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#piece-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#piece-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#piece-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-1"
+    }
+   ],
+   "scene": {
+    "window": "3 panes across and 2 down, one broken part",
+    "holeShape": "a trapezoid",
+    "holePanes": "row 2 pane 1 and row 2 pane 2 and row 2 pane 3",
+    "guideLines": "none",
+    "piecesInTray": "square, triangle, triangle, rectangle",
+    "piecesInWindow": "none",
+    "holeStillOpen": "some of the hole is still open",
+    "piecesOverlapOrSitOnGoodGlass": "no",
+    "pickedPiece": "none"
+   },
+   "proofScene": {
+    "window": "3 panes across and 2 down, one broken part",
+    "holeShape": "a trapezoid",
+    "holePanes": "row 2 pane 1 and row 2 pane 2 and row 2 pane 3",
+    "guideLines": "none",
+    "piecesInTray": "rectangle",
+    "piecesInWindow": "square, triangle, triangle",
+    "holeStillOpen": "no open part of the hole",
+    "piecesOverlapOrSitOnGoodGlass": "no",
+    "pickedPiece": "none"
+   },
+   "missScene": {
+    "window": "3 panes across and 2 down, one broken part",
+    "holeShape": "a trapezoid",
+    "holePanes": "row 2 pane 1 and row 2 pane 2 and row 2 pane 3",
+    "guideLines": "none",
+    "piecesInTray": "rectangle",
+    "piecesInWindow": "square, triangle, triangle",
+    "holeStillOpen": "some of the hole is still open",
+    "piecesOverlapOrSitOnGoodGlass": "yes",
+    "pickedPiece": "none"
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.7,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "9 actions to build the answer +0.9"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not turn the triangles",
+     "says": "Faint lines now show where the edges of the pieces can go.",
+     "params": {
+      "cols": 3,
+      "rows": 2,
+      "holeName": "a trapezoid",
+      "holes": [
+       [
+        [
+         0,
+         1,
+         "ES"
+        ],
+        [
+         1,
+         1,
+         "NESW"
+        ],
+        [
+         2,
+         1,
+         "SW"
+        ]
+       ]
+      ],
+      "tray": [
+       [
+        "sq",
+        0
+       ],
+       [
+        "tri",
+        0
+       ],
+       [
+        "tri",
+        0
+       ],
+       [
+        "rect",
+        0
+       ]
+      ],
+      "guide": [
+       [
+        "tri",
+        1,
+        0,
+        1
+       ],
+       [
+        "sq",
+        0,
+        1,
+        1
+       ],
+       [
+        "tri",
+        2,
+        2,
+        1
+       ]
+      ]
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#piece-0"
+      },
+      {
+       "do": "click",
+       "target": "#cell-1-1"
+      },
+      {
+       "do": "click",
+       "target": "#piece-1"
+      },
+      {
+       "do": "click",
+       "target": "#turn"
+      },
+      {
+       "do": "click",
+       "target": "#cell-0-1"
+      },
+      {
+       "do": "click",
+       "target": "#piece-2"
+      },
+      {
+       "do": "click",
+       "target": "#turn"
+      },
+      {
+       "do": "click",
+       "target": "#turn"
+      },
+      {
+       "do": "click",
+       "target": "#cell-2-1"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#piece-0"
+      },
+      {
+       "do": "click",
+       "target": "#cell-1-1"
+      },
+      {
+       "do": "click",
+       "target": "#piece-1"
+      },
+      {
+       "do": "click",
+       "target": "#cell-0-1"
+      },
+      {
+       "do": "click",
+       "target": "#piece-2"
+      },
+      {
+       "do": "click",
+       "target": "#cell-2-1"
+      }
+     ],
+     "scene": {
+      "window": "3 panes across and 2 down, one broken part",
+      "holeShape": "a trapezoid",
+      "holePanes": "row 2 pane 1 and row 2 pane 2 and row 2 pane 3",
+      "guideLines": "faint lines show where piece edges go",
+      "piecesInTray": "square, triangle, triangle, rectangle",
+      "piecesInWindow": "none",
+      "holeStillOpen": "some of the hole is still open",
+      "piecesOverlapOrSitOnGoodGlass": "no",
+      "pickedPiece": "none"
+     },
+     "proofScene": {
+      "window": "3 panes across and 2 down, one broken part",
+      "holeShape": "a trapezoid",
+      "holePanes": "row 2 pane 1 and row 2 pane 2 and row 2 pane 3",
+      "guideLines": "faint lines show where piece edges go",
+      "piecesInTray": "rectangle",
+      "piecesInWindow": "square, triangle, triangle",
+      "holeStillOpen": "no open part of the hole",
+      "piecesOverlapOrSitOnGoodGlass": "no",
+      "pickedPiece": "none"
+     },
+     "missScene": {
+      "window": "3 panes across and 2 down, one broken part",
+      "holeShape": "a trapezoid",
+      "holePanes": "row 2 pane 1 and row 2 pane 2 and row 2 pane 3",
+      "guideLines": "faint lines show where piece edges go",
+      "piecesInTray": "rectangle",
+      "piecesInWindow": "square, triangle, triangle",
+      "holeStillOpen": "some of the hole is still open",
+      "piecesOverlapOrSitOnGoodGlass": "yes",
+      "pickedPiece": "none"
+     },
+     "difficulty": {
+      "band": "hard",
+      "score": 2.7,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "the case looks different from the taught one +0.6",
+       "9 actions to build the answer +0.9"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "cols": 7,
+    "rows": 2,
+    "holeName": "two six-sided holes",
+    "different": true,
+    "holes": [
+     [
+      [
+       0,
+       0,
+       "ES"
+      ],
+      [
+       1,
+       0,
+       "NESW"
+      ],
+      [
+       2,
+       0,
+       "SW"
+      ],
+      [
+       0,
+       1,
+       "NE"
+      ],
+      [
+       1,
+       1,
+       "NESW"
+      ],
+      [
+       2,
+       1,
+       "WN"
+      ]
+     ],
+     [
+      [
+       4,
+       0,
+       "ES"
+      ],
+      [
+       5,
+       0,
+       "NESW"
+      ],
+      [
+       6,
+       0,
+       "SW"
+      ],
+      [
+       4,
+       1,
+       "NE"
+      ],
+      [
+       5,
+       1,
+       "NESW"
+      ],
+      [
+       6,
+       1,
+       "WN"
+      ]
+     ]
+    ],
+    "tray": [
+     [
+      "trap",
+      0
+     ],
+     [
+      "trap",
+      2
+     ],
+     [
+      "sq",
+      0
+     ],
+     [
+      "sq",
+      0
+     ],
+     [
+      "tri",
+      0
+     ],
+     [
+      "tri",
+      1
+     ],
+     [
+      "tri",
+      2
+     ],
+     [
+      "tri",
+      3
+     ]
+    ]
+   },
+   "ask": "Two holes are the same shape. Fill them in two different ways.",
+   "goal": "One hole filled with two trapezoids, the other with two squares and four triangles (or any two different sets).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#piece-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#piece-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-1",
+     "shot": "first-hole"
+    },
+    {
+     "do": "click",
+     "target": "#piece-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-0"
+    },
+    {
+     "do": "click",
+     "target": "#piece-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-1"
+    },
+    {
+     "do": "click",
+     "target": "#piece-4"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-1"
+    },
+    {
+     "do": "click",
+     "target": "#piece-5"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-0"
+    },
+    {
+     "do": "click",
+     "target": "#piece-6"
+    },
+    {
+     "do": "click",
+     "target": "#cell-6-0"
+    },
+    {
+     "do": "click",
+     "target": "#piece-7"
+    },
+    {
+     "do": "click",
+     "target": "#cell-6-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#piece-0"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0"
+    },
+    {
+     "do": "click",
+     "target": "#piece-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-1"
+    },
+    {
+     "do": "click",
+     "target": "#piece-4"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#piece-7"
+    },
+    {
+     "do": "click",
+     "target": "#cell-2-1"
+    },
+    {
+     "do": "click",
+     "target": "#piece-1"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-1"
+    },
+    {
+     "do": "click",
+     "target": "#piece-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-5-0"
+    },
+    {
+     "do": "click",
+     "target": "#piece-5"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4-0"
+    },
+    {
+     "do": "click",
+     "target": "#piece-6"
+    },
+    {
+     "do": "click",
+     "target": "#cell-6-0"
+    }
+   ],
+   "scene": {
+    "window": "7 panes across and 2 down, 2 broken parts",
+    "holeShape": "two six-sided holes",
+    "holePanes": "row 1 pane 1 and row 1 pane 2 and row 1 pane 3 and row 2 pane 1 and row 2 pane 2 and row 2 pane 3; row 1 pane 5 and row 1 pane 6 and row 1 pane 7 and row 2 pane 5 and row 2 pane 6 and row 2 pane 7",
+    "guideLines": "none",
+    "piecesInTray": "trapezoid, trapezoid, square, square, triangle, triangle, triangle, triangle",
+    "piecesInWindow": "none",
+    "holeStillOpen": "some of the hole is still open",
+    "piecesOverlapOrSitOnGoodGlass": "no",
+    "pickedPiece": "none"
+   },
+   "proofScene": {
+    "window": "7 panes across and 2 down, 2 broken parts",
+    "holeShape": "two six-sided holes",
+    "holePanes": "row 1 pane 1 and row 1 pane 2 and row 1 pane 3 and row 2 pane 1 and row 2 pane 2 and row 2 pane 3; row 1 pane 5 and row 1 pane 6 and row 1 pane 7 and row 2 pane 5 and row 2 pane 6 and row 2 pane 7",
+    "guideLines": "none",
+    "piecesInTray": "none",
+    "piecesInWindow": "trapezoid, trapezoid, square, square, triangle, triangle, triangle, triangle",
+    "holeStillOpen": "no open part of the hole",
+    "piecesOverlapOrSitOnGoodGlass": "no",
+    "pickedPiece": "none"
+   },
+   "missScene": {
+    "window": "7 panes across and 2 down, 2 broken parts",
+    "holeShape": "two six-sided holes",
+    "holePanes": "row 1 pane 1 and row 1 pane 2 and row 1 pane 3 and row 2 pane 1 and row 2 pane 2 and row 2 pane 3; row 1 pane 5 and row 1 pane 6 and row 1 pane 7 and row 2 pane 5 and row 2 pane 6 and row 2 pane 7",
+    "guideLines": "none",
+    "piecesInTray": "none",
+    "piecesInWindow": "trapezoid, trapezoid, square, square, triangle, triangle, triangle, triangle",
+    "holeStillOpen": "no open part of the hole",
+    "piecesOverlapOrSitOnGoodGlass": "no",
+    "pickedPiece": "none"
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.7,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "16 actions to build the answer +0.9"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner fills both holes the same way",
+     "says": "Faint lines now show where the edges of the pieces can go.",
+     "params": {
+      "cols": 7,
+      "rows": 2,
+      "holeName": "two six-sided holes",
+      "different": true,
+      "holes": [
+       [
+        [
+         0,
+         0,
+         "ES"
+        ],
+        [
+         1,
+         0,
+         "NESW"
+        ],
+        [
+         2,
+         0,
+         "SW"
+        ],
+        [
+         0,
+         1,
+         "NE"
+        ],
+        [
+         1,
+         1,
+         "NESW"
+        ],
+        [
+         2,
+         1,
+         "WN"
+        ]
+       ],
+       [
+        [
+         4,
+         0,
+         "ES"
+        ],
+        [
+         5,
+         0,
+         "NESW"
+        ],
+        [
+         6,
+         0,
+         "SW"
+        ],
+        [
+         4,
+         1,
+         "NE"
+        ],
+        [
+         5,
+         1,
+         "NESW"
+        ],
+        [
+         6,
+         1,
+         "WN"
+        ]
+       ]
+      ],
+      "tray": [
+       [
+        "trap",
+        0
+       ],
+       [
+        "trap",
+        2
+       ],
+       [
+        "sq",
+        0
+       ],
+       [
+        "sq",
+        0
+       ],
+       [
+        "tri",
+        0
+       ],
+       [
+        "tri",
+        1
+       ],
+       [
+        "tri",
+        2
+       ],
+       [
+        "tri",
+        3
+       ]
+      ],
+      "guide": [
+       [
+        "trap",
+        0,
+        0,
+        0
+       ],
+       [
+        "trap",
+        2,
+        0,
+        1
+       ]
+      ]
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#piece-0"
+      },
+      {
+       "do": "click",
+       "target": "#cell-0-0"
+      },
+      {
+       "do": "click",
+       "target": "#piece-1"
+      },
+      {
+       "do": "click",
+       "target": "#cell-0-1",
+       "shot": "first-hole"
+      },
+      {
+       "do": "click",
+       "target": "#piece-2"
+      },
+      {
+       "do": "click",
+       "target": "#cell-5-0"
+      },
+      {
+       "do": "click",
+       "target": "#piece-3"
+      },
+      {
+       "do": "click",
+       "target": "#cell-5-1"
+      },
+      {
+       "do": "click",
+       "target": "#piece-4"
+      },
+      {
+       "do": "click",
+       "target": "#cell-4-1"
+      },
+      {
+       "do": "click",
+       "target": "#piece-5"
+      },
+      {
+       "do": "click",
+       "target": "#cell-4-0"
+      },
+      {
+       "do": "click",
+       "target": "#piece-6"
+      },
+      {
+       "do": "click",
+       "target": "#cell-6-0"
+      },
+      {
+       "do": "click",
+       "target": "#piece-7"
+      },
+      {
+       "do": "click",
+       "target": "#cell-6-1"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#piece-0"
+      },
+      {
+       "do": "click",
+       "target": "#cell-0-0"
+      },
+      {
+       "do": "click",
+       "target": "#piece-2"
+      },
+      {
+       "do": "click",
+       "target": "#cell-1-1"
+      },
+      {
+       "do": "click",
+       "target": "#piece-4"
+      },
+      {
+       "do": "click",
+       "target": "#cell-0-1"
+      },
+      {
+       "do": "click",
+       "target": "#piece-7"
+      },
+      {
+       "do": "click",
+       "target": "#cell-2-1"
+      },
+      {
+       "do": "click",
+       "target": "#piece-1"
+      },
+      {
+       "do": "click",
+       "target": "#cell-4-1"
+      },
+      {
+       "do": "click",
+       "target": "#piece-3"
+      },
+      {
+       "do": "click",
+       "target": "#cell-5-0"
+      },
+      {
+       "do": "click",
+       "target": "#piece-5"
+      },
+      {
+       "do": "click",
+       "target": "#cell-4-0"
+      },
+      {
+       "do": "click",
+       "target": "#piece-6"
+      },
+      {
+       "do": "click",
+       "target": "#cell-6-0"
+      }
+     ],
+     "scene": {
+      "window": "7 panes across and 2 down, 2 broken parts",
+      "holeShape": "two six-sided holes",
+      "holePanes": "row 1 pane 1 and row 1 pane 2 and row 1 pane 3 and row 2 pane 1 and row 2 pane 2 and row 2 pane 3; row 1 pane 5 and row 1 pane 6 and row 1 pane 7 and row 2 pane 5 and row 2 pane 6 and row 2 pane 7",
+      "guideLines": "faint lines show where piece edges go",
+      "piecesInTray": "trapezoid, trapezoid, square, square, triangle, triangle, triangle, triangle",
+      "piecesInWindow": "none",
+      "holeStillOpen": "some of the hole is still open",
+      "piecesOverlapOrSitOnGoodGlass": "no",
+      "pickedPiece": "none"
+     },
+     "proofScene": {
+      "window": "7 panes across and 2 down, 2 broken parts",
+      "holeShape": "two six-sided holes",
+      "holePanes": "row 1 pane 1 and row 1 pane 2 and row 1 pane 3 and row 2 pane 1 and row 2 pane 2 and row 2 pane 3; row 1 pane 5 and row 1 pane 6 and row 1 pane 7 and row 2 pane 5 and row 2 pane 6 and row 2 pane 7",
+      "guideLines": "faint lines show where piece edges go",
+      "piecesInTray": "none",
+      "piecesInWindow": "trapezoid, trapezoid, square, square, triangle, triangle, triangle, triangle",
+      "holeStillOpen": "no open part of the hole",
+      "piecesOverlapOrSitOnGoodGlass": "no",
+      "pickedPiece": "none"
+     },
+     "missScene": {
+      "window": "7 panes across and 2 down, 2 broken parts",
+      "holeShape": "two six-sided holes",
+      "holePanes": "row 1 pane 1 and row 1 pane 2 and row 1 pane 3 and row 2 pane 1 and row 2 pane 2 and row 2 pane 3; row 1 pane 5 and row 1 pane 6 and row 1 pane 7 and row 2 pane 5 and row 2 pane 6 and row 2 pane 7",
+      "guideLines": "faint lines show where piece edges go",
+      "piecesInTray": "none",
+      "piecesInWindow": "trapezoid, trapezoid, square, square, triangle, triangle, triangle, triangle",
+      "holeStillOpen": "no open part of the hole",
+      "piecesOverlapOrSitOnGoodGlass": "no",
+      "pickedPiece": "none"
+     },
+     "difficulty": {
+      "band": "hard",
+      "score": 2.7,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "the case looks different from the taught one +0.6",
+       "16 actions to build the answer +0.9"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
