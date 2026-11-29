@@ -1,0 +1,972 @@
+{
+ "id": "sort-it-again",
+ "title": "Sort It Again",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "a sort starts with a chosen rule",
+  "summary": "The learner labels trays with a rule they choose and sorts buttons by colour, then again by shape and by number of holes when earlier rules are used up, leaving out a button that fits no label, which shows creating categories and reclassifying the same objects."
+ },
+ "request": {
+  "topic": "Sorting: choose a rule, label the groups, sort again a new way",
+  "grade": "kindergarten",
+  "objective": "Choose a rule and label two or three trays before sorting buttons, sort the same kind of buttons again by a rule not used yet, and leave out a button that fits no label. (PTRN001-02-E, MEAS001-02-F, MEAS001-02-G)"
+ },
+ "source": "function Display({ params, lumina }) {\r\n  // Buttons that differ in colour, shape and number of holes; trays with blank labels; a row of rule chips (colour\r\n  // swatches, shape outlines, hole marks). The child taps a chip, then a tray's label, to label the tray; then taps a\r\n  // button and a tray to sort it (tap the table to put a button back). Rules already used are greyed out.\r\n  // params.buttons: codes 'colour-shape-holes' ('red-round-2'). params.trays: how many trays (2 or 3).\r\n  // params.used: attributes already used ('colour' | 'shape' | 'holes'). params.labels: labels given and fixed.\r\n  // Nothing shows whether the sort is right: the lesson's Check does that.\r\n  const HEX = { red: '#ef4444', blue: '#3b82f6', green: '#22c55e' };\r\n  const CHIPS = [\r\n    { id: 'red', attr: 'colour' }, { id: 'blue', attr: 'colour' }, { id: 'green', attr: 'colour' },\r\n    { id: 'round', attr: 'shape' }, { id: 'square', attr: 'shape' },\r\n    { id: 'holes2', attr: 'holes' }, { id: 'holes4', attr: 'holes' },\r\n  ];\r\n  const chipOf = id => CHIPS.find(c => c.id === id);\r\n  const buttons = (Array.isArray(params.buttons) && params.buttons.length ? params.buttons : ['red-round-2', 'blue-round-2']).slice(0, 12)\r\n    .map(code => { const [colour, shape, holes] = String(code).split('-'); return { colour, shape, holes: 'holes' + (holes || '2') }; });\r\n  const nTrays = Math.max(2, Math.min(3, Number(params.trays) || 2));\r\n  const used = Array.isArray(params.used) ? params.used : [];\r\n  const fixed = Array.isArray(params.labels) ? params.labels : null;\r\n\r\n  const [labels, setLabels] = useState(() => (fixed ? fixed.slice(0, nTrays) : Array(nTrays).fill(null)));\r\n  const [where, setWhere] = useState(() => buttons.map(() => null)); // tray index or null (table)\r\n  const [pick, setPick] = useState(null); // { kind: 'chip' | 'button', id }\r\n\r\n  const fits = (b, label) => { const c = chipOf(label); return !!c && b[c.attr] === label; };\r\n  const goalMet = (() => {\r\n    if (labels.some(l => !l)) return false;\r\n    const attrs = labels.map(l => chipOf(l).attr);\r\n    if (attrs.some(a => a !== attrs[0]) || used.includes(attrs[0])) return false;\r\n    if (new Set(labels).size !== labels.length) return false;\r\n    const ok = buttons.every((b, i) => { const k = labels.findIndex(l => fits(b, l)); return where[i] === (k >= 0 ? k : null); });\r\n    return ok && labels.every((_, k) => where.some(w => w === k));\r\n  })();\r\n\r\n  const say = b => `${b.colour} ${b.shape} button with ${b.holes.replace('holes', '')} holes`;\r\n  const labelWord = l => (l ? (l.startsWith('holes') ? l.replace('holes', '') + ' holes' : l) : 'blank');\r\n  useEffect(() => {\r\n    lumina.goal(goalMet);\r\n    lumina.scene({\r\n      trayLabels: labels.map((l, k) => `tray ${k + 1}: ${labelWord(l)}`).join(', '),\r\n      trays: labels.map((_, k) => `tray ${k + 1} holds ${buttons.filter((_, i) => where[i] === k).map(say).join('; ') || 'nothing'}`).join(' | '),\r\n      onTable: buttons.filter((_, i) => where[i] === null).map(say).join('; ') || 'nothing',\r\n      rulesUsedUp: used.join(', ') || 'none',\r\n    });\r\n  }, [labels, where, goalMet]);\r\n\r\n  const tapChip = id => { if (!used.includes(chipOf(id).attr)) setPick(p => (p && p.kind === 'chip' && p.id === id ? null : { kind: 'chip', id })); };\r\n  const tapLabel = k => {\r\n    if (fixed) return;\r\n    if (pick && pick.kind === 'chip') { setLabels(L => L.map((l, j) => (j === k ? pick.id : l))); setPick(null); }\r\n    else setLabels(L => L.map((l, j) => (j === k ? null : l)));\r\n  };\r\n  const tapButton = i => setPick(p => (p && p.kind === 'button' && p.id === i ? null : { kind: 'button', id: i }));\r\n  const tapTray = k => { if (pick && pick.kind === 'button') { setWhere(w => w.map((v, i) => (i === pick.id ? k : v))); setPick(null); } };\r\n  const tapTable = () => { if (pick && pick.kind === 'button') { setWhere(w => w.map((v, i) => (i === pick.id ? null : v))); setPick(null); } };\r\n\r\n  const W = 680, H = 470;\r\n  const TRAY_Y = 104, TRAY_H = 164, TRAY_W = nTrays === 2 ? 300 : 200, TG = nTrays === 2 ? 40 : 20;\r\n  const trayX = k => (W - (nTrays * TRAY_W + (nTrays - 1) * TG)) / 2 + k * (TRAY_W + TG);\r\n  const TABLE_Y = 290;\r\n\r\n  const drawButton = (b, x, y, r) => {\r\n    const fill = HEX[b.colour] || '#94a3b8';\r\n    const holes = b.holes === 'holes4' ? [[-1, -1], [1, -1], [-1, 1], [1, 1]] : [[-1, 0], [1, 0]];\r\n    return <g style={{ pointerEvents: 'none' }}>\r\n      {b.shape === 'square'\r\n        ? <rect x={x - r} y={y - r} width={2 * r} height={2 * r} rx={r * 0.25} fill={fill} stroke=\"#0f172a\" strokeWidth=\"2.5\" />\r\n        : <circle cx={x} cy={y} r={r} fill={fill} stroke=\"#0f172a\" strokeWidth=\"2.5\" />}\r\n      {holes.map(([hx, hy], k) => <circle key={k} cx={x + hx * r * 0.34} cy={y + hy * r * 0.34} r={r * 0.14} fill=\"#0f172a\" />)}\r\n    </g>;\r\n  };\r\n  const chipFace = (c, x, y) => {\r\n    if (c.attr === 'colour') return <circle cx={x} cy={y} r=\"14\" fill={HEX[c.id]} />;\r\n    if (c.id === 'round') return <circle cx={x} cy={y} r=\"14\" fill=\"none\" stroke=\"#e2e8f0\" strokeWidth=\"3\" />;\r\n    if (c.id === 'square') return <rect x={x - 13} y={y - 13} width=\"26\" height=\"26\" rx=\"3\" fill=\"none\" stroke=\"#e2e8f0\" strokeWidth=\"3\" />;\r\n    const four = c.id === 'holes4';\r\n    const pts = four ? [[-6, -6], [6, -6], [-6, 6], [6, 6]] : [[-7, 0], [7, 0]];\r\n    return <g>{pts.map(([a, b2], k) => <circle key={k} cx={x + a} cy={y + b2} r=\"5\" fill=\"#e2e8f0\" />)}</g>;\r\n  };\r\n\r\n  const inTray = k => buttons.map((b, i) => ({ b, i })).filter(o => where[o.i] === k);\r\n  const tablePos = n => ({ x: 70 + (n % 8) * 77, y: TABLE_Y + 50 + Math.floor(n / 8) * 70 });\r\n  const tableList = buttons.map((b, i) => ({ b, i })).filter(o => where[o.i] === null);\r\n\r\n  const buttonG = (o, x, y) => {\r\n    const on = pick && pick.kind === 'button' && pick.id === o.i;\r\n    return <g key={'b' + o.i} id={'btn-' + o.i} onClick={e => { e.stopPropagation(); if (pick && pick.kind === 'button' && pick.id !== o.i && where[o.i] !== null) tapTray(where[o.i]); else tapButton(o.i); }} style={{ cursor: 'pointer' }}>\r\n      <circle cx={x} cy={y} r=\"26\" fill={on ? '#334155' : 'transparent'} stroke={on ? '#22d3ee' : 'none'} strokeWidth=\"3\" />\r\n      {drawButton(o.b, x, y, 19)}\r\n    </g>;\r\n  };\r\n\r\n  return (\r\n    <Panel title=\"Button Sort\" caption=\"Tap a rule, then a tray's label. Tap a button, then a tray. Tap the table to put a button back.\">\r\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\r\n        {!fixed && CHIPS.map((c, k) => {\r\n          const x = 90 + k * 78, y = 44, off = used.includes(c.attr), on = pick && pick.kind === 'chip' && pick.id === c.id;\r\n          return <g key={c.id} id={'chip-' + c.id} onClick={() => tapChip(c.id)} style={{ cursor: off ? 'default' : 'pointer' }} opacity={off ? 0.25 : 1}>\r\n            <rect x={x - 30} y={y - 26} width=\"60\" height=\"52\" rx=\"10\" fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />\r\n            {chipFace(c, x, y)}\r\n          </g>;\r\n        })}\r\n        {labels.map((l, k) => {\r\n          const x = trayX(k);\r\n          return <g key={'t' + k}>\r\n            <g id={'tray-' + k} onClick={() => tapTray(k)} style={{ cursor: 'pointer' }}>\r\n              <rect x={x} y={TRAY_Y} width={TRAY_W} height={TRAY_H} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\r\n            </g>\r\n            <g id={'label-' + k} onClick={() => tapLabel(k)} style={{ cursor: fixed ? 'default' : 'pointer' }}>\r\n              <rect x={x + TRAY_W / 2 - 32} y={TRAY_Y - 18} width=\"64\" height=\"46\" rx=\"8\" fill={l ? '#334155' : '#0f172a'} stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray={l ? 'none' : '6 5'} />\r\n              {l && chipFace(chipOf(l), x + TRAY_W / 2, TRAY_Y + 5)}\r\n            </g>\r\n            {inTray(k).map((o, n) => {\r\n              const per = Math.floor((TRAY_W - 20) / 52);\r\n              return buttonG(o, x + 36 + (n % per) * 52, TRAY_Y + 62 + Math.floor(n / per) * 50);\r\n            })}\r\n          </g>;\r\n        })}\r\n        <g id=\"table\" onClick={tapTable}>\r\n          <rect x=\"20\" y={TABLE_Y} width={W - 40} height={H - TABLE_Y - 12} rx=\"14\" fill=\"#422006\" opacity=\"0.6\" stroke=\"#78350f\" strokeWidth=\"2\" />\r\n        </g>\r\n        {tableList.map((o, n) => { const p = tablePos(n); return buttonG(o, p.x, p.y); })}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "buttons": [
+     "red-round-2",
+     "blue-round-2",
+     "blue-round-2",
+     "red-round-2",
+     "blue-round-2",
+     "red-round-2"
+    ]
+   },
+   "ask": "Make a label for each tray, then sort the buttons.",
+   "goal": "Trays labelled red and blue; every button in the tray of its colour.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#chip-red"
+    },
+    {
+     "do": "click",
+     "target": "#label-0"
+    },
+    {
+     "do": "click",
+     "target": "#chip-blue"
+    },
+    {
+     "do": "click",
+     "target": "#label-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-0"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-1"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-2"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-3"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0",
+     "shot": "half"
+    },
+    {
+     "do": "click",
+     "target": "#btn-4"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-5"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#chip-red"
+    },
+    {
+     "do": "click",
+     "target": "#label-0"
+    },
+    {
+     "do": "click",
+     "target": "#chip-blue"
+    },
+    {
+     "do": "click",
+     "target": "#label-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-0"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-1"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-2"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-3"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-4"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-5"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    }
+   ],
+   "scene": {
+    "trayLabels": "tray 1: blank, tray 2: blank",
+    "trays": "tray 1 holds nothing | tray 2 holds nothing",
+    "onTable": "red round button with 2 holes; blue round button with 2 holes; blue round button with 2 holes; red round button with 2 holes; blue round button with 2 holes; red round button with 2 holes",
+    "rulesUsedUp": "none"
+   },
+   "proofScene": {
+    "trayLabels": "tray 1: red, tray 2: blue",
+    "trays": "tray 1 holds red round button with 2 holes; red round button with 2 holes; red round button with 2 holes | tray 2 holds blue round button with 2 holes; blue round button with 2 holes; blue round button with 2 holes",
+    "onTable": "nothing",
+    "rulesUsedUp": "none"
+   },
+   "missScene": {
+    "trayLabels": "tray 1: red, tray 2: blue",
+    "trays": "tray 1 holds red round button with 2 holes; red round button with 2 holes; blue round button with 2 holes; red round button with 2 holes | tray 2 holds blue round button with 2 holes; blue round button with 2 holes",
+    "onTable": "nothing",
+    "rulesUsedUp": "none"
+   }
+  },
+  {
+   "params": {
+    "buttons": [
+     "red-round-2",
+     "blue-square-2",
+     "red-square-2",
+     "blue-round-2",
+     "red-round-2",
+     "blue-square-2",
+     "red-square-2",
+     "blue-round-2"
+    ],
+    "used": [
+     "colour"
+    ]
+   },
+   "ask": "Sort these buttons a new way. Colour is used up.",
+   "goal": "Trays labelled round and square; every button in the tray of its shape.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#chip-round"
+    },
+    {
+     "do": "click",
+     "target": "#label-0"
+    },
+    {
+     "do": "click",
+     "target": "#chip-square"
+    },
+    {
+     "do": "click",
+     "target": "#label-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-0"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-1"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-2"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-3"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-4"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-5"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-6"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-7"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#chip-round"
+    },
+    {
+     "do": "click",
+     "target": "#label-0"
+    },
+    {
+     "do": "click",
+     "target": "#chip-square"
+    },
+    {
+     "do": "click",
+     "target": "#label-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-0"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-1"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-2"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-3"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-4"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-5"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-6"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-7"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    }
+   ],
+   "scene": {
+    "trayLabels": "tray 1: blank, tray 2: blank",
+    "trays": "tray 1 holds nothing | tray 2 holds nothing",
+    "onTable": "red round button with 2 holes; blue square button with 2 holes; red square button with 2 holes; blue round button with 2 holes; red round button with 2 holes; blue square button with 2 holes; red square button with 2 holes; blue round button with 2 holes",
+    "rulesUsedUp": "colour"
+   },
+   "proofScene": {
+    "trayLabels": "tray 1: round, tray 2: square",
+    "trays": "tray 1 holds red round button with 2 holes; blue round button with 2 holes; red round button with 2 holes; blue round button with 2 holes | tray 2 holds blue square button with 2 holes; red square button with 2 holes; blue square button with 2 holes; red square button with 2 holes",
+    "onTable": "nothing",
+    "rulesUsedUp": "colour"
+   },
+   "missScene": {
+    "trayLabels": "tray 1: round, tray 2: square",
+    "trays": "tray 1 holds red round button with 2 holes; red square button with 2 holes; red round button with 2 holes; red square button with 2 holes | tray 2 holds blue square button with 2 holes; blue round button with 2 holes; blue square button with 2 holes; blue round button with 2 holes",
+    "onTable": "nothing",
+    "rulesUsedUp": "colour"
+   }
+  },
+  {
+   "params": {
+    "buttons": [
+     "red-round-2",
+     "blue-square-4",
+     "red-square-4",
+     "blue-round-2",
+     "blue-round-4",
+     "red-square-2",
+     "red-round-4",
+     "blue-square-2"
+    ],
+    "used": [
+     "colour",
+     "shape"
+    ]
+   },
+   "ask": "Sort these buttons a third way. Colour and shape are used up.",
+   "goal": "Trays labelled 2 holes and 4 holes; every button in the tray of its holes.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#chip-holes2"
+    },
+    {
+     "do": "click",
+     "target": "#label-0"
+    },
+    {
+     "do": "click",
+     "target": "#chip-holes4"
+    },
+    {
+     "do": "click",
+     "target": "#label-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-0"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-1"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-2"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-3"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-4"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-5"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-6"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-7"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#chip-holes2"
+    },
+    {
+     "do": "click",
+     "target": "#label-0"
+    },
+    {
+     "do": "click",
+     "target": "#chip-holes4"
+    },
+    {
+     "do": "click",
+     "target": "#label-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-0"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-1"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-2"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-3"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-4"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-5"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-6"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-7"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    }
+   ],
+   "scene": {
+    "trayLabels": "tray 1: blank, tray 2: blank",
+    "trays": "tray 1 holds nothing | tray 2 holds nothing",
+    "onTable": "red round button with 2 holes; blue square button with 4 holes; red square button with 4 holes; blue round button with 2 holes; blue round button with 4 holes; red square button with 2 holes; red round button with 4 holes; blue square button with 2 holes",
+    "rulesUsedUp": "colour, shape"
+   },
+   "proofScene": {
+    "trayLabels": "tray 1: 2 holes, tray 2: 4 holes",
+    "trays": "tray 1 holds red round button with 2 holes; blue round button with 2 holes; red square button with 2 holes; blue square button with 2 holes | tray 2 holds blue square button with 4 holes; red square button with 4 holes; blue round button with 4 holes; red round button with 4 holes",
+    "onTable": "nothing",
+    "rulesUsedUp": "colour, shape"
+   },
+   "missScene": {
+    "trayLabels": "tray 1: 2 holes, tray 2: 4 holes",
+    "trays": "tray 1 holds red round button with 2 holes; blue round button with 2 holes; red square button with 2 holes; red round button with 4 holes; blue square button with 2 holes | tray 2 holds blue square button with 4 holes; red square button with 4 holes; blue round button with 4 holes",
+    "onTable": "nothing",
+    "rulesUsedUp": "colour, shape"
+   }
+  },
+  {
+   "params": {
+    "buttons": [
+     "red-round-2",
+     "blue-round-2",
+     "green-round-2",
+     "red-round-2",
+     "blue-round-2",
+     "red-round-2",
+     "blue-round-2"
+    ],
+    "labels": [
+     "red",
+     "blue"
+    ]
+   },
+   "ask": "The trays already have labels. Sort the buttons.",
+   "goal": "Red buttons in the red tray, blue in the blue tray, the green button left on the table.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#btn-0"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-1"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-3"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-4"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-5"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-6"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#btn-0"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-1"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-2"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-3"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-4"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-5"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-6"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    }
+   ],
+   "scene": {
+    "trayLabels": "tray 1: red, tray 2: blue",
+    "trays": "tray 1 holds nothing | tray 2 holds nothing",
+    "onTable": "red round button with 2 holes; blue round button with 2 holes; green round button with 2 holes; red round button with 2 holes; blue round button with 2 holes; red round button with 2 holes; blue round button with 2 holes",
+    "rulesUsedUp": "none"
+   },
+   "proofScene": {
+    "trayLabels": "tray 1: red, tray 2: blue",
+    "trays": "tray 1 holds red round button with 2 holes; red round button with 2 holes; red round button with 2 holes | tray 2 holds blue round button with 2 holes; blue round button with 2 holes; blue round button with 2 holes",
+    "onTable": "green round button with 2 holes",
+    "rulesUsedUp": "none"
+   },
+   "missScene": {
+    "trayLabels": "tray 1: red, tray 2: blue",
+    "trays": "tray 1 holds red round button with 2 holes; green round button with 2 holes; red round button with 2 holes; red round button with 2 holes | tray 2 holds blue round button with 2 holes; blue round button with 2 holes; blue round button with 2 holes",
+    "onTable": "nothing",
+    "rulesUsedUp": "none"
+   }
+  },
+  {
+   "params": {
+    "buttons": [
+     "red-round-2",
+     "green-square-2",
+     "blue-square-2",
+     "green-round-2",
+     "red-square-2",
+     "blue-round-2",
+     "green-round-2",
+     "red-round-2",
+     "blue-square-2"
+    ],
+    "trays": 3,
+    "used": [
+     "shape"
+    ]
+   },
+   "ask": "Make labels for three trays and sort the buttons. Shape is used up.",
+   "goal": "Trays labelled red, blue and green; every button in the tray of its colour.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#chip-red"
+    },
+    {
+     "do": "click",
+     "target": "#label-0"
+    },
+    {
+     "do": "click",
+     "target": "#chip-blue"
+    },
+    {
+     "do": "click",
+     "target": "#label-1"
+    },
+    {
+     "do": "click",
+     "target": "#chip-green"
+    },
+    {
+     "do": "click",
+     "target": "#label-2",
+     "shot": "labels"
+    },
+    {
+     "do": "click",
+     "target": "#btn-0"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-1"
+    },
+    {
+     "do": "click",
+     "target": "#tray-2"
+    },
+    {
+     "do": "click",
+     "target": "#btn-2"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-3"
+    },
+    {
+     "do": "click",
+     "target": "#tray-2"
+    },
+    {
+     "do": "click",
+     "target": "#btn-4"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-5"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-6"
+    },
+    {
+     "do": "click",
+     "target": "#tray-2"
+    },
+    {
+     "do": "click",
+     "target": "#btn-7"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-8"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#chip-red"
+    },
+    {
+     "do": "click",
+     "target": "#label-0"
+    },
+    {
+     "do": "click",
+     "target": "#chip-blue"
+    },
+    {
+     "do": "click",
+     "target": "#label-1"
+    },
+    {
+     "do": "click",
+     "target": "#chip-square"
+    },
+    {
+     "do": "click",
+     "target": "#label-2"
+    },
+    {
+     "do": "click",
+     "target": "#btn-0"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-1"
+    },
+    {
+     "do": "click",
+     "target": "#tray-2"
+    },
+    {
+     "do": "click",
+     "target": "#btn-2"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-3"
+    },
+    {
+     "do": "click",
+     "target": "#tray-2"
+    },
+    {
+     "do": "click",
+     "target": "#btn-4"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-5"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    },
+    {
+     "do": "click",
+     "target": "#btn-6"
+    },
+    {
+     "do": "click",
+     "target": "#tray-2"
+    },
+    {
+     "do": "click",
+     "target": "#btn-7"
+    },
+    {
+     "do": "click",
+     "target": "#tray-0"
+    },
+    {
+     "do": "click",
+     "target": "#btn-8"
+    },
+    {
+     "do": "click",
+     "target": "#tray-1"
+    }
+   ],
+   "scene": {
+    "trayLabels": "tray 1: blank, tray 2: blank, tray 3: blank",
+    "trays": "tray 1 holds nothing | tray 2 holds nothing | tray 3 holds nothing",
+    "onTable": "red round button with 2 holes; green square button with 2 holes; blue square button with 2 holes; green round button with 2 holes; red square button with 2 holes; blue round button with 2 holes; green round button with 2 holes; red round button with 2 holes; blue square button with 2 holes",
+    "rulesUsedUp": "shape"
+   },
+   "proofScene": {
+    "trayLabels": "tray 1: red, tray 2: blue, tray 3: green",
+    "trays": "tray 1 holds red round button with 2 holes; red square button with 2 holes; red round button with 2 holes | tray 2 holds blue square button with 2 holes; blue round button with 2 holes; blue square button with 2 holes | tray 3 holds green square button with 2 holes; green round button with 2 holes; green round button with 2 holes",
+    "onTable": "nothing",
+    "rulesUsedUp": "shape"
+   },
+   "missScene": {
+    "trayLabels": "tray 1: red, tray 2: blue, tray 3: blank",
+    "trays": "tray 1 holds red round button with 2 holes; red square button with 2 holes; red round button with 2 holes | tray 2 holds blue square button with 2 holes; blue round button with 2 holes; blue square button with 2 holes | tray 3 holds green square button with 2 holes; green round button with 2 holes; green round button with 2 holes",
+    "onTable": "nothing",
+    "rulesUsedUp": "shape"
+   }
+  }
+ ]
+}

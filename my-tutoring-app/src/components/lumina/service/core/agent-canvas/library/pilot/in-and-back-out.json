@@ -1,0 +1,551 @@
+{
+ "id": "in-and-back-out",
+ "title": "In and Back Out",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "predict",
+   "experiment"
+  ],
+  "mechanism": "taking away undoes adding",
+  "summary": "The learner predicts how many bears will be outside a cave, then sends bears in or brings them out and makes the move that undoes a written number sentence, which shows addition and subtraction as inverse operations within 10."
+ },
+ "request": {
+  "topic": "Addition and subtraction undo each other",
+  "grade": "kindergarten",
+  "objective": "Predict and act out a move of bears into or out of a cave and the move that undoes it, and see that the two number sentences use the same three numbers. (OPS001-02-G)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Bears outside a cave and bears inside it, where they cannot be seen; a sign says how many live here. For each move\n  // the child first sets the dial to how many bears will be outside after it, then taps bears outside to send them in\n  // or taps the cave to bring one out, then ends the move. Each ended move is written on the slate as a number sentence.\n  // params.outside, params.inside: the bears at the start. params.moves: the moves this problem has, [{ dir: 'in' | 'out', n }]\n  // (only their number is shown to the child; their direction and size are what the ask names).\n  // params.slate: sentences already on the slate when the problem starts.\n  // Nothing shows whether a prediction or move is right: the lesson's Check does that.\n  const outside0 = Math.max(0, Math.min(10, Number(params.outside) || 3));\n  const inside0 = Math.max(0, Math.min(10, Number(params.inside) || 0));\n  const total = outside0 + inside0;\n  const moves = Array.isArray(params.moves) && params.moves.length ? params.moves : [{ dir: 'out', n: 2 }, { dir: 'in', n: 2 }];\n  const given = Array.isArray(params.slate) ? params.slate : [];\n\n  const [done, setDone] = useState([]); // [{ dir, n, dial, before, after }]\n  const [dial, setDial] = useState(null);\n  const [net, setNet] = useState(0); // bears moved in this move: + out of the cave, - into it\n\n  const base = done.length ? done[done.length - 1].after : outside0;\n  const outside = base + net;\n  const inside = total - outside;\n  const finished = done.length >= moves.length;\n\n  const goalMet = done.length === moves.length && moves.every((m, k) => {\n    const d = done[k];\n    return d && d.dir === m.dir && d.n === Number(m.n) && d.dial === d.after;\n  });\n\n  useEffect(() => {\n    if (moves.length === 1) {\n      const m = moves[0], n = Number(m.n);\n      const after = m.dir === 'out' ? outside0 + n : outside0 - n;\n      const again = m.dir === 'out' ? outside0 - n : outside0 + n;\n      const rules = [{ says: n, because: 'said how many bears move, not how many are outside' }];\n      if (again >= 0 && again !== after && again !== n) rules.push({ says: again, because: 'did the slate sentence again instead of undoing it' });\n      lumina.answer(after, rules);\n    }\n  }, []);\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      bearsOutside: outside,\n      signOnCave: `${total} bears live here`,\n      slate: [...given, ...done.map(d => `${d.before} ${d.dir === 'out' ? '+' : '-'} ${d.n} = ${d.after}`)].join(' | ') || 'empty',\n      dialSetTo: dial === null ? 'not set' : dial,\n      moveInProgress: net === 0 ? 'none' : `${Math.abs(net)} bear(s) ${net > 0 ? 'came out' : 'went in'} so far`,\n      movesLeft: moves.length - done.length,\n    });\n  }, [done, dial, net, goalMet]);\n\n  const canMove = !finished && dial !== null;\n  const sendIn = () => { if (canMove && outside > 0) setNet(v => v - 1); };\n  const bringOut = () => { if (canMove && inside > 0) setNet(v => v + 1); };\n  const endMove = () => {\n    if (net === 0 || dial === null) return;\n    setDone(d => [...d, { dir: net > 0 ? 'out' : 'in', n: Math.abs(net), dial, before: base, after: outside }]);\n    setNet(0);\n    setDial(null);\n  };\n\n  const W = 680, H = 440;\n  const bearPos = k => ({ x: 62 + (k % 5) * 66, y: 74 + Math.floor(k / 5) * 70 });\n  const CAVE = { x: 440, y: 40, w: 210, h: 170 };\n  const DY = 262, SLATE = { x: 20, y: 316, w: 500, h: 112 };\n  const lines = [...given.map(t => ({ t, given: true })), ...done.map(d => ({ t: `${d.before} ${d.dir === 'out' ? '+' : '-'} ${d.n} = ${d.after}`, given: false }))];\n  const dialLocked = net !== 0 || finished;\n\n  return (\n    <Panel title=\"Bear Cave\" caption=\"Set the dial first. Tap a bear to send it in, tap the cave to bring one out, then end the move.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        <rect x=\"20\" y=\"30\" width=\"400\" height=\"190\" rx=\"14\" fill=\"#14532d\" opacity=\"0.7\" />\n        <path d={`M ${CAVE.x} ${CAVE.y + CAVE.h} Q ${CAVE.x} ${CAVE.y} ${CAVE.x + CAVE.w / 2} ${CAVE.y} Q ${CAVE.x + CAVE.w} ${CAVE.y} ${CAVE.x + CAVE.w} ${CAVE.y + CAVE.h} Z`} fill=\"#57534e\" stroke=\"#78716c\" strokeWidth=\"3\" />\n        <g id=\"cave\" onClick={bringOut} style={{ cursor: canMove && inside > 0 ? 'pointer' : 'default' }}>\n          <path d={`M ${CAVE.x + 45} ${CAVE.y + CAVE.h} Q ${CAVE.x + 45} ${CAVE.y + 60} ${CAVE.x + CAVE.w / 2} ${CAVE.y + 60} Q ${CAVE.x + CAVE.w - 45} ${CAVE.y + 60} ${CAVE.x + CAVE.w - 45} ${CAVE.y + CAVE.h} Z`} fill=\"#0c0a09\" />\n        </g>\n        <rect x={CAVE.x + 35} y={CAVE.y - 30} width={CAVE.w - 70} height=\"34\" rx=\"6\" fill=\"#92400e\" stroke=\"#b45309\" strokeWidth=\"2\" />\n        <text x={CAVE.x + CAVE.w / 2} y={CAVE.y - 12} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"17\" fill=\"#fef3c7\">{total} bears live here</text>\n        {Array.from({ length: outside }, (_, k) => {\n          const p = bearPos(k);\n          return <g key={k} id={'bear-' + k} onClick={sendIn} style={{ cursor: canMove ? 'pointer' : 'default' }}>\n            <circle cx={p.x} cy={p.y} r=\"27\" fill=\"transparent\" />\n            <text x={p.x} y={p.y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"40\">🐻</text>\n          </g>;\n        })}\n        {!finished && <text x=\"20\" y={DY - 30} fontSize=\"16\" fill=\"#cbd5e1\">Bears outside after this move:</text>}\n        {Array.from({ length: 11 }, (_, v) => {\n          const x = 20 + v * 58, on = dial === v, show = !finished;\n          if (!show) return null;\n          return <g key={v} id={'dial-' + v} onClick={() => { if (!dialLocked) setDial(v); }} style={{ cursor: dialLocked ? 'default' : 'pointer' }} opacity={dialLocked && !on ? 0.35 : 1}>\n            <rect x={x} y={DY - 16} width=\"50\" height=\"48\" rx=\"10\" fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />\n            <text x={x + 25} y={DY + 9} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"22\" fill=\"#e2e8f0\">{v}</text>\n          </g>;\n        })}\n        <rect x={SLATE.x} y={SLATE.y} width={SLATE.w} height={SLATE.h} rx=\"10\" fill=\"#1f3b2d\" stroke=\"#a16207\" strokeWidth=\"5\" />\n        {lines.map((l, k) => <text key={k} x={SLATE.x + 24} y={SLATE.y + 32 + k * 32} fontSize=\"24\" fill={l.given ? '#cbd5e1' : '#f8fafc'} fontFamily=\"Comic Sans MS, cursive\">{l.t}</text>)}\n        {!finished && <g id=\"end-move\" onClick={endMove} style={{ cursor: net !== 0 ? 'pointer' : 'default' }} opacity={net !== 0 ? 1 : 0.35}>\n          <rect x=\"540\" y={SLATE.y + 28} width=\"120\" height=\"56\" rx=\"12\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          <text x=\"600\" y={SLATE.y + 57} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"18\" fill=\"#e2e8f0\">End move</text>\n        </g>}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "outside": 3,
+    "inside": 2,
+    "moves": [
+     {
+      "dir": "out",
+      "n": 2
+     },
+     {
+      "dir": "in",
+      "n": 2
+     }
+    ]
+   },
+   "ask": "2 bears come out. Then the same 2 go back in. Set the dial each time.",
+   "goal": "Dial 5 then 2 bears out; dial 3 then the same 2 bears in.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#dial-5"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#end-move"
+    },
+    {
+     "do": "click",
+     "target": "#dial-3",
+     "shot": "second-dial"
+    },
+    {
+     "do": "click",
+     "target": "#bear-0"
+    },
+    {
+     "do": "click",
+     "target": "#bear-0"
+    },
+    {
+     "do": "click",
+     "target": "#end-move"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#dial-5"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#end-move"
+    },
+    {
+     "do": "click",
+     "target": "#dial-2"
+    },
+    {
+     "do": "click",
+     "target": "#bear-0"
+    },
+    {
+     "do": "click",
+     "target": "#bear-0"
+    },
+    {
+     "do": "click",
+     "target": "#end-move"
+    }
+   ],
+   "scene": {
+    "bearsOutside": 3,
+    "signOnCave": "5 bears live here",
+    "slate": "empty",
+    "dialSetTo": "not set",
+    "moveInProgress": "none",
+    "movesLeft": 2
+   },
+   "proofScene": {
+    "bearsOutside": 3,
+    "signOnCave": "5 bears live here",
+    "slate": "3 + 2 = 5 | 5 - 2 = 3",
+    "dialSetTo": "not set",
+    "moveInProgress": "none",
+    "movesLeft": 0
+   },
+   "missScene": {
+    "bearsOutside": 3,
+    "signOnCave": "5 bears live here",
+    "slate": "3 + 2 = 5 | 5 - 2 = 3",
+    "dialSetTo": "not set",
+    "moveInProgress": "none",
+    "movesLeft": 0
+   }
+  },
+  {
+   "params": {
+    "outside": 5,
+    "inside": 0,
+    "moves": [
+     {
+      "dir": "in",
+      "n": 2
+     },
+     {
+      "dir": "out",
+      "n": 2
+     }
+    ]
+   },
+   "ask": "2 bears go in the cave. Then the same 2 come back out. Set the dial each time.",
+   "goal": "Dial 3 then 2 bears in; dial 5 then the same 2 bears out.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#dial-3"
+    },
+    {
+     "do": "click",
+     "target": "#bear-0"
+    },
+    {
+     "do": "click",
+     "target": "#bear-0"
+    },
+    {
+     "do": "click",
+     "target": "#end-move"
+    },
+    {
+     "do": "click",
+     "target": "#dial-5"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#end-move"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#dial-3"
+    },
+    {
+     "do": "click",
+     "target": "#bear-0"
+    },
+    {
+     "do": "click",
+     "target": "#bear-0"
+    },
+    {
+     "do": "click",
+     "target": "#end-move"
+    },
+    {
+     "do": "click",
+     "target": "#dial-2"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#end-move"
+    }
+   ],
+   "scene": {
+    "bearsOutside": 5,
+    "signOnCave": "5 bears live here",
+    "slate": "empty",
+    "dialSetTo": "not set",
+    "moveInProgress": "none",
+    "movesLeft": 2
+   },
+   "proofScene": {
+    "bearsOutside": 5,
+    "signOnCave": "5 bears live here",
+    "slate": "5 - 2 = 3 | 3 + 2 = 5",
+    "dialSetTo": "not set",
+    "moveInProgress": "none",
+    "movesLeft": 0
+   },
+   "missScene": {
+    "bearsOutside": 5,
+    "signOnCave": "5 bears live here",
+    "slate": "5 - 2 = 3 | 3 + 2 = 5",
+    "dialSetTo": "not set",
+    "moveInProgress": "none",
+    "movesLeft": 0
+   }
+  },
+  {
+   "params": {
+    "outside": 5,
+    "inside": 0,
+    "moves": [
+     {
+      "dir": "in",
+      "n": 1
+     }
+    ],
+    "slate": [
+     "4 + 1 = 5"
+    ]
+   },
+   "ask": "The slate says what just happened. Make the move that undoes it, and set the dial first.",
+   "goal": "Dial 4, then 1 bear goes into the cave.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#dial-4"
+    },
+    {
+     "do": "click",
+     "target": "#bear-0"
+    },
+    {
+     "do": "click",
+     "target": "#end-move"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#dial-1"
+    },
+    {
+     "do": "click",
+     "target": "#bear-0"
+    },
+    {
+     "do": "click",
+     "target": "#end-move"
+    }
+   ],
+   "scene": {
+    "bearsOutside": 5,
+    "signOnCave": "5 bears live here",
+    "slate": "4 + 1 = 5",
+    "dialSetTo": "not set",
+    "moveInProgress": "none",
+    "movesLeft": 1
+   },
+   "proofScene": {
+    "bearsOutside": 4,
+    "signOnCave": "5 bears live here",
+    "slate": "4 + 1 = 5 | 5 - 1 = 4",
+    "dialSetTo": "not set",
+    "moveInProgress": "none",
+    "movesLeft": 0
+   },
+   "missScene": {
+    "bearsOutside": 4,
+    "signOnCave": "5 bears live here",
+    "slate": "4 + 1 = 5 | 5 - 1 = 4",
+    "dialSetTo": "not set",
+    "moveInProgress": "none",
+    "movesLeft": 0
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 1,
+      "because": "said how many bears move, not how many are outside"
+     },
+     {
+      "says": 6,
+      "because": "did the slate sentence again instead of undoing it"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "outside": 6,
+    "inside": 3,
+    "moves": [
+     {
+      "dir": "out",
+      "n": 3
+     },
+     {
+      "dir": "in",
+      "n": 3
+     }
+    ]
+   },
+   "ask": "3 bears come out. Then the same 3 go back in. Set the dial each time.",
+   "goal": "Dial 9 then 3 bears out; dial 6 then the same 3 bears in.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#dial-9"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#end-move"
+    },
+    {
+     "do": "click",
+     "target": "#dial-6"
+    },
+    {
+     "do": "click",
+     "target": "#bear-0"
+    },
+    {
+     "do": "click",
+     "target": "#bear-0"
+    },
+    {
+     "do": "click",
+     "target": "#bear-0"
+    },
+    {
+     "do": "click",
+     "target": "#end-move"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#dial-9"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#end-move"
+    },
+    {
+     "do": "click",
+     "target": "#dial-3"
+    },
+    {
+     "do": "click",
+     "target": "#bear-0"
+    },
+    {
+     "do": "click",
+     "target": "#bear-0"
+    },
+    {
+     "do": "click",
+     "target": "#bear-0"
+    },
+    {
+     "do": "click",
+     "target": "#end-move"
+    }
+   ],
+   "scene": {
+    "bearsOutside": 6,
+    "signOnCave": "9 bears live here",
+    "slate": "empty",
+    "dialSetTo": "not set",
+    "moveInProgress": "none",
+    "movesLeft": 2
+   },
+   "proofScene": {
+    "bearsOutside": 6,
+    "signOnCave": "9 bears live here",
+    "slate": "6 + 3 = 9 | 9 - 3 = 6",
+    "dialSetTo": "not set",
+    "moveInProgress": "none",
+    "movesLeft": 0
+   },
+   "missScene": {
+    "bearsOutside": 6,
+    "signOnCave": "9 bears live here",
+    "slate": "6 + 3 = 9 | 9 - 3 = 6",
+    "dialSetTo": "not set",
+    "moveInProgress": "none",
+    "movesLeft": 0
+   }
+  },
+  {
+   "params": {
+    "outside": 5,
+    "inside": 3,
+    "moves": [
+     {
+      "dir": "out",
+      "n": 3
+     }
+    ],
+    "slate": [
+     "8 - 3 = 5"
+    ]
+   },
+   "ask": "Undo what the slate says. Set the dial before you move any bears.",
+   "goal": "Dial 8, then 3 bears come out of the cave.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#dial-8"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#end-move"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#dial-2"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#cave"
+    },
+    {
+     "do": "click",
+     "target": "#end-move"
+    }
+   ],
+   "scene": {
+    "bearsOutside": 5,
+    "signOnCave": "8 bears live here",
+    "slate": "8 - 3 = 5",
+    "dialSetTo": "not set",
+    "moveInProgress": "none",
+    "movesLeft": 1
+   },
+   "proofScene": {
+    "bearsOutside": 8,
+    "signOnCave": "8 bears live here",
+    "slate": "8 - 3 = 5 | 5 + 3 = 8",
+    "dialSetTo": "not set",
+    "moveInProgress": "none",
+    "movesLeft": 0
+   },
+   "missScene": {
+    "bearsOutside": 8,
+    "signOnCave": "8 bears live here",
+    "slate": "8 - 3 = 5 | 5 + 3 = 8",
+    "dialSetTo": "not set",
+    "moveInProgress": "none",
+    "movesLeft": 0
+   },
+   "spoken": {
+    "answer": 8,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "said how many bears move, not how many are outside"
+     },
+     {
+      "says": 2,
+      "because": "did the slate sentence again instead of undoing it"
+     }
+    ]
+   }
+  }
+ ]
+}

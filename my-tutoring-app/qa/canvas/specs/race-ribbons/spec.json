@@ -1,0 +1,106 @@
+{
+  "id": "race-ribbons",
+  "title": "Race Ribbons",
+  "request": {
+    "topic": "Ordinal numbers: first to tenth, before and after a place",
+    "grade": "kindergarten",
+    "objective": "Name the place of each animal in a race and in a queue with ordinal numbers first to tenth, counting from where the order starts, and find the place just before and just after one. (COUNT001-04-A, -B, -D, -E, PTRN001-03-A)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-math-K-1.json entry race-ribbons",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The race rests on its finished frame: every animal has stopped past the line, the first one across furthest ahead. 'Run it again' replays the race; Check never depends on it.",
+    "In the queue every animal faces the ticket window, so the way they face says where the queue starts.",
+    "One ribbon per animal: a ribbon dropped on an animal that has one sends the old one back to the rack. A ribbon given in params (3rd on problem 4) cannot be moved.",
+    "Shown only: every problem places two or more ribbons.",
+    "Misses: 1st on the biggest animal; ribbons pinned lane by lane from the top; 1st on the left of a queue that faces right; before and after swapped round a pinned 3rd; 7th one place too far."
+  ],
+  "problems": [
+    {
+      "params": { "mode": "race", "animals": ["🐘", "🐇", "🐢"], "finish": [2, 1, 3], "ribbons": [1, 3] },
+      "ask": "Give the 1st ribbon and the 3rd ribbon to the right animals.",
+      "goal": "The rabbit has 1st and the turtle has 3rd.",
+      "proof": [
+        { "do": "drag", "target": "#ribbon-1", "to": "#animal-1" },
+        { "do": "drag", "target": "#ribbon-3", "to": "#animal-2" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#ribbon-1", "to": "#animal-0" },
+        { "do": "drag", "target": "#ribbon-3", "to": "#animal-2" }
+      ],
+      "missIs": "Gives 1st to the biggest animal."
+    },
+    {
+      "params": { "mode": "race", "animals": ["🦊", "🐻", "🐢", "🐇", "🦔"], "finish": [3, 2, 5, 1, 4], "ribbons": [1, 2, 3, 4, 5] },
+      "ask": "Five animals ran. Give every animal its ribbon.",
+      "goal": "Rabbit 1st, bear 2nd, fox 3rd, hedgehog 4th, turtle 5th.",
+      "proof": [
+        { "do": "drag", "target": "#ribbon-1", "to": "#animal-3" },
+        { "do": "drag", "target": "#ribbon-2", "to": "#animal-1" },
+        { "do": "drag", "target": "#ribbon-3", "to": "#animal-0", "shot": "three" },
+        { "do": "drag", "target": "#ribbon-4", "to": "#animal-4" },
+        { "do": "drag", "target": "#ribbon-5", "to": "#animal-2" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#ribbon-1", "to": "#animal-0" },
+        { "do": "drag", "target": "#ribbon-2", "to": "#animal-1" },
+        { "do": "drag", "target": "#ribbon-3", "to": "#animal-2" },
+        { "do": "drag", "target": "#ribbon-4", "to": "#animal-3" },
+        { "do": "drag", "target": "#ribbon-5", "to": "#animal-4" }
+      ],
+      "missIs": "Pins the ribbons lane by lane from the top."
+    },
+    {
+      "params": { "mode": "queue", "window": "right", "animals": ["🐖", "🐓", "🦆", "🐑", "🐐"], "ribbons": [1, 2, 3] },
+      "ask": "The animals are waiting for tickets. Give the 1st, 2nd and 3rd ribbons to the right animals.",
+      "goal": "Goat 1st, sheep 2nd, duck 3rd.",
+      "proof": [
+        { "do": "drag", "target": "#ribbon-1", "to": "#animal-4" },
+        { "do": "drag", "target": "#ribbon-2", "to": "#animal-3" },
+        { "do": "drag", "target": "#ribbon-3", "to": "#animal-2" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#ribbon-1", "to": "#animal-0" },
+        { "do": "drag", "target": "#ribbon-2", "to": "#animal-1" },
+        { "do": "drag", "target": "#ribbon-3", "to": "#animal-2" }
+      ],
+      "missIs": "Counts from the left whichever way the queue faces."
+    },
+    {
+      "params": { "mode": "queue", "window": "left", "animals": ["🐕", "🐈", "🐿️", "🦔", "🐇"], "ribbons": [2, 4], "pinned": { "3": 2 } },
+      "ask": "The squirrel is 3rd. Give the 2nd ribbon and the 4th ribbon to the right animals.",
+      "goal": "Cat 2nd, hedgehog 4th.",
+      "proof": [
+        { "do": "drag", "target": "#ribbon-2", "to": "#animal-1" },
+        { "do": "drag", "target": "#ribbon-4", "to": "#animal-3" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#ribbon-2", "to": "#animal-3" },
+        { "do": "drag", "target": "#ribbon-4", "to": "#animal-1" }
+      ],
+      "missIs": "Swaps just before and just after: 2nd goes behind the 3rd animal."
+    },
+    {
+      "params": { "mode": "queue", "window": "left", "animals": ["🐖", "🐓", "🦆", "🐑", "🐐", "🐕", "🐈", "🐄", "🐁", "🐇"], "ribbons": [7, 10] },
+      "ask": "Ten animals are waiting. Give the 7th ribbon and the 10th ribbon to the right animals.",
+      "goal": "Cat 7th, rabbit 10th.",
+      "proof": [
+        { "do": "drag", "target": "#ribbon-7", "to": "#animal-6" },
+        { "do": "drag", "target": "#ribbon-10", "to": "#animal-9" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#ribbon-7", "to": "#animal-7" },
+        { "do": "drag", "target": "#ribbon-10", "to": "#animal-9" }
+      ],
+      "missIs": "Loses count and pins 7th one place too far."
+    }
+  ],
+  "serves": {
+    "grades": ["K"],
+    "subject": "MATHEMATICS",
+    "action": ["order", "place"],
+    "mechanism": "place counted from where the order starts",
+    "summary": "The learner pins 1st to 10th ribbons on animals by their finishing place in a race and their place in a ticket queue that may face either way, which shows using ordinal numbers and finding the place just before and just after one."
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "id": "my-day-strip",
+  "title": "My Day",
+  "request": {
+    "topic": "Order a day: morning, day, evening, night; first, last, before and after",
+    "grade": "kindergarten",
+    "objective": "Put picture cards of a day on a strip under the sky of the right part of the day, in the order that clues with first, last, before and after give, including a day that is not the child's own. (SS004-01-A, SS004-02-C, SS004-03-C)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-social-studies-K-1.json entry my-day-strip",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The sun arc of the sketch became one sky tile over each place (dawn, day, sunset, moon), so the part of the day is read straight above the card.",
+    "Clues are picture cards with one word (first, last, before, after) between pictures; the word labels under the cards are small and the pictures carry them.",
+    "Code checks the clues and each card's part of the day, not a stored order, so any order the clues allow is right.",
+    "Problem 4 starts with cards already placed and breakfast under the moon; it can only be fixed by moving a placed card.",
+    "Shown only: the answer is an order of cards.",
+    "Misses: bed first and wake last; play just before school (before read as next to); play before lunch (habit); a gap filled without moving breakfast; Dad goes to bed last like a child.",
+    "canvas-eval 11-29: before/after clue cards 176 to 152 wide so four of them fit the stage (P3 ran 30px past each edge)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "cards": [
+          "wake",
+          "school",
+          "bed"
+        ],
+        "skies": [
+          "morning",
+          "day",
+          "night"
+        ],
+        "parts": {
+          "wake": "morning",
+          "school": "day",
+          "bed": "night"
+        }
+      },
+      "ask": "Put each card under the right sky.",
+      "goal": "Wake up under the morning sky, school under the day sky, bed under the moon.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-wake"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-school"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-bed"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-bed"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-school"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-wake"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        }
+      ],
+      "missIs": "Puts bed first and wake up last."
+    },
+    {
+      "params": {
+        "cards": [
+          "wake",
+          "breakfast",
+          "school",
+          "play",
+          "bed"
+        ],
+        "skies": [
+          "morning",
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "clues": [
+          [
+            "first",
+            "wake"
+          ],
+          [
+            "last",
+            "bed"
+          ],
+          [
+            "breakfast",
+            "before",
+            "school"
+          ],
+          [
+            "play",
+            "after",
+            "school"
+          ]
+        ]
+      },
+      "ask": "Read the clues. Put the five cards in order.",
+      "goal": "wake up, breakfast, school, play, bed.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-wake"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-breakfast"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-school"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        },
+        {
+          "do": "click",
+          "target": "#card-play"
+        },
+        {
+          "do": "click",
+          "target": "#slot-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-bed"
+        },
+        {
+          "do": "click",
+          "target": "#slot-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-wake"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-breakfast"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-play"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        },
+        {
+          "do": "click",
+          "target": "#card-school"
+        },
+        {
+          "do": "click",
+          "target": "#slot-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-bed"
+        },
+        {
+          "do": "click",
+          "target": "#slot-4"
+        }
+      ],
+      "missIs": "Puts play right next to school on the wrong side, as if after meant beside."
+    },
+    {
+      "params": {
+        "cards": [
+          "breakfast",
+          "school",
+          "lunch",
+          "play",
+          "bath"
+        ],
+        "skies": [
+          "morning",
+          "day",
+          "day",
+          "evening",
+          "night"
+        ],
+        "clues": [
+          [
+            "breakfast",
+            "before",
+            "school"
+          ],
+          [
+            "lunch",
+            "after",
+            "school"
+          ],
+          [
+            "lunch",
+            "before",
+            "play"
+          ],
+          [
+            "bath",
+            "after",
+            "play"
+          ]
+        ]
+      },
+      "ask": "Use the before and after clues to order this day.",
+      "goal": "breakfast, school, lunch, play, bath.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-breakfast"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-school"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-lunch"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        },
+        {
+          "do": "click",
+          "target": "#card-play"
+        },
+        {
+          "do": "click",
+          "target": "#slot-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-bath"
+        },
+        {
+          "do": "click",
+          "target": "#slot-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-breakfast"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-school"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-play"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        },
+        {
+          "do": "click",
+          "target": "#card-lunch"
+        },
+        {
+          "do": "click",
+          "target": "#slot-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-bath"
+        },
+        {
+          "do": "click",
+          "target": "#slot-4"
+        }
+      ],
+      "missIs": "Puts play before lunch, the way recess comes first at school."
+    },
+    {
+      "params": {
+        "cards": [
+          "breakfast",
+          "school",
+          "dinner",
+          "bed"
+        ],
+        "skies": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "parts": {
+          "breakfast": "morning",
+          "dinner": "evening",
+          "bed": "night"
+        },
+        "start": {
+          "school": 1,
+          "dinner": 2,
+          "breakfast": 3
+        }
+      },
+      "ask": "Someone made this day strip. Fix it.",
+      "goal": "breakfast, school, dinner, bed.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-breakfast"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-bed"
+        },
+        {
+          "do": "click",
+          "target": "#slot-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-bed"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        }
+      ],
+      "missIs": "Fills the empty place with bed and leaves breakfast under the moon."
+    },
+    {
+      "params": {
+        "who": "Dad",
+        "cards": [
+          "sleep",
+          "shop",
+          "dinner",
+          "work"
+        ],
+        "skies": [
+          "morning",
+          "day",
+          "evening",
+          "night"
+        ],
+        "parts": {
+          "work": "night"
+        },
+        "clues": [
+          [
+            "first",
+            "sleep"
+          ],
+          [
+            "dinner",
+            "after",
+            "shop"
+          ]
+        ]
+      },
+      "ask": "Dad works at night. Use the clues to build his day.",
+      "goal": "sleep, shop, dinner, work.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-sleep"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-shop"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-dinner"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        },
+        {
+          "do": "click",
+          "target": "#card-work"
+        },
+        {
+          "do": "click",
+          "target": "#slot-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-shop"
+        },
+        {
+          "do": "click",
+          "target": "#slot-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-dinner"
+        },
+        {
+          "do": "click",
+          "target": "#slot-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-work"
+        },
+        {
+          "do": "click",
+          "target": "#slot-2"
+        },
+        {
+          "do": "click",
+          "target": "#card-sleep"
+        },
+        {
+          "do": "click",
+          "target": "#slot-3"
+        }
+      ],
+      "missIs": "Builds Dad's day like a child's, with sleep at night, against the clue that sleep is first."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "order",
+      "place"
+    ],
+    "mechanism": "a day ordered by time and clues",
+    "summary": "The learner puts picture cards of a day (wake up, school, play, dinner, bed) on a strip under the sky of the right part of the day, in the order clues with first, last, before and after give, which shows sequencing daily routines and using before and after."
+  }
+}

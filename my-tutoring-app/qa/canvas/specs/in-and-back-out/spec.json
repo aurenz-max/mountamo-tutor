@@ -1,0 +1,421 @@
+{
+  "id": "in-and-back-out",
+  "title": "In and Back Out",
+  "request": {
+    "topic": "Addition and subtraction undo each other",
+    "grade": "kindergarten",
+    "objective": "Predict and act out a move of bears into or out of a cave and the move that undoes it, and see that the two number sentences use the same three numbers. (OPS001-02-G)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-math-K-1.json entry in-and-back-out",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Prediction comes first: the bears cannot be moved until the dial is set, and the dial locks once a bear moves.",
+    "The cave never opens to show the bears inside; the sign gives the total. The slate writes each ended move as a number sentence, after the prediction is locked.",
+    "Bears come out of the cave by tapping it and go in by tapping a bear: each tap is one bear, so the child makes the move one bear at a time.",
+    "Problems with one move are said or shown: the answer is the bears outside after the move; the wrong rules are saying the number that moves and doing the slate sentence again.",
+    "Misses: predicts the number that moved; predicts the change instead of what is left; predicts the slate sentence run again.",
+    "canvas-eval 11-29: the dial label hides with the dial once the last move is ended (it named a control that was gone).",
+    "canvas-eval 11-29: asks 1, 2 and 4 cut to 16-18 words (K budget 18): \"Set the dial each time\" in place of \"before each move\"."
+  ],
+  "problems": [
+    {
+      "params": {
+        "outside": 3,
+        "inside": 2,
+        "moves": [
+          {
+            "dir": "out",
+            "n": 2
+          },
+          {
+            "dir": "in",
+            "n": 2
+          }
+        ]
+      },
+      "ask": "2 bears come out. Then the same 2 go back in. Set the dial each time.",
+      "goal": "Dial 5 then 2 bears out; dial 3 then the same 2 bears in.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#dial-5"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#end-move"
+        },
+        {
+          "do": "click",
+          "target": "#dial-3",
+          "shot": "second-dial"
+        },
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "click",
+          "target": "#end-move"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#dial-5"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#end-move"
+        },
+        {
+          "do": "click",
+          "target": "#dial-2"
+        },
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "click",
+          "target": "#end-move"
+        }
+      ],
+      "missIs": "After 3 + 2 = 5, predicts that taking 2 away leaves 2."
+    },
+    {
+      "params": {
+        "outside": 5,
+        "inside": 0,
+        "moves": [
+          {
+            "dir": "in",
+            "n": 2
+          },
+          {
+            "dir": "out",
+            "n": 2
+          }
+        ]
+      },
+      "ask": "2 bears go in the cave. Then the same 2 come back out. Set the dial each time.",
+      "goal": "Dial 3 then 2 bears in; dial 5 then the same 2 bears out.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#dial-3"
+        },
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "click",
+          "target": "#end-move"
+        },
+        {
+          "do": "click",
+          "target": "#dial-5"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#end-move"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#dial-3"
+        },
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "click",
+          "target": "#end-move"
+        },
+        {
+          "do": "click",
+          "target": "#dial-2"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#end-move"
+        }
+      ],
+      "missIs": "Predicts the 2 that came back instead of everyone outside."
+    },
+    {
+      "params": {
+        "outside": 5,
+        "inside": 0,
+        "moves": [
+          {
+            "dir": "in",
+            "n": 1
+          }
+        ],
+        "slate": [
+          "4 + 1 = 5"
+        ]
+      },
+      "ask": "The slate says what just happened. Make the move that undoes it, and set the dial first.",
+      "goal": "Dial 4, then 1 bear goes into the cave.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#dial-4"
+        },
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "click",
+          "target": "#end-move"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#dial-1"
+        },
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "click",
+          "target": "#end-move"
+        }
+      ],
+      "missIs": "Predicts the 1 bear that moves."
+    },
+    {
+      "params": {
+        "outside": 6,
+        "inside": 3,
+        "moves": [
+          {
+            "dir": "out",
+            "n": 3
+          },
+          {
+            "dir": "in",
+            "n": 3
+          }
+        ]
+      },
+      "ask": "3 bears come out. Then the same 3 go back in. Set the dial each time.",
+      "goal": "Dial 9 then 3 bears out; dial 6 then the same 3 bears in.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#dial-9"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#end-move"
+        },
+        {
+          "do": "click",
+          "target": "#dial-6"
+        },
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "click",
+          "target": "#end-move"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#dial-9"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#end-move"
+        },
+        {
+          "do": "click",
+          "target": "#dial-3"
+        },
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "click",
+          "target": "#end-move"
+        }
+      ],
+      "missIs": "Predicts the 3 that went in instead of the 6 left."
+    },
+    {
+      "params": {
+        "outside": 5,
+        "inside": 3,
+        "moves": [
+          {
+            "dir": "out",
+            "n": 3
+          }
+        ],
+        "slate": [
+          "8 - 3 = 5"
+        ]
+      },
+      "ask": "Undo what the slate says. Set the dial before you move any bears.",
+      "goal": "Dial 8, then 3 bears come out of the cave.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#dial-8"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#end-move"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#dial-2"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#cave"
+        },
+        {
+          "do": "click",
+          "target": "#end-move"
+        }
+      ],
+      "missIs": "Takes 3 away again and predicts 2."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "predict",
+      "experiment"
+    ],
+    "mechanism": "taking away undoes adding",
+    "summary": "The learner predicts how many bears will be outside a cave, then sends bears in or brings them out and makes the move that undoes a written number sentence, which shows addition and subtraction as inverse operations within 10."
+  }
+}

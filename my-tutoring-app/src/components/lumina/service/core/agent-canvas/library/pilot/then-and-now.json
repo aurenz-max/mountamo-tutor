@@ -1,0 +1,606 @@
+{
+ "id": "then-and-now",
+ "title": "Then and Now",
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "sort",
+   "place"
+  ],
+  "mechanism": "old and new things that do one job",
+  "summary": "The learner puts things in a long-ago scene, a today scene or a shelf for both, and lines up each old thing with the new thing that does the same job (candle and light bulb, horse and car), which shows comparing daily life long ago and today and what changed and stayed the same."
+ },
+ "request": {
+  "topic": "Then and now: things that changed and things that stayed the same",
+  "grade": "kindergarten",
+  "objective": "Put things in a long-ago scene, a today scene or a shelf for both, and pair each old thing with the new thing that does the same job, which shows how daily life changed and what stayed the same. (SS004-02-D, SS004-04-B)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Two scenes, long ago on the left and today on the right, each with a column of places, and a shelf between them\n  // for things people have both then and now. Each row across is one job (light, getting about...), drawn only as a\n  // dashed line joining the two places. The child taps a card, then a place (or the tray to take it back).\n  // params.cards: card keys. params.pairs: [old, new] cards that do the same job and must share a row.\n  // params.start: { card: 'old-0' | 'new-1' | 'both-0' } cards already placed. params.rows: places per scene (2-3).\n  // Nothing shows whether a card is in the right place: the lesson's Check does that.\n  const CARD = {\n    candle: { e: '🕯️', w: 'candle', era: 'old' }, lamp: { e: '💡', w: 'light bulb', era: 'new' },\n    horse: { e: '🐎', w: 'horse', era: 'old' }, car: { e: '🚗', w: 'car', era: 'new' },\n    oillamp: { e: '🪔', w: 'oil lamp', era: 'old' },\n    bread: { e: '🍞', w: 'bread', era: 'both' }, shoes: { e: '👞', w: 'shoes', era: 'both' }, apple: { e: '🍎', w: 'apple', era: 'both' },\n    phone: { e: '📱', w: 'phone', era: 'new' }, quill: { e: '🪶', w: 'feather pen', era: 'old' }, computer: { e: '💻', w: 'computer', era: 'new' },\n    ship: { e: '⛵', w: 'sail boat', era: 'old' }, plane: { e: '✈️', w: 'plane', era: 'new' },\n  };\n  const cards = (Array.isArray(params.cards) && params.cards.length ? params.cards : ['candle', 'lamp', 'horse', 'car']).filter(c => CARD[c]).slice(0, 7);\n  const pairs = Array.isArray(params.pairs) ? params.pairs.filter(p => Array.isArray(p) && CARD[p[0]] && CARD[p[1]]) : [];\n  const start = params.start && typeof params.start === 'object' ? params.start : {};\n  const R = Math.max(2, Math.min(3, Number(params.rows) || 3));\n  const SHELF = 2;\n\n  const [place, setPlace] = useState(() => { const p = {}; for (const c of cards) p[c] = start[c] || null; return p; });\n  const [pick, setPick] = useState(null);\n\n  const sideOf = s => (s ? s.split('-')[0] : null);\n  const rowOf = s => (s ? Number(s.split('-')[1]) : -1);\n  const goalMet = cards.every(c => place[c] && sideOf(place[c]) === CARD[c].era)\n    && pairs.every(([a, b]) => rowOf(place[a]) === rowOf(place[b]));\n\n  const cardAt = s => cards.find(c => place[c] === s) || null;\n  useEffect(() => {\n    lumina.goal(goalMet);\n    const col = side => Array.from({ length: R }, (_, k) => { const c = cardAt(side + '-' + k); return `row ${k + 1}: ${c ? CARD[c].w : 'empty'}`; }).join(', ');\n    lumina.scene({\n      longAgoScene: col('old'),\n      todayScene: col('new'),\n      bothShelf: Array.from({ length: SHELF }, (_, k) => cardAt('both-' + k)).filter(Boolean).map(c => CARD[c].w).join(', ') || 'empty',\n      inTray: cards.filter(c => !place[c]).map(c => CARD[c].w).join(', ') || 'nothing',\n    });\n  }, [place, goalMet]);\n\n  const tapCard = c => setPick(p => (p === c ? null : c));\n  const tapSpot = s => {\n    if (!pick) { const c = cardAt(s); if (c) setPick(c); return; }\n    setPlace(P => { const Q = { ...P }, here = cards.find(c => P[c] === s); if (here && here !== pick) Q[here] = P[pick]; Q[pick] = s; return Q; });\n    setPick(null);\n  };\n  const tapTray = () => { if (pick) { setPlace(P => ({ ...P, [pick]: null })); setPick(null); } };\n\n  const W = 680, TOP = 16, ROWH = 104, SCENE_H = 52 + R * ROWH;\n  const OLD_X = 20, NEW_X = 440, SCENE_W = 220, SHELF_X = 270, SHELF_W = 140;\n  const SPOT_W = 104, SPOT_H = 92;\n  const spotXY = s => {\n    const side = sideOf(s), k = rowOf(s);\n    if (side === 'both') return { x: SHELF_X + SHELF_W / 2, y: TOP + 74 + k * (ROWH + 20) + SPOT_H / 2 + 30 };\n    const x0 = side === 'old' ? OLD_X : NEW_X;\n    return { x: x0 + SCENE_W / 2, y: TOP + 52 + k * ROWH + SPOT_H / 2 };\n  };\n  const TRAY_Y = TOP + SCENE_H + 18, TRAY_H = 118;\n  const H = TRAY_Y + TRAY_H + 14;\n  const tray = cards.filter(c => !place[c]);\n  const trayX = j => W / 2 + (j - (tray.length - 1) / 2) * Math.min(96, 620 / Math.max(1, tray.length));\n\n  const face = (c, x, y, w, h) => {\n    const on = pick === c;\n    return <g key={c} id={'card-' + c} onClick={e => { e.stopPropagation(); place[c] ? tapSpot(place[c]) : tapCard(c); }} style={{ cursor: 'pointer' }}>\n      <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx=\"12\" fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />\n      <text x={x} y={y - 10} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"36\" style={{ pointerEvents: 'none' }}>{CARD[c].e}</text>\n      <text x={x} y={y + 30} textAnchor=\"middle\" fontSize=\"14\" fill=\"#cbd5e1\" style={{ pointerEvents: 'none' }}>{CARD[c].w}</text>\n    </g>;\n  };\n  const spot = s => {\n    const p = spotXY(s), c = cardAt(s);\n    return <g key={s}>\n      <g id={'spot-' + s} onClick={() => tapSpot(s)} style={{ cursor: 'pointer' }}>\n        <rect x={p.x - SPOT_W / 2} y={p.y - SPOT_H / 2} width={SPOT_W} height={SPOT_H} rx=\"12\" fill=\"#0f172a\" fillOpacity=\"0.35\" stroke=\"#94a3b8\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n      </g>\n      {c && face(c, p.x, p.y, SPOT_W - 8, SPOT_H - 8)}\n    </g>;\n  };\n\n  return (\n    <Panel title=\"Then and Now\" caption=\"Tap a card, then a place. Tap the tray to take a card back.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect x={OLD_X} y={TOP} width={SCENE_W} height={SCENE_H} rx=\"14\" fill=\"#57534e\" fillOpacity=\"0.55\" stroke=\"#a8a29e\" strokeWidth=\"2\" />\n        <rect x={NEW_X} y={TOP} width={SCENE_W} height={SCENE_H} rx=\"14\" fill=\"#1e3a8a\" fillOpacity=\"0.55\" stroke=\"#60a5fa\" strokeWidth=\"2\" />\n        <text x={OLD_X + SCENE_W / 2} y={TOP + 32} textAnchor=\"middle\" fontSize=\"20\" fontWeight=\"600\" fill=\"#e7e5e4\">long ago</text>\n        <text x={NEW_X + SCENE_W / 2} y={TOP + 32} textAnchor=\"middle\" fontSize=\"20\" fontWeight=\"600\" fill=\"#dbeafe\">today</text>\n        {Array.from({ length: R }, (_, k) => {\n          const a = spotXY('old-' + k), b = spotXY('new-' + k);\n          return <path key={'r' + k} d={`M${a.x + SPOT_W / 2} ${a.y} H${b.x - SPOT_W / 2}`} stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"3 7\" />;\n        })}\n        <rect x={SHELF_X} y={TOP + 60} width={SHELF_W} height={SHELF * (ROWH + 20) + 40} rx=\"14\" fill=\"#422006\" stroke=\"#a16207\" strokeWidth=\"2\" />\n        <text x={SHELF_X + SHELF_W / 2} y={TOP + 88} textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"600\" fill=\"#fef3c7\">both</text>\n        {Array.from({ length: R }, (_, k) => spot('old-' + k))}\n        {Array.from({ length: R }, (_, k) => spot('new-' + k))}\n        {Array.from({ length: SHELF }, (_, k) => spot('both-' + k))}\n        <g id=\"tray\" onClick={tapTray}>\n          <rect x=\"20\" y={TRAY_Y} width={W - 40} height={TRAY_H} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        </g>\n        {tray.map((c, j) => face(c, trayX(j), TRAY_Y + TRAY_H / 2, 88, 98))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "cards": [
+     "candle",
+     "lamp",
+     "horse",
+     "car"
+    ],
+    "rows": 2
+   },
+   "ask": "Put each thing in long ago or today.",
+   "goal": "Candle and horse in long ago; light bulb and car in today.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-candle"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-lamp"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-horse"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-car"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-candle"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-lamp"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-horse"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-car"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-1"
+    }
+   ],
+   "scene": {
+    "longAgoScene": "row 1: empty, row 2: empty",
+    "todayScene": "row 1: empty, row 2: empty",
+    "bothShelf": "empty",
+    "inTray": "candle, light bulb, horse, car"
+   },
+   "proofScene": {
+    "longAgoScene": "row 1: candle, row 2: horse",
+    "todayScene": "row 1: light bulb, row 2: car",
+    "bothShelf": "empty",
+    "inTray": "nothing"
+   },
+   "missScene": {
+    "longAgoScene": "row 1: candle, row 2: light bulb",
+    "todayScene": "row 1: horse, row 2: car",
+    "bothShelf": "empty",
+    "inTray": "nothing"
+   }
+  },
+  {
+   "params": {
+    "cards": [
+     "candle",
+     "lamp",
+     "horse",
+     "car",
+     "bread",
+     "shoes"
+    ],
+    "rows": 3
+   },
+   "ask": "Some things people had long ago and still have today. Put every card where it belongs.",
+   "goal": "Candle and horse in long ago; light bulb and car in today; bread and shoes on the both shelf.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-candle"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-lamp"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-horse"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-car"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-bread"
+    },
+    {
+     "do": "click",
+     "target": "#spot-both-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-shoes"
+    },
+    {
+     "do": "click",
+     "target": "#spot-both-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-candle"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-lamp"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-horse"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-car"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-shoes"
+    },
+    {
+     "do": "click",
+     "target": "#spot-both-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-bread"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-2"
+    }
+   ],
+   "scene": {
+    "longAgoScene": "row 1: empty, row 2: empty, row 3: empty",
+    "todayScene": "row 1: empty, row 2: empty, row 3: empty",
+    "bothShelf": "empty",
+    "inTray": "candle, light bulb, horse, car, bread, shoes"
+   },
+   "proofScene": {
+    "longAgoScene": "row 1: candle, row 2: horse, row 3: empty",
+    "todayScene": "row 1: light bulb, row 2: car, row 3: empty",
+    "bothShelf": "bread, shoes",
+    "inTray": "nothing"
+   },
+   "missScene": {
+    "longAgoScene": "row 1: candle, row 2: horse, row 3: bread",
+    "todayScene": "row 1: light bulb, row 2: car, row 3: empty",
+    "bothShelf": "shoes",
+    "inTray": "nothing"
+   }
+  },
+  {
+   "params": {
+    "cards": [
+     "oillamp",
+     "lamp",
+     "horse",
+     "car",
+     "quill",
+     "computer"
+    ],
+    "pairs": [
+     [
+      "oillamp",
+      "lamp"
+     ],
+     [
+      "horse",
+      "car"
+     ],
+     [
+      "quill",
+      "computer"
+     ]
+    ]
+   },
+   "ask": "Put each old thing across from the new thing that does the same job.",
+   "goal": "Oil lamp across from light bulb, horse across from car, feather pen across from computer.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-oillamp"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-lamp"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-horse"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-car"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-quill"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-2"
+    },
+    {
+     "do": "click",
+     "target": "#card-computer"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-oillamp"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-lamp"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-horse"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-car"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-quill"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-2"
+    },
+    {
+     "do": "click",
+     "target": "#card-computer"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-2"
+    }
+   ],
+   "scene": {
+    "longAgoScene": "row 1: empty, row 2: empty, row 3: empty",
+    "todayScene": "row 1: empty, row 2: empty, row 3: empty",
+    "bothShelf": "empty",
+    "inTray": "oil lamp, light bulb, horse, car, feather pen, computer"
+   },
+   "proofScene": {
+    "longAgoScene": "row 1: oil lamp, row 2: horse, row 3: feather pen",
+    "todayScene": "row 1: light bulb, row 2: car, row 3: computer",
+    "bothShelf": "empty",
+    "inTray": "nothing"
+   },
+   "missScene": {
+    "longAgoScene": "row 1: oil lamp, row 2: horse, row 3: feather pen",
+    "todayScene": "row 1: car, row 2: light bulb, row 3: computer",
+    "bothShelf": "empty",
+    "inTray": "nothing"
+   }
+  },
+  {
+   "params": {
+    "cards": [
+     "phone",
+     "candle",
+     "lamp",
+     "horse",
+     "car",
+     "apple"
+    ],
+    "pairs": [
+     [
+      "candle",
+      "lamp"
+     ],
+     [
+      "horse",
+      "car"
+     ]
+    ],
+    "start": {
+     "phone": "old-0",
+     "candle": "old-1",
+     "lamp": "new-1",
+     "horse": "old-2",
+     "car": "new-2"
+    }
+   },
+   "ask": "Someone set up these scenes. Fix them and finish.",
+   "goal": "Phone moved to today; apple on the both shelf.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-phone"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-apple"
+    },
+    {
+     "do": "click",
+     "target": "#spot-both-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-apple"
+    },
+    {
+     "do": "click",
+     "target": "#spot-both-0"
+    }
+   ],
+   "scene": {
+    "longAgoScene": "row 1: phone, row 2: candle, row 3: horse",
+    "todayScene": "row 1: empty, row 2: light bulb, row 3: car",
+    "bothShelf": "empty",
+    "inTray": "apple"
+   },
+   "proofScene": {
+    "longAgoScene": "row 1: empty, row 2: candle, row 3: horse",
+    "todayScene": "row 1: phone, row 2: light bulb, row 3: car",
+    "bothShelf": "apple",
+    "inTray": "nothing"
+   },
+   "missScene": {
+    "longAgoScene": "row 1: phone, row 2: candle, row 3: horse",
+    "todayScene": "row 1: empty, row 2: light bulb, row 3: car",
+    "bothShelf": "apple",
+    "inTray": "nothing"
+   }
+  },
+  {
+   "params": {
+    "cards": [
+     "quill",
+     "computer",
+     "ship",
+     "plane",
+     "shoes"
+    ],
+    "pairs": [
+     [
+      "quill",
+      "computer"
+     ],
+     [
+      "ship",
+      "plane"
+     ]
+    ],
+    "rows": 2
+   },
+   "ask": "New things to sort. Put each old thing across from the new thing that does its job.",
+   "goal": "Feather pen across from computer, sail boat across from plane, shoes on the both shelf.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-quill"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-computer"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-ship"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-plane"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-shoes"
+    },
+    {
+     "do": "click",
+     "target": "#spot-both-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-quill"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-computer"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-ship"
+    },
+    {
+     "do": "click",
+     "target": "#spot-old-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-plane"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-shoes"
+    },
+    {
+     "do": "click",
+     "target": "#spot-new-0"
+    }
+   ],
+   "scene": {
+    "longAgoScene": "row 1: empty, row 2: empty",
+    "todayScene": "row 1: empty, row 2: empty",
+    "bothShelf": "empty",
+    "inTray": "feather pen, computer, sail boat, plane, shoes"
+   },
+   "proofScene": {
+    "longAgoScene": "row 1: feather pen, row 2: sail boat",
+    "todayScene": "row 1: computer, row 2: plane",
+    "bothShelf": "shoes",
+    "inTray": "nothing"
+   },
+   "missScene": {
+    "longAgoScene": "row 1: feather pen, row 2: sail boat",
+    "todayScene": "row 1: shoes, row 2: plane",
+    "bothShelf": "empty",
+    "inTray": "computer"
+   }
+  }
+ ]
+}

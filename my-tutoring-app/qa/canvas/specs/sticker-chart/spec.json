@@ -1,0 +1,105 @@
+{
+  "id": "sticker-chart",
+  "title": "Sticker Chart",
+  "request": {
+    "topic": "Picture charts: one sticker for each thing",
+    "grade": "kindergarten",
+    "objective": "Make a sticker chart of a pile of fruit: one sticker for each fruit in its kind's row, no more and no fewer, lined up from the start of the row. (MD19)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-math-K-1.json entry sticker-chart",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The two acts are separate taps: a fruit goes from the pile to the crate, a sticker goes on a square. The crate is the child's way to keep track; Check reads only the chart.",
+    "No numbers anywhere. Squares are one size, so a row of watermelons is as long as a row of strawberries with the same count.",
+    "The chart is never hung on the wall and nothing changes when it is right.",
+    "A row is right when its stickers fill the first squares with no gap and match that kind's count in the pile.",
+    "Shown only: every chart has two or three counts.",
+    "Misses: a row filled to the end; one grape lost from the count; a sticker in the row with no fruit; watermelon stickers spread out with gaps; one of two wrong rows fixed."
+  ],
+  "problems": [
+    {
+      "params": { "kinds": ["🍎", "🍌"], "pile": ["🍎", "🍎", "🍎", "🍌", "🍌"] },
+      "ask": "Make a sticker chart of the fruit in the pile.",
+      "goal": "Apple row has 3 stickers, banana row has 2, each from the left.",
+      "proof": [
+        { "do": "click", "target": "#fruit-0" }, { "do": "click", "target": "#sq-0-0" },
+        { "do": "click", "target": "#fruit-1" }, { "do": "click", "target": "#sq-0-1" },
+        { "do": "click", "target": "#fruit-2" }, { "do": "click", "target": "#sq-0-2", "shot": "apples" },
+        { "do": "click", "target": "#fruit-3" }, { "do": "click", "target": "#sq-1-0" },
+        { "do": "click", "target": "#fruit-4" }, { "do": "click", "target": "#sq-1-1" }
+      ],
+      "miss": [
+        { "do": "click", "target": "#sq-0-0" }, { "do": "click", "target": "#sq-0-1" }, { "do": "click", "target": "#sq-0-2" },
+        { "do": "click", "target": "#sq-1-0" }, { "do": "click", "target": "#sq-1-1" }, { "do": "click", "target": "#sq-1-2" },
+        { "do": "click", "target": "#sq-1-3" }, { "do": "click", "target": "#sq-1-4" }, { "do": "click", "target": "#sq-1-5" }
+      ],
+      "missIs": "Fills a row to the end because empty squares look unfinished."
+    },
+    {
+      "params": { "kinds": ["🍎", "🍌", "🍇"], "pile": ["🍇", "🍎", "🍌", "🍇", "🍎", "🍇", "🍌", "🍇"] },
+      "ask": "This pile is all mixed up. Make a sticker chart of it.",
+      "goal": "Apple 2, banana 2, grapes 4, each from the left.",
+      "proof": [
+        { "do": "click", "target": "#sq-0-0" }, { "do": "click", "target": "#sq-0-1" },
+        { "do": "click", "target": "#sq-1-0" }, { "do": "click", "target": "#sq-1-1" },
+        { "do": "click", "target": "#sq-2-0" }, { "do": "click", "target": "#sq-2-1" }, { "do": "click", "target": "#sq-2-2" }, { "do": "click", "target": "#sq-2-3" }
+      ],
+      "miss": [
+        { "do": "click", "target": "#sq-0-0" }, { "do": "click", "target": "#sq-0-1" },
+        { "do": "click", "target": "#sq-1-0" }, { "do": "click", "target": "#sq-1-1" },
+        { "do": "click", "target": "#sq-2-0" }, { "do": "click", "target": "#sq-2-1" }, { "do": "click", "target": "#sq-2-2" }
+      ],
+      "missIs": "Loses one grape in the mixed pile."
+    },
+    {
+      "params": { "kinds": ["🍎", "🍐", "🍊"], "pile": ["🍎", "🍊", "🍎", "🍊", "🍊"] },
+      "ask": "Make a sticker chart of the fruit in the pile.",
+      "goal": "Apple 2, pear none, orange 3, each from the left.",
+      "proof": [
+        { "do": "click", "target": "#sq-0-0" }, { "do": "click", "target": "#sq-0-1" },
+        { "do": "click", "target": "#sq-2-0" }, { "do": "click", "target": "#sq-2-1" }, { "do": "click", "target": "#sq-2-2" }
+      ],
+      "miss": [
+        { "do": "click", "target": "#sq-0-0" }, { "do": "click", "target": "#sq-0-1" },
+        { "do": "click", "target": "#sq-1-0" },
+        { "do": "click", "target": "#sq-2-0" }, { "do": "click", "target": "#sq-2-1" }, { "do": "click", "target": "#sq-2-2" }
+      ],
+      "missIs": "Puts a sticker in the pear row because every row should have something."
+    },
+    {
+      "params": { "kinds": ["🍉", "🍓"], "pile": ["🍉", "🍓", "🍓", "🍉", "🍓", "🍓", "🍉", "🍓"], "big": ["🍉"] },
+      "ask": "Make a sticker chart of the fruit in the pile.",
+      "goal": "Watermelon 3, strawberry 5, each from the left with no gaps.",
+      "proof": [
+        { "do": "click", "target": "#sq-0-0" }, { "do": "click", "target": "#sq-0-1" }, { "do": "click", "target": "#sq-0-2" },
+        { "do": "click", "target": "#sq-1-0" }, { "do": "click", "target": "#sq-1-1" }, { "do": "click", "target": "#sq-1-2" }, { "do": "click", "target": "#sq-1-3" }, { "do": "click", "target": "#sq-1-4" }
+      ],
+      "miss": [
+        { "do": "click", "target": "#sq-0-0" }, { "do": "click", "target": "#sq-0-2" }, { "do": "click", "target": "#sq-0-4" },
+        { "do": "click", "target": "#sq-1-0" }, { "do": "click", "target": "#sq-1-1" }, { "do": "click", "target": "#sq-1-2" }, { "do": "click", "target": "#sq-1-3" }, { "do": "click", "target": "#sq-1-4" }
+      ],
+      "missIs": "Leaves gaps between the watermelon stickers because watermelons are big."
+    },
+    {
+      "params": { "kinds": ["🍎", "🍌", "🍇"], "pile": ["🍎", "🍇", "🍎", "🍌", "🍇", "🍎", "🍇", "🍇"], "inCrate": true, "stickers": { "0": [0, 1, 2, 3], "1": [0], "2": [0, 1, 2] } },
+      "ask": "Someone made this chart from the fruit in the crate, and two rows are wrong. Fix the chart.",
+      "goal": "Apple 3, banana 1, grapes 4, each from the left.",
+      "proof": [
+        { "do": "click", "target": "#sq-0-3" },
+        { "do": "click", "target": "#sq-2-3" }
+      ],
+      "miss": [
+        { "do": "click", "target": "#sq-2-3" }
+      ],
+      "missIs": "Finds the row that is short and misses the row with one sticker too many."
+    }
+  ],
+  "serves": {
+    "grades": ["K"],
+    "subject": "MATHEMATICS",
+    "action": ["count", "build"],
+    "mechanism": "one sticker for each thing",
+    "summary": "The learner presses one sticker per fruit into each kind's row of a picture chart, with mixed piles, an empty row, fruits of very different sizes and a chart to fix, which shows building a simple pictograph by one-to-one marks."
+  }
+}

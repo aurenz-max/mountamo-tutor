@@ -1,0 +1,530 @@
+{
+  "id": "then-and-now",
+  "title": "Then and Now",
+  "request": {
+    "topic": "Then and now: things that changed and things that stayed the same",
+    "grade": "kindergarten",
+    "objective": "Put things in a long-ago scene, a today scene or a shelf for both, and pair each old thing with the new thing that does the same job, which shows how daily life changed and what stayed the same. (SS004-02-D, SS004-04-B)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-social-studies-K-1.json entry then-and-now",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The two scenes are columns of places; each row across is one job, drawn only as a dotted line joining the two places, so pairing is putting two cards on one line.",
+    "The kitchen and street of the sketch became plain scene panels with a house mark: the cards carry the pictures.",
+    "The ice box and fridge pair was dropped: neither has a picture a child can read. The unseen pair on problem 5 is feather pen and computer, and sail boat and plane.",
+    "Shown only: the answer is where the cards are.",
+    "Misses: both lights in long ago; bread put in the past; old and new things on crossed rows; the phone left in long ago; shoes put in the past."
+  ],
+  "problems": [
+    {
+      "params": {
+        "cards": [
+          "candle",
+          "lamp",
+          "horse",
+          "car"
+        ],
+        "rows": 2
+      },
+      "ask": "Put each thing in long ago or today.",
+      "goal": "Candle and horse in long ago; light bulb and car in today.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-candle"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-lamp"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-horse"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-car"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-candle"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-lamp"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-horse"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-car"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-1"
+        }
+      ],
+      "missIs": "Keeps the two lights together in long ago and puts the horse with the car."
+    },
+    {
+      "params": {
+        "cards": [
+          "candle",
+          "lamp",
+          "horse",
+          "car",
+          "bread",
+          "shoes"
+        ],
+        "rows": 3
+      },
+      "ask": "Some things people had long ago and still have today. Put every card where it belongs.",
+      "goal": "Candle and horse in long ago; light bulb and car in today; bread and shoes on the both shelf.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-candle"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-lamp"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-horse"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-car"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-bread"
+        },
+        {
+          "do": "click",
+          "target": "#spot-both-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-shoes"
+        },
+        {
+          "do": "click",
+          "target": "#spot-both-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-candle"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-lamp"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-horse"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-car"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-shoes"
+        },
+        {
+          "do": "click",
+          "target": "#spot-both-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-bread"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-2"
+        }
+      ],
+      "missIs": "Puts bread in long ago, as if plain old things belong only to the past."
+    },
+    {
+      "params": {
+        "cards": [
+          "oillamp",
+          "lamp",
+          "horse",
+          "car",
+          "quill",
+          "computer"
+        ],
+        "pairs": [
+          [
+            "oillamp",
+            "lamp"
+          ],
+          [
+            "horse",
+            "car"
+          ],
+          [
+            "quill",
+            "computer"
+          ]
+        ]
+      },
+      "ask": "Put each old thing across from the new thing that does the same job.",
+      "goal": "Oil lamp across from light bulb, horse across from car, feather pen across from computer.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-oillamp"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-lamp"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-horse"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-car"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-quill"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-2"
+        },
+        {
+          "do": "click",
+          "target": "#card-computer"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-oillamp"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-lamp"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-horse"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-car"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-quill"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-2"
+        },
+        {
+          "do": "click",
+          "target": "#card-computer"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-2"
+        }
+      ],
+      "missIs": "Puts each thing in the right scene but crosses the rows: the car across from the oil lamp."
+    },
+    {
+      "params": {
+        "cards": [
+          "phone",
+          "candle",
+          "lamp",
+          "horse",
+          "car",
+          "apple"
+        ],
+        "pairs": [
+          [
+            "candle",
+            "lamp"
+          ],
+          [
+            "horse",
+            "car"
+          ]
+        ],
+        "start": {
+          "phone": "old-0",
+          "candle": "old-1",
+          "lamp": "new-1",
+          "horse": "old-2",
+          "car": "new-2"
+        }
+      },
+      "ask": "Someone set up these scenes. Fix them and finish.",
+      "goal": "Phone moved to today; apple on the both shelf.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-phone"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-apple"
+        },
+        {
+          "do": "click",
+          "target": "#spot-both-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-apple"
+        },
+        {
+          "do": "click",
+          "target": "#spot-both-0"
+        }
+      ],
+      "missIs": "Puts the apple away and leaves the phone in long ago."
+    },
+    {
+      "params": {
+        "cards": [
+          "quill",
+          "computer",
+          "ship",
+          "plane",
+          "shoes"
+        ],
+        "pairs": [
+          [
+            "quill",
+            "computer"
+          ],
+          [
+            "ship",
+            "plane"
+          ]
+        ],
+        "rows": 2
+      },
+      "ask": "New things to sort. Put each old thing across from the new thing that does its job.",
+      "goal": "Feather pen across from computer, sail boat across from plane, shoes on the both shelf.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-quill"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-computer"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-ship"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-plane"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-shoes"
+        },
+        {
+          "do": "click",
+          "target": "#spot-both-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-quill"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-computer"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-ship"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-plane"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-shoes"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-0"
+        }
+      ],
+      "missIs": "Puts shoes with today's things instead of on the both shelf."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort",
+      "place"
+    ],
+    "mechanism": "old and new things that do one job",
+    "summary": "The learner puts things in a long-ago scene, a today scene or a shelf for both, and lines up each old thing with the new thing that does the same job (candle and light bulb, horse and car), which shows comparing daily life long ago and today and what changed and stayed the same."
+  }
+}
