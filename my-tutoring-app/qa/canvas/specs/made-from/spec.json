@@ -1,0 +1,374 @@
+{
+  "id": "made-from",
+  "title": "Made From",
+  "request": {
+    "topic": "Natural resources and the things people make from them",
+    "grade": "kindergarten",
+    "objective": "Match a thing people made to the natural resource it came from (bread from wheat, wool from sheep, paper and a chair from trees, cheese from a cow), and say what a resource can be made into. (SS003-03-D)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-social-studies-K-1.json entry made-from",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The machines never run. In the entry a lever made the product slide out, which shows whether the resource was right before Check and lets a child try every resource until the shelf matches the order.",
+    "Each order has its own machine: the resource goes in on the left and the order waits on the right, so the child works backwards from the product. A tray picture never runs out, so one tree can feed two machines.",
+    "Age fit (K): the two-machine chain (wheat to flour to bread) and glass from sand were cut. The last problem runs the machines the other way instead: the resource is loaded and the child chooses what it can make.",
+    "Check reads each machine as a pair and looks the product up in the made-from table. The table is never drawn or put in the scene.",
+    "Misses: the wrong farm animal for wool; wheat for popcorn (the wrong grain); a rock for the chair after the tree was used once; wool on the cow machine.",
+    "Shown only: the answer is a placement."
+  ],
+  "problems": [
+    {
+      "params": {
+        "rows": [
+          {
+            "out": "bread"
+          },
+          {
+            "out": "yarn"
+          }
+        ],
+        "tray": [
+          "wheat",
+          "cow",
+          "sheep"
+        ],
+        "things": {
+          "bread": {
+            "pic": "🍞",
+            "name": "bread"
+          },
+          "yarn": {
+            "pic": "🧶",
+            "name": "a ball of wool"
+          },
+          "wheat": {
+            "pic": "🌾",
+            "name": "wheat"
+          },
+          "cow": {
+            "pic": "🐄",
+            "name": "a cow"
+          },
+          "sheep": {
+            "pic": "🐑",
+            "name": "a sheep"
+          }
+        },
+        "made": {
+          "bread": "wheat",
+          "yarn": "sheep"
+        }
+      },
+      "ask": "Two orders came in. Put in each machine what its order is made from.",
+      "goal": "Wheat goes in for the bread and a sheep for the wool.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tray-wheat",
+          "to": "#in-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-sheep",
+          "to": "#in-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tray-wheat",
+          "to": "#in-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-cow",
+          "to": "#in-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": [
+          {
+            "out": "paper"
+          },
+          {
+            "out": "cheese"
+          },
+          {
+            "out": "popcorn"
+          }
+        ],
+        "tray": [
+          "corn",
+          "tree",
+          "wheat",
+          "cow"
+        ],
+        "things": {
+          "paper": {
+            "pic": "📄",
+            "name": "paper"
+          },
+          "cheese": {
+            "pic": "🧀",
+            "name": "cheese"
+          },
+          "popcorn": {
+            "pic": "🍿",
+            "name": "popcorn"
+          },
+          "corn": {
+            "pic": "🌽",
+            "name": "corn"
+          },
+          "tree": {
+            "pic": "🌳",
+            "name": "a tree"
+          },
+          "wheat": {
+            "pic": "🌾",
+            "name": "wheat"
+          },
+          "cow": {
+            "pic": "🐄",
+            "name": "a cow"
+          }
+        },
+        "made": {
+          "paper": "tree",
+          "cheese": "cow",
+          "popcorn": "corn"
+        }
+      },
+      "ask": "Three orders today. Give each machine what its order is made from.",
+      "goal": "A tree for the paper, a cow for the cheese and corn for the popcorn.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tray-tree",
+          "to": "#in-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-cow",
+          "to": "#in-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-corn",
+          "to": "#in-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tray-tree",
+          "to": "#in-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-cow",
+          "to": "#in-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-wheat",
+          "to": "#in-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": [
+          {
+            "out": "paper"
+          },
+          {
+            "out": "scarf"
+          },
+          {
+            "out": "chair"
+          }
+        ],
+        "tray": [
+          "sheep",
+          "rock",
+          "tree"
+        ],
+        "things": {
+          "paper": {
+            "pic": "📄",
+            "name": "paper"
+          },
+          "scarf": {
+            "pic": "🧣",
+            "name": "a wool scarf"
+          },
+          "chair": {
+            "pic": "🪑",
+            "name": "a wooden chair"
+          },
+          "sheep": {
+            "pic": "🐑",
+            "name": "a sheep"
+          },
+          "rock": {
+            "pic": "🪨",
+            "name": "a rock"
+          },
+          "tree": {
+            "pic": "🌳",
+            "name": "a tree"
+          }
+        },
+        "made": {
+          "paper": "tree",
+          "scarf": "sheep",
+          "chair": "tree"
+        }
+      },
+      "ask": "Look at all three orders. Give each machine what its order is made from.",
+      "goal": "A tree for the paper, a sheep for the scarf and a tree again for the chair.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tray-tree",
+          "to": "#in-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-sheep",
+          "to": "#in-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-tree",
+          "to": "#in-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tray-tree",
+          "to": "#in-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-sheep",
+          "to": "#in-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-rock",
+          "to": "#in-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": [
+          {
+            "in": "tree"
+          },
+          {
+            "in": "cow"
+          },
+          {
+            "in": "wheat"
+          }
+        ],
+        "tray": [
+          "cheese",
+          "yarn",
+          "pencil",
+          "bread"
+        ],
+        "things": {
+          "tree": {
+            "pic": "🌳",
+            "name": "a tree"
+          },
+          "cow": {
+            "pic": "🐄",
+            "name": "a cow"
+          },
+          "wheat": {
+            "pic": "🌾",
+            "name": "wheat"
+          },
+          "cheese": {
+            "pic": "🧀",
+            "name": "cheese"
+          },
+          "yarn": {
+            "pic": "🧶",
+            "name": "a ball of wool"
+          },
+          "pencil": {
+            "pic": "✏️",
+            "name": "a pencil"
+          },
+          "bread": {
+            "pic": "🍞",
+            "name": "bread"
+          }
+        },
+        "made": {
+          "cheese": "cow",
+          "yarn": "sheep",
+          "pencil": "tree",
+          "bread": "wheat"
+        }
+      },
+      "ask": "Now the machines are loaded. Put on each shelf something that machine can make.",
+      "goal": "A pencil from the tree, cheese from the cow and bread from the wheat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tray-pencil",
+          "to": "#out-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-cheese",
+          "to": "#out-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-bread",
+          "to": "#out-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tray-pencil",
+          "to": "#out-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-yarn",
+          "to": "#out-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-bread",
+          "to": "#out-3"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "place"
+    ],
+    "mechanism": "products are made from natural resources",
+    "summary": "The learner loads each machine with the natural resource its pictured order is made from (wheat for bread, a sheep for wool, a tree for paper and a chair), then picks what a loaded resource can make, which shows matching natural resources to human-made products."
+  }
+}

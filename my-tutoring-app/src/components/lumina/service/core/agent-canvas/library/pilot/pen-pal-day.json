@@ -1,0 +1,454 @@
+{
+ "id": "pen-pal-day",
+ "title": "Pen Pal Day",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "place"
+  ],
+  "mechanism": "the same needs are met in different ways",
+  "summary": "The learner joins moments from two children's days in different places (rice and toast, a boat and a bus to school, a hut and a house) by what each is for, which shows comparing daily life and needs across cultures."
+ },
+ "request": {
+  "topic": "Daily life in two places: the same needs met in different ways",
+  "grade": "kindergarten",
+  "objective": "Compare one day for two children in different places: join the moments that are for the same thing (eating, getting to school, playing, washing, a home) even when they look different. (SS005-01-G, SS005-02-G, SS002-01-G)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Two rows of picture cards: one day for two children who live in different places. Each top card has a string\n  // with a peg; the child pulls the peg down onto the bottom card that is for the same thing (eating, getting to\n  // school, playing, washing, a home). Nothing shows whether a string joins the right pair.\n  // params.top, params.bottom: [{ id, pic, name, need }] (need is never drawn or put in the scene; a top card whose\n  //   need no bottom card has must be left unjoined).\n  // params.kids: [{ pic, name }, { pic, name }] the child for the top row and for the bottom row.\n  const top = (Array.isArray(params.top) ? params.top : [{ id: 'rice', pic: '🍚', name: 'eats rice', need: 'eat' }, { id: 'kite', pic: '🪁', name: 'flies a kite', need: 'play' }]).slice(0, 4);\n  const bottom = (Array.isArray(params.bottom) ? params.bottom : [{ id: 'ball', pic: '⚽', name: 'plays football', need: 'play' }, { id: 'toast', pic: '🍞', name: 'eats toast', need: 'eat' }]).slice(0, 4);\n  const kids = Array.isArray(params.kids) && params.kids.length === 2 ? params.kids : [{ pic: '👧', name: 'Mai' }, { pic: '👦', name: 'Tom' }];\n\n  const [join, setJoin] = useState({}); // top id -> bottom id\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const needOf = id => (bottom.find(b => b.id === id) || {}).need;\n  const goalMet = top.every(t => (bottom.some(b => b.need === t.need) ? needOf(join[t.id]) === t.need : !join[t.id]));\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      topRow: kids[0].name + ': ' + top.map(t => t.name + (join[t.id] ? ' (string goes to \"' + bottom.find(b => b.id === join[t.id]).name + '\")' : ' (string not joined)')).join('; '),\n      bottomRow: kids[1].name + ': ' + bottom.map(b => b.name).join('; '),\n    });\n  }, [join, goalMet]);\n\n  const W = 680, H = 356, CW = 124, CH = 96, TY = 16, BY = 244, X0 = 96;\n  const cx = (k, n) => X0 + (W - X0 - 16) / 2 + (k - (n - 1) / 2) * 142;\n  const home = k => ({ x: cx(k, top.length), y: TY + CH + 26 });\n  const land = k => ({ x: cx(k, bottom.length), y: BY - 2 });\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (id, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ id, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), id = drag.id;\n    setDrag(null);\n    const k = bottom.findIndex((_, i) => Math.abs(p.x - cx(i, bottom.length)) <= CW / 2 + 8 && p.y >= BY - 34 && p.y <= BY + CH + 12);\n    setJoin(m => { const next = {}; Object.keys(m).forEach(t => { if (t !== id && (k < 0 || m[t] !== bottom[k].id)) next[t] = m[t]; }); if (k >= 0) next[id] = bottom[k].id; return next; });\n  };\n\n  const card = (c, x, y, id) => <g key={id} id={id}>\n    <rect x={x - CW / 2} y={y} width={CW} height={CH} rx=\"14\" fill=\"#1e3a5f\" stroke=\"#475569\" strokeWidth=\"2.5\" />\n    <text x={x} y={y + CH / 2 + 3} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"56\" style={{ pointerEvents: 'none' }}>{c.pic}</text>\n  </g>;\n  const kid = (k, y) => <g>\n    <text x=\"50\" y={y + CH / 2 - 8} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"48\">{k.pic}</text>\n    <text x=\"50\" y={y + CH - 4} textAnchor=\"middle\" fontSize=\"17\" fontWeight=\"700\" fill=\"#e2e8f0\">{k.name}</text>\n  </g>;\n  const peg = (t, k) => {\n    const held = drag && drag.id === t.id, h = home(k), bi = bottom.findIndex(b => b.id === join[t.id]);\n    const p = held ? drag : bi >= 0 ? land(bi) : h;\n    return <g key={t.id}>\n      <line x1={h.x} y1={TY + CH} x2={p.x} y2={p.y} stroke=\"#22d3ee\" strokeWidth=\"4\" strokeLinecap=\"round\" style={{ pointerEvents: 'none' }} />\n      <g id={'peg-' + t.id} transform={`translate(${p.x}, ${p.y})`} style={{ cursor: 'grab', touchAction: 'none' }}\n        onPointerDown={e => grab(t.id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>\n        <circle r=\"26\" fill=\"transparent\" />\n        <circle r=\"16\" fill=\"#22d3ee\" stroke=\"#0f172a\" strokeWidth=\"3\" />\n      </g>\n    </g>;\n  };\n  const order = top.map((t, k) => [t, k]).sort((a, b) => (drag && drag.id === a[0].id ? 1 : drag && drag.id === b[0].id ? -1 : 0));\n\n  return (\n    <Panel title=\"Pen Pal Day\" caption=\"Pull a blue dot down onto a card in the bottom row. Pull it away to undo the string.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {kid(kids[0], TY)}{kid(kids[1], BY)}\n        {top.map((c, k) => card(c, cx(k, top.length), TY, 'top-' + c.id))}\n        {bottom.map((c, k) => card(c, cx(k, bottom.length), BY, 'card-' + c.id))}\n        {order.map(([t, k]) => peg(t, k))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "kids": [
+     {
+      "pic": "👧",
+      "name": "Mai"
+     },
+     {
+      "pic": "👦",
+      "name": "Tom"
+     }
+    ],
+    "top": [
+     {
+      "id": "toast",
+      "pic": "🍞",
+      "name": "eats toast",
+      "need": "eat"
+     },
+     {
+      "id": "bus",
+      "pic": "🚌",
+      "name": "goes to school by bus",
+      "need": "travel"
+     },
+     {
+      "id": "ball",
+      "pic": "⚽",
+      "name": "plays football",
+      "need": "play"
+     }
+    ],
+    "bottom": [
+     {
+      "id": "hoop",
+      "pic": "🏀",
+      "name": "plays basketball",
+      "need": "play"
+     },
+     {
+      "id": "porridge",
+      "pic": "🥣",
+      "name": "eats porridge",
+      "need": "eat"
+     },
+     {
+      "id": "tram",
+      "pic": "🚃",
+      "name": "goes to school by tram",
+      "need": "travel"
+     }
+    ]
+   },
+   "ask": "Mai and Tom each have a day. Join each thing Mai does to Tom's same thing.",
+   "goal": "Toast to porridge, bus to tram, football to basketball.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#peg-toast",
+     "to": "#card-porridge"
+    },
+    {
+     "do": "drag",
+     "target": "#peg-bus",
+     "to": "#card-tram"
+    },
+    {
+     "do": "drag",
+     "target": "#peg-ball",
+     "to": "#card-hoop"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#peg-toast",
+     "to": "#card-hoop"
+    },
+    {
+     "do": "drag",
+     "target": "#peg-bus",
+     "to": "#card-porridge"
+    },
+    {
+     "do": "drag",
+     "target": "#peg-ball",
+     "to": "#card-tram"
+    }
+   ],
+   "scene": {
+    "topRow": "Mai: eats toast (string not joined); goes to school by bus (string not joined); plays football (string not joined)",
+    "bottomRow": "Tom: plays basketball; eats porridge; goes to school by tram"
+   },
+   "proofScene": {
+    "topRow": "Mai: eats toast (string goes to \"eats porridge\"); goes to school by bus (string goes to \"goes to school by tram\"); plays football (string goes to \"plays basketball\")",
+    "bottomRow": "Tom: plays basketball; eats porridge; goes to school by tram"
+   },
+   "missScene": {
+    "topRow": "Mai: eats toast (string goes to \"plays basketball\"); goes to school by bus (string goes to \"eats porridge\"); plays football (string goes to \"goes to school by tram\")",
+    "bottomRow": "Tom: plays basketball; eats porridge; goes to school by tram"
+   }
+  },
+  {
+   "params": {
+    "kids": [
+     {
+      "pic": "👧",
+      "name": "Mai"
+     },
+     {
+      "pic": "👦",
+      "name": "Tom"
+     }
+    ],
+    "top": [
+     {
+      "id": "rice",
+      "pic": "🍚",
+      "name": "eats rice",
+      "need": "eat"
+     },
+     {
+      "id": "canoe",
+      "pic": "🛶",
+      "name": "goes to school by boat",
+      "need": "travel"
+     },
+     {
+      "id": "kite",
+      "pic": "🪁",
+      "name": "flies a kite",
+      "need": "play"
+     },
+     {
+      "id": "hut",
+      "pic": "🛖",
+      "name": "lives in a hut",
+      "need": "home"
+     }
+    ],
+    "bottom": [
+     {
+      "id": "house",
+      "pic": "🏠",
+      "name": "lives in a house",
+      "need": "home"
+     },
+     {
+      "id": "toast",
+      "pic": "🍞",
+      "name": "eats toast",
+      "need": "eat"
+     },
+     {
+      "id": "bus",
+      "pic": "🚌",
+      "name": "goes to school by bus",
+      "need": "travel"
+     },
+     {
+      "id": "ball",
+      "pic": "⚽",
+      "name": "plays football",
+      "need": "play"
+     }
+    ]
+   },
+   "ask": "Now their days look different. Join what Mai does to what Tom does for the same reason.",
+   "goal": "Rice to toast, boat to bus, kite to football, hut to house.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#peg-rice",
+     "to": "#card-toast"
+    },
+    {
+     "do": "drag",
+     "target": "#peg-canoe",
+     "to": "#card-bus"
+    },
+    {
+     "do": "drag",
+     "target": "#peg-kite",
+     "to": "#card-ball"
+    },
+    {
+     "do": "drag",
+     "target": "#peg-hut",
+     "to": "#card-house"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#peg-rice",
+     "to": "#card-toast"
+    },
+    {
+     "do": "drag",
+     "target": "#peg-kite",
+     "to": "#card-ball"
+    },
+    {
+     "do": "drag",
+     "target": "#peg-hut",
+     "to": "#card-house"
+    }
+   ],
+   "scene": {
+    "topRow": "Mai: eats rice (string not joined); goes to school by boat (string not joined); flies a kite (string not joined); lives in a hut (string not joined)",
+    "bottomRow": "Tom: lives in a house; eats toast; goes to school by bus; plays football"
+   },
+   "proofScene": {
+    "topRow": "Mai: eats rice (string goes to \"eats toast\"); goes to school by boat (string goes to \"goes to school by bus\"); flies a kite (string goes to \"plays football\"); lives in a hut (string goes to \"lives in a house\")",
+    "bottomRow": "Tom: lives in a house; eats toast; goes to school by bus; plays football"
+   },
+   "missScene": {
+    "topRow": "Mai: eats rice (string goes to \"eats toast\"); goes to school by boat (string not joined); flies a kite (string goes to \"plays football\"); lives in a hut (string goes to \"lives in a house\")",
+    "bottomRow": "Tom: lives in a house; eats toast; goes to school by bus; plays football"
+   }
+  },
+  {
+   "params": {
+    "kids": [
+     {
+      "pic": "👧",
+      "name": "Mai"
+     },
+     {
+      "pic": "👦",
+      "name": "Tom"
+     }
+    ],
+    "top": [
+     {
+      "id": "shower",
+      "pic": "🚿",
+      "name": "washes in a shower",
+      "need": "wash"
+     },
+     {
+      "id": "kite",
+      "pic": "🪁",
+      "name": "flies a kite",
+      "need": "play"
+     },
+     {
+      "id": "rice",
+      "pic": "🍚",
+      "name": "eats rice",
+      "need": "eat"
+     }
+    ],
+    "bottom": [
+     {
+      "id": "swim",
+      "pic": "🏊",
+      "name": "goes swimming for fun",
+      "need": "play"
+     },
+     {
+      "id": "sandwich",
+      "pic": "🥪",
+      "name": "eats a sandwich",
+      "need": "eat"
+     },
+     {
+      "id": "bath",
+      "pic": "🛁",
+      "name": "washes in a bath",
+      "need": "wash"
+     }
+    ]
+   },
+   "ask": "Think about what each thing is for. Join what Mai does to what Tom does.",
+   "goal": "Shower to bath, kite to swimming, rice to sandwich.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#peg-shower",
+     "to": "#card-bath"
+    },
+    {
+     "do": "drag",
+     "target": "#peg-kite",
+     "to": "#card-swim"
+    },
+    {
+     "do": "drag",
+     "target": "#peg-rice",
+     "to": "#card-sandwich"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#peg-shower",
+     "to": "#card-swim"
+    },
+    {
+     "do": "drag",
+     "target": "#peg-rice",
+     "to": "#card-sandwich"
+    },
+    {
+     "do": "drag",
+     "target": "#peg-kite",
+     "to": "#card-bath"
+    }
+   ],
+   "scene": {
+    "topRow": "Mai: washes in a shower (string not joined); flies a kite (string not joined); eats rice (string not joined)",
+    "bottomRow": "Tom: goes swimming for fun; eats a sandwich; washes in a bath"
+   },
+   "proofScene": {
+    "topRow": "Mai: washes in a shower (string goes to \"washes in a bath\"); flies a kite (string goes to \"goes swimming for fun\"); eats rice (string goes to \"eats a sandwich\")",
+    "bottomRow": "Tom: goes swimming for fun; eats a sandwich; washes in a bath"
+   },
+   "missScene": {
+    "topRow": "Mai: washes in a shower (string goes to \"goes swimming for fun\"); flies a kite (string goes to \"washes in a bath\"); eats rice (string goes to \"eats a sandwich\")",
+    "bottomRow": "Tom: goes swimming for fun; eats a sandwich; washes in a bath"
+   }
+  },
+  {
+   "params": {
+    "kids": [
+     {
+      "pic": "👧",
+      "name": "Mai"
+     },
+     {
+      "pic": "👦",
+      "name": "Tom"
+     }
+    ],
+    "top": [
+     {
+      "id": "rice",
+      "pic": "🍚",
+      "name": "eats rice",
+      "need": "eat"
+     },
+     {
+      "id": "canoe",
+      "pic": "🛶",
+      "name": "goes to school by boat",
+      "need": "travel"
+     },
+     {
+      "id": "nap",
+      "pic": "😴",
+      "name": "has a rest at midday",
+      "need": "rest"
+     },
+     {
+      "id": "kite",
+      "pic": "🪁",
+      "name": "flies a kite",
+      "need": "play"
+     }
+    ],
+    "bottom": [
+     {
+      "id": "ball",
+      "pic": "⚽",
+      "name": "plays football",
+      "need": "play"
+     },
+     {
+      "id": "bus",
+      "pic": "🚌",
+      "name": "goes to school by bus",
+      "need": "travel"
+     },
+     {
+      "id": "toast",
+      "pic": "🍞",
+      "name": "eats toast",
+      "need": "eat"
+     }
+    ]
+   },
+   "ask": "Mai does one thing that Tom does not. Join the others and leave that one alone.",
+   "goal": "Rice to toast, boat to bus, kite to football; the midday rest has no string.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#peg-rice",
+     "to": "#card-toast"
+    },
+    {
+     "do": "drag",
+     "target": "#peg-canoe",
+     "to": "#card-bus"
+    },
+    {
+     "do": "drag",
+     "target": "#peg-kite",
+     "to": "#card-ball"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#peg-rice",
+     "to": "#card-toast"
+    },
+    {
+     "do": "drag",
+     "target": "#peg-canoe",
+     "to": "#card-bus"
+    },
+    {
+     "do": "drag",
+     "target": "#peg-nap",
+     "to": "#card-ball"
+    }
+   ],
+   "scene": {
+    "topRow": "Mai: eats rice (string not joined); goes to school by boat (string not joined); has a rest at midday (string not joined); flies a kite (string not joined)",
+    "bottomRow": "Tom: plays football; goes to school by bus; eats toast"
+   },
+   "proofScene": {
+    "topRow": "Mai: eats rice (string goes to \"eats toast\"); goes to school by boat (string goes to \"goes to school by bus\"); has a rest at midday (string not joined); flies a kite (string goes to \"plays football\")",
+    "bottomRow": "Tom: plays football; goes to school by bus; eats toast"
+   },
+   "missScene": {
+    "topRow": "Mai: eats rice (string goes to \"eats toast\"); goes to school by boat (string goes to \"goes to school by bus\"); has a rest at midday (string goes to \"plays football\"); flies a kite (string not joined)",
+    "bottomRow": "Tom: plays football; goes to school by bus; eats toast"
+   }
+  }
+ ]
+}

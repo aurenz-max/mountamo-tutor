@@ -1,0 +1,351 @@
+{
+  "id": "how-it-changed",
+  "title": "How It Changed",
+  "request": {
+    "topic": "How tools changed from long ago to now",
+    "grade": "kindergarten",
+    "objective": "Put versions of a tool that does one job (light, getting around, writing) in order from long ago to now. (SS004-02-J, SS004-04-G)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-social-studies-K-1.json entry how-it-changed",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Age fit (K): the four phones were replaced by tools a five-year-old has seen and that have clear pictures: fire, candle, light bulb; walking, horse, car, rocket; feather pen, pencil, laptop. Tapping a version to see it in use was cut (it needs drawn scenes), so the tutor names what each one is.",
+    "The last two rungs were recut: one empty place between two fixed versions, where the wrong cards are tools for a different job, and two short lines to finish from one mixed tray. The paired lines (which phone with the horse cart) were cut.",
+    "Check wants each place to hold the version that belongs there. Every line has one order a teacher would accept, and in problem 3 the two wrong cards do other jobs, so neither can sit on the writing line.",
+    "Misses: the first two swapped; the line built from now back to long ago; the oldest-looking card (a candle) put on the writing line; each line finished in the wrong order.",
+    "Shown only: the answer is a placement."
+  ],
+  "problems": [
+    {
+      "params": {
+        "lines": [
+          {
+            "order": [
+              "fire",
+              "candle",
+              "bulb"
+            ],
+            "fixed": []
+          }
+        ],
+        "tray": [
+          "bulb",
+          "fire",
+          "candle"
+        ],
+        "things": {
+          "fire": {
+            "pic": "🔥",
+            "name": "a fire"
+          },
+          "candle": {
+            "pic": "🕯️",
+            "name": "a candle"
+          },
+          "bulb": {
+            "pic": "💡",
+            "name": "a light bulb"
+          }
+        }
+      },
+      "ask": "People have always needed light. Put these in order, from long ago to now.",
+      "goal": "Fire, candle, light bulb.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-fire",
+          "to": "#slot-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-candle",
+          "to": "#slot-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-bulb",
+          "to": "#slot-1-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-candle",
+          "to": "#slot-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-fire",
+          "to": "#slot-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-bulb",
+          "to": "#slot-1-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "lines": [
+          {
+            "order": [
+              "walk",
+              "horse",
+              "car",
+              "rocket"
+            ],
+            "fixed": []
+          }
+        ],
+        "tray": [
+          "car",
+          "rocket",
+          "walk",
+          "horse"
+        ],
+        "things": {
+          "walk": {
+            "pic": "🚶",
+            "name": "walking"
+          },
+          "horse": {
+            "pic": "🐎",
+            "name": "a horse"
+          },
+          "car": {
+            "pic": "🚗",
+            "name": "a car"
+          },
+          "rocket": {
+            "pic": "🚀",
+            "name": "a rocket"
+          }
+        }
+      },
+      "ask": "How did people get around? Put these in order, from long ago to now.",
+      "goal": "Walking, horse, car, rocket.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-walk",
+          "to": "#slot-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-horse",
+          "to": "#slot-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-car",
+          "to": "#slot-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-rocket",
+          "to": "#slot-1-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-rocket",
+          "to": "#slot-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-car",
+          "to": "#slot-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-horse",
+          "to": "#slot-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-walk",
+          "to": "#slot-1-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "lines": [
+          {
+            "order": [
+              "quill",
+              "pencil",
+              "laptop"
+            ],
+            "fixed": [
+              0,
+              2
+            ]
+          }
+        ],
+        "tray": [
+          "candle",
+          "pencil",
+          "car"
+        ],
+        "things": {
+          "quill": {
+            "pic": "🪶",
+            "name": "a feather pen"
+          },
+          "pencil": {
+            "pic": "✏️",
+            "name": "a pencil"
+          },
+          "laptop": {
+            "pic": "💻",
+            "name": "a laptop computer"
+          },
+          "candle": {
+            "pic": "🕯️",
+            "name": "a candle"
+          },
+          "car": {
+            "pic": "🚗",
+            "name": "a car"
+          }
+        }
+      },
+      "ask": "These are for writing. One is missing from the line. Put in the one that fits.",
+      "goal": "The pencil is between the feather pen and the laptop.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-pencil",
+          "to": "#slot-1-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-candle",
+          "to": "#slot-1-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "lines": [
+          {
+            "order": [
+              "fire",
+              "candle",
+              "bulb"
+            ],
+            "fixed": [
+              0
+            ]
+          },
+          {
+            "order": [
+              "walk",
+              "horse",
+              "car"
+            ],
+            "fixed": [
+              0
+            ]
+          }
+        ],
+        "tray": [
+          "car",
+          "candle",
+          "horse",
+          "bulb"
+        ],
+        "things": {
+          "fire": {
+            "pic": "🔥",
+            "name": "a fire"
+          },
+          "candle": {
+            "pic": "🕯️",
+            "name": "a candle"
+          },
+          "bulb": {
+            "pic": "💡",
+            "name": "a light bulb"
+          },
+          "walk": {
+            "pic": "🚶",
+            "name": "walking"
+          },
+          "horse": {
+            "pic": "🐎",
+            "name": "a horse"
+          },
+          "car": {
+            "pic": "🚗",
+            "name": "a car"
+          }
+        }
+      },
+      "ask": "Two lines now: one for light and one for getting around. Finish both lines.",
+      "goal": "Candle then bulb on the light line; horse then car on the other.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-candle",
+          "to": "#slot-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-bulb",
+          "to": "#slot-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-horse",
+          "to": "#slot-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-car",
+          "to": "#slot-2-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-bulb",
+          "to": "#slot-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-candle",
+          "to": "#slot-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-car",
+          "to": "#slot-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-horse",
+          "to": "#slot-2-3"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "order",
+      "place"
+    ],
+    "mechanism": "tools change while the job stays",
+    "summary": "The learner puts versions of one tool in order from long ago to now (fire, candle, light bulb; walking, horse, car, rocket; feather pen, pencil, laptop), which shows how technologies and tools changed from past to present."
+  }
+}

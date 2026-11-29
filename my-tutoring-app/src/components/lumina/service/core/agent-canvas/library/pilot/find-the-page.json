@@ -1,0 +1,403 @@
+{
+ "id": "find-the-page",
+ "title": "Find the Page",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a contents page maps topics to pages",
+  "summary": "The learner reads a contents page to find the line for what a reader wants and puts a bookmark on the page that part starts on, which shows using a table of contents to locate information in a book."
+ },
+ "request": {
+  "topic": "Using a contents page to find where a part of a book starts",
+  "grade": "kindergarten",
+  "objective": "Use a contents page to find the page a part of a book starts on: find the line for what the reader wants (by its picture, then by its word) and carry its page number to the book. (LA006-06-G)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A closed book, its contents page, a reader who shows a picture of what they want to read about, and the book's\n  // page tabs. The child taps the tab of the page that part starts on; a bookmark goes there. The book never opens,\n  // so paging until the picture appears is not possible.\n  // params.book: the book's title and cover emoji { title, pic }. params.lines: [{ pic (optional), word, page }].\n  // params.wants: { pic, word } what the reader shows. params.pages: how many page tabs (up to 12).\n  const book = params.book && typeof params.book === 'object' ? params.book : { title: 'Animals', pic: '🐾' };\n  const lines = (Array.isArray(params.lines) ? params.lines : [{ pic: '🐶', word: 'dogs', page: 2 }, { pic: '🐸', word: 'frogs', page: 5 }]).slice(0, 5);\n  const wants = params.wants && typeof params.wants === 'object' ? params.wants : { pic: '🐸', word: 'frogs' };\n  const pages = Math.max(6, Math.min(12, Number(params.pages) || 12));\n\n  const [mark, setMark] = useState(null);\n\n  const keyLine = lines.find(l => l.word === wants.word) || lines[0];\n  const key = keyLine.page;\n  // The child who counts down the list opens the page with the line's number.\n  const byPosition = lines.indexOf(keyLine) + 1;\n\n  useEffect(() => {\n    lumina.answer(key, byPosition !== key ? [{ says: byPosition, because: 'counted down the list to the line and used that count as the page' }] : []);\n  }, []);\n  useEffect(() => {\n    lumina.goal(mark === key);\n    lumina.scene({\n      book: book.title,\n      contentsPage: lines.map(l => l.word + (l.pic ? ' (with a picture)' : ' (word only)') + ': page ' + l.page),\n      readerWantsToReadAbout: wants.word,\n      pageTabs: '1 to ' + pages,\n      bookmarkOnPage: mark === null ? 'none yet' : mark,\n    });\n  }, [mark]);\n\n  const W = 680, H = 392, LX = 16, LW = 330, LH = 296, TY = 326, TW = 50;\n  const lineY = k => 86 + k * (lines.length > 4 ? 46 : 54);\n  const tabX = n => (W - pages * (TW + 4)) / 2 + (n - 1) * (TW + 4);\n\n  return (\n    <Panel title=\"Find the Page\" caption=\"Tap a page tab to put the bookmark on that page.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {/* contents page */}\n        <rect x={LX} y=\"14\" width={LW} height={LH} rx=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n        <text x={LX + LW / 2} y=\"48\" textAnchor=\"middle\" fontSize=\"20\" fontWeight=\"700\" fill=\"#0f172a\">Contents</text>\n        {lines.map((l, k) => <g key={k} id={'line-' + (k + 1)}>\n          {l.pic && <text x={LX + 38} y={lineY(k) + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"34\">{l.pic}</text>}\n          <text x={LX + (l.pic ? 70 : 28)} y={lineY(k) + 8} fontSize=\"24\" fill=\"#0f172a\">{l.word}</text>\n          <line x1={LX + (l.pic ? 70 : 28) + String(l.word).length * 14 + 10} y1={lineY(k) + 8} x2={LX + LW - 62} y2={lineY(k) + 8} stroke=\"#94a3b8\" strokeWidth=\"2\" strokeDasharray=\"2 7\" />\n          <text x={LX + LW - 34} y={lineY(k) + 9} textAnchor=\"middle\" fontSize=\"26\" fontWeight=\"700\" fill=\"#0f172a\">{l.page}</text>\n        </g>)}\n        {/* the closed book */}\n        <rect x=\"376\" y=\"130\" width=\"130\" height=\"170\" rx=\"8\" fill=\"#1d4ed8\" stroke=\"#1e3a8a\" strokeWidth=\"3\" />\n        <rect x=\"376\" y=\"130\" width=\"14\" height=\"170\" fill=\"#1e3a8a\" />\n        <text x=\"448\" y=\"200\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"50\">{book.pic}</text>\n        <text x=\"448\" y=\"262\" textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#f8fafc\">{book.title}</text>\n        {/* the reader and what they want */}\n        <text x=\"600\" y=\"250\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"64\">🧒</text>\n        <rect x=\"548\" y=\"20\" width=\"104\" height=\"104\" rx=\"22\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <circle cx=\"596\" cy=\"140\" r=\"8\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" /><circle cx=\"600\" cy=\"162\" r=\"5\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <text id=\"wants\" x=\"600\" y=\"74\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"60\">{wants.pic}</text>\n        {/* page tabs */}\n        {Array.from({ length: pages }, (_, i) => i + 1).map(n => (\n          <g key={n} id={'tab-' + n} style={{ cursor: 'pointer' }} onClick={() => setMark(n)}>\n            <rect x={tabX(n)} y={TY} width={TW} height=\"56\" rx=\"10\" fill={mark === n ? '#334155' : '#1e293b'} stroke={mark === n ? '#22d3ee' : '#64748b'} strokeWidth={mark === n ? 3.5 : 2} />\n            <text x={tabX(n) + TW / 2} y={TY + 30} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"24\" fontWeight=\"700\" fill=\"#e2e8f0\">{n}</text>\n            {mark === n && <text x={tabX(n) + TW / 2} y={TY - 12} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"26\">🔖</text>}\n          </g>))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "book": {
+     "title": "Animals",
+     "pic": "🐾"
+    },
+    "pages": 12,
+    "wants": {
+     "pic": "🐸",
+     "word": "frogs"
+    },
+    "lines": [
+     {
+      "pic": "🐶",
+      "word": "dogs",
+      "page": 2
+     },
+     {
+      "pic": "🐱",
+      "word": "cats",
+      "page": 5
+     },
+     {
+      "pic": "🐸",
+      "word": "frogs",
+      "page": 8
+     },
+     {
+      "pic": "🐦",
+      "word": "birds",
+      "page": 11
+     }
+    ]
+   },
+   "ask": "Sam wants to read about frogs. Which page do the frogs start on? Put the bookmark there.",
+   "goal": "The bookmark is on page 8.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tab-8"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tab-3"
+    }
+   ],
+   "scene": {
+    "book": "Animals",
+    "contentsPage": [
+     "dogs (with a picture): page 2",
+     "cats (with a picture): page 5",
+     "frogs (with a picture): page 8",
+     "birds (with a picture): page 11"
+    ],
+    "readerWantsToReadAbout": "frogs",
+    "pageTabs": "1 to 12",
+    "bookmarkOnPage": "none yet"
+   },
+   "proofScene": {
+    "book": "Animals",
+    "contentsPage": [
+     "dogs (with a picture): page 2",
+     "cats (with a picture): page 5",
+     "frogs (with a picture): page 8",
+     "birds (with a picture): page 11"
+    ],
+    "readerWantsToReadAbout": "frogs",
+    "pageTabs": "1 to 12",
+    "bookmarkOnPage": 8
+   },
+   "missScene": {
+    "book": "Animals",
+    "contentsPage": [
+     "dogs (with a picture): page 2",
+     "cats (with a picture): page 5",
+     "frogs (with a picture): page 8",
+     "birds (with a picture): page 11"
+    ],
+    "readerWantsToReadAbout": "frogs",
+    "pageTabs": "1 to 12",
+    "bookmarkOnPage": 3
+   },
+   "spoken": {
+    "answer": 8,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "counted down the list to the line and used that count as the page"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "book": {
+     "title": "On the Farm",
+     "pic": "🚜"
+    },
+    "pages": 12,
+    "wants": {
+     "pic": "🐎",
+     "word": "horses"
+    },
+    "lines": [
+     {
+      "pic": "🐝",
+      "word": "bees",
+      "page": 3
+     },
+     {
+      "pic": "🐴",
+      "word": "horses",
+      "page": 6
+     },
+     {
+      "pic": "🐷",
+      "word": "pigs",
+      "page": 9
+     },
+     {
+      "pic": "🐰",
+      "word": "rabbits",
+      "page": 10
+     }
+    ]
+   },
+   "ask": "Sam wants to read about horses. Which page do the horses start on? Put the bookmark there.",
+   "goal": "The bookmark is on page 6.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tab-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tab-2"
+    }
+   ],
+   "scene": {
+    "book": "On the Farm",
+    "contentsPage": [
+     "bees (with a picture): page 3",
+     "horses (with a picture): page 6",
+     "pigs (with a picture): page 9",
+     "rabbits (with a picture): page 10"
+    ],
+    "readerWantsToReadAbout": "horses",
+    "pageTabs": "1 to 12",
+    "bookmarkOnPage": "none yet"
+   },
+   "proofScene": {
+    "book": "On the Farm",
+    "contentsPage": [
+     "bees (with a picture): page 3",
+     "horses (with a picture): page 6",
+     "pigs (with a picture): page 9",
+     "rabbits (with a picture): page 10"
+    ],
+    "readerWantsToReadAbout": "horses",
+    "pageTabs": "1 to 12",
+    "bookmarkOnPage": 6
+   },
+   "missScene": {
+    "book": "On the Farm",
+    "contentsPage": [
+     "bees (with a picture): page 3",
+     "horses (with a picture): page 6",
+     "pigs (with a picture): page 9",
+     "rabbits (with a picture): page 10"
+    ],
+    "readerWantsToReadAbout": "horses",
+    "pageTabs": "1 to 12",
+    "bookmarkOnPage": 2
+   },
+   "spoken": {
+    "answer": 6,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "counted down the list to the line and used that count as the page"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "book": {
+     "title": "Pets",
+     "pic": "🏠"
+    },
+    "pages": 12,
+    "wants": {
+     "pic": "🐟",
+     "word": "fish"
+    },
+    "lines": [
+     {
+      "word": "cats",
+      "page": 2
+     },
+     {
+      "word": "dogs",
+      "page": 4
+     },
+     {
+      "word": "fish",
+      "page": 7
+     },
+     {
+      "word": "hens",
+      "page": 10
+     }
+    ]
+   },
+   "ask": "No pictures this time. Sam wants fish. Which page do the fish start on? Put the bookmark there.",
+   "goal": "The bookmark is on page 7.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tab-7"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tab-3"
+    }
+   ],
+   "scene": {
+    "book": "Pets",
+    "contentsPage": [
+     "cats (word only): page 2",
+     "dogs (word only): page 4",
+     "fish (word only): page 7",
+     "hens (word only): page 10"
+    ],
+    "readerWantsToReadAbout": "fish",
+    "pageTabs": "1 to 12",
+    "bookmarkOnPage": "none yet"
+   },
+   "proofScene": {
+    "book": "Pets",
+    "contentsPage": [
+     "cats (word only): page 2",
+     "dogs (word only): page 4",
+     "fish (word only): page 7",
+     "hens (word only): page 10"
+    ],
+    "readerWantsToReadAbout": "fish",
+    "pageTabs": "1 to 12",
+    "bookmarkOnPage": 7
+   },
+   "missScene": {
+    "book": "Pets",
+    "contentsPage": [
+     "cats (word only): page 2",
+     "dogs (word only): page 4",
+     "fish (word only): page 7",
+     "hens (word only): page 10"
+    ],
+    "readerWantsToReadAbout": "fish",
+    "pageTabs": "1 to 12",
+    "bookmarkOnPage": 3
+   },
+   "spoken": {
+    "answer": 7,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "counted down the list to the line and used that count as the page"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "book": {
+     "title": "Things That Go",
+     "pic": "🛞"
+    },
+    "pages": 12,
+    "wants": {
+     "pic": "✈️",
+     "word": "planes"
+    },
+    "lines": [
+     {
+      "pic": "🚗",
+      "word": "cars",
+      "page": 1
+     },
+     {
+      "pic": "🚂",
+      "word": "trains",
+      "page": 4
+     },
+     {
+      "pic": "⛵",
+      "word": "boats",
+      "page": 6
+     },
+     {
+      "pic": "✈️",
+      "word": "planes",
+      "page": 9
+     },
+     {
+      "pic": "🚀",
+      "word": "rockets",
+      "page": 12
+     }
+    ]
+   },
+   "ask": "Sam wants to read about planes. Which page do the planes start on? Put the bookmark there.",
+   "goal": "The bookmark is on page 9.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tab-9"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tab-4"
+    }
+   ],
+   "scene": {
+    "book": "Things That Go",
+    "contentsPage": [
+     "cars (with a picture): page 1",
+     "trains (with a picture): page 4",
+     "boats (with a picture): page 6",
+     "planes (with a picture): page 9",
+     "rockets (with a picture): page 12"
+    ],
+    "readerWantsToReadAbout": "planes",
+    "pageTabs": "1 to 12",
+    "bookmarkOnPage": "none yet"
+   },
+   "proofScene": {
+    "book": "Things That Go",
+    "contentsPage": [
+     "cars (with a picture): page 1",
+     "trains (with a picture): page 4",
+     "boats (with a picture): page 6",
+     "planes (with a picture): page 9",
+     "rockets (with a picture): page 12"
+    ],
+    "readerWantsToReadAbout": "planes",
+    "pageTabs": "1 to 12",
+    "bookmarkOnPage": 9
+   },
+   "missScene": {
+    "book": "Things That Go",
+    "contentsPage": [
+     "cars (with a picture): page 1",
+     "trains (with a picture): page 4",
+     "boats (with a picture): page 6",
+     "planes (with a picture): page 9",
+     "rockets (with a picture): page 12"
+    ],
+    "readerWantsToReadAbout": "planes",
+    "pageTabs": "1 to 12",
+    "bookmarkOnPage": 4
+   },
+   "spoken": {
+    "answer": 9,
+    "misrules": [
+     {
+      "says": 4,
+      "because": "counted down the list to the line and used that count as the page"
+     }
+    ]
+   }
+  }
+ ]
+}

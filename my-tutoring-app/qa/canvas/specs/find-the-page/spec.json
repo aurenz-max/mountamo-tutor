@@ -1,0 +1,229 @@
+{
+  "id": "find-the-page",
+  "title": "Find the Page",
+  "request": {
+    "topic": "Using a contents page to find where a part of a book starts",
+    "grade": "kindergarten",
+    "objective": "Use a contents page to find the page a part of a book starts on: find the line for what the reader wants (by its picture, then by its word) and carry its page number to the book. (LA006-06-G)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry find-the-page",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The book never opens. The entry had it open once at the chosen page; a book that shows the frogs is a verdict before Check, so the child puts a bookmark on a page tab and Check judges it.",
+    "Said answer: the page number. Misrule on every problem: the line's place in the list (the third line, so page 3). On problem 4 that number (4) is also where another part starts.",
+    "Age fit (K): page numbers stay within 1 to 12 and every tab is a 50px button. The entry's step 4 (a page in the middle of a part) and step 5 (run backwards) were cut: both need comparing numerals for between, which is beyond a kindergartner reading numbers to 12.",
+    "Ladder: the reader shows the same picture as the line; a different picture of the same animal; a contents page with words only, each starting with a different letter; a different book with five lines.",
+    "Asks kept within the K-1 budget of 18 words."
+  ],
+  "problems": [
+    {
+      "params": {
+        "book": {
+          "title": "Animals",
+          "pic": "🐾"
+        },
+        "pages": 12,
+        "wants": {
+          "pic": "🐸",
+          "word": "frogs"
+        },
+        "lines": [
+          {
+            "pic": "🐶",
+            "word": "dogs",
+            "page": 2
+          },
+          {
+            "pic": "🐱",
+            "word": "cats",
+            "page": 5
+          },
+          {
+            "pic": "🐸",
+            "word": "frogs",
+            "page": 8
+          },
+          {
+            "pic": "🐦",
+            "word": "birds",
+            "page": 11
+          }
+        ]
+      },
+      "ask": "Sam wants to read about frogs. Which page do the frogs start on? Put the bookmark there.",
+      "goal": "The bookmark is on page 8.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tab-8"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tab-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "book": {
+          "title": "On the Farm",
+          "pic": "🚜"
+        },
+        "pages": 12,
+        "wants": {
+          "pic": "🐎",
+          "word": "horses"
+        },
+        "lines": [
+          {
+            "pic": "🐝",
+            "word": "bees",
+            "page": 3
+          },
+          {
+            "pic": "🐴",
+            "word": "horses",
+            "page": 6
+          },
+          {
+            "pic": "🐷",
+            "word": "pigs",
+            "page": 9
+          },
+          {
+            "pic": "🐰",
+            "word": "rabbits",
+            "page": 10
+          }
+        ]
+      },
+      "ask": "Sam wants to read about horses. Which page do the horses start on? Put the bookmark there.",
+      "goal": "The bookmark is on page 6.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tab-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tab-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "book": {
+          "title": "Pets",
+          "pic": "🏠"
+        },
+        "pages": 12,
+        "wants": {
+          "pic": "🐟",
+          "word": "fish"
+        },
+        "lines": [
+          {
+            "word": "cats",
+            "page": 2
+          },
+          {
+            "word": "dogs",
+            "page": 4
+          },
+          {
+            "word": "fish",
+            "page": 7
+          },
+          {
+            "word": "hens",
+            "page": 10
+          }
+        ]
+      },
+      "ask": "No pictures this time. Sam wants fish. Which page do the fish start on? Put the bookmark there.",
+      "goal": "The bookmark is on page 7.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tab-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tab-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "book": {
+          "title": "Things That Go",
+          "pic": "🛞"
+        },
+        "pages": 12,
+        "wants": {
+          "pic": "✈️",
+          "word": "planes"
+        },
+        "lines": [
+          {
+            "pic": "🚗",
+            "word": "cars",
+            "page": 1
+          },
+          {
+            "pic": "🚂",
+            "word": "trains",
+            "page": 4
+          },
+          {
+            "pic": "⛵",
+            "word": "boats",
+            "page": 6
+          },
+          {
+            "pic": "✈️",
+            "word": "planes",
+            "page": 9
+          },
+          {
+            "pic": "🚀",
+            "word": "rockets",
+            "page": 12
+          }
+        ]
+      },
+      "ask": "Sam wants to read about planes. Which page do the planes start on? Put the bookmark there.",
+      "goal": "The bookmark is on page 9.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tab-9"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tab-4"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a contents page maps topics to pages",
+    "summary": "The learner reads a contents page to find the line for what a reader wants and puts a bookmark on the page that part starts on, which shows using a table of contents to locate information in a book."
+  }
+}

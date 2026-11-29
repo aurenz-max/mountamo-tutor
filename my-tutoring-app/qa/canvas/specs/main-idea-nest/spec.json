@@ -1,0 +1,408 @@
+{
+  "id": "main-idea-nest",
+  "title": "What Is It All About?",
+  "request": {
+    "topic": "Main idea and details: what the whole picture story is about",
+    "grade": "kindergarten",
+    "objective": "Tell the main idea of a short picture story from its details: put the card the story is all about in the middle of a web, the cards that are parts of it around it, and leave out a card from another story. (LA006-03-D, LA006-03-E, LA006-03-H)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry main-idea-nest",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Every card is the same size and colour; the main card is the one whose picture holds all the others, and it is never first in the pile. The role is never drawn or in the scene.",
+    "Check needs the main card in the middle, every detail on a ring around it and no stray card on the web. The rings do not react: a card sits on any ring.",
+    "Age fit (K): the entry's step 3 (no card shows it all; choose a summary picture) and step 4 (two webs at once) were cut. The ladder is: three details; a stray card to leave out; two strays and six cards; a web already built with one wrong detail to take off and the missing one to put on.",
+    "Misses are the entry's: the best part (the cake, the umbrella) in the middle; a stray card put on the web in place of a detail; and on the built web, taking off a true detail instead of the stray.",
+    "Shown only: the answer is a placement.",
+    "Eval heal 11-28: asks cut to the K-1 budget of 18 words (age-ask).",
+    "Eval heal 11-28 (judge): problem 4's ask said one card is wrong while the goal also needed the missing card put on; the ask now names both. Problem 3 gains a four-picture stray (a snowy day), so the busy card alone no longer picks the middle."
+  ],
+  "problems": [
+    {
+      "params": {
+        "rings": 3,
+        "cards": [
+          {
+            "id": "cake",
+            "pics": [
+              "🎂"
+            ],
+            "name": "cake",
+            "role": "detail"
+          },
+          {
+            "id": "balloon",
+            "pics": [
+              "🎈"
+            ],
+            "name": "balloon",
+            "role": "detail"
+          },
+          {
+            "id": "party",
+            "pics": [
+              "🎂",
+              "🎈",
+              "🎁",
+              "🧒"
+            ],
+            "name": "a birthday party with a cake, a balloon and a present",
+            "role": "main"
+          },
+          {
+            "id": "present",
+            "pics": [
+              "🎁"
+            ],
+            "name": "present",
+            "role": "detail"
+          }
+        ]
+      },
+      "ask": "Put the card that shows the whole story in the middle. Put its parts around it.",
+      "goal": "The birthday party card is in the middle; the cake, balloon and present are around it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-party",
+          "to": "#ring-middle"
+        },
+        {
+          "do": "drag",
+          "target": "#card-cake",
+          "to": "#ring-around-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-balloon",
+          "to": "#ring-around-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-present",
+          "to": "#ring-around-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-cake",
+          "to": "#ring-middle"
+        },
+        {
+          "do": "drag",
+          "target": "#card-party",
+          "to": "#ring-around-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-balloon",
+          "to": "#ring-around-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-present",
+          "to": "#ring-around-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rings": 3,
+        "cards": [
+          {
+            "id": "bucket",
+            "pics": [
+              "🪣"
+            ],
+            "name": "bucket",
+            "role": "detail"
+          },
+          {
+            "id": "snowman",
+            "pics": [
+              "⛄"
+            ],
+            "name": "snowman",
+            "role": "stray"
+          },
+          {
+            "id": "shell",
+            "pics": [
+              "🐚"
+            ],
+            "name": "shell",
+            "role": "detail"
+          },
+          {
+            "id": "beach",
+            "pics": [
+              "🪣",
+              "🐚",
+              "🌊",
+              "👧"
+            ],
+            "name": "a day at the beach with a bucket, a shell and a wave",
+            "role": "main"
+          },
+          {
+            "id": "wave",
+            "pics": [
+              "🌊"
+            ],
+            "name": "wave",
+            "role": "detail"
+          }
+        ]
+      },
+      "ask": "Build the story web. One card is from a different story. Leave it out.",
+      "goal": "The beach card is in the middle; the bucket, shell and wave are around it; the snowman stays in the pile.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-beach",
+          "to": "#ring-middle"
+        },
+        {
+          "do": "drag",
+          "target": "#card-bucket",
+          "to": "#ring-around-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-shell",
+          "to": "#ring-around-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-wave",
+          "to": "#ring-around-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-beach",
+          "to": "#ring-middle"
+        },
+        {
+          "do": "drag",
+          "target": "#card-bucket",
+          "to": "#ring-around-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-shell",
+          "to": "#ring-around-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-snowman",
+          "to": "#ring-around-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rings": 3,
+        "cards": [
+          {
+            "id": "umbrella",
+            "pics": [
+              "☂️"
+            ],
+            "name": "umbrella",
+            "role": "detail"
+          },
+          {
+            "id": "sunglasses",
+            "pics": [
+              "🕶️"
+            ],
+            "name": "sunglasses",
+            "role": "stray"
+          },
+          {
+            "id": "boots",
+            "pics": [
+              "🥾"
+            ],
+            "name": "boots",
+            "role": "detail"
+          },
+          {
+            "id": "snowy",
+            "pics": [
+              "⛄",
+              "❄️",
+              "🧤",
+              "🧒"
+            ],
+            "name": "a snowy day with a snowman and mittens",
+            "role": "stray"
+          },
+          {
+            "id": "rainy",
+            "pics": [
+              "🌧️",
+              "☂️",
+              "🥾",
+              "🧒"
+            ],
+            "name": "a walk on a rainy day with an umbrella and boots",
+            "role": "main"
+          },
+          {
+            "id": "cloud",
+            "pics": [
+              "🌧️"
+            ],
+            "name": "rain cloud",
+            "role": "detail"
+          }
+        ]
+      },
+      "ask": "What is this story all about? Build its web. Leave out cards from a different story.",
+      "goal": "The rainy day card is in the middle; the umbrella, boots and rain cloud are around it; the sunglasses and the snowy day card stay in the pile.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-rainy",
+          "to": "#ring-middle"
+        },
+        {
+          "do": "drag",
+          "target": "#card-umbrella",
+          "to": "#ring-around-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-boots",
+          "to": "#ring-around-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-cloud",
+          "to": "#ring-around-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-umbrella",
+          "to": "#ring-middle"
+        },
+        {
+          "do": "drag",
+          "target": "#card-rainy",
+          "to": "#ring-around-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-boots",
+          "to": "#ring-around-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-cloud",
+          "to": "#ring-around-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rings": 3,
+        "start": {
+          "middle": "garden",
+          "around-1": "flower",
+          "around-2": "snowman",
+          "around-3": "water"
+        },
+        "cards": [
+          {
+            "id": "seed",
+            "pics": [
+              "🌱"
+            ],
+            "name": "little plant",
+            "role": "detail"
+          },
+          {
+            "id": "garden",
+            "pics": [
+              "🌱",
+              "💧",
+              "🌻",
+              "🧑‍🌾"
+            ],
+            "name": "growing a garden with a little plant, water and a flower",
+            "role": "main"
+          },
+          {
+            "id": "flower",
+            "pics": [
+              "🌻"
+            ],
+            "name": "flower",
+            "role": "detail"
+          },
+          {
+            "id": "snowman",
+            "pics": [
+              "⛄"
+            ],
+            "name": "snowman",
+            "role": "stray"
+          },
+          {
+            "id": "water",
+            "pics": [
+              "💧"
+            ],
+            "name": "water",
+            "role": "detail"
+          }
+        ]
+      },
+      "ask": "One card on this web is wrong, and one is missing. Fix the web.",
+      "goal": "The snowman is back in the pile and the little plant is on the web with the flower and the water around the garden card.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-snowman",
+          "to": "#pile"
+        },
+        {
+          "do": "drag",
+          "target": "#card-seed",
+          "to": "#ring-around-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-water",
+          "to": "#pile"
+        },
+        {
+          "do": "drag",
+          "target": "#card-seed",
+          "to": "#ring-around-3"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort",
+      "place"
+    ],
+    "mechanism": "main idea holds all the details",
+    "summary": "The learner builds a web for a short picture story by putting the card the whole story is about in the middle, its details around it and leaving out cards from another story, which shows telling the main idea from the details."
+  }
+}

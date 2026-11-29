@@ -1,0 +1,511 @@
+{
+ "id": "made-from",
+ "title": "Made From",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "place"
+  ],
+  "mechanism": "products are made from natural resources",
+  "summary": "The learner loads each machine with the natural resource its pictured order is made from (wheat for bread, a sheep for wool, a tree for paper and a chair), then picks what a loaded resource can make, which shows matching natural resources to human-made products."
+ },
+ "request": {
+  "topic": "Natural resources and the things people make from them",
+  "grade": "kindergarten",
+  "objective": "Match a thing people made to the natural resource it came from (bread from wheat, wool from sheep, paper and a chair from trees, cheese from a cow), and say what a resource can be made into. (SS003-03-D)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A workshop of machines. Each machine has a box on the left for what goes in (something from the land) and a\n  // shelf on the right for what comes out (something people made from it). One side of each machine is filled and\n  // the other is empty; the child drags a picture from the tray into each empty side. The machines never run.\n  // params.rows: [{ in: <thing id> } (the shelf is empty) | { out: <thing id> } (the box is empty)]\n  // params.tray: [thing ids]. A tray picture never runs out.\n  // params.things: { <id>: { pic, name } }\n  // params.made: { <product id>: <resource id> } (never drawn or put in the scene).\n  const things = params.things && typeof params.things === 'object' ? params.things : { wheat: { pic: '🌾', name: 'wheat' }, bread: { pic: '🍞', name: 'bread' }, sheep: { pic: '🐑', name: 'a sheep' } };\n  const made = params.made && typeof params.made === 'object' ? params.made : { bread: 'wheat' };\n  const rows = (Array.isArray(params.rows) ? params.rows : [{ out: 'bread' }]).slice(0, 3);\n  const tray = (Array.isArray(params.tray) ? params.tray : ['sheep', 'wheat']).filter(id => things[id]).slice(0, 5);\n\n  const [put, setPut] = useState({}); // row number -> thing id the child placed in that row's empty side\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const sides = (r, i) => (r.out ? { in: put[i], out: r.out } : { in: r.in, out: put[i] });\n  const goalMet = rows.every((r, i) => { const s = sides(r, i); return !!s.in && !!s.out && made[s.out] === s.in; });\n  const nameOf = id => (things[id] ? things[id].name : 'nothing yet');\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      machines: rows.map((r, i) => { const s = sides(r, i); return 'machine ' + (i + 1) + ': goes in: ' + nameOf(s.in) + (r.out ? '' : ' (already loaded)') + '; comes out: ' + nameOf(s.out) + (r.out ? ' (the order)' : ''); }),\n      tray: tray.map(nameOf),\n    });\n  }, [put, goalMet]);\n\n  const W = 680, RH = 92, n = rows.length, TOP = 12, TY = TOP + n * (RH + 8) + 6, H = TY + 96, S = 72;\n  const rowY = i => TOP + i * (RH + 8);\n  const IN_X = 110, OUT_X = 570;\n  const slot = (r, i) => ({ x: r.out ? IN_X : OUT_X, y: rowY(i) + RH / 2 });\n  const trayXY = k => ({ x: W / 2 + (k - (tray.length - 1) / 2) * 104, y: TY + 48 });\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (what, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ ...what, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), d = drag;\n    setDrag(null);\n    const hit = rows.findIndex((r, i) => { const s = slot(r, i); return Math.abs(p.x - s.x) <= S / 2 + 46 && Math.abs(p.y - s.y) <= RH / 2 + 4; });\n    setPut(m => { const next = { ...m }; if (d.from !== undefined) delete next[d.from]; if (hit >= 0) next[hit] = d.id; return next; });\n  };\n\n  const pic = (id, x, y, size) => <text x={x} y={y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={size} style={{ pointerEvents: 'none' }}>{things[id] ? things[id].pic : ''}</text>;\n  const grabbable = (id, what, body) => <g key={id} id={id} style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(what, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>{body}</g>;\n  const card = (x, y, id) => <g><rect x={x - S / 2} y={y - S / 2} width={S} height={S} rx=\"12\" fill=\"#1e293b\" stroke=\"#94a3b8\" strokeWidth=\"2\" />{pic(id, x, y, 46)}</g>;\n\n  const machine = (r, i) => {\n    const y = rowY(i), cy = y + RH / 2, s = slot(r, i), held = drag && drag.from === i;\n    return <g key={i}>\n      <rect x=\"16\" y={y} width={W - 32} height={RH} rx=\"14\" fill=\"#111c33\" stroke=\"#334155\" strokeWidth=\"2\" />\n      <path d={`M ${IN_X + 46} ${cy} H 236 M ${444} ${cy} H ${OUT_X - 46}`} stroke=\"#64748b\" strokeWidth=\"8\" strokeLinecap=\"round\" />\n      <rect x=\"236\" y={y + 10} width=\"208\" height={RH - 20} rx=\"16\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"3\" />\n      {[286, 340, 394].map((gx, k) => <g key={k} style={{ pointerEvents: 'none' }}><circle cx={gx} cy={cy} r=\"20\" fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"5\" strokeDasharray=\"8 5\" /><circle cx={gx} cy={cy} r=\"6\" fill=\"#94a3b8\" /></g>)}\n      <path d={`M ${OUT_X - 62} ${cy} m -8 -8 l 8 8 l -8 8`} fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"3\" strokeLinecap=\"round\" />\n      <rect id={(r.out ? 'in-' : 'out-') + (i + 1)} x={s.x - S / 2} y={cy - S / 2} width={S} height={S} rx=\"12\" fill=\"#0f172a\" stroke={r.out ? '#e2e8f0' : '#fde68a'} strokeWidth=\"2.5\" strokeDasharray=\"7 6\" />\n      <g id={(r.out ? 'order-' : 'load-') + (i + 1)}>\n        <rect x={(r.out ? OUT_X : IN_X) - S / 2} y={cy - S / 2} width={S} height={S} rx=\"12\" fill=\"#1e3a5f\" stroke=\"#475569\" strokeWidth=\"2.5\" />\n        {pic(r.out || r.in, r.out ? OUT_X : IN_X, cy, 48)}\n      </g>\n      {put[i] && grabbable('placed-' + (i + 1), { id: put[i], from: i }, held ? card(drag.x, drag.y, put[i]) : card(s.x, s.y, put[i]))}\n    </g>;\n  };\n\n  return (\n    <Panel title=\"Made From\" caption=\"Drag a picture from the tray into an empty box. Drag it back to the tray to take it out.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {rows.map(machine)}\n        <rect x=\"16\" y={TY} width={W - 32} height=\"96\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {tray.map((id, k) => { const p = trayXY(k); return grabbable('tray-' + id, { id }, card(p.x, p.y, id)); })}\n        {drag && drag.from === undefined && <g style={{ pointerEvents: 'none' }}>{card(drag.x, drag.y, drag.id)}</g>}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "rows": [
+     {
+      "out": "bread"
+     },
+     {
+      "out": "yarn"
+     }
+    ],
+    "tray": [
+     "wheat",
+     "cow",
+     "sheep"
+    ],
+    "things": {
+     "bread": {
+      "pic": "🍞",
+      "name": "bread"
+     },
+     "yarn": {
+      "pic": "🧶",
+      "name": "a ball of wool"
+     },
+     "wheat": {
+      "pic": "🌾",
+      "name": "wheat"
+     },
+     "cow": {
+      "pic": "🐄",
+      "name": "a cow"
+     },
+     "sheep": {
+      "pic": "🐑",
+      "name": "a sheep"
+     }
+    },
+    "made": {
+     "bread": "wheat",
+     "yarn": "sheep"
+    }
+   },
+   "ask": "Two orders came in. Put in each machine what its order is made from.",
+   "goal": "Wheat goes in for the bread and a sheep for the wool.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tray-wheat",
+     "to": "#in-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tray-sheep",
+     "to": "#in-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tray-wheat",
+     "to": "#in-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tray-cow",
+     "to": "#in-2"
+    }
+   ],
+   "scene": {
+    "machines": [
+     "machine 1: goes in: nothing yet; comes out: bread (the order)",
+     "machine 2: goes in: nothing yet; comes out: a ball of wool (the order)"
+    ],
+    "tray": [
+     "wheat",
+     "a cow",
+     "a sheep"
+    ]
+   },
+   "proofScene": {
+    "machines": [
+     "machine 1: goes in: wheat; comes out: bread (the order)",
+     "machine 2: goes in: a sheep; comes out: a ball of wool (the order)"
+    ],
+    "tray": [
+     "wheat",
+     "a cow",
+     "a sheep"
+    ]
+   },
+   "missScene": {
+    "machines": [
+     "machine 1: goes in: wheat; comes out: bread (the order)",
+     "machine 2: goes in: a cow; comes out: a ball of wool (the order)"
+    ],
+    "tray": [
+     "wheat",
+     "a cow",
+     "a sheep"
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "out": "paper"
+     },
+     {
+      "out": "cheese"
+     },
+     {
+      "out": "popcorn"
+     }
+    ],
+    "tray": [
+     "corn",
+     "tree",
+     "wheat",
+     "cow"
+    ],
+    "things": {
+     "paper": {
+      "pic": "📄",
+      "name": "paper"
+     },
+     "cheese": {
+      "pic": "🧀",
+      "name": "cheese"
+     },
+     "popcorn": {
+      "pic": "🍿",
+      "name": "popcorn"
+     },
+     "corn": {
+      "pic": "🌽",
+      "name": "corn"
+     },
+     "tree": {
+      "pic": "🌳",
+      "name": "a tree"
+     },
+     "wheat": {
+      "pic": "🌾",
+      "name": "wheat"
+     },
+     "cow": {
+      "pic": "🐄",
+      "name": "a cow"
+     }
+    },
+    "made": {
+     "paper": "tree",
+     "cheese": "cow",
+     "popcorn": "corn"
+    }
+   },
+   "ask": "Three orders today. Give each machine what its order is made from.",
+   "goal": "A tree for the paper, a cow for the cheese and corn for the popcorn.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tray-tree",
+     "to": "#in-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tray-cow",
+     "to": "#in-2"
+    },
+    {
+     "do": "drag",
+     "target": "#tray-corn",
+     "to": "#in-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tray-tree",
+     "to": "#in-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tray-cow",
+     "to": "#in-2"
+    },
+    {
+     "do": "drag",
+     "target": "#tray-wheat",
+     "to": "#in-3"
+    }
+   ],
+   "scene": {
+    "machines": [
+     "machine 1: goes in: nothing yet; comes out: paper (the order)",
+     "machine 2: goes in: nothing yet; comes out: cheese (the order)",
+     "machine 3: goes in: nothing yet; comes out: popcorn (the order)"
+    ],
+    "tray": [
+     "corn",
+     "a tree",
+     "wheat",
+     "a cow"
+    ]
+   },
+   "proofScene": {
+    "machines": [
+     "machine 1: goes in: a tree; comes out: paper (the order)",
+     "machine 2: goes in: a cow; comes out: cheese (the order)",
+     "machine 3: goes in: corn; comes out: popcorn (the order)"
+    ],
+    "tray": [
+     "corn",
+     "a tree",
+     "wheat",
+     "a cow"
+    ]
+   },
+   "missScene": {
+    "machines": [
+     "machine 1: goes in: a tree; comes out: paper (the order)",
+     "machine 2: goes in: a cow; comes out: cheese (the order)",
+     "machine 3: goes in: wheat; comes out: popcorn (the order)"
+    ],
+    "tray": [
+     "corn",
+     "a tree",
+     "wheat",
+     "a cow"
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "out": "paper"
+     },
+     {
+      "out": "scarf"
+     },
+     {
+      "out": "chair"
+     }
+    ],
+    "tray": [
+     "sheep",
+     "rock",
+     "tree"
+    ],
+    "things": {
+     "paper": {
+      "pic": "📄",
+      "name": "paper"
+     },
+     "scarf": {
+      "pic": "🧣",
+      "name": "a wool scarf"
+     },
+     "chair": {
+      "pic": "🪑",
+      "name": "a wooden chair"
+     },
+     "sheep": {
+      "pic": "🐑",
+      "name": "a sheep"
+     },
+     "rock": {
+      "pic": "🪨",
+      "name": "a rock"
+     },
+     "tree": {
+      "pic": "🌳",
+      "name": "a tree"
+     }
+    },
+    "made": {
+     "paper": "tree",
+     "scarf": "sheep",
+     "chair": "tree"
+    }
+   },
+   "ask": "Look at all three orders. Give each machine what its order is made from.",
+   "goal": "A tree for the paper, a sheep for the scarf and a tree again for the chair.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tray-tree",
+     "to": "#in-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tray-sheep",
+     "to": "#in-2"
+    },
+    {
+     "do": "drag",
+     "target": "#tray-tree",
+     "to": "#in-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tray-tree",
+     "to": "#in-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tray-sheep",
+     "to": "#in-2"
+    },
+    {
+     "do": "drag",
+     "target": "#tray-rock",
+     "to": "#in-3"
+    }
+   ],
+   "scene": {
+    "machines": [
+     "machine 1: goes in: nothing yet; comes out: paper (the order)",
+     "machine 2: goes in: nothing yet; comes out: a wool scarf (the order)",
+     "machine 3: goes in: nothing yet; comes out: a wooden chair (the order)"
+    ],
+    "tray": [
+     "a sheep",
+     "a rock",
+     "a tree"
+    ]
+   },
+   "proofScene": {
+    "machines": [
+     "machine 1: goes in: a tree; comes out: paper (the order)",
+     "machine 2: goes in: a sheep; comes out: a wool scarf (the order)",
+     "machine 3: goes in: a tree; comes out: a wooden chair (the order)"
+    ],
+    "tray": [
+     "a sheep",
+     "a rock",
+     "a tree"
+    ]
+   },
+   "missScene": {
+    "machines": [
+     "machine 1: goes in: a tree; comes out: paper (the order)",
+     "machine 2: goes in: a sheep; comes out: a wool scarf (the order)",
+     "machine 3: goes in: a rock; comes out: a wooden chair (the order)"
+    ],
+    "tray": [
+     "a sheep",
+     "a rock",
+     "a tree"
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "in": "tree"
+     },
+     {
+      "in": "cow"
+     },
+     {
+      "in": "wheat"
+     }
+    ],
+    "tray": [
+     "cheese",
+     "yarn",
+     "pencil",
+     "bread"
+    ],
+    "things": {
+     "tree": {
+      "pic": "🌳",
+      "name": "a tree"
+     },
+     "cow": {
+      "pic": "🐄",
+      "name": "a cow"
+     },
+     "wheat": {
+      "pic": "🌾",
+      "name": "wheat"
+     },
+     "cheese": {
+      "pic": "🧀",
+      "name": "cheese"
+     },
+     "yarn": {
+      "pic": "🧶",
+      "name": "a ball of wool"
+     },
+     "pencil": {
+      "pic": "✏️",
+      "name": "a pencil"
+     },
+     "bread": {
+      "pic": "🍞",
+      "name": "bread"
+     }
+    },
+    "made": {
+     "cheese": "cow",
+     "yarn": "sheep",
+     "pencil": "tree",
+     "bread": "wheat"
+    }
+   },
+   "ask": "Now the machines are loaded. Put on each shelf something that machine can make.",
+   "goal": "A pencil from the tree, cheese from the cow and bread from the wheat.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tray-pencil",
+     "to": "#out-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tray-cheese",
+     "to": "#out-2"
+    },
+    {
+     "do": "drag",
+     "target": "#tray-bread",
+     "to": "#out-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tray-pencil",
+     "to": "#out-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tray-yarn",
+     "to": "#out-2"
+    },
+    {
+     "do": "drag",
+     "target": "#tray-bread",
+     "to": "#out-3"
+    }
+   ],
+   "scene": {
+    "machines": [
+     "machine 1: goes in: a tree (already loaded); comes out: nothing yet",
+     "machine 2: goes in: a cow (already loaded); comes out: nothing yet",
+     "machine 3: goes in: wheat (already loaded); comes out: nothing yet"
+    ],
+    "tray": [
+     "cheese",
+     "a ball of wool",
+     "a pencil",
+     "bread"
+    ]
+   },
+   "proofScene": {
+    "machines": [
+     "machine 1: goes in: a tree (already loaded); comes out: a pencil",
+     "machine 2: goes in: a cow (already loaded); comes out: cheese",
+     "machine 3: goes in: wheat (already loaded); comes out: bread"
+    ],
+    "tray": [
+     "cheese",
+     "a ball of wool",
+     "a pencil",
+     "bread"
+    ]
+   },
+   "missScene": {
+    "machines": [
+     "machine 1: goes in: a tree (already loaded); comes out: a pencil",
+     "machine 2: goes in: a cow (already loaded); comes out: a ball of wool",
+     "machine 3: goes in: wheat (already loaded); comes out: bread"
+    ],
+    "tray": [
+     "cheese",
+     "a ball of wool",
+     "a pencil",
+     "bread"
+    ]
+   }
+  }
+ ]
+}

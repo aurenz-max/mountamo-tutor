@@ -1,0 +1,274 @@
+{
+  "id": "bead-string",
+  "title": "Bead String",
+  "request": {
+    "topic": "Repeating patterns: copy one and find the missing bead",
+    "grade": "kindergarten",
+    "objective": "Copy a two-colour repeating pattern, and put the missing bead back at the end, in the middle and at the start of one. (PS5, PS2)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-math-K-1.json entry bead-string",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The string is never pulled tight or hung up, and a wrong bead looks like any other bead: the host Check gives the verdict.",
+    "Age fit (K): the three-colour repeat was cut. The covered subskills are both about two-colour (AB) patterns, so the last problem instead takes away the first bead, which has no bead before it to copy from.",
+    "The bowl always holds a colour that is not in the pattern, and a bead in the bowl never runs out.",
+    "Check compares each empty knot with the colour the repeating part puts there. The copy problem is judged knot by knot against the string above it.",
+    "Misses: the copy drifts at the end; the bead beside the gap is copied; a gap at the start is filled with the colour of its neighbour.",
+    "Problems with one empty knot are said or shown: the answer is the colour name, and the wrong rule is copying the bead next to the knot."
+  ],
+  "problems": [
+    {
+      "params": {
+        "copy": true,
+        "core": [
+          "red",
+          "blue"
+        ],
+        "length": 6,
+        "gaps": [],
+        "bowl": [
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "ask": "Make the bottom string just like the top one.",
+      "goal": "The bottom string reads red, blue, red, blue, red, blue.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-2",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "copy": false,
+        "core": [
+          "red",
+          "blue"
+        ],
+        "length": 6,
+        "gaps": [
+          5
+        ],
+        "bowl": [
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "ask": "The last bead is missing. Thread on the bead that goes there.",
+      "goal": "The last knot holds a blue bead.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "copy": false,
+        "core": [
+          "green",
+          "yellow"
+        ],
+        "length": 7,
+        "gaps": [
+          3
+        ],
+        "bowl": [
+          "yellow",
+          "red",
+          "green"
+        ]
+      },
+      "ask": "A bead fell off the middle. Thread on the bead that goes there.",
+      "goal": "The middle knot holds a yellow bead.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bowl-yellow",
+          "to": "#knot-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bowl-green",
+          "to": "#knot-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "copy": false,
+        "core": [
+          "blue",
+          "red"
+        ],
+        "length": 8,
+        "gaps": [
+          2,
+          5
+        ],
+        "bowl": [
+          "red",
+          "yellow",
+          "blue"
+        ]
+      },
+      "ask": "Two beads fell off. Thread on the beads that go there.",
+      "goal": "The third knot holds blue and the sixth holds red.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "copy": false,
+        "core": [
+          "yellow",
+          "green"
+        ],
+        "length": 8,
+        "gaps": [
+          0,
+          5
+        ],
+        "bowl": [
+          "green",
+          "blue",
+          "yellow"
+        ]
+      },
+      "ask": "The first bead is gone, and one more. Fix the string.",
+      "goal": "The first knot holds yellow and the sixth holds green.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bowl-yellow",
+          "to": "#knot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green",
+          "to": "#knot-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bowl-green",
+          "to": "#knot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green",
+          "to": "#knot-5"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "the repeating part decides every bead",
+    "summary": "The learner threads beads onto empty knots of a two-colour bead string, first copying a whole string and then filling gaps at the end, middle and start, which shows copying an AB pattern and finding its missing elements."
+  }
+}

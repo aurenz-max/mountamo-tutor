@@ -1,0 +1,439 @@
+{
+  "id": "fix-the-story",
+  "title": "Fix the Story",
+  "request": {
+    "topic": "Problem and solution in a story",
+    "grade": "kindergarten",
+    "objective": "Identify the problem in a simple picture story and match a solution to it: choose the thing that answers this story's problem (a ladder for a kite in a tree, asking a left-out friend to play), and point to the picture where the problem starts. (LA006-01-D)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry fix-the-story",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The story does not play on after a thing is dropped in: the entry had the character try it and fail or succeed, which is the verdict before Check. The thing sits in the open picture and Check judges it.",
+    "Each tray holds a thing that solved an earlier story (the ladder comes back on problem 3), so a child who picks what worked last time, or the nicest thing, misses.",
+    "Problem 2 accepts two solutions (boots, a log to walk over): either gets Mia across. The umbrella is the lure: it belongs with rain, not with crossing.",
+    "Problem 3's problem is a feeling (a friend left out); its solution is a card that says ask to play.",
+    "Problem 4 changes the task: the whole story is shown and the child taps the picture where the problem starts. The lure is the last picture, the most vivid.",
+    "Age fit (K): one drag or one tap per problem; each frame has one sentence the tutor reads. The entry's step 5 (swap in the right ending) was cut.",
+    "Shown only: more than one thing can be right, or the answer is a tap.",
+    "Eval heal 11-28 (judge): problem 2 refused the ladder, which a teacher accepts laid over the puddle; that tray thing is now a hat. The plank is named log, which is what its picture shows."
+  ],
+  "problems": [
+    {
+      "params": {
+        "mode": "fix",
+        "panels": [
+          {
+            "pics": [
+              {
+                "pic": "🧒",
+                "x": 70,
+                "y": 112,
+                "size": 56
+              },
+              {
+                "pic": "🪁",
+                "x": 146,
+                "y": 52,
+                "size": 46
+              }
+            ],
+            "says": "Sam flies his kite."
+          },
+          {
+            "pics": [
+              {
+                "pic": "🌳",
+                "x": 126,
+                "y": 96,
+                "size": 100
+              },
+              {
+                "pic": "🪁",
+                "x": 126,
+                "y": 40,
+                "size": 38
+              },
+              {
+                "pic": "😟",
+                "x": 44,
+                "y": 124,
+                "size": 46
+              }
+            ],
+            "says": "Oh no! The kite is stuck up in the tree."
+          },
+          {
+            "pics": [
+              {
+                "pic": "🌳",
+                "x": 150,
+                "y": 96,
+                "size": 100
+              },
+              {
+                "pic": "🪁",
+                "x": 150,
+                "y": 40,
+                "size": 38
+              }
+            ],
+            "says": ""
+          }
+        ],
+        "tray": [
+          {
+            "id": "cookie",
+            "pic": "🍪",
+            "name": "cookie",
+            "solves": false
+          },
+          {
+            "id": "ladder",
+            "pic": "🪜",
+            "name": "ladder",
+            "solves": true
+          },
+          {
+            "id": "hat",
+            "pic": "🧢",
+            "name": "hat",
+            "solves": false
+          }
+        ]
+      },
+      "ask": "Sam has a problem. Put the thing that will fix it into the story.",
+      "goal": "The ladder is in the open picture.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-ladder",
+          "to": "#frame-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-cookie",
+          "to": "#frame-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "fix",
+        "panels": [
+          {
+            "pics": [
+              {
+                "pic": "👧",
+                "x": 60,
+                "y": 112,
+                "size": 56
+              },
+              {
+                "pic": "🏫",
+                "x": 150,
+                "y": 96,
+                "size": 64
+              }
+            ],
+            "says": "Mia walks to school."
+          },
+          {
+            "pics": [
+              {
+                "pic": "👧",
+                "x": 40,
+                "y": 112,
+                "size": 50
+              },
+              {
+                "pic": "💧",
+                "x": 96,
+                "y": 132,
+                "size": 30
+              },
+              {
+                "pic": "💧",
+                "x": 124,
+                "y": 138,
+                "size": 34
+              },
+              {
+                "pic": "💧",
+                "x": 152,
+                "y": 132,
+                "size": 30
+              },
+              {
+                "pic": "🏫",
+                "x": 186,
+                "y": 70,
+                "size": 34
+              }
+            ],
+            "says": "A big puddle is in the way."
+          },
+          {
+            "pics": [
+              {
+                "pic": "💧",
+                "x": 150,
+                "y": 132,
+                "size": 30
+              },
+              {
+                "pic": "💧",
+                "x": 176,
+                "y": 138,
+                "size": 34
+              }
+            ],
+            "says": ""
+          }
+        ],
+        "tray": [
+          {
+            "id": "umbrella",
+            "pic": "☂️",
+            "name": "umbrella",
+            "solves": false
+          },
+          {
+            "id": "boots",
+            "pic": "🥾",
+            "name": "boots",
+            "solves": true
+          },
+          {
+            "id": "hat",
+            "pic": "🧢",
+            "name": "hat",
+            "solves": false
+          },
+          {
+            "id": "log",
+            "pic": "🪵",
+            "name": "log",
+            "solves": true
+          }
+        ]
+      },
+      "ask": "Mia has a problem. Put a thing that will fix it into the story.",
+      "goal": "The boots or the log is in the open picture.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-log",
+          "to": "#frame-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-umbrella",
+          "to": "#frame-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "fix",
+        "panels": [
+          {
+            "pics": [
+              {
+                "pic": "👧",
+                "x": 60,
+                "y": 100,
+                "size": 52
+              },
+              {
+                "pic": "⚽",
+                "x": 104,
+                "y": 124,
+                "size": 34
+              },
+              {
+                "pic": "👦",
+                "x": 148,
+                "y": 100,
+                "size": 52
+              }
+            ],
+            "says": "Ana and Ben play ball."
+          },
+          {
+            "pics": [
+              {
+                "pic": "👧",
+                "x": 40,
+                "y": 70,
+                "size": 36
+              },
+              {
+                "pic": "⚽",
+                "x": 70,
+                "y": 86,
+                "size": 24
+              },
+              {
+                "pic": "👦",
+                "x": 100,
+                "y": 70,
+                "size": 36
+              },
+              {
+                "pic": "😢",
+                "x": 160,
+                "y": 118,
+                "size": 54
+              }
+            ],
+            "says": "Kai has no one to play with."
+          },
+          {
+            "pics": [
+              {
+                "pic": "😢",
+                "x": 160,
+                "y": 110,
+                "size": 54
+              }
+            ],
+            "says": ""
+          }
+        ],
+        "tray": [
+          {
+            "id": "ladder",
+            "pic": "🪜",
+            "name": "ladder",
+            "solves": false
+          },
+          {
+            "id": "ask",
+            "pic": "🤝",
+            "name": "ask to play",
+            "solves": true
+          },
+          {
+            "id": "boots",
+            "pic": "🥾",
+            "name": "boots",
+            "solves": false
+          }
+        ]
+      },
+      "ask": "Kai has a problem. Put the thing that will fix it into the story.",
+      "goal": "The ask to play card is in the open picture.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-ask",
+          "to": "#frame-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-ladder",
+          "to": "#frame-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "find",
+        "panels": [
+          {
+            "pics": [
+              {
+                "pic": "😀",
+                "x": 80,
+                "y": 96,
+                "size": 56
+              },
+              {
+                "pic": "🍦",
+                "x": 136,
+                "y": 96,
+                "size": 50
+              }
+            ],
+            "says": "Lee has an ice cream."
+          },
+          {
+            "pics": [
+              {
+                "pic": "😢",
+                "x": 76,
+                "y": 80,
+                "size": 56
+              },
+              {
+                "pic": "🍦",
+                "x": 144,
+                "y": 130,
+                "size": 46,
+                "rot": 180
+              }
+            ],
+            "says": "Lee drops it on the ground.",
+            "problem": true
+          },
+          {
+            "pics": [
+              {
+                "pic": "👩",
+                "x": 56,
+                "y": 92,
+                "size": 52
+              },
+              {
+                "pic": "🍦",
+                "x": 108,
+                "y": 92,
+                "size": 44
+              },
+              {
+                "pic": "😀",
+                "x": 160,
+                "y": 96,
+                "size": 52
+              }
+            ],
+            "says": "Mom gets Lee a new one."
+          }
+        ]
+      },
+      "ask": "Here is a whole story. Tap the picture where the problem starts.",
+      "goal": "Frame 2 (Lee drops the ice cream) is marked.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#frame-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#frame-3"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a solution answers the story's problem",
+    "summary": "The learner finds the problem in a three-picture story and drags in the thing that solves it, or taps the picture where the problem starts, which shows identifying the problem and solution in a simple story."
+  }
+}

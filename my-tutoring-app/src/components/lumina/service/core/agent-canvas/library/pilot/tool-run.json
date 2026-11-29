@@ -1,0 +1,674 @@
+{
+ "id": "tool-run",
+ "title": "Tool Run",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "place"
+  ],
+  "mechanism": "a helper, a work place and a tool go together",
+  "summary": "The learner drags community helpers (baker, firefighter, doctor, mechanic, farmer, builder) to the places they work and gives each the tool for the job, which shows matching community helpers to their workplaces and tools."
+ },
+ "request": {
+  "topic": "Community helpers: where they work and the tools they use",
+  "grade": "kindergarten",
+  "objective": "Match each community helper to the place they work and to the tool for the job, reading the place from what is in it. (SS001-05-C, SS002-02-D, SS001-04-B)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A street of work places, each shown by what is inside it (no names). Helpers and tools wait on a tray. The child\n  // drags each helper to the place they work and each tool to the place where it is used. Nothing lights up.\n  // params.places: [{ id, inside: [pic, ...], name, outdoor (true: a field or a site, not a building),\n  //   helper (the helper who works here; never drawn or put in the scene), has (a helper already standing here) }]\n  // params.helpers: [{ id, pic, name }]\n  // params.tools: [{ id, pic, name, for: [helper ids who use it] }] (for is never drawn or put in the scene).\n  //   No tools: the places have no tool spot.\n  const places = (Array.isArray(params.places) ? params.places : [\n    { id: 'bakery', inside: ['🥖', '🧁'], name: 'bread and cakes', helper: 'baker' },\n    { id: 'fire', inside: ['🚒'], name: 'a fire engine', helper: 'fire' },\n  ]).slice(0, 4);\n  const helpers = Array.isArray(params.helpers) ? params.helpers : [{ id: 'baker', pic: '👩‍🍳', name: 'the baker' }, { id: 'fire', pic: '👨‍🚒', name: 'the firefighter' }];\n  const tools = Array.isArray(params.tools) ? params.tools : [];\n  const fixed = {}; places.forEach(p => { if (p.has) fixed[p.id] = p.has; });\n\n  const [helperAt, setHelperAt] = useState(fixed); // place id -> helper id\n  const [toolAt, setToolAt] = useState({});         // place id -> tool id\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const goalMet = places.every(p => helperAt[p.id] === p.helper\n    && (tools.length === 0 || ((tools.find(t => t.id === toolAt[p.id]) || {}).for || []).includes(p.helper)));\n  const nameOf = (list, id) => (list.find(x => x.id === id) || {}).name;\n  const helperPlace = id => (places.find(p => helperAt[p.id] === id) || {}).id;\n  const toolPlace = id => (places.find(p => toolAt[p.id] === id) || {}).id;\n  const loose = [...helpers.filter(h => !Object.values(fixed).includes(h.id)).map(h => ({ ...h, kind: 'helper' })), ...tools.map(t => ({ ...t, kind: 'tool' }))];\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      places: places.map((p, i) => 'place ' + (i + 1) + ' (' + (p.outdoor ? 'outdoors, with ' : 'inside it: ') + p.name + '): helper there: ' + (nameOf(helpers, helperAt[p.id]) || 'nobody yet')\n        + (tools.length ? '; tool there: ' + (nameOf(tools, toolAt[p.id]) || 'none yet') : '')),\n      waitingOnTray: loose.filter(x => (x.kind === 'helper' ? !helperPlace(x.id) : !toolPlace(x.id))).map(x => x.name),\n    });\n  }, [helperAt, toolAt, goalMet]);\n\n  const W = 680, n = places.length, PY = 12, PH = 196, PW = (W - 32 - (n - 1) * 14) / n, TY = 224, H = 330;\n  const px = i => 16 + i * (PW + 14);\n  const hSpot = i => ({ x: px(i) + (tools.length ? PW * 0.3 : PW / 2), y: PY + 150 });\n  const tSpot = i => ({ x: px(i) + PW * 0.72, y: PY + 150 });\n  const nHelp = loose.filter(x => x.kind === 'helper').length;\n  const trayXY = k => ({ x: W / 2 + (k - (loose.length - 1) / 2) * 84 + (nHelp && nHelp < loose.length ? (k < nHelp ? -14 : 14) : 0), y: TY + 52 });\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (what, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ ...what, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), d = drag;\n    setDrag(null);\n    const i = places.findIndex((_, k) => p.x >= px(k) - 7 && p.x <= px(k) + PW + 7 && p.y >= PY - 6 && p.y <= PY + PH + 8);\n    const hit = i >= 0 ? places[i].id : null;\n    const move = m => { const next = {}; Object.keys(m).forEach(k => { if (m[k] !== d.id) next[k] = m[k]; }); if (hit && !(d.kind === 'helper' && fixed[hit])) next[hit] = d.id; return next; };\n    if (d.kind === 'helper') setHelperAt(move); else setToolAt(move);\n  };\n\n  const place = (p, i) => {\n    const x = px(i), h = hSpot(i), t = tSpot(i), inside = (p.inside || []).slice(0, 2);\n    return <g key={p.id} id={'place-' + p.id}>\n      {p.outdoor\n        ? <g><rect x={x} y={PY + 30} width={PW} height={PH - 30} rx=\"14\" fill=\"#14532d\" stroke=\"#a16207\" strokeWidth=\"3\" strokeDasharray=\"12 6\" /></g>\n        : <g><polygon points={`${x - 2},${PY + 44} ${x + PW / 2},${PY} ${x + PW + 2},${PY + 44}`} fill=\"#7c2d12\" stroke=\"#451a03\" strokeWidth=\"2.5\" />\n          <rect x={x} y={PY + 42} width={PW} height={PH - 42} rx=\"8\" fill=\"#1e3a5f\" stroke=\"#475569\" strokeWidth=\"2.5\" /></g>}\n      {inside.map((pic, k) => <text key={k} x={x + PW / 2 + (k - (inside.length - 1) / 2) * 62} y={PY + 82} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"46\" style={{ pointerEvents: 'none' }}>{pic}</text>)}\n      <circle id={'hspot-' + p.id} cx={h.x} cy={h.y} r=\"32\" fill=\"#0f172a\" stroke=\"#e2e8f0\" strokeWidth=\"2.5\" strokeDasharray=\"7 6\" />\n      {tools.length > 0 && <rect id={'tspot-' + p.id} x={t.x - 30} y={t.y - 30} width=\"60\" height=\"60\" rx=\"12\" fill=\"#0f172a\" stroke=\"#fde68a\" strokeWidth=\"2.5\" strokeDasharray=\"7 6\" />}\n      {p.has && <text x={h.x} y={h.y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"46\" style={{ pointerEvents: 'none' }}>{(helpers.find(q => q.id === p.has) || {}).pic}</text>}\n    </g>;\n  };\n  const token = (it, k) => {\n    const held = drag && drag.id === it.id && drag.kind === it.kind;\n    const at = it.kind === 'helper' ? helperPlace(it.id) : toolPlace(it.id), i = places.findIndex(p => p.id === at);\n    const p = held ? drag : i >= 0 ? (it.kind === 'helper' ? hSpot(i) : tSpot(i)) : trayXY(k);\n    return <g key={it.kind + it.id} id={it.kind + '-' + it.id} transform={`translate(${p.x}, ${p.y})`} style={{ cursor: 'grab', touchAction: 'none' }}\n      onPointerDown={e => grab({ id: it.id, kind: it.kind }, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>\n      {it.kind === 'helper'\n        ? <circle r=\"32\" fill={i >= 0 && !held ? 'transparent' : '#1e293b'} stroke={i >= 0 && !held ? 'none' : '#94a3b8'} strokeWidth=\"2\" />\n        : <rect x=\"-30\" y=\"-30\" width=\"60\" height=\"60\" rx=\"12\" fill={i >= 0 && !held ? 'transparent' : '#1e293b'} stroke={i >= 0 && !held ? 'none' : '#ca8a04'} strokeWidth=\"2\" />}\n      <text y=\"2\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={it.kind === 'helper' ? 52 : 42}>{it.pic}</text>\n    </g>;\n  };\n  const order = loose.map((it, k) => [it, k]).sort((a, b) => (drag && drag.id === a[0].id ? 1 : drag && drag.id === b[0].id ? -1 : 0));\n\n  return (\n    <Panel title=\"Tool Run\" caption={tools.length && !nHelp ? 'Drag a tool into a work place. Drag it back to the tray to take it out.' : tools.length ? 'Drag a helper or a tool into a work place. Drag it back to the tray to take it out.' : 'Drag a helper into a work place. Drag them back to the tray to take them out.'}>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        <rect x=\"16\" y={TY + 8} width={W - 32} height=\"88\" rx=\"14\" fill=\"#111c33\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {places.map(place)}\n        {order.map(([it, k]) => token(it, k))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "places": [
+     {
+      "id": "bakery",
+      "inside": [
+       "🥖",
+       "🧁"
+      ],
+      "name": "bread and cakes",
+      "helper": "baker"
+     },
+     {
+      "id": "fire",
+      "inside": [
+       "🚒"
+      ],
+      "name": "a fire engine",
+      "helper": "fire"
+     },
+     {
+      "id": "clinic",
+      "inside": [
+       "💉",
+       "🩹"
+      ],
+      "name": "a syringe and bandages",
+      "helper": "doctor"
+     }
+    ],
+    "helpers": [
+     {
+      "id": "doctor",
+      "pic": "👩‍⚕️",
+      "name": "the doctor"
+     },
+     {
+      "id": "baker",
+      "pic": "👩‍🍳",
+      "name": "the baker"
+     },
+     {
+      "id": "fire",
+      "pic": "👨‍🚒",
+      "name": "the firefighter"
+     },
+     {
+      "id": "mech",
+      "pic": "🧑‍🔧",
+      "name": "the mechanic"
+     }
+    ],
+    "tools": []
+   },
+   "ask": "The helpers are going to work. Put them where they work. One has no place today.",
+   "goal": "The baker is with the bread, the firefighter with the fire engine and the doctor with the bandages; the mechanic stays on the tray.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#helper-doctor",
+     "to": "#hspot-clinic"
+    },
+    {
+     "do": "drag",
+     "target": "#helper-baker",
+     "to": "#hspot-bakery"
+    },
+    {
+     "do": "drag",
+     "target": "#helper-fire",
+     "to": "#hspot-fire"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#helper-doctor",
+     "to": "#hspot-bakery"
+    },
+    {
+     "do": "drag",
+     "target": "#helper-baker",
+     "to": "#hspot-clinic"
+    },
+    {
+     "do": "drag",
+     "target": "#helper-fire",
+     "to": "#hspot-fire"
+    }
+   ],
+   "scene": {
+    "places": [
+     "place 1 (inside it: bread and cakes): helper there: nobody yet",
+     "place 2 (inside it: a fire engine): helper there: nobody yet",
+     "place 3 (inside it: a syringe and bandages): helper there: nobody yet"
+    ],
+    "waitingOnTray": [
+     "the doctor",
+     "the baker",
+     "the firefighter",
+     "the mechanic"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "place 1 (inside it: bread and cakes): helper there: the baker",
+     "place 2 (inside it: a fire engine): helper there: the firefighter",
+     "place 3 (inside it: a syringe and bandages): helper there: the doctor"
+    ],
+    "waitingOnTray": [
+     "the mechanic"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "place 1 (inside it: bread and cakes): helper there: the doctor",
+     "place 2 (inside it: a fire engine): helper there: the firefighter",
+     "place 3 (inside it: a syringe and bandages): helper there: the baker"
+    ],
+    "waitingOnTray": [
+     "the mechanic"
+    ]
+   }
+  },
+  {
+   "params": {
+    "places": [
+     {
+      "id": "clinic",
+      "inside": [
+       "💉",
+       "🩹"
+      ],
+      "name": "a syringe and bandages",
+      "helper": "doctor",
+      "has": "doctor"
+     },
+     {
+      "id": "garage",
+      "inside": [
+       "🚗",
+       "🧰"
+      ],
+      "name": "a car and a toolbox",
+      "helper": "mech",
+      "has": "mech"
+     },
+     {
+      "id": "bakery",
+      "inside": [
+       "🥖",
+       "🧁"
+      ],
+      "name": "bread and cakes",
+      "helper": "baker",
+      "has": "baker"
+     }
+    ],
+    "helpers": [
+     {
+      "id": "doctor",
+      "pic": "👩‍⚕️",
+      "name": "the doctor"
+     },
+     {
+      "id": "mech",
+      "pic": "🧑‍🔧",
+      "name": "the mechanic"
+     },
+     {
+      "id": "baker",
+      "pic": "👩‍🍳",
+      "name": "the baker"
+     }
+    ],
+    "tools": [
+     {
+      "id": "wrench",
+      "pic": "🔧",
+      "name": "a wrench",
+      "for": [
+       "mech"
+      ]
+     },
+     {
+      "id": "bowl",
+      "pic": "🥣",
+      "name": "a mixing bowl",
+      "for": [
+       "baker"
+      ]
+     },
+     {
+      "id": "rod",
+      "pic": "🎣",
+      "name": "a fishing rod",
+      "for": []
+     },
+     {
+      "id": "scope",
+      "pic": "🩺",
+      "name": "a stethoscope",
+      "for": [
+       "doctor"
+      ]
+     }
+    ]
+   },
+   "ask": "Everyone is at work. Give each helper the tool for the job.",
+   "goal": "The stethoscope is at the clinic, the wrench at the garage and the bowl at the bakery.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tool-scope",
+     "to": "#tspot-clinic"
+    },
+    {
+     "do": "drag",
+     "target": "#tool-wrench",
+     "to": "#tspot-garage"
+    },
+    {
+     "do": "drag",
+     "target": "#tool-bowl",
+     "to": "#tspot-bakery"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tool-scope",
+     "to": "#tspot-clinic"
+    },
+    {
+     "do": "drag",
+     "target": "#tool-wrench",
+     "to": "#tspot-garage"
+    },
+    {
+     "do": "drag",
+     "target": "#tool-rod",
+     "to": "#tspot-bakery"
+    }
+   ],
+   "scene": {
+    "places": [
+     "place 1 (inside it: a syringe and bandages): helper there: the doctor; tool there: none yet",
+     "place 2 (inside it: a car and a toolbox): helper there: the mechanic; tool there: none yet",
+     "place 3 (inside it: bread and cakes): helper there: the baker; tool there: none yet"
+    ],
+    "waitingOnTray": [
+     "a wrench",
+     "a mixing bowl",
+     "a fishing rod",
+     "a stethoscope"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "place 1 (inside it: a syringe and bandages): helper there: the doctor; tool there: a stethoscope",
+     "place 2 (inside it: a car and a toolbox): helper there: the mechanic; tool there: a wrench",
+     "place 3 (inside it: bread and cakes): helper there: the baker; tool there: a mixing bowl"
+    ],
+    "waitingOnTray": [
+     "a fishing rod"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "place 1 (inside it: a syringe and bandages): helper there: the doctor; tool there: a stethoscope",
+     "place 2 (inside it: a car and a toolbox): helper there: the mechanic; tool there: a wrench",
+     "place 3 (inside it: bread and cakes): helper there: the baker; tool there: a fishing rod"
+    ],
+    "waitingOnTray": [
+     "a mixing bowl"
+    ]
+   }
+  },
+  {
+   "params": {
+    "places": [
+     {
+      "id": "fire",
+      "inside": [
+       "🚒"
+      ],
+      "name": "a fire engine",
+      "helper": "fire"
+     },
+     {
+      "id": "field",
+      "inside": [
+       "🐄",
+       "🌾"
+      ],
+      "name": "cows and wheat",
+      "outdoor": true,
+      "helper": "farmer"
+     },
+     {
+      "id": "garage",
+      "inside": [
+       "🚗",
+       "🧰"
+      ],
+      "name": "a car and a toolbox",
+      "helper": "mech"
+     }
+    ],
+    "helpers": [
+     {
+      "id": "farmer",
+      "pic": "👨‍🌾",
+      "name": "the farmer"
+     },
+     {
+      "id": "mech",
+      "pic": "🧑‍🔧",
+      "name": "the mechanic"
+     },
+     {
+      "id": "fire",
+      "pic": "👨‍🚒",
+      "name": "the firefighter"
+     }
+    ],
+    "tools": [
+     {
+      "id": "ext",
+      "pic": "🧯",
+      "name": "a fire extinguisher",
+      "for": [
+       "fire"
+      ]
+     },
+     {
+      "id": "rod",
+      "pic": "🎣",
+      "name": "a fishing rod",
+      "for": []
+     },
+     {
+      "id": "bucket",
+      "pic": "🪣",
+      "name": "a milk bucket",
+      "for": [
+       "farmer"
+      ]
+     },
+     {
+      "id": "wrench",
+      "pic": "🔧",
+      "name": "a wrench",
+      "for": [
+       "mech"
+      ]
+     }
+    ]
+   },
+   "ask": "New day. Get each place ready: its helper, and the tool for the job.",
+   "goal": "Firefighter and extinguisher at the fire engine, farmer and milk bucket in the field, mechanic and wrench at the garage; the fishing rod stays on the tray.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#helper-fire",
+     "to": "#hspot-fire"
+    },
+    {
+     "do": "drag",
+     "target": "#helper-farmer",
+     "to": "#hspot-field"
+    },
+    {
+     "do": "drag",
+     "target": "#helper-mech",
+     "to": "#hspot-garage",
+     "shot": "helpers"
+    },
+    {
+     "do": "drag",
+     "target": "#tool-ext",
+     "to": "#tspot-fire"
+    },
+    {
+     "do": "drag",
+     "target": "#tool-bucket",
+     "to": "#tspot-field"
+    },
+    {
+     "do": "drag",
+     "target": "#tool-wrench",
+     "to": "#tspot-garage"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#helper-fire",
+     "to": "#hspot-fire"
+    },
+    {
+     "do": "drag",
+     "target": "#helper-farmer",
+     "to": "#hspot-field"
+    },
+    {
+     "do": "drag",
+     "target": "#helper-mech",
+     "to": "#hspot-garage"
+    },
+    {
+     "do": "drag",
+     "target": "#tool-bucket",
+     "to": "#tspot-fire"
+    },
+    {
+     "do": "drag",
+     "target": "#tool-wrench",
+     "to": "#tspot-garage"
+    },
+    {
+     "do": "drag",
+     "target": "#tool-ext",
+     "to": "#tspot-field"
+    }
+   ],
+   "scene": {
+    "places": [
+     "place 1 (inside it: a fire engine): helper there: nobody yet; tool there: none yet",
+     "place 2 (outdoors, with cows and wheat): helper there: nobody yet; tool there: none yet",
+     "place 3 (inside it: a car and a toolbox): helper there: nobody yet; tool there: none yet"
+    ],
+    "waitingOnTray": [
+     "the farmer",
+     "the mechanic",
+     "the firefighter",
+     "a fire extinguisher",
+     "a fishing rod",
+     "a milk bucket",
+     "a wrench"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "place 1 (inside it: a fire engine): helper there: the firefighter; tool there: a fire extinguisher",
+     "place 2 (outdoors, with cows and wheat): helper there: the farmer; tool there: a milk bucket",
+     "place 3 (inside it: a car and a toolbox): helper there: the mechanic; tool there: a wrench"
+    ],
+    "waitingOnTray": [
+     "a fishing rod"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "place 1 (inside it: a fire engine): helper there: the firefighter; tool there: a milk bucket",
+     "place 2 (outdoors, with cows and wheat): helper there: the farmer; tool there: a fire extinguisher",
+     "place 3 (inside it: a car and a toolbox): helper there: the mechanic; tool there: a wrench"
+    ],
+    "waitingOnTray": [
+     "a fishing rod"
+    ]
+   }
+  },
+  {
+   "params": {
+    "places": [
+     {
+      "id": "site",
+      "inside": [
+       "🧱",
+       "🏗️"
+      ],
+      "name": "bricks and a crane",
+      "outdoor": true,
+      "helper": "builder"
+     },
+     {
+      "id": "fire",
+      "inside": [
+       "🚒"
+      ],
+      "name": "a fire engine",
+      "helper": "fire"
+     },
+     {
+      "id": "clinic",
+      "inside": [
+       "💉",
+       "🩹"
+      ],
+      "name": "a syringe and bandages",
+      "helper": "doctor"
+     }
+    ],
+    "helpers": [
+     {
+      "id": "fire",
+      "pic": "👨‍🚒",
+      "name": "the firefighter"
+     },
+     {
+      "id": "doctor",
+      "pic": "👩‍⚕️",
+      "name": "the doctor"
+     },
+     {
+      "id": "builder",
+      "pic": "👷",
+      "name": "the builder"
+     }
+    ],
+    "tools": [
+     {
+      "id": "ladder",
+      "pic": "🪜",
+      "name": "a ladder",
+      "for": [
+       "fire",
+       "builder"
+      ]
+     },
+     {
+      "id": "hammer",
+      "pic": "🔨",
+      "name": "a hammer",
+      "for": [
+       "builder"
+      ]
+     },
+     {
+      "id": "scope",
+      "pic": "🩺",
+      "name": "a stethoscope",
+      "for": [
+       "doctor"
+      ]
+     },
+     {
+      "id": "bowl",
+      "pic": "🥣",
+      "name": "a mixing bowl",
+      "for": [
+       "baker"
+      ]
+     }
+    ]
+   },
+   "ask": "There is only one ladder today. Get every place ready for work.",
+   "goal": "The ladder is with the firefighter, the hammer with the builder and the stethoscope with the doctor. The bowl stays on the tray.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#helper-builder",
+     "to": "#hspot-site"
+    },
+    {
+     "do": "drag",
+     "target": "#helper-fire",
+     "to": "#hspot-fire"
+    },
+    {
+     "do": "drag",
+     "target": "#helper-doctor",
+     "to": "#hspot-clinic",
+     "shot": "helpers"
+    },
+    {
+     "do": "drag",
+     "target": "#tool-ladder",
+     "to": "#tspot-fire"
+    },
+    {
+     "do": "drag",
+     "target": "#tool-hammer",
+     "to": "#tspot-site"
+    },
+    {
+     "do": "drag",
+     "target": "#tool-scope",
+     "to": "#tspot-clinic"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#helper-builder",
+     "to": "#hspot-site"
+    },
+    {
+     "do": "drag",
+     "target": "#helper-fire",
+     "to": "#hspot-fire"
+    },
+    {
+     "do": "drag",
+     "target": "#helper-doctor",
+     "to": "#hspot-clinic"
+    },
+    {
+     "do": "drag",
+     "target": "#tool-ladder",
+     "to": "#tspot-site"
+    },
+    {
+     "do": "drag",
+     "target": "#tool-hammer",
+     "to": "#tspot-fire"
+    },
+    {
+     "do": "drag",
+     "target": "#tool-scope",
+     "to": "#tspot-clinic"
+    }
+   ],
+   "scene": {
+    "places": [
+     "place 1 (outdoors, with bricks and a crane): helper there: nobody yet; tool there: none yet",
+     "place 2 (inside it: a fire engine): helper there: nobody yet; tool there: none yet",
+     "place 3 (inside it: a syringe and bandages): helper there: nobody yet; tool there: none yet"
+    ],
+    "waitingOnTray": [
+     "the firefighter",
+     "the doctor",
+     "the builder",
+     "a ladder",
+     "a hammer",
+     "a stethoscope",
+     "a mixing bowl"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "place 1 (outdoors, with bricks and a crane): helper there: the builder; tool there: a hammer",
+     "place 2 (inside it: a fire engine): helper there: the firefighter; tool there: a ladder",
+     "place 3 (inside it: a syringe and bandages): helper there: the doctor; tool there: a stethoscope"
+    ],
+    "waitingOnTray": [
+     "a mixing bowl"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "place 1 (outdoors, with bricks and a crane): helper there: the builder; tool there: a ladder",
+     "place 2 (inside it: a fire engine): helper there: the firefighter; tool there: a hammer",
+     "place 3 (inside it: a syringe and bandages): helper there: the doctor; tool there: a stethoscope"
+    ],
+    "waitingOnTray": [
+     "a mixing bowl"
+    ]
+   }
+  }
+ ]
+}

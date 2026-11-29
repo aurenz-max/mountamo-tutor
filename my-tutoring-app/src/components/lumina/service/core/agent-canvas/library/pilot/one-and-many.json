@@ -1,0 +1,330 @@
+{
+ "id": "one-and-many",
+ "title": "Pen Signs",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "plural nouns add s or change",
+  "summary": "The learner fixes the word on each pen's sign to match how many are inside by adding or removing an s tile or swapping the whole word (mouse, mice), which shows forming regular and irregular plural nouns."
+ },
+ "request": {
+  "topic": "One and more than one: naming words that add s and a few that change",
+  "grade": "kindergarten",
+  "objective": "Make a naming word match how many there are: add s for more than one, take it off for one, leave a right sign alone, and swap the whole word where s is wrong (mouse and mice). (LA004-03-C, LA004-03-G)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Two pens, each with a sign: a word tile and a place for an s tile. The child makes each sign match what is in\n  // its pen: drag the s tile on, drag it off, or drag a whole word tile from the rack over the sign's word.\n  // params.pens: [{ id, pic, count, word (the word on the sign at the start), s (true: the s is on at the start),\n  //   one, many (the right word for one and for more than one; never drawn or put in the scene) }]\n  // params.rack: whole-word tiles in the rack at the start.\n  const pens = (Array.isArray(params.pens) ? params.pens : [\n    { id: 'a', pic: '🐱', count: 3, word: 'cat', s: false, one: 'cat', many: 'cats' },\n    { id: 'b', pic: '🐶', count: 1, word: 'dog', s: false, one: 'dog', many: 'dogs' },\n  ]).slice(0, 2);\n  const rack0 = Array.isArray(params.rack) ? params.rack : [];\n\n  const [signs, setSigns] = useState(() => { const m = {}; pens.forEach(p => { m[p.id] = { word: p.word, s: !!p.s }; }); return m; });\n  const [rack, setRack] = useState(rack0);\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const reads = p => signs[p.id].word + (signs[p.id].s ? 's' : '');\n  const goalMet = pens.every(p => reads(p) === (Number(p.count) === 1 ? p.one : p.many));\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      pens: pens.map((p, i) => 'pen ' + (i + 1) + ': ' + p.count + ' in it (each one is a ' + p.one + '); its sign reads \"' + reads(p) + '\"'),\n      rack: ['an s tile', ...rack.map(w => 'the word tile \"' + w + '\"')],\n    });\n  }, [signs, rack, goalMet]);\n\n  const W = 680, H = 372, PW = 316, SIGN_Y = 16, SIGN_H = 76, RACK_Y = 286;\n  const penX = i => 16 + i * (PW + 16);\n  const wordW = w => Math.max(96, String(w).length * 22 + 28);\n  const signParts = (p, i) => { const ww = wordW(signs[p.id].word), x0 = penX(i) + (PW - (ww + 6 + 50)) / 2; return { wx: x0, ww, sx: x0 + ww + 6 }; };\n  const rackItems = ['__s', ...rack];\n  const rackX = k => { const widths = rackItems.map(w => (w === '__s' ? 50 : wordW(w))); const total = widths.reduce((a, b) => a + b, 0) + (widths.length - 1) * 20; return (W - total) / 2 + widths.slice(0, k).reduce((a, b) => a + b + 20, 0); };\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (what, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ ...what, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), d = drag;\n    setDrag(null);\n    const i = pens.findIndex((_, k) => p.x >= penX(k) && p.x <= penX(k) + PW && p.y >= SIGN_Y - 10 && p.y <= SIGN_Y + SIGN_H + 30);\n    const hit = i >= 0 ? pens[i].id : null;\n    if (d.kind === 's') {\n      setSigns(m => { const n = { ...m }; if (d.from && d.from !== hit) n[d.from] = { ...n[d.from], s: false }; if (hit) n[hit] = { ...n[hit], s: true }; return n; });\n    } else if (d.kind === 'word' && hit) {\n      const old = signs[hit].word;\n      setSigns(m => ({ ...m, [hit]: { ...m[hit], word: d.word } }));\n      setRack(r => r.map(w => (w === d.word ? old : w)));\n    }\n  };\n\n  const tile = (x, y, w, text, light) => <g>\n    <rect x={x} y={y} width={w} height=\"56\" rx=\"10\" fill={light ? '#f8fafc' : '#fde68a'} stroke={light ? '#94a3b8' : '#ca8a04'} strokeWidth=\"2.5\" />\n    <text x={x + w / 2} y={y + 30} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\" fontWeight=\"700\" fill=\"#0f172a\" style={{ pointerEvents: 'none' }}>{text}</text>\n  </g>;\n  const grabbable = (id, what, body) => <g key={id} id={id} style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(what, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>{body}</g>;\n\n  const penPic = (p, i) => {\n    const x = penX(i), sp = signParts(p, i), n = Math.max(1, Math.min(4, Number(p.count) || 1)), heldS = drag && drag.kind === 's' && drag.from === p.id;\n    return <g key={p.id}>\n      <g id={'sign-' + p.id}>\n        <rect x={x} y={SIGN_Y - 6} width={PW} height={SIGN_H} rx=\"12\" fill=\"#78350f\" stroke=\"#451a03\" strokeWidth=\"3\" />\n        <rect x={x + 40} y={SIGN_Y + SIGN_H - 6} width=\"12\" height=\"26\" fill=\"#451a03\" /><rect x={x + PW - 52} y={SIGN_Y + SIGN_H - 6} width=\"12\" height=\"26\" fill=\"#451a03\" />\n        {tile(sp.wx, SIGN_Y + 4, sp.ww, signs[p.id].word, true)}\n        <rect x={sp.sx} y={SIGN_Y + 4} width=\"50\" height=\"56\" rx=\"10\" fill=\"none\" stroke=\"#fde68a\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n      </g>\n      {signs[p.id].s && grabbable('s-on-' + p.id, { kind: 's', from: p.id }, heldS ? tile(drag.x - 25, drag.y - 28, 50, 's') : tile(sp.sx, SIGN_Y + 4, 50, 's'))}\n      <rect id={'pen-' + p.id} x={x} y={SIGN_Y + SIGN_H + 22} width={PW} height=\"150\" rx=\"14\" fill=\"#14532d\" stroke=\"#a16207\" strokeWidth=\"4\" strokeDasharray=\"14 6\" />\n      {Array.from({ length: n }, (_, k) => <text key={k} x={x + PW / 2 + (k - (n - 1) / 2) * 72} y={SIGN_Y + SIGN_H + 100} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"56\">{p.pic}</text>)}\n    </g>;\n  };\n  const rackPic = (w, k) => {\n    const x = rackX(k);\n    if (w === '__s') { const held = drag && drag.kind === 's' && !drag.from; return grabbable('rack-s', { kind: 's', from: null }, held ? tile(drag.x - 25, drag.y - 28, 50, 's') : tile(x, RACK_Y + 12, 50, 's')); }\n    const held = drag && drag.kind === 'word' && drag.word === w, ww = wordW(w);\n    return grabbable('word-' + w, { kind: 'word', word: w }, held ? tile(drag.x - ww / 2, drag.y - 28, ww, w, true) : tile(x, RACK_Y + 12, ww, w, true));\n  };\n\n  return (\n    <Panel title=\"Pen Signs\" caption=\"Drag the s tile onto a sign or off it. Drag a word tile onto a sign to change its word.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        <rect x=\"16\" y={RACK_Y} width={W - 32} height=\"80\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {pens.map(penPic)}\n        {rackItems.map(rackPic)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "pens": [
+     {
+      "id": "a",
+      "pic": "🐱",
+      "count": 3,
+      "word": "cat",
+      "s": false,
+      "one": "cat",
+      "many": "cats"
+     },
+     {
+      "id": "b",
+      "pic": "🐶",
+      "count": 1,
+      "word": "dog",
+      "s": false,
+      "one": "dog",
+      "many": "dogs"
+     }
+    ],
+    "rack": []
+   },
+   "ask": "Look in each pen. Make each sign say what is in its pen.",
+   "goal": "The first sign reads cats and the second reads dog.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#rack-s",
+     "to": "#sign-a"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#rack-s",
+     "to": "#sign-a"
+    },
+    {
+     "do": "drag",
+     "target": "#rack-s",
+     "to": "#sign-b"
+    }
+   ],
+   "scene": {
+    "pens": [
+     "pen 1: 3 in it (each one is a cat); its sign reads \"cat\"",
+     "pen 2: 1 in it (each one is a dog); its sign reads \"dog\""
+    ],
+    "rack": [
+     "an s tile"
+    ]
+   },
+   "proofScene": {
+    "pens": [
+     "pen 1: 3 in it (each one is a cat); its sign reads \"cats\"",
+     "pen 2: 1 in it (each one is a dog); its sign reads \"dog\""
+    ],
+    "rack": [
+     "an s tile"
+    ]
+   },
+   "missScene": {
+    "pens": [
+     "pen 1: 3 in it (each one is a cat); its sign reads \"cats\"",
+     "pen 2: 1 in it (each one is a dog); its sign reads \"dogs\""
+    ],
+    "rack": [
+     "an s tile"
+    ]
+   }
+  },
+  {
+   "params": {
+    "pens": [
+     {
+      "id": "a",
+      "pic": "🐶",
+      "count": 1,
+      "word": "dog",
+      "s": true,
+      "one": "dog",
+      "many": "dogs"
+     },
+     {
+      "id": "b",
+      "pic": "🐔",
+      "count": 2,
+      "word": "hen",
+      "s": true,
+      "one": "hen",
+      "many": "hens"
+     }
+    ],
+    "rack": []
+   },
+   "ask": "One sign is wrong now. Make each sign say what is in its pen.",
+   "goal": "The first sign reads dog and the second still reads hens.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#s-on-a",
+     "to": "#pen-a"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#s-on-a",
+     "to": "#pen-a"
+    },
+    {
+     "do": "drag",
+     "target": "#s-on-b",
+     "to": "#pen-b"
+    }
+   ],
+   "scene": {
+    "pens": [
+     "pen 1: 1 in it (each one is a dog); its sign reads \"dogs\"",
+     "pen 2: 2 in it (each one is a hen); its sign reads \"hens\""
+    ],
+    "rack": [
+     "an s tile"
+    ]
+   },
+   "proofScene": {
+    "pens": [
+     "pen 1: 1 in it (each one is a dog); its sign reads \"dog\"",
+     "pen 2: 2 in it (each one is a hen); its sign reads \"hens\""
+    ],
+    "rack": [
+     "an s tile"
+    ]
+   },
+   "missScene": {
+    "pens": [
+     "pen 1: 1 in it (each one is a dog); its sign reads \"dog\"",
+     "pen 2: 2 in it (each one is a hen); its sign reads \"hen\""
+    ],
+    "rack": [
+     "an s tile"
+    ]
+   }
+  },
+  {
+   "params": {
+    "pens": [
+     {
+      "id": "a",
+      "pic": "🐭",
+      "count": 2,
+      "word": "mouse",
+      "s": false,
+      "one": "mouse",
+      "many": "mice"
+     },
+     {
+      "id": "b",
+      "pic": "🐱",
+      "count": 2,
+      "word": "cat",
+      "s": false,
+      "one": "cat",
+      "many": "cats"
+     }
+    ],
+    "rack": [
+     "mice"
+    ]
+   },
+   "ask": "New animals in the pens. Make each sign say what is in its pen.",
+   "goal": "The first sign reads mice (the whole word swapped) and the second reads cats.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#word-mice",
+     "to": "#sign-a"
+    },
+    {
+     "do": "drag",
+     "target": "#rack-s",
+     "to": "#sign-b"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#rack-s",
+     "to": "#sign-a"
+    },
+    {
+     "do": "drag",
+     "target": "#rack-s",
+     "to": "#sign-b"
+    }
+   ],
+   "scene": {
+    "pens": [
+     "pen 1: 2 in it (each one is a mouse); its sign reads \"mouse\"",
+     "pen 2: 2 in it (each one is a cat); its sign reads \"cat\""
+    ],
+    "rack": [
+     "an s tile",
+     "the word tile \"mice\""
+    ]
+   },
+   "proofScene": {
+    "pens": [
+     "pen 1: 2 in it (each one is a mouse); its sign reads \"mice\"",
+     "pen 2: 2 in it (each one is a cat); its sign reads \"cats\""
+    ],
+    "rack": [
+     "an s tile",
+     "the word tile \"mouse\""
+    ]
+   },
+   "missScene": {
+    "pens": [
+     "pen 1: 2 in it (each one is a mouse); its sign reads \"mouses\"",
+     "pen 2: 2 in it (each one is a cat); its sign reads \"cats\""
+    ],
+    "rack": [
+     "an s tile",
+     "the word tile \"mice\""
+    ]
+   }
+  },
+  {
+   "params": {
+    "pens": [
+     {
+      "id": "a",
+      "pic": "🐭",
+      "count": 1,
+      "word": "mice",
+      "s": false,
+      "one": "mouse",
+      "many": "mice"
+     },
+     {
+      "id": "b",
+      "pic": "🐔",
+      "count": 3,
+      "word": "hen",
+      "s": false,
+      "one": "hen",
+      "many": "hens"
+     }
+    ],
+    "rack": [
+     "mouse"
+    ]
+   },
+   "ask": "Look closely at both pens. Make each sign say what is in its pen.",
+   "goal": "The first sign reads mouse (the whole word swapped back) and the second reads hens.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#word-mouse",
+     "to": "#sign-a"
+    },
+    {
+     "do": "drag",
+     "target": "#rack-s",
+     "to": "#sign-b"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#rack-s",
+     "to": "#sign-b"
+    }
+   ],
+   "scene": {
+    "pens": [
+     "pen 1: 1 in it (each one is a mouse); its sign reads \"mice\"",
+     "pen 2: 3 in it (each one is a hen); its sign reads \"hen\""
+    ],
+    "rack": [
+     "an s tile",
+     "the word tile \"mouse\""
+    ]
+   },
+   "proofScene": {
+    "pens": [
+     "pen 1: 1 in it (each one is a mouse); its sign reads \"mouse\"",
+     "pen 2: 3 in it (each one is a hen); its sign reads \"hens\""
+    ],
+    "rack": [
+     "an s tile",
+     "the word tile \"mice\""
+    ]
+   },
+   "missScene": {
+    "pens": [
+     "pen 1: 1 in it (each one is a mouse); its sign reads \"mice\"",
+     "pen 2: 3 in it (each one is a hen); its sign reads \"hens\""
+    ],
+    "rack": [
+     "an s tile",
+     "the word tile \"mouse\""
+    ]
+   }
+  }
+ ]
+}

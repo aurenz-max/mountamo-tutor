@@ -1,0 +1,370 @@
+{
+ "id": "three-day-board",
+ "title": "Yesterday, Today, Tomorrow",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "place"
+  ],
+  "mechanism": "yesterday and tomorrow are counted from today",
+  "summary": "The learner puts event cards on the day before, the day of and the day after a today marker from what the tutor says happened, then moves the marker when a night passes while the events stay, which shows placing yesterday, today and tomorrow events on a timeline."
+ },
+ "request": {
+  "topic": "Yesterday, today and tomorrow on a row of days",
+  "grade": "kindergarten",
+  "objective": "Place events on the day they happen, counted from today: yesterday is the day just before today and tomorrow the day just after, and when a night passes today moves on while the events stay. (SS004-03-D)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A board of day panels in a row, with a sun marker over the panel that is today. The child drags event cards onto\n  // the days they happen. In a night problem the cards are already placed and the sun can be dragged to a new day.\n  // params.days: how many day panels (3 or 4). params.today: the panel (from 0) the sun starts on.\n  // params.sunMoves: true lets the child drag the sun; cards that start on a day are then fixed there. params.todayAfter: the panel the sun must end on.\n  // params.cards: [{ id, pic, name, day (the panel it belongs on; never drawn or put in the scene),\n  //   at (the panel it starts on; left out: it starts on the tray) }]\n  const days = Math.max(3, Math.min(4, Number(params.days) || 3));\n  const today0 = Math.max(0, Math.min(days - 1, Number.isInteger(params.today) ? params.today : 1));\n  const sunMoves = params.sunMoves === true;\n  const todayAfter = Number.isInteger(params.todayAfter) ? params.todayAfter : today0;\n  const cards = (Array.isArray(params.cards) ? params.cards : [{ id: 'paint', pic: '🎨', name: 'painting', day: 1 }]).slice(0, 4);\n\n  const [sun, setSun] = useState(today0);\n  const [at, setAt] = useState(() => { const m = {}; cards.forEach(c => { if (Number.isInteger(c.at)) m[c.id] = c.at; }); return m; });\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const goalMet = sun === todayAfter && cards.every(c => at[c.id] === c.day);\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      board: Array.from({ length: days }, (_, i) => 'day ' + (i + 1) + (i === sun ? ' (the sun marker is here: today)' : '') + ': ' + (cards.filter(c => at[c.id] === i).map(c => c.name).join(' and ') || 'no card')),\n      cardsOnTray: cards.filter(c => at[c.id] === undefined).map(c => c.name),\n    });\n  }, [sun, at, goalMet]);\n\n  const W = 680, DY = 66, DH = 150, DW = (W - 32 - (days - 1) * 12) / days, TY = 232, H = 326, CS = 64;\n  const dx = i => 16 + i * (DW + 12);\n  const trayXY = k => ({ x: W / 2 + (k - (cards.length - 1) / 2) * 96, y: TY + 44 });\n  const inDay = (c, i) => { const here = cards.filter(q => at[q.id] === i), k = here.findIndex(q => q.id === c.id), m = here.length; return { x: dx(i) + DW / 2 + (k - (m - 1) / 2) * (CS + 6), y: DY + DH / 2 + 8 }; };\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (what, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ ...what, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), d = drag;\n    setDrag(null);\n    const i = Array.from({ length: days }, (_, k) => k).find(k => p.x >= dx(k) - 6 && p.x <= dx(k) + DW + 6 && p.y <= DY + DH + 10);\n    if (d.kind === 'sun') { if (i !== undefined) setSun(i); return; }\n    setAt(m => { const next = { ...m }; if (i !== undefined && p.y >= DY - 14) next[d.id] = i; else delete next[d.id]; return next; });\n  };\n\n  const sunPic = () => {\n    const held = drag && drag.kind === 'sun', x = held ? drag.x : dx(sun) + DW / 2, y = held ? drag.y : 34;\n    return <g id=\"sun\" transform={`translate(${x}, ${y})`} style={sunMoves ? { cursor: 'grab', touchAction: 'none' } : undefined}\n      onPointerDown={sunMoves ? e => grab({ kind: 'sun' }, e) : undefined} onPointerUp={sunMoves ? onUp : undefined} onPointerCancel={() => setDrag(null)}>\n      <rect x=\"-62\" y=\"-26\" width=\"124\" height=\"52\" rx=\"26\" fill=\"#fde68a\" stroke=\"#ca8a04\" strokeWidth=\"3\" />\n      {sunMoves && [-6, 0, 6].map(k => <circle key={k} cx={50} cy={k * 1.6} r=\"2.4\" fill=\"#92400e\" style={{ pointerEvents: 'none' }} />)}\n      <text x=\"-34\" y=\"2\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\" style={{ pointerEvents: 'none' }}>☀️</text>\n      <text x=\"16\" y=\"2\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"20\" fontWeight=\"700\" fill=\"#0f172a\" style={{ pointerEvents: 'none' }}>today</text>\n    </g>;\n  };\n  const card = (c, k) => {\n    const held = drag && drag.kind === 'card' && drag.id === c.id, lock = sunMoves && Number.isInteger(c.at);\n    const p = held ? drag : at[c.id] !== undefined ? inDay(c, at[c.id]) : trayXY(k);\n    return <g key={c.id} id={'card-' + c.id} transform={`translate(${p.x}, ${p.y})`} style={lock ? undefined : { cursor: 'grab', touchAction: 'none' }}\n      onPointerDown={lock ? undefined : e => grab({ kind: 'card', id: c.id }, e)} onPointerUp={lock ? undefined : onUp} onPointerCancel={() => setDrag(null)}>\n      <rect x={-CS / 2} y={-CS / 2} width={CS} height={CS} rx=\"12\" fill=\"#1e293b\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n      <text y=\"2\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"40\">{c.pic}</text>\n    </g>;\n  };\n  const order = cards.map((c, k) => [c, k]).sort((a, b) => (drag && drag.id === a[0].id ? 1 : drag && drag.id === b[0].id ? -1 : 0));\n\n  return (\n    <Panel title=\"Yesterday, Today, Tomorrow\" caption={sunMoves ? 'Drag the sun to another day.' : 'Drag a card onto a day. Drag it back to the tray to take it off.'}>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {Array.from({ length: days }, (_, i) => <g key={i}>\n          <rect id={'day-' + (i + 1)} x={dx(i)} y={DY} width={DW} height={DH} rx=\"14\" fill=\"#1e3a5f\" stroke={i === sun && !(drag && drag.kind === 'sun') ? '#fde68a' : '#475569'} strokeWidth={i === sun && !(drag && drag.kind === 'sun') ? 4 : 2.5} />\n          {i < days - 1 && <path d={`M ${dx(i) + DW + 1} ${DY + DH / 2} h 10 m -5 -5 l 5 5 l -5 5`} fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"2.5\" strokeLinecap=\"round\" />}\n        </g>)}\n        <rect x=\"16\" y={TY} width={W - 32} height=\"88\" rx=\"14\" fill=\"#111c33\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {order.map(([c, k]) => card(c, k))}\n        {sunPic()}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "days": 3,
+    "today": 1,
+    "cards": [
+     {
+      "id": "grandma",
+      "pic": "👵",
+      "name": "Grandma comes",
+      "day": 2
+     },
+     {
+      "id": "dentist",
+      "pic": "🦷",
+      "name": "a visit to the dentist",
+      "day": 0
+     },
+     {
+      "id": "paint",
+      "pic": "🎨",
+      "name": "painting",
+      "day": 1
+     }
+    ]
+   },
+   "ask": "Yesterday Sam saw the dentist. Today he paints. Tomorrow Grandma comes. Put the cards on.",
+   "goal": "Dentist on the day before the sun, painting under the sun, Grandma on the day after.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-dentist",
+     "to": "#day-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-paint",
+     "to": "#day-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-grandma",
+     "to": "#day-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-dentist",
+     "to": "#day-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-paint",
+     "to": "#day-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-grandma",
+     "to": "#day-1"
+    }
+   ],
+   "scene": {
+    "board": [
+     "day 1: no card",
+     "day 2 (the sun marker is here: today): no card",
+     "day 3: no card"
+    ],
+    "cardsOnTray": [
+     "Grandma comes",
+     "a visit to the dentist",
+     "painting"
+    ]
+   },
+   "proofScene": {
+    "board": [
+     "day 1: a visit to the dentist",
+     "day 2 (the sun marker is here: today): painting",
+     "day 3: Grandma comes"
+    ],
+    "cardsOnTray": []
+   },
+   "missScene": {
+    "board": [
+     "day 1: Grandma comes",
+     "day 2 (the sun marker is here: today): painting",
+     "day 3: a visit to the dentist"
+    ],
+    "cardsOnTray": []
+   }
+  },
+  {
+   "params": {
+    "days": 3,
+    "today": 1,
+    "cards": [
+     {
+      "id": "ball",
+      "pic": "⚽",
+      "name": "football",
+      "day": 1
+     },
+     {
+      "id": "grandma",
+      "pic": "👵",
+      "name": "Grandma comes",
+      "day": 2
+     },
+     {
+      "id": "paint",
+      "pic": "🎨",
+      "name": "painting",
+      "day": 1
+     }
+    ]
+   },
+   "ask": "Today Sam paints and plays football. Tomorrow Grandma comes. Yesterday was a quiet day.",
+   "goal": "Painting and football both under the sun, Grandma on the day after, the first day empty.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-paint",
+     "to": "#day-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-ball",
+     "to": "#day-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-grandma",
+     "to": "#day-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-paint",
+     "to": "#day-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-ball",
+     "to": "#day-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-grandma",
+     "to": "#day-3"
+    }
+   ],
+   "scene": {
+    "board": [
+     "day 1: no card",
+     "day 2 (the sun marker is here: today): no card",
+     "day 3: no card"
+    ],
+    "cardsOnTray": [
+     "football",
+     "Grandma comes",
+     "painting"
+    ]
+   },
+   "proofScene": {
+    "board": [
+     "day 1: no card",
+     "day 2 (the sun marker is here: today): football and painting",
+     "day 3: Grandma comes"
+    ],
+    "cardsOnTray": []
+   },
+   "missScene": {
+    "board": [
+     "day 1: painting",
+     "day 2 (the sun marker is here: today): football",
+     "day 3: Grandma comes"
+    ],
+    "cardsOnTray": []
+   }
+  },
+  {
+   "params": {
+    "days": 4,
+    "today": 2,
+    "cards": [
+     {
+      "id": "swim",
+      "pic": "🏊",
+      "name": "swimming",
+      "day": 3
+     },
+     {
+      "id": "cake",
+      "pic": "🎂",
+      "name": "a birthday cake",
+      "day": 2
+     },
+     {
+      "id": "zoo",
+      "pic": "🦁",
+      "name": "a trip to the zoo",
+      "day": 1
+     }
+    ]
+   },
+   "ask": "Yesterday Sam went to the zoo. Today is cake day. Tomorrow he swims. Put the cards on.",
+   "goal": "Zoo on the day just before the sun, cake under the sun, swimming just after; the first day stays empty.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-zoo",
+     "to": "#day-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-cake",
+     "to": "#day-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-swim",
+     "to": "#day-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-zoo",
+     "to": "#day-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-cake",
+     "to": "#day-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-swim",
+     "to": "#day-4"
+    }
+   ],
+   "scene": {
+    "board": [
+     "day 1: no card",
+     "day 2: no card",
+     "day 3 (the sun marker is here: today): no card",
+     "day 4: no card"
+    ],
+    "cardsOnTray": [
+     "swimming",
+     "a birthday cake",
+     "a trip to the zoo"
+    ]
+   },
+   "proofScene": {
+    "board": [
+     "day 1: no card",
+     "day 2: a trip to the zoo",
+     "day 3 (the sun marker is here: today): a birthday cake",
+     "day 4: swimming"
+    ],
+    "cardsOnTray": []
+   },
+   "missScene": {
+    "board": [
+     "day 1: a trip to the zoo",
+     "day 2: no card",
+     "day 3 (the sun marker is here: today): a birthday cake",
+     "day 4: swimming"
+    ],
+    "cardsOnTray": []
+   }
+  },
+  {
+   "params": {
+    "days": 4,
+    "today": 1,
+    "sunMoves": true,
+    "todayAfter": 2,
+    "cards": [
+     {
+      "id": "dentist",
+      "pic": "🦷",
+      "name": "a visit to the dentist",
+      "day": 0,
+      "at": 0
+     },
+     {
+      "id": "paint",
+      "pic": "🎨",
+      "name": "painting",
+      "day": 1,
+      "at": 1
+     },
+     {
+      "id": "grandma",
+      "pic": "👵",
+      "name": "Grandma comes",
+      "day": 2,
+      "at": 2
+     }
+    ]
+   },
+   "ask": "Sam slept, and a night went by. Show which day is today now.",
+   "goal": "The sun is over the third day (Grandma comes).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#day-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#day-1"
+    }
+   ],
+   "scene": {
+    "board": [
+     "day 1: a visit to the dentist",
+     "day 2 (the sun marker is here: today): painting",
+     "day 3: Grandma comes",
+     "day 4: no card"
+    ],
+    "cardsOnTray": []
+   },
+   "proofScene": {
+    "board": [
+     "day 1: a visit to the dentist",
+     "day 2: painting",
+     "day 3 (the sun marker is here: today): Grandma comes",
+     "day 4: no card"
+    ],
+    "cardsOnTray": []
+   },
+   "missScene": {
+    "board": [
+     "day 1 (the sun marker is here: today): a visit to the dentist",
+     "day 2: painting",
+     "day 3: Grandma comes",
+     "day 4: no card"
+    ],
+    "cardsOnTray": []
+   }
+  }
+ ]
+}

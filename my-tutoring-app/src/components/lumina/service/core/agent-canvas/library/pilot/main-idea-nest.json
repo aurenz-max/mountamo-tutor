@@ -1,0 +1,539 @@
+{
+ "id": "main-idea-nest",
+ "title": "What Is It All About?",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "sort",
+   "place"
+  ],
+  "mechanism": "main idea holds all the details",
+  "summary": "The learner builds a web for a short picture story by putting the card the whole story is about in the middle, its details around it and leaving out cards from another story, which shows telling the main idea from the details."
+ },
+ "request": {
+  "topic": "Main idea and details: what the whole picture story is about",
+  "grade": "kindergarten",
+  "objective": "Tell the main idea of a short picture story from its details: put the card the story is all about in the middle of a web, the cards that are parts of it around it, and leave out a card from another story. (LA006-03-D, LA006-03-E, LA006-03-H)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Picture cards from one short picture story, and a web: one ring in the middle and rings around it. The child\n  // drags the card the story is all about into the middle and the cards that are parts of it around it, and leaves\n  // a card from another story in the pile. All cards and rings look alike.\n  // params.cards: [{ id, pics: [emoji...], name, role: 'main' | 'detail' | 'stray' }]  role is never drawn or in the scene\n  // params.rings: how many rings around the middle (2-4). params.start: { <ring id>: <card id> } cards already on the web.\n  const cards = (Array.isArray(params.cards) ? params.cards : [\n    { id: 'party', pics: ['🎂', '🎈', '🎁', '🧒'], name: 'a birthday party with a cake, a balloon and a present', role: 'main' },\n    { id: 'cake', pics: ['🎂'], name: 'cake', role: 'detail' },\n  ]).slice(0, 6);\n  const nRings = Math.max(2, Math.min(4, Number(params.rings) || cards.filter(c => c.role === 'detail').length));\n  const start = params.start && typeof params.start === 'object' ? params.start : {};\n\n  const [on, setOn] = useState(start); // ring id -> card id\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const CX = 452, CY = 160;\n  const OUT = nRings === 2 ? [[300, 160], [604, 160]] : nRings === 3 ? [[304, 78], [600, 78], [452, 296]] : [[304, 70], [600, 70], [304, 262], [600, 262]];\n  const rings = [{ id: 'middle', x: CX, y: CY }, ...OUT.map((p, k) => ({ id: 'around-' + (k + 1), x: p[0], y: p[1] }))];\n  const ringOf = id => Object.keys(on).find(r => on[r] === id);\n  const roleAt = r => { const c = cards.find(x => x.id === on[r]); return c ? c.role : null; };\n  const goalMet = roleAt('middle') === 'main'\n    && cards.filter(c => c.role === 'detail').every(c => { const r = ringOf(c.id); return r && r !== 'middle'; })\n    && cards.filter(c => c.role === 'stray').every(c => !ringOf(c.id));\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    const nm = id => (cards.find(c => c.id === id) || {}).name;\n    lumina.scene({\n      cardInTheMiddle: on.middle ? nm(on.middle) : 'empty',\n      cardsAround: rings.slice(1).map(r => (on[r.id] ? nm(on[r.id]) : 'empty ring')),\n      cardsInThePile: cards.filter(c => !ringOf(c.id)).map(c => c.name),\n    });\n  }, [on, goalMet]);\n\n  const W = 680, H = 356, S = 84;\n  const pileXY = i => ({ x: 62 + (i % 2) * 96, y: 62 + Math.floor(i / 2) * 100 });\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (id, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ id, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), id = drag.id;\n    setDrag(null);\n    const hit = rings.find(r => Math.hypot(p.x - r.x, p.y - r.y) < 62);\n    setOn(m => {\n      const n = {};\n      Object.keys(m).forEach(r => { if (m[r] !== id) n[r] = m[r]; });\n      if (hit) n[hit.id] = id; // a card already on that ring goes back to the pile\n      return n;\n    });\n  };\n\n  const cardPic = (c, i) => {\n    const held = drag && drag.id === c.id, r = ringOf(c.id), ring = rings.find(x => x.id === r);\n    const p = held ? drag : ring ? ring : pileXY(i), four = c.pics.length > 1;\n    return <g key={c.id} id={'card-' + c.id} transform={`translate(${p.x}, ${p.y})`} style={{ cursor: 'grab', touchAction: 'none' }}\n      onPointerDown={e => grab(c.id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>\n      <rect x={-S / 2} y={-S / 2} width={S} height={S} rx=\"14\" fill={held ? '#334155' : '#1e293b'} stroke=\"#64748b\" strokeWidth=\"2\" />\n      {four\n        ? c.pics.slice(0, 4).map((e, k) => <text key={k} x={(k % 2) * 38 - 19} y={Math.floor(k / 2) * 38 - 17} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\">{e}</text>)\n        : <text y=\"3\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"48\">{c.pics[0]}</text>}\n    </g>;\n  };\n  const order = cards.map((c, i) => [c, i]).sort((a, b) => (drag && drag.id === a[0].id ? 1 : drag && drag.id === b[0].id ? -1 : 0));\n\n  return (\n    <Panel title=\"Story Web\" caption=\"Drag a card onto a ring. Drag it back to the pile to take it off.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        <rect id=\"pile\" x=\"8\" y=\"8\" width=\"204\" height={H - 16} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {rings.slice(1).map(r => <line key={'l' + r.id} x1={CX} y1={CY} x2={r.x} y2={r.y} stroke=\"#475569\" strokeWidth=\"3\" />)}\n        {rings.map(r => <circle key={r.id} id={'ring-' + r.id} cx={r.x} cy={r.y} r={r.id === 'middle' ? 66 : 56} fill=\"#0f172a\" stroke={r.id === 'middle' ? '#64748b' : '#475569'} strokeWidth={r.id === 'middle' ? 4 : 2.5} strokeDasharray=\"6 5\" />)}\n        {order.map(([c, i]) => cardPic(c, i))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "rings": 3,
+    "cards": [
+     {
+      "id": "cake",
+      "pics": [
+       "🎂"
+      ],
+      "name": "cake",
+      "role": "detail"
+     },
+     {
+      "id": "balloon",
+      "pics": [
+       "🎈"
+      ],
+      "name": "balloon",
+      "role": "detail"
+     },
+     {
+      "id": "party",
+      "pics": [
+       "🎂",
+       "🎈",
+       "🎁",
+       "🧒"
+      ],
+      "name": "a birthday party with a cake, a balloon and a present",
+      "role": "main"
+     },
+     {
+      "id": "present",
+      "pics": [
+       "🎁"
+      ],
+      "name": "present",
+      "role": "detail"
+     }
+    ]
+   },
+   "ask": "Put the card that shows the whole story in the middle. Put its parts around it.",
+   "goal": "The birthday party card is in the middle; the cake, balloon and present are around it.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-party",
+     "to": "#ring-middle"
+    },
+    {
+     "do": "drag",
+     "target": "#card-cake",
+     "to": "#ring-around-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-balloon",
+     "to": "#ring-around-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-present",
+     "to": "#ring-around-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-cake",
+     "to": "#ring-middle"
+    },
+    {
+     "do": "drag",
+     "target": "#card-party",
+     "to": "#ring-around-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-balloon",
+     "to": "#ring-around-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-present",
+     "to": "#ring-around-3"
+    }
+   ],
+   "scene": {
+    "cardInTheMiddle": "empty",
+    "cardsAround": [
+     "empty ring",
+     "empty ring",
+     "empty ring"
+    ],
+    "cardsInThePile": [
+     "cake",
+     "balloon",
+     "a birthday party with a cake, a balloon and a present",
+     "present"
+    ]
+   },
+   "proofScene": {
+    "cardInTheMiddle": "a birthday party with a cake, a balloon and a present",
+    "cardsAround": [
+     "cake",
+     "balloon",
+     "present"
+    ],
+    "cardsInThePile": []
+   },
+   "missScene": {
+    "cardInTheMiddle": "cake",
+    "cardsAround": [
+     "a birthday party with a cake, a balloon and a present",
+     "balloon",
+     "present"
+    ],
+    "cardsInThePile": []
+   }
+  },
+  {
+   "params": {
+    "rings": 3,
+    "cards": [
+     {
+      "id": "bucket",
+      "pics": [
+       "🪣"
+      ],
+      "name": "bucket",
+      "role": "detail"
+     },
+     {
+      "id": "snowman",
+      "pics": [
+       "⛄"
+      ],
+      "name": "snowman",
+      "role": "stray"
+     },
+     {
+      "id": "shell",
+      "pics": [
+       "🐚"
+      ],
+      "name": "shell",
+      "role": "detail"
+     },
+     {
+      "id": "beach",
+      "pics": [
+       "🪣",
+       "🐚",
+       "🌊",
+       "👧"
+      ],
+      "name": "a day at the beach with a bucket, a shell and a wave",
+      "role": "main"
+     },
+     {
+      "id": "wave",
+      "pics": [
+       "🌊"
+      ],
+      "name": "wave",
+      "role": "detail"
+     }
+    ]
+   },
+   "ask": "Build the story web. One card is from a different story. Leave it out.",
+   "goal": "The beach card is in the middle; the bucket, shell and wave are around it; the snowman stays in the pile.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-beach",
+     "to": "#ring-middle"
+    },
+    {
+     "do": "drag",
+     "target": "#card-bucket",
+     "to": "#ring-around-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-shell",
+     "to": "#ring-around-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-wave",
+     "to": "#ring-around-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-beach",
+     "to": "#ring-middle"
+    },
+    {
+     "do": "drag",
+     "target": "#card-bucket",
+     "to": "#ring-around-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-shell",
+     "to": "#ring-around-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-snowman",
+     "to": "#ring-around-3"
+    }
+   ],
+   "scene": {
+    "cardInTheMiddle": "empty",
+    "cardsAround": [
+     "empty ring",
+     "empty ring",
+     "empty ring"
+    ],
+    "cardsInThePile": [
+     "bucket",
+     "snowman",
+     "shell",
+     "a day at the beach with a bucket, a shell and a wave",
+     "wave"
+    ]
+   },
+   "proofScene": {
+    "cardInTheMiddle": "a day at the beach with a bucket, a shell and a wave",
+    "cardsAround": [
+     "bucket",
+     "shell",
+     "wave"
+    ],
+    "cardsInThePile": [
+     "snowman"
+    ]
+   },
+   "missScene": {
+    "cardInTheMiddle": "a day at the beach with a bucket, a shell and a wave",
+    "cardsAround": [
+     "bucket",
+     "shell",
+     "snowman"
+    ],
+    "cardsInThePile": [
+     "wave"
+    ]
+   }
+  },
+  {
+   "params": {
+    "rings": 3,
+    "cards": [
+     {
+      "id": "umbrella",
+      "pics": [
+       "☂️"
+      ],
+      "name": "umbrella",
+      "role": "detail"
+     },
+     {
+      "id": "sunglasses",
+      "pics": [
+       "🕶️"
+      ],
+      "name": "sunglasses",
+      "role": "stray"
+     },
+     {
+      "id": "boots",
+      "pics": [
+       "🥾"
+      ],
+      "name": "boots",
+      "role": "detail"
+     },
+     {
+      "id": "snowy",
+      "pics": [
+       "⛄",
+       "❄️",
+       "🧤",
+       "🧒"
+      ],
+      "name": "a snowy day with a snowman and mittens",
+      "role": "stray"
+     },
+     {
+      "id": "rainy",
+      "pics": [
+       "🌧️",
+       "☂️",
+       "🥾",
+       "🧒"
+      ],
+      "name": "a walk on a rainy day with an umbrella and boots",
+      "role": "main"
+     },
+     {
+      "id": "cloud",
+      "pics": [
+       "🌧️"
+      ],
+      "name": "rain cloud",
+      "role": "detail"
+     }
+    ]
+   },
+   "ask": "What is this story all about? Build its web. Leave out cards from a different story.",
+   "goal": "The rainy day card is in the middle; the umbrella, boots and rain cloud are around it; the sunglasses and the snowy day card stay in the pile.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-rainy",
+     "to": "#ring-middle"
+    },
+    {
+     "do": "drag",
+     "target": "#card-umbrella",
+     "to": "#ring-around-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-boots",
+     "to": "#ring-around-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-cloud",
+     "to": "#ring-around-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-umbrella",
+     "to": "#ring-middle"
+    },
+    {
+     "do": "drag",
+     "target": "#card-rainy",
+     "to": "#ring-around-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-boots",
+     "to": "#ring-around-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-cloud",
+     "to": "#ring-around-3"
+    }
+   ],
+   "scene": {
+    "cardInTheMiddle": "empty",
+    "cardsAround": [
+     "empty ring",
+     "empty ring",
+     "empty ring"
+    ],
+    "cardsInThePile": [
+     "umbrella",
+     "sunglasses",
+     "boots",
+     "a snowy day with a snowman and mittens",
+     "a walk on a rainy day with an umbrella and boots",
+     "rain cloud"
+    ]
+   },
+   "proofScene": {
+    "cardInTheMiddle": "a walk on a rainy day with an umbrella and boots",
+    "cardsAround": [
+     "umbrella",
+     "boots",
+     "rain cloud"
+    ],
+    "cardsInThePile": [
+     "sunglasses",
+     "a snowy day with a snowman and mittens"
+    ]
+   },
+   "missScene": {
+    "cardInTheMiddle": "umbrella",
+    "cardsAround": [
+     "a walk on a rainy day with an umbrella and boots",
+     "boots",
+     "rain cloud"
+    ],
+    "cardsInThePile": [
+     "sunglasses",
+     "a snowy day with a snowman and mittens"
+    ]
+   }
+  },
+  {
+   "params": {
+    "rings": 3,
+    "start": {
+     "middle": "garden",
+     "around-1": "flower",
+     "around-2": "snowman",
+     "around-3": "water"
+    },
+    "cards": [
+     {
+      "id": "seed",
+      "pics": [
+       "🌱"
+      ],
+      "name": "little plant",
+      "role": "detail"
+     },
+     {
+      "id": "garden",
+      "pics": [
+       "🌱",
+       "💧",
+       "🌻",
+       "🧑‍🌾"
+      ],
+      "name": "growing a garden with a little plant, water and a flower",
+      "role": "main"
+     },
+     {
+      "id": "flower",
+      "pics": [
+       "🌻"
+      ],
+      "name": "flower",
+      "role": "detail"
+     },
+     {
+      "id": "snowman",
+      "pics": [
+       "⛄"
+      ],
+      "name": "snowman",
+      "role": "stray"
+     },
+     {
+      "id": "water",
+      "pics": [
+       "💧"
+      ],
+      "name": "water",
+      "role": "detail"
+     }
+    ]
+   },
+   "ask": "One card on this web is wrong, and one is missing. Fix the web.",
+   "goal": "The snowman is back in the pile and the little plant is on the web with the flower and the water around the garden card.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-snowman",
+     "to": "#pile"
+    },
+    {
+     "do": "drag",
+     "target": "#card-seed",
+     "to": "#ring-around-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-water",
+     "to": "#pile"
+    },
+    {
+     "do": "drag",
+     "target": "#card-seed",
+     "to": "#ring-around-3"
+    }
+   ],
+   "scene": {
+    "cardInTheMiddle": "growing a garden with a little plant, water and a flower",
+    "cardsAround": [
+     "flower",
+     "snowman",
+     "water"
+    ],
+    "cardsInThePile": [
+     "little plant"
+    ]
+   },
+   "proofScene": {
+    "cardInTheMiddle": "growing a garden with a little plant, water and a flower",
+    "cardsAround": [
+     "flower",
+     "little plant",
+     "water"
+    ],
+    "cardsInThePile": [
+     "snowman"
+    ]
+   },
+   "missScene": {
+    "cardInTheMiddle": "growing a garden with a little plant, water and a flower",
+    "cardsAround": [
+     "flower",
+     "snowman",
+     "little plant"
+    ],
+    "cardsInThePile": [
+     "water"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,510 @@
+{
+ "id": "same-spot",
+ "title": "Same Spot",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "a position relation holds across things",
+  "summary": "The learner reads a position (above, below or beside) from a model picture and drags small things to the same position against other big things, which shows understanding positional relationships between objects."
+ },
+ "request": {
+  "topic": "Position words: above, below and beside are the same whatever the things are",
+  "grade": "kindergarten",
+  "objective": "Take a position (above, below, beside) off a model picture with no word on it and make the same position with other pairs of things, of other shapes and sizes. (LA004-05-C)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Each row starts with a model picture: a small thing above, below or beside a big thing, with no word on it.\n  // Then come pairs with the small thing loose in a tray under its card. The child drags each small thing to where\n  // it sits against its big thing the way the model's does.\n  // params.rows: [{ model: { big, small, bigName, smallName, rel: 'above' | 'below' | 'beside' },\n  //                 pairs: [{ id, big, small, bigName, smallName, bigSize }] }]\n  const rows = (Array.isArray(params.rows) ? params.rows : [{\n    model: { big: '🌳', small: '🐦', bigName: 'tree', smallName: 'bird', rel: 'above' },\n    pairs: [{ id: 'star', big: '🏠', small: '⭐', bigName: 'house', smallName: 'star' }],\n  }]).slice(0, 2);\n\n  const [at, setAt] = useState({}); // pair id -> { x, y } in the svg; absent = in its tray\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const CW = 158, CH = 150, TRAY = 58, ROW = CH + TRAY + 14, W = 680, H = 12 + rows.length * ROW;\n  const cardBox = (r, k) => ({ x: 16 + k * (CW + 8), y: 12 + r * ROW }); // k = 0 is the model\n  const centre = (r, k) => { const b = cardBox(r, k); return { x: b.x + CW / 2, y: b.y + CH / 2 }; };\n  const homeOf = (r, k) => { const b = cardBox(r, k); return { x: b.x + CW / 2, y: b.y + CH + TRAY / 2 + 2 }; };\n  // The relation of a small thing at p to the big thing at c: by direction (more up-and-down than sideways, or not).\n  const relOf = (p, c) => {\n    if (!p) return null;\n    const dx = p.x - c.x, dy = p.y - c.y;\n    if (Math.hypot(dx, dy) < 22) return 'on top of it';\n    const deg = Math.atan2(Math.abs(dy), Math.abs(dx)) * 180 / Math.PI;\n    return deg > 45 ? (dy < 0 ? 'above' : 'below') : 'beside';\n  };\n  const all = rows.flatMap((row, r) => row.pairs.map((p, k) => ({ ...p, r, k: k + 1, want: row.model.rel })));\n  const goalMet = all.every(p => relOf(at[p.id], centre(p.r, p.k)) === p.want);\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      rows: rows.map((row, r) => ({\n        modelPicture: 'the ' + row.model.smallName + ' is ' + row.model.rel + ' the ' + row.model.bigName,\n        pairs: row.pairs.map((p, k) => { const rel = relOf(at[p.id], centre(r, k + 1)); return 'the ' + p.smallName + ' is ' + (rel ? (rel === 'on top of it' ? rel + ' (' + p.bigName + ')' : rel + ' the ' + p.bigName) : 'in its tray, not placed'); }),\n      })),\n    });\n  }, [at, goalMet]);\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (id, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ id, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), id = drag.id, pair = all.find(q => q.id === id), b = cardBox(pair.r, pair.k);\n    setDrag(null);\n    const inside = p.x >= b.x && p.x <= b.x + CW && p.y >= b.y && p.y <= b.y + CH;\n    setAt(m => { const n = { ...m }; if (inside) n[id] = { x: Math.max(b.x + 22, Math.min(b.x + CW - 22, p.x)), y: Math.max(b.y + 22, Math.min(b.y + CH - 22, p.y)) }; else delete n[id]; return n; });\n  };\n\n  const OFF = { above: [0, -48], below: [0, 48], beside: [52, 0] };\n  const em = (x, y, pic, size, key) => <text key={key} x={x} y={y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={size} style={{ pointerEvents: 'none' }}>{pic}</text>;\n  const rowPic = (row, r) => {\n    const mb = cardBox(r, 0), mc = centre(r, 0), off = OFF[row.model.rel] || OFF.above;\n    return <g key={r}>\n      <rect x={mb.x} y={mb.y} width={CW} height={CH} rx=\"14\" fill=\"#334155\" stroke=\"#e2e8f0\" strokeWidth=\"3\" />\n      {em(mc.x, mc.y, row.model.big, 52, 'mb')}{em(mc.x + off[0], mc.y + off[1], row.model.small, 36, 'ms')}\n      <text x={mb.x + CW / 2} y={mb.y + CH + 34} textAnchor=\"middle\" fontSize=\"16\" fill=\"#e2e8f0\">like this  👉</text>\n      {row.pairs.map((p, k) => { const b = cardBox(r, k + 1), c = centre(r, k + 1); return <g key={p.id}>\n        <rect id={'card-' + p.id} x={b.x} y={b.y} width={CW} height={CH} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n        <g id={'big-' + p.id}>{em(c.x, c.y, p.big, Number(p.bigSize) || 52, 'b')}</g>\n        {[['above', 0, -50], ['below', 0, 50], ['left', -54, 0], ['right', 54, 0]].map(q => <circle key={q[0]} id={'place-' + p.id + '-' + q[0]} cx={c.x + q[1]} cy={c.y + q[2]} r=\"6\" fill=\"transparent\" style={{ pointerEvents: 'none' }} />)}\n        <rect x={b.x + 30} y={b.y + CH + 6} width={CW - 60} height={TRAY - 8} rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n      </g>; })}\n    </g>;\n  };\n  const smallPic = p => {\n    const held = drag && drag.id === p.id, pos = held ? drag : at[p.id] || homeOf(p.r, p.k);\n    return <g key={p.id} id={'small-' + p.id} transform={`translate(${pos.x}, ${pos.y})`} style={{ cursor: 'grab', touchAction: 'none' }}\n      onPointerDown={e => grab(p.id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>\n      <circle r=\"24\" fill=\"#334155\" fillOpacity={at[p.id] && !held ? 0 : 1} stroke=\"#64748b\" strokeWidth={at[p.id] && !held ? 0 : 2} />\n      {em(0, 0, p.small, 36, 's')}\n    </g>;\n  };\n  const order = [...all].sort((a, b) => (drag && drag.id === a.id ? 1 : drag && drag.id === b.id ? -1 : 0));\n\n  return (\n    <Panel title=\"Same Spot\" caption=\"Drag each small thing from its tray into the card above it.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {rows.map(rowPic)}\n        {order.map(smallPic)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "rows": [
+     {
+      "model": {
+       "big": "🌳",
+       "small": "🐦",
+       "bigName": "tree",
+       "smallName": "bird",
+       "rel": "above"
+      },
+      "pairs": [
+       {
+        "id": "star",
+        "big": "🏠",
+        "small": "⭐",
+        "bigName": "house",
+        "smallName": "star"
+       },
+       {
+        "id": "balloon",
+        "big": "🧒",
+        "small": "🎈",
+        "bigName": "child",
+        "smallName": "balloon"
+       },
+       {
+        "id": "bee",
+        "big": "🌻",
+        "small": "🐝",
+        "bigName": "flower",
+        "smallName": "bee"
+       }
+      ]
+     }
+    ]
+   },
+   "ask": "Look where the bird is. Put each small thing in the same spot by its big thing.",
+   "goal": "The star, balloon and bee are each above their big thing.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#small-star",
+     "to": "#place-star-above"
+    },
+    {
+     "do": "drag",
+     "target": "#small-balloon",
+     "to": "#place-balloon-above"
+    },
+    {
+     "do": "drag",
+     "target": "#small-bee",
+     "to": "#place-bee-above"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#small-star",
+     "to": "#place-star-above"
+    },
+    {
+     "do": "drag",
+     "target": "#small-balloon",
+     "to": "#place-balloon-right"
+    },
+    {
+     "do": "drag",
+     "target": "#small-bee",
+     "to": "#place-bee-below"
+    }
+   ],
+   "scene": {
+    "rows": [
+     {
+      "modelPicture": "the bird is above the tree",
+      "pairs": [
+       "the star is in its tray, not placed",
+       "the balloon is in its tray, not placed",
+       "the bee is in its tray, not placed"
+      ]
+     }
+    ]
+   },
+   "proofScene": {
+    "rows": [
+     {
+      "modelPicture": "the bird is above the tree",
+      "pairs": [
+       "the star is above the house",
+       "the balloon is above the child",
+       "the bee is above the flower"
+      ]
+     }
+    ]
+   },
+   "missScene": {
+    "rows": [
+     {
+      "modelPicture": "the bird is above the tree",
+      "pairs": [
+       "the star is above the house",
+       "the balloon is beside the child",
+       "the bee is below the flower"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "model": {
+       "big": "🚙",
+       "small": "⚽",
+       "bigName": "car",
+       "smallName": "ball",
+       "rel": "below"
+      },
+      "pairs": [
+       {
+        "id": "fish",
+        "big": "⛵",
+        "small": "🐟",
+        "bigName": "boat",
+        "smallName": "fish"
+       },
+       {
+        "id": "mouse",
+        "big": "🛏️",
+        "small": "🐭",
+        "bigName": "bed",
+        "smallName": "mouse"
+       },
+       {
+        "id": "worm",
+        "big": "🍄",
+        "small": "🪱",
+        "bigName": "mushroom",
+        "smallName": "worm"
+       }
+      ]
+     }
+    ]
+   },
+   "ask": "Look where the ball is. Put each small thing in the same spot by its big thing.",
+   "goal": "The fish, mouse and worm are each below their big thing.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#small-fish",
+     "to": "#place-fish-below"
+    },
+    {
+     "do": "drag",
+     "target": "#small-mouse",
+     "to": "#place-mouse-below"
+    },
+    {
+     "do": "drag",
+     "target": "#small-worm",
+     "to": "#place-worm-below"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#small-fish",
+     "to": "#place-fish-above"
+    },
+    {
+     "do": "drag",
+     "target": "#small-mouse",
+     "to": "#place-mouse-above"
+    },
+    {
+     "do": "drag",
+     "target": "#small-worm",
+     "to": "#place-worm-above"
+    }
+   ],
+   "scene": {
+    "rows": [
+     {
+      "modelPicture": "the ball is below the car",
+      "pairs": [
+       "the fish is in its tray, not placed",
+       "the mouse is in its tray, not placed",
+       "the worm is in its tray, not placed"
+      ]
+     }
+    ]
+   },
+   "proofScene": {
+    "rows": [
+     {
+      "modelPicture": "the ball is below the car",
+      "pairs": [
+       "the fish is below the boat",
+       "the mouse is below the bed",
+       "the worm is below the mushroom"
+      ]
+     }
+    ]
+   },
+   "missScene": {
+    "rows": [
+     {
+      "modelPicture": "the ball is below the car",
+      "pairs": [
+       "the fish is above the boat",
+       "the mouse is above the bed",
+       "the worm is above the mushroom"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "model": {
+       "big": "🏠",
+       "small": "🐕",
+       "bigName": "house",
+       "smallName": "dog",
+       "rel": "beside"
+      },
+      "pairs": [
+       {
+        "id": "ladybug",
+        "big": "⛰️",
+        "small": "🐞",
+        "bigName": "mountain",
+        "smallName": "ladybug",
+        "bigSize": 64
+       },
+       {
+        "id": "car",
+        "big": "🚌",
+        "small": "🚗",
+        "bigName": "bus",
+        "smallName": "car"
+       },
+       {
+        "id": "cup",
+        "big": "🫖",
+        "small": "☕",
+        "bigName": "teapot",
+        "smallName": "cup"
+       }
+      ]
+     }
+    ]
+   },
+   "ask": "Look where the dog is. Put each small thing in the same spot by its big thing.",
+   "goal": "The ladybug, car and cup are each beside their big thing.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#small-ladybug",
+     "to": "#place-ladybug-right"
+    },
+    {
+     "do": "drag",
+     "target": "#small-car",
+     "to": "#place-car-left"
+    },
+    {
+     "do": "drag",
+     "target": "#small-cup",
+     "to": "#place-cup-right"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#small-ladybug",
+     "to": "#place-ladybug-above"
+    },
+    {
+     "do": "drag",
+     "target": "#small-car",
+     "to": "#place-car-right"
+    },
+    {
+     "do": "drag",
+     "target": "#small-cup",
+     "to": "#place-cup-right"
+    }
+   ],
+   "scene": {
+    "rows": [
+     {
+      "modelPicture": "the dog is beside the house",
+      "pairs": [
+       "the ladybug is in its tray, not placed",
+       "the car is in its tray, not placed",
+       "the cup is in its tray, not placed"
+      ]
+     }
+    ]
+   },
+   "proofScene": {
+    "rows": [
+     {
+      "modelPicture": "the dog is beside the house",
+      "pairs": [
+       "the ladybug is beside the mountain",
+       "the car is beside the bus",
+       "the cup is beside the teapot"
+      ]
+     }
+    ]
+   },
+   "missScene": {
+    "rows": [
+     {
+      "modelPicture": "the dog is beside the house",
+      "pairs": [
+       "the ladybug is above the mountain",
+       "the car is beside the bus",
+       "the cup is beside the teapot"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "model": {
+       "big": "☁️",
+       "small": "🪁",
+       "bigName": "cloud",
+       "smallName": "kite",
+       "rel": "below"
+      },
+      "pairs": [
+       {
+        "id": "cat",
+        "big": "🛋️",
+        "small": "🐱",
+        "bigName": "sofa",
+        "smallName": "cat"
+       },
+       {
+        "id": "shell",
+        "big": "🌊",
+        "small": "🐚",
+        "bigName": "wave",
+        "smallName": "shell"
+       }
+      ]
+     },
+     {
+      "model": {
+       "big": "🚌",
+       "small": "🧒",
+       "bigName": "bus",
+       "smallName": "child",
+       "rel": "beside"
+      },
+      "pairs": [
+       {
+        "id": "duck",
+        "big": "🛁",
+        "small": "🦆",
+        "bigName": "bath",
+        "smallName": "duck"
+       },
+       {
+        "id": "boot",
+        "big": "🚪",
+        "small": "🥾",
+        "bigName": "door",
+        "smallName": "boot"
+       }
+      ]
+     }
+    ]
+   },
+   "ask": "Two rows now. Make each row match its own first picture.",
+   "goal": "The cat and shell are below their big things; the duck and boot are beside theirs.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#small-cat",
+     "to": "#place-cat-below"
+    },
+    {
+     "do": "drag",
+     "target": "#small-shell",
+     "to": "#place-shell-below"
+    },
+    {
+     "do": "drag",
+     "target": "#small-duck",
+     "to": "#place-duck-right"
+    },
+    {
+     "do": "drag",
+     "target": "#small-boot",
+     "to": "#place-boot-left"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#small-cat",
+     "to": "#place-cat-below"
+    },
+    {
+     "do": "drag",
+     "target": "#small-shell",
+     "to": "#place-shell-below"
+    },
+    {
+     "do": "drag",
+     "target": "#small-duck",
+     "to": "#place-duck-below"
+    },
+    {
+     "do": "drag",
+     "target": "#small-boot",
+     "to": "#place-boot-below"
+    }
+   ],
+   "scene": {
+    "rows": [
+     {
+      "modelPicture": "the kite is below the cloud",
+      "pairs": [
+       "the cat is in its tray, not placed",
+       "the shell is in its tray, not placed"
+      ]
+     },
+     {
+      "modelPicture": "the child is beside the bus",
+      "pairs": [
+       "the duck is in its tray, not placed",
+       "the boot is in its tray, not placed"
+      ]
+     }
+    ]
+   },
+   "proofScene": {
+    "rows": [
+     {
+      "modelPicture": "the kite is below the cloud",
+      "pairs": [
+       "the cat is below the sofa",
+       "the shell is below the wave"
+      ]
+     },
+     {
+      "modelPicture": "the child is beside the bus",
+      "pairs": [
+       "the duck is beside the bath",
+       "the boot is beside the door"
+      ]
+     }
+    ]
+   },
+   "missScene": {
+    "rows": [
+     {
+      "modelPicture": "the kite is below the cloud",
+      "pairs": [
+       "the cat is below the sofa",
+       "the shell is below the wave"
+      ]
+     },
+     {
+      "modelPicture": "the child is beside the bus",
+      "pairs": [
+       "the duck is below the bath",
+       "the boot is below the door"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

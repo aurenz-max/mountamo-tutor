@@ -1,0 +1,279 @@
+{
+  "id": "calm-the-corner",
+  "title": "Play Corner",
+  "request": {
+    "topic": "Solving a conflict fairly: take turns, share, fix it together, make room",
+    "grade": "kindergarten",
+    "objective": "Choose and apply a fix for a conflict between children that is fair to everyone in it: taking turns with one thing, sharing out what can be split, mending what was broken together, making room for a child left out. (SS001-05-D, SS001-01-H)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-social-studies-K-1.json entry calm-the-corner",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The corner shows what each child has after a fix (the ball with one child, three crayons each, the tower stacked, a third chair). Faces never change and nothing says fair or unfair: the child reads fairness from who has what, and Check gives the verdict.",
+    "Age fit (K): one drag per problem. The entry asked for two fixes in order on the tower and for the timer to count as wasting time on crayons; both were cut. Taking turns with crayons is fair, so the program accepts it, and the tower needs one card (fix it together).",
+    "Each tray holds the fix a child reaches for first: one keeps it (problems 1-2), take turns on a knocked tower (the timer on everything, problem 3), walk away (problem 4). Problem 5 offers the three good fixes for other problems plus walk away, so each must be matched to its problem.",
+    "Shown only: the answer is a placement, so there is no lumina.answer.",
+    "Eval heal 11-28: problem 1 tray gains take it away (random play met the goal 4 of 8 times with two cards); problem 2 ask cut to 13 words.",
+    "Eval heal 11-28 (judge): problem 5 offered share it out beside a ball and refused it, though a teacher accepts sharing a ball; that card is now walk away. The right card is no longer last in problems 1 and 3."
+  ],
+  "problems": [
+    {
+      "params": {
+        "spots": [
+          {
+            "id": "ball",
+            "kind": "single",
+            "thing": "⚽",
+            "thingName": "ball",
+            "kids": [
+              {
+                "pic": "👧",
+                "name": "Ana"
+              },
+              {
+                "pic": "👦",
+                "name": "Ben"
+              }
+            ]
+          }
+        ],
+        "tray": [
+          "one",
+          "turns",
+          "away"
+        ]
+      },
+      "ask": "Ana and Ben both want the ball. Make it fair for both of them.",
+      "goal": "The take turns card is on the ball problem.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#fix-turns",
+          "to": "#spot-ball"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#fix-one",
+          "to": "#spot-ball"
+        }
+      ]
+    },
+    {
+      "params": {
+        "spots": [
+          {
+            "id": "crayons",
+            "kind": "pile",
+            "thing": "🖍️",
+            "thingName": "crayons",
+            "kids": [
+              {
+                "pic": "👧",
+                "name": "Ana"
+              },
+              {
+                "pic": "👦",
+                "name": "Ben"
+              }
+            ]
+          }
+        ],
+        "tray": [
+          "away",
+          "one",
+          "share"
+        ]
+      },
+      "ask": "Ana and Ben both want the crayons. Make it fair for both of them.",
+      "goal": "The share it out card is on the crayons, so each child has three.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#fix-share",
+          "to": "#spot-crayons"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#fix-one",
+          "to": "#spot-crayons"
+        }
+      ]
+    },
+    {
+      "params": {
+        "spots": [
+          {
+            "id": "tower",
+            "kind": "broken",
+            "thing": "🧱",
+            "thingName": "tower",
+            "kids": [
+              {
+                "pic": "👧",
+                "name": "Ana"
+              },
+              {
+                "pic": "👦",
+                "name": "Ben"
+              }
+            ]
+          }
+        ],
+        "tray": [
+          "turns",
+          "rebuild",
+          "leave"
+        ]
+      },
+      "ask": "Oh no. Ben knocked down Ana's tower. Help them make it right.",
+      "goal": "The fix it together card is on the tower, so it stands again.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#fix-rebuild",
+          "to": "#spot-tower"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#fix-turns",
+          "to": "#spot-tower"
+        }
+      ]
+    },
+    {
+      "params": {
+        "spots": [
+          {
+            "id": "table",
+            "kind": "leftout",
+            "thing": "🪑",
+            "thingName": "chairs",
+            "kids": [
+              {
+                "pic": "👧",
+                "name": "Ana"
+              },
+              {
+                "pic": "👦",
+                "name": "Ben"
+              },
+              {
+                "pic": "🧒",
+                "name": "Kai"
+              }
+            ]
+          }
+        ],
+        "tray": [
+          "leave",
+          "room",
+          "away"
+        ]
+      },
+      "ask": "Three friends want to sit for snack, and there are two chairs. Make it fair for all three.",
+      "goal": "The make room card is on the table, so there are three chairs.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#fix-room",
+          "to": "#spot-table"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#fix-leave",
+          "to": "#spot-table"
+        }
+      ]
+    },
+    {
+      "params": {
+        "spots": [
+          {
+            "id": "ball",
+            "kind": "single",
+            "thing": "⚽",
+            "thingName": "ball",
+            "kids": [
+              {
+                "pic": "👧🏽",
+                "name": "Mia"
+              },
+              {
+                "pic": "👦🏻",
+                "name": "Sam"
+              }
+            ]
+          },
+          {
+            "id": "tower",
+            "kind": "broken",
+            "thing": "🧱",
+            "thingName": "tower",
+            "kids": [
+              {
+                "pic": "👧",
+                "name": "Ana"
+              },
+              {
+                "pic": "👦",
+                "name": "Ben"
+              }
+            ]
+          }
+        ],
+        "tray": [
+          "room",
+          "turns",
+          "leave",
+          "rebuild"
+        ]
+      },
+      "ask": "There are two problems in the play corner today. Make each one right.",
+      "goal": "Take turns is on the ball and fix it together is on the tower.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#fix-turns",
+          "to": "#spot-ball"
+        },
+        {
+          "do": "drag",
+          "target": "#fix-rebuild",
+          "to": "#spot-tower"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#fix-turns",
+          "to": "#spot-ball"
+        },
+        {
+          "do": "drag",
+          "target": "#fix-turns",
+          "to": "#spot-tower"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a fair fix fits the problem",
+    "summary": "The learner solves a conflict between children by placing the fix that is fair to everyone in it: taking turns with one ball, sharing out crayons, rebuilding a knocked tower together, or making room for a child left out."
+  }
+}

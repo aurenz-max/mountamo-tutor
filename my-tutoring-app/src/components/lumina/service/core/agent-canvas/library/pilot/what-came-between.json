@@ -1,0 +1,438 @@
+{
+ "id": "what-came-between",
+ "title": "What Came Between?",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "place",
+   "order"
+  ],
+  "mechanism": "the middle step follows the first and leads to the last",
+  "summary": "The learner drags a picture card into the empty frame between a first and a last picture (egg to chick, seed to tree, an egg and milk to a cake), which shows finding the missing middle step of a familiar sequence."
+ },
+ "request": {
+  "topic": "The missing step in a short sequence of events",
+  "grade": "kindergarten",
+  "objective": "Find the missing middle step of a familiar sequence: the picture that follows from the first frame and leads to the last. (PS9)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A row of picture frames in time order. Some frames hold a picture; the others are empty. The child drags a card\n  // from the tray into each empty frame to show what happened then. Nothing plays and nothing shows a right card.\n  // params.frames: [{ pics: [{ pic, x, y, size }], ground, name }  (a picture frame; x, y inside a 208 by 170 box)\n  //               | { takes: <card id> }]                          (an empty frame; takes is never drawn or in the scene)\n  // params.tray: [{ id, pic, name }]\n  const frames = (Array.isArray(params.frames) ? params.frames : [\n    { pics: [{ pic: '🥚', x: 104, y: 86, size: 72 }], name: 'an egg' },\n    { takes: 'hatch' },\n    { pics: [{ pic: '🐥', x: 104, y: 86, size: 72 }], name: 'a chick' },\n  ]).slice(0, 4);\n  const tray = (Array.isArray(params.tray) ? params.tray : [{ id: 'hatch', pic: '🐣', name: 'a chick breaking out of its egg' }, { id: 'flower', pic: '🌷', name: 'a flower' }]).slice(0, 4);\n\n  const [placed, setPlaced] = useState({}); // frame number (from 0) -> card id\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const open = frames.map((f, i) => (f.pics ? -1 : i)).filter(i => i >= 0);\n  const goalMet = open.every(i => placed[i] === frames[i].takes);\n  const cardOf = id => tray.find(t => t.id === id);\n  const whereIs = id => open.find(i => placed[i] === id);\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      frames: frames.map((f, i) => 'frame ' + (i + 1) + ': ' + (f.pics ? f.name : placed[i] ? 'holds the card \"' + cardOf(placed[i]).name + '\"' : 'empty')),\n      cardsOnTray: tray.filter(t => whereIs(t.id) === undefined).map(t => t.name),\n    });\n  }, [placed, goalMet]);\n\n  const W = 680, n = frames.length, FY = 14, FH = 170, FW = (W - 32 - (n - 1) * 14) / n, TY = 212, H = 330, K = FW / 208;\n  const fx = i => 16 + i * (FW + 14);\n  const trayXY = k => ({ x: W / 2 + (k - (tray.length - 1) / 2) * 136, y: TY + 54 });\n  const slotXY = i => ({ x: fx(i) + FW / 2, y: FY + FH / 2 + 6 });\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (id, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ id, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), id = drag.id;\n    setDrag(null);\n    const hit = open.find(i => p.x >= fx(i) - 7 && p.x <= fx(i) + FW + 7 && p.y >= FY - 10 && p.y <= FY + FH + 16);\n    setPlaced(m => { const next = {}; open.forEach(i => { if (m[i] && m[i] !== id) next[i] = m[i]; }); if (hit !== undefined) next[hit] = id; return next; });\n  };\n\n  const frame = (f, i) => {\n    const x = fx(i);\n    return <g key={i} id={'frame-' + (i + 1)}>\n      <rect x={x} y={FY} width={FW} height={FH} rx=\"14\" fill={f.pics ? '#1e3a5f' : '#0f172a'} stroke={f.pics ? '#475569' : '#e2e8f0'} strokeWidth=\"2.5\" strokeDasharray={f.pics ? undefined : '8 6'} />\n      {f.ground && <rect x={x + 3} y={FY + FH - 34} width={FW - 6} height=\"31\" rx=\"10\" fill=\"#78350f\" />}\n      {(f.pics || []).map((q, k) => <text key={k} x={x + q.x * K} y={FY + q.y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={(q.size || 60) * Math.max(K, 0.8)} style={{ pointerEvents: 'none' }}>{q.pic}</text>)}\n      <circle cx={x + 22} cy={FY + 22} r=\"14\" fill=\"#0f172a\" stroke=\"#64748b\" strokeWidth=\"2\" />\n      <text x={x + 22} y={FY + 23} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"15\" fontWeight=\"700\" fill=\"#e2e8f0\">{i + 1}</text>\n      {i < n - 1 && <path d={`M ${x + FW + 2} ${FY + FH / 2} h 10 m -5 -5 l 5 5 l -5 5`} fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"2.5\" strokeLinecap=\"round\" />}\n    </g>;\n  };\n  const card = (t, k) => {\n    const held = drag && drag.id === t.id, at = whereIs(t.id), inFrame = at !== undefined && !held;\n    const p = held ? drag : inFrame ? slotXY(at) : trayXY(k);\n    const glyphs = Array.from(String(t.pic)).filter(c => c !== '️').length;\n    return <g key={t.id} id={'card-' + t.id} transform={`translate(${p.x}, ${p.y})`} style={{ cursor: 'grab', touchAction: 'none' }}\n      onPointerDown={e => grab(t.id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>\n      <rect x=\"-58\" y=\"-44\" width=\"116\" height=\"88\" rx=\"14\" fill={inFrame ? 'transparent' : held ? '#334155' : '#1e293b'} stroke={inFrame ? 'none' : '#64748b'} strokeWidth=\"2\" />\n      <text y=\"2\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={(inFrame ? 68 : 50) / (glyphs > 1 ? 1.5 : 1)}>{t.pic}</text>\n    </g>;\n  };\n  const order = tray.map((t, k) => [t, k]).sort((a, b) => (drag && drag.id === a[0].id ? 1 : drag && drag.id === b[0].id ? -1 : 0));\n\n  return (\n    <Panel title=\"What Came Between?\" caption=\"Drag a card into an empty frame. Drag it back to the tray to take it out.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {frames.map(frame)}\n        {order.map(([t, k]) => card(t, k))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "frames": [
+     {
+      "pics": [
+       {
+        "pic": "🥚",
+        "x": 104,
+        "y": 86,
+        "size": 76
+       }
+      ],
+      "name": "a whole egg"
+     },
+     {
+      "takes": "hatch"
+     },
+     {
+      "pics": [
+       {
+        "pic": "🐥",
+        "x": 104,
+        "y": 86,
+        "size": 76
+       }
+      ],
+      "name": "a chick"
+     }
+    ],
+    "tray": [
+     {
+      "id": "fried",
+      "pic": "🍳",
+      "name": "a fried egg"
+     },
+     {
+      "id": "hatch",
+      "pic": "🐣",
+      "name": "a chick breaking out of its egg"
+     },
+     {
+      "id": "flower",
+      "pic": "🌷",
+      "name": "a flower"
+     }
+    ]
+   },
+   "ask": "Something happened between these two pictures. Put in the card that shows it.",
+   "goal": "The middle frame holds the chick breaking out of its egg.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-hatch",
+     "to": "#frame-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-fried",
+     "to": "#frame-2"
+    }
+   ],
+   "scene": {
+    "frames": [
+     "frame 1: a whole egg",
+     "frame 2: empty",
+     "frame 3: a chick"
+    ],
+    "cardsOnTray": [
+     "a fried egg",
+     "a chick breaking out of its egg",
+     "a flower"
+    ]
+   },
+   "proofScene": {
+    "frames": [
+     "frame 1: a whole egg",
+     "frame 2: holds the card \"a chick breaking out of its egg\"",
+     "frame 3: a chick"
+    ],
+    "cardsOnTray": [
+     "a fried egg",
+     "a flower"
+    ]
+   },
+   "missScene": {
+    "frames": [
+     "frame 1: a whole egg",
+     "frame 2: holds the card \"a fried egg\"",
+     "frame 3: a chick"
+    ],
+    "cardsOnTray": [
+     "a chick breaking out of its egg",
+     "a flower"
+    ]
+   }
+  },
+  {
+   "params": {
+    "frames": [
+     {
+      "pics": [
+       {
+        "pic": "🌰",
+        "x": 104,
+        "y": 122,
+        "size": 34
+       }
+      ],
+      "ground": true,
+      "name": "a seed in the soil"
+     },
+     {
+      "takes": "shoot"
+     },
+     {
+      "pics": [
+       {
+        "pic": "🌳",
+        "x": 104,
+        "y": 84,
+        "size": 104
+       }
+      ],
+      "ground": true,
+      "name": "a tall tree"
+     }
+    ],
+    "tray": [
+     {
+      "id": "log",
+      "pic": "🪵",
+      "name": "a log"
+     },
+     {
+      "id": "fish",
+      "pic": "🐟",
+      "name": "a fish"
+     },
+     {
+      "id": "shoot",
+      "pic": "🌱",
+      "name": "a small green shoot"
+     }
+    ]
+   },
+   "ask": "First a seed, and at the end a tall tree. Put in what came between.",
+   "goal": "The middle frame holds the small green shoot.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-shoot",
+     "to": "#frame-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-log",
+     "to": "#frame-2"
+    }
+   ],
+   "scene": {
+    "frames": [
+     "frame 1: a seed in the soil",
+     "frame 2: empty",
+     "frame 3: a tall tree"
+    ],
+    "cardsOnTray": [
+     "a log",
+     "a fish",
+     "a small green shoot"
+    ]
+   },
+   "proofScene": {
+    "frames": [
+     "frame 1: a seed in the soil",
+     "frame 2: holds the card \"a small green shoot\"",
+     "frame 3: a tall tree"
+    ],
+    "cardsOnTray": [
+     "a log",
+     "a fish"
+    ]
+   },
+   "missScene": {
+    "frames": [
+     "frame 1: a seed in the soil",
+     "frame 2: holds the card \"a log\"",
+     "frame 3: a tall tree"
+    ],
+    "cardsOnTray": [
+     "a fish",
+     "a small green shoot"
+    ]
+   }
+  },
+  {
+   "params": {
+    "frames": [
+     {
+      "pics": [
+       {
+        "pic": "🥚",
+        "x": 70,
+        "y": 86,
+        "size": 60
+       },
+       {
+        "pic": "🥛",
+        "x": 138,
+        "y": 86,
+        "size": 60
+       }
+      ],
+      "name": "an egg and milk on the table"
+     },
+     {
+      "takes": "mix"
+     },
+     {
+      "pics": [
+       {
+        "pic": "🎂",
+        "x": 104,
+        "y": 86,
+        "size": 76
+       }
+      ],
+      "name": "a whole cake"
+     }
+    ],
+    "tray": [
+     {
+      "id": "cart",
+      "pic": "🛒",
+      "name": "a shopping trolley"
+     },
+     {
+      "id": "slice",
+      "pic": "🍰",
+      "name": "one slice of cake"
+     },
+     {
+      "id": "mix",
+      "pic": "🥣",
+      "name": "cake mix stirred in a bowl"
+     }
+    ]
+   },
+   "ask": "All these cards are from baking day. Put in the one that came between.",
+   "goal": "The middle frame holds the bowl of cake mix.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-mix",
+     "to": "#frame-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-slice",
+     "to": "#frame-2"
+    }
+   ],
+   "scene": {
+    "frames": [
+     "frame 1: an egg and milk on the table",
+     "frame 2: empty",
+     "frame 3: a whole cake"
+    ],
+    "cardsOnTray": [
+     "a shopping trolley",
+     "one slice of cake",
+     "cake mix stirred in a bowl"
+    ]
+   },
+   "proofScene": {
+    "frames": [
+     "frame 1: an egg and milk on the table",
+     "frame 2: holds the card \"cake mix stirred in a bowl\"",
+     "frame 3: a whole cake"
+    ],
+    "cardsOnTray": [
+     "a shopping trolley",
+     "one slice of cake"
+    ]
+   },
+   "missScene": {
+    "frames": [
+     "frame 1: an egg and milk on the table",
+     "frame 2: holds the card \"one slice of cake\"",
+     "frame 3: a whole cake"
+    ],
+    "cardsOnTray": [
+     "a shopping trolley",
+     "cake mix stirred in a bowl"
+    ]
+   }
+  },
+  {
+   "params": {
+    "frames": [
+     {
+      "pics": [
+       {
+        "pic": "🥚",
+        "x": 104,
+        "y": 86,
+        "size": 88
+       }
+      ],
+      "name": "a whole egg"
+     },
+     {
+      "takes": "hatch"
+     },
+     {
+      "takes": "chick"
+     },
+     {
+      "pics": [
+       {
+        "pic": "🐓",
+        "x": 104,
+        "y": 86,
+        "size": 88
+       }
+      ],
+      "name": "a grown rooster"
+     }
+    ],
+    "tray": [
+     {
+      "id": "chick",
+      "pic": "🐥",
+      "name": "a chick"
+     },
+     {
+      "id": "fried",
+      "pic": "🍳",
+      "name": "a fried egg"
+     },
+     {
+      "id": "hatch",
+      "pic": "🐣",
+      "name": "a chick breaking out of its egg"
+     }
+    ]
+   },
+   "ask": "Two pictures are missing now. Put them in, in the order they happened.",
+   "goal": "Frame 2 holds the chick breaking out and frame 3 holds the chick.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-hatch",
+     "to": "#frame-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-chick",
+     "to": "#frame-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-chick",
+     "to": "#frame-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-hatch",
+     "to": "#frame-3"
+    }
+   ],
+   "scene": {
+    "frames": [
+     "frame 1: a whole egg",
+     "frame 2: empty",
+     "frame 3: empty",
+     "frame 4: a grown rooster"
+    ],
+    "cardsOnTray": [
+     "a chick",
+     "a fried egg",
+     "a chick breaking out of its egg"
+    ]
+   },
+   "proofScene": {
+    "frames": [
+     "frame 1: a whole egg",
+     "frame 2: holds the card \"a chick breaking out of its egg\"",
+     "frame 3: holds the card \"a chick\"",
+     "frame 4: a grown rooster"
+    ],
+    "cardsOnTray": [
+     "a fried egg"
+    ]
+   },
+   "missScene": {
+    "frames": [
+     "frame 1: a whole egg",
+     "frame 2: holds the card \"a chick\"",
+     "frame 3: holds the card \"a chick breaking out of its egg\"",
+     "frame 4: a grown rooster"
+    ],
+    "cardsOnTray": [
+     "a fried egg"
+    ]
+   }
+  }
+ ]
+}

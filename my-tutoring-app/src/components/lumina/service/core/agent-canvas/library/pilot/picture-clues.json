@@ -1,0 +1,685 @@
+{
+ "id": "picture-clues",
+ "title": "Picture Clues",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "illustrations show feeling and setting",
+  "summary": "The learner pins the parts of a story picture that show how a character feels or whether it is day or night, then gives the answer, which shows using illustrations as evidence for character feelings and setting."
+ },
+ "request": {
+  "topic": "Using the pictures in a story to tell how a character feels and when the story happens",
+  "grade": "kindergarten",
+  "objective": "Find the parts of an illustration that show how a character feels or when the story takes place (a face, a body, what just happened, the window and the lamp), pin them as clues, and give the answer they show. (LA006-01-F, LA006-02-B)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // One story picture, a question, a clue board and an answer row. The child taps the parts of the picture that\n  // answer the question (each pins to the board), then taps the answer. Nothing says which parts are clues.\n  // params.setting: 'park' | 'room'. params.question: the question in words (the lesson's ask says it too).\n  // params.parts: [{ id, pic, name, x, y, size, rot, body (colour of a drawn body under a face), frame, glow, label, clue }]\n  //   hair: a head seen from behind, drawn as a circle of that colour (pic may be empty). splat: a spill under the part.\n  //   clue is never drawn or put in the scene.\n  // params.options: [{ id, pic, name }] the answer row. params.answer: the keyed option id. params.lure: the option a\n  //   child picks from the wrong part of the picture. params.lureWhy: that wrong rule in a few words.\n  const setting = params.setting === 'room' ? 'room' : 'park';\n  const question = params.question || 'How does Mia feel?';\n  const parts = Array.isArray(params.parts) ? params.parts : [\n    { id: 'face', pic: '😢', name: \"Mia's face\", x: 200, y: 150, size: 60, body: '#f472b6', label: 'Mia', clue: true },\n    { id: 'balloon', pic: '🎈', name: 'balloon', x: 330, y: 110, size: 54, clue: false },\n  ];\n  const options = Array.isArray(params.options) ? params.options : [{ id: 'happy', pic: '😀', name: 'happy' }, { id: 'sad', pic: '😢', name: 'sad' }];\n  const answer = params.answer || 'sad';\n  const lure = params.lure || '';\n  const lureWhy = params.lureWhy || 'read the answer from the wrong part of the picture';\n\n  const [pinned, setPinned] = useState([]);\n  const [picked, setPicked] = useState(null);\n\n  const clueIds = parts.filter(p => p.clue).map(p => p.id);\n  const goalMet = picked === answer && pinned.length > 0 && pinned.every(id => clueIds.includes(id));\n  const nameOf = id => (options.find(o => o.id === id) || {}).name;\n\n  useEffect(() => {\n    const names = options.map(o => o.name);\n    const mis = lure && lure !== answer && nameOf(lure) ? [{ says: nameOf(lure), because: lureWhy }] : [];\n    lumina.answer(nameOf(answer), mis, names);\n  }, []);\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      question,\n      inThePicture: parts.map(p => p.name),\n      pinnedToClueBoard: pinned.map(id => parts.find(p => p.id === id).name),\n      choicesToTap: options.map(o => o.name),\n      tapped: picked ? nameOf(picked) : 'none yet',\n    });\n  }, [pinned, picked, goalMet]);\n\n  const W = 680, H = 330, PX = 16, PY = 14, PW = 440, PH = 302, RX = 472, RW = 192;\n  const toggle = id => setPinned(ps => (ps.includes(id) ? ps.filter(x => x !== id) : ps.length < 4 ? [...ps, id] : ps));\n\n  const partPic = p => {\n    const on = pinned.includes(p.id), s = Number(p.size) || 50, x = PX + p.x, y = PY + p.y;\n    return <g key={p.id} id={'part-' + p.id} style={{ cursor: 'pointer' }} onClick={() => toggle(p.id)}>\n      {p.body && <rect x={x - s * 0.42} y={y + s * 0.42} width={s * 0.84} height={s * 1.15} rx={s * 0.3} fill={p.body} />}\n      {p.glow && <circle cx={x} cy={y} r={s * 0.95} fill=\"#fde68a\" opacity=\"0.5\" />}\n      {p.splat && <ellipse cx={x} cy={y + s * 0.42} rx={s * 0.6} ry={s * 0.2} fill=\"#fbcfe8\" />}\n      {p.hair && <circle cx={x} cy={y} r={s * 0.5} fill={p.hair} />}\n      {p.frame && <rect x={x - s * 0.62} y={y - s * 0.62} width={s * 1.24} height={s * 1.24} rx=\"6\" fill=\"#0b1026\" stroke=\"#a16207\" strokeWidth=\"5\" />}\n      <circle cx={x} cy={p.body ? y + s * 0.5 : y} r={p.body ? s * 1.15 : Math.max(26, s * 0.62)} fill=\"transparent\" stroke={on ? '#22d3ee' : 'none'} strokeWidth=\"3.5\" strokeDasharray={on ? '7 5' : undefined} />\n      <text x={x} y={y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s} transform={p.rot ? `rotate(${p.rot} ${x} ${y})` : undefined}>{p.pic}</text>\n      {p.label && <text x={x} y={y + (p.body ? s * 1.57 : s * 0.6) + 18} textAnchor=\"middle\" fontSize=\"15\" fill=\"#f8fafc\" style={{ pointerEvents: 'none' }}>{p.label}</text>}\n    </g>;\n  };\n  const boardSlot = k => ({ x: RX + 48 + (k % 2) * 96, y: PY + 96 + Math.floor(k / 2) * 62 });\n  const optX = k => RX + RW / 2 + (k - (options.length - 1) / 2) * 62;\n\n  return (\n    <Panel title=\"Picture Clues\" caption=\"Tap a part of the picture to pin it as a clue. Tap it again to take it off. Then tap your answer.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        <clipPath id=\"pc-clip\"><rect x={PX} y={PY} width={PW} height={PH} rx=\"14\" /></clipPath>\n        <g clipPath=\"url(#pc-clip)\">\n          <rect x={PX} y={PY} width={PW} height={PH} fill={setting === 'room' ? '#7c5e48' : '#0e7490'} />\n          <rect x={PX} y={PY + PH - 70} width={PW} height=\"70\" fill={setting === 'room' ? '#4a3728' : '#15803d'} />\n        </g>\n        <rect x={PX} y={PY} width={PW} height={PH} rx=\"14\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {parts.map(partPic)}\n        <text x={RX + RW / 2} y={PY + 20} textAnchor=\"middle\" fontSize=\"16\" fontWeight=\"700\" fill=\"#e2e8f0\">{question}</text>\n        <rect id=\"clue-board\" x={RX} y={PY + 34} width={RW} height=\"150\" rx=\"14\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n        <text x={RX + 14} y={PY + 56} fontSize=\"14\" fill=\"#94a3b8\">📌 clues</text>\n        {pinned.map((id, k) => { const p = parts.find(q => q.id === id), s = boardSlot(k); return (\n          <g key={id} style={{ pointerEvents: 'none' }}>{p.hair && <g><rect x={s.x - 11} y={s.y + 6} width=\"22\" height=\"22\" rx=\"8\" fill={p.body || '#94a3b8'} /><circle cx={s.x} cy={s.y - 4} r=\"14\" fill={p.hair} /></g>}<text x={s.x} y={s.y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"38\">{p.pic}</text></g>); })}\n        {options.map((o, k) => (\n          <g key={o.id} id={'answer-' + o.id} style={{ cursor: 'pointer' }} onClick={() => setPicked(o.id)}>\n            <rect x={optX(k) - 28} y={PY + 200} width=\"56\" height=\"92\" rx=\"14\" fill={picked === o.id ? '#334155' : '#1e293b'} stroke={picked === o.id ? '#22d3ee' : '#64748b'} strokeWidth={picked === o.id ? 3.5 : 2} />\n            <text x={optX(k)} y={PY + 234} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"36\">{o.pic}</text>\n            <text x={optX(k)} y={PY + 278} textAnchor=\"middle\" fontSize=\"15\" fill=\"#e2e8f0\">{o.name}</text>\n          </g>))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "setting": "park",
+    "question": "How does Mia feel?",
+    "options": [
+     {
+      "id": "happy",
+      "pic": "😀",
+      "name": "happy"
+     },
+     {
+      "id": "sad",
+      "pic": "😢",
+      "name": "sad"
+     },
+     {
+      "id": "mad",
+      "pic": "😠",
+      "name": "mad"
+     }
+    ],
+    "answer": "sad",
+    "lure": "happy",
+    "lureWhy": "a butterfly and a sunny day mean happy",
+    "parts": [
+     {
+      "id": "sun",
+      "pic": "☀️",
+      "name": "sun",
+      "x": 60,
+      "y": 50,
+      "size": 50,
+      "clue": false
+     },
+     {
+      "id": "tree",
+      "pic": "🌳",
+      "name": "tree",
+      "x": 370,
+      "y": 150,
+      "size": 90,
+      "clue": false
+     },
+     {
+      "id": "face",
+      "pic": "😢",
+      "name": "Mia's face",
+      "x": 190,
+      "y": 130,
+      "size": 62,
+      "clue": true,
+      "body": "#f472b6",
+      "label": "Mia"
+     },
+     {
+      "id": "butterfly",
+      "pic": "🦋",
+      "name": "butterfly",
+      "x": 275,
+      "y": 80,
+      "size": 48,
+      "clue": false
+     }
+    ]
+   },
+   "ask": "Look at the picture. How does Mia feel: happy, sad or mad? Pin the clue that shows you.",
+   "goal": "Only Mia's face is pinned and sad is picked.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-face"
+    },
+    {
+     "do": "click",
+     "target": "#answer-sad"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-butterfly"
+    },
+    {
+     "do": "click",
+     "target": "#answer-happy"
+    }
+   ],
+   "scene": {
+    "question": "How does Mia feel?",
+    "inThePicture": [
+     "sun",
+     "tree",
+     "Mia's face",
+     "butterfly"
+    ],
+    "pinnedToClueBoard": [],
+    "choicesToTap": [
+     "happy",
+     "sad",
+     "mad"
+    ],
+    "tapped": "none yet"
+   },
+   "proofScene": {
+    "question": "How does Mia feel?",
+    "inThePicture": [
+     "sun",
+     "tree",
+     "Mia's face",
+     "butterfly"
+    ],
+    "pinnedToClueBoard": [
+     "Mia's face"
+    ],
+    "choicesToTap": [
+     "happy",
+     "sad",
+     "mad"
+    ],
+    "tapped": "sad"
+   },
+   "missScene": {
+    "question": "How does Mia feel?",
+    "inThePicture": [
+     "sun",
+     "tree",
+     "Mia's face",
+     "butterfly"
+    ],
+    "pinnedToClueBoard": [
+     "butterfly"
+    ],
+    "choicesToTap": [
+     "happy",
+     "sad",
+     "mad"
+    ],
+    "tapped": "happy"
+   },
+   "spoken": {
+    "answer": "sad",
+    "misrules": [
+     {
+      "says": "happy",
+      "because": "a butterfly and a sunny day mean happy"
+     }
+    ],
+    "choices": [
+     "happy",
+     "sad",
+     "mad"
+    ]
+   }
+  },
+  {
+   "params": {
+    "setting": "park",
+    "question": "How does Mia feel?",
+    "options": [
+     {
+      "id": "happy",
+      "pic": "😀",
+      "name": "happy"
+     },
+     {
+      "id": "sad",
+      "pic": "😢",
+      "name": "sad"
+     }
+    ],
+    "answer": "sad",
+    "lure": "happy",
+    "lureWhy": "a sunny day and flowers mean happy",
+    "parts": [
+     {
+      "id": "sun",
+      "pic": "☀️",
+      "name": "sun",
+      "x": 380,
+      "y": 50,
+      "size": 50,
+      "clue": false
+     },
+     {
+      "id": "flower",
+      "pic": "🌼",
+      "name": "flower",
+      "x": 70,
+      "y": 250,
+      "size": 46,
+      "clue": false
+     },
+     {
+      "id": "body",
+      "pic": "",
+      "name": "Mia, turned away with her head down",
+      "x": 170,
+      "y": 150,
+      "size": 60,
+      "clue": true,
+      "label": "Mia",
+      "hair": "#92400e",
+      "body": "#f472b6"
+     },
+     {
+      "id": "icecream",
+      "pic": "🍦",
+      "name": "ice cream dropped on the ground",
+      "x": 290,
+      "y": 250,
+      "size": 56,
+      "clue": true,
+      "rot": 160,
+      "splat": true
+     },
+     {
+      "id": "bird",
+      "pic": "🐦",
+      "name": "bird",
+      "x": 300,
+      "y": 90,
+      "size": 44,
+      "clue": false
+     }
+    ]
+   },
+   "ask": "Mia has turned away. How does Mia feel: happy or sad? Pin the clues.",
+   "goal": "Mia turned away or the dropped ice cream (or both) is pinned, nothing else, and sad is picked.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-body"
+    },
+    {
+     "do": "click",
+     "target": "#part-icecream"
+    },
+    {
+     "do": "click",
+     "target": "#answer-sad"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-sun"
+    },
+    {
+     "do": "click",
+     "target": "#answer-happy"
+    }
+   ],
+   "scene": {
+    "question": "How does Mia feel?",
+    "inThePicture": [
+     "sun",
+     "flower",
+     "Mia, turned away with her head down",
+     "ice cream dropped on the ground",
+     "bird"
+    ],
+    "pinnedToClueBoard": [],
+    "choicesToTap": [
+     "happy",
+     "sad"
+    ],
+    "tapped": "none yet"
+   },
+   "proofScene": {
+    "question": "How does Mia feel?",
+    "inThePicture": [
+     "sun",
+     "flower",
+     "Mia, turned away with her head down",
+     "ice cream dropped on the ground",
+     "bird"
+    ],
+    "pinnedToClueBoard": [
+     "Mia, turned away with her head down",
+     "ice cream dropped on the ground"
+    ],
+    "choicesToTap": [
+     "happy",
+     "sad"
+    ],
+    "tapped": "sad"
+   },
+   "missScene": {
+    "question": "How does Mia feel?",
+    "inThePicture": [
+     "sun",
+     "flower",
+     "Mia, turned away with her head down",
+     "ice cream dropped on the ground",
+     "bird"
+    ],
+    "pinnedToClueBoard": [
+     "sun"
+    ],
+    "choicesToTap": [
+     "happy",
+     "sad"
+    ],
+    "tapped": "happy"
+   },
+   "spoken": {
+    "answer": "sad",
+    "misrules": [
+     {
+      "says": "happy",
+      "because": "a sunny day and flowers mean happy"
+     }
+    ],
+    "choices": [
+     "happy",
+     "sad"
+    ]
+   }
+  },
+  {
+   "params": {
+    "setting": "room",
+    "question": "When is it?",
+    "options": [
+     {
+      "id": "day",
+      "pic": "☀️",
+      "name": "day"
+     },
+     {
+      "id": "night",
+      "pic": "🌙",
+      "name": "night"
+     }
+    ],
+    "answer": "night",
+    "lure": "day",
+    "lureWhy": "the child is awake and playing, so it is day",
+    "parts": [
+     {
+      "id": "window",
+      "pic": "🌃",
+      "name": "window, dark with stars",
+      "x": 90,
+      "y": 80,
+      "size": 64,
+      "clue": true,
+      "frame": true
+     },
+     {
+      "id": "lamp",
+      "pic": "💡",
+      "name": "lamp, switched on",
+      "x": 350,
+      "y": 90,
+      "size": 50,
+      "clue": true,
+      "glow": true
+     },
+     {
+      "id": "teddy",
+      "pic": "🧸",
+      "name": "teddy bear",
+      "x": 110,
+      "y": 255,
+      "size": 54,
+      "clue": false
+     },
+     {
+      "id": "ball",
+      "pic": "⚽",
+      "name": "ball",
+      "x": 370,
+      "y": 262,
+      "size": 46,
+      "clue": false
+     },
+     {
+      "id": "kid",
+      "pic": "🧒",
+      "name": "Sam's face",
+      "x": 235,
+      "y": 160,
+      "size": 60,
+      "clue": false,
+      "body": "#818cf8",
+      "label": "Sam"
+     }
+    ]
+   },
+   "ask": "Sam is playing in his room. When is it: day or night? Pin the clues that show you.",
+   "goal": "The dark window or the lit lamp (or both) is pinned, nothing else, and night is picked.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-window"
+    },
+    {
+     "do": "click",
+     "target": "#part-lamp"
+    },
+    {
+     "do": "click",
+     "target": "#answer-night"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-kid"
+    },
+    {
+     "do": "click",
+     "target": "#part-teddy"
+    },
+    {
+     "do": "click",
+     "target": "#answer-day"
+    }
+   ],
+   "scene": {
+    "question": "When is it?",
+    "inThePicture": [
+     "window, dark with stars",
+     "lamp, switched on",
+     "teddy bear",
+     "ball",
+     "Sam's face"
+    ],
+    "pinnedToClueBoard": [],
+    "choicesToTap": [
+     "day",
+     "night"
+    ],
+    "tapped": "none yet"
+   },
+   "proofScene": {
+    "question": "When is it?",
+    "inThePicture": [
+     "window, dark with stars",
+     "lamp, switched on",
+     "teddy bear",
+     "ball",
+     "Sam's face"
+    ],
+    "pinnedToClueBoard": [
+     "window, dark with stars",
+     "lamp, switched on"
+    ],
+    "choicesToTap": [
+     "day",
+     "night"
+    ],
+    "tapped": "night"
+   },
+   "missScene": {
+    "question": "When is it?",
+    "inThePicture": [
+     "window, dark with stars",
+     "lamp, switched on",
+     "teddy bear",
+     "ball",
+     "Sam's face"
+    ],
+    "pinnedToClueBoard": [
+     "Sam's face",
+     "teddy bear"
+    ],
+    "choicesToTap": [
+     "day",
+     "night"
+    ],
+    "tapped": "day"
+   },
+   "spoken": {
+    "answer": "night",
+    "misrules": [
+     {
+      "says": "day",
+      "because": "the child is awake and playing, so it is day"
+     }
+    ],
+    "choices": [
+     "day",
+     "night"
+    ]
+   }
+  },
+  {
+   "params": {
+    "setting": "park",
+    "question": "How does Ben feel?",
+    "options": [
+     {
+      "id": "happy",
+      "pic": "😀",
+      "name": "happy"
+     },
+     {
+      "id": "sad",
+      "pic": "😢",
+      "name": "sad"
+     },
+     {
+      "id": "mad",
+      "pic": "😠",
+      "name": "mad"
+     }
+    ],
+    "answer": "sad",
+    "lure": "happy",
+    "lureWhy": "the smile in the picture is Ana's, not Ben's",
+    "parts": [
+     {
+      "id": "sun",
+      "pic": "☀️",
+      "name": "sun",
+      "x": 220,
+      "y": 44,
+      "size": 46,
+      "clue": false
+     },
+     {
+      "id": "ana",
+      "pic": "😄",
+      "name": "Ana's face",
+      "x": 100,
+      "y": 120,
+      "size": 60,
+      "clue": false,
+      "body": "#f472b6",
+      "label": "Ana"
+     },
+     {
+      "id": "balloon",
+      "pic": "🎈",
+      "name": "Ana's balloon",
+      "x": 40,
+      "y": 70,
+      "size": 50,
+      "clue": false
+     },
+     {
+      "id": "ben",
+      "pic": "😞",
+      "name": "Ben's face",
+      "x": 320,
+      "y": 120,
+      "size": 60,
+      "clue": true,
+      "body": "#34d399",
+      "label": "Ben"
+     },
+     {
+      "id": "kite",
+      "pic": "🪁",
+      "name": "Ben's kite, broken on the ground",
+      "x": 395,
+      "y": 262,
+      "size": 52,
+      "clue": true,
+      "rot": 150
+     }
+    ]
+   },
+   "ask": "How does Ben feel: happy, sad or mad? Pin the clues that show you.",
+   "goal": "Ben's face or his broken kite (or both) is pinned, nothing else, and sad is picked.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-ben"
+    },
+    {
+     "do": "click",
+     "target": "#part-kite"
+    },
+    {
+     "do": "click",
+     "target": "#answer-sad"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-ana"
+    },
+    {
+     "do": "click",
+     "target": "#answer-happy"
+    }
+   ],
+   "scene": {
+    "question": "How does Ben feel?",
+    "inThePicture": [
+     "sun",
+     "Ana's face",
+     "Ana's balloon",
+     "Ben's face",
+     "Ben's kite, broken on the ground"
+    ],
+    "pinnedToClueBoard": [],
+    "choicesToTap": [
+     "happy",
+     "sad",
+     "mad"
+    ],
+    "tapped": "none yet"
+   },
+   "proofScene": {
+    "question": "How does Ben feel?",
+    "inThePicture": [
+     "sun",
+     "Ana's face",
+     "Ana's balloon",
+     "Ben's face",
+     "Ben's kite, broken on the ground"
+    ],
+    "pinnedToClueBoard": [
+     "Ben's face",
+     "Ben's kite, broken on the ground"
+    ],
+    "choicesToTap": [
+     "happy",
+     "sad",
+     "mad"
+    ],
+    "tapped": "sad"
+   },
+   "missScene": {
+    "question": "How does Ben feel?",
+    "inThePicture": [
+     "sun",
+     "Ana's face",
+     "Ana's balloon",
+     "Ben's face",
+     "Ben's kite, broken on the ground"
+    ],
+    "pinnedToClueBoard": [
+     "Ana's face"
+    ],
+    "choicesToTap": [
+     "happy",
+     "sad",
+     "mad"
+    ],
+    "tapped": "happy"
+   },
+   "spoken": {
+    "answer": "sad",
+    "misrules": [
+     {
+      "says": "happy",
+      "because": "the smile in the picture is Ana's, not Ben's"
+     }
+    ],
+    "choices": [
+     "happy",
+     "sad",
+     "mad"
+    ]
+   }
+  }
+ ]
+}

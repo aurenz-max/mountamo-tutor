@@ -1,0 +1,441 @@
+{
+ "id": "how-it-changed",
+ "title": "How It Changed",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "order",
+   "place"
+  ],
+  "mechanism": "tools change while the job stays",
+  "summary": "The learner puts versions of one tool in order from long ago to now (fire, candle, light bulb; walking, horse, car, rocket; feather pen, pencil, laptop), which shows how technologies and tools changed from past to present."
+ },
+ "request": {
+  "topic": "How tools changed from long ago to now",
+  "grade": "kindergarten",
+  "objective": "Put versions of a tool that does one job (light, getting around, writing) in order from long ago to now. (SS004-02-J, SS004-04-G)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // One or two time lines running from long ago (left) to now (right). Each line is for one job (giving light,\n  // getting around, writing). Versions of the tool lie on a tray; the child drags each onto a place on its line.\n  // Nothing shows whether a place holds the right version.\n  // params.lines: [{ order: [thing ids, oldest first] (never drawn or put in the scene beyond the fixed ones),\n  //   fixed: [place numbers from 0 that are filled at the start] }]\n  // params.tray: [thing ids]. params.things: { <id>: { pic, name } }\n  const things = params.things && typeof params.things === 'object' ? params.things : { fire: { pic: '🔥', name: 'a fire' }, bulb: { pic: '💡', name: 'a light bulb' } };\n  const lines = (Array.isArray(params.lines) ? params.lines : [{ order: ['fire', 'bulb'], fixed: [] }]).slice(0, 2).map(l => ({ order: (l.order || []).slice(0, 4), fixed: Array.isArray(l.fixed) ? l.fixed : [] }));\n  const tray = (Array.isArray(params.tray) ? params.tray : ['bulb', 'fire']).filter(id => things[id]).slice(0, 5);\n\n  const [at, setAt] = useState({}); // 'line-place' -> thing id\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const open = []; lines.forEach((l, li) => l.order.forEach((_, i) => { if (!l.fixed.includes(i)) open.push({ li, i, key: li + '-' + i }); }));\n  const goalMet = open.every(s => at[s.key] === lines[s.li].order[s.i]);\n  const nameOf = id => (things[id] ? things[id].name : 'empty');\n  const keyOf = id => Object.keys(at).find(k => at[k] === id);\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      lines: lines.map((l, li) => 'line ' + (li + 1) + ', from long ago to now: ' + l.order.map((id, i) => (l.fixed.includes(i) ? nameOf(id) + ' (already there)' : nameOf(at[li + '-' + i]))).join(', ')),\n      onTray: tray.filter(id => !keyOf(id)).map(nameOf),\n    });\n  }, [at, goalMet]);\n\n  const W = 680, RH = 124, SW = 92, SH = 88, GAP = 114, TOP = 10, TY = TOP + lines.length * RH + 8, H = TY + 104;\n  const sxy = (li, i) => ({ x: W / 2 + (i - (lines[li].order.length - 1) / 2) * GAP, y: TOP + li * RH + 52 });\n  const trayXY = k => ({ x: W / 2 + (k - (tray.length - 1) / 2) * 112, y: TY + 52 });\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (id, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ id, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), id = drag.id;\n    setDrag(null);\n    const hit = open.find(s => { const c = sxy(s.li, s.i); return Math.abs(p.x - c.x) <= GAP / 2 && Math.abs(p.y - c.y) <= SH / 2 + 14; });\n    setAt(m => { const next = {}; Object.keys(m).forEach(k => { if (m[k] !== id) next[k] = m[k]; }); if (hit) next[hit.key] = id; return next; });\n  };\n\n  const linePic = (l, li) => {\n    const y = TOP + li * RH, n = l.order.length, x0 = sxy(li, 0).x - SW / 2, x1 = sxy(li, n - 1).x + SW / 2;\n    return <g key={li}>\n      <rect x=\"16\" y={y} width={W - 32} height={RH - 8} rx=\"14\" fill=\"#111c33\" stroke=\"#334155\" strokeWidth=\"2\" />\n      <text x={(16 + x0) / 2} y={y + 56} textAnchor=\"middle\" fontSize=\"16\" fontWeight=\"700\" fill=\"#e2e8f0\">long ago</text>\n      <text x={(x1 + W - 16) / 2} y={y + 56} textAnchor=\"middle\" fontSize=\"16\" fontWeight=\"700\" fill=\"#e2e8f0\">now</text>\n      <path d={`M ${x0} ${y + 106} H ${x1} m -9 -6 l 9 6 l -9 6`} fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"3\" strokeLinecap=\"round\" />\n      {l.order.map((id, i) => { const c = sxy(li, i), fx = l.fixed.includes(i); return <g key={i} id={'slot-' + (li + 1) + '-' + (i + 1)}>\n        <rect x={c.x - SW / 2} y={c.y - SH / 2} width={SW} height={SH} rx=\"12\" fill={fx ? '#1e3a5f' : '#0f172a'} stroke={fx ? '#475569' : '#e2e8f0'} strokeWidth=\"2.5\" strokeDasharray={fx ? undefined : '8 6'} />\n        {fx && <text x={c.x} y={c.y + 3} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"50\" style={{ pointerEvents: 'none' }}>{things[id] ? things[id].pic : ''}</text>}\n      </g>; })}\n    </g>;\n  };\n  const card = (id, k) => {\n    const held = drag && drag.id === id, key = keyOf(id);\n    const p = held ? drag : key ? sxy(Number(key.split('-')[0]), Number(key.split('-')[1])) : trayXY(k);\n    return <g key={id} id={'card-' + id} transform={`translate(${p.x}, ${p.y})`} style={{ cursor: 'grab', touchAction: 'none' }}\n      onPointerDown={e => grab(id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>\n      <rect x={-SW / 2 + 4} y={-SH / 2 + 4} width={SW - 8} height={SH - 8} rx=\"12\" fill=\"#1e293b\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n      <text y=\"3\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"50\">{things[id].pic}</text>\n    </g>;\n  };\n  const order = tray.map((id, k) => [id, k]).sort((a, b) => (drag && drag.id === a[0] ? 1 : drag && drag.id === b[0] ? -1 : 0));\n\n  return (\n    <Panel title=\"How It Changed\" caption=\"Drag a picture onto an empty place on a line. Drag it back to the tray to take it off.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {lines.map(linePic)}\n        <rect x=\"16\" y={TY} width={W - 32} height=\"100\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {order.map(([id, k]) => card(id, k))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "lines": [
+     {
+      "order": [
+       "fire",
+       "candle",
+       "bulb"
+      ],
+      "fixed": []
+     }
+    ],
+    "tray": [
+     "bulb",
+     "fire",
+     "candle"
+    ],
+    "things": {
+     "fire": {
+      "pic": "🔥",
+      "name": "a fire"
+     },
+     "candle": {
+      "pic": "🕯️",
+      "name": "a candle"
+     },
+     "bulb": {
+      "pic": "💡",
+      "name": "a light bulb"
+     }
+    }
+   },
+   "ask": "People have always needed light. Put these in order, from long ago to now.",
+   "goal": "Fire, candle, light bulb.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-fire",
+     "to": "#slot-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-candle",
+     "to": "#slot-1-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-bulb",
+     "to": "#slot-1-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-candle",
+     "to": "#slot-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-fire",
+     "to": "#slot-1-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-bulb",
+     "to": "#slot-1-3"
+    }
+   ],
+   "scene": {
+    "lines": [
+     "line 1, from long ago to now: empty, empty, empty"
+    ],
+    "onTray": [
+     "a light bulb",
+     "a fire",
+     "a candle"
+    ]
+   },
+   "proofScene": {
+    "lines": [
+     "line 1, from long ago to now: a fire, a candle, a light bulb"
+    ],
+    "onTray": []
+   },
+   "missScene": {
+    "lines": [
+     "line 1, from long ago to now: a candle, a fire, a light bulb"
+    ],
+    "onTray": []
+   }
+  },
+  {
+   "params": {
+    "lines": [
+     {
+      "order": [
+       "walk",
+       "horse",
+       "car",
+       "rocket"
+      ],
+      "fixed": []
+     }
+    ],
+    "tray": [
+     "car",
+     "rocket",
+     "walk",
+     "horse"
+    ],
+    "things": {
+     "walk": {
+      "pic": "🚶",
+      "name": "walking"
+     },
+     "horse": {
+      "pic": "🐎",
+      "name": "a horse"
+     },
+     "car": {
+      "pic": "🚗",
+      "name": "a car"
+     },
+     "rocket": {
+      "pic": "🚀",
+      "name": "a rocket"
+     }
+    }
+   },
+   "ask": "How did people get around? Put these in order, from long ago to now.",
+   "goal": "Walking, horse, car, rocket.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-walk",
+     "to": "#slot-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-horse",
+     "to": "#slot-1-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-car",
+     "to": "#slot-1-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-rocket",
+     "to": "#slot-1-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-rocket",
+     "to": "#slot-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-car",
+     "to": "#slot-1-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-horse",
+     "to": "#slot-1-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-walk",
+     "to": "#slot-1-4"
+    }
+   ],
+   "scene": {
+    "lines": [
+     "line 1, from long ago to now: empty, empty, empty, empty"
+    ],
+    "onTray": [
+     "a car",
+     "a rocket",
+     "walking",
+     "a horse"
+    ]
+   },
+   "proofScene": {
+    "lines": [
+     "line 1, from long ago to now: walking, a horse, a car, a rocket"
+    ],
+    "onTray": []
+   },
+   "missScene": {
+    "lines": [
+     "line 1, from long ago to now: a rocket, a car, a horse, walking"
+    ],
+    "onTray": []
+   }
+  },
+  {
+   "params": {
+    "lines": [
+     {
+      "order": [
+       "quill",
+       "pencil",
+       "laptop"
+      ],
+      "fixed": [
+       0,
+       2
+      ]
+     }
+    ],
+    "tray": [
+     "candle",
+     "pencil",
+     "car"
+    ],
+    "things": {
+     "quill": {
+      "pic": "🪶",
+      "name": "a feather pen"
+     },
+     "pencil": {
+      "pic": "✏️",
+      "name": "a pencil"
+     },
+     "laptop": {
+      "pic": "💻",
+      "name": "a laptop computer"
+     },
+     "candle": {
+      "pic": "🕯️",
+      "name": "a candle"
+     },
+     "car": {
+      "pic": "🚗",
+      "name": "a car"
+     }
+    }
+   },
+   "ask": "These are for writing. One is missing from the line. Put in the one that fits.",
+   "goal": "The pencil is between the feather pen and the laptop.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-pencil",
+     "to": "#slot-1-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-candle",
+     "to": "#slot-1-2"
+    }
+   ],
+   "scene": {
+    "lines": [
+     "line 1, from long ago to now: a feather pen (already there), empty, a laptop computer (already there)"
+    ],
+    "onTray": [
+     "a candle",
+     "a pencil",
+     "a car"
+    ]
+   },
+   "proofScene": {
+    "lines": [
+     "line 1, from long ago to now: a feather pen (already there), a pencil, a laptop computer (already there)"
+    ],
+    "onTray": [
+     "a candle",
+     "a car"
+    ]
+   },
+   "missScene": {
+    "lines": [
+     "line 1, from long ago to now: a feather pen (already there), a candle, a laptop computer (already there)"
+    ],
+    "onTray": [
+     "a pencil",
+     "a car"
+    ]
+   }
+  },
+  {
+   "params": {
+    "lines": [
+     {
+      "order": [
+       "fire",
+       "candle",
+       "bulb"
+      ],
+      "fixed": [
+       0
+      ]
+     },
+     {
+      "order": [
+       "walk",
+       "horse",
+       "car"
+      ],
+      "fixed": [
+       0
+      ]
+     }
+    ],
+    "tray": [
+     "car",
+     "candle",
+     "horse",
+     "bulb"
+    ],
+    "things": {
+     "fire": {
+      "pic": "🔥",
+      "name": "a fire"
+     },
+     "candle": {
+      "pic": "🕯️",
+      "name": "a candle"
+     },
+     "bulb": {
+      "pic": "💡",
+      "name": "a light bulb"
+     },
+     "walk": {
+      "pic": "🚶",
+      "name": "walking"
+     },
+     "horse": {
+      "pic": "🐎",
+      "name": "a horse"
+     },
+     "car": {
+      "pic": "🚗",
+      "name": "a car"
+     }
+    }
+   },
+   "ask": "Two lines now: one for light and one for getting around. Finish both lines.",
+   "goal": "Candle then bulb on the light line; horse then car on the other.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-candle",
+     "to": "#slot-1-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-bulb",
+     "to": "#slot-1-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-horse",
+     "to": "#slot-2-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-car",
+     "to": "#slot-2-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-bulb",
+     "to": "#slot-1-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-candle",
+     "to": "#slot-1-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-car",
+     "to": "#slot-2-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-horse",
+     "to": "#slot-2-3"
+    }
+   ],
+   "scene": {
+    "lines": [
+     "line 1, from long ago to now: a fire (already there), empty, empty",
+     "line 2, from long ago to now: walking (already there), empty, empty"
+    ],
+    "onTray": [
+     "a car",
+     "a candle",
+     "a horse",
+     "a light bulb"
+    ]
+   },
+   "proofScene": {
+    "lines": [
+     "line 1, from long ago to now: a fire (already there), a candle, a light bulb",
+     "line 2, from long ago to now: walking (already there), a horse, a car"
+    ],
+    "onTray": []
+   },
+   "missScene": {
+    "lines": [
+     "line 1, from long ago to now: a fire (already there), a light bulb, a candle",
+     "line 2, from long ago to now: walking (already there), a car, a horse"
+    ],
+    "onTray": []
+   }
+  }
+ ]
+}

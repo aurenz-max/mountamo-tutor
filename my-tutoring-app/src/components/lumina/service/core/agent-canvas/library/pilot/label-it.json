@@ -1,0 +1,313 @@
+{
+ "id": "label-it",
+ "title": "Label It",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "a label and its line name one part",
+  "summary": "The learner reads short word labels and drags each label's pointer onto the part of a drawing it names, leaving out a label that does not belong and fixing a wrong one, which shows reading labels in a diagram."
+ },
+ "request": {
+  "topic": "Labels in a picture: a label names one part and its line shows which",
+  "grade": "kindergarten",
+  "objective": "Read a short label and point it at the part of a drawing it names (pot, bud, sun; tum, leg, tail; hat, leg), put a label that names nothing in the picture in a not here box, and fix a label that points at the wrong part. (LA006-06-E)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A drawing and word tags. Each tag has a pointer dot on a line; the child drags the dot onto the part the word\n  // names. A dot left at its tag labels nothing. Nothing reacts to a right or wrong part.\n  // params.picture: 'plant' | 'cat' | 'kid'. params.tags: [{ word, absent }] (absent: the word names nothing here).\n  // When a tag is absent a \"not here\" box shows under the tags: the child drags that word's dot into it.\n  // params.start: { <word>: <part id> } pointers already placed (a diagram someone else labelled).\n  const picture = ['plant', 'cat', 'kid'].includes(params.picture) ? params.picture : 'plant';\n  const tags = (Array.isArray(params.tags) ? params.tags : [{ word: 'pot' }, { word: 'bud' }]).slice(0, 4);\n  const start = params.start && typeof params.start === 'object' ? params.start : {};\n\n  // Each part: where a pointer may rest (circles and boxes), and the point a pre-placed pointer starts at.\n  const PARTS = {\n    plant: [\n      { id: 'sun', part: 'sun', c: [[476, 62, 36]], at: [476, 62] },\n      { id: 'bud', part: 'bud', c: [[340, 104, 30]], at: [340, 104] },\n      { id: 'leaf', part: 'leaf', c: [[362, 196, 24], [402, 186, 24]], at: [384, 192] },\n      { id: 'pot', part: 'pot', r: [[288, 248, 104, 76]], at: [340, 286] },\n    ],\n    cat: [\n      { id: 'tum', part: 'tum', e: [[352, 200, 80, 44]], at: [350, 200] },\n      { id: 'leg-1', part: 'leg', r: [[284, 234, 30, 72]], at: [299, 280] }, { id: 'leg-2', part: 'leg', r: [[316, 234, 30, 72]], at: [331, 280] },\n      { id: 'leg-3', part: 'leg', r: [[374, 234, 30, 72]], at: [389, 280] }, { id: 'leg-4', part: 'leg', r: [[406, 234, 30, 72]], at: [421, 280] },\n      { id: 'tail', part: 'tail', c: [[445, 165, 22], [462, 130, 22], [468, 106, 20]], at: [452, 150] },\n      { id: 'head', part: 'head', c: [[252, 150, 42], [236, 104, 8], [272, 104, 8]], at: [252, 150] },\n    ],\n    kid: [\n      { id: 'hat', part: 'hat', r: [[308, 26, 64, 51.5]], at: [340, 60] },\n      { id: 'head', part: 'head', c: [[340, 116, 24]], at: [340, 116] },\n      { id: 'top', part: 'top', r: [[302, 160, 76, 70]], at: [340, 194] },\n      { id: 'leg-1', part: 'leg', r: [[306, 238, 32, 84]], at: [322, 280] }, { id: 'leg-2', part: 'leg', r: [[342, 238, 32, 84]], at: [358, 280] },\n    ],\n  }[picture];\n  const PAD = 10; // a young hand lands near a part, not on it\n  const partAt = p => {\n    if (!p || p.tray) return null;\n    const hit = PARTS.find(a => (a.e || []).some(q => ((p.x - q[0]) / q[2]) ** 2 + ((p.y - q[1]) / q[3]) ** 2 <= 1) || (a.c || []).some(c => Math.hypot(p.x - c[0], p.y - c[1]) <= c[2] + PAD) || (a.r || []).some(r => p.x >= r[0] - PAD && p.x <= r[0] + r[2] + PAD && p.y >= r[1] - PAD && p.y <= r[1] + r[3] + PAD));\n    return hit ? hit.part : null;\n  };\n  const initial = {};\n  Object.keys(start).forEach(w => { const a = PARTS.find(x => x.id === start[w]); if (a) initial[w] = { x: a.at[0], y: a.at[1] }; });\n\n  const [tips, setTips] = useState(initial); // word -> { x, y } on the picture; absent key = at its tag\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const hasTray = tags.some(t => t.absent);\n  const inTray = w => !!(tips[w] && tips[w].tray);\n  const goalMet = tags.every(t => (t.absent ? inTray(t.word) : partAt(tips[t.word]) === t.word));\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      drawing: picture === 'kid' ? 'a child in a party hat' : picture === 'cat' ? 'a cat' : 'a plant in a pot under the sun',\n      tags: tags.map(t => 'the tag \"' + t.word + '\" ' + (inTray(t.word) ? 'is in the \"not here\" box' : tips[t.word] ? 'points at ' + (partAt(tips[t.word]) ? 'the ' + partAt(tips[t.word]) : 'empty space') : 'is not pointing at anything yet')),\n    });\n  }, [tips, goalMet]);\n\n  const W = 680, H = 350, TX = 16, TW = 128, TH = 56;\n  const tagY = k => 30 + k * 78;\n  const home = k => ({ x: TX + TW + 26, y: tagY(k) + TH / 2 });\n  const TRAY = { x: TX, y: 262, w: 176, h: 76 };\n  const trayDot = () => ({ x: TRAY.x + 34, y: TRAY.y + 50 });\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (w, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ w, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), w = drag.w;\n    setDrag(null);\n    const toTray = hasTray && p.x >= TRAY.x - PAD && p.x <= TRAY.x + TRAY.w + PAD && p.y >= TRAY.y - PAD && p.y <= TRAY.y + TRAY.h + PAD;\n    setTips(m => { const n = { ...m }; if (toTray) { Object.keys(n).forEach(o => { if (n[o].tray) delete n[o]; }); n[w] = { tray: true }; } else if (p.x > 200 && p.x < W - 8 && p.y > 8 && p.y < H - 8) n[w] = { x: p.x, y: p.y }; else delete n[w]; return n; });\n  };\n\n  const plant = () => <g>\n    <circle id=\"part-sun\" cx=\"476\" cy=\"62\" r=\"30\" fill=\"#facc15\" />\n    <line x1=\"340\" y1=\"250\" x2=\"340\" y2=\"126\" stroke=\"#16a34a\" strokeWidth=\"8\" />\n    <g id=\"part-leaf\"><path d=\"M 340 204 Q 372 160 424 178 Q 392 222 340 204 Z\" fill=\"#22c55e\" stroke=\"#15803d\" strokeWidth=\"2\" /><line x1=\"340\" y1=\"204\" x2=\"420\" y2=\"180\" stroke=\"#15803d\" strokeWidth=\"2\" /></g>\n    <g id=\"part-bud\"><path d=\"M 340 74 Q 362 100 352 126 L 328 126 Q 318 100 340 74 Z\" fill=\"#f472b6\" stroke=\"#be185d\" strokeWidth=\"3\" /><path d=\"M 324 130 Q 328 108 340 124 Q 352 108 356 130 Z\" fill=\"#16a34a\" /></g>\n    <polygon id=\"part-pot\" points=\"290,250 390,250 376,322 304,322\" fill=\"#c2410c\" stroke=\"#7c2d12\" strokeWidth=\"3\" />\n  </g>;\n  const cat = () => <g>\n    <polyline id=\"part-tail\" points=\"424,192 445,165 462,130 468,104\" fill=\"none\" stroke=\"#ea580c\" strokeWidth=\"16\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n    {[290, 322, 380, 412].map((x, k) => <rect key={k} id={'part-leg-' + (k + 1)} x={x} y=\"224\" width=\"18\" height=\"78\" rx=\"7\" fill=\"#ea580c\" />)}\n    <ellipse id=\"part-tum\" cx=\"352\" cy=\"200\" rx=\"80\" ry=\"44\" fill=\"#fb923c\" />\n    <polygon points=\"226,124 236,92 254,116\" fill=\"#ea580c\" /><polygon points=\"254,116 272,92 280,126\" fill=\"#ea580c\" />\n    <circle id=\"part-head\" cx=\"252\" cy=\"150\" r=\"38\" fill=\"#fb923c\" />\n    <circle cx=\"240\" cy=\"144\" r=\"4\" fill=\"#0f172a\" /><circle cx=\"264\" cy=\"144\" r=\"4\" fill=\"#0f172a\" /><path d=\"M 244 160 q 8 8 16 0\" fill=\"none\" stroke=\"#0f172a\" strokeWidth=\"2.5\" />\n  </g>;\n  const kid = () => <g>\n    {[312, 348].map((x, k) => <rect key={k} id={'part-leg-' + (k + 1)} x={x} y=\"238\" width=\"20\" height=\"80\" rx=\"8\" fill=\"#1d4ed8\" />)}\n    <rect x=\"278\" y=\"158\" width=\"22\" height=\"64\" rx=\"10\" fill=\"#fcd34d\" /><rect x=\"380\" y=\"158\" width=\"22\" height=\"64\" rx=\"10\" fill=\"#fcd34d\" />\n    <rect id=\"part-top\" x=\"302\" y=\"150\" width=\"76\" height=\"90\" rx=\"14\" fill=\"#34d399\" />\n    <circle id=\"part-head\" cx=\"340\" cy=\"116\" r=\"34\" fill=\"#fcd34d\" />\n    <circle cx=\"328\" cy=\"112\" r=\"4\" fill=\"#0f172a\" /><circle cx=\"352\" cy=\"112\" r=\"4\" fill=\"#0f172a\" /><path d=\"M 330 128 q 10 8 20 0\" fill=\"none\" stroke=\"#0f172a\" strokeWidth=\"2.5\" />\n    <polygon id=\"part-hat\" points=\"310,86 370,86 340,28\" fill=\"#a855f7\" stroke=\"#6b21a8\" strokeWidth=\"3\" />\n  </g>;\n\n  const tagPic = (t, k) => {\n    const held = drag && drag.w === t.word, h = home(k);\n    const parked = !held && inTray(t.word);\n    const p = held ? drag : parked ? trayDot() : tips[t.word] || h;\n    return <g key={t.word}>\n      <rect id={'tag-' + t.word} x={TX} y={tagY(k)} width={TW} height={TH} rx=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n      <text x={TX + TW / 2} y={tagY(k) + TH / 2 + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"28\" fontWeight=\"700\" fill=\"#0f172a\">{t.word}</text>\n      {parked\n        ? <text x={p.x + 26} y={p.y + 1} dominantBaseline=\"middle\" fontSize=\"24\" fontWeight=\"700\" fill=\"#f8fafc\" style={{ pointerEvents: 'none' }}>{t.word}</text>\n        : <line x1={TX + TW} y1={h.y} x2={p.x} y2={p.y} stroke=\"#22d3ee\" strokeWidth=\"3\" style={{ pointerEvents: 'none' }} />}\n      <g id={'tip-' + t.word} transform={`translate(${p.x}, ${p.y})`} style={{ cursor: 'grab', touchAction: 'none' }}\n        onPointerDown={e => grab(t.word, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>\n        <circle r=\"24\" fill=\"transparent\" />\n        <circle r=\"15\" fill=\"#22d3ee\" stroke=\"#0f172a\" strokeWidth=\"3\" />\n      </g>\n    </g>;\n  };\n  const order = tags.map((t, k) => [t, k]).sort((a, b) => (drag && drag.w === a[0].word ? 1 : drag && drag.w === b[0].word ? -1 : 0));\n\n  return (\n    <Panel title=\"Label It\" caption={hasTray ? \"Drag a tag's blue dot onto the picture, or into the \\\"not here\\\" box. Drag it back to the tag to take it off.\" : \"Drag a tag's blue dot onto the picture. Drag it back to the tag to take it off.\"}>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        <rect x=\"204\" y=\"10\" width={W - 220} height={H - 20} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {picture === 'plant' ? plant() : picture === 'cat' ? cat() : kid()}\n        {hasTray && <g>\n          <rect id=\"tray\" x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx=\"12\" fill=\"#1e293b\" stroke=\"#94a3b8\" strokeWidth=\"2\" strokeDasharray=\"8 6\" />\n          <text x={TRAY.x + TRAY.w / 2} y={TRAY.y + 20} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"20\" fontWeight=\"700\" fill=\"#e2e8f0\">not here</text>\n        </g>}\n        {order.map(([t, k]) => tagPic(t, k))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "picture": "plant",
+    "tags": [
+     {
+      "word": "pot"
+     },
+     {
+      "word": "bud"
+     },
+     {
+      "word": "sun"
+     }
+    ]
+   },
+   "ask": "Label the plant. Put each word on the part it names.",
+   "goal": "The pot, bud and sun dots each rest on their part.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tip-pot",
+     "to": "#part-pot"
+    },
+    {
+     "do": "drag",
+     "target": "#tip-bud",
+     "to": "#part-bud"
+    },
+    {
+     "do": "drag",
+     "target": "#tip-sun",
+     "to": "#part-sun"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tip-pot",
+     "to": "#part-pot"
+    },
+    {
+     "do": "drag",
+     "target": "#tip-bud",
+     "to": "#part-leaf"
+    },
+    {
+     "do": "drag",
+     "target": "#tip-sun",
+     "to": "#part-sun"
+    }
+   ],
+   "scene": {
+    "drawing": "a plant in a pot under the sun",
+    "tags": [
+     "the tag \"pot\" is not pointing at anything yet",
+     "the tag \"bud\" is not pointing at anything yet",
+     "the tag \"sun\" is not pointing at anything yet"
+    ]
+   },
+   "proofScene": {
+    "drawing": "a plant in a pot under the sun",
+    "tags": [
+     "the tag \"pot\" points at the pot",
+     "the tag \"bud\" points at the bud",
+     "the tag \"sun\" points at the sun"
+    ]
+   },
+   "missScene": {
+    "drawing": "a plant in a pot under the sun",
+    "tags": [
+     "the tag \"pot\" points at the pot",
+     "the tag \"bud\" points at the leaf",
+     "the tag \"sun\" points at the sun"
+    ]
+   }
+  },
+  {
+   "params": {
+    "picture": "cat",
+    "tags": [
+     {
+      "word": "tum"
+     },
+     {
+      "word": "leg"
+     },
+     {
+      "word": "tail"
+     }
+    ]
+   },
+   "ask": "Label the cat. Put each word on the part it names.",
+   "goal": "tum rests on the body, leg on any leg and tail on the tail.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tip-tum",
+     "to": "#part-tum"
+    },
+    {
+     "do": "drag",
+     "target": "#tip-leg",
+     "to": "#part-leg-3"
+    },
+    {
+     "do": "drag",
+     "target": "#tip-tail",
+     "to": "#part-tail"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tip-tum",
+     "to": "#part-tail"
+    },
+    {
+     "do": "drag",
+     "target": "#tip-leg",
+     "to": "#part-leg-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tip-tail",
+     "to": "#part-tum"
+    }
+   ],
+   "scene": {
+    "drawing": "a cat",
+    "tags": [
+     "the tag \"tum\" is not pointing at anything yet",
+     "the tag \"leg\" is not pointing at anything yet",
+     "the tag \"tail\" is not pointing at anything yet"
+    ]
+   },
+   "proofScene": {
+    "drawing": "a cat",
+    "tags": [
+     "the tag \"tum\" points at the tum",
+     "the tag \"leg\" points at the leg",
+     "the tag \"tail\" points at the tail"
+    ]
+   },
+   "missScene": {
+    "drawing": "a cat",
+    "tags": [
+     "the tag \"tum\" points at the tail",
+     "the tag \"leg\" points at the leg",
+     "the tag \"tail\" points at the tum"
+    ]
+   }
+  },
+  {
+   "params": {
+    "picture": "kid",
+    "tags": [
+     {
+      "word": "hat"
+     },
+     {
+      "word": "bag",
+      "absent": true
+     },
+     {
+      "word": "leg"
+     }
+    ]
+   },
+   "ask": "Label the child. One word names nothing in this picture. Put that word in the not here box.",
+   "goal": "hat rests on the hat, leg on a leg, and the bag dot is in the not here box.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tip-hat",
+     "to": "#part-hat"
+    },
+    {
+     "do": "drag",
+     "target": "#tip-leg",
+     "to": "#part-leg-2"
+    },
+    {
+     "do": "drag",
+     "target": "#tip-bag",
+     "to": "#tray"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tip-hat",
+     "to": "#part-hat"
+    },
+    {
+     "do": "drag",
+     "target": "#tip-leg",
+     "to": "#part-leg-2"
+    },
+    {
+     "do": "drag",
+     "target": "#tip-bag",
+     "to": "#part-top"
+    }
+   ],
+   "scene": {
+    "drawing": "a child in a party hat",
+    "tags": [
+     "the tag \"hat\" is not pointing at anything yet",
+     "the tag \"bag\" is not pointing at anything yet",
+     "the tag \"leg\" is not pointing at anything yet"
+    ]
+   },
+   "proofScene": {
+    "drawing": "a child in a party hat",
+    "tags": [
+     "the tag \"hat\" points at the hat",
+     "the tag \"bag\" is in the \"not here\" box",
+     "the tag \"leg\" points at the leg"
+    ]
+   },
+   "missScene": {
+    "drawing": "a child in a party hat",
+    "tags": [
+     "the tag \"hat\" points at the hat",
+     "the tag \"bag\" points at the top",
+     "the tag \"leg\" points at the leg"
+    ]
+   }
+  },
+  {
+   "params": {
+    "picture": "plant",
+    "tags": [
+     {
+      "word": "pot"
+     },
+     {
+      "word": "bud"
+     },
+     {
+      "word": "sun"
+     }
+    ],
+    "start": {
+     "pot": "pot",
+     "bud": "leaf",
+     "sun": "sun"
+    }
+   },
+   "ask": "Someone labelled this plant. One label points at the wrong part. Fix it.",
+   "goal": "The bud dot rests on the bud; pot and sun stay on their parts.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tip-bud",
+     "to": "#part-bud"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tip-sun",
+     "to": "#part-bud"
+    }
+   ],
+   "scene": {
+    "drawing": "a plant in a pot under the sun",
+    "tags": [
+     "the tag \"pot\" points at the pot",
+     "the tag \"bud\" points at the leaf",
+     "the tag \"sun\" points at the sun"
+    ]
+   },
+   "proofScene": {
+    "drawing": "a plant in a pot under the sun",
+    "tags": [
+     "the tag \"pot\" points at the pot",
+     "the tag \"bud\" points at the bud",
+     "the tag \"sun\" points at the sun"
+    ]
+   },
+   "missScene": {
+    "drawing": "a plant in a pot under the sun",
+    "tags": [
+     "the tag \"pot\" points at the pot",
+     "the tag \"bud\" points at the leaf",
+     "the tag \"sun\" points at the bud"
+    ]
+   }
+  }
+ ]
+}

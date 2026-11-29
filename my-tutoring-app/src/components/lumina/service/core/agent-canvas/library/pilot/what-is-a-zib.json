@@ -1,0 +1,612 @@
+{
+ "id": "what-is-a-zib",
+ "title": "Pim's Word",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "context clues give an unknown word its meaning",
+  "summary": "The learner works out what a made-up word names by opening picture and sentence clues that use the word and bringing the one thing that fits every clue, which shows using context to find the meaning of an unknown word."
+ },
+ "request": {
+  "topic": "Working out a word you do not know from the clues around it",
+  "grade": "kindergarten",
+  "objective": "Work out what an unknown (made-up) word names from picture-and-sentence clues that use it, using every clue and not only the first, and bring the thing it names. (LA005-02-A, LA005-02-H)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Pim asks for a thing by a made-up name. Clue cards (tap to open) each show the thing in use, hidden behind a\n  // question ring, with one sentence that uses the word. The child drags one thing from the shelf to Pim.\n  // params.word: the made-up word. params.clues: [{ pics: [emoji or '?'], says }].\n  // params.things: [{ id, pic, name, fits: [true/false per clue] }]. fits is never drawn or put in the scene.\n  const word = params.word || 'zib';\n  const clues = (Array.isArray(params.clues) ? params.clues : [{ pics: ['🌧️', '?', '🙂'], says: 'Rain falls. Pim is dry under the zib.' }]).slice(0, 3);\n  const things = (Array.isArray(params.things) ? params.things : [\n    { id: 'umbrella', pic: '☂️', name: 'umbrella', fits: [true] }, { id: 'ball', pic: '⚽', name: 'ball', fits: [false] },\n  ]).slice(0, 6);\n\n  const [open, setOpen] = useState([]);\n  const [given, setGiven] = useState(null);\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const fitsAll = t => clues.every((_, k) => !!(t.fits || [])[k]);\n  const key = things.find(fitsAll);\n  // The child who stops after the first clue brings a thing that fits it and not the rest.\n  const firstOnly = things.find(t => (t.fits || [])[0] && !fitsAll(t));\n  const goalMet = !!given && !!key && given === key.id;\n\n  useEffect(() => {\n    if (key) lumina.answer(key.name, firstOnly ? [{ says: firstOnly.name, because: 'fits the first clue, and the other clues were not used' }] : []);\n  }, []);\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      pimAsksFor: 'the ' + word,\n      clues: clues.map((c, k) => 'clue ' + (k + 1) + ': ' + (open.includes(k) ? c.says : 'not opened yet')),\n      onShelf: things.filter(t => t.id !== given).map(t => t.name),\n      broughtToPim: given ? things.find(t => t.id === given).name : 'nothing yet',\n    });\n  }, [open, given, goalMet]);\n\n  const W = 680, H = 326, CW = 210, CH = 150, CY = 14, RING = { x: 176, y: 250, r: 40 };\n  const clueX = k => (W - (clues.length * CW + (clues.length - 1) * 10)) / 2 + k * (CW + 10);\n  const SHELF = { x: 244, y: 196, w: 416, h: 112 };\n  const shelfXY = i => ({ x: SHELF.x + SHELF.w / 2 + (i - (things.length - 1) / 2) * 67, y: SHELF.y + 48 });\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (id, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ id, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), id = drag.id;\n    setDrag(null);\n    if (Math.hypot(p.x - RING.x, p.y - RING.y) < 80 || (p.x < SHELF.x - 4 && p.y > 180)) setGiven(id);\n    else if (given === id) setGiven(null);\n  };\n\n  const wrap = (s, n) => { const out = ['']; String(s).split(' ').forEach(w => { if ((out[out.length - 1] + ' ' + w).trim().length > n) out.push(w); else out[out.length - 1] = (out[out.length - 1] + ' ' + w).trim(); }); return out.slice(0, 3); };\n  const pic = (x, y, p, key) => p === '?'\n    ? <g key={key}><circle cx={x} cy={y} r=\"24\" fill=\"#0f172a\" stroke=\"#22d3ee\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" /><text x={x} y={y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"28\" fontWeight=\"700\" fill=\"#22d3ee\">?</text></g>\n    : <text key={key} x={x} y={y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"40\">{p}</text>;\n\n  const clueCard = (c, k) => {\n    const x = clueX(k), isOpen = open.includes(k);\n    return <g key={k} id={'clue-' + (k + 1)} style={{ cursor: 'pointer' }} onClick={() => setOpen(o => (o.includes(k) ? o : [...o, k]))}>\n      <rect x={x} y={CY} width={CW} height={CH} rx=\"14\" fill={isOpen ? '#1e293b' : '#334155'} stroke=\"#64748b\" strokeWidth=\"2\" />\n      {!isOpen && <g>\n        <text x={x + CW / 2} y={CY + 70} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"50\">🔍</text>\n        <text x={x + CW / 2} y={CY + 126} textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\">{'clue ' + (k + 1)}</text>\n      </g>}\n      {isOpen && <g>\n        {c.pics.slice(0, 3).map((p, n) => pic(x + CW / 2 + (n - (Math.min(3, c.pics.length) - 1) / 2) * 60, CY + 42, p, n))}\n        {wrap(c.says, 24).map((line, n) => <text key={n} x={x + CW / 2} y={CY + 92 + n * 20} textAnchor=\"middle\" fontSize=\"16\" fill=\"#e2e8f0\">{line}</text>)}\n      </g>}\n    </g>;\n  };\n  const thingPic = (t, i) => {\n    const held = drag && drag.id === t.id;\n    const p = held ? drag : given === t.id ? RING : shelfXY(i);\n    return <g key={t.id} id={'thing-' + t.id} transform={`translate(${p.x}, ${p.y})`} style={{ cursor: 'grab', touchAction: 'none' }}\n      onPointerDown={e => grab(t.id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>\n      <circle r=\"31\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n      <text y=\"2\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"36\">{t.pic}</text>\n      {given !== t.id && !held && <text y=\"52\" textAnchor=\"middle\" fontSize=\"13\" fill=\"#cbd5e1\">{t.name}</text>}\n    </g>;\n  };\n  const order = things.map((t, i) => [t, i]).sort((a, b) => (drag && drag.id === a[0].id ? 1 : drag && drag.id === b[0].id ? -1 : 0));\n\n  return (\n    <Panel title=\"Pim's Word\" caption=\"Tap a clue to open it. Drag a thing from the shelf to Pim.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {clues.map(clueCard)}\n        <text x=\"64\" y=\"252\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"64\">🤖</text>\n        <text x=\"64\" y=\"304\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#cbd5e1\">Pim</text>\n        <path d=\"M 28 182 h 196 a 10 10 0 0 1 10 10 v 0 a 10 10 0 0 1 -10 10 h -140 l -14 12 l 2 -12 h -44 a 10 10 0 0 1 -10 -10 v 0 a 10 10 0 0 1 10 -10 z\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <text x=\"126\" y=\"197\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#e2e8f0\">Bring me the <tspan fill=\"#22d3ee\" fontWeight=\"700\">{word}</tspan>!</text>\n        <circle id=\"pim-hands\" cx={RING.x} cy={RING.y} r={RING.r} fill=\"none\" stroke=\"#475569\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" />\n        <rect id=\"shelf\" x={SHELF.x} y={SHELF.y} width={SHELF.w} height={SHELF.h} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {order.map(([t, i]) => thingPic(t, i))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "word": "zib",
+    "clues": [
+     {
+      "pics": [
+       "🌧️",
+       "?",
+       "🙂"
+      ],
+      "says": "Rain falls. Pim is dry under the zib."
+     }
+    ],
+    "things": [
+     {
+      "id": "ball",
+      "pic": "⚽",
+      "name": "ball",
+      "fits": [
+       false
+      ]
+     },
+     {
+      "id": "umbrella",
+      "pic": "☂️",
+      "name": "umbrella",
+      "fits": [
+       true
+      ]
+     },
+     {
+      "id": "apple",
+      "pic": "🍎",
+      "name": "apple",
+      "fits": [
+       false
+      ]
+     }
+    ]
+   },
+   "ask": "Pim wants the zib. What is a zib? Find out and bring it to Pim.",
+   "goal": "The umbrella is with Pim.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#clue-1"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-umbrella",
+     "to": "#pim-hands"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-ball",
+     "to": "#pim-hands"
+    }
+   ],
+   "scene": {
+    "pimAsksFor": "the zib",
+    "clues": [
+     "clue 1: not opened yet"
+    ],
+    "onShelf": [
+     "ball",
+     "umbrella",
+     "apple"
+    ],
+    "broughtToPim": "nothing yet"
+   },
+   "proofScene": {
+    "pimAsksFor": "the zib",
+    "clues": [
+     "clue 1: Rain falls. Pim is dry under the zib."
+    ],
+    "onShelf": [
+     "ball",
+     "apple"
+    ],
+    "broughtToPim": "umbrella"
+   },
+   "missScene": {
+    "pimAsksFor": "the zib",
+    "clues": [
+     "clue 1: not opened yet"
+    ],
+    "onShelf": [
+     "umbrella",
+     "apple"
+    ],
+    "broughtToPim": "ball"
+   },
+   "spoken": {
+    "answer": "umbrella"
+   }
+  },
+  {
+   "params": {
+    "word": "dax",
+    "clues": [
+     {
+      "pics": [
+       "❄️",
+       "?",
+       "🚪"
+      ],
+      "says": "It is cold. Pim puts on the dax to go out."
+     },
+     {
+      "pics": [
+       "?",
+       "🤖"
+      ],
+      "says": "The dax sits on top of Pim's head."
+     }
+    ],
+    "things": [
+     {
+      "id": "scarf",
+      "pic": "🧣",
+      "name": "scarf",
+      "fits": [
+       true,
+       false
+      ]
+     },
+     {
+      "id": "ball",
+      "pic": "⚽",
+      "name": "ball",
+      "fits": [
+       false,
+       false
+      ]
+     },
+     {
+      "id": "hat",
+      "pic": "🧢",
+      "name": "hat",
+      "fits": [
+       true,
+       true
+      ]
+     },
+     {
+      "id": "mittens",
+      "pic": "🧤",
+      "name": "mittens",
+      "fits": [
+       true,
+       false
+      ]
+     }
+    ]
+   },
+   "ask": "Pim wants the dax. What is a dax? Find out and bring it to Pim.",
+   "goal": "The hat is with Pim.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#clue-1"
+    },
+    {
+     "do": "click",
+     "target": "#clue-2",
+     "shot": "both-clues"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-hat",
+     "to": "#pim-hands"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#clue-1"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-scarf",
+     "to": "#pim-hands"
+    }
+   ],
+   "scene": {
+    "pimAsksFor": "the dax",
+    "clues": [
+     "clue 1: not opened yet",
+     "clue 2: not opened yet"
+    ],
+    "onShelf": [
+     "scarf",
+     "ball",
+     "hat",
+     "mittens"
+    ],
+    "broughtToPim": "nothing yet"
+   },
+   "proofScene": {
+    "pimAsksFor": "the dax",
+    "clues": [
+     "clue 1: It is cold. Pim puts on the dax to go out.",
+     "clue 2: The dax sits on top of Pim's head."
+    ],
+    "onShelf": [
+     "scarf",
+     "ball",
+     "mittens"
+    ],
+    "broughtToPim": "hat"
+   },
+   "missScene": {
+    "pimAsksFor": "the dax",
+    "clues": [
+     "clue 1: It is cold. Pim puts on the dax to go out.",
+     "clue 2: not opened yet"
+    ],
+    "onShelf": [
+     "ball",
+     "hat",
+     "mittens"
+    ],
+    "broughtToPim": "scarf"
+   },
+   "spoken": {
+    "answer": "hat",
+    "misrules": [
+     {
+      "says": "scarf",
+      "because": "fits the first clue, and the other clues were not used"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "word": "fep",
+    "clues": [
+     {
+      "pics": [
+       "?",
+       "🌊"
+      ],
+      "says": "The fep is on the water."
+     },
+     {
+      "pics": [
+       "?",
+       "💦"
+      ],
+      "says": "The fep swims and splashes."
+     },
+     {
+      "pics": [
+       "?",
+       "🪶"
+      ],
+      "says": "The fep has soft feathers."
+     }
+    ],
+    "things": [
+     {
+      "id": "boat",
+      "pic": "⛵",
+      "name": "boat",
+      "fits": [
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "id": "fish",
+      "pic": "🐟",
+      "name": "fish",
+      "fits": [
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "id": "hen",
+      "pic": "🐔",
+      "name": "hen",
+      "fits": [
+       false,
+       false,
+       true
+      ]
+     },
+     {
+      "id": "duck",
+      "pic": "🦆",
+      "name": "duck",
+      "fits": [
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "id": "cat",
+      "pic": "🐈",
+      "name": "cat",
+      "fits": [
+       false,
+       false,
+       false
+      ]
+     }
+    ]
+   },
+   "ask": "Pim wants the fep. What is a fep? Find out and bring it to Pim.",
+   "goal": "The duck is with Pim.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#clue-1"
+    },
+    {
+     "do": "click",
+     "target": "#clue-2"
+    },
+    {
+     "do": "click",
+     "target": "#clue-3",
+     "shot": "three-clues"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-duck",
+     "to": "#pim-hands"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#clue-1"
+    },
+    {
+     "do": "click",
+     "target": "#clue-2"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-fish",
+     "to": "#pim-hands"
+    }
+   ],
+   "scene": {
+    "pimAsksFor": "the fep",
+    "clues": [
+     "clue 1: not opened yet",
+     "clue 2: not opened yet",
+     "clue 3: not opened yet"
+    ],
+    "onShelf": [
+     "boat",
+     "fish",
+     "hen",
+     "duck",
+     "cat"
+    ],
+    "broughtToPim": "nothing yet"
+   },
+   "proofScene": {
+    "pimAsksFor": "the fep",
+    "clues": [
+     "clue 1: The fep is on the water.",
+     "clue 2: The fep swims and splashes.",
+     "clue 3: The fep has soft feathers."
+    ],
+    "onShelf": [
+     "boat",
+     "fish",
+     "hen",
+     "cat"
+    ],
+    "broughtToPim": "duck"
+   },
+   "missScene": {
+    "pimAsksFor": "the fep",
+    "clues": [
+     "clue 1: The fep is on the water.",
+     "clue 2: The fep swims and splashes.",
+     "clue 3: not opened yet"
+    ],
+    "onShelf": [
+     "boat",
+     "hen",
+     "duck",
+     "cat"
+    ],
+    "broughtToPim": "fish"
+   },
+   "spoken": {
+    "answer": "duck",
+    "misrules": [
+     {
+      "says": "boat",
+      "because": "fits the first clue, and the other clues were not used"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "word": "mip",
+    "clues": [
+     {
+      "pics": [
+       "?",
+       "🛞"
+      ],
+      "says": "The mip rolls on wheels."
+     },
+     {
+      "pics": [
+       "?",
+       "🏫"
+      ],
+      "says": "Children ride the mip to school."
+     },
+     {
+      "pics": [
+       "🚗",
+       "?"
+      ],
+      "says": "The mip is much bigger than a car."
+     }
+    ],
+    "things": [
+     {
+      "id": "car",
+      "pic": "🚗",
+      "name": "car",
+      "fits": [
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "id": "boat",
+      "pic": "⛵",
+      "name": "boat",
+      "fits": [
+       false,
+       false,
+       true
+      ]
+     },
+     {
+      "id": "bike",
+      "pic": "🚲",
+      "name": "bike",
+      "fits": [
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "id": "bus",
+      "pic": "🚌",
+      "name": "bus",
+      "fits": [
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "id": "horse",
+      "pic": "🐎",
+      "name": "horse",
+      "fits": [
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "id": "truck",
+      "pic": "🚚",
+      "name": "truck",
+      "fits": [
+       true,
+       false,
+       true
+      ]
+     }
+    ]
+   },
+   "ask": "Pim wants the mip. What is a mip? Find out and bring it to Pim.",
+   "goal": "The bus is with Pim.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#clue-1"
+    },
+    {
+     "do": "click",
+     "target": "#clue-2"
+    },
+    {
+     "do": "click",
+     "target": "#clue-3",
+     "shot": "three-clues"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-bus",
+     "to": "#pim-hands"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#clue-1"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-car",
+     "to": "#pim-hands"
+    }
+   ],
+   "scene": {
+    "pimAsksFor": "the mip",
+    "clues": [
+     "clue 1: not opened yet",
+     "clue 2: not opened yet",
+     "clue 3: not opened yet"
+    ],
+    "onShelf": [
+     "car",
+     "boat",
+     "bike",
+     "bus",
+     "horse",
+     "truck"
+    ],
+    "broughtToPim": "nothing yet"
+   },
+   "proofScene": {
+    "pimAsksFor": "the mip",
+    "clues": [
+     "clue 1: The mip rolls on wheels.",
+     "clue 2: Children ride the mip to school.",
+     "clue 3: The mip is much bigger than a car."
+    ],
+    "onShelf": [
+     "car",
+     "boat",
+     "bike",
+     "horse",
+     "truck"
+    ],
+    "broughtToPim": "bus"
+   },
+   "missScene": {
+    "pimAsksFor": "the mip",
+    "clues": [
+     "clue 1: The mip rolls on wheels.",
+     "clue 2: not opened yet",
+     "clue 3: not opened yet"
+    ],
+    "onShelf": [
+     "boat",
+     "bike",
+     "bus",
+     "horse",
+     "truck"
+    ],
+    "broughtToPim": "car"
+   },
+   "spoken": {
+    "answer": "bus",
+    "misrules": [
+     {
+      "says": "car",
+      "because": "fits the first clue, and the other clues were not used"
+     }
+    ]
+   }
+  }
+ ]
+}

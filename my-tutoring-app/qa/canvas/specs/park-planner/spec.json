@@ -1,0 +1,412 @@
+{
+  "id": "park-planner",
+  "title": "Plan the Park",
+  "request": {
+    "topic": "Planning a public space so everyone who comes can use it",
+    "grade": "kindergarten",
+    "objective": "Build a model of a park by placing benches, path tiles, a bin and a lamp so that each visitor can use it: a seat in the shade, a path wheels can roll on from the gate to the slide, a bin by the picnic table, a light by a seat at night. (SS001-04-F)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-social-studies-K-1.json entry park-planner",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Each visitor card shows the need as two or three small pictures (bench and tree; gate, path tile and slide), so a non-reader can read the plan; the ask says who is coming.",
+    "The goal is computed from positions only: a bench on a cell under the tree, path tiles joined edge to edge from the gate to the slide, a bin on a cell touching the picnic table, a lamp touching a bench. The park never reacts to a good spot. The entry's \"open the gate and the visitors walk in\" was left out: it would show the verdict before Check.",
+    "Age fit (K): the path is a straight run of three tiles; the visitor on wheels is a wheelchair user (the entry said pushchair), which a child reads at once; the swings became a slide (an emoji exists).",
+    "Misses are the entry's: the thing is in the park but in the wrong place (bench in the sun, bin far from the table, a path with a gap, a bench in shade far from the slide, a lamp across the park).",
+    "Shown only: many finished parks are right, so there is no lumina.answer.",
+    "Eval heal 11-28: asks cut to the K-1 budget of 18 words (age-ask).",
+    "Eval heal 11-28 (judge): the shade is now five cells, beside the trunk as well as under it, because Grandpa's card draws the bench beside the tree and a bench there was refused. Problem 4's slide moved so the shaded cell straight above it is right (the only right cell was diagonal). The lamp glows only once it is in the park; the need pictures on the cards are larger."
+  ],
+  "problems": [
+    {
+      "params": {
+        "fixed": [
+          {
+            "kind": "gate",
+            "c": 0,
+            "r": 2
+          },
+          {
+            "kind": "tree",
+            "c": 4,
+            "r": 0
+          },
+          {
+            "kind": "pond",
+            "c": 1,
+            "r": 0
+          }
+        ],
+        "shade": [
+          [
+            3,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "items": [
+          "bench"
+        ],
+        "visitors": [
+          {
+            "pic": "👴",
+            "name": "Grandpa",
+            "need": "shade-seat"
+          }
+        ]
+      },
+      "ask": "Grandpa wants to sit out of the hot sun. Get the park ready for him.",
+      "goal": "The bench is on one of the five shaded cells round the tree.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-bench-1",
+          "to": "#cell-4-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-bench-1",
+          "to": "#cell-1-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "fixed": [
+          {
+            "kind": "gate",
+            "c": 0,
+            "r": 2
+          },
+          {
+            "kind": "tree",
+            "c": 4,
+            "r": 0
+          },
+          {
+            "kind": "table",
+            "c": 1,
+            "r": 3
+          }
+        ],
+        "shade": [
+          [
+            3,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "items": [
+          "bench",
+          "bin"
+        ],
+        "visitors": [
+          {
+            "pic": "👴",
+            "name": "Grandpa",
+            "need": "shade-seat"
+          },
+          {
+            "pic": "👩",
+            "name": "Mom",
+            "need": "bin-table"
+          }
+        ]
+      },
+      "ask": "Grandpa wants to sit out of the sun. Mom's picnic will make rubbish. Get the park ready.",
+      "goal": "The bench is under the tree and the bin is on a cell touching the picnic table.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-bench-1",
+          "to": "#cell-3-1"
+        },
+        {
+          "do": "drag",
+          "target": "#item-bin-1",
+          "to": "#cell-2-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-bench-1",
+          "to": "#cell-3-1"
+        },
+        {
+          "do": "drag",
+          "target": "#item-bin-1",
+          "to": "#cell-5-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "fixed": [
+          {
+            "kind": "gate",
+            "c": 0,
+            "r": 2
+          },
+          {
+            "kind": "tree",
+            "c": 4,
+            "r": 0
+          },
+          {
+            "kind": "slide",
+            "c": 4,
+            "r": 2
+          }
+        ],
+        "shade": [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "items": [
+          "path",
+          "path",
+          "path"
+        ],
+        "visitors": [
+          {
+            "pic": "🧑‍🦽",
+            "name": "Kai",
+            "need": "path-slide"
+          }
+        ]
+      },
+      "ask": "Kai's wheels cannot roll on grass. He wants the slide. Get the park ready for him.",
+      "goal": "Path tiles join the gate to the slide with no gap.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-path-1",
+          "to": "#cell-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#item-path-2",
+          "to": "#cell-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#item-path-3",
+          "to": "#cell-3-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-path-1",
+          "to": "#cell-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#item-path-2",
+          "to": "#cell-3-2"
+        },
+        {
+          "do": "drag",
+          "target": "#item-path-3",
+          "to": "#cell-3-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "fixed": [
+          {
+            "kind": "gate",
+            "c": 0,
+            "r": 2
+          },
+          {
+            "kind": "tree",
+            "c": 4,
+            "r": 0
+          },
+          {
+            "kind": "slide",
+            "c": 3,
+            "r": 2
+          },
+          {
+            "kind": "pond",
+            "c": 5,
+            "r": 3
+          }
+        ],
+        "shade": [
+          [
+            3,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "items": [
+          "bench"
+        ],
+        "visitors": [
+          {
+            "pic": "👴",
+            "name": "Grandpa",
+            "need": "shade-seat"
+          },
+          {
+            "pic": "👩",
+            "name": "Mom",
+            "need": "slide-seat"
+          }
+        ]
+      },
+      "ask": "Grandpa wants a seat out of the sun. Mom wants one by the slide. There is one bench.",
+      "goal": "The one bench is on a shaded cell that touches the slide (two cells do).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-bench-1",
+          "to": "#cell-3-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-bench-1",
+          "to": "#cell-5-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "night": true,
+        "fixed": [
+          {
+            "kind": "gate",
+            "c": 0,
+            "r": 2
+          },
+          {
+            "kind": "tree",
+            "c": 4,
+            "r": 0
+          },
+          {
+            "kind": "pond",
+            "c": 1,
+            "r": 0
+          }
+        ],
+        "shade": [],
+        "items": [
+          "bench",
+          "bin",
+          "lamp"
+        ],
+        "visitors": [
+          {
+            "pic": "👩",
+            "name": "Mom",
+            "need": "lit-seat"
+          }
+        ]
+      },
+      "ask": "It is night. Mom wants to sit and read her book. Get the park ready.",
+      "goal": "A bench is in the park with the lamp on a cell touching it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#item-bench-1",
+          "to": "#cell-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#item-lamp-1",
+          "to": "#cell-3-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#item-bench-1",
+          "to": "#cell-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#item-lamp-1",
+          "to": "#cell-5-0"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "place",
+      "build"
+    ],
+    "mechanism": "a public space planned for its users",
+    "summary": "The learner plans a park by placing a bench, path tiles, a bin and a lamp where each visitor can use them, which shows that a public space is built to meet the needs of the different people who share it."
+  }
+}

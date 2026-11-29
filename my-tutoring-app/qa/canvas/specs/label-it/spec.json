@@ -1,0 +1,233 @@
+{
+  "id": "label-it",
+  "title": "Label It",
+  "request": {
+    "topic": "Labels in a picture: a label names one part and its line shows which",
+    "grade": "kindergarten",
+    "objective": "Read a short label and point it at the part of a drawing it names (pot, bud, sun; tum, leg, tail; hat, leg), put a label that names nothing in the picture in a not here box, and fix a label that points at the wrong part. (LA006-06-E)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry label-it",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Age fit (K): one drag per label. The entry had the child drag the tag beside the drawing and then pull its pointer; here the tag stays in its place and the child drags only the pointer dot, with the line stretching behind it.",
+    "Check reads where each dot rests: every word that names a part has its dot on that part (any of the four legs for leg), and a word that names nothing here has its dot still at its tag. The parts do not light up or snap.",
+    "Words are short and decodable (pot, bud, sun, tum, leg, hat) plus tail; the tutor may read a tag aloud, which leaves the pointing to the child.",
+    "Misses: bud on the leaf beside it; tum and tail swapped (matched by the first letter); the left-over tag pot put on the hat that looks like one; and on the labelled plant, moving a right label instead of the wrong one.",
+    "Shown only: the answer is a placement.",
+    "Eval heal 11-28 (age-precision): a dot within 10px of a part counts as on it; legs were 30px wide.",
+    "Eval heal 11-28 (judge): on the cat, a dot on the drawn body counts as tum before the padded leg, tail and head regions are tried, and the leg boxes start below the body. On the plant, bud was an open pink flower beside a green oval that could also be a bud; it is now a closed bud with green sepals, and the leaf has a point and a midrib. The dot is larger (r 15).",
+    "Eval heal 11-28 (judge, round 2): the cat's leg boxes cover the whole drawn leg again (the body is tried first, so tum is unaffected); on the child, the shirt is tried before the legs.",
+    "Eval heal 11-28 (judge, round 3): on the child, the shirt box stops 10px above the hem and the hat box 10px above the brim, so with the 10px pad a dot on the top of a leg reads leg and a dot on the forehead does not read hat.",
+    "User 11-28: the decoy was pot (left over from the plant, and the party hat does not look like a pot), and the right move was to leave it alone, which a K child cannot tell from not finishing. Now the decoy is bag (something a child could have, not drawn), and when a tag is absent a dashed \"not here\" box shows under the tags; the child drags that dot into it, and Check needs it there. Miss: bag put on the shirt.",
+    "Eval heal 11-28 (judge, round 4): the hat brim read as the head; the hat box now reaches the brim. Also fitted to the drawing: the head circle and shirt box on the child (the collar read as head), two circles along the leaf (tip and base read as empty), the cat ears, and the cat legs drawn up into the body.",
+    "Eval heal 11-28 (judge, round 5): round 4 drew the cat legs up to y=224 and left the leg boxes at 240, so the top of a leg beside the body read as empty. The leg boxes now start at 234 (224 with the pad)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "picture": "plant",
+        "tags": [
+          {
+            "word": "pot"
+          },
+          {
+            "word": "bud"
+          },
+          {
+            "word": "sun"
+          }
+        ]
+      },
+      "ask": "Label the plant. Put each word on the part it names.",
+      "goal": "The pot, bud and sun dots each rest on their part.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tip-pot",
+          "to": "#part-pot"
+        },
+        {
+          "do": "drag",
+          "target": "#tip-bud",
+          "to": "#part-bud"
+        },
+        {
+          "do": "drag",
+          "target": "#tip-sun",
+          "to": "#part-sun"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tip-pot",
+          "to": "#part-pot"
+        },
+        {
+          "do": "drag",
+          "target": "#tip-bud",
+          "to": "#part-leaf"
+        },
+        {
+          "do": "drag",
+          "target": "#tip-sun",
+          "to": "#part-sun"
+        }
+      ]
+    },
+    {
+      "params": {
+        "picture": "cat",
+        "tags": [
+          {
+            "word": "tum"
+          },
+          {
+            "word": "leg"
+          },
+          {
+            "word": "tail"
+          }
+        ]
+      },
+      "ask": "Label the cat. Put each word on the part it names.",
+      "goal": "tum rests on the body, leg on any leg and tail on the tail.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tip-tum",
+          "to": "#part-tum"
+        },
+        {
+          "do": "drag",
+          "target": "#tip-leg",
+          "to": "#part-leg-3"
+        },
+        {
+          "do": "drag",
+          "target": "#tip-tail",
+          "to": "#part-tail"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tip-tum",
+          "to": "#part-tail"
+        },
+        {
+          "do": "drag",
+          "target": "#tip-leg",
+          "to": "#part-leg-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tip-tail",
+          "to": "#part-tum"
+        }
+      ]
+    },
+    {
+      "params": {
+        "picture": "kid",
+        "tags": [
+          {
+            "word": "hat"
+          },
+          {
+            "word": "bag",
+            "absent": true
+          },
+          {
+            "word": "leg"
+          }
+        ]
+      },
+      "ask": "Label the child. One word names nothing in this picture. Put that word in the not here box.",
+      "goal": "hat rests on the hat, leg on a leg, and the bag dot is in the not here box.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tip-hat",
+          "to": "#part-hat"
+        },
+        {
+          "do": "drag",
+          "target": "#tip-leg",
+          "to": "#part-leg-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tip-bag",
+          "to": "#tray"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tip-hat",
+          "to": "#part-hat"
+        },
+        {
+          "do": "drag",
+          "target": "#tip-leg",
+          "to": "#part-leg-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tip-bag",
+          "to": "#part-top"
+        }
+      ]
+    },
+    {
+      "params": {
+        "picture": "plant",
+        "tags": [
+          {
+            "word": "pot"
+          },
+          {
+            "word": "bud"
+          },
+          {
+            "word": "sun"
+          }
+        ],
+        "start": {
+          "pot": "pot",
+          "bud": "leaf",
+          "sun": "sun"
+        }
+      },
+      "ask": "Someone labelled this plant. One label points at the wrong part. Fix it.",
+      "goal": "The bud dot rests on the bud; pot and sun stay on their parts.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tip-bud",
+          "to": "#part-bud"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tip-sun",
+          "to": "#part-bud"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a label and its line name one part",
+    "summary": "The learner reads short word labels and drags each label's pointer onto the part of a drawing it names, leaving out a label that does not belong and fixing a wrong one, which shows reading labels in a diagram."
+  }
+}

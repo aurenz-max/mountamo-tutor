@@ -1,0 +1,267 @@
+{
+  "id": "three-day-board",
+  "title": "Yesterday, Today, Tomorrow",
+  "request": {
+    "topic": "Yesterday, today and tomorrow on a row of days",
+    "grade": "kindergarten",
+    "objective": "Place events on the day they happen, counted from today: yesterday is the day just before today and tomorrow the day just after, and when a night passes today moves on while the events stay. (SS004-03-D)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-social-studies-K-1.json entry three-day-board",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The days are told in the ask (the tutor says it), because a picture of a dentist cannot show which day it was. The panels carry no day word: only the sun marker says which one is today, so the child has to place yesterday and tomorrow from it.",
+    "Age fit (K): the card drawn like the others whose clue says tomorrow, and the two nights that push an event off the board, were cut. Problem 3 has four panels with today off-centre, so yesterday is not the first panel. Problem 4 is the night: the child moves the sun, and the cards are fixed.",
+    "There is no moon to pull: the child drags the sun marker itself. Nothing slides or changes when it lands.",
+    "Check wants every card on its day and the sun on the right panel. The scene names the cards on each day and where the sun is, never which day a card belongs on.",
+    "Misses: yesterday and tomorrow swapped; two events on one day spread over three days; yesterday put on the first panel; the sun moved back a day after the night.",
+    "Shown only: the answer is a placement.",
+    "Eval heal 11-28 (blind play): on problem 4 a child could leave the sun and slide every card one day back, which also shows Grandma under today and is a fair picture of the new day, but Check refused it. The cards are now fixed on that problem, the ask asks only which day is today, the sun has grip dots, and the miss is the sun moved back a day."
+  ],
+  "problems": [
+    {
+      "params": {
+        "days": 3,
+        "today": 1,
+        "cards": [
+          {
+            "id": "grandma",
+            "pic": "👵",
+            "name": "Grandma comes",
+            "day": 2
+          },
+          {
+            "id": "dentist",
+            "pic": "🦷",
+            "name": "a visit to the dentist",
+            "day": 0
+          },
+          {
+            "id": "paint",
+            "pic": "🎨",
+            "name": "painting",
+            "day": 1
+          }
+        ]
+      },
+      "ask": "Yesterday Sam saw the dentist. Today he paints. Tomorrow Grandma comes. Put the cards on.",
+      "goal": "Dentist on the day before the sun, painting under the sun, Grandma on the day after.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-dentist",
+          "to": "#day-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-paint",
+          "to": "#day-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-grandma",
+          "to": "#day-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-dentist",
+          "to": "#day-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-paint",
+          "to": "#day-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-grandma",
+          "to": "#day-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "days": 3,
+        "today": 1,
+        "cards": [
+          {
+            "id": "ball",
+            "pic": "⚽",
+            "name": "football",
+            "day": 1
+          },
+          {
+            "id": "grandma",
+            "pic": "👵",
+            "name": "Grandma comes",
+            "day": 2
+          },
+          {
+            "id": "paint",
+            "pic": "🎨",
+            "name": "painting",
+            "day": 1
+          }
+        ]
+      },
+      "ask": "Today Sam paints and plays football. Tomorrow Grandma comes. Yesterday was a quiet day.",
+      "goal": "Painting and football both under the sun, Grandma on the day after, the first day empty.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-paint",
+          "to": "#day-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-ball",
+          "to": "#day-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-grandma",
+          "to": "#day-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-paint",
+          "to": "#day-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-ball",
+          "to": "#day-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-grandma",
+          "to": "#day-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "days": 4,
+        "today": 2,
+        "cards": [
+          {
+            "id": "swim",
+            "pic": "🏊",
+            "name": "swimming",
+            "day": 3
+          },
+          {
+            "id": "cake",
+            "pic": "🎂",
+            "name": "a birthday cake",
+            "day": 2
+          },
+          {
+            "id": "zoo",
+            "pic": "🦁",
+            "name": "a trip to the zoo",
+            "day": 1
+          }
+        ]
+      },
+      "ask": "Yesterday Sam went to the zoo. Today is cake day. Tomorrow he swims. Put the cards on.",
+      "goal": "Zoo on the day just before the sun, cake under the sun, swimming just after; the first day stays empty.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-zoo",
+          "to": "#day-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-cake",
+          "to": "#day-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-swim",
+          "to": "#day-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-zoo",
+          "to": "#day-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-cake",
+          "to": "#day-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-swim",
+          "to": "#day-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "days": 4,
+        "today": 1,
+        "sunMoves": true,
+        "todayAfter": 2,
+        "cards": [
+          {
+            "id": "dentist",
+            "pic": "🦷",
+            "name": "a visit to the dentist",
+            "day": 0,
+            "at": 0
+          },
+          {
+            "id": "paint",
+            "pic": "🎨",
+            "name": "painting",
+            "day": 1,
+            "at": 1
+          },
+          {
+            "id": "grandma",
+            "pic": "👵",
+            "name": "Grandma comes",
+            "day": 2,
+            "at": 2
+          }
+        ]
+      },
+      "ask": "Sam slept, and a night went by. Show which day is today now.",
+      "goal": "The sun is over the third day (Grandma comes).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#day-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#day-1"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "place"
+    ],
+    "mechanism": "yesterday and tomorrow are counted from today",
+    "summary": "The learner puts event cards on the day before, the day of and the day after a today marker from what the tutor says happened, then moves the marker when a night passes while the events stay, which shows placing yesterday, today and tomorrow events on a timeline."
+  }
+}

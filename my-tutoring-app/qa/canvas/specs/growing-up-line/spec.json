@@ -1,0 +1,324 @@
+{
+  "id": "growing-up-line",
+  "title": "Growing Up",
+  "request": {
+    "topic": "A personal timeline: how one child grew and when things happened",
+    "grade": "kindergarten",
+    "objective": "Put photos of one child in the order they grew, using how tall the child stands against a height stick, and place life events with the age they happened. (SS004-01-B, SS004-01-D, SS004-01-F, SS004-03-F)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-social-studies-K-1.json entry growing-up-line",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "One made-up child, Sam, drawn the same way in every photo beside the same height stick, so the order comes from evidence in the picture and no age is printed.",
+    "Age fit (K): a problem asks for photos or for events, never both. Three photos, then four with two close in height (same toy, so only the stick decides), then events hung under photos already on the line, then a line that starts from Sam today. The event that fits two ages until a second clue is found was cut.",
+    "Check wants the photos in order of height from left to right, and each event under the photo it belongs with. Nothing is drawn or put in the scene that says which place a photo belongs in.",
+    "Misses: the line built from big to small; the two close photos swapped; the bike and school cards swapped.",
+    "Shown only: the answer is a placement."
+  ],
+  "problems": [
+    {
+      "params": {
+        "photos": [
+          {
+            "id": "big",
+            "h": 112,
+            "prop": "🎒",
+            "name": "Sam with a school bag, tall against the stick"
+          },
+          {
+            "id": "baby",
+            "h": 46,
+            "prop": "🍼",
+            "name": "Sam as a baby with a bottle"
+          },
+          {
+            "id": "mid",
+            "h": 78,
+            "prop": "🧸",
+            "name": "Sam with a teddy, half way up the stick"
+          }
+        ],
+        "events": []
+      },
+      "ask": "These are photos of Sam. Put them in order, from baby to big.",
+      "goal": "Baby, then teddy, then school bag.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#photo-baby",
+          "to": "#pslot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#photo-mid",
+          "to": "#pslot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#photo-big",
+          "to": "#pslot-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#photo-big",
+          "to": "#pslot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#photo-mid",
+          "to": "#pslot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#photo-baby",
+          "to": "#pslot-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "photos": [
+          {
+            "id": "c",
+            "h": 90,
+            "prop": "⚽",
+            "name": "Sam with a ball, a little taller"
+          },
+          {
+            "id": "d",
+            "h": 116,
+            "prop": "🎒",
+            "name": "Sam with a school bag, tallest"
+          },
+          {
+            "id": "a",
+            "h": 46,
+            "prop": "🍼",
+            "name": "Sam as a baby with a bottle"
+          },
+          {
+            "id": "b",
+            "h": 76,
+            "prop": "⚽",
+            "name": "Sam with a ball, a little shorter"
+          }
+        ],
+        "events": []
+      },
+      "ask": "Two photos look almost the same. Put all four in order, from baby to big.",
+      "goal": "Baby, the shorter ball photo, the taller ball photo, school bag.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#photo-a",
+          "to": "#pslot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#photo-b",
+          "to": "#pslot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#photo-c",
+          "to": "#pslot-3",
+          "shot": "three"
+        },
+        {
+          "do": "drag",
+          "target": "#photo-d",
+          "to": "#pslot-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#photo-a",
+          "to": "#pslot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#photo-c",
+          "to": "#pslot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#photo-b",
+          "to": "#pslot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#photo-d",
+          "to": "#pslot-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "photos": [
+          {
+            "id": "a",
+            "h": 46,
+            "prop": "",
+            "name": "Sam as a baby",
+            "at": 0
+          },
+          {
+            "id": "b",
+            "h": 86,
+            "prop": "🎒",
+            "name": "Sam with a school bag",
+            "at": 1
+          },
+          {
+            "id": "c",
+            "h": 114,
+            "prop": "",
+            "name": "Sam, taller, in a bike helmet",
+            "at": 2,
+            "helmet": true
+          }
+        ],
+        "events": [
+          {
+            "id": "bike",
+            "pic": "🚲",
+            "name": "learned to ride a bike",
+            "with": "c"
+          },
+          {
+            "id": "bottle",
+            "pic": "🍼",
+            "name": "drank from a bottle",
+            "with": "a"
+          },
+          {
+            "id": "school",
+            "pic": "🏫",
+            "name": "first day of school",
+            "with": "b"
+          }
+        ]
+      },
+      "ask": "When did each thing happen? Hang each card under the photo from that time.",
+      "goal": "Bottle under the baby, school under the school bag, bike under the helmet.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#event-bottle",
+          "to": "#eslot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#event-school",
+          "to": "#eslot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#event-bike",
+          "to": "#eslot-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#event-bottle",
+          "to": "#eslot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#event-bike",
+          "to": "#eslot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#event-school",
+          "to": "#eslot-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "photos": [
+          {
+            "id": "now",
+            "h": 118,
+            "prop": "🚲",
+            "name": "Sam today, with a bike",
+            "at": 3
+          },
+          {
+            "id": "y",
+            "h": 72,
+            "prop": "🧸",
+            "name": "Sam with a teddy"
+          },
+          {
+            "id": "z",
+            "h": 96,
+            "prop": "🎒",
+            "name": "Sam with a school bag"
+          },
+          {
+            "id": "x",
+            "h": 48,
+            "prop": "🍼",
+            "name": "Sam as a baby with a bottle"
+          }
+        ],
+        "events": []
+      },
+      "ask": "The last photo is Sam today. Fill in the photos that came before.",
+      "goal": "Baby, teddy, school bag, then Sam today.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#photo-z",
+          "to": "#pslot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#photo-y",
+          "to": "#pslot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#photo-x",
+          "to": "#pslot-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#photo-z",
+          "to": "#pslot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#photo-y",
+          "to": "#pslot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#photo-x",
+          "to": "#pslot-3"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "order",
+      "place"
+    ],
+    "mechanism": "a life laid out as a line",
+    "summary": "The learner puts photos of one child in the order they grew, reading height against a stick, and hangs life events (bottle, first day of school, riding a bike) under the right photo, which shows building a personal timeline and comparing growth across ages."
+  }
+}
