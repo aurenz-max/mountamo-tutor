@@ -57,8 +57,11 @@ The host owns: prompt (`ask`), Check, verdict, Try again, Start over, sounds, tu
 
 **The look is written once** in `service/agent-kit/canvas/canvasStyle.ts` (USER 11-14): `CANVAS_STYLE` (stage, card,
 line and text colours, dashed drop places, emoji objects, a caption that only says how to work the controls, no
-button row, no readout of the checked quantity) and `CANVAS_EXAMPLE`. Gemini reads both in its prompt; read them before writing or polishing a program, so
-both authors draw one world. `styleNotes` reports misses as `style:` advisories in `canvas-check` and in the author's
+button row, no readout of the checked quantity), `CANVAS_MANIPULATIVES` (USER 11-28: how counters, ten frames, base
+ten blocks, number lines, clocks, coins, arrays, graphs and fraction shapes are drawn, and that a counted amount is
+drawn as that many things, never a number in a box) and `CANVAS_EXAMPLE`. Gemini reads all three in its prompt; read them before writing or polishing a program, so
+both authors draw one world. A convention that is missing is added to that file as prose, never as a component the
+program must use. `styleNotes` reports misses as `style:` advisories in `canvas-check` and in the author's
 write result. Do not restyle a canvas the user approved to meet it.
 
 Two idioms that bite: draw repeated parts with render functions (`{pile(i)}`), not components declared inside
@@ -134,6 +137,11 @@ Add 2-4 problems to `spec.json`. Each needs `params`, its own `ask` and `goal`, 
 phase of the proof; the check saves `<n>-proof-<name>.png` so the screens between rest and the end are read too
 (advisory when a proof has more than 6 steps and none). Aim drags from the run's reported scene, not by guessing:
 the check prints the scene a failed proof ended in.
+
+**A session arc that works (USER 11-28, from the studio plans):** set up the model on an easy case; then a case where
+the child says the answer before acting (`lumina.answer`, with the wrong rules a child holds as misrules); then the
+same case acted out on the canvas; then a harder case that moves the unknown or removes a support. Use it when it
+fits the objective; bar 5 (one structural change per problem) still rules.
 
 Code or the author picks the values, never a schema model: a model-picked value can be unreachable on the canvas, and
 only a play proves it is not. Flash is for wording when a problem needs a story.

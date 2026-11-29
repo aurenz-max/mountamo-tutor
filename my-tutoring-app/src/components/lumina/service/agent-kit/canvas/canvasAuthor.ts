@@ -19,7 +19,7 @@ import { compileDisplay } from '../../gen-display/compile';
 import { displayDocument } from '../../gen-display/document';
 import { SDK_REFERENCE } from '../../gen-display/sdkSource';
 import { arr, num, runAuthor, str, type AgentAuthor, type Args, type AuthorDebug } from '../authorLoop';
-import { CANVAS_EXAMPLE, CANVAS_STYLE, styleNotes } from './canvasStyle';
+import { CANVAS_EXAMPLE, CANVAS_MANIPULATIVES, CANVAS_STYLE, styleNotes } from './canvasStyle';
 import { CanvasStage, STAGE_WIDTH, callsGoal, restIssues, type PlayStep, type Snapshot } from './stage';
 import { canvasSpokenKey, readSpoken, spokenIssues, type CanvasSpoken } from './canvasSpoken';
 import { spokenKeyText } from '../../../components/live-activity/spokenKey';
@@ -139,6 +139,8 @@ Nobody else checks your logic. If the physics is wrong, a drag does not land, or
 - Code computes every value shown from state. Never write a result as a literal.
 
 ${CANVAS_STYLE}
+
+${CANVAS_MANIPULATIVES}
 
 A canvas in this style (the look and the idioms only; your task is your own):
 \`\`\`tsx

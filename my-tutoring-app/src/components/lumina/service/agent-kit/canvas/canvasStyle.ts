@@ -1,6 +1,6 @@
 /**
  * The canvas style guide (USER 2026-11-14): one written look for every canvas, whoever writes it. Gemini reads
- * CANVAS_STYLE and CANVAS_EXAMPLE in its prompt (`canvasAuthor.ts`); Claude Code reads this file through
+ * CANVAS_STYLE, CANVAS_MANIPULATIVES and CANVAS_EXAMPLE in its prompt (`canvasAuthor.ts`); Claude Code reads this file through
  * `/canvas-primitive`; `scripts/canvas-check.mjs` and the author's play result report `styleNotes` for both.
  *
  * Before this, the prompt said only "dark page, light text, 720px, 44px targets", and Gemini runs differed from each
@@ -33,6 +33,25 @@ All Lumina canvases share one look, so a child moving between them sees one worl
 - Panel title: a short name for the world ("Circuit Workshop"). Panel caption: one line on how to work the controls ("Tap a sound to hear it. Drag it into a box."), never what to make or how to solve it: the lesson shows the ask above the canvas. No other instruction text, no "Tip:" lines.
 - No row of buttons under the picture, no Reset or Clear (the lesson has Start over), and no live readout of the quantity the goal checks. A Test or Launch button inside the picture is welcome when the world must run before the child sees the result.
 - Nothing changes colour, shows a tick, turns green or says "Correct" when the goal is met: the lesson's Check does that.`;
+
+/**
+ * How the standard classroom manipulatives are drawn (USER 2026-11-28). The kit's displays (`displays.ts`) drew these
+ * one way in every practice-studio item; a canvas author redrew them differently each time. This is the same
+ * convention as prose, so a child who learned ten rods in one canvas reads them in the next. Guidance, never a
+ * component: the program draws and moves its own pieces.
+ */
+export const CANVAS_MANIPULATIVES = `## Standard manipulatives
+When the objective uses one of these, draw it this way in every canvas. Draw your own shapes; these are conventions, not components.
+- An amount a child counts is drawn as that many things (5 riders are 5 riders), never as a number in a box. A number is written only where the real thing carries one (a price tag, a label on a cup, a clock face).
+- Counters: circles of radius 22-26, in rows of five with a wider gap after the fifth. One colour per group: the first group cyan ${CANVAS_COLORS.cyan}, a second group amber ${CANVAS_COLORS.amber}.
+- Ten frame: 2 rows of 5 square cells of 44px or more with a ${CANVAS_COLORS.lineStrong} border. Counters fill the top row left to right, then the bottom row.
+- Base ten blocks: a one is a small square in emerald ${CANVAS_COLORS.emerald}; a ten is a rod 1 square wide and 10 tall in cyan ${CANVAS_COLORS.cyan} with 9 dark lines marking its squares; a hundred is a 10 by 10 flat in indigo ${CANVAS_COLORS.indigo} with a grid. All three use one square size, so ten ones stand as tall as a rod. Hundreds on the left, then tens, then ones, with ones in rows of five. A piece smaller than 44px gets an unseen larger shape to grab it by.
+- Number line: one horizontal line in ${CANVAS_COLORS.text} with a tick at every step and numbers under the ticks. A point is a filled cyan circle on the line. A hop is an arc above the line in an accent colour, drawn when the child makes it.
+- Clock: a round face with 60 ticks, every fifth longer, and 1-12 inside the rim. The hour hand is short and thick in ${CANVAS_COLORS.text}; the minute hand is long and thin in cyan. The hour hand sits between two numbers when the minutes are not zero.
+- Coins: circles with the coin's name on them and no value (the value is what the child knows). Penny copper #c2743c, nickel ${CANVAS_COLORS.textMuted}, dime ${CANVAS_COLORS.textSoft}, quarter ${CANVAS_COLORS.text}; sizes in the order dime, penny, nickel, quarter. A bill is an emerald rectangle with "$1" on it.
+- Array and equal groups: one thing in each cell of a square grid. A group is a dashed outline round its things.
+- Bar graph and picture graph: category names beside or under the bars, bars cyan, a scale line with numbers. A picture graph has one line "Key: 🍎 = 2" under it, and half a picture for half the key.
+- Fraction of a shape: the whole has a ${CANVAS_COLORS.lineStrong} outline, the cuts are lines in the same colour, a chosen part is filled cyan. Parts are equal unless unequal parts are the lesson.`;
 
 /** A short canvas in the house style. It shows the look and the idioms, not a task to copy. */
 export const CANVAS_EXAMPLE = `// Style example only (a jar to fill with counters): copy the look and the idioms, not the task.
