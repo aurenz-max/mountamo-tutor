@@ -1,0 +1,353 @@
+{
+  "id": "make-up-the-train",
+  "title": "Make Up the Train",
+  "request": {
+    "topic": "Kinds of train cars: freight and passenger",
+    "grade": "kindergarten",
+    "objective": "Pick the rail car whose shape fits each load (a tank for liquids, a hopper for loose stuff that pours, a flat car for long heavy things, a rack for new cars, a box car for boxes, a passenger car for people) and make up a train from them."
+  },
+  "from": "user request 2026-11-29 (a train set for the user's son); hopper interest-trains",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call).",
+    "Load is a test in the picture: a load goes into a car built for it, a liquid in any other car pours onto the ground, and other loads come back up to the dock. Check judges the cars as coupled, Load pressed or not.",
+    "Nothing changes colour when the train is right; a car that holds its load looks full, the same way for every car.",
+    "Problems: one liquid (tank vs box car), one loose load (hopper vs flat car), a three-car freight train, a passenger train (a freight car among the coaches is the miss), then four loads with the names taken off the dock.",
+    "One-load problems are said or shown: the answer is the car's name, chosen from the cars in the yard; the wrong rule is that any car carries any load.",
+    "Probe heal: new cars in a loaded auto rack use the scene's own colours, so a loaded train adds no colour the miss lacks.",
+    "Judge heal: a loaded auto rack shows its new cars behind the screen; a loaded tank car shows its load in a sight glass; the dock tank has a window whose level drains during Load.",
+    "Judge heal: corn or coal on a flat car pours off onto the ground, the way a liquid spills, so the loose-load idea has a visible reason.",
+    "Judge heal: problem 3's miss is the logs in a box car ('it is a big box'); six yard cars fit inside the yard panel.",
+    "Blind round 2: a spilt liquid is a wide puddle with a light edge and drips, so it shows on the dark track."
+  ],
+  "problems": [
+    {
+      "params": {
+        "loads": [
+          "oil"
+        ],
+        "yard": [
+          "box",
+          "tank",
+          "flat"
+        ],
+        "kind": "freight",
+        "names": true
+      },
+      "ask": "The oil needs a ride. Which car can carry it: the box car, the tank car or the flat car? Hook it on behind the engine.",
+      "goal": "A tank car is coupled under the oil.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#yard-tank",
+          "to": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#load",
+          "shot": "loading"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#yard-box",
+          "to": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#load"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        }
+      ]
+    },
+    {
+      "params": {
+        "loads": [
+          "corn"
+        ],
+        "yard": [
+          "flat",
+          "hopper",
+          "box"
+        ],
+        "kind": "freight",
+        "names": true
+      },
+      "ask": "Now the corn needs a ride. Which car can carry it: the flat car, the hopper car or the box car? Hook it on.",
+      "goal": "A hopper car is coupled under the corn.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#yard-hopper",
+          "to": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#load"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#yard-flat",
+          "to": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#load"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        }
+      ]
+    },
+    {
+      "params": {
+        "loads": [
+          "logs",
+          "autos",
+          "boxes"
+        ],
+        "yard": [
+          "box",
+          "flat",
+          "autorack",
+          "tank",
+          "hopper"
+        ],
+        "kind": "freight",
+        "names": true
+      },
+      "ask": "Make up a freight train that can carry everything waiting on the dock.",
+      "goal": "From the engine: a flat car for the logs, an auto rack for the new cars, a box car for the boxes.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#yard-flat",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#yard-autorack",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#yard-box",
+          "to": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#load"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#yard-box",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#yard-autorack",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#yard-box",
+          "to": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#load"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        }
+      ]
+    },
+    {
+      "params": {
+        "loads": [
+          "people",
+          "people",
+          "people"
+        ],
+        "yard": [
+          "box",
+          "coach",
+          "hopper"
+        ],
+        "kind": "passenger",
+        "names": true
+      },
+      "ask": "People are waiting at the station. Make up a train they can ride in.",
+      "goal": "Three passenger cars behind the engine.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#yard-coach",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#yard-coach",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#yard-coach",
+          "to": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#load"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#yard-coach",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#yard-coach",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#yard-box",
+          "to": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#load"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        }
+      ]
+    },
+    {
+      "params": {
+        "loads": [
+          "milk",
+          "coal",
+          "pipes",
+          "autos"
+        ],
+        "yard": [
+          "box",
+          "tank",
+          "hopper",
+          "flat",
+          "autorack",
+          "coach"
+        ],
+        "kind": "freight",
+        "names": false
+      },
+      "ask": "A big freight train is going a long way. Make it up so it can carry all of this.",
+      "goal": "From the engine: a tank car for the milk, a hopper car for the coal, a flat car for the pipes, an auto rack for the new cars.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#yard-tank",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#yard-hopper",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#yard-flat",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#yard-autorack",
+          "to": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#load",
+          "shot": "loading"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#yard-tank",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#yard-box",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#yard-flat",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#yard-autorack",
+          "to": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#load"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1",
+      "2"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "sort"
+    ],
+    "mechanism": "a rail car's shape fits its load",
+    "summary": "The learner makes up a train by coupling rail cars behind the engine, choosing the car whose shape fits each load (tank car for oil and milk, hopper for corn and coal, flat car for logs and pipes, auto rack for new cars, box car for boxes, passenger cars for people), which shows matching an object's shape to the job it does and telling freight trains from passenger trains."
+  }
+}

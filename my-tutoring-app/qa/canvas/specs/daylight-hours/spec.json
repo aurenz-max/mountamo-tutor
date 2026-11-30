@@ -1,0 +1,339 @@
+{
+  "id": "daylight-hours",
+  "title": "Long Day, Short Day",
+  "request": {
+    "topic": "Daylight is longer in summer and shorter in winter",
+    "grade": "grade 1",
+    "objective": "Place sunrise and sunset for different seasons on a clock strip and compare the daylight: the Sun comes up earlier and goes down later in summer, so summer days have more hours of daylight than winter days (1-ESS1-2, SCI003-05)."
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-science-K-1.json entry daylight-hours",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Hours are countable spaces: every hour is the gap between two tick marks, with the clock number under each mark, from 4 in the morning to 10 at night, so the morning 4 to 10 and the evening 4 to 10 both appear and a child must read which half of the day the card means.",
+    "A season row is night (dark, with stars) except between its sunrise and sunset, which is a light band; a row the child fills is a dashed outline until both markers are on it. No hours readout anywhere: the band is the only record of the length.",
+    "Ladder step 2 adapted: \"which band is longer?\" moved out of problem 2 (it would be a second act); problem 2 places winter under the finished summer row, the comparison stays on screen, and the miss copies summer's band. Problem 3 asks the length out loud.",
+    "Problem 3 is say and show: the child marks each hour space of winter with a counter or says the number (lumina.answer, misrules: one more for counting marks, and the sunset number).",
+    "Problem 4 has no card: any spring band that starts after summer's sunrise and before winter's, and ends after winter's sunset and before summer's, is right.",
+    "Problem 5 draws no bedtime line: the child finds 7 at night on the strip themselves (the morning 7 is the trap), and taps a tag box by each season still light then.",
+    "eval 11-29 (judge MUST): P5 tag boxes moved to the left edge before each season name; they sat over 8-9 in the morning and read as marking bedtime there",
+    "eval 11-29 (judge SHOULD): afternoon label on the bottom scale, so 4 in the afternoon has a word on the strip"
+  ],
+  "problems": [
+    {
+      "params": {
+        "rows": [
+          {
+            "season": "summer"
+          }
+        ],
+        "place": "summer",
+        "card": {
+          "rise": 5,
+          "set": 21
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Here is the summer card. Put the sun-up and sun-down markers on the strip.",
+      "goal": "The sun-up marker is on 5 in the morning and the sun-down marker on 9 at night.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#rise",
+          "to": "#tick-5",
+          "shot": "sun-up"
+        },
+        {
+          "do": "drag",
+          "target": "#set",
+          "to": "#tick-21"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#rise",
+          "to": "#tick-5"
+        },
+        {
+          "do": "drag",
+          "target": "#set",
+          "to": "#tick-9"
+        }
+      ],
+      "missIs": "Puts sun-down on the first 9 it meets, 9 in the morning: reads the number, not the part of the day."
+    },
+    {
+      "params": {
+        "rows": [
+          {
+            "season": "summer",
+            "rise": 5,
+            "set": 21
+          },
+          {
+            "season": "winter"
+          }
+        ],
+        "place": "winter",
+        "card": {
+          "rise": 8,
+          "set": 16
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Now winter. Put the sun-up and sun-down markers on the winter strip.",
+      "goal": "The winter sun-up marker is on 8 in the morning and the sun-down marker on 4 in the afternoon, a shorter band than summer.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#rise",
+          "to": "#tick-8"
+        },
+        {
+          "do": "drag",
+          "target": "#set",
+          "to": "#tick-16"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#rise",
+          "to": "#tick-5"
+        },
+        {
+          "do": "drag",
+          "target": "#set",
+          "to": "#tick-21"
+        }
+      ],
+      "missIs": "Copies the summer band above: thinks every season has the same daylight."
+    },
+    {
+      "params": {
+        "rows": [
+          {
+            "season": "summer",
+            "rise": 5,
+            "set": 21
+          },
+          {
+            "season": "winter",
+            "rise": 8,
+            "set": 16
+          }
+        ],
+        "count": "winter"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "How many hours of daylight are there in winter? Mark each hour, or say how many.",
+      "goal": "One counter in each of the 8 hour spaces of winter daylight (8 in the morning to 4 in the afternoon) and none outside.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#space-8"
+        },
+        {
+          "do": "click",
+          "target": "#space-9"
+        },
+        {
+          "do": "click",
+          "target": "#space-10"
+        },
+        {
+          "do": "click",
+          "target": "#space-11"
+        },
+        {
+          "do": "click",
+          "target": "#space-12"
+        },
+        {
+          "do": "click",
+          "target": "#space-13"
+        },
+        {
+          "do": "click",
+          "target": "#space-14"
+        },
+        {
+          "do": "click",
+          "target": "#space-15",
+          "shot": "counted"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#space-8"
+        },
+        {
+          "do": "click",
+          "target": "#space-9"
+        },
+        {
+          "do": "click",
+          "target": "#space-10"
+        },
+        {
+          "do": "click",
+          "target": "#space-11"
+        },
+        {
+          "do": "click",
+          "target": "#space-12"
+        },
+        {
+          "do": "click",
+          "target": "#space-13"
+        },
+        {
+          "do": "click",
+          "target": "#space-14"
+        },
+        {
+          "do": "click",
+          "target": "#space-15"
+        },
+        {
+          "do": "click",
+          "target": "#space-16"
+        }
+      ],
+      "missIs": "Counts the tick marks from 8 to 4, nine of them, instead of the eight spaces between them."
+    },
+    {
+      "params": {
+        "rows": [
+          {
+            "season": "summer",
+            "rise": 5,
+            "set": 21
+          },
+          {
+            "season": "spring"
+          },
+          {
+            "season": "winter",
+            "rise": 8,
+            "set": 16
+          }
+        ],
+        "place": "spring"
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Spring has no card. Put spring's daylight between winter's and summer's.",
+      "goal": "Spring sun-up is after 5 and before 8 in the morning, and sun-down after 4 and before 9 in the evening: longer than winter, shorter than summer.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#rise",
+          "to": "#tick-6"
+        },
+        {
+          "do": "drag",
+          "target": "#set",
+          "to": "#tick-20"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#rise",
+          "to": "#tick-10"
+        },
+        {
+          "do": "drag",
+          "target": "#set",
+          "to": "#tick-18"
+        }
+      ],
+      "missIs": "Makes spring as long as winter and slides it later in the day: changes where the band sits, not how long it is."
+    },
+    {
+      "params": {
+        "rows": [
+          {
+            "season": "spring",
+            "rise": 6,
+            "set": 20
+          },
+          {
+            "season": "summer",
+            "rise": 5,
+            "set": 21
+          },
+          {
+            "season": "fall",
+            "rise": 7,
+            "set": 18
+          },
+          {
+            "season": "winter",
+            "rise": 8,
+            "set": 16
+          }
+        ],
+        "bedtime": 19
+      },
+      "demand": {
+        "support": "partial",
+        "case": "reversed"
+      },
+      "ask": "Bedtime is 7 o'clock at night. In which seasons is it still light then? Tag them.",
+      "goal": "Spring and summer are tagged (light until 8 and 9 at night); fall and winter are not (dark by 6 and 4).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tag-spring"
+        },
+        {
+          "do": "click",
+          "target": "#tag-summer"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tag-spring"
+        },
+        {
+          "do": "click",
+          "target": "#tag-summer"
+        },
+        {
+          "do": "click",
+          "target": "#tag-fall"
+        }
+      ],
+      "missIs": "Looks at 7 in the morning, where fall's daylight starts, and tags fall too."
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "grades": [
+      "1",
+      "2"
+    ],
+    "action": [
+      "place",
+      "count"
+    ],
+    "mechanism": "daylight hours change with the seasons",
+    "summary": "The learner drags sunrise and sunset markers onto a clock strip for summer, winter and spring, counts the hours of daylight as the spaces between hour marks, and tags the seasons still light at bedtime, which shows that the Sun rises earlier and sets later in summer, so summer has more hours of daylight than winter."
+  }
+}

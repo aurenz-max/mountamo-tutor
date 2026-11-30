@@ -1,0 +1,544 @@
+{
+ "id": "tell-about-my-room",
+ "title": "Tell About My Room",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "place",
+   "choose"
+  ],
+  "mechanism": "a position word must be true",
+  "summary": "The learner furnishes a room and taps the position word (in, on, under, beside, between) for how two ringed things sit in it, then moves things until printed sentences about the room are true, which shows understanding and using position words."
+ },
+ "request": {
+  "topic": "Position words: in, on, under, beside, between",
+  "grade": "kindergarten",
+  "objective": "Furnish a room and name how two of its things sit with a position word, then move things until sentences about the room are true. (LA004-05-E)"
+ },
+ "source": "function Display({ params, lumina }) {\r\n  // Tell about my room: the child furnishes an empty room from a tray (a bed, a box, a chair; a cat, a ball, a teddy).\r\n  // Tap a thing, then a spot on the floor, or the top of a bed or chair, the space under it, or inside the box. Then a\r\n  // dashed ring shows on the things the question is about, and the child taps the word for how they sit (in, on, under,\r\n  // beside, between). Later problems print sentences about the room instead, and the child moves things until they hold.\r\n  // params.tray: the things. params.start: { thing: spot number | 'sub:big' } things already placed.\r\n  // params.ring: [thing, other] or [thing, one side, other side] the word is about. params.sentences: [{ text, a, rel, b }].\r\n  // Nothing shows whether a word or a sentence is true: the lesson's Check does that.\r\n  const BIG = { bed: { e: 'bed', subs: ['on', 'under'] }, chair: { e: 'chair', subs: ['on', 'under'] }, box: { e: 'box', subs: ['in'] } };\r\n  const SMALL = { cat: '🐱', ball: '⚽', teddy: '🧸', shoe: '👟' };\r\n  const tray = (Array.isArray(params.tray) && params.tray.length ? params.tray : ['bed', 'cat', 'ball']).filter(k => BIG[k] || SMALL[k]);\r\n  const ring = Array.isArray(params.ring) ? params.ring.filter(k => tray.includes(k)) : [];\r\n  const sentences = Array.isArray(params.sentences) ? params.sentences : [];\r\n  const WORDS = ['in', 'on', 'under', 'beside', 'between'];\r\n  const start = params.start && typeof params.start === 'object' ? params.start : {};\r\n\r\n  const parse = v => (typeof v === 'number' ? { spot: v } : typeof v === 'string' && v.includes(':') ? { sub: v.split(':')[0], of: v.split(':')[1] } : null);\r\n  const [place, setPlace] = useState(() => Object.fromEntries(tray.map(k => [k, parse(start[k])])));\r\n  const [word, setWord] = useState(null);\r\n  const [pick, setPick] = useState(null);\r\n  const picked = useRef(null);\r\n  const choose = k => { picked.current = k; setPick(k); };\r\n\r\n  const spotOf = k => { const p = place[k]; return p && p.spot !== undefined ? p.spot : null; };\r\n  const rel = (a, b) => {\r\n    const A = place[a], B = place[b];\r\n    if (!A || !B) return null;\r\n    if (A.of === b) return A.sub;\r\n    if (A.spot !== undefined && B.spot !== undefined && Math.abs(A.spot - B.spot) === 1) return 'beside';\r\n    return null;\r\n  };\r\n  const relation = () => {\r\n    if (ring.length === 3) { const i = spotOf(ring[0]), j = spotOf(ring[1]), k = spotOf(ring[2]); return i !== null && j !== null && k !== null && Math.abs(i - j) === 1 && Math.abs(i - k) === 1 && j !== k ? 'between' : null; }\r\n    return ring.length === 2 ? rel(ring[0], ring[1]) : null;\r\n  };\r\n  const ringShown = ring.length > 0 && ring.every(k => place[k]);\r\n  const now = relation();\r\n  const canSay = ringShown; // the words light once the ringed things are placed, whatever their relation, so lighting is never feedback\r\n  const goalMet = sentences.length ? sentences.every(s => rel(s.a, s.b) === s.rel) : !!now && word === now;\r\n\r\n  const where = k => { const p = place[k]; return !p ? 'in the tray' : p.spot !== undefined ? `on the floor, spot ${p.spot + 1} of 6` : `${p.sub} the ${p.of}`; };\r\n  useEffect(() => {\r\n    lumina.goal(goalMet);\r\n    lumina.scene({\r\n      room: tray.map(k => `${k}: ${where(k)}`).join('; '),\r\n      ...(sentences.length ? { sentences: sentences.map(s => s.text).join(' ') } : { ringedThings: ringShown ? ring.join(', ') : 'not yet (place them first)', wordTapped: word || 'none' }),\r\n    });\r\n  }, [place, word, goalMet]);\r\n\r\n  const tapThing = k => choose(picked.current === k ? null : k);\r\n  const toSpot = i => {\r\n    const k = picked.current; if (!k) return;\r\n    if (tray.some(x => x !== k && spotOf(x) === i)) return;\r\n    setPlace(P => ({ ...P, [k]: { spot: i } })); choose(null);\r\n  };\r\n  const toSub = (sub, of) => {\r\n    const k = picked.current; if (!k || BIG[k] || k === of) return;\r\n    setPlace(P => ({ ...P, [k]: { sub, of } })); choose(null);\r\n  };\r\n  const toTray = () => {\r\n    const k = picked.current; if (!k) return;\r\n    setPlace(P => { const Q = { ...P, [k]: null }; for (const x of tray) if (Q[x] && Q[x].of === k) Q[x] = null; return Q; });\r\n    choose(null);\r\n  };\r\n\r\n  const W = 680, TEXT_H = sentences.length ? 34 * sentences.length + 16 : 0;\r\n  const RY = 14 + (TEXT_H ? TEXT_H + 12 : 0), RH = 250, FLOOR = RY + RH - 30;\r\n  const SPOTS = 6, SW = 100, SX = i => (W - SPOTS * SW) / 2 + i * SW;\r\n  const WORD_Y = RY + RH + 14, WORD_H = sentences.length ? 0 : 54;\r\n  const TRAY_Y = WORD_Y + (WORD_H ? WORD_H + 14 : 0), TRAY_H = 92;\r\n  const H = TRAY_Y + TRAY_H + 12;\r\n  const subBox = (sub, big) => {\r\n    const x = SX(spotOf(big));\r\n    if (big === 'bed') return sub === 'on' ? { x: x + 18, y: FLOOR - 128, w: 64, h: 46 } : { x: x + 16, y: FLOOR - 48, w: 68, h: 46 };\r\n    if (big === 'chair') return sub === 'on' ? { x: x + 30, y: FLOOR - 110, w: 56, h: 46 } : { x: x + 26, y: FLOOR - 46, w: 60, h: 44 };\r\n    return { x: x + 14, y: FLOOR - 72, w: 72, h: 70 };\r\n  };\r\n  const centreOf = k => {\r\n    const p = place[k];\r\n    if (!p) return null;\r\n    if (p.spot !== undefined) return [SX(p.spot) + SW / 2, BIG[k] ? FLOOR - 60 : FLOOR - 26];\r\n    if (spotOf(p.of) === null) return null;\r\n    const b = subBox(p.sub, p.of), sibs = tray.filter(x => place[x] && place[x].of === p.of && place[x].sub === p.sub), n = sibs.indexOf(k);\r\n    return [b.x + b.w / 2 + (sibs.length > 1 ? (n - (sibs.length - 1) / 2) * 26 : 0), b.y + b.h / 2 - (p.sub === 'in' ? 18 : 0)];\r\n  };\r\n  const drawBig = (k, x) => {\r\n    const on = pick === k;\r\n    const stroke = on ? '#22d3ee' : '#0f172a';\r\n    if (k === 'bed') return <g>\r\n      <rect x={x + 6} y={FLOOR - 50} width=\"8\" height=\"50\" fill=\"#78350f\" /><rect x={x + 86} y={FLOOR - 50} width=\"8\" height=\"50\" fill=\"#78350f\" />\r\n      <rect x={x + 2} y={FLOOR - 82} width=\"96\" height=\"32\" rx=\"6\" fill=\"#2563eb\" stroke={stroke} strokeWidth=\"3\" />\r\n      <rect x={x + 4} y={FLOOR - 104} width=\"10\" height=\"54\" fill=\"#78350f\" />\r\n      <rect x={x + 16} y={FLOOR - 92} width=\"26\" height=\"12\" rx=\"5\" fill=\"#f8fafc\" />\r\n    </g>;\r\n    if (k === 'chair') return <g>\r\n      <rect x={x + 28} y={FLOOR - 62} width=\"62\" height=\"12\" fill=\"#b45309\" stroke={stroke} strokeWidth=\"3\" />\r\n      <rect x={x + 28} y={FLOOR - 132} width=\"10\" height=\"82\" fill=\"#b45309\" />\r\n      <rect x={x + 30} y={FLOOR - 50} width=\"7\" height=\"50\" fill=\"#92400e\" /><rect x={x + 82} y={FLOOR - 50} width=\"7\" height=\"50\" fill=\"#92400e\" />\r\n    </g>;\r\n    return <g>\r\n      <rect x={x + 10} y={FLOOR - 74} width=\"80\" height=\"74\" fill=\"#a16207\" stroke={stroke} strokeWidth=\"3\" />\r\n      <rect x={x + 14} y={FLOOR - 74} width=\"72\" height=\"12\" fill=\"#713f12\" />\r\n      <path d={`M${x + 10} ${FLOOR - 74} l-12 -16 M${x + 90} ${FLOOR - 74} l12 -16`} stroke=\"#d97706\" strokeWidth=\"4\" />\r\n    </g>;\r\n  };\r\n  const trayList = tray.filter(k => !place[k]);\r\n  const trayX = j => W / 2 + (j - (trayList.length - 1) / 2) * 96;\r\n  const smallPicked = pick && SMALL[pick];\r\n\r\n  return (\r\n    <Panel title=\"Tell About My Room\" caption=\"Tap a thing, then a place in the room. Tap the tray to put a thing back.\">\r\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n        <rect width={W} height={H} fill=\"#0f172a\" />\r\n        {TEXT_H > 0 && <g><rect x=\"20\" y=\"14\" width={W - 40} height={TEXT_H} rx=\"12\" fill=\"#f8fafc\" />\r\n          {sentences.map((s, i) => <text key={i} x={W / 2} y={14 + 25 + i * 34} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"22\" fill=\"#0f172a\">{s.text}</text>)}</g>}\r\n        <rect x=\"20\" y={RY} width={W - 40} height={RH} rx=\"12\" fill=\"#3b2f4a\" />\r\n        <rect x=\"20\" y={FLOOR} width={W - 40} height={RY + RH - FLOOR} fill=\"#7c5a3a\" />\r\n        {Array.from({ length: SPOTS }, (_, i) => <rect key={i} id={'spot-' + i} x={SX(i) + 4} y={FLOOR - 140} width={SW - 8} height=\"140\" fill=\"transparent\" stroke={pick && !tray.some(x => x !== pick && spotOf(x) === i) ? '#22d3ee' : 'none'} strokeOpacity=\"0.45\" strokeWidth=\"2\" strokeDasharray=\"6 5\" onClick={() => toSpot(i)} style={{ cursor: pick ? 'pointer' : 'default' }} />)}\r\n        {tray.filter(k => BIG[k] && spotOf(k) !== null).map(k => <g key={k} onClick={() => tapThing(k)}>\r\n          <rect style={{ cursor: 'pointer' }} id={'thing-' + k} x={SX(spotOf(k)) + 4} y={FLOOR - 104} width=\"92\" height=\"104\" fill=\"transparent\" />\r\n          {drawBig(k, SX(spotOf(k)))}\r\n        </g>)}\r\n        {smallPicked && tray.filter(k => BIG[k] && spotOf(k) !== null).flatMap(k => BIG[k].subs.map(sub => { const b = subBox(sub, k); return <rect key={k + sub} id={`${sub}-${k}`} x={b.x} y={b.y} width={b.w} height={b.h} rx=\"8\" fill=\"#22d3ee\" fillOpacity=\"0.08\" stroke=\"#22d3ee\" strokeOpacity=\"0.5\" strokeDasharray=\"5 4\" onClick={() => toSub(sub, k)} style={{ cursor: 'pointer' }} />; }))}\r\n        {tray.filter(k => SMALL[k] && centreOf(k)).map(k => { const [x, y] = centreOf(k), on = pick === k;\r\n          return <g key={k} onClick={e => { e.stopPropagation(); tapThing(k); }}>\r\n            <circle style={{ cursor: 'pointer' }} id={'thing-' + k} cx={x} cy={y} r=\"24\" fill={on ? '#334155' : 'transparent'} stroke={on ? '#22d3ee' : 'none'} strokeWidth=\"3\" />\r\n            <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"38\" style={{ pointerEvents: 'none' }}>{SMALL[k]}</text>\r\n          </g>; })}\r\n        {ringShown && !sentences.length && ring.map(k => { const c = centreOf(k); return c ? <circle key={'r' + k} cx={c[0]} cy={c[1]} r={BIG[k] ? 58 : 30} fill=\"none\" stroke=\"#fbbf24\" strokeWidth=\"3\" strokeDasharray=\"7 5\" style={{ pointerEvents: 'none' }} /> : null; })}\r\n        {WORD_H > 0 && WORDS.map((w, i) => { const x = (W - (5 * 116 + 4 * 10)) / 2 + i * 126, on = word === w;\r\n          return <g key={w} onClick={() => canSay && setWord(w)} opacity={canSay ? 1 : 0.35}>\r\n            <rect style={{ cursor: canSay ? 'pointer' : 'default' }} id={'word-' + w} x={x} y={WORD_Y} width=\"116\" height={WORD_H} rx=\"12\" fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />\r\n            <text x={x + 58} y={WORD_Y + WORD_H / 2 + 1} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"22\" fill=\"#e2e8f0\">{w}</text>\r\n          </g>; })}\r\n        <g id=\"tray\" onClick={toTray} style={{ cursor: pick && place[pick] ? 'pointer' : 'default' }}><rect x=\"20\" y={TRAY_Y} width={W - 40} height={TRAY_H} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" /></g>\r\n        {trayList.map((k, j) => { const on = pick === k, x = trayX(j);\r\n          return <g key={k} onClick={e => { e.stopPropagation(); tapThing(k); }}>\r\n            <rect style={{ cursor: 'pointer' }} id={'thing-' + k} x={x - 40} y={TRAY_Y + 8} width=\"80\" height=\"76\" rx=\"12\" fill={on ? '#334155' : '#0f172a'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />\r\n            {BIG[k] ? <g transform={`translate(${x - 50 * 0.6} ${TRAY_Y + 80 - FLOOR * 0.6}) scale(0.6)`} style={{ pointerEvents: 'none' }}>{drawBig(k, 0)}</g>\r\n              : <text x={x} y={TRAY_Y + 46} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"40\" style={{ pointerEvents: 'none' }}>{SMALL[k]}</text>}\r\n          </g>; })}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "tray": [
+     "bed",
+     "cat",
+     "ball"
+    ],
+    "ring": [
+     "cat",
+     "bed"
+    ]
+   },
+   "ask": "Put the cat near the bed. Then tap the word for how the ringed things sit.",
+   "goal": "The word tapped is how the cat sits by the bed in the child's own room.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-bed"
+    },
+    {
+     "do": "click",
+     "target": "#spot-2"
+    },
+    {
+     "do": "click",
+     "target": "#thing-cat"
+    },
+    {
+     "do": "click",
+     "target": "#on-bed"
+    },
+    {
+     "do": "click",
+     "target": "#thing-ball"
+    },
+    {
+     "do": "click",
+     "target": "#spot-4"
+    },
+    {
+     "do": "click",
+     "target": "#word-on"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-bed"
+    },
+    {
+     "do": "click",
+     "target": "#spot-2"
+    },
+    {
+     "do": "click",
+     "target": "#thing-cat"
+    },
+    {
+     "do": "click",
+     "target": "#spot-3"
+    },
+    {
+     "do": "click",
+     "target": "#thing-ball"
+    },
+    {
+     "do": "click",
+     "target": "#spot-4"
+    },
+    {
+     "do": "click",
+     "target": "#word-on"
+    }
+   ],
+   "scene": {
+    "room": "bed: in the tray; cat: in the tray; ball: in the tray",
+    "ringedThings": "not yet (place them first)",
+    "wordTapped": "none"
+   },
+   "proofScene": {
+    "room": "bed: on the floor, spot 3 of 6; cat: on the bed; ball: on the floor, spot 5 of 6",
+    "ringedThings": "cat, bed",
+    "wordTapped": "on"
+   },
+   "missScene": {
+    "room": "bed: on the floor, spot 3 of 6; cat: on the floor, spot 4 of 6; ball: on the floor, spot 5 of 6",
+    "ringedThings": "cat, bed",
+    "wordTapped": "on"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.9,
+    "reasons": [
+     "7 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "tray": [
+     "bed",
+     "box",
+     "cat",
+     "ball",
+     "teddy"
+    ],
+    "ring": [
+     "ball",
+     "box"
+    ]
+   },
+   "ask": "Put the ball near the box. Then tap the word for how the ringed things sit.",
+   "goal": "The word tapped is how the ball sits by the box in the child's own room.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-box"
+    },
+    {
+     "do": "click",
+     "target": "#spot-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-ball"
+    },
+    {
+     "do": "click",
+     "target": "#in-box"
+    },
+    {
+     "do": "click",
+     "target": "#thing-bed"
+    },
+    {
+     "do": "click",
+     "target": "#spot-2"
+    },
+    {
+     "do": "click",
+     "target": "#thing-teddy"
+    },
+    {
+     "do": "click",
+     "target": "#on-bed"
+    },
+    {
+     "do": "click",
+     "target": "#thing-cat"
+    },
+    {
+     "do": "click",
+     "target": "#spot-4"
+    },
+    {
+     "do": "click",
+     "target": "#word-in"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-box"
+    },
+    {
+     "do": "click",
+     "target": "#spot-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-ball"
+    },
+    {
+     "do": "click",
+     "target": "#in-box"
+    },
+    {
+     "do": "click",
+     "target": "#thing-bed"
+    },
+    {
+     "do": "click",
+     "target": "#spot-2"
+    },
+    {
+     "do": "click",
+     "target": "#thing-teddy"
+    },
+    {
+     "do": "click",
+     "target": "#on-bed"
+    },
+    {
+     "do": "click",
+     "target": "#thing-cat"
+    },
+    {
+     "do": "click",
+     "target": "#spot-4"
+    },
+    {
+     "do": "click",
+     "target": "#word-beside"
+    }
+   ],
+   "scene": {
+    "room": "bed: in the tray; box: in the tray; cat: in the tray; ball: in the tray; teddy: in the tray",
+    "ringedThings": "not yet (place them first)",
+    "wordTapped": "none"
+   },
+   "proofScene": {
+    "room": "bed: on the floor, spot 3 of 6; box: on the floor, spot 2 of 6; cat: on the floor, spot 5 of 6; ball: in the box; teddy: on the bed",
+    "ringedThings": "ball, box",
+    "wordTapped": "in"
+   },
+   "missScene": {
+    "room": "bed: on the floor, spot 3 of 6; box: on the floor, spot 2 of 6; cat: on the floor, spot 5 of 6; ball: in the box; teddy: on the bed",
+    "ringedThings": "ball, box",
+    "wordTapped": "beside"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.9,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "11 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "tray": [
+     "bed",
+     "box",
+     "cat",
+     "ball"
+    ],
+    "ring": [
+     "cat",
+     "bed",
+     "box"
+    ]
+   },
+   "ask": "Place the cat, bed and box. Tap the word for where the cat is with the bed and box.",
+   "goal": "The word tapped is how the cat sits with the bed and the box.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-bed"
+    },
+    {
+     "do": "click",
+     "target": "#spot-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-cat"
+    },
+    {
+     "do": "click",
+     "target": "#spot-2"
+    },
+    {
+     "do": "click",
+     "target": "#thing-box"
+    },
+    {
+     "do": "click",
+     "target": "#spot-3"
+    },
+    {
+     "do": "click",
+     "target": "#thing-ball"
+    },
+    {
+     "do": "click",
+     "target": "#spot-5"
+    },
+    {
+     "do": "click",
+     "target": "#word-between"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-bed"
+    },
+    {
+     "do": "click",
+     "target": "#spot-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-cat"
+    },
+    {
+     "do": "click",
+     "target": "#spot-2"
+    },
+    {
+     "do": "click",
+     "target": "#thing-box"
+    },
+    {
+     "do": "click",
+     "target": "#spot-3"
+    },
+    {
+     "do": "click",
+     "target": "#thing-ball"
+    },
+    {
+     "do": "click",
+     "target": "#spot-5"
+    },
+    {
+     "do": "click",
+     "target": "#word-beside"
+    }
+   ],
+   "scene": {
+    "room": "bed: in the tray; box: in the tray; cat: in the tray; ball: in the tray",
+    "ringedThings": "not yet (place them first)",
+    "wordTapped": "none"
+   },
+   "proofScene": {
+    "room": "bed: on the floor, spot 2 of 6; box: on the floor, spot 4 of 6; cat: on the floor, spot 3 of 6; ball: on the floor, spot 6 of 6",
+    "ringedThings": "cat, bed, box",
+    "wordTapped": "between"
+   },
+   "missScene": {
+    "room": "bed: on the floor, spot 2 of 6; box: on the floor, spot 4 of 6; cat: on the floor, spot 3 of 6; ball: on the floor, spot 6 of 6",
+    "ringedThings": "cat, bed, box",
+    "wordTapped": "beside"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.1,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "9 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "tray": [
+     "bed",
+     "cat",
+     "ball"
+    ],
+    "start": {
+     "bed": 1,
+     "cat": "on:bed",
+     "ball": 4
+    },
+    "sentences": [
+     {
+      "text": "The cat is under the bed.",
+      "a": "cat",
+      "rel": "under",
+      "b": "bed"
+     }
+    ]
+   },
+   "ask": "This sentence is not true of the room yet. Move one thing so it is.",
+   "goal": "The cat is under the bed.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-cat"
+    },
+    {
+     "do": "click",
+     "target": "#under-bed"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-cat"
+    },
+    {
+     "do": "click",
+     "target": "#spot-2"
+    }
+   ],
+   "scene": {
+    "room": "bed: on the floor, spot 2 of 6; cat: on the bed; ball: on the floor, spot 5 of 6",
+    "sentences": "The cat is under the bed."
+   },
+   "proofScene": {
+    "room": "bed: on the floor, spot 2 of 6; cat: under the bed; ball: on the floor, spot 5 of 6",
+    "sentences": "The cat is under the bed."
+   },
+   "missScene": {
+    "room": "bed: on the floor, spot 2 of 6; cat: on the floor, spot 3 of 6; ball: on the floor, spot 5 of 6",
+    "sentences": "The cat is under the bed."
+   },
+   "demand": {
+    "support": "partial",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.05,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the task runs backwards or is newly arranged +1.3",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "tray": [
+     "chair",
+     "box",
+     "teddy",
+     "ball"
+    ],
+    "start": {
+     "chair": 1,
+     "box": 4,
+     "teddy": "in:box",
+     "ball": 0
+    },
+    "sentences": [
+     {
+      "text": "The teddy is on the chair.",
+      "a": "teddy",
+      "rel": "on",
+      "b": "chair"
+     },
+     {
+      "text": "The ball is in the box.",
+      "a": "ball",
+      "rel": "in",
+      "b": "box"
+     }
+    ]
+   },
+   "ask": "Make both sentences true of the room.",
+   "goal": "The teddy is on the chair and the ball is in the box.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-teddy"
+    },
+    {
+     "do": "click",
+     "target": "#on-chair"
+    },
+    {
+     "do": "click",
+     "target": "#thing-ball"
+    },
+    {
+     "do": "click",
+     "target": "#in-box"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-teddy"
+    },
+    {
+     "do": "click",
+     "target": "#under-chair"
+    },
+    {
+     "do": "click",
+     "target": "#thing-ball"
+    },
+    {
+     "do": "click",
+     "target": "#in-box"
+    }
+   ],
+   "scene": {
+    "room": "chair: on the floor, spot 2 of 6; box: on the floor, spot 5 of 6; teddy: in the box; ball: on the floor, spot 1 of 6",
+    "sentences": "The teddy is on the chair. The ball is in the box."
+   },
+   "proofScene": {
+    "room": "chair: on the floor, spot 2 of 6; box: on the floor, spot 5 of 6; teddy: on the chair; ball: in the box",
+    "sentences": "The teddy is on the chair. The ball is in the box."
+   },
+   "missScene": {
+    "room": "chair: on the floor, spot 2 of 6; box: on the floor, spot 5 of 6; teddy: under the chair; ball: in the box",
+    "sentences": "The teddy is on the chair. The ball is in the box."
+   },
+   "demand": {
+    "support": "none",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.95,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the task runs backwards or is newly arranged +1.3",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  }
+ ]
+}

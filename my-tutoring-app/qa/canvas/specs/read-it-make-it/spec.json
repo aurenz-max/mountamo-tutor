@@ -1,0 +1,369 @@
+{
+  "id": "read-it-make-it",
+  "title": "Read It, Make It",
+  "request": {
+    "topic": "Read a decodable sentence and show what it says",
+    "grade": "kindergarten",
+    "objective": "Read a short decodable sentence and build it in a room, choosing between things whose names are spelled almost alike and placing them in, on or by as the small word says. (decodable sentence reading)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry read-it-make-it",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The relation is computed from where a thing is dropped: inside a tub or box is in, above a thing is on, on the floor just beside it is by.",
+    "Near-spelled decoys (cat, cap, bat, rat; mat and map) sit in the tray or the room, so a child who reads only part of a word builds the wrong thing.",
+    "Problem 5 puts the same dog in two sizes: only the describing word picks one.",
+    "Shown only: the tutor never reads the sentence, and the answer is a scene.",
+    "Eval 11-29: the pointer/grab cursor moved from each control's unnamed group onto its named shape, so the probes see the controls (they saw none) and random play and tap-all can reach them.",
+    "11-29 judge: the map is now an unfolded paper sheet 46 tall (three panels, fold lines, a road, a big red X) and the mat a 24-tall rug with fringe, so they no longer look like two rugs; each hit area is the whole drawn shape.",
+    "11-29 judge: the top 22 units of a box or tub face count as on (was 10); lower down is still in, so the in/on miss still fails.",
+    "11-29 judge: a light backing disc sits behind every tray and room thing, so the dark top hat reads on the dark room."
+  ],
+  "problems": [
+    {
+      "params": {
+        "text": "The cat is on the mat.",
+        "sentences": [
+          {
+            "thing": "cat",
+            "rel": "on",
+            "target": "mat"
+          }
+        ],
+        "targets": [
+          {
+            "k": "mat",
+            "kind": "flat",
+            "x": 250,
+            "w": 180,
+            "name": "mat"
+          }
+        ],
+        "things": [
+          {
+            "k": "bat",
+            "e": "🦇",
+            "name": "bat"
+          },
+          {
+            "k": "cat",
+            "e": "🐱",
+            "name": "cat"
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Read the sentence. Make it in the room.",
+      "goal": "The cat is on the mat; the bat stays in the tray.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-cat",
+          "to": "#tgt-mat"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-bat",
+          "to": "#tgt-mat"
+        }
+      ],
+      "missIs": "Puts the bat on the mat: reads the last part of cat and guesses the start."
+    },
+    {
+      "params": {
+        "text": "The cap is on the map.",
+        "sentences": [
+          {
+            "thing": "cap",
+            "rel": "on",
+            "target": "map"
+          }
+        ],
+        "targets": [
+          {
+            "k": "mat",
+            "kind": "flat",
+            "x": 80,
+            "w": 180,
+            "name": "mat"
+          },
+          {
+            "k": "map",
+            "kind": "flat",
+            "x": 420,
+            "w": 180,
+            "name": "map"
+          }
+        ],
+        "things": [
+          {
+            "k": "cat",
+            "e": "🐱",
+            "name": "cat"
+          },
+          {
+            "k": "cap",
+            "e": "🧢",
+            "name": "cap"
+          },
+          {
+            "k": "bat",
+            "e": "🦇",
+            "name": "bat"
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Read the sentence carefully. Make it in the room.",
+      "goal": "The cap is on the map; the cat and the bat stay in the tray.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-cap",
+          "to": "#tgt-map"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-cat",
+          "to": "#tgt-mat"
+        }
+      ],
+      "missIs": "Puts the cat on the mat: reads the first two letters of each word and guesses the rest."
+    },
+    {
+      "params": {
+        "text": "The pig is in the tub.",
+        "sentences": [
+          {
+            "thing": "pig",
+            "rel": "in",
+            "target": "tub"
+          }
+        ],
+        "targets": [
+          {
+            "k": "tub",
+            "kind": "box",
+            "x": 240,
+            "w": 200,
+            "name": "tub"
+          }
+        ],
+        "things": [
+          {
+            "k": "dog",
+            "e": "🐶",
+            "name": "dog"
+          },
+          {
+            "k": "pig",
+            "e": "🐷",
+            "name": "pig"
+          },
+          {
+            "k": "cat",
+            "e": "🐱",
+            "name": "cat"
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Read the sentence. Show it in the room.",
+      "goal": "The pig is in the tub; the dog and the cat stay in the tray.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-pig",
+          "to": "#tgt-tub"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-pig",
+          "to": "#tgt-tub",
+          "oy": -70
+        }
+      ],
+      "missIs": "Puts the pig on the tub: reads pig and tub and skips the small word in."
+    },
+    {
+      "params": {
+        "text": "The hat is on the box. The rat is by the tub.",
+        "sentences": [
+          {
+            "thing": "hat",
+            "rel": "on",
+            "target": "box"
+          },
+          {
+            "thing": "rat",
+            "rel": "by",
+            "target": "tub"
+          }
+        ],
+        "targets": [
+          {
+            "k": "box",
+            "kind": "box",
+            "x": 90,
+            "w": 150,
+            "name": "box"
+          },
+          {
+            "k": "tub",
+            "kind": "box",
+            "x": 390,
+            "w": 180,
+            "name": "tub"
+          }
+        ],
+        "things": [
+          {
+            "k": "hat",
+            "e": "🎩",
+            "name": "hat"
+          },
+          {
+            "k": "cat",
+            "e": "🐱",
+            "name": "cat"
+          },
+          {
+            "k": "rat",
+            "e": "🐀",
+            "name": "rat"
+          },
+          {
+            "k": "bat",
+            "e": "🦇",
+            "name": "bat"
+          }
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Read both sentences. Make the room match them.",
+      "goal": "The hat is on the box and the rat is beside the tub; the cat and the bat stay in the tray.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-hat",
+          "to": "#tgt-box",
+          "oy": -70
+        },
+        {
+          "do": "drag",
+          "target": "#thing-rat",
+          "to": "#tgt-tub",
+          "ox": 140
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-hat",
+          "to": "#tgt-box"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-rat",
+          "to": "#tgt-tub",
+          "ox": 140
+        }
+      ],
+      "missIs": "Puts the hat in the box: reads the things and guesses where they go."
+    },
+    {
+      "params": {
+        "text": "The big dog is by the box.",
+        "sentences": [
+          {
+            "thing": "bigdog",
+            "rel": "by",
+            "target": "box"
+          }
+        ],
+        "targets": [
+          {
+            "k": "box",
+            "kind": "box",
+            "x": 250,
+            "w": 160,
+            "name": "box"
+          }
+        ],
+        "things": [
+          {
+            "k": "smalldog",
+            "e": "🐕",
+            "name": "small dog",
+            "size": 0.7
+          },
+          {
+            "k": "pig",
+            "e": "🐷",
+            "name": "pig"
+          },
+          {
+            "k": "bigdog",
+            "e": "🐕",
+            "name": "big dog",
+            "size": 1.3
+          }
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Read the sentence. Make it in the room.",
+      "goal": "The big dog is beside the box; the small dog and the pig stay in the tray.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-bigdog",
+          "to": "#tgt-box",
+          "ox": 130
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-smalldog",
+          "to": "#tgt-box",
+          "ox": 130
+        }
+      ],
+      "missIs": "Puts the small dog by the box: reads dog and skips the describing word big."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build",
+      "place"
+    ],
+    "mechanism": "every word of the sentence counts",
+    "summary": "The learner reads a short decodable sentence (The cap is on the map.) and builds it in a room, choosing between things whose names are spelled almost alike and placing them in, on or by as the small word says, which shows reading a sentence for meaning."
+  }
+}

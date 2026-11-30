@@ -1,0 +1,452 @@
+{
+  "id": "tell-about-my-room",
+  "title": "Tell About My Room",
+  "request": {
+    "topic": "Position words: in, on, under, beside, between",
+    "grade": "kindergarten",
+    "objective": "Furnish a room and name how two of its things sit with a position word, then move things until sentences about the room are true. (LA004-05-E)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry tell-about-my-room",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The room is the child's own: the word is checked against how the ringed things sit in what the child built, so no two children need the same word.",
+    "Places to put a small thing (on top, under, inside) show only while a small thing is picked.",
+    "The word cards stay dim until the ringed things are placed.",
+    "Shown only: the hopper entry said the word could be said, but the right word depends on what the child builds, and a spoken key must be fixed when the problem opens.",
+    "Eval 11-29: the pointer/grab cursor moved from each control's unnamed group onto its named shape, so the probes see the controls (they saw none) and random play and tap-all can reach them; drop places show a pointer only while a thing is picked up.",
+    "Eval 11-29: p1-p3 asked for things anywhere, so the ringed things could sit apart with no true word; the asks now say near, and the words light only once the ringed things touch.",
+    "Eval 11-29: p1-p3 asks cut to 16-17 words; the tray shows the other things to place.",
+    "11-29 judge: the word cards light once the ringed things are placed, whatever their relation (they lit only when a word was true, so in p3 the lit row gave away between); a word that is not true is a wrong try at Check.",
+    "11-29 judge: p3 ask is about all three things (where the cat is with the bed and box), 18 words, not saying how.",
+    "11-29 judge: while a thing is picked up, the free floor spots show faint dashed outlines, as the on/under/in places already do."
+  ],
+  "problems": [
+    {
+      "params": {
+        "tray": [
+          "bed",
+          "cat",
+          "ball"
+        ],
+        "ring": [
+          "cat",
+          "bed"
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Put the cat near the bed. Then tap the word for how the ringed things sit.",
+      "goal": "The word tapped is how the cat sits by the bed in the child's own room.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-bed"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2"
+        },
+        {
+          "do": "click",
+          "target": "#thing-cat"
+        },
+        {
+          "do": "click",
+          "target": "#on-bed"
+        },
+        {
+          "do": "click",
+          "target": "#thing-ball"
+        },
+        {
+          "do": "click",
+          "target": "#spot-4"
+        },
+        {
+          "do": "click",
+          "target": "#word-on"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-bed"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2"
+        },
+        {
+          "do": "click",
+          "target": "#thing-cat"
+        },
+        {
+          "do": "click",
+          "target": "#spot-3"
+        },
+        {
+          "do": "click",
+          "target": "#thing-ball"
+        },
+        {
+          "do": "click",
+          "target": "#spot-4"
+        },
+        {
+          "do": "click",
+          "target": "#word-on"
+        }
+      ],
+      "missIs": "Puts the cat beside the bed and taps on: names where cats usually lie, not how they sit in this room."
+    },
+    {
+      "params": {
+        "tray": [
+          "bed",
+          "box",
+          "cat",
+          "ball",
+          "teddy"
+        ],
+        "ring": [
+          "ball",
+          "box"
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Put the ball near the box. Then tap the word for how the ringed things sit.",
+      "goal": "The word tapped is how the ball sits by the box in the child's own room.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-box"
+        },
+        {
+          "do": "click",
+          "target": "#spot-1"
+        },
+        {
+          "do": "click",
+          "target": "#thing-ball"
+        },
+        {
+          "do": "click",
+          "target": "#in-box"
+        },
+        {
+          "do": "click",
+          "target": "#thing-bed"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2"
+        },
+        {
+          "do": "click",
+          "target": "#thing-teddy"
+        },
+        {
+          "do": "click",
+          "target": "#on-bed"
+        },
+        {
+          "do": "click",
+          "target": "#thing-cat"
+        },
+        {
+          "do": "click",
+          "target": "#spot-4"
+        },
+        {
+          "do": "click",
+          "target": "#word-in"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-box"
+        },
+        {
+          "do": "click",
+          "target": "#spot-1"
+        },
+        {
+          "do": "click",
+          "target": "#thing-ball"
+        },
+        {
+          "do": "click",
+          "target": "#in-box"
+        },
+        {
+          "do": "click",
+          "target": "#thing-bed"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2"
+        },
+        {
+          "do": "click",
+          "target": "#thing-teddy"
+        },
+        {
+          "do": "click",
+          "target": "#on-bed"
+        },
+        {
+          "do": "click",
+          "target": "#thing-cat"
+        },
+        {
+          "do": "click",
+          "target": "#spot-4"
+        },
+        {
+          "do": "click",
+          "target": "#word-beside"
+        }
+      ],
+      "missIs": "Taps beside: tells how the box sits by the bed, a thing the ring is not about."
+    },
+    {
+      "params": {
+        "tray": [
+          "bed",
+          "box",
+          "cat",
+          "ball"
+        ],
+        "ring": [
+          "cat",
+          "bed",
+          "box"
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Place the cat, bed and box. Tap the word for where the cat is with the bed and box.",
+      "goal": "The word tapped is how the cat sits with the bed and the box.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-bed"
+        },
+        {
+          "do": "click",
+          "target": "#spot-1"
+        },
+        {
+          "do": "click",
+          "target": "#thing-cat"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2"
+        },
+        {
+          "do": "click",
+          "target": "#thing-box"
+        },
+        {
+          "do": "click",
+          "target": "#spot-3"
+        },
+        {
+          "do": "click",
+          "target": "#thing-ball"
+        },
+        {
+          "do": "click",
+          "target": "#spot-5"
+        },
+        {
+          "do": "click",
+          "target": "#word-between"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-bed"
+        },
+        {
+          "do": "click",
+          "target": "#spot-1"
+        },
+        {
+          "do": "click",
+          "target": "#thing-cat"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2"
+        },
+        {
+          "do": "click",
+          "target": "#thing-box"
+        },
+        {
+          "do": "click",
+          "target": "#spot-3"
+        },
+        {
+          "do": "click",
+          "target": "#thing-ball"
+        },
+        {
+          "do": "click",
+          "target": "#spot-5"
+        },
+        {
+          "do": "click",
+          "target": "#word-beside"
+        }
+      ],
+      "missIs": "Taps beside: true of the cat and one thing, but the ring is on three, and the cat has one on each side."
+    },
+    {
+      "params": {
+        "tray": [
+          "bed",
+          "cat",
+          "ball"
+        ],
+        "start": {
+          "bed": 1,
+          "cat": "on:bed",
+          "ball": 4
+        },
+        "sentences": [
+          {
+            "text": "The cat is under the bed.",
+            "a": "cat",
+            "rel": "under",
+            "b": "bed"
+          }
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "reversed"
+      },
+      "ask": "This sentence is not true of the room yet. Move one thing so it is.",
+      "goal": "The cat is under the bed.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-cat"
+        },
+        {
+          "do": "click",
+          "target": "#under-bed"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-cat"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2"
+        }
+      ],
+      "missIs": "Moves the cat beside the bed: moves it, but not to the place the small word says."
+    },
+    {
+      "params": {
+        "tray": [
+          "chair",
+          "box",
+          "teddy",
+          "ball"
+        ],
+        "start": {
+          "chair": 1,
+          "box": 4,
+          "teddy": "in:box",
+          "ball": 0
+        },
+        "sentences": [
+          {
+            "text": "The teddy is on the chair.",
+            "a": "teddy",
+            "rel": "on",
+            "b": "chair"
+          },
+          {
+            "text": "The ball is in the box.",
+            "a": "ball",
+            "rel": "in",
+            "b": "box"
+          }
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "reversed"
+      },
+      "ask": "Make both sentences true of the room.",
+      "goal": "The teddy is on the chair and the ball is in the box.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-teddy"
+        },
+        {
+          "do": "click",
+          "target": "#on-chair"
+        },
+        {
+          "do": "click",
+          "target": "#thing-ball"
+        },
+        {
+          "do": "click",
+          "target": "#in-box"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-teddy"
+        },
+        {
+          "do": "click",
+          "target": "#under-chair"
+        },
+        {
+          "do": "click",
+          "target": "#thing-ball"
+        },
+        {
+          "do": "click",
+          "target": "#in-box"
+        }
+      ],
+      "missIs": "Puts the teddy under the chair: makes the ball sentence true and mixes up on and under in the other."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place",
+      "choose"
+    ],
+    "mechanism": "a position word must be true",
+    "summary": "The learner furnishes a room and taps the position word (in, on, under, beside, between) for how two ringed things sit in it, then moves things until printed sentences about the room are true, which shows understanding and using position words."
+  }
+}

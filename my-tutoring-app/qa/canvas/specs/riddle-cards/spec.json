@@ -1,0 +1,581 @@
+{
+  "id": "riddle-cards",
+  "title": "Who Am I?",
+  "request": {
+    "topic": "Riddles: use every clue to work out what is described",
+    "grade": "kindergarten",
+    "objective": "Hear riddle clues one at a time and turn over the picture cards each clue rules out until one card fits every clue, then say what it is. (LA005-02-I)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry riddle-cards",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Clues come one at a time behind a next clue button, which shows only while clues are left; the goal needs every clue read.",
+    "Said or shown: the answer word is reported, with the card the first clue alone suggests as the misrule.",
+    "Problem 3 opens with a clue that rules out nothing; problem 4 gives clues about use and weather, not looks.",
+    "The goal is the end state (every clue read, one card standing and it is the answer), not a flip log: a child who turns a card back up has fixed it.",
+    "Eval 11-29: a turned-over card keeps a faint picture under its cross, so a child who turned the wrong card can find it and turn it back.",
+    "11-29 judge: problem 1 clues reordered to green, pond, jump and the car swapped for a turtle (green, lives in a pond, does not jump), so every clue rules out a card still face up; proof turns the turtle after clue 3.",
+    "11-29 judge: problem 4 clue 3 reads 'I keep your feet dry when it rains.'",
+    "11-29 judge: the next clue button carries an arrow icon beside its word.",
+    "11-29 judge: the scene carries the newest clue as its own key (newClue) so the tutor can read it out."
+  ],
+  "problems": [
+    {
+      "params": {
+        "cards": [
+          {
+            "k": "frog",
+            "e": "🐸",
+            "name": "frog"
+          },
+          {
+            "k": "sun",
+            "e": "☀️",
+            "name": "sun"
+          },
+          {
+            "k": "fish",
+            "e": "🐟",
+            "name": "fish"
+          },
+          {
+            "k": "leaf",
+            "e": "🍃",
+            "name": "leaf"
+          },
+          {
+            "k": "turtle",
+            "e": "🐢",
+            "name": "turtle"
+          },
+          {
+            "k": "bird",
+            "e": "🐦",
+            "name": "bird"
+          },
+          {
+            "k": "apple",
+            "e": "🍎",
+            "name": "apple"
+          },
+          {
+            "k": "kangaroo",
+            "e": "🦘",
+            "name": "kangaroo"
+          }
+        ],
+        "clues": [
+          "I am green.",
+          "I live in a pond.",
+          "I can jump."
+        ],
+        "answer": "frog",
+        "first": "leaf"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Who am I? Listen to each clue and turn over every card it rules out.",
+      "goal": "All three clues read; only the frog is face up.",
+      "missIs": "Keeps the leaf after \"I am green\" and turns the frog over: picks the first card the first clue fits and stops listening.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-sun"
+        },
+        {
+          "do": "click",
+          "target": "#card-fish"
+        },
+        {
+          "do": "click",
+          "target": "#card-bird"
+        },
+        {
+          "do": "click",
+          "target": "#card-apple"
+        },
+        {
+          "do": "click",
+          "target": "#card-kangaroo"
+        },
+        {
+          "do": "click",
+          "target": "#next"
+        },
+        {
+          "do": "click",
+          "target": "#card-leaf"
+        },
+        {
+          "do": "click",
+          "target": "#next"
+        },
+        {
+          "do": "click",
+          "target": "#card-turtle"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-sun"
+        },
+        {
+          "do": "click",
+          "target": "#card-fish"
+        },
+        {
+          "do": "click",
+          "target": "#card-bird"
+        },
+        {
+          "do": "click",
+          "target": "#card-apple"
+        },
+        {
+          "do": "click",
+          "target": "#card-kangaroo"
+        },
+        {
+          "do": "click",
+          "target": "#card-frog"
+        },
+        {
+          "do": "click",
+          "target": "#next"
+        },
+        {
+          "do": "click",
+          "target": "#card-turtle"
+        },
+        {
+          "do": "click",
+          "target": "#next"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          {
+            "k": "sun",
+            "e": "☀️",
+            "name": "sun"
+          },
+          {
+            "k": "car",
+            "e": "🚗",
+            "name": "car"
+          },
+          {
+            "k": "banana",
+            "e": "🍌",
+            "name": "banana"
+          },
+          {
+            "k": "lemon",
+            "e": "🍋",
+            "name": "lemon"
+          },
+          {
+            "k": "frog",
+            "e": "🐸",
+            "name": "frog"
+          },
+          {
+            "k": "chick",
+            "e": "🐤",
+            "name": "chick"
+          },
+          {
+            "k": "corn",
+            "e": "🌽",
+            "name": "corn"
+          },
+          {
+            "k": "star",
+            "e": "⭐",
+            "name": "star"
+          }
+        ],
+        "clues": [
+          "I am yellow.",
+          "I am long.",
+          "Monkeys eat me."
+        ],
+        "answer": "banana",
+        "first": "sun"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Who am I? Turn over every card each clue rules out.",
+      "goal": "All three clues read; only the banana is face up.",
+      "missIs": "Keeps the sun after \"I am yellow\" and turns everything else over, so later clues have nothing left to rule out.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-car"
+        },
+        {
+          "do": "click",
+          "target": "#card-frog"
+        },
+        {
+          "do": "click",
+          "target": "#next"
+        },
+        {
+          "do": "click",
+          "target": "#card-sun"
+        },
+        {
+          "do": "click",
+          "target": "#card-lemon"
+        },
+        {
+          "do": "click",
+          "target": "#card-chick"
+        },
+        {
+          "do": "click",
+          "target": "#card-star"
+        },
+        {
+          "do": "click",
+          "target": "#next"
+        },
+        {
+          "do": "click",
+          "target": "#card-corn"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-car"
+        },
+        {
+          "do": "click",
+          "target": "#card-frog"
+        },
+        {
+          "do": "click",
+          "target": "#card-banana"
+        },
+        {
+          "do": "click",
+          "target": "#card-lemon"
+        },
+        {
+          "do": "click",
+          "target": "#card-chick"
+        },
+        {
+          "do": "click",
+          "target": "#card-corn"
+        },
+        {
+          "do": "click",
+          "target": "#card-star"
+        },
+        {
+          "do": "click",
+          "target": "#next"
+        },
+        {
+          "do": "click",
+          "target": "#next"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          {
+            "k": "dog",
+            "e": "🐶",
+            "name": "dog"
+          },
+          {
+            "k": "chicken",
+            "e": "🐔",
+            "name": "chicken"
+          },
+          {
+            "k": "cow",
+            "e": "🐄",
+            "name": "cow"
+          },
+          {
+            "k": "fish",
+            "e": "🐟",
+            "name": "fish"
+          },
+          {
+            "k": "pig",
+            "e": "🐷",
+            "name": "pig"
+          },
+          {
+            "k": "duck",
+            "e": "🦆",
+            "name": "duck"
+          },
+          {
+            "k": "snake",
+            "e": "🐍",
+            "name": "snake"
+          },
+          {
+            "k": "cat",
+            "e": "🐱",
+            "name": "cat"
+          }
+        ],
+        "clues": [
+          "You can see me.",
+          "I have four legs.",
+          "I say moo."
+        ],
+        "answer": "cow",
+        "first": "dog",
+        "because": "kept the first card with four legs and stopped listening"
+      },
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "ask": "Who am I? Turn over only the cards a clue rules out.",
+      "goal": "All three clues read; only the cow is face up.",
+      "missIs": "Turns cards over after \"You can see me\", a clue that rules out nothing, then keeps the dog at \"four legs\" and stops listening.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#next"
+        },
+        {
+          "do": "click",
+          "target": "#card-chicken"
+        },
+        {
+          "do": "click",
+          "target": "#card-fish"
+        },
+        {
+          "do": "click",
+          "target": "#card-duck"
+        },
+        {
+          "do": "click",
+          "target": "#card-snake"
+        },
+        {
+          "do": "click",
+          "target": "#next"
+        },
+        {
+          "do": "click",
+          "target": "#card-dog"
+        },
+        {
+          "do": "click",
+          "target": "#card-pig"
+        },
+        {
+          "do": "click",
+          "target": "#card-cat"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-fish"
+        },
+        {
+          "do": "click",
+          "target": "#card-snake"
+        },
+        {
+          "do": "click",
+          "target": "#next"
+        },
+        {
+          "do": "click",
+          "target": "#card-chicken"
+        },
+        {
+          "do": "click",
+          "target": "#card-duck"
+        },
+        {
+          "do": "click",
+          "target": "#card-cow"
+        },
+        {
+          "do": "click",
+          "target": "#card-pig"
+        },
+        {
+          "do": "click",
+          "target": "#card-cat"
+        },
+        {
+          "do": "click",
+          "target": "#next"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          {
+            "k": "cap",
+            "e": "🧢",
+            "name": "cap"
+          },
+          {
+            "k": "umbrella",
+            "e": "☂️",
+            "name": "umbrella"
+          },
+          {
+            "k": "sock",
+            "e": "🧦",
+            "name": "sock"
+          },
+          {
+            "k": "boots",
+            "e": "👢",
+            "name": "boots"
+          },
+          {
+            "k": "cup",
+            "e": "🥤",
+            "name": "cup"
+          },
+          {
+            "k": "mitten",
+            "e": "🧤",
+            "name": "mitten"
+          },
+          {
+            "k": "sneaker",
+            "e": "👟",
+            "name": "sneaker"
+          },
+          {
+            "k": "ball",
+            "e": "⚽",
+            "name": "ball"
+          }
+        ],
+        "clues": [
+          "You wear me.",
+          "You wear me on your feet.",
+          "I keep your feet dry when it rains."
+        ],
+        "answer": "boots",
+        "first": "cap"
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "Who am I? The clues tell what I am for. Turn over every card a clue rules out.",
+      "goal": "All three clues read; only the boots are face up.",
+      "missIs": "Keeps the umbrella when it rains and turns the boots over: hears \"rains\" and forgets that every clue is about something you wear.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-umbrella"
+        },
+        {
+          "do": "click",
+          "target": "#card-cup"
+        },
+        {
+          "do": "click",
+          "target": "#card-ball"
+        },
+        {
+          "do": "click",
+          "target": "#next"
+        },
+        {
+          "do": "click",
+          "target": "#card-cap"
+        },
+        {
+          "do": "click",
+          "target": "#card-mitten"
+        },
+        {
+          "do": "click",
+          "target": "#next"
+        },
+        {
+          "do": "click",
+          "target": "#card-sock"
+        },
+        {
+          "do": "click",
+          "target": "#card-sneaker"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-cup"
+        },
+        {
+          "do": "click",
+          "target": "#card-ball"
+        },
+        {
+          "do": "click",
+          "target": "#next"
+        },
+        {
+          "do": "click",
+          "target": "#card-cap"
+        },
+        {
+          "do": "click",
+          "target": "#card-mitten"
+        },
+        {
+          "do": "click",
+          "target": "#next"
+        },
+        {
+          "do": "click",
+          "target": "#card-sock"
+        },
+        {
+          "do": "click",
+          "target": "#card-sneaker"
+        },
+        {
+          "do": "click",
+          "target": "#card-boots"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "each clue rules things out",
+    "summary": "The learner hears riddle clues one at a time and turns over every picture card a clue rules out until one card fits every clue, then says what it is, which shows using describing and use clues to identify a word."
+  }
+}

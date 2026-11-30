@@ -1,0 +1,298 @@
+{
+  "id": "mountain-pass",
+  "title": "Over the Mountain",
+  "request": {
+    "topic": "Hauling a heavy train a long way over a mountain",
+    "grade": "grade 1",
+    "objective": "A heavier load needs a bigger pull: add engines until the train can climb the mountain, find that empty cars need less pull than full ones and a steeper hill needs more, and fill a train to what its engines can pull."
+  },
+  "from": "user request 2026-11-29 (a train set for the user's son): hauling long distance",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call).",
+    "Go is a test in the picture: a train with enough pull climbs the pass and rolls to the city, a train without it slows, spins its wheels and slides back. Check judges the engines coupled, Go pressed or not.",
+    "The goal is exactly enough engines (no extra), so dragging every engine on is not a way through.",
+    "Problems: full cars (one engine on, too few), empty cars (lighter), full and empty mixed, a steeper mountain, then the reverse: engines fixed, the child loads the cars.",
+    "Every problem is said or shown: the answer is a count, with misrules for one engine per car, empty cars weighing nothing or as much as full ones, and forgetting the steeper hill.",
+    "Probe heal: problem 1 starts with no engine and needs two (random drags met the old one-drag goal 4 times in 8).",
+    "Probe heal: problem 2 starts with two engines on the empties, so the child takes one off (random drags met the old one-drag goal 4 times in 8).",
+    "Probe heal: the mixed full-and-empty train moved to the steep mountain after the steep problem (needs three engines; random drags met the old two-engine goal 4 times in 8). Cars drawn at 0.37 so a ten-car train fits on screen.",
+    "Judge heal: a failed run stays stopped on the slope after its wheels spin, so the stall can be seen; the add-cars problem's caption is about cars; the city is drawn beside where a good run stops; the siding shows the eight cars there are, one fewer for each coupled.",
+    "Blind round 2: problem 4 was too hard at grade 1 (it needed how heavy an empty car is). Now two full cars fill one engine's pull, so the empties plainly need a second engine; it starts with three engines and the child takes the extra off."
+  ],
+  "problems": [
+    {
+      "params": {
+        "full": 6,
+        "empty": 0,
+        "engines": 0,
+        "pull": 3,
+        "steep": false,
+        "spare": 4
+      },
+      "ask": "One engine can pull three full coal cars up this mountain. How many engines does this train need? Hook them on, with no extra engine.",
+      "goal": "Two engines: six full cars are twice what one engine can pull.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#spare-0",
+          "to": "#train-zone"
+        },
+        {
+          "do": "drag",
+          "target": "#spare-0",
+          "to": "#train-zone"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 2600,
+          "shot": "climbing"
+        },
+        {
+          "do": "wait",
+          "ms": 3600,
+          "shot": "in-the-city"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#spare-0",
+          "to": "#train-zone"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 2500,
+          "shot": "stalled"
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ]
+    },
+    {
+      "params": {
+        "full": 0,
+        "empty": 6,
+        "engines": 2,
+        "pull": 3,
+        "steep": false,
+        "spare": 2
+      },
+      "ask": "The coal is gone and two engines are taking the empty cars back over the mountain. How many engines do they really need? Make it just that many.",
+      "goal": "One engine: an empty car is a third as heavy as a full one, so six empties weigh less than three full cars.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#engine-0",
+          "to": "#spare-0"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 6500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 6500
+        }
+      ]
+    },
+    {
+      "params": {
+        "full": 5,
+        "empty": 0,
+        "engines": 0,
+        "pull": 2,
+        "steep": true,
+        "spare": 4
+      },
+      "ask": "This mountain is steeper: one engine can pull only two full cars up it. How many engines does this train need? Hook them on, with no extra engine.",
+      "goal": "Three engines: two engines pull only four full cars up the steep hill, and there are five.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#spare-0",
+          "to": "#train-zone"
+        },
+        {
+          "do": "drag",
+          "target": "#spare-0",
+          "to": "#train-zone"
+        },
+        {
+          "do": "drag",
+          "target": "#spare-0",
+          "to": "#train-zone"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 7000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#spare-0",
+          "to": "#train-zone"
+        },
+        {
+          "do": "drag",
+          "target": "#spare-0",
+          "to": "#train-zone"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 5000
+        }
+      ]
+    },
+    {
+      "params": {
+        "full": 2,
+        "empty": 2,
+        "engines": 3,
+        "pull": 2,
+        "steep": true,
+        "spare": 1
+      },
+      "ask": "On the steep mountain, one engine can pull just a pair of full cars. This train has a pair of full cars and some empty ones. How many engines does it really need?",
+      "goal": "Two engines: two full cars are all one engine can pull up the steep hill, so the empty cars need a second engine, and a third is extra.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#engine-0",
+          "to": "#spare-0"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 7000
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 6000
+        }
+      ]
+    },
+    {
+      "params": {
+        "full": 0,
+        "empty": 0,
+        "engines": 2,
+        "pull": 3,
+        "steep": false,
+        "spare": 0,
+        "addCars": true
+      },
+      "ask": "Two engines are ready, and one engine can pull three full cars up this mountain. How many full coal cars can the train take over? Hook them on.",
+      "goal": "Six full cars: each engine pulls three.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#siding",
+          "to": "#train-zone"
+        },
+        {
+          "do": "drag",
+          "target": "#siding",
+          "to": "#train-zone"
+        },
+        {
+          "do": "drag",
+          "target": "#siding",
+          "to": "#train-zone"
+        },
+        {
+          "do": "drag",
+          "target": "#siding",
+          "to": "#train-zone"
+        },
+        {
+          "do": "drag",
+          "target": "#siding",
+          "to": "#train-zone"
+        },
+        {
+          "do": "drag",
+          "target": "#siding",
+          "to": "#train-zone",
+          "shot": "six-cars"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 7000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#siding",
+          "to": "#train-zone"
+        },
+        {
+          "do": "drag",
+          "target": "#siding",
+          "to": "#train-zone"
+        },
+        {
+          "do": "drag",
+          "target": "#siding",
+          "to": "#train-zone"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "1",
+      "2"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "predict"
+    ],
+    "mechanism": "a heavier load needs a bigger pull",
+    "summary": "The learner couples locomotives onto a coal train until it has just enough pull to climb a mountain, then sees that empty cars need less pull than full ones, a steeper mountain needs more, and loads a train to what two engines can pull, which shows that a bigger pull is needed to move a heavier load up a slope."
+  }
+}

@@ -1,0 +1,862 @@
+{
+  "id": "letter-post",
+  "title": "Letter Post",
+  "request": {
+    "topic": "Letter sounds: the first sound of a word and the letter that makes it",
+    "grade": "kindergarten",
+    "objective": "Post picture parcels into mailboxes by the letter that makes each word's first sound, keeping the pictures that start with a letter's name instead of its sound out of the boxes. (letter-sound groups 1-4, LA001-03-B)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry letter-post",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Pictures are emoji with one common name; parcels carry no word, so the child must say each name to themselves.",
+    "Each problem past the first holds pictures that start with a letter's name (seal for c, eagle for e, unicorn for u, whale for y): only the basket takes them.",
+    "Problem 5 mixes big and small letters and puts b and d side by side.",
+    "Shown only: the answer is a sort.",
+    "Eval 11-29: the pointer/grab cursor moved from each control's unnamed group onto its named shape, so the probes see the controls (they saw none) and random play and tap-all can reach them; drop places show a pointer only while a thing is picked up.",
+    "Eval 11-29: asks for p2-p5 cut from 22 words to 15-17 (the K budget is 18).",
+    "Eval 11-29: p2 and p3 sent eagle, unicorn and ocean to the basket, but e, u and o do make their long sounds (RF.K.3b), so a right answer was marked wrong. p2 swaps eagle for fish; p3 becomes short u and o against apple and egg (the short-vowel mix-up).",
+    "11-29 judge: p3 dropped ox (the bull reads as cow) and otter (reads as beaver) for underwear (u) and olive (o), so u and o get two pictures each that a 5-year-old names.",
+    "11-29 judge: p3 miss is now olive in u (the o/u short-vowel mix-up); apple and egg stay as basket decoys.",
+    "11-29 judge: p5 uses small b beside small d (a capital B removed the b/d mirror confusion the miss names); capital P keeps the case change.",
+    "11-29 judge: 5 or more parcels in one box or the basket shrink to 3 across so they stay inside it instead of spilling onto the sack.",
+    "11-29 judge: p4 keeps yo-yo and yarn: no emoji for another y word (yak, yogurt, yolk) names reliably."
+  ],
+  "problems": [
+    {
+      "params": {
+        "boxes": [
+          "s",
+          "a",
+          "t"
+        ],
+        "parcels": [
+          {
+            "k": "sun",
+            "e": "☀️",
+            "name": "sun"
+          },
+          {
+            "k": "ant",
+            "e": "🐜",
+            "name": "ant"
+          },
+          {
+            "k": "tent",
+            "e": "⛺",
+            "name": "tent"
+          },
+          {
+            "k": "sock",
+            "e": "🧦",
+            "name": "sock"
+          },
+          {
+            "k": "apple",
+            "e": "🍎",
+            "name": "apple"
+          },
+          {
+            "k": "tiger",
+            "e": "🐯",
+            "name": "tiger"
+          }
+        ],
+        "goes": {
+          "sun": "s",
+          "ant": "a",
+          "tent": "t",
+          "sock": "s",
+          "apple": "a",
+          "tiger": "t"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
+      "goal": "sun and sock in s, ant and apple in a, tent and tiger in t.",
+      "missIs": "Posts ant in t: goes by the last sound of the word, not the first.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parcel-sun"
+        },
+        {
+          "do": "click",
+          "target": "#box-s"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-ant"
+        },
+        {
+          "do": "click",
+          "target": "#box-a"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-tent"
+        },
+        {
+          "do": "click",
+          "target": "#box-t"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-sock"
+        },
+        {
+          "do": "click",
+          "target": "#box-s"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-apple"
+        },
+        {
+          "do": "click",
+          "target": "#box-a"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-tiger"
+        },
+        {
+          "do": "click",
+          "target": "#box-t"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parcel-sun"
+        },
+        {
+          "do": "click",
+          "target": "#box-s"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-ant"
+        },
+        {
+          "do": "click",
+          "target": "#box-t"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-tent"
+        },
+        {
+          "do": "click",
+          "target": "#box-t"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-sock"
+        },
+        {
+          "do": "click",
+          "target": "#box-s"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-apple"
+        },
+        {
+          "do": "click",
+          "target": "#box-a"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-tiger"
+        },
+        {
+          "do": "click",
+          "target": "#box-t"
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          "c",
+          "e",
+          "m"
+        ],
+        "parcels": [
+          {
+            "k": "cat",
+            "e": "🐱",
+            "name": "cat"
+          },
+          {
+            "k": "seal",
+            "e": "🦭",
+            "name": "seal"
+          },
+          {
+            "k": "egg",
+            "e": "🥚",
+            "name": "egg"
+          },
+          {
+            "k": "moon",
+            "e": "🌙",
+            "name": "moon"
+          },
+          {
+            "k": "fish",
+            "e": "🐟",
+            "name": "fish"
+          },
+          {
+            "k": "cake",
+            "e": "🎂",
+            "name": "cake"
+          },
+          {
+            "k": "elephant",
+            "e": "🐘",
+            "name": "elephant"
+          },
+          {
+            "k": "mouse",
+            "e": "🐭",
+            "name": "mouse"
+          }
+        ],
+        "goes": {
+          "cat": "c",
+          "cake": "c",
+          "egg": "e",
+          "elephant": "e",
+          "moon": "m",
+          "mouse": "m",
+          "seal": "none",
+          "fish": "none"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Post each picture in the box of its first sound. If no box fits, use the basket.",
+      "goal": "cat and cake in c, egg and elephant in e, moon and mouse in m; seal and fish in the basket.",
+      "missIs": "Posts seal in c: goes by the letter's name (see), not the sound it makes.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parcel-cat"
+        },
+        {
+          "do": "click",
+          "target": "#box-c"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-cake"
+        },
+        {
+          "do": "click",
+          "target": "#box-c"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-egg"
+        },
+        {
+          "do": "click",
+          "target": "#box-e"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-elephant"
+        },
+        {
+          "do": "click",
+          "target": "#box-e"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-moon"
+        },
+        {
+          "do": "click",
+          "target": "#box-m"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-mouse"
+        },
+        {
+          "do": "click",
+          "target": "#box-m"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-seal"
+        },
+        {
+          "do": "click",
+          "target": "#basket"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-fish"
+        },
+        {
+          "do": "click",
+          "target": "#basket"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parcel-cat"
+        },
+        {
+          "do": "click",
+          "target": "#box-c"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-cake"
+        },
+        {
+          "do": "click",
+          "target": "#box-c"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-egg"
+        },
+        {
+          "do": "click",
+          "target": "#box-e"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-elephant"
+        },
+        {
+          "do": "click",
+          "target": "#box-e"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-moon"
+        },
+        {
+          "do": "click",
+          "target": "#box-m"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-mouse"
+        },
+        {
+          "do": "click",
+          "target": "#box-m"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-seal"
+        },
+        {
+          "do": "click",
+          "target": "#box-c"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-fish"
+        },
+        {
+          "do": "click",
+          "target": "#basket"
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          "u",
+          "o"
+        ],
+        "parcels": [
+          {
+            "k": "umbrella",
+            "e": "☂️",
+            "name": "umbrella"
+          },
+          {
+            "k": "apple",
+            "e": "🍎",
+            "name": "apple"
+          },
+          {
+            "k": "octopus",
+            "e": "🐙",
+            "name": "octopus"
+          },
+          {
+            "k": "underwear",
+            "e": "🩲",
+            "name": "underwear"
+          },
+          {
+            "k": "egg",
+            "e": "🥚",
+            "name": "egg"
+          },
+          {
+            "k": "olive",
+            "e": "🫒",
+            "name": "olive"
+          }
+        ],
+        "goes": {
+          "umbrella": "u",
+          "underwear": "u",
+          "octopus": "o",
+          "olive": "o",
+          "apple": "none",
+          "egg": "none"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Post each picture in the box of its first sound. If no box fits, use the basket.",
+      "goal": "umbrella and underwear in u; octopus and olive in o; apple and egg in the basket.",
+      "missIs": "Posts olive in u: hears the short o of olive as the short u of umbrella (the o/u short-vowel mix-up).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parcel-umbrella"
+        },
+        {
+          "do": "click",
+          "target": "#box-u"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-underwear"
+        },
+        {
+          "do": "click",
+          "target": "#box-u"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-octopus"
+        },
+        {
+          "do": "click",
+          "target": "#box-o"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-olive"
+        },
+        {
+          "do": "click",
+          "target": "#box-o"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-apple"
+        },
+        {
+          "do": "click",
+          "target": "#basket"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-egg"
+        },
+        {
+          "do": "click",
+          "target": "#basket"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parcel-umbrella"
+        },
+        {
+          "do": "click",
+          "target": "#box-u"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-underwear"
+        },
+        {
+          "do": "click",
+          "target": "#box-u"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-octopus"
+        },
+        {
+          "do": "click",
+          "target": "#box-o"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-olive"
+        },
+        {
+          "do": "click",
+          "target": "#box-u"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-apple"
+        },
+        {
+          "do": "click",
+          "target": "#basket"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-egg"
+        },
+        {
+          "do": "click",
+          "target": "#basket"
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          "y",
+          "j",
+          "z"
+        ],
+        "parcels": [
+          {
+            "k": "yoyo",
+            "e": "🪀",
+            "name": "yo-yo"
+          },
+          {
+            "k": "whale",
+            "e": "🐋",
+            "name": "whale"
+          },
+          {
+            "k": "juice",
+            "e": "🧃",
+            "name": "juice"
+          },
+          {
+            "k": "zebra",
+            "e": "🦓",
+            "name": "zebra"
+          },
+          {
+            "k": "yarn",
+            "e": "🧶",
+            "name": "yarn"
+          },
+          {
+            "k": "jellyfish",
+            "e": "🪼",
+            "name": "jellyfish"
+          }
+        ],
+        "goes": {
+          "yoyo": "y",
+          "yarn": "y",
+          "juice": "j",
+          "jellyfish": "j",
+          "zebra": "z",
+          "whale": "none"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Post each picture in the box of its first sound. If no box fits, use the basket.",
+      "goal": "yo-yo and yarn in y, juice and jellyfish in j, zebra in z; whale in the basket.",
+      "missIs": "Posts whale in y: the letter's name (why) starts like whale, but y makes the first sound of yo-yo.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parcel-yoyo"
+        },
+        {
+          "do": "click",
+          "target": "#box-y"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-yarn"
+        },
+        {
+          "do": "click",
+          "target": "#box-y"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-juice"
+        },
+        {
+          "do": "click",
+          "target": "#box-j"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-jellyfish"
+        },
+        {
+          "do": "click",
+          "target": "#box-j"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-zebra"
+        },
+        {
+          "do": "click",
+          "target": "#box-z"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-whale"
+        },
+        {
+          "do": "click",
+          "target": "#basket"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parcel-yoyo"
+        },
+        {
+          "do": "click",
+          "target": "#box-y"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-yarn"
+        },
+        {
+          "do": "click",
+          "target": "#box-y"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-juice"
+        },
+        {
+          "do": "click",
+          "target": "#box-j"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-jellyfish"
+        },
+        {
+          "do": "click",
+          "target": "#box-j"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-zebra"
+        },
+        {
+          "do": "click",
+          "target": "#box-z"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-whale"
+        },
+        {
+          "do": "click",
+          "target": "#box-y"
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          "b",
+          "d",
+          "P"
+        ],
+        "parcels": [
+          {
+            "k": "bus",
+            "e": "🚌",
+            "name": "bus"
+          },
+          {
+            "k": "duck",
+            "e": "🦆",
+            "name": "duck"
+          },
+          {
+            "k": "pig",
+            "e": "🐷",
+            "name": "pig"
+          },
+          {
+            "k": "dog",
+            "e": "🐶",
+            "name": "dog"
+          },
+          {
+            "k": "bear",
+            "e": "🐻",
+            "name": "bear"
+          },
+          {
+            "k": "pen",
+            "e": "🖊️",
+            "name": "pen"
+          }
+        ],
+        "goes": {
+          "bus": "b",
+          "bear": "b",
+          "duck": "d",
+          "dog": "d",
+          "pig": "P",
+          "pen": "P"
+        }
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "Some boxes have big letters. Post each picture in the box of its first sound.",
+      "goal": "bus and bear in b, duck and dog in d, pig and pen in P.",
+      "missIs": "Posts duck in b: mixes up b and d, which are the same shape turned round.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parcel-bus"
+        },
+        {
+          "do": "click",
+          "target": "#box-b"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-bear"
+        },
+        {
+          "do": "click",
+          "target": "#box-b"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-duck"
+        },
+        {
+          "do": "click",
+          "target": "#box-d"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-dog"
+        },
+        {
+          "do": "click",
+          "target": "#box-d"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-pig"
+        },
+        {
+          "do": "click",
+          "target": "#box-P"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-pen"
+        },
+        {
+          "do": "click",
+          "target": "#box-P"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parcel-bus"
+        },
+        {
+          "do": "click",
+          "target": "#box-b"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-bear"
+        },
+        {
+          "do": "click",
+          "target": "#box-b"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-duck"
+        },
+        {
+          "do": "click",
+          "target": "#box-b"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-dog"
+        },
+        {
+          "do": "click",
+          "target": "#box-d"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-pig"
+        },
+        {
+          "do": "click",
+          "target": "#box-P"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-pen"
+        },
+        {
+          "do": "click",
+          "target": "#box-P"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "a letter stands for a first sound",
+    "summary": "The learner posts picture parcels into mailboxes by the letter that makes each word's first sound, keeping pictures that start with a letter's name instead of its sound in a not-here basket, which shows knowing the sound each letter makes."
+  }
+}

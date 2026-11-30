@@ -1,0 +1,1056 @@
+{
+  "id": "pack-the-bags",
+  "title": "Pack the Bags",
+  "request": {
+    "topic": "Sort pictures into groups by kind, by use and by place",
+    "grade": "kindergarten",
+    "objective": "Pack things into bags by kind, by use or by where they go, pack the same pile again under a new rule, and work out a bag's rule from what is already in it. (LA005-01-B, LA005-01-D, LA005-03-B)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry pack-the-bags",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Each bag is marked by a picture of its kind, use or place, never by a thing from the pile.",
+    "Problems 3 and 4 pack one pile under two rules (place, then use), so mitten and scarf change bags.",
+    "Problem 5 has a bag with no picture; its rule is read from the three vegetables already in it.",
+    "Shown only: the answer is a sort.",
+    "Eval 11-29: the pointer/grab cursor moved from each control's unnamed group onto its named shape, so the probes see the controls (they saw none) and random play and tap-all can reach them; drop places show a pointer only while a thing is picked up.",
+    "11-29 judge: the bucket (beach or bath in problem 3, play or wash in problem 4) is now a beach ball, which fits only the beach and only play.",
+    "11-29 judge: problem 3 miss is now the swimsuit packed for the bath (it goes in water); problem 4 miss kept (mitten and scarf with the sled).",
+    "11-29 judge: badges: snowy hill is a snowman, wash is a shower, eat is a yummy face (the plate read pale).",
+    "11-29 judge: yo-yo is a puzzle and boomerang is a kite, toys a K child knows.",
+    "11-29 judge: problem 4 ask stands alone (dropped \"The same things, new bags\").",
+    "11-29 judge: a bag holding 7 or more things packs them in three smaller rows that stay inside the bag.",
+    "11-29 judge: holding a thing and tapping a thing already in a bag packs it into that bag, so a full bag still takes a tap anywhere on it."
+  ],
+  "problems": [
+    {
+      "params": {
+        "bags": [
+          {
+            "id": "fruit",
+            "mark": "🍉",
+            "name": "fruit"
+          },
+          {
+            "id": "toys",
+            "mark": "🧸",
+            "name": "toys"
+          },
+          {
+            "id": "clothes",
+            "mark": "👕",
+            "name": "clothes"
+          }
+        ],
+        "things": [
+          {
+            "k": "apple",
+            "e": "🍎",
+            "name": "apple"
+          },
+          {
+            "k": "ball",
+            "e": "⚽",
+            "name": "ball"
+          },
+          {
+            "k": "sock",
+            "e": "🧦",
+            "name": "sock"
+          },
+          {
+            "k": "banana",
+            "e": "🍌",
+            "name": "banana"
+          },
+          {
+            "k": "puzzle",
+            "e": "🧩",
+            "name": "puzzle"
+          },
+          {
+            "k": "cap",
+            "e": "🧢",
+            "name": "cap"
+          },
+          {
+            "k": "pear",
+            "e": "🍐",
+            "name": "pear"
+          }
+        ],
+        "belongs": {
+          "apple": "fruit",
+          "banana": "fruit",
+          "pear": "fruit",
+          "ball": "toys",
+          "sock": "clothes",
+          "cap": "clothes",
+          "puzzle": "toys"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Pack each thing into the bag where it belongs.",
+      "goal": "Apple, banana and pear in the fruit bag; ball and puzzle in the toy bag; sock and cap in the clothes bag.",
+      "missIs": "Packs the round apple with the ball: sorts by shape, not by what it is.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-apple"
+        },
+        {
+          "do": "click",
+          "target": "#bag-fruit"
+        },
+        {
+          "do": "click",
+          "target": "#thing-banana"
+        },
+        {
+          "do": "click",
+          "target": "#bag-fruit"
+        },
+        {
+          "do": "click",
+          "target": "#thing-pear"
+        },
+        {
+          "do": "click",
+          "target": "#bag-fruit"
+        },
+        {
+          "do": "click",
+          "target": "#thing-ball"
+        },
+        {
+          "do": "click",
+          "target": "#bag-toys"
+        },
+        {
+          "do": "click",
+          "target": "#thing-puzzle"
+        },
+        {
+          "do": "click",
+          "target": "#bag-toys"
+        },
+        {
+          "do": "click",
+          "target": "#thing-sock"
+        },
+        {
+          "do": "click",
+          "target": "#bag-clothes"
+        },
+        {
+          "do": "click",
+          "target": "#thing-cap"
+        },
+        {
+          "do": "click",
+          "target": "#bag-clothes"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-apple"
+        },
+        {
+          "do": "click",
+          "target": "#bag-toys"
+        },
+        {
+          "do": "click",
+          "target": "#thing-ball"
+        },
+        {
+          "do": "click",
+          "target": "#bag-toys"
+        },
+        {
+          "do": "click",
+          "target": "#thing-puzzle"
+        },
+        {
+          "do": "click",
+          "target": "#bag-toys"
+        },
+        {
+          "do": "click",
+          "target": "#thing-banana"
+        },
+        {
+          "do": "click",
+          "target": "#bag-fruit"
+        },
+        {
+          "do": "click",
+          "target": "#thing-pear"
+        },
+        {
+          "do": "click",
+          "target": "#bag-fruit"
+        },
+        {
+          "do": "click",
+          "target": "#thing-sock"
+        },
+        {
+          "do": "click",
+          "target": "#bag-clothes"
+        },
+        {
+          "do": "click",
+          "target": "#thing-cap"
+        },
+        {
+          "do": "click",
+          "target": "#bag-clothes"
+        }
+      ]
+    },
+    {
+      "params": {
+        "bags": [
+          {
+            "id": "eat",
+            "mark": "😋",
+            "name": "things we eat"
+          },
+          {
+            "id": "wear",
+            "mark": "👗",
+            "name": "things we wear"
+          },
+          {
+            "id": "play",
+            "mark": "🛝",
+            "name": "things we play with"
+          }
+        ],
+        "things": [
+          {
+            "k": "orange",
+            "e": "🍊",
+            "name": "orange"
+          },
+          {
+            "k": "basketball",
+            "e": "🏀",
+            "name": "basketball"
+          },
+          {
+            "k": "scarf",
+            "e": "🧣",
+            "name": "scarf"
+          },
+          {
+            "k": "cookie",
+            "e": "🍪",
+            "name": "cookie"
+          },
+          {
+            "k": "frisbee",
+            "e": "🥏",
+            "name": "frisbee"
+          },
+          {
+            "k": "glove",
+            "e": "🧤",
+            "name": "glove"
+          },
+          {
+            "k": "banana",
+            "e": "🍌",
+            "name": "banana"
+          },
+          {
+            "k": "kite",
+            "e": "🪁",
+            "name": "kite"
+          }
+        ],
+        "belongs": {
+          "orange": "eat",
+          "cookie": "eat",
+          "banana": "eat",
+          "basketball": "play",
+          "frisbee": "play",
+          "scarf": "wear",
+          "glove": "wear",
+          "kite": "play"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Pack each thing into the bag for what we do with it.",
+      "goal": "Orange, cookie and banana to eat; basketball, frisbee and kite to play; scarf and glove to wear.",
+      "missIs": "Packs the basketball with the orange and the frisbee with the cookie: same colour and shape, not the same use.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-orange"
+        },
+        {
+          "do": "click",
+          "target": "#bag-eat"
+        },
+        {
+          "do": "click",
+          "target": "#thing-cookie"
+        },
+        {
+          "do": "click",
+          "target": "#bag-eat"
+        },
+        {
+          "do": "click",
+          "target": "#thing-banana"
+        },
+        {
+          "do": "click",
+          "target": "#bag-eat"
+        },
+        {
+          "do": "click",
+          "target": "#thing-basketball"
+        },
+        {
+          "do": "click",
+          "target": "#bag-play"
+        },
+        {
+          "do": "click",
+          "target": "#thing-frisbee"
+        },
+        {
+          "do": "click",
+          "target": "#bag-play"
+        },
+        {
+          "do": "click",
+          "target": "#thing-kite"
+        },
+        {
+          "do": "click",
+          "target": "#bag-play"
+        },
+        {
+          "do": "click",
+          "target": "#thing-scarf"
+        },
+        {
+          "do": "click",
+          "target": "#bag-wear"
+        },
+        {
+          "do": "click",
+          "target": "#thing-glove"
+        },
+        {
+          "do": "click",
+          "target": "#bag-wear"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-orange"
+        },
+        {
+          "do": "click",
+          "target": "#bag-eat"
+        },
+        {
+          "do": "click",
+          "target": "#thing-basketball"
+        },
+        {
+          "do": "click",
+          "target": "#bag-eat"
+        },
+        {
+          "do": "click",
+          "target": "#thing-cookie"
+        },
+        {
+          "do": "click",
+          "target": "#bag-eat"
+        },
+        {
+          "do": "click",
+          "target": "#thing-frisbee"
+        },
+        {
+          "do": "click",
+          "target": "#bag-eat"
+        },
+        {
+          "do": "click",
+          "target": "#thing-banana"
+        },
+        {
+          "do": "click",
+          "target": "#bag-eat"
+        },
+        {
+          "do": "click",
+          "target": "#thing-kite"
+        },
+        {
+          "do": "click",
+          "target": "#bag-play"
+        },
+        {
+          "do": "click",
+          "target": "#thing-scarf"
+        },
+        {
+          "do": "click",
+          "target": "#bag-wear"
+        },
+        {
+          "do": "click",
+          "target": "#thing-glove"
+        },
+        {
+          "do": "click",
+          "target": "#bag-wear"
+        }
+      ]
+    },
+    {
+      "params": {
+        "bags": [
+          {
+            "id": "beach",
+            "mark": "🏖️",
+            "name": "the beach"
+          },
+          {
+            "id": "snow",
+            "mark": "⛄",
+            "name": "the snowy hill"
+          },
+          {
+            "id": "bath",
+            "mark": "🛁",
+            "name": "the bath"
+          }
+        ],
+        "things": [
+          {
+            "k": "sunglasses",
+            "e": "🕶️",
+            "name": "sunglasses"
+          },
+          {
+            "k": "sled",
+            "e": "🛷",
+            "name": "sled"
+          },
+          {
+            "k": "soap",
+            "e": "🧼",
+            "name": "soap"
+          },
+          {
+            "k": "beachball",
+            "e": "🏐",
+            "name": "beach ball"
+          },
+          {
+            "k": "mitten",
+            "e": "🧤",
+            "name": "mitten"
+          },
+          {
+            "k": "sponge",
+            "e": "🧽",
+            "name": "sponge"
+          },
+          {
+            "k": "swimsuit",
+            "e": "🩱",
+            "name": "swimsuit"
+          },
+          {
+            "k": "scarf",
+            "e": "🧣",
+            "name": "scarf"
+          }
+        ],
+        "belongs": {
+          "sunglasses": "beach",
+          "swimsuit": "beach",
+          "sled": "snow",
+          "mitten": "snow",
+          "scarf": "snow",
+          "soap": "bath",
+          "sponge": "bath",
+          "beachball": "beach"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Pack each thing into the bag for the place where we use it.",
+      "goal": "Sunglasses, beach ball and swimsuit for the beach; sled, mitten and scarf for the snow; soap and sponge for the bath.",
+      "missIs": "Packs the swimsuit for the bath: it goes in water, but we wear it at the beach.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-sunglasses"
+        },
+        {
+          "do": "click",
+          "target": "#bag-beach"
+        },
+        {
+          "do": "click",
+          "target": "#thing-beachball"
+        },
+        {
+          "do": "click",
+          "target": "#bag-beach"
+        },
+        {
+          "do": "click",
+          "target": "#thing-swimsuit"
+        },
+        {
+          "do": "click",
+          "target": "#bag-beach"
+        },
+        {
+          "do": "click",
+          "target": "#thing-sled"
+        },
+        {
+          "do": "click",
+          "target": "#bag-snow"
+        },
+        {
+          "do": "click",
+          "target": "#thing-mitten"
+        },
+        {
+          "do": "click",
+          "target": "#bag-snow"
+        },
+        {
+          "do": "click",
+          "target": "#thing-scarf"
+        },
+        {
+          "do": "click",
+          "target": "#bag-snow"
+        },
+        {
+          "do": "click",
+          "target": "#thing-soap"
+        },
+        {
+          "do": "click",
+          "target": "#bag-bath"
+        },
+        {
+          "do": "click",
+          "target": "#thing-sponge"
+        },
+        {
+          "do": "click",
+          "target": "#bag-bath"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-sunglasses"
+        },
+        {
+          "do": "click",
+          "target": "#bag-beach"
+        },
+        {
+          "do": "click",
+          "target": "#thing-beachball"
+        },
+        {
+          "do": "click",
+          "target": "#bag-beach"
+        },
+        {
+          "do": "click",
+          "target": "#thing-swimsuit"
+        },
+        {
+          "do": "click",
+          "target": "#bag-bath"
+        },
+        {
+          "do": "click",
+          "target": "#thing-sled"
+        },
+        {
+          "do": "click",
+          "target": "#bag-snow"
+        },
+        {
+          "do": "click",
+          "target": "#thing-mitten"
+        },
+        {
+          "do": "click",
+          "target": "#bag-snow"
+        },
+        {
+          "do": "click",
+          "target": "#thing-scarf"
+        },
+        {
+          "do": "click",
+          "target": "#bag-snow"
+        },
+        {
+          "do": "click",
+          "target": "#thing-soap"
+        },
+        {
+          "do": "click",
+          "target": "#bag-bath"
+        },
+        {
+          "do": "click",
+          "target": "#thing-sponge"
+        },
+        {
+          "do": "click",
+          "target": "#bag-bath"
+        }
+      ]
+    },
+    {
+      "params": {
+        "bags": [
+          {
+            "id": "wear",
+            "mark": "👗",
+            "name": "things we wear"
+          },
+          {
+            "id": "play",
+            "mark": "🛝",
+            "name": "things we play with"
+          },
+          {
+            "id": "wash",
+            "mark": "🚿",
+            "name": "things we wash with"
+          }
+        ],
+        "things": [
+          {
+            "k": "sunglasses",
+            "e": "🕶️",
+            "name": "sunglasses"
+          },
+          {
+            "k": "sled",
+            "e": "🛷",
+            "name": "sled"
+          },
+          {
+            "k": "soap",
+            "e": "🧼",
+            "name": "soap"
+          },
+          {
+            "k": "beachball",
+            "e": "🏐",
+            "name": "beach ball"
+          },
+          {
+            "k": "mitten",
+            "e": "🧤",
+            "name": "mitten"
+          },
+          {
+            "k": "sponge",
+            "e": "🧽",
+            "name": "sponge"
+          },
+          {
+            "k": "swimsuit",
+            "e": "🩱",
+            "name": "swimsuit"
+          },
+          {
+            "k": "scarf",
+            "e": "🧣",
+            "name": "scarf"
+          }
+        ],
+        "belongs": {
+          "sunglasses": "wear",
+          "swimsuit": "wear",
+          "mitten": "wear",
+          "scarf": "wear",
+          "sled": "play",
+          "soap": "wash",
+          "sponge": "wash",
+          "beachball": "play"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "reversed"
+      },
+      "ask": "Pack each thing into the bag for what we do with it.",
+      "goal": "Sunglasses, swimsuit, mitten and scarf to wear; sled and beach ball to play; soap and sponge to wash.",
+      "missIs": "Keeps the snow things together: mitten and scarf go with the sled, packed by place under the old rule.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-sunglasses"
+        },
+        {
+          "do": "click",
+          "target": "#bag-wear"
+        },
+        {
+          "do": "click",
+          "target": "#thing-swimsuit"
+        },
+        {
+          "do": "click",
+          "target": "#bag-wear"
+        },
+        {
+          "do": "click",
+          "target": "#thing-mitten"
+        },
+        {
+          "do": "click",
+          "target": "#bag-wear"
+        },
+        {
+          "do": "click",
+          "target": "#thing-scarf"
+        },
+        {
+          "do": "click",
+          "target": "#bag-wear"
+        },
+        {
+          "do": "click",
+          "target": "#thing-sled"
+        },
+        {
+          "do": "click",
+          "target": "#bag-play"
+        },
+        {
+          "do": "click",
+          "target": "#thing-beachball"
+        },
+        {
+          "do": "click",
+          "target": "#bag-play"
+        },
+        {
+          "do": "click",
+          "target": "#thing-soap"
+        },
+        {
+          "do": "click",
+          "target": "#bag-wash"
+        },
+        {
+          "do": "click",
+          "target": "#thing-sponge"
+        },
+        {
+          "do": "click",
+          "target": "#bag-wash"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-sunglasses"
+        },
+        {
+          "do": "click",
+          "target": "#bag-wear"
+        },
+        {
+          "do": "click",
+          "target": "#thing-swimsuit"
+        },
+        {
+          "do": "click",
+          "target": "#bag-wear"
+        },
+        {
+          "do": "click",
+          "target": "#thing-mitten"
+        },
+        {
+          "do": "click",
+          "target": "#bag-play"
+        },
+        {
+          "do": "click",
+          "target": "#thing-scarf"
+        },
+        {
+          "do": "click",
+          "target": "#bag-play"
+        },
+        {
+          "do": "click",
+          "target": "#thing-sled"
+        },
+        {
+          "do": "click",
+          "target": "#bag-play"
+        },
+        {
+          "do": "click",
+          "target": "#thing-beachball"
+        },
+        {
+          "do": "click",
+          "target": "#bag-play"
+        },
+        {
+          "do": "click",
+          "target": "#thing-soap"
+        },
+        {
+          "do": "click",
+          "target": "#bag-wash"
+        },
+        {
+          "do": "click",
+          "target": "#thing-sponge"
+        },
+        {
+          "do": "click",
+          "target": "#bag-wash"
+        }
+      ]
+    },
+    {
+      "params": {
+        "bags": [
+          {
+            "id": "fruit",
+            "mark": "🍉",
+            "name": "fruit"
+          },
+          {
+            "id": "toys",
+            "mark": "🧸",
+            "name": "toys"
+          },
+          {
+            "id": "mystery",
+            "mark": null,
+            "name": "no picture"
+          }
+        ],
+        "things": [
+          {
+            "k": "carrot",
+            "e": "🥕",
+            "name": "carrot"
+          },
+          {
+            "k": "broccoli",
+            "e": "🥦",
+            "name": "broccoli"
+          },
+          {
+            "k": "corn",
+            "e": "🌽",
+            "name": "corn"
+          },
+          {
+            "k": "apple",
+            "e": "🍎",
+            "name": "apple"
+          },
+          {
+            "k": "cucumber",
+            "e": "🥒",
+            "name": "cucumber"
+          },
+          {
+            "k": "kite",
+            "e": "🪁",
+            "name": "kite"
+          },
+          {
+            "k": "potato",
+            "e": "🥔",
+            "name": "potato"
+          },
+          {
+            "k": "grapes",
+            "e": "🍇",
+            "name": "grapes"
+          },
+          {
+            "k": "ball",
+            "e": "⚽",
+            "name": "ball"
+          }
+        ],
+        "start": {
+          "carrot": "mystery",
+          "broccoli": "mystery",
+          "corn": "mystery"
+        },
+        "belongs": {
+          "carrot": "mystery",
+          "broccoli": "mystery",
+          "corn": "mystery",
+          "cucumber": "mystery",
+          "potato": "mystery",
+          "apple": "fruit",
+          "grapes": "fruit",
+          "kite": "toys",
+          "ball": "toys"
+        }
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "One bag has no picture. Look at what is in it, then pack everything.",
+      "goal": "Cucumber and potato join the carrot, broccoli and corn; apple and grapes in fruit; kite and ball in toys.",
+      "missIs": "Puts the apple in the bag of vegetables: it is food too, but the bag holds vegetables.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-cucumber"
+        },
+        {
+          "do": "click",
+          "target": "#bag-mystery"
+        },
+        {
+          "do": "click",
+          "target": "#thing-potato"
+        },
+        {
+          "do": "click",
+          "target": "#bag-mystery"
+        },
+        {
+          "do": "click",
+          "target": "#thing-apple"
+        },
+        {
+          "do": "click",
+          "target": "#bag-fruit"
+        },
+        {
+          "do": "click",
+          "target": "#thing-grapes"
+        },
+        {
+          "do": "click",
+          "target": "#bag-fruit"
+        },
+        {
+          "do": "click",
+          "target": "#thing-kite"
+        },
+        {
+          "do": "click",
+          "target": "#bag-toys"
+        },
+        {
+          "do": "click",
+          "target": "#thing-ball"
+        },
+        {
+          "do": "click",
+          "target": "#bag-toys"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-apple"
+        },
+        {
+          "do": "click",
+          "target": "#bag-mystery"
+        },
+        {
+          "do": "click",
+          "target": "#thing-cucumber"
+        },
+        {
+          "do": "click",
+          "target": "#bag-mystery"
+        },
+        {
+          "do": "click",
+          "target": "#thing-potato"
+        },
+        {
+          "do": "click",
+          "target": "#bag-mystery"
+        },
+        {
+          "do": "click",
+          "target": "#thing-grapes"
+        },
+        {
+          "do": "click",
+          "target": "#bag-fruit"
+        },
+        {
+          "do": "click",
+          "target": "#thing-kite"
+        },
+        {
+          "do": "click",
+          "target": "#bag-toys"
+        },
+        {
+          "do": "click",
+          "target": "#thing-ball"
+        },
+        {
+          "do": "click",
+          "target": "#bag-toys"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "groups by kind, use or place",
+    "summary": "The learner packs pictured things into bags marked by a kind, a use or a place, packs the same pile again under a new rule, and finishes a bag whose rule must be read from what is already in it, which shows sorting words into categories and naming what a group shares."
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "id": "thought-bubble",
+  "title": "What Are They Thinking?",
+  "request": {
+    "topic": "Characters' feelings and wants from what they do and say",
+    "grade": "kindergarten",
+    "objective": "Read how a character feels or what they want from what they do and say when their face is hidden, even when their words say the opposite, and put it in their thought bubble. (LA006-02-I)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry thought-bubble",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Every character is drawn from behind or hidden, so no face gives the feeling away: only the action and the words carry it.",
+    "Said or shown on problems 1-4: the ask says the choices and the page reports them; problem 3's misrule is the feeling the words alone say.",
+    "Problem 4 asks what the boy wants; problem 5 has two children at one event, one bubble each (shown only).",
+    "Eval 11-29: the pointer/grab cursor moved from each control's unnamed group onto its named shape, so the probes see the controls (they saw none) and random play and tap-all can reach them.",
+    "11-29 judge: p2 ask speaks the voice behind the door (the only clue was written text a K child cannot read); p3 ask speaks \"I'm not scared!\" so a non-reader meets the words-against-action twist."
+  ],
+  "problems": [
+    {
+      "params": {
+        "scene": "stomp",
+        "options": [
+          "happy",
+          "angry",
+          "scared"
+        ],
+        "wants": [
+          "angry"
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "How does the boy feel: happy, angry or scared? Put the face in his thought bubble.",
+      "goal": "The angry face is in the boy's bubble.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#opt-angry"
+        },
+        {
+          "do": "click",
+          "target": "#bubble-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#opt-scared"
+        },
+        {
+          "do": "click",
+          "target": "#bubble-0"
+        }
+      ],
+      "missIs": "Picks scared: guesses a feeling without reading what the boy does (stamping off from the knocked-down tower)."
+    },
+    {
+      "params": {
+        "scene": "door",
+        "options": [
+          "happy",
+          "sad",
+          "angry"
+        ],
+        "wants": [
+          "sad"
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Someone behind the door says, \"Nobody wants to play with me.\" Happy, sad or angry? Put the face in the bubble.",
+      "goal": "The sad face is in the bubble.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#opt-sad"
+        },
+        {
+          "do": "click",
+          "target": "#bubble-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#opt-angry"
+        },
+        {
+          "do": "click",
+          "target": "#bubble-0"
+        }
+      ],
+      "missIs": "Picks angry: a closed door looks cross, but the words say nobody wants to play."
+    },
+    {
+      "params": {
+        "scene": "sofa",
+        "options": [
+          "happy",
+          "scared",
+          "angry"
+        ],
+        "wants": [
+          "scared"
+        ],
+        "misread": "happy",
+        "because": "took the words \"I'm not scared\" and missed her hiding behind the sofa"
+      },
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "ask": "The girl says, \"I'm not scared!\" Is she really happy, scared or angry? Put the face in her bubble.",
+      "goal": "The scared face is in the girl's bubble.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#opt-scared"
+        },
+        {
+          "do": "click",
+          "target": "#bubble-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#opt-happy"
+        },
+        {
+          "do": "click",
+          "target": "#bubble-0"
+        }
+      ],
+      "missIs": "Picks happy: takes \"I'm not scared\" at its word and misses her hiding from the ghost on TV."
+    },
+    {
+      "params": {
+        "scene": "cookie",
+        "options": [
+          "book",
+          "cookie",
+          "ball"
+        ],
+        "wants": [
+          "cookie"
+        ],
+        "misread": "book",
+        "because": "took what he is holding, not what he keeps looking at"
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "What does the boy want: the book, the cookie or the ball? Put it in his thought bubble.",
+      "goal": "The cookie is in the boy's bubble.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#opt-cookie"
+        },
+        {
+          "do": "click",
+          "target": "#bubble-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#opt-book"
+        },
+        {
+          "do": "click",
+          "target": "#bubble-0"
+        }
+      ],
+      "missIs": "Picks the book: what he is holding, not the last cookie he keeps looking back at."
+    },
+    {
+      "params": {
+        "scene": "race",
+        "options": [
+          "happy",
+          "sad",
+          "angry",
+          "scared"
+        ],
+        "wants": [
+          "happy",
+          "sad"
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "The race is over. Show how each child feels in their thought bubble.",
+      "goal": "Happy for the child with the trophy; sad for the child who fell.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#opt-happy"
+        },
+        {
+          "do": "click",
+          "target": "#bubble-0"
+        },
+        {
+          "do": "click",
+          "target": "#opt-sad"
+        },
+        {
+          "do": "click",
+          "target": "#bubble-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#opt-happy"
+        },
+        {
+          "do": "click",
+          "target": "#bubble-0"
+        },
+        {
+          "do": "click",
+          "target": "#opt-happy"
+        },
+        {
+          "do": "click",
+          "target": "#bubble-1"
+        }
+      ],
+      "missIs": "Gives both children the happy face: one event, so one feeling, when the child who fell feels sad."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose",
+      "place"
+    ],
+    "mechanism": "actions and words show feelings",
+    "summary": "The learner puts a feeling face (or the thing wanted) into a character's thought bubble, reading it from what the character does and says when the face is hidden and the words may say the opposite, which shows describing characters' feelings from story details."
+  }
+}

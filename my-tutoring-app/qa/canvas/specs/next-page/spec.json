@@ -1,0 +1,271 @@
+{
+  "id": "next-page",
+  "title": "Next Page",
+  "request": {
+    "topic": "Pattern stories: repeat, add-on, chain and circle stories",
+    "grade": "kindergarten",
+    "objective": "Read three pages of a pattern story and build the next page by carrying the pattern on: the same scene with a new visitor, everyone so far plus one, the last visitor as the new host, or back to where it began. (LA006-01-E)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry next-page",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Page four is computed from the pattern in params and the three pages, never stored as a key.",
+    "Order counts only on the add-on story, where the line keeps everyone in the order they came.",
+    "The circle story has no one peeking in; the last line says it is getting dark, the only clue that Mouse goes home.",
+    "Shown only: the answer is a page. The tutor reads the lines; the child may join in.",
+    "Eval 11-29: the pointer/grab cursor moved from each control's unnamed group onto its named shape, so the probes see the controls (they saw none) and random play and tap-all can reach them.",
+    "11-29 judge: story 4's moon extra (it fits 'It gets dark', so Mouse+House+Moon was refused) became a sun; the owl (a night animal, same fault) became a rabbit. Neither can fit the story; the goal stays Mouse+House only.",
+    "11-29 judge: story 4's miss is Mouse+Pond (carries the last page on), no longer adding the moon.",
+    "11-29 judge: the pond is drawn as blue water with a reed wherever it shows (pages, page 4, tray), not the wave emoji a child would not name.",
+    "11-29 judge: the visitor peeking in at page 3's right edge is drawn larger and about half shows; page characters are laid out between the page number and the peek (or the right edge), so none touches a border or the visitor.",
+    "11-29 judge: peeking visitor centred 12 in from the page edge so its unclipped box stays inside the 680 stage (off-stage probe)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "pattern": "repeat",
+        "pages": [
+          [
+            "bear",
+            "cat"
+          ],
+          [
+            "bear",
+            "dog"
+          ],
+          [
+            "bear",
+            "pig"
+          ]
+        ],
+        "peek": "duck",
+        "extras": [
+          "cow"
+        ],
+        "lines": [
+          "Knock, knock! It is Cat.",
+          "Knock, knock! It is Dog.",
+          "Knock, knock! It is Pig."
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Someone is peeking in. Make page four of the story.",
+      "goal": "Page four has Bear and Duck.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tray-bear"
+        },
+        {
+          "do": "click",
+          "target": "#tray-duck"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tray-duck"
+        }
+      ],
+      "missIs": "Puts only Duck on the page: forgets that Bear opens the door on every page."
+    },
+    {
+      "params": {
+        "pattern": "addon",
+        "pages": [
+          [
+            "hen"
+          ],
+          [
+            "hen",
+            "dog"
+          ],
+          [
+            "hen",
+            "dog",
+            "cat"
+          ]
+        ],
+        "peek": "pig",
+        "extras": [
+          "cow"
+        ],
+        "lines": [
+          "Hen pulls the turnip.",
+          "Dog helps Hen pull.",
+          "Cat helps them pull."
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Someone is coming to help. Make page four, in the order they came.",
+      "goal": "Page four has Hen, Dog, Cat and Pig, left to right.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tray-hen"
+        },
+        {
+          "do": "click",
+          "target": "#tray-dog"
+        },
+        {
+          "do": "click",
+          "target": "#tray-cat"
+        },
+        {
+          "do": "click",
+          "target": "#tray-pig"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tray-pig"
+        }
+      ],
+      "missIs": "Puts only Pig on the page: treats an add-on story like a repeat, where each page has one new visitor."
+    },
+    {
+      "params": {
+        "pattern": "chain",
+        "pages": [
+          [
+            "cow",
+            "frog"
+          ],
+          [
+            "frog",
+            "fox"
+          ],
+          [
+            "fox",
+            "mouse"
+          ]
+        ],
+        "peek": "bird",
+        "extras": [
+          "duck"
+        ],
+        "lines": [
+          "Cow meets Frog.",
+          "Frog meets Fox.",
+          "Fox meets Mouse."
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "ask": "Someone is peeking in. Make page four of the story.",
+      "goal": "Page four has Mouse and Bird.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tray-mouse"
+        },
+        {
+          "do": "click",
+          "target": "#tray-bird"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tray-cow"
+        },
+        {
+          "do": "click",
+          "target": "#tray-frog"
+        },
+        {
+          "do": "click",
+          "target": "#tray-fox"
+        },
+        {
+          "do": "click",
+          "target": "#tray-mouse"
+        },
+        {
+          "do": "click",
+          "target": "#tray-bird"
+        }
+      ],
+      "missIs": "Keeps everyone on the page: treats a chain like an add-on, where nobody leaves."
+    },
+    {
+      "params": {
+        "pattern": "back",
+        "pages": [
+          [
+            "mouse",
+            "house"
+          ],
+          [
+            "mouse",
+            "tree"
+          ],
+          [
+            "mouse",
+            "pond"
+          ]
+        ],
+        "peek": null,
+        "extras": [
+          "sun",
+          "rabbit"
+        ],
+        "lines": [
+          "Mouse is at home.",
+          "Mouse runs to the tree.",
+          "Mouse runs to the pond. It gets dark."
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "Make the last page of the story.",
+      "goal": "Page four has Mouse at the house, like page one.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tray-mouse"
+        },
+        {
+          "do": "click",
+          "target": "#tray-house"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tray-mouse"
+        },
+        {
+          "do": "click",
+          "target": "#tray-pond"
+        }
+      ],
+      "missIs": "Keeps Mouse at the pond: carries the last page on instead of going back to the start."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build",
+      "predict"
+    ],
+    "mechanism": "a pattern story repeats with a change",
+    "summary": "The learner reads three pages of a pattern story (repeat, add-on, chain or circle) and builds page four from a tray of characters by carrying the pattern on, which shows recognising and using the pattern of a predictable story."
+  }
+}

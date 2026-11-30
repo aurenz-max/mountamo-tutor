@@ -149,10 +149,10 @@ if (arg('play') || arg('blind')) {
   const server = await vite.createServer({ root, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } } });
   try {
     const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-    const { compileDisplay } = await runner.import('/src/components/lumina/service/gen-display/compile.ts');
+    const { compileDisplay, MAX_SPEC_SOURCE } = await runner.import('/src/components/lumina/service/gen-display/compile.ts');
     const { displayDocument } = await runner.import('/src/components/lumina/service/gen-display/document.ts');
     const { CanvasStage } = await runner.import('/src/components/lumina/service/agent-kit/canvas/stage.ts');
-    const compiled = compileDisplay(readFileSync(resolve(specsDir, id, spec.program ?? 'program.tsx'), 'utf8'));
+    const compiled = compileDisplay(readFileSync(resolve(specsDir, id, spec.program ?? 'program.tsx'), 'utf8'), { maxSource: MAX_SPEC_SOURCE });
     if (!compiled.ok) throw new Error(compiled.errors.join('; '));
     const stage = new CanvasStage();
     try {
@@ -186,7 +186,7 @@ const server = await vite.createServer({ root, configFile: false, logLevel: 'err
 let anyBlocked = false;
 try {
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { compileDisplay } = await runner.import('/src/components/lumina/service/gen-display/compile.ts');
+  const { compileDisplay, MAX_SPEC_SOURCE } = await runner.import('/src/components/lumina/service/gen-display/compile.ts');
   const { displayDocument } = await runner.import('/src/components/lumina/service/gen-display/document.ts');
   const { CanvasStage } = await runner.import('/src/components/lumina/service/agent-kit/canvas/stage.ts');
   const probes = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasProbes.ts');
@@ -216,7 +216,7 @@ try {
     }
 
     // 2. Probes, per problem.
-    const compiled = compileDisplay(source);
+    const compiled = compileDisplay(source, { maxSource: MAX_SPEC_SOURCE });
     const stage = new CanvasStage();
     try {
       if (!compiled.ok) run.problems.push({ n: 0, findings: [{ severity: 'blocking', probe: 'compile', detail: compiled.errors.join('; ') }] });

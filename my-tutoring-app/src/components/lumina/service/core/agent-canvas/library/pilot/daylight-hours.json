@@ -1,0 +1,482 @@
+{
+ "id": "daylight-hours",
+ "title": "Long Day, Short Day",
+ "serves": {
+  "subject": "SCIENCE",
+  "grades": [
+   "1",
+   "2"
+  ],
+  "action": [
+   "place",
+   "count"
+  ],
+  "mechanism": "daylight hours change with the seasons",
+  "summary": "The learner drags sunrise and sunset markers onto a clock strip for summer, winter and spring, counts the hours of daylight as the spaces between hour marks, and tags the seasons still light at bedtime, which shows that the Sun rises earlier and sets later in summer, so summer has more hours of daylight than winter."
+ },
+ "request": {
+  "topic": "Daylight is longer in summer and shorter in winter",
+  "grade": "grade 1",
+  "objective": "Place sunrise and sunset for different seasons on a clock strip and compare the daylight: the Sun comes up earlier and goes down later in summer, so summer days have more hours of daylight than winter days (1-ESS1-2, SCI003-05)."
+ },
+ "source": "function Display({ params, lumina }) {\r\n  // Season rows stacked over one clock strip each, from 4 in the morning to 10 at night. Every hour is a space between\r\n  // two tick marks. A row's daylight is a light band from sunrise to sunset; the rest of the row is night.\r\n  // params.rows: [{ season, rise, set }] in order, top to bottom; rise and set are hours on a 24-hour clock (5, 21).\r\n  //   A row with no rise and set is the row the child fills.\r\n  // params.place: the season whose sunrise and sunset markers the child drags onto the strip.\r\n  // params.card: { rise, set } the times on that season's card (omit: no times, the band must fit between the others).\r\n  // params.count: the season whose daylight hours the child marks one space at a time (and can say).\r\n  // params.bedtime: an hour; the child tags the seasons still light then.\r\n  const SEASON = {\r\n    spring: { e: '🌷', w: 'Spring' }, summer: { e: '☀️', w: 'Summer' }, fall: { e: '🍂', w: 'Fall' }, winter: { e: '❄️', w: 'Winter' },\r\n  };\r\n  const rows = (Array.isArray(params?.rows) && params.rows.length ? params.rows : [{ season: 'summer' }]).filter(r => SEASON[r.season]).slice(0, 4);\r\n  const place = typeof params?.place === 'string' ? params.place : null;\r\n  const card = params?.card && typeof params.card === 'object' ? params.card : null;\r\n  const count = typeof params?.count === 'string' ? params.count : null;\r\n  const bedtime = Number(params?.bedtime) || 0;\r\n\r\n  const H0 = 4, H1 = 22, HW = 35, X0 = 26;\r\n  const xOf = h => X0 + (h - H0) * HW;\r\n  const W = 680;\r\n  const TOP = place ? 118 : 12;\r\n  const ROW = 112;\r\n  const H = TOP + rows.length * ROW + 34;\r\n  const rowY = i => TOP + i * ROW; // top of the row's title line\r\n  const stripY = i => rowY(i) + (bedtime ? 48 : 36);\r\n  const SH = bedtime ? 40 : 48;\r\n  const label = h => String(h > 12 ? h - 12 : h);\r\n  const timeWords = h => (h < 12 ? h + ' in the morning' : h === 12 ? '12 noon' : h < 18 ? (h - 12) + ' in the afternoon' : (h - 12) + (h < 21 ? ' in the evening' : ' at night'));\r\n\r\n  const placeRow = rows.findIndex(r => r.season === place);\r\n  const countRow = rows.findIndex(r => r.season === count);\r\n  const PARK = { rise: { x: 486, y: 60 }, set: { x: 590, y: 60 } };\r\n\r\n  const [marks, setMarks] = useState({ rise: null, set: null }); // hours or null (on the card)\r\n  const [drag, setDrag] = useState(null); // { which, x, y }\r\n  const [spaces, setSpaces] = useState([]); // hours whose space holds a counter\r\n  const [tags, setTags] = useState([]);\r\n\r\n  const rowTimes = (r, i) => (i === placeRow ? (marks.rise !== null && marks.set !== null ? { rise: Math.min(marks.rise, marks.set), set: Math.max(marks.rise, marks.set) } : null) : (r.rise != null && r.set != null ? { rise: r.rise, set: r.set } : null));\r\n\r\n  const drop = (which, p) => {\r\n    setDrag(null);\r\n    if (placeRow < 0) return;\r\n    const sy = stripY(placeRow);\r\n    const onStrip = p.y > sy - 44 && p.y < sy + SH + 44 && p.x > xOf(H0) - 24 && p.x < xOf(H1) + 24;\r\n    const h = Math.max(H0, Math.min(H1, Math.round((p.x - X0) / HW) + H0));\r\n    setMarks(m => ({ ...m, [which]: onStrip ? h : null }));\r\n  };\r\n  const toggleSpace = h => setSpaces(s => (s.includes(h) ? s.filter(v => v !== h) : [...s, h]));\r\n  const toggleTag = season => setTags(t => (t.includes(season) ? t.filter(v => v !== season) : [...t, season]));\r\n\r\n  // ---------- goal ----------\r\n  let met = false;\r\n  if (placeRow >= 0) {\r\n    if (card) met = marks.rise === card.rise && marks.set === card.set;\r\n    else {\r\n      const others = rows.filter((r, i) => i !== placeRow && r.rise != null && r.set != null);\r\n      const lo = { rise: Math.min(...others.map(r => r.rise)), set: Math.min(...others.map(r => r.set)) };\r\n      const hi = { rise: Math.max(...others.map(r => r.rise)), set: Math.max(...others.map(r => r.set)) };\r\n      met = marks.rise !== null && marks.set !== null && marks.rise > lo.rise && marks.rise < hi.rise && marks.set > lo.set && marks.set < hi.set;\r\n    }\r\n  }\r\n  const counted = countRow >= 0 ? rows[countRow] : null;\r\n  if (counted) {\r\n    const want = [];\r\n    for (let h = counted.rise; h < counted.set; h++) want.push(h);\r\n    met = spaces.length === want.length && want.every(h => spaces.includes(h));\r\n  }\r\n  if (bedtime) {\r\n    const light = rows.filter(r => r.rise < bedtime && r.set > bedtime).map(r => r.season);\r\n    met = tags.length === light.length && light.every(s => tags.includes(s));\r\n  }\r\n\r\n  useEffect(() => {\r\n    if (counted) {\r\n      lumina.answer(counted.set - counted.rise, [\r\n        { says: counted.set - counted.rise + 1, because: 'counts the hour marks, not the spaces between them' },\r\n        { says: counted.set > 12 ? counted.set - 12 : counted.set, because: 'says the time the sun goes down' },\r\n      ]);\r\n    }\r\n  }, []);\r\n\r\n  useEffect(() => {\r\n    lumina.goal(met);\r\n    const facts = { view: 'season rows over a clock strip from 4 in the morning to 10 at night; each hour is a space between two tick marks' };\r\n    rows.forEach((r, i) => {\r\n      const t = rowTimes(r, i);\r\n      if (i === placeRow) {\r\n        facts[r.season] = 'the row to fill: sun-up marker ' + (marks.rise === null ? 'still on the card' : 'at ' + timeWords(marks.rise)) + ', sun-down marker ' + (marks.set === null ? 'still on the card' : 'at ' + timeWords(marks.set));\r\n      } else facts[r.season] = t ? 'light from ' + timeWords(t.rise) + ' to ' + timeWords(t.set) : 'empty';\r\n    });\r\n    if (placeRow >= 0) facts.card = card ? SEASON[place].w + ' card: sun up at ' + timeWords(card.rise) + ', sun down at ' + timeWords(card.set) : SEASON[place].w + ' card: no times on it';\r\n    if (counted) facts.counters = spaces.length + ' counters in the ' + SEASON[count].w + ' row' + (spaces.length ? ', in the spaces after ' + spaces.slice().sort((a, b) => a - b).map(timeWords).join(', ') : '');\r\n    if (bedtime) { facts.bedtime = timeWords(bedtime); facts.tagged = tags.map(s => SEASON[s].w); }\r\n    lumina.scene(facts);\r\n  }, [met, marks, spaces, tags]);\r\n\r\n  // ---------- drawing ----------\r\n  const stars = (x1, x2, y, key) => {\r\n    const out = [];\r\n    for (let x = x1 + 12, k = 0; x < x2 - 6; x += 23, k++) out.push(<circle key={key + x} cx={x} cy={y + 10 + ((k * 17) % 28)} r={k % 3 === 0 ? 1.8 : 1.2} fill=\"#e0e7ff\" opacity=\"0.7\" />);\r\n    return out;\r\n  };\r\n  const strip = (r, i) => {\r\n    const y = stripY(i), t = rowTimes(r, i), x1 = xOf(H0), x2 = xOf(H1);\r\n    const empty = !t;\r\n    return (\r\n      <g key={'strip' + r.season}>\r\n        {empty ? (\r\n          <rect x={x1} y={y} width={x2 - x1} height={SH} rx=\"8\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\r\n        ) : (\r\n          <g>\r\n            <rect x={x1} y={y} width={x2 - x1} height={SH} rx=\"8\" fill=\"#1e1b4b\" />\r\n            {stars(x1, xOf(t.rise), y, 'a')}{stars(xOf(t.set), x2, y, 'b')}\r\n            <rect x={xOf(t.rise)} y={y} width={xOf(t.set) - xOf(t.rise)} height={SH} fill=\"url(#day)\" />\r\n            <rect x={xOf(t.rise)} y={y + SH - 8} width={xOf(t.set) - xOf(t.rise)} height=\"8\" fill=\"#65a30d\" opacity=\"0.85\" />\r\n            {i !== countRow && <text x={(xOf(t.rise) + xOf(t.set)) / 2} y={y + SH / 2 - 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"22\" pointerEvents=\"none\">☀️</text>}\r\n            <rect x={x1} y={y} width={x2 - x1} height={SH} rx=\"8\" fill=\"none\" stroke=\"#64748b\" strokeWidth=\"2\" />\r\n          </g>\r\n        )}\r\n        {Array.from({ length: H1 - H0 + 1 }, (_, k) => {\r\n          const h = H0 + k;\r\n          return (\r\n            <g key={h} pointerEvents=\"none\">\r\n              <line x1={xOf(h)} x2={xOf(h)} y1={y - 4} y2={y + SH + 4} stroke={empty ? '#64748b' : '#0f172a'} strokeOpacity={empty ? 1 : 0.55} strokeWidth=\"2\" />\r\n              <text x={xOf(h)} y={y + SH + 20} textAnchor=\"middle\" fontSize=\"14\" fill=\"#cbd5e1\">{label(h)}</text>\r\n            </g>\r\n          );\r\n        })}\r\n        {i === countRow && Array.from({ length: H1 - H0 }, (_, k) => {\r\n          const h = H0 + k, on = spaces.includes(h);\r\n          return (\r\n            <g key={'sp' + h} id={'space-' + h} onClick={() => toggleSpace(h)} style={{ cursor: 'pointer' }}>\r\n              <rect x={xOf(h) + 1} y={y - 6} width={HW - 2} height={SH + 12} fill=\"transparent\" />\r\n              {on && <circle cx={xOf(h) + HW / 2} cy={y + SH / 2} r=\"12\" fill=\"#22d3ee\" stroke=\"#0e7490\" strokeWidth=\"2\" />}\r\n            </g>\r\n          );\r\n        })}\r\n        {i === placeRow && Array.from({ length: H1 - H0 + 1 }, (_, k) => (\r\n          <circle key={'t' + k} id={'tick-' + (H0 + k)} cx={xOf(H0 + k)} cy={y + SH / 2} r=\"2\" fill=\"transparent\" pointerEvents=\"none\" />\r\n        ))}\r\n      </g>\r\n    );\r\n  };\r\n  const title = (r, i) => (\r\n    <g key={'title' + r.season}>\r\n      <text x={bedtime ? X0 + 84 : X0} y={rowY(i) + (bedtime ? 30 : 24)} fontSize=\"18\" fontWeight=\"700\" fill=\"#e2e8f0\">{SEASON[r.season].e} {SEASON[r.season].w}</text>\r\n      {bedtime > 0 && (\r\n        <g id={'tag-' + r.season} onClick={() => toggleTag(r.season)} style={{ cursor: 'pointer' }}>\r\n          <rect x={X0 - 6} y={rowY(i) + 2} width=\"76\" height=\"44\" rx=\"10\"\r\n            fill={tags.includes(r.season) ? '#334155' : 'transparent'} stroke={tags.includes(r.season) ? '#64748b' : '#475569'} strokeWidth=\"2\" strokeDasharray={tags.includes(r.season) ? undefined : '6 5'} />\r\n          {tags.includes(r.season) && <text x={X0 + 32} y={rowY(i) + 25} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"26\">🛏️</text>}\r\n        </g>\r\n      )}\r\n    </g>\r\n  );\r\n  const marker = which => {\r\n    const sy = placeRow >= 0 ? stripY(placeRow) : 0;\r\n    const at = drag && drag.which === which ? drag : marks[which] !== null ? { x: xOf(marks[which]), y: sy + SH / 2 } : PARK[which];\r\n    return (\r\n      <Handle key={which} id={which} x={at.x} y={at.y} r={22}\r\n        onDrag={p => setDrag({ which, x: p.x, y: p.y })} onDrop={p => drop(which, p)}>\r\n        <ellipse cx=\"2\" cy=\"6\" rx=\"22\" ry=\"20\" fill=\"#000\" opacity=\"0.3\" />\r\n        <circle r=\"23\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2.5\" />\r\n        <text y=\"2\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"26\">{which === 'rise' ? '🌅' : '🌇'}</text>\r\n      </Handle>\r\n    );\r\n  };\r\n\r\n  const last = rows.length - 1;\r\n  return (\r\n    <Panel title=\"Long Day, Short Day\" caption={placeRow >= 0 ? 'Drag the sun-up and sun-down markers onto the strip.' : countRow >= 0 ? 'Tap a space to put a counter in it.' : 'Tap the box by a season to tag it.'}>\r\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n        <defs>\r\n          <linearGradient id=\"day\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\r\n            <stop offset=\"0\" stopColor=\"#7dd3fc\" />\r\n            <stop offset=\"1\" stopColor=\"#fde68a\" />\r\n          </linearGradient>\r\n        </defs>\r\n        <rect width={W} height={H} fill=\"#0f172a\" />\r\n        {placeRow >= 0 && (\r\n          <g>\r\n            <rect x=\"20\" y=\"14\" width=\"370\" height=\"90\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\r\n            <text x=\"38\" y=\"44\" fontSize=\"20\" fontWeight=\"700\" fill=\"#e2e8f0\">{SEASON[place].e} {SEASON[place].w}</text>\r\n            {card ? (\r\n              <g>\r\n                <text x=\"38\" y=\"72\" fontSize=\"16\" fill=\"#e2e8f0\">🌅 sun up: {timeWords(card.rise)}</text>\r\n                <text x=\"38\" y=\"94\" fontSize=\"16\" fill=\"#e2e8f0\">🌇 sun down: {timeWords(card.set)}</text>\r\n              </g>\r\n            ) : (\r\n              <text x=\"38\" y=\"80\" fontSize=\"16\" fill=\"#cbd5e1\">no times on this card</text>\r\n            )}\r\n            <circle cx={PARK.rise.x} cy={PARK.rise.y} r=\"30\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\r\n            <circle cx={PARK.set.x} cy={PARK.set.y} r=\"30\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\r\n            <text x={PARK.rise.x} y=\"106\" textAnchor=\"middle\" fontSize=\"14\" fill=\"#cbd5e1\">sun up</text>\r\n            <text x={PARK.set.x} y=\"106\" textAnchor=\"middle\" fontSize=\"14\" fill=\"#cbd5e1\">sun down</text>\r\n          </g>\r\n        )}\r\n        {rows.map((r, i) => <g key={r.season}>{title(r, i)}{strip(r, i)}</g>)}\r\n        <text x={xOf(6)} y={stripY(last) + SH + 42} textAnchor=\"middle\" fontSize=\"14\" fill=\"#94a3b8\">morning</text>\r\n        <text x={xOf(12)} y={stripY(last) + SH + 42} textAnchor=\"middle\" fontSize=\"14\" fill=\"#94a3b8\">noon</text>\r\n        <text x={xOf(15.5)} y={stripY(last) + SH + 42} textAnchor=\"middle\" fontSize=\"14\" fill=\"#94a3b8\">afternoon</text>\r\n        <text x={xOf(20)} y={stripY(last) + SH + 42} textAnchor=\"middle\" fontSize=\"14\" fill=\"#94a3b8\">night</text>\r\n        {placeRow >= 0 && marker('rise')}\r\n        {placeRow >= 0 && marker('set')}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "rows": [
+     {
+      "season": "summer"
+     }
+    ],
+    "place": "summer",
+    "card": {
+     "rise": 5,
+     "set": 21
+    }
+   },
+   "ask": "Here is the summer card. Put the sun-up and sun-down markers on the strip.",
+   "goal": "The sun-up marker is on 5 in the morning and the sun-down marker on 9 at night.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#rise",
+     "to": "#tick-5",
+     "shot": "sun-up"
+    },
+    {
+     "do": "drag",
+     "target": "#set",
+     "to": "#tick-21"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#rise",
+     "to": "#tick-5"
+    },
+    {
+     "do": "drag",
+     "target": "#set",
+     "to": "#tick-9"
+    }
+   ],
+   "scene": {
+    "view": "season rows over a clock strip from 4 in the morning to 10 at night; each hour is a space between two tick marks",
+    "summer": "the row to fill: sun-up marker still on the card, sun-down marker still on the card",
+    "card": "Summer card: sun up at 5 in the morning, sun down at 9 at night"
+   },
+   "proofScene": {
+    "view": "season rows over a clock strip from 4 in the morning to 10 at night; each hour is a space between two tick marks",
+    "summer": "the row to fill: sun-up marker at 5 in the morning, sun-down marker at 9 at night",
+    "card": "Summer card: sun up at 5 in the morning, sun down at 9 at night"
+   },
+   "missScene": {
+    "view": "season rows over a clock strip from 4 in the morning to 10 at night; each hour is a space between two tick marks",
+    "summer": "the row to fill: sun-up marker at 5 in the morning, sun-down marker at 9 in the morning",
+    "card": "Summer card: sun up at 5 in the morning, sun down at 9 at night"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.15,
+    "reasons": [
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "season": "summer",
+      "rise": 5,
+      "set": 21
+     },
+     {
+      "season": "winter"
+     }
+    ],
+    "place": "winter",
+    "card": {
+     "rise": 8,
+     "set": 16
+    }
+   },
+   "ask": "Now winter. Put the sun-up and sun-down markers on the winter strip.",
+   "goal": "The winter sun-up marker is on 8 in the morning and the sun-down marker on 4 in the afternoon, a shorter band than summer.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#rise",
+     "to": "#tick-8"
+    },
+    {
+     "do": "drag",
+     "target": "#set",
+     "to": "#tick-16"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#rise",
+     "to": "#tick-5"
+    },
+    {
+     "do": "drag",
+     "target": "#set",
+     "to": "#tick-21"
+    }
+   ],
+   "scene": {
+    "view": "season rows over a clock strip from 4 in the morning to 10 at night; each hour is a space between two tick marks",
+    "summer": "light from 5 in the morning to 9 at night",
+    "winter": "the row to fill: sun-up marker still on the card, sun-down marker still on the card",
+    "card": "Winter card: sun up at 8 in the morning, sun down at 4 in the afternoon"
+   },
+   "proofScene": {
+    "view": "season rows over a clock strip from 4 in the morning to 10 at night; each hour is a space between two tick marks",
+    "summer": "light from 5 in the morning to 9 at night",
+    "winter": "the row to fill: sun-up marker at 8 in the morning, sun-down marker at 4 in the afternoon",
+    "card": "Winter card: sun up at 8 in the morning, sun down at 4 in the afternoon"
+   },
+   "missScene": {
+    "view": "season rows over a clock strip from 4 in the morning to 10 at night; each hour is a space between two tick marks",
+    "summer": "light from 5 in the morning to 9 at night",
+    "winter": "the row to fill: sun-up marker at 5 in the morning, sun-down marker at 9 at night",
+    "card": "Winter card: sun up at 8 in the morning, sun down at 4 in the afternoon"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.15,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "season": "summer",
+      "rise": 5,
+      "set": 21
+     },
+     {
+      "season": "winter",
+      "rise": 8,
+      "set": 16
+     }
+    ],
+    "count": "winter"
+   },
+   "ask": "How many hours of daylight are there in winter? Mark each hour, or say how many.",
+   "goal": "One counter in each of the 8 hour spaces of winter daylight (8 in the morning to 4 in the afternoon) and none outside.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#space-8"
+    },
+    {
+     "do": "click",
+     "target": "#space-9"
+    },
+    {
+     "do": "click",
+     "target": "#space-10"
+    },
+    {
+     "do": "click",
+     "target": "#space-11"
+    },
+    {
+     "do": "click",
+     "target": "#space-12"
+    },
+    {
+     "do": "click",
+     "target": "#space-13"
+    },
+    {
+     "do": "click",
+     "target": "#space-14"
+    },
+    {
+     "do": "click",
+     "target": "#space-15",
+     "shot": "counted"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#space-8"
+    },
+    {
+     "do": "click",
+     "target": "#space-9"
+    },
+    {
+     "do": "click",
+     "target": "#space-10"
+    },
+    {
+     "do": "click",
+     "target": "#space-11"
+    },
+    {
+     "do": "click",
+     "target": "#space-12"
+    },
+    {
+     "do": "click",
+     "target": "#space-13"
+    },
+    {
+     "do": "click",
+     "target": "#space-14"
+    },
+    {
+     "do": "click",
+     "target": "#space-15"
+    },
+    {
+     "do": "click",
+     "target": "#space-16"
+    }
+   ],
+   "scene": {
+    "view": "season rows over a clock strip from 4 in the morning to 10 at night; each hour is a space between two tick marks",
+    "summer": "light from 5 in the morning to 9 at night",
+    "winter": "light from 8 in the morning to 4 in the afternoon",
+    "counters": "0 counters in the Winter row"
+   },
+   "proofScene": {
+    "view": "season rows over a clock strip from 4 in the morning to 10 at night; each hour is a space between two tick marks",
+    "summer": "light from 5 in the morning to 9 at night",
+    "winter": "light from 8 in the morning to 4 in the afternoon",
+    "counters": "8 counters in the Winter row, in the spaces after 8 in the morning, 9 in the morning, 10 in the morning, 11 in the morning, 12 noon, 1 in the afternoon, 2 in the afternoon, 3 in the afternoon"
+   },
+   "missScene": {
+    "view": "season rows over a clock strip from 4 in the morning to 10 at night; each hour is a space between two tick marks",
+    "summer": "light from 5 in the morning to 9 at night",
+    "winter": "light from 8 in the morning to 4 in the afternoon",
+    "counters": "9 counters in the Winter row, in the spaces after 8 in the morning, 9 in the morning, 10 in the morning, 11 in the morning, 12 noon, 1 in the afternoon, 2 in the afternoon, 3 in the afternoon, 4 in the afternoon"
+   },
+   "spoken": {
+    "answer": 8,
+    "misrules": [
+     {
+      "says": 9,
+      "because": "counts the hour marks, not the spaces between them"
+     },
+     {
+      "says": 4,
+      "because": "says the time the sun goes down"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.5,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "8 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "season": "summer",
+      "rise": 5,
+      "set": 21
+     },
+     {
+      "season": "spring"
+     },
+     {
+      "season": "winter",
+      "rise": 8,
+      "set": 16
+     }
+    ],
+    "place": "spring"
+   },
+   "ask": "Spring has no card. Put spring's daylight between winter's and summer's.",
+   "goal": "Spring sun-up is after 5 and before 8 in the morning, and sun-down after 4 and before 9 in the evening: longer than winter, shorter than summer.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#rise",
+     "to": "#tick-6"
+    },
+    {
+     "do": "drag",
+     "target": "#set",
+     "to": "#tick-20"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#rise",
+     "to": "#tick-10"
+    },
+    {
+     "do": "drag",
+     "target": "#set",
+     "to": "#tick-18"
+    }
+   ],
+   "scene": {
+    "view": "season rows over a clock strip from 4 in the morning to 10 at night; each hour is a space between two tick marks",
+    "summer": "light from 5 in the morning to 9 at night",
+    "spring": "the row to fill: sun-up marker still on the card, sun-down marker still on the card",
+    "winter": "light from 8 in the morning to 4 in the afternoon",
+    "card": "Spring card: no times on it"
+   },
+   "proofScene": {
+    "view": "season rows over a clock strip from 4 in the morning to 10 at night; each hour is a space between two tick marks",
+    "summer": "light from 5 in the morning to 9 at night",
+    "spring": "the row to fill: sun-up marker at 6 in the morning, sun-down marker at 8 in the evening",
+    "winter": "light from 8 in the morning to 4 in the afternoon",
+    "card": "Spring card: no times on it"
+   },
+   "missScene": {
+    "view": "season rows over a clock strip from 4 in the morning to 10 at night; each hour is a space between two tick marks",
+    "summer": "light from 5 in the morning to 9 at night",
+    "spring": "the row to fill: sun-up marker at 10 in the morning, sun-down marker at 6 in the evening",
+    "winter": "light from 8 in the morning to 4 in the afternoon",
+    "card": "Spring card: no times on it"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.35,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "season": "spring",
+      "rise": 6,
+      "set": 20
+     },
+     {
+      "season": "summer",
+      "rise": 5,
+      "set": 21
+     },
+     {
+      "season": "fall",
+      "rise": 7,
+      "set": 18
+     },
+     {
+      "season": "winter",
+      "rise": 8,
+      "set": 16
+     }
+    ],
+    "bedtime": 19
+   },
+   "ask": "Bedtime is 7 o'clock at night. In which seasons is it still light then? Tag them.",
+   "goal": "Spring and summer are tagged (light until 8 and 9 at night); fall and winter are not (dark by 6 and 4).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tag-spring"
+    },
+    {
+     "do": "click",
+     "target": "#tag-summer"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tag-spring"
+    },
+    {
+     "do": "click",
+     "target": "#tag-summer"
+    },
+    {
+     "do": "click",
+     "target": "#tag-fall"
+    }
+   ],
+   "scene": {
+    "view": "season rows over a clock strip from 4 in the morning to 10 at night; each hour is a space between two tick marks",
+    "spring": "light from 6 in the morning to 8 in the evening",
+    "summer": "light from 5 in the morning to 9 at night",
+    "fall": "light from 7 in the morning to 6 in the evening",
+    "winter": "light from 8 in the morning to 4 in the afternoon",
+    "bedtime": "7 in the evening",
+    "tagged": []
+   },
+   "proofScene": {
+    "view": "season rows over a clock strip from 4 in the morning to 10 at night; each hour is a space between two tick marks",
+    "spring": "light from 6 in the morning to 8 in the evening",
+    "summer": "light from 5 in the morning to 9 at night",
+    "fall": "light from 7 in the morning to 6 in the evening",
+    "winter": "light from 8 in the morning to 4 in the afternoon",
+    "bedtime": "7 in the evening",
+    "tagged": [
+     "Spring",
+     "Summer"
+    ]
+   },
+   "missScene": {
+    "view": "season rows over a clock strip from 4 in the morning to 10 at night; each hour is a space between two tick marks",
+    "spring": "light from 6 in the morning to 8 in the evening",
+    "summer": "light from 5 in the morning to 9 at night",
+    "fall": "light from 7 in the morning to 6 in the evening",
+    "winter": "light from 8 in the morning to 4 in the afternoon",
+    "bedtime": "7 in the evening",
+    "tagged": [
+     "Spring",
+     "Summer",
+     "Fall"
+    ]
+   },
+   "demand": {
+    "support": "partial",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.05,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the task runs backwards or is newly arranged +1.3",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  }
+ ]
+}

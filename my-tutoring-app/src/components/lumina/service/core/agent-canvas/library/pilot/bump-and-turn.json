@@ -1,0 +1,616 @@
+{
+ "id": "bump-and-turn",
+ "title": "Bump and Turn",
+ "serves": {
+  "subject": "SCIENCE",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "action": [
+   "build",
+   "experiment"
+  ],
+  "mechanism": "a push changes a ball's direction",
+  "summary": "The learner places and turns bumpers on a table so a rolling ball is pushed into a cup, slanting each bumper the right way for where the ball comes from, which shows that a moving thing goes straight until a push stops or turns it."
+ },
+ "request": {
+  "topic": "A push can change the direction a thing moves",
+  "grade": "kindergarten",
+  "objective": "A rolling ball keeps going straight until something pushes on it: place and turn a bumper so its push turns the ball into a cup, knowing a bumper across the path stops the ball and the slant decides which way it turns. (SCI001-01 Forces and Motion; SCI004-01 Engineering Design Process)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // A table seen from above, in squares. A ball waits at the top of a ramp and, when it rolls, keeps going straight\n  // until something pushes on it. The child drags bumpers from the tray onto squares and taps one to turn it (4 ways:\n  // up and down, leaning /, side to side, leaning \\). A slanted bumper turns the ball a quarter turn; a bumper\n  // across its path stops it; one along its path lets it pass. A block stops the ball; leaving the table drops it.\n  // The goal is the traced path ending in the cup, computed from where the bumpers are and how they are turned,\n  // so Check is right without a test roll.\n  // params.ramp: { c, r, dir: 'right' | 'left' | 'down' | 'up' }. params.cup: [c, r]. params.blocks: [[c, r]].\n  // params.bumpers: how many in the tray (1-2). params.roll: a Roll button (default true).\n  // params.dotted: draw the ball's own straight path as a dotted line (default false).\n  const COLS = 8, ROWS = 5, CELL = 70, TX = 60, TY = 22;\n  const DIRS = { right: [1, 0], left: [-1, 0], down: [0, 1], up: [0, -1] };\n  const inGrid = (c, r) => c >= 0 && c < COLS && r >= 0 && r < ROWS;\n  const ramp = (() => {\n    const p = params.ramp || {};\n    const dir = DIRS[p.dir] ? p.dir : 'right';\n    const c = Number.isFinite(Number(p.c)) ? Math.round(Number(p.c)) : 0, r = Number.isFinite(Number(p.r)) ? Math.round(Number(p.r)) : 1;\n    return { c: inGrid(c, r) ? c : 0, r: inGrid(c, r) ? r : 1, dir };\n  })();\n  const cup = Array.isArray(params.cup) && inGrid(params.cup[0], params.cup[1]) ? { c: params.cup[0], r: params.cup[1] } : { c: 4, r: 3 };\n  const blocks = (Array.isArray(params.blocks) ? params.blocks : [[6, 1]]).filter(b => Array.isArray(b) && inGrid(b[0], b[1])).map(b => ({ c: b[0], r: b[1] }));\n  const nB = Math.max(1, Math.min(2, Math.round(Number(params.bumpers) || 1)));\n  const canRoll = params.roll === undefined ? true : !!params.roll;\n  const dotted = !!params.dotted;\n  const bids = Array.from({ length: nB }, (_, k) => k + 1);\n\n  // bump[id] = { at: { c, r } | null, turns } ; angle = 90 + 45 * turns (90 = up and down on the screen).\n  const [bump, setBump] = useState(() => Object.fromEntries(bids.map(id => [id, { at: null, turns: 0 }])));\n  const [hold, setHold] = useState(null);\n  const [run, setRun] = useState(null); // { pts, end, k }\n  const svgRef = useRef(null);\n  const timer = useRef(null);\n\n  const angleOf = b => (((90 + 45 * b.turns) % 180) + 180) % 180;\n  const isBlock = (c, r) => blocks.some(b => b.c === c && b.r === r);\n  const bumperAt = (c, r) => bids.find(id => bump[id].at && bump[id].at.c === c && bump[id].at.r === r);\n  const fixedAt = (c, r) => (ramp.c === c && ramp.r === r) || (cup.c === c && cup.r === r) || isBlock(c, r);\n\n  // Trace the ball from the ramp: straight on until a bumper, a block, the cup or the edge.\n  const trace = () => {\n    let c = ramp.c, r = ramp.r, [dx, dy] = DIRS[ramp.dir];\n    const pts = [{ c, r }];\n    for (let guard = 0; guard < 60; guard++) {\n      const nc = c + dx, nr = r + dy;\n      if (!inGrid(nc, nr)) { pts.push({ c: nc, r: nr }); return { pts, end: 'edge' }; }\n      if (isBlock(nc, nr) || (ramp.c === nc && ramp.r === nr)) return { pts, end: 'block' };\n      if (cup.c === nc && cup.r === nr) { pts.push({ c: nc, r: nr }); return { pts, end: 'cup' }; }\n      const id = bumperAt(nc, nr);\n      if (id) {\n        const a = angleOf(bump[id]);\n        const across = (dx !== 0 && a === 90) || (dy !== 0 && a === 0);\n        if (across) return { pts, end: 'bumper' };\n        if (a === 45) { const t = dx; dx = dy; dy = t; }\n        else if (a === 135) { const t = dx; dx = -dy; dy = -t; }\n      }\n      c = nc; r = nr; pts.push({ c, r });\n    }\n    return { pts, end: 'stuck' };\n  };\n  const path = trace();\n  const goalMet = path.end === 'cup';\n  const placeKey = bids.map(id => `${bump[id].at ? bump[id].at.c + ',' + bump[id].at.r : '-'}:${angleOf(bump[id])}`).join('|');\n\n  const slantName = a => (a === 90 ? 'up and down' : a === 0 ? 'side to side' : a === 45 ? 'leaning like \\\\' : 'leaning like /');\n  const endName = { cup: 'dropped into the cup', block: 'stopped against a block', bumper: 'hit a bumper across its way and stopped', edge: 'rolled off the edge of the table', stuck: 'kept bouncing' };\n  const sq = (c, r) => `column ${c + 1}, row ${r + 1}`;\n  const done = run && run.k >= run.pts.length - 1;\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      table: `${COLS} squares across, ${ROWS} down`,\n      ramp: `${sq(ramp.c, ramp.r)}, the ball rolls ${ramp.dir}`,\n      cup: sq(cup.c, cup.r),\n      blocks: blocks.map(b => sq(b.c, b.r)),\n      bumpers: bids.map(id => (bump[id].at ? `on the table at ${sq(bump[id].at.c, bump[id].at.r)}, ${slantName(angleOf(bump[id]))}` : `in the tray, ${slantName(angleOf(bump[id]))}`)),\n      ...(dotted ? { dottedLine: 'shows where the ball rolls on its own' } : {}),\n      ...(canRoll ? { testRoll: done ? `the ball ${endName[run.end]}` : run ? 'rolling' : 'not yet' } : { testRoll: 'none this time' }),\n    });\n  }, [goalMet, placeKey, run && run.k]);\n\n  useEffect(() => () => clearTimeout(timer.current), []);\n  const stopRun = () => { clearTimeout(timer.current); setRun(null); };\n  const roll = () => {\n    clearTimeout(timer.current);\n    const t = trace();\n    setRun({ ...t, k: 0 });\n    const step = k => {\n      timer.current = setTimeout(() => {\n        setRun(r => (r ? { ...r, k } : r));\n        if (k < t.pts.length - 1) step(k + 1);\n      }, k === 1 ? 120 : 260);\n    };\n    step(1);\n  };\n\n  // ---------- hands ----------\n  const center = (c, r) => ({ x: TX + c * CELL + CELL / 2, y: TY + r * CELL + CELL / 2 });\n  const TRAY_Y = TY + ROWS * CELL + 34;\n  const traySpot = id => ({ x: 120 + (id - 1) * 110, y: TRAY_Y + 50 });\n  const posOf = id => {\n    if (hold && hold.id === id && hold.moved) return { x: hold.x, y: hold.y };\n    const b = bump[id];\n    return b.at ? center(b.at.c, b.at.r) : traySpot(id);\n  };\n  const down = (id, e) => {\n    e.currentTarget.setPointerCapture(e.pointerId);\n    const p = svgPoint(svgRef.current, e);\n    setHold({ id, sx: p.x, sy: p.y, x: p.x, y: p.y, moved: false });\n  };\n  const move = e => {\n    if (!hold || !svgRef.current) return;\n    const p = svgPoint(svgRef.current, e);\n    const moved = hold.moved || Math.hypot(p.x - hold.sx, p.y - hold.sy) > 8;\n    setHold({ ...hold, x: p.x, y: p.y, moved });\n  };\n  const up = e => {\n    if (!hold) return;\n    const id = hold.id;\n    if (!hold.moved) {\n      setBump(b => ({ ...b, [id]: { ...b[id], turns: b[id].turns + 1 } }));\n    } else {\n      const p = svgPoint(svgRef.current, e);\n      const c = Math.floor((p.x - TX) / CELL), r = Math.floor((p.y - TY) / CELL);\n      const other = inGrid(c, r) ? bumperAt(c, r) : null;\n      const ok = inGrid(c, r) && !fixedAt(c, r) && (!other || other === id);\n      setBump(b => ({ ...b, [id]: { ...b[id], at: ok ? { c, r } : null } }));\n    }\n    setHold(null);\n    stopRun();\n  };\n\n  // ---------- pictures ----------\n  const shadow = (x, y, rx, ry) => <ellipse cx={x} cy={y} rx={rx} ry={ry} fill=\"url(#btShadow)\" />;\n  const block = (c, r) => {\n    const { x, y } = center(c, r);\n    return <g key={`b${c}-${r}`}>\n      {shadow(x - 6, y + 8, 34, 30)}\n      <path d={`M ${x - 26} ${y + 26} L ${x - 32} ${y + 32} H ${x + 20} L ${x + 26} ${y + 26} Z`} fill=\"#78350f\" />\n      <path d={`M ${x - 26} ${y - 26} L ${x - 32} ${y - 20} V ${y + 32} L ${x - 26} ${y + 26} Z`} fill=\"#92400e\" />\n      <rect x={x - 26} y={y - 26} width=\"52\" height=\"52\" rx=\"3\" fill=\"#d97706\" />\n      <rect x={x - 26} y={y - 26} width=\"52\" height=\"52\" rx=\"3\" fill=\"url(#btShadeTop)\" />\n      <rect x={x - 18} y={y - 18} width=\"36\" height=\"36\" rx=\"2\" fill=\"none\" stroke=\"#92400e\" strokeOpacity=\"0.6\" strokeWidth=\"2\" />\n    </g>;\n  };\n  const cupPic = () => {\n    const { x, y } = center(cup.c, cup.r);\n    return <g>\n      {shadow(x - 5, y + 6, 32, 30)}\n      <circle cx={x} cy={y} r=\"28\" fill=\"#f1f5f9\" />\n      <circle cx={x} cy={y} r=\"28\" fill=\"url(#btCupRim)\" />\n      <circle cx={x} cy={y} r=\"21\" fill=\"#0b1220\" />\n      <circle cx={x + 3} cy={y + 3} r=\"17\" fill=\"#020617\" />\n      <path d={`M ${x - 28} ${y} A 28 28 0 0 1 ${x} ${y - 28}`} fill=\"none\" stroke=\"#ef4444\" strokeWidth=\"4\" />\n      <path d={`M ${x} ${y + 28} A 28 28 0 0 1 ${x - 28} ${y}`} fill=\"none\" stroke=\"#ef4444\" strokeWidth=\"4\" opacity=\"0.8\" />\n    </g>;\n  };\n  const rampPic = () => {\n    const { x, y } = center(ramp.c, ramp.r);\n    const rot = { right: 0, down: 90, left: 180, up: 270 }[ramp.dir];\n    return <g transform={`translate(${x} ${y}) rotate(${rot})`}>\n      <rect x=\"-38\" y=\"-24\" width=\"70\" height=\"56\" rx=\"4\" fill=\"#000\" opacity=\"0.35\" filter=\"url(#btSoft)\" />\n      <rect x=\"-36\" y=\"-26\" width=\"68\" height=\"52\" rx=\"4\" fill=\"url(#btRamp)\" />\n      <rect x=\"-36\" y=\"-26\" width=\"68\" height=\"7\" fill=\"#a16207\" />\n      <rect x=\"-36\" y=\"19\" width=\"68\" height=\"7\" fill=\"#a16207\" />\n      <rect x=\"-36\" y=\"-26\" width=\"68\" height=\"3\" fill=\"#fde68a\" opacity=\"0.5\" />\n      {[-24, -10, 4, 18].map(k => <line key={k} x1={k} y1=\"-19\" x2={k} y2=\"19\" stroke=\"#78350f\" strokeOpacity=\"0.35\" />)}\n      <path d=\"M 22 -8 L 32 0 L 22 8\" fill=\"none\" stroke=\"#78350f\" strokeOpacity=\"0.6\" strokeWidth=\"2.5\" />\n    </g>;\n  };\n  const ball = () => {\n    const pts = run ? run.pts : [{ c: ramp.c, r: ramp.r }];\n    const k = run ? Math.min(run.k, pts.length - 1) : 0;\n    const p = pts[k];\n    let { x, y } = center(p.c, p.r);\n    if (!run) { const [dx, dy] = DIRS[ramp.dir]; x -= dx * 18; y -= dy * 18; }\n    const off = !inGrid(p.c, p.r);\n    const inCup = run && run.end === 'cup' && k === pts.length - 1;\n    return <g style={{ transform: `translate(${x}px, ${y}px)`, transition: run && k > 0 ? 'transform 0.26s linear' : 'none' }}>\n      <g style={{ opacity: off ? 0 : 1, transform: `scale(${inCup ? 0.6 : 1})`, transition: 'opacity 0.4s 0.2s, transform 0.3s 0.2s' }}>\n        <ellipse cx=\"-4\" cy=\"6\" rx=\"15\" ry=\"11\" fill=\"url(#btShadow)\" />\n        <circle r=\"15\" fill=\"#e11d48\" />\n        <circle r=\"15\" fill=\"url(#btMarble)\" />\n        <ellipse cx=\"-5\" cy=\"-6\" rx=\"5\" ry=\"3.5\" fill=\"#fff\" opacity=\"0.85\" transform=\"rotate(-35 -5 -6)\" />\n        <circle cx=\"6\" cy=\"7\" r=\"2\" fill=\"#fff\" opacity=\"0.35\" />\n      </g>\n    </g>;\n  };\n  const bumperPic = (id, a) => <g style={{ transform: `rotate(${90 + 45 * bump[id].turns}deg)`, transition: 'transform 0.2s ease-out' }}>\n    <rect x=\"-33\" y=\"-6\" width=\"70\" height=\"20\" rx=\"9\" fill=\"#000\" opacity=\"0.4\" filter=\"url(#btSoft)\" />\n    <rect x=\"-34\" y=\"-6\" width=\"68\" height=\"16\" rx=\"8\" fill=\"#0e7490\" />\n    <rect x=\"-34\" y=\"-10\" width=\"68\" height=\"16\" rx=\"8\" fill=\"#22d3ee\" />\n    <rect x=\"-34\" y=\"-10\" width=\"68\" height=\"16\" rx=\"8\" fill=\"url(#btShadeTop)\" />\n    <rect x=\"-30\" y=\"-8\" width=\"60\" height=\"3\" rx=\"1.5\" fill=\"#ecfeff\" opacity=\"0.55\" />\n    {[-26, 26].map(px => <g key={px}><circle cx={px} cy=\"-2\" r=\"4\" fill=\"url(#btChrome)\" /><circle cx={px} cy=\"-2\" r=\"1.4\" fill=\"#334155\" /></g>)}\n  </g>;\n  const bumperItem = id => {\n    const p = posOf(id);\n    const lifted = hold && hold.id === id && hold.moved;\n    return <g key={id} id={`bumper-${id}`} transform={`translate(${p.x} ${p.y}) scale(${lifted ? 1.08 : 1})`}\n      onPointerDown={e => down(id, e)} onPointerUp={up} onPointerCancel={() => setHold(null)}\n      style={{ cursor: 'grab', touchAction: 'none' }}>\n      <rect x=\"-34\" y=\"-34\" width=\"68\" height=\"68\" rx=\"10\" fill=\"transparent\" />\n      {bumperPic(id)}\n    </g>;\n  };\n\n  // the ball's own straight path, ignoring bumpers\n  const dottedLine = () => {\n    let c = ramp.c, r = ramp.r; const [dx, dy] = DIRS[ramp.dir];\n    while (inGrid(c + dx, r + dy) && !isBlock(c + dx, r + dy) && !(cup.c === c + dx && cup.r === r + dy)) { c += dx; r += dy; }\n    const a = center(ramp.c, ramp.r), b = center(c, r);\n    const ex = inGrid(c + dx, r + dy) ? 0 : dx * 34, ey = inGrid(c + dx, r + dy) ? 0 : dy * 34;\n    return <line x1={a.x + dx * 36} y1={a.y + dy * 36} x2={b.x + ex} y2={b.y + ey} stroke=\"#e2e8f0\" strokeOpacity=\"0.7\" strokeWidth=\"3\" strokeDasharray=\"3 9\" strokeLinecap=\"round\" />;\n  };\n\n  const W = 680, H = TRAY_Y + 104;\n  const TW = COLS * CELL, TH = ROWS * CELL;\n  return (\n    <Panel title=\"Bump and Turn\" caption={canRoll ? 'Drag a bumper onto the table. Tap it to turn it. Tap Roll to test.' : 'Drag a bumper onto the table. Tap it to turn it.'}>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"btShadeTop\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n            <stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0.3\" />\n            <stop offset=\"0.45\" stopColor=\"#fff\" stopOpacity=\"0.04\" />\n            <stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.25\" />\n          </linearGradient>\n          <linearGradient id=\"btTable\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n            <stop offset=\"0\" stopColor=\"#c58b3c\" />\n            <stop offset=\"1\" stopColor=\"#9a6327\" />\n          </linearGradient>\n          <linearGradient id=\"btRamp\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n            <stop offset=\"0\" stopColor=\"#fcd34d\" />\n            <stop offset=\"1\" stopColor=\"#a16207\" />\n          </linearGradient>\n          <linearGradient id=\"btChrome\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n            <stop offset=\"0\" stopColor=\"#f4f4f5\" />\n            <stop offset=\"1\" stopColor=\"#52525b\" />\n          </linearGradient>\n          <radialGradient id=\"btMarble\" cx=\"0.35\" cy=\"0.3\" r=\"0.75\">\n            <stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0.5\" />\n            <stop offset=\"0.45\" stopColor=\"#fff\" stopOpacity=\"0\" />\n            <stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.45\" />\n          </radialGradient>\n          <radialGradient id=\"btCupRim\" cx=\"0.4\" cy=\"0.35\" r=\"0.7\">\n            <stop offset=\"0.6\" stopColor=\"#fff\" stopOpacity=\"0\" />\n            <stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.3\" />\n          </radialGradient>\n          <radialGradient id=\"btShadow\">\n            <stop offset=\"0\" stopColor=\"#000\" stopOpacity=\"0.55\" />\n            <stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0\" />\n          </radialGradient>\n          <filter id=\"btSoft\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\"><feGaussianBlur stdDeviation=\"3\" /></filter>\n        </defs>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {/* the table: a wooden top seen from above and its front edge */}\n        <rect x={TX - 6} y={TY + 10} width={TW + 12} height={TH + 16} rx=\"12\" fill=\"#000\" opacity=\"0.45\" filter=\"url(#btSoft)\" />\n        <rect x={TX - 10} y={TY + TH} width={TW + 20} height=\"20\" rx=\"6\" fill=\"#6b3f12\" />\n        <rect x={TX - 10} y={TY + TH} width={TW + 20} height=\"20\" rx=\"6\" fill=\"url(#btShadeTop)\" />\n        <rect x={TX - 10} y={TY - 10} width={TW + 20} height={TH + 20} rx=\"12\" fill=\"url(#btTable)\" stroke=\"#5b3410\" strokeWidth=\"2\" />\n        {Array.from({ length: ROWS * 3 }, (_, k) => <path key={k} d={`M ${TX - 6} ${TY - 4 + k * 24} q ${TW / 3} 4 ${TW / 2} 0 t ${TW / 2 + 6} 1`} fill=\"none\" stroke=\"#7c4a12\" strokeOpacity=\"0.22\" strokeWidth=\"1.5\" />)}\n        {Array.from({ length: COLS + 1 }, (_, k) => <line key={'v' + k} x1={TX + k * CELL} y1={TY} x2={TX + k * CELL} y2={TY + TH} stroke=\"#fef3c7\" strokeOpacity=\"0.16\" />)}\n        {Array.from({ length: ROWS + 1 }, (_, k) => <line key={'h' + k} x1={TX} y1={TY + k * CELL} x2={TX + TW} y2={TY + k * CELL} stroke=\"#fef3c7\" strokeOpacity=\"0.16\" />)}\n        {Array.from({ length: COLS * ROWS }, (_, k) => { const c = k % COLS, r = Math.floor(k / COLS); return <rect key={'cell' + k} id={`cell-${c}-${r}`} x={TX + c * CELL + 4} y={TY + r * CELL + 4} width={CELL - 8} height={CELL - 8} fill=\"transparent\" style={{ pointerEvents: 'none' }} />; })}\n        {dotted && dottedLine()}\n        {cupPic()}\n        {blocks.map(b => block(b.c, b.r))}\n        {rampPic()}\n        {/* the tray */}\n        <rect x=\"24\" y={TRAY_Y} width={W - 48} height=\"96\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {bids.map(id => { const s = traySpot(id); return <rect key={'slot' + id} x={s.x - 40} y={s.y - 40} width=\"80\" height=\"80\" rx=\"12\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />; })}\n        {canRoll && (\n          <g id=\"roll\" onClick={roll} style={{ cursor: 'pointer' }}>\n            <rect x={W - 190} y={TRAY_Y + 22} width=\"140\" height=\"54\" rx=\"14\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n            <text x={W - 120} y={TRAY_Y + 57} textAnchor=\"middle\" fontSize=\"21\" fontWeight=\"700\" fill=\"#e2e8f0\">Roll</text>\n          </g>\n        )}\n        {ball()}\n        {bids.map(bumperItem)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "ramp": {
+     "c": 0,
+     "r": 1,
+     "dir": "right"
+    },
+    "cup": [
+     4,
+     3
+    ],
+    "blocks": [
+     [
+      6,
+      1
+     ]
+    ],
+    "bumpers": 1
+   },
+   "ask": "Use the bumper to send the rolling ball into the cup.",
+   "goal": "A bumper leaning like \\ sits on the ball's path right above the cup: it turns the ball down into the cup before the block.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bumper-1",
+     "to": "#cell-4-1",
+     "shot": "placed"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1",
+     "shot": "turned"
+    },
+    {
+     "do": "click",
+     "target": "#roll"
+    },
+    {
+     "do": "wait",
+     "ms": 1800
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bumper-1",
+     "to": "#cell-4-1"
+    },
+    {
+     "do": "click",
+     "target": "#roll"
+    },
+    {
+     "do": "wait",
+     "ms": 1800
+    }
+   ],
+   "scene": {
+    "table": "8 squares across, 5 down",
+    "ramp": "column 1, row 2, the ball rolls right",
+    "cup": "column 5, row 4",
+    "blocks": [
+     "column 7, row 2"
+    ],
+    "bumpers": [
+     "in the tray, up and down"
+    ],
+    "testRoll": "not yet"
+   },
+   "proofScene": {
+    "table": "8 squares across, 5 down",
+    "ramp": "column 1, row 2, the ball rolls right",
+    "cup": "column 5, row 4",
+    "blocks": [
+     "column 7, row 2"
+    ],
+    "bumpers": [
+     "on the table at column 5, row 2, leaning like \\"
+    ],
+    "testRoll": "the ball dropped into the cup"
+   },
+   "missScene": {
+    "table": "8 squares across, 5 down",
+    "ramp": "column 1, row 2, the ball rolls right",
+    "cup": "column 5, row 4",
+    "blocks": [
+     "column 7, row 2"
+    ],
+    "bumpers": [
+     "on the table at column 5, row 2, up and down"
+    ],
+    "testRoll": "the ball hit a bumper across its way and stopped"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.6,
+    "reasons": [
+     "5 actions to build the answer +0.6"
+    ]
+   }
+  },
+  {
+   "params": {
+    "ramp": {
+     "c": 0,
+     "r": 3,
+     "dir": "right"
+    },
+    "cup": [
+     5,
+     0
+    ],
+    "blocks": [
+     [
+      7,
+      3
+     ]
+    ],
+    "bumpers": 1
+   },
+   "ask": "The cup is up the other side now. Send the rolling ball into the cup.",
+   "goal": "A bumper leaning like / sits on the ball's path right below the cup: it turns the ball up into the cup.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bumper-1",
+     "to": "#cell-5-3",
+     "shot": "placed"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1"
+    },
+    {
+     "do": "click",
+     "target": "#roll"
+    },
+    {
+     "do": "wait",
+     "ms": 1800
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bumper-1",
+     "to": "#cell-5-3"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1"
+    },
+    {
+     "do": "click",
+     "target": "#roll"
+    },
+    {
+     "do": "wait",
+     "ms": 1800
+    }
+   ],
+   "scene": {
+    "table": "8 squares across, 5 down",
+    "ramp": "column 1, row 4, the ball rolls right",
+    "cup": "column 6, row 1",
+    "blocks": [
+     "column 8, row 4"
+    ],
+    "bumpers": [
+     "in the tray, up and down"
+    ],
+    "testRoll": "not yet"
+   },
+   "proofScene": {
+    "table": "8 squares across, 5 down",
+    "ramp": "column 1, row 4, the ball rolls right",
+    "cup": "column 6, row 1",
+    "blocks": [
+     "column 8, row 4"
+    ],
+    "bumpers": [
+     "on the table at column 6, row 4, leaning like /"
+    ],
+    "testRoll": "the ball dropped into the cup"
+   },
+   "missScene": {
+    "table": "8 squares across, 5 down",
+    "ramp": "column 1, row 4, the ball rolls right",
+    "cup": "column 6, row 1",
+    "blocks": [
+     "column 8, row 4"
+    ],
+    "bumpers": [
+     "on the table at column 6, row 4, leaning like \\"
+    ],
+    "testRoll": "the ball rolled off the edge of the table"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.3,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "ramp": {
+     "c": 1,
+     "r": 1,
+     "dir": "right"
+    },
+    "cup": [
+     0,
+     3
+    ],
+    "blocks": [
+     [
+      7,
+      1
+     ]
+    ],
+    "bumpers": 2
+   },
+   "ask": "The cup is behind the ramp. Use both bumpers to send the ball into it.",
+   "goal": "The first bumper leans like \\ and turns the ball down; the second, below it, leans like / and turns it back toward the cup behind the ramp.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bumper-1",
+     "to": "#cell-5-1"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1",
+     "shot": "first"
+    },
+    {
+     "do": "drag",
+     "target": "#bumper-2",
+     "to": "#cell-5-3"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-2",
+     "shot": "second"
+    },
+    {
+     "do": "click",
+     "target": "#roll"
+    },
+    {
+     "do": "wait",
+     "ms": 3200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bumper-1",
+     "to": "#cell-5-1"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bumper-2",
+     "to": "#cell-5-3"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-2"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-2"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-2"
+    },
+    {
+     "do": "click",
+     "target": "#roll"
+    },
+    {
+     "do": "wait",
+     "ms": 3200
+    }
+   ],
+   "scene": {
+    "table": "8 squares across, 5 down",
+    "ramp": "column 2, row 2, the ball rolls right",
+    "cup": "column 1, row 4",
+    "blocks": [
+     "column 8, row 2"
+    ],
+    "bumpers": [
+     "in the tray, up and down",
+     "in the tray, up and down"
+    ],
+    "testRoll": "not yet"
+   },
+   "proofScene": {
+    "table": "8 squares across, 5 down",
+    "ramp": "column 2, row 2, the ball rolls right",
+    "cup": "column 1, row 4",
+    "blocks": [
+     "column 8, row 2"
+    ],
+    "bumpers": [
+     "on the table at column 6, row 2, leaning like \\",
+     "on the table at column 6, row 4, leaning like /"
+    ],
+    "testRoll": "the ball dropped into the cup"
+   },
+   "missScene": {
+    "table": "8 squares across, 5 down",
+    "ramp": "column 2, row 2, the ball rolls right",
+    "cup": "column 1, row 4",
+    "blocks": [
+     "column 8, row 2"
+    ],
+    "bumpers": [
+     "on the table at column 6, row 2, leaning like \\",
+     "on the table at column 6, row 4, leaning like \\"
+    ],
+    "testRoll": "the ball rolled off the edge of the table"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.1,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "7 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "ramp": {
+     "c": 2,
+     "r": 0,
+     "dir": "down"
+    },
+    "cup": [
+     6,
+     3
+    ],
+    "blocks": [
+     [
+      2,
+      4
+     ]
+    ],
+    "bumpers": 1
+   },
+   "ask": "The ball rolls down now. Use the bumper to send it into the cup.",
+   "goal": "A bumper leaning like \\ sits in the ball's way, level with the cup: the ball coming down turns right, into the cup.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bumper-1",
+     "to": "#cell-2-3",
+     "shot": "placed"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1"
+    },
+    {
+     "do": "click",
+     "target": "#roll"
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bumper-1",
+     "to": "#cell-2-3"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1"
+    },
+    {
+     "do": "click",
+     "target": "#roll"
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ],
+   "scene": {
+    "table": "8 squares across, 5 down",
+    "ramp": "column 3, row 1, the ball rolls down",
+    "cup": "column 7, row 4",
+    "blocks": [
+     "column 3, row 5"
+    ],
+    "bumpers": [
+     "in the tray, up and down"
+    ],
+    "testRoll": "not yet"
+   },
+   "proofScene": {
+    "table": "8 squares across, 5 down",
+    "ramp": "column 3, row 1, the ball rolls down",
+    "cup": "column 7, row 4",
+    "blocks": [
+     "column 3, row 5"
+    ],
+    "bumpers": [
+     "on the table at column 3, row 4, leaning like \\"
+    ],
+    "testRoll": "the ball dropped into the cup"
+   },
+   "missScene": {
+    "table": "8 squares across, 5 down",
+    "ramp": "column 3, row 1, the ball rolls down",
+    "cup": "column 7, row 4",
+    "blocks": [
+     "column 3, row 5"
+    ],
+    "bumpers": [
+     "on the table at column 3, row 4, leaning like /"
+    ],
+    "testRoll": "the ball rolled off the edge of the table"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.5,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the task runs backwards or is newly arranged +1.3",
+     "5 actions to build the answer +0.6"
+    ]
+   }
+  },
+  {
+   "params": {
+    "ramp": {
+     "c": 0,
+     "r": 2,
+     "dir": "right"
+    },
+    "cup": [
+     6,
+     0
+    ],
+    "blocks": [],
+    "bumpers": 1,
+    "roll": false,
+    "dotted": true
+   },
+   "ask": "No test roll this time. Use the bumper to send the ball into the cup.",
+   "goal": "A bumper leaning like / sits on the dotted path right below the cup: it turns the ball up into the cup.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bumper-1",
+     "to": "#cell-6-2",
+     "shot": "placed"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bumper-1",
+     "to": "#cell-7-2"
+    },
+    {
+     "do": "click",
+     "target": "#bumper-1"
+    }
+   ],
+   "scene": {
+    "table": "8 squares across, 5 down",
+    "ramp": "column 1, row 3, the ball rolls right",
+    "cup": "column 7, row 1",
+    "blocks": [],
+    "bumpers": [
+     "in the tray, up and down"
+    ],
+    "dottedLine": "shows where the ball rolls on its own",
+    "testRoll": "none this time"
+   },
+   "proofScene": {
+    "table": "8 squares across, 5 down",
+    "ramp": "column 1, row 3, the ball rolls right",
+    "cup": "column 7, row 1",
+    "blocks": [],
+    "bumpers": [
+     "on the table at column 7, row 3, leaning like /"
+    ],
+    "dottedLine": "shows where the ball rolls on its own",
+    "testRoll": "none this time"
+   },
+   "missScene": {
+    "table": "8 squares across, 5 down",
+    "ramp": "column 1, row 3, the ball rolls right",
+    "cup": "column 7, row 1",
+    "blocks": [],
+    "bumpers": [
+     "on the table at column 8, row 3, leaning like /"
+    ],
+    "dottedLine": "shows where the ball rolls on its own",
+    "testRoll": "none this time"
+   },
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.35,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  }
+ ]
+}

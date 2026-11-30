@@ -1,0 +1,269 @@
+{
+  "id": "plant-needs-test",
+  "title": "Window or Cupboard",
+  "request": {
+    "topic": "What a plant needs to grow, found with a fair test",
+    "grade": "kindergarten",
+    "objective": "Set up pots of the same seedling in a sunny window or a dark cupboard, with or without water, so that only the one thing being tested is different, and see that a plant needs both light and water to grow well. (Kindergarten SCI002-01; Grade 1 SCI002-09)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-science-K-1.json entry plant-needs-test",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The calendar shows only when every pot is placed; moving a pot or a can turns it back to the first day, so the plants always show the set-up on screen. Check judges the set-up, never whether the calendar was turned.",
+    "Plants grow from their own light and water: lit and watered grows tall and leafy, dark and watered grows tall and pale then leans, dry wilts brown. The world reacts only after the calendar is turned, the same way for a right and a wrong set-up.",
+    "The water test counts only with both pots in the window and the light test only with both watered: a test where both plants fail shows nothing.",
+    "Problem 3 (the star): the four pots and cans are fixed, and the star locks the first time the calendar turns, so the prediction is made before the result is seen.",
+    "Problem 4 gives two watering cans for four pots, so the child must split them between the window and the cupboard; putting both in the window is the tempting set-up.",
+    "Problem 5 (said or shown: water): one pot in the window three weeks on, wilted with dry cracked soil, no calendar; the water and sun tags are the same grey chip.",
+    "Every pot place (window, cupboard) is the same dashed outline; nothing in the room marks a right place.",
+    "eval 11-29 (judge MUST): P3 calendar shows only once the star is on a pot; a page turned first locked the star on the bench",
+    "eval 11-29 (judge SHOULD): the caption names the calendar only while it is on screen"
+  ],
+  "problems": [
+    {
+      "params": {
+        "pots": 2,
+        "start": [
+          "w0",
+          "w1"
+        ],
+        "cans": 2,
+        "canStart": [
+          null,
+          null
+        ],
+        "test": "water"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Does a plant need water? Set up the two pots to find out.",
+      "goal": "Both pots are in the window; one has a watering can and one does not.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#can-0",
+          "to": "#pot-0",
+          "shot": "watered"
+        },
+        {
+          "do": "click",
+          "target": "#calendar"
+        },
+        {
+          "do": "click",
+          "target": "#calendar"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#can-0",
+          "to": "#pot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#pot-1",
+          "to": "#spot-c0"
+        },
+        {
+          "do": "click",
+          "target": "#calendar"
+        },
+        {
+          "do": "click",
+          "target": "#calendar"
+        }
+      ],
+      "missIs": "Waters one pot and moves the other into the cupboard: light and water both changed, so the test cannot tell which one mattered."
+    },
+    {
+      "params": {
+        "pots": 2,
+        "start": [
+          "b0",
+          "b1"
+        ],
+        "cans": 2,
+        "canStart": [
+          0,
+          1
+        ],
+        "test": "light"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Does a plant need light? Set up the two pots to find out.",
+      "goal": "Both pots keep their watering can; one is in the window and one is in the cupboard.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pot-0",
+          "to": "#spot-w0"
+        },
+        {
+          "do": "drag",
+          "target": "#pot-1",
+          "to": "#spot-c0",
+          "shot": "placed"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pot-0",
+          "to": "#spot-w0"
+        },
+        {
+          "do": "drag",
+          "target": "#pot-1",
+          "to": "#spot-c0"
+        },
+        {
+          "do": "drag",
+          "target": "#can-1",
+          "to": "#spot-b3"
+        }
+      ],
+      "missIs": "Puts one pot in the dark and also takes its water away: two things changed at once."
+    },
+    {
+      "params": {
+        "pots": 4,
+        "start": [
+          "c0",
+          "w0",
+          "w1",
+          "c1"
+        ],
+        "cans": 2,
+        "canStart": [
+          0,
+          2
+        ],
+        "fixed": true,
+        "test": "star",
+        "markers": [
+          "star"
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "reversed"
+      },
+      "ask": "Which plant will look best in three weeks? Put the star on it, then turn the calendar.",
+      "goal": "The star is on the pot in the window with a watering can, placed before the calendar turned.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tag-star",
+          "to": "#pot-2",
+          "shot": "star"
+        },
+        {
+          "do": "click",
+          "target": "#calendar"
+        },
+        {
+          "do": "click",
+          "target": "#calendar"
+        },
+        {
+          "do": "click",
+          "target": "#calendar"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tag-star",
+          "to": "#pot-0"
+        },
+        {
+          "do": "click",
+          "target": "#calendar"
+        },
+        {
+          "do": "click",
+          "target": "#calendar"
+        },
+        {
+          "do": "click",
+          "target": "#calendar"
+        }
+      ],
+      "missIs": "Stars the watered pot in the cupboard: thinks water is all a plant needs (it grows tall and pale, then leans)."
+    },
+    {
+      "params": {
+        "pots": 4,
+        "start": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "cans": 2,
+        "canStart": [
+          null,
+          null
+        ],
+        "test": "all"
+      },
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "ask": "Set up four pots. Each pot gets a different mix of sun and water.",
+      "goal": "Window with water, window without, cupboard with water, cupboard without: each once.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pot-0",
+          "to": "#spot-w0"
+        },
+        {
+          "do": "drag",
+          "target": "#pot-1",
+          "to": "#spot-w1"
+        },
+        {
+          "do": "drag",
+          "target": "#pot-2",
+          "to": "#spot-c0"
+        },
+        {
+          "do": "drag",
+          "target": "#pot-3",
+          "to": "#spot-c1",
+          "shot": "placed"
+        },
+        {
+          "do": "drag",
+          "target": "#can-0",
+          "to": "#pot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#can-1",
+          "to": "#pot-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pot-0",
+          "to": "#spot-w0"
+        },
+        {
+          "do": "drag",
+          "target": "#pot-1",
+          "to": "#spot-w1"
+        },
+        {
+          "do": "drag",
+          "

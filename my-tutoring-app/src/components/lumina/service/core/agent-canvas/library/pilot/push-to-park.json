@@ -1,0 +1,510 @@
+{
+ "id": "push-to-park",
+ "title": "Push to Park",
+ "serves": {
+  "subject": "SCIENCE",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "action": [
+   "experiment",
+   "build"
+  ],
+  "mechanism": "push size sets how far it rolls",
+  "summary": "The learner pulls back a spring pusher by just the right amount so a toy truck rolls into a parking box, pulling further for a far box and for a truck loaded with blocks, which shows that a bigger push moves a thing further and a heavier thing needs a bigger push."
+ },
+ "request": {
+  "topic": "Pushes: a bigger push makes a thing go further",
+  "grade": "kindergarten",
+  "objective": "Size a push so a toy truck stops in a parking box: a bigger push sends it further, and a truck carrying blocks needs a bigger push to go the same distance. (SCI001-01 Forces and Motion)"
+ },
+ "source": "function Display({ params, lumina }) {\r\n  // A toy truck stands on a wooden floor in front of a spring pusher. The child drags the pusher's knob back (0-6\r\n  // notches) and taps Let go: the truck rolls and stops. An empty truck rolls one floor plank per notch; a truck\r\n  // carrying two blocks rolls half as far for the same pull (travel = pull x plank x 2 / (2 + blocks)).\r\n  // The goal is computed from the pull that is set, so Check is right before Let go is tapped.\r\n  // params.cars: [{ load: 0 | 1 | 2 | 3, box: plank number 2-5 }], 1-2 lanes.\r\n  // params.pushes: how many times Let go can be tapped (0 = none, no number = as many as the child likes).\r\n  const cars = (Array.isArray(params.cars) && params.cars.length ? params.cars : [{ load: 0, box: 2 }])\r\n    .slice(0, 2)\r\n    .map(c => ({\r\n      load: Math.max(0, Math.min(3, Math.round(Number(c && c.load) || 0))),\r\n      box: Math.max(2, Math.min(5, Math.round(Number(c && c.box) || 2))),\r\n    }));\r\n  const pushes = params.pushes === undefined || params.pushes === null ? Infinity : Math.max(0, Number(params.pushes) || 0);\r\n\r\n  const MAXPULL = 6;\r\n  const NOTCH = 22;\r\n  const PLANK = 70;\r\n  const W = 680;\r\n  const LH = 200;\r\n  const BTN_Y = cars.length * LH + 4;\r\n  const H = BTN_Y + 66;\r\n  const REAR0 = 214; // the truck's back bumper at rest\r\n  const TRUCK_L = 88;\r\n  const C0 = REAR0 + TRUCK_L / 2; // truck centre at rest\r\n  const PLATE0 = REAR0 - 4; // the push plate at rest, touching the bumper\r\n  const POST_X = 22;\r\n\r\n  const [pull, setPull] = useState(() => cars.map(() => 0));\r\n  const [rolled, setRolled] = useState(false);\r\n  const [used, setUsed] = useState(0);\r\n  const [held, setHeld] = useState(null);\r\n  const svgRef = useRef(null);\r\n\r\n  const travel = (p, load) => (p * PLANK * 2) / (2 + load);\r\n  const stopX = i => C0 + travel(pull[i], cars[i].load);\r\n  const boxX = i => C0 + cars[i].box * PLANK;\r\n  const parked = i => Math.abs(stopX(i) - boxX(i)) < 18;\r\n  const goalMet = cars.every((_, i) => parked(i));\r\n  const locked = used >= pushes;\r\n  const canLetGo = !locked && !rolled && pull.some(p => p > 0);\r\n\r\n  const where = i => {\r\n    const d = stopX(i) - boxX(i);\r\n    if (Math.abs(d) < 18) return 'stopped in its parking box';\r\n    return d < 0 ? 'stopped before its parking box' : 'rolled past its parking box';\r\n  };\r\n  const laneName = i => (cars.length === 1 ? 'the truck' : ['top truck', 'bottom truck'][i]);\r\n\r\n  useEffect(() => {\r\n    lumina.goal(goalMet);\r\n    lumina.scene({\r\n      trucks: cars.map((c, i) => ({\r\n        truck: laneName(i),\r\n        carries: c.load === 0 ? 'nothing' : `${c.load} wooden block${c.load === 1 ? '' : 's'}`,\r\n        parkingBox: `plank ${c.box} from the truck`,\r\n        pusherPulledBack: `${pull[i]} of ${MAXPULL} notches`,\r\n        ...(rolled ? { afterLetGo: where(i) } : {}),\r\n      })),\r\n      letGo: pushes === Infinity ? 'as many tries as you like' : pushes === 0 ? 'no tries: Check judges the pull' : `${Math.max(0, pushes - used)} of ${pushes} left`,\r\n    });\r\n  }, [goalMet, pull, rolled, used]);\r\n\r\n  const laneOf = i => ({ top: i * LH, floorY: i * LH + 150 });\r\n\r\n  const grab = (i, e) => {\r\n    if (locked) return;\r\n    e.currentTarget.setPointerCapture(e.pointerId);\r\n    setHeld(i);\r\n    if (rolled) setRolled(false);\r\n  };\r\n  const move = e => {\r\n    if (held === null || !svgRef.current) return;\r\n    const p = svgPoint(svgRef.current, e);\r\n    const n = Math.max(0, Math.min(MAXPULL, Math.round((PLATE0 - p.x) / NOTCH)));\r\n    setPull(prev => (prev[held] === n ? prev : prev.map((v, k) => (k === held ? n : v))));\r\n  };\r\n  const release = () => setHeld(null);\r\n  const letGo = () => {\r\n    if (!canLetGo) return;\r\n    setRolled(true);\r\n    setUsed(u => u + 1);\r\n  };\r\n\r\n  // ---------- pictures ----------\r\n  const shade = (x, y, w, h, rx) => <rect x={x} y={y} width={w} height={h} rx={rx || 0} fill=\"url(#ppShade)\" style={{ pointerEvents: 'none' }} />;\r\n  // A solid block with a front face and a lighter top face offset up and to the right.\r\n  const slab = (x, y, w, h, fill, d) => {\r\n    const ex = 6 * (d == null ? 1 : d), ey = -5 * (d == null ? 1 : d);\r\n    return <g>\r\n      <path d={`M ${x} ${y} L ${x + ex} ${y + ey} L ${x + w + ex} ${y + ey} L ${x + w} ${y} Z`} fill={fill} />\r\n      <path d={`M ${x} ${y} L ${x + ex} ${y + ey} L ${x + w + ex} ${y + ey} L ${x + w} ${y} Z`} fill=\"#fff\" opacity=\"0.22\" />\r\n      <path d={`M ${x + w} ${y} L ${x + w + ex} ${y + ey} L ${x + w + ex} ${y + h + ey} L ${x + w} ${y + h} Z`} fill={fill} />\r\n      <path d={`M ${x + w} ${y} L ${x + w + ex} ${y + ey} L ${x + w + ex} ${y + h + ey} L ${x + w} ${y + h} Z`} fill=\"#000\" opacity=\"0.3\" />\r\n      <rect x={x} y={y} width={w} height={h} fill={fill} />\r\n      {shade(x, y, w, h)}\r\n      <rect x={x} y={y} width={w} height={h} fill=\"none\" stroke=\"#0b0f19\" strokeOpacity=\"0.5\" />\r\n    </g>;\r\n  };\r\n  const wheel = (cx, cy, r) => <g>\r\n    <circle cx={cx} cy={cy} r={r} fill=\"#18181b\" />\r\n    <circle cx={cx} cy={cy} r={r - 3} fill=\"#27272a\" />\r\n    <circle cx={cx} cy={cy} r={r * 0.5} fill=\"url(#ppChrome)\" />\r\n    {[0, 72, 144, 216, 288].map(a => <circle key={a} cx={cx + Math.cos(a * Math.PI / 180) * r * 0.3} cy={cy + Math.sin(a * Math.PI / 180) * r * 0.3} r=\"1.3\" fill=\"#3f3f46\" />)}\r\n    <path d={`M ${cx - r + 2} ${cy - 3} A ${r - 2} ${r - 2} 0 0 1 ${cx - 3} ${cy - r + 2}`} fill=\"none\" stroke=\"#a1a1aa\" strokeOpacity=\"0.6\" strokeWidth=\"1.6\" />\r\n  </g>;\r\n  // The toy truck, drawn with its back bumper at x = 0 and its wheels on y = 0, facing right.\r\n  const truck = load => <g>\r\n    <ellipse cx={TRUCK_L / 2} cy=\"3\" rx={TRUCK_L * 0.56} ry=\"6\" fill=\"url(#ppShadow)\" />\r\n    {/* the open bed */}\r\n    {slab(2, -34, 52, 20, '#dc2626')}\r\n    <rect x=\"6\" y=\"-31\" width=\"44\" height=\"3\" fill=\"#7f1d1d\" opacity=\"0.6\" />\r\n    {/* the cab */}\r\n    {slab(54, -52, 26, 38, '#ef4444')}\r\n    <path d=\"M 58 -48 H 74 L 78 -36 H 58 Z\" fill=\"url(#ppGlass)\" stroke=\"#0b0f19\" strokeOpacity=\"0.5\" />\r\n    {slab(80, -30, 8, 16, '#ef4444', 0.6)}\r\n    <rect x=\"84\" y=\"-27\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#fde68a\" />\r\n    <rect x=\"-2\" y=\"-18\" width=\"6\" height=\"5\" rx=\"1.5\" fill=\"#94a3b8\" />\r\n    <rect x=\"84\" y=\"-18\" width=\"6\" height=\"5\" rx=\"1.5\" fill=\"#94a3b8\" />\r\n    {/* wooden blocks in the bed */}\r\n    {Array.from({ length: load }, (_, k) => {\r\n      const bx = 6 + (k % 2) * 22, by = -34 - 20 - Math.floor(k / 2) * 21;\r\n      return <g key={k}>{slab(bx, by, 20, 20, ['#d97706', '#b45309', '#ca8a04'][k % 3])}\r\n        <rect x={bx + 4} y={by + 4} width=\"12\" height=\"12\" fill=\"none\" stroke=\"#78350f\" strokeOpacity=\"0.5\" /></g>;\r\n    })}\r\n    {wheel(20, -9, 10)}\r\n    {wheel(70, -9, 10)}\r\n  </g>;\r\n\r\n  const lane = (c, i) => {\r\n    const { top, floorY } = laneOf(i);\r\n    const plate = rolled ? PLATE0 : PLATE0 - pull[i] * NOTCH;\r\n    const carX = (rolled ? stopX(i) : C0) - TRUCK_L / 2;\r\n    const bx = boxX(i);\r\n    const springLen = plate - (POST_X + 34);\r\n    const coils = 7;\r\n    const springPath = Array.from({ length: coils * 2 + 1 }, (_, k) => {\r\n      const x = POST_X + 34 + (springLen * k) / (coils * 2);\r\n      const y = floorY - 30 + (k === 0 || k === coils * 2 ? 0 : k % 2 ? -9 : 9);\r\n      return `${k ? 'L' : 'M'} ${x.toFixed(1)} ${y}`;\r\n    }).join(' ');\r\n    return <g key={i}>\r\n      {/* the wall and its baseboard */}\r\n      <rect x=\"0\" y={top} width={W} height={floorY - 26 - top} fill=\"url(#ppWall)\" />\r\n      {Array.from({ length: 17 }, (_, k) => <rect key={'wp' + k} x={k * 40 + 14} y={top} width=\"12\" height={floorY - 40 - top} fill=\"#334155\" opacity=\"0.28\" />)}\r\n      <rect x=\"0\" y={top + 8} width={W} height=\"4\" fill=\"#475569\" opacity=\"0.5\" />\r\n      <rect x=\"0\" y={floorY - 40} width={W} height=\"14\" fill=\"#334155\" />\r\n      <rect x=\"0\" y={floorY - 40} width={W} height=\"3\" fill=\"#64748b\" opacity=\"0.7\" />\r\n      {/* the floor: a top face of planks seen from above, and the front edge */}\r\n      <path d={`M 0 ${floorY - 26} H ${W} L ${W} ${floorY} H 0 Z`} fill=\"#b7791f\" />\r\n      {Array.from({ length: 11 }, (_, k) => <line key={k} x1={C0 + (k - 2) * PLANK + PLANK / 2} y1={floorY - 26} x2={C0 + (k - 2) * PLANK + PLANK / 2 - 6} y2={floorY} stroke=\"#7c4a12\" strokeWidth=\"1.5\" opacity=\"0.7\" />)}\r\n      <line x1=\"0\" y1={floorY - 13} x2={W} y2={floorY - 13} stroke=\"#7c4a12\" strokeOpacity=\"0.35\" />\r\n      <rect x=\"0\" y={floorY} width={W} height=\"20\" fill=\"#7c4a12\" />\r\n      {shade(0, floorY, W, 20)}\r\n      {/* the parking box: painted dashed lines on the floor and a P sign on the wall */}\r\n      <path d={`M ${bx - 48} ${floorY - 2} L ${bx - 44} ${floorY - 25} H ${bx + 52} L ${bx + 48} ${floorY - 2} Z`} fill=\"rgba(255,255,255,0.06)\" stroke=\"#f8fafc\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" />\r\n      <rect x={bx - 2} y={top + 46} width=\"4\" height={floorY - 40 - top - 46} fill=\"#94a3b8\" />\r\n      <rect x={bx - 18} y={top + 14} width=\"36\" height=\"36\" rx=\"6\" fill=\"#2563eb\" stroke=\"#dbeafe\" strokeWidth=\"2\" />\r\n      <text x={bx} y={top + 41} textAnchor=\"middle\" fontSize=\"26\" fontWeight=\"800\" fill=\"#f8fafc\">P</text>\r\n      {/* notch marks on the floor behind the truck */}\r\n      {Array.from({ length: MAXPULL + 1 }, (_, n) => <rect key={n} id={`notch-${i + 1}-${n}`} x={PLATE0 - n * NOTCH - 1.5} y={floorY - 10} width=\"3\" height={n === 0 ? 10 : 7} fill=\"#fde68a\" opacity=\"0.8\" />)}\r\n      {/* the pusher: a post, a spring and a push plate with a knob */}\r\n      <ellipse cx={POST_X + 17} cy={floorY - 10} rx=\"24\" ry=\"5\" fill=\"url(#ppShadow)\" />\r\n      {slab(POST_X, floorY - 70, 30, 58, '#78716c')}\r\n      <rect x={POST_X + 4} y={floorY - 64} width=\"22\" height=\"4\" fill=\"#a8a29e\" opacity=\"0.6\" />\r\n      <line x1={POST_X + 30} y1={floorY - 30} x2={plate} y2={floorY - 30} stroke=\"#52525b\" strokeWidth=\"3\" />\r\n      <path d={springPath} fill=\"none\" stroke=\"url(#ppChrome)\" strokeWidth=\"3.5\" strokeLinejoin=\"round\" />\r\n      <g style={{ transform: `translateX(${plate}px)`, transition: rolled ? 'transform 0.15s ease-in' : 'none' }}>\r\n        {slab(-8, floorY - 52, 8, 42, '#0ea5e9', 0.6)}\r\n        <line x1=\"-4\" y1={floorY - 52} x2=\"-4\" y2={floorY - 82} stroke=\"#94a3b8\" strokeWidth=\"4\" />\r\n        <g id={`knob-${i + 1}`} onPointerDown={e => grab(i, e)} onPointerUp={release} onPointerCancel={release}\r\n          style={{ cursor: locked ? 'default' : 'grab', touchAction: 'none' }}>\r\n          <circle cx=\"-4\" cy={floorY - 92} r=\"28\" fill=\"transparent\" />\r\n          <circle cx=\"-4\" cy={floorY - 92} r=\"17\" fill=\"#fbbf24\" stroke=\"#92400e\" strokeWidth=\"2\" opacity={locked ? 0.55 : 1} />\r\n          <circle cx=\"-4\" cy={floorY - 92} r=\"17\" fill=\"url(#ppBall)\" opacity={locked ? 0.4 : 0.8} />\r\n        </g>\r\n      </g>\r\n      {/* the truck */}\r\n      <g style={{ transform: `translate(${carX}px, ${floorY - 13}px)`, transition: rolled ? 'transform 1.5s cubic-bezier(.15,.75,.3,1) 0.12s' : 'none' }}>\r\n        {truck(c.load)}\r\n      </g>\r\n    </g>;\r\n  };\r\n\r\n  return (\r\n    <Panel title=\"Push to Park\" caption=\"Drag the yellow knob back. Tap Let go to push the truck.\">\r\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={release}\r\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n        <defs>\r\n          <linearGradient id=\"ppShade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\r\n            <stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0.28\" />\r\n            <stop offset=\"0.35\" stopColor=\"#fff\" stopOpacity=\"0.04\" />\r\n            <stop offset=\"0.8\" stopColor=\"#000\" stopOpacity=\"0.14\" />\r\n            <stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.42\" />\r\n          </linearGradient>\r\n          <linearGradient id=\"ppWall\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\r\n            <stop offset=\"0\" stopColor=\"#0f172a\" />\r\n            <stop offset=\"1\" stopColor=\"#1e293b\" />\r\n          </linearGradient>\r\n          <linearGradient id=\"ppChrome\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n            <stop offset=\"0\" stopColor=\"#52525b\" />\r\n            <stop offset=\"0.4\" stopColor=\"#f4f4f5\" />\r\n            <stop offset=\"1\" stopColor=\"#71717a\" />\r\n          </linearGradient>\r\n          <linearGradient id=\"ppGlass\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n            <stop offset=\"0\" stopColor=\"#e0f2fe\" />\r\n            <stop offset=\"0.5\" stopColor=\"#38bdf8\" />\r\n            <stop offset=\"1\" stopColor=\"#0c4a6e\" />\r\n          </linearGradient>\r\n          <radialGradient id=\"ppBall\" cx=\"0.35\" cy=\"0.3\" r=\"0.7\">\r\n            <stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0.85\" />\r\n            <stop offset=\"0.5\" stopColor=\"#fff\" stopOpacity=\"0\" />\r\n            <stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.3\" />\r\n          </radialGradient>\r\n          <radialGradient id=\"ppShadow\">\r\n            <stop offset=\"0\" stopColor=\"#000\" stopOpacity=\"0.6\" />\r\n            <stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0\" />\r\n          </radialGradient>\r\n        </defs>\r\n        <rect width={W} height={H} fill=\"#0f172a\" />\r\n        {cars.map(lane)}\r\n        {!locked && (\r\n          <g id=\"letgo\" onClick={letGo} opacity={canLetGo ? 1 : 0.35} style={{ cursor: canLetGo ? 'pointer' : 'default' }}>\r\n            <rect x=\"274\" y={BTN_Y} width=\"132\" height=\"54\" rx=\"14\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\r\n            <text x=\"340\" y={BTN_Y + 35} textAnchor=\"middle\" fontSize=\"21\" fontWeight=\"700\" fill=\"#e2e8f0\">Let go</text>\r\n          </g>\r\n        )}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "cars": [
+     {
+      "load": 0,
+      "box": 2
+     }
+    ]
+   },
+   "ask": "Push the truck so it stops in the parking box.",
+   "goal": "The pusher is pulled back 2 notches: the empty truck rolls 2 planks and stops in the near box.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#knob-1",
+     "to": "#notch-1-2",
+     "shot": "pulled"
+    },
+    {
+     "do": "click",
+     "target": "#letgo"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#knob-1",
+     "to": "#notch-1-6"
+    },
+    {
+     "do": "click",
+     "target": "#letgo"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    }
+   ],
+   "scene": {
+    "trucks": [
+     {
+      "truck": "the truck",
+      "carries": "nothing",
+      "parkingBox": "plank 2 from the truck",
+      "pusherPulledBack": "0 of 6 notches"
+     }
+    ],
+    "letGo": "as many tries as you like"
+   },
+   "proofScene": {
+    "trucks": [
+     {
+      "truck": "the truck",
+      "carries": "nothing",
+      "parkingBox": "plank 2 from the truck",
+      "pusherPulledBack": "2 of 6 notches",
+      "afterLetGo": "stopped in its parking box"
+     }
+    ],
+    "letGo": "as many tries as you like"
+   },
+   "missScene": {
+    "trucks": [
+     {
+      "truck": "the truck",
+      "carries": "nothing",
+      "parkingBox": "plank 2 from the truck",
+      "pusherPulledBack": "6 of 6 notches",
+      "afterLetGo": "rolled past its parking box"
+     }
+    ],
+    "letGo": "as many tries as you like"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.15,
+    "reasons": [
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "cars": [
+     {
+      "load": 0,
+      "box": 5
+     }
+    ]
+   },
+   "ask": "The parking box is far away now. Push the truck so it stops in it.",
+   "goal": "The pusher is pulled back 5 notches: a bigger pull sends the truck 5 planks to the far box.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#knob-1",
+     "to": "#notch-1-5",
+     "shot": "pulled"
+    },
+    {
+     "do": "click",
+     "target": "#letgo"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#knob-1",
+     "to": "#notch-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#letgo"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    }
+   ],
+   "scene": {
+    "trucks": [
+     {
+      "truck": "the truck",
+      "carries": "nothing",
+      "parkingBox": "plank 5 from the truck",
+      "pusherPulledBack": "0 of 6 notches"
+     }
+    ],
+    "letGo": "as many tries as you like"
+   },
+   "proofScene": {
+    "trucks": [
+     {
+      "truck": "the truck",
+      "carries": "nothing",
+      "parkingBox": "plank 5 from the truck",
+      "pusherPulledBack": "5 of 6 notches",
+      "afterLetGo": "stopped in its parking box"
+     }
+    ],
+    "letGo": "as many tries as you like"
+   },
+   "missScene": {
+    "trucks": [
+     {
+      "truck": "the truck",
+      "carries": "nothing",
+      "parkingBox": "plank 5 from the truck",
+      "pusherPulledBack": "2 of 6 notches",
+      "afterLetGo": "stopped before its parking box"
+     }
+    ],
+    "letGo": "as many tries as you like"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.75,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "cars": [
+     {
+      "load": 2,
+      "box": 2
+     }
+    ]
+   },
+   "ask": "Now the truck carries two blocks. Push it so it stops in the parking box.",
+   "goal": "The pusher is pulled back 4 notches: the heavier truck rolls half as far per notch, so it needs twice the pull to reach the near box.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#knob-1",
+     "to": "#notch-1-4",
+     "shot": "pulled"
+    },
+    {
+     "do": "click",
+     "target": "#letgo"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#knob-1",
+     "to": "#notch-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#letgo"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    }
+   ],
+   "scene": {
+    "trucks": [
+     {
+      "truck": "the truck",
+      "carries": "2 wooden blocks",
+      "parkingBox": "plank 2 from the truck",
+      "pusherPulledBack": "0 of 6 notches"
+     }
+    ],
+    "letGo": "as many tries as you like"
+   },
+   "proofScene": {
+    "trucks": [
+     {
+      "truck": "the truck",
+      "carries": "2 wooden blocks",
+      "parkingBox": "plank 2 from the truck",
+      "pusherPulledBack": "4 of 6 notches",
+      "afterLetGo": "stopped in its parking box"
+     }
+    ],
+    "letGo": "as many tries as you like"
+   },
+   "missScene": {
+    "trucks": [
+     {
+      "truck": "the truck",
+      "carries": "2 wooden blocks",
+      "parkingBox": "plank 2 from the truck",
+      "pusherPulledBack": "2 of 6 notches",
+      "afterLetGo": "stopped before its parking box"
+     }
+    ],
+    "letGo": "as many tries as you like"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.15,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "cars": [
+     {
+      "load": 0,
+      "box": 3
+     },
+     {
+      "load": 2,
+      "box": 3
+     }
+    ]
+   },
+   "ask": "Push both trucks so each one stops in its parking box.",
+   "goal": "The empty top truck is pulled back 3 notches and the loaded bottom truck 6, so both stop side by side in boxes 3 planks away.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#knob-1",
+     "to": "#notch-1-3"
+    },
+    {
+     "do": "drag",
+     "target": "#knob-2",
+     "to": "#notch-2-6",
+     "shot": "pulled"
+    },
+    {
+     "do": "click",
+     "target": "#letgo"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#knob-1",
+     "to": "#notch-1-3"
+    },
+    {
+     "do": "drag",
+     "target": "#knob-2",
+     "to": "#notch-2-3"
+    },
+    {
+     "do": "click",
+     "target": "#letgo"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    }
+   ],
+   "scene": {
+    "trucks": [
+     {
+      "truck": "top truck",
+      "carries": "nothing",
+      "parkingBox": "plank 3 from the truck",
+      "pusherPulledBack": "0 of 6 notches"
+     },
+     {
+      "truck": "bottom truck",
+      "carries": "2 wooden blocks",
+      "parkingBox": "plank 3 from the truck",
+      "pusherPulledBack": "0 of 6 notches"
+     }
+    ],
+    "letGo": "as many tries as you like"
+   },
+   "proofScene": {
+    "trucks": [
+     {
+      "truck": "top truck",
+      "carries": "nothing",
+      "parkingBox": "plank 3 from the truck",
+      "pusherPulledBack": "3 of 6 notches",
+      "afterLetGo": "stopped in its parking box"
+     },
+     {
+      "truck": "bottom truck",
+      "carries": "2 wooden blocks",
+      "parkingBox": "plank 3 from the truck",
+      "pusherPulledBack": "6 of 6 notches",
+      "afterLetGo": "stopped in its parking box"
+     }
+    ],
+    "letGo": "as many tries as you like"
+   },
+   "missScene": {
+    "trucks": [
+     {
+      "truck": "top truck",
+      "carries": "nothing",
+      "parkingBox": "plank 3 from the truck",
+      "pusherPulledBack": "3 of 6 notches",
+      "afterLetGo": "stopped in its parking box"
+     },
+     {
+      "truck": "bottom truck",
+      "carries": "2 wooden blocks",
+      "parkingBox": "plank 3 from the truck",
+      "pusherPulledBack": "3 of 6 notches",
+      "afterLetGo": "stopped before its parking box"
+     }
+    ],
+    "letGo": "as many tries as you like"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.9,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "a neighbouring rule fits the screen +1",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "cars": [
+     {
+      "load": 0,
+      "box": 4
+     }
+    ],
+    "pushes": 1
+   },
+   "ask": "You get only one push this time. Make the truck stop in the parking box.",
+   "goal": "The pusher is pulled back 4 notches before the one Let go: the empty truck rolls 4 planks into the middle box.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#knob-1",
+     "to": "#notch-1-4",
+     "shot": "pulled"
+    },
+    {
+     "do": "click",
+     "target": "#letgo"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#knob-1",
+     "to": "#notch-1-6"
+    },
+    {
+     "do": "click",
+     "target": "#letgo"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    }
+   ],
+   "scene": {
+    "trucks": [
+     {
+      "truck": "the truck",
+      "carries": "nothing",
+      "parkingBox": "plank 4 from the truck",
+      "pusherPulledBack": "0 of 6 notches"
+     }
+    ],
+    "letGo": "1 of 1 left"
+   },
+   "proofScene": {
+    "trucks": [
+     {
+      "truck": "the truck",
+      "carries": "nothing",
+      "parkingBox": "plank 4 from the truck",
+      "pusherPulledBack": "4 of 6 notches",
+      "afterLetGo": "stopped in its parking box"
+     }
+    ],
+    "letGo": "0 of 1 left"
+   },
+   "missScene": {
+    "trucks": [
+     {
+      "truck": "the truck",
+      "carries": "nothing",
+      "parkingBox": "plank 4 from the truck",
+      "pusherPulledBack": "6 of 6 notches",
+      "afterLetGo": "rolled past its parking box"
+     }
+    ],
+    "letGo": "0 of 1 left"
+   },
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.35,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  }
+ ]
+}

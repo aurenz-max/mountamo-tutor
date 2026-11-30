@@ -1,0 +1,291 @@
+{
+  "id": "into-the-picture",
+  "title": "Into the Picture",
+  "request": {
+    "topic": "New words in a story: find what the word names in the picture",
+    "grade": "kindergarten",
+    "objective": "Hear a story sentence with a new word (burrow, stream, buoy) and drag the character into the thing in the picture the word names, using the sentence's detail when two things fit. (LA005-02-D)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry into-the-picture",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The picture's things carry no labels; the scene names them for what is drawn (a hole under tree roots, moving water), never by the new word.",
+    "Problem 2 adds a hollow log that also fits hid in; problem 3 puts a still pond beside the moving stream.",
+    "Problem 4 is a new setting (a harbour) with two sentences and two characters.",
+    "Shown only: the answer is a place in the picture.",
+    "Eval 11-29: the pointer/grab cursor moved from each control's unnamed group onto its named shape, so the probes see the controls (they saw none) and random play and tap-all can reach them.",
+    "11-29 judge: the stream takes a drop only on its drawn S-shaped water (distance to the curve), and #thing-stream is that curve, so water on the lower bend counts and grass beside it does not.",
+    "11-29 judge: the pond and the grassy field take a drop only inside their drawn ovals, not the corners of their boxes.",
+    "11-29 judge: problem 3 draws a small red barn where the stream leaves the picture (scenery, not a drop place), so to the farm points at something.",
+    "11-29 judge: problem 2 moves the tree and burrow to the left and the log and bushes to the right, so its drag is not problem 1 again.",
+    "11-29 judge: problem 4 dock is under: true, so Crab counts only in the water below the deck; Crab on the deck no longer passes under the dock.",
+    "11-29 judge: a character dropped on the buoy is drawn sitting on top of it.",
+    "11-29 judge r2: the under-the-dock zone reaches 84 below the deck (was 52), so a crab dropped just below the pilings counts as under; the deck itself stays outside.",
+    "11-29 blind r3: the buoy takes a drop up to 40 above its top, so a character set on top of the buoy counts as on it (a drop at the top tip was refused)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "things": [
+          {
+            "k": "meadow",
+            "x": 210,
+            "y": 250
+          },
+          {
+            "k": "stream",
+            "x": 365,
+            "y": 165
+          },
+          {
+            "k": "tree",
+            "x": 530,
+            "y": 110
+          },
+          {
+            "k": "burrow",
+            "x": 530,
+            "y": 235
+          }
+        ],
+        "sentences": [
+          {
+            "text": "Rabbit ran down into her burrow.",
+            "who": "rabbit",
+            "to": "burrow"
+          }
+        ],
+        "cast": {
+          "rabbit": "🐰"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Listen to the story. Show where Rabbit went.",
+      "goal": "Rabbit is in the hole under the tree roots.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#who-rabbit",
+          "to": "#thing-burrow"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#who-rabbit",
+          "to": "#thing-meadow"
+        }
+      ],
+      "missIs": "Puts Rabbit in the field: hears ran and goes where rabbits run, not where the word burrow points."
+    },
+    {
+      "params": {
+        "things": [
+          {
+            "k": "tree",
+            "x": 200,
+            "y": 110
+          },
+          {
+            "k": "burrow",
+            "x": 200,
+            "y": 235
+          },
+          {
+            "k": "thicket",
+            "x": 520,
+            "y": 95
+          },
+          {
+            "k": "log",
+            "x": 480,
+            "y": 255
+          }
+        ],
+        "sentences": [
+          {
+            "text": "Rabbit hid in her burrow under the roots.",
+            "who": "rabbit",
+            "to": "burrow"
+          }
+        ],
+        "cast": {
+          "rabbit": "🐰"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Listen to the story. Show where Rabbit hid.",
+      "goal": "Rabbit is in the hole under the tree roots, not in the hollow log.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#who-rabbit",
+          "to": "#thing-burrow"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#who-rabbit",
+          "to": "#thing-log"
+        }
+      ],
+      "missIs": "Hides Rabbit in the hollow log: it fits hid in, but the sentence says under the roots."
+    },
+    {
+      "params": {
+        "things": [
+          {
+            "k": "meadow",
+            "x": 230,
+            "y": 85
+          },
+          {
+            "k": "pond",
+            "x": 230,
+            "y": 255
+          },
+          {
+            "k": "stream",
+            "x": 430,
+            "y": 165
+          },
+          {
+            "k": "log",
+            "x": 575,
+            "y": 60
+          },
+          {
+            "k": "barn",
+            "x": 505,
+            "y": 285
+          }
+        ],
+        "sentences": [
+          {
+            "text": "Duck swam down the stream to the farm.",
+            "who": "duck",
+            "to": "stream"
+          }
+        ],
+        "cast": {
+          "duck": "🦆"
+        }
+      },
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "ask": "Listen to the story. Show where Duck swam.",
+      "goal": "Duck is in the moving water, not the still pond.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#who-duck",
+          "to": "#thing-stream"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#who-duck",
+          "to": "#thing-pond"
+        }
+      ],
+      "missIs": "Puts Duck in the pond: any water fits swam, but a stream is water that moves along."
+    },
+    {
+      "params": {
+        "setting": "harbour",
+        "things": [
+          {
+            "k": "dock",
+            "x": 230,
+            "y": 200,
+            "under": true
+          },
+          {
+            "k": "boat",
+            "x": 430,
+            "y": 110
+          },
+          {
+            "k": "buoy",
+            "x": 470,
+            "y": 250
+          },
+          {
+            "k": "lighthouse",
+            "x": 590,
+            "y": 120
+          }
+        ],
+        "sentences": [
+          {
+            "text": "Gull rests on the buoy.",
+            "who": "gull",
+            "to": "buoy"
+          },
+          {
+            "text": "Crab hides under the dock.",
+            "who": "crab",
+            "to": "dock"
+          }
+        ],
+        "cast": {
+          "gull": "🐦",
+          "crab": "🦀"
+        }
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "Listen to the story. Show where Gull and Crab are.",
+      "goal": "Gull is on the red and white float; Crab is in the water under the wooden walkway.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#who-gull",
+          "to": "#thing-buoy"
+        },
+        {
+          "do": "drag",
+          "target": "#who-crab",
+          "to": "#thing-dock"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#who-gull",
+          "to": "#thing-boat"
+        },
+        {
+          "do": "drag",
+          "target": "#who-crab",
+          "to": "#thing-dock"
+        }
+      ],
+      "missIs": "Puts Gull on the boat: knows boat, not buoy, and picks the familiar thing."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a new word names a thing in the picture",
+    "summary": "The learner hears a story sentence with a new word (burrow, stream, buoy) and drags the character into the thing in an unlabelled picture that the word names, using the sentence's detail when two things fit, which shows using a picture and sentence to work out a new word."
+  }
+}

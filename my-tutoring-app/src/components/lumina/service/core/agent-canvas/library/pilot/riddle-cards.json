@@ -1,0 +1,717 @@
+{
+ "id": "riddle-cards",
+ "title": "Who Am I?",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "each clue rules things out",
+  "summary": "The learner hears riddle clues one at a time and turns over every picture card a clue rules out until one card fits every clue, then says what it is, which shows using describing and use clues to identify a word."
+ },
+ "request": {
+  "topic": "Riddles: use every clue to work out what is described",
+  "grade": "kindergarten",
+  "objective": "Hear riddle clues one at a time and turn over the picture cards each clue rules out until one card fits every clue, then say what it is. (LA005-02-I)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Who am I? Eight picture cards lie face up. The clues come one at a time: the first shows at the start, and the\n  // child taps \"next clue\" for the next. After each clue the child taps every card the clue rules out to turn it face\n  // down (tap again to turn it back up). The card left standing when every clue is read is the answer.\n  // params.cards: [{ k, e, name }]. params.clues: the clue sentences in order. params.answer: the card every clue fits.\n  // params.first: the card a child who stops listening early says; params.because: why (default: the first clue fits it).\n  // Nothing shows whether a card is right: the lesson's Check does that.\n  const cards = (Array.isArray(params.cards) && params.cards.length ? params.cards : [{ k: 'sun', e: '☀️', name: 'sun' }, { k: 'banana', e: '🍌', name: 'banana' }]).slice(0, 8);\n  const clues = (Array.isArray(params.clues) && params.clues.length ? params.clues : ['I am yellow.', 'Monkeys eat me.']).map(String).slice(0, 4);\n  const answer = cards.find(c => c.k === params.answer) || cards[0];\n  const first = cards.find(c => c.k === params.first);\n\n  const [read, setRead] = useState(1);\n  const [down, setDown] = useState({});\n\n  const standing = cards.filter(c => !down[c.k]);\n  const goalMet = read === clues.length && standing.length === 1 && standing[0].k === answer.k;\n  useEffect(() => {\n    lumina.answer(answer.name, first && first.k !== answer.k ? [{ says: first.name, because: params.because ? String(params.because) : 'took the card the first clue fits and stopped listening' }] : []);\n  }, []);\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      cluesRead: clues.slice(0, read).map((c, i) => `clue ${i + 1}: ${c}`).join(' '),\n      newClue: clues[read - 1],\n      cluesLeft: clues.length - read,\n      faceUp: standing.map(c => c.name).join(', ') || 'none',\n      faceDown: cards.filter(c => down[c.k]).map(c => c.name).join(', ') || 'none',\n    });\n  }, [read, down, goalMet]);\n\n  const flip = k => setDown(D => ({ ...D, [k]: !D[k] }));\n  const next = () => setRead(r => Math.min(clues.length, r + 1));\n\n  const W = 680;\n  const CLUE_Y = 14, LINE = 34, CLUE_H = clues.length * LINE + 16;\n  const CARD_Y = CLUE_Y + CLUE_H + 22, CS = 132, CG = 14;\n  const cols = Math.min(4, cards.length);\n  const cx = i => (W - (cols * CS + (cols - 1) * CG)) / 2 + (i % cols) * (CS + CG);\n  const cy = i => CARD_Y + Math.floor(i / cols) * (CS + CG);\n  const H = CARD_Y + Math.ceil(cards.length / cols) * (CS + CG) + 6;\n  const more = read < clues.length;\n\n  return (\n    <Panel title=\"Who Am I?\" caption=\"Tap a card to turn it over. Tap next clue to hear the next clue.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect x=\"20\" y={CLUE_Y} width={W - 40} height={CLUE_H} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {clues.slice(0, read).map((c, i) => <g key={i}>\n          <circle cx=\"48\" cy={CLUE_Y + 25 + i * LINE} r=\"12\" fill=\"#334155\" stroke=\"#94a3b8\" strokeWidth=\"1.5\" />\n          <text x=\"48\" y={CLUE_Y + 26 + i * LINE} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"14\" fill=\"#e2e8f0\">{i + 1}</text>\n          <text x=\"72\" y={CLUE_Y + 26 + i * LINE} dominantBaseline=\"central\" fontSize=\"20\" fill={i === read - 1 ? '#f8fafc' : '#94a3b8'}>{c}</text>\n        </g>)}\n        {more && <g id=\"next\" onClick={next} style={{ cursor: 'pointer' }}>\n          <rect x={W - 178} y={CLUE_Y + 8 + (read - 1) * LINE} width=\"142\" height=\"44\" rx=\"12\" fill=\"#334155\" stroke=\"#e2e8f0\" strokeWidth=\"2\" />\n          <path d={`M${W - 162} ${CLUE_Y + 31 + (read - 1) * LINE} h16 m-6 -7 l7 7 l-7 7`} stroke=\"#e2e8f0\" strokeWidth=\"3\" fill=\"none\" strokeLinecap=\"round\" strokeLinejoin=\"round\" style={{ pointerEvents: 'none' }} />\n          <text x={W - 97} y={CLUE_Y + 31 + (read - 1) * LINE} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"18\" fill=\"#e2e8f0\" style={{ pointerEvents: 'none' }}>next clue</text>\n        </g>}\n        {cards.map((c, i) => {\n          const x = cx(i), y = cy(i), d = !!down[c.k];\n          return <g key={c.k} onClick={() => flip(c.k)} style={{ cursor: 'pointer' }}>\n            <rect id={'card-' + c.k} x={x} y={y} width={CS} height={CS} rx=\"14\" fill={d ? '#312e81' : '#1e293b'} stroke={d ? '#6366f1' : '#94a3b8'} strokeWidth=\"2\" />\n            {d\n              ? <g style={{ pointerEvents: 'none' }}><text x={x + CS / 2} y={y + CS / 2} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"54\" opacity=\"0.3\">{c.e}</text><path d={`M${x + 20} ${y + 20} l${CS - 40} ${CS - 40} M${x + CS - 20} ${y + 20} l${-(CS - 40)} ${CS - 40}`} stroke=\"#6366f1\" strokeWidth=\"4\" opacity=\"0.8\" /></g>\n              : <text x={x + CS / 2} y={y + CS / 2} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"70\" style={{ pointerEvents: 'none' }}>{c.e}</text>}\n          </g>;\n        })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "cards": [
+     {
+      "k": "frog",
+      "e": "🐸",
+      "name": "frog"
+     },
+     {
+      "k": "sun",
+      "e": "☀️",
+      "name": "sun"
+     },
+     {
+      "k": "fish",
+      "e": "🐟",
+      "name": "fish"
+     },
+     {
+      "k": "leaf",
+      "e": "🍃",
+      "name": "leaf"
+     },
+     {
+      "k": "turtle",
+      "e": "🐢",
+      "name": "turtle"
+     },
+     {
+      "k": "bird",
+      "e": "🐦",
+      "name": "bird"
+     },
+     {
+      "k": "apple",
+      "e": "🍎",
+      "name": "apple"
+     },
+     {
+      "k": "kangaroo",
+      "e": "🦘",
+      "name": "kangaroo"
+     }
+    ],
+    "clues": [
+     "I am green.",
+     "I live in a pond.",
+     "I can jump."
+    ],
+    "answer": "frog",
+    "first": "leaf"
+   },
+   "ask": "Who am I? Listen to each clue and turn over every card it rules out.",
+   "goal": "All three clues read; only the frog is face up.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-sun"
+    },
+    {
+     "do": "click",
+     "target": "#card-fish"
+    },
+    {
+     "do": "click",
+     "target": "#card-bird"
+    },
+    {
+     "do": "click",
+     "target": "#card-apple"
+    },
+    {
+     "do": "click",
+     "target": "#card-kangaroo"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#card-leaf"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#card-turtle"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-sun"
+    },
+    {
+     "do": "click",
+     "target": "#card-fish"
+    },
+    {
+     "do": "click",
+     "target": "#card-bird"
+    },
+    {
+     "do": "click",
+     "target": "#card-apple"
+    },
+    {
+     "do": "click",
+     "target": "#card-kangaroo"
+    },
+    {
+     "do": "click",
+     "target": "#card-frog"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#card-turtle"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    }
+   ],
+   "scene": {
+    "cluesRead": "clue 1: I am green.",
+    "newClue": "I am green.",
+    "cluesLeft": 2,
+    "faceUp": "frog, sun, fish, leaf, turtle, bird, apple, kangaroo",
+    "faceDown": "none"
+   },
+   "proofScene": {
+    "cluesRead": "clue 1: I am green. clue 2: I live in a pond. clue 3: I can jump.",
+    "newClue": "I can jump.",
+    "cluesLeft": 0,
+    "faceUp": "frog",
+    "faceDown": "sun, fish, leaf, turtle, bird, apple, kangaroo"
+   },
+   "missScene": {
+    "cluesRead": "clue 1: I am green. clue 2: I live in a pond. clue 3: I can jump.",
+    "newClue": "I can jump.",
+    "cluesLeft": 0,
+    "faceUp": "leaf",
+    "faceDown": "frog, sun, fish, turtle, bird, apple, kangaroo"
+   },
+   "spoken": {
+    "answer": "frog",
+    "misrules": [
+     {
+      "says": "leaf",
+      "because": "took the card the first clue fits and stopped listening"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.9,
+    "reasons": [
+     "9 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "cards": [
+     {
+      "k": "sun",
+      "e": "☀️",
+      "name": "sun"
+     },
+     {
+      "k": "car",
+      "e": "🚗",
+      "name": "car"
+     },
+     {
+      "k": "banana",
+      "e": "🍌",
+      "name": "banana"
+     },
+     {
+      "k": "lemon",
+      "e": "🍋",
+      "name": "lemon"
+     },
+     {
+      "k": "frog",
+      "e": "🐸",
+      "name": "frog"
+     },
+     {
+      "k": "chick",
+      "e": "🐤",
+      "name": "chick"
+     },
+     {
+      "k": "corn",
+      "e": "🌽",
+      "name": "corn"
+     },
+     {
+      "k": "star",
+      "e": "⭐",
+      "name": "star"
+     }
+    ],
+    "clues": [
+     "I am yellow.",
+     "I am long.",
+     "Monkeys eat me."
+    ],
+    "answer": "banana",
+    "first": "sun"
+   },
+   "ask": "Who am I? Turn over every card each clue rules out.",
+   "goal": "All three clues read; only the banana is face up.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-car"
+    },
+    {
+     "do": "click",
+     "target": "#card-frog"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#card-sun"
+    },
+    {
+     "do": "click",
+     "target": "#card-lemon"
+    },
+    {
+     "do": "click",
+     "target": "#card-chick"
+    },
+    {
+     "do": "click",
+     "target": "#card-star"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#card-corn"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-car"
+    },
+    {
+     "do": "click",
+     "target": "#card-frog"
+    },
+    {
+     "do": "click",
+     "target": "#card-banana"
+    },
+    {
+     "do": "click",
+     "target": "#card-lemon"
+    },
+    {
+     "do": "click",
+     "target": "#card-chick"
+    },
+    {
+     "do": "click",
+     "target": "#card-corn"
+    },
+    {
+     "do": "click",
+     "target": "#card-star"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    }
+   ],
+   "scene": {
+    "cluesRead": "clue 1: I am yellow.",
+    "newClue": "I am yellow.",
+    "cluesLeft": 2,
+    "faceUp": "sun, car, banana, lemon, frog, chick, corn, star",
+    "faceDown": "none"
+   },
+   "proofScene": {
+    "cluesRead": "clue 1: I am yellow. clue 2: I am long. clue 3: Monkeys eat me.",
+    "newClue": "Monkeys eat me.",
+    "cluesLeft": 0,
+    "faceUp": "banana",
+    "faceDown": "sun, car, lemon, frog, chick, corn, star"
+   },
+   "missScene": {
+    "cluesRead": "clue 1: I am yellow. clue 2: I am long. clue 3: Monkeys eat me.",
+    "newClue": "Monkeys eat me.",
+    "cluesLeft": 0,
+    "faceUp": "sun",
+    "faceDown": "car, banana, lemon, frog, chick, corn, star"
+   },
+   "spoken": {
+    "answer": "banana",
+    "misrules": [
+     {
+      "says": "sun",
+      "because": "took the card the first clue fits and stopped listening"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.9,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "9 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "cards": [
+     {
+      "k": "dog",
+      "e": "🐶",
+      "name": "dog"
+     },
+     {
+      "k": "chicken",
+      "e": "🐔",
+      "name": "chicken"
+     },
+     {
+      "k": "cow",
+      "e": "🐄",
+      "name": "cow"
+     },
+     {
+      "k": "fish",
+      "e": "🐟",
+      "name": "fish"
+     },
+     {
+      "k": "pig",
+      "e": "🐷",
+      "name": "pig"
+     },
+     {
+      "k": "duck",
+      "e": "🦆",
+      "name": "duck"
+     },
+     {
+      "k": "snake",
+      "e": "🐍",
+      "name": "snake"
+     },
+     {
+      "k": "cat",
+      "e": "🐱",
+      "name": "cat"
+     }
+    ],
+    "clues": [
+     "You can see me.",
+     "I have four legs.",
+     "I say moo."
+    ],
+    "answer": "cow",
+    "first": "dog",
+    "because": "kept the first card with four legs and stopped listening"
+   },
+   "ask": "Who am I? Turn over only the cards a clue rules out.",
+   "goal": "All three clues read; only the cow is face up.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#card-chicken"
+    },
+    {
+     "do": "click",
+     "target": "#card-fish"
+    },
+    {
+     "do": "click",
+     "target": "#card-duck"
+    },
+    {
+     "do": "click",
+     "target": "#card-snake"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#card-dog"
+    },
+    {
+     "do": "click",
+     "target": "#card-pig"
+    },
+    {
+     "do": "click",
+     "target": "#card-cat"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-fish"
+    },
+    {
+     "do": "click",
+     "target": "#card-snake"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#card-chicken"
+    },
+    {
+     "do": "click",
+     "target": "#card-duck"
+    },
+    {
+     "do": "click",
+     "target": "#card-cow"
+    },
+    {
+     "do": "click",
+     "target": "#card-pig"
+    },
+    {
+     "do": "click",
+     "target": "#card-cat"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    }
+   ],
+   "scene": {
+    "cluesRead": "clue 1: You can see me.",
+    "newClue": "You can see me.",
+    "cluesLeft": 2,
+    "faceUp": "dog, chicken, cow, fish, pig, duck, snake, cat",
+    "faceDown": "none"
+   },
+   "proofScene": {
+    "cluesRead": "clue 1: You can see me. clue 2: I have four legs. clue 3: I say moo.",
+    "newClue": "I say moo.",
+    "cluesLeft": 0,
+    "faceUp": "cow",
+    "faceDown": "dog, chicken, fish, pig, duck, snake, cat"
+   },
+   "missScene": {
+    "cluesRead": "clue 1: You can see me. clue 2: I have four legs. clue 3: I say moo.",
+    "newClue": "I say moo.",
+    "cluesLeft": 0,
+    "faceUp": "dog",
+    "faceDown": "chicken, cow, fish, pig, duck, snake, cat"
+   },
+   "spoken": {
+    "answer": "cow",
+    "misrules": [
+     {
+      "says": "dog",
+      "because": "kept the first card with four legs and stopped listening"
+     }
+    ]
+   },
+   "demand": {
+    "support": "partial",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.5,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "a neighbouring rule fits the screen +1",
+     "9 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "cards": [
+     {
+      "k": "cap",
+      "e": "🧢",
+      "name": "cap"
+     },
+     {
+      "k": "umbrella",
+      "e": "☂️",
+      "name": "umbrella"
+     },
+     {
+      "k": "sock",
+      "e": "🧦",
+      "name": "sock"
+     },
+     {
+      "k": "boots",
+      "e": "👢",
+      "name": "boots"
+     },
+     {
+      "k": "cup",
+      "e": "🥤",
+      "name": "cup"
+     },
+     {
+      "k": "mitten",
+      "e": "🧤",
+      "name": "mitten"
+     },
+     {
+      "k": "sneaker",
+      "e": "👟",
+      "name": "sneaker"
+     },
+     {
+      "k": "ball",
+      "e": "⚽",
+      "name": "ball"
+     }
+    ],
+    "clues": [
+     "You wear me.",
+     "You wear me on your feet.",
+     "I keep your feet dry when it rains."
+    ],
+    "answer": "boots",
+    "first": "cap"
+   },
+   "ask": "Who am I? The clues tell what I am for. Turn over every card a clue rules out.",
+   "goal": "All three clues read; only the boots are face up.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-umbrella"
+    },
+    {
+     "do": "click",
+     "target": "#card-cup"
+    },
+    {
+     "do": "click",
+     "target": "#card-ball"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#card-cap"
+    },
+    {
+     "do": "click",
+     "target": "#card-mitten"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#card-sock"
+    },
+    {
+     "do": "click",
+     "target": "#card-sneaker"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-cup"
+    },
+    {
+     "do": "click",
+     "target": "#card-ball"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#card-cap"
+    },
+    {
+     "do": "click",
+     "target": "#card-mitten"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#card-sock"
+    },
+    {
+     "do": "click",
+     "target": "#card-sneaker"
+    },
+    {
+     "do": "click",
+     "target": "#card-boots"
+    }
+   ],
+   "scene": {
+    "cluesRead": "clue 1: You wear me.",
+    "newClue": "You wear me.",
+    "cluesLeft": 2,
+    "faceUp": "cap, umbrella, sock, boots, cup, mitten, sneaker, ball",
+    "faceDown": "none"
+   },
+   "proofScene": {
+    "cluesRead": "clue 1: You wear me. clue 2: You wear me on your feet. clue 3: I keep your feet dry when it rains.",
+    "newClue": "I keep your feet dry when it rains.",
+    "cluesLeft": 0,
+    "faceUp": "boots",
+    "faceDown": "cap, umbrella, sock, cup, mitten, sneaker, ball"
+   },
+   "missScene": {
+    "cluesRead": "clue 1: You wear me. clue 2: You wear me on your feet. clue 3: I keep your feet dry when it rains.",
+    "newClue": "I keep your feet dry when it rains.",
+    "cluesLeft": 0,
+    "faceUp": "umbrella",
+    "faceDown": "cap, sock, boots, cup, mitten, sneaker, ball"
+   },
+   "spoken": {
+    "answer": "boots",
+    "misrules": [
+     {
+      "says": "cap",
+      "because": "took the card the first clue fits and stopped listening"
+     }
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.7,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "9 actions to build the answer +0.9"
+    ]
+   }
+  }
+ ]
+}

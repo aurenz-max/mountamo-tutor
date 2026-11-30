@@ -284,5 +284,308 @@
   "size": "S",
   "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='60' y='8' width='74' height='50' rx='6' fill='#1e293b' stroke='#94a3b8'/><path d='M80 44 q17 -30 34 0z' fill='#f97316' stroke='none'/><path d='M110 44 h14' stroke='#f97316' stroke-width='4'/><path d='M20 104 h170' stroke='#94a3b8' stroke-width='3'/><g fill='#f8fafc' stroke='none'><rect x='26' y='70' width='30' height='34' rx='4'/><rect x='62' y='70' width='30' height='34' rx='4'/><rect x='98' y='70' width='30' height='34' rx='4'/></g><g fill='#0f172a' stroke='none' font-size='22'><text x='35' y='95'>c</text><text x='71' y='95'>a</text><text x='107' y='95'>p</text></g><rect x='134' y='70' width='30' height='34' rx='4' stroke='#e2e8f0' stroke-dasharray='4 3'/><rect x='150' y='118' width='30' height='34' rx='4' fill='#38bdf8' stroke='none'/><text x='159' y='143' fill='#0f172a' stroke='none' font-size='22'>e</text><path d='M160 116 l-8 -10' stroke='#38bdf8' stroke-dasharray='3 3'/><circle cx='210' cy='30' r='12' fill='#fcd34d' stroke='none'/><rect x='194' y='48' width='34' height='30' rx='4' fill='#1e293b' stroke='#94a3b8'/><path d='M202 54 h18 l6 20 h-30z' fill='#a78bfa' stroke='none'/><circle cx='40' cy='134' r='12' fill='#facc15' stroke='none'/><path d='M40 146 v6' stroke='#facc15' stroke-width='3'/></svg>",
   "built": "Built 11-28: two rails per problem and four word pairs; no bell; the picture window is on for problems 1-2 only (later it would let the child match two pictures); the three-rails step and the rail where e makes no word were cut."
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K"
+  ],
+  "added": "2026-11-29",
+  "id": "what-happens-next",
+  "title": "What Happens Next?",
+  "modality": "place",
+  "covers": [
+   "la-k:LA006-02-C"
+  ],
+  "idea": "A prediction comes from what the story has already shown: the clues set up before the end say where things will be after it.",
+  "hands": "Three story panels play with no words (a boy puts a sandwich on a low table and turns to the door; a dog watches it, nose up). The fourth panel shows the same pieces at their starting places. Before it plays, the child drags or taps each piece into its state after the story ends (sandwich on the table, in the dog, on the floor), then the real last panel plays.",
+  "draws": "Nearest are fix-the-story (canvas: choose the thing that solves a shown problem) and interactive-book (native: read-aloud with questions). Neither has the child commit to an ending before seeing it. Here the child sets the after-picture with their hands, and code holds them to the clue in the panels, not to the ending they would like.",
+  "ladder": [
+   "One piece moves, and the clue is in the panel just before the end",
+   "Two pieces, and the story touches only one: the other must stay where it is",
+   "The clue is in the first panel, not the last (a hole in the bag in panel 1, so the apples end on the path)",
+   "No clue is drawn, only what the child knows (ice cream left in the sun)",
+   "The usual ending is blocked by one detail (the dog is tied with a lead too short to reach the table)"
+  ],
+  "miss": "Sets the ending the story usually has or the child wants (the boy eats his sandwich) and ignores the dog the panels kept showing; or moves every piece because something must happen.",
+  "goal": "In the child's fourth panel, every piece params mark as changed is in its outcome state or zone, and every piece params mark as untouched is in its start state.",
+  "says": "Shown only.",
+  "nearest": "fix-the-story (canvas), domino-story (canvas idea), interactive-book (native)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><g stroke='#94a3b8'><rect x='6' y='10' width='52' height='60' rx='4'/><rect x='64' y='10' width='52' height='60' rx='4'/><rect x='122' y='10' width='52' height='60' rx='4'/></g><rect x='180' y='10' width='54' height='60' rx='4' stroke='#94a3b8' stroke-dasharray='4 3'/><g stroke='#cbd5e1'><path d='M14 52 h30 M18 52 v14 M40 52 v14'/><path d='M72 52 h30 M76 52 v14 M98 52 v14'/><path d='M130 52 h30 M134 52 v14 M156 52 v14'/></g><g fill='#fbbf24' stroke='none'><rect x='22' y='46' width='14' height='5'/><rect x='80' y='46' width='14' height='5'/><rect x='138' y='46' width='14' height='5'/></g><circle cx='50' cy='30' r='6' stroke='#cbd5e1'/><ellipse cx='108' cy='58' rx='7' ry='5' fill='#a16207' stroke='none'/><ellipse cx='150' cy='38' rx='7' ry='5' fill='#a16207' stroke='none'/><text x='196' y='46' fill='#94a3b8' stroke='none' font-size='22'>?</text><rect x='40' y='96' width='160' height='44' rx='8' fill='#1e293b' stroke='#334155'/><rect x='60' y='112' width='24' height='9' fill='#38bdf8' stroke='none'/><ellipse cx='150' cy='118' rx='12' ry='8' fill='#38bdf8' stroke='none'/><text x='92' y='154' fill='#94a3b8' stroke='none' font-size='9'>set the last page</text></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K"
+  ],
+  "added": "2026-11-29",
+  "id": "tell-about-my-room",
+  "title": "Tell About My Room",
+  "modality": "make",
+  "covers": [
+   "la-k:LA004-05-E"
+  ],
+  "idea": "A position word is true or false of a scene: it describes your own room only when the two things really sit that way.",
+  "hands": "The child furnishes an empty room from a tray (bed, box, ball, cat, lamp, blocks) any way they like. Then a ring lights on two of the child's own things and the child says the word for how they sit, or taps one of five word cards (in, on, under, beside, between) that the tutor names. Later problems flip it: a sentence about the child's room is false and the child changes the room until it is true.",
+  "draws": "Nearest are spatial-scene (native: put the object where the spoken word says, or name the word for a given scene) and same-spot (canvas: copy a relation from a model). Both supply the scene. Here the scene is the child's own, so the key is computed from what they built and no two children get the same answer.",
+  "ladder": [
+   "Three things placed freely; the ring asks about one pair",
+   "Five things, and the ringed pair also touches a third thing, so the word must be about the two ringed",
+   "A block tower the child stacks: which block is on top, at the bottom, between",
+   "Make it true: a sentence about the child's room is false (the cat is under the bed); the child moves one thing so it holds",
+   "Two sentences at once, and making one true must not break the other"
+  ],
+  "miss": "Names where the thing is on the screen (up, on the side) or where it usually goes (the ball is in the box) instead of how the two ringed things sit in this room.",
+  "goal": "The word given equals a relation that code computes from the two ringed things' boxes in the child's scene; on make-it-true problems every sentence's relation holds in the final scene.",
+  "says": "The position word for the ringed pair, computed from the child's own scene (lumina.answer).",
+  "nearest": "spatial-scene (native), same-spot (canvas), do-two-things (canvas)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='8' y='8' width='160' height='112' rx='6' fill='#1e293b' stroke='#94a3b8'/><path d='M20 100 h60 v-16 h-60z M20 100 v10 M80 100 v10' stroke='#cbd5e1'/><rect x='104' y='86' width='30' height='24' stroke='#cbd5e1'/><circle cx='52' cy='78' r='9' stroke='#fbbf24' stroke-dasharray='3 2'/><circle cx='119' cy='98' r='17' stroke='#fbbf24' stroke-dasharray='3 2'/><text x='45' y='82' fill='#e2e8f0' stroke='none' font-size='10'>🐈</text><g stroke='#94a3b8'><rect x='176' y='8' width='56' height='112' rx='6'/></g><circle cx='204' cy='28' r='7' fill='#38bdf8' stroke='none'/><rect x='194' y='46' width='20' height='14' fill='#38bdf8' stroke='none'/><path d='M196 80 h16 v18 h-16z' stroke='#38bdf8'/><g fill='#334155' stroke='#94a3b8'><rect x='8' y='130' width='40' height='22' rx='5'/><rect x='54' y='130' width='40' height='22' rx='5'/><rect x='100' y='130' width='40' height='22' rx='5'/><rect x='146' y='130' width='40' height='22' rx='5'/><rect x='192' y='130' width='40' height='22' rx='5'/></g><g fill='#94a3b8' stroke='none' font-size='9'><text x='22' y='145'>in</text><text x='68' y='145'>on</text><text x='106' y='145'>under</text><text x='150' y='145'>beside</text><text x='194' y='145'>between</text></g></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K"
+  ],
+  "added": "2026-11-29",
+  "id": "into-the-picture",
+  "title": "Into the Picture",
+  "modality": "place",
+  "covers": [
+   "la-k:LA005-02-D"
+  ],
+  "idea": "A new word in a story names something in its picture, and the sentence tells what that thing is like or what it is for, which finds it.",
+  "hands": "One story picture holds several unfamiliar things (a meadow, a stream, a hollow log, a burrow under tree roots, a thicket) with no labels, and a character token. The tutor reads one story sentence with a new word (\"Rabbit ran down into her burrow under the roots\"). The child drags the character into the thing the word names.",
+  "draws": "Nearest is picture-vocabulary (native: hear a word, tap one of separate pictures) and what-is-a-zib (canvas: work out a made-up word from clue pictures). Picture-vocabulary shows each meaning alone on a card; here the meaning sits inside one story scene beside other new things, and the child acts the sentence out in it.",
+  "ladder": [
+   "The new word's thing is the only one of its kind in the picture",
+   "Two things fit the verb (run into a log or a burrow); the sentence adds the detail that decides it",
+   "A familiar thing and the new word's thing look alike (a pond and a stream: the stream is the water that moves)",
+   "A new story picture (a harbour: dock, buoy, hull) with two sentences and two characters to move"
+  ],
+  "miss": "Drags to the biggest or most familiar thing the verb fits (into the hollow log) without using the sentence's detail.",
+  "goal": "For each sentence, the named character's token ends inside the hit area params give for the word's thing.",
+  "says": "Shown only.",
+  "nearest": "picture-vocabulary (native), what-is-a-zib (canvas), label-it (canvas)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='6' y='8' width='228' height='118' rx='6' fill='#1e293b' stroke='#94a3b8'/><path d='M6 86 q60 -20 120 0 t108 -6' stroke='#4ade80'/><path d='M120 126 q20 -30 0 -60 q-14 -24 6 -50' stroke='#38bdf8' stroke-width='5' opacity='0.5'/><rect x='150' y='66' width='50' height='18' rx='9' stroke='#a16207'/><ellipse cx='154' cy='75' rx='5' ry='8' stroke='#a16207'/><path d='M40 40 v42 M40 82 q-14 8 -22 4 M40 82 q14 8 22 4' stroke='#a16207' stroke-width='3'/><ellipse cx='40' cy='34' rx='22' ry='16' stroke='#4ade80'/><ellipse cx='42' cy='96' rx='9' ry='5' fill='#0f172a' stroke='#94a3b8'/><path d='M190 110 q6 -16 12 0 q6 -16 12 0 q6 -16 12 0' stroke='#4ade80'/><circle cx='92' cy='112' r='10' fill='#38bdf8' stroke='none'/><path d='M88 102 v-8 M96 102 v-8' stroke='#38bdf8' stroke-width='3'/><text x='44' y='148' fill='#94a3b8' stroke='none' font-size='10'>Rabbit ran into her burrow.</text></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K"
+  ],
+  "added": "2026-11-29",
+  "id": "next-page",
+  "title": "Next Page",
+  "modality": "place",
+  "covers": [
+   "la-k:LA006-01-E"
+  ],
+  "idea": "Pattern stories repeat: the same line comes back with one change, or each page keeps everyone from before and adds one, so the next page can be made before it is read.",
+  "hands": "An open book shows three pages of a pattern story; the tutor reads each page's repeated line. A new character peeks in at the edge of page three. Page four is blank, with a tray of characters and things. The child builds page four from the tray, then the page turns to the real one.",
+  "draws": "Nearest is interactive-book (native: read-aloud pages with questions) and picture-chain (canvas: order pictures along a chain). Neither asks the child to carry a story's pattern forward. Here the pattern itself (repeat, add-on, chain, back to the start) is what the child must use to build the page.",
+  "ladder": [
+   "Repeat: each page is the same scene with one new visitor, so page four is the scene with the peeking one",
+   "Add-on: each page keeps everyone from before and adds one, in a line in the order they came",
+   "Chain: the last page's visitor becomes the host on the next page and the others leave",
+   "Back to the start: the story ends where it began, so the last page is page one again"
+  ],
+  "miss": "Treats every pattern as repeat: on an add-on page puts only the new visitor, or on a chain page keeps everyone.",
+  "goal": "The set of characters and things on page four, and their left-to-right order on add-on pages, equals the set and order the pattern in params computes.",
+  "says": "The repeated line is read by the tutor on each page; the child may join in, ungraded. Page four is shown only.",
+  "nearest": "interactive-book (native), picture-chain (canvas), story-ribbon (native)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M120 20 v110' stroke='#94a3b8'/><rect x='8' y='20' width='224' height='110' rx='6' stroke='#94a3b8'/><g stroke='#94a3b8'><rect x='16' y='28' width='46' height='44' rx='3'/><rect x='66' y='28' width='46' height='44' rx='3'/><rect x='128' y='28' width='46' height='44' rx='3'/></g><rect x='180' y='28' width='46' height='44' rx='3' stroke='#94a3b8' stroke-dasharray='4 3'/><g fill='#fbbf24' stroke='none'><circle cx='30' cy='58' r='5'/><circle cx='80' cy='58' r='5'/><circle cx='142' cy='58' r='5'/></g><g fill='#f472b6' stroke='none'><circle cx='94' cy='58' r='5'/><circle cx='156' cy='58' r='5'/></g><circle cx='168' cy='58' r='5' fill='#a78bfa' stroke='none'/><path d='M174 40 q-6 4 0 8' stroke='#4ade80' stroke-width='3'/><g stroke='#64748b'><path d='M18 80 h40 M68 80 h40 M130 80 h40'/></g><g fill='#38bdf8' stroke='none'><circle cx='40' cy='146' r='7'/><circle cx='64' cy='146' r='7'/><circle cx='88' cy='146' r='7'/><circle cx='112' cy='146' r='7'/></g><text x='134' y='150' fill='#94a3b8' stroke='none' font-size='9'>build page 4</text></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K"
+  ],
+  "added": "2026-11-29",
+  "id": "thought-bubble",
+  "title": "What Is She Thinking?",
+  "modality": "make",
+  "covers": [
+   "la-k:LA006-02-I"
+  ],
+  "idea": "What a character does and says shows what they feel and want, even when the face is hidden and even when the words say something else.",
+  "hands": "A two-panel scene where a character acts and speaks, with the face turned away (a girl holds a broken vase behind her back and says \"I didn't touch it\"). The tutor reads the line. Above her is an empty thought bubble. The child drags a feeling face (happy, sad, angry, scared, worried) and the thing she is thinking about into the bubble.",
+  "draws": "Nearest are feeling-faces (canvas: match a face to a feeling and its cause) and picture-clues (canvas: tap the parts of a picture that show a feeling). Both read the feeling from a drawn face. Here the face is hidden, so only the action and the words carry it, and on some problems the words say the opposite of the action.",
+  "ladder": [
+   "The action alone shows it (a boy stomps off and slams the door)",
+   "The words alone show it (a voice from behind a door: \"Nobody wants to play with me\")",
+   "The words say one thing and the action another (\"I'm not scared,\" said from behind the sofa)",
+   "What the character wants, not only how they feel (keeps looking back at the last cookie on the plate)",
+   "Two characters at one event (one wins the race, one falls), one bubble each"
+  ],
+  "miss": "Takes the feeling straight from the words when the action says otherwise (\"I'm not scared\" gets the calm face).",
+  "goal": "Each bubble's face is in the params' accepted feelings for that character, and the thought thing is the params' thing where one is asked.",
+  "says": "The feeling word for the character (lumina.answer), from the params' accepted set.",
+  "nearest": "feeling-faces (canvas), picture-clues (canvas), comic-talk (canvas idea)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='8' y='8' width='140' height='110' rx='6' fill='#1e293b' stroke='#94a3b8'/><circle cx='64' cy='60' r='12' stroke='#cbd5e1'/><path d='M56 54 q8 -10 18 -2' stroke='#a16207' stroke-width='4'/><path d='M64 72 v26 M64 80 l14 10 M64 98 l-8 16 M64 98 l8 16' stroke='#cbd5e1'/><path d='M80 92 q10 -10 4 -18 q-8 4 -6 10z' stroke='#f472b6'/><rect x='90' y='22' width='52' height='22' rx='10' stroke='#94a3b8'/><text x='96' y='36' fill='#94a3b8' stroke='none' font-size='8'>I didn't...</text><ellipse cx='196' cy='40' rx='38' ry='28' stroke='#94a3b8' stroke-dasharray='4 3'/><circle cx='156' cy='78' r='4' stroke='#94a3b8'/><circle cx='148' cy='90' r='3' stroke='#94a3b8'/><g stroke='#38bdf8'><circle cx='40' cy='142' r='11'/><circle cx='76' cy='142' r='11'/><circle cx='112' cy='142' r='11'/><circle cx='148' cy='142' r='11'/></g><g stroke='#38bdf8' stroke-width='1.2'><path d='M35 146 q5 4 10 0 M71 148 q5 -4 10 0 M107 146 h10 M143 148 q5 -6 10 0'/></g><path d='M186 128 q10 -16 20 0 v20 h-20z' fill='#38bdf8' stroke='none' opacity='0.6'/></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K"
+  ],
+  "added": "2026-11-29",
+  "id": "letter-post",
+  "title": "Letter Post",
+  "modality": "shop-post",
+  "covers": [
+   "la-k:LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760799187620-rng2mqi5w-1760799526213-qiw0u6nh9",
+   "la-k:LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760799187620-rng2mqi5w-1760800254700-4p435buil",
+   "la-k:LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760799187620-rng2mqi5w-1760800328901-57eoonn7e",
+   "la-k:LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760799187620-rng2mqi5w-1760800444663-9kwcg9gy1",
+   "la-k:LA001-03-B"
+  ],
+  "idea": "Each letter stands for a sound, and the sound is not always the letter's name: c makes the first sound of cake, not of seal.",
+  "hands": "Three or four mailboxes stand in a row, each with one letter on its door, plus a \"not here\" basket. A sack holds parcels, each with one picture (a drawn sun, tent, apple, pan) and no word. The child says each picture to themselves and posts it through the slot of the letter that makes its first sound.",
+  "draws": "Nearest are letter-sound-link (native: see a letter, say its sound; hear a sound, tap a letter) and letter-spotter (native: find a named letter). Those work one letter at a time by voice. Here several letters are live at once, and each set holds pictures whose name starts with the letter's name instead of its sound, which only the not-here basket takes.",
+  "ladder": [
+   "Group 1 letters (s, a, t, i, p, n) with three boxes and clearly different pictures",
+   "Group 2 (c, k, e, h, r, m, d) with letter-name pictures in the sack (seal for c, eagle for e) that belong in the not-here basket",
+   "Group 3 vowels where the long sound is the tempting one (u: umbrella and unicorn; o: octopus and oval)",
+   "Group 4 (j, z, w, v, y, x, q): yo-yo for y and whale as the letter-name trap; x takes no first-sound picture",
+   "Mixed groups with capital and small letters on different boxes for the same sound"
+  ],
+  "miss": "Posts by the letter's name: seal into c, acorn into the short-a box, whale into y.",
+  "goal": "Every parcel sits in the box whose letter params give as its picture's first-sound letter, and params' decoys sit in the not-here basket.",
+  "says": "Shown only. Pictures are drawn shapes chosen so each has one common name (no emoji with two names).",
+  "nearest": "letter-sound-link (native), letter-spotter (native), phoneme-explorer (native)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><g stroke='#94a3b8'><rect x='10' y='20' width='44' height='56' rx='6'/><rect x='64' y='20' width='44' height='56' rx='6'/><rect x='118' y='20' width='44' height='56' rx='6'/></g><g stroke='#64748b'><path d='M20 34 h24 M74 34 h24 M128 34 h24'/></g><g fill='#e2e8f0' stroke='none' font-size='22'><text x='24' y='66'>s</text><text x='78' y='66'>a</text><text x='134' y='66'>t</text></g><path d='M32 76 v20 M86 76 v20 M140 76 v20' stroke='#64748b'/><path d='M178 50 h50 l-6 30 h-38z' stroke='#94a3b8' stroke-dasharray='4 3'/><text x='184' y='96' fill='#94a3b8' stroke='none' font-size='9'>not here</text><g stroke='#38bdf8'><rect x='20' y='112' width='40' height='34' rx='4'/><rect x='76' y='112' width='40' height='34' rx='4'/><rect x='132' y='112' width='40' height='34' rx='4'/><rect x='188' y='112' width='40' height='34' rx='4'/></g><circle cx='40' cy='129' r='8' fill='#fbbf24' stroke='none'/><path d='M84 142 l12 -22 l12 22z' stroke='#e2e8f0'/><circle cx='152' cy='131' r='9' fill='#ef4444' stroke='none'/><ellipse cx='208' cy='132' rx='12' ry='7' stroke='#e2e8f0'/></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K"
+  ],
+  "added": "2026-11-29",
+  "id": "pack-the-bags",
+  "title": "Pack the Bags",
+  "modality": "place",
+  "covers": [
+   "la-k:LA005-01-B",
+   "la-k:LA005-01-D",
+   "la-k:LA005-03-B"
+  ],
+  "idea": "A group can be a kind of thing, a use, or a place it goes: the same towel goes with the bath things one day and in the beach bag the next.",
+  "hands": "Two or three open bags or boxes, each marked by a picture of where it goes (a bathtub, a beach, a snowy hill) or what it holds. A pile of drawn things lies beside them. The child packs each thing into its bag. Later the bags are emptied and the same pile is packed under a new rule.",
+  "draws": "Nearest are word-sorter (native: binary and three-way sort into named bins), picture-web (canvas: things that belong to one topic) and sort-it-again (canvas idea: one set sorted two ways, for math). Here the bins are uses and places, not kinds, one pile is packed twice under two rules, and the last bag's rule has to be worked out from what is already in it.",
+  "ladder": [
+   "Kinds: fruit bowl, toy box, clothes drawer",
+   "Uses: things we eat, things we wear, things we play with, with look-alike pairs across bins (a red apple and a red mitten)",
+   "Places: what goes to bed, to the bath, to the park",
+   "The same pile again under a new rule: the towel and the cup change bags",
+   "One bag has no picture, only three things already in it; finish packing it from its rule"
+  ],
+  "miss": "Sorts by how things look (colour or shape: the red mitten goes with the red apple) instead of what they are for.",
+  "goal": "Every thing is in the bag params assign to it under the current problem's rule.",
+  "says": "Shown only.",
+  "nearest": "word-sorter (native), picture-web (canvas), sort-it-again (canvas idea), wonder-walk (native)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><g stroke='#94a3b8'><path d='M10 40 h60 l-6 60 h-48z'/><path d='M90 40 h60 l-6 60 h-48z'/><path d='M170 40 h60 l-6 60 h-48z' stroke-dasharray='4 3'/></g><path d='M28 40 q12 -16 24 0 M108 40 q12 -16 24 0 M188 40 q12 -16 24 0' stroke='#94a3b8'/><path d='M24 26 h32 v-8 a4 4 0 0 0 -8 0' stroke='#cbd5e1'/><path d='M104 26 q16 -14 32 0' stroke='#fbbf24'/><path d='M180 26 l10 -12 l10 12 l10 -12 l10 12' stroke='#e2e8f0'/><g stroke='#38bdf8'><rect x='16' y='118' width='30' height='16' rx='3'/><path d='M62 116 v18 h14 v-6 h-8 v-12z'/><circle cx='100' cy='126' r='9' fill='#ef4444' stroke='none'/><path d='M124 118 h20 v12 h-20z M124 130 l4 6 M144 130 l-4 6'/><path d='M164 116 q10 22 20 0'/><path d='M200 134 q4 -20 12 -20 q8 0 6 20z'/></g></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K"
+  ],
+  "added": "2026-11-29",
+  "id": "make-the-opposite",
+  "title": "Make the Opposite",
+  "modality": "manipulate",
+  "covers": [
+   "la-k:LA005-01-E"
+  ],
+  "idea": "An opposite is the far end of the same thing: the opposite of a big bear is a small bear, not a cold one, and not a slightly smaller one.",
+  "hands": "On the left is a model thing in one state (a big bear, a full cup, an open door, a pot glowing hot, a bird high up). On the right is the same thing with handles for several properties: a size handle, a fill level, a door to swing, a heat knob, an up-down drag. The tutor reads \"This bear is big. Make the opposite.\" The child sets the right one.",
+  "draws": "Nearest is picture-vocabulary opposite and pair_build (native: pick or pair two opposite cards). There the opposite is already drawn on a card. Here the child makes it, which shows they know which property the word names, that it goes all the way to the other end, and that everything else stays the same.",
+  "ladder": [
+   "One handle only (size): big to small",
+   "Several handles, and only the named property may change (the bear can also change colour and place)",
+   "A middle setting is offered: half full is not the opposite of full",
+   "Pairs that are not size: open and closed, awake and asleep, on and off",
+   "Run backwards: the right thing is set (cold); set the left so the pair are opposites"
+  ],
+  "miss": "Changes a different property (makes the big bear blue) or stops part way (a slightly smaller bear).",
+  "goal": "The named property is at the end opposite the model's (past the params' threshold) and every other property equals the model's.",
+  "says": "The opposite word, where params give one (lumina.answer).",
+  "nearest": "picture-vocabulary (native)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='8' y='14' width='104' height='110' rx='6' fill='#1e293b' stroke='#94a3b8'/><rect x='128' y='14' width='104' height='110' rx='6' fill='#1e293b' stroke='#94a3b8'/><circle cx='60' cy='78' r='30' stroke='#a16207'/><circle cx='40' cy='50' r='9' stroke='#a16207'/><circle cx='80' cy='50' r='9' stroke='#a16207'/><circle cx='180' cy='78' r='30' stroke='#a16207'/><circle cx='160' cy='50' r='9' stroke='#a16207'/><circle cx='200' cy='50' r='9' stroke='#a16207'/><rect x='206' y='100' width='10' height='10' fill='#38bdf8' stroke='none'/><path d='M150 100 l56 0' stroke='#38bdf8' stroke-dasharray='3 2'/><g fill='#334155' stroke='#94a3b8'><circle cx='150' cy='142' r='8'/><circle cx='180' cy='142' r='8'/><circle cx='210' cy='142' r='8'/></g><circle cx='150' cy='142' r='3' fill='#38bdf8' stroke='none'/><path d='M180 136 v12' stroke='#38bdf8'/><path d='M204 142 h12' stroke='#38bdf8'/><text x='28' y='142' fill='#94a3b8' stroke='none' font-size='10'>big</text></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K"
+  ],
+  "added": "2026-11-29",
+  "id": "riddle-cards",
+  "title": "Who Am I?",
+  "modality": "game",
+  "covers": [
+   "la-k:LA005-02-I"
+  ],
+  "idea": "Each clue in a riddle rules things out, and the answer is the one thing every clue fits, not the first thing the first clue makes you think of.",
+  "hands": "Eight picture cards lie face up. The tutor reads one clue at a time (\"I am yellow.\"). After each clue the child flips face down every card the clue rules out, then asks for the next clue. When one card is left standing, that is the answer.",
+  "draws": "Nearest are picture-vocabulary (native: hear a word, tap its picture) and wanted-poster (canvas idea: describing words given together pick one thing). A riddle gives its clues one at a time, so each narrows what is left, and later clues are about use and place, not looks.",
+  "ladder": [
+   "Three clues, each ruling out several cards",
+   "The first clue fits a tempting card a later clue rules out (I am yellow: the sun; I am long; monkeys eat me)",
+   "One clue rules out nothing (\"I am a thing\"): no card should be flipped",
+   "Clues about use and place, not looks (\"You wear me on your feet when it rains\")"
+  ],
+  "miss": "Picks the card the first clue fits and stops listening, or flips a card that still fits all the clues so far.",
+  "goal": "At the end exactly one card stands and it is params' answer, and the flip log never turned over a card that fit every clue read before that flip.",
+  "says": "The answer word (lumina.answer).",
+  "nearest": "picture-vocabulary (native), wanted-poster (canvas idea)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='40' y='8' width='160' height='26' rx='13' stroke='#94a3b8'/><text x='88' y='25' fill='#94a3b8' stroke='none' font-size='11'>clue 1 of 3</text><g stroke='#94a3b8'><rect x='12' y='46' width='48' height='48' rx='5'/><rect x='68' y='46' width='48' height='48' rx='5'/><rect x='124' y='46' width='48' height='48' rx='5'/><rect x='180' y='46' width='48' height='48' rx='5'/><rect x='12' y='102' width='48' height='48' rx='5'/><rect x='124' y='102' width='48' height='48' rx='5'/><rect x='180' y='102' width='48' height='48' rx='5'/></g><rect x='68' y='102' width='48' height='48' rx='5' fill='#334155' stroke='#38bdf8'/><circle cx='36' cy='70' r='12' fill='#fbbf24' stroke='none'/><path d='M80 82 q12 -30 28 -24' stroke='#fbbf24' stroke-width='5'/><path d='M138 82 l10 -24 l10 24z' stroke='#4ade80'/><circle cx='204' cy='70' r='11' fill='#ef4444' stroke='none'/><path d='M24 136 h24 v-8 h-14 v-10' stroke='#e2e8f0'/><circle cx='148' cy='126' r='11' stroke='#e2e8f0'/><path d='M192 140 q12 -24 24 0z' stroke='#e2e8f0'/></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K"
+  ],
+  "added": "2026-11-29",
+  "id": "read-it-make-it",
+  "title": "Read It, Make It",
+  "modality": "build-read",
+  "covers": [
+   "la-k:LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760824244843-pxqtvibjx-1760824451950-wyqvgah7n"
+  ],
+  "idea": "A decodable sentence says exactly what to show: every word counts, and cat and cap are different things.",
+  "hands": "A printed sentence of CVC and sight words (The cat is on the mat.) sits above an empty scene. A tray holds things whose names are spelled almost alike (a cat, a cap, a mat, a map, a bat). The child reads the sentence and makes it: drags the things into the scene. The tutor never reads the sentence.",
+  "draws": "Nearest are di-sentence-reading (native: read a sentence aloud, then answer a question) and recipe-card (canvas idea: build from written steps with first and then). Here the reading is shown by building the scene, and near-spelled decoys in the tray mean a child who reads only the first letter or guesses from the picture builds the wrong thing.",
+  "ladder": [
+   "One move and two things in the tray",
+   "Near-spelled decoys in the tray (cat and cap, mat and map)",
+   "The small word decides it: in, on or by the same tub",
+   "Two sentences and two moves in one scene",
+   "A describing word picks one of two (the big box, the red hat)"
+  ],
+  "miss": "Reads the first letter and guesses the rest: puts the cap on the map.",
+  "goal": "Each thing the sentence names sits in the named relation (in, on, by) to its target, computed from the boxes, and no decoy is in the scene.",
+  "says": "Shown only. The child may read aloud; credit comes from the scene.",
+  "nearest": "di-sentence-reading (native), decodable-reader (native), recipe-card (canvas idea)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='16' y='8' width='208' height='26' rx='5' stroke='#94a3b8'/><text x='38' y='26' fill='#e2e8f0' stroke='none' font-size='13'>The cat is on the mat.</text><rect x='16' y='42' width='208' height='64' rx='6' fill='#1e293b' stroke='#94a3b8' stroke-dasharray='4 3'/><g stroke='#38bdf8'><rect x='16' y='118' width='36' height='32' rx='4'/><rect x='58' y='118' width='36' height='32' rx='4'/><rect x='100' y='118' width='36' height='32' rx='4'/><rect x='142' y='118' width='36' height='32' rx='4'/><rect x='184' y='118' width='36' height='32' rx='4'/></g><circle cx='34' cy='136' r='8' stroke='#e2e8f0'/><path d='M28 130 l2 -6 l3 5 M40 130 l-2 -6 l-3 5' stroke='#e2e8f0'/><path d='M66 142 q10 -18 20 0 h4' stroke='#e2e8f0'/><rect x='104' y='134' width='28' height='6' fill='#a16207' stroke='none'/><rect x='146' y='126' width='28' height='18' stroke='#e2e8f0'/><path d='M152 132 l6 6 l8 -8' stroke='#4ade80'/><path d='M196 124 v22 M192 128 h8' stroke='#e2e8f0' stroke-width='3'/></svg>"
  }
 ]

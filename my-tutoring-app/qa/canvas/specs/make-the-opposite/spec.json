@@ -1,0 +1,204 @@
+{
+  "id": "make-the-opposite",
+  "title": "Make the Opposite",
+  "request": {
+    "topic": "Opposites: the far end of the same property",
+    "grade": "kindergarten",
+    "objective": "Set a thing to the opposite of a shown thing by changing only the property the word names, all the way to its other end (big to small, full to empty, open to shut, cold to hot). (LA005-01-E)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry make-the-opposite",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Each property has a row of buttons drawn as what they set (dots that grow, swatches, a cup filling, a door opening, cold to hot colours), so the controls carry no word.",
+    "The goal needs the named property at the far end and every other property unchanged: a slightly smaller bear, a half-full cup or a recoloured bear stays unmet.",
+    "Problem 5 runs backwards: the shown pot is on the right and the child sets the left one.",
+    "Shown only: small and little, shut and closed are both right, so a one-word spoken key would refuse a right answer.",
+    "Eval 11-29: the pointer/grab cursor moved from each control's unnamed group onto its named shape, so the probes see the controls (they saw none) and random play and tap-all can reach them.",
+    "Eval 11-29: p5 pot gets a size row that must stay put (the pot is drawn by size), so tapping every button no longer lands on the answer; p1 stays the one-row intro and its random-play hit is noted in the eval read.",
+    "Eval 11-29: the panel the child sets is now the dashed one (house look: dashed marks the child's place); the given picture is solid.",
+    "11-29 judge: p5 pot draws flames and steam only at the hottest setting; the next one down is an orange glow with no flames or steam, so only the far end looks hot.",
+    "11-29 judge: p5 ask no longer says left or right: 'This pot is cold. Make the other pot the opposite.'; the caption drops left/right too.",
+    "11-29 judge: bear sizes redrawn so the smallest is clearly tiny next to the next size (scale 0.28 vs 0.62); the size buttons' smallest dot shrinks to match.",
+    "11-29 judge: colour swatches get a light outline so the grey one stands out on the dark button.",
+    "11-29 judge r2: scene words name only the far end with the opposite word (size: tiny, smaller, middle-sized, big, huge; heat: icy cold, cool, warm, very warm, hot), so the tutor never calls a refused middle setting hot or small."
+  ],
+  "problems": [
+    {
+      "params": {
+        "thing": "bear",
+        "model": {
+          "size": 4,
+          "color": 0
+        },
+        "named": "size",
+        "props": [
+          "size"
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "This bear is big. Make the opposite.",
+      "goal": "The right bear is the smallest size, still brown.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#size-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#size-3"
+        }
+      ],
+      "missIs": "Makes the bear a little smaller: stops part way instead of going to the other end."
+    },
+    {
+      "params": {
+        "thing": "bear",
+        "model": {
+          "size": 4,
+          "color": 0
+        },
+        "named": "size",
+        "props": [
+          "color",
+          "size"
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "ask": "This bear is big. Make a bear that is the opposite.",
+      "goal": "The right bear is the smallest size and still brown.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#size-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#color-2"
+        }
+      ],
+      "missIs": "Makes the bear white: changes a different property instead of the one the word names."
+    },
+    {
+      "params": {
+        "thing": "cup",
+        "model": {
+          "fill": 4,
+          "color": 1
+        },
+        "named": "fill",
+        "props": [
+          "fill",
+          "color"
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "ask": "This cup is full. Make the opposite.",
+      "goal": "The right cup is empty and still grey.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#fill-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#fill-2"
+        }
+      ],
+      "missIs": "Makes the cup half full: a middle setting is not the opposite of full."
+    },
+    {
+      "params": {
+        "thing": "door",
+        "model": {
+          "open": 2,
+          "color": 0
+        },
+        "named": "open",
+        "props": [
+          "color",
+          "open"
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "This door is open. Make the opposite.",
+      "goal": "The right door is shut and still brown.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#open-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#open-1"
+        }
+      ],
+      "missIs": "Leaves the door a little open: part way is still open."
+    },
+    {
+      "params": {
+        "thing": "pot",
+        "model": {
+          "heat": 0,
+          "size": 2
+        },
+        "named": "heat",
+        "props": [
+          "size",
+          "heat"
+        ],
+        "reverse": true
+      },
+      "demand": {
+        "support": "none",
+        "case": "reversed"
+      },
+      "ask": "This pot is cold. Make the other pot the opposite.",
+      "goal": "The left pot is as hot as it goes.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#heat-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#heat-2"
+        }
+      ],
+      "missIs": "Makes the pot warm: a little warmer is not the opposite of cold."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "an opposite is the other end",
+    "summary": "The learner sets a thing to the opposite of a shown thing (a big bear, a full cup, an open door, a cold pot) by changing only the property the word names, all the way to its other end, which shows understanding opposite words."
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "bump-and-turn",
+  "title": "Bump and Turn",
+  "request": {
+    "topic": "A push can change the direction a thing moves",
+    "grade": "kindergarten",
+    "objective": "A rolling ball keeps going straight until something pushes on it: place and turn a bumper so its push turns the ball into a cup, knowing a bumper across the path stops the ball and the slant decides which way it turns. (SCI001-01 Forces and Motion; SCI004-01 Engineering Design Process)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-science-K-1.json entry bump-and-turn",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The table is a grid of squares seen from above so a K child can place a bumper by dropping it in a square; a tap turns it an eighth of a turn (4 ways), so turning is the second hand action, not a menu.",
+    "Every bumper starts up and down on the screen: across the ball's way on problems where the ball rolls sideways (it stops the ball), along it where the ball rolls down. Neither start is the answer.",
+    "Ladder step 1 adapted: one bumper turns a ball a quarter turn, so it cannot go round a block and on to a cup straight ahead; the block now stands straight ahead and the cup sits below the path, so the bumper must turn the ball off its line.",
+    "Ladder step 4 replaced: 'a second ball instead of a bumper' only passes the push straight on in a grid world, so it would not teach turning. Problem 4 instead has the ramp point down, so the same slant turns the ball a new way and the child has to judge the turn from where the ball comes from.",
+    "Problem 5 follows the seed: no Roll button and the ball's own straight path drawn dotted; the miss puts the bumper past the cup.",
+    "Nothing on the table marks the square where a bumper goes; the dotted line on problem 5 shows only where the ball rolls without a bumper."
+  ],
+  "problems": [
+    {
+      "params": { "ramp": { "c": 0, "r": 1, "dir": "right" }, "cup": [4, 3], "blocks": [[6, 1]], "bumpers": 1 },
+      "demand": { "support": "shown", "case": "familiar" },
+      "ask": "Use the bumper to send the rolling ball into the cup.",
+      "goal": "A bumper leaning like \\ sits on the ball's path right above the cup: it turns the ball down into the cup before the block.",
+      "proof": [
+        { "do": "drag", "target": "#bumper-1", "to": "#cell-4-1", "shot": "placed" },
+        { "do": "click", "target": "#bumper-1" },
+        { "do": "click", "target": "#bumper-1" },
+        { "do": "click", "target": "#bumper-1", "shot": "turned" },
+        { "do": "click", "target": "#roll" },
+        { "do": "wait", "ms": 1800 }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#bumper-1", "to": "#cell-4-1" },
+        { "do": "click", "target": "#roll" },
+        { "do": "wait", "ms": 1800 }
+      ],
+      "missIs": "Puts the bumper flat across the ball's path: the push stops the ball instead of turning it."
+    },
+    {
+      "params": { "ramp": { "c": 0, "r": 3, "dir": "right" }, "cup": [5, 0], "blocks": [[7, 3]], "bumpers": 1 },
+      "demand": { "support": "shown", "case": "tempting" },
+      "ask": "The cup is up the other side now. Send the rolling ball into the cup.",
+      "goal": "A bumper leaning like / sits on the ball's path right below the cup: it turns the ball up into the cup.",
+      "proof": [
+        { "do": "drag", "target": "#bumper-1", "to": "#cell-5-3", "shot": "placed" },
+        { "do": "click", "target": "#bumper-1" },
+        { "do": "click", "target": "#roll" },
+        { "do": "wait", "ms": 1800 }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#bumper-1", "to": "#cell-5-3" },
+        { "do": "click", "target": "#bumper-1" },
+        { "do": "click", "target": "#bumper-1" },
+        { "do": "click", "target": "#bumper-1" },
+        { "do": "click", "target": "#roll" },
+        { "do": "wait", "ms": 1800 }
+      ],
+      "missIs": "Turns the bumper the same way as last time: the ball turns down and rolls off the table, away from the cup."
+    },
+    {
+      "params": { "ramp": { "c": 1, "r": 1, "dir": "right" }, "cup": [0, 3], "blocks": [[7, 1]], "bumpers": 2 },
+      "demand": { "support": "partial", "case": "varied" },
+      "ask": "The cup is behind the ramp. Use both bumpers to send the ball into it.",
+      "goal": "The first bumper leans like \\ and turns the ball down; the second, below it, leans like / and turns it back toward the cup behind the ramp.",
+      "proof": [
+        { "do": "drag", "target": "#bumper-1", "to": "#cell-5-1" },
+        { "do": "click", "target": "#bumper-1" },
+        { "do": "click", "target": "#bumper-1" },
+        { "do": "click", "target": "#bumper-1", "shot": "first" },
+        { "do": "drag", "target": "#bumper-2", "to": "#cell-5-3" },
+        { "do": "click", "target": "#bumper-2", "shot": "second" },
+        { "do": "click", "target": "#roll" },
+        { "do": "wait", "ms": 3200 }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#bumper-1", "to": "#cell-5-1" },
+        { "do": "click", "target": "#bumper-1" },
+        { "do": "click", "target": "#bumper-1" },
+        { "do": "click", "target": "#bumper-1" },
+        { "do": "drag", "target": "#bumper-2", "to": "#cell-5-3" },
+        { "do": "click", "target": "#bumper-2" },
+        { "do": "click", "target": "#bumper-2" },
+        { "do": "click", "target": "#bumper-2" },
+        { "do": "click", "target": "#roll" },
+        { "do": "wait", "ms": 3200 }
+      ],
+      "missIs": "Leans both bumpers the same way: the second turn sends the ball on away from the ramp, off the table."
+    },
+    {
+      "params": { "ramp": { "c": 2, "r": 0, "dir": "down" }, "cup": [6, 3], "blocks": [[2, 4]], "bumpers": 1 },
+      "demand": { "support": "partial", "case": "reversed" },
+      "ask": "The ball rolls down now. Use the bumper to send it into the cup.",
+      "goal": "A bumper leaning like \\ sits in the ball's way, level with the cup: the ball coming down turns right, into the cup.",
+      "proof": [
+        { "do": "drag", "target": "#bumper-1", "to": "#cell-2-3", "shot": "placed" },
+        { "do": "click", "target": "#bumper-1" },
+        { "do": "click", "target": "#bumper-1" },
+        { "do": "click", "target": "#bumper-1" },
+        { "do": "click", "target": "#roll" },
+        { "do": "wait", "ms": 2200 }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#bumper-1", "to": "#cell-2-3" },
+        { "do": "click", "target": "#bumper-1" },
+        { "do": "click", "target": "#roll" },
+        { "do": "wait", "ms": 2200 }
+      ],
+      "missIs": "Slants the bumper the way that turned a sideways ball up: coming down, the ball turns away from the cup and off the table."
+    },
+    {
+      "params": { "ramp": { "c": 0, "r": 2, "dir": "right" }, "cup": [6, 0], "blocks": [], "bumpers": 1, "roll": false, "dotted": true },
+      "demand": { "support": "none", "case": "familiar" },
+      "ask": "No test roll this time. Use the bumper to send the ball into the cup.",
+      "goal": "A bumper leaning like / sits on the dotted path right below the cup: it turns the ball up into the cup.",
+      "proof": [
+        { "do": "drag", "target": "#bumper-1", "to": "#cell-6-2", "shot": "placed" },
+        { "do": "click", "target": "#bumper-1" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#bumper-1", "to": "#cell-7-2" },
+        { "do": "click", "target": "#bumper-1" }
+      ],
+      "missIs": "Puts the bumper past the cup: the ball turns up one square too late and rolls off the table beside the cup."
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "grades": ["K", "1"],
+    "action": ["build", "experiment"],
+    "mechanism": "a push changes a ball's direction",
+    "summary": "The learner places and turns bumpers on a table so a rolling ball is pushed into a cup, slanting each bumper the right way for where the ball comes from, which shows that a moving thing goes straight until a push stops or turns it."
+  }
+}

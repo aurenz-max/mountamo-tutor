@@ -8,7 +8,7 @@ import type { CanvasSpoken } from '../../agent-kit/canvas/canvasSpoken';
 import type { CanvasBand, CanvasDifficulty, CanvasLever } from '../../agent-kit/canvas/canvasPractice';
 import { slotLevers } from '../../agent-kit/levers';
 import type { TeachSpec } from '../../agent-kit/teachSurface';
-import { compileDisplay } from '../../gen-display/compile';
+import { compileDisplay, MAX_SPEC_SOURCE } from '../../gen-display/compile';
 import { displayDocument } from '../../gen-display/document';
 import type { AgentCanvasData } from '../../../primitives/visual-primitives/core/agent-canvas/AgentCanvas';
 import { SHARED_PARAMS } from '../../../primitives/visual-primitives/core/agent-canvas/agentCanvasWorkspace';
@@ -71,7 +71,7 @@ export function canvasLesson(c: Omit<CanvasData, 'miss' | 'proofScene' | 'missSc
   const plays = debug.playLog ?? [];
   if (c.problems?.length) {
     // One program, several problems: each is the same source with its own params, played both ways by `canvas-check`.
-    const compiled = compileDisplay(c.source);
+    const compiled = compileDisplay(c.source, { maxSource: MAX_SPEC_SOURCE });
     if (!compiled.ok) throw new Error(`the saved canvas no longer compiles: ${compiled.errors.join('; ')}`);
     return validateAgentCanvasData({
       title: c.title, description: '', ...(opts.grade ? { gradeBand: opts.grade } : {}), challengeType: 'canvas',

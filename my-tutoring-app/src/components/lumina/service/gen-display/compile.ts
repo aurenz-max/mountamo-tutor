@@ -7,6 +7,8 @@ import { transform } from 'sucrase';
 import { SDK_NAMES, SDK_SOURCE } from './sdkSource';
 
 const MAX_SOURCE = 24_000;
+/** A canvas spec written offline and checked by `canvas-check` (USER 2026-11-29: build worlds drawn with depth and detail need more room). The live author keeps MAX_SOURCE. */
+export const MAX_SPEC_SOURCE = 64_000;
 
 /** Things a display never needs; each one is reported with the reason. */
 const FORBIDDEN: Array<[RegExp, string]> = [
@@ -22,9 +24,10 @@ const FORBIDDEN: Array<[RegExp, string]> = [
 
 export type CompileResult = { ok: true; js: string } | { ok: false; errors: string[] };
 
-export function compileDisplay(source: string): CompileResult {
+export function compileDisplay(source: string, opts?: { maxSource?: number }): CompileResult {
   const errors: string[] = [];
-  if (source.length > MAX_SOURCE) errors.push(`source is ${source.length} characters; keep it under ${MAX_SOURCE}`);
+  const max = opts?.maxSource ?? MAX_SOURCE;
+  if (source.length > max) errors.push(`source is ${source.length} characters; keep it under ${max}`);
   if (!/\bfunction\s+Display\s*\(|\bconst\s+Display\s*=/.test(source)) errors.push('define the component as function Display({ params, lumina })');
   for (const [re, why] of FORBIDDEN) if (re.test(source)) errors.push(why);
   const shadowed = SDK_NAMES.filter((n) => new RegExp(`\\b(const|let|var|function|class)\\s+${n}\\b`).test(source));
