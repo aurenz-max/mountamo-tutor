@@ -7,10 +7,15 @@
  */
 
 import { Type, Schema, ThinkingLevel } from "@google/genai";
-import { PracticeManifest, CURRICULUM_SUBJECT_IDS } from "../../types";
+import { PracticeManifest, CURRICULUM_SUBJECT_IDS, type VisualPrimitiveSpec } from "../../types";
 import { ai } from "../geminiClient";
 import { buildPracticeVisualCatalogContext } from "./practice-visual-catalog";
 import { resolvePulseEvalModes } from "./resolvePulseEvalModes";
+import { PLAN_PREFIX, practiceCandidates, findCanvas, type PracticeOffers } from "../core/agent-canvas/canvasCandidates";
+import { studioPlan } from "../core/practice-studio/plans";
+
+/** The id a Pulse item uses for a matched canvas, as in the lesson manifest (`gemini-manifest.ts`). */
+const CANVAS_PREFIX = 'canvas:';
 
 /**
  * Map target_beta to the nearest Bloom's tier.
@@ -202,6 +207,10 @@ export interface PracticeManifestOptions {
   band?: string;
   /** Cross-session primitive history from the backend. Used to avoid serving the same primitives repeatedly. */
   recentPrimitives?: Array<{ primitive_type: string; eval_mode: string; score: number; subskill_id: string }>;
+  /** Pulse: the student. A pilot student is also offered unpromoted canvases (`agent-canvas/pilotVotes.ts`). */
+  studentId?: string | null;
+  /** Pulse: canvas and studio plan offers to use instead of retrieval (tests; `{canvases: [], plans: []}` turns them off). */
+  practiceOffers?: PracticeOffers;
 }
 
 /**
@@ -340,7 +349,24 @@ export const generatePulseManifest = async (
   options?: PracticeManifestOptions,
 ): Promise<PracticeManifest> => {
   const gradeLevelContext = getGradeLevelContext(gradeLevel);
-  const visualCatalog = buildPracticeVisualCatalogContext();
+  // The generic canvas host is never shown: a canvas reaches a Pulse item only as one matched to its skill
+  // (`canvas:<id>` below), the same rule the lesson manifest follows (`withCanvasOffers`).
+  const visualCatalog = buildPracticeVisualCatalogContext(['agent-canvas']);
+
+  // Canvases and studio plans: the lesson manifest's matcher, with each Pulse item as one objective (id = item_id).
+  callbacks?.onProgress?.('Matching hands-on canvases to skills...');
+  const offers = options?.practiceOffers ?? await practiceCandidates({
+    topic: 'Pulse practice session',
+    gradeLevel,
+    objectives: items.map((it) => ({ id: it.item_id, text: it.description, ...(it.grade ? { grade: it.grade } : {}) })),
+    studentId: options?.studentId,
+  });
+  const canvasesFor = (id: string) => offers.canvases.filter((o) => o.objectiveIds.includes(id));
+  const plansFor = (id: string) => offers.plans.filter((o) => o.objectiveIds.includes(id));
+  const offeredFor = (id: string) => new Set([
+    ...canvasesFor(id).map((o) => `${CANVAS_PREFIX}${o.entry.id}`),
+    ...plansFor(id).map((o) => `${PLAN_PREFIX}${o.plan.id}`),
+  ]);
 
   callbacks?.onProgress?.(`Designing ${items.length} Pulse activities...`);
 
@@ -359,8 +385,16 @@ export const generatePulseManifest = async (
 - Skill grade: ${item.grade}` : ''}
 - Band: ${bandLabel}
 - Scaffolding: Mode ${tier}/6 — "${scaffolding.label}" (difficulty: ${scaffolding.difficulty})
-- ${scaffolding.instruction}`;
+- ${scaffolding.instruction}${canvasesFor(item.item_id).map((o) => `
+- Matched hands-on canvas: "${CANVAS_PREFIX}${o.entry.id}" — "${o.entry.title}": the learner will ${o.entry.action.join(' and ')}. ${o.entry.summary}`).join('')}${plansFor(item.item_id).map((o) => `
+- Matched practice session: "${PLAN_PREFIX}${o.plan.id}" — "${o.plan.title}": ${o.plan.idea}`).join('')}`;
   }).join('\n\n');
+  const anyOffer = offers.canvases.length > 0 || offers.plans.length > 0;
+  const exampleOffer = offers.canvases[0] ? `${CANVAS_PREFIX}${offers.canvases[0].entry.id}` : offers.plans[0] ? `${PLAN_PREFIX}${offers.plans[0].plan.id}` : '';
+  const offerBlock = !anyOffer ? '' : `
+## MATCHED CANVASES AND PRACTICE SESSIONS
+Some items list a "Matched hands-on canvas" or "Matched practice session". Each was written for that skill and checked before it shipped (a canvas was played to its goal and through a wrong attempt in a browser). When an item lists one, it is that item's activity unless a specialist primitive in the catalog models the skill better: set "visualPrimitive.componentId" to the id exactly as listed (for example "${exampleOffer}"), "intent" to the skill, and "numberRange" to null. Do NOT supply its values, problems or goal. Use a listed id only on the item that lists it.
+`;
 
   const prompt = `You are an educational content designer creating a Lumina Pulse session — an adaptive, multi-skill practice loop.
 
@@ -383,7 +417,7 @@ Each item below has its own skill, scaffolding level, and band context. Generate
 CRITICAL: The "instanceId" for each item MUST match the item_id given below (e.g., "${items[0]?.item_id}").
 
 ${itemSpecList}
-
+${offerBlock}
 ## YOUR TASK
 
 For each item, decide:
@@ -484,14 +518,51 @@ Return ONLY valid JSON matching the schema.`;
     if (item.standardProblem) item.standardProblem.evalMode = betaToBloomsTier(items[i].target_beta);
   }
 
-  // Post-manifest diversity enforcement: convert duplicate visual primitives
+  // A `canvas:<id>` / `plan:<id>` pick becomes its host primitive with the id in code-set config, so the generator
+  // serves that canvas or plan and does not choose (or author) again.
+  const placed: string[] = [];
+  for (let i = 0; i < manifest.items.length && i < items.length; i++) {
+    const visual = manifest.items[i].visualPrimitive;
+    const cid = visual?.componentId as string | undefined;
+    if (!visual || !cid) continue;
+    const isCanvas = cid.startsWith(CANVAS_PREFIX), isPlan = cid.startsWith(PLAN_PREFIX);
+    if (!isCanvas && !isPlan && cid !== 'agent-canvas') continue;
+    const found = isCanvas ? findCanvas(cid.slice(CANVAS_PREFIX.length)) : null;
+    const plan = isPlan ? studioPlan(cid.slice(PLAN_PREFIX.length)) : undefined;
+    if (offeredFor(items[i].item_id).has(cid) && (found || plan)) {
+      if (found) {
+        visual.componentId = 'agent-canvas';
+        visual.config = { canvasId: found.entry.id, ...(found.pilot && options?.studentId ? { pilotStudentId: String(options.studentId) } : {}) };
+      } else {
+        visual.componentId = 'practice-studio';
+        visual.config = { plan: plan!.id };
+      }
+      visual.numberRange = null;
+      placed.push(`${items[i].item_id}=${cid}`);
+      continue;
+    }
+    // A bare host or an id this item was not offered: Pulse never has a canvas authored live.
+    console.log(`[Pulse] ${cid} was not offered for ${items[i].item_id} → standard multiple_choice`);
+    manifest.items[i].visualPrimitive = null;
+    manifest.items[i].standardProblem = {
+      problemType: 'multiple_choice',
+      generationIntent: items[i].description,
+      evalMode: betaToBloomsTier(items[i].target_beta),
+    };
+  }
+  if (anyOffer) console.log(`[Pulse] offered ${[...offers.canvases.map((o) => `${CANVAS_PREFIX}${o.entry.id}${o.pilot ? ' (pilot)' : ''}`), ...offers.plans.map((o) => `${PLAN_PREFIX}${o.plan.id}`)].join(', ')}; placed ${placed.join(', ') || 'none'}`);
+
+  // Post-manifest diversity enforcement: convert duplicate visual primitives.
+  // Two different canvases (or plans) are different activities, so the key includes the placed id.
+  const visualKey = (v: VisualPrimitiveSpec) =>
+    `${v.componentId}${v.config?.canvasId ? `:${String(v.config.canvasId)}` : v.config?.plan ? `:${String(v.config.plan)}` : ''}`;
   const seenVisuals = new Set<string>();
   const fallbackTypes = ['multiple_choice', 'true_false', 'fill_in_blanks', 'matching_activity'];
   let fallbackIdx = 0;
   for (let i = 0; i < manifest.items.length; i++) {
     const item = manifest.items[i];
     if (item.visualPrimitive) {
-      const cid = item.visualPrimitive.componentId;
+      const cid = visualKey(item.visualPrimitive);
       if (seenVisuals.has(cid)) {
         const fallback = fallbackTypes[fallbackIdx % fallbackTypes.length];
         fallbackIdx++;

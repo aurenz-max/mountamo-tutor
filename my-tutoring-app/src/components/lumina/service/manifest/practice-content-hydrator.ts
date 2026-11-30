@@ -85,6 +85,8 @@ export async function hydratePracticeManifest(
         instanceId: item.instanceId,
         intent,
         config: {
+          // Code-set config first (a placed canvas's `canvasId`, a studio `plan`); the fields below never collide with it.
+          ...(item.visualPrimitive!.config ?? {}),
           intent,
           ...(nr && { numberRange: nr }),
           // Pinned by resolvePulseEvalModes — short-circuits the generator's

@@ -12,10 +12,12 @@ import { hydratePracticeManifest } from '@/components/lumina/service/manifest/pr
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { items, gradeLevel, recentPrimitives } = body as {
+    const { items, gradeLevel, recentPrimitives, studentId } = body as {
       items: PulseManifestItemInput[];
       gradeLevel: string;
       recentPrimitives?: Array<{ primitive_type: string; eval_mode: string; score: number; subskill_id: string }>;
+      /** Picks the canvas pool: a pilot student is also offered unpromoted canvases. */
+      studentId?: string | number | null;
     };
 
     if (!Array.isArray(items) || items.length === 0) {
@@ -47,6 +49,7 @@ export async function POST(request: NextRequest) {
           },
           {
             recentPrimitives: Array.isArray(recentPrimitives) ? recentPrimitives : undefined,
+            studentId: studentId == null || studentId === '' ? null : String(studentId),
           },
         );
 

@@ -302,6 +302,8 @@ export const PulseActivityRenderer: React.FC<PulseActivityRendererProps> = ({
       })),
       gradeLevel,
       recentPrimitives: recentPrimitives?.length ? recentPrimitives : undefined,
+      // Picks the canvas pool on the server (a pilot student is also offered unpromoted canvases).
+      studentId: studentId ?? undefined,
     };
 
     try {
@@ -390,7 +392,7 @@ export const PulseActivityRenderer: React.FC<PulseActivityRendererProps> = ({
       console.error(`${LOG} Batch hydration failed:`, err);
       dispatch({ type: 'HYDRATION_FAILED', error: err instanceof Error ? err.message : 'Failed to prepare activities' });
     }
-  }, [itemSpecs, gradeLevel, recentPrimitives]);
+  }, [itemSpecs, gradeLevel, recentPrimitives, studentId]);
 
   // -------------------------------------------------------------------------
   // Handle primitive evaluation callback
