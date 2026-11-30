@@ -2244,6 +2244,11 @@ export interface VisualPrimitiveSpec {
    * from intent).
    */
   targetEvalMode?: string;
+  /**
+   * Config set in code (never by the manifest LLM) and handed to the generator as-is: a Pulse item placed on a matched
+   * canvas carries `canvasId` (+ `pilotStudentId`), one placed on a studio plan carries `plan`.
+   */
+  config?: Record<string, unknown>;
   successCriteria: {
     description: string;
     targetValue?: string;

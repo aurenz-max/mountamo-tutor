@@ -145,8 +145,8 @@ export function getEvaluableVisualPrimitives(): PracticeVisualEntry[] {
  * Builds the Gemini prompt context string listing available visual primitives
  * and the subject-to-visual mapping.
  */
-export function buildPracticeVisualCatalogContext(): string {
-  const entries = getEvaluableVisualPrimitives();
+export function buildPracticeVisualCatalogContext(exclude: readonly string[] = []): string {
+  const entries = getEvaluableVisualPrimitives().filter(e => !exclude.includes(e.id));
 
   // Filter to math-related primitives for the main listing (most relevant for practice)
   const mathEntries = entries.filter(e => e.domains.length > 0);
