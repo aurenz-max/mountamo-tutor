@@ -266,4 +266,77 @@
         },
         {
           "do": "drag",
-          "
+          "target": "#pot-2",
+          "to": "#spot-c0"
+        },
+        {
+          "do": "drag",
+          "target": "#pot-3",
+          "to": "#spot-c1"
+        },
+        {
+          "do": "drag",
+          "target": "#can-0",
+          "to": "#pot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#can-1",
+          "to": "#pot-1"
+        }
+      ],
+      "missIs": "Gives both watering cans to the window pots: sun and water go together, so there is no pot with water in the dark or sun without water."
+    },
+    {
+      "params": {
+        "pots": 1,
+        "start": [
+          "w0"
+        ],
+        "cans": 0,
+        "fixed": true,
+        "test": "tag",
+        "markers": [
+          "water",
+          "light"
+        ],
+        "calendar": false,
+        "startWeek": 3
+      },
+      "demand": {
+        "support": "shown",
+        "case": "reversed"
+      },
+      "ask": "This plant is drooping. Is it missing water or light? Put that tag on it.",
+      "goal": "The water tag is on the pot.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tag-water",
+          "to": "#pot-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tag-light",
+          "to": "#pot-0"
+        }
+      ],
+      "missIs": "Tags light: thinks a drooping plant needs more sun, though it sits in the sunny window with dry soil."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "experiment",
+      "place"
+    ],
+    "mechanism": "plants need light and water",
+    "summary": "The learner sets up pots of the same seedling in a sunny window or a dark cupboard, with or without a watering can, so that only light or only water differs, predicts which plant will do best and says what a drooping plant is missing, which shows that plants need both light and water and how a fair test changes one thing."
+  }
+}
