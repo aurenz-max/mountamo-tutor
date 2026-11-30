@@ -1,0 +1,464 @@
+{
+  "id": "like-the-parents",
+  "title": "Like the Parents",
+  "request": {
+    "topic": "Young animals and plants are like their parents but not exactly the same",
+    "grade": "grade 1",
+    "objective": "Build young dogs and young plants whose every feature (ear shape, coat colour, tail; height, flower colour, leaf shape) comes from one parent or the other, make brothers and sisters that differ from each other, and find the young one with a feature neither parent has. (Grade 1 SCI002-06, SCI002-07, SCI002-08)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-science-K-1.json entry like-the-parents",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Every feature is drawn on the animal or plant (ear shape, coat colour, tail shape; plant height, flower colour, leaf shape); nothing on screen is a word label.",
+    "The tray always holds one feature per row that neither parent has (round bear ears, a gold coat, a fluffy tail; a yellow flower, jagged leaves), and the order of the tray changes from problem to problem, so the decoy is never in the same place.",
+    "A young one starts as a dashed outline with no ears, colour or tail: the default state is not any parent's feature.",
+    "Nothing changes when a young one is right; the host Check judges what was built: every feature is in the parents' set, and where the problem asks, no two young are the same.",
+    "Age fit: the seed's 'litter of three' keeps one puppy already made, so the child builds two (6 drags), not three (9 drags).",
+    "Problem 4 adapts the seed's 'tag' to a drag: the puppy that cannot be theirs is dragged out of the bed. The odd puppy looks like the mother except its round ears; the tempting miss is a mixed puppy that looks like neither parent.",
+    "Problem 5 adapts the seed's 'build two seedlings' to one already grown and one to build, the same structure as problem 2 moved to plants. Height has no decoy (a middle height would be a blend, a different idea).",
+    "Shown only on every problem: many builds are right and problem 4's answer is a placement.",
+    "eval 11-29: round ears drawn bigger (r 17, pink inside) so the odd puppy reads at bed scale"
+  ],
+  "problems": [
+    {
+      "params": {
+        "kind": "dog",
+        "parents": [
+          {
+            "ears": "floppy",
+            "coat": "brown",
+            "tail": "curly"
+          },
+          {
+            "ears": "pointy",
+            "coat": "white",
+            "tail": "straight"
+          }
+        ],
+        "tray": {
+          "ears": [
+            "pointy",
+            "round",
+            "floppy"
+          ],
+          "coat": [
+            "gold",
+            "brown",
+            "white"
+          ],
+          "tail": [
+            "curly",
+            "fluffy",
+            "straight"
+          ]
+        },
+        "given": [],
+        "build": 1,
+        "differ": false
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Build a puppy these two dogs could have.",
+      "goal": "The puppy's ears, coat and tail each come from the mother or the father.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-ears-pointy",
+          "to": "#young-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-coat-brown",
+          "to": "#young-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-tail-curly",
+          "to": "#young-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-ears-floppy",
+          "to": "#young-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-coat-gold",
+          "to": "#young-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-tail-curly",
+          "to": "#young-0"
+        }
+      ],
+      "missIs": "Gives the puppy a gold coat because it looks nice, a colour neither parent has."
+    },
+    {
+      "params": {
+        "kind": "dog",
+        "parents": [
+          {
+            "ears": "floppy",
+            "coat": "brown",
+            "tail": "curly"
+          },
+          {
+            "ears": "pointy",
+            "coat": "white",
+            "tail": "straight"
+          }
+        ],
+        "tray": {
+          "ears": [
+            "floppy",
+            "pointy",
+            "round"
+          ],
+          "coat": [
+            "white",
+            "gold",
+            "brown"
+          ],
+          "tail": [
+            "fluffy",
+            "straight",
+            "curly"
+          ]
+        },
+        "given": [
+          {
+            "ears": "floppy",
+            "coat": "white",
+            "tail": "curly"
+          }
+        ],
+        "build": 1,
+        "differ": true
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Here is their first puppy. Build its brother or sister. Make it look different.",
+      "goal": "The new puppy's features all come from the parents and it is not the same as the first puppy.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-ears-pointy",
+          "to": "#young-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-coat-brown",
+          "to": "#young-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-tail-curly",
+          "to": "#young-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-ears-floppy",
+          "to": "#young-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-coat-white",
+          "to": "#young-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-tail-curly",
+          "to": "#young-0"
+        }
+      ],
+      "missIs": "Copies the first puppy exactly, as if brothers and sisters are all the same."
+    },
+    {
+      "params": {
+        "kind": "dog",
+        "parents": [
+          {
+            "ears": "floppy",
+            "coat": "brown",
+            "tail": "curly"
+          },
+          {
+            "ears": "pointy",
+            "coat": "white",
+            "tail": "straight"
+          }
+        ],
+        "tray": {
+          "ears": [
+            "round",
+            "floppy",
+            "pointy"
+          ],
+          "coat": [
+            "brown",
+            "white",
+            "gold"
+          ],
+          "tail": [
+            "straight",
+            "curly",
+            "fluffy"
+          ]
+        },
+        "given": [
+          {
+            "ears": "pointy",
+            "coat": "brown",
+            "tail": "straight"
+          }
+        ],
+        "build": 2,
+        "differ": true
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Build two more puppies for this litter. No two puppies can look the same.",
+      "goal": "Both new puppies have only the parents' features, and no two of the three puppies are the same.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-ears-floppy",
+          "to": "#young-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-coat-brown",
+          "to": "#young-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-tail-curly",
+          "to": "#young-0",
+          "shot": "first"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-ears-pointy",
+          "to": "#young-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-coat-white",
+          "to": "#young-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-tail-curly",
+          "to": "#young-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-ears-floppy",
+          "to": "#young-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-coat-brown",
+          "to": "#young-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-tail-curly",
+          "to": "#young-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-ears-floppy",
+          "to": "#young-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-coat-brown",
+          "to": "#young-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-tail-curly",
+          "to": "#young-1"
+        }
+      ],
+      "missIs": "Copies the mother exactly for both new puppies, so two puppies in the litter are the same."
+    },
+    {
+      "params": {
+        "kind": "dog",
+        "mode": "lineup",
+        "parents": [
+          {
+            "ears": "floppy",
+            "coat": "brown",
+            "tail": "curly"
+          },
+          {
+            "ears": "pointy",
+            "coat": "white",
+            "tail": "straight"
+          }
+        ],
+        "lineup": [
+          {
+            "ears": "pointy",
+            "coat": "brown",
+            "tail": "curly"
+          },
+          {
+            "ears": "floppy",
+            "coat": "brown",
+            "tail": "curly"
+          },
+          {
+            "ears": "floppy",
+            "coat": "white",
+            "tail": "straight"
+          },
+          {
+            "ears": "round",
+            "coat": "brown",
+            "tail": "curly"
+          },
+          {
+            "ears": "pointy",
+            "coat": "white",
+            "tail": "curly"
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "reversed"
+      },
+      "ask": "One puppy did not come from these two dogs. Drag it out of the bed.",
+      "goal": "The puppy with round ears, which neither parent has, is out of the bed; the other four stay in.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pup-3",
+          "to": "#floor"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pup-0",
+          "to": "#floor"
+        }
+      ],
+      "missIs": "Takes out a mixed puppy (pointy ears with a brown coat) because it looks like neither parent, though every feature it has comes from one of them."
+    },
+    {
+      "params": {
+        "kind": "plant",
+        "parents": [
+          {
+            "height": "tall",
+            "flower": "red",
+            "leaf": "long"
+          },
+          {
+            "height": "short",
+            "flower": "white",
+            "leaf": "round"
+          }
+        ],
+        "tray": {
+          "height": [
+            "short",
+            "tall"
+          ],
+          "flower": [
+            "white",
+            "yellow",
+            "red"
+          ],
+          "leaf": [
+            "round",
+            "jagged",
+            "long"
+          ]
+        },
+        "given": [
+          {
+            "height": "tall",
+            "flower": "red",
+            "leaf": "long"
+          }
+        ],
+        "build": 1,
+        "differ": true
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "These two flowers made seeds. One seed grew into this plant. Build a different one.",
+      "goal": "The new young plant's height, flower and leaves each come from one parent, and it is not the same as the first young plant.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-height-short",
+          "to": "#young-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-flower-red",
+          "to": "#young-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-leaf-round",
+          "to": "#young-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-height-tall",
+          "to": "#young-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-flower-red",
+          "to": "#young-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-leaf-long",
+          "to": "#young-0"
+        }
+      ],
+      "missIs": "Copies the tall red parent exactly again, so the two young plants are the same."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "1",
+      "2"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "sort"
+    ],
+    "mechanism": "young get each feature from a parent",
+    "summary": "The learner builds young dogs and young plants feature by feature (ears, coat and tail; height, flower and leaves), taking each feature from one parent or the other, makes brothers and sisters that differ, and picks out the young one with a feature neither parent has, which shows that offspring are like their parents but not exactly like them or each other."
+  }
+}

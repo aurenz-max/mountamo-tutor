@@ -1,0 +1,85 @@
+{
+  "id": "shade-it",
+  "title": "Shady Playground",
+  "request": {
+    "topic": "Sunlight warms the ground; a cover makes shade",
+    "grade": "kindergarten",
+    "objective": "Place a roof between the Sun and the sandbox so the sandbox is in shade and stays cooler, for a Sun overhead, a Sun low to one side, and a Sun that will move across the sky later, and tell that the thermometer in the shade reads cooler. (Kindergarten SCI001-03: sunlight warms the Earth's surface; build a structure that reduces warming)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-science-K-1.json entry shade-it",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The Sun has three places only (morning, middle of the day, afternoon), drawn as dashed rings on its path: a free Sun let a K child test at a lower morning Sun than the goal names and chase a roof wider than the picture.",
+    "Thermometers in the sandbox and by the slide read high in sunlight and low in shade, so warmth is tied to light; they read where they stand, and a wrong roof cools the other thermometer, so the proof and the miss each show one low thermometer.",
+    "Ladder step 4 (a small roof for the slide at its hottest time) is dropped: 'hottest time' needs the idea that the Sun is strongest at midday, which is not this canvas's K idea. In its place problem 3 is the seed's key move on its own: build now for the afternoon Sun, before the stretch problem adds a second time.",
+    "Problem 4 stretches the roof from its middle with one knob (both ends move), so the child centres the roof over the sandbox and widens it, one hand action at a time.",
+    "Problem 5 (two thermometers, readings covered) puts the roof right above the slide while the morning Sun throws its shade onto the sandbox, so the tempting thermometer is the one under the roof; the child drops a snowflake tag on the cooler one and can say it (sandbox or slide).",
+    "Check judges the build: problems 3 and 4 are met by where the roof is and how wide, whether or not the child moved the Sun to try it.",
+    "Beams are drawn the same way in every build; nothing changes colour when the goal is met."
+  ],
+  "problems": [
+    {
+      "params": { "sunAt": 90, "times": [90], "sandX": 360, "slideX": 590, "roofX": 105, "thermo": "live" },
+      "ask": "The sandbox is hot in the sun. Move the roof to shade it.",
+      "goal": "With the Sun high in the middle of the sky, the roof covers the sandbox, so no sunbeam reaches the sand.",
+      "demand": { "support": "shown", "case": "familiar" },
+      "proof": [{ "do": "drag", "target": "#roof", "to": "#at-365" }],
+      "miss": [{ "do": "drag", "target": "#roof", "to": "#at-590" }],
+      "missIs": "Shades the slide instead: puts the roof over the thing it likes, not the hot sand."
+    },
+    {
+      "params": { "sunAt": 50, "times": [50], "sandX": 360, "slideX": 100, "roofX": 585 },
+      "ask": "It is morning now. Move the roof to shade the sandbox.",
+      "goal": "With the Sun low on the East side, the roof sits to the East of the sandbox (its middle 223 to 279), so its shade falls on the sand.",
+      "demand": { "support": "shown", "case": "tempting" },
+      "proof": [{ "do": "drag", "target": "#roof", "to": "#at-255" }],
+      "miss": [{ "do": "drag", "target": "#roof", "to": "#at-365" }],
+      "missIs": "Puts the roof straight above the sandbox: the morning beams come in slanting under it, so the shade lands beside the sand."
+    },
+    {
+      "params": { "sunAt": 50, "times": [130], "sunMoves": true, "sandX": 340, "slideX": 90, "roofX": 105 },
+      "ask": "The Sun moves across the sky. Shade the sandbox for this afternoon.",
+      "goal": "With the Sun low on the West side (afternoon), the roof sits to the West of the sandbox (its middle 421 to 477), so its afternoon shade covers the sand. Judged on the roof, not on where the Sun was left.",
+      "demand": { "support": "partial", "case": "varied" },
+      "proof": [
+        { "do": "drag", "target": "#sun", "to": "#sun-130", "shot": "afternoon-sun" },
+        { "do": "drag", "target": "#roof", "to": "#at-455" }
+      ],
+      "miss": [{ "do": "drag", "target": "#roof", "to": "#at-235" }],
+      "missIs": "Shades for the morning Sun that is on screen now, not for the afternoon Sun on the other side."
+    },
+    {
+      "params": { "sunAt": 90, "times": [50, 130], "sunMoves": true, "stretch": true, "sandX": 340, "slideX": 610, "roofX": 110, "roofW": 170 },
+      "ask": "Make the roof shade the sandbox in the morning and in the afternoon.",
+      "goal": "One roof wide enough (its West end past 506 and its East end before 174) that the sandbox is all in shade with the Sun in the morning place and in the afternoon place.",
+      "demand": { "support": "partial", "case": "tempting" },
+      "proof": [
+        { "do": "drag", "target": "#roof", "to": "#at-345" },
+        { "do": "drag", "target": "#knob", "to": "#at-525", "shot": "wide-roof" },
+        { "do": "drag", "target": "#sun", "to": "#sun-50", "shot": "morning-test" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#roof", "to": "#at-345" },
+        { "do": "drag", "target": "#sun", "to": "#sun-50" }
+      ],
+      "missIs": "Shades for the middle of the day only: a roof right above the sandbox, as wide as the sand, leaves it in the sun in the morning and the afternoon."
+    },
+    {
+      "params": { "sunAt": 50, "times": [], "roofFixed": true, "roofX": 215, "roofW": 190, "sandX": 360, "slideX": 235, "thermo": "hidden", "tag": true },
+      "ask": "Which is cooler, the sandbox or the slide? Put the snowflake on it.",
+      "goal": "The snowflake is on the sandbox thermometer: the morning Sun throws the roof's shade onto the sandbox, while the slide, right under the roof, is in the sunbeams that slant in below it.",
+      "demand": { "support": "none", "case": "tempting" },
+      "proof": [{ "do": "drag", "target": "#tag", "to": "#thermo-sandbox" }],
+      "miss": [{ "do": "drag", "target": "#tag", "to": "#thermo-slide" }],
+      "missIs": "Picks the thermometer right under the roof: the roof is above it, but the shade has moved over to the sandbox."
+    }
+  ],
+  "serves": {
+    "grades": ["K", "1"],
+    "subject": "SCIENCE",
+    "action": ["build", "place"],
+    "mechanism": "a cover blocks sunlight and keeps ground cooler",
+    "summary": "The learner drags and widens a roof so no sunbeam reaches a sandbox, for a high Sun, a low morning Sun and an afternoon Sun that has not come yet, and picks the cooler thermometer by where the shade falls, which shows that sunlight warms the ground, a cover between the Sun and the ground makes shade that keeps it cooler, and the shade moves when the Sun moves."
+  }
+}

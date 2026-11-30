@@ -118,7 +118,7 @@ const server = await vite.createServer({ root, configFile: false, logLevel: 'err
 let failed = false;
 try {
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { compileDisplay } = await runner.import('/src/components/lumina/service/gen-display/compile.ts');
+  const { compileDisplay, MAX_SPEC_SOURCE } = await runner.import('/src/components/lumina/service/gen-display/compile.ts');
   const { displayDocument } = await runner.import('/src/components/lumina/service/gen-display/document.ts');
   const { CanvasStage, callsGoal, restIssues } = await runner.import('/src/components/lumina/service/agent-kit/canvas/stage.ts');
   const { styleNotes } = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasStyle.ts');
@@ -126,7 +126,7 @@ try {
   const { spokenKeyText } = await runner.import('/src/components/lumina/components/live-activity/spokenKey.ts');
   const { sayAnyExamplesFor, sayAnyIssues } = await runner.import('/src/components/lumina/service/agent-kit/sayAnyWords.ts');
   const { canvasDifficulty, demandIssues, explainIssues, leverIssues, leverShapeIssues, practiceIssues, readPractice, readTeach } = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasPractice.ts');
-  const compiled = compileDisplay(source);
+  const compiled = compileDisplay(source, { maxSource: MAX_SPEC_SOURCE });
   if (!compiled.ok) throw new Error(`the program does not compile: ${compiled.errors.join('; ')}`);
 
   const blocking = [], advisories = [];

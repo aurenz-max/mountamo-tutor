@@ -1,0 +1,399 @@
+{
+  "id": "diesel-electric",
+  "title": "Inside a Locomotive",
+  "request": {
+    "topic": "How a diesel-electric locomotive turns its wheels",
+    "grade": "grade 3",
+    "objective": "A diesel-electric locomotive changes energy in a chain: burning fuel runs the diesel engine, the engine turns a generator that makes electricity, and cables carry it to a traction motor on each axle that turns the wheels; a missing or wrong link stops everything after it."
+  },
+  "from": "user request 2026-11-29 (a train set for the user's son): how train diesel engines work and move the wheels",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call), with the shared train art (qa/canvas/train-art.tsx).",
+    "The throttle is a test in the cab: fuel flows, the engine runs and smokes, the generator turns and sparks, cables carry electricity, powered wheels turn and the track slides by. A wrong part stops the chain at that link. Check judges the build, throttle or not.",
+    "Decoys do another real job: a water tank (a steam engine's), a radiator (already at the rear, cooling the engine), a fuel hose. The misconception each targets is that fuel or the engine turns the wheels directly.",
+    "Problems: the tank, the generator, a motor on every axle, cables not fuel hoses to the motors, then the whole system from empty.",
+    "Problems 1 and 2 are said or shown: the part's name, chosen from the tray.",
+    "Probe heal: the cable and hose handles are 64x36.",
+    "Judge heal: every empty place for a big part is the same size, so a hole's shape no longer names its part; motor places are 52x48.",
+    "Judge heal: the gearbox is the new decoy (the idea that the engine turns the wheels directly, like a car), in problems 2, 3 and 5; decoys already drawn in the engine are gone from problem 2.",
+    "Judge heal: no words on the tanks and the title is Inside a Locomotive, so problem 1 is not a word match; the fuel tank has an amber cap, the water tank a blue drop.",
+    "Judge heal: the cable is a reel with a plug and the hose has a nozzle, each 72x46, the hose on the fuel tank away from the motors; problem 4's caption says to drag them; the parts tray is hidden when no part place is empty.",
+    "The parts tray and its card are hidden (and the stage shorter) when no part place is empty.",
+    "Judge round 2 should: parts the problem gives are fixed in place, so a mis-grab cannot remove one for good; cable and hose labels 13px.",
+    "Judge round 3 must: a drop goes to the nearest place under it, and a place the problem gives refuses a dropped part (it goes back where it came from), so a fixed part can no longer be replaced and stuck.",
+    "Judge round 4 should: the captions say Tap GO, since the throttle is tapped.",
+    "Judge round 4 should: a cable or hose drop goes to the nearest motor under it, as a part drop does.",
+    "Judge round 4 should: the cable card is taller, its reel sits above the word cable.",
+    "Judge round 4 should: problem 3's miss is a gearbox on the last axle (the engine turns the wheels directly), not two empty axles."
+  ],
+  "problems": [
+    {
+      "params": {
+        "empty": [
+          "fuel"
+        ],
+        "tray": [
+          "water",
+          "fuel"
+        ]
+      },
+      "ask": "This engine has no tank. Which tank makes it go: the water tank or the fuel tank? Put it in, then tap GO.",
+      "goal": "The fuel tank is in its place under the frame.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-fuel",
+          "to": "#slot-fuel"
+        },
+        {
+          "do": "click",
+          "target": "#throttle",
+          "shot": "running"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-water",
+          "to": "#slot-fuel"
+        },
+        {
+          "do": "click",
+          "target": "#throttle"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "empty": [
+          "gen"
+        ],
+        "tray": [
+          "gen",
+          "gearbox",
+          "water"
+        ]
+      },
+      "ask": "The engine runs, but the wheels do not turn. Which part goes in the empty place: the generator, the gearbox or the water tank?",
+      "goal": "The generator is beside the engine, turned by its shaft, making electricity for the motors.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-gen",
+          "to": "#slot-gen"
+        },
+        {
+          "do": "click",
+          "target": "#throttle",
+          "shot": "running"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-gearbox",
+          "to": "#slot-gen"
+        },
+        {
+          "do": "click",
+          "target": "#throttle"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "empty": [
+          "motors"
+        ],
+        "tray": [
+          "motor",
+          "gearbox"
+        ]
+      },
+      "ask": "The wheels have nothing to turn them. Make every wheel on this engine drive.",
+      "goal": "A traction motor sits on each of the four axles.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-motor",
+          "to": "#slot-motor-0"
+        },
+        {
+          "do": "drag",
+          "target": "#part-motor",
+          "to": "#slot-motor-1"
+        },
+        {
+          "do": "drag",
+          "target": "#part-motor",
+          "to": "#slot-motor-2"
+        },
+        {
+          "do": "drag",
+          "target": "#part-motor",
+          "to": "#slot-motor-3"
+        },
+        {
+          "do": "click",
+          "target": "#throttle",
+          "shot": "running"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-motor",
+          "to": "#slot-motor-0"
+        },
+        {
+          "do": "drag",
+          "target": "#part-motor",
+          "to": "#slot-motor-1"
+        },
+        {
+          "do": "drag",
+          "target": "#part-motor",
+          "to": "#slot-motor-2"
+        },
+        {
+          "do": "drag",
+          "target": "#part-gearbox",
+          "to": "#slot-motor-3"
+        },
+        {
+          "do": "click",
+          "target": "#throttle"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "empty": [
+          "cables"
+        ],
+        "tray": [
+          "motor"
+        ],
+        "hose": true
+      },
+      "ask": "Nothing reaches the motors yet. Connect each motor to what makes it turn.",
+      "goal": "Each motor has an electric cable from the generator, and no motor has the fuel hose.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cable",
+          "to": "#in-motor-0"
+        },
+        {
+          "do": "drag",
+          "target": "#cable",
+          "to": "#in-motor-1"
+        },
+        {
+          "do": "drag",
+          "target": "#cable",
+          "to": "#in-motor-2"
+        },
+        {
+          "do": "drag",
+          "target": "#cable",
+          "to": "#in-motor-3"
+        },
+        {
+          "do": "click",
+          "target": "#throttle",
+          "shot": "running"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hose",
+          "to": "#in-motor-0"
+        },
+        {
+          "do": "drag",
+          "target": "#hose",
+          "to": "#in-motor-1"
+        },
+        {
+          "do": "drag",
+          "target": "#hose",
+          "to": "#in-motor-2"
+        },
+        {
+          "do": "drag",
+          "target": "#hose",
+          "to": "#in-motor-3"
+        },
+        {
+          "do": "click",
+          "target": "#throttle"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "empty": [
+          "fuel",
+          "engine",
+          "gen",
+          "motors"
+        ],
+        "tray": [
+          "fuel",
+          "water",
+          "engine",
+          "gen",
+          "gearbox",
+          "motor"
+        ]
+      },
+      "ask": "This engine is empty. Build its whole power system so the wheels turn.",
+      "goal": "Fuel tank, diesel engine, generator and a traction motor on every axle, all in place.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-fuel",
+          "to": "#slot-fuel"
+        },
+        {
+          "do": "drag",
+          "target": "#part-engine",
+          "to": "#slot-engine"
+        },
+        {
+          "do": "wait",
+          "ms": 50,
+          "shot": "engine-in"
+        },
+        {
+          "do": "drag",
+          "target": "#part-gen",
+          "to": "#slot-gen"
+        },
+        {
+          "do": "drag",
+          "target": "#part-motor",
+          "to": "#slot-motor-0"
+        },
+        {
+          "do": "drag",
+          "target": "#part-motor",
+          "to": "#slot-motor-1"
+        },
+        {
+          "do": "drag",
+          "target": "#part-motor",
+          "to": "#slot-motor-2"
+        },
+        {
+          "do": "drag",
+          "target": "#part-motor",
+          "to": "#slot-motor-3"
+        },
+        {
+          "do": "click",
+          "target": "#throttle",
+          "shot": "running"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-fuel",
+          "to": "#slot-fuel"
+        },
+        {
+          "do": "drag",
+          "target": "#part-engine",
+          "to": "#slot-engine"
+        },
+        {
+          "do": "drag",
+          "target": "#part-gearbox",
+          "to": "#slot-gen"
+        },
+        {
+          "do": "drag",
+          "target": "#part-motor",
+          "to": "#slot-motor-0"
+        },
+        {
+          "do": "drag",
+          "target": "#part-motor",
+          "to": "#slot-motor-1"
+        },
+        {
+          "do": "drag",
+          "target": "#part-motor",
+          "to": "#slot-motor-2"
+        },
+        {
+          "do": "drag",
+          "target": "#part-motor",
+          "to": "#slot-motor-3"
+        },
+        {
+          "do": "click",
+          "target": "#throttle"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "2",
+      "3",
+      "4"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "fuel to electricity to turning wheels",
+    "summary": "The learner assembles the power system of a cut-open diesel-electric locomotive (fuel tank, diesel engine, generator, cables and a traction motor on each axle) and runs it from the throttle, which shows energy changing form along a chain: fuel burns to run the engine, the engine turns a generator that makes electricity, and electric motors turn the wheels."
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "buzzing-band",
+  "title": "Buzzing Band",
+  "request": {
+    "topic": "Sound is made by things shaking",
+    "grade": "grade 1",
+    "objective": "Show that sound comes from something shaking (vibrating): a bigger shake is louder, stopping the shake stops the sound, and sound can make another thing shake (1-PS4-1, SCI001-01)."
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-science-K-1.json entry buzzing-band",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Sound is drawn, not played: the band blurs as wide as it shakes, and on problems 1 and 2 a how-loud bar lights with the shake. The frame has no audio guarantee, so the blur and the bar are the evidence.",
+    "Check judges the build: problem 1 reads the size of the last two pulls the child let go of (a small one, then a big one), never how much the band is still shaking when Check is tapped.",
+    "Ladder step 2 adapted: 'stop the sound before it fades' became a band that is already buzzing and keeps buzzing (it dies down over about 40 seconds), so the goal is the finger on the band, with no race against the fade and no timing in the gate.",
+    "Ladder step 3: no finger on the drum problem, so 'without touching the drum' is the ask's words only; the speaker slider is the one control, and the rice height comes from the speaker level.",
+    "Ladder step 4: the band that is not making sound is pulled far to one side and held still by a finger, so a child who thinks a pulled band makes the sound has a place to put the tag; no how-loud bar on problems 4 and 5.",
+    "A tap on the sound tag (no drag) leaves it where it waits, so tapping every control does not tag a band.",
+    "Shown only on every problem: each answer is a set-up on the picture, not one value to say."
+  ],
+  "problems": [
+    {
+      "params": { "scene": "band", "want": "quietThenLoud", "meter": true },
+      "demand": { "support": "shown", "case": "familiar" },
+      "ask": "Pluck the band to make a quiet sound. Then make a loud sound.",
+      "goal": "The last two plucks are a small pull (30 or less) and then a big pull (55 or more).",
+      "proof": [
+        { "do": "drag", "target": "#band", "dy": -20, "shot": "quiet" },
+        { "do": "drag", "target": "#band", "dy": -80 }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#band", "dy": -80 },
+        { "do": "drag", "target": "#band", "dy": -80 }
+      ],
+      "missIs": "Pulls hard both times: thinks every pluck has to be big to make a sound."
+    },
+    {
+      "params": { "scene": "band", "want": "stop", "meter": true, "finger": true, "startAmp": 45, "fade": 40 },
+      "demand": { "support": "shown", "case": "varied" },
+      "ask": "The band is buzzing. Stop the sound.",
+      "goal": "The finger is pressing on the rubber band, so the band stops shaking.",
+      "proof": [
+        { "do": "drag", "target": "#finger", "to": "#band" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#finger", "to": "#box-front" }
+      ],
+      "missIs": "Touches the box instead of the band: does not link the sound to the part that is shaking."
+    },
+    {
+      "params": { "scene": "drum", "lineAt": 55 },
+      "demand": { "support": "shown", "case": "varied" },
+      "ask": "Make the rice jump above the dashed line without touching the drum.",
+      "goal": "The speaker is turned up to 7 or more, so the rice jumps higher than the dashed line.",
+      "proof": [
+        { "do": "drag", "target": "#speaker-knob", "dy": -114 }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#speaker-knob", "dy": -38 }
+      ],
+      "missIs": "Turns the speaker on a little: knows the sound moves the rice but not that a louder sound shakes the drum harder."
+    },
+    {
+      "params": { "scene": "two", "shaking": "right" },
+      "demand": { "support": "partial", "case": "tempting" },
+      "ask": "One band is making a sound. Put the sound tag on it.",
+      "goal": "The sound tag is on the right band, the one shaking; the left band is pulled far but held still.",
+      "proof": [
+        { "do": "drag", "target": "#tag", "to": "#band-right" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#tag", "to": "#band-left" }
+      ],
+      "missIs": "Tags the band pulled far to one side: thinks a stretched band makes sound, not a shaking one."
+    },
+    {
+      "params": { "scene": "bell", "finger": true, "startAmp": 40, "fade": 40 },
+      "demand": { "support": "none", "case": "tempting" },
+      "ask": "The bell is ringing. Put the finger where it will stop the sound.",
+      "goal": "The finger is on the side of the bell, the part that shakes, so the bell stops.",
+      "proof": [
+        { "do": "drag", "target": "#finger", "to": "#bell-body" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#finger", "to": "#bell-strap" }
+      ],
+      "missIs": "Holds the strap the bell hangs from: stops the swing in their mind, not the shaking metal."
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "grades": ["1", "2"],
+    "action": ["experiment"],
+    "mechanism": "vibration makes sound",
+    "summary": "The learner plucks a rubber band softly and then hard, holds a buzzing band or ringing bell still with a finger, turns a speaker up until rice on a drum jumps, and tags the band that is shaking, which shows that sound comes from vibration: a bigger shake is louder, stopping the shake stops the sound, and sound can make another thing vibrate."
+  }
+}

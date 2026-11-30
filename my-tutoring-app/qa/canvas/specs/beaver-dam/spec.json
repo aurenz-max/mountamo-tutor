@@ -1,0 +1,107 @@
+{
+  "id": "beaver-dam",
+  "title": "Beaver Dam",
+  "request": {
+    "topic": "Animals change the place they live: a beaver's dam makes a pond",
+    "grade": "kindergarten",
+    "objective": "Build a beaver's dam across a stream so a pond forms, pack a leaking dam with mud, raise the water over the lodge's door, put the lodge where the water protects it from a fox, and say which animals the new pond makes a home for: living things change their surroundings to get what they need. (Kindergarten SCI002-02)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-science-K-1.json entry beaver-dam",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The water level is computed from the dam (its layers, and whether the hole at the bottom is open), so the pond rising is the world answering the build, and Check judges the dam the child built.",
+    "Every stick dropped in the stream goes onto the dam; a stick or mud dropped on the bank lies there and changes nothing (the seed's miss: sticks piled beside the stream).",
+    "Problem 1 has no line to reach: the beaver standing in the stream is the depth to reach (it needs water to hide in), so nothing on screen marks the answer.",
+    "Problem 2 is said or shown: the answer is mud, and the wrong rule is that a taller dam stops a leak at the bottom. The ask names neither.",
+    "Problem 3 starts with a shallow pond already behind one layer, so the miss (stopping once a pond shows) is a real stopping point: two more layers leave the lodge's door showing, three cover it.",
+    "Problem 4 adapts the seed step: the dam is finished and the child moves the lodge; the tempting place is the stream below the dam, next to water but with the door in the open.",
+    "Problem 5 follows the seed but as a placement: four animals wait on the bank and the child puts the ones that live in a pond into it (frog, duck); a rabbit and a squirrel do not.",
+    "Build world look: sky and two haze hills, trees, grass top face over an earth bank, a pebbled streambed, layered sticks with cut ends, packed mud, water with a lit surface line and ripples, soft shadows under the dam, piles and lodge. A right and a wrong dam are drawn with the same care."
+  ],
+  "problems": [
+    {
+      "params": { "mode": "build", "layers": 0, "gap": false, "mud": true, "beaver": true, "lodgeAt": "none", "cover": "beaver" },
+      "demand": { "support": "shown", "case": "familiar" },
+      "ask": "The beaver needs deep water to hide in. Make the stream deep.",
+      "goal": "Three or more layers of sticks across the stream hold the water up over the beaver.",
+      "proof": [
+        { "do": "drag", "target": "#pile-sticks", "to": "#dam", "shot": "one" },
+        { "do": "drag", "target": "#pile-sticks", "to": "#dam" },
+        { "do": "drag", "target": "#pile-sticks", "to": "#dam" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#pile-sticks", "to": "#spot-bank" },
+        { "do": "drag", "target": "#pile-sticks", "to": "#spot-bank" },
+        { "do": "drag", "target": "#pile-sticks", "to": "#spot-bank" }
+      ],
+      "missIs": "Piles the sticks on the bank beside the stream instead of across it, so the water still runs past the beaver."
+    },
+    {
+      "params": { "mode": "build", "layers": 4, "gap": true, "mud": true, "beaver": true, "lodgeAt": "none", "cover": "beaver" },
+      "demand": { "support": "shown", "case": "tempting" },
+      "ask": "Water gets out of this dam. Fix it so the beaver has deep water.",
+      "goal": "Mud packs the hole at the bottom of the dam, so the pond fills over the beaver.",
+      "proof": [
+        { "do": "drag", "target": "#pile-mud", "to": "#dam" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#pile-sticks", "to": "#dam" },
+        { "do": "drag", "target": "#pile-sticks", "to": "#dam" }
+      ],
+      "missIs": "Makes the dam taller with more sticks; the hole at the bottom stays open and the water keeps running out."
+    },
+    {
+      "params": { "mode": "build", "layers": 1, "gap": false, "mud": true, "beaver": false, "lodgeAt": "pond", "cover": "door" },
+      "demand": { "support": "partial", "case": "varied" },
+      "ask": "Make the water deep enough to hide the door of the beaver's lodge.",
+      "goal": "Four or more layers of sticks raise the pond over the top of the lodge's door.",
+      "proof": [
+        { "do": "drag", "target": "#pile-sticks", "to": "#dam" },
+        { "do": "drag", "target": "#pile-sticks", "to": "#dam", "shot": "three" },
+        { "do": "drag", "target": "#pile-sticks", "to": "#dam" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#pile-sticks", "to": "#dam" },
+        { "do": "drag", "target": "#pile-sticks", "to": "#dam" }
+      ],
+      "missIs": "Stops once a pond shows: three layers make a pond, but the top of the door is still out of the water."
+    },
+    {
+      "params": { "mode": "lodge", "layers": 5, "gap": false, "mud": false, "beaver": false, "lodgeAt": "bank", "cover": "door", "fox": true },
+      "demand": { "support": "shown", "case": "tempting" },
+      "ask": "A fox is on the bank. Put the lodge where the fox cannot reach its door.",
+      "goal": "The lodge stands in the deep pond behind the dam with its door under the water.",
+      "proof": [
+        { "do": "drag", "target": "#lodge", "to": "#spot-pond" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#lodge", "to": "#spot-below" }
+      ],
+      "missIs": "Puts the lodge in the shallow stream below the dam: next to water, but the door is out in the open."
+    },
+    {
+      "params": { "mode": "animals", "layers": 5, "gap": false, "mud": false, "beaver": false, "lodgeAt": "none", "animals": ["rabbit", "frog", "squirrel", "duck"], "home": ["frog", "duck"] },
+      "demand": { "support": "shown", "case": "varied" },
+      "ask": "The new pond is a home for some animals. Put those animals in the pond.",
+      "goal": "The frog and the duck are in the pond; the rabbit and the squirrel stay on the bank.",
+      "proof": [
+        { "do": "drag", "target": "#animal-frog", "to": "#spot-pond" },
+        { "do": "drag", "target": "#animal-duck", "to": "#spot-pond" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#animal-frog", "to": "#spot-pond" },
+        { "do": "drag", "target": "#animal-duck", "to": "#spot-pond" },
+        { "do": "drag", "target": "#animal-rabbit", "to": "#spot-pond" }
+      ],
+      "missIs": "Puts the rabbit in too: it drinks there, so the child thinks the pond is its home."
+    }
+  ],
+  "serves": {
+    "grades": ["K", "1", "2"],
+    "subject": "SCIENCE",
+    "action": ["build", "place"],
+    "mechanism": "an animal's dam changes its habitat",
+    "summary": "The learner builds a beaver's dam across a stream stick by stick, packs a leaking dam with mud, raises the pond over the lodge's door, puts the lodge where the water hides it from a fox, and places the animals the new pond makes a home for, which shows that animals change the place they live to get what they need."
+  }
+}

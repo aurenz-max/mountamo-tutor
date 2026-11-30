@@ -1,0 +1,586 @@
+{
+ "id": "like-the-parents",
+ "title": "Like the Parents",
+ "serves": {
+  "grades": [
+   "1",
+   "2"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "build",
+   "sort"
+  ],
+  "mechanism": "young get each feature from a parent",
+  "summary": "The learner builds young dogs and young plants feature by feature (ears, coat and tail; height, flower and leaves), taking each feature from one parent or the other, makes brothers and sisters that differ, and picks out the young one with a feature neither parent has, which shows that offspring are like their parents but not exactly like them or each other."
+ },
+ "request": {
+  "topic": "Young animals and plants are like their parents but not exactly the same",
+  "grade": "grade 1",
+  "objective": "Build young dogs and young plants whose every feature (ear shape, coat colour, tail; height, flower colour, leaf shape) comes from one parent or the other, make brothers and sisters that differ from each other, and find the young one with a feature neither parent has. (Grade 1 SCI002-06, SCI002-07, SCI002-08)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Two parents at the top. The child builds their young by dragging features from the tray onto an empty young:\n  // ears, coat and tail for dogs; height, flower and leaves for plants. The tray always holds a feature that neither\n  // parent has. In 'lineup' the young are already made and the child drags the one that cannot be theirs out of the bed.\n  // params.kind: 'dog' | 'plant'. params.parents: two feature sets. params.tray: the tray's pieces per feature, in order.\n  // params.given: young already made (shown, not changeable). params.build: how many empty young to build.\n  // params.differ: every young (given and built) must differ from every other. params.mode: 'build' | 'lineup'.\n  // params.lineup: the young in the bed for mode 'lineup'.\n  const kind = params.kind === 'plant' ? 'plant' : 'dog';\n  const KINDS = kind === 'plant' ? ['height', 'flower', 'leaf'] : ['ears', 'coat', 'tail'];\n  const dogDefault = [{ ears: 'floppy', coat: 'brown', tail: 'curly' }, { ears: 'pointy', coat: 'white', tail: 'straight' }];\n  const parents = Array.isArray(params.parents) && params.parents.length === 2 ? params.parents : dogDefault;\n  const tray = params.tray && typeof params.tray === 'object' ? params.tray : { ears: ['pointy', 'round', 'floppy'], coat: ['gold', 'brown', 'white'], tail: ['curly', 'fluffy', 'straight'] };\n  const given = Array.isArray(params.given) ? params.given : [];\n  const build = Math.max(1, Math.min(3, Number(params.build) || 1));\n  const differ = params.differ === true;\n  const mode = params.mode === 'lineup' ? 'lineup' : 'build';\n  const lineup = Array.isArray(params.lineup) ? params.lineup.slice(0, 5) : [];\n\n  const [made, setMade] = useState(() => Array.from({ length: build }, () => ({})));\n  const [out, setOut] = useState([]);\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const fromParents = f => KINDS.every(k => f[k] === parents[0][k] || f[k] === parents[1][k]);\n  const same = (a, b) => KINDS.every(k => a[k] === b[k]);\n  let goalMet = false;\n  if (mode === 'build') {\n    const done = made.every(f => KINDS.every(k => f[k]) && fromParents(f));\n    const all = [...given, ...made];\n    const distinct = !differ || all.every((a, i) => all.every((b, j) => i === j || !same(a, b)));\n    goalMet = done && distinct;\n  } else {\n    goalMet = lineup.length > 0 && lineup.every((f, i) => out.includes(i) === !fromParents(f));\n  }\n\n  const describe = f => KINDS.map(k => (f[k] ? f[k] + ' ' + (k === 'leaf' ? 'leaves' : k) : 'no ' + (k === 'leaf' ? 'leaves' : k) + ' yet')).join(', ');\n  useEffect(() => {\n    lumina.goal(goalMet);\n    const young = kind === 'plant' ? 'young plant' : 'puppy';\n    const facts = { parentOne: describe(parents[0]), parentTwo: describe(parents[1]) };\n    if (mode === 'build') {\n      given.forEach((f, i) => { facts[young + 'AlreadyMade' + (given.length > 1 ? i + 1 : '')] = describe(f); });\n      made.forEach((f, i) => { facts[young + 'BeingBuilt' + (made.length > 1 ? i + 1 : '')] = describe(f); });\n      facts.tray = KINDS.map(k => (tray[k] || []).join(' or ') + ' ' + k).join('; ');\n    } else {\n      facts.inTheBed = lineup.map((f, i) => (out.includes(i) ? null : describe(f))).filter(Boolean).join(' | ');\n      facts.outOfTheBed = lineup.map((f, i) => (out.includes(i) ? describe(f) : null)).filter(Boolean).join(' | ') || 'none';\n    }\n    lumina.scene(facts);\n  }, [made, out, goalMet]);\n\n  // ---- drawing: dogs ----\n  const COAT = { brown: '#8b5a2b', white: '#f1f5f9', gold: '#e0a526', black: '#27272a', grey: '#9ca3af' };\n  const EAR = { brown: '#5e3a1a', white: '#d4d4d8', gold: '#b7791f', black: '#18181b', grey: '#6b7280' };\n  const dog = (f, x, y, s, key) => {\n    const c = COAT[f.coat], blank = !c;\n    const body = c || '#1e293b', edge = blank ? '#94a3b8' : '#1c1917', part = c || '#94a3b8', ear = EAR[f.coat] || '#94a3b8';\n    const dash = blank ? '6 5' : undefined;\n    return <g key={key} transform={`translate(${x} ${y}) scale(${s})`} style={{ pointerEvents: 'none' }}>\n      <ellipse cx=\"4\" cy=\"56\" rx=\"70\" ry=\"7\" fill=\"url(#ltShadow)\" />\n      {f.tail === 'curly' && <path d=\"M -48 -14 C -72 -28 -78 -62 -58 -66 C -40 -68 -40 -46 -54 -46\" stroke={edge} strokeWidth=\"12\" fill=\"none\" strokeLinecap=\"round\" />}\n      {f.tail === 'curly' && <path d=\"M -48 -14 C -72 -28 -78 -62 -58 -66 C -40 -68 -40 -46 -54 -46\" stroke={part} strokeWidth=\"8\" fill=\"none\" strokeLinecap=\"round\" />}\n      {f.tail === 'straight' && <path d=\"M -48 -14 L -94 -46\" stroke={edge} strokeWidth=\"12\" strokeLinecap=\"round\" />}\n      {f.tail === 'straight' && <path d=\"M -48 -14 L -94 -46\" stroke={part} strokeWidth=\"8\" strokeLinecap=\"round\" />}\n      {f.tail === 'fluffy' && <path d=\"M -44 -10 C -72 -6 -104 -30 -102 -64 C -86 -60 -76 -48 -66 -40 C -60 -34 -52 -26 -44 -22 Z\" fill={part} stroke={edge} strokeWidth=\"2\" />}\n      {f.tail === 'fluffy' && <path d=\"M -60 -20 L -74 -28 M -70 -30 L -86 -44 M -82 -42 L -94 -58\" stroke={edge} strokeWidth=\"1.6\" opacity=\"0.6\" />}\n      {[-38, -20, 18, 36].map((lx, i) => <g key={i}>\n        <rect x={lx - 7} y=\"10\" width=\"14\" height=\"38\" rx=\"5\" fill={body} stroke={edge} strokeWidth=\"2\" strokeDasharray={dash} />\n        {!blank && <ellipse cx={lx + 2} cy=\"47\" rx=\"9\" ry=\"4\" fill={ear} />}\n      </g>)}\n      <ellipse cx=\"0\" cy=\"0\" rx=\"56\" ry=\"29\" fill={body} stroke={edge} strokeWidth=\"2.5\" strokeDasharray={dash} />\n      <circle cx=\"54\" cy=\"-30\" r=\"25\" fill={body} stroke={edge} strokeWidth=\"2.5\" strokeDasharray={dash} />\n      <ellipse cx=\"78\" cy=\"-21\" rx=\"16\" ry=\"11\" fill={body} stroke={edge} strokeWidth=\"2.5\" strokeDasharray={dash} />\n      {!blank && <ellipse cx=\"0\" cy=\"0\" rx=\"56\" ry=\"29\" fill=\"url(#ltShade)\" />}\n      {!blank && <circle cx=\"54\" cy=\"-30\" r=\"25\" fill=\"url(#ltShade)\" />}\n      <circle cx=\"92\" cy=\"-25\" r=\"5\" fill=\"#0b0f19\" />\n      <circle cx=\"62\" cy=\"-37\" r=\"4\" fill=\"#0b0f19\" /><circle cx=\"63.5\" cy=\"-38.5\" r=\"1.3\" fill=\"#ffffff\" />\n      <path d=\"M 82 -13 q 6 4 12 0\" stroke=\"#0b0f19\" strokeWidth=\"1.8\" fill=\"none\" opacity={blank ? 0.4 : 0.8} />\n      {f.ears === 'floppy' && <path d=\"M 40 -50 C 26 -48 22 -18 32 -6 C 42 -4 48 -28 52 -46 Z\" fill={ear} stroke={edge} strokeWidth=\"2\" />}\n      {f.ears === 'pointy' && <path d=\"M 33 -42 L 42 -78 L 64 -50 Z\" fill={ear} stroke={edge} strokeWidth=\"2\" strokeLinejoin=\"round\" />}\n      {f.ears === 'pointy' && <path d=\"M 40 -48 L 44 -68 L 55 -52 Z\" fill=\"#f9a8d4\" opacity=\"0.5\" />}\n      {f.ears === 'round' && <circle cx=\"44\" cy=\"-60\" r=\"17\" fill={ear} stroke={edge} strokeWidth=\"2.5\" />}\n      {f.ears === 'round' && <circle cx=\"44\" cy=\"-60\" r=\"9\" fill=\"#f9a8d4\" opacity=\"0.7\" />}\n    </g>;\n  };\n\n  // ---- drawing: plants ----\n  const PETAL = { red: '#ef4444', white: '#f8fafc', yellow: '#facc15', purple: '#a855f7' };\n  const STEM = { tall: 150, short: 72 };\n  const plant = (f, x, y, s, key) => {\n    const blankStem = !STEM[f.height], h = STEM[f.height] || 110;\n    const leaves = [0.3, 0.55, 0.8].filter(t => (f.height === 'short' ? t < 0.7 : true));\n    const leaf = (t, side, k) => {\n      const ly = -h * t, dir = side ? 1 : -1;\n      if (f.leaf === 'long') return <ellipse key={k} cx={dir * 22} cy={ly} rx=\"24\" ry=\"6\" transform={`rotate(${dir * -18} 0 ${ly})`} fill=\"#22c55e\" stroke=\"#14532d\" strokeWidth=\"1.5\" />;\n      if (f.leaf === 'round') return <circle key={k} cx={dir * 14} cy={ly} r=\"12\" fill=\"#22c55e\" stroke=\"#14532d\" strokeWidth=\"1.5\" />;\n      if (f.leaf === 'jagged') return <path key={k} d={`M 0 ${ly} l ${dir * 8} -10 l ${dir * 4} 6 l ${dir * 8} -9 l ${dir * 3} 8 l ${dir * 9} -6 l ${dir * -4} 12 l ${dir * -28} 0 Z`} fill=\"#22c55e\" stroke=\"#14532d\" strokeWidth=\"1.5\" />;\n      return null;\n    };\n    const petal = PETAL[f.flower];\n    return <g key={key} transform={`translate(${x} ${y}) scale(${s})`} style={{ pointerEvents: 'none' }}>\n      <ellipse cx=\"0\" cy=\"42\" rx=\"40\" ry=\"6\" fill=\"url(#ltShadow)\" />\n      <path d=\"M -30 0 H 30 L 23 40 H -23 Z\" fill=\"#c2410c\" stroke=\"#7c2d12\" strokeWidth=\"2\" />\n      <path d=\"M -33 -6 H 33 V 4 H -33 Z\" fill=\"#ea580c\" stroke=\"#7c2d12\" strokeWidth=\"2\" />\n      <path d=\"M -30 0 H 30 L 23 40 H -23 Z\" fill=\"url(#ltShade)\" />\n      <ellipse cx=\"0\" cy=\"-6\" rx=\"30\" ry=\"4\" fill=\"#3f2a1a\" />\n      <line x1=\"0\" y1=\"-6\" x2=\"0\" y2={-h} stroke={blankStem ? '#94a3b8' : '#16a34a'} strokeWidth=\"5\" strokeLinecap=\"round\" strokeDasharray={blankStem ? '6 5' : undefined} />\n      {leaves.map((t, i) => <g key={i}>{leaf(t, 0, 'a' + i)}{leaf(t, 1, 'b' + i)}</g>)}\n      {petal && <g transform={`translate(0 ${-h - 10})`}>\n        {[0, 60, 120, 180, 240, 300].map(a => <ellipse key={a} cx=\"0\" cy=\"-13\" rx=\"8\" ry=\"13\" transform={`rotate(${a})`} fill={petal} stroke=\"#3f3f46\" strokeWidth=\"1.2\" />)}\n        <circle r=\"7\" fill=\"#92400e\" />\n      </g>}\n      {!petal && <circle cx=\"0\" cy={-h - 10} r=\"16\" fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"2\" strokeDasharray=\"5 4\" />}\n    </g>;\n  };\n  const young = (f, x, y, s, key) => (kind === 'plant' ? plant(f, x, y, s, key) : dog(f, x, y, s, key));\n\n  // ---- tray pieces ----\n  const icon = (k, v) => {\n    if (k === 'ears') return <g>\n      <circle cx=\"2\" cy=\"8\" r=\"15\" fill=\"#475569\" stroke=\"#94a3b8\" strokeWidth=\"1.5\" />\n      <ellipse cx=\"17\" cy=\"13\" rx=\"8\" ry=\"6\" fill=\"#475569\" stroke=\"#94a3b8\" strokeWidth=\"1.5\" /><circle cx=\"24\" cy=\"11\" r=\"2.5\" fill=\"#0b0f19\" /><circle cx=\"8\" cy=\"4\" r=\"2.2\" fill=\"#0b0f19\" />\n      {v === 'floppy' && <path d=\"M -6 -6 C -18 -4 -20 18 -12 26 C -4 26 0 6 2 -4 Z\" fill=\"#cbd5e1\" stroke=\"#0f172a\" strokeWidth=\"1.5\" />}\n      {v === 'pointy' && <path d=\"M -8 -4 L -6 -26 L 8 -6 Z\" fill=\"#cbd5e1\" stroke=\"#0f172a\" strokeWidth=\"1.5\" />}\n      {v === 'round' && <circle cx=\"-4\" cy=\"-8\" r=\"9\" fill=\"#cbd5e1\" stroke=\"#0f172a\" strokeWidth=\"1.5\" />}\n    </g>;\n    if (k === 'coat') return <g>\n      <path d=\"M -18 -10 Q -20 -20 -6 -20 Q 2 -24 10 -18 Q 22 -16 20 -4 Q 24 8 16 16 Q 6 24 -6 20 Q -20 20 -20 8 Q -24 -2 -18 -10 Z\" fill={COAT[v]} stroke=\"#0f172a\" strokeWidth=\"1.5\" />\n      <path d=\"M -10 -8 l 4 6 M 0 -12 l 3 7 M 8 -6 l 4 6 M -8 6 l 4 6 M 4 6 l 4 6\" stroke=\"#0f172a\" strokeWidth=\"1.3\" opacity=\"0.35\" />\n    </g>;\n    if (k === 'tail') return <g transform=\"translate(-6 -2)\">\n      <ellipse cx=\"18\" cy=\"12\" rx=\"16\" ry=\"10\" fill=\"#475569\" stroke=\"#94a3b8\" strokeWidth=\"1.5\" /><rect x=\"20\" y=\"18\" width=\"5\" height=\"9\" rx=\"2\" fill=\"#475569\" />\n      {v === 'curly' && <path d=\"M 4 8 C -12 0 -16 -22 -2 -24 C 10 -26 10 -10 0 -10\" stroke=\"#cbd5e1\" strokeWidth=\"6\" fill=\"none\" strokeLinecap=\"round\" />}\n      {v === 'straight' && <path d=\"M 4 8 L -20 -18\" stroke=\"#cbd5e1\" strokeWidth=\"6\" strokeLinecap=\"round\" />}\n      {v === 'fluffy' && <path d=\"M 6 12 C -10 14 -24 -4 -22 -24 C -12 -20 -4 -10 6 2 Z\" fill=\"#cbd5e1\" stroke=\"#0f172a\" strokeWidth=\"1.5\" />}\n    </g>;\n    if (k === 'height') return <g>\n      <line x1=\"-14\" y1=\"24\" x2=\"14\" y2=\"24\" stroke=\"#7c2d12\" strokeWidth=\"4\" />\n      <line x1=\"0\" y1=\"22\" x2=\"0\" y2={v === 'tall' ? -24 : 2} stroke=\"#16a34a\" strokeWidth=\"5\" strokeLinecap=\"round\" />\n      <path d={v === 'tall' ? 'M 0 -6 q 10 -6 14 -2 q -6 6 -14 2 M 0 8 q -10 -6 -14 -2 q 6 6 14 2' : 'M 0 12 q 10 -6 14 -2 q -6 6 -14 2'} fill=\"#22c55e\" />\n    </g>;\n    if (k === 'flower') return <g>\n      {[0, 60, 120, 180, 240, 300].map(a => <ellipse key={a} cx=\"0\" cy=\"-11\" rx=\"7\" ry=\"11\" transform={`rotate(${a})`} fill={PETAL[v]} stroke=\"#3f3f46\" strokeWidth=\"1.2\" />)}\n      <circle r=\"6\" fill=\"#92400e\" />\n    </g>;\n    if (k === 'leaf') return <g>\n      {v === 'long' && <ellipse cx=\"0\" cy=\"0\" rx=\"22\" ry=\"7\" transform=\"rotate(-25)\" fill=\"#22c55e\" stroke=\"#14532d\" strokeWidth=\"1.5\" />}\n      {v === 'round' && <circle cx=\"0\" cy=\"0\" r=\"15\" fill=\"#22c55e\" stroke=\"#14532d\" strokeWidth=\"1.5\" />}\n      {v === 'jagged' && <path d=\"M -18 8 l 6 -14 l 5 6 l 6 -14 l 4 10 l 9 -8 l -3 16 l -27 4 Z\" fill=\"#22c55e\" stroke=\"#14532d\" strokeWidth=\"1.5\" />}\n    </g>;\n    return null;\n  };\n\n  const W = 680, H = 486;\n  const PY = kind === 'plant' ? 152 : 104, PS = kind === 'plant' ? 0.74 : 0.82;\n  const CARD_Y = 200, CARD_H = 156, TRAY_Y = 376;\n  const all = [...given.map(f => ({ f, given: true })), ...made.map((f, i) => ({ f, i }))];\n  const cardW = all.length >= 3 ? 196 : 220;\n  const cardX = n => W / 2 + (n - (all.length - 1) / 2) * (cardW + 16) - cardW / 2;\n  const youngY = kind === 'plant' ? CARD_Y + 108 : CARD_Y + 92, YS = kind === 'plant' ? 0.56 : 0.72;\n  const P = 56, GAP = 8, GROUP = 26;\n  const pieces = [];\n  KINDS.forEach((k, g) => (tray[k] || []).forEach((v, j) => pieces.push({ k, v, g, j })));\n  const groupW = KINDS.map(k => (tray[k] || []).length * P + Math.max(0, (tray[k] || []).length - 1) * GAP);\n  const trayW = groupW.reduce((a, b) => a + b, 0) + GROUP * (KINDS.length - 1);\n  const pieceX = pc => W / 2 - trayW / 2 + groupW.slice(0, pc.g).reduce((a, b) => a + b, 0) + GROUP * pc.g + pc.j * (P + GAP) + P / 2;\n  const pieceY = TRAY_Y + (H - 10 - TRAY_Y) / 2;\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (what, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ ...what, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), d = drag;\n    setDrag(null);\n    if (d.what === 'piece') {\n      const n = all.findIndex((a, n) => !a.given && p.x > cardX(n) - 6 && p.x < cardX(n) + cardW + 6 && p.y > CARD_Y - 6 && p.y < CARD_Y + CARD_H + 6);\n      if (n < 0) return;\n      const i = all[n].i;\n      setMade(m => m.map((f, j) => (j === i ? { ...f, [d.k]: d.v } : f)));\n    } else if (d.what === 'pup') {\n      setOut(o => (p.y > FLOOR_Y - 10 ? (o.includes(d.i) ? o : [...o, d.i]) : o.filter(i => i !== d.i)));\n    }\n  };\n\n  // lineup layout\n  const BED_Y = 196, BED_H = 150, FLOOR_Y = 366, LS = 0.58;\n  const pupAt = i => {\n    if (drag && drag.what === 'pup' && drag.i === i) return { x: drag.x, y: drag.y };\n    const k = out.indexOf(i);\n    if (k >= 0) return { x: W / 2 + (k - (out.length - 1) / 2) * 130, y: FLOOR_Y + 62 };\n    return { x: 84 + i * 128, y: BED_Y + 84 };\n  };\n\n  const caption = mode === 'lineup' ? 'Drag a puppy to move it.' : kind === 'plant' ? 'Drag a part from the tray onto a young plant.' : 'Drag a part from the tray onto a puppy.';\n  return (\n    <Panel title={kind === 'plant' ? 'Seeds and Flowers' : 'Like the Parents'} caption={caption}>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"ltShade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#ffffff\" stopOpacity=\"0.25\" /><stop offset=\"0.4\" stopColor=\"#ffffff\" stopOpacity=\"0\" /><stop offset=\"1\" stopColor=\"#000000\" stopOpacity=\"0.3\" /></linearGradient>\n          <radialGradient id=\"ltShadow\"><stop offset=\"0\" stopColor=\"#000000\" stopOpacity=\"0.55\" /><stop offset=\"1\" stopColor=\"#000000\" stopOpacity=\"0\" /></radialGradient>\n        </defs>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {/* the parents */}\n        <rect x=\"20\" y=\"10\" width={W - 40} height=\"176\" rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {kind === 'plant' ? plant(parents[0], 190, PY, PS, 'p0') : dog(parents[0], 190, PY, PS, 'p0')}\n        {kind === 'plant' ? plant(parents[1], 490, PY, PS, 'p1') : dog(parents[1], 490, PY, PS, 'p1')}\n        <path d=\"M 340 92 c -10 -14 -30 -4 -20 12 l 20 18 l 20 -18 c 10 -16 -10 -26 -20 -12 z\" fill=\"#fb7185\" opacity=\"0.85\" />\n\n        {mode === 'build' && <g>\n          {all.map((a, n) => <g key={'card' + n}>\n            <rect id={a.given ? 'given-' + n : 'young-' + a.i} x={cardX(n)} y={CARD_Y} width={cardW} height={CARD_H} rx=\"14\"\n              fill={a.given ? '#1e293b' : '#0f172a'} stroke={a.given ? '#475569' : '#64748b'} strokeWidth=\"2\" strokeDasharray={a.given ? undefined : '6 5'} />\n            {young(a.f, cardX(n) + cardW / 2 + (kind === 'plant' ? 0 : 0), youngY, YS, 'y' + n)}\n          </g>)}\n          <rect x=\"20\" y={TRAY_Y} width={W - 40} height={H - TRAY_Y - 10} rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n          {pieces.map(pc => <g key={pc.k + pc.v} id={'piece-' + pc.k + '-' + pc.v} onPointerDown={e => grab({ what: 'piece', k: pc.k, v: pc.v }, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)} style={{ cursor: 'grab', touchAction: 'none' }}>\n            <rect x={pieceX(pc) - P / 2} y={pieceY - P / 2} width={P} height={P} rx=\"12\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n            <g transform={`translate(${pieceX(pc)} ${pieceY})`} style={{ pointerEvents: 'none' }}>{icon(pc.k, pc.v)}</g>\n          </g>)}\n          {drag && drag.what === 'piece' && <g transform={`translate(${drag.x} ${drag.y})`} style={{ pointerEvents: 'none' }}>\n            <rect x={-P / 2} y={-P / 2} width={P} height={P} rx=\"12\" fill=\"#334155\" stroke=\"#e2e8f0\" strokeWidth=\"2\" opacity=\"0.9\" />{icon(drag.k, drag.v)}\n          </g>}\n        </g>}\n\n        {mode === 'lineup' && <g>\n          <rect x=\"20\" y={BED_Y} width={W - 40} height={BED_H} rx=\"40\" fill=\"#7c2d12\" stroke=\"#431407\" strokeWidth=\"3\" />\n          <rect x=\"34\" y={BED_Y + 14} width={W - 68} height={BED_H - 28} rx=\"30\" fill=\"#9a3412\" />\n          <rect x=\"20\" y={BED_Y} width={W - 40} height={BED_H} rx=\"40\" fill=\"url(#ltShade)\" />\n          <rect id=\"floor\" x=\"120\" y={FLOOR_Y} width={W - 240} height={H - FLOOR_Y - 12} rx=\"16\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" />\n          {lineup.map((f, i) => { const s = pupAt(i); return <g key={'pup' + i} id={'pup-' + i} onPointerDown={e => grab({ what: 'pup', i }, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)} style={{ cursor: 'grab', touchAction: 'none' }}>\n            <rect x={s.x - 60} y={s.y - 50} width=\"120\" height=\"88\" fill=\"transparent\" />\n            {dog(f, s.x, s.y, LS, 'd' + i)}\n          </g>; })}\n        </g>}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "kind": "dog",
+    "parents": [
+     {
+      "ears": "floppy",
+      "coat": "brown",
+      "tail": "curly"
+     },
+     {
+      "ears": "pointy",
+      "coat": "white",
+      "tail": "straight"
+     }
+    ],
+    "tray": {
+     "ears": [
+      "pointy",
+      "round",
+      "floppy"
+     ],
+     "coat": [
+      "gold",
+      "brown",
+      "white"
+     ],
+     "tail": [
+      "curly",
+      "fluffy",
+      "straight"
+     ]
+    },
+    "given": [],
+    "build": 1,
+    "differ": false
+   },
+   "ask": "Build a puppy these two dogs could have.",
+   "goal": "The puppy's ears, coat and tail each come from the mother or the father.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#piece-ears-pointy",
+     "to": "#young-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-coat-brown",
+     "to": "#young-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-tail-curly",
+     "to": "#young-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#piece-ears-floppy",
+     "to": "#young-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-coat-gold",
+     "to": "#young-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-tail-curly",
+     "to": "#young-0"
+    }
+   ],
+   "scene": {
+    "parentOne": "floppy ears, brown coat, curly tail",
+    "parentTwo": "pointy ears, white coat, straight tail",
+    "puppyBeingBuilt": "no ears yet, no coat yet, no tail yet",
+    "tray": "pointy or round or floppy ears; gold or brown or white coat; curly or fluffy or straight tail"
+   },
+   "proofScene": {
+    "parentOne": "floppy ears, brown coat, curly tail",
+    "parentTwo": "pointy ears, white coat, straight tail",
+    "puppyBeingBuilt": "pointy ears, brown coat, curly tail",
+    "tray": "pointy or round or floppy ears; gold or brown or white coat; curly or fluffy or straight tail"
+   },
+   "missScene": {
+    "parentOne": "floppy ears, brown coat, curly tail",
+    "parentTwo": "pointy ears, white coat, straight tail",
+    "puppyBeingBuilt": "floppy ears, gold coat, curly tail",
+    "tray": "pointy or round or floppy ears; gold or brown or white coat; curly or fluffy or straight tail"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.3,
+    "reasons": [
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "kind": "dog",
+    "parents": [
+     {
+      "ears": "floppy",
+      "coat": "brown",
+      "tail": "curly"
+     },
+     {
+      "ears": "pointy",
+      "coat": "white",
+      "tail": "straight"
+     }
+    ],
+    "tray": {
+     "ears": [
+      "floppy",
+      "pointy",
+      "round"
+     ],
+     "coat": [
+      "white",
+      "gold",
+      "brown"
+     ],
+     "tail": [
+      "fluffy",
+      "straight",
+      "curly"
+     ]
+    },
+    "given": [
+     {
+      "ears": "floppy",
+      "coat": "white",
+      "tail": "curly"
+     }
+    ],
+    "build": 1,
+    "differ": true
+   },
+   "ask": "Here is their first puppy. Build its brother or sister. Make it look different.",
+   "goal": "The new puppy's features all come from the parents and it is not the same as the first puppy.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#piece-ears-pointy",
+     "to": "#young-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-coat-brown",
+     "to": "#young-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-tail-curly",
+     "to": "#young-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#piece-ears-floppy",
+     "to": "#young-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-coat-white",
+     "to": "#young-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-tail-curly",
+     "to": "#young-0"
+    }
+   ],
+   "scene": {
+    "parentOne": "floppy ears, brown coat, curly tail",
+    "parentTwo": "pointy ears, white coat, straight tail",
+    "puppyAlreadyMade": "floppy ears, white coat, curly tail",
+    "puppyBeingBuilt": "no ears yet, no coat yet, no tail yet",
+    "tray": "floppy or pointy or round ears; white or gold or brown coat; fluffy or straight or curly tail"
+   },
+   "proofScene": {
+    "parentOne": "floppy ears, brown coat, curly tail",
+    "parentTwo": "pointy ears, white coat, straight tail",
+    "puppyAlreadyMade": "floppy ears, white coat, curly tail",
+    "puppyBeingBuilt": "pointy ears, brown coat, curly tail",
+    "tray": "floppy or pointy or round ears; white or gold or brown coat; fluffy or straight or curly tail"
+   },
+   "missScene": {
+    "parentOne": "floppy ears, brown coat, curly tail",
+    "parentTwo": "pointy ears, white coat, straight tail",
+    "puppyAlreadyMade": "floppy ears, white coat, curly tail",
+    "puppyBeingBuilt": "floppy ears, white coat, curly tail",
+    "tray": "floppy or pointy or round ears; white or gold or brown coat; fluffy or straight or curly tail"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.3,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "kind": "dog",
+    "parents": [
+     {
+      "ears": "floppy",
+      "coat": "brown",
+      "tail": "curly"
+     },
+     {
+      "ears": "pointy",
+      "coat": "white",
+      "tail": "straight"
+     }
+    ],
+    "tray": {
+     "ears": [
+      "round",
+      "floppy",
+      "pointy"
+     ],
+     "coat": [
+      "brown",
+      "white",
+      "gold"
+     ],
+     "tail": [
+      "straight",
+      "curly",
+      "fluffy"
+     ]
+    },
+    "given": [
+     {
+      "ears": "pointy",
+      "coat": "brown",
+      "tail": "straight"
+     }
+    ],
+    "build": 2,
+    "differ": true
+   },
+   "ask": "Build two more puppies for this litter. No two puppies can look the same.",
+   "goal": "Both new puppies have only the parents' features, and no two of the three puppies are the same.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#piece-ears-floppy",
+     "to": "#young-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-coat-brown",
+     "to": "#young-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-tail-curly",
+     "to": "#young-0",
+     "shot": "first"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-ears-pointy",
+     "to": "#young-1"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-coat-white",
+     "to": "#young-1"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-tail-curly",
+     "to": "#young-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#piece-ears-floppy",
+     "to": "#young-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-coat-brown",
+     "to": "#young-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-tail-curly",
+     "to": "#young-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-ears-floppy",
+     "to": "#young-1"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-coat-brown",
+     "to": "#young-1"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-tail-curly",
+     "to": "#young-1"
+    }
+   ],
+   "scene": {
+    "parentOne": "floppy ears, brown coat, curly tail",
+    "parentTwo": "pointy ears, white coat, straight tail",
+    "puppyAlreadyMade": "pointy ears, brown coat, straight tail",
+    "puppyBeingBuilt1": "no ears yet, no coat yet, no tail yet",
+    "puppyBeingBuilt2": "no ears yet, no coat yet, no tail yet",
+    "tray": "round or floppy or pointy ears; brown or white or gold coat; straight or curly or fluffy tail"
+   },
+   "proofScene": {
+    "parentOne": "floppy ears, brown coat, curly tail",
+    "parentTwo": "pointy ears, white coat, straight tail",
+    "puppyAlreadyMade": "pointy ears, brown coat, straight tail",
+    "puppyBeingBuilt1": "floppy ears, brown coat, curly tail",
+    "puppyBeingBuilt2": "pointy ears, white coat, curly tail",
+    "tray": "round or floppy or pointy ears; brown or white or gold coat; straight or curly or fluffy tail"
+   },
+   "missScene": {
+    "parentOne": "floppy ears, brown coat, curly tail",
+    "parentTwo": "pointy ears, white coat, straight tail",
+    "puppyAlreadyMade": "pointy ears, brown coat, straight tail",
+    "puppyBeingBuilt1": "floppy ears, brown coat, curly tail",
+    "puppyBeingBuilt2": "floppy ears, brown coat, curly tail",
+    "tray": "round or floppy or pointy ears; brown or white or gold coat; straight or curly or fluffy tail"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.75,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "6 actions to build the answer +0.75"
+    ]
+   }
+  },
+  {
+   "params": {
+    "kind": "dog",
+    "mode": "lineup",
+    "parents": [
+     {
+      "ears": "floppy",
+      "coat": "brown",
+      "tail": "curly"
+     },
+     {
+      "ears": "pointy",
+      "coat": "white",
+      "tail": "straight"
+     }
+    ],
+    "lineup": [
+     {
+      "ears": "pointy",
+      "coat": "brown",
+      "tail": "curly"
+     },
+     {
+      "ears": "floppy",
+      "coat": "brown",
+      "tail": "curly"
+     },
+     {
+      "ears": "floppy",
+      "coat": "white",
+      "tail": "straight"
+     },
+     {
+      "ears": "round",
+      "coat": "brown",
+      "tail": "curly"
+     },
+     {
+      "ears": "pointy",
+      "coat": "white",
+      "tail": "curly"
+     }
+    ]
+   },
+   "ask": "One puppy did not come from these two dogs. Drag it out of the bed.",
+   "goal": "The puppy with round ears, which neither parent has, is out of the bed; the other four stay in.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pup-3",
+     "to": "#floor"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pup-0",
+     "to": "#floor"
+    }
+   ],
+   "scene": {
+    "parentOne": "floppy ears, brown coat, curly tail",
+    "parentTwo": "pointy ears, white coat, straight tail",
+    "inTheBed": "pointy ears, brown coat, curly tail | floppy ears, brown coat, curly tail | floppy ears, white coat, straight tail | round ears, brown coat, curly tail | pointy ears, white coat, curly tail",
+    "outOfTheBed": "none"
+   },
+   "proofScene": {
+    "parentOne": "floppy ears, brown coat, curly tail",
+    "parentTwo": "pointy ears, white coat, straight tail",
+    "inTheBed": "pointy ears, brown coat, curly tail | floppy ears, brown coat, curly tail | floppy ears, white coat, straight tail | pointy ears, white coat, curly tail",
+    "outOfTheBed": "round ears, brown coat, curly tail"
+   },
+   "missScene": {
+    "parentOne": "floppy ears, brown coat, curly tail",
+    "parentTwo": "pointy ears, white coat, straight tail",
+    "inTheBed": "floppy ears, brown coat, curly tail | floppy ears, white coat, straight tail | round ears, brown coat, curly tail | pointy ears, white coat, curly tail",
+    "outOfTheBed": "pointy ears, brown coat, curly tail"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.3,
+    "reasons": [
+     "the task runs backwards or is newly arranged +1.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "kind": "plant",
+    "parents": [
+     {
+      "height": "tall",
+      "flower": "red",
+      "leaf": "long"
+     },
+     {
+      "height": "short",
+      "flower": "white",
+      "leaf": "round"
+     }
+    ],
+    "tray": {
+     "height": [
+      "short",
+      "tall"
+     ],
+     "flower": [
+      "white",
+      "yellow",
+      "red"
+     ],
+     "leaf": [
+      "round",
+      "jagged",
+      "long"
+     ]
+    },
+    "given": [
+     {
+      "height": "tall",
+      "flower": "red",
+      "leaf": "long"
+     }
+    ],
+    "build": 1,
+    "differ": true
+   },
+   "ask": "These two flowers made seeds. One seed grew into this plant. Build a different one.",
+   "goal": "The new young plant's height, flower and leaves each come from one parent, and it is not the same as the first young plant.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#piece-height-short",
+     "to": "#young-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-flower-red",
+     "to": "#young-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-leaf-round",
+     "to": "#young-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#piece-height-tall",
+     "to": "#young-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-flower-red",
+     "to": "#young-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-leaf-long",
+     "to": "#young-0"
+    }
+   ],
+   "scene": {
+    "parentOne": "tall height, red flower, long leaves",
+    "parentTwo": "short height, white flower, round leaves",
+    "young plantAlreadyMade": "tall height, red flower, long leaves",
+    "young plantBeingBuilt": "no height yet, no flower yet, no leaves yet",
+    "tray": "short or tall height; white or yellow or red flower; round or jagged or long leaf"
+   },
+   "proofScene": {
+    "parentOne": "tall height, red flower, long leaves",
+    "parentTwo": "short height, white flower, round leaves",
+    "young plantAlreadyMade": "tall height, red flower, long leaves",
+    "young plantBeingBuilt": "short height, red flower, round leaves",
+    "tray": "short or tall height; white or yellow or red flower; round or jagged or long leaf"
+   },
+   "missScene": {
+    "parentOne": "tall height, red flower, long leaves",
+    "parentTwo": "short height, white flower, round leaves",
+    "young plantAlreadyMade": "tall height, red flower, long leaves",
+    "young plantBeingBuilt": "tall height, red flower, long leaves",
+    "tray": "short or tall height; white or yellow or red flower; round or jagged or long leaf"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.9,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  }
+ ]
+}

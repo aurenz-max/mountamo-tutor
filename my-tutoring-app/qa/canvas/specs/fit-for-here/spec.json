@@ -1,0 +1,260 @@
+{
+  "id": "fit-for-here",
+  "title": "Fit for Here",
+  "request": {
+    "topic": "Animal body parts that help it live in its place",
+    "grade": "grade 1",
+    "objective": "Give a plain animal the feet, mouth and coat that let it move, eat and stay warm in a pond, a tree or a snowfield, and pick the place a finished animal fits, showing that an animal's outside parts help it survive where it lives. (Grade 1 SCI002-01 External Animal Parts; SCI002-03 Structures for Survival)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-science-K-1.json entry fit-for-here",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Parts are told apart by their look alone (orange webbed feet, white claws, dark hooves; long beak, flat bill, teeth; feather, scale and fur swatches); no tray or part carries a word.",
+    "The try is the world reacting: dragged into the place, the animal floats or sinks, climbs or slips, digs or stands, eats or misses the food, shivers in the snow without fur, drips with fur in the pond. Check judges the parts whether or not the animal was set down.",
+    "Fit table (code): pond = webbed feet, flat bill, feathers or scales; tree = clawed feet, long beak, any coat; snow = clawed feet, sharp teeth, thick fur. The tree takes any coat so problem 4 counts a changed coat as a change that was not needed.",
+    "Ladder step 5 adapted: the seed showed a duck, which is the problem 1 animal the child just built. Problem 5 shows clawed feet, sharp teeth and thick fur instead, so the tree (claws fit) is the tempting wrong place and only all three parts together point to the snow.",
+    "Problem 5 (said or shown: snow) hides the try: the animal stands in a place without reacting, so moving it through the places does not reveal the answer.",
+    "Dashed outlines mark the empty feet, mouth and coat places on the animal; a part taken from a tray leaves a dashed outline in the tray."
+  ],
+  "problems": [
+    {
+      "params": {
+        "place": "pond",
+        "given": {
+          "mouth": "flatbill",
+          "coat": "feathers"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Give the animal feet for the pond, so it can get its food.",
+      "goal": "The animal has webbed feet.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-webbed",
+          "to": "#animal",
+          "shot": "built"
+        },
+        {
+          "do": "drag",
+          "target": "#animal",
+          "to": "#place-pond"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-clawed",
+          "to": "#animal"
+        },
+        {
+          "do": "drag",
+          "target": "#animal",
+          "to": "#place-pond"
+        }
+      ],
+      "missIs": "Gives the pond animal claws: the strongest-looking feet, though claws cannot paddle."
+    },
+    {
+      "params": {
+        "place": "tree",
+        "given": {
+          "coat": "feathers"
+        }
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Make this animal fit for the tree. Give it feet and a mouth.",
+      "goal": "The animal has clawed feet and a long thin beak.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-clawed",
+          "to": "#animal"
+        },
+        {
+          "do": "drag",
+          "target": "#part-longbeak",
+          "to": "#animal"
+        },
+        {
+          "do": "drag",
+          "target": "#animal",
+          "to": "#place-tree"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-clawed",
+          "to": "#animal"
+        },
+        {
+          "do": "drag",
+          "target": "#part-teeth",
+          "to": "#animal"
+        },
+        {
+          "do": "drag",
+          "target": "#animal",
+          "to": "#place-tree"
+        }
+      ],
+      "missIs": "Gives claws and sharp teeth: the fiercest parts everywhere, but teeth cannot reach a bug deep in the bark."
+    },
+    {
+      "params": {
+        "place": "snow"
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "Make this animal fit for the snow: feet, a mouth and a coat.",
+      "goal": "The animal has clawed feet, sharp teeth and thick fur.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-clawed",
+          "to": "#animal"
+        },
+        {
+          "do": "drag",
+          "target": "#part-teeth",
+          "to": "#animal"
+        },
+        {
+          "do": "drag",
+          "target": "#part-fur",
+          "to": "#animal",
+          "shot": "built"
+        },
+        {
+          "do": "drag",
+          "target": "#animal",
+          "to": "#place-snow"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-clawed",
+          "to": "#animal"
+        },
+        {
+          "do": "drag",
+          "target": "#part-teeth",
+          "to": "#animal"
+        },
+        {
+          "do": "drag",
+          "target": "#part-feathers",
+          "to": "#animal"
+        },
+        {
+          "do": "drag",
+          "target": "#animal",
+          "to": "#place-snow"
+        }
+      ],
+      "missIs": "Gets the feet and mouth right but gives feathers: forgets the coat must keep it warm in the cold."
+    },
+    {
+      "params": {
+        "place": "tree",
+        "start": {
+          "feet": "webbed",
+          "mouth": "flatbill",
+          "coat": "feathers"
+        },
+        "fewest": true
+      },
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "ask": "This pond animal is moving to the tree. Change as few parts as you can.",
+      "goal": "Feet changed to claws and mouth to a long beak; the feathers stay.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-clawed",
+          "to": "#animal"
+        },
+        {
+          "do": "drag",
+          "target": "#part-longbeak",
+          "to": "#animal"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-clawed",
+          "to": "#animal"
+        },
+        {
+          "do": "drag",
+          "target": "#part-longbeak",
+          "to": "#animal"
+        },
+        {
+          "do": "drag",
+          "target": "#part-fur",
+          "to": "#animal"
+        }
+      ],
+      "missIs": "Changes every part: thinks a new place needs a whole new animal, though feathers work in a tree too."
+    },
+    {
+      "params": {
+        "choose": true,
+        "given": {
+          "feet": "clawed",
+          "mouth": "teeth",
+          "coat": "fur"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "reversed"
+      },
+      "ask": "Where does this animal fit best: the pond, the tree or the snow? Put it there.",
+      "goal": "The animal is in the snow.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#animal",
+          "to": "#place-snow"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#animal",
+          "to": "#place-tree"
+        }
+      ],
+      "missIs": "Puts it in the tree: its claws fit the trunk, but its teeth cannot reach the bug in the bark; one part that fits is not enough."
+    }
+  ],
+  "serves": {
+    "grades": [
+      "1",
+      "2"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "place"
+    ],
+    "mechanism": "body parts fit the habitat",
+    "summary": "The learner builds an animal for a pond, a tree or a snowfield by snapping on the feet, mouth and coat that let it move, eat and stay warm there, changes as few parts as possible when it moves to a new place, and puts a finished animal where it fits, which shows how an animal's outside parts help it survive in its habitat."
+  }
+}

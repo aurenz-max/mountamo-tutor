@@ -1,0 +1,346 @@
+{
+ "id": "next-page",
+ "title": "Next Page",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build",
+   "predict"
+  ],
+  "mechanism": "a pattern story repeats with a change",
+  "summary": "The learner reads three pages of a pattern story (repeat, add-on, chain or circle) and builds page four from a tray of characters by carrying the pattern on, which shows recognising and using the pattern of a predictable story."
+ },
+ "request": {
+  "topic": "Pattern stories: repeat, add-on, chain and circle stories",
+  "grade": "kindergarten",
+  "objective": "Read three pages of a pattern story and build the next page by carrying the pattern on: the same scene with a new visitor, everyone so far plus one, the last visitor as the new host, or back to where it began. (LA006-01-E)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Next page: an open book shows three pages of a pattern story, each with its repeated line printed under it (the\n  // tutor reads them). On some stories someone peeks in at the edge of page three. Page four is blank: the child taps\n  // characters and places in the tray to put them on page four, left to right (tap one on the page to take it off).\n  // params.pages: three lists of keys, left to right. params.lines: the line under each page. params.peek: the key\n  // peeking in, or null. params.pattern: 'repeat' | 'addon' | 'chain' | 'back' (read by the goal only).\n  // params.extras: more keys in the tray. Nothing shows whether page four is right: the lesson's Check does that.\n  const E = {\n    bear: '🐻', cat: '🐱', dog: '🐶', pig: '🐷', duck: '🦆', hen: '🐔', cow: '🐮', frog: '🐸', fox: '🦊', mouse: '🐭',\n    bird: '🐦', rabbit: '🐰', house: '🏠', tree: '🌳', pond: '🌊', moon: '🌙', sun: '☀️', owl: '🦉',\n  };\n  const pages = (Array.isArray(params.pages) && params.pages.length === 3 ? params.pages : [['bear', 'cat'], ['bear', 'dog'], ['bear', 'pig']]).map(p => p.filter(k => E[k]));\n  const lines = Array.isArray(params.lines) ? params.lines.map(String) : ['', '', ''];\n  const peek = E[params.peek] ? params.peek : null;\n  const pattern = ['repeat', 'addon', 'chain', 'back'].includes(params.pattern) ? params.pattern : 'repeat';\n  const extras = (Array.isArray(params.extras) ? params.extras : []).filter(k => E[k]);\n\n  const expected = pattern === 'repeat' ? [...pages[2].filter(k => k !== pages[2][pages[2].length - 1]), ...(peek ? [peek] : [])]\n    : pattern === 'addon' ? [...pages[2], ...(peek ? [peek] : [])]\n    : pattern === 'chain' ? [pages[2][pages[2].length - 1], ...(peek ? [peek] : [])]\n    : pages[0];\n  const tray = [...new Set([...pages.flat(), ...(peek ? [peek] : []), ...extras])].sort();\n\n  const [page4, setPage4] = useState([]);\n  const goalMet = pattern === 'addon'\n    ? page4.length === expected.length && page4.every((k, i) => k === expected[i])\n    : page4.length === expected.length && expected.every(k => page4.includes(k));\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      pages: pages.map((p, i) => `page ${i + 1}: ${p.join(', ')}${lines[i] ? ` (\"${lines[i]}\")` : ''}`).join('; '),\n      peekingIn: peek || 'nobody',\n      pageFour: page4.join(', ') || 'blank',\n    });\n  }, [page4, goalMet]);\n\n  const add = k => setPage4(P => (P.includes(k) || P.length >= 5 ? P : [...P, k]));\n  const remove = k => setPage4(P => P.filter(x => x !== k));\n\n  const W = 680, PW = 200, PG = 20, PY = 16, PH = 150, LINE_H = 46;\n  const ppx = i => (W - (3 * PW + 2 * PG)) / 2 + i * (PW + PG);\n  const P4_Y = PY + PH + LINE_H + 18, P4_H = 120;\n  const TRAY_Y = P4_Y + P4_H + 18, TC = 6, TRAY_H = Math.ceil(tray.length / TC) * 76 + 16;\n  const H = TRAY_Y + TRAY_H + 12;\n  const sizeFor = n => (n <= 2 ? 52 : n === 3 ? 44 : 34);\n  // The pond is drawn (blue water with a reed), not the wave emoji, so a child can name it. Every other key is its emoji.\n  const Thing = ({ k, x, y, size }) => k === 'pond'\n    ? <g style={{ pointerEvents: 'none' }}>\n        <ellipse cx={x} cy={y + size * 0.18} rx={size * 0.55} ry={size * 0.26} fill=\"#3b82f6\" stroke=\"#1d4ed8\" strokeWidth=\"2\" />\n        <ellipse cx={x - size * 0.12} cy={y + size * 0.12} rx={size * 0.22} ry={size * 0.07} fill=\"#93c5fd\" opacity=\"0.8\" />\n        <path d={`M ${x + size * 0.38} ${y + size * 0.2} Q ${x + size * 0.34} ${y - size * 0.15} ${x + size * 0.42} ${y - size * 0.42}`} stroke=\"#15803d\" strokeWidth=\"3\" fill=\"none\" strokeLinecap=\"round\" />\n        <rect x={x + size * 0.36} y={y - size * 0.5} width={size * 0.1} height={size * 0.24} rx={size * 0.05} fill=\"#78350f\" />\n      </g>\n    : <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={size} style={{ pointerEvents: 'none' }}>{E[k]}</text>;\n  // Page characters sit between the page number and the right edge (or the visitor peeking in), never on a border.\n  const PEEK_SIZE = 64, PEEK_SHOW = 32;\n  const pageLayout = (i, n) => {\n    const x = ppx(i), L = x + 14, R = x + PW - (i === 2 && peek ? PEEK_SHOW + 10 : 12), w = R - L;\n    const s = Math.min(sizeFor(n), Math.floor((w - (n - 1) * 12) / n));\n    return { s, at: j => (L + R) / 2 + (j - (n - 1) / 2) * (s + 12) };\n  };\n\n  return (\n    <Panel title=\"Next Page\" caption=\"Tap a character in the tray to put it on page 4. Tap one on page 4 to take it off.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {pages.map((p, i) => {\n          const x = ppx(i), { s, at } = pageLayout(i, p.length);\n          return <g key={i}>\n            <rect x={x} y={PY} width={PW} height={PH} rx=\"10\" fill=\"#fef9ef\" stroke=\"#d6b37a\" strokeWidth=\"2\" />\n            <text x={x + 14} y={PY + 20} fontSize=\"14\" fill=\"#92400e\">{i + 1}</text>\n            {p.map((k, j) => <Thing key={k} k={k} x={at(j)} y={PY + PH / 2 + 8} size={s} />)}\n            {i === 2 && peek && <g>\n              <clipPath id=\"peek-clip\"><rect x={x + PW - PEEK_SHOW} y={PY} width={PEEK_SHOW} height={PH} /></clipPath>\n              <text x={x + PW - 12} y={PY + PH / 2 + 8} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={PEEK_SIZE} clipPath=\"url(#peek-clip)\">{E[peek]}</text>\n            </g>}\n            <text x={x + PW / 2} y={PY + PH + 18} textAnchor=\"middle\" fontSize={lines[i] && lines[i].length > 26 ? 13 : 15} fill=\"#cbd5e1\">{lines[i] || ''}</text>\n          </g>;\n        })}\n        <rect x=\"20\" y={P4_Y} width={W - 40} height={P4_H} rx=\"12\" fill=\"#fef9ef\" stroke=\"#d6b37a\" strokeWidth=\"2\" strokeDasharray=\"8 6\" />\n        <text x=\"36\" y={P4_Y + 22} fontSize=\"14\" fill=\"#92400e\">4</text>\n        {page4.map((k, j) => {\n          const x = W / 2 + (j - (page4.length - 1) / 2) * 96;\n          return <g key={k} onClick={() => remove(k)}>\n            <rect style={{ cursor: 'pointer' }} id={'p4-' + k} x={x - 40} y={P4_Y + 20} width=\"80\" height=\"80\" rx=\"10\" fill=\"transparent\" />\n            <Thing k={k} x={x} y={P4_Y + 62} size={56} />\n          </g>;\n        })}\n        <rect x=\"20\" y={TRAY_Y} width={W - 40} height={TRAY_H} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {tray.map((k, j) => {\n          const row = Math.floor(j / TC), inRow = Math.min(TC, tray.length - row * TC);\n          const x = W / 2 + ((j % TC) - (inRow - 1) / 2) * 98, y = TRAY_Y + 46 + row * 76, used = page4.includes(k);\n          return <g key={k} onClick={() => add(k)} opacity={used ? 0.3 : 1}>\n            <rect style={{ cursor: used ? 'default' : 'pointer' }} id={'tray-' + k} x={x - 34} y={y - 34} width=\"68\" height=\"68\" rx=\"12\" fill=\"#0f172a\" stroke=\"#64748b\" strokeWidth=\"2\" />\n            <Thing k={k} x={x} y={y} size={44} />\n          </g>;\n        })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "pattern": "repeat",
+    "pages": [
+     [
+      "bear",
+      "cat"
+     ],
+     [
+      "bear",
+      "dog"
+     ],
+     [
+      "bear",
+      "pig"
+     ]
+    ],
+    "peek": "duck",
+    "extras": [
+     "cow"
+    ],
+    "lines": [
+     "Knock, knock! It is Cat.",
+     "Knock, knock! It is Dog.",
+     "Knock, knock! It is Pig."
+    ]
+   },
+   "ask": "Someone is peeking in. Make page four of the story.",
+   "goal": "Page four has Bear and Duck.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tray-bear"
+    },
+    {
+     "do": "click",
+     "target": "#tray-duck"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tray-duck"
+    }
+   ],
+   "scene": {
+    "pages": "page 1: bear, cat (\"Knock, knock! It is Cat.\"); page 2: bear, dog (\"Knock, knock! It is Dog.\"); page 3: bear, pig (\"Knock, knock! It is Pig.\")",
+    "peekingIn": "duck",
+    "pageFour": "blank"
+   },
+   "proofScene": {
+    "pages": "page 1: bear, cat (\"Knock, knock! It is Cat.\"); page 2: bear, dog (\"Knock, knock! It is Dog.\"); page 3: bear, pig (\"Knock, knock! It is Pig.\")",
+    "peekingIn": "duck",
+    "pageFour": "bear, duck"
+   },
+   "missScene": {
+    "pages": "page 1: bear, cat (\"Knock, knock! It is Cat.\"); page 2: bear, dog (\"Knock, knock! It is Dog.\"); page 3: bear, pig (\"Knock, knock! It is Pig.\")",
+    "peekingIn": "duck",
+    "pageFour": "duck"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.15,
+    "reasons": [
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "pattern": "addon",
+    "pages": [
+     [
+      "hen"
+     ],
+     [
+      "hen",
+      "dog"
+     ],
+     [
+      "hen",
+      "dog",
+      "cat"
+     ]
+    ],
+    "peek": "pig",
+    "extras": [
+     "cow"
+    ],
+    "lines": [
+     "Hen pulls the turnip.",
+     "Dog helps Hen pull.",
+     "Cat helps them pull."
+    ]
+   },
+   "ask": "Someone is coming to help. Make page four, in the order they came.",
+   "goal": "Page four has Hen, Dog, Cat and Pig, left to right.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tray-hen"
+    },
+    {
+     "do": "click",
+     "target": "#tray-dog"
+    },
+    {
+     "do": "click",
+     "target": "#tray-cat"
+    },
+    {
+     "do": "click",
+     "target": "#tray-pig"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tray-pig"
+    }
+   ],
+   "scene": {
+    "pages": "page 1: hen (\"Hen pulls the turnip.\"); page 2: hen, dog (\"Dog helps Hen pull.\"); page 3: hen, dog, cat (\"Cat helps them pull.\")",
+    "peekingIn": "pig",
+    "pageFour": "blank"
+   },
+   "proofScene": {
+    "pages": "page 1: hen (\"Hen pulls the turnip.\"); page 2: hen, dog (\"Dog helps Hen pull.\"); page 3: hen, dog, cat (\"Cat helps them pull.\")",
+    "peekingIn": "pig",
+    "pageFour": "hen, dog, cat, pig"
+   },
+   "missScene": {
+    "pages": "page 1: hen (\"Hen pulls the turnip.\"); page 2: hen, dog (\"Dog helps Hen pull.\"); page 3: hen, dog, cat (\"Cat helps them pull.\")",
+    "peekingIn": "pig",
+    "pageFour": "pig"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.45,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "pattern": "chain",
+    "pages": [
+     [
+      "cow",
+      "frog"
+     ],
+     [
+      "frog",
+      "fox"
+     ],
+     [
+      "fox",
+      "mouse"
+     ]
+    ],
+    "peek": "bird",
+    "extras": [
+     "duck"
+    ],
+    "lines": [
+     "Cow meets Frog.",
+     "Frog meets Fox.",
+     "Fox meets Mouse."
+    ]
+   },
+   "ask": "Someone is peeking in. Make page four of the story.",
+   "goal": "Page four has Mouse and Bird.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tray-mouse"
+    },
+    {
+     "do": "click",
+     "target": "#tray-bird"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tray-cow"
+    },
+    {
+     "do": "click",
+     "target": "#tray-frog"
+    },
+    {
+     "do": "click",
+     "target": "#tray-fox"
+    },
+    {
+     "do": "click",
+     "target": "#tray-mouse"
+    },
+    {
+     "do": "click",
+     "target": "#tray-bird"
+    }
+   ],
+   "scene": {
+    "pages": "page 1: cow, frog (\"Cow meets Frog.\"); page 2: frog, fox (\"Frog meets Fox.\"); page 3: fox, mouse (\"Fox meets Mouse.\")",
+    "peekingIn": "bird",
+    "pageFour": "blank"
+   },
+   "proofScene": {
+    "pages": "page 1: cow, frog (\"Cow meets Frog.\"); page 2: frog, fox (\"Frog meets Fox.\"); page 3: fox, mouse (\"Fox meets Mouse.\")",
+    "peekingIn": "bird",
+    "pageFour": "mouse, bird"
+   },
+   "missScene": {
+    "pages": "page 1: cow, frog (\"Cow meets Frog.\"); page 2: frog, fox (\"Frog meets Fox.\"); page 3: fox, mouse (\"Fox meets Mouse.\")",
+    "peekingIn": "bird",
+    "pageFour": "cow, frog, fox, mouse, bird"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.75,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "a neighbouring rule fits the screen +1",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "pattern": "back",
+    "pages": [
+     [
+      "mouse",
+      "house"
+     ],
+     [
+      "mouse",
+      "tree"
+     ],
+     [
+      "mouse",
+      "pond"
+     ]
+    ],
+    "peek": null,
+    "extras": [
+     "sun",
+     "rabbit"
+    ],
+    "lines": [
+     "Mouse is at home.",
+     "Mouse runs to the tree.",
+     "Mouse runs to the pond. It gets dark."
+    ]
+   },
+   "ask": "Make the last page of the story.",
+   "goal": "Page four has Mouse at the house, like page one.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tray-mouse"
+    },
+    {
+     "do": "click",
+     "target": "#tray-house"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tray-mouse"
+    },
+    {
+     "do": "click",
+     "target": "#tray-pond"
+    }
+   ],
+   "scene": {
+    "pages": "page 1: mouse, house (\"Mouse is at home.\"); page 2: mouse, tree (\"Mouse runs to the tree.\"); page 3: mouse, pond (\"Mouse runs to the pond. It gets dark.\")",
+    "peekingIn": "nobody",
+    "pageFour": "blank"
+   },
+   "proofScene": {
+    "pages": "page 1: mouse, house (\"Mouse is at home.\"); page 2: mouse, tree (\"Mouse runs to the tree.\"); page 3: mouse, pond (\"Mouse runs to the pond. It gets dark.\")",
+    "peekingIn": "nobody",
+    "pageFour": "mouse, house"
+   },
+   "missScene": {
+    "pages": "page 1: mouse, house (\"Mouse is at home.\"); page 2: mouse, tree (\"Mouse runs to the tree.\"); page 3: mouse, pond (\"Mouse runs to the pond. It gets dark.\")",
+    "peekingIn": "nobody",
+    "pageFour": "mouse, pond"
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.95,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  }
+ ]
+}

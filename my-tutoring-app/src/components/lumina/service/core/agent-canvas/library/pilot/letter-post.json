@@ -1,0 +1,956 @@
+{
+ "id": "letter-post",
+ "title": "Letter Post",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "a letter stands for a first sound",
+  "summary": "The learner posts picture parcels into mailboxes by the letter that makes each word's first sound, keeping pictures that start with a letter's name instead of its sound in a not-here basket, which shows knowing the sound each letter makes."
+ },
+ "request": {
+  "topic": "Letter sounds: the first sound of a word and the letter that makes it",
+  "grade": "kindergarten",
+  "objective": "Post picture parcels into mailboxes by the letter that makes each word's first sound, keeping the pictures that start with a letter's name instead of its sound out of the boxes. (letter-sound groups 1-4, LA001-03-B)"
+ },
+ "source": "function Display({ params, lumina }) {\r\n  // A row of mailboxes, each with one letter on its door, and a \"not here\" basket. Parcels in a sack each carry one\r\n  // picture and no word. The child says each picture's name to themselves and posts it in the box of the letter that\r\n  // makes its first sound (tap a parcel, then a box or the basket; tap a posted parcel, then the sack, to take it back).\r\n  // params.boxes: the letters on the boxes, as printed ('s', 'B'). params.parcels: [{ k, e, name }].\r\n  // params.goes: { parcel: letter | 'none' } where each parcel belongs (read by the goal only).\r\n  // Nothing shows whether a parcel is in the right box: the lesson's Check does that.\r\n  const boxes = (Array.isArray(params.boxes) && params.boxes.length ? params.boxes : ['s', 'a', 't']).map(String).slice(0, 4);\r\n  const parcels = (Array.isArray(params.parcels) && params.parcels.length ? params.parcels : [{ k: 'sun', e: '☀️', name: 'sun' }, { k: 'tent', e: '⛺', name: 'tent' }]).slice(0, 8);\r\n  const goes = params.goes && typeof params.goes === 'object' ? params.goes : {};\r\n\r\n  const [where, setWhere] = useState(() => Object.fromEntries(parcels.map(p => [p.k, null])));\r\n  const [pick, setPick] = useState(null);\r\n  const picked = useRef(null);\r\n  const choose = k => { picked.current = k; setPick(k); };\r\n\r\n  const goalMet = parcels.every(p => where[p.k] !== null && where[p.k] === (goes[p.k] ?? null));\r\n  useEffect(() => {\r\n    lumina.goal(goalMet);\r\n    lumina.scene({\r\n      boxes: boxes.map(b => `box ${b}: ${parcels.filter(p => where[p.k] === b).map(p => p.name).join(', ') || 'empty'}`).join('; '),\r\n      notHereBasket: parcels.filter(p => where[p.k] === 'none').map(p => p.name).join(', ') || 'empty',\r\n      inTheSack: parcels.filter(p => where[p.k] === null).map(p => p.name).join(', ') || 'nothing',\r\n    });\r\n  }, [where, goalMet]);\r\n\r\n  const tapParcel = k => choose(picked.current === k ? null : k);\r\n  const post = to => { const k = picked.current; if (!k) return; setWhere(W => ({ ...W, [k]: to })); choose(null); };\r\n\r\n  const W = 680;\r\n  const n = boxes.length, SPOTS = n + 1, BW = 118, GAP = 16;\r\n  const bx = i => (W - (SPOTS * BW + (SPOTS - 1) * GAP)) / 2 + i * (BW + GAP);\r\n  const BY = 20, BH = 250, SACK_Y = BY + BH + 26, SACK_H = 168;\r\n  const H = SACK_Y + SACK_H + 14;\r\n  const sack = parcels.filter(p => where[p.k] === null);\r\n  const PC = 5;\r\n  const sackX = j => { const row = Math.floor(j / PC), inRow = Math.min(PC, sack.length - row * PC); return W / 2 + ((j % PC) - (inRow - 1) / 2) * 112; };\r\n  const sackY = j => SACK_Y + 44 + Math.floor(j / PC) * 80;\r\n  // Inside a box or the basket: 2 across at full size up to 4 parcels; more shrink to 3 across so all stay inside.\r\n  const fit = cnt => cnt <= 4 ? { cols: 2, step: 58, row: 52, s: 48, top: BY + 142 } : cnt <= 6 ? { cols: 3, step: 36, row: 40, s: 34, top: BY + 140 } : { cols: 3, step: 34, row: 34, s: 30, top: BY + 132 };\r\n  const inX = (i, j, f) => bx(i) + BW / 2 + ((j % f.cols) - (f.cols - 1) / 2) * f.step;\r\n  const inY = (i, j, f) => f.top + Math.floor(j / f.cols) * f.row;\r\n\r\n  const parcel = (p, x, y, s) => {\r\n    const on = pick === p.k;\r\n    return <g key={p.k} onClick={e => { e.stopPropagation(); tapParcel(p.k); }}>\r\n      <rect style={{ cursor: 'pointer' }} id={'parcel-' + p.k} x={x - s / 2} y={y - s / 2} width={s} height={s} rx=\"8\" fill={on ? '#5b4a2e' : '#7c5a2c'} stroke={on ? '#22d3ee' : '#d6b37a'} strokeWidth={on ? 3 : 2} />\r\n      <path d={`M${x - s / 2} ${y} h${s} M${x} ${y - s / 2} v${s}`} stroke=\"#d6b37a\" strokeWidth=\"1.5\" opacity=\"0.5\" style={{ pointerEvents: 'none' }} />\r\n      <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={s * 0.62} style={{ pointerEvents: 'none' }}>{p.e}</text>\r\n    </g>;\r\n  };\r\n\r\n  return (\r\n    <Panel title=\"Letter Post\" caption=\"Tap a parcel, then a mailbox or the basket. Tap a posted parcel, then the sack, to take it back.\">\r\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n        <rect width={W} height={H} fill=\"#0f172a\" />\r\n        {boxes.map((b, i) => {\r\n          const x = bx(i);\r\n          return <g key={b} onClick={() => post(b)}>\r\n            <rect x={x + BW / 2 - 6} y={BY + BH - 30} width=\"12\" height=\"30\" fill=\"#475569\" />\r\n            <rect style={{ cursor: 'pointer' }} id={'box-' + b} x={x} y={BY} width={BW} height={BH - 30} rx=\"16\" fill=\"#1d4ed8\" stroke=\"#93c5fd\" strokeWidth=\"2.5\" />\r\n            <rect x={x + 10} y={BY + 10} width={BW - 20} height=\"70\" rx=\"10\" fill=\"#f8fafc\" />\r\n            <text x={x + BW / 2} y={BY + 47} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"54\" fontWeight=\"700\" fill=\"#0f172a\" fontFamily=\"Arial, sans-serif\">{b}</text>\r\n            <rect x={x + 16} y={BY + 92} width={BW - 32} height=\"8\" rx=\"4\" fill=\"#0f172a\" />\r\n          </g>;\r\n        })}\r\n        <g onClick={() => post('none')}>\r\n          <path style={{ cursor: 'pointer' }} id=\"basket\" d={`M${bx(n)} ${BY + 90} h${BW} l-12 ${BH - 120} h${-(BW - 24)} z`} fill=\"#3f2a14\" stroke=\"#d97706\" strokeWidth=\"2.5\" />\r\n          <path d={`M${bx(n) + 6} ${BY + 110} h${BW - 12} M${bx(n) + 10} ${BY + 140} h${BW - 20} M${bx(n) + 14} ${BY + 170} h${BW - 28}`} stroke=\"#d97706\" strokeWidth=\"1.5\" opacity=\"0.5\" />\r\n          <text x={bx(n) + BW / 2} y={BY + 58} textAnchor=\"middle\" fontSize=\"40\">🚫</text>\r\n        </g>\r\n        {[...boxes, 'none'].map((b, i) => { const inside = parcels.filter(p => where[p.k] === b), f = fit(inside.length); return inside.map((p, j) => parcel(p, inX(i, j, f), inY(i, j, f), f.s)); })}\r\n        <g id=\"sack\" onClick={() => post(null)} style={{ cursor: pick ? 'pointer' : 'default' }}>\r\n          <rect x=\"20\" y={SACK_Y} width={W - 40} height={SACK_H} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\r\n        </g>\r\n        {sack.map((p, j) => parcel(p, sackX(j), sackY(j), 66))}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "boxes": [
+     "s",
+     "a",
+     "t"
+    ],
+    "parcels": [
+     {
+      "k": "sun",
+      "e": "☀️",
+      "name": "sun"
+     },
+     {
+      "k": "ant",
+      "e": "🐜",
+      "name": "ant"
+     },
+     {
+      "k": "tent",
+      "e": "⛺",
+      "name": "tent"
+     },
+     {
+      "k": "sock",
+      "e": "🧦",
+      "name": "sock"
+     },
+     {
+      "k": "apple",
+      "e": "🍎",
+      "name": "apple"
+     },
+     {
+      "k": "tiger",
+      "e": "🐯",
+      "name": "tiger"
+     }
+    ],
+    "goes": {
+     "sun": "s",
+     "ant": "a",
+     "tent": "t",
+     "sock": "s",
+     "apple": "a",
+     "tiger": "t"
+    }
+   },
+   "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
+   "goal": "sun and sock in s, ant and apple in a, tent and tiger in t.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-sun"
+    },
+    {
+     "do": "click",
+     "target": "#box-s"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-ant"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-tent"
+    },
+    {
+     "do": "click",
+     "target": "#box-t"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-sock"
+    },
+    {
+     "do": "click",
+     "target": "#box-s"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-apple"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-tiger"
+    },
+    {
+     "do": "click",
+     "target": "#box-t"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-sun"
+    },
+    {
+     "do": "click",
+     "target": "#box-s"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-ant"
+    },
+    {
+     "do": "click",
+     "target": "#box-t"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-tent"
+    },
+    {
+     "do": "click",
+     "target": "#box-t"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-sock"
+    },
+    {
+     "do": "click",
+     "target": "#box-s"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-apple"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-tiger"
+    },
+    {
+     "do": "click",
+     "target": "#box-t"
+    }
+   ],
+   "scene": {
+    "boxes": "box s: empty; box a: empty; box t: empty",
+    "notHereBasket": "empty",
+    "inTheSack": "sun, ant, tent, sock, apple, tiger"
+   },
+   "proofScene": {
+    "boxes": "box s: sun, sock; box a: ant, apple; box t: tent, tiger",
+    "notHereBasket": "empty",
+    "inTheSack": "nothing"
+   },
+   "missScene": {
+    "boxes": "box s: sun, sock; box a: apple; box t: ant, tent, tiger",
+    "notHereBasket": "empty",
+    "inTheSack": "nothing"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.9,
+    "reasons": [
+     "12 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "boxes": [
+     "c",
+     "e",
+     "m"
+    ],
+    "parcels": [
+     {
+      "k": "cat",
+      "e": "🐱",
+      "name": "cat"
+     },
+     {
+      "k": "seal",
+      "e": "🦭",
+      "name": "seal"
+     },
+     {
+      "k": "egg",
+      "e": "🥚",
+      "name": "egg"
+     },
+     {
+      "k": "moon",
+      "e": "🌙",
+      "name": "moon"
+     },
+     {
+      "k": "fish",
+      "e": "🐟",
+      "name": "fish"
+     },
+     {
+      "k": "cake",
+      "e": "🎂",
+      "name": "cake"
+     },
+     {
+      "k": "elephant",
+      "e": "🐘",
+      "name": "elephant"
+     },
+     {
+      "k": "mouse",
+      "e": "🐭",
+      "name": "mouse"
+     }
+    ],
+    "goes": {
+     "cat": "c",
+     "cake": "c",
+     "egg": "e",
+     "elephant": "e",
+     "moon": "m",
+     "mouse": "m",
+     "seal": "none",
+     "fish": "none"
+    }
+   },
+   "ask": "Post each picture in the box of its first sound. If no box fits, use the basket.",
+   "goal": "cat and cake in c, egg and elephant in e, moon and mouse in m; seal and fish in the basket.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-cat"
+    },
+    {
+     "do": "click",
+     "target": "#box-c"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-cake"
+    },
+    {
+     "do": "click",
+     "target": "#box-c"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-egg"
+    },
+    {
+     "do": "click",
+     "target": "#box-e"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-elephant"
+    },
+    {
+     "do": "click",
+     "target": "#box-e"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-moon"
+    },
+    {
+     "do": "click",
+     "target": "#box-m"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-mouse"
+    },
+    {
+     "do": "click",
+     "target": "#box-m"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-seal"
+    },
+    {
+     "do": "click",
+     "target": "#basket"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-fish"
+    },
+    {
+     "do": "click",
+     "target": "#basket"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-cat"
+    },
+    {
+     "do": "click",
+     "target": "#box-c"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-cake"
+    },
+    {
+     "do": "click",
+     "target": "#box-c"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-egg"
+    },
+    {
+     "do": "click",
+     "target": "#box-e"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-elephant"
+    },
+    {
+     "do": "click",
+     "target": "#box-e"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-moon"
+    },
+    {
+     "do": "click",
+     "target": "#box-m"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-mouse"
+    },
+    {
+     "do": "click",
+     "target": "#box-m"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-seal"
+    },
+    {
+     "do": "click",
+     "target": "#box-c"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-fish"
+    },
+    {
+     "do": "click",
+     "target": "#basket"
+    }
+   ],
+   "scene": {
+    "boxes": "box c: empty; box e: empty; box m: empty",
+    "notHereBasket": "empty",
+    "inTheSack": "cat, seal, egg, moon, fish, cake, elephant, mouse"
+   },
+   "proofScene": {
+    "boxes": "box c: cat, cake; box e: egg, elephant; box m: moon, mouse",
+    "notHereBasket": "seal, fish",
+    "inTheSack": "nothing"
+   },
+   "missScene": {
+    "boxes": "box c: cat, seal, cake; box e: egg, elephant; box m: moon, mouse",
+    "notHereBasket": "fish",
+    "inTheSack": "nothing"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.9,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "16 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "boxes": [
+     "u",
+     "o"
+    ],
+    "parcels": [
+     {
+      "k": "umbrella",
+      "e": "☂️",
+      "name": "umbrella"
+     },
+     {
+      "k": "apple",
+      "e": "🍎",
+      "name": "apple"
+     },
+     {
+      "k": "octopus",
+      "e": "🐙",
+      "name": "octopus"
+     },
+     {
+      "k": "underwear",
+      "e": "🩲",
+      "name": "underwear"
+     },
+     {
+      "k": "egg",
+      "e": "🥚",
+      "name": "egg"
+     },
+     {
+      "k": "olive",
+      "e": "🫒",
+      "name": "olive"
+     }
+    ],
+    "goes": {
+     "umbrella": "u",
+     "underwear": "u",
+     "octopus": "o",
+     "olive": "o",
+     "apple": "none",
+     "egg": "none"
+    }
+   },
+   "ask": "Post each picture in the box of its first sound. If no box fits, use the basket.",
+   "goal": "umbrella and underwear in u; octopus and olive in o; apple and egg in the basket.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-umbrella"
+    },
+    {
+     "do": "click",
+     "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-underwear"
+    },
+    {
+     "do": "click",
+     "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-octopus"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-olive"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-apple"
+    },
+    {
+     "do": "click",
+     "target": "#basket"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-egg"
+    },
+    {
+     "do": "click",
+     "target": "#basket"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-umbrella"
+    },
+    {
+     "do": "click",
+     "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-underwear"
+    },
+    {
+     "do": "click",
+     "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-octopus"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-olive"
+    },
+    {
+     "do": "click",
+     "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-apple"
+    },
+    {
+     "do": "click",
+     "target": "#basket"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-egg"
+    },
+    {
+     "do": "click",
+     "target": "#basket"
+    }
+   ],
+   "scene": {
+    "boxes": "box u: empty; box o: empty",
+    "notHereBasket": "empty",
+    "inTheSack": "umbrella, apple, octopus, underwear, egg, olive"
+   },
+   "proofScene": {
+    "boxes": "box u: umbrella, underwear; box o: octopus, olive",
+    "notHereBasket": "apple, egg",
+    "inTheSack": "nothing"
+   },
+   "missScene": {
+    "boxes": "box u: umbrella, underwear, olive; box o: octopus",
+    "notHereBasket": "apple, egg",
+    "inTheSack": "nothing"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.9,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "12 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "boxes": [
+     "y",
+     "j",
+     "z"
+    ],
+    "parcels": [
+     {
+      "k": "yoyo",
+      "e": "🪀",
+      "name": "yo-yo"
+     },
+     {
+      "k": "whale",
+      "e": "🐋",
+      "name": "whale"
+     },
+     {
+      "k": "juice",
+      "e": "🧃",
+      "name": "juice"
+     },
+     {
+      "k": "zebra",
+      "e": "🦓",
+      "name": "zebra"
+     },
+     {
+      "k": "yarn",
+      "e": "🧶",
+      "name": "yarn"
+     },
+     {
+      "k": "jellyfish",
+      "e": "🪼",
+      "name": "jellyfish"
+     }
+    ],
+    "goes": {
+     "yoyo": "y",
+     "yarn": "y",
+     "juice": "j",
+     "jellyfish": "j",
+     "zebra": "z",
+     "whale": "none"
+    }
+   },
+   "ask": "Post each picture in the box of its first sound. If no box fits, use the basket.",
+   "goal": "yo-yo and yarn in y, juice and jellyfish in j, zebra in z; whale in the basket.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-yoyo"
+    },
+    {
+     "do": "click",
+     "target": "#box-y"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-yarn"
+    },
+    {
+     "do": "click",
+     "target": "#box-y"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-juice"
+    },
+    {
+     "do": "click",
+     "target": "#box-j"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-jellyfish"
+    },
+    {
+     "do": "click",
+     "target": "#box-j"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-zebra"
+    },
+    {
+     "do": "click",
+     "target": "#box-z"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-whale"
+    },
+    {
+     "do": "click",
+     "target": "#basket"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-yoyo"
+    },
+    {
+     "do": "click",
+     "target": "#box-y"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-yarn"
+    },
+    {
+     "do": "click",
+     "target": "#box-y"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-juice"
+    },
+    {
+     "do": "click",
+     "target": "#box-j"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-jellyfish"
+    },
+    {
+     "do": "click",
+     "target": "#box-j"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-zebra"
+    },
+    {
+     "do": "click",
+     "target": "#box-z"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-whale"
+    },
+    {
+     "do": "click",
+     "target": "#box-y"
+    }
+   ],
+   "scene": {
+    "boxes": "box y: empty; box j: empty; box z: empty",
+    "notHereBasket": "empty",
+    "inTheSack": "yo-yo, whale, juice, zebra, yarn, jellyfish"
+   },
+   "proofScene": {
+    "boxes": "box y: yo-yo, yarn; box j: juice, jellyfish; box z: zebra",
+    "notHereBasket": "whale",
+    "inTheSack": "nothing"
+   },
+   "missScene": {
+    "boxes": "box y: yo-yo, whale, yarn; box j: juice, jellyfish; box z: zebra",
+    "notHereBasket": "empty",
+    "inTheSack": "nothing"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.9,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "12 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "boxes": [
+     "b",
+     "d",
+     "P"
+    ],
+    "parcels": [
+     {
+      "k": "bus",
+      "e": "🚌",
+      "name": "bus"
+     },
+     {
+      "k": "duck",
+      "e": "🦆",
+      "name": "duck"
+     },
+     {
+      "k": "pig",
+      "e": "🐷",
+      "name": "pig"
+     },
+     {
+      "k": "dog",
+      "e": "🐶",
+      "name": "dog"
+     },
+     {
+      "k": "bear",
+      "e": "🐻",
+      "name": "bear"
+     },
+     {
+      "k": "pen",
+      "e": "🖊️",
+      "name": "pen"
+     }
+    ],
+    "goes": {
+     "bus": "b",
+     "bear": "b",
+     "duck": "d",
+     "dog": "d",
+     "pig": "P",
+     "pen": "P"
+    }
+   },
+   "ask": "Some boxes have big letters. Post each picture in the box of its first sound.",
+   "goal": "bus and bear in b, duck and dog in d, pig and pen in P.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-bus"
+    },
+    {
+     "do": "click",
+     "target": "#box-b"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bear"
+    },
+    {
+     "do": "click",
+     "target": "#box-b"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-duck"
+    },
+    {
+     "do": "click",
+     "target": "#box-d"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-dog"
+    },
+    {
+     "do": "click",
+     "target": "#box-d"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pig"
+    },
+    {
+     "do": "click",
+     "target": "#box-P"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pen"
+    },
+    {
+     "do": "click",
+     "target": "#box-P"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-bus"
+    },
+    {
+     "do": "click",
+     "target": "#box-b"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bear"
+    },
+    {
+     "do": "click",
+     "target": "#box-b"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-duck"
+    },
+    {
+     "do": "click",
+     "target": "#box-b"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-dog"
+    },
+    {
+     "do": "click",
+     "target": "#box-d"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pig"
+    },
+    {
+     "do": "click",
+     "target": "#box-P"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pen"
+    },
+    {
+     "do": "click",
+     "target": "#box-P"
+    }
+   ],
+   "scene": {
+    "boxes": "box b: empty; box d: empty; box P: empty",
+    "notHereBasket": "empty",
+    "inTheSack": "bus, duck, pig, dog, bear, pen"
+   },
+   "proofScene": {
+    "boxes": "box b: bus, bear; box d: duck, dog; box P: pig, pen",
+    "notHereBasket": "empty",
+    "inTheSack": "nothing"
+   },
+   "missScene": {
+    "boxes": "box b: bus, duck, bear; box d: dog; box P: pig, pen",
+    "notHereBasket": "empty",
+    "inTheSack": "nothing"
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.7,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "12 actions to build the answer +0.9"
+    ]
+   }
+  }
+ ]
+}

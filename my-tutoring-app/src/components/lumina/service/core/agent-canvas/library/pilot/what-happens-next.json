@@ -1,0 +1,1848 @@
+{
+ "id": "what-happens-next",
+ "title": "What Happens Next?",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "predict",
+   "place"
+  ],
+  "mechanism": "story clues set up the ending",
+  "summary": "The learner looks at three wordless story panels and sets the last picture to what happens next by tapping each piece into the place it ends up, using the clues the panels set up rather than the ending they want, which shows predicting from story details."
+ },
+ "request": {
+  "topic": "Predict what happens next from the clues in a story",
+  "grade": "kindergarten",
+  "objective": "Look at three wordless story panels and set the last picture to what happens next, using the clues the panels set up (who keeps looking, a hole in a bag, a lead too short) rather than the ending the child wants. (LA006-02-C)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // What happens next? Three story panels with no words, then a big fourth panel: the last page, with the story's\n  // pieces still where they started. The child taps each piece to move it through the places it could end up (the\n  // sandwich on the table, on the floor, eaten) and sets the page to what happens next.\n  // params.panels: three lists of glyphs. params.last: { scenery: glyphs, pieces: [{ k, name, states: [{ name, glyphs }],\n  // want }] }; a state may give hit: [x, y] and hr (panel units) to centre its tap circle on the piece's own glyph. A glyph is { e, x, y, s } (an emoji), { r: colour, x, y, w, h } (a block), { line: colour, x, y, x2, y2 },\n  // { crumbs: 1, x, y }, { puddle: colour, x, y, w } or { sack: 1, x, y, s, apples } (an open sack with a hole in its\n  // bottom and that many apples showing at its top), in a 200 by 150 panel. params.notes: what each panel shows.\n  // Nothing shows whether the page is right: the lesson's Check does that.\n  const panels = Array.isArray(params.panels) && params.panels.length === 3 ? params.panels : [[], [], []];\n  const last = params.last && typeof params.last === 'object' ? params.last : { scenery: [], pieces: [] };\n  const pieces = Array.isArray(last.pieces) ? last.pieces.filter(p => Array.isArray(p.states) && p.states.length) : [];\n  const notes = Array.isArray(params.notes) ? params.notes.map(String) : [];\n\n  const [state, setState] = useState(() => Object.fromEntries(pieces.map(p => [p.k, 0])));\n  const goalMet = pieces.every(p => p.states[state[p.k]].name === p.want);\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      story: notes.map((n, i) => `panel ${i + 1}: ${n}`).join('; ') || 'three panels',\n      lastPage: pieces.map(p => `${p.name}: ${p.states[state[p.k]].name}`).join('; '),\n    });\n  }, [state, goalMet]);\n\n  const tap = k => setState(S => { const p = pieces.find(x => x.k === k); return { ...S, [k]: (S[k] + 1) % p.states.length }; });\n\n  const W = 680, PW = 200, PH = 150, GAP = 20, TY = 16;\n  const px = i => (W - (3 * PW + 2 * GAP)) / 2 + i * (PW + GAP);\n  const K = 1.6, BX = (W - PW * K) / 2, BY = TY + PH + 22;\n  const H = BY + PH * K + 14;\n  const glyph = (g, i) => {\n    if (g.r) return <rect key={i} x={g.x} y={g.y} width={g.w} height={g.h} fill={g.r} />;\n    if (g.line) return <line key={i} x1={g.x} y1={g.y} x2={g.x2} y2={g.y2} stroke={g.line} strokeWidth=\"2.5\" />;\n    if (g.crumbs) return <g key={i}>{[[0, 0], [6, 3], [-5, 4], [2, -4]].map(([dx, dy], j) => <circle key={j} cx={g.x + dx} cy={g.y + dy} r=\"1.8\" fill=\"#d6a85c\" />)}</g>;\n    if (g.puddle) return <ellipse key={i} cx={g.x} cy={g.y} rx={(g.w || 30) / 2} ry=\"5\" fill={g.puddle} />;\n    if (g.sack) return <g key={i} transform={`translate(${g.x} ${g.y}) scale(${g.s || 1})`}>\n      {[[-8, -14], [8, -15], [0, -11]].slice(0, g.apples || 0).map(([dx, dy], j) => <text key={j} x={dx} y={dy} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"17\">🍎</text>)}\n      <path d=\"M-15 -9 Q-20 12 -11 17 L11 17 Q20 12 15 -9 Z\" fill=\"#c08a4e\" stroke=\"#7c4a1e\" strokeWidth=\"1.5\" />\n      <ellipse cx=\"0\" cy=\"-9\" rx=\"15\" ry=\"3.5\" fill={g.apples ? 'none' : '#5b3416'} stroke=\"#7c4a1e\" strokeWidth=\"1.5\" />\n      <path d=\"M-1 18.5 L0 13 L3 14.5 L5 11 L8 13.5 L11 11.5 L12.5 15 L11 18.5 Z\" fill=\"#0f172a\" />\n      <path d=\"M2 18.5 L3 15.5 L6 14.5 L9 16 L9.5 18.5 Z\" fill=\"#dc2626\" />\n      {[[0, 13, -2, 10], [5, 11, 5, 8], [11, 11.5, 13, 9]].map(([x1, y1, x2, y2], j) => <line key={'t' + j} x1={x1} y1={y1} x2={x2} y2={y2} stroke=\"#7c4a1e\" strokeWidth=\"1\" />)}\n    </g>;\n    return <text key={i} x={g.x} y={g.y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={22 * (g.s || 1)} transform={g.rot ? `rotate(${g.rot} ${g.x} ${g.y})` : undefined}>{g.e}</text>;\n  };\n  const frame = (x, y, k, dashed) => <g>\n    <rect x={x} y={y} width={PW * k} height={PH * k} rx=\"10\" fill=\"#e0f2fe\" stroke={dashed ? '#f8fafc' : '#94a3b8'} strokeWidth=\"2.5\" strokeDasharray={dashed ? '9 6' : '0'} />\n    <rect x={x + 1} y={y + PH * k * 0.78} width={PW * k - 2} height={PH * k * 0.22 - 1} fill=\"#a3e635\" opacity=\"0.5\" />\n  </g>;\n\n  return (\n    <Panel title=\"What Happens Next?\" caption=\"Tap a thing in the last picture to move it. Keep tapping to try each place.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {panels.map((gs, i) => <g key={i}>\n          {frame(px(i), TY, 1, false)}\n          <g transform={`translate(${px(i)} ${TY})`}>{gs.map(glyph)}</g>\n          <text x={px(i) + 12} y={TY + 18} fontSize=\"13\" fill=\"#334155\">{i + 1}</text>\n        </g>)}\n        {frame(BX, BY, K, true)}\n        <text x={BX + 14} y={BY + 22} fontSize=\"15\" fill=\"#334155\">4</text>\n        <g transform={`translate(${BX} ${BY}) scale(${K})`}>\n          {(last.scenery || []).map(glyph)}\n          {pieces.map(p => <g key={p.k}>{p.states[state[p.k]].glyphs.map(glyph)}</g>)}\n        </g>\n        {pieces.map(p => { const st = p.states[state[p.k]], g = st.glyphs[0], h = Array.isArray(st.hit) ? st.hit : [g.x, g.y];\n          return <circle key={'hit' + p.k} id={'piece-' + p.k} cx={BX + h[0] * K} cy={BY + h[1] * K} r={Math.max(24, (Number(st.hr) || 14) * K)} fill=\"transparent\" onClick={() => tap(p.k)} style={{ cursor: 'pointer' }} />; })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "panels": [
+     [
+      {
+       "e": "🚪",
+       "x": 22,
+       "y": 82,
+       "s": 2.4
+      },
+      {
+       "r": "#92400e",
+       "x": 110,
+       "y": 92,
+       "w": 76,
+       "h": 6
+      },
+      {
+       "r": "#78350f",
+       "x": 116,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "r": "#78350f",
+       "x": 175,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "e": "🧒",
+       "x": 76,
+       "y": 86,
+       "s": 2
+      },
+      {
+       "e": "🥪",
+       "x": 102,
+       "y": 96,
+       "s": 0.9
+      },
+      {
+       "e": "🐕",
+       "x": 170,
+       "y": 112,
+       "s": 1.3
+      }
+     ],
+     [
+      {
+       "e": "🚪",
+       "x": 22,
+       "y": 82,
+       "s": 2.4
+      },
+      {
+       "r": "#92400e",
+       "x": 110,
+       "y": 92,
+       "w": 76,
+       "h": 6
+      },
+      {
+       "r": "#78350f",
+       "x": 116,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "r": "#78350f",
+       "x": 175,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "e": "🥪",
+       "x": 145,
+       "y": 84,
+       "s": 0.9
+      },
+      {
+       "e": "🧒",
+       "x": 48,
+       "y": 86,
+       "s": 2
+      },
+      {
+       "e": "🐕",
+       "x": 170,
+       "y": 112,
+       "s": 1.3
+      },
+      {
+       "e": "👀",
+       "x": 174,
+       "y": 94,
+       "s": 0.7
+      }
+     ],
+     [
+      {
+       "e": "🚪",
+       "x": 22,
+       "y": 82,
+       "s": 2.4
+      },
+      {
+       "r": "#92400e",
+       "x": 110,
+       "y": 92,
+       "w": 76,
+       "h": 6
+      },
+      {
+       "r": "#78350f",
+       "x": 116,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "r": "#78350f",
+       "x": 175,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "e": "🥪",
+       "x": 145,
+       "y": 84,
+       "s": 0.9
+      },
+      {
+       "e": "🐕",
+       "x": 168,
+       "y": 102,
+       "s": 1.3,
+       "rot": -25
+      },
+      {
+       "e": "👀",
+       "x": 172,
+       "y": 84,
+       "s": 0.7
+      }
+     ]
+    ],
+    "last": {
+     "scenery": [
+      {
+       "e": "🚪",
+       "x": 22,
+       "y": 82,
+       "s": 2.4
+      },
+      {
+       "r": "#92400e",
+       "x": 110,
+       "y": 92,
+       "w": 76,
+       "h": 6
+      },
+      {
+       "r": "#78350f",
+       "x": 116,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "r": "#78350f",
+       "x": 175,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      }
+     ],
+     "pieces": [
+      {
+       "k": "sandwich",
+       "name": "sandwich",
+       "states": [
+        {
+         "name": "in the boy's hand",
+         "glyphs": [
+          {
+           "e": "🧒",
+           "x": 76,
+           "y": 86,
+           "s": 2
+          },
+          {
+           "e": "🥪",
+           "x": 102,
+           "y": 96,
+           "s": 0.9
+          },
+          {
+           "e": "🐕",
+           "x": 170,
+           "y": 112,
+           "s": 1.3
+          }
+         ],
+         "hit": [
+          102,
+          96
+         ]
+        },
+        {
+         "name": "on the table",
+         "glyphs": [
+          {
+           "e": "🥪",
+           "x": 145,
+           "y": 84,
+           "s": 0.9
+          },
+          {
+           "e": "🐕",
+           "x": 170,
+           "y": 112,
+           "s": 1.3
+          }
+         ],
+         "hit": [
+          145,
+          84
+         ]
+        },
+        {
+         "name": "on the floor",
+         "glyphs": [
+          {
+           "e": "🥪",
+           "x": 100,
+           "y": 128,
+           "s": 0.9
+          },
+          {
+           "e": "🐕",
+           "x": 170,
+           "y": 112,
+           "s": 1.3
+          }
+         ],
+         "hit": [
+          100,
+          128
+         ]
+        },
+        {
+         "name": "eaten by the boy",
+         "glyphs": [
+          {
+           "crumbs": 1,
+           "x": 145,
+           "y": 88
+          },
+          {
+           "e": "🧒",
+           "x": 128,
+           "y": 84,
+           "s": 2
+          },
+          {
+           "e": "🐕",
+           "x": 170,
+           "y": 112,
+           "s": 1.3
+          }
+         ],
+         "hit": [
+          140,
+          88
+         ],
+         "hr": 16
+        },
+        {
+         "name": "eaten by the dog",
+         "glyphs": [
+          {
+           "crumbs": 1,
+           "x": 140,
+           "y": 89
+          },
+          {
+           "e": "🐕",
+           "x": 162,
+           "y": 100,
+           "s": 1.3,
+           "rot": -25
+          },
+          {
+           "crumbs": 1,
+           "x": 152,
+           "y": 110
+          }
+         ],
+         "hit": [
+          150,
+          95
+         ],
+         "hr": 16
+        }
+       ],
+       "want": "eaten by the dog"
+      }
+     ]
+    },
+    "notes": [
+     "a boy holds a sandwich by a low table; a dog sits by the table",
+     "the sandwich is on the table; the boy walks to the door; the dog looks up at the sandwich",
+     "the boy is gone; the dog puts its front paws up at the table, looking at the sandwich"
+    ]
+   },
+   "ask": "Look at the story. Set the last picture to show what happens next.",
+   "goal": "In the last picture the dog has eaten the sandwich.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    },
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    },
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    },
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    },
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    },
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    }
+   ],
+   "scene": {
+    "story": "panel 1: a boy holds a sandwich by a low table; a dog sits by the table; panel 2: the sandwich is on the table; the boy walks to the door; the dog looks up at the sandwich; panel 3: the boy is gone; the dog puts its front paws up at the table, looking at the sandwich",
+    "lastPage": "sandwich: in the boy's hand"
+   },
+   "proofScene": {
+    "story": "panel 1: a boy holds a sandwich by a low table; a dog sits by the table; panel 2: the sandwich is on the table; the boy walks to the door; the dog looks up at the sandwich; panel 3: the boy is gone; the dog puts its front paws up at the table, looking at the sandwich",
+    "lastPage": "sandwich: eaten by the dog"
+   },
+   "missScene": {
+    "story": "panel 1: a boy holds a sandwich by a low table; a dog sits by the table; panel 2: the sandwich is on the table; the boy walks to the door; the dog looks up at the sandwich; panel 3: the boy is gone; the dog puts its front paws up at the table, looking at the sandwich",
+    "lastPage": "sandwich: eaten by the boy"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.45,
+    "reasons": [
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "panels": [
+     [
+      {
+       "e": "🚪",
+       "x": 22,
+       "y": 82,
+       "s": 2.4
+      },
+      {
+       "r": "#92400e",
+       "x": 110,
+       "y": 92,
+       "w": 76,
+       "h": 6
+      },
+      {
+       "r": "#78350f",
+       "x": 116,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "r": "#78350f",
+       "x": 175,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "e": "🧒",
+       "x": 76,
+       "y": 86,
+       "s": 2
+      },
+      {
+       "e": "🥪",
+       "x": 102,
+       "y": 96,
+       "s": 0.9
+      },
+      {
+       "e": "🐕",
+       "x": 170,
+       "y": 112,
+       "s": 1.3
+      },
+      {
+       "e": "⚽",
+       "x": 26,
+       "y": 128,
+       "s": 0.8
+      }
+     ],
+     [
+      {
+       "e": "🚪",
+       "x": 22,
+       "y": 82,
+       "s": 2.4
+      },
+      {
+       "r": "#92400e",
+       "x": 110,
+       "y": 92,
+       "w": 76,
+       "h": 6
+      },
+      {
+       "r": "#78350f",
+       "x": 116,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "r": "#78350f",
+       "x": 175,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "e": "🥪",
+       "x": 145,
+       "y": 84,
+       "s": 0.9
+      },
+      {
+       "e": "🧒",
+       "x": 48,
+       "y": 86,
+       "s": 2
+      },
+      {
+       "e": "🐕",
+       "x": 170,
+       "y": 112,
+       "s": 1.3
+      },
+      {
+       "e": "👀",
+       "x": 174,
+       "y": 94,
+       "s": 0.7
+      },
+      {
+       "e": "⚽",
+       "x": 26,
+       "y": 128,
+       "s": 0.8
+      }
+     ],
+     [
+      {
+       "e": "🚪",
+       "x": 22,
+       "y": 82,
+       "s": 2.4
+      },
+      {
+       "r": "#92400e",
+       "x": 110,
+       "y": 92,
+       "w": 76,
+       "h": 6
+      },
+      {
+       "r": "#78350f",
+       "x": 116,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "r": "#78350f",
+       "x": 175,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "e": "🥪",
+       "x": 145,
+       "y": 84,
+       "s": 0.9
+      },
+      {
+       "e": "🐕",
+       "x": 168,
+       "y": 102,
+       "s": 1.3,
+       "rot": -25
+      },
+      {
+       "e": "👀",
+       "x": 172,
+       "y": 84,
+       "s": 0.7
+      },
+      {
+       "e": "⚽",
+       "x": 26,
+       "y": 128,
+       "s": 0.8
+      }
+     ]
+    ],
+    "last": {
+     "scenery": [
+      {
+       "e": "🚪",
+       "x": 22,
+       "y": 82,
+       "s": 2.4
+      },
+      {
+       "r": "#92400e",
+       "x": 110,
+       "y": 92,
+       "w": 76,
+       "h": 6
+      },
+      {
+       "r": "#78350f",
+       "x": 116,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "r": "#78350f",
+       "x": 175,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      }
+     ],
+     "pieces": [
+      {
+       "k": "sandwich",
+       "name": "sandwich",
+       "states": [
+        {
+         "name": "in the boy's hand",
+         "glyphs": [
+          {
+           "e": "🧒",
+           "x": 76,
+           "y": 86,
+           "s": 2
+          },
+          {
+           "e": "🥪",
+           "x": 102,
+           "y": 96,
+           "s": 0.9
+          },
+          {
+           "e": "🐕",
+           "x": 170,
+           "y": 112,
+           "s": 1.3
+          }
+         ],
+         "hit": [
+          102,
+          96
+         ]
+        },
+        {
+         "name": "on the table",
+         "glyphs": [
+          {
+           "e": "🥪",
+           "x": 145,
+           "y": 84,
+           "s": 0.9
+          },
+          {
+           "e": "🐕",
+           "x": 170,
+           "y": 112,
+           "s": 1.3
+          }
+         ],
+         "hit": [
+          145,
+          84
+         ]
+        },
+        {
+         "name": "on the floor",
+         "glyphs": [
+          {
+           "e": "🥪",
+           "x": 100,
+           "y": 128,
+           "s": 0.9
+          },
+          {
+           "e": "🐕",
+           "x": 170,
+           "y": 112,
+           "s": 1.3
+          }
+         ],
+         "hit": [
+          100,
+          128
+         ]
+        },
+        {
+         "name": "eaten by the boy",
+         "glyphs": [
+          {
+           "crumbs": 1,
+           "x": 145,
+           "y": 88
+          },
+          {
+           "e": "🧒",
+           "x": 128,
+           "y": 84,
+           "s": 2
+          },
+          {
+           "e": "🐕",
+           "x": 170,
+           "y": 112,
+           "s": 1.3
+          }
+         ],
+         "hit": [
+          140,
+          88
+         ],
+         "hr": 16
+        },
+        {
+         "name": "eaten by the dog",
+         "glyphs": [
+          {
+           "crumbs": 1,
+           "x": 140,
+           "y": 89
+          },
+          {
+           "e": "🐕",
+           "x": 162,
+           "y": 100,
+           "s": 1.3,
+           "rot": -25
+          },
+          {
+           "crumbs": 1,
+           "x": 152,
+           "y": 110
+          }
+         ],
+         "hit": [
+          150,
+          95
+         ],
+         "hr": 16
+        }
+       ],
+       "want": "eaten by the dog"
+      },
+      {
+       "k": "ball",
+       "name": "ball",
+       "states": [
+        {
+         "name": "in the corner",
+         "glyphs": [
+          {
+           "e": "⚽",
+           "x": 26,
+           "y": 128,
+           "s": 0.8
+          }
+         ],
+         "hit": [
+          26,
+          128
+         ],
+         "hr": 12
+        },
+        {
+         "name": "in the middle of the floor",
+         "glyphs": [
+          {
+           "e": "⚽",
+           "x": 62,
+           "y": 136,
+           "s": 0.8
+          }
+         ],
+         "hit": [
+          62,
+          136
+         ],
+         "hr": 12
+        },
+        {
+         "name": "by the dog",
+         "glyphs": [
+          {
+           "e": "⚽",
+           "x": 146,
+           "y": 136,
+           "s": 0.8
+          }
+         ],
+         "hit": [
+          146,
+          136
+         ],
+         "hr": 12
+        }
+       ],
+       "want": "in the corner"
+      }
+     ]
+    },
+    "notes": [
+     "a boy holds a sandwich by a low table; a dog sits by the table; a ball lies in the corner",
+     "the sandwich is on the table; the boy walks to the door; the dog looks up at the sandwich; the ball is still in the corner",
+     "the boy is gone; the dog puts its front paws up at the table; the ball is still in the corner"
+    ]
+   },
+   "ask": "Set the last picture to show what happens next. Only move what the story changes.",
+   "goal": "The dog has eaten the sandwich; the ball is still in the corner.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    },
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    },
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    },
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    },
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    },
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    },
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    },
+    {
+     "do": "click",
+     "target": "#piece-ball"
+    }
+   ],
+   "scene": {
+    "story": "panel 1: a boy holds a sandwich by a low table; a dog sits by the table; a ball lies in the corner; panel 2: the sandwich is on the table; the boy walks to the door; the dog looks up at the sandwich; the ball is still in the corner; panel 3: the boy is gone; the dog puts its front paws up at the table; the ball is still in the corner",
+    "lastPage": "sandwich: in the boy's hand; ball: in the corner"
+   },
+   "proofScene": {
+    "story": "panel 1: a boy holds a sandwich by a low table; a dog sits by the table; a ball lies in the corner; panel 2: the sandwich is on the table; the boy walks to the door; the dog looks up at the sandwich; the ball is still in the corner; panel 3: the boy is gone; the dog puts its front paws up at the table; the ball is still in the corner",
+    "lastPage": "sandwich: eaten by the dog; ball: in the corner"
+   },
+   "missScene": {
+    "story": "panel 1: a boy holds a sandwich by a low table; a dog sits by the table; a ball lies in the corner; panel 2: the sandwich is on the table; the boy walks to the door; the dog looks up at the sandwich; the ball is still in the corner; panel 3: the boy is gone; the dog puts its front paws up at the table; the ball is still in the corner",
+    "lastPage": "sandwich: eaten by the dog; ball: in the middle of the floor"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.45,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "panels": [
+     [
+      {
+       "e": "🏠",
+       "x": 176,
+       "y": 90,
+       "s": 2.2
+      },
+      {
+       "e": "👧",
+       "x": 34,
+       "y": 94,
+       "s": 2
+      },
+      {
+       "sack": 1,
+       "x": 58,
+       "y": 100,
+       "apples": 3
+      },
+      {
+       "e": "🍎",
+       "x": 69,
+       "y": 125,
+       "s": 0.7
+      }
+     ],
+     [
+      {
+       "e": "🏠",
+       "x": 176,
+       "y": 90,
+       "s": 2.2
+      },
+      {
+       "e": "🍎",
+       "x": 61,
+       "y": 138,
+       "s": 0.7
+      },
+      {
+       "e": "👧",
+       "x": 84,
+       "y": 94,
+       "s": 2
+      },
+      {
+       "sack": 1,
+       "x": 108,
+       "y": 100,
+       "apples": 3
+      },
+      {
+       "e": "🍎",
+       "x": 119,
+       "y": 125,
+       "s": 0.7
+      }
+     ],
+     [
+      {
+       "e": "🏠",
+       "x": 176,
+       "y": 90,
+       "s": 2.2
+      },
+      {
+       "e": "🍎",
+       "x": 61,
+       "y": 138,
+       "s": 0.7
+      },
+      {
+       "e": "🍎",
+       "x": 111,
+       "y": 138,
+       "s": 0.7
+      },
+      {
+       "e": "👧",
+       "x": 114,
+       "y": 94,
+       "s": 2
+      },
+      {
+       "sack": 1,
+       "x": 138,
+       "y": 100,
+       "apples": 3
+      },
+      {
+       "e": "🍎",
+       "x": 149,
+       "y": 125,
+       "s": 0.7
+      }
+     ]
+    ],
+    "last": {
+     "scenery": [
+      {
+       "e": "🏠",
+       "x": 176,
+       "y": 90,
+       "s": 2.2
+      },
+      {
+       "e": "👧",
+       "x": 114,
+       "y": 94,
+       "s": 2
+      }
+     ],
+     "pieces": [
+      {
+       "k": "apples",
+       "name": "apples",
+       "states": [
+        {
+         "name": "in the bag",
+         "glyphs": [
+          {
+           "sack": 1,
+           "x": 138,
+           "y": 100,
+           "apples": 3
+          }
+         ],
+         "hit": [
+          138,
+          94
+         ],
+         "hr": 18
+        },
+        {
+         "name": "in the house",
+         "glyphs": [
+          {
+           "sack": 1,
+           "x": 138,
+           "y": 100
+          },
+          {
+           "e": "🍎",
+           "x": 162,
+           "y": 126,
+           "s": 0.7
+          },
+          {
+           "e": "🍎",
+           "x": 174,
+           "y": 129,
+           "s": 0.7
+          },
+          {
+           "e": "🍎",
+           "x": 186,
+           "y": 126,
+           "s": 0.7
+          }
+         ],
+         "hit": [
+          174,
+          127
+         ],
+         "hr": 18
+        },
+        {
+         "name": "along the path",
+         "glyphs": [
+          {
+           "sack": 1,
+           "x": 138,
+           "y": 100
+          },
+          {
+           "e": "🍎",
+           "x": 36,
+           "y": 132,
+           "s": 0.75
+          },
+          {
+           "e": "🍎",
+           "x": 70,
+           "y": 136,
+           "s": 0.75
+          },
+          {
+           "e": "🍎",
+           "x": 104,
+           "y": 132,
+           "s": 0.75
+          }
+         ],
+         "hit": [
+          70,
+          134
+         ],
+         "hr": 26
+        }
+       ],
+       "want": "along the path"
+      }
+     ]
+    },
+    "notes": [
+     "a girl walks along a path with a sack of apples; the sack has a hole in its bottom and an apple is falling out of it",
+     "the girl walks on; another apple falls out of the hole; the first apple lies on the path behind her",
+     "the girl reaches her house; another apple falls out; two apples lie on the path behind her"
+    ]
+   },
+   "ask": "Look at the whole story. Set the last picture to show where the apples are.",
+   "goal": "The apples are along the path.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#piece-apples"
+    },
+    {
+     "do": "click",
+     "target": "#piece-apples"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#piece-apples"
+    }
+   ],
+   "scene": {
+    "story": "panel 1: a girl walks along a path with a sack of apples; the sack has a hole in its bottom and an apple is falling out of it; panel 2: the girl walks on; another apple falls out of the hole; the first apple lies on the path behind her; panel 3: the girl reaches her house; another apple falls out; two apples lie on the path behind her",
+    "lastPage": "apples: in the bag"
+   },
+   "proofScene": {
+    "story": "panel 1: a girl walks along a path with a sack of apples; the sack has a hole in its bottom and an apple is falling out of it; panel 2: the girl walks on; another apple falls out of the hole; the first apple lies on the path behind her; panel 3: the girl reaches her house; another apple falls out; two apples lie on the path behind her",
+    "lastPage": "apples: along the path"
+   },
+   "missScene": {
+    "story": "panel 1: a girl walks along a path with a sack of apples; the sack has a hole in its bottom and an apple is falling out of it; panel 2: the girl walks on; another apple falls out of the hole; the first apple lies on the path behind her; panel 3: the girl reaches her house; another apple falls out; two apples lie on the path behind her",
+    "lastPage": "apples: in the house"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.35,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "panels": [
+     [
+      {
+       "e": "☀️",
+       "x": 186,
+       "y": 18,
+       "s": 1.1
+      },
+      {
+       "r": "#92400e",
+       "x": 40,
+       "y": 96,
+       "w": 80,
+       "h": 6
+      },
+      {
+       "r": "#78350f",
+       "x": 46,
+       "y": 102,
+       "w": 5,
+       "h": 18
+      },
+      {
+       "r": "#78350f",
+       "x": 109,
+       "y": 102,
+       "w": 5,
+       "h": 18
+      },
+      {
+       "e": "🍦",
+       "x": 80,
+       "y": 86,
+       "s": 1
+      },
+      {
+       "e": "🧒",
+       "x": 130,
+       "y": 86,
+       "s": 2
+      }
+     ],
+     [
+      {
+       "e": "☀️",
+       "x": 186,
+       "y": 18,
+       "s": 1.1
+      },
+      {
+       "r": "#92400e",
+       "x": 40,
+       "y": 96,
+       "w": 80,
+       "h": 6
+      },
+      {
+       "r": "#78350f",
+       "x": 46,
+       "y": 102,
+       "w": 5,
+       "h": 18
+      },
+      {
+       "r": "#78350f",
+       "x": 109,
+       "y": 102,
+       "w": 5,
+       "h": 18
+      },
+      {
+       "e": "🍦",
+       "x": 80,
+       "y": 86,
+       "s": 1
+      },
+      {
+       "line": "#475569",
+       "x": 142,
+       "y": 30,
+       "x2": 142,
+       "y2": 96
+      },
+      {
+       "line": "#475569",
+       "x": 154,
+       "y": 30,
+       "x2": 154,
+       "y2": 96
+      },
+      {
+       "r": "#334155",
+       "x": 136,
+       "y": 96,
+       "w": 24,
+       "h": 4
+      },
+      {
+       "e": "🧒",
+       "x": 148,
+       "y": 86,
+       "s": 1.5
+      }
+     ],
+     [
+      {
+       "e": "☀️",
+       "x": 184,
+       "y": 14,
+       "s": 1.3
+      },
+      {
+       "r": "#92400e",
+       "x": 40,
+       "y": 96,
+       "w": 80,
+       "h": 6
+      },
+      {
+       "r": "#78350f",
+       "x": 46,
+       "y": 102,
+       "w": 5,
+       "h": 18
+      },
+      {
+       "r": "#78350f",
+       "x": 109,
+       "y": 102,
+       "w": 5,
+       "h": 18
+      },
+      {
+       "e": "🍦",
+       "x": 80,
+       "y": 86,
+       "s": 1
+      },
+      {
+       "line": "#475569",
+       "x": 142,
+       "y": 30,
+       "x2": 142,
+       "y2": 96
+      },
+      {
+       "line": "#475569",
+       "x": 154,
+       "y": 30,
+       "x2": 154,
+       "y2": 96
+      },
+      {
+       "r": "#334155",
+       "x": 136,
+       "y": 96,
+       "w": 24,
+       "h": 4
+      },
+      {
+       "e": "🧒",
+       "x": 134,
+       "y": 80,
+       "s": 1.5,
+       "rot": -20
+      },
+      {
+       "puddle": "#fde68a",
+       "x": 87,
+       "y": 95,
+       "w": 9
+      }
+     ]
+    ],
+    "last": {
+     "scenery": [
+      {
+       "e": "☀️",
+       "x": 184,
+       "y": 14,
+       "s": 1.3
+      },
+      {
+       "r": "#92400e",
+       "x": 40,
+       "y": 96,
+       "w": 80,
+       "h": 6
+      },
+      {
+       "r": "#78350f",
+       "x": 46,
+       "y": 102,
+       "w": 5,
+       "h": 18
+      },
+      {
+       "r": "#78350f",
+       "x": 109,
+       "y": 102,
+       "w": 5,
+       "h": 18
+      },
+      {
+       "line": "#475569",
+       "x": 142,
+       "y": 30,
+       "x2": 142,
+       "y2": 96
+      },
+      {
+       "line": "#475569",
+       "x": 154,
+       "y": 30,
+       "x2": 154,
+       "y2": 96
+      },
+      {
+       "r": "#334155",
+       "x": 136,
+       "y": 96,
+       "w": 24,
+       "h": 4
+      },
+      {
+       "e": "🧒",
+       "x": 134,
+       "y": 80,
+       "s": 1.5,
+       "rot": -20
+      }
+     ],
+     "pieces": [
+      {
+       "k": "icecream",
+       "name": "ice cream",
+       "states": [
+        {
+         "name": "on the bench, as it was",
+         "glyphs": [
+          {
+           "e": "🍦",
+           "x": 80,
+           "y": 86,
+           "s": 1
+          }
+         ],
+         "hit": [
+          80,
+          86
+         ],
+         "hr": 16
+        },
+        {
+         "name": "eaten by a bird",
+         "glyphs": [
+          {
+           "e": "🐦",
+           "x": 80,
+           "y": 84,
+           "s": 1.1
+          },
+          {
+           "crumbs": 1,
+           "x": 70,
+           "y": 92
+          }
+         ],
+         "hit": [
+          80,
+          86
+         ],
+         "hr": 16
+        },
+        {
+         "name": "melted into a puddle",
+         "glyphs": [
+          {
+           "puddle": "#fde68a",
+           "x": 80,
+           "y": 97,
+           "w": 40
+          },
+          {
+           "e": "🍦",
+           "x": 92,
+           "y": 93,
+           "s": 0.6,
+           "rot": 100
+          },
+          {
+           "puddle": "#fde68a",
+           "x": 72,
+           "y": 122,
+           "w": 22
+          }
+         ],
+         "hit": [
+          80,
+          95
+         ],
+         "hr": 16
+        }
+       ],
+       "want": "melted into a puddle"
+      }
+     ]
+    },
+    "notes": [
+     "a child puts an ice cream on a bench in the sun",
+     "the child plays on the swing; the ice cream sits on the bench in the sun",
+     "the child is still swinging; the sun is higher; a drop of ice cream has dripped onto the bench"
+    ]
+   },
+   "ask": "What happens to the ice cream? Set the last picture.",
+   "goal": "The ice cream has melted into a puddle.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#piece-icecream"
+    },
+    {
+     "do": "click",
+     "target": "#piece-icecream"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#piece-icecream"
+    },
+    {
+     "do": "click",
+     "target": "#piece-icecream"
+    },
+    {
+     "do": "click",
+     "target": "#piece-icecream"
+    }
+   ],
+   "scene": {
+    "story": "panel 1: a child puts an ice cream on a bench in the sun; panel 2: the child plays on the swing; the ice cream sits on the bench in the sun; panel 3: the child is still swinging; the sun is higher; a drop of ice cream has dripped onto the bench",
+    "lastPage": "ice cream: on the bench, as it was"
+   },
+   "proofScene": {
+    "story": "panel 1: a child puts an ice cream on a bench in the sun; panel 2: the child plays on the swing; the ice cream sits on the bench in the sun; panel 3: the child is still swinging; the sun is higher; a drop of ice cream has dripped onto the bench",
+    "lastPage": "ice cream: melted into a puddle"
+   },
+   "missScene": {
+    "story": "panel 1: a child puts an ice cream on a bench in the sun; panel 2: the child plays on the swing; the ice cream sits on the bench in the sun; panel 3: the child is still swinging; the sun is higher; a drop of ice cream has dripped onto the bench",
+    "lastPage": "ice cream: on the bench, as it was"
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.95,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "panels": [
+     [
+      {
+       "r": "#57534e",
+       "x": 18,
+       "y": 66,
+       "w": 6,
+       "h": 56
+      },
+      {
+       "line": "#dc2626",
+       "x": 21,
+       "y": 72,
+       "x2": 48,
+       "y2": 108
+      },
+      {
+       "r": "#92400e",
+       "x": 110,
+       "y": 92,
+       "w": 76,
+       "h": 6
+      },
+      {
+       "r": "#78350f",
+       "x": 116,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "r": "#78350f",
+       "x": 175,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "e": "🧒",
+       "x": 92,
+       "y": 86,
+       "s": 2
+      },
+      {
+       "e": "🥪",
+       "x": 118,
+       "y": 96,
+       "s": 0.9
+      },
+      {
+       "e": "🐕",
+       "x": 56,
+       "y": 112,
+       "s": 1.3
+      }
+     ],
+     [
+      {
+       "r": "#57534e",
+       "x": 18,
+       "y": 66,
+       "w": 6,
+       "h": 56
+      },
+      {
+       "line": "#dc2626",
+       "x": 21,
+       "y": 72,
+       "x2": 48,
+       "y2": 108
+      },
+      {
+       "r": "#92400e",
+       "x": 110,
+       "y": 92,
+       "w": 76,
+       "h": 6
+      },
+      {
+       "r": "#78350f",
+       "x": 116,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "r": "#78350f",
+       "x": 175,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "e": "🥪",
+       "x": 145,
+       "y": 84,
+       "s": 0.9
+      },
+      {
+       "e": "🧒",
+       "x": 192,
+       "y": 86,
+       "s": 1.6
+      },
+      {
+       "e": "🐕",
+       "x": 56,
+       "y": 112,
+       "s": 1.3
+      },
+      {
+       "e": "👀",
+       "x": 60,
+       "y": 94,
+       "s": 0.7
+      }
+     ],
+     [
+      {
+       "r": "#57534e",
+       "x": 18,
+       "y": 66,
+       "w": 6,
+       "h": 56
+      },
+      {
+       "line": "#dc2626",
+       "x": 21,
+       "y": 72,
+       "x2": 58,
+       "y2": 104
+      },
+      {
+       "r": "#92400e",
+       "x": 110,
+       "y": 92,
+       "w": 76,
+       "h": 6
+      },
+      {
+       "r": "#78350f",
+       "x": 116,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "r": "#78350f",
+       "x": 175,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "e": "🥪",
+       "x": 145,
+       "y": 84,
+       "s": 0.9
+      },
+      {
+       "e": "🐕",
+       "x": 66,
+       "y": 108,
+       "s": 1.3,
+       "rot": -25
+      },
+      {
+       "e": "👀",
+       "x": 70,
+       "y": 90,
+       "s": 0.7
+      }
+     ]
+    ],
+    "last": {
+     "scenery": [
+      {
+       "r": "#57534e",
+       "x": 18,
+       "y": 66,
+       "w": 6,
+       "h": 56
+      },
+      {
+       "r": "#92400e",
+       "x": 110,
+       "y": 92,
+       "w": 76,
+       "h": 6
+      },
+      {
+       "r": "#78350f",
+       "x": 116,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      },
+      {
+       "r": "#78350f",
+       "x": 175,
+       "y": 98,
+       "w": 5,
+       "h": 22
+      }
+     ],
+     "pieces": [
+      {
+       "k": "sandwich",
+       "name": "sandwich",
+       "states": [
+        {
+         "name": "on the floor",
+         "glyphs": [
+          {
+           "e": "🥪",
+           "x": 140,
+           "y": 130,
+           "s": 0.9
+          },
+          {
+           "line": "#dc2626",
+           "x": 21,
+           "y": 72,
+           "x2": 58,
+           "y2": 104
+          },
+          {
+           "e": "🐕",
+           "x": 66,
+           "y": 108,
+           "s": 1.3,
+           "rot": -25
+          }
+         ],
+         "hit": [
+          140,
+          130
+         ]
+        },
+        {
+         "name": "eaten by the dog",
+         "glyphs": [
+          {
+           "crumbs": 1,
+           "x": 140,
+           "y": 89
+          },
+          {
+           "line": "#dc2626",
+           "x": 21,
+           "y": 72,
+           "x2": 150,
+           "y2": 98
+          },
+          {
+           "e": "🐕",
+           "x": 162,
+           "y": 100,
+           "s": 1.3,
+           "rot": -25
+          },
+          {
+           "crumbs": 1,
+           "x": 152,
+           "y": 110
+          }
+         ],
+         "hit": [
+          150,
+          95
+         ],
+         "hr": 16
+        },
+        {
+         "name": "on the table",
+         "glyphs": [
+          {
+           "e": "🥪",
+           "x": 145,
+           "y": 84,
+           "s": 0.9
+          },
+          {
+           "line": "#dc2626",
+           "x": 21,
+           "y": 72,
+           "x2": 58,
+           "y2": 104
+          },
+          {
+           "e": "🐕",
+           "x": 66,
+           "y": 108,
+           "s": 1.3,
+           "rot": -25
+          }
+         ],
+         "hit": [
+          145,
+          84
+         ]
+        }
+       ],
+       "want": "on the table"
+      }
+     ]
+    },
+    "notes": [
+     "a boy holds a sandwich by a table; a dog is tied to a post with a short lead",
+     "the sandwich is on the table; the boy goes out; the dog looks at the sandwich",
+     "the dog pulls on its short lead toward the table, looking at the sandwich"
+    ]
+   },
+   "ask": "Look closely at the story. Set the last picture to show what happens next.",
+   "goal": "The sandwich is still on the table.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    },
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#piece-sandwich"
+    }
+   ],
+   "scene": {
+    "story": "panel 1: a boy holds a sandwich by a table; a dog is tied to a post with a short lead; panel 2: the sandwich is on the table; the boy goes out; the dog looks at the sandwich; panel 3: the dog pulls on its short lead toward the table, looking at the sandwich",
+    "lastPage": "sandwich: on the floor"
+   },
+   "proofScene": {
+    "story": "panel 1: a boy holds a sandwich by a table; a dog is tied to a post with a short lead; panel 2: the sandwich is on the table; the boy goes out; the dog looks at the sandwich; panel 3: the dog pulls on its short lead toward the table, looking at the sandwich",
+    "lastPage": "sandwich: on the table"
+   },
+   "missScene": {
+    "story": "panel 1: a boy holds a sandwich by a table; a dog is tied to a post with a short lead; panel 2: the sandwich is on the table; the boy goes out; the dog looks at the sandwich; panel 3: the dog pulls on its short lead toward the table, looking at the sandwich",
+    "lastPage": "sandwich: eaten by the dog"
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.35,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  }
+ ]
+}

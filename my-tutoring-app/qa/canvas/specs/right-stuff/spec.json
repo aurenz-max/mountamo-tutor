@@ -1,0 +1,106 @@
+{
+  "id": "right-stuff",
+  "title": "Materials Workshop",
+  "request": {
+    "topic": "Materials are chosen for what they can do",
+    "grade": "kindergarten",
+    "objective": "Test squares of paper, cloth, plastic, wood and metal (does water get through, does it bend, does it hold a weight) and choose the material for a thing by what it must do: a rain hat that keeps water out, a shelf that holds weight, a lid strap that bends and does not tear. (Kindergarten SCI001-02 Matter and Its Properties; SCI004-02 Tools and Technology)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-science-K-1.json entry right-stuff",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "Each material is a textured square (lined paper, pink weave, shiny blue plastic, wood grain, brushed metal) with its name under it, so a child who cannot read tells them apart by look.",
+    "A test shows what happens to the material (water drips through into the cup or runs off the sides; it bends under the finger or stays straight; the weight sits on it flat, pulls it into a dip, or tears it and falls through), never a tick or a word for good. A made thing is drawn in its material only: a paper shelf is not drawn sagging, so making something is never a free test.",
+    "The goal is the build: every thing to make is made of a material whose table entry meets every need of that thing. Testing is never required, so a child sure of a material can make the thing and Check.",
+    "Squares go back to the tray after every drop, so one material can be tested at several stations and used for several things (the metal-for-everything miss stays possible).",
+    "Ladder step 2 is adapted: the shelf needs one property (holds a weight flat), and the new step is choosing the useful test, since the dripper is there too and says nothing about a shelf. Bending and holding are one test for a shelf on this bridge, so 'not bend' needs no second station.",
+    "Ladder step 4 is cut from three things and four tests to two things (rain hat and lid strap) and two tests, so a K child is not asked for six drags of planning; with two tests the child must use what earlier problems showed. A spent test count dims the stations and they take no more squares.",
+    "Problem 5 starts with the toy boat already made of paper; the tray has paper too, so leaving it is possible and the child swaps it.",
+    "Problems 1, 2, 3 and 5 have one right material in the tray, so the child can also say it (choices are the tray's names, said in the ask); problem 4 has two things to make and is shown only."
+  ],
+  "problems": [
+    {
+      "params": { "tray": ["paper", "cloth", "plastic"], "stations": ["drip"], "items": ["hat"],
+        "misrules": [{ "says": "cloth", "because": "a soft hat is a good hat" }, { "says": "paper", "because": "any hat shape keeps rain off" }] },
+      "ask": "Test the squares with water. Make the rain hat from paper, cloth or plastic.",
+      "goal": "The rain hat is made of plastic, which keeps the water out (it runs off the sides); paper and cloth let it drip through.",
+      "demand": { "support": "shown", "case": "familiar" },
+      "proof": [
+        { "do": "drag", "target": "#tile-paper", "to": "#station-drip", "shot": "paper-tested" },
+        { "do": "drag", "target": "#tile-plastic", "to": "#station-drip", "shot": "tested" },
+        { "do": "drag", "target": "#tile-plastic", "to": "#item-hat" }
+      ],
+      "miss": [{ "do": "drag", "target": "#tile-cloth", "to": "#item-hat" }],
+      "missIs": "Makes the hat from cloth: hats are soft, so the soft square must be right, without testing it with water."
+    },
+    {
+      "params": { "tray": ["paper", "plastic", "wood"], "stations": ["drip", "load"], "items": ["shelf"],
+        "misrules": [{ "says": "plastic", "because": "what keeps water out is strong" }, { "says": "paper", "because": "any flat thing can be a shelf" }] },
+      "ask": "A shelf holds heavy things. Make the shelf from paper, plastic or wood.",
+      "goal": "The shelf is made of wood, which holds the weight flat; plastic sags into a dip and paper tears. The water test says nothing about a shelf.",
+      "demand": { "support": "shown", "case": "varied" },
+      "proof": [
+        { "do": "drag", "target": "#tile-paper", "to": "#station-load", "shot": "paper-tested" },
+        { "do": "drag", "target": "#tile-wood", "to": "#station-load", "shot": "tested" },
+        { "do": "drag", "target": "#tile-wood", "to": "#item-shelf" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#tile-plastic", "to": "#station-drip" },
+        { "do": "drag", "target": "#tile-plastic", "to": "#item-shelf" }
+      ],
+      "missIs": "Uses the water test for the shelf: plastic kept the water out, so it is picked, though it sags under a weight."
+    },
+    {
+      "params": { "tray": ["paper", "cloth", "wood", "metal"], "stations": ["drip", "bend", "load"], "items": ["strap"],
+        "misrules": [{ "says": "paper", "because": "it bends, so it works" }, { "says": "metal", "because": "the strongest is always best" }] },
+      "ask": "Make a strap for the lid. It must bend and not tear. Paper, cloth, wood or metal?",
+      "goal": "The strap is made of cloth: it bends under the finger and does not tear under the weight. Paper bends but tears; wood and metal do not bend.",
+      "demand": { "support": "partial", "case": "tempting" },
+      "proof": [
+        { "do": "drag", "target": "#tile-cloth", "to": "#station-bend" },
+        { "do": "drag", "target": "#tile-cloth", "to": "#station-load", "shot": "tested" },
+        { "do": "drag", "target": "#tile-cloth", "to": "#item-strap" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#tile-paper", "to": "#station-bend" },
+        { "do": "drag", "target": "#tile-paper", "to": "#item-strap" }
+      ],
+      "missIs": "Makes the strap from paper: it passed the bend test, and the child stops at one test, though paper tears under a weight."
+    },
+    {
+      "params": { "tray": ["paper", "cloth", "plastic", "metal"], "stations": ["drip", "bend", "load"], "items": ["hat", "strap"], "tests": 2 },
+      "ask": "You have only two tests. Make the rain hat and the lid strap.",
+      "goal": "The rain hat is plastic or metal (keeps water out) and the strap is cloth or plastic (bends and does not tear).",
+      "demand": { "support": "none", "case": "tempting" },
+      "proof": [
+        { "do": "drag", "target": "#tile-plastic", "to": "#station-drip" },
+        { "do": "drag", "target": "#tile-cloth", "to": "#station-bend", "shot": "tests-spent" },
+        { "do": "drag", "target": "#tile-plastic", "to": "#item-hat" },
+        { "do": "drag", "target": "#tile-cloth", "to": "#item-strap" }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#tile-metal", "to": "#item-hat" },
+        { "do": "drag", "target": "#tile-metal", "to": "#item-strap" }
+      ],
+      "missIs": "Makes everything from metal because it is the strongest: the metal hat keeps water out, but a metal strap will not bend."
+    },
+    {
+      "params": { "tray": ["paper", "cloth", "plastic"], "stations": ["drip", "bend", "load"], "items": ["boat"], "made": { "boat": "paper" },
+        "misrules": [{ "says": "cloth", "because": "boats have soft sails, so cloth is fine" }, { "says": "paper", "because": "a paper boat is a real boat" }] },
+      "ask": "Someone made this boat from paper. Make it better: paper, cloth or plastic?",
+      "goal": "The toy boat is remade from plastic, which keeps water out; paper and cloth let water through.",
+      "demand": { "support": "partial", "case": "reversed" },
+      "proof": [{ "do": "drag", "target": "#tile-plastic", "to": "#item-boat" }],
+      "miss": [{ "do": "drag", "target": "#tile-cloth", "to": "#item-boat" }],
+      "missIs": "Swaps paper for cloth: something different must be better, though cloth lets water through just as paper does."
+    }
+  ],
+  "serves": {
+    "grades": ["K", "1", "2"],
+    "subject": "SCIENCE",
+    "action": ["experiment", "choose"],
+    "mechanism": "materials chosen for their properties",
+    "summary": "The learner tests squares of paper, cloth, plastic, wood and metal at a water dripper, a bend press and a weight bridge, then makes a rain hat, a shelf, a lid strap or a toy boat from a material whose tested properties fit what the thing must do, which shows describing materials by observable properties and choosing a material for a purpose."
+  }
+}

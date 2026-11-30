@@ -1,0 +1,488 @@
+{
+  "id": "transload-yard",
+  "title": "Transload Yard",
+  "request": {
+    "topic": "Moving goods from a freight train onto semi trucks",
+    "grade": "kindergarten",
+    "objective": "Goods travel far by train and the last part of the way by truck: sort containers from a train onto the trucks going to each one's town, by the town on its tag, and call as many trucks as the containers need."
+  },
+  "from": "user request 2026-11-29 (a train set for the user's son): moving items from trains to semi trucks",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call).",
+    "A container's colour is the shipping company's and is drawn from a fixed list unrelated to the town, so the tag is the only way to match.",
+    "Drive is a test in the picture: each loaded truck drives out and its container shows up in the town the truck goes to, wrong or right. Check judges the loading, Drive pressed or not.",
+    "Problems: two containers (miss: load the truck below each one), four with one odd town, double stacks (only the top lifts), call trucks from a lot (miss: one truck per town), then five containers to three towns.",
+    "Shown only: every problem has many right loadings.",
+    "Judge heal: a delivered container shows in its town with its own tag, so a school container left at the store can be seen after Drive.",
+    "Judge heal: a tap on a lot truck calls it to the first empty bay (a drag still works), and the lot problem's caption says so.",
+    "Judge heal: grabbing a container that has one on top makes the top one wobble; containers have a 44px touch area; trucks at 0.6 so five fit; the lot problem's stage is shorter.",
+    "Delivered containers in a town are drawn larger, one per row, so their tags can be read.",
+    "Blind round 2: the truck lot no longer overlaps the town cards on the lot problem."
+  ],
+  "problems": [
+    {
+      "params": {
+        "cars": [
+          [
+            "store"
+          ],
+          [
+            "school"
+          ]
+        ],
+        "trucks": [
+          "school",
+          "store"
+        ],
+        "towns": [
+          "store",
+          "school"
+        ]
+      },
+      "ask": "The train brought two containers. Put each one on the truck that goes where it is going.",
+      "goal": "The store container is on the store truck and the school container is on the school truck.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#box-0-0",
+          "to": "#bay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#box-1-0",
+          "to": "#bay-0"
+        },
+        {
+          "do": "click",
+          "target": "#drive"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#box-0-0",
+          "to": "#bay-0"
+        },
+        {
+          "do": "drag",
+          "target": "#box-1-0",
+          "to": "#bay-1"
+        },
+        {
+          "do": "click",
+          "target": "#drive"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ]
+    },
+    {
+      "params": {
+        "cars": [
+          [
+            "store"
+          ],
+          [
+            "school"
+          ],
+          [
+            "store"
+          ],
+          [
+            "store"
+          ]
+        ],
+        "trucks": [
+          "store",
+          "store",
+          "school",
+          "store"
+        ],
+        "towns": [
+          "store",
+          "school"
+        ]
+      },
+      "ask": "Four containers came in. Load every one onto a truck going to its town.",
+      "goal": "The three store containers are on store trucks and the school container is on the school truck.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#box-0-0",
+          "to": "#bay-0"
+        },
+        {
+          "do": "drag",
+          "target": "#box-1-0",
+          "to": "#bay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#box-2-0",
+          "to": "#bay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#box-3-0",
+          "to": "#bay-3"
+        },
+        {
+          "do": "click",
+          "target": "#drive",
+          "shot": "driving"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#box-0-0",
+          "to": "#bay-0"
+        },
+        {
+          "do": "drag",
+          "target": "#box-1-0",
+          "to": "#bay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#box-2-0",
+          "to": "#bay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#box-3-0",
+          "to": "#bay-3"
+        },
+        {
+          "do": "click",
+          "target": "#drive"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ]
+    },
+    {
+      "params": {
+        "cars": [
+          [
+            "farm",
+            "store"
+          ],
+          [
+            "store",
+            "farm"
+          ]
+        ],
+        "trucks": [
+          "store",
+          "farm",
+          "farm",
+          "store"
+        ],
+        "towns": [
+          "store",
+          "farm"
+        ]
+      },
+      "ask": "These containers are stacked two high. Get all four onto the right trucks.",
+      "goal": "Both store containers are on store trucks and both farm containers are on farm trucks.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#box-0-1",
+          "to": "#bay-0"
+        },
+        {
+          "do": "drag",
+          "target": "#box-0-0",
+          "to": "#bay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#box-1-1",
+          "to": "#bay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#box-1-0",
+          "to": "#bay-3"
+        },
+        {
+          "do": "click",
+          "target": "#drive"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#box-0-1",
+          "to": "#bay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#box-0-0",
+          "to": "#bay-0"
+        },
+        {
+          "do": "drag",
+          "target": "#box-1-1",
+          "to": "#bay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#box-1-0",
+          "to": "#bay-3"
+        },
+        {
+          "do": "click",
+          "target": "#drive"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ]
+    },
+    {
+      "params": {
+        "cars": [
+          [
+            "school"
+          ],
+          [
+            "hospital"
+          ],
+          [
+            "school"
+          ]
+        ],
+        "trucks": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "lot": true,
+        "towns": [
+          "school",
+          "hospital"
+        ]
+      },
+      "ask": "No trucks are here yet. Call the trucks you need from the lot, then load every container.",
+      "goal": "Two school trucks and one hospital truck are called, and each container is on a truck to its town.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lot-school",
+          "to": "#bay-0"
+        },
+        {
+          "do": "drag",
+          "target": "#lot-school",
+          "to": "#bay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#lot-hospital",
+          "to": "#bay-2"
+        },
+        {
+          "do": "wait",
+          "ms": 100,
+          "shot": "trucks-called"
+        },
+        {
+          "do": "drag",
+          "target": "#box-0-0",
+          "to": "#bay-0"
+        },
+        {
+          "do": "drag",
+          "target": "#box-1-0",
+          "to": "#bay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#box-2-0",
+          "to": "#bay-1"
+        },
+        {
+          "do": "click",
+          "target": "#drive"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lot-school",
+          "to": "#bay-0"
+        },
+        {
+          "do": "drag",
+          "target": "#lot-hospital",
+          "to": "#bay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#box-0-0",
+          "to": "#bay-0"
+        },
+        {
+          "do": "drag",
+          "target": "#box-1-0",
+          "to": "#bay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#box-2-0",
+          "to": "#bay-1"
+        },
+        {
+          "do": "click",
+          "target": "#drive"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ]
+    },
+    {
+      "params": {
+        "cars": [
+          [
+            "farm",
+            "school"
+          ],
+          [
+            "hospital",
+            "farm"
+          ],
+          [
+            "school"
+          ]
+        ],
+        "trucks": [
+          "school",
+          "farm",
+          "hospital",
+          "school",
+          "farm"
+        ],
+        "towns": [
+          "school",
+          "farm",
+          "hospital"
+        ]
+      },
+      "ask": "A big load came in from far away. Send every container to its town.",
+      "goal": "Each of the five containers is on a truck to its own town: two to the school, two to the farm, one to the hospital.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#box-0-1",
+          "to": "#bay-0"
+        },
+        {
+          "do": "drag",
+          "target": "#box-0-0",
+          "to": "#bay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#box-1-1",
+          "to": "#bay-4"
+        },
+        {
+          "do": "drag",
+          "target": "#box-1-0",
+          "to": "#bay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#box-2-0",
+          "to": "#bay-3"
+        },
+        {
+          "do": "click",
+          "target": "#drive",
+          "shot": "driving"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#box-0-1",
+          "to": "#bay-0"
+        },
+        {
+          "do": "drag",
+          "target": "#box-0-0",
+          "to": "#bay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#box-1-1",
+          "to": "#bay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#box-1-0",
+          "to": "#bay-4"
+        },
+        {
+          "do": "drag",
+          "target": "#box-2-0",
+          "to": "#bay-3"
+        },
+        {
+          "do": "click",
+          "target": "#drive"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort",
+      "count"
+    ],
+    "mechanism": "goods move from train to truck",
+    "summary": "The learner works a crane at a transload yard, lifting containers off a freight train onto semi trucks by the town pictured on each container's tag, unstacking double-stack cars top first and calling as many trucks as each town's containers need, which shows how goods travel far by train and finish the trip by truck, and sorting and counting by a shown attribute."
+  }
+}

@@ -1,0 +1,295 @@
+{
+ "id": "make-the-opposite",
+ "title": "Make the Opposite",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "an opposite is the other end",
+  "summary": "The learner sets a thing to the opposite of a shown thing (a big bear, a full cup, an open door, a cold pot) by changing only the property the word names, all the way to its other end, which shows understanding opposite words."
+ },
+ "request": {
+  "topic": "Opposites: the far end of the same property",
+  "grade": "kindergarten",
+  "objective": "Set a thing to the opposite of a shown thing by changing only the property the word names, all the way to its other end (big to small, full to empty, open to shut, cold to hot). (LA005-01-E)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Make the opposite: on one side a thing in one state (a big bear, a full cup, an open door, a cold pot); on the other\n  // the same thing, which the child sets with a row of buttons for each of its properties (size, colour, how full, how\n  // open, how hot). The child changes the right property all the way to its other end and leaves the rest alone.\n  // params.thing: 'bear' | 'cup' | 'door' | 'pot'. params.model: { prop: level } the shown thing's state.\n  // params.named: the property the ask names. params.props: the properties with buttons. params.reverse: the child sets\n  // the left thing and the right one is shown. Nothing shows whether it is the opposite: the lesson's Check does that.\n  const PROPS = {\n    size: { n: 5, name: 'size' }, color: { n: 3, name: 'colour' }, fill: { n: 5, name: 'how full' },\n    open: { n: 3, name: 'how open' }, heat: { n: 5, name: 'how hot' },\n  };\n  const COLORS = ['#a16207', '#475569', '#e7e5e4'];\n  const COLOR_NAMES = ['brown', 'grey', 'white'];\n  const thing = ['bear', 'cup', 'door', 'pot'].includes(params.thing) ? params.thing : 'bear';\n  const model = params.model && typeof params.model === 'object' ? params.model : { size: 4, color: 0 };\n  const named = PROPS[params.named] ? params.named : 'size';\n  const props = (Array.isArray(params.props) && params.props.length ? params.props : [named]).filter(p => PROPS[p]);\n  const reverse = !!params.reverse;\n  const base = Object.fromEntries(Object.keys(model).map(p => [p, Number(model[p]) || 0]));\n\n  const [set, setSet] = useState(base);\n  const far = base[named] >= (PROPS[named].n - 1) / 2 ? 0 : PROPS[named].n - 1;\n  const goalMet = set[named] === far && Object.keys(base).every(p => p === named || set[p] === base[p]);\n\n  const word = (p, v) => p === 'color' ? COLOR_NAMES[v]\n    : p === 'size' ? ['tiny', 'smaller', 'middle-sized', 'big', 'huge'][v]\n    : p === 'fill' ? ['empty', 'a little in it', 'half full', 'nearly full', 'full'][v]\n    : p === 'open' ? ['shut', 'a little open', 'wide open'][v]\n    : ['icy cold', 'cool', 'warm', 'very warm', 'hot'][v];\n  const describe = s => Object.keys(s).map(p => word(p, s[p])).join(', ');\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      shown: `${reverse ? 'right' : 'left'} ${thing}: ${describe(base)}`,\n      childSets: `${reverse ? 'left' : 'right'} ${thing}: ${describe(set)}`,\n      buttonsFor: props.map(p => PROPS[p].name).join(', '),\n    });\n  }, [set, goalMet]);\n\n  const W = 680, PW = 300, PH = 270, PY = 16;\n  const px = side => (side === 0 ? 30 : W - 30 - PW);\n  const draw = (s, x0) => {\n    const cx = x0 + PW / 2, ground = PY + PH - 26;\n    if (thing === 'bear') {\n      const k = [0.28, 0.62, 0.84, 1.04, 1.25][s.size ?? 2], c = COLORS[s.color ?? 0];\n      return <g>\n        <ellipse cx={cx} cy={ground - 48 * k} rx={46 * k} ry={50 * k} fill={c} stroke=\"#0f172a\" strokeWidth=\"2\" />\n        <circle cx={cx} cy={ground - 118 * k} r={32 * k} fill={c} stroke=\"#0f172a\" strokeWidth=\"2\" />\n        <circle cx={cx - 24 * k} cy={ground - 144 * k} r={11 * k} fill={c} stroke=\"#0f172a\" strokeWidth=\"2\" />\n        <circle cx={cx + 24 * k} cy={ground - 144 * k} r={11 * k} fill={c} stroke=\"#0f172a\" strokeWidth=\"2\" />\n        <ellipse cx={cx} cy={ground - 108 * k} rx={13 * k} ry={9 * k} fill=\"#fde68a\" />\n        <circle cx={cx} cy={ground - 111 * k} r={4 * k} fill=\"#0f172a\" />\n        <circle cx={cx - 11 * k} cy={ground - 126 * k} r={3.5 * k} fill=\"#0f172a\" /><circle cx={cx + 11 * k} cy={ground - 126 * k} r={3.5 * k} fill=\"#0f172a\" />\n      </g>;\n    }\n    if (thing === 'cup') {\n      const c = COLORS[s.color ?? 0], top = ground - 170, h = 150, lvl = (s.fill ?? 0) / 4;\n      return <g>\n        <rect x={cx - 50} y={top + h * (1 - lvl) + 6} width=\"100\" height={h * lvl - 6 > 0 ? h * lvl - 6 : 0} fill=\"#38bdf8\" opacity=\"0.8\" />\n        <path d={`M${cx - 56} ${top} v${h} q0 14 14 14 h84 q14 0 14 -14 v${-h}`} fill=\"none\" stroke={c} strokeWidth=\"7\" />\n        <path d={`M${cx + 56} ${top + 30} q36 0 36 40 q0 40 -36 40`} fill=\"none\" stroke={c} strokeWidth=\"7\" />\n      </g>;\n    }\n    if (thing === 'door') {\n      const c = COLORS[s.color ?? 0], o = s.open ?? 0, top = ground - 200, dw = 110;\n      const panel = o === 0 ? dw : o === 1 ? dw * 0.55 : dw * 0.18;\n      return <g>\n        <rect x={cx - dw / 2 - 10} y={top - 10} width={dw + 20} height=\"210\" fill=\"#334155\" />\n        <rect x={cx - dw / 2} y={top} width={dw} height=\"200\" fill={o ? '#fde68a' : '#0f172a'} />\n        <path d={`M${cx - dw / 2} ${top} l${panel} ${o ? 14 : 0} v${200 - (o ? 28 : 0)} l${-panel} ${o ? 14 : 0} z`} fill={c} stroke=\"#0f172a\" strokeWidth=\"2\" />\n        <circle cx={cx - dw / 2 + panel - 12} cy={top + 104} r=\"5\" fill=\"#fbbf24\" />\n      </g>;\n    }\n    const heat = s.heat ?? 2, glow = ['#38bdf8', '#7dd3fc', '#fbbf24', '#f97316', '#dc2626'][heat];\n    const pk = s.size === undefined ? 1 : 0.6 + 0.1 * s.size;\n    return <g transform={`translate(${cx} ${ground}) scale(${pk}) translate(${-cx} ${-ground})`}>\n      {heat === 3 && <ellipse cx={cx} cy={ground - 82} rx=\"100\" ry=\"62\" fill=\"#f97316\" opacity=\"0.18\" />}\n      {heat === 4 && [0, 1, 2].map(i => <path key={i} d={`M${cx - 40 + i * 40} ${ground - 4} q-10 -18 0 -30 q10 12 0 30`} fill=\"#f97316\" opacity=\"0.85\" />)}\n      <rect x={cx - 80} y={ground - 130} width=\"160\" height=\"96\" rx=\"14\" fill=\"#64748b\" stroke={glow} strokeWidth=\"5\" />\n      <rect x={cx - 92} y={ground - 140} width=\"184\" height=\"16\" rx=\"8\" fill=\"#94a3b8\" />\n      {heat === 4 && [0, 1, 2].map(i => <path key={'s' + i} d={`M${cx - 40 + i * 40} ${ground - 150} q12 -16 0 -32 q-12 -16 0 -30`} fill=\"none\" stroke=\"#e2e8f0\" strokeWidth=\"4\" opacity=\"0.6\" />)}\n      {heat <= 1 && [0, 1, 2].map(i => <text key={'i' + i} x={cx - 50 + i * 50} y={ground - 168} textAnchor=\"middle\" fontSize={heat ? 18 : 28}>❄️</text>)}\n    </g>;\n  };\n\n  const pick = (p, v) => setSet(S => ({ ...S, [p]: v }));\n  const icon = (p, v, x, y) => {\n    if (p === 'size') return <circle cx={x} cy={y} r={[3, 8, 11, 14, 17][v]} fill=\"#e2e8f0\" />;\n    if (p === 'color') return <circle cx={x} cy={y} r=\"14\" fill={COLORS[v]} stroke=\"#cbd5e1\" strokeWidth=\"2\" />;\n    if (p === 'fill') return <g><rect x={x - 11} y={y - 15 + 30 * (1 - v / 4)} width=\"22\" height={30 * v / 4} fill=\"#38bdf8\" /><rect x={x - 11} y={y - 15} width=\"22\" height=\"30\" fill=\"none\" stroke=\"#e2e8f0\" strokeWidth=\"2\" /></g>;\n    if (p === 'open') return <g><rect x={x - 12} y={y - 16} width=\"24\" height=\"32\" fill={v ? '#fde68a' : '#0f172a'} stroke=\"#e2e8f0\" strokeWidth=\"2\" /><rect x={x - 12} y={y - 16} width={[24, 13, 4][v]} height=\"32\" fill=\"#a16207\" /></g>;\n    return <rect x={x - 13} y={y - 13} width=\"26\" height=\"26\" rx=\"6\" fill={['#38bdf8', '#7dd3fc', '#fbbf24', '#f97316', '#dc2626'][v]} />;\n  };\n  const ROW_Y = PY + PH + 22, ROW_H = 62;\n  const H = ROW_Y + props.length * ROW_H + 10;\n  const ex = reverse ? px(0) : px(1);\n\n  return (\n    <Panel title=\"Make the Opposite\" caption=\"Use the buttons under the picture to change it.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {[0, 1].map(side => <g key={side}>\n          <rect x={px(side)} y={PY} width={PW} height={PH} rx=\"14\" fill=\"#1e293b\" stroke={(side === 1) !== reverse ? '#94a3b8' : '#475569'} strokeWidth=\"2\" strokeDasharray={(side === 1) !== reverse ? '6 5' : '0'} />\n          <rect x={px(side) + 2} y={PY + PH - 26} width={PW - 4} height=\"24\" fill=\"#334155\" />\n          {draw((side === 1) !== reverse ? set : base, px(side))}\n        </g>)}\n        {props.map((p, r) => {\n          const n = PROPS[p].n, bw = 54, gap = 4, x0 = ex + (PW - (n * bw + (n - 1) * gap)) / 2, y = ROW_Y + r * ROW_H;\n          return <g key={p}>{Array.from({ length: n }, (_, v) => {\n            const on = set[p] === v;\n            return <g key={v} onClick={() => pick(p, v)}>\n              <rect style={{ cursor: 'pointer' }} id={`${p}-${v}`} x={x0 + v * (bw + gap)} y={y} width={bw} height=\"52\" rx=\"10\" fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />\n              <g style={{ pointerEvents: 'none' }}>{icon(p, v, x0 + v * (bw + gap) + bw / 2, y + 26)}</g>\n            </g>;\n          })}</g>;\n        })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "thing": "bear",
+    "model": {
+     "size": 4,
+     "color": 0
+    },
+    "named": "size",
+    "props": [
+     "size"
+    ]
+   },
+   "ask": "This bear is big. Make the opposite.",
+   "goal": "The right bear is the smallest size, still brown.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#size-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#size-3"
+    }
+   ],
+   "scene": {
+    "shown": "left bear: huge, brown",
+    "childSets": "right bear: huge, brown",
+    "buttonsFor": "size"
+   },
+   "proofScene": {
+    "shown": "left bear: huge, brown",
+    "childSets": "right bear: tiny, brown",
+    "buttonsFor": "size"
+   },
+   "missScene": {
+    "shown": "left bear: huge, brown",
+    "childSets": "right bear: big, brown",
+    "buttonsFor": "size"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0,
+    "reasons": []
+   }
+  },
+  {
+   "params": {
+    "thing": "bear",
+    "model": {
+     "size": 4,
+     "color": 0
+    },
+    "named": "size",
+    "props": [
+     "color",
+     "size"
+    ]
+   },
+   "ask": "This bear is big. Make a bear that is the opposite.",
+   "goal": "The right bear is the smallest size and still brown.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#size-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#color-2"
+    }
+   ],
+   "scene": {
+    "shown": "left bear: huge, brown",
+    "childSets": "right bear: huge, brown",
+    "buttonsFor": "colour, size"
+   },
+   "proofScene": {
+    "shown": "left bear: huge, brown",
+    "childSets": "right bear: tiny, brown",
+    "buttonsFor": "colour, size"
+   },
+   "missScene": {
+    "shown": "left bear: huge, brown",
+    "childSets": "right bear: huge, white",
+    "buttonsFor": "colour, size"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.6,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "a neighbouring rule fits the screen +1"
+    ]
+   }
+  },
+  {
+   "params": {
+    "thing": "cup",
+    "model": {
+     "fill": 4,
+     "color": 1
+    },
+    "named": "fill",
+    "props": [
+     "fill",
+     "color"
+    ]
+   },
+   "ask": "This cup is full. Make the opposite.",
+   "goal": "The right cup is empty and still grey.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#fill-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#fill-2"
+    }
+   ],
+   "scene": {
+    "shown": "left cup: full, grey",
+    "childSets": "right cup: full, grey",
+    "buttonsFor": "how full, colour"
+   },
+   "proofScene": {
+    "shown": "left cup: full, grey",
+    "childSets": "right cup: empty, grey",
+    "buttonsFor": "how full, colour"
+   },
+   "missScene": {
+    "shown": "left cup: full, grey",
+    "childSets": "right cup: half full, grey",
+    "buttonsFor": "how full, colour"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.6,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "a neighbouring rule fits the screen +1"
+    ]
+   }
+  },
+  {
+   "params": {
+    "thing": "door",
+    "model": {
+     "open": 2,
+     "color": 0
+    },
+    "named": "open",
+    "props": [
+     "color",
+     "open"
+    ]
+   },
+   "ask": "This door is open. Make the opposite.",
+   "goal": "The right door is shut and still brown.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#open-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#open-1"
+    }
+   ],
+   "scene": {
+    "shown": "left door: wide open, brown",
+    "childSets": "right door: wide open, brown",
+    "buttonsFor": "colour, how open"
+   },
+   "proofScene": {
+    "shown": "left door: wide open, brown",
+    "childSets": "right door: shut, brown",
+    "buttonsFor": "colour, how open"
+   },
+   "missScene": {
+    "shown": "left door: wide open, brown",
+    "childSets": "right door: a little open, brown",
+    "buttonsFor": "colour, how open"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.2,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6"
+    ]
+   }
+  },
+  {
+   "params": {
+    "thing": "pot",
+    "model": {
+     "heat": 0,
+     "size": 2
+    },
+    "named": "heat",
+    "props": [
+     "size",
+     "heat"
+    ],
+    "reverse": true
+   },
+   "ask": "This pot is cold. Make the other pot the opposite.",
+   "goal": "The left pot is as hot as it goes.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#heat-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#heat-2"
+    }
+   ],
+   "scene": {
+    "shown": "right pot: icy cold, middle-sized",
+    "childSets": "left pot: icy cold, middle-sized",
+    "buttonsFor": "size, how hot"
+   },
+   "proofScene": {
+    "shown": "right pot: icy cold, middle-sized",
+    "childSets": "left pot: hot, middle-sized",
+    "buttonsFor": "size, how hot"
+   },
+   "missScene": {
+    "shown": "right pot: icy cold, middle-sized",
+    "childSets": "left pot: warm, middle-sized",
+    "buttonsFor": "size, how hot"
+   },
+   "demand": {
+    "support": "none",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.5,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the task runs backwards or is newly arranged +1.3"
+    ]
+   }
+  }
+ ]
+}

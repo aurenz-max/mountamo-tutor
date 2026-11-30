@@ -1,0 +1,292 @@
+{
+  "id": "push-to-park",
+  "title": "Push to Park",
+  "request": {
+    "topic": "Pushes: a bigger push makes a thing go further",
+    "grade": "kindergarten",
+    "objective": "Size a push so a toy truck stops in a parking box: a bigger push sends it further, and a truck carrying blocks needs a bigger push to go the same distance. (SCI001-01 Forces and Motion)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-science-K-1.json entry push-to-park",
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call) from the hopper entry.",
+    "The car is a toy pickup truck so the wooden blocks sit visibly in its open bed.",
+    "The pull is set by dragging the pusher's knob back over unnumbered notch marks; nothing on screen says how many notches a box needs.",
+    "The goal is computed from the pull that is set (an empty truck rolls one plank per notch, two blocks halve it), so Check is right before Let go.",
+    "Let go sits under the picture, inside the stage, is dimmed until a pull is set and while the truck has just rolled, and is hidden once the tries are used (after the one push of problem 5).",
+    "Ladder step 4 'both reach the same line' is drawn as two parking boxes at the same plank, one above the other.",
+    "Ladder step 5 kept as written: one Let go only; after it the knob locks, so the pull that was pushed is the one judged.",
+    "eval 11-29: notches 22px apart (were 14px; a drag 20px off picked the next notch); truck starts further right, boxes 2-5",
+    "eval 11-29: striped wallpaper and a rail on the wall above the floor (was plain)"
+  ],
+  "problems": [
+    {
+      "params": {
+        "cars": [
+          {
+            "load": 0,
+            "box": 2
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Push the truck so it stops in the parking box.",
+      "goal": "The pusher is pulled back 2 notches: the empty truck rolls 2 planks and stops in the near box.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#knob-1",
+          "to": "#notch-1-2",
+          "shot": "pulled"
+        },
+        {
+          "do": "click",
+          "target": "#letgo"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#knob-1",
+          "to": "#notch-1-6"
+        },
+        {
+          "do": "click",
+          "target": "#letgo"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "missIs": "Pulls back as far as it goes: the biggest push sends the truck past the near box."
+    },
+    {
+      "params": {
+        "cars": [
+          {
+            "load": 0,
+            "box": 5
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "The parking box is far away now. Push the truck so it stops in it.",
+      "goal": "The pusher is pulled back 5 notches: a bigger pull sends the truck 5 planks to the far box.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#knob-1",
+          "to": "#notch-1-5",
+          "shot": "pulled"
+        },
+        {
+          "do": "click",
+          "target": "#letgo"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#knob-1",
+          "to": "#notch-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#letgo"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "missIs": "Keeps the small pull that parked in the near box: the truck stops far short of the far box."
+    },
+    {
+      "params": {
+        "cars": [
+          {
+            "load": 2,
+            "box": 2
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Now the truck carries two blocks. Push it so it stops in the parking box.",
+      "goal": "The pusher is pulled back 4 notches: the heavier truck rolls half as far per notch, so it needs twice the pull to reach the near box.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#knob-1",
+          "to": "#notch-1-4",
+          "shot": "pulled"
+        },
+        {
+          "do": "click",
+          "target": "#letgo"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#knob-1",
+          "to": "#notch-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#letgo"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "missIs": "Uses the same pull as for the empty truck: the loaded truck falls short of the box."
+    },
+    {
+      "params": {
+        "cars": [
+          {
+            "load": 0,
+            "box": 3
+          },
+          {
+            "load": 2,
+            "box": 3
+          }
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "ask": "Push both trucks so each one stops in its parking box.",
+      "goal": "The empty top truck is pulled back 3 notches and the loaded bottom truck 6, so both stop side by side in boxes 3 planks away.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#knob-1",
+          "to": "#notch-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#knob-2",
+          "to": "#notch-2-6",
+          "shot": "pulled"
+        },
+        {
+          "do": "click",
+          "target": "#letgo"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#knob-1",
+          "to": "#notch-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#knob-2",
+          "to": "#notch-2-3"
+        },
+        {
+          "do": "click",
+          "target": "#letgo"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "missIs": "Gives both trucks the same pull: the empty one parks, the loaded one stops halfway."
+    },
+    {
+      "params": {
+        "cars": [
+          {
+            "load": 0,
+            "box": 4
+          }
+        ],
+        "pushes": 1
+      },
+      "demand": {
+        "support": "none",
+        "case": "familiar"
+      },
+      "ask": "You get only one push this time. Make the truck stop in the parking box.",
+      "goal": "The pusher is pulled back 4 notches before the one Let go: the empty truck rolls 4 planks into the middle box.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#knob-1",
+          "to": "#notch-1-4",
+          "shot": "pulled"
+        },
+        {
+          "do": "click",
+          "target": "#letgo"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#knob-1",
+          "to": "#notch-1-6"
+        },
+        {
+          "do": "click",
+          "target": "#letgo"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "missIs": "Pulls back as far as it goes with no practice run: the truck rolls past the middle box."
+    }
+  ],
+  "serves": {
+    "subject": "SCIENCE",
+    "grades": [
+      "K",
+      "1"
+    ],
+    "action": [
+      "experiment",
+      "build"
+    ],
+    "mechanism": "push size sets how far it rolls",
+    "summary": "The learner pulls back a spring pusher by just the right amount so a toy truck rolls into a parking box, pulling further for a far box and for a truck loaded with blocks, which shows that a bigger push moves a thing further and a heavier thing needs a bigger push."
+  }
+}
