@@ -1,0 +1,737 @@
+{
+ "id": "plant-needs-test",
+ "title": "Window or Cupboard",
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "place"
+  ],
+  "mechanism": "plants need light and water",
+  "summary": "The learner sets up pots of the same seedling in a sunny window or a dark cupboard, with or without a watering can, so that only light or only water differs, predicts which plant will do best and says what a drooping plant is missing, which shows that plants need both light and water and how a fair test changes one thing."
+ },
+ "request": {
+  "topic": "What a plant needs to grow, found with a fair test",
+  "grade": "kindergarten",
+  "objective": "Set up pots of the same seedling in a sunny window or a dark cupboard, with or without water, so that only the one thing being tested is different, and see that a plant needs both light and water to grow well. (Kindergarten SCI002-01; Grade 1 SCI002-09)"
+ },
+ "source": "// Window or Cupboard (K-1 science: what a plant needs, and a fair test). A room with a sunny window on the left, a dark\n// cupboard on the right and a potting bench below. The child drags pots onto the window sill or the cupboard shelf and\n// drags watering cans onto pots. Once every pot is placed, a calendar on the wall can be tapped to pass a week, and each\n// plant grows, goes pale or wilts from its own light and water. Check judges the set-up, never the calendar.\n// Params: pots (1-4), start (spot per pot: w0 w1 = window, c0 c1 = cupboard, b0-b3 = bench), cans (0-3),\n// canStart (pot index per can, or null for the bench), fixed (pots and cans cannot move), test (water | light | all |\n// star | tag), markers ([] | ['star'] | ['water', 'light']), calendar (show it), startWeek (weeks already passed).\nfunction Display({ params, lumina }) {\n  const nPots = Math.max(1, Math.min(4, Number(params.pots) || 2));\n  const SPOTS = ['w0', 'w1', 'c0', 'c1', 'b0', 'b1', 'b2', 'b3'];\n  const startAt = Array.from({ length: nPots }, (_, i) => {\n    const s = Array.isArray(params.start) ? params.start[i] : null;\n    return SPOTS.includes(s) ? s : 'b' + i;\n  });\n  const nCans = Math.max(0, Math.min(3, params.cans == null ? 2 : Number(params.cans)));\n  const canStart = Array.from({ length: nCans }, (_, j) => {\n    const v = Array.isArray(params.canStart) ? params.canStart[j] : null;\n    return v == null || v >= nPots ? null : Number(v);\n  });\n  const fixed = !!params.fixed;\n  const test = ['water', 'light', 'all', 'star', 'tag'].includes(params.test) ? params.test : 'water';\n  const markers = (Array.isArray(params.markers) ? params.markers : []).filter(m => ['star', 'water', 'light'].includes(m));\n  const showCalendar = params.calendar !== false;\n  const startWeek = Math.max(0, Math.min(3, Number(params.startWeek) || 0));\n\n  const [at, setAt] = useState(startAt);\n  const [canOn, setCanOn] = useState(canStart);\n  const [markOn, setMarkOn] = useState(() => markers.map(() => null));\n  const [week, setWeek] = useState(startWeek);\n  const [turned, setTurned] = useState(false);\n  const [drag, setDrag] = useState(null); // { kind: 'pot' | 'can' | 'mark', i, x?, y? }\n  const svgRef = useRef(null);\n\n  const lit = i => at[i][0] === 'w';\n  const placed = i => at[i][0] === 'w' || at[i][0] === 'c';\n  const wet = i => canOn.includes(i);\n  const allPlaced = at.every((_, i) => placed(i));\n  const markLocked = test === 'star' && turned;\n\n  // The said answer (problem 5 only): what the drooping pot is missing, from params alone.\n  useEffect(() => {\n    if (test !== 'tag') return;\n    const s0 = startAt[0][0] === 'w';\n    const w0 = canStart.includes(0);\n    const key = !w0 ? 'water' : !s0 ? 'light' : 'water';\n    const other = key === 'water' ? 'light' : 'water';\n    lumina.answer(key, [{ says: other, because: other === 'light' ? 'thinks a drooping plant needs more sun' : 'thinks a drooping plant always needs more water' }], ['water', 'light']);\n  }, []);\n\n  const idx = Array.from({ length: nPots }, (_, i) => i);\n  let met = false;\n  if (test === 'water') met = nPots === 2 && allPlaced && lit(0) && lit(1) && wet(0) !== wet(1);\n  else if (test === 'light') met = nPots === 2 && allPlaced && wet(0) && wet(1) && lit(0) !== lit(1);\n  else if (test === 'all') met = allPlaced && new Set(idx.map(i => (lit(i) ? 'L' : 'D') + (wet(i) ? 'W' : 'N'))).size === 4;\n  else if (test === 'star') { const s = markOn[markers.indexOf('star')]; met = s != null && lit(s) && wet(s); }\n  else if (test === 'tag') {\n    const need = !wet(0) ? 'water' : 'light';\n    const k = markers.indexOf(need);\n    met = k >= 0 && markOn[k] === 0 && markers.every((m, j) => m === need || markOn[j] !== 0);\n  }\n\n  const lookWords = i => {\n    if (week === 0) return 'a small seedling';\n    if (lit(i) && wet(i)) return 'tall, green and leafy';\n    if (!lit(i) && wet(i)) return week >= 3 ? 'very tall, thin and pale yellow, starting to lean' : 'tall, thin and pale yellow';\n    return week >= 2 ? 'drooping, with brown leaves' : 'a little droopy';\n  };\n  const placeWords = i => (lit(i) ? 'on the sunny window sill' : placed(i) ? 'in the dark cupboard' : 'on the bench');\n\n  useEffect(() => {\n    lumina.goal(met);\n    const scene = {\n      room: 'a sunny window on the left, a dark cupboard on the right, a bench below',\n      pots: idx.map(i => {\n        const p = { pot: 'pot ' + (i + 1), where: placeWords(i), water: wet(i) ? 'has a watering can' : 'no water, dry soil', plant: lookWords(i) };\n        markers.forEach((m, j) => { if (markOn[j] === i) p.tag = m === 'star' ? 'star' : m + ' tag'; });\n        return p;\n      }),\n      wateringCansOnBench: canOn.filter(v => v == null).length,\n      calendar: calShown ? (week === 0 ? 'the first day' : 'week ' + week) : 'not shown',\n    };\n    if (markers.length) scene.tagsOnBench = markers.filter((_, j) => markOn[j] == null).map(m => (m === 'star' ? 'star' : m + ' tag'));\n    if (test === 'star') scene.starLocked = markLocked;\n    lumina.scene(scene);\n  }, [JSON.stringify([at, canOn, markOn, week, turned])]);\n\n  // ---------- layout ----------\n  const W = 680, H = 452;\n  const SILL = 238, BENCH = 432;\n  const SPOT_XY = {\n    w0: { x: 92, y: SILL }, w1: { x: 212, y: SILL },\n    c0: { x: 456, y: SILL }, c1: { x: 576, y: SILL },\n    b0: { x: 62, y: BENCH }, b1: { x: 152, y: BENCH }, b2: { x: 242, y: BENCH }, b3: { x: 332, y: BENCH },\n  };\n  const CAN_SLOT = j => ({ x: 420 + j * 62, y: BENCH - 6 });\n  const MARK_SLOT = j => ({ x: markers.length === 1 ? 630 : 596 + j * 56, y: BENCH - 30 });\n  const potXY = i => SPOT_XY[at[i]];\n  const canXY = j => (canOn[j] == null ? CAN_SLOT(j) : { x: potXY(canOn[j]).x + 46, y: potXY(canOn[j]).y - 4 });\n  const markXY = j => (markOn[j] == null ? MARK_SLOT(j) : { x: potXY(markOn[j]).x, y: potXY(markOn[j]).y - 20 });\n\n  const resetWeek = () => { if (test !== 'star' && test !== 'tag') setWeek(startWeek); };\n\n  const grab = (kind, i, e) => {\n    if (kind !== 'mark' && fixed) return;\n    if (kind === 'mark' && markLocked) return;\n    e.currentTarget.setPointerCapture(e.pointerId);\n    setDrag({ kind, i });\n  };\n  const move = e => {\n    if (!drag || !svgRef.current) return;\n    const p = svgPoint(svgRef.current, e);\n    setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null));\n  };\n  const potUnder = p => {\n    let best = null;\n    idx.forEach(i => {\n      const q = potXY(i);\n      if (Math.abs(p.x - q.x) <= 44 && p.y >= q.y - 120 && p.y <= q.y + 14) best = i;\n    });\n    return best;\n  };\n  const drop = e => {\n    if (!drag || !svgRef.current) return;\n    const p = svgPoint(svgRef.current, e);\n    const d = drag;\n    setDrag(null);\n    if (d.kind === 'pot') {\n      let hit = null, bestD = 1e9;\n      SPOTS.forEach(s => {\n        const q = SPOT_XY[s];\n        const dist = Math.hypot(p.x - q.x, p.y - (q.y - 56));\n        if (dist < 80 && dist < bestD && (s[0] !== 'b' || Number(s[1]) < Math.max(nPots, 1))) { bestD = dist; hit = s; }\n      });\n      if (!hit || hit === at[d.i]) return;\n      setAt(a => {\n        const next = a.slice();\n        const other = next.indexOf(hit);\n        if (other >= 0) next[other] = next[d.i];\n        next[d.i] = hit;\n        return next;\n      });\n      resetWeek();\n    } else if (d.kind === 'can') {\n      const t = potUnder(p);\n      setCanOn(c => {\n        const next = c.slice();\n        if (t != null) { const other = next.indexOf(t); if (other >= 0 && other !== d.i) next[other] = null; }\n        next[d.i] = t;\n        return next;\n      });\n      resetWeek();\n    } else {\n      const t = potUnder(p);\n      setMarkOn(m => {\n        const next = m.slice();\n        if (t != null) next.forEach((v, j) => { if (v === t && j !== d.i) next[j] = null; });\n        next[d.i] = t;\n        return next;\n      });\n    }\n  };\n  const turnPage = () => {\n    if (!allPlaced) return;\n    setTurned(true);\n    setWeek(w => (w >= 3 ? 0 : w + 1));\n  };\n\n  // ---------- pictures ----------\n  const look = i => {\n    const L = lit(i), Wt = wet(i);\n    if (week === 0) return { h: 26, stem: '#4ade80', leaf: '#4ade80', droop: 0, n: 1, s: 1 };\n    if (L && Wt) return { h: 26 + 28 * week, stem: '#16a34a', leaf: '#22c55e', droop: 0, n: 1 + week, s: 1 + 0.12 * week };\n    if (!L && Wt) return { h: 26 + 32 * week, stem: '#e5e7a1', leaf: '#eef2b5', droop: week >= 3 ? 0.35 : 0, n: week, s: 0.7 };\n    if (L && !Wt) return { h: week >= 2 ? 50 : 36, stem: week >= 2 ? '#92400e' : '#84cc16', leaf: week >= 2 ? '#b45309' : '#a3a635', droop: week >= 2 ? 0.9 : 0.45, n: 2, s: 1 };\n    return { h: week >= 2 ? 44 : 34, stem: '#bfae7a', leaf: week >= 2 ? '#a8a29e' : '#d6d3a0', droop: week >= 2 ? 0.9 : 0.5, n: 2, s: 0.8 };\n  };\n  const bez = (a, c, b, t) => (1 - t) * (1 - t) * a + 2 * (1 - t) * t * c + t * t * b;\n  const plant = (x, top, L) => {\n    const tx = x + L.droop * L.h * 0.8, ty = top - L.h * (1 - L.droop * 0.6);\n    const cx = x, cy = top - L.h;\n    const leaves = [];\n    const aR = -30 + L.droop * 75;\n    for (let k = 1; k <= L.n; k += 1) {\n      const t = k / (L.n + 1);\n      const lx = bez(x, cx, tx, t), ly = bez(top, cy, ty, t);\n      const right = k % 2 === 0;\n      const rx = 13 * L.s;\n      leaves.push(<ellipse key={k} cx={lx + rx} cy={ly} rx={rx} ry={5.5 * L.s} fill={L.leaf} stroke=\"rgba(0,0,0,.25)\" strokeWidth=\"1\"\n        transform={`rotate(${right ? aR : 180 - aR} ${lx} ${ly})`} />);\n    }\n    const tipA = -55 + L.droop * 105;\n    return (\n      <g>\n        <path d={`M ${x} ${top} Q ${cx} ${cy} ${tx} ${ty}`} stroke={L.stem} strokeWidth={L.s < 0.8 ? 3 : 4.5} fill=\"none\" strokeLinecap=\"round\" />\n        {leaves}\n        <ellipse cx={tx + 10 * L.s} cy={ty} rx={10 * L.s} ry={5.5 * L.s} fill={L.leaf} stroke=\"rgba(0,0,0,.25)\" transform={`rotate(${180 - tipA} ${tx} ${ty})`} />\n        <ellipse cx={tx + 10 * L.s} cy={ty} rx={10 * L.s} ry={5.5 * L.s} fill={L.leaf} stroke=\"rgba(0,0,0,.25)\" transform={`rotate(${tipA} ${tx} ${ty})`} />\n      </g>\n    );\n  };\n  const potShape = (x, base, i) => {\n    const w = wet(i);\n    const dry = !w && week >= 2;\n    return (\n      <g>\n        <ellipse cx={x} cy={base + 2} rx=\"34\" ry=\"6\" fill=\"rgba(0,0,0,.4)\" />\n        <path d={`M ${x - 26} ${base - 36} L ${x + 26} ${base - 36} L ${x + 20} ${base} L ${x - 20} ${base} Z`} fill=\"#c2410c\" />\n        <path d={`M ${x - 26} ${base - 36} L ${x + 26} ${base - 36} L ${x + 20} ${base} L ${x - 20} ${base} Z`} fill=\"url(#shade)\" />\n        <rect x={x - 31} y={base - 46} width=\"62\" height=\"12\" rx=\"3\" fill=\"#ea580c\" />\n        <rect x={x - 31} y={base - 46} width=\"62\" height=\"12\" rx=\"3\" fill=\"url(#shade)\" />\n        <ellipse cx={x} cy={base - 46} rx=\"28\" ry=\"5\" fill={w ? '#3b2312' : '#9a7650'} />\n        {dry ? <path d={`M ${x - 14} ${base - 47} l 6 2 l 4 -2 M ${x + 4} ${base - 45} l 5 -2 l 4 2`} stroke=\"#5b4228\" strokeWidth=\"1.5\" fill=\"none\" /> : null}\n      </g>\n    );\n  };\n  const potItem = i => {\n    const dragging = drag && drag.kind === 'pot' && drag.i === i && drag.x !== undefined;\n    const q = dragging ? { x: drag.x, y: drag.y + 56 } : potXY(i);\n    const inDark = !dragging && placed(i) && !lit(i);\n    return (\n      <g key={'pot' + i} id={'pot-' + i} onPointerDown={e => grab('pot', i, e)} onPointerCancel={() => setDrag(null)}\n        style={{ cursor: fixed ? 'default' : 'grab', touchAction: 'none' }}>\n        <rect x={q.x - 40} y={q.y - 120} width=\"80\" height=\"132\" fill=\"transparent\" />\n        {plant(q.x, q.y - 46, look(i))}\n        {potShape(q.x, q.y, i)}\n        {inDark ? <rect x={q.x - 40} y={q.y - 190} width=\"80\" height=\"190\" fill=\"rgba(2,6,23,.38)\" pointerEvents=\"none\" /> : null}\n      </g>\n    );\n  };\n  const can = (x, y) => (\n    <g>\n      <ellipse cx={x} cy={y + 2} rx=\"20\" ry=\"4\" fill=\"rgba(0,0,0,.35)\" />\n      <path d={`M ${x + 12} ${y - 14} L ${x + 30} ${y - 30}`} stroke=\"#94a3b8\" strokeWidth=\"5\" strokeLinecap=\"round\" />\n      <rect x={x + 26} y={y - 36} width=\"9\" height=\"7\" rx=\"2\" fill=\"#cbd5e1\" transform={`rotate(-40 ${x + 30} ${y - 32})`} />\n      <rect x={x - 16} y={y - 26} width=\"30\" height=\"26\" rx=\"4\" fill=\"#64748b\" />\n      <rect x={x - 16} y={y - 26} width=\"30\" height=\"26\" rx=\"4\" fill=\"url(#shade)\" />\n      <rect x={x - 16} y={y - 30} width=\"30\" height=\"6\" rx=\"3\" fill=\"#94a3b8\" />\n      <path d={`M ${x - 12} ${y - 28} Q ${x - 1} ${y - 46} ${x + 10} ${y - 28}`} stroke=\"#94a3b8\" strokeWidth=\"3.5\" fill=\"none\" />\n      <path d={`M ${x - 9} ${y - 14} h 18`} stroke=\"#475569\" strokeWidth=\"1.5\" />\n    </g>\n  );\n  const canItem = j => {\n    const dragging = drag && drag.kind === 'can' && drag.i === j && drag.x !== undefined;\n    const q = dragging ? { x: drag.x, y: drag.y + 16 } : canXY(j);\n    return (\n      <g key={'can' + j} id={'can-' + j} onPointerDown={e => grab('can', j, e)} onPointerCancel={() => setDrag(null)}\n        style={{ cursor: fixed ? 'default' : 'grab', touchAction: 'none' }}>\n        <rect x={q.x - 24} y={q.y - 44} width=\"54\" height=\"50\" fill=\"transparent\" />\n        {can(q.x, q.y)}\n        {!dragging && canOn[j] != null ? (\n          <g fill=\"#38bdf8\">\n            <circle cx={q.x - 30} cy={q.y - 52} r=\"2.5\" /><circle cx={q.x - 36} cy={q.y - 44} r=\"2.5\" />\n          </g>\n        ) : null}\n      </g>\n    );\n  };\n  const markItem = j => {\n    const m = markers[j];\n    const dragging = drag && drag.kind === 'mark' && drag.i === j && drag.x !== undefined;\n    const q = dragging ? { x: drag.x, y: drag.y } : markXY(j);\n    return (\n      <g key={'mk' + j} id={'tag-' + m} onPointerDown={e => grab('mark', j, e)} onPointerCancel={() => setDrag(null)}\n        style={{ cursor: markLocked ? 'default' : 'grab', touchAction: 'none' }}>\n        <circle cx={q.x} cy={q.y} r=\"25\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2.5\" />\n        <text x={q.x} y={q.y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"28\">{m === 'star' ? '⭐' : m === 'water' ? '💧' : '☀️'}</text>\n      </g>\n    );\n  };\n  const spotOutline = s => {\n    if (fixed || s[0] === 'b' || at.includes(s)) return null;\n    const q = SPOT_XY[s];\n    return <path key={'o' + s} d={`M ${q.x - 30} ${q.y - 46} L ${q.x + 30} ${q.y - 46} L ${q.x + 22} ${q.y} L ${q.x - 22} ${q.y} Z`} fill=\"none\" stroke=\"#64748b\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />;\n  };\n\n  // The star problem shows the calendar only once the star is on a pot: a page turned first would lock the star off every pot.\n  const calShown = showCalendar && allPlaced && (test !== 'star' || markOn[0] != null);\n  const calendar = () => {\n    if (!calShown) return null;\n    return (\n      <g id=\"calendar\" onClick={turnPage} style={{ cursor: 'pointer' }}>\n        <rect x=\"300\" y=\"44\" width=\"84\" height=\"104\" rx=\"8\" fill=\"transparent\" />\n        <rect x=\"304\" y=\"54\" width=\"76\" height=\"92\" rx=\"6\" fill=\"#f8fafc\" />\n        <rect x=\"304\" y=\"54\" width=\"76\" height=\"24\" rx=\"6\" fill=\"#e11d48\" />\n        <rect x=\"304\" y=\"70\" width=\"76\" height=\"8\" fill=\"#e11d48\" />\n        <circle cx=\"322\" cy=\"54\" r=\"4\" fill=\"#475569\" /><circle cx=\"362\" cy=\"54\" r=\"4\" fill=\"#475569\" />\n        <text x=\"342\" y=\"71\" textAnchor=\"middle\" fontSize=\"14\" fontWeight=\"700\" fill=\"#fff\">{week === 0 ? 'DAY' : 'WEEK'}</text>\n        <text x=\"342\" y=\"122\" textAnchor=\"middle\" fontSize=\"40\" fontWeight=\"800\" fill=\"#1e293b\">{week === 0 ? 1 : week}</text>\n        <path d=\"M 380 146 L 380 128 L 362 146 Z\" fill=\"#cbd5e1\" />\n      </g>\n    );\n  };\n\n  return (\n    <Panel title=\"Window or Cupboard\" caption={markers.length && fixed ? (markers.includes('star') ? 'Drag the star onto a pot.' : 'Drag a tag onto the pot.') + (calShown ? ' Tap the calendar to pass a week.' : '') : 'Drag pots and watering cans.' + (calShown ? ' Tap the calendar to pass a week.' : '')}>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={drop}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"shade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n            <stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0.22\" />\n            <stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.28\" />\n          </linearGradient>\n          <linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n            <stop offset=\"0\" stopColor=\"#38bdf8\" />\n            <stop offset=\"1\" stopColor=\"#bae6fd\" />\n          </linearGradient>\n          <linearGradient id=\"beam\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n            <stop offset=\"0\" stopColor=\"#fde68a\" stopOpacity=\"0.32\" />\n            <stop offset=\"1\" stopColor=\"#fde68a\" stopOpacity=\"0\" />\n          </linearGradient>\n        </defs>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {/* the wall */}\n        <rect x=\"0\" y=\"0\" width={W} height=\"282\" fill=\"#2b3650\" />\n        <rect x=\"0\" y=\"0\" width={W} height=\"282\" fill=\"url(#shade)\" opacity=\"0.5\" />\n        {/* the window */}\n        <rect x=\"20\" y=\"16\" width=\"276\" height=\"212\" rx=\"6\" fill=\"#e7d3b0\" />\n        <rect x=\"32\" y=\"28\" width=\"252\" height=\"192\" fill=\"url(#sky)\" />\n        <circle cx=\"236\" cy=\"70\" r=\"26\" fill=\"#fde047\" />\n        <circle cx=\"236\" cy=\"70\" r=\"38\" fill=\"#fde047\" opacity=\"0.25\" />\n        <path d=\"M 60 110 q 14 -16 30 -4 q 14 -12 26 4 z\" fill=\"#f8fafc\" opacity=\"0.9\" />\n        <rect x=\"155\" y=\"28\" width=\"6\" height=\"192\" fill=\"#e7d3b0\" />\n        <rect x=\"32\" y=\"120\" width=\"252\" height=\"6\" fill=\"#e7d3b0\" />\n        <path d=\"M 32 220 L 284 220 L 296 238 L 20 238 Z\" fill=\"url(#beam)\" />\n        {/* the sill */}\n        <rect x=\"12\" y={SILL} width=\"292\" height=\"12\" rx=\"3\" fill=\"#f1e4c8\" />\n        <rect x=\"16\" y={SILL - 6} width=\"284\" height=\"8\" fill=\"#fbf3e2\" />\n        {/* the cupboard */}\n        <rect x=\"392\" y=\"12\" width=\"276\" height=\"252\" rx=\"6\" fill=\"#7c4a22\" />\n        <rect x=\"392\" y=\"12\" width=\"276\" height=\"252\" rx=\"6\" fill=\"url(#shade)\" />\n        <rect x=\"404\" y=\"24\" width=\"228\" height=\"226\" fill=\"#04070e\" />\n        <rect x=\"404\" y=\"24\" width=\"228\" height=\"20\" fill=\"#000\" opacity=\"0.6\" />\n        <rect x=\"404\" y={SILL} width=\"228\" height=\"12\" fill=\"#3f2512\" />\n        <rect x=\"404\" y={SILL - 5} width=\"228\" height=\"6\" fill=\"#57351a\" />\n        <path d=\"M 634 24 L 666 6 L 666 274 L 634 250 Z\" fill=\"#8a5528\" />\n        <path d=\"M 634 24 L 666 6 L 666 274 L 634 250 Z\" fill=\"url(#shade)\" />\n        <circle cx=\"654\" cy=\"140\" r=\"4\" fill=\"#fbbf24\" />\n        {/* the bench */}\n        <rect x=\"0\" y=\"282\" width={W} height={H - 282} fill=\"#7a4b26\" />\n        <rect x=\"0\" y=\"282\" width={W} height=\"10\" fill=\"#9a6232\" />\n        <path d=\"M 0 330 H 680 M 0 380 H 680\" stroke=\"#6a3f1f\" strokeWidth=\"2\" />\n        {SPOTS.map(sp => <rect key={'id' + sp} id={'spot-' + sp} x={SPOT_XY[sp].x - 40} y={SPOT_XY[sp].y - 112} width=\"80\" height=\"112\" fill=\"none\" />)}\n        {SPOTS.map(spotOutline)}\n        {calendar()}\n        {idx.filter(i => !(drag && drag.kind === 'pot' && drag.i === i)).map(potItem)}\n        {canOn.map((_, j) => canItem(j))}\n        {markers.map((_, j) => markItem(j))}\n        {drag && drag.kind === 'pot' ? potItem(drag.i) : null}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "pots": 2,
+    "start": [
+     "w0",
+     "w1"
+    ],
+    "cans": 2,
+    "canStart": [
+     null,
+     null
+    ],
+    "test": "water"
+   },
+   "ask": "Does a plant need water? Set up the two pots to find out.",
+   "goal": "Both pots are in the window; one has a watering can and one does not.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#can-0",
+     "to": "#pot-0",
+     "shot": "watered"
+    },
+    {
+     "do": "click",
+     "target": "#calendar"
+    },
+    {
+     "do": "click",
+     "target": "#calendar"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#can-0",
+     "to": "#pot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#pot-1",
+     "to": "#spot-c0"
+    },
+    {
+     "do": "click",
+     "target": "#calendar"
+    },
+    {
+     "do": "click",
+     "target": "#calendar"
+    }
+   ],
+   "scene": {
+    "room": "a sunny window on the left, a dark cupboard on the right, a bench below",
+    "pots": [
+     {
+      "pot": "pot 1",
+      "where": "on the sunny window sill",
+      "water": "no water, dry soil",
+      "plant": "a small seedling"
+     },
+     {
+      "pot": "pot 2",
+      "where": "on the sunny window sill",
+      "water": "no water, dry soil",
+      "plant": "a small seedling"
+     }
+    ],
+    "wateringCansOnBench": 2,
+    "calendar": "the first day"
+   },
+   "proofScene": {
+    "room": "a sunny window on the left, a dark cupboard on the right, a bench below",
+    "pots": [
+     {
+      "pot": "pot 1",
+      "where": "on the sunny window sill",
+      "water": "has a watering can",
+      "plant": "tall, green and leafy"
+     },
+     {
+      "pot": "pot 2",
+      "where": "on the sunny window sill",
+      "water": "no water, dry soil",
+      "plant": "drooping, with brown leaves"
+     }
+    ],
+    "wateringCansOnBench": 1,
+    "calendar": "week 2"
+   },
+   "missScene": {
+    "room": "a sunny window on the left, a dark cupboard on the right, a bench below",
+    "pots": [
+     {
+      "pot": "pot 1",
+      "where": "on the sunny window sill",
+      "water": "has a watering can",
+      "plant": "tall, green and leafy"
+     },
+     {
+      "pot": "pot 2",
+      "where": "in the dark cupboard",
+      "water": "no water, dry soil",
+      "plant": "drooping, with brown leaves"
+     }
+    ],
+    "wateringCansOnBench": 1,
+    "calendar": "week 2"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.3,
+    "reasons": [
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "pots": 2,
+    "start": [
+     "b0",
+     "b1"
+    ],
+    "cans": 2,
+    "canStart": [
+     0,
+     1
+    ],
+    "test": "light"
+   },
+   "ask": "Does a plant need light? Set up the two pots to find out.",
+   "goal": "Both pots keep their watering can; one is in the window and one is in the cupboard.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pot-0",
+     "to": "#spot-w0"
+    },
+    {
+     "do": "drag",
+     "target": "#pot-1",
+     "to": "#spot-c0",
+     "shot": "placed"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pot-0",
+     "to": "#spot-w0"
+    },
+    {
+     "do": "drag",
+     "target": "#pot-1",
+     "to": "#spot-c0"
+    },
+    {
+     "do": "drag",
+     "target": "#can-1",
+     "to": "#spot-b3"
+    }
+   ],
+   "scene": {
+    "room": "a sunny window on the left, a dark cupboard on the right, a bench below",
+    "pots": [
+     {
+      "pot": "pot 1",
+      "where": "on the bench",
+      "water": "has a watering can",
+      "plant": "a small seedling"
+     },
+     {
+      "pot": "pot 2",
+      "where": "on the bench",
+      "water": "has a watering can",
+      "plant": "a small seedling"
+     }
+    ],
+    "wateringCansOnBench": 0,
+    "calendar": "not shown"
+   },
+   "proofScene": {
+    "room": "a sunny window on the left, a dark cupboard on the right, a bench below",
+    "pots": [
+     {
+      "pot": "pot 1",
+      "where": "on the sunny window sill",
+      "water": "has a watering can",
+      "plant": "a small seedling"
+     },
+     {
+      "pot": "pot 2",
+      "where": "in the dark cupboard",
+      "water": "has a watering can",
+      "plant": "a small seedling"
+     }
+    ],
+    "wateringCansOnBench": 0,
+    "calendar": "the first day"
+   },
+   "missScene": {
+    "room": "a sunny window on the left, a dark cupboard on the right, a bench below",
+    "pots": [
+     {
+      "pot": "pot 1",
+      "where": "on the sunny window sill",
+      "water": "has a watering can",
+      "plant": "a small seedling"
+     },
+     {
+      "pot": "pot 2",
+      "where": "in the dark cupboard",
+      "water": "no water, dry soil",
+      "plant": "a small seedling"
+     }
+    ],
+    "wateringCansOnBench": 1,
+    "calendar": "the first day"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.75,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "pots": 4,
+    "start": [
+     "c0",
+     "w0",
+     "w1",
+     "c1"
+    ],
+    "cans": 2,
+    "canStart": [
+     0,
+     2
+    ],
+    "fixed": true,
+    "test": "star",
+    "markers": [
+     "star"
+    ]
+   },
+   "ask": "Which plant will look best in three weeks? Put the star on it, then turn the calendar.",
+   "goal": "The star is on the pot in the window with a watering can, placed before the calendar turned.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag-star",
+     "to": "#pot-2",
+     "shot": "star"
+    },
+    {
+     "do": "click",
+     "target": "#calendar"
+    },
+    {
+     "do": "click",
+     "target": "#calendar"
+    },
+    {
+     "do": "click",
+     "target": "#calendar"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag-star",
+     "to": "#pot-0"
+    },
+    {
+     "do": "click",
+     "target": "#calendar"
+    },
+    {
+     "do": "click",
+     "target": "#calendar"
+    },
+    {
+     "do": "click",
+     "target": "#calendar"
+    }
+   ],
+   "scene": {
+    "room": "a sunny window on the left, a dark cupboard on the right, a bench below",
+    "pots": [
+     {
+      "pot": "pot 1",
+      "where": "in the dark cupboard",
+      "water": "has a watering can",
+      "plant": "a small seedling"
+     },
+     {
+      "pot": "pot 2",
+      "where": "on the sunny window sill",
+      "water": "no water, dry soil",
+      "plant": "a small seedling"
+     },
+     {
+      "pot": "pot 3",
+      "where": "on the sunny window sill",
+      "water": "has a watering can",
+      "plant": "a small seedling"
+     },
+     {
+      "pot": "pot 4",
+      "where": "in the dark cupboard",
+      "water": "no water, dry soil",
+      "plant": "a small seedling"
+     }
+    ],
+    "wateringCansOnBench": 0,
+    "calendar": "not shown",
+    "tagsOnBench": [
+     "star"
+    ],
+    "starLocked": false
+   },
+   "proofScene": {
+    "room": "a sunny window on the left, a dark cupboard on the right, a bench below",
+    "pots": [
+     {
+      "pot": "pot 1",
+      "where": "in the dark cupboard",
+      "water": "has a watering can",
+      "plant": "very tall, thin and pale yellow, starting to lean"
+     },
+     {
+      "pot": "pot 2",
+      "where": "on the sunny window sill",
+      "water": "no water, dry soil",
+      "plant": "drooping, with brown leaves"
+     },
+     {
+      "pot": "pot 3",
+      "where": "on the sunny window sill",
+      "water": "has a watering can",
+      "plant": "tall, green and leafy",
+      "tag": "star"
+     },
+     {
+      "pot": "pot 4",
+      "where": "in the dark cupboard",
+      "water": "no water, dry soil",
+      "plant": "drooping, with brown leaves"
+     }
+    ],
+    "wateringCansOnBench": 0,
+    "calendar": "week 3",
+    "tagsOnBench": [],
+    "starLocked": true
+   },
+   "missScene": {
+    "room": "a sunny window on the left, a dark cupboard on the right, a bench below",
+    "pots": [
+     {
+      "pot": "pot 1",
+      "where": "in the dark cupboard",
+      "water": "has a watering can",
+      "plant": "very tall, thin and pale yellow, starting to lean",
+      "tag": "star"
+     },
+     {
+      "pot": "pot 2",
+      "where": "on the sunny window sill",
+      "water": "no water, dry soil",
+      "plant": "drooping, with brown leaves"
+     },
+     {
+      "pot": "pot 3",
+      "where": "on the sunny window sill",
+      "water": "has a watering can",
+      "plant": "tall, green and leafy"
+     },
+     {
+      "pot": "pot 4",
+      "where": "in the dark cupboard",
+      "water": "no water, dry soil",
+      "plant": "drooping, with brown leaves"
+     }
+    ],
+    "wateringCansOnBench": 0,
+    "calendar": "week 3",
+    "tagsOnBench": [],
+    "starLocked": true
+   },
+   "demand": {
+    "support": "shown",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.75,
+    "reasons": [
+     "the task runs backwards or is newly arranged +1.3",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "pots": 4,
+    "start": [
+     "b0",
+     "b1",
+     "b2",
+     "b3"
+    ],
+    "cans": 2,
+    "canStart": [
+     null,
+     null
+    ],
+    "test": "all"
+   },
+   "ask": "Set up four pots. Each pot gets a different mix of sun and water.",
+   "goal": "Window with water, window without, cupboard with water, cupboard without: each once.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pot-0",
+     "to": "#spot-w0"
+    },
+    {
+     "do": "drag",
+     "target": "#pot-1",
+     "to": "#spot-w1"
+    },
+    {
+     "do": "drag",
+     "target": "#pot-2",
+     "to": "#spot-c0"
+    },
+    {
+     "do": "drag",
+     "target": "#pot-3",
+     "to": "#spot-c1",
+     "shot": "placed"
+    },
+    {
+     "do": "drag",
+     "target": "#can-0",
+     "to": "#pot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#can-1",
+     "to": "#pot-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pot-0",
+     "to": "#spot-w0"
+    },
+    {
+     "do": "drag",
+     "target": "#pot-1",
+     "to": "#spot-w1"
+    },
+    {
+     "do": "drag",
+     "target": "#pot-2",
+     "to": "#spot-c0"
+    },
+    {
+     "do": "drag",
+     "target": "#pot-3",
+     "to": "#spot-c1"
+    },
+    {
+     "do": "drag",
+     "target": "#can-0",
+     "to": "#pot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#can-1",
+     "to": "#pot-1"
+    }
+   ],
+   "scene": {
+    "room": "a sunny window on the left, a dark cupboard on the right, a bench below",
+    "pots": [
+     {
+      "pot": "pot 1",
+      "where": "on the bench",
+      "water": "no water, dry soil",
+      "plant": "a small seedling"
+     },
+     {
+      "pot": "pot 2",
+      "where": "on the bench",
+      "water": "no water, dry soil",
+      "plant": "a small seedling"
+     },
+     {
+      "pot": "pot 3",
+      "where": "on the bench",
+      "water": "no water, dry soil",
+      "plant": "a small seedling"
+     },
+     {
+      "pot": "pot 4",
+      "where": "on the bench",
+      "water": "no water, dry soil",
+      "plant": "a small seedling"
+     }
+    ],
+    "wateringCansOnBench": 2,
+    "calendar": "not shown"
+   },
+   "proofScene": {
+    "room": "a sunny window on the left, a dark cupboard on the right, a bench below",
+    "pots": [
+     {
+      "pot": "pot 1",
+      "where": "on the sunny window sill",
+      "water": "has a watering can",
+      "plant": "a small seedling"
+     },
+     {
+      "pot": "pot 2",
+      "where": "on the sunny window sill",
+      "water": "no water, dry soil",
+      "plant": "a small seedling"
+     },
+     {
+      "pot": "pot 3",
+      "where": "in the dark cupboard",
+      "water": "has a watering can",
+      "plant": "a small seedling"
+     },
+     {
+      "pot": "pot 4",
+      "where": "in the dark cupboard",
+      "water": "no water, dry soil",
+      "plant": "a small seedling"
+     }
+    ],
+    "wateringCansOnBench": 0,
+    "calendar": "the first day"
+   },
+   "missScene": {
+    "room": "a sunny window on the left, a dark cupboard on the right, a bench below",
+    "pots": [
+     {
+      "pot": "pot 1",
+      "where": "on the sunny window sill",
+      "water": "has a watering can",
+      "plant": "a small seedling"
+     },
+     {
+      "pot": "pot 2",
+      "where": "on the sunny window sill",
+      "water": "has a watering can",
+      "plant": "a small seedling"
+     },
+     {
+      "pot": "pot 3",
+      "where": "in the dark cupboard",
+      "water": "no water, dry soil",
+      "plant": "a small seedling"
+     },
+     {
+      "pot": "pot 4",
+      "where": "in the dark cupboard",
+      "water": "no water, dry soil",
+      "plant": "a small seedling"
+     }
+    ],
+    "wateringCansOnBench": 0,
+    "calendar": "the first day"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.35,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "a neighbouring rule fits the screen +1",
+     "6 actions to build the answer +0.75"
+    ]
+   }
+  },
+  {
+   "params": {
+    "pots": 1,
+    "start": [
+     "w0"
+    ],
+    "cans": 0,
+    "fixed": true,
+    "test": "tag",
+    "markers": [
+     "water",
+     "light"
+    ],
+    "calendar": false,
+    "startWeek": 3
+   },
+   "ask": "This plant is drooping. Is it missing water or light? Put that tag on it.",
+   "goal": "The water tag is on the pot.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag-water",
+     "to": "#pot-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag-light",
+     "to": "#pot-0"
+    }
+   ],
+   "scene": {
+    "room": "a sunny window on the left, a dark cupboard on the right, a bench below",
+    "pots": [
+     {
+      "pot": "pot 1",
+      "where": "on the sunny window sill",
+      "water": "no water, dry soil",
+      "plant": "drooping, with brown leaves"
+     }
+    ],
+    "wateringCansOnBench": 0,
+    "calendar": "not shown",
+    "tagsOnBench": [
+     "water tag",
+     "light tag"
+    ]
+   },
+   "proofScene": {
+    "room": "a sunny window on the left, a dark cupboard on the right, a bench below",
+    "pots": [
+     {
+      "pot": "pot 1",
+      "where": "on the sunny window sill",
+      "water": "no water, dry soil",
+      "plant": "drooping, with brown leaves",
+      "tag": "water tag"
+     }
+    ],
+    "wateringCansOnBench": 0,
+    "calendar": "not shown",
+    "tagsOnBench": [
+     "light tag"
+    ]
+   },
+   "missScene": {
+    "room": "a sunny window on the left, a dark cupboard on the right, a bench below",
+    "pots": [
+     {
+      "pot": "pot 1",
+      "where": "on the sunny window sill",
+      "water": "no water, dry soil",
+      "plant": "drooping, with brown leaves",
+      "tag": "light tag"
+     }
+    ],
+    "wateringCansOnBench": 0,
+    "calendar": "not shown",
+    "tagsOnBench": [
+     "water tag"
+    ]
+   },
+   "spoken": {
+    "answer": "water",
+    "misrules": [
+     {
+      "says": "light",
+      "because": "thinks a drooping plant needs more sun"
+     }
+    ],
+    "choices": [
+     "water",
+     "light"
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.3,
+    "reasons": [
+     "the task runs backwards or is newly arranged +1.3"
+    ]
+   }
+  }
+ ]
+}
