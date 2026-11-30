@@ -176,7 +176,9 @@ function Display({ params, lumina }) {
   const bendRig = (s, b) => {
     const mat = sample[s], res = mat ? MATS[mat].bend : null, top = b.y;
     const x0 = b.x + 56, x1 = b.x + 172, y = top + 104;
-    const fingerY = res === 'bends' ? y + 30 : y - 26;
+    // The press pad rests above the strip spot, sits on a stiff strip, and pushes a bendy strip down.
+    const padY = res === 'bends' ? y + 40 : res === 'stiff' ? y - 6 : y - 18;
+    const px = x1 - 20;
     return (
       <g>
         {/* the clamp on its post */}
@@ -188,8 +190,14 @@ function Display({ params, lumina }) {
         {!mat && <rect id={'spot-' + s} x={x0} y={y - 4} width={x1 - x0} height="12" rx="3" fill="none" stroke="#94a3b8" strokeWidth="2" strokeDasharray="6 5" />}
         {res === 'stiff' && strip(mat, 'M ' + x0 + ' ' + (y - 5) + ' L ' + x1 + ' ' + (y - 5) + ' L ' + x1 + ' ' + (y + 7) + ' L ' + x0 + ' ' + (y + 7) + ' Z', false)}
         {res === 'bends' && strip(mat, 'M ' + x0 + ' ' + (y - 5) + ' Q ' + (x0 + 70) + ' ' + (y - 4) + ' ' + (x1 - 8) + ' ' + (y + 58) + ' L ' + (x1 - 20) + ' ' + (y + 62) + ' Q ' + (x0 + 62) + ' ' + (y + 8) + ' ' + x0 + ' ' + (y + 7) + ' Z', false)}
-        {/* the pushing finger */}
-        <text x={x1 - 20} y={fingerY} textAnchor="middle" fontSize="34" style={{ pointerEvents: 'none' }}>👇</text>
+        {/* the press: an arm over the strip end with a rod and a rubber pad, part of the machine */}
+        <g style={{ pointerEvents: 'none' }}>
+          <rect x={b.x + 36} y={top + 30} width="8" height={y - 40 - top - 30} fill="#94a3b8" />
+          <rect x={b.x + 30} y={top + 24} width={px - b.x - 18} height="10" rx="4" fill="#64748b" />
+          <rect x={b.x + 30} y={top + 24} width={px - b.x - 18} height="4" rx="2" fill="#ffffff" opacity="0.2" />
+          <rect x={px - 4} y={top + 32} width="8" height={padY - top - 40} fill="#cbd5e1" />
+          <rect x={px - 14} y={padY - 10} width="28" height="10" rx="4" fill="#334155" stroke="#94a3b8" strokeWidth="1.5" />
+        </g>
       </g>
     );
   };

@@ -19,7 +19,7 @@ function Display({ params, lumina }) {
   const roofFixed = params?.roofFixed === true;
   const sandX = typeof params?.sandX === 'number' ? params.sandX : 360;
   const slideX = typeof params?.slideX === 'number' ? params.slideX : 590;
-  const thermo = params?.thermo === 'hidden' ? 'hidden' : 'live';
+  const thermo = params?.thermo === 'hidden' ? 'hidden' : params?.thermo === 'none' ? 'none' : 'live';
   const tagMode = params?.tag === true;
 
   const W = 680, H = 500, GY = 392, BY = 440, RH = 130, CX = 340, R = 320;
@@ -43,9 +43,10 @@ function Display({ params, lumina }) {
   const inShade = (x, a, c, hw) => { const [s0, s1] = shadeAt(a, c, hw); return x >= s0 && x <= s1; };
   const thermoSandX = sandX + 30, thermoSlideX = slideX - 68;
 
-  const sandTherm = inShade(thermoSandX, sun, roofC, roofHW) ? 'cool' : 'warm';
+  // The sandbox thermometer reads the whole sandbox: low only when every part of it is in shade.
+  const sandTherm = sandShaded(sun, roofC, roofHW) ? 'cool' : 'warm';
   const slideTherm = inShade(thermoSlideX, sun, roofC, roofHW) ? 'cool' : 'warm';
-  const fixedSandCool = inShade(thermoSandX, startSun, roofC, roofHW);
+  const fixedSandCool = sandShaded(startSun, roofC, roofHW);
   const fixedSlideCool = inShade(thermoSlideX, startSun, roofC, roofHW);
 
   const met = tagMode
@@ -72,7 +73,7 @@ function Display({ params, lumina }) {
       sun: 'the Sun is ' + sunWord(sun) + (sunMoves ? '; the child can move it to morning, middle of the day or afternoon' : ''),
       roof: 'the roof is ' + roofWord() + (roofFixed ? ' and cannot be moved' : ''),
       sandbox: 'with the Sun where it is now, the sandbox is ' + sandWord(sun),
-      thermometers: thermo === 'live'
+      thermometers: thermo === 'none' ? undefined : thermo === 'live'
         ? 'the sandbox thermometer reads ' + (sandTherm === 'cool' ? 'low' : 'high') + ', the slide thermometer reads ' + (slideTherm === 'cool' ? 'low' : 'high')
         : 'two thermometers, one in the sandbox and one by the slide, with their readings covered',
       snowflakeTag: tagMode ? (tagOn ? 'on the ' + tagOn + ' thermometer' : 'in its card, not placed') : undefined,
@@ -273,8 +274,9 @@ function Display({ params, lumina }) {
         <path d={'M 0 ' + (GY - 40) + ' Q 120 ' + (GY - 90) + ' 250 ' + (GY - 52) + ' Q 380 ' + (GY - 20) + ' 470 ' + (GY - 70) + ' Q 590 ' + (GY - 110) + ' 680 ' + (GY - 56) + ' L 680 ' + GY + ' L 0 ' + GY + ' Z'} fill="#5b8a9e" opacity="0.45" />
         <path d={'M 0 ' + (GY - 18) + ' Q 160 ' + (GY - 46) + ' 330 ' + (GY - 22) + ' Q 500 ' + (GY - 2) + ' 680 ' + (GY - 30) + ' L 680 ' + GY + ' L 0 ' + GY + ' Z'} fill="#3f7a4f" opacity="0.7" />
         {/* the Sun's path and its three places */}
-        <path d={'M ' + (CX - R) + ' ' + BY + ' A ' + R + ' ' + R + ' 0 0 1 ' + (CX + R) + ' ' + BY} fill="none" stroke="#94a3b8" strokeOpacity="0.5" strokeWidth="2" strokeDasharray="6 5" />
-        {STOPS.map(a => { const p = pathPt(a); return <circle key={a} id={'sun-' + a} cx={p.x} cy={p.y} r="30" fill="none" stroke="#cbd5e1" strokeOpacity="0.45" strokeWidth="2" strokeDasharray="6 5" />; })}
+        {sunMoves && <path d={'M ' + (CX - R) + ' ' + BY + ' A ' + R + ' ' + R + ' 0 0 1 ' + (CX + R) + ' ' + BY} fill="none" stroke="#94a3b8" strokeOpacity="0.5" strokeWidth="2" strokeDasharray="6 5" />}
+        {sunMoves && STOPS.map(a => { const p = pathPt(a); return <circle key={a} id={'sun-' + a} cx={p.x} cy={p.y} r="30" fill="none" stroke="#cbd5e1" strokeOpacity="0.45" strokeWidth="2" strokeDasharray="6 5" />; })}
+        {sunMoves && STOPS.map(a => { const p = pathPt(a); return <text key={'w' + a} x={p.x} y={p.y + 62} textAnchor="middle" fontSize="16" fontWeight="700" fill="#f8fafc" stroke="#0f172a" strokeWidth="3" paintOrder="stroke" style={{ pointerEvents: 'none' }}>{a === 50 ? 'morning' : a === 130 ? 'afternoon' : 'middle of the day'}</text>; })}
         {/* the ground: a grass strip with depth, soil in front */}
         <rect x="0" y={GY} width={W} height={BY + 30 - GY} fill="#4d7c0f" />
         <rect x="0" y={GY} width={W} height={BY + 30 - GY} fill="url(#siShade)" />
@@ -287,8 +289,8 @@ function Display({ params, lumina }) {
         {sandbox()}
         {/* the shade falls on what stands in it, too */}
         <rect x={Math.max(s0, sand0 - 2)} y={BY - 54} width={Math.max(0, Math.min(s1, sand1 + 12) - Math.max(s0, sand0 - 2))} height="58" fill="#022c22" opacity="0.45" style={{ pointerEvents: 'none' }} />
-        {thermometer(thermoSandX, 'thermo-sandbox', sandTherm === 'cool')}
-        {thermometer(thermoSlideX, 'thermo-slide', slideTherm === 'cool')}
+        {thermo !== 'none' && thermometer(thermoSandX, 'thermo-sandbox', sandTherm === 'cool')}
+        {thermo !== 'none' && thermometer(thermoSlideX, 'thermo-slide', slideTherm === 'cool')}
         {/* sunbeams: parallel lines from the Sun's side; a beam that meets the roof stops there */}
         {beams.map(b => (
           <g key={b.g} style={{ pointerEvents: 'none' }}>

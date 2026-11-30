@@ -52,7 +52,7 @@ function Display({ params, lumina }) {
   const FADER = { x: 75, top: 192, bottom: 318 };
   const knobY = FADER.bottom - (level / 10) * (FADER.bottom - FADER.top);
   const DRUM = { cx: 520, skin: 252, rx: 100, ry: 24 };
-  const riceUp = level * 9; // how high the rice jumps above the skin
+  const riceUp = level * 10; // how high every grain's jump peaks above the skin
   const HANG = { x: 340, y: 92 };
 
   // ---------- the child's moves ----------
@@ -112,7 +112,7 @@ function Display({ params, lumina }) {
   const n = plucks.length;
   let met = false;
   if (scene === 'band') met = want === 'stop' ? !!fingerAt && fingerAt.zone === 'band' : n >= 2 && plucks[n - 2] <= QUIET_MAX && plucks[n - 1] >= LOUD_MIN;
-  if (scene === 'drum') met = riceUp > lineAt + 4;
+  if (scene === 'drum') met = riceUp > lineAt;
   if (scene === 'two') met = tag === shakingSide;
   if (scene === 'bell') met = !!fingerAt && fingerAt.zone === 'bell';
 
@@ -130,7 +130,7 @@ function Display({ params, lumina }) {
     if (scene === 'drum') {
       facts.view = 'a speaker with a volume slider, and a drum with rice on its skin and a dashed line above it';
       facts.speaker = levelWords(level);
-      facts.rice = level === 0 ? 'sitting still on the drum' : riceUp > lineAt + 4 ? 'jumping above the dashed line' : 'jumping a little, below the dashed line';
+      facts.rice = level === 0 ? 'sitting still on the drum' : riceUp > lineAt ? 'jumping above the dashed line' : 'jumping a little, below the dashed line';
     }
     if (scene === 'two') {
       const words = side => (side === shakingSide ? 'shaking fast, blurred' : 'pulled far to one side by a finger and held still');
@@ -315,7 +315,8 @@ function Display({ params, lumina }) {
         <line id="line" x1={DRUM.cx - 128} x2={DRUM.cx + 128} y1={DRUM.skin - lineAt} y2={DRUM.skin - lineAt} stroke="#e2e8f0" strokeWidth="3" strokeDasharray="10 7" />
         {rice.map(([ox, oy], i) => {
           const base = DRUM.skin + oy * 0.9;
-          const hop = riceUp * (0.94 + (i % 3) * 0.03);
+          // Every grain peaks at the same height above the skin (within 1.5px), so what is drawn agrees with the goal.
+          const hop = riceUp > 0 ? riceUp + oy * 0.9 + ((i % 3) - 1) * 1.5 : 0;
           const y = base - hop * Math.abs(Math.sin(now * 7 + i * 0.8));
           return (
             <g key={i} pointerEvents="none">
