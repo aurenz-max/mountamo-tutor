@@ -21,7 +21,7 @@ function Display({ params, lumina }) {
   const EMOJI = { frog: '🐸', duck: '🦆', rabbit: '🐇', squirrel: '🐿️', turtle: '🐢', deer: '🦌' };
 
   const W = 680, H = 430, BED = 372, TOP = 196, BX0 = 190, BX1 = 290, DAMX = 440, L = 26, MAXL = 6;
-  const BEAVER_H = 52, DOOR_H = 90, LODGE_W = 150, LODGE_H = 165;
+  const BEAVER_H = 62, DOOR_H = 90, LODGE_W = 150, LODGE_H = 165;
   const ground = x => (x <= BX0 ? TOP : x <= BX1 ? TOP + ((x - BX0) * (BED - TOP)) / (BX1 - BX0) : x <= DAMX ? BED : BED + ((x - DAMX) / (W - DAMX)) * 12);
 
   const [layers, setLayers] = useState(startLayers);
@@ -195,7 +195,22 @@ function Display({ params, lumina }) {
         <path d={`M 0 ${TOP} H ${BX0} L ${BX1} ${BED}`} stroke="#4d7c0f" strokeWidth="5" fill="none" />
         {[230, 252, 270].map((x, k) => <path key={'reed' + k} d={`M ${x} ${ground(x)} q -3 -30 ${2 + k} -44`} stroke="#65a30d" strokeWidth="3" fill="none" />)}
         {[40, 110, 170].map((x, k) => <path key={'grass' + k} d={`M ${x} ${TOP - 6} l -4 -10 M ${x + 4} ${TOP - 6} l 2 -12 M ${x + 8} ${TOP - 6} l 5 -9`} stroke="#84cc16" strokeWidth="2" />)}
-        {beaver && emoji('🦫', 340, BED - 26, 46, 'beaver')}
+        {/* the beaver sitting up on the streambed, BEAVER_H tall: its head is out of the water until the pond is deeper than it */}
+        {beaver && <g transform={`translate(340 ${BED})`} style={{ pointerEvents: 'none' }}>
+          <ellipse cx="-22" cy="-5" rx="19" ry="6" fill="#4a2e14" transform="rotate(-8 -22 -5)" />
+          <path d="M -36 -7 L -10 -3 M -32 -2 L -12 -8 M -26 -10 L -22 0" stroke="#2b1a0b" strokeWidth="1" opacity="0.6" />
+          <ellipse cx="0" cy="-24" rx="17" ry="22" fill="#8b5a2b" />
+          <ellipse cx="4" cy="-20" rx="10" ry="15" fill="#a87442" />
+          <ellipse cx="-6" cy="-30" rx="6" ry="12" fill="#fff" opacity="0.12" />
+          <ellipse cx="-4" cy="-2" rx="9" ry="3" fill="#3b2410" />
+          <ellipse cx="10" cy="-30" rx="4.5" ry="3.5" fill="#6b4220" />
+          <circle cx="4" cy="-50" r="12" fill="#8b5a2b" />
+          <circle cx="-4" cy="-59" r="3.5" fill="#6b4220" /><circle cx="11" cy="-59" r="3.5" fill="#6b4220" />
+          <ellipse cx="12" cy="-46" rx="6.5" ry="4.5" fill="#a87442" />
+          <circle cx="17" cy="-48" r="2.4" fill="#1c1917" />
+          <circle cx="7" cy="-53" r="2" fill="#111827" /><circle cx="7.6" cy="-53.6" r="0.7" fill="#fff" />
+          <rect x="11" y="-42.5" width="4.5" height="5.5" rx="1" fill="#fef3c7" stroke="#78350f" strokeWidth="0.6" />
+        </g>}
         {/* water behind the dam */}
         <path d={upstream} fill="url(#bdWater)" style={{ pointerEvents: 'none' }} />
         <line x1={pondLeft} y1={surface} x2={DAMX - (layers ? 30 : 0)} y2={surface} stroke="#bae6fd" strokeWidth="2.5" style={{ pointerEvents: 'none' }} />
@@ -205,7 +220,7 @@ function Display({ params, lumina }) {
         <path className="bdFlow" d={`M ${downTop + 6} ${BED - 6} L ${W} ${BED + 6}`} stroke="#e0f2fe" strokeWidth="1.5" strokeDasharray="3 25" fill="none" opacity="0.7" />
         {/* the dam */}
         <rect id="dam" x={DAMX - 70} y={BED - MAXL * L - 10} width="140" height={MAXL * L + 10} fill="transparent" />
-        {layers === 0 && <rect x={DAMX - 40} y={BED - 3 * L} width="80" height={3 * L} rx="8" fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
+        {layers === 0 && <rect x={DAMX - 44} y={BED - 12} width="88" height="16" rx="6" fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
         {layers > 0 && <ellipse cx={DAMX + 6} cy={BED + 4} rx="56" ry="7" fill="url(#bdShadow)" />}
         {Array.from({ length: layers }, (_, i) => layer(i))}
         {layers > 0 && <path d={`M ${DAMX - damHalf(0)} ${BED} L ${DAMX - damHalf(layers - 1)} ${damTop} H ${DAMX + damHalf(layers - 1)} L ${DAMX + damHalf(0)} ${BED} Z`} fill="url(#bdShade)" style={{ pointerEvents: 'none' }} />}
