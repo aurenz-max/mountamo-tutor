@@ -1,254 +1,557 @@
 [
- {
-  "id": "push-to-park",
-  "title": "Push to Park",
-  "lane": "curriculum",
-  "subject": "science",
-  "grades": ["K", "1"],
-  "modality": "experiment",
-  "idea": "A bigger push makes a thing go faster and further, and a heavier thing needs a bigger push to go the same distance.",
-  "hands": "Pull back a spring pusher behind a toy car and let go: the car rolls along a floor with a parking box drawn on it. Blocks can be loaded into the car.",
-  "draws": "Nearest is push-pull-arena (native, hand-written: push a box, pick stronger or weaker) and no-touch (canvas). The native asks which push is stronger. Here the child sizes a push to land in a box, overshoots and undershoots, and then has to resize it when the car is loaded, so strength is something adjusted, not picked from two.",
-  "ladder": [
-   "Park in a near box",
-   "Park in a far box: a bigger pull back",
-   "The car carries two blocks: the same pull falls short. Park it",
-   "Two cars, one loaded: set each pusher so both reach the same line",
-   "One push only, no practice run: park an empty car in the middle box"
-  ],
-  "miss": "Uses the same pull for the loaded car, or pulls back as far as it goes every time.",
-  "goal": "Stopping place, computed from pull and load, is inside the box. Computed from the pull that is set, so Check is right before letting go.",
-  "homes": "Kindergarten SCI001-01 Forces and Motion.",
-  "nearest": "push-pull-arena (native), no-touch (canvas)",
-  "size": "S",
-  "added": "2026-11-22",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><line x1='0' y1='110' x2='240' y2='110' stroke='#94a3b8' stroke-width='2'/><rect x='8' y='84' width='10' height='26' fill='#64748b' stroke='none'/><path d='M18 97 l6-6 l6 12 l6-12 l6 12 l6-6' stroke='#e2e8f0'/><rect x='48' y='88' width='10' height='18' fill='#38bdf8' stroke='none'/><rect x='62' y='86' width='40' height='16' rx='4' fill='#ef4444' stroke='none'/><g fill='#0f172a' stroke='#e2e8f0'><circle cx='72' cy='106' r='5'/><circle cx='92' cy='106' r='5'/></g><rect x='72' y='74' width='10' height='10' fill='#fde68a' stroke='none'/><rect x='170' y='96' width='46' height='28' stroke='#e2e8f0' stroke-dasharray='4 3'/><text x='186' y='140' fill='#94a3b8' stroke='none' font-size='9'>P</text><g fill='#fde68a' stroke='none'><rect x='14' y='134' width='12' height='12'/><rect x='30' y='134' width='12' height='12'/><rect x='46' y='134' width='12' height='12'/></g></svg>"
- },
- {
-  "id": "bump-and-turn",
-  "title": "Bump and Turn",
-  "lane": "curriculum",
-  "subject": "science",
-  "grades": ["K", "1"],
-  "modality": "make",
-  "idea": "A moving thing keeps going straight until something pushes on it: a bump can stop it, speed it up or turn it, and where the bumper is put decides which way it turns.",
-  "hands": "A ball rolls down a ramp and across a table toward the edge. The child drags a slanted bumper (and later a second) onto the table and turns it, so the ball bounces off into a cup.",
-  "draws": "Nearest is marble-run-park (native world: build a long run) and balanced-forces (canvas). The world is a large build. This isolates one collision, the kindergarten design task of changing a ball's direction with a push, with the turn of the bumper as the only thing to get right.",
-  "ladder": [
-   "Cup straight ahead but behind a block: one bumper turns the ball around it",
-   "Cup to the side: turn the bumper the other way",
-   "Two bumpers for a cup behind the ramp",
-   "A second ball instead of a bumper: place it so the hit sends it into the cup",
-   "No trial roll: place the bumper using the dotted path"
-  ],
-  "miss": "Puts the bumper flat across the path, which stops the ball, or behind the cup.",
-  "goal": "The ball's path, traced by code from the ramp through each bumper's angle, ends in the cup. Computed from where the bumpers are.",
-  "homes": "Kindergarten SCI001-01 Forces and Motion; SCI004-01 Engineering Design Process.",
-  "nearest": "marble-run-park (native), balanced-forces (canvas)",
-  "size": "M",
-  "added": "2026-11-22",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='8' y='8' width='224' height='144' rx='6' fill='#1e293b' stroke='#334155'/><path d='M16 20 l44 30 v10 h-44z' fill='#a16207' stroke='none'/><circle cx='30' cy='22' r='7' fill='#e2e8f0' stroke='none'/><path d='M60 55 h90' stroke='#64748b' stroke-dasharray='3 4'/><path d='M140 40 l30 30' stroke='#38bdf8' stroke-width='6' stroke-linecap='round'/><circle cx='176' cy='76' r='6' fill='#38bdf8' stroke='none'/><path d='M154 56 v60' stroke='#64748b' stroke-dasharray='3 4'/><rect x='100' y='84' width='30' height='30' fill='#64748b' stroke='none'/><path d='M140 122 h28 l-4 22 h-20z' stroke='#e2e8f0' stroke-width='2'/><path d='M196 100 l24 24' stroke='#38bdf8' stroke-width='6' stroke-linecap='round' opacity='.5'/></svg>"
- },
- {
-  "id": "shade-it",
-  "title": "Shade It",
-  "lane": "curriculum",
-  "subject": "science",
-  "grades": ["K", "1"],
-  "modality": "make",
-  "idea": "Sunlight warms what it lands on, and a cover between the Sun and the ground keeps that ground cooler. Because the Sun moves across the sky, shade moves too.",
-  "hands": "A playground with a sandbox, a slide and a thermometer stuck in each. The child drags a roof on posts and stretches it; sunbeams are drawn from the Sun down to the ground. A handle moves the Sun from morning to afternoon.",
-  "draws": "Nearest is sun-path (canvas: where the Sun is in the day) and shadow-materials (canvas: what blocks light). Those are about light. This ties light to warmth, the kindergarten standard, and makes the child build for a Sun that will be somewhere else later, which a single shadow picture never asks.",
-  "ladder": [
-   "Noon Sun overhead: cover the sandbox",
-   "Morning Sun from the side: the roof must sit off to one side",
-   "Keep the sandbox shaded from morning to afternoon with one wide roof",
-   "A small roof only: where should it go to shade the slide at its hottest time?",
-   "Two thermometers, one in shade: tag which reads lower before looking"
-  ],
-  "miss": "Puts the roof straight above the sandbox when the Sun is low, or shades for noon only.",
-  "goal": "No sunbeam reaches the target area for every Sun position the problem names (rays against the roof's shape).",
-  "homes": "Kindergarten SCI001-03 Energy: sunlight warms the Earth's surface; build a structure that reduces warming.",
-  "nearest": "sun-path, shadow-materials (canvases)",
-  "size": "M",
-  "added": "2026-11-22",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M10 120 q110-150 220 0' stroke='#475569' stroke-dasharray='3 4'/><circle cx='60' cy='52' r='12' fill='#facc15' stroke='none'/><circle cx='60' cy='52' r='18' stroke='#38bdf8'/><g stroke='#fde68a' stroke-dasharray='4 4'><path d='M66 62 l60 60 M70 58 l74 64 M62 66 l44 56'/></g><rect x='0' y='122' width='240' height='38' fill='#3f6212' stroke='none'/><rect x='110' y='126' width='70' height='16' fill='#fde68a' stroke='none'/><path d='M96 122 v-34 M150 122 v-34' stroke='#a8a29e' stroke-width='3'/><rect x='88' y='80' width='70' height='8' fill='#38bdf8' stroke='none'/><circle cx='158' cy='84' r='6' fill='#38bdf8' stroke='none'/><rect x='196' y='96' width='8' height='40' rx='4' stroke='#94a3b8'/><rect x='198' y='110' width='4' height='24' fill='#ef4444' stroke='none'/></svg>"
- },
- {
-  "id": "right-stuff",
-  "title": "The Right Stuff",
-  "lane": "curriculum",
-  "subject": "science",
-  "grades": ["K", "1", "2"],
-  "modality": "experiment",
-  "idea": "Things are made of materials chosen for what they can do: some bend, some keep water out, some hold weight, and a test shows which.",
-  "hands": "Squares of paper, cloth, plastic, wood and metal can be dragged to three test stations: a dripper, a bend press and a weight stand. Each test shows what happens to that square. Then the child drags a material onto each of three things to be made (a rain hat, a shelf, a hinge strap).",
-  "draws": "Nearest is material-not-size (canvas), sorting-station (native: sort by a given property) and matter-explorer (native, hand-written). A sort gives the property word and asks for groups. Here the child finds the properties by testing and then spends them on a purpose, including an item that needs two at once.",
-  "ladder": [
-   "One test (water): pick the rain hat's material",
-   "Two tests: the shelf must hold weight and not bend",
-   "The strap must bend and not tear: paper bends but fails the weight",
-   "Limited tests: only four drags to the stations before choosing all three",
-   "A wrong choice is already made (a paper boat): swap it"
-  ],
-  "miss": "Chooses metal for everything because it is strongest, or picks by colour.",
-  "goal": "Each item's material passes every property the item needs, looked up from the material table in params.",
-  "homes": "Kindergarten SCI001-02 Matter and Its Properties; SCI004-02 Tools and Technology.",
-  "nearest": "material-not-size (canvas), sorting-station, matter-explorer (native)",
-  "size": "M",
-  "added": "2026-11-22",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><g stroke='none'><rect x='10' y='10' width='26' height='26' fill='#f8fafc'/><rect x='42' y='10' width='26' height='26' fill='#f472b6'/><rect x='74' y='10' width='26' height='26' fill='#7dd3fc'/><rect x='106' y='10' width='26' height='26' fill='#a16207'/><rect x='138' y='10' width='26' height='26' fill='#94a3b8'/></g><g><rect x='10' y='56' width='66' height='48' rx='5' fill='#1e293b' stroke='#475569'/><rect x='86' y='56' width='66' height='48' rx='5' fill='#1e293b' stroke='#475569'/><rect x='162' y='56' width='66' height='48' rx='5' fill='#1e293b' stroke='#475569'/></g><path d='M43 62 q-6 10 0 14 q6-4 0-14z' fill='#38bdf8' stroke='none'/><path d='M28 94 h30' stroke='#e2e8f0' stroke-dasharray='4 3'/><path d='M100 94 q20-24 38 0' stroke='#e2e8f0' stroke-dasharray='4 3'/><rect x='186' y='66' width='18' height='14' fill='#64748b' stroke='none'/><path d='M176 92 h38' stroke='#e2e8f0' stroke-dasharray='4 3'/><g stroke='#e2e8f0' stroke-dasharray='4 3'><path d='M24 150 q16-30 32 0z'/><rect x='96' y='130' width='48' height='8'/><path d='M180 126 q16 16 32 0'/></g></svg>"
- },
- {
-  "id": "plant-needs-test",
-  "title": "Window or Cupboard",
-  "lane": "curriculum",
-  "subject": "science",
-  "grades": ["K", "1"],
-  "modality": "experiment",
-  "idea": "A plant needs light and water to grow. To find out which one matters, change only that one and keep everything else the same.",
-  "hands": "Four pots with the same seedling. The child drags each pot to a sunny window or into a dark cupboard and gives it a watering can or none, then turns a calendar forward a week at a time and sees each plant grow, yellow or wilt.",
-  "draws": "Nearest is growing-bean (canvas: measure a plant over days) and life-cycle-sequencer (native). Measuring a plant that grows does not show what it needed. Four pots make a fair test a kindergartner can read: two that differ in light only, two in water only, and the surprise that a plant in the dark grows tall and pale before it fails.",
-  "ladder": [
-   "Two pots: test whether the plant needs water (both in the window)",
-   "Two pots: test whether it needs light (both watered)",
-   "Before turning the calendar, put a star on the pot that will look best",
-   "Four pots: set up all four combinations",
-   "A pot is drooping in the window: tag what it is missing"
-  ],
-  "miss": "Changes light and water together, so the test cannot tell which mattered, or expects the cupboard plant not to grow at all.",
-  "goal": "The two test pots differ in exactly the one condition the problem names; the star is on the lit and watered pot; four-pot set-up covers each combination once.",
-  "says": "Problem 5: 'water'.",
-  "homes": "Kindergarten SCI002-01 Plants and Animals; Grade 1 SCI002-09 Living Things Needs.",
-  "nearest": "growing-bean (canvas), life-cycle-sequencer (native)",
-  "size": "M",
-  "added": "2026-11-22",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='10' y='14' width='100' height='84' rx='4' fill='#7dd3fc' stroke='#e2e8f0' stroke-width='3'/><circle cx='88' cy='34' r='10' fill='#facc15' stroke='none'/><rect x='130' y='14' width='100' height='84' rx='4' fill='#0b1220' stroke='#78716c' stroke-width='3'/><path d='M180 14 v84' stroke='#78716c'/><g stroke='#e2e8f0' stroke-dasharray='4 3'><path d='M24 98 h26 l-4-20 h-18z M70 98 h26 l-4-20 h-18z M146 98 h26 l-4-20 h-18z'/></g><g><path d='M20 150 h26 l-4-20 h-18z' fill='#b45309' stroke='none'/><path d='M33 130 v-14 m0 6 l-7-6 m7 2 l7-6' stroke='#22c55e' stroke-width='2'/><path d='M66 150 h26 l-4-20 h-18z' fill='#b45309' stroke='none'/><path d='M79 130 v-14 m0 6 l-7-6 m7 2 l7-6' stroke='#22c55e' stroke-width='2'/></g><path d='M130 134 h20 v12 h-20z M150 138 l12-8' stroke='#38bdf8' stroke-width='2'/><rect x='186' y='122' width='42' height='28' rx='4' fill='#334155'/><text x='192' y='140' fill='#e2e8f0' stroke='none' font-size='9'>week 1</text></svg>"
- },
- {
-  "id": "fit-for-here",
-  "title": "Fit for Here",
-  "lane": "curriculum",
-  "subject": "science",
-  "grades": ["1", "2"],
-  "modality": "make",
-  "idea": "An animal's outside parts are tools for living in its place: feet for how it moves, a mouth for what it eats, a covering for the weather. The same part that helps in one place fails in another.",
-  "hands": "A plain animal body and trays of feet (webbed, clawed, hoofed), mouths (long beak, flat bill, sharp teeth) and coverings (thick fur, feathers, scales). The child snaps parts on, then sets the animal down in a pond, a tree or a snowfield where it tries to get the food shown and stay warm.",
-  "draws": "Nearest is adaptation-investigator and organism-card (native: model-written facts about a real animal) and tooth-test in this hopper. Those describe an animal that exists. Building one for a place and watching webbed feet slip on a tree trunk makes structure and function a thing to get right, and the standard asks for exactly this link.",
-  "ladder": [
-   "Pond: choose the feet (food and covering given)",
-   "Tree: feet and mouth, the food is inside bark",
-   "Snowfield: all three parts",
-   "The pond animal is moved to the tree: change as few parts as possible",
-   "A real animal's parts are shown (a duck): tag the place it fits"
-  ],
-  "miss": "Picks the fiercest parts everywhere (claws and sharp teeth), or gives thick fur to the pond animal.",
-  "goal": "Every part's allowed set includes the place and the food in params (a lookup of part against habitat and food); problem 4: at most the needed parts changed.",
-  "homes": "Grade 1 SCI002-01 External Animal Parts; SCI002-03 Structures for Survival.",
-  "nearest": "adaptation-investigator, organism-card (native), tooth-test (hopper)",
-  "size": "M",
-  "added": "2026-11-22",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><ellipse cx='70' cy='60' rx='34' ry='20' fill='#a8a29e' stroke='none'/><circle cx='112' cy='46' r='14' fill='#a8a29e' stroke='none'/><g stroke='#e2e8f0' stroke-dasharray='3 3'><rect x='122' y='40' width='22' height='12' rx='3'/><rect x='48' y='80' width='16' height='18' rx='3'/><rect x='76' y='80' width='16' height='18' rx='3'/></g><rect x='150' y='8' width='84' height='44' rx='5' fill='#0c4a6e' stroke='none'/><rect x='150' y='58' width='84' height='44' rx='5' fill='#14532d' stroke='none'/><rect x='150' y='108' width='84' height='44' rx='5' fill='#e2e8f0' stroke='none' opacity='.8'/><g fill='#0f172a' stroke='none' font-size='9'><text x='176' y='134'>snow</text></g><g fill='#e2e8f0' stroke='none' font-size='9'><text x='176' y='34'>pond</text><text x='178' y='84'>tree</text></g><rect x='8' y='112' width='132' height='42' rx='6' fill='#1e293b' stroke='#334155'/><path d='M18 144 l8-18 l8 18z' fill='#f97316' stroke='none'/><path d='M46 126 v12 m-5 6 l5-6 l5 6' stroke='#e2e8f0' stroke-width='2'/><path d='M70 134 h22 l-6-6 z' fill='#fde047' stroke='none'/><path d='M104 128 q10 12 22 0' stroke='#38bdf8' stroke-width='3'/></svg>"
- },
- {
-  "id": "like-the-parents",
-  "title": "Like the Parents",
-  "lane": "curriculum",
-  "subject": "science",
-  "grades": ["1", "2"],
-  "modality": "make",
-  "idea": "Young animals and plants look like their parents but not exactly like them: each feature comes from one parent or the other, so brothers and sisters are alike and still different.",
-  "hands": "Two parent dogs are shown with clear features (ear shape, coat colour, tail, spots). The child builds a puppy by choosing each feature from a tray. Later a litter must be built, and a line-up of young must be sorted into which could belong to the pair.",
-  "draws": "Nearest is inheritance-lab (native, unwired: genetics for older grades) and feeling-faces (canvas, matching). Matching a baby to its mother is a picture match. Building several different puppies from the same two parents shows variation and its limits at once: every feature has a source, and a feature neither parent has is the wrong answer.",
-  "ladder": [
-   "Build one puppy: every feature must come from a parent",
-   "Build a second puppy that is different from the first",
-   "A litter of three with no two the same",
-   "Five young are shown: tag the one that cannot belong to these parents",
-   "Plants: seeds from a tall red flower and a short white one. Build two seedlings"
-  ],
-  "miss": "Copies one parent exactly for every puppy, or adds a feature neither parent has because it looks nice.",
-  "goal": "Each feature of each built young is in the set the two parents show; the young differ from each other where the problem asks; the tag is on the one with a feature from neither parent.",
-  "homes": "Grade 1 SCI002-06 Parent-Offspring Traits; SCI002-07 Plant Heredity; SCI002-08 Offspring Variation.",
-  "nearest": "inheritance-lab (native), feeling-faces (canvas)",
-  "size": "M",
-  "added": "2026-11-22",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><g stroke='none'><ellipse cx='50' cy='40' rx='26' ry='16' fill='#92400e'/><circle cx='78' cy='28' r='11' fill='#92400e'/><path d='M72 18 l-4-12 l10 6z' fill='#92400e'/><ellipse cx='170' cy='40' rx='26' ry='16' fill='#f8fafc'/><circle cx='198' cy='28' r='11' fill='#f8fafc'/><path d='M192 20 q-8 10 -2 18' stroke='#f8fafc' stroke-width='6' fill='none'/><circle cx='160' cy='38' r='5' fill='#0f172a'/><circle cx='178' cy='46' r='4' fill='#0f172a'/></g><ellipse cx='110' cy='104' rx='20' ry='12' stroke='#e2e8f0' stroke-dasharray='4 3'/><circle cx='132' cy='94' r='9' stroke='#e2e8f0' stroke-dasharray='4 3'/><path d='M60 60 l34 30 M160 60 l-34 30' stroke='#475569' stroke-dasharray='2 4'/><rect x='8' y='126' width='224' height='28' rx='6' fill='#1e293b' stroke='#334155'/><g stroke='none'><path d='M22 148 l-4-14 l10 6z' fill='#e2e8f0'/><path d='M48 134 q-8 8 -2 14' stroke='#e2e8f0' stroke-width='5' fill='none'/><rect x='70' y='134' width='14' height='14' fill='#92400e'/><rect x='90' y='134' width='14' height='14' fill='#f8fafc'/><circle cx='126' cy='141' r='5' fill='#e2e8f0'/><rect x='150' y='134' width='14' height='14' fill='#38bdf8'/></g></svg>"
- },
- {
-  "id": "beaver-dam",
-  "title": "Beaver Dam",
-  "lane": "curriculum",
-  "subject": "science",
-  "grades": ["K", "1", "2"],
-  "modality": "world-sim",
-  "idea": "Animals change the place they live in to get what they need: a beaver's dam turns a stream into a pond, which gives it deep water to hide in, and that change makes a home for other animals too.",
-  "hands": "A stream runs through a valley seen from the side. The child drags sticks and mud across it; water backs up behind whatever blocks the flow and the level rises. A lodge with an underwater door can then be placed, and a fox walks the bank.",
-  "draws": "Nearest is the 3D ecosystem island (native: a finished habitat to observe) and sediment-settling (canvas: moving water). The island shows where animals live. Here the child does what the animal does and the land answers, a gappy dam leaks and the pond does not form, which is the kindergarten idea that living things change their surroundings.",
-  "ladder": [
-   "Block the stream so a pond forms",
-   "A dam with a gap at the bottom leaks: pack it with mud",
-   "Raise the water high enough to cover the lodge's door",
-   "The fox can reach a lodge on the bank: put it where the water protects it",
-   "After the pond forms, new animals arrive (a frog, a duck): tag which came because of the pond"
-  ],
-  "miss": "Piles sticks beside the stream instead of across it, or builds the lodge on dry ground with the door showing.",
-  "goal": "Water level, computed from the dam's height and gaps, is at or above the line the problem sets and the lodge's door is below it with the lodge surrounded by water.",
-  "homes": "Kindergarten SCI002-02 Ecosystems: plants and animals change their environment to meet their needs.",
-  "nearest": "ecosystem island diorama (native), sediment-settling (canvas)",
-  "size": "M",
-  "added": "2026-11-22",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M0 60 q40 0 60 40 v60 h-60z M240 60 q-40 0 -60 40 v60 h60z' fill='#3f6212' stroke='none'/><rect x='60' y='130' width='120' height='30' fill='#57534e' stroke='none'/><path d='M60 112 h70 v18 h-70z' fill='#38bdf8' stroke='none' opacity='.8'/><path d='M130 126 h50 v4 h-50z' fill='#38bdf8' stroke='none' opacity='.8'/><g stroke='#a16207' stroke-width='4' stroke-linecap='round'><path d='M124 130 l10-26 M132 130 l-4-30 M138 130 l8-22'/></g><path d='M56 86 h78' stroke='#7dd3fc' stroke-dasharray='5 4'/><path d='M84 112 q14-22 28 0z' stroke='#e2e8f0' stroke-dasharray='4 3'/><g stroke='#a16207' stroke-width='4' stroke-linecap='round'><path d='M196 24 l24 6 M200 38 l22-8 M196 50 l26 2'/></g><circle cx='188' cy='36' r='6' fill='#38bdf8' stroke='none'/><path d='M14 52 l14-8 l8 8 l-6 8 h-14z' fill='#f97316' stroke='none'/></svg>"
- },
- {
-  "id": "buzzing-band",
-  "title": "Buzzing Band",
-  "lane": "curriculum",
-  "subject": "science",
-  "grades": ["1", "2"],
-  "modality": "experiment",
-  "idea": "Sound is made by something shaking back and forth: a bigger shake is louder, stopping the shake stops the sound, and sound can make another thing shake in turn.",
-  "hands": "A rubber band is stretched over a box. The child pulls it sideways and lets go: it blurs as it shakes and a loudness bar rises, then fades as the shake dies. A finger can be dropped on the band. Beside it a drum skin with rice on top jumps when a nearby speaker cone is turned up.",
-  "draws": "Nearest is sound-sort (canvas: high or low, loud or soft) and sound-wave-explorer (native, hand-written). Sorting sounds says nothing about where sound comes from. Here loudness is tied to the size of a visible shake, silence to stopping it by hand, and the rice shows the second half of the standard, sound causing vibration.",
-  "ladder": [
-   "Make a quiet sound, then a loud one: the pull sets the size of the shake",
-   "Stop the sound before it fades by itself",
-   "Make the rice jump over the line without touching the drum",
-   "Two bands, one already shaking: tag which is making sound",
-   "A bell is ringing: where would a hand stop it? Drop the finger there"
-  ],
-  "miss": "Pulls harder to stop the sound, or touches the box instead of the band.",
-  "goal": "Shake size from the pull lands in the loudness band asked; the finger is on the vibrating part while it still shakes; the rice height, from speaker level, passes the line.",
-  "homes": "Grade 1 SCI001-01 Vibrations and Sound.",
-  "nearest": "sound-sort (canvas), sound-wave-explorer (native)",
-  "size": "M",
-  "added": "2026-11-22",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='14' y='60' width='110' height='60' rx='5' fill='#a16207' stroke='none'/><ellipse cx='69' cy='90' rx='24' ry='16' fill='#451a03' stroke='none'/><path d='M14 90 q55-28 110 0' stroke='#fde68a' stroke-width='2'/><path d='M14 90 q55 28 110 0' stroke='#fde68a' stroke-width='2' opacity='.5'/><path d='M14 90 h110' stroke='#fde68a' opacity='.3'/><circle cx='69' cy='76' r='7' fill='#38bdf8' stroke='none'/><rect x='14' y='16' width='110' height='10' rx='5' stroke='#94a3b8'/><rect x='14' y='16' width='60' height='10' rx='5' fill='#fde68a' stroke='none'/><text x='14' y='42' fill='#94a3b8' stroke='none' font-size='8'>how loud</text><ellipse cx='188' cy='90' rx='30' ry='8' fill='#e7e5e4' stroke='none'/><path d='M158 90 v30 q30 12 60 0 v-30' stroke='#a8a29e'/><g fill='#f8fafc' stroke='none'><circle cx='176' cy='78' r='2'/><circle cx='188' cy='68' r='2'/><circle cx='200' cy='76' r='2'/><circle cx='194' cy='84' r='2'/></g><path d='M152 60 h72' stroke='#fde68a' stroke-dasharray='3 3'/><line x1='156' y1='140' x2='226' y2='140'/><circle cx='180' cy='140' r='6' fill='#38bdf8' stroke='none'/></svg>"
- },
- {
-  "id": "daylight-hours",
-  "title": "Long Day, Short Day",
-  "lane": "curriculum",
-  "subject": "science",
-  "grades": ["1", "2"],
-  "modality": "place",
-  "idea": "The amount of daylight changes through the year in a pattern: the Sun rises earlier and sets later in summer, so summer days are long and winter days are short.",
-  "hands": "A horizon with a clock strip under it running from early morning to night. For each season the child drags a sunrise marker and a sunset marker onto the strip from a card, and a band of daylight fills between them. Four season bands stack up to compare.",
-  "draws": "Nearest is sun-path (canvas: the Sun's arc in one day), tilt-seasons (canvas, grades 3-5: why) and analog-clock (native). The arc canvas has one day. Stacking four days as bands on one clock strip turns the first-grade standard into something measured, count the hours in each band, with no need for the tilt explanation that belongs to later grades.",
-  "ladder": [
-   "Summer card: sunrise at 5, sunset at 9. Place both markers",
-   "Winter card: 8 and 4. Which band is longer?",
-   "Count the hours of daylight in each (said answer)",
-   "Spring has no card: place its band between winter's and summer's",
-   "Bedtime is 8 o'clock: in which seasons is it still light? Tag them"
-  ],
-  "miss": "Makes every season's band the same length and just slides it, or counts the marks instead of the spaces between them.",
-  "goal": "Markers sit on the card's hours; lumina.answer is sunset minus sunrise on the strip; the spring band lies between the other two; tags equal the seasons whose sunset is after 8.",
-  "says": "Problem 3: the number of hours.",
-  "homes": "Grade 1 SCI003-05 Daylight Across Seasons.",
-  "nearest": "sun-path, tilt-seasons (canvases), analog-clock (native)",
-  "size": "S",
-  "added": "2026-11-22",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M20 60 q100-70 200 0' stroke='#475569' stroke-dasharray='3 4'/><circle cx='120' cy='26' r='10' fill='#facc15' stroke='none'/><line x1='10' y1='60' x2='230' y2='60' stroke='#3f6212' stroke-width='3'/><g stroke='#64748b'><path d='M20 70 v8 M45 70 v8 M70 70 v8 M95 70 v8 M120 70 v8 M145 70 v8 M170 70 v8 M195 70 v8 M220 70 v8'/></g><g fill='#94a3b8' stroke='none' font-size='8'><text x='16' y='90'>4</text><text x='66' y='90'>8</text><text x='114' y='90'>12</text><text x='166' y='90'>4</text><text x='216' y='90'>8</text></g><rect x='32' y='100' width='176' height='14' rx='4' fill='#fde047' stroke='none'/><rect x='70' y='122' width='100' height='14' rx='4' stroke='#e2e8f0' stroke-dasharray='4 3'/><circle cx='70' cy='129' r='6' fill='#38bdf8' stroke='none'/><circle cx='170' cy='129' r='6' fill='#38bdf8' stroke='none'/><g fill='#94a3b8' stroke='none' font-size='8'><text x='4' y='111'>sum</text><text x='4' y='133'>win</text></g></svg>"
- }
+  {
+    "id": "push-to-park",
+    "title": "Push to Park",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "K",
+      "1"
+    ],
+    "modality": "experiment",
+    "idea": "A bigger push makes a thing go faster and further, and a heavier thing needs a bigger push to go the same distance.",
+    "hands": "Pull back a spring pusher behind a toy car and let go: the car rolls along a floor with a parking box drawn on it. Blocks can be loaded into the car.",
+    "draws": "Nearest is push-pull-arena (native, hand-written: push a box, pick stronger or weaker) and no-touch (canvas). The native asks which push is stronger. Here the child sizes a push to land in a box, overshoots and undershoots, and then has to resize it when the car is loaded, so strength is something adjusted, not picked from two.",
+    "ladder": [
+      "Park in a near box",
+      "Park in a far box: a bigger pull back",
+      "The car carries two blocks: the same pull falls short. Park it",
+      "Two cars, one loaded: set each pusher so both reach the same line",
+      "One push only, no practice run: park an empty car in the middle box"
+    ],
+    "miss": "Uses the same pull for the loaded car, or pulls back as far as it goes every time.",
+    "goal": "Stopping place, computed from pull and load, is inside the box. Computed from the pull that is set, so Check is right before letting go.",
+    "homes": "Kindergarten SCI001-01 Forces and Motion.",
+    "nearest": "push-pull-arena (native), no-touch (canvas)",
+    "size": "S",
+    "added": "2026-11-22",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><line x1='0' y1='110' x2='240' y2='110' stroke='#94a3b8' stroke-width='2'/><rect x='8' y='84' width='10' height='26' fill='#64748b' stroke='none'/><path d='M18 97 l6-6 l6 12 l6-12 l6 12 l6-6' stroke='#e2e8f0'/><rect x='48' y='88' width='10' height='18' fill='#38bdf8' stroke='none'/><rect x='62' y='86' width='40' height='16' rx='4' fill='#ef4444' stroke='none'/><g fill='#0f172a' stroke='#e2e8f0'><circle cx='72' cy='106' r='5'/><circle cx='92' cy='106' r='5'/></g><rect x='72' y='74' width='10' height='10' fill='#fde68a' stroke='none'/><rect x='170' y='96' width='46' height='28' stroke='#e2e8f0' stroke-dasharray='4 3'/><text x='186' y='140' fill='#94a3b8' stroke='none' font-size='9'>P</text><g fill='#fde68a' stroke='none'><rect x='14' y='134' width='12' height='12'/><rect x='30' y='134' width='12' height='12'/><rect x='46' y='134' width='12' height='12'/></g></svg>"
+  },
+  {
+    "id": "bump-and-turn",
+    "title": "Bump and Turn",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "K",
+      "1"
+    ],
+    "modality": "make",
+    "idea": "A moving thing keeps going straight until something pushes on it: a bump can stop it, speed it up or turn it, and where the bumper is put decides which way it turns.",
+    "hands": "A ball rolls down a ramp and across a table toward the edge. The child drags a slanted bumper (and later a second) onto the table and turns it, so the ball bounces off into a cup.",
+    "draws": "Nearest is marble-run-park (native world: build a long run) and balanced-forces (canvas). The world is a large build. This isolates one collision, the kindergarten design task of changing a ball's direction with a push, with the turn of the bumper as the only thing to get right.",
+    "ladder": [
+      "Cup straight ahead but behind a block: one bumper turns the ball around it",
+      "Cup to the side: turn the bumper the other way",
+      "Two bumpers for a cup behind the ramp",
+      "A second ball instead of a bumper: place it so the hit sends it into the cup",
+      "No trial roll: place the bumper using the dotted path"
+    ],
+    "miss": "Puts the bumper flat across the path, which stops the ball, or behind the cup.",
+    "goal": "The ball's path, traced by code from the ramp through each bumper's angle, ends in the cup. Computed from where the bumpers are.",
+    "homes": "Kindergarten SCI001-01 Forces and Motion; SCI004-01 Engineering Design Process.",
+    "nearest": "marble-run-park (native), balanced-forces (canvas)",
+    "size": "M",
+    "added": "2026-11-22",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='8' y='8' width='224' height='144' rx='6' fill='#1e293b' stroke='#334155'/><path d='M16 20 l44 30 v10 h-44z' fill='#a16207' stroke='none'/><circle cx='30' cy='22' r='7' fill='#e2e8f0' stroke='none'/><path d='M60 55 h90' stroke='#64748b' stroke-dasharray='3 4'/><path d='M140 40 l30 30' stroke='#38bdf8' stroke-width='6' stroke-linecap='round'/><circle cx='176' cy='76' r='6' fill='#38bdf8' stroke='none'/><path d='M154 56 v60' stroke='#64748b' stroke-dasharray='3 4'/><rect x='100' y='84' width='30' height='30' fill='#64748b' stroke='none'/><path d='M140 122 h28 l-4 22 h-20z' stroke='#e2e8f0' stroke-width='2'/><path d='M196 100 l24 24' stroke='#38bdf8' stroke-width='6' stroke-linecap='round' opacity='.5'/></svg>"
+  },
+  {
+    "id": "shade-it",
+    "title": "Shade It",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "K",
+      "1"
+    ],
+    "modality": "make",
+    "idea": "Sunlight warms what it lands on, and a cover between the Sun and the ground keeps that ground cooler. Because the Sun moves across the sky, shade moves too.",
+    "hands": "A playground with a sandbox, a slide and a thermometer stuck in each. The child drags a roof on posts and stretches it; sunbeams are drawn from the Sun down to the ground. A handle moves the Sun from morning to afternoon.",
+    "draws": "Nearest is sun-path (canvas: where the Sun is in the day) and shadow-materials (canvas: what blocks light). Those are about light. This ties light to warmth, the kindergarten standard, and makes the child build for a Sun that will be somewhere else later, which a single shadow picture never asks.",
+    "ladder": [
+      "Noon Sun overhead: cover the sandbox",
+      "Morning Sun from the side: the roof must sit off to one side",
+      "Keep the sandbox shaded from morning to afternoon with one wide roof",
+      "A small roof only: where should it go to shade the slide at its hottest time?",
+      "Two thermometers, one in shade: tag which reads lower before looking"
+    ],
+    "miss": "Puts the roof straight above the sandbox when the Sun is low, or shades for noon only.",
+    "goal": "No sunbeam reaches the target area for every Sun position the problem names (rays against the roof's shape).",
+    "homes": "Kindergarten SCI001-03 Energy: sunlight warms the Earth's surface; build a structure that reduces warming.",
+    "nearest": "sun-path, shadow-materials (canvases)",
+    "size": "M",
+    "added": "2026-11-22",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M10 120 q110-150 220 0' stroke='#475569' stroke-dasharray='3 4'/><circle cx='60' cy='52' r='12' fill='#facc15' stroke='none'/><circle cx='60' cy='52' r='18' stroke='#38bdf8'/><g stroke='#fde68a' stroke-dasharray='4 4'><path d='M66 62 l60 60 M70 58 l74 64 M62 66 l44 56'/></g><rect x='0' y='122' width='240' height='38' fill='#3f6212' stroke='none'/><rect x='110' y='126' width='70' height='16' fill='#fde68a' stroke='none'/><path d='M96 122 v-34 M150 122 v-34' stroke='#a8a29e' stroke-width='3'/><rect x='88' y='80' width='70' height='8' fill='#38bdf8' stroke='none'/><circle cx='158' cy='84' r='6' fill='#38bdf8' stroke='none'/><rect x='196' y='96' width='8' height='40' rx='4' stroke='#94a3b8'/><rect x='198' y='110' width='4' height='24' fill='#ef4444' stroke='none'/></svg>"
+  },
+  {
+    "id": "right-stuff",
+    "title": "The Right Stuff",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "K",
+      "1",
+      "2"
+    ],
+    "modality": "experiment",
+    "idea": "Things are made of materials chosen for what they can do: some bend, some keep water out, some hold weight, and a test shows which.",
+    "hands": "Squares of paper, cloth, plastic, wood and metal can be dragged to three test stations: a dripper, a bend press and a weight stand. Each test shows what happens to that square. Then the child drags a material onto each of three things to be made (a rain hat, a shelf, a hinge strap).",
+    "draws": "Nearest is material-not-size (canvas), sorting-station (native: sort by a given property) and matter-explorer (native, hand-written). A sort gives the property word and asks for groups. Here the child finds the properties by testing and then spends them on a purpose, including an item that needs two at once.",
+    "ladder": [
+      "One test (water): pick the rain hat's material",
+      "Two tests: the shelf must hold weight and not bend",
+      "The strap must bend and not tear: paper bends but fails the weight",
+      "Limited tests: only four drags to the stations before choosing all three",
+      "A wrong choice is already made (a paper boat): swap it"
+    ],
+    "miss": "Chooses metal for everything because it is strongest, or picks by colour.",
+    "goal": "Each item's material passes every property the item needs, looked up from the material table in params.",
+    "homes": "Kindergarten SCI001-02 Matter and Its Properties; SCI004-02 Tools and Technology.",
+    "nearest": "material-not-size (canvas), sorting-station, matter-explorer (native)",
+    "size": "M",
+    "added": "2026-11-22",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><g stroke='none'><rect x='10' y='10' width='26' height='26' fill='#f8fafc'/><rect x='42' y='10' width='26' height='26' fill='#f472b6'/><rect x='74' y='10' width='26' height='26' fill='#7dd3fc'/><rect x='106' y='10' width='26' height='26' fill='#a16207'/><rect x='138' y='10' width='26' height='26' fill='#94a3b8'/></g><g><rect x='10' y='56' width='66' height='48' rx='5' fill='#1e293b' stroke='#475569'/><rect x='86' y='56' width='66' height='48' rx='5' fill='#1e293b' stroke='#475569'/><rect x='162' y='56' width='66' height='48' rx='5' fill='#1e293b' stroke='#475569'/></g><path d='M43 62 q-6 10 0 14 q6-4 0-14z' fill='#38bdf8' stroke='none'/><path d='M28 94 h30' stroke='#e2e8f0' stroke-dasharray='4 3'/><path d='M100 94 q20-24 38 0' stroke='#e2e8f0' stroke-dasharray='4 3'/><rect x='186' y='66' width='18' height='14' fill='#64748b' stroke='none'/><path d='M176 92 h38' stroke='#e2e8f0' stroke-dasharray='4 3'/><g stroke='#e2e8f0' stroke-dasharray='4 3'><path d='M24 150 q16-30 32 0z'/><rect x='96' y='130' width='48' height='8'/><path d='M180 126 q16 16 32 0'/></g></svg>"
+  },
+  {
+    "id": "plant-needs-test",
+    "title": "Window or Cupboard",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "K",
+      "1"
+    ],
+    "modality": "experiment",
+    "idea": "A plant needs light and water to grow. To find out which one matters, change only that one and keep everything else the same.",
+    "hands": "Four pots with the same seedling. The child drags each pot to a sunny window or into a dark cupboard and gives it a watering can or none, then turns a calendar forward a week at a time and sees each plant grow, yellow or wilt.",
+    "draws": "Nearest is growing-bean (canvas: measure a plant over days) and life-cycle-sequencer (native). Measuring a plant that grows does not show what it needed. Four pots make a fair test a kindergartner can read: two that differ in light only, two in water only, and the surprise that a plant in the dark grows tall and pale before it fails.",
+    "ladder": [
+      "Two pots: test whether the plant needs water (both in the window)",
+      "Two pots: test whether it needs light (both watered)",
+      "Before turning the calendar, put a star on the pot that will look best",
+      "Four pots: set up all four combinations",
+      "A pot is drooping in the window: tag what it is missing"
+    ],
+    "miss": "Changes light and water together, so the test cannot tell which mattered, or expects the cupboard plant not to grow at all.",
+    "goal": "The two test pots differ in exactly the one condition the problem names; the star is on the lit and watered pot; four-pot set-up covers each combination once.",
+    "says": "Problem 5: 'water'.",
+    "homes": "Kindergarten SCI002-01 Plants and Animals; Grade 1 SCI002-09 Living Things Needs.",
+    "nearest": "growing-bean (canvas), life-cycle-sequencer (native)",
+    "size": "M",
+    "added": "2026-11-22",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='10' y='14' width='100' height='84' rx='4' fill='#7dd3fc' stroke='#e2e8f0' stroke-width='3'/><circle cx='88' cy='34' r='10' fill='#facc15' stroke='none'/><rect x='130' y='14' width='100' height='84' rx='4' fill='#0b1220' stroke='#78716c' stroke-width='3'/><path d='M180 14 v84' stroke='#78716c'/><g stroke='#e2e8f0' stroke-dasharray='4 3'><path d='M24 98 h26 l-4-20 h-18z M70 98 h26 l-4-20 h-18z M146 98 h26 l-4-20 h-18z'/></g><g><path d='M20 150 h26 l-4-20 h-18z' fill='#b45309' stroke='none'/><path d='M33 130 v-14 m0 6 l-7-6 m7 2 l7-6' stroke='#22c55e' stroke-width='2'/><path d='M66 150 h26 l-4-20 h-18z' fill='#b45309' stroke='none'/><path d='M79 130 v-14 m0 6 l-7-6 m7 2 l7-6' stroke='#22c55e' stroke-width='2'/></g><path d='M130 134 h20 v12 h-20z M150 138 l12-8' stroke='#38bdf8' stroke-width='2'/><rect x='186' y='122' width='42' height='28' rx='4' fill='#334155'/><text x='192' y='140' fill='#e2e8f0' stroke='none' font-size='9'>week 1</text></svg>"
+  },
+  {
+    "id": "fit-for-here",
+    "title": "Fit for Here",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "1",
+      "2"
+    ],
+    "modality": "make",
+    "idea": "An animal's outside parts are tools for living in its place: feet for how it moves, a mouth for what it eats, a covering for the weather. The same part that helps in one place fails in another.",
+    "hands": "A plain animal body and trays of feet (webbed, clawed, hoofed), mouths (long beak, flat bill, sharp teeth) and coverings (thick fur, feathers, scales). The child snaps parts on, then sets the animal down in a pond, a tree or a snowfield where it tries to get the food shown and stay warm.",
+    "draws": "Nearest is adaptation-investigator and organism-card (native: model-written facts about a real animal) and tooth-test in this hopper. Those describe an animal that exists. Building one for a place and watching webbed feet slip on a tree trunk makes structure and function a thing to get right, and the standard asks for exactly this link.",
+    "ladder": [
+      "Pond: choose the feet (food and covering given)",
+      "Tree: feet and mouth, the food is inside bark",
+      "Snowfield: all three parts",
+      "The pond animal is moved to the tree: change as few parts as possible",
+      "A real animal's parts are shown (a duck): tag the place it fits"
+    ],
+    "miss": "Picks the fiercest parts everywhere (claws and sharp teeth), or gives thick fur to the pond animal.",
+    "goal": "Every part's allowed set includes the place and the food in params (a lookup of part against habitat and food); problem 4: at most the needed parts changed.",
+    "homes": "Grade 1 SCI002-01 External Animal Parts; SCI002-03 Structures for Survival.",
+    "nearest": "adaptation-investigator, organism-card (native), tooth-test (hopper)",
+    "size": "M",
+    "added": "2026-11-22",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><ellipse cx='70' cy='60' rx='34' ry='20' fill='#a8a29e' stroke='none'/><circle cx='112' cy='46' r='14' fill='#a8a29e' stroke='none'/><g stroke='#e2e8f0' stroke-dasharray='3 3'><rect x='122' y='40' width='22' height='12' rx='3'/><rect x='48' y='80' width='16' height='18' rx='3'/><rect x='76' y='80' width='16' height='18' rx='3'/></g><rect x='150' y='8' width='84' height='44' rx='5' fill='#0c4a6e' stroke='none'/><rect x='150' y='58' width='84' height='44' rx='5' fill='#14532d' stroke='none'/><rect x='150' y='108' width='84' height='44' rx='5' fill='#e2e8f0' stroke='none' opacity='.8'/><g fill='#0f172a' stroke='none' font-size='9'><text x='176' y='134'>snow</text></g><g fill='#e2e8f0' stroke='none' font-size='9'><text x='176' y='34'>pond</text><text x='178' y='84'>tree</text></g><rect x='8' y='112' width='132' height='42' rx='6' fill='#1e293b' stroke='#334155'/><path d='M18 144 l8-18 l8 18z' fill='#f97316' stroke='none'/><path d='M46 126 v12 m-5 6 l5-6 l5 6' stroke='#e2e8f0' stroke-width='2'/><path d='M70 134 h22 l-6-6 z' fill='#fde047' stroke='none'/><path d='M104 128 q10 12 22 0' stroke='#38bdf8' stroke-width='3'/></svg>"
+  },
+  {
+    "id": "like-the-parents",
+    "title": "Like the Parents",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "1",
+      "2"
+    ],
+    "modality": "make",
+    "idea": "Young animals and plants look like their parents but not exactly like them: each feature comes from one parent or the other, so brothers and sisters are alike and still different.",
+    "hands": "Two parent dogs are shown with clear features (ear shape, coat colour, tail, spots). The child builds a puppy by choosing each feature from a tray. Later a litter must be built, and a line-up of young must be sorted into which could belong to the pair.",
+    "draws": "Nearest is inheritance-lab (native, unwired: genetics for older grades) and feeling-faces (canvas, matching). Matching a baby to its mother is a picture match. Building several different puppies from the same two parents shows variation and its limits at once: every feature has a source, and a feature neither parent has is the wrong answer.",
+    "ladder": [
+      "Build one puppy: every feature must come from a parent",
+      "Build a second puppy that is different from the first",
+      "A litter of three with no two the same",
+      "Five young are shown: tag the one that cannot belong to these parents",
+      "Plants: seeds from a tall red flower and a short white one. Build two seedlings"
+    ],
+    "miss": "Copies one parent exactly for every puppy, or adds a feature neither parent has because it looks nice.",
+    "goal": "Each feature of each built young is in the set the two parents show; the young differ from each other where the problem asks; the tag is on the one with a feature from neither parent.",
+    "homes": "Grade 1 SCI002-06 Parent-Offspring Traits; SCI002-07 Plant Heredity; SCI002-08 Offspring Variation.",
+    "nearest": "inheritance-lab (native), feeling-faces (canvas)",
+    "size": "M",
+    "added": "2026-11-22",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><g stroke='none'><ellipse cx='50' cy='40' rx='26' ry='16' fill='#92400e'/><circle cx='78' cy='28' r='11' fill='#92400e'/><path d='M72 18 l-4-12 l10 6z' fill='#92400e'/><ellipse cx='170' cy='40' rx='26' ry='16' fill='#f8fafc'/><circle cx='198' cy='28' r='11' fill='#f8fafc'/><path d='M192 20 q-8 10 -2 18' stroke='#f8fafc' stroke-width='6' fill='none'/><circle cx='160' cy='38' r='5' fill='#0f172a'/><circle cx='178' cy='46' r='4' fill='#0f172a'/></g><ellipse cx='110' cy='104' rx='20' ry='12' stroke='#e2e8f0' stroke-dasharray='4 3'/><circle cx='132' cy='94' r='9' stroke='#e2e8f0' stroke-dasharray='4 3'/><path d='M60 60 l34 30 M160 60 l-34 30' stroke='#475569' stroke-dasharray='2 4'/><rect x='8' y='126' width='224' height='28' rx='6' fill='#1e293b' stroke='#334155'/><g stroke='none'><path d='M22 148 l-4-14 l10 6z' fill='#e2e8f0'/><path d='M48 134 q-8 8 -2 14' stroke='#e2e8f0' stroke-width='5' fill='none'/><rect x='70' y='134' width='14' height='14' fill='#92400e'/><rect x='90' y='134' width='14' height='14' fill='#f8fafc'/><circle cx='126' cy='141' r='5' fill='#e2e8f0'/><rect x='150' y='134' width='14' height='14' fill='#38bdf8'/></g></svg>"
+  },
+  {
+    "id": "beaver-dam",
+    "title": "Beaver Dam",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "K",
+      "1",
+      "2"
+    ],
+    "modality": "world-sim",
+    "idea": "Animals change the place they live in to get what they need: a beaver's dam turns a stream into a pond, which gives it deep water to hide in, and that change makes a home for other animals too.",
+    "hands": "A stream runs through a valley seen from the side. The child drags sticks and mud across it; water backs up behind whatever blocks the flow and the level rises. A lodge with an underwater door can then be placed, and a fox walks the bank.",
+    "draws": "Nearest is the 3D ecosystem island (native: a finished habitat to observe) and sediment-settling (canvas: moving water). The island shows where animals live. Here the child does what the animal does and the land answers, a gappy dam leaks and the pond does not form, which is the kindergarten idea that living things change their surroundings.",
+    "ladder": [
+      "Block the stream so a pond forms",
+      "A dam with a gap at the bottom leaks: pack it with mud",
+      "Raise the water high enough to cover the lodge's door",
+      "The fox can reach a lodge on the bank: put it where the water protects it",
+      "After the pond forms, new animals arrive (a frog, a duck): tag which came because of the pond"
+    ],
+    "miss": "Piles sticks beside the stream instead of across it, or builds the lodge on dry ground with the door showing.",
+    "goal": "Water level, computed from the dam's height and gaps, is at or above the line the problem sets and the lodge's door is below it with the lodge surrounded by water.",
+    "homes": "Kindergarten SCI002-02 Ecosystems: plants and animals change their environment to meet their needs.",
+    "nearest": "ecosystem island diorama (native), sediment-settling (canvas)",
+    "size": "M",
+    "added": "2026-11-22",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M0 60 q40 0 60 40 v60 h-60z M240 60 q-40 0 -60 40 v60 h60z' fill='#3f6212' stroke='none'/><rect x='60' y='130' width='120' height='30' fill='#57534e' stroke='none'/><path d='M60 112 h70 v18 h-70z' fill='#38bdf8' stroke='none' opacity='.8'/><path d='M130 126 h50 v4 h-50z' fill='#38bdf8' stroke='none' opacity='.8'/><g stroke='#a16207' stroke-width='4' stroke-linecap='round'><path d='M124 130 l10-26 M132 130 l-4-30 M138 130 l8-22'/></g><path d='M56 86 h78' stroke='#7dd3fc' stroke-dasharray='5 4'/><path d='M84 112 q14-22 28 0z' stroke='#e2e8f0' stroke-dasharray='4 3'/><g stroke='#a16207' stroke-width='4' stroke-linecap='round'><path d='M196 24 l24 6 M200 38 l22-8 M196 50 l26 2'/></g><circle cx='188' cy='36' r='6' fill='#38bdf8' stroke='none'/><path d='M14 52 l14-8 l8 8 l-6 8 h-14z' fill='#f97316' stroke='none'/></svg>"
+  },
+  {
+    "id": "buzzing-band",
+    "title": "Buzzing Band",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "1",
+      "2"
+    ],
+    "modality": "experiment",
+    "idea": "Sound is made by something shaking back and forth: a bigger shake is louder, stopping the shake stops the sound, and sound can make another thing shake in turn.",
+    "hands": "A rubber band is stretched over a box. The child pulls it sideways and lets go: it blurs as it shakes and a loudness bar rises, then fades as the shake dies. A finger can be dropped on the band. Beside it a drum skin with rice on top jumps when a nearby speaker cone is turned up.",
+    "draws": "Nearest is sound-sort (canvas: high or low, loud or soft) and sound-wave-explorer (native, hand-written). Sorting sounds says nothing about where sound comes from. Here loudness is tied to the size of a visible shake, silence to stopping it by hand, and the rice shows the second half of the standard, sound causing vibration.",
+    "ladder": [
+      "Make a quiet sound, then a loud one: the pull sets the size of the shake",
+      "Stop the sound before it fades by itself",
+      "Make the rice jump over the line without touching the drum",
+      "Two bands, one already shaking: tag which is making sound",
+      "A bell is ringing: where would a hand stop it? Drop the finger there"
+    ],
+    "miss": "Pulls harder to stop the sound, or touches the box instead of the band.",
+    "goal": "Shake size from the pull lands in the loudness band asked; the finger is on the vibrating part while it still shakes; the rice height, from speaker level, passes the line.",
+    "homes": "Grade 1 SCI001-01 Vibrations and Sound.",
+    "nearest": "sound-sort (canvas), sound-wave-explorer (native)",
+    "size": "M",
+    "added": "2026-11-22",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='14' y='60' width='110' height='60' rx='5' fill='#a16207' stroke='none'/><ellipse cx='69' cy='90' rx='24' ry='16' fill='#451a03' stroke='none'/><path d='M14 90 q55-28 110 0' stroke='#fde68a' stroke-width='2'/><path d='M14 90 q55 28 110 0' stroke='#fde68a' stroke-width='2' opacity='.5'/><path d='M14 90 h110' stroke='#fde68a' opacity='.3'/><circle cx='69' cy='76' r='7' fill='#38bdf8' stroke='none'/><rect x='14' y='16' width='110' height='10' rx='5' stroke='#94a3b8'/><rect x='14' y='16' width='60' height='10' rx='5' fill='#fde68a' stroke='none'/><text x='14' y='42' fill='#94a3b8' stroke='none' font-size='8'>how loud</text><ellipse cx='188' cy='90' rx='30' ry='8' fill='#e7e5e4' stroke='none'/><path d='M158 90 v30 q30 12 60 0 v-30' stroke='#a8a29e'/><g fill='#f8fafc' stroke='none'><circle cx='176' cy='78' r='2'/><circle cx='188' cy='68' r='2'/><circle cx='200' cy='76' r='2'/><circle cx='194' cy='84' r='2'/></g><path d='M152 60 h72' stroke='#fde68a' stroke-dasharray='3 3'/><line x1='156' y1='140' x2='226' y2='140'/><circle cx='180' cy='140' r='6' fill='#38bdf8' stroke='none'/></svg>"
+  },
+  {
+    "id": "daylight-hours",
+    "title": "Long Day, Short Day",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "1",
+      "2"
+    ],
+    "modality": "place",
+    "idea": "The amount of daylight changes through the year in a pattern: the Sun rises earlier and sets later in summer, so summer days are long and winter days are short.",
+    "hands": "A horizon with a clock strip under it running from early morning to night. For each season the child drags a sunrise marker and a sunset marker onto the strip from a card, and a band of daylight fills between them. Four season bands stack up to compare.",
+    "draws": "Nearest is sun-path (canvas: the Sun's arc in one day), tilt-seasons (canvas, grades 3-5: why) and analog-clock (native). The arc canvas has one day. Stacking four days as bands on one clock strip turns the first-grade standard into something measured, count the hours in each band, with no need for the tilt explanation that belongs to later grades.",
+    "ladder": [
+      "Summer card: sunrise at 5, sunset at 9. Place both markers",
+      "Winter card: 8 and 4. Which band is longer?",
+      "Count the hours of daylight in each (said answer)",
+      "Spring has no card: place its band between winter's and summer's",
+      "Bedtime is 8 o'clock: in which seasons is it still light? Tag them"
+    ],
+    "miss": "Makes every season's band the same length and just slides it, or counts the marks instead of the spaces between them.",
+    "goal": "Markers sit on the card's hours; lumina.answer is sunset minus sunrise on the strip; the spring band lies between the other two; tags equal the seasons whose sunset is after 8.",
+    "says": "Problem 3: the number of hours.",
+    "homes": "Grade 1 SCI003-05 Daylight Across Seasons.",
+    "nearest": "sun-path, tilt-seasons (canvases), analog-clock (native)",
+    "size": "S",
+    "added": "2026-11-22",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M20 60 q100-70 200 0' stroke='#475569' stroke-dasharray='3 4'/><circle cx='120' cy='26' r='10' fill='#facc15' stroke='none'/><line x1='10' y1='60' x2='230' y2='60' stroke='#3f6212' stroke-width='3'/><g stroke='#64748b'><path d='M20 70 v8 M45 70 v8 M70 70 v8 M95 70 v8 M120 70 v8 M145 70 v8 M170 70 v8 M195 70 v8 M220 70 v8'/></g><g fill='#94a3b8' stroke='none' font-size='8'><text x='16' y='90'>4</text><text x='66' y='90'>8</text><text x='114' y='90'>12</text><text x='166' y='90'>4</text><text x='216' y='90'>8</text></g><rect x='32' y='100' width='176' height='14' rx='4' fill='#fde047' stroke='none'/><rect x='70' y='122' width='100' height='14' rx='4' stroke='#e2e8f0' stroke-dasharray='4 3'/><circle cx='70' cy='129' r='6' fill='#38bdf8' stroke='none'/><circle cx='170' cy='129' r='6' fill='#38bdf8' stroke='none'/><g fill='#94a3b8' stroke='none' font-size='8'><text x='4' y='111'>sum</text><text x='4' y='133'>win</text></g></svg>"
+  },
+  {
+    "id": "seesaw-lift",
+    "title": "Seesaw Lift",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "1"
+    ],
+    "modality": "manipulate",
+    "idea": "A seesaw is a lever: moving the pivot closer to a heavy load lets a light push lift it, and moving it away makes the load harder to lift.",
+    "hands": "A plank rests on a triangle pivot the child drags along it. A heavy friend (an elephant, a crate) sits on one end; the child's small kid sits on the other. When the child lets go of the pivot, the plank tips toward whichever side wins, and the heavy end rises only if the pivot is close enough to it.",
+    "draws": "Nearest is lever-trade (canvas, grade 4: force times distance), boom-reach (canvas, grade 2: a load farther out is harder) and the native balance primitives. Those measure. Here a first grader only slides the pivot and watches the heavy end rise or stay down, so the idea is a hand action, not a number.",
+    "ladder": [
+      "Big dog on one end, kid on the other, pivot in the middle: move the pivot until the dog goes up",
+      "An elephant: the pivot has to go much closer to it",
+      "Pivot is fixed this time: slide the kid along the plank instead to lift the crate",
+      "Two loads, two seesaws, one kid: set each pivot so both heavy ends rise",
+      "The pivot is already close to the load but the plank is stuck: the kid is too near the middle; fix it"
+    ],
+    "miss": "Moves the pivot toward the small kid, thinking the pivot should sit near the one who pushes, so the heavy end stays down.",
+    "goal": "After release, the load end of every plank is above the kid end; computed from load weight times its distance to the pivot against the kid's.",
+    "nearest": "lever-trade, boom-reach (canvases)",
+    "homes": "Grade 1 SCI005-01-a Simple Machines: moving the fulcrum on a seesaw changes the effort needed.",
+    "size": "S",
+    "added": "2026-12-06",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><line x1='10' y1='130' x2='230' y2='130' stroke='#475569'/><path d='M30 112 L210 112' stroke='#e2e8f0' stroke-width='5'/><path d='M120 114 l-14 16 h28 z' fill='#38bdf8' stroke='none'/><path d='M100 140 h40' stroke='#38bdf8' stroke-dasharray='3 3'/><path d='M112 140 l-6 -4 v8 z M128 140 l6 -4 v8 z' fill='#38bdf8' stroke='none'/><rect x='30' y='72' width='46' height='38' rx='10' stroke='#cbd5e1'/><circle cx='44' cy='84' r='3' fill='#cbd5e1' stroke='none'/><path d='M30 92 q-10 8 -6 18' stroke='#cbd5e1'/><circle cx='196' cy='92' r='7' stroke='#cbd5e1'/><path d='M196 99 v10 M190 104 h12' stroke='#cbd5e1'/><g fill='#94a3b8' stroke='none' font-size='8'><text x='36' y='66'>heavy</text><text x='184' y='80'>kid</text><text x='100' y='154'>move pivot</text></g></svg>"
+  },
+  {
+    "id": "barrel-ramp",
+    "title": "Barrel Ramp",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "1"
+    ],
+    "modality": "manipulate",
+    "idea": "A ramp lets a weak push raise a heavy thing: a longer, gentler ramp needs less push than a short, steep one, but the barrel travels farther.",
+    "hands": "A truck bed stands at a set height. The child drags the foot of a plank along the ground to make the ramp longer or shorter (the top stays on the truck), then taps Roll: a worker pushes the barrel with a fixed strength shown as a short arrow. On a ramp too steep for that push the barrel slides back down.",
+    "draws": "Nearest is gentle-grade (hopper, trains: steepness and a locomotive), pyramid-ramp (hopper, Egypt) and the native inclined-plane primitive. Those are grade 2+ or set the slope with a slider and read a number. Here the push strength is given as a picture and the child builds the ramp that a push that weak can climb.",
+    "ladder": [
+      "Strong worker, low truck: any ramp works; make one",
+      "Weak worker: the short ramp fails; lengthen it until the barrel makes it",
+      "Two ramps already built: put the weak worker at the one that works and the strong one at the other",
+      "A wall leaves only so much ground: the longest ramp that fits is still too steep; pick the lower truck instead",
+      "Heavier barrel, same worker: make the ramp gentler than last time"
+    ],
+    "miss": "Makes the ramp short and steep because a shorter path looks easier, then blames the worker when the barrel rolls back.",
+    "goal": "The ramp's rise over length is at or below the steepness the given push and barrel weight allow; the ramp foot is inside the yard.",
+    "nearest": "gentle-grade, pyramid-ramp (hopper), inclined-plane (native)",
+    "homes": "Grade 1 SCI005-01-c Simple Machines: ramp length and steepness change the force needed.",
+    "size": "S",
+    "added": "2026-12-06",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><line x1='8' y1='130' x2='232' y2='130' stroke='#475569'/><rect x='170' y='70' width='60' height='30' rx='3' stroke='#cbd5e1'/><circle cx='182' cy='112' r='10' stroke='#cbd5e1'/><circle cx='218' cy='112' r='10' stroke='#cbd5e1'/><path d='M170 70 L60 130' stroke='#e2e8f0' stroke-width='4'/><circle cx='60' cy='130' r='7' fill='#38bdf8' stroke='none'/><path d='M40 142 h40' stroke='#38bdf8' stroke-dasharray='3 3'/><rect x='92' y='88' width='16' height='22' rx='4' stroke='#f59e0b' transform='rotate(-29 100 99)'/><circle cx='70' cy='100' r='5' stroke='#cbd5e1'/><path d='M70 105 v12 M70 110 l12 -4' stroke='#cbd5e1'/><path d='M84 96 l8 -4' stroke='#fbbf24' stroke-width='2'/><g fill='#94a3b8' stroke='none' font-size='8'><text x='176' y='64'>truck</text><text x='28' y='154'>drag ramp foot</text></g></svg>"
+  },
+  {
+    "id": "flag-pulley",
+    "title": "Flag Up",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "1"
+    ],
+    "modality": "machine",
+    "idea": "A rope over a wheel at the top of a pole turns a pull down into a lift up, so a person on the ground can raise something high without climbing.",
+    "hands": "A flagpole with a hook for a wheel at the top and loose rope. The child drags the wheel onto a hook, drags the rope over it, ties the flag to one end, then pulls the other end down with a handle. Where the rope runs decides which way the flag moves and whether the child can reach the pulling end.",
+    "draws": "Nearest is pulley-rig (canvas, grades 3-5: fixed and moving pulleys sharing a load) and the native pulley primitive. Those count rope segments and pull strength. This one has a single fixed wheel and asks only the first-grade question: how does pulling down make something go up.",
+    "ladder": [
+      "Wheel and rope already rigged: pull the handle to raise the flag to the top",
+      "Rope is off the wheel: thread it so the flag rises when you pull down",
+      "Wheel is missing: choose a hook for it (one is too low, the flag stops halfway)",
+      "A bucket at the bottom of a well: rig the wheel so pulling down lifts it out",
+      "Lower the flag halfway without letting go of the rope"
+    ],
+    "miss": "Ties the flag to the end the child pulls, so the flag comes down with the hand, or hangs the wheel low and expects the flag to pass it.",
+    "goal": "The rope passes over a wheel on a hook above the target; the flag's height after the pull equals the target height within a margin.",
+    "nearest": "pulley-rig (canvas), pulley (native)",
+    "homes": "Grade 1 SCI005-01-b Simple Machines: a pulley hoists a flag up a flagpole.",
+    "size": "S",
+    "added": "2026-12-06",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><line x1='8' y1='145' x2='232' y2='145' stroke='#475569'/><line x1='120' y1='145' x2='120' y2='24' stroke='#e2e8f0' stroke-width='3'/><circle cx='120' cy='22' r='9' stroke='#e2e8f0' stroke-dasharray='3 3'/><circle cx='170' cy='60' r='9' fill='#38bdf8' stroke='none'/><path d='M126 36 h14 M120 60 h8 M120 90 h8' stroke='#64748b'/><path d='M100 120 h18 v-14 h-18 z' stroke='#f87171'/><path d='M100 106 q-6 -50 10 -84' stroke='#cbd5e1' stroke-dasharray='4 3'/><path d='M136 30 q10 60 6 104' stroke='#cbd5e1' stroke-dasharray='4 3'/><rect x='136' y='130' width='14' height='8' rx='3' fill='#38bdf8' stroke='none'/><g fill='#94a3b8' stroke='none' font-size='8'><text x='180' y='63'>wheel</text><text x='154' y='138'>pull</text><text x='70' y='118'>flag</text></g></svg>"
+  },
+  {
+    "id": "wide-base",
+    "title": "Shake Table Tower",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "1"
+    ],
+    "modality": "build-read",
+    "idea": "A tower stands up better when its base is wide and its heavy blocks are low; a narrow base or heavy blocks on top make it tip.",
+    "hands": "A shake table and a pile of blocks of different widths and weights. The child stacks blocks into a tower that must reach a height line, then taps Shake: the table rocks and the tower stays or topples block by block.",
+    "draws": "Nearest is cube-city (hopper, math volume), build-the-arch (hopper, castles) and footing-pads (canvas, grades 3-5: foundations). None asks a first grader to build tall and steady at once. Here the height line forces a tower, and the shake shows which choices hold.",
+    "ladder": [
+      "Reach the line with any blocks; shake it",
+      "Same line, a gentle shake knocks over the narrow tower: build one that stays",
+      "Heavy stone blocks and light foam blocks: the same shape tips if the stones go on top",
+      "Only one wide block: put it where it does the most good",
+      "A taller line and a stronger shake: build the steadiest tower you can"
+    ],
+    "miss": "Stacks the biggest blocks on top because they look important, or builds the thinnest tower to reach the line fastest.",
+    "goal": "The tower's top reaches the line and its centre of mass stays over the base under the problem's tilt angle; computed from the placed blocks, not from Shake having run.",
+    "nearest": "cube-city, build-the-arch (hopper), footing-pads (canvas)",
+    "homes": "Grade 1 SCI005-03-b Building Strong Structures: a wider base makes a tower more stable.",
+    "size": "M",
+    "added": "2026-12-06",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='40' y='132' width='120' height='10' rx='2' stroke='#64748b'/><path d='M50 142 l-6 10 M150 142 l6 10' stroke='#64748b'/><line x1='30' y1='40' x2='170' y2='40' stroke='#f59e0b' stroke-dasharray='5 4'/><rect x='70' y='112' width='60' height='20' stroke='#e2e8f0'/><rect x='80' y='92' width='40' height='20' stroke='#e2e8f0'/><rect x='88' y='72' width='24' height='20' stroke='#e2e8f0' stroke-dasharray='4 3'/><rect x='184' y='40' width='40' height='14' fill='#38bdf8' stroke='none'/><rect x='190' y='64' width='28' height='14' stroke='#cbd5e1'/><rect x='196' y='88' width='16' height='14' stroke='#cbd5e1'/><rect x='186' y='112' width='36' height='14' fill='#475569' stroke='none'/><g fill='#94a3b8' stroke='none' font-size='8'><text x='34' y='34'>reach</text><text x='60' y='158'>shake</text><text x='186' y='34'>blocks</text></g></svg>"
+  },
+  {
+    "id": "plank-bridge",
+    "title": "Creek Crossing",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "1"
+    ],
+    "modality": "build-read",
+    "idea": "A beam bends more the longer it spans, so a wide gap needs supports under it, and a heavier load needs shorter spans.",
+    "hands": "A creek between two banks. The child drags planks across and drops posts into the creek bed to hold them up, then sends a cart over. Each plank sags by its span and the cart's weight; a plank that sags too far drops the cart into the water.",
+    "draws": "Nearest is gorge-bridge (canvas, grade 4: a design brief with cost) and brace-it (canvas: triangles). This one has no budget and no triangles: a first grader learns by hand that a short span holds and a long one sags.",
+    "ladder": [
+      "A narrow creek and one long plank: make a bridge and send the cart",
+      "A wide creek: the same plank sags too far; add one post",
+      "A truck instead of a cart: one post is not enough",
+      "Only two posts in the box and a rock in the middle of the creek: use the rock as a support",
+      "A short plank and a long plank: build the crossing with the fewest posts"
+    ],
+    "miss": "Adds more planks side by side over the long gap instead of a post under it, or puts the post next to the bank where the span barely changes.",
+    "goal": "Every span between supports is at or below the longest span the problem's load allows; planks join bank to bank.",
+    "nearest": "gorge-bridge, brace-it (canvases)",
+    "homes": "Grade 1 SCI005-03-a Building Strong Structures: build a bridge with beams and supports to span a gap.",
+    "size": "M",
+    "added": "2026-12-06",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M8 80 h50 l10 60 h104 l10 -60 h50' stroke='#475569'/><path d='M68 120 q52 10 104 0' stroke='#60a5fa' stroke-dasharray='5 4'/><path d='M58 80 q62 22 124 0' stroke='#e2e8f0' stroke-width='4'/><rect x='116' y='94' width='8' height='46' stroke='#e2e8f0' stroke-dasharray='3 3'/><rect x='196' y='108' width='8' height='30' fill='#38bdf8' stroke='none'/><rect x='18' y='64' width='28' height='12' rx='3' stroke='#cbd5e1'/><circle cx='24' cy='78' r='3' stroke='#cbd5e1'/><circle cx='40' cy='78' r='3' stroke='#cbd5e1'/><g fill='#94a3b8' stroke='none' font-size='8'><text x='106' y='154'>creek</text><text x='188' y='102'>post</text><text x='18' y='58'>cart</text></g></svg>"
+  },
+  {
+    "id": "lamp-and-shadow",
+    "title": "Shadow on the Mark",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "1"
+    ],
+    "modality": "place",
+    "idea": "A shadow falls on the side of an object away from the light, so moving the light to one side throws the shadow to the other.",
+    "hands": "A tabletop seen from above with a toy in the middle and a dashed patch marked on the table. The child drags a lamp around the toy; the shadow swings to stay opposite the lamp. Each problem asks for the shadow to cover a marked patch.",
+    "draws": "Nearest is shadow-size (canvas: light distance changes shadow size), shadow-materials (canvas, grade 1: which materials block light) and light-shadow-lab (native). Neither canvas moves the light around the object. Here the child predicts direction, the one shadow fact the others leave out.",
+    "ladder": [
+      "Mark to the right of the toy: put the lamp so the shadow covers it",
+      "Mark behind the toy (top of the screen)",
+      "A row of three toys and one lamp: cover all three marks at once",
+      "The mark sits on a slant, down and to the left of the toy: the lamp goes up and to the right",
+      "Two marks on opposite sides and two lamps: place both"
+    ],
+    "miss": "Puts the lamp on the mark itself, thinking the light paints the shadow where it shines.",
+    "goal": "The shadow polygon computed from the lamp and toy positions covers each marked patch.",
+    "nearest": "shadow-size, shadow-materials (canvases), light-shadow-lab (native)",
+    "homes": "Grade 1 SCI001-06-d Shadows: move the light source and predict the shadow's direction.",
+    "size": "S",
+    "added": "2026-12-06",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='14' y='14' width='212' height='132' rx='8' stroke='#475569'/><rect x='108' y='68' width='24' height='24' rx='4' stroke='#e2e8f0'/><rect x='168' y='66' width='40' height='28' rx='4' stroke='#e2e8f0' stroke-dasharray='5 4'/><circle cx='44' cy='80' r='11' fill='#38bdf8' stroke='none'/><path d='M44 60 v-6 M44 100 v6 M24 80 h-6' stroke='#38bdf8'/><path d='M56 80 h40' stroke='#fde047' stroke-dasharray='2 4'/><g fill='#94a3b8' stroke='none' font-size='8'><text x='106' y='106'>toy</text><text x='172' y='108'>mark</text><text x='30' y='122'>lamp</text></g></svg>"
+  },
+  {
+    "id": "bar-chimes",
+    "title": "Chime Builder",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "1"
+    ],
+    "modality": "make",
+    "idea": "A shorter bar shakes faster and makes a higher sound; a longer bar makes a lower sound.",
+    "hands": "A frame with empty hooks and a box of metal bars of different lengths. The child hangs bars on hooks, then taps each to hear it. Each problem gives a short tune drawn as dots going up or down; the child hangs bars so tapping left to right plays that shape.",
+    "draws": "Nearest is sound-sort (canvas, grade 1: sort heard tones high or low), buzzing-band (hopper: loud and soft) and sound-wave-explorer (native). Those listen to a sound someone else made. Here the child makes the pitch by choosing the bar, so length and pitch are joined by the child's own hand.",
+    "ladder": [
+      "Two hooks: the tune goes up. Hang a low bar then a high bar",
+      "Four hooks, the tune climbs step by step",
+      "The tune goes down, then up again",
+      "The bars hang from hooks at different heights: order by bar length, not by where the bar hangs",
+      "No tune card: the dots are hidden and you only hear the tune once; build it"
+    ],
+    "miss": "Hangs the longest bar for the high note because bigger seems like more, or orders the bars by how loud they ring.",
+    "goal": "The bar lengths read left to right rise and fall in the same order as the tune's dots; computed from the hung bars.",
+    "says": "Problem 5 is heard only; the dot pattern is the key.",
+    "nearest": "sound-sort (canvas), buzzing-band (hopper), sound-wave-explorer (native)",
+    "homes": "Grade 1 SCI001-02-a Properties of Sound: vibration speed changes pitch.",
+    "size": "S",
+    "added": "2026-12-06",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M20 24 h140' stroke='#e2e8f0' stroke-width='3'/><path d='M40 24 v8 M70 24 v8 M100 24 v8 M130 24 v8' stroke='#64748b'/><rect x='35' y='32' width='10' height='80' rx='3' stroke='#e2e8f0'/><rect x='65' y='32' width='10' height='40' rx='3' stroke='#e2e8f0'/><rect x='95' y='32' width='10' height='60' rx='3' stroke='#e2e8f0' stroke-dasharray='4 3'/><rect x='125' y='32' width='10' height='60' rx='3' stroke='#e2e8f0' stroke-dasharray='4 3'/><rect x='186' y='40' width='12' height='70' rx='3' fill='#38bdf8' stroke='none'/><rect x='206' y='40' width='12' height='36' rx='3' stroke='#cbd5e1'/><g fill='#cbd5e1' stroke='none'><circle cx='40' cy='146' r='4'/><circle cx='70' cy='130' r='4'/><circle cx='100' cy='138' r='4'/><circle cx='130' cy='124' r='4'/></g><g fill='#94a3b8' stroke='none' font-size='8'><text x='168' y='138'>tune</text><text x='186' y='126'>bars</text></g></svg>"
+  },
+  {
+    "id": "night-road",
+    "title": "Night Road",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "1"
+    ],
+    "modality": "place",
+    "idea": "Some things make their own light and some only shine when light lands on them: a road sign glows at night only in a car's headlights, and a lamp lights things wherever it is.",
+    "hands": "A dark road at night winds to a house. The child places signs and lamps from a tray along the road, then a car drives it with its headlights on. A reflector sign is only seen when the beam reaches it; a lamp lights its own patch. Every bend must be seen before the car gets there.",
+    "draws": "Nearest is flashlight-room (canvas, grade 1: light is needed to see), mirror-maze (hopper: steering a beam) and light-shadow-lab (native). Sorting cards into 'makes light' and 'reflects light' is what the curriculum asks; here the sort happens because the child has to use each kind where it works.",
+    "ladder": [
+      "Two bends in the headlights' reach: place two reflector signs",
+      "A bend around a corner the headlights never point at: a sign there stays dark; use a lamp",
+      "Only one lamp in the tray: use it on the one bend the headlights miss",
+      "The car's lights are broken this time: which signs still show?",
+      "A path for someone walking with no light: light it with the fewest lamps"
+    ],
+    "miss": "Puts reflector signs everywhere including the hidden bend, thinking a shiny sign shines by itself in the dark.",
+    "goal": "Every bend is lit: by a lamp within its radius, or by a reflector that lies inside the headlight cone at some point on the car's path.",
+    "nearest": "flashlight-room (canvas), mirror-maze (hopper), light-shadow-lab (native)",
+    "homes": "Grade 1 SCI001-04-c Light and Illumination: objects that produce their own light and objects that reflect it.",
+    "size": "M",
+    "added": "2026-12-06",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M20 140 q60 0 80 -40 t100 -60' stroke='#475569' stroke-width='14'/><path d='M20 140 q60 0 80 -40 t100 -60' stroke='#64748b' stroke-dasharray='5 6'/><rect x='14' y='130' width='18' height='10' rx='3' stroke='#e2e8f0'/><path d='M32 132 l40 -14 v26 z' fill='#fde047' fill-opacity='0.15' stroke='#fde047' stroke-dasharray='2 3'/><rect x='200' y='22' width='22' height='18' stroke='#e2e8f0'/><path d='M198 22 l13 -10 l13 10' stroke='#e2e8f0'/><circle cx='120' cy='96' r='8' stroke='#e2e8f0' stroke-dasharray='3 3'/><circle cx='170' cy='70' r='8' stroke='#e2e8f0' stroke-dasharray='3 3'/><circle cx='56' cy='30' r='8' fill='#38bdf8' stroke='none'/><path d='M80 26 l8 12 h-16 z' stroke='#cbd5e1'/><g fill='#94a3b8' stroke='none' font-size='8'><text x='46' y='52'>lamp</text><text x='72' y='50'>sign</text><text x='10' y='124'>car</text></g></svg>"
+  },
+  {
+    "id": "floor-plan",
+    "title": "Floor Plan",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "1"
+    ],
+    "modality": "place",
+    "idea": "Builders plan a house from above before they build: rooms that are used together go side by side, and every room needs a way in.",
+    "hands": "A grid seen from above with a front door on one edge. The child drags room tiles (kitchen, table, bedroom, bath) onto the grid and drags door gaps onto shared walls. A small person walks the plan from the front door to each room the family's card asks for.",
+    "draws": "Nearest is great-hall-plan (hopper, castles), park-planner (hopper, social studies) and tile-floor (hopper, area). The others plan an open space or count squares. Here the plan is judged by whether people can walk it, which is what a floor plan is for.",
+    "ladder": [
+      "Three rooms already placed: add the doors so you can walk from the front door to each",
+      "Place the kitchen next to the table room; the card says they share a door",
+      "A family of four needs two bedrooms, both next to the bath",
+      "A plan with a room you can only reach by walking through a bedroom: move rooms so you don't",
+      "The lot is narrow this time: fit the same family's house"
+    ],
+    "miss": "Places rooms that touch only at a corner and expects a door there, or leaves a room with no door because it is next to the right room.",
+    "goal": "Rooms lie on the grid without overlap; each required pair shares a wall with a door; a path through doors reaches every room from the front door, and none of the card's no-pass rooms is on the path to another room.",
+    "nearest": "great-hall-plan, park-planner, tile-floor (hopper)",
+    "homes": "Grade 1 SCI005-04-c Planning a Build: a top-down floor plan of a 2-3 room house on a grid.",
+    "size": "M",
+    "added": "2026-12-06",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><g stroke='#334155'><path d='M20 20 v120 M50 20 v120 M80 20 v120 M110 20 v120 M140 20 v120 M170 20 v120 M20 20 h150 M20 50 h150 M20 80 h150 M20 110 h150 M20 140 h150'/></g><rect x='20' y='80' width='60' height='60' stroke='#e2e8f0'/><rect x='80' y='80' width='60' height='60' stroke='#e2e8f0' stroke-dasharray='4 3'/><path d='M80 100 v20' stroke='#0f172a' stroke-width='4'/><path d='M40 140 h20' stroke='#f59e0b' stroke-width='4'/><rect x='186' y='30' width='40' height='30' fill='#38bdf8' stroke='none'/><rect x='186' y='70' width='40' height='30' stroke='#cbd5e1'/><g fill='#94a3b8' stroke='none' font-size='8'><text x='26' y='96'>kitchen</text><text x='34' y='154'>front door</text><text x='190' y='114'>rooms</text></g></svg>"
+  },
+  {
+    "id": "borrow-from-nature",
+    "title": "Nature's Ideas",
+    "lane": "curriculum",
+    "subject": "science",
+    "grades": [
+      "1"
+    ],
+    "modality": "make",
+    "idea": "People solve problems by copying a part a plant or animal uses to survive: a burr's hooks became a strap that sticks, a duck's oily feathers a coat that sheds rain.",
+    "hands": "A workbench with an unfinished invention (a shoe that won't stay shut, a coat that soaks through, boots that slip on ice). Beside it are drawn animal and plant parts. The child drags a part onto the invention, which takes its shape, then runs the invention's test: the strap is pulled, rain falls, the boot walks on ice.",
+    "draws": "Nearest is fit-for-here (hopper, grade 1: animal parts suit a place) and the native categorization primitive the curriculum names. Sorting inventions into bins by their inspiration is a quiz over pictures. Here the child makes the invention work with the borrowed part and the test shows whether the part does the job.",
+    "ladder": [
+      "Shoe strap that won't stay shut: try the parts until it holds",
+      "Coat that soaks through: three parts, only one sheds water",
+      "Boots on ice: a smooth hoof and a bumpy paw; which grips?",
+      "A new problem, a bottle that tips over in the wind: no hint which animal",
+      "Two inventions and two parts: match each part to the invention it fixes"
+    ],
+    "miss": "Picks the part from the animal that lives in the same place as the problem (a fish fin for the rain coat) instead of the part that does the job.",
+    "goal": "The part attached to each invention has the property that problem's test needs; computed from the part, not from the test having run.",
+    "nearest": "fit-for-here (hopper), categorization-activity (native)",
+    "homes": "Grade 1 SCI002-04-c Biomimicry: apply an observed natural structure to a problem.",
+    "size": "M",
+    "added": "2026-12-06",
+    "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><line x1='10' y1='120' x2='150' y2='120' stroke='#475569' stroke-width='3'/><path d='M30 118 v-30 q0 -10 14 -10 h20 q10 0 14 14 l16 8 q10 4 10 18 z' stroke='#e2e8f0'/><rect x='54' y='92' width='28' height='12' rx='3' stroke='#e2e8f0' stroke-dasharray='4 3'/><circle cx='190' cy='36' r='12' fill='#38bdf8' stroke='none'/><g stroke='#0f172a'><path d='M184 30 l-4 -4 M196 30 l4 -4 M184 42 l-4 4 M196 42 l4 4'/></g><path d='M178 78 q12 -14 24 0 q-12 12 -24 0z' stroke='#cbd5e1'/><path d='M180 114 q10 -10 20 0 v10 h-20 z' stroke='#cbd5e1'/><g fill='#94a3b8' stroke='none' font-size='8'><text x='40' y='140'>shoe won't stay shut</text><text x='206' y='40'>burr</text><text x='206' y='82'>feather</text><text x='206' y='120'>paw</text></g></svg>"
+  }
 ]

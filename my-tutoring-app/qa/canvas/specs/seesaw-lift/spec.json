@@ -1,0 +1,245 @@
+{
+  "id": "seesaw-lift",
+  "title": "Seesaw Lift",
+  "request": {
+    "topic": "Simple machines: moving a seesaw's pivot changes how hard it is to lift a load",
+    "grade": "grade 1",
+    "objective": "A seesaw is a lever: moving the pivot closer to a heavy load lets a light kid lift it, and moving the pivot away from the load makes it harder to lift."
+  },
+  "from": "Hopper entry seesaw-lift (curriculum-science-K-1), written by Claude Code",
+  "polish": [
+    "A fixed 9-degree tilt drove the low end through the ground off-centre: the tilt now stops the low end on the ground.",
+    "The long end left the stage when the load won: 40px more room above the plank.",
+    "Problem 2 ask cut from 19 to 17 words (K-1 budget 18).",
+    "Judge heal (must): pivot-next-to-the-animal always won, so P4 and P5 needed no judgment. P1, P2, P4 and P5 now ask for the farthest spot that still lifts (params.farthest; the goal also fails one notch farther). P5 is the dog and the cow side by side.",
+    "Blind round 2: the kid left the top of the frame at a steep tilt (the high end is now capped); the bear was a head emoji with no readable weight (now a full-body cow); a balanced plank looked like no change (it now wobbles and settles level)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "seesaws": [
+          {
+            "load": "dog",
+            "pivot": 8,
+            "kid": 16,
+            "move": "pivot"
+          }
+        ],
+        "test": true,
+        "farthest": true
+      },
+      "ask": "Find the farthest spot from the dog where the kid still lifts it. Tap the kid to try.",
+      "goal": "The pivot is under notch 3: the dog (3 x 3 = 9) still loses to the kid (13); one notch farther, at 4, they balance (12 against 12) and the dog stays down.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pivot-0",
+          "to": "#notch-0-3",
+          "shot": "moved"
+        },
+        {
+          "do": "click",
+          "target": "#kid-0"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pivot-0",
+          "to": "#notch-0-4"
+        },
+        {
+          "do": "click",
+          "target": "#kid-0"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "seesaws": [
+          {
+            "load": "elephant",
+            "pivot": 7,
+            "kid": 16,
+            "move": "pivot"
+          }
+        ],
+        "test": true,
+        "farthest": true
+      },
+      "ask": "An elephant now. Find its farthest spot where the kid still lifts it. Tap the kid to try.",
+      "goal": "The pivot is under notch 1: the elephant (8) loses to the kid (15). At notch 2, one farther, the elephant wins (16 against 14). The dog's spot, notch 3, is far too far.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pivot-0",
+          "to": "#notch-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#kid-0"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pivot-0",
+          "to": "#notch-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#kid-0"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "seesaws": [
+          {
+            "load": "dog",
+            "pivot": 3,
+            "kid": 6,
+            "move": "kid"
+          }
+        ],
+        "test": true
+      },
+      "ask": "The pivot is stuck. Move the kid so the dog goes up. Tap the kid to try.",
+      "goal": "The kid sits on notch 13 or farther: the dog (3) is 3 notches out, so the kid must be more than 9 notches from the pivot. Near the pivot the kid cannot lift the dog.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#kid-0",
+          "to": "#notch-0-16"
+        },
+        {
+          "do": "click",
+          "target": "#kid-0"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#kid-0",
+          "to": "#notch-0-9"
+        },
+        {
+          "do": "click",
+          "target": "#kid-0"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "seesaws": [
+          {
+            "load": "cow",
+            "pivot": 9,
+            "kid": 16,
+            "move": "pivot"
+          }
+        ],
+        "test": false,
+        "farthest": true
+      },
+      "ask": "No trying now. Find the farthest spot from the cow where the kid still lifts it.",
+      "goal": "The pivot is under notch 2: the cow (5) is heavier than the dog and lighter than the elephant, so its spot is between theirs. 5 x 2 = 10 against 14 lifts; at 3 it is 15 against 13.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pivot-0",
+          "to": "#notch-0-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pivot-0",
+          "to": "#notch-0-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "seesaws": [
+          {
+            "load": "dog",
+            "pivot": 8,
+            "kid": 16,
+            "move": "pivot"
+          },
+          {
+            "load": "cow",
+            "pivot": 8,
+            "kid": 16,
+            "move": "pivot"
+          }
+        ],
+        "test": false,
+        "farthest": true
+      },
+      "ask": "Two seesaws. Find each farthest spot where the kid still lifts the animal.",
+      "goal": "The dog's pivot is under notch 3 and the cow's under notch 2: the heavier cow needs its pivot one notch closer.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pivot-0",
+          "to": "#notch-0-3"
+        },
+        {
+          "do": "drag",
+          "target": "#pivot-1",
+          "to": "#notch-1-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pivot-0",
+          "to": "#notch-0-3"
+        },
+        {
+          "do": "drag",
+          "target": "#pivot-1",
+          "to": "#notch-1-3"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "place",
+      "experiment"
+    ],
+    "mechanism": "pivot near the load lifts it",
+    "summary": "The learner slides a seesaw pivot (or the kid) and pushes down to lift a heavier animal, which shows that moving the pivot closer to a heavy load lets a light push lift it."
+  }
+}
