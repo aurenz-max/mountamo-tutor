@@ -15,7 +15,9 @@
     "Problem 4 gives the labels (red and blue) and a green button, which belongs on the table.",
     "The last ladder step (three trays labelled by use: sew on, thread, glue) became three trays by colour: use is not something the child can see on a button.",
     "Shown only: a sort has many buttons.",
-    "Misses: one button in the wrong tray; shape labels with a colour sort; a 4-hole button with the 2-hole ones; the green button forced into a tray; two colour labels and a shape label."
+    "Misses: one button in the wrong tray; shape labels with a colour sort; a 4-hole button with the 2-hole ones; the green button forced into a tray; two colour labels and a holes label.",
+    "canvas-eval 12-06: tapping a tray's label with a button picked now places the button in that tray (it used to erase the label; in problem 4 it did nothing); a label is cleared only when nothing is picked.",
+    "canvas-eval 12-06: problem 5 miss used the dimmed shape chip, which is ignored, so the third label stayed blank; it now uses the lit 2-holes chip and missIs says \"the third by holes\"."
   ],
   "problems": [
     {
@@ -801,7 +803,7 @@
         },
         {
           "do": "click",
-          "target": "#chip-square"
+          "target": "#chip-holes2"
         },
         {
           "do": "click",
@@ -880,7 +882,7 @@
           "target": "#tray-1"
         }
       ],
-      "missIs": "Labels two trays by colour and the third by shape."
+      "missIs": "Labels two trays by colour and the third by holes."
     }
   ],
   "serves": {

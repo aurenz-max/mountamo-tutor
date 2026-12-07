@@ -89,9 +89,11 @@ function Display({ params, lumina }) {
   const tapTray = () => { if (pick !== null) { setPlace(P => P.map((v, i) => (i === pick ? null : v))); setPick(null); } };
 
   const TX = 470, TW = 196;
-  const tray = cardsInit.map((_, i) => i).filter(i => place[i] === null);
+  // The tray is never in answer order: odd-numbered cards first, then the even ones. Card ids keep their meaning.
+  const trayOrder = cardsInit.map((_, i) => i).filter(i => i % 2 === 1).concat(cardsInit.map((_, i) => i).filter(i => i % 2 === 0));
+  const tray = trayOrder.filter(i => place[i] === null);
   const cardH = mode === 'events' ? 70 : 46;
-  const perCol = mode === 'months' ? 2 : 1;
+  const perCol = mode === 'months' && cardsInit.length > 4 ? 2 : 1;
   const cardPos = j => ({ x: TX + 12 + (j % perCol) * (TW - 24) / perCol, y: 52 + Math.floor(j / perCol) * (cardH + 10), w: (TW - 24) / perCol - (perCol > 1 ? 6 : 0) });
   const card = (i, x, y, w, h) => {
     const on = pick === i;
@@ -103,7 +105,7 @@ function Display({ params, lumina }) {
         : mode === 'seasons'
           ? <g><text x={x + 28} y={y + h / 2} textAnchor="middle" dominantBaseline="central" fontSize="24">{SEASON[cardsInit[i]].e}</text>
             <text x={x + 52} y={y + h / 2 + 6} fontSize="17" fill="#e2e8f0">{cardsInit[i]}</text></g>
-          : <text x={x + w / 2} y={y + h / 2 + 6} textAnchor="middle" fontSize="15" fill="#e2e8f0">{MONTH[cardsInit[i]]}</text>}
+          : <text x={x + w / 2} y={y + h / 2 + 6} textAnchor="middle" fontSize={perCol > 1 ? 15 : 18} fill="#e2e8f0">{MONTH[cardsInit[i]]}</text>}
     </g>;
   };
 
@@ -124,7 +126,8 @@ function Display({ params, lumina }) {
             </g>;
           })
           : Array.from({ length: 12 }, (_, k) => {
-            const a = ang(k), [lx, ly] = pt(a, RO - 34), [ex, ey] = pt(a, RI + 42);
+            const a = ang(k), [lx, ly] = pt(a, mode === 'count' && k === target ? RO - 26 : RO - 34), [ex, ey] = pt(a, RI + 42);
+            const [mx, my] = pt(a, RI + 58), [fx, fy] = k === target ? pt(a, RI + 25) : [ex, ey]; // cake outward, footprint beside it
             const i = mode === 'months' ? placedAt(k) : -1;
             const label = mode === 'months' ? (given.includes(k) ? SHORT[k] : i >= 0 ? SHORT[cardsInit[i]] : null) : SHORT[k];
             const evs = mode === 'events' ? cardsInit.map((_, j) => j).filter(j => place[j] === k) : [];
@@ -134,15 +137,20 @@ function Display({ params, lumina }) {
                 ? <text x={lx} y={ly} textAnchor="middle" dominantBaseline="central" fontSize="16" fontWeight={given.includes(k) || mode !== 'months' ? 400 : 600} fill={mode === 'months' && i >= 0 && pick === i ? '#22d3ee' : '#e2e8f0'}>{label}</text>
                 : <circle cx={lx} cy={ly} r="16" fill="none" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" />}
               {evs.map((j, n) => <text key={'e' + j} x={ex + n * 14} y={ey} textAnchor="middle" dominantBaseline="central" fontSize="28">{events[j][0]}</text>)}
-              {mode === 'count' && k === target && <text x={ex} y={ey} textAnchor="middle" dominantBaseline="central" fontSize="30">{markE}</text>}
-              {mode === 'count' && steps.includes(k) && k !== target && <text x={ex} y={ey} textAnchor="middle" dominantBaseline="central" fontSize="26">👣</text>}
-              {mode === 'count' && steps.includes(k) && k === target && <text x={ex + 22} y={ey + 18} textAnchor="middle" dominantBaseline="central" fontSize="20">👣</text>}
+              {mode === 'count' && k === target && <text x={mx} y={my} textAnchor="middle" dominantBaseline="central" fontSize="24">{markE}</text>}
+              {mode === 'count' && steps.includes(k) && <g><circle cx={fx} cy={fy} r="15" fill="#f1f5f9" />
+                <text x={fx} y={fy} textAnchor="middle" dominantBaseline="central" fontSize="24">👣</text></g>}
             </g>;
           })}
         <circle cx={CX} cy={CY} r={RI - 6} fill="#0f172a" stroke="#475569" strokeWidth="2" />
-        <path d={`M${CX - 46} ${CY - RO - 18} A ${RO + 18} ${RO + 18} 0 0 1 ${CX + 46} ${CY - RO - 18}`} fill="none" stroke="#64748b" strokeWidth="3" />
-        <path d={`M${CX + 46} ${CY - RO - 18} l-12 -6 m12 6 l-6 11`} stroke="#64748b" strokeWidth="3" fill="none" />
-        {mode === 'count' && (() => { const [px, py] = pt(ang(now), RO - 58); return <g>
+        {(() => { // the way round: a bright arrow from the top round to the right
+          const R = RO + 16, s0 = -112 * Math.PI / 180, s1 = -46 * Math.PI / 180;
+          const [x0, y0] = pt(s0, R), [x1, y1] = pt(s1, R);
+          const tx = -Math.sin(s1), ty = Math.cos(s1), nx = Math.cos(s1), ny = Math.sin(s1);
+          return <g><path d={`M${x0} ${y0} A ${R} ${R} 0 0 1 ${x1} ${y1}`} fill="none" stroke="#e2e8f0" strokeWidth="6" strokeLinecap="round" />
+            <path d={`M${x1 + tx * 20} ${y1 + ty * 20} L${x1 + nx * 12} ${y1 + ny * 12} L${x1 - nx * 12} ${y1 - ny * 12} Z`} fill="#e2e8f0" /></g>; })()}
+        {mode === 'events' && shade && SEASONS.map(sn => { const [sx, sy] = pt(ang(SEASON[sn].q * 3), RI - 40); return <text key={'s' + sn} x={sx} y={sy} textAnchor="middle" dominantBaseline="central" fontSize="26">{SEASON[sn].e}</text>; })}
+        {mode === 'count' && (() => { const [px, py] = pt(ang(now), RI + 6); return <g>
           <path d={`M${CX} ${CY} L${px} ${py}`} stroke="#22d3ee" strokeWidth="5" strokeLinecap="round" />
           <circle cx={CX} cy={CY} r="8" fill="#22d3ee" />
           <text x={CX} y={CY + 30} textAnchor="middle" fontSize="16" fill="#e2e8f0">now</text></g>; })()}

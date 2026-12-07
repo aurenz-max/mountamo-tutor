@@ -9,7 +9,7 @@ function Display({ params, lumina }) {
     candle: { e: '🕯️', w: 'candle', era: 'old' }, lamp: { e: '💡', w: 'light bulb', era: 'new' },
     horse: { e: '🐎', w: 'horse', era: 'old' }, car: { e: '🚗', w: 'car', era: 'new' },
     oillamp: { e: '🪔', w: 'oil lamp', era: 'old' },
-    bread: { e: '🍞', w: 'bread', era: 'both' }, shoes: { e: '👞', w: 'shoes', era: 'both' }, apple: { e: '🍎', w: 'apple', era: 'both' },
+    bread: { e: '🍞', w: 'bread', era: 'both' }, shoes: { e: '👟', w: 'shoes', era: 'both' }, apple: { e: '🍎', w: 'apple', era: 'both' },
     phone: { e: '📱', w: 'phone', era: 'new' }, quill: { e: '🪶', w: 'feather pen', era: 'old' }, computer: { e: '💻', w: 'computer', era: 'new' },
     ship: { e: '⛵', w: 'sail boat', era: 'old' }, plane: { e: '✈️', w: 'plane', era: 'new' },
   };
@@ -56,7 +56,7 @@ function Display({ params, lumina }) {
     const x0 = side === 'old' ? OLD_X : NEW_X;
     return { x: x0 + SCENE_W / 2, y: TOP + 52 + k * ROWH + SPOT_H / 2 };
   };
-  const TRAY_Y = TOP + SCENE_H + 18, TRAY_H = 118;
+  const TRAY_Y = TOP + Math.max(SCENE_H, 60 + SHELF * (ROWH + 20) + 40) + 18, TRAY_H = 118;
   const H = TRAY_Y + TRAY_H + 14;
   const tray = cards.filter(c => !place[c]);
   const trayX = j => W / 2 + (j - (tray.length - 1) / 2) * Math.min(96, 620 / Math.max(1, tray.length));
@@ -89,7 +89,7 @@ function Display({ params, lumina }) {
         <text x={NEW_X + SCENE_W / 2} y={TOP + 32} textAnchor="middle" fontSize="20" fontWeight="600" fill="#dbeafe">today</text>
         {Array.from({ length: R }, (_, k) => {
           const a = spotXY('old-' + k), b = spotXY('new-' + k);
-          return <path key={'r' + k} d={`M${a.x + SPOT_W / 2} ${a.y} H${b.x - SPOT_W / 2}`} stroke="#475569" strokeWidth="2" strokeDasharray="3 7" />;
+          return <path key={'r' + k} d={`M${a.x + SPOT_W / 2} ${a.y} H${b.x - SPOT_W / 2}`} stroke="#94a3b8" strokeWidth="2" strokeDasharray="4 6" />;
         })}
         <rect x={SHELF_X} y={TOP + 60} width={SHELF_W} height={SHELF * (ROWH + 20) + 40} rx="14" fill="#422006" stroke="#a16207" strokeWidth="2" />
         <text x={SHELF_X + SHELF_W / 2} y={TOP + 88} textAnchor="middle" fontSize="18" fontWeight="600" fill="#fef3c7">both</text>

@@ -38,7 +38,7 @@ function Display({ params, lumina }) {
       walk: keys.length ? `${keys.length} tiles drawn from home${reached ? ', reaches the school' : ''}` : 'not started',
       crossesTheRoadAt: [...zebras.map(() => 'the striped crossing'), ...(onRoad ? ['the road with no crossing'] : [])].join(', ') || 'nowhere yet',
       walksOnTheBikeLane: onBike ? 'yes' : 'no',
-      crossings: Object.keys(waits).map(z => `${waits[z] === 'signal' ? 'a crossing with a walk signal' : waits[z] === 'stop' ? 'a crossing by a stop sign with a car rolling up' : 'a crossing with a car coming'}: ${waited[z] ? 'the walker waited; the signal shows walk and the car has gone by' : waits[z] === 'signal' ? 'the signal shows the red hand' : 'the car is still coming'}${route.some(s => s.k === z && s.onRed) ? '; the walker stepped out before waiting' : ''}`).join('; ') || 'no signals',
+      crossings: Object.keys(waits).map(z => `${waits[z] === 'signal' ? 'a crossing with a walk signal' : waits[z] === 'stop' ? 'a crossing by a stop sign with a car rolling up' : 'a crossing with a car coming'}: ${waited[z] ? (waits[z] === 'signal' ? 'the walker waited; the signal shows walk' : 'the walker waited; the car has gone by') : waits[z] === 'signal' ? 'the signal shows the red hand' : 'the car is still coming'}${route.some(s => s.k === z && s.onRed) ? '; the walker stepped out before waiting' : ''}`).join('; ') || 'no signals',
       walkerAtTheKerbOfASignal: kerbOf ? 'yes' : 'no',
     });
   }, [route, waited, goalMet]);
@@ -50,9 +50,9 @@ function Display({ params, lumina }) {
       const ks = R.map(s => s.k);
       if (!ks.length) return k === home ? [{ k, onRed: false }] : R;
       const tail = ks[ks.length - 1];
-      if (tail === school) return R;
       const i = ks.indexOf(k);
       if (i >= 0) return fromDown ? R.slice(0, i + 1) : R;
+      if (tail === school) return R;
       if (!adj(tail, k)) return R;
       const hazard = waits[k] && !waited[k];
       return [...R, { k, onRed: !!hazard }];
@@ -106,10 +106,11 @@ function Display({ params, lumina }) {
         {extras}
         {pts.length > 1 && <polyline points={pts.map(p => p.join(',')).join(' ')} fill="none" stroke="#22d3ee" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" opacity="0.85" style={{ pointerEvents: 'none' }} />}
         {end && !reached && <text x={end[0]} y={end[1]} textAnchor="middle" dominantBaseline="central" fontSize="34" style={{ pointerEvents: 'none' }}>🚶</text>}
-        {kerbOf && (() => { const [kx, ky] = ctr(last); const bx = Math.min(W - 110, kx + 26), by = ky - 22;
+        {kerbOf && (() => { const [kx, ky] = ctr(last); const bx = kx - 118 >= MX ? kx - 118 : Math.min(W - 110, kx + 26), by = ky - 22; // left of the walker: the signal or stop sign is drawn on the right
           return <g id="wait" onPointerDown={e => { e.stopPropagation(); setWaited(W0 => ({ ...W0, [kerbOf]: true })); }} style={{ cursor: 'pointer' }}>
             <rect x={bx} y={by} width="92" height="44" rx="12" fill="#334155" stroke="#e2e8f0" strokeWidth="2" />
-            <text x={bx + 46} y={by + 28} textAnchor="middle" fontSize="17" fill="#e2e8f0">wait</text>
+            <text x={bx + 24} y={by + 23} textAnchor="middle" dominantBaseline="central" fontSize="22">✋</text>
+            <text x={bx + 58} y={by + 28} textAnchor="middle" fontSize="17" fill="#e2e8f0">wait</text>
           </g>; })()}
       </svg>
     </Panel>

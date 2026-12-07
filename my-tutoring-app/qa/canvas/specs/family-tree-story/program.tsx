@@ -1,7 +1,7 @@
 function Display({ params, lumina }) {
   // A short family story, an empty family tree of linked circles (parents above their children, brothers and sisters
   // side by side under one parent) and face cards in a tray. The child taps a face, then a circle (or the tray).
-  // params.story: lines of the story. params.people: { name: { face, parent } } (parent is a name in the story or absent).
+  // params.story: lines of the story. params.people: { name: { face, parent, grown } } (parent is a name in the story or absent; a grown-up's face is drawn larger than a child's).
   // params.slots: [generation 0-2, column 0-3, parent slot index or -1], one circle per person.
   // Nothing shows whether a person is in the right circle: the lesson's Check does that.
   const people = params.people && typeof params.people === 'object' && Object.keys(params.people).length
@@ -58,7 +58,7 @@ function Display({ params, lumina }) {
     const on = pick === n;
     return <g key={n} id={'person-' + n} onClick={e => { e.stopPropagation(); at[n] === null ? tapCard(n) : tapSlot(at[n]); }} style={{ cursor: 'pointer' }}>
       <circle cx={x} cy={y} r={R - 4} fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />
-      <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="34" style={{ pointerEvents: 'none' }}>{people[n].face || '🙂'}</text>
+      <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={people[n].grown ? 40 : 28} style={{ pointerEvents: 'none' }}>{people[n].face || '🙂'}</text>
       <rect x={x - 34} y={y + R - 2} width="68" height="24" rx="8" fill="#0f172a" stroke="#475569" />
       <text x={x} y={y + R + 15} textAnchor="middle" fontSize="16" fill="#e2e8f0" style={{ pointerEvents: 'none' }}>{n}</text>
     </g>;

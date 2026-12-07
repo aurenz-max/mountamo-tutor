@@ -15,7 +15,12 @@
     "Faces show age (grandma, dad, children). Problems 4 and 5 are where age alone is not enough: two children, and an aunt who is a grown-up but not Mia's parent.",
     "Shown only: the answer is a tree.",
     "Misses: the child on top; people laid in the order they were named; the grandparent below because named last; the aunt above Mia.",
-    "canvas-eval 11-29: faces and circles 40 to 34 radius, generations 128 to 116 apart, tray step 100 to 86: P4-5 stood 656px tall (bar 640) and each tray name tag touched the next face."
+    "canvas-eval 11-29: faces and circles 40 to 34 radius, generations 128 to 116 apart, tray step 100 to 86: P4-5 stood 656px tall (bar 640) and each tray name tag touched the next face.",
+    "canvas-eval 12-06: people keys reordered on P1, P2, P3 and P5 so the tray no longer lists people in circle order (filling circles in order from the tray met the goal with no story).",
+    "canvas-eval 12-06: Sam's face is a bearded man on all five problems; the plain man face read the same as brother Leo's at this size.",
+    "canvas-eval 12-06: each ask now holds the story sentences so the tutor speaks them; \"Read the story\" and \"Read the whole story first\" dropped. The printed story stays.",
+    "canvas-eval 12-06: people take `grown`; a grown-up's face is drawn at 40px and a child's at 28px, because the bearded face alone still read like Leo's in the Windows emoji font.",
+    "canvas-eval 12-06: P4 and P5 proofs mark a `shot` after the fourth step (the gate advised it for 8-step proofs)."
   ],
   "problems": [
     {
@@ -24,12 +29,13 @@
           "Mia lives with her dad, Sam."
         ],
         "people": {
-          "Sam": {
-            "face": "👨"
-          },
           "Mia": {
             "face": "👧",
             "parent": "Sam"
+          },
+          "Sam": {
+            "face": "🧔",
+            "grown": true
           }
         },
         "slots": [
@@ -45,7 +51,7 @@
           ]
         ]
       },
-      "ask": "Read the story. Put each person in the family tree.",
+      "ask": "Mia lives with her dad, Sam. Put each person in the family tree.",
       "goal": "Sam on top, Mia under Sam.",
       "proof": [
         {
@@ -92,15 +98,16 @@
           "Their dad is Sam."
         ],
         "people": {
+          "Leo": {
+            "face": "👦",
+            "parent": "Sam"
+          },
           "Sam": {
-            "face": "👨"
+            "face": "🧔",
+            "grown": true
           },
           "Mia": {
             "face": "👧",
-            "parent": "Sam"
-          },
-          "Leo": {
-            "face": "👦",
             "parent": "Sam"
           }
         },
@@ -122,7 +129,7 @@
           ]
         ]
       },
-      "ask": "Put the people from this story in the tree.",
+      "ask": "Mia and Leo are sister and brother. Their dad is Sam. Put the people in the tree.",
       "goal": "Sam on top; Mia and Leo side by side under him.",
       "proof": [
         {
@@ -186,16 +193,18 @@
           "Rosa is Mia's grandma."
         ],
         "people": {
-          "Rosa": {
-            "face": "👵"
-          },
-          "Sam": {
-            "face": "👨",
-            "parent": "Rosa"
-          },
           "Mia": {
             "face": "👧",
             "parent": "Sam"
+          },
+          "Rosa": {
+            "face": "👵",
+            "grown": true
+          },
+          "Sam": {
+            "face": "🧔",
+            "parent": "Rosa",
+            "grown": true
           }
         },
         "slots": [
@@ -216,7 +225,7 @@
           ]
         ]
       },
-      "ask": "This family has three people in a line. Build the tree.",
+      "ask": "Mia lives with her dad, Sam. Sam's mum is Rosa. Rosa is Mia's grandma. Build the family tree.",
       "goal": "Rosa on top, Sam in the middle, Mia at the bottom.",
       "proof": [
         {
@@ -289,11 +298,13 @@
             "parent": "Sam"
           },
           "Sam": {
-            "face": "👨",
-            "parent": "Rosa"
+            "face": "🧔",
+            "parent": "Rosa",
+            "grown": true
           },
           "Rosa": {
-            "face": "👵"
+            "face": "👵",
+            "grown": true
           }
         },
         "slots": [
@@ -319,7 +330,7 @@
           ]
         ]
       },
-      "ask": "Read the whole story first, then build the tree.",
+      "ask": "Mia and Leo are sister and brother. Their dad is Sam. Sam's mum is Rosa. Build the family tree.",
       "goal": "Rosa on top, Sam under Rosa, Mia and Leo under Sam.",
       "proof": [
         {
@@ -336,7 +347,8 @@
         },
         {
           "do": "click",
-          "target": "#slot-1"
+          "target": "#slot-1",
+          "shot": "top-two-placed"
         },
         {
           "do": "click",
@@ -399,20 +411,23 @@
           "Rosa is the mum of Sam and Ana."
         ],
         "people": {
-          "Rosa": {
-            "face": "👵"
-          },
-          "Sam": {
-            "face": "👨",
-            "parent": "Rosa"
-          },
           "Ana": {
             "face": "👩",
-            "parent": "Rosa"
+            "parent": "Rosa",
+            "grown": true
           },
           "Mia": {
             "face": "👧",
             "parent": "Sam"
+          },
+          "Rosa": {
+            "face": "👵",
+            "grown": true
+          },
+          "Sam": {
+            "face": "🧔",
+            "parent": "Rosa",
+            "grown": true
           }
         },
         "slots": [
@@ -438,7 +453,7 @@
           ]
         ]
       },
-      "ask": "Ana is Mia's aunt. Put everyone in the tree.",
+      "ask": "Mia lives with her dad, Sam. Sam has a sister, Ana. Rosa is the mum of Sam and Ana. Ana is Mia's aunt. Put everyone in the tree.",
       "goal": "Rosa on top; Sam and Ana side by side under Rosa; Mia under Sam.",
       "proof": [
         {
@@ -455,7 +470,8 @@
         },
         {
           "do": "click",
-          "target": "#slot-1"
+          "target": "#slot-1",
+          "shot": "top-two-placed"
         },
         {
           "do": "click",

@@ -18,7 +18,7 @@
   "grade": "kindergarten",
   "objective": "Read a short family story and put each person in an empty family tree so parents sit above their children, brothers and sisters sit side by side, and a grandparent is a parent's parent. (social-studies-k F19)"
  },
- "source": "function Display({ params, lumina }) {\n  // A short family story, an empty family tree of linked circles (parents above their children, brothers and sisters\n  // side by side under one parent) and face cards in a tray. The child taps a face, then a circle (or the tray).\n  // params.story: lines of the story. params.people: { name: { face, parent } } (parent is a name in the story or absent).\n  // params.slots: [generation 0-2, column 0-3, parent slot index or -1], one circle per person.\n  // Nothing shows whether a person is in the right circle: the lesson's Check does that.\n  const people = params.people && typeof params.people === 'object' && Object.keys(params.people).length\n    ? params.people : { Sam: { face: '👨' }, Mia: { face: '👧', parent: 'Sam' } };\n  const names = Object.keys(people).slice(0, 5);\n  const slots = (Array.isArray(params.slots) && params.slots.length === names.length ? params.slots : names.map((_, i) => [i, 0, i - 1]))\n    .map(s => ({ gen: Number(s[0]) || 0, col: Number(s[1]) || 0, parent: Number(s[2]) }));\n  const story = (Array.isArray(params.story) ? params.story : ['Mia lives with her dad, Sam.']).map(String).slice(0, 4);\n\n  const [at, setAt] = useState(() => { const a = {}; for (const n of names) a[n] = null; return a; });\n  const [pick, setPick] = useState(null);\n\n  const whoIn = k => names.find(n => at[n] === k) || null;\n  const goalMet = names.every(n => at[n] !== null) && names.every(n => {\n    const par = people[n].parent;\n    const up = slots[at[n]].parent;\n    if (!par || !people[par]) return up < 0;\n    return up >= 0 && whoIn(up) === par;\n  });\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    const rel = k => { const p = slots[k].parent; return p >= 0 ? `under circle ${p + 1}` : 'at the top'; };\n    lumina.scene({\n      story: story.join(' '),\n      circles: slots.map((s, k) => `circle ${k + 1} (${rel(k)}): ${whoIn(k) || 'empty'}`).join('; '),\n      inTray: names.filter(n => at[n] === null).join(', ') || 'nobody',\n    });\n  }, [at, goalMet]);\n\n  const tapCard = n => setPick(p => (p === n ? null : n));\n  const tapSlot = k => {\n    if (!pick) { const n = whoIn(k); if (n) setPick(n); return; }\n    setAt(A => { const B = { ...A }, here = names.find(n => A[n] === k); if (here && here !== pick) B[here] = A[pick]; B[pick] = k; return B; });\n    setPick(null);\n  };\n  const tapTray = () => { if (pick) { setAt(A => ({ ...A, [pick]: null })); setPick(null); } };\n\n  const W = 680;\n  const STORY_H = 26 + story.length * 26;\n  const TREE_X = 20, TREE_W = 470, GEN_H = 116;\n  const maxGen = Math.max(...slots.map(s => s.gen));\n  const TREE_Y = STORY_H + 30;\n  const TREE_H = (maxGen + 1) * GEN_H + 10;\n  const maxCol = Math.max(...slots.map(s => s.col));\n  const colW = Math.min(150, (TREE_W - 40) / (maxCol + 1));\n  const slotXY = k => ({ x: TREE_X + TREE_W / 2 + (slots[k].col - maxCol / 2) * colW, y: TREE_Y + 60 + slots[k].gen * GEN_H });\n  const TRAY_X = 510, TRAY_W = 150;\n  const H = Math.max(TREE_Y + TREE_H, TREE_Y + names.length * 86 + 10) + 16;\n  const tray = names.filter(n => at[n] === null);\n  const R = 34;\n\n  const face = (n, x, y) => {\n    const on = pick === n;\n    return <g key={n} id={'person-' + n} onClick={e => { e.stopPropagation(); at[n] === null ? tapCard(n) : tapSlot(at[n]); }} style={{ cursor: 'pointer' }}>\n      <circle cx={x} cy={y} r={R - 4} fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />\n      <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"34\" style={{ pointerEvents: 'none' }}>{people[n].face || '🙂'}</text>\n      <rect x={x - 34} y={y + R - 2} width=\"68\" height=\"24\" rx=\"8\" fill=\"#0f172a\" stroke=\"#475569\" />\n      <text x={x} y={y + R + 15} textAnchor=\"middle\" fontSize=\"16\" fill=\"#e2e8f0\" style={{ pointerEvents: 'none' }}>{n}</text>\n    </g>;\n  };\n\n  return (\n    <Panel title=\"Family Tree\" caption=\"Tap a person, then a circle. Tap the tray to take someone back.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect id=\"story\" x=\"20\" y=\"12\" width={W - 40} height={STORY_H} rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {story.map((l, i) => <text key={'l' + i} x=\"40\" y={42 + i * 26} fontSize=\"18\" fill=\"#e2e8f0\">{l}</text>)}\n        <rect x={TREE_X} y={TREE_Y} width={TREE_W} height={TREE_H} rx=\"14\" fill=\"#14532d\" fillOpacity=\"0.25\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {slots.map((s, k) => {\n          if (s.parent < 0 || !slots[s.parent]) return null;\n          const a = slotXY(s.parent), b = slotXY(k), mid = (a.y + b.y) / 2 + 6;\n          return <path key={'e' + k} d={`M${a.x} ${a.y + R + 22} V${mid} H${b.x} V${b.y - R}`} fill=\"none\" stroke=\"#a16207\" strokeWidth=\"4\" strokeLinejoin=\"round\" />;\n        })}\n        {slots.map((s, k) => {\n          const p = slotXY(k), n = whoIn(k);\n          return <g key={'s' + k}>\n            <g id={'slot-' + k} onClick={() => tapSlot(k)} style={{ cursor: 'pointer' }}>\n              <circle cx={p.x} cy={p.y} r={R} fill=\"#0f172a\" stroke=\"#94a3b8\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n            </g>\n            {n && face(n, p.x, p.y)}\n          </g>;\n        })}\n        <g id=\"tray\" onClick={tapTray}>\n          <rect x={TRAY_X} y={TREE_Y} width={TRAY_W} height={H - TREE_Y - 16} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        </g>\n        {tray.map((n, j) => face(n, TRAY_X + TRAY_W / 2, TREE_Y + 44 + j * 86))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "source": "function Display({ params, lumina }) {\n  // A short family story, an empty family tree of linked circles (parents above their children, brothers and sisters\n  // side by side under one parent) and face cards in a tray. The child taps a face, then a circle (or the tray).\n  // params.story: lines of the story. params.people: { name: { face, parent, grown } } (parent is a name in the story or absent; a grown-up's face is drawn larger than a child's).\n  // params.slots: [generation 0-2, column 0-3, parent slot index or -1], one circle per person.\n  // Nothing shows whether a person is in the right circle: the lesson's Check does that.\n  const people = params.people && typeof params.people === 'object' && Object.keys(params.people).length\n    ? params.people : { Sam: { face: '👨' }, Mia: { face: '👧', parent: 'Sam' } };\n  const names = Object.keys(people).slice(0, 5);\n  const slots = (Array.isArray(params.slots) && params.slots.length === names.length ? params.slots : names.map((_, i) => [i, 0, i - 1]))\n    .map(s => ({ gen: Number(s[0]) || 0, col: Number(s[1]) || 0, parent: Number(s[2]) }));\n  const story = (Array.isArray(params.story) ? params.story : ['Mia lives with her dad, Sam.']).map(String).slice(0, 4);\n\n  const [at, setAt] = useState(() => { const a = {}; for (const n of names) a[n] = null; return a; });\n  const [pick, setPick] = useState(null);\n\n  const whoIn = k => names.find(n => at[n] === k) || null;\n  const goalMet = names.every(n => at[n] !== null) && names.every(n => {\n    const par = people[n].parent;\n    const up = slots[at[n]].parent;\n    if (!par || !people[par]) return up < 0;\n    return up >= 0 && whoIn(up) === par;\n  });\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    const rel = k => { const p = slots[k].parent; return p >= 0 ? `under circle ${p + 1}` : 'at the top'; };\n    lumina.scene({\n      story: story.join(' '),\n      circles: slots.map((s, k) => `circle ${k + 1} (${rel(k)}): ${whoIn(k) || 'empty'}`).join('; '),\n      inTray: names.filter(n => at[n] === null).join(', ') || 'nobody',\n    });\n  }, [at, goalMet]);\n\n  const tapCard = n => setPick(p => (p === n ? null : n));\n  const tapSlot = k => {\n    if (!pick) { const n = whoIn(k); if (n) setPick(n); return; }\n    setAt(A => { const B = { ...A }, here = names.find(n => A[n] === k); if (here && here !== pick) B[here] = A[pick]; B[pick] = k; return B; });\n    setPick(null);\n  };\n  const tapTray = () => { if (pick) { setAt(A => ({ ...A, [pick]: null })); setPick(null); } };\n\n  const W = 680;\n  const STORY_H = 26 + story.length * 26;\n  const TREE_X = 20, TREE_W = 470, GEN_H = 116;\n  const maxGen = Math.max(...slots.map(s => s.gen));\n  const TREE_Y = STORY_H + 30;\n  const TREE_H = (maxGen + 1) * GEN_H + 10;\n  const maxCol = Math.max(...slots.map(s => s.col));\n  const colW = Math.min(150, (TREE_W - 40) / (maxCol + 1));\n  const slotXY = k => ({ x: TREE_X + TREE_W / 2 + (slots[k].col - maxCol / 2) * colW, y: TREE_Y + 60 + slots[k].gen * GEN_H });\n  const TRAY_X = 510, TRAY_W = 150;\n  const H = Math.max(TREE_Y + TREE_H, TREE_Y + names.length * 86 + 10) + 16;\n  const tray = names.filter(n => at[n] === null);\n  const R = 34;\n\n  const face = (n, x, y) => {\n    const on = pick === n;\n    return <g key={n} id={'person-' + n} onClick={e => { e.stopPropagation(); at[n] === null ? tapCard(n) : tapSlot(at[n]); }} style={{ cursor: 'pointer' }}>\n      <circle cx={x} cy={y} r={R - 4} fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />\n      <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={people[n].grown ? 40 : 28} style={{ pointerEvents: 'none' }}>{people[n].face || '🙂'}</text>\n      <rect x={x - 34} y={y + R - 2} width=\"68\" height=\"24\" rx=\"8\" fill=\"#0f172a\" stroke=\"#475569\" />\n      <text x={x} y={y + R + 15} textAnchor=\"middle\" fontSize=\"16\" fill=\"#e2e8f0\" style={{ pointerEvents: 'none' }}>{n}</text>\n    </g>;\n  };\n\n  return (\n    <Panel title=\"Family Tree\" caption=\"Tap a person, then a circle. Tap the tray to take someone back.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect id=\"story\" x=\"20\" y=\"12\" width={W - 40} height={STORY_H} rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {story.map((l, i) => <text key={'l' + i} x=\"40\" y={42 + i * 26} fontSize=\"18\" fill=\"#e2e8f0\">{l}</text>)}\n        <rect x={TREE_X} y={TREE_Y} width={TREE_W} height={TREE_H} rx=\"14\" fill=\"#14532d\" fillOpacity=\"0.25\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {slots.map((s, k) => {\n          if (s.parent < 0 || !slots[s.parent]) return null;\n          const a = slotXY(s.parent), b = slotXY(k), mid = (a.y + b.y) / 2 + 6;\n          return <path key={'e' + k} d={`M${a.x} ${a.y + R + 22} V${mid} H${b.x} V${b.y - R}`} fill=\"none\" stroke=\"#a16207\" strokeWidth=\"4\" strokeLinejoin=\"round\" />;\n        })}\n        {slots.map((s, k) => {\n          const p = slotXY(k), n = whoIn(k);\n          return <g key={'s' + k}>\n            <g id={'slot-' + k} onClick={() => tapSlot(k)} style={{ cursor: 'pointer' }}>\n              <circle cx={p.x} cy={p.y} r={R} fill=\"#0f172a\" stroke=\"#94a3b8\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n            </g>\n            {n && face(n, p.x, p.y)}\n          </g>;\n        })}\n        <g id=\"tray\" onClick={tapTray}>\n          <rect x={TRAY_X} y={TREE_Y} width={TRAY_W} height={H - TREE_Y - 16} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        </g>\n        {tray.map((n, j) => face(n, TRAY_X + TRAY_W / 2, TREE_Y + 44 + j * 86))}\n      </svg>\n    </Panel>\n  );\n}\n",
  "problems": [
   {
    "params": {
@@ -26,12 +26,13 @@
      "Mia lives with her dad, Sam."
     ],
     "people": {
-     "Sam": {
-      "face": "👨"
-     },
      "Mia": {
       "face": "👧",
       "parent": "Sam"
+     },
+     "Sam": {
+      "face": "🧔",
+      "grown": true
      }
     },
     "slots": [
@@ -47,7 +48,7 @@
      ]
     ]
    },
-   "ask": "Read the story. Put each person in the family tree.",
+   "ask": "Mia lives with her dad, Sam. Put each person in the family tree.",
    "goal": "Sam on top, Mia under Sam.",
    "proof": [
     {
@@ -88,7 +89,7 @@
    "scene": {
     "story": "Mia lives with her dad, Sam.",
     "circles": "circle 1 (at the top): empty; circle 2 (under circle 1): empty",
-    "inTray": "Sam, Mia"
+    "inTray": "Mia, Sam"
    },
    "proofScene": {
     "story": "Mia lives with her dad, Sam.",
@@ -108,15 +109,16 @@
      "Their dad is Sam."
     ],
     "people": {
+     "Leo": {
+      "face": "👦",
+      "parent": "Sam"
+     },
      "Sam": {
-      "face": "👨"
+      "face": "🧔",
+      "grown": true
      },
      "Mia": {
       "face": "👧",
-      "parent": "Sam"
-     },
-     "Leo": {
-      "face": "👦",
       "parent": "Sam"
      }
     },
@@ -138,7 +140,7 @@
      ]
     ]
    },
-   "ask": "Put the people from this story in the tree.",
+   "ask": "Mia and Leo are sister and brother. Their dad is Sam. Put the people in the tree.",
    "goal": "Sam on top; Mia and Leo side by side under him.",
    "proof": [
     {
@@ -195,7 +197,7 @@
    "scene": {
     "story": "Mia and Leo are sister and brother. Their dad is Sam.",
     "circles": "circle 1 (at the top): empty; circle 2 (under circle 1): empty; circle 3 (under circle 1): empty",
-    "inTray": "Sam, Mia, Leo"
+    "inTray": "Leo, Sam, Mia"
    },
    "proofScene": {
     "story": "Mia and Leo are sister and brother. Their dad is Sam.",
@@ -216,16 +218,18 @@
      "Rosa is Mia's grandma."
     ],
     "people": {
-     "Rosa": {
-      "face": "👵"
-     },
-     "Sam": {
-      "face": "👨",
-      "parent": "Rosa"
-     },
      "Mia": {
       "face": "👧",
       "parent": "Sam"
+     },
+     "Rosa": {
+      "face": "👵",
+      "grown": true
+     },
+     "Sam": {
+      "face": "🧔",
+      "parent": "Rosa",
+      "grown": true
      }
     },
     "slots": [
@@ -246,7 +250,7 @@
      ]
     ]
    },
-   "ask": "This family has three people in a line. Build the tree.",
+   "ask": "Mia lives with her dad, Sam. Sam's mum is Rosa. Rosa is Mia's grandma. Build the family tree.",
    "goal": "Rosa on top, Sam in the middle, Mia at the bottom.",
    "proof": [
     {
@@ -303,7 +307,7 @@
    "scene": {
     "story": "Mia lives with her dad, Sam. Sam's mum is Rosa. Rosa is Mia's grandma.",
     "circles": "circle 1 (at the top): empty; circle 2 (under circle 1): empty; circle 3 (under circle 2): empty",
-    "inTray": "Rosa, Sam, Mia"
+    "inTray": "Mia, Rosa, Sam"
    },
    "proofScene": {
     "story": "Mia lives with her dad, Sam. Sam's mum is Rosa. Rosa is Mia's grandma.",
@@ -333,11 +337,13 @@
       "parent": "Sam"
      },
      "Sam": {
-      "face": "👨",
-      "parent": "Rosa"
+      "face": "🧔",
+      "parent": "Rosa",
+      "grown": true
      },
      "Rosa": {
-      "face": "👵"
+      "face": "👵",
+      "grown": true
      }
     },
     "slots": [
@@ -363,7 +369,7 @@
      ]
     ]
    },
-   "ask": "Read the whole story first, then build the tree.",
+   "ask": "Mia and Leo are sister and brother. Their dad is Sam. Sam's mum is Rosa. Build the family tree.",
    "goal": "Rosa on top, Sam under Rosa, Mia and Leo under Sam.",
    "proof": [
     {
@@ -380,7 +386,8 @@
     },
     {
      "do": "click",
-     "target": "#slot-1"
+     "target": "#slot-1",
+     "shot": "top-two-placed"
     },
     {
      "do": "click",
@@ -457,20 +464,23 @@
      "Rosa is the mum of Sam and Ana."
     ],
     "people": {
-     "Rosa": {
-      "face": "👵"
-     },
-     "Sam": {
-      "face": "👨",
-      "parent": "Rosa"
-     },
      "Ana": {
       "face": "👩",
-      "parent": "Rosa"
+      "parent": "Rosa",
+      "grown": true
      },
      "Mia": {
       "face": "👧",
       "parent": "Sam"
+     },
+     "Rosa": {
+      "face": "👵",
+      "grown": true
+     },
+     "Sam": {
+      "face": "🧔",
+      "parent": "Rosa",
+      "grown": true
      }
     },
     "slots": [
@@ -496,7 +506,7 @@
      ]
     ]
    },
-   "ask": "Ana is Mia's aunt. Put everyone in the tree.",
+   "ask": "Mia lives with her dad, Sam. Sam has a sister, Ana. Rosa is the mum of Sam and Ana. Ana is Mia's aunt. Put everyone in the tree.",
    "goal": "Rosa on top; Sam and Ana side by side under Rosa; Mia under Sam.",
    "proof": [
     {
@@ -513,7 +523,8 @@
     },
     {
      "do": "click",
-     "target": "#slot-1"
+     "target": "#slot-1",
+     "shot": "top-two-placed"
     },
     {
      "do": "click",
@@ -569,7 +580,7 @@
    "scene": {
     "story": "Mia lives with her dad, Sam. Sam has a sister, Ana. Rosa is the mum of Sam and Ana.",
     "circles": "circle 1 (at the top): empty; circle 2 (under circle 1): empty; circle 3 (under circle 1): empty; circle 4 (under circle 2): empty",
-    "inTray": "Rosa, Sam, Ana, Mia"
+    "inTray": "Ana, Mia, Rosa, Sam"
    },
    "proofScene": {
     "story": "Mia lives with her dad, Sam. Sam has a sister, Ana. Rosa is the mum of Sam and Ana.",

@@ -46,6 +46,7 @@ function Display({ params, lumina }) {
 
   const tapChip = id => { if (!used.includes(chipOf(id).attr)) setPick(p => (p && p.kind === 'chip' && p.id === id ? null : { kind: 'chip', id })); };
   const tapLabel = k => {
+    if (pick && pick.kind === 'button') { tapTray(k); return; } // a button in hand goes into the tray; the label is part of the tray
     if (fixed) return;
     if (pick && pick.kind === 'chip') { setLabels(L => L.map((l, j) => (j === k ? pick.id : l))); setPick(null); }
     else setLabels(L => L.map((l, j) => (j === k ? null : l)));

@@ -18,7 +18,11 @@
     "Rows (problem 1 and every help lever) use the same spacing in every tank, so fish line up one to one across tanks; loose fish sit in a fixed shuffled set of cells, so a fish that leaves never makes the others jump.",
     "Fewest moves counts fish no longer in the tank they started in, so a fish moved and moved back costs nothing.",
     "Shown only: the answer is an arrangement.",
-    "Misses: moves the whole difference across; moves 2 for \"2 more\"; stops when the big-fish tank looks as full; passes fish along the row of three tanks."
+    "Misses: moves the whole difference across; moves 2 for \"2 more\"; stops when the big-fish tank looks as full; passes fish along the row of three tanks.",
+    "canvas-eval 12-06: with the fewest-moves rule, a fish outside the tank it started in sits on a ring in its first tank's rim colour, so moved fish can be counted and sent back (6, 6, 6 with 4 moved was refused with nothing to repair from).",
+    "canvas-eval 12-06: asks of problems 3, 4 and 5 now say what the sign says, so the tutor reads the rule aloud to a non-reader.",
+    "canvas-eval 12-06: problem 4 goal text says any sizes (any 6 and 6 passes).",
+    "canvas-eval 12-06: big fish drawn at 46 instead of 52 so they do not touch on the 56 pitch."
   ],
   "problems": [
     {
@@ -140,7 +144,7 @@
           }
         }
       ],
-      "ask": "The sign changed. Move fish so the tanks match it.",
+      "ask": "The sign now says 2 more in blue. Move fish so the tanks match it.",
       "goal": "Blue has 6 fish and green has 4.",
       "proof": [
         {
@@ -185,8 +189,8 @@
           }
         }
       ],
-      "ask": "Make these two tanks match the sign.",
-      "goal": "Blue and green tanks have 6 fish each (4 big and 2 small in blue).",
+      "ask": "The sign says the same again. Make these two tanks match it.",
+      "goal": "Blue and green tanks have 6 fish each, any sizes.",
       "proof": [
         {
           "do": "drag",
@@ -232,7 +236,7 @@
           }
         }
       ],
-      "ask": "Three tanks now. Make them match the sign, moving as few fish as you can.",
+      "ask": "Three tanks, and the sign says the same. Make them match, moving as few fish as you can.",
       "goal": "Every tank has 6 fish, with 3 fish moved.",
       "proof": [
         {

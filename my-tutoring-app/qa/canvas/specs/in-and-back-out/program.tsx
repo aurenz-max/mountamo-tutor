@@ -5,19 +5,22 @@ function Display({ params, lumina }) {
   // params.outside, params.inside: the bears at the start. params.moves: the moves this problem has, [{ dir: 'in' | 'out', n }]
   // (only their number is shown to the child; their direction and size are what the ask names).
   // params.slate: sentences already on the slate when the problem starts.
+  // params.sign: false hides the cave sign (on problems where the total is a number the child must predict).
   // Nothing shows whether a prediction or move is right: the lesson's Check does that.
   const outside0 = Math.max(0, Math.min(10, Number(params.outside) || 3));
   const inside0 = Math.max(0, Math.min(10, Number(params.inside) || 0));
   const total = outside0 + inside0;
   const moves = Array.isArray(params.moves) && params.moves.length ? params.moves : [{ dir: 'out', n: 2 }, { dir: 'in', n: 2 }];
   const given = Array.isArray(params.slate) ? params.slate : [];
+  const sign = params.sign !== false;
 
   const [done, setDone] = useState([]); // [{ dir, n, dial, before, after }]
   const [dial, setDial] = useState(null);
-  const [net, setNet] = useState(0); // bears moved in this move: + out of the cave, - into it
+  const [spots, setSpots] = useState(() => Array.from({ length: outside0 }, (_, k) => k)); // the places on the grass that hold a bear
 
   const base = done.length ? done[done.length - 1].after : outside0;
-  const outside = base + net;
+  const outside = spots.length;
+  const net = outside - base; // bears moved in this move: + out of the cave, - into it
   const inside = total - outside;
   const finished = done.length >= moves.length;
 
@@ -41,21 +44,24 @@ function Display({ params, lumina }) {
     lumina.goal(goalMet);
     lumina.scene({
       bearsOutside: outside,
-      signOnCave: `${total} bears live here`,
+      ...(sign ? { signOnCave: `${total} bears live here` } : {}),
       slate: [...given, ...done.map(d => `${d.before} ${d.dir === 'out' ? '+' : '-'} ${d.n} = ${d.after}`)].join(' | ') || 'empty',
       dialSetTo: dial === null ? 'not set' : dial,
+      predictions: done.length ? done.map(d => d.dial).join(', ') : 'none yet',
       moveInProgress: net === 0 ? 'none' : `${Math.abs(net)} bear(s) ${net > 0 ? 'came out' : 'went in'} so far`,
       movesLeft: moves.length - done.length,
     });
-  }, [done, dial, net, goalMet]);
+  }, [done, dial, outside, goalMet]);
 
   const canMove = !finished && dial !== null;
-  const sendIn = () => { if (canMove && outside > 0) setNet(v => v - 1); };
-  const bringOut = () => { if (canMove && inside > 0) setNet(v => v + 1); };
+  const sendIn = k => { if (canMove) setSpots(s => s.filter(v => v !== k)); };
+  const bringOut = () => {
+    if (!canMove || inside <= 0) return;
+    setSpots(s => { let k = 0; while (s.includes(k)) k++; return [...s, k].sort((a, b) => a - b); });
+  };
   const endMove = () => {
     if (net === 0 || dial === null) return;
     setDone(d => [...d, { dir: net > 0 ? 'out' : 'in', n: Math.abs(net), dial, before: base, after: outside }]);
-    setNet(0);
     setDial(null);
   };
 
@@ -65,6 +71,7 @@ function Display({ params, lumina }) {
   const DY = 262, SLATE = { x: 20, y: 316, w: 500, h: 112 };
   const lines = [...given.map(t => ({ t, given: true })), ...done.map(d => ({ t: `${d.before} ${d.dir === 'out' ? '+' : '-'} ${d.n} = ${d.after}`, given: false }))];
   const dialLocked = net !== 0 || finished;
+  const waiting = !finished && dial === null; // bears and cave do nothing until the dial is set
 
   return (
     <Panel title="Bear Cave" caption="Set the dial first. Tap a bear to send it in, tap the cave to bring one out, then end the move.">
@@ -72,14 +79,14 @@ function Display({ params, lumina }) {
         <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
         <rect x="20" y="30" width="400" height="190" rx="14" fill="#14532d" opacity="0.7" />
         <path d={`M ${CAVE.x} ${CAVE.y + CAVE.h} Q ${CAVE.x} ${CAVE.y} ${CAVE.x + CAVE.w / 2} ${CAVE.y} Q ${CAVE.x + CAVE.w} ${CAVE.y} ${CAVE.x + CAVE.w} ${CAVE.y + CAVE.h} Z`} fill="#57534e" stroke="#78716c" strokeWidth="3" />
-        <g id="cave" onClick={bringOut} style={{ cursor: canMove && inside > 0 ? 'pointer' : 'default' }}>
+        <g id="cave" onClick={bringOut} style={{ cursor: canMove && inside > 0 ? 'pointer' : 'default' }} opacity={waiting ? 0.45 : 1}>
           <path d={`M ${CAVE.x + 45} ${CAVE.y + CAVE.h} Q ${CAVE.x + 45} ${CAVE.y + 60} ${CAVE.x + CAVE.w / 2} ${CAVE.y + 60} Q ${CAVE.x + CAVE.w - 45} ${CAVE.y + 60} ${CAVE.x + CAVE.w - 45} ${CAVE.y + CAVE.h} Z`} fill="#0c0a09" />
         </g>
-        <rect x={CAVE.x + 35} y={CAVE.y - 30} width={CAVE.w - 70} height="34" rx="6" fill="#92400e" stroke="#b45309" strokeWidth="2" />
-        <text x={CAVE.x + CAVE.w / 2} y={CAVE.y - 12} textAnchor="middle" dominantBaseline="middle" fontSize="17" fill="#fef3c7">{total} bears live here</text>
-        {Array.from({ length: outside }, (_, k) => {
+        {sign && <rect x={CAVE.x + 35} y={CAVE.y - 30} width={CAVE.w - 70} height="34" rx="6" fill="#92400e" stroke="#b45309" strokeWidth="2" />}
+        {sign && <text x={CAVE.x + CAVE.w / 2} y={CAVE.y - 12} textAnchor="middle" dominantBaseline="middle" fontSize="17" fill="#fef3c7">{total} bears live here</text>}
+        {spots.map(k => {
           const p = bearPos(k);
-          return <g key={k} id={'bear-' + k} onClick={sendIn} style={{ cursor: canMove ? 'pointer' : 'default' }}>
+          return <g key={k} id={'bear-' + k} onClick={() => sendIn(k)} style={{ cursor: canMove ? 'pointer' : 'default' }} opacity={waiting ? 0.55 : 1}>
             <circle cx={p.x} cy={p.y} r="27" fill="transparent" />
             <text x={p.x} y={p.y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="40">🐻</text>
           </g>;

@@ -14,7 +14,7 @@ function Display({ params, lumina }) {
     '0-2': { kind: 'doctor', b: '🏥', p: '🧑‍⚕️', w: 'doctor', own: 'bandage', place: 'clinic' },
     '0-4': { kind: 'post', b: '🏤', p: '🧑‍💼', w: 'mail carrier', own: 'letter', place: 'post office' },
     '2-0': { kind: 'plumber', b: '🧰', p: '🧑‍🔧', w: 'plumber', own: 'wrench', place: 'repair yard' },
-    '4-0': { kind: 'vet', b: '🐾', p: '👩‍⚕️', w: 'vet', own: 'bandage', place: 'animal clinic' },
+    '4-0': { kind: 'vet', b: '🐶', p: '👩‍⚕️', w: 'vet', own: 'bandage', place: 'animal clinic' },
   };
   const LOT = { '0-6': '🏠', '2-2': '🏠', '2-4': '🏡', '2-6': '🌳', '4-2': '🏡', '4-4': '🌲', '4-6': '🏠' };
   const TOOL = { hose: '🧯', bandage: '🩹', wrench: '🔧', letter: '✉️', ladder: '🪜' };
@@ -32,6 +32,13 @@ function Display({ params, lumina }) {
   const svgRef = useRef(null);
 
   const okFor = (h, need) => HELP[h].kind === need[0] && sent[h].tool === need[1] && !sent[h].path.some(t => closed.has(t));
+  // Arrival rank among the helpers at one lot (1 = got there first); 0 when the helper is alone there or not arrived.
+  const rankAt = h => {
+    const s = sent[h];
+    if (!s || !s.dest) return 0;
+    const here = Object.keys(sent).filter(o => sent[o].dest === s.dest).sort((a, b) => sent[a].n - sent[b].n);
+    return here.length > 1 ? here.indexOf(h) + 1 : 0;
+  };
   const goalMet = (() => {
     const arrived = Object.keys(sent).filter(h => sent[h].dest);
     if (arrived.some(h => !problems.some(p => p.at === sent[h].dest))) return false;
@@ -50,11 +57,12 @@ function Display({ params, lumina }) {
       problems: problems.map(p => `${p.word} at ${lotName(p.at)} (row ${rc(p.at)[0] + 1}, column ${rc(p.at)[1] + 1})`).join('; '),
       closedRoads: closed.size ? [...closed].map(k => `row ${rc(k)[0] + 1} column ${rc(k)[1] + 1}`).join(', ') : 'none',
       helpersOut: Object.keys(sent).map(h => {
-        const s = sent[h];
-        return `${HELP[h].w} with ${s.tool ? 'the ' + s.tool : 'no tool'}, ${s.path.length} road tiles drawn${s.dest ? ', arrived at ' + lotName(s.dest) + ' (row ' + (rc(s.dest)[0] + 1) + ', column ' + (rc(s.dest)[1] + 1) + ')' : ''}${s.path.some(t => closed.has(t)) ? ', way goes over a closed road' : ''}`;
+        const s = sent[h], rk = rankAt(h);
+        return `${HELP[h].w} with ${s.tool ? 'the ' + s.tool : 'no tool'}, ${s.path.length} road tiles drawn${s.dest ? ', arrived at ' + lotName(s.dest) + ' (row ' + (rc(s.dest)[0] + 1) + ', column ' + (rc(s.dest)[1] + 1) + ')' + (rk ? ', arrived ' + (rk === 1 ? '1st' : rk === 2 ? '2nd' : rk + 'th') + ' there' : '') : ''}${s.path.some(t => closed.has(t)) ? ', way goes over a closed road' : ''}`;
       }).join('; ') || 'none yet',
       helperBeingSent: active ? HELP[active].w : 'none',
       toolsOnShelf: tools.join(', ') || 'none',
+      howToUndo: 'tap the building again to call its helper back and start that helper over',
     });
   }, [sent, active, goalMet]);
 
@@ -121,7 +129,7 @@ function Display({ params, lumina }) {
 
   const PX = MX + COLS * T + 24, PW = W - PX - 16;
   return (
-    <Panel title="Our Town" caption="Tap a building to send its helper, tap a tool, then slide along the roads and tap the house.">
+    <Panel title="Our Town" caption={`Tap a building to send its helper, ${tools.length ? 'tap a tool, then ' : ''}slide along the roads and tap the house.`}>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={() => { drawing.current = false; }} onPointerLeave={() => { drawing.current = false; }} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect width={W} height={H} fill="#0f172a" />
         <rect x={MX} y={MY} width={COLS * T} height={ROWS * T} rx="6" fill="#365314" />
@@ -132,17 +140,19 @@ function Display({ params, lumina }) {
           const pts = [h, ...s.path, ...(s.dest ? [s.dest] : [])].map(center);
           return <g key={'path' + h} style={{ pointerEvents: 'none' }}>
             {pts.length > 1 && <polyline points={pts.map(p => p.join(',')).join(' ')} fill="none" stroke={COLOR[h]} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" opacity="0.85" />}
-            {(() => { const end = s.dest ? center(s.dest) : center(s.path.length ? s.path[s.path.length - 1] : h); const off = s.dest ? (s.n % 2 ? -18 : 18) : 0;
+            {(() => { const end = s.dest ? center(s.dest) : center(s.path.length ? s.path[s.path.length - 1] : h); const rk = rankAt(h); const off = s.dest ? (rk === 2 || (!rk && s.n % 2 === 0) ? 18 : -18) : 0;
               return <g><circle cx={end[0] + off} cy={end[1] + 18} r="17" fill="#0f172a" stroke={COLOR[h]} strokeWidth="3" />
                 <text x={end[0] + off} y={end[1] + 19} textAnchor="middle" dominantBaseline="central" fontSize="22">{HELP[h].p}</text>
-                {s.tool && <text x={end[0] + off + (off < 0 ? -22 : 22)} y={end[1] + 24} textAnchor="middle" dominantBaseline="central" fontSize="18">{TOOL[s.tool]}</text>}</g>; })()}
+                {s.tool && <text x={end[0] + off + (off < 0 ? -22 : 22)} y={end[1] + 24} textAnchor="middle" dominantBaseline="central" fontSize="18">{TOOL[s.tool]}</text>}
+                {rk > 0 && <g><circle cx={end[0] + off + (off < 0 ? -14 : 14)} cy={end[1] + 2} r="10" fill="#e2e8f0" stroke="#0f172a" strokeWidth="2" />
+                  <text x={end[0] + off + (off < 0 ? -14 : 14)} y={end[1] + 3} textAnchor="middle" dominantBaseline="central" fontSize="14" fontWeight="700" fill="#0f172a">{rk}</text></g>}</g>; })()}
           </g>;
         })}
         {tools.length > 0 && <g><rect x={PX} y={MY} width={PW} height={ROWS * T} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         <text x={PX + PW / 2} y={MY + 26} textAnchor="middle" fontSize="16" fill="#cbd5e1">tools</text></g>}
         {tools.map((t, i) => {
           const y = MY + 44 + i * 54, can = active && sent[active] && !sent[active].dest, on = can && sent[active].tool === t;
-          return <g key={t} id={'tool-' + t} onClick={() => tapTool(t)} opacity={can ? 1 : 0.4} style={{ cursor: can ? 'pointer' : 'default' }}>
+          return <g key={t} id={'tool-' + t} onClick={() => tapTool(t)} opacity={can ? 1 : 0.55} style={{ cursor: can ? 'pointer' : 'default' }}>
             <rect x={PX + 12} y={y} width={PW - 24} height="46" rx="10" fill={on ? '#334155' : '#0f172a'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />
             <text x={PX + 36} y={y + 23} textAnchor="middle" dominantBaseline="central" fontSize="24">{TOOL[t]}</text>
             <text x={PX + 58} y={y + 29} fontSize="15" fill="#e2e8f0">{t}</text>

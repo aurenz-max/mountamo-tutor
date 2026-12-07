@@ -20,7 +20,12 @@
     "Shown only: the answer is an arrangement.",
     "Misses: one triangle and a corner left open; a triangle where a square goes; two triangles placed the same way round; triangles not turned on a trapezoid; both six-sided holes filled the same way.",
     "Faint guide lines are the help lever; no problem starts with them.",
-    "Eval 11-29: problem 1 no longer starts with guide lines. They drew the two triangles inside the square, which is the answer."
+    "Eval 11-29: problem 1 no longer starts with guide lines. They drew the two triangles inside the square, which is the answer.",
+    "canvas-eval 12-06: a piece now lands with the tapped pane as the middle pane of its box (kept inside the window), not its left end; problem 5 proof and miss tap the middle pane for each trapezoid.",
+    "canvas-eval 12-06: tapping the picked piece again only lets go of it; it no longer moves a placed piece to the pane under the finger.",
+    "canvas-eval 12-06: problem 5 ask names what must differ (\"Use different pieces in each one\"); the goal is unchanged. New scene fact holesUseTheSamePieces tells the tutor why a flipped fill is refused.",
+    "canvas-eval 12-06: piecesOverlapOrSitOnGoodGlass names the pieces at fault.",
+    "canvas-eval 12-06: problem 4 ask no longer says to turn pieces; problems 2 and 4 trays are mixed so the solving pieces do not come first; the turn label is 16px and brighter."
   ],
   "problems": [
     {
@@ -109,20 +114,20 @@
         ],
         "tray": [
           [
-            "sq",
-            0
-          ],
-          [
-            "sq",
-            0
-          ],
-          [
             "tri",
+            0
+          ],
+          [
+            "sq",
             0
           ],
           [
             "tri",
             1
+          ],
+          [
+            "sq",
+            0
           ]
         ]
       },
@@ -158,7 +163,7 @@
       "proof": [
         {
           "do": "click",
-          "target": "#piece-0"
+          "target": "#piece-1"
         },
         {
           "do": "click",
@@ -166,7 +171,7 @@
         },
         {
           "do": "click",
-          "target": "#piece-1"
+          "target": "#piece-3"
         },
         {
           "do": "click",
@@ -176,7 +181,7 @@
       "miss": [
         {
           "do": "click",
-          "target": "#piece-0"
+          "target": "#piece-1"
         },
         {
           "do": "click",
@@ -184,7 +189,7 @@
         },
         {
           "do": "click",
-          "target": "#piece-2"
+          "target": "#piece-0"
         },
         {
           "do": "click",
@@ -323,19 +328,19 @@
         ],
         "tray": [
           [
-            "sq",
-            0
-          ],
-          [
-            "tri",
-            0
-          ],
-          [
             "tri",
             0
           ],
           [
             "rect",
+            0
+          ],
+          [
+            "sq",
+            0
+          ],
+          [
+            "tri",
             0
           ]
         ]
@@ -373,12 +378,12 @@
           }
         }
       ],
-      "ask": "Fix this hole. You may need to turn some pieces.",
+      "ask": "Fix this hole.",
       "goal": "A square in the middle and a triangle turned to fit each slanted end.",
       "proof": [
         {
           "do": "click",
-          "target": "#piece-0"
+          "target": "#piece-2"
         },
         {
           "do": "click",
@@ -386,7 +391,7 @@
         },
         {
           "do": "click",
-          "target": "#piece-1"
+          "target": "#piece-0"
         },
         {
           "do": "click",
@@ -398,7 +403,7 @@
         },
         {
           "do": "click",
-          "target": "#piece-2"
+          "target": "#piece-3"
         },
         {
           "do": "click",
@@ -416,7 +421,7 @@
       "miss": [
         {
           "do": "click",
-          "target": "#piece-0"
+          "target": "#piece-2"
         },
         {
           "do": "click",
@@ -424,7 +429,7 @@
         },
         {
           "do": "click",
-          "target": "#piece-1"
+          "target": "#piece-0"
         },
         {
           "do": "click",
@@ -432,7 +437,7 @@
         },
         {
           "do": "click",
-          "target": "#piece-2"
+          "target": "#piece-3"
         },
         {
           "do": "click",
@@ -575,7 +580,7 @@
           }
         }
       ],
-      "ask": "Two holes are the same shape. Fill them in two different ways.",
+      "ask": "Two holes are the same shape. Use different pieces in each one.",
       "goal": "One hole filled with two trapezoids, the other with two squares and four triangles (or any two different sets).",
       "proof": [
         {
@@ -584,7 +589,7 @@
         },
         {
           "do": "click",
-          "target": "#cell-0-0"
+          "target": "#cell-1-0"
         },
         {
           "do": "click",
@@ -592,7 +597,7 @@
         },
         {
           "do": "click",
-          "target": "#cell-0-1",
+          "target": "#cell-1-1",
           "shot": "first-hole"
         },
         {
@@ -651,7 +656,7 @@
         },
         {
           "do": "click",
-          "target": "#cell-0-0"
+          "target": "#cell-1-0"
         },
         {
           "do": "click",
@@ -683,7 +688,7 @@
         },
         {
           "do": "click",
-          "target": "#cell-4-1"
+          "target": "#cell-5-1"
         },
         {
           "do": "click",

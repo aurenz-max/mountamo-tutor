@@ -16,15 +16,18 @@
     "Problem 4 starts with cards already placed and breakfast under the moon; it can only be fixed by moving a placed card.",
     "Shown only: the answer is an order of cards.",
     "Misses: bed first and wake last; play just before school (before read as next to); play before lunch (habit); a gap filled without moving breakfast; Dad goes to bed last like a child.",
-    "canvas-eval 11-29: before/after clue cards 176 to 152 wide so four of them fit the stage (P3 ran 30px past each edge)."
+    "canvas-eval 11-29: before/after clue cards 176 to 152 wide so four of them fit the stage (P3 ran 30px past each edge).",
+    "canvas-eval 12-06: tray order shuffled in problems 1, 2, 3 and 5 (params.cards was the answer order, so filling left to right passed without the skies or clues); the new order is not the answer, its reverse or the miss.",
+    "canvas-eval 12-06: problem 2 ask says Use the clues, not Read the clues, for a child who cannot read.",
+    "canvas-eval 12-06: the scene names which card belongs under which sky (params.parts) for the tutor."
   ],
   "problems": [
     {
       "params": {
         "cards": [
-          "wake",
           "school",
-          "bed"
+          "bed",
+          "wake"
         ],
         "skies": [
           "morning",
@@ -96,11 +99,11 @@
     {
       "params": {
         "cards": [
-          "wake",
-          "breakfast",
           "school",
+          "bed",
+          "wake",
           "play",
-          "bed"
+          "breakfast"
         ],
         "skies": [
           "morning",
@@ -130,7 +133,7 @@
           ]
         ]
       },
-      "ask": "Read the clues. Put the five cards in order.",
+      "ask": "Use the clues. Put the five cards in order.",
       "goal": "wake up, breakfast, school, play, bed.",
       "proof": [
         {
@@ -221,11 +224,11 @@
     {
       "params": {
         "cards": [
-          "breakfast",
-          "school",
-          "lunch",
           "play",
-          "bath"
+          "breakfast",
+          "bath",
+          "school",
+          "lunch"
         ],
         "skies": [
           "morning",
@@ -406,10 +409,10 @@
       "params": {
         "who": "Dad",
         "cards": [
-          "sleep",
-          "shop",
           "dinner",
-          "work"
+          "work",
+          "sleep",
+          "shop"
         ],
         "skies": [
           "morning",
