@@ -1,0 +1,487 @@
+{
+ "id": "seesaw-lift",
+ "title": "Seesaw Lift",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "place",
+   "experiment"
+  ],
+  "mechanism": "pivot near the load lifts it",
+  "summary": "The learner slides a seesaw pivot (or the kid) and pushes down to lift a heavier animal, which shows that moving the pivot closer to a heavy load lets a light push lift it."
+ },
+ "request": {
+  "topic": "Simple machines: moving a seesaw's pivot changes how hard it is to lift a load",
+  "grade": "grade 1",
+  "objective": "A seesaw is a lever: moving the pivot closer to a heavy load lets a light kid lift it, and moving the pivot away from the load makes it harder to lift."
+ },
+ "source": "function Display({ params, lumina }) {\n  // A seesaw seen from the side. The plank has 17 notch marks (0..16). The load sits on notch 0 at the left end and\n  // the kid on the right. The child drags the pivot (or, when the pivot is stuck, the kid) along the plank; both snap\n  // to a notch. The heavy end goes up when the kid's weight x notches from the pivot is MORE than the load's weight x\n  // its notches from the pivot. Tapping the kid (when params.test) makes the kid push down and the plank tips.\n  // params.seesaws: [{ load: 'dog' | 'cow' | 'elephant', pivot, kid, move: 'pivot' | 'kid' }] (1 or 2).\n  // params.test: a tap on the kid tries the push.\n  const LOADS = {\n    dog: { weight: 3, name: 'a big dog', emoji: '🐕', size: 54 },\n    cow: { weight: 5, name: 'a cow', emoji: '🐄', size: 66 },\n    elephant: { weight: 8, name: 'an elephant', emoji: '🐘', size: 80 },\n  };\n  const KID = 1, LAST = 16;\n  const test = params.test === true;\n  const init = (Array.isArray(params.seesaws) && params.seesaws.length ? params.seesaws : [{ load: 'dog', pivot: 8, kid: 16, move: 'pivot' }])\n    .slice(0, 2)\n    .map(s => {\n      const kid = Math.max(2, Math.min(LAST, Number(s && s.kid) || LAST));\n      return {\n        load: s && LOADS[s.load] ? s.load : 'dog',\n        kid,\n        pivot: Math.max(1, Math.min(kid - 1, Number(s && s.pivot) || 8)),\n        move: s && s.move === 'kid' ? 'kid' : 'pivot',\n      };\n    });\n\n  const [rigs, setRigs] = useState(init);\n  const [drag, setDrag] = useState(null); // { s, x } while a pivot or kid is being dragged\n  const dragRef = useRef(null); // { s, sx, moved }\n  const [tryN, setTryN] = useState(0);\n  const [t, setT] = useState(0);\n  const svgRef = useRef(null);\n\n  const lifts = r => KID * (r.kid - r.pivot) > LOADS[r.load].weight * r.pivot;\n  const tip = r => Math.sign(KID * (r.kid - r.pivot) - LOADS[r.load].weight * r.pivot);\n  // params.farthest: the pivot must be the farthest notch from the load that still lifts it (one notch farther fails).\n  const farthest = params.farthest === true;\n  const done = r => lifts(r) && (!farthest || r.move !== 'pivot' || !lifts({ ...r, pivot: r.pivot + 1 }));\n  const goalMet = rigs.every(done);\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      seesaws: rigs.map(r => ({\n        load: LOADS[r.load].name + ' on the left end (notch 0)',\n        pivotUnderNotch: r.pivot,\n        kidOnNotch: r.kid,\n        notchesFromPivotToLoad: r.pivot,\n        notchesFromPivotToKid: r.kid - r.pivot,\n        childMoves: r.move === 'kid' ? 'the kid (the pivot is stuck)' : 'the pivot',\n      })),\n      plankHasNotches: LAST + 1,\n      tryPush: test ? 'tapping the kid makes the kid push down' : 'no try push',\n      task: farthest ? 'the pivot as far from the animal as it can go while the kid still lifts it' : 'the kid lifts the animal',\n    });\n  }, [goalMet, rigs]);\n\n  useEffect(() => {\n    if (!tryN) return;\n    let raf, start;\n    const step = ts => {\n      if (start === undefined) start = ts;\n      const k = Math.min(1, (ts - start) / 900);\n      setT(k);\n      if (k < 1) raf = requestAnimationFrame(step);\n    };\n    raf = requestAnimationFrame(step);\n    return () => cancelAnimationFrame(raf);\n  }, [tryN]);\n\n  // ---------- layout ----------\n  const W = 680, ROW = 236, X0 = 60, STEP = 35, H = 24 + ROW * rigs.length;\n  const nx = n => X0 + STEP * n;\n  const plankY = s => 24 + ROW * s + 160;\n  const toNotch = x => Math.round((x - X0) / STEP);\n\n  const onDown = (s, e) => {\n    e.stopPropagation();\n    e.currentTarget.setPointerCapture(e.pointerId);\n    const pt = svgPoint(svgRef.current, e);\n    dragRef.current = { s, sx: pt.x, moved: false };\n  };\n  const onMove = e => {\n    const d = dragRef.current;\n    if (!d || !svgRef.current) return;\n    const pt = svgPoint(svgRef.current, e);\n    if (Math.abs(pt.x - d.sx) > 6) d.moved = true;\n    if (d.moved && (!d.kidTap || rigs[d.s].move === 'kid')) {\n      if (tryN) { setTryN(0); setT(0); }\n      setDrag({ s: d.s, x: Math.max(X0, Math.min(nx(LAST), pt.x)) });\n    }\n  };\n  const onUp = e => {\n    const d = dragRef.current;\n    dragRef.current = null;\n    setDrag(null);\n    if (!d || !svgRef.current) return;\n    if (!d.moved) {\n      if (test && d.kidTap) { setT(0); setTryN(n => n + 1); }\n      return;\n    }\n    if (d.kidTap && rigs[d.s].move !== 'kid') return;\n    const n = toNotch(svgPoint(svgRef.current, e).x);\n    setRigs(rs => rs.map((r, i) => {\n      if (i !== d.s) return r;\n      if (r.move === 'pivot') return { ...r, pivot: Math.max(1, Math.min(r.kid - 1, n)) };\n      return { ...r, kid: Math.max(r.pivot + 1, Math.min(LAST, n)) };\n    }));\n  };\n  const kidDown = (s, e) => {\n    onDown(s, e);\n    dragRef.current.kidTap = true;\n  };\n\n  // ---------- pictures ----------\n  const ease = 1 - (1 - t) * (1 - t);\n  const shown = tryN > 0 && !drag;\n\n  const seesaw = (r, s) => {\n    const y = plankY(s), ground = y + 50;\n    const dragging = drag && drag.s === s;\n    const px = dragging && r.move === 'pivot' ? drag.x : nx(r.pivot);\n    const kx = dragging && r.move === 'kid' ? drag.x : nx(r.kid);\n    // The low end stops on the ground: the tilt is the angle that drops that end by the pivot's height.\n    const dir = tip(r), reach = (dir > 0 ? nx(LAST) + 18 - px : px - (X0 - 18));\n    // ...and the high end stays in the picture: it rises at most 100 above the plank's level line.\n    const high = (dir > 0 ? px - (X0 - 18) : nx(LAST) + 18 - px);\n    const deg = a => (Math.asin(Math.min(1, a)) * 180) / Math.PI;\n    const full = Math.min(20, deg(40 / Math.max(40, reach)), deg(100 / Math.max(100, high)));\n    // Balanced: the plank wobbles and settles level, so a near miss reads differently from a load that stays down.\n    const angle = !shown ? 0 : dir ? full * dir * ease : 4 * Math.sin(t * Math.PI * 3) * (1 - t);\n    const L = LOADS[r.load];\n    return (\n      <g key={s}>\n        <line x1=\"20\" y1={ground} x2={W - 20} y2={ground} stroke=\"#3f6212\" strokeWidth=\"4\" />\n        <g transform={`rotate(${angle}, ${px}, ${y})`}>\n          <rect x={X0 - 18} y={y - 8} width={nx(LAST) - X0 + 36} height=\"16\" rx=\"6\" fill=\"#a16207\" stroke=\"#713f12\" strokeWidth=\"2\" />\n          {Array.from({ length: LAST + 1 }, (_, n) => (\n            <rect key={n} id={`notch-${s}-${n}`} x={nx(n) - 1.5} y={y - 8} width=\"3\" height=\"16\" fill=\"#713f12\" />\n          ))}\n          <text x={nx(0)} y={y - 12} textAnchor=\"middle\" fontSize={L.size} style={{ pointerEvents: 'none' }}>{L.emoji}</text>\n          <g id={`kid-${s}`} onPointerDown={e => kidDown(s, e)} style={{ cursor: r.move === 'kid' ? 'grab' : test ? 'pointer' : 'default', touchAction: 'none' }}\n            transform={`translate(${kx}, 0)`}>\n            <circle cx=\"0\" cy={y - 32} r=\"28\" fill=\"transparent\" />\n            {r.move === 'kid' && <circle cx=\"0\" cy={y - 32} r=\"26\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />}\n            <text x=\"0\" y={y - 12} textAnchor=\"middle\" fontSize=\"40\">🧒</text>\n          </g>\n        </g>\n        <g id={`pivot-${s}`} onPointerDown={e => r.move === 'pivot' && onDown(s, e)}\n          style={{ cursor: r.move === 'pivot' ? 'grab' : 'default', touchAction: 'none' }} transform={`translate(${px}, 0)`}>\n          <rect x=\"-30\" y={y + 4} width=\"60\" height={ground - y} fill=\"transparent\" />\n          <path d={`M 0 ${y + 8} L -26 ${ground} L 26 ${ground} Z`} fill={r.move === 'pivot' ? '#22d3ee' : '#64748b'} stroke={r.move === 'pivot' ? '#0e7490' : '#475569'} strokeWidth=\"2\" />\n          {r.move !== 'pivot' && <path d={`M -14 ${ground - 4} h 28`} stroke=\"#334155\" strokeWidth=\"3\" />}\n        </g>\n      </g>\n    );\n  };\n\n  const moves = rigs.some(r => r.move === 'kid') ? 'Drag the kid along the plank.' : 'Drag the pivot along under the plank.';\n  return (\n    <Panel title=\"Seesaw Lift\" caption={test ? moves + ' Tap the kid to push down.' : moves}>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {rigs.map(seesaw)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "seesaws": [
+     {
+      "load": "dog",
+      "pivot": 8,
+      "kid": 16,
+      "move": "pivot"
+     }
+    ],
+    "test": true,
+    "farthest": true
+   },
+   "ask": "Find the farthest spot from the dog where the kid still lifts it. Tap the kid to try.",
+   "goal": "The pivot is under notch 3: the dog (3 x 3 = 9) still loses to the kid (13); one notch farther, at 4, they balance (12 against 12) and the dog stays down.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pivot-0",
+     "to": "#notch-0-3",
+     "shot": "moved"
+    },
+    {
+     "do": "click",
+     "target": "#kid-0"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pivot-0",
+     "to": "#notch-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#kid-0"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "scene": {
+    "seesaws": [
+     {
+      "load": "a big dog on the left end (notch 0)",
+      "pivotUnderNotch": 8,
+      "kidOnNotch": 16,
+      "notchesFromPivotToLoad": 8,
+      "notchesFromPivotToKid": 8,
+      "childMoves": "the pivot"
+     }
+    ],
+    "plankHasNotches": 17,
+    "tryPush": "tapping the kid makes the kid push down",
+    "task": "the pivot as far from the animal as it can go while the kid still lifts it"
+   },
+   "proofScene": {
+    "seesaws": [
+     {
+      "load": "a big dog on the left end (notch 0)",
+      "pivotUnderNotch": 3,
+      "kidOnNotch": 16,
+      "notchesFromPivotToLoad": 3,
+      "notchesFromPivotToKid": 13,
+      "childMoves": "the pivot"
+     }
+    ],
+    "plankHasNotches": 17,
+    "tryPush": "tapping the kid makes the kid push down",
+    "task": "the pivot as far from the animal as it can go while the kid still lifts it"
+   },
+   "missScene": {
+    "seesaws": [
+     {
+      "load": "a big dog on the left end (notch 0)",
+      "pivotUnderNotch": 4,
+      "kidOnNotch": 16,
+      "notchesFromPivotToLoad": 4,
+      "notchesFromPivotToKid": 12,
+      "childMoves": "the pivot"
+     }
+    ],
+    "plankHasNotches": 17,
+    "tryPush": "tapping the kid makes the kid push down",
+    "task": "the pivot as far from the animal as it can go while the kid still lifts it"
+   }
+  },
+  {
+   "params": {
+    "seesaws": [
+     {
+      "load": "elephant",
+      "pivot": 7,
+      "kid": 16,
+      "move": "pivot"
+     }
+    ],
+    "test": true,
+    "farthest": true
+   },
+   "ask": "An elephant now. Find its farthest spot where the kid still lifts it. Tap the kid to try.",
+   "goal": "The pivot is under notch 1: the elephant (8) loses to the kid (15). At notch 2, one farther, the elephant wins (16 against 14). The dog's spot, notch 3, is far too far.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pivot-0",
+     "to": "#notch-0-1"
+    },
+    {
+     "do": "click",
+     "target": "#kid-0"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pivot-0",
+     "to": "#notch-0-2"
+    },
+    {
+     "do": "click",
+     "target": "#kid-0"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "scene": {
+    "seesaws": [
+     {
+      "load": "an elephant on the left end (notch 0)",
+      "pivotUnderNotch": 7,
+      "kidOnNotch": 16,
+      "notchesFromPivotToLoad": 7,
+      "notchesFromPivotToKid": 9,
+      "childMoves": "the pivot"
+     }
+    ],
+    "plankHasNotches": 17,
+    "tryPush": "tapping the kid makes the kid push down",
+    "task": "the pivot as far from the animal as it can go while the kid still lifts it"
+   },
+   "proofScene": {
+    "seesaws": [
+     {
+      "load": "an elephant on the left end (notch 0)",
+      "pivotUnderNotch": 1,
+      "kidOnNotch": 16,
+      "notchesFromPivotToLoad": 1,
+      "notchesFromPivotToKid": 15,
+      "childMoves": "the pivot"
+     }
+    ],
+    "plankHasNotches": 17,
+    "tryPush": "tapping the kid makes the kid push down",
+    "task": "the pivot as far from the animal as it can go while the kid still lifts it"
+   },
+   "missScene": {
+    "seesaws": [
+     {
+      "load": "an elephant on the left end (notch 0)",
+      "pivotUnderNotch": 2,
+      "kidOnNotch": 16,
+      "notchesFromPivotToLoad": 2,
+      "notchesFromPivotToKid": 14,
+      "childMoves": "the pivot"
+     }
+    ],
+    "plankHasNotches": 17,
+    "tryPush": "tapping the kid makes the kid push down",
+    "task": "the pivot as far from the animal as it can go while the kid still lifts it"
+   }
+  },
+  {
+   "params": {
+    "seesaws": [
+     {
+      "load": "dog",
+      "pivot": 3,
+      "kid": 6,
+      "move": "kid"
+     }
+    ],
+    "test": true
+   },
+   "ask": "The pivot is stuck. Move the kid so the dog goes up. Tap the kid to try.",
+   "goal": "The kid sits on notch 13 or farther: the dog (3) is 3 notches out, so the kid must be more than 9 notches from the pivot. Near the pivot the kid cannot lift the dog.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#kid-0",
+     "to": "#notch-0-16"
+    },
+    {
+     "do": "click",
+     "target": "#kid-0"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#kid-0",
+     "to": "#notch-0-9"
+    },
+    {
+     "do": "click",
+     "target": "#kid-0"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "scene": {
+    "seesaws": [
+     {
+      "load": "a big dog on the left end (notch 0)",
+      "pivotUnderNotch": 3,
+      "kidOnNotch": 6,
+      "notchesFromPivotToLoad": 3,
+      "notchesFromPivotToKid": 3,
+      "childMoves": "the kid (the pivot is stuck)"
+     }
+    ],
+    "plankHasNotches": 17,
+    "tryPush": "tapping the kid makes the kid push down",
+    "task": "the kid lifts the animal"
+   },
+   "proofScene": {
+    "seesaws": [
+     {
+      "load": "a big dog on the left end (notch 0)",
+      "pivotUnderNotch": 3,
+      "kidOnNotch": 16,
+      "notchesFromPivotToLoad": 3,
+      "notchesFromPivotToKid": 13,
+      "childMoves": "the kid (the pivot is stuck)"
+     }
+    ],
+    "plankHasNotches": 17,
+    "tryPush": "tapping the kid makes the kid push down",
+    "task": "the kid lifts the animal"
+   },
+   "missScene": {
+    "seesaws": [
+     {
+      "load": "a big dog on the left end (notch 0)",
+      "pivotUnderNotch": 3,
+      "kidOnNotch": 9,
+      "notchesFromPivotToLoad": 3,
+      "notchesFromPivotToKid": 6,
+      "childMoves": "the kid (the pivot is stuck)"
+     }
+    ],
+    "plankHasNotches": 17,
+    "tryPush": "tapping the kid makes the kid push down",
+    "task": "the kid lifts the animal"
+   }
+  },
+  {
+   "params": {
+    "seesaws": [
+     {
+      "load": "cow",
+      "pivot": 9,
+      "kid": 16,
+      "move": "pivot"
+     }
+    ],
+    "test": false,
+    "farthest": true
+   },
+   "ask": "No trying now. Find the farthest spot from the cow where the kid still lifts it.",
+   "goal": "The pivot is under notch 2: the cow (5) is heavier than the dog and lighter than the elephant, so its spot is between theirs. 5 x 2 = 10 against 14 lifts; at 3 it is 15 against 13.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pivot-0",
+     "to": "#notch-0-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pivot-0",
+     "to": "#notch-0-3"
+    }
+   ],
+   "scene": {
+    "seesaws": [
+     {
+      "load": "a cow on the left end (notch 0)",
+      "pivotUnderNotch": 9,
+      "kidOnNotch": 16,
+      "notchesFromPivotToLoad": 9,
+      "notchesFromPivotToKid": 7,
+      "childMoves": "the pivot"
+     }
+    ],
+    "plankHasNotches": 17,
+    "tryPush": "no try push",
+    "task": "the pivot as far from the animal as it can go while the kid still lifts it"
+   },
+   "proofScene": {
+    "seesaws": [
+     {
+      "load": "a cow on the left end (notch 0)",
+      "pivotUnderNotch": 2,
+      "kidOnNotch": 16,
+      "notchesFromPivotToLoad": 2,
+      "notchesFromPivotToKid": 14,
+      "childMoves": "the pivot"
+     }
+    ],
+    "plankHasNotches": 17,
+    "tryPush": "no try push",
+    "task": "the pivot as far from the animal as it can go while the kid still lifts it"
+   },
+   "missScene": {
+    "seesaws": [
+     {
+      "load": "a cow on the left end (notch 0)",
+      "pivotUnderNotch": 3,
+      "kidOnNotch": 16,
+      "notchesFromPivotToLoad": 3,
+      "notchesFromPivotToKid": 13,
+      "childMoves": "the pivot"
+     }
+    ],
+    "plankHasNotches": 17,
+    "tryPush": "no try push",
+    "task": "the pivot as far from the animal as it can go while the kid still lifts it"
+   }
+  },
+  {
+   "params": {
+    "seesaws": [
+     {
+      "load": "dog",
+      "pivot": 8,
+      "kid": 16,
+      "move": "pivot"
+     },
+     {
+      "load": "cow",
+      "pivot": 8,
+      "kid": 16,
+      "move": "pivot"
+     }
+    ],
+    "test": false,
+    "farthest": true
+   },
+   "ask": "Two seesaws. Find each farthest spot where the kid still lifts the animal.",
+   "goal": "The dog's pivot is under notch 3 and the cow's under notch 2: the heavier cow needs its pivot one notch closer.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pivot-0",
+     "to": "#notch-0-3"
+    },
+    {
+     "do": "drag",
+     "target": "#pivot-1",
+     "to": "#notch-1-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pivot-0",
+     "to": "#notch-0-3"
+    },
+    {
+     "do": "drag",
+     "target": "#pivot-1",
+     "to": "#notch-1-3"
+    }
+   ],
+   "scene": {
+    "seesaws": [
+     {
+      "load": "a big dog on the left end (notch 0)",
+      "pivotUnderNotch": 8,
+      "kidOnNotch": 16,
+      "notchesFromPivotToLoad": 8,
+      "notchesFromPivotToKid": 8,
+      "childMoves": "the pivot"
+     },
+     {
+      "load": "a cow on the left end (notch 0)",
+      "pivotUnderNotch": 8,
+      "kidOnNotch": 16,
+      "notchesFromPivotToLoad": 8,
+      "notchesFromPivotToKid": 8,
+      "childMoves": "the pivot"
+     }
+    ],
+    "plankHasNotches": 17,
+    "tryPush": "no try push",
+    "task": "the pivot as far from the animal as it can go while the kid still lifts it"
+   },
+   "proofScene": {
+    "seesaws": [
+     {
+      "load": "a big dog on the left end (notch 0)",
+      "pivotUnderNotch": 3,
+      "kidOnNotch": 16,
+      "notchesFromPivotToLoad": 3,
+      "notchesFromPivotToKid": 13,
+      "childMoves": "the pivot"
+     },
+     {
+      "load": "a cow on the left end (notch 0)",
+      "pivotUnderNotch": 2,
+      "kidOnNotch": 16,
+      "notchesFromPivotToLoad": 2,
+      "notchesFromPivotToKid": 14,
+      "childMoves": "the pivot"
+     }
+    ],
+    "plankHasNotches": 17,
+    "tryPush": "no try push",
+    "task": "the pivot as far from the animal as it can go while the kid still lifts it"
+   },
+   "missScene": {
+    "seesaws": [
+     {
+      "load": "a big dog on the left end (notch 0)",
+      "pivotUnderNotch": 3,
+      "kidOnNotch": 16,
+      "notchesFromPivotToLoad": 3,
+      "notchesFromPivotToKid": 13,
+      "childMoves": "the pivot"
+     },
+     {
+      "load": "a cow on the left end (notch 0)",
+      "pivotUnderNotch": 3,
+      "kidOnNotch": 16,
+      "notchesFromPivotToLoad": 3,
+      "notchesFromPivotToKid": 13,
+      "childMoves": "the pivot"
+     }
+    ],
+    "plankHasNotches": 17,
+    "tryPush": "no try push",
+    "task": "the pivot as far from the animal as it can go while the kid still lifts it"
+   }
+  }
+ ]
+}

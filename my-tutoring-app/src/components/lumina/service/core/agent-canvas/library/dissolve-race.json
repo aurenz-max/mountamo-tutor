@@ -116,7 +116,10 @@
      "the stirrer",
      "cube or loose sugar"
     ],
-    "lastDrop": "the sugar is dissolving"
+    "lastDrop": {
+     "glassA": "gone after 16 seconds",
+     "glassB": "gone after 32 seconds"
+    }
    }
   },
   {
