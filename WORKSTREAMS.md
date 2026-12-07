@@ -63,7 +63,7 @@ Each queue is trusted as of its date. Paid Live runs named in them are the user'
 | 4.1 | Open build | `qa/open-build/ROADMAP.md` | OB-4 blueprint; capabilities C1-C5; 3 rulings |
 | 4.2 | 3D dioramas | `qa/eval-reports/*-diorama-birth.md` | Site view browser check; `/curriculum curriculum-fit` |
 | 6 | Drawers + curator brief | `qa/drawers/ROADMAP.md` | DR-2 quality, DR-3 leak, DR-5 tutor |
-| 7 | Prerequisite graph + selection | `qa/pulse/ROADMAP.md` | C16 browser check, C17, C12 joint fit |
+| 7 | Prerequisite graph + selection | `qa/pulse/ROADMAP.md` | C16 browser check, C17, C12 joint fit, C20 Pulse canvas browser check, C21 canvas coverage for Pulse picks |
 | 8 | Difficulty is code-owned; component mastery | `my-tutoring-app/qa/difficulty-demo/QUEUE.md` | 8.3l played activity, 8.3m-p, 8.3r; 8.2-L Live sitting (user) |
 | 9 | Every primitive is a boss card | `qa/boss-migration/PLAN-2026-10-18.md` | User samples; rulings 2, 3, 8-11; then close |
 | 10 | Math G2 design review | `my-tutoring-app/qa/curriculum-design-review/math-g2-2026-10-27/QUEUE.md` | Browser check at phone width |
