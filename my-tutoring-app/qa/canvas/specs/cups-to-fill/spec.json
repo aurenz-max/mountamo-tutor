@@ -15,14 +15,19 @@
     "The order card names what each jar should be in words; nothing changes when the jars match it.",
     "Problem 4 is said or shown: which jar took more cups, chosen from the tall jar, the wide jar or the same; the wrong rule is judging by how high the water is.",
     "The first ladder step (fill then empty) was cut to fill only: a goal read from the end state cannot tell a jar that was filled and emptied from one never touched. Tip out stays for fixing a jar.",
-    "Misses: stops a cup short of full; pours the same into both; one cup short of the same; stops the wide jar before it is full; pours the wide jar until its water looks low enough."
+    "Misses: stops a cup short of full; pours the same into both; one cup short of the same; stops the wide jar before it is full; pours the wide jar until its water looks low enough.",
+    "canvas-eval 12-06: problem 5 goal now needs the tall jar full (3 cups) as well as more cups in the wide jar; 1 tall and 2 wide no longer passes.",
+    "canvas-eval 12-06: problem 5 ask drops \"with its water lower\": once the tall jar is full the wide jar (8 cups at most) can never stand higher, so the clause could not fail. Goal text and order card unchanged.",
+    "canvas-eval 12-06: problem 1 jar is named \"glass\" instead of \"flower\": no flower is drawn.",
+    "canvas-eval 12-06: the spill puddle is drawn on the floor beside the jar that overflowed, not at a fixed spot near the cup.",
+    "canvas-eval 12-06: with two jars the scene names which jar the water stands higher in (a fact for the tutor)."
   ],
   "problems": [
     {
       "params": {
         "jars": [
           {
-            "name": "flower",
+            "name": "glass",
             "width": 120,
             "cap": 4
           }
@@ -489,7 +494,7 @@
           "more cups"
         ]
       },
-      "ask": "Fill the tall jar. Then make the wide jar hold more cups than the tall jar, with its water lower.",
+      "ask": "Fill the tall jar. Then make the wide jar hold more cups than the tall jar.",
       "goal": "The tall jar holds 3 cups; the wide jar holds more than 3 cups and its water is lower.",
       "proof": [
         {

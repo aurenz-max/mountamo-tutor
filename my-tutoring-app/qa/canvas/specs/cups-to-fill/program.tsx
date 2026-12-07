@@ -1,6 +1,6 @@
 function Display({ params, lumina }) {
   // A tap, one measuring cup and one or two jars. Tap the tap to fill the cup; tap a jar to tip the cup into it. A tally
-  // mark appears under the jar for each cup that went in. A cup tipped into a full jar spills on the floor and gets no
+  // mark appears under the jar for each cup that went in. A cup tipped into a full jar spills on the floor beside that jar and gets no
   // mark. "Tip out" empties a jar. An order card shows what is wanted.
   // params.jars: [{ name, width, cap }] (cap = how many cups the jar holds; its height is drawn from width and cap, so
   // a thin jar is tall). params.card: one word per jar for the order card. params.rule: what the order means
@@ -16,6 +16,7 @@ function Display({ params, lumina }) {
   const [cups, setCups] = useState(() => jars.map(() => 0));
   const [cupFull, setCupFull] = useState(false);
   const [spilled, setSpilled] = useState(0);
+  const [spillAt, setSpillAt] = useState(0);
 
   const level = i => cups[i] / jars[i].cap;
   const goalMet = (() => {
@@ -24,7 +25,7 @@ function Display({ params, lumina }) {
     if (rule === 'more-left') return a > b;
     if (rule === 'same') return a > 0 && a === b;
     if (rule === 'both-full') return a === jars[0].cap && b === jars[1].cap;
-    if (rule === 'more-but-lower') return b > a && level(1) * hOf(jars[1]) < level(0) * hOf(jars[0]);
+    if (rule === 'more-but-lower') return a === jars[0].cap && b > a && level(1) * hOf(jars[1]) < level(0) * hOf(jars[0]);
     return false;
   })();
 
@@ -43,6 +44,7 @@ function Display({ params, lumina }) {
       orderCard: jars.map((j, i) => `${j.name}: ${card[i]}`).join(', '),
       cup: cupFull ? 'full of water' : 'empty',
       spilledOnFloor: spilled ? `${spilled} cup(s)` : 'nothing',
+      ...(jars.length === 2 ? { waterStandsHigherIn: (() => { const h0 = level(0) * hOf(jars[0]), h1 = level(1) * hOf(jars[1]); return h0 === h1 ? (h0 === 0 ? 'neither jar (both empty)' : 'neither jar (same height)') : 'the ' + jars[h0 > h1 ? 0 : 1].name + ' jar'; })() } : {}),
     });
   }, [cups, cupFull, spilled, goalMet]);
 
@@ -50,7 +52,7 @@ function Display({ params, lumina }) {
   const pour = i => {
     if (!cupFull) return;
     setCupFull(false);
-    if (cups[i] >= jars[i].cap) { setSpilled(s => s + 1); return; }
+    if (cups[i] >= jars[i].cap) { setSpilled(s => s + 1); setSpillAt(i); return; }
     setCups(c => c.map((v, k) => (k === i ? v + 1 : v)));
   };
   const tipOut = i => setCups(c => c.map((v, k) => (k === i ? 0 : v)));
@@ -98,7 +100,7 @@ function Display({ params, lumina }) {
           <path d="M 148 162 Q 166 168 146 188" fill="none" stroke="#e2e8f0" strokeWidth="3" />
           <text x="123" y="222" textAnchor="middle" fontSize="15" fill="#cbd5e1">cup</text>
         </g>
-        {spilled > 0 && <ellipse cx="200" cy={FLOOR - 2} rx={Math.min(60, 20 + spilled * 10)} ry="8" fill="#38bdf8" opacity="0.5" />}
+        {spilled > 0 && (() => { const rx = Math.min(40, 20 + spilled * 10); return <ellipse cx={cx(spillAt) - jars[spillAt].width / 2 - 6 - rx} cy={FLOOR - 2} rx={rx} ry="8" fill="#38bdf8" opacity="0.5" />; })()}
         <g>
           <rect x="450" y="14" width="210" height={30 + jars.length * 30} rx="12" fill="#f8fafc" />
           <text x="555" y="34" textAnchor="middle" fontSize="15" fill="#334155" fontWeight="700">Order</text>

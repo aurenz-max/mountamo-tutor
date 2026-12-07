@@ -14,7 +14,12 @@
     "The kitchen and street of the sketch became plain scene panels with a house mark: the cards carry the pictures.",
     "The ice box and fridge pair was dropped: neither has a picture a child can read. The unseen pair on problem 5 is feather pen and computer, and sail boat and plane.",
     "Shown only: the answer is where the cards are.",
-    "Misses: both lights in long ago; bread put in the past; old and new things on crossed rows; the phone left in long ago; shoes put in the past."
+    "Misses: both lights in long ago; bread put in the past; old and new things on crossed rows; the phone left in long ago; shoes put in the past.",
+    "canvas-eval 12-06: the tray now sits below the both shelf on two-row problems (it covered the lower both place on problem 1).",
+    "canvas-eval 12-06: problems 3 and 5 list their cards mixed, so the tray no longer shows each old thing beside its new thing.",
+    "canvas-eval 12-06: problem 2 swaps candle, horse and car for feather pen, oil lamp and computer: people still have candles and horses today, so the both shelf was a fair place for them.",
+    "canvas-eval 12-06: problem 5 has three rows, so the last card has a free place in each scene; its miss puts shoes in the free today place.",
+    "canvas-eval 12-06: the shoes picture is a trainer (the old glyph looked cut off at the top); the row lines are brighter."
   ],
   "problems": [
     {
@@ -102,21 +107,21 @@
     {
       "params": {
         "cards": [
-          "candle",
-          "lamp",
-          "horse",
-          "car",
           "bread",
-          "shoes"
+          "lamp",
+          "quill",
+          "shoes",
+          "computer",
+          "oillamp"
         ],
         "rows": 3
       },
       "ask": "Some things people had long ago and still have today. Put every card where it belongs.",
-      "goal": "Candle and horse in long ago; light bulb and car in today; bread and shoes on the both shelf.",
+      "goal": "Feather pen and oil lamp in long ago; light bulb and computer in today; bread and shoes on the both shelf.",
       "proof": [
         {
           "do": "click",
-          "target": "#card-candle"
+          "target": "#card-oillamp"
         },
         {
           "do": "click",
@@ -132,7 +137,7 @@
         },
         {
           "do": "click",
-          "target": "#card-horse"
+          "target": "#card-quill"
         },
         {
           "do": "click",
@@ -140,7 +145,7 @@
         },
         {
           "do": "click",
-          "target": "#card-car"
+          "target": "#card-computer"
         },
         {
           "do": "click",
@@ -166,7 +171,7 @@
       "miss": [
         {
           "do": "click",
-          "target": "#card-candle"
+          "target": "#card-oillamp"
         },
         {
           "do": "click",
@@ -182,7 +187,7 @@
         },
         {
           "do": "click",
-          "target": "#card-horse"
+          "target": "#card-quill"
         },
         {
           "do": "click",
@@ -190,7 +195,7 @@
         },
         {
           "do": "click",
-          "target": "#card-car"
+          "target": "#card-computer"
         },
         {
           "do": "click",
@@ -218,11 +223,11 @@
     {
       "params": {
         "cards": [
-          "oillamp",
-          "lamp",
-          "horse",
           "car",
           "quill",
+          "lamp",
+          "horse",
+          "oillamp",
           "computer"
         ],
         "pairs": [
@@ -407,11 +412,11 @@
     {
       "params": {
         "cards": [
-          "quill",
-          "computer",
-          "ship",
           "plane",
-          "shoes"
+          "shoes",
+          "quill",
+          "ship",
+          "computer"
         ],
         "pairs": [
           [
@@ -422,8 +427,7 @@
             "ship",
             "plane"
           ]
-        ],
-        "rows": 2
+        ]
       },
       "ask": "New things to sort. Put each old thing across from the new thing that does its job.",
       "goal": "Feather pen across from computer, sail boat across from plane, shoes on the both shelf.",
@@ -508,7 +512,7 @@
         },
         {
           "do": "click",
-          "target": "#spot-new-0"
+          "target": "#spot-new-2"
         }
       ],
       "missIs": "Puts shoes with today's things instead of on the both shelf."

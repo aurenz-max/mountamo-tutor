@@ -14,72 +14,249 @@
     "The return trip is drawn as a row that reads 10 down to 0 in the frog's walking direction, so the order is the same stones read the other way and the direction matters to the fill.",
     "Each loose stone is one stone: placed, it leaves the bank; dragged off a gap, it goes back. Dropping a stone on a full gap sends the old one back.",
     "Problems with one gap are said or shown; the wrong rules are copying the stone before the gap and, on a row that does not start at 1, counting stones from one.",
-    "Misses: the smallest loose stone; the stone before the gap copied; counting from one on a row that starts at 7; counting up on the way back; two side-by-side stones laid in the order they lie on the bank."
+    "Misses: the smallest loose stone; the stone before the gap copied; counting from one on a row that starts at 7; counting up on the way back; two side-by-side stones laid in the order they lie on the bank.",
+    "canvas-eval 12-06 (judge): p2 bank reordered to 6, 3, 8, 7 so taking the loose stones left to right no longer fills the gaps."
   ],
   "problems": [
     {
-      "params": { "row": [1, 2, 3, 4, 5], "gaps": [3], "bank": [6, 4, 2] },
+      "params": {
+        "row": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "gaps": [
+          3
+        ],
+        "bank": [
+          6,
+          4,
+          2
+        ]
+      },
       "ask": "One stone is missing. Put in the stone that goes there so the frog can cross.",
       "goal": "The gap between 3 and 5 holds 4.",
-      "proof": [{ "do": "drag", "target": "#loose-1", "to": "#gap-3" }],
-      "miss": [{ "do": "drag", "target": "#loose-2", "to": "#gap-3" }],
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#loose-1",
+          "to": "#gap-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#loose-2",
+          "to": "#gap-3"
+        }
+      ],
       "missIs": "Takes the smallest loose stone whatever its neighbours are."
     },
     {
-      "params": { "row": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "gaps": [2, 6], "bank": [3, 7, 6, 8] },
+      "params": {
+        "row": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "gaps": [
+          2,
+          6
+        ],
+        "bank": [
+          6,
+          3,
+          8,
+          7
+        ]
+      },
       "ask": "Two stones are missing. Fill both gaps.",
       "goal": "The gaps hold 3 and 7.",
       "proof": [
-        { "do": "drag", "target": "#loose-0", "to": "#gap-2" },
-        { "do": "drag", "target": "#loose-1", "to": "#gap-6" }
+        {
+          "do": "drag",
+          "target": "#loose-1",
+          "to": "#gap-2"
+        },
+        {
+          "do": "drag",
+          "target": "#loose-3",
+          "to": "#gap-6"
+        }
       ],
       "miss": [
-        { "do": "drag", "target": "#loose-0", "to": "#gap-2" },
-        { "do": "drag", "target": "#loose-2", "to": "#gap-6" }
+        {
+          "do": "drag",
+          "target": "#loose-1",
+          "to": "#gap-2"
+        },
+        {
+          "do": "drag",
+          "target": "#loose-0",
+          "to": "#gap-6"
+        }
       ],
       "missIs": "Copies the stone just before the second gap."
     },
     {
-      "params": { "row": [7, 8, 9, 10, 11, 12], "gaps": [2], "bank": [3, 9, 8, 10] },
+      "params": {
+        "row": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "gaps": [
+          2
+        ],
+        "bank": [
+          3,
+          9,
+          8,
+          10
+        ]
+      },
       "ask": "This row starts at 7. Put in the missing stone.",
       "goal": "The gap between 8 and 10 holds 9.",
-      "proof": [{ "do": "drag", "target": "#loose-1", "to": "#gap-2" }],
-      "miss": [{ "do": "drag", "target": "#loose-0", "to": "#gap-2" }],
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#loose-1",
+          "to": "#gap-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#loose-0",
+          "to": "#gap-2"
+        }
+      ],
       "missIs": "Counts the stones from one (first, second, third) instead of reading the numbers on them."
     },
     {
-      "params": { "row": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0], "gaps": [3, 7], "bank": [5, 7, 3, 9] },
+      "params": {
+        "row": [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "gaps": [
+          3,
+          7
+        ],
+        "bank": [
+          5,
+          7,
+          3,
+          9
+        ]
+      },
       "ask": "The frog counts down on this crossing. Fill the gaps.",
       "goal": "The gaps hold 7 and 3.",
       "proof": [
-        { "do": "drag", "target": "#loose-1", "to": "#gap-3" },
-        { "do": "drag", "target": "#loose-2", "to": "#gap-7" }
+        {
+          "do": "drag",
+          "target": "#loose-1",
+          "to": "#gap-3"
+        },
+        {
+          "do": "drag",
+          "target": "#loose-2",
+          "to": "#gap-7"
+        }
       ],
       "miss": [
-        { "do": "drag", "target": "#loose-1", "to": "#gap-3" },
-        { "do": "drag", "target": "#loose-0", "to": "#gap-7" }
+        {
+          "do": "drag",
+          "target": "#loose-1",
+          "to": "#gap-3"
+        },
+        {
+          "do": "drag",
+          "target": "#loose-0",
+          "to": "#gap-7"
+        }
       ],
       "missIs": "After 4 counts up to 5, as on the way out."
     },
     {
-      "params": { "row": [12, 13, 14, 15, 16, 17], "gaps": [2, 3], "bank": [15, 14, 13, 16] },
+      "params": {
+        "row": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "gaps": [
+          2,
+          3
+        ],
+        "bank": [
+          15,
+          14,
+          13,
+          16
+        ]
+      },
       "ask": "Two stones next to each other are missing. Fill both gaps.",
       "goal": "The gaps hold 14, then 15.",
       "proof": [
-        { "do": "drag", "target": "#loose-1", "to": "#gap-2" },
-        { "do": "drag", "target": "#loose-0", "to": "#gap-3" }
+        {
+          "do": "drag",
+          "target": "#loose-1",
+          "to": "#gap-2"
+        },
+        {
+          "do": "drag",
+          "target": "#loose-0",
+          "to": "#gap-3"
+        }
       ],
       "miss": [
-        { "do": "drag", "target": "#loose-0", "to": "#gap-2" },
-        { "do": "drag", "target": "#loose-1", "to": "#gap-3" }
+        {
+          "do": "drag",
+          "target": "#loose-0",
+          "to": "#gap-2"
+        },
+        {
+          "do": "drag",
+          "target": "#loose-1",
+          "to": "#gap-3"
+        }
       ],
       "missIs": "Lays the two right stones in the order they lie on the bank."
     }
   ],
   "serves": {
-    "grades": ["K"],
+    "grades": [
+      "K"
+    ],
     "subject": "MATHEMATICS",
-    "action": ["order"],
+    "action": [
+      "order"
+    ],
     "mechanism": "each number is one past the last",
     "summary": "The learner drops numbered stones into the gaps of a counting row within 20, forwards from 1, from 7, two gaps side by side, and backwards from 10 to 0, which shows knowing the number before and after and counting back."
   }

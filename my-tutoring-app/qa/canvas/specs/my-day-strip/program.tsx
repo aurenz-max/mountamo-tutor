@@ -44,6 +44,7 @@ function Display({ params, lumina }) {
     lumina.goal(goalMet);
     lumina.scene({
       whoseDay: who || 'a child',
+      belongsUnder: cards.filter(c => parts[c]).map(c => `${CARD[c].w}: ${SKY[parts[c]] ? SKY[parts[c]].w : parts[c]} sky`).join('; ') || 'only the clues say',
       clues: clues.map(cl => (cl[0] === 'first' || cl[0] === 'last' ? `${cl[0]}: ${CARD[cl[1]].w}` : `${CARD[cl[0]].w} ${cl[1]} ${CARD[cl[2]].w}`)).join('; ') || 'none',
       stripLeftToRight: skies.map((s, k) => `${SKY[s].w}: ${cardAt(k) ? CARD[cardAt(k)].w : 'empty'}`).join('; '),
       inTray: cards.filter(c => place[c] === null).map(c => CARD[c].w).join(', ') || 'nothing',

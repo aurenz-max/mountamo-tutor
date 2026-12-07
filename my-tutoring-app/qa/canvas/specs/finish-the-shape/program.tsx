@@ -74,7 +74,7 @@ function Display({ params, lumina }) {
   const cardPath = cp.map((p, i) => `${i ? 'L' : 'M'} ${(p[0] - (minX + maxX) / 2) * sc} ${(p[1] - (minY + maxY) / 2) * sc}`).join(' ') + ' Z';
 
   return (
-    <Panel title="Pegboard" caption="Tap a hole to put a peg in. Tap a peg you put in to take it out.">
+    <Panel title="Pegboard" caption={removable ? 'Tap a peg to take it out. Tap a hole to put a peg in.' : 'Tap a hole to put a peg in. Tap a peg you put in to take it out.'}>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
         <rect x={OX - 36} y={OY - 34} width={(COLS - 1) * S + 72} height={(ROWS - 1) * S + 68} rx="14" fill="#a16207" stroke="#78350f" strokeWidth="3" />

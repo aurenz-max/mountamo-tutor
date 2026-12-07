@@ -14,7 +14,12 @@
     "Counting is done with footprints the child taps onto each month passed, so the count round the join (December to January) is drawn, and the said answer is checked by the tutor.",
     "The month names are three letters (Jan, Feb) inside the wedges and in full on the cards.",
     "Said: problem 4 three months, problem 5 eleven. Problems 1-3 are shown only.",
-    "Misses: summer and autumn swapped; June and August swapped; pumpkins in spring; footprints counted back the other way; footprints that stop at December."
+    "Misses: summer and autumn swapped; June and August swapped; pumpkins in spring; footprints counted back the other way; footprints that stop at December.",
+    "canvas-eval 12-06: the tray is drawn out of answer order (odd cards first, then even); card ids are unchanged.",
+    "canvas-eval 12-06: on the birthday month the cake sits outward and the footprint beside it at full size; every footprint has a light disc behind it; the now hand stops at the inner ring.",
+    "canvas-eval 12-06: problem 3 ask names the season task, and each season picture is drawn in the centre by its colour band.",
+    "canvas-eval 12-06: the way-round arrow is light, thick, longer and has a solid head.",
+    "canvas-eval 12-06: problem 2 has three missing months (March, July, November) on bigger cards, not six; the miss swaps July and November."
   ],
   "problems": [
     {
@@ -85,15 +90,18 @@
         "mode": "months",
         "given": [
           0,
-          2,
+          1,
+          3,
           4,
-          6,
+          5,
+          7,
           8,
-          10
+          9,
+          11
         ]
       },
-      "ask": "Some months are missing. Put each one in its place.",
-      "goal": "February, April, June, August, October and December each between the months that come before and after it.",
+      "ask": "Three months are missing. Put each one in its place.",
+      "goal": "March, July and November each between the months that come before and after it.",
       "proof": [
         {
           "do": "click",
@@ -101,7 +109,7 @@
         },
         {
           "do": "click",
-          "target": "#wedge-1"
+          "target": "#wedge-2"
         },
         {
           "do": "click",
@@ -109,7 +117,7 @@
         },
         {
           "do": "click",
-          "target": "#wedge-3"
+          "target": "#wedge-6"
         },
         {
           "do": "click",
@@ -117,31 +125,7 @@
         },
         {
           "do": "click",
-          "target": "#wedge-5"
-        },
-        {
-          "do": "click",
-          "target": "#card-3"
-        },
-        {
-          "do": "click",
-          "target": "#wedge-7"
-        },
-        {
-          "do": "click",
-          "target": "#card-4"
-        },
-        {
-          "do": "click",
-          "target": "#wedge-9"
-        },
-        {
-          "do": "click",
-          "target": "#card-5"
-        },
-        {
-          "do": "click",
-          "target": "#wedge-11"
+          "target": "#wedge-10"
         }
       ],
       "miss": [
@@ -151,23 +135,7 @@
         },
         {
           "do": "click",
-          "target": "#wedge-1"
-        },
-        {
-          "do": "click",
-          "target": "#card-1"
-        },
-        {
-          "do": "click",
-          "target": "#wedge-3"
-        },
-        {
-          "do": "click",
-          "target": "#card-3"
-        },
-        {
-          "do": "click",
-          "target": "#wedge-5"
+          "target": "#wedge-2"
         },
         {
           "do": "click",
@@ -175,26 +143,18 @@
         },
         {
           "do": "click",
-          "target": "#wedge-7"
+          "target": "#wedge-6"
         },
         {
           "do": "click",
-          "target": "#card-4"
+          "target": "#card-1"
         },
         {
           "do": "click",
-          "target": "#wedge-9"
-        },
-        {
-          "do": "click",
-          "target": "#card-5"
-        },
-        {
-          "do": "click",
-          "target": "#wedge-11"
+          "target": "#wedge-10"
         }
       ],
-      "missIs": "Swaps June and August."
+      "missIs": "Swaps July and November."
     },
     {
       "params": {
@@ -223,7 +183,7 @@
           ]
         ]
       },
-      "ask": "Put each day out on the ring in a month when it could happen.",
+      "ask": "Put each day in its season on the ring.",
       "goal": "Snow day in a winter month, planting in spring, beach day in summer, pumpkins in autumn.",
       "proof": [
         {

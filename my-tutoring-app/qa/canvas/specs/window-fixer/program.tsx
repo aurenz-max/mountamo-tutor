@@ -1,7 +1,8 @@
 function Display({ params, lumina }) {
   // A window of square panes with a broken part (the hole) and a tray of glass pieces. The child taps a piece, then a
-  // pane to put it there (its top-left corner goes in that pane); "turn" turns the picked piece a quarter turn; tapping a
-  // placed piece picks it up again, and tapping the tray puts a picked piece back.
+  // pane to put it there (the tapped pane is the middle pane of the piece, kept inside the window); "turn" turns the picked
+  // piece a quarter turn; tapping a placed piece picks it up again, tapping the picked piece lets go of it where it is,
+  // and tapping the tray puts a picked piece back.
   // Shapes are made of quarter-panes (the four triangles a pane's two diagonals make: N, E, S, W).
   // params.cols, params.rows: panes in the window. params.holes: one list per hole of [col, row, 'NESW' quarters].
   // params.tray: [kind, turns] pieces (tri, sq, rect, trap). params.guide: [kind, turns, col, row] faint outlines.
@@ -47,6 +48,8 @@ function Display({ params, lumina }) {
   const overlap = Object.values(cover).some(n => n > 1);
   const onGlass = Object.keys(cover).some(k => !allHole.has(k));
   const setOf = h => pieces.filter(p => p.at && quartersOf(p).every(([c, r, q]) => holeKeys[h].has(key(c, r, q)))).map(p => p.kind).sort().join('+');
+  const full = h => [...holeKeys[h]].every(k => cover[k]);
+  const offenders = pieces.filter(p => quartersOf(p).some(([c, r, q]) => c >= cols || r >= rows || !allHole.has(key(c, r, q)) || cover[key(c, r, q)] > 1));
   const goalMet = open === 0 && !overlap && !onGlass && !outside
     && (!different || holes.length < 2 || setOf(0) !== setOf(1));
 
@@ -60,7 +63,8 @@ function Display({ params, lumina }) {
       piecesInTray: pieces.filter(p => !p.at).map(p => NAME[p.kind]).join(', ') || 'none',
       piecesInWindow: pieces.filter(p => p.at).map(p => NAME[p.kind]).join(', ') || 'none',
       holeStillOpen: open > 0 ? 'some of the hole is still open' : 'no open part of the hole',
-      piecesOverlapOrSitOnGoodGlass: overlap || onGlass || outside ? 'yes' : 'no',
+      piecesOverlapOrSitOnGoodGlass: overlap || onGlass || outside ? 'yes: ' + [...new Set(offenders.map(p => NAME[p.kind]))].join(', ') : 'no',
+      ...(different && holes.length > 1 ? { holesUseTheSamePieces: !(full(0) && full(1)) ? 'not known until both holes are filled' : setOf(0) === setOf(1) ? 'yes: ' + setOf(0).split('+').map(k => NAME[k]).join(', ') + ' in each hole' : 'no' } : {}),
       pickedPiece: pick === null ? 'none' : NAME[pieces[pick].kind],
     });
   }, [pieces, pick, goalMet]);
@@ -101,7 +105,7 @@ function Display({ params, lumina }) {
 
   const drawPiece = (i, ox, oy) => {
     const p = pieces[i], qs = shape(p.kind, p.t), on = pick === i;
-    return <g key={'p' + i} id={'piece-' + i} onClick={e => { if (pick === null || !p.at) { e.stopPropagation(); setPick(on ? null : i); } }} style={{ cursor: 'pointer' }}>
+    return <g key={'p' + i} id={'piece-' + i} onClick={e => { if (pick === null || !p.at || on) { e.stopPropagation(); setPick(on ? null : i); } }} style={{ cursor: 'pointer' }}>
       <g opacity="0.88">{qs.map(([c, r, q], k) => <polygon key={k} points={tri(ox + c * S, oy + r * S, q)} fill={TINT[p.kind]} stroke={TINT[p.kind]} strokeWidth="1.5" />)}</g>
       <path d={outline(qs, ox, oy)} fill="none" stroke={on ? '#22d3ee' : '#e2e8f0'} strokeWidth={on ? 4 : 2} strokeLinejoin="round" />
     </g>;
@@ -112,7 +116,10 @@ function Display({ params, lumina }) {
     const pt = svgPoint(e.currentTarget.ownerSVGElement || e.currentTarget, e);
     const c = Math.floor((pt.x - GX) / S), r = Math.floor((pt.y - GY) / S);
     if (c < 0 || r < 0 || c >= cols || r >= rows) return;
-    setPieces(P => P.map((p, j) => (j === pick ? { ...p, at: [c, r] } : p)));
+    // The tapped pane is the middle pane of the piece's box; the box stays inside the window when it can.
+    const qs = shape(pieces[pick].kind, pieces[pick].t), bw = Math.max(...qs.map(q => q[0])) + 1, bh = Math.max(...qs.map(q => q[1])) + 1;
+    const ac = Math.max(0, Math.min(cols - bw, c - Math.floor((bw - 1) / 2))), ar = Math.max(0, Math.min(rows - bh, r - Math.floor((bh - 1) / 2)));
+    setPieces(P => P.map((p, j) => (j === pick ? { ...p, at: [ac, ar] } : p)));
     setPick(null);
   };
   const tapTray = () => { if (pick !== null) { setPieces(P => P.map((p, j) => (j === pick ? { ...p, at: null } : p))); setPick(null); } };
@@ -143,7 +150,7 @@ function Display({ params, lumina }) {
         <g id="turn" onClick={turn} opacity={pick === null ? 0.3 : 1} style={{ cursor: pick === null ? 'default' : 'pointer' }}>
           <circle cx={W - 72} cy={TRAY_Y + TRAY_H / 2} r="34" fill="#334155" stroke="#64748b" strokeWidth="2" />
           <text x={W - 72} y={TRAY_Y + TRAY_H / 2 - 4} textAnchor="middle" dominantBaseline="central" fontSize="28" fill="#e2e8f0">⟳</text>
-          <text x={W - 72} y={TRAY_Y + TRAY_H / 2 + 20} textAnchor="middle" fontSize="14" fill="#cbd5e1">turn</text>
+          <text x={W - 72} y={TRAY_Y + TRAY_H / 2 + 20} textAnchor="middle" fontSize="16" fill="#e2e8f0">turn</text>
         </g>
       </svg>
     </Panel>

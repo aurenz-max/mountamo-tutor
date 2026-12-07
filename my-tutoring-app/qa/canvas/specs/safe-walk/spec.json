@@ -17,7 +17,11 @@
     "Shown only: the answer is a route.",
     "Misses: straight across the road; crossing on the red hand with no car in sight; the short way across the middle of the road; stepping out as the car rolls through the stop sign; walking down the bike lane.",
     "Eval 11-29: every tile shows a pointer cursor, so the map reads as something to touch.",
-    "Eval 11-29: the lit walk signal glows white (a real walk light), not green, so no success colour appears only on a right walk."
+    "Eval 11-29: the lit walk signal glows white (a real walk light), not green, so no success colour appears only on a right walk.",
+    "canvas-eval 12-06: a tap on a drawn tile cuts the walk back to it even after the walk has reached the school, so a walk that fails Check can be changed.",
+    "canvas-eval 12-06: the wait button is drawn left of the walker, so the walk signal or stop sign on the right stays in view; it carries a raised hand beside the word.",
+    "canvas-eval 12-06: the scene words a waited crossing by kind (signal shows walk, or the car has gone by).",
+    "canvas-eval 12-06: problem 1 asks for a safe walk, as the other four do."
   ],
   "problems": [
     {
@@ -30,7 +34,7 @@
           "........S"
         ]
       },
-      "ask": "Draw the walk from home to school.",
+      "ask": "Draw a safe walk from home to school.",
       "goal": "The walk crosses the road only on the striped crossing.",
       "proof": [
         {

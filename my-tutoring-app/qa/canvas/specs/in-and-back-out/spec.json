@@ -16,7 +16,11 @@
     "Problems with one move are said or shown: the answer is the bears outside after the move; the wrong rules are saying the number that moves and doing the slate sentence again.",
     "Misses: predicts the number that moved; predicts the change instead of what is left; predicts the slate sentence run again.",
     "canvas-eval 11-29: the dial label hides with the dial once the last move is ended (it named a control that was gone).",
-    "canvas-eval 11-29: asks 1, 2 and 4 cut to 16-18 words (K budget 18): \"Set the dial each time\" in place of \"before each move\"."
+    "canvas-eval 11-29: asks 1, 2 and 4 cut to 16-18 words (K budget 18): \"Set the dial each time\" in place of \"before each move\".",
+    "canvas-eval 12-06: scene reports `predictions` (the dial value of each ended move), so the tutor still sees a wrong prediction after the dial clears.",
+    "canvas-eval 12-06: `sign` param; the cave sign is hidden on problems 2, 4 and 5, where its numeral was a dial answer, and dropped from the scene there. The ask or the slate gives the number that moves.",
+    "canvas-eval 12-06: a tapped bear is the one that goes in (it left the last bear before); a bear that comes out takes the first empty place. Proof and miss tap bear-0, bear-1, ...",
+    "canvas-eval 12-06: bears and cave are dimmed until the dial is set, as End move already was."
   ],
   "problems": [
     {
@@ -64,7 +68,7 @@
         },
         {
           "do": "click",
-          "target": "#bear-0"
+          "target": "#bear-1"
         },
         {
           "do": "click",
@@ -98,7 +102,7 @@
         },
         {
           "do": "click",
-          "target": "#bear-0"
+          "target": "#bear-1"
         },
         {
           "do": "click",
@@ -120,7 +124,8 @@
             "dir": "out",
             "n": 2
           }
-        ]
+        ],
+        "sign": false
       },
       "ask": "2 bears go in the cave. Then the same 2 come back out. Set the dial each time.",
       "goal": "Dial 3 then 2 bears in; dial 5 then the same 2 bears out.",
@@ -135,7 +140,7 @@
         },
         {
           "do": "click",
-          "target": "#bear-0"
+          "target": "#bear-1"
         },
         {
           "do": "click",
@@ -169,7 +174,7 @@
         },
         {
           "do": "click",
-          "target": "#bear-0"
+          "target": "#bear-1"
         },
         {
           "do": "click",
@@ -253,7 +258,8 @@
             "dir": "in",
             "n": 3
           }
-        ]
+        ],
+        "sign": false
       },
       "ask": "3 bears come out. Then the same 3 go back in. Set the dial each time.",
       "goal": "Dial 9 then 3 bears out; dial 6 then the same 3 bears in.",
@@ -288,11 +294,11 @@
         },
         {
           "do": "click",
-          "target": "#bear-0"
+          "target": "#bear-1"
         },
         {
           "do": "click",
-          "target": "#bear-0"
+          "target": "#bear-2"
         },
         {
           "do": "click",
@@ -330,11 +336,11 @@
         },
         {
           "do": "click",
-          "target": "#bear-0"
+          "target": "#bear-1"
         },
         {
           "do": "click",
-          "target": "#bear-0"
+          "target": "#bear-2"
         },
         {
           "do": "click",
@@ -355,7 +361,8 @@
         ],
         "slate": [
           "8 - 3 = 5"
-        ]
+        ],
+        "sign": false
       },
       "ask": "Undo what the slate says. Set the dial before you move any bears.",
       "goal": "Dial 8, then 3 bears come out of the cave.",

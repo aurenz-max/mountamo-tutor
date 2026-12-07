@@ -4,6 +4,8 @@ function Display({ params, lumina }) {
   // params.rule: 'same' (every tank the same number of fish) or 'more' (the blue tank has params.more more than green).
   // params.layout: 'rows' (fish rest in rows of the same spacing in every tank) or 'loose' (scattered).
   // params.fewest: the goal also needs the fewest fish moved (counted as fish no longer in the tank they started in).
+  // With params.fewest, a fish outside the tank it started in sits on a ring in its first tank's rim colour, so the
+  // child can count the fish they moved and send one back. The ring marks the child's own moves, never the verdict.
   // Nothing shows whether the tanks match the sign: the lesson's Check does that.
   const tanks = (Array.isArray(params.tanks) && params.tanks.length ? params.tanks : ['ssssss', 'ssss']).slice(0, 3).map(String);
   const nT = tanks.length;
@@ -111,10 +113,11 @@ function Display({ params, lumina }) {
           </g>;
         })}
         {drawOrder.map(i => {
-          const p = posOf(i), big = fish[i].big;
+          const p = posOf(i), big = fish[i].big, away = fewest && at[i].tank !== fish[i].home;
           return <g key={'f' + i} id={'fish-' + i} transform={`translate(${p.x}, ${p.y})`} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none' }}>
             <circle r={big ? 27 : 22} fill="transparent" />
-            <text textAnchor="middle" dominantBaseline="central" fontSize={big ? 52 : 30} style={{ pointerEvents: 'none' }}>🐟</text>
+            {away && <circle r={big ? 25 : 19} fill="none" stroke={TANK[fish[i].home].rim} strokeWidth="3" style={{ pointerEvents: 'none' }} />}
+            <text textAnchor="middle" dominantBaseline="central" fontSize={big ? 46 : 30} style={{ pointerEvents: 'none' }}>🐟</text>
           </g>;
         })}
       </svg>

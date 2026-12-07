@@ -17,7 +17,12 @@
     "Shown only: the answer is who went where.",
     "Misses: the doctor sent because the clinic is nearest; the firefighter sent to a burst pipe; mail carrier and doctor sent to each other's houses; the vet before the ladder; the way through the closed road.",
     "Eval 11-29: problem 4's ask cut from 21 to 17 words.",
-    "Eval 11-29: the tool shelf is not drawn when the problem has no tools (problem 1), so no empty panel shows."
+    "Eval 11-29: the tool shelf is not drawn when the problem has no tools (problem 1), so no empty panel shows.",
+    "canvas-eval 12-06: problem 4's arrival order now shows: when a lot has more than one helper, each arrived token carries a small 1 or 2 (the child's own order, drawn for the miss too), the first sits left and the second right, and the scene says 'arrived 1st there' / 'arrived 2nd there'.",
+    "canvas-eval 12-06: problem 3's house signs are the problem, not the tool: a hurt face for the knee and an empty mailbox for the lost letter (they were the bandage and the envelope, the same icons as the right tools).",
+    "canvas-eval 12-06: the vet's building is a dog face, not a paw, so it does not read as a second clinic.",
+    "canvas-eval 12-06: the scene carries howToUndo (tap the building again) so the tutor can say it.",
+    "canvas-eval 12-06: the caption drops 'tap a tool' when the problem has no shelf; resting tool icons are at 0.55 opacity, not 0.4."
   ],
   "problems": [
     {
@@ -144,7 +149,7 @@
         "problems": [
           {
             "at": "0-6",
-            "sign": "🩹",
+            "sign": "🤕",
             "word": "a hurt knee",
             "needs": [
               [
@@ -155,7 +160,7 @@
           },
           {
             "at": "4-2",
-            "sign": "✉️",
+            "sign": "📭",
             "word": "a lost letter",
             "needs": [
               [

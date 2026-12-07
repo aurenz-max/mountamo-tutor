@@ -15,7 +15,11 @@
     "The ladder step with two cards and two stages became 7 - 3 on one stage: a second stage doubles the screen without a new idea.",
     "The last problem runs the other way: the stage is drawn already acted (ducks on the bank, more swimming in) and the child builds the card from numeral and sign tiles.",
     "Shown only: the answer is a story or a card.",
-    "Misses: the answer put on in one part; the two parts swapped; ducks brought on for a minus; ducks walked off until the second number is left; the sign written backwards."
+    "Misses: the answer put on in one part; the two parts swapped; ducks brought on for a minus; ducks walked off until the second number is left; the sign written backwards.",
+    "canvas-eval 12-06: each part is judged by its net change (part 1 leaves a on stage; part 2 adds b or removes b), so a duck tapped on by mistake and tapped back no longer blocks a right story. The five misses still fail.",
+    "canvas-eval 12-06: problem 2 is 4 + 2 (was 3 + 2 again), so the card without dots has to be read; goal, proof and miss (2 then 4) match.",
+    "canvas-eval 12-06: the button reads Clap and the caption says Tap Clap, one word for one control.",
+    "canvas-eval 12-06: the minus on the card and tile is drawn as a true minus sign; the scene names how many ducks stood on stage when the first part ended; proofs of problems 2-4 take a shot at the clap."
   ],
   "problems": [
     {
@@ -86,12 +90,12 @@
     {
       "params": {
         "mode": "act",
-        "a": 3,
+        "a": 4,
         "op": "+",
         "b": 2
       },
       "ask": "Act out this card. It has no dots this time.",
-      "goal": "First part: 3 ducks come on. Second part: 2 more come on.",
+      "goal": "First part: 4 ducks come on. Second part: 2 more come on.",
       "proof": [
         {
           "do": "click",
@@ -107,15 +111,20 @@
         },
         {
           "do": "click",
-          "target": "#clap"
-        },
-        {
-          "do": "click",
           "target": "#duck-3"
         },
         {
           "do": "click",
+          "target": "#clap",
+          "shot": "first-part"
+        },
+        {
+          "do": "click",
           "target": "#duck-4"
+        },
+        {
+          "do": "click",
+          "target": "#duck-5"
         }
       ],
       "miss": [
@@ -142,9 +151,13 @@
         {
           "do": "click",
           "target": "#duck-4"
+        },
+        {
+          "do": "click",
+          "target": "#duck-5"
         }
       ],
-      "missIs": "Acts the parts the other way round: 2 first, then 3."
+      "missIs": "Acts the parts the other way round: 2 first, then 4."
     },
     {
       "params": {
@@ -178,7 +191,8 @@
         },
         {
           "do": "click",
-          "target": "#clap"
+          "target": "#clap",
+          "shot": "first-part"
         },
         {
           "do": "click",
@@ -265,7 +279,8 @@
         },
         {
           "do": "click",
-          "target": "#clap"
+          "target": "#clap",
+          "shot": "first-part"
         },
         {
           "do": "click",

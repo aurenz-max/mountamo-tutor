@@ -15,7 +15,8 @@
     "There is no done button: the lesson's Check reads the band. Pegs given by the problem are grey and stay put, except on the last problem where one of them is the extra.",
     "A rectangle must keep the given side as its long side and must not be a square.",
     "Shown only: the answer is a placement.",
-    "Misses: the fourth corner one hole off; two pegs where the triangle needs one; a square on the rectangle side; the mirror peg one column out; the wrong peg taken off."
+    "Misses: the fourth corner one hole off; two pegs where the triangle needs one; a square on the rectangle side; the mirror peg one column out; the wrong peg taken off.",
+    "canvas-eval 12-06 (judge): p5 caption now says any peg can come out (the child removes a given peg); p5 ask no longer says \"the right one\", which read as the right-hand peg, the miss."
   ],
   "problems": [
     {
@@ -300,7 +301,7 @@
           "turn": 15
         }
       },
-      "ask": "This should be a square, but there is one peg too many. Take the right one out.",
+      "ask": "This should be a square, but there is one peg too many. Take out the peg that does not belong.",
       "goal": "The band goes round the square (2,1), (5,1), (5,4), (2,4).",
       "proof": [
         {

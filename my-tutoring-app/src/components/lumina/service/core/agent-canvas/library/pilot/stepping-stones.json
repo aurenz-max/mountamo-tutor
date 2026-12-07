@@ -97,10 +97,10 @@
      6
     ],
     "bank": [
-     3,
-     7,
      6,
-     8
+     3,
+     8,
+     7
     ]
    },
    "ask": "Two stones are missing. Fill both gaps.",
@@ -108,30 +108,30 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#loose-0",
+     "target": "#loose-1",
      "to": "#gap-2"
     },
     {
      "do": "drag",
-     "target": "#loose-1",
+     "target": "#loose-3",
      "to": "#gap-6"
     }
    ],
    "miss": [
     {
      "do": "drag",
-     "target": "#loose-0",
+     "target": "#loose-1",
      "to": "#gap-2"
     },
     {
      "do": "drag",
-     "target": "#loose-2",
+     "target": "#loose-0",
      "to": "#gap-6"
     }
    ],
    "scene": {
     "stonesInWalkingOrder": "1, 2, empty, 4, 5, 6, empty, 8, 9, 10",
-    "looseStonesOnBank": "3, 7, 6, 8",
+    "looseStonesOnBank": "6, 3, 8, 7",
     "frogStarts": "left bank, walks right"
    },
    "proofScene": {
@@ -141,7 +141,7 @@
    },
    "missScene": {
     "stonesInWalkingOrder": "1, 2, 3, 4, 5, 6, 6, 8, 9, 10",
-    "looseStonesOnBank": "7, 8",
+    "looseStonesOnBank": "8, 7",
     "frogStarts": "left bank, walks right"
    }
   },

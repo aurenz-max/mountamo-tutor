@@ -27,8 +27,8 @@ function Display({ params, lumina }) {
   const p1 = tally(1), p2 = tally(2);
   const goalMet = mode === 'write'
     ? card[0] === a && card[1] === op && card[2] === b
-    : part === 2 && p1.off === 0 && p1.on === a
-      && (op === '+' ? (p2.on === b && p2.off === 0) : (p2.off === b && p2.on === 0));
+    // Each part is judged by its net change, so a duck tapped on by mistake and tapped back does not spoil the story.
+    : part === 2 && p1.on - p1.off === a && p2.on - p2.off === (op === '+' ? b : -b);
 
   useEffect(() => {
     lumina.goal(goalMet);
@@ -43,6 +43,7 @@ function Display({ params, lumina }) {
         ducksInWings: N - onStage.length,
         storyPart: part,
         firstPart: `${p1.on} came on${p1.off ? `, ${p1.off} walked off` : ''}`,
+        onStageWhenFirstPartEnded: part === 2 ? snap.length : 'first part not ended',
         secondPart: part === 2 ? `${p2.on} came on, ${p2.off} walked off` : 'not started',
       });
   }, [onStage, part, card, goalMet]);
@@ -65,7 +66,7 @@ function Display({ params, lumina }) {
   const shown = show === null || show === 2 ? onStage : show === 0 ? [] : snap;
 
   const numeral = (v, x, y, withDots) => <g>
-    <text x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize="44" fontWeight="700" fill="#0f172a">{v}</text>
+    <text x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize="44" fontWeight="700" fill="#0f172a">{v === '-' ? '−' : v}</text>
     {withDots && typeof v === 'number' && Array.from({ length: v }, (_, k) => <circle key={k} cx={x - ((Math.min(v, 5) - 1) * 12) / 2 + (k % 5) * 12} cy={y + 34 + Math.floor(k / 5) * 12} r="4.5" fill="#0f172a" />)}
   </g>;
 
@@ -89,7 +90,7 @@ function Display({ params, lumina }) {
 
   return (
     <Panel title="Story Stage" caption={mode === 'act'
-      ? 'Tap a duck in the wings to bring it on, tap a duck on stage to walk it off. Clap to start the next part.'
+      ? 'Tap a duck in the wings to bring it on, tap a duck on stage to walk it off. Tap Clap to start the next part.'
       : 'Tap a tile, then a box on the card. Tap a box to clear it.'}>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
@@ -103,7 +104,7 @@ function Display({ params, lumina }) {
           {shown.map((id, k) => { const p = stagePos(k); return duck('s' + id, p.x, p.y, () => tapStage(id), 'duck-' + id); })}
           <g id="clap" onClick={clap} style={{ cursor: part === 1 && log.length ? 'pointer' : 'default' }} opacity={part === 1 && log.length ? 1 : 0.35}>
             <rect x="190" y="338" width="200" height="56" rx="12" fill="#334155" stroke="#64748b" strokeWidth="2" />
-            <text x="290" y="367" textAnchor="middle" dominantBaseline="middle" fontSize="18" fill="#e2e8f0">🎬 Next part</text>
+            <text x="290" y="367" textAnchor="middle" dominantBaseline="middle" fontSize="18" fill="#e2e8f0">🎬 Clap</text>
           </g>
           <g id="playback" onClick={playBack} style={{ cursor: log.length ? 'pointer' : 'default' }} opacity={log.length ? 1 : 0.35}>
             <rect x="410" y="338" width="200" height="56" rx="12" fill="#334155" stroke="#64748b" strokeWidth="2" />
@@ -127,7 +128,7 @@ function Display({ params, lumina }) {
             const x = 52 + k * 52, on = pickTile === v;
             return <g key={'t' + k} id={'tile-' + (v === '+' ? 'plus' : v === '-' ? 'minus' : v)} onClick={() => setPickTile(p => (p === v ? null : v))} style={{ cursor: 'pointer' }}>
               <rect x={x - 23} y="338" width="46" height="56" rx="8" fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />
-              <text x={x} y="367" textAnchor="middle" dominantBaseline="middle" fontSize="26" fill="#e2e8f0">{v}</text>
+              <text x={x} y="367" textAnchor="middle" dominantBaseline="middle" fontSize="26" fill="#e2e8f0">{v === '-' ? '−' : v}</text>
             </g>;
           })}
         </g>}
