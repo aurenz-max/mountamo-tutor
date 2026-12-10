@@ -36,12 +36,15 @@ describe('canvas entries in the manifest', () => {
   it('replaces the generic host with one entry per offered canvas, and shows no canvas without offers', () => {
     const none = withCanvasOffers(UNIVERSAL_CATALOG, []);
     expect(none.some(c => c.id === 'agent-canvas' || c.id.startsWith('canvas:'))).toBe(false);
+    // practice-studio left the manifest (USER 2026-12-09): never shown, with or without canvases.
+    expect(none.some(c => c.id === 'practice-studio')).toBe(false);
     const shown = withCanvasOffers(UNIVERSAL_CATALOG, offers, [{ id: 'obj1' }, { id: 'obj2' }]);
     const line = shown.find(c => c.id === `canvas:${entry.id}`);
     expect(line?.description).toContain(entry.summary);
     expect(line?.description).toContain(`models ${entry.mechanism}`);
     expect(line?.description).toContain('Matched to objective 2.');
     expect(shown.some(c => c.id === 'agent-canvas')).toBe(false);
+    expect(shown.some(c => c.id === 'practice-studio')).toBe(false);
   });
 
   it('maps a canvas pick back to the host with its id, and the pilot student with a pilot canvas', () => {
