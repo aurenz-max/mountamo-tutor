@@ -632,8 +632,7 @@ export const CORE_CATALOG: ComponentDefinition[] = [
       'Hands-on practice in a small world the learner operates (drag points, place parts, set and run) that responds as they '
       + 'act, with 3-5 problems that get harder and remove support as they go. Every problem was played to its goal and through a '
       + 'wrong attempt in a browser before it shipped. Each canvas practises one specific skill; a lesson is offered the ones '
-      + 'that match its objectives. The Apply step of an objective it matches, ahead of practice-studio, which practises '
-      + 'the objectives no canvas matches.',
+      + 'that match its objectives. The Apply step of an objective it matches.',
     constraints: 'Only for an objective a canvas was matched to. At most one per objective. The manifest must NOT supply the canvas, its values or its goal.',
     affordances: { representation: 'concrete', reader: 'emerging', answers: ['tap', 'manipulate', 'spoken'], role: ['apply'], minutes: 6 },
     evalModes: [
