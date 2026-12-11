@@ -1,0 +1,563 @@
+{
+ "id": "clock-shop",
+ "title": "Clock Shop",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "order"
+  ],
+  "mechanism": "both geared hands show one time",
+  "summary": "The learner turns the geared hands of a shop clock to a ticket time on the hour or half hour, sets a time given as one hour after lunch, hangs four morning clocks in order of time, and sets a half hour on a face with no numbers."
+ },
+ "practice": {
+  "bloom": "apply",
+  "knows": "Reading a clock to the hour and the half hour: the short hand shows the hour, the long hand the minutes."
+ },
+ "request": {
+  "topic": "Telling time to the hour and half hour",
+  "grade": "grade 1",
+  "objective": "Tell time in hours and half hours on an analog clock: at half past, the short hand is halfway to the next number."
+ },
+ "source": "function Display({ params, lumina }) {\r\n  // 'set': turn a customer's clock to the ticket time. The hands are geared: turning one turns the other.\r\n  // 'order': hang the shelf clocks on the hooks, earliest time first.\r\n  const mode = params?.mode ?? 'set';\r\n  const h = params?.hour ?? 3;\r\n  const m = params?.minute ?? 0;\r\n  const start = params?.start ?? { hour: 10, minute: 0 };\r\n  const ticket = params?.ticket ?? null;\r\n  const ref = params?.ref ?? null;\r\n  const numbers = params?.numbers ?? true;\r\n  const clocks = params?.clocks ?? [{ hour: 10, minute: 0 }, { hour: 7, minute: 30 }, { hour: 9, minute: 30 }, { hour: 7, minute: 0 }];\r\n  const digits = params?.digits ?? false;\r\n\r\n  const toT = (hr, mi) => ((hr % 12) * 60 + mi) % 720;\r\n  const target = toT(h, m);\r\n  const [T, setT] = useState(toT(start.hour, start.minute));\r\n  const [drag, setDrag] = useState(null);\r\n  const [hooks, setHooks] = useState([null, null, null, null]);\r\n  const [held, setHeld] = useState(null);\r\n  const svgRef = useRef(null);\r\n\r\n  const word = (n) => (n === 0 ? 12 : n);\r\n  const say = (t) => {\r\n    const hr = word(Math.floor(t / 60)), mi = t % 60;\r\n    if (mi === 0) return hr + \" o'clock\";\r\n    if (mi === 30) return 'half past ' + hr;\r\n    return hr + ':' + String(mi).padStart(2, '0');\r\n  };\r\n  const shortWords = (t) => {\r\n    const hr = Math.floor(t / 60), mi = t % 60;\r\n    if (mi === 0) return 'on ' + word(hr);\r\n    if (mi === 30) return 'halfway between ' + word(hr) + ' and ' + word((hr + 1) % 12);\r\n    return 'between ' + word(hr) + ' and ' + word((hr + 1) % 12);\r\n  };\r\n  const longWords = (t) => (t % 60 === 0 ? '12' : String((t % 60) / 5));\r\n  const ticketText = ticket ?? h + ':' + String(m).padStart(2, '0');\r\n  const times = clocks.map((c) => toT(c.hour, c.minute));\r\n  const sorted = [...times].sort((a, b) => a - b);\r\n\r\n  useEffect(() => {\r\n    if (mode === 'set') {\r\n      lumina.goal(T === target);\r\n      const s = { ticketSays: ticketText, customerClockLongHandPointsAt: longWords(T), customerClockShortHandIs: shortWords(T), clockFaceHasNumbers: numbers };\r\n      if (ref) s[ref.label + 'ClockShows'] = say(toT(ref.hour, ref.minute));\r\n      lumina.scene(s);\r\n    } else {\r\n      lumina.goal(hooks.every((c, j) => c !== null && times[c] === sorted[j]));\r\n      const desc = (i) => 'long hand on ' + longWords(times[i]) + ', short hand ' + shortWords(times[i]);\r\n      lumina.scene({\r\n        hooksFirstToLast: hooks.map((c) => (c === null ? 'empty' : desc(c))),\r\n        clocksOnShelf: clocks.map((_, i) => i).filter((i) => !hooks.includes(i)).map(desc),\r\n      });\r\n    }\r\n  }, [T, hooks]);\r\n\r\n  useEffect(() => {\r\n    if (mode === 'set' && ref) {\r\n      lumina.answer(say(target), [\r\n        { says: say(toT(ref.hour, ref.minute)), because: 'set the ' + ref.label + ' time itself' },\r\n        { says: say((toT(ref.hour, ref.minute) + 30) % 720), because: 'took one hour as half an hour' },\r\n      ]);\r\n    }\r\n  }, []);\r\n\r\n  const C = { x: 478, y: 206 }, R = 160;\r\n  const tip = (cx, cy, a, r) => ({ x: cx + r * Math.sin(a), y: cy - r * Math.cos(a) });\r\n  const angleOf = (p, cx, cy) => { let a = Math.atan2(p.x - cx, -(p.y - cy)); if (a < 0) a += 2 * Math.PI; return a; };\r\n\r\n  // Turning a hand moves the whole time. The long hand moves in 5-minute steps and carries the hour past 12;\r\n  // the short hand snaps to each hour and each half hour.\r\n  const turn = (which, e) => {\r\n    const a = angleOf(svgPoint(svgRef.current, e), C.x, C.y);\r\n    if (which === 'hour') { setT((Math.round(a / (Math.PI / 12)) % 24) * 30); return; }\r\n    setT((t) => {\r\n      const mm = (Math.round(a / (Math.PI / 6)) % 12) * 5;\r\n      let d = mm - (t % 60);\r\n      if (d > 30) d -= 60;\r\n      if (d <= -30) d += 60;\r\n      return (t + d + 720) % 720;\r\n    });\r\n  };\r\n  const grabHand = (which, e) => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); setDrag({ which }); };\r\n\r\n  const HOOK = (j) => ({ x: 116 + j * 150, y: 120 });\r\n  const SHELF = (i) => ({ x: 116 + i * 150, y: 298 });\r\n  const grabClock = (i, e) => {\r\n    e.stopPropagation();\r\n    e.currentTarget.setPointerCapture(e.pointerId);\r\n    const p = svgPoint(svgRef.current, e);\r\n    setHeld({ i, x: p.x, y: p.y });\r\n  };\r\n\r\n  const move = (e) => {\r\n    if (drag) turn(drag.which, e);\r\n    if (held) { const p = svgPoint(svgRef.current, e); setHeld({ ...held, x: p.x, y: p.y }); }\r\n  };\r\n  const drop = (e) => {\r\n    if (drag) { turn(drag.which, e); setDrag(null); }\r\n    if (held) {\r\n      const p = svgPoint(svgRef.current, e);\r\n      let best = -1, dist = 1e9;\r\n      for (let j = 0; j < 4; j++) { const q = HOOK(j); const d = Math.hypot(p.x - q.x, p.y - q.y); if (d < dist) { dist = d; best = j; } }\r\n      setHooks((hs) => {\r\n        const next = hs.map((c) => (c === held.i ? null : c));\r\n        if (dist < 80) { const from = hs.indexOf(held.i); if (from >= 0 && next[best] !== null) next[from] = next[best]; next[best] = held.i; }\r\n        return next;\r\n      });\r\n      setHeld(null);\r\n    }\r\n  };\r\n\r\n  const face = (cx, cy, r, t, withNumbers, opts) => {\r\n    const minA = ((t % 60) / 60) * 2 * Math.PI;\r\n    const hourA = (t / 720) * 2 * Math.PI;\r\n    const hand = (which, a, len, width, color) => {\r\n      const q = tip(cx, cy, a, len);\r\n      const live = opts && opts.live;\r\n      return (\r\n        <g id={live ? 'hand-' + which : undefined} onPointerDown={live ? (e) => grabHand(which, e) : undefined} style={{ cursor: live ? 'grab' : 'inherit', touchAction: 'none' }}>\r\n          {live ? <line x1={cx} y1={cy} x2={q.x} y2={q.y} stroke=\"transparent\" strokeWidth=\"30\" strokeLinecap=\"round\" /> : null}\r\n          <line x1={cx} y1={cy} x2={q.x} y2={q.y} stroke={color} strokeWidth={width} strokeLinecap=\"round\" />\r\n          {live ? <circle cx={q.x} cy={q.y} r=\"22\" fill=\"transparent\" /> : null}\r\n        </g>\r\n      );\r\n    };\r\n    return (\r\n      <g>\r\n        <circle cx={cx} cy={cy + r * 0.04} r={r + r * 0.05} fill=\"#020617\" opacity=\"0.6\" />\r\n        <circle cx={cx} cy={cy} r={r + r * 0.05} fill={opts && opts.rim ? opts.rim : '#78350f'} />\r\n        <circle cx={cx} cy={cy} r={r} fill=\"#f8fafc\" stroke=\"#d6d3d1\" strokeWidth=\"2\" />\r\n        {Array.from({ length: 60 }, (_, k) => {\r\n          const a = (k * Math.PI) / 30, big = k % 5 === 0;\r\n          if (r < 80 && !big) return null;\r\n          const p1 = tip(cx, cy, a, r - r * 0.03), p2 = tip(cx, cy, a, r - r * (big ? (r < 100 ? 0.09 : 0.12) : 0.06));\r\n          return <line key={k} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke=\"#334155\" strokeWidth={big ? Math.max(2, r * 0.02) : 1.2} />;\r\n        })}\r\n        {withNumbers ? Array.from({ length: 12 }, (_, k) => { const p = tip(cx, cy, ((k + 1) * Math.PI) / 6, r < 100 ? r * 0.66 : r * 0.76); return <text key={k} x={p.x} y={p.y + 1} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={r < 100 ? Math.max(12, r * 0.2) : r * 0.15} fontWeight=\"700\" fill=\"#0f172a\">{k + 1}</text>; }) : null}\r\n        {hand('hour', hourA, r * 0.42, Math.max(5, r * 0.065), '#1e293b')}\r\n        {hand('min', minA, r * 0.6, Math.max(3, r * 0.032), '#0891b2')}\r\n        <circle cx={cx} cy={cy} r={Math.max(4, r * 0.055)} fill=\"#1e293b\" />\r\n      </g>\r\n    );\r\n  };\r\n\r\n  if (mode === 'order') {\r\n    const clockAt = (i, x, y) => (\r\n      <g key={'c' + i} id={'clock-' + i} onPointerDown={(e) => grabClock(i, e)} style={{ cursor: 'grab', touchAction: 'none' }}>\r\n        {face(x, y, 54, times[i], numbers, { rim: '#475569' })}\r\n        {digits ? <text x={x} y={y + 76} textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#fbbf24\" fontFamily=\"monospace\">{Math.floor(times[i] / 60) === 0 ? 12 : Math.floor(times[i] / 60)}:{String(times[i] % 60).padStart(2, '0')}</text> : null}\r\n      </g>\r\n    );\r\n    return (\r\n      <Panel title=\"Clock Shop\" caption=\"Drag each clock up onto a hook.\">\r\n        <svg ref={svgRef} viewBox=\"0 0 680 400\" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n          <rect width=\"680\" height=\"400\" fill=\"#0f172a\" />\r\n          <rect x=\"16\" y=\"16\" width=\"648\" height=\"210\" rx=\"14\" fill=\"#1e293b\" stroke=\"#334155\" />\r\n          <text x=\"40\" y=\"44\" fontSize=\"16\" fill=\"#cbd5e1\">🌅 morning</text>\r\n          <text x=\"640\" y=\"44\" textAnchor=\"end\" fontSize=\"16\" fill=\"#cbd5e1\">lunch 🍎</text>\r\n          <line x1=\"150\" y1=\"40\" x2=\"530\" y2=\"40\" stroke=\"#64748b\" strokeWidth=\"2\" />\r\n          <path d=\"M530 34 L542 40 L530 46\" fill=\"#64748b\" />\r\n          {[0, 1, 2, 3].map((j) => { const q = HOOK(j); return (\r\n            <g key={'h' + j} id={'hook-' + j}>\r\n              <circle cx={q.x} cy={q.y} r=\"60\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 6\" />\r\n              <circle cx={q.x} cy={q.y - 66} r=\"5\" fill=\"#94a3b8\" />\r\n            </g>\r\n          ); })}\r\n          <rect x=\"16\" y=\"358\" width=\"648\" height=\"10\" rx=\"4\" fill=\"#78350f\" />\r\n          {[0, 1, 2, 3].map((i) => {\r\n            if (held && held.i === i) return null;\r\n            const j = hooks.indexOf(i);\r\n            const p = j >= 0 ? HOOK(j) : SHELF(i);\r\n            return clockAt(i, p.x, p.y);\r\n          })}\r\n          {held ? clockAt(held.i, held.x, held.y) : null}\r\n        </svg>\r\n      </Panel>\r\n    );\r\n  }\r\n\r\n  return (\r\n    <Panel title=\"Clock Shop\" caption=\"Drag a hand to turn it. The two hands turn together.\">\r\n      <svg ref={svgRef} viewBox=\"0 0 680 400\" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n        <rect width=\"680\" height=\"400\" fill=\"#0f172a\" />\r\n        <g id=\"ticket\">\r\n          <rect x=\"24\" y=\"28\" width=\"230\" height={ticket ? 112 : 104} rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" strokeWidth=\"2\" />\r\n          <circle cx=\"44\" cy=\"48\" r=\"6\" fill=\"#0f172a\" />\r\n          <text x=\"60\" y=\"54\" fontSize=\"15\" fill=\"#78350f\">🎫 set this clock to</text>\r\n          {ticket\r\n            ? ticket.split('\\n').map((line, k) => <text key={k} x=\"139\" y={92 + k * 30} textAnchor=\"middle\" fontSize=\"24\" fontWeight=\"800\" fill=\"#1c1917\">{line}</text>)\r\n            : <text x=\"139\" y=\"104\" textAnchor=\"middle\" fontSize=\"44\" fontWeight=\"800\" fill=\"#1c1917\" fontFamily=\"monospace\">{ticketText}</text>}\r\n        </g>\r\n        {ref ? (\r\n          <g id=\"ref-clock\">\r\n            {face(139, 270, 70, toT(ref.hour, ref.minute), true, { rim: '#475569' })}\r\n            <text x=\"139\" y=\"372\" textAnchor=\"middle\" fontSize=\"18\" fill=\"#cbd5e1\">{ref.emoji} {ref.label}</text>\r\n          </g>\r\n        ) : null}\r\n        <g id=\"customer-clock\">{face(C.x, C.y, R, T, numbers, { live: true })}</g>\r\n        {Array.from({ length: 12 }, (_, k) => { const p = tip(C.x, C.y, (k * Math.PI) / 6, R * 0.76); return <circle key={'m' + k} id={'min-spot-' + k} cx={p.x} cy={p.y} r=\"2\" fill=\"transparent\" pointerEvents=\"none\" />; })}\r\n        {Array.from({ length: 24 }, (_, k) => { const p = tip(C.x, C.y, (k * Math.PI) / 12, R * 0.76); return <circle key={'h' + k} id={'hour-spot-' + k} cx={p.x} cy={p.y} r=\"2\" fill=\"transparent\" pointerEvents=\"none\" />; })}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "mode": "set",
+    "hour": 3,
+    "minute": 0,
+    "start": {
+     "hour": 10,
+     "minute": 0
+    }
+   },
+   "ask": "A customer needs this clock set to the time on the ticket.",
+   "goal": "The clock shows 3 o'clock: long hand on 12, short hand on 3.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#hand-hour",
+     "to": "#hour-spot-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#hand-min",
+     "to": "#min-spot-3"
+    }
+   ],
+   "scene": {
+    "ticketSays": "3:00",
+    "customerClockLongHandPointsAt": "12",
+    "customerClockShortHandIs": "on 10",
+    "clockFaceHasNumbers": true
+   },
+   "proofScene": {
+    "ticketSays": "3:00",
+    "customerClockLongHandPointsAt": "12",
+    "customerClockShortHandIs": "on 3",
+    "clockFaceHasNumbers": true
+   },
+   "missScene": {
+    "ticketSays": "3:00",
+    "customerClockLongHandPointsAt": "3",
+    "customerClockShortHandIs": "between 10 and 11",
+    "clockFaceHasNumbers": true
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0,
+    "reasons": []
+   }
+  },
+  {
+   "params": {
+    "mode": "set",
+    "hour": 7,
+    "minute": 30,
+    "start": {
+     "hour": 2,
+     "minute": 0
+    }
+   },
+   "ask": "Set this clock to the half hour on the ticket.",
+   "goal": "The clock shows half past 7: long hand on 6, short hand halfway between 7 and 8.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#hand-hour",
+     "to": "#hour-spot-15"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#hand-hour",
+     "to": "#hour-spot-14"
+    }
+   ],
+   "scene": {
+    "ticketSays": "7:30",
+    "customerClockLongHandPointsAt": "12",
+    "customerClockShortHandIs": "on 2",
+    "clockFaceHasNumbers": true
+   },
+   "proofScene": {
+    "ticketSays": "7:30",
+    "customerClockLongHandPointsAt": "6",
+    "customerClockShortHandIs": "halfway between 7 and 8",
+    "clockFaceHasNumbers": true
+   },
+   "missScene": {
+    "ticketSays": "7:30",
+    "customerClockLongHandPointsAt": "12",
+    "customerClockShortHandIs": "on 7",
+    "clockFaceHasNumbers": true
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.6,
+    "reasons": [
+     "the case looks different from the taught one +0.6"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "set",
+    "hour": 1,
+    "minute": 0,
+    "start": {
+     "hour": 9,
+     "minute": 0
+    },
+    "ticket": "nap time:\n1 hour after lunch",
+    "ref": {
+     "label": "lunch",
+     "emoji": "🍎",
+     "hour": 12,
+     "minute": 0
+    }
+   },
+   "ask": "Set this clock for nap time. Say the time too.",
+   "goal": "The clock shows 1 o'clock, one hour after the lunch clock's 12 o'clock.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#hand-hour",
+     "to": "#hour-spot-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#hand-hour",
+     "to": "#hour-spot-0"
+    }
+   ],
+   "scene": {
+    "ticketSays": "nap time:\n1 hour after lunch",
+    "customerClockLongHandPointsAt": "12",
+    "customerClockShortHandIs": "on 9",
+    "clockFaceHasNumbers": true,
+    "lunchClockShows": "12 o'clock"
+   },
+   "proofScene": {
+    "ticketSays": "nap time:\n1 hour after lunch",
+    "customerClockLongHandPointsAt": "12",
+    "customerClockShortHandIs": "on 1",
+    "clockFaceHasNumbers": true,
+    "lunchClockShows": "12 o'clock"
+   },
+   "missScene": {
+    "ticketSays": "nap time:\n1 hour after lunch",
+    "customerClockLongHandPointsAt": "12",
+    "customerClockShortHandIs": "on 12",
+    "clockFaceHasNumbers": true,
+    "lunchClockShows": "12 o'clock"
+   },
+   "spoken": {
+    "answer": "1 o'clock",
+    "misrules": [
+     {
+      "says": "12 o'clock",
+      "because": "set the lunch time itself"
+     },
+     {
+      "says": "half past 12",
+      "because": "took one hour as half an hour"
+     }
+    ]
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.2,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "order",
+    "clocks": [
+     {
+      "hour": 10,
+      "minute": 0
+     },
+     {
+      "hour": 7,
+      "minute": 30
+     },
+     {
+      "hour": 9,
+      "minute": 30
+     },
+     {
+      "hour": 7,
+      "minute": 0
+     }
+    ]
+   },
+   "ask": "Hang these morning clocks in order, earliest time first.",
+   "goal": "Hooks first to last: 7 o'clock, half past 7, half past 9, 10 o'clock. Half past 9 has its short hand near 10, so it looks later than 10 o'clock to a child who reads the nearest number.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#clock-3",
+     "to": "#hook-0"
+    },
+    {
+     "do": "drag",
+     "target": "#clock-1",
+     "to": "#hook-1"
+    },
+    {
+     "do": "drag",
+     "target": "#clock-2",
+     "to": "#hook-2"
+    },
+    {
+     "do": "drag",
+     "target": "#clock-0",
+     "to": "#hook-3",
+     "shot": "hung"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#clock-3",
+     "to": "#hook-0"
+    },
+    {
+     "do": "drag",
+     "target": "#clock-1",
+     "to": "#hook-1"
+    },
+    {
+     "do": "drag",
+     "target": "#clock-0",
+     "to": "#hook-2"
+    },
+    {
+     "do": "drag",
+     "target": "#clock-2",
+     "to": "#hook-3"
+    }
+   ],
+   "scene": {
+    "hooksFirstToLast": [
+     "empty",
+     "empty",
+     "empty",
+     "empty"
+    ],
+    "clocksOnShelf": [
+     "long hand on 12, short hand on 10",
+     "long hand on 6, short hand halfway between 7 and 8",
+     "long hand on 6, short hand halfway between 9 and 10",
+     "long hand on 12, short hand on 7"
+    ]
+   },
+   "proofScene": {
+    "hooksFirstToLast": [
+     "long hand on 12, short hand on 7",
+     "long hand on 6, short hand halfway between 7 and 8",
+     "long hand on 6, short hand halfway between 9 and 10",
+     "long hand on 12, short hand on 10"
+    ],
+    "clocksOnShelf": []
+   },
+   "missScene": {
+    "hooksFirstToLast": [
+     "long hand on 12, short hand on 7",
+     "long hand on 6, short hand halfway between 7 and 8",
+     "long hand on 12, short hand on 10",
+     "long hand on 6, short hand halfway between 9 and 10"
+    ],
+    "clocksOnShelf": []
+   },
+   "demand": {
+    "support": "partial",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.05,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "a neighbouring rule fits the screen +1",
+     "4 actions to build the answer +0.45"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner hangs half past 9 after 10 o'clock, or puts half past 7 before 7 o'clock",
+     "says": "Each clock now has its time written under it too.",
+     "params": {
+      "mode": "order",
+      "clocks": [
+       {
+        "hour": 10,
+        "minute": 0
+       },
+       {
+        "hour": 7,
+        "minute": 30
+       },
+       {
+        "hour": 9,
+        "minute": 30
+       },
+       {
+        "hour": 7,
+        "minute": 0
+       }
+      ],
+      "digits": true
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#clock-3",
+       "to": "#hook-0"
+      },
+      {
+       "do": "drag",
+       "target": "#clock-1",
+       "to": "#hook-1"
+      },
+      {
+       "do": "drag",
+       "target": "#clock-2",
+       "to": "#hook-2"
+      },
+      {
+       "do": "drag",
+       "target": "#clock-0",
+       "to": "#hook-3",
+       "shot": "hung"
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#clock-3",
+       "to": "#hook-0"
+      },
+      {
+       "do": "drag",
+       "target": "#clock-1",
+       "to": "#hook-1"
+      },
+      {
+       "do": "drag",
+       "target": "#clock-0",
+       "to": "#hook-2"
+      },
+      {
+       "do": "drag",
+       "target": "#clock-2",
+       "to": "#hook-3"
+      }
+     ],
+     "scene": {
+      "hooksFirstToLast": [
+       "empty",
+       "empty",
+       "empty",
+       "empty"
+      ],
+      "clocksOnShelf": [
+       "long hand on 12, short hand on 10",
+       "long hand on 6, short hand halfway between 7 and 8",
+       "long hand on 6, short hand halfway between 9 and 10",
+       "long hand on 12, short hand on 7"
+      ]
+     },
+     "proofScene": {
+      "hooksFirstToLast": [
+       "long hand on 12, short hand on 7",
+       "long hand on 6, short hand halfway between 7 and 8",
+       "long hand on 6, short hand halfway between 9 and 10",
+       "long hand on 12, short hand on 10"
+      ],
+      "clocksOnShelf": []
+     },
+     "missScene": {
+      "hooksFirstToLast": [
+       "long hand on 12, short hand on 7",
+       "long hand on 6, short hand halfway between 7 and 8",
+       "long hand on 12, short hand on 10",
+       "long hand on 6, short hand halfway between 9 and 10"
+      ],
+      "clocksOnShelf": []
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 2.05,
+      "reasons": [
+       "part of the structure is drawn +0.6",
+       "a neighbouring rule fits the screen +1",
+       "4 actions to build the answer +0.45"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "set",
+    "hour": 9,
+    "minute": 30,
+    "start": {
+     "hour": 4,
+     "minute": 0
+    },
+    "numbers": false
+   },
+   "ask": "This clock has no numbers. Set it to the ticket time.",
+   "goal": "The clock shows half past 9: long hand at the bottom, short hand halfway between the 9 and 10 places.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#hand-hour",
+     "to": "#hour-spot-19"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#hand-hour",
+     "to": "#hour-spot-5"
+    }
+   ],
+   "scene": {
+    "ticketSays": "9:30",
+    "customerClockLongHandPointsAt": "12",
+    "customerClockShortHandIs": "on 4",
+    "clockFaceHasNumbers": false
+   },
+   "proofScene": {
+    "ticketSays": "9:30",
+    "customerClockLongHandPointsAt": "6",
+    "customerClockShortHandIs": "halfway between 9 and 10",
+    "clockFaceHasNumbers": false
+   },
+   "missScene": {
+    "ticketSays": "9:30",
+    "customerClockLongHandPointsAt": "6",
+    "customerClockShortHandIs": "halfway between 2 and 3",
+    "clockFaceHasNumbers": false
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.8,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner counts the marks the wrong way, or cannot find the 9",
+     "says": "Now the numbers are back on the clock.",
+     "params": {
+      "mode": "set",
+      "hour": 9,
+      "minute": 30,
+      "start": {
+       "hour": 4,
+       "minute": 0
+      },
+      "numbers": true
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#hand-hour",
+       "to": "#hour-spot-19"
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#hand-hour",
+       "to": "#hour-spot-5"
+      }
+     ],
+     "scene": {
+      "ticketSays": "9:30",
+      "customerClockLongHandPointsAt": "12",
+      "customerClockShortHandIs": "on 4",
+      "clockFaceHasNumbers": true
+     },
+     "proofScene": {
+      "ticketSays": "9:30",
+      "customerClockLongHandPointsAt": "6",
+      "customerClockShortHandIs": "halfway between 9 and 10",
+      "clockFaceHasNumbers": true
+     },
+     "missScene": {
+      "ticketSays": "9:30",
+      "customerClockLongHandPointsAt": "6",
+      "customerClockShortHandIs": "halfway between 2 and 3",
+      "clockFaceHasNumbers": true
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.8,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "the case looks different from the taught one +0.6"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

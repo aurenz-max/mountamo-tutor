@@ -1,0 +1,288 @@
+{
+  "id": "lamp-and-shadow",
+  "title": "Shadow on the Mark",
+  "request": {
+    "topic": "Shadows",
+    "grade": "grade 1",
+    "objective": "Move a light source around an object and predict which way its shadow falls: the shadow is on the side of the object away from the light."
+  },
+  "program": "program.tsx",
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "place",
+      "predict"
+    ],
+    "mechanism": "shadow falls away from the light",
+    "summary": "The learner moves a lamp around toys on a table so their shadows cover marked spots: placing the light on the side opposite where the shadow must fall, for one toy, a row of toys, a slanted spot with the shadows hidden, and two lamps at once."
+  },
+  "polish": [
+    "Written by Claude Code from hopper entry lamp-and-shadow (12-08). Lamps rest on a shelf and give light only on the table, so the first screen has no shadow. Light lines (rays) are a support on problem 1; problem 4 hides the shadows (dark) and offers them back as its help. Marks are drawn above the shadows so a covered mark still shows.",
+    "Sweep 12-08: problem 2 ask cut to 16 words (age-ask)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "toys": [
+          {
+            "x": 300,
+            "y": 170,
+            "emoji": "🧸"
+          }
+        ],
+        "marks": [
+          {
+            "x": 400,
+            "y": 170
+          }
+        ],
+        "lamps": 1,
+        "rays": true
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Make the teddy's shadow cover the mark.",
+      "goal": "Lamp to the left of the teddy, so the shadow falls right onto the mark.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lamp-0",
+          "dx": 130,
+          "dy": -190
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lamp-0",
+          "to": "#mark-0"
+        }
+      ],
+      "missIdea": "puts the lamp on the mark, as if the light paints the shadow where it shines"
+    },
+    {
+      "params": {
+        "toys": [
+          {
+            "x": 340,
+            "y": 190,
+            "emoji": "🐻"
+          }
+        ],
+        "marks": [
+          {
+            "x": 340,
+            "y": 95
+          }
+        ],
+        "lamps": 1,
+        "say": {
+          "answer": "below",
+          "options": [
+            "above",
+            "below",
+            "left",
+            "right"
+          ],
+          "mis": [
+            {
+              "says": "above",
+              "because": "put the lamp on the mark, as if the light paints the shadow"
+            }
+          ]
+        }
+      },
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "ask": "Say where the lamp goes: above, below, left or right of the bear. Then put it there.",
+      "goal": "Lamp below the bear, so the shadow falls up onto the mark.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lamp-0",
+          "dx": 270,
+          "dy": -80
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lamp-0",
+          "to": "#mark-0"
+        }
+      ],
+      "missIdea": "puts the lamp above the bear, on the mark"
+    },
+    {
+      "params": {
+        "toys": [
+          {
+            "x": 200,
+            "y": 200,
+            "emoji": "🚗"
+          },
+          {
+            "x": 340,
+            "y": 200,
+            "emoji": "🧸"
+          },
+          {
+            "x": 480,
+            "y": 200,
+            "emoji": "🦆"
+          }
+        ],
+        "marks": [
+          {
+            "x": 131,
+            "y": 151
+          },
+          {
+            "x": 340,
+            "y": 115
+          },
+          {
+            "x": 549,
+            "y": 151
+          }
+        ],
+        "lamps": 1
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "One lamp, three toys. Make a shadow cover every mark.",
+      "goal": "Lamp below the middle toy: the three shadows fan out upward onto the three marks.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lamp-0",
+          "dx": 270,
+          "dy": -60
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lamp-0",
+          "to": "#mark-1"
+        }
+      ],
+      "missIdea": "puts the lamp on the middle mark, so every shadow falls the wrong way"
+    },
+    {
+      "params": {
+        "toys": [
+          {
+            "x": 340,
+            "y": 160,
+            "emoji": "🐰"
+          }
+        ],
+        "marks": [
+          {
+            "x": 278,
+            "y": 222
+          }
+        ],
+        "lamps": 1,
+        "dark": true
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "This time the shadow is hidden. Put the lamp so the mark is in shadow.",
+      "goal": "Lamp up and to the right of the rabbit, opposite the mark.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lamp-0",
+          "dx": 370,
+          "dy": -300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lamp-0",
+          "to": "#mark-0"
+        }
+      ],
+      "missIdea": "puts the lamp on the mark down and to the left",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner puts the lamp on the mark, or cannot picture where the shadow goes",
+          "says": "Now you can see the shadow while you move the lamp.",
+          "params": {
+            "dark": false
+          }
+        }
+      ]
+    },
+    {
+      "params": {
+        "toys": [
+          {
+            "x": 340,
+            "y": 166,
+            "emoji": "🧸"
+          }
+        ],
+        "marks": [
+          {
+            "x": 255,
+            "y": 166
+          },
+          {
+            "x": 340,
+            "y": 250
+          }
+        ],
+        "lamps": 2
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Two lamps and two marks. Cover both marks with shadow.",
+      "goal": "One lamp right of the teddy (shadow left), one lamp above it (shadow down).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lamp-0",
+          "dx": 370,
+          "dy": -194
+        },
+        {
+          "do": "drag",
+          "target": "#lamp-1",
+          "dx": 180,
+          "dy": -294
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lamp-0",
+          "to": "#mark-0"
+        },
+        {
+          "do": "drag",
+          "target": "#lamp-1",
+          "to": "#mark-1"
+        }
+      ],
+      "missIdea": "puts each lamp on a mark"
+    }
+  ]
+}

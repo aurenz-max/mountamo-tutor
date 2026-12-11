@@ -1,0 +1,896 @@
+{
+  "id": "stair-builder",
+  "title": "Stair Builder",
+  "request": {
+    "topic": "Growing patterns",
+    "grade": "grade 1",
+    "objective": "Extend a growing pattern by building its next steps, and name how much it grows each step."
+  },
+  "program": "program.tsx",
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "growing pattern adds the same amount",
+    "summary": "The learner builds the next steps of a staircase of blocks that grows by the same amount each step, fills a missing step, continues a pattern given only as numbers, and sets the rule for how much each step grows."
+  },
+  "polish": [
+    "Written by Claude Code from hopper entry stair-builder (12-07). The robot climb of the entry is not built: Check judges the built steps and the dial. Given steps are wood, the child's steps cyan.",
+    "Blocks stack in fives with a gap after each five, so a tall step can be counted in fives.",
+    "Eval 12-07: problems 3 and 4 asks shortened to the K-1 word budget."
+  ],
+  "problems": [
+    {
+      "params": {
+        "steps": [
+          1,
+          2,
+          3,
+          null,
+          null
+        ],
+        "dial": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "The builder made the first steps. Build the empty steps, then set how much each step grows.",
+      "goal": "Steps 4 and 5 hold 4 and 5 blocks and the dial is +1.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4",
+          "shot": "built"
+        },
+        {
+          "do": "click",
+          "target": "#dial-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#dial-3"
+        }
+      ],
+      "missIdea": "builds the steps right but sets the rule to the height of the last step"
+    },
+    {
+      "params": {
+        "steps": [
+          2,
+          4,
+          6,
+          null,
+          null
+        ],
+        "dial": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Build the empty steps of these stairs, then set how much each step grows.",
+      "goal": "Steps 4 and 5 hold 8 and 10 blocks and the dial is +2.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4",
+          "shot": "built"
+        },
+        {
+          "do": "click",
+          "target": "#dial-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#dial-1"
+        }
+      ],
+      "missIdea": "adds one block to each new step whatever the pattern grows by"
+    },
+    {
+      "params": {
+        "steps": [
+          3,
+          null,
+          9,
+          null
+        ],
+        "dial": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "One step is missing. Build the empty steps, then set how much each grows.",
+      "goal": "Step 2 holds 6 and step 4 holds 12 blocks; the dial is +3.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#col-1"
+        },
+        {
+          "do": "click",
+          "target": "#col-1"
+        },
+        {
+          "do": "click",
+          "target": "#col-1"
+        },
+        {
+          "do": "click",
+          "target": "#col-1"
+        },
+        {
+          "do": "click",
+          "target": "#col-1"
+        },
+        {
+          "do": "click",
+          "target": "#col-1"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3",
+          "shot": "built"
+        },
+        {
+          "do": "click",
+          "target": "#dial-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#col-1"
+        },
+        {
+          "do": "click",
+          "target": "#col-1"
+        },
+        {
+          "do": "click",
+          "target": "#col-1"
+        },
+        {
+          "do": "click",
+          "target": "#col-1"
+        },
+        {
+          "do": "click",
+          "target": "#col-1"
+        },
+        {
+          "do": "click",
+          "target": "#col-1"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#dial-3"
+        }
+      ],
+      "missIdea": "fills the gap but then adds one to the last step"
+    },
+    {
+      "params": {
+        "steps": [
+          5,
+          10,
+          15,
+          null
+        ],
+        "numbersOnly": true,
+        "dial": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "These steps are numbers. Build the next with blocks and set how much each grows.",
+      "goal": "Step 4 holds 20 blocks and the dial is +5. The given steps show as numbers only.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3",
+          "shot": "built"
+        },
+        {
+          "do": "click",
+          "target": "#dial-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#dial-1"
+        }
+      ],
+      "missIdea": "counts on by one from 15 because the next number usually comes one after"
+    },
+    {
+      "params": {
+        "steps": [
+          4,
+          6,
+          8,
+          null,
+          null
+        ],
+        "dial": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Build the empty steps of these stairs, then set how much each step grows.",
+      "goal": "Steps 4 and 5 hold 10 and 12 blocks and the dial is +2. The stairs start at 4, so this is not a skip count from zero.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4",
+          "shot": "built"
+        },
+        {
+          "do": "click",
+          "target": "#dial-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-3"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#col-4"
+        },
+        {
+          "do": "click",
+          "target": "#dial-3"
+        }
+      ],
+      "missIdea": "counts by fours because the stairs start at 4, then guesses the dial"
+    }
+  ]
+}

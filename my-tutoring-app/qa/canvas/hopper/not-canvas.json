@@ -21,5 +21,7 @@
  "la-k:VO13": "The subskill names no action (\"apply vocabulary in structured activities\"); nothing to design until it does.",
  "la-k:CO8": "Telling stated from inferred details: the audit found no evidence computable at K, and without reading it is a spoken judgement.",
  "math-k:PS8": "Copy or invent a sequence of body movements (clap, jump). The evidence is the movement; nothing on a screen records it.",
- "math-k:CC3": "Write numerals by hand from their names. Handwriting judged for form needs the native stroke judge, not a canvas."
+ "math-k:CC3": "Write numerals by hand from their names. Handwriting judged for form needs the native stroke judge, not a canvas.",
+ "math-g1:A03": "Recall from memory is a quiz over a shown fact, not a built state; the open fact space and spoken answers live in math-fact-fluency and di-math-facts.",
+ "math-g1:C09": "Telling real coins apart needs coin images (heads and tails); the sandbox has no images and drawn discs would teach the drawing, not the coin."
 }

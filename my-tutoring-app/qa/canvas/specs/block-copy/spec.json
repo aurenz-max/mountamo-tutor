@@ -1,0 +1,349 @@
+{
+  "id": "block-copy",
+  "title": "Block Copy",
+  "request": {
+    "topic": "Putting solid shapes together",
+    "grade": "grade 1",
+    "objective": "Compose solid shapes (cubes, rectangular prisms, cylinders, cones, triangular prisms) to copy a structure, name the solids in a built object, and tell which solids make a composite shape."
+  },
+  "program": "program.tsx",
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "sort"
+    ],
+    "mechanism": "solids stack by their faces",
+    "summary": "The learner stacks wooden cubes, boxes, cylinders, cones and roof prisms to copy a pictured building, where a cone, a roof or a cylinder on its side holds nothing up, then takes a toy apart into trays by solid kind and names the two solids of an outline."
+  },
+  "polish": [
+    "Written by Claude Code from hopper entry block-copy (12-07). All blocks are one wood colour, so a cube and a box are told apart by shape, never by colour.",
+    "The entry's toy truck became a stacked toy so the take-apart problem keeps one floor; the cylinder tap is the only control besides dragging.",
+    "Eval 12-07: problem 5 ask shortened to the K-1 word budget."
+  ],
+  "problems": [
+    {
+      "params": {
+        "mode": "build",
+        "target": [
+          {
+            "kind": "cube"
+          },
+          {
+            "kind": "cube"
+          },
+          {
+            "kind": "cone"
+          }
+        ],
+        "shelf": [
+          "cone",
+          "cube",
+          "cylinder",
+          "cube",
+          "box",
+          "cube"
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Build the tower on the card.",
+      "goal": "Two cubes stacked with the cone on top.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#solid-1",
+          "to": "#floor"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-3",
+          "to": "#floor"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-0",
+          "to": "#floor"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#solid-1",
+          "to": "#floor"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-0",
+          "to": "#floor"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-3",
+          "to": "#floor"
+        }
+      ],
+      "missIdea": "puts the cone in the middle; the cube on its point falls off"
+    },
+    {
+      "params": {
+        "mode": "build",
+        "target": [
+          {
+            "kind": "cube"
+          },
+          {
+            "kind": "prism"
+          }
+        ],
+        "shelf": [
+          "box",
+          "prism",
+          "cube",
+          "cone",
+          "cylinder"
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Build the house on the card.",
+      "goal": "A cube with the roof prism on top.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#solid-2",
+          "to": "#floor"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-1",
+          "to": "#floor"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#solid-0",
+          "to": "#floor"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-1",
+          "to": "#floor"
+        }
+      ],
+      "missIdea": "uses the long box as the house, calling every block with flat square-ish faces a cube"
+    },
+    {
+      "params": {
+        "mode": "build",
+        "target": [
+          {
+            "kind": "box"
+          },
+          {
+            "kind": "cylinder",
+            "standing": true
+          },
+          {
+            "kind": "cone"
+          }
+        ],
+        "shelf": [
+          "cylinder",
+          "cube",
+          "cone",
+          "box",
+          "prism"
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "ask": "Build the rocket on the card.",
+      "goal": "The box at the bottom, the cylinder standing on its flat face, and the cone on top.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#solid-3",
+          "to": "#floor"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-0",
+          "to": "#floor"
+        },
+        {
+          "do": "click",
+          "target": "#solid-0",
+          "shot": "stood"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-2",
+          "to": "#floor"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#solid-3",
+          "to": "#floor"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-0",
+          "to": "#floor"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-2",
+          "to": "#floor"
+        }
+      ],
+      "missIdea": "lays the cylinder on its side the way it sat on the shelf; the cone rolls off"
+    },
+    {
+      "params": {
+        "mode": "apart",
+        "target": [
+          {
+            "kind": "box"
+          },
+          {
+            "kind": "cube"
+          },
+          {
+            "kind": "cylinder",
+            "standing": true
+          },
+          {
+            "kind": "cone"
+          }
+        ],
+        "trays": [
+          "cube",
+          "box",
+          "cylinder",
+          "cone"
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "reversed"
+      },
+      "ask": "Take the lighthouse apart. Put each block in the tray for its kind.",
+      "goal": "The box, the cube, the cylinder and the cone are each in their own tray.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#solid-3",
+          "to": "#tray-cone"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-2",
+          "to": "#tray-cylinder"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-1",
+          "to": "#tray-cube"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-0",
+          "to": "#tray-box"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#solid-3",
+          "to": "#tray-cone"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-2",
+          "to": "#tray-cylinder"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-1",
+          "to": "#tray-cube"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-0",
+          "to": "#tray-cube"
+        }
+      ],
+      "missIdea": "puts the box in the cube tray because both have flat faces and corners"
+    },
+    {
+      "params": {
+        "mode": "build",
+        "outlineOnly": true,
+        "target": [
+          {
+            "kind": "cylinder",
+            "standing": true
+          },
+          {
+            "kind": "cone"
+          }
+        ],
+        "shelf": [
+          "cube",
+          "cone",
+          "prism",
+          "cylinder",
+          "box"
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "Build the tower in the outline from two blocks. Say which two solids it is.",
+      "goal": "A standing cylinder with the cone on top; the outline shows a rectangle under a triangle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#solid-3",
+          "to": "#floor"
+        },
+        {
+          "do": "click",
+          "target": "#solid-3"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-1",
+          "to": "#floor"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#solid-0",
+          "to": "#floor"
+        },
+        {
+          "do": "drag",
+          "target": "#solid-2",
+          "to": "#floor"
+        }
+      ],
+      "missIdea": "reads the outline as flat shapes and picks a square block and the triangle roof"
+    }
+  ]
+}

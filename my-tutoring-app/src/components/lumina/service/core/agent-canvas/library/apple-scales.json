@@ -1,0 +1,766 @@
+{
+ "id": "apple-scales",
+ "title": "Apple Scales",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "equal sign as same amount both sides",
+  "summary": "The learner puts numbered baskets of apples on the two pans of a balance so both pans hold the same total, with two baskets on a pan, a sum on the left or the right, and a missing addend, so 5 + 3 can equal 6 + 2."
+ },
+ "practice": {
+  "bloom": "apply",
+  "knows": "Adding within 10 and within 20."
+ },
+ "request": {
+  "topic": "The equal sign: both sides the same amount",
+  "grade": "grade 1",
+  "objective": "Understand the equal sign as the same amount on both sides: put numbered baskets on a balance so both pans hold the same total, with sums on either side."
+ },
+ "source": "function Display({ params, lumina }) {\n  const left = params?.left ?? [5, 3]; // baskets already on the left pan\n  const right = params?.right ?? []; // baskets already on the right pan\n  const tray = params?.tray ?? [3, 5, 8, 9];\n  const needLeft = params?.needLeft ?? null; // how many baskets the left pan must hold in the end\n  const needRight = params?.needRight ?? null;\n  const use = params?.use ?? null; // how many tray baskets go on the scale (when the pans have no counts)\n  const showApples = params?.showApples ?? false;\n\n  const [at, setAt] = useState(() => tray.map(() => 'tray')); // 'tray' | 'L' | 'R'\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const onPan = (side) => tray.map((v, i) => (at[i] === side ? v : null)).filter((v) => v !== null);\n  const L = left.concat(onPan('L')), Rt = right.concat(onPan('R'));\n  const sum = (xs) => xs.reduce((a, b) => a + b, 0);\n\n  useEffect(() => {\n    const placed = at.filter((a) => a !== 'tray').length;\n    const counts = (needLeft === null || L.length === needLeft) && (needRight === null || Rt.length === needRight) && (use === null || placed === use);\n    lumina.goal(counts && L.length > 0 && Rt.length > 0 && sum(L) === sum(Rt));\n    lumina.scene({\n      leftPanBaskets: L,\n      rightPanBaskets: Rt,\n      basketsLeftInTray: tray.filter((_, i) => at[i] === 'tray'),\n      applesDrawnInBaskets: showApples,\n      scaleIsHeldLevelByAPegUntilCheck: true,\n    });\n  }, [at]);\n\n  const PAN = { L: { x: 160, y: 236 }, R: { x: 520, y: 236 } };\n  const panSlot = (side, k) => ({ x: PAN[side].x + (k - 1) * 68, y: PAN[side].y - 34 });\n  const trayX = (i) => 340 + (i - (tray.length - 1) / 2) * 92;\n  const TRAY_Y = 372;\n\n  const grab = (i, e) => {\n    e.stopPropagation();\n    e.currentTarget.setPointerCapture(e.pointerId);\n    const p = svgPoint(svgRef.current, e);\n    setDrag({ i, x: p.x, y: p.y });\n  };\n  const move = (e) => { if (drag) { const p = svgPoint(svgRef.current, e); setDrag({ ...drag, x: p.x, y: p.y }); } };\n  const drop = (e) => {\n    if (!drag) return;\n    const p = svgPoint(svgRef.current, e);\n    const i = drag.i;\n    setDrag(null);\n    let to = 'tray';\n    for (const side of ['L', 'R']) {\n      if (Math.abs(p.x - PAN[side].x) < 130 && p.y > 120 && p.y < 290) {\n        const already = (side === 'L' ? left.length : right.length) + at.filter((a, k) => a === side && k !== i).length;\n        if (already < 3) to = side;\n      }\n    }\n    setAt((a) => a.map((v, k) => (k === i ? to : v)));\n  };\n\n  const basket = (n, x, y) => (\n    <g>\n      <path d={`M${x - 30} ${y - 6} L${x + 30} ${y - 6} L${x + 24} ${y + 26} L${x - 24} ${y + 26} Z`} fill=\"#b45309\" stroke=\"#78350f\" strokeWidth=\"2\" />\n      <path d={`M${x - 22} ${y - 6} Q${x} ${y - 34} ${x + 22} ${y - 6}`} fill=\"none\" stroke=\"#78350f\" strokeWidth=\"3\" />\n      {showApples\n        ? Array.from({ length: n }, (_, k) => <circle key={k} cx={x - 18 + (k % 5) * 9} cy={y - 12 - Math.floor(k / 5) * 9} r=\"5\" fill=\"#ef4444\" stroke=\"#7f1d1d\" strokeWidth=\"1\" />)\n        : null}\n      <rect x={x - 15} y={y + 2} width=\"30\" height=\"20\" rx=\"4\" fill=\"#fef3c7\" />\n      <text x={x} y={y + 13} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"17\" fontWeight=\"800\" fill=\"#422006\">{n}</text>\n    </g>\n  );\n\n  const where = (i) => {\n    if (drag && drag.i === i) return { x: drag.x, y: drag.y };\n    const side = at[i];\n    if (side === 'tray') return { x: trayX(i), y: TRAY_Y };\n    const fixed = side === 'L' ? left.length : right.length;\n    const k = fixed + tray.map((_, j) => j).filter((j) => at[j] === side).indexOf(i);\n    return panSlot(side, k);\n  };\n\n  const pan = (side) => (\n    <g id={'pan-' + (side === 'L' ? 'left' : 'right')}>\n      <line x1={PAN[side].x - 100} y1={PAN[side].y - 4} x2={PAN[side].x} y2=\"96\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n      <line x1={PAN[side].x + 100} y1={PAN[side].y - 4} x2={PAN[side].x} y2=\"96\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n      <path d={`M${PAN[side].x - 112} ${PAN[side].y - 4} Q${PAN[side].x} ${PAN[side].y + 40} ${PAN[side].x + 112} ${PAN[side].y - 4} Z`} fill=\"#cbd5e1\" stroke=\"#64748b\" strokeWidth=\"2\" />\n      <rect x={PAN[side].x - 112} y={PAN[side].y - 110} width=\"224\" height=\"110\" fill=\"transparent\" />\n    </g>\n  );\n\n  const order = drag ? tray.map((_, i) => i).filter((i) => i !== drag.i).concat(drag.i) : tray.map((_, i) => i);\n\n  return (\n    <Panel title=\"Apple Scales\" caption=\"Drag a basket onto a pan, or back to the tray.\">\n      <svg ref={svgRef} viewBox=\"0 0 680 420\" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"420\" fill=\"#0f172a\" />\n        <path d=\"M300 316 L340 104 L380 316 Z\" fill=\"#475569\" stroke=\"#334155\" strokeWidth=\"2\" />\n        <rect x=\"280\" y=\"306\" width=\"120\" height=\"14\" rx=\"4\" fill=\"#334155\" />\n        <rect x=\"150\" y=\"88\" width=\"380\" height=\"14\" rx=\"6\" fill=\"#64748b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <circle cx=\"340\" cy=\"95\" r=\"10\" fill=\"#e2e8f0\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <rect x=\"333\" y=\"104\" width=\"14\" height=\"26\" rx=\"3\" fill=\"#a16207\" />\n        {pan('L')}{pan('R')}\n        {left.map((n, k) => { const s = panSlot('L', k); return <g key={'l' + k} id={'given-left-' + k}>{basket(n, s.x, s.y)}</g>; })}\n        {right.map((n, k) => { const s = panSlot('R', k); return <g key={'r' + k} id={'given-right-' + k}>{basket(n, s.x, s.y)}</g>; })}\n        <rect x=\"24\" y=\"334\" width=\"632\" height=\"78\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <text x=\"40\" y=\"354\" fontSize=\"15\" fill=\"#cbd5e1\">tray</text>\n        {order.map((i) => { const p = where(i); return (\n          <g key={i} id={'basket-' + i} onPointerDown={(e) => grab(i, e)} onPointerUp={(e) => { e.stopPropagation(); drop(e); }} style={{ cursor: 'grab', touchAction: 'none' }}>\n            <rect x={p.x - 34} y={p.y - 34} width=\"68\" height=\"62\" fill=\"transparent\" />\n            {basket(tray[i], p.x, p.y)}\n          </g>); })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "left": [
+     5,
+     3
+    ],
+    "right": [],
+    "needRight": 1,
+    "tray": [
+     5,
+     9,
+     8,
+     3
+    ],
+    "showApples": true
+   },
+   "ask": "Put one basket on the right pan so both pans hold the same number of apples.",
+   "goal": "The 8 basket alone on the right pan, against 5 and 3 on the left.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#basket-2",
+     "to": "#pan-right"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#basket-0",
+     "to": "#pan-right"
+    }
+   ],
+   "scene": {
+    "leftPanBaskets": [
+     5,
+     3
+    ],
+    "rightPanBaskets": [],
+    "basketsLeftInTray": [
+     5,
+     9,
+     8,
+     3
+    ],
+    "applesDrawnInBaskets": true,
+    "scaleIsHeldLevelByAPegUntilCheck": true
+   },
+   "proofScene": {
+    "leftPanBaskets": [
+     5,
+     3
+    ],
+    "rightPanBaskets": [
+     8
+    ],
+    "basketsLeftInTray": [
+     5,
+     9,
+     3
+    ],
+    "applesDrawnInBaskets": true,
+    "scaleIsHeldLevelByAPegUntilCheck": true
+   },
+   "missScene": {
+    "leftPanBaskets": [
+     5,
+     3
+    ],
+    "rightPanBaskets": [
+     5
+    ],
+    "basketsLeftInTray": [
+     9,
+     8,
+     3
+    ],
+    "applesDrawnInBaskets": true,
+    "scaleIsHeldLevelByAPegUntilCheck": true
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0,
+    "reasons": []
+   }
+  },
+  {
+   "params": {
+    "left": [
+     4,
+     4
+    ],
+    "right": [],
+    "needRight": 2,
+    "tray": [
+     8,
+     6,
+     2,
+     5,
+     1,
+     7
+    ]
+   },
+   "ask": "Put two baskets on the right pan so the pans hold the same number.",
+   "goal": "Two baskets on the right that make 8: 6 and 2, or 7 and 1.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#basket-1",
+     "to": "#pan-right"
+    },
+    {
+     "do": "drag",
+     "target": "#basket-2",
+     "to": "#pan-right"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#basket-0",
+     "to": "#pan-right"
+    },
+    {
+     "do": "drag",
+     "target": "#basket-4",
+     "to": "#pan-right"
+    }
+   ],
+   "scene": {
+    "leftPanBaskets": [
+     4,
+     4
+    ],
+    "rightPanBaskets": [],
+    "basketsLeftInTray": [
+     8,
+     6,
+     2,
+     5,
+     1,
+     7
+    ],
+    "applesDrawnInBaskets": false,
+    "scaleIsHeldLevelByAPegUntilCheck": true
+   },
+   "proofScene": {
+    "leftPanBaskets": [
+     4,
+     4
+    ],
+    "rightPanBaskets": [
+     6,
+     2
+    ],
+    "basketsLeftInTray": [
+     8,
+     5,
+     1,
+     7
+    ],
+    "applesDrawnInBaskets": false,
+    "scaleIsHeldLevelByAPegUntilCheck": true
+   },
+   "missScene": {
+    "leftPanBaskets": [
+     4,
+     4
+    ],
+    "rightPanBaskets": [
+     8,
+     1
+    ],
+    "basketsLeftInTray": [
+     6,
+     2,
+     5,
+     7
+    ],
+    "applesDrawnInBaskets": false,
+    "scaleIsHeldLevelByAPegUntilCheck": true
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.35,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "left": [],
+    "right": [
+     9
+    ],
+    "needLeft": 2,
+    "tray": [
+     4,
+     6,
+     3,
+     9,
+     5
+    ]
+   },
+   "ask": "The 9 is on the right this time. Put two baskets on the left pan to match it.",
+   "goal": "Two baskets on the left that make 9: 4 and 5, or 6 and 3.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#basket-0",
+     "to": "#pan-left"
+    },
+    {
+     "do": "drag",
+     "target": "#basket-4",
+     "to": "#pan-left"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#basket-3",
+     "to": "#pan-left"
+    },
+    {
+     "do": "drag",
+     "target": "#basket-2",
+     "to": "#pan-left"
+    }
+   ],
+   "scene": {
+    "leftPanBaskets": [],
+    "rightPanBaskets": [
+     9
+    ],
+    "basketsLeftInTray": [
+     4,
+     6,
+     3,
+     9,
+     5
+    ],
+    "applesDrawnInBaskets": false,
+    "scaleIsHeldLevelByAPegUntilCheck": true
+   },
+   "proofScene": {
+    "leftPanBaskets": [
+     4,
+     5
+    ],
+    "rightPanBaskets": [
+     9
+    ],
+    "basketsLeftInTray": [
+     6,
+     3,
+     9
+    ],
+    "applesDrawnInBaskets": false,
+    "scaleIsHeldLevelByAPegUntilCheck": true
+   },
+   "missScene": {
+    "leftPanBaskets": [
+     3,
+     9
+    ],
+    "rightPanBaskets": [
+     9
+    ],
+    "basketsLeftInTray": [
+     4,
+     6,
+     5
+    ],
+    "applesDrawnInBaskets": false,
+    "scaleIsHeldLevelByAPegUntilCheck": true
+   },
+   "demand": {
+    "support": "partial",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.05,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the task runs backwards or is newly arranged +1.3",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "left": [
+     3
+    ],
+    "right": [
+     5,
+     2
+    ],
+    "needLeft": 2,
+    "tray": [
+     7,
+     4,
+     2,
+     5
+    ]
+   },
+   "ask": "Add one basket to the left pan so both pans hold the same number.",
+   "goal": "The 4 goes on the left with the 3, making 7 like 5 and 2.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#basket-1",
+     "to": "#pan-left"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#basket-0",
+     "to": "#pan-left"
+    }
+   ],
+   "scene": {
+    "leftPanBaskets": [
+     3
+    ],
+    "rightPanBaskets": [
+     5,
+     2
+    ],
+    "basketsLeftInTray": [
+     7,
+     4,
+     2,
+     5
+    ],
+    "applesDrawnInBaskets": false,
+    "scaleIsHeldLevelByAPegUntilCheck": true
+   },
+   "proofScene": {
+    "leftPanBaskets": [
+     3,
+     4
+    ],
+    "rightPanBaskets": [
+     5,
+     2
+    ],
+    "basketsLeftInTray": [
+     7,
+     2,
+     5
+    ],
+    "applesDrawnInBaskets": false,
+    "scaleIsHeldLevelByAPegUntilCheck": true
+   },
+   "missScene": {
+    "leftPanBaskets": [
+     3,
+     7
+    ],
+    "rightPanBaskets": [
+     5,
+     2
+    ],
+    "basketsLeftInTray": [
+     4,
+     2,
+     5
+    ],
+    "applesDrawnInBaskets": false,
+    "scaleIsHeldLevelByAPegUntilCheck": true
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.2,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner puts the 7 on the left",
+     "says": "Now the apples show in every basket. Count each pan.",
+     "params": {
+      "left": [
+       3
+      ],
+      "right": [
+       5,
+       2
+      ],
+      "needLeft": 2,
+      "tray": [
+       7,
+       4,
+       2,
+       5
+      ],
+      "showApples": true
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#basket-1",
+       "to": "#pan-left"
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#basket-0",
+       "to": "#pan-left"
+      }
+     ],
+     "scene": {
+      "leftPanBaskets": [
+       3
+      ],
+      "rightPanBaskets": [
+       5,
+       2
+      ],
+      "basketsLeftInTray": [
+       7,
+       4,
+       2,
+       5
+      ],
+      "applesDrawnInBaskets": true,
+      "scaleIsHeldLevelByAPegUntilCheck": true
+     },
+     "proofScene": {
+      "leftPanBaskets": [
+       3,
+       4
+      ],
+      "rightPanBaskets": [
+       5,
+       2
+      ],
+      "basketsLeftInTray": [
+       7,
+       2,
+       5
+      ],
+      "applesDrawnInBaskets": true,
+      "scaleIsHeldLevelByAPegUntilCheck": true
+     },
+     "missScene": {
+      "leftPanBaskets": [
+       3,
+       7
+      ],
+      "rightPanBaskets": [
+       5,
+       2
+      ],
+      "basketsLeftInTray": [
+       4,
+       2,
+       5
+      ],
+      "applesDrawnInBaskets": true,
+      "scaleIsHeldLevelByAPegUntilCheck": true
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 2.2,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "a neighbouring rule fits the screen +1"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "left": [],
+    "right": [],
+    "needLeft": null,
+    "needRight": null,
+    "use": 4,
+    "tray": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "ask": "Use four baskets so both pans hold the same number. One stays in the tray.",
+   "goal": "Four baskets on the scale with equal pans (for example 3 and 6 against 4 and 5, leaving the 2).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#basket-1",
+     "to": "#pan-left"
+    },
+    {
+     "do": "drag",
+     "target": "#basket-4",
+     "to": "#pan-left"
+    },
+    {
+     "do": "drag",
+     "target": "#basket-2",
+     "to": "#pan-right"
+    },
+    {
+     "do": "drag",
+     "target": "#basket-3",
+     "to": "#pan-right"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#basket-0",
+     "to": "#pan-left"
+    },
+    {
+     "do": "drag",
+     "target": "#basket-1",
+     "to": "#pan-left"
+    },
+    {
+     "do": "drag",
+     "target": "#basket-3",
+     "to": "#pan-left"
+    },
+    {
+     "do": "drag",
+     "target": "#basket-2",
+     "to": "#pan-right"
+    },
+    {
+     "do": "drag",
+     "target": "#basket-4",
+     "to": "#pan-right"
+    }
+   ],
+   "scene": {
+    "leftPanBaskets": [],
+    "rightPanBaskets": [],
+    "basketsLeftInTray": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "applesDrawnInBaskets": false,
+    "scaleIsHeldLevelByAPegUntilCheck": true
+   },
+   "proofScene": {
+    "leftPanBaskets": [
+     3,
+     6
+    ],
+    "rightPanBaskets": [
+     4,
+     5
+    ],
+    "basketsLeftInTray": [
+     2
+    ],
+    "applesDrawnInBaskets": false,
+    "scaleIsHeldLevelByAPegUntilCheck": true
+   },
+   "missScene": {
+    "leftPanBaskets": [
+     2,
+     3,
+     5
+    ],
+    "rightPanBaskets": [
+     4,
+     6
+    ],
+    "basketsLeftInTray": [],
+    "applesDrawnInBaskets": false,
+    "scaleIsHeldLevelByAPegUntilCheck": true
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.25,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "4 actions to build the answer +0.45"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner cannot find a pair",
+     "says": "The apples now show in the baskets.",
+     "params": {
+      "left": [],
+      "right": [],
+      "needLeft": null,
+      "needRight": null,
+      "use": 4,
+      "tray": [
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "showApples": true
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#basket-1",
+       "to": "#pan-left"
+      },
+      {
+       "do": "drag",
+       "target": "#basket-4",
+       "to": "#pan-left"
+      },
+      {
+       "do": "drag",
+       "target": "#basket-2",
+       "to": "#pan-right"
+      },
+      {
+       "do": "drag",
+       "target": "#basket-3",
+       "to": "#pan-right"
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#basket-0",
+       "to": "#pan-left"
+      },
+      {
+       "do": "drag",
+       "target": "#basket-1",
+       "to": "#pan-left"
+      },
+      {
+       "do": "drag",
+       "target": "#basket-3",
+       "to": "#pan-left"
+      },
+      {
+       "do": "drag",
+       "target": "#basket-2",
+       "to": "#pan-right"
+      },
+      {
+       "do": "drag",
+       "target": "#basket-4",
+       "to": "#pan-right"
+      }
+     ],
+     "scene": {
+      "leftPanBaskets": [],
+      "rightPanBaskets": [],
+      "basketsLeftInTray": [
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "applesDrawnInBaskets": true,
+      "scaleIsHeldLevelByAPegUntilCheck": true
+     },
+     "proofScene": {
+      "leftPanBaskets": [
+       3,
+       6
+      ],
+      "rightPanBaskets": [
+       4,
+       5
+      ],
+      "basketsLeftInTray": [
+       2
+      ],
+      "applesDrawnInBaskets": true,
+      "scaleIsHeldLevelByAPegUntilCheck": true
+     },
+     "missScene": {
+      "leftPanBaskets": [
+       2,
+       3,
+       5
+      ],
+      "rightPanBaskets": [
+       4,
+       6
+      ],
+      "basketsLeftInTray": [],
+      "applesDrawnInBaskets": true,
+      "scaleIsHeldLevelByAPegUntilCheck": true
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 2.25,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "the case looks different from the taught one +0.6",
+       "4 actions to build the answer +0.45"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,646 @@
+{
+ "id": "block-copy",
+ "title": "Block Copy",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "sort"
+  ],
+  "mechanism": "solids stack by their faces",
+  "summary": "The learner stacks wooden cubes, boxes, cylinders, cones and roof prisms to copy a pictured building, where a cone, a roof or a cylinder on its side holds nothing up, then takes a toy apart into trays by solid kind and names the two solids of an outline."
+ },
+ "request": {
+  "topic": "Putting solid shapes together",
+  "grade": "grade 1",
+  "objective": "Compose solid shapes (cubes, rectangular prisms, cylinders, cones, triangular prisms) to copy a structure, name the solids in a built object, and tell which solids make a composite shape."
+ },
+ "source": "function Display({ params, lumina }) {\n  // 'build': copy the card's building from the shelf. 'apart': take the toy apart into the trays by kind.\n  const mode = params?.mode ?? 'build';\n  const target = params?.target ?? [{ kind: 'cube' }, { kind: 'cube' }, { kind: 'cone' }]; // bottom to top\n  const shelf = params?.shelf ?? ['cube', 'cube', 'cone', 'cylinder', 'box'];\n  const outlineOnly = params?.outlineOnly ?? false;\n  const trays = params?.trays ?? ['cube', 'box', 'cylinder', 'cone'];\n\n  const NAME = { cube: 'cube', box: 'box', cylinder: 'cylinder', cone: 'cone', prism: 'roof prism' };\n  const SIZE = { cube: [64, 64], box: [112, 48], cylinder: [56, 80], cylinderLying: [96, 56], cone: [70, 76], prism: [112, 50] };\n  const WOOD = '#d6a46c', WOOD_TOP = '#ecc896', WOOD_SIDE = '#a87440', EDGE = '#7c4f24';\n\n  const pieces = mode === 'build'\n    ? shelf.map((kind, i) => ({ id: i, kind }))\n    : target.map((t, i) => ({ id: i, kind: t.kind, standing: t.standing }));\n\n  const [stack, setStack] = useState([]); // build: piece ids bottom to top\n  const [standing, setStanding] = useState(() => pieces.map((p) => (mode === 'apart' ? !!p.standing : false)));\n  const [inTray, setInTray] = useState(() => pieces.map(() => null)); // apart: tray kind\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const pose = (id) => (pieces[id].kind === 'cylinder' && !standing[id] ? 'cylinderLying' : pieces[id].kind);\n  const holdsNothing = (id) => ['cone', 'cylinderLying', 'prism'].includes(pose(id));\n\n  // A piece on a cone, a roof or a cylinder on its side falls back to the shelf, with all above it.\n  const settle = (ids) => {\n    const out = [];\n    for (const id of ids) { if (out.length && holdsNothing(out[out.length - 1])) break; out.push(id); }\n    return out;\n  };\n  useEffect(() => { setStack((s) => { const t = settle(s); return t.length === s.length ? s : t; }); }, [standing]);\n\n  const sameAsTarget = stack.length === target.length && stack.every((id, i) => pieces[id].kind === target[i].kind\n    && (pieces[id].kind !== 'cylinder' || !!standing[id] === !!target[i].standing));\n\n  useEffect(() => {\n    const describe = (id) => (pieces[id].kind === 'cylinder' ? (standing[id] ? 'cylinder standing up' : 'cylinder on its side') : NAME[pieces[id].kind]);\n    if (mode === 'build') {\n      lumina.goal(sameAsTarget);\n      lumina.scene({\n        pictureCard: outlineOnly ? 'a dark outline of a building, no faces drawn' : target.map((t) => (t.kind === 'cylinder' ? (t.standing ? 'cylinder standing up' : 'cylinder on its side') : NAME[t.kind])),\n        builtBottomToTop: stack.map(describe),\n        stillOnShelf: pieces.filter((p) => !stack.includes(p.id)).map((p) => describe(p.id)),\n      });\n    } else {\n      lumina.goal(pieces.every((p) => inTray[p.id] === p.kind));\n      lumina.scene({\n        trays: trays.map((t) => NAME[t]),\n        piecesStillInToy: pieces.filter((p) => inTray[p.id] === null).length,\n        trayContents: trays.map((t) => ({ tray: NAME[t], pieces: pieces.filter((p) => inTray[p.id] === t).length })),\n      });\n    }\n  }, [stack, standing, inTray]);\n\n  useEffect(() => {\n    if (mode === 'build' && outlineOnly) {\n      lumina.answer(target.map((t) => NAME[t.kind]).join(' and '), [\n        { says: 'rectangle and triangle', because: 'named the flat shapes of the outline, not the solids' },\n      ]);\n    }\n  }, []);\n\n  const BUILD = { x: 240, y: 40, w: 230, h: 360, cx: 355, floor: 384 };\n  const inside = (p, r) => p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h;\n  const shelfSpot = (i) => ({ x: 532 + (i % 2) * 86, y: 100 + Math.floor(i / 2) * 84 });\n  const trayRect = (k) => ({ x: 490, y: 16 + k * (388 / trays.length), w: 172, h: 388 / trays.length - 8 });\n\n  const grab = (id, e) => {\n    e.currentTarget.setPointerCapture(e.pointerId);\n    const p = svgPoint(svgRef.current, e);\n    setDrag({ id, x: p.x, y: p.y, sx: p.x, sy: p.y });\n  };\n  const move = (e) => { if (drag) { const p = svgPoint(svgRef.current, e); setDrag({ ...drag, x: p.x, y: p.y }); } };\n  const drop = (e) => {\n    if (!drag) return;\n    const p = svgPoint(svgRef.current, e);\n    const { id, sx, sy } = drag;\n    setDrag(null);\n    const moved = Math.hypot(p.x - sx, p.y - sy) > 8;\n    if (!moved) {\n      if (pieces[id].kind === 'cylinder' && mode === 'build') setStanding((s) => s.map((v, i) => (i === id ? !v : v)));\n      return;\n    }\n    if (mode === 'build') {\n      if (inside(p, BUILD)) setStack((s) => (s.includes(id) ? s : settle(s.concat(id))));\n      else setStack((s) => settle(s.filter((x) => x !== id)));\n    } else {\n      const k = trays.findIndex((_, j) => inside(p, trayRect(j)));\n      setInTray((t) => t.map((v, i) => (i === id ? (k >= 0 ? trays[k] : null) : v)));\n    }\n  };\n\n  // A wooden solid with its bottom centre at (x, yb).\n  const solid = (kindPose, x, yb, s, flat) => {\n    const [w0, h0] = SIZE[kindPose];\n    const w = w0 * s, h = h0 * s, dx = 12 * s, dy = -9 * s, ry = 9 * s;\n    const f = flat ? { fill: '#64748b', stroke: 'none' } : { fill: WOOD, stroke: EDGE, strokeWidth: 1.5 };\n    const top = flat ? f : { ...f, fill: WOOD_TOP };\n    const side = flat ? f : { ...f, fill: WOOD_SIDE };\n    const L = x - w / 2, R = x + w / 2, T = yb - h;\n    if (kindPose === 'cube' || kindPose === 'box') return (\n      <g>\n        <polygon points={`${L},${T} ${L + dx},${T + dy} ${R + dx},${T + dy} ${R},${T}`} {...top} />\n        <polygon points={`${R},${T} ${R + dx},${T + dy} ${R + dx},${yb + dy} ${R},${yb}`} {...side} />\n        <rect x={L} y={T} width={w} height={h} {...f} />\n      </g>);\n    if (kindPose === 'cylinder') return (\n      <g>\n        <ellipse cx={x} cy={yb} rx={w / 2} ry={ry} {...f} />\n        <rect x={L} y={T} width={w} height={h} {...f} stroke=\"none\" />\n        {flat ? null : <line x1={L} y1={T} x2={L} y2={yb} stroke={EDGE} strokeWidth=\"1.5\" />}\n        {flat ? null : <line x1={R} y1={T} x2={R} y2={yb} stroke={EDGE} strokeWidth=\"1.5\" />}\n        <ellipse cx={x} cy={T} rx={w / 2} ry={ry} {...top} />\n      </g>);\n    if (kindPose === 'cylinderLying') return (\n      <g>\n        <rect x={L} y={T} width={w} height={h} {...f} />\n        {flat ? null : <rect x={L + 4} y={T + h * 0.18} width={w - 8} height={h * 0.16} fill=\"#f1d3a6\" opacity=\"0.6\" />}\n        <ellipse cx={R} cy={T + h / 2} rx={10 * s} ry={h / 2} {...top} />\n      </g>);\n    if (kindPose === 'cone') return (\n      <g>\n        <ellipse cx={x} cy={yb} rx={w / 2} ry={ry} {...f} />\n        <polygon points={`${L},${yb} ${R},${yb} ${x},${T}`} {...f} />\n        {flat ? null : <polygon points={`${x},${T} ${x + w * 0.12},${yb} ${R},${yb}`} fill={WOOD_SIDE} opacity=\"0.55\" />}\n      </g>);\n    return (\n      <g>\n        <polygon points={`${x},${T} ${x + dx},${T + dy} ${R + dx},${yb + dy} ${R},${yb}`} {...side} />\n        <polygon points={`${L},${yb} ${R},${yb} ${x},${T}`} {...f} />\n      </g>);\n  };\n\n  const pieceAt = (id) => {\n    if (drag && drag.id === id) return { x: drag.x, yb: drag.y + 20, s: 0.8 };\n    if (mode === 'build') {\n      const k = stack.indexOf(id);\n      if (k >= 0) {\n        const yb = BUILD.floor - stack.slice(0, k).reduce((a, j) => a + SIZE[pose(j)][1], 0);\n        return { x: BUILD.cx, yb, s: 1 };\n      }\n      const sp = shelfSpot(id);\n      return { x: sp.x, yb: sp.y + 30, s: 0.62 };\n    }\n    if (inTray[id] !== null) {\n      const k = trays.indexOf(inTray[id]); const r = trayRect(k);\n      const mates = pieces.filter((p) => inTray[p.id] === inTray[id]).map((p) => p.id);\n      return { x: r.x + 112 + mates.indexOf(id) * 26, yb: r.y + r.h - 12, s: 0.5 };\n    }\n    const yb = BUILD.floor - pieces.slice(0, id).reduce((a, p) => a + SIZE[pose(p.id)][1], 0);\n    return { x: BUILD.cx, yb, s: 1 };\n  };\n  const hitBox = (id, q) => {\n    const [w, h] = SIZE[pose(id)];\n    const W = Math.max(48, w * q.s + 12), H = Math.max(48, h * q.s + 12);\n    return <rect x={q.x - W / 2} y={q.yb - H + 4} width={W} height={H} fill=\"transparent\" />;\n  };\n  const drawPiece = (p) => {\n    const q = pieceAt(p.id);\n    return (\n      <g key={p.id} id={'solid-' + p.id} onPointerDown={(e) => grab(p.id, e)} onPointerUp={(e) => { e.stopPropagation(); drop(e); }} style={{ cursor: 'grab', touchAction: 'none' }}>\n        {hitBox(p.id, q)}\n        {solid(pose(p.id), q.x, q.yb, q.s, false)}\n      </g>\n    );\n  };\n\n  const targetCard = () => {\n    let yb = 196;\n    return (\n      <g id=\"picture-card\">\n        <rect x=\"20\" y=\"16\" width=\"200\" height=\"200\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n        {target.map((t, i) => {\n          const kp = t.kind === 'cylinder' && !t.standing ? 'cylinderLying' : t.kind;\n          const g = <g key={i}>{solid(kp, 120, yb, 0.62, outlineOnly)}</g>;\n          yb -= SIZE[kp][1] * 0.62;\n          return g;\n        })}\n      </g>\n    );\n  };\n\n  const order = drag ? pieces.filter((p) => p.id !== drag.id).concat(pieces.find((p) => p.id === drag.id)) : pieces;\n\n  return (\n    <Panel title=\"Block Copy\" caption={mode === 'build' ? 'Drag a block onto the floor or back to the shelf. Tap a cylinder to stand it up or lay it down.' : 'Drag each block of the toy into a tray.'}>\n      <svg ref={svgRef} viewBox=\"0 0 680 420\" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"420\" fill=\"#0f172a\" />\n        {mode === 'build' ? targetCard() : null}\n        <rect id=\"floor\" x={BUILD.x} y={BUILD.y} width={BUILD.w} height={BUILD.h} rx=\"14\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n        <rect x={BUILD.x + 10} y={BUILD.floor} width={BUILD.w - 20} height=\"8\" rx=\"3\" fill=\"#57534e\" />\n        {mode === 'build' ? (\n          <g>\n            <rect x=\"490\" y=\"16\" width=\"172\" height=\"388\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n            <text x=\"576\" y=\"42\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#cbd5e1\">shelf</text>\n          </g>\n        ) : trays.map((t, k) => { const r = trayRect(k); return (\n          <g key={t} id={'tray-' + t}>\n            <rect x={r.x} y={r.y} width={r.w} height={r.h} rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n            <text x={r.x + 12} y={r.y + 24} fontSize=\"16\" fontWeight=\"700\" fill=\"#e2e8f0\">{NAME[t]}</text>\n            <g opacity=\"0.5\">{solid(t, r.x + 44, r.y + r.h - 10, 0.36, false)}</g>\n          </g>); })}\n        {order.map(drawPiece)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "mode": "build",
+    "target": [
+     {
+      "kind": "cube"
+     },
+     {
+      "kind": "cube"
+     },
+     {
+      "kind": "cone"
+     }
+    ],
+    "shelf": [
+     "cone",
+     "cube",
+     "cylinder",
+     "cube",
+     "box",
+     "cube"
+    ]
+   },
+   "ask": "Build the tower on the card.",
+   "goal": "Two cubes stacked with the cone on top.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#solid-1",
+     "to": "#floor"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-3",
+     "to": "#floor"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-0",
+     "to": "#floor"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#solid-1",
+     "to": "#floor"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-0",
+     "to": "#floor"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-3",
+     "to": "#floor"
+    }
+   ],
+   "scene": {
+    "pictureCard": [
+     "cube",
+     "cube",
+     "cone"
+    ],
+    "builtBottomToTop": [],
+    "stillOnShelf": [
+     "cone",
+     "cube",
+     "cylinder on its side",
+     "cube",
+     "box",
+     "cube"
+    ]
+   },
+   "proofScene": {
+    "pictureCard": [
+     "cube",
+     "cube",
+     "cone"
+    ],
+    "builtBottomToTop": [
+     "cube",
+     "cube",
+     "cone"
+    ],
+    "stillOnShelf": [
+     "cylinder on its side",
+     "box",
+     "cube"
+    ]
+   },
+   "missScene": {
+    "pictureCard": [
+     "cube",
+     "cube",
+     "cone"
+    ],
+    "builtBottomToTop": [
+     "cube",
+     "cone"
+    ],
+    "stillOnShelf": [
+     "cylinder on its side",
+     "cube",
+     "box",
+     "cube"
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.3,
+    "reasons": [
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "build",
+    "target": [
+     {
+      "kind": "cube"
+     },
+     {
+      "kind": "prism"
+     }
+    ],
+    "shelf": [
+     "box",
+     "prism",
+     "cube",
+     "cone",
+     "cylinder"
+    ]
+   },
+   "ask": "Build the house on the card.",
+   "goal": "A cube with the roof prism on top.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#solid-2",
+     "to": "#floor"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-1",
+     "to": "#floor"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#solid-0",
+     "to": "#floor"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-1",
+     "to": "#floor"
+    }
+   ],
+   "scene": {
+    "pictureCard": [
+     "cube",
+     "roof prism"
+    ],
+    "builtBottomToTop": [],
+    "stillOnShelf": [
+     "box",
+     "roof prism",
+     "cube",
+     "cone",
+     "cylinder on its side"
+    ]
+   },
+   "proofScene": {
+    "pictureCard": [
+     "cube",
+     "roof prism"
+    ],
+    "builtBottomToTop": [
+     "cube",
+     "roof prism"
+    ],
+    "stillOnShelf": [
+     "box",
+     "cone",
+     "cylinder on its side"
+    ]
+   },
+   "missScene": {
+    "pictureCard": [
+     "cube",
+     "roof prism"
+    ],
+    "builtBottomToTop": [
+     "box",
+     "roof prism"
+    ],
+    "stillOnShelf": [
+     "cube",
+     "cone",
+     "cylinder on its side"
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.75,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "build",
+    "target": [
+     {
+      "kind": "box"
+     },
+     {
+      "kind": "cylinder",
+      "standing": true
+     },
+     {
+      "kind": "cone"
+     }
+    ],
+    "shelf": [
+     "cylinder",
+     "cube",
+     "cone",
+     "box",
+     "prism"
+    ]
+   },
+   "ask": "Build the rocket on the card.",
+   "goal": "The box at the bottom, the cylinder standing on its flat face, and the cone on top.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#solid-3",
+     "to": "#floor"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-0",
+     "to": "#floor"
+    },
+    {
+     "do": "click",
+     "target": "#solid-0",
+     "shot": "stood"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-2",
+     "to": "#floor"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#solid-3",
+     "to": "#floor"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-0",
+     "to": "#floor"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-2",
+     "to": "#floor"
+    }
+   ],
+   "scene": {
+    "pictureCard": [
+     "box",
+     "cylinder standing up",
+     "cone"
+    ],
+    "builtBottomToTop": [],
+    "stillOnShelf": [
+     "cylinder on its side",
+     "cube",
+     "cone",
+     "box",
+     "roof prism"
+    ]
+   },
+   "proofScene": {
+    "pictureCard": [
+     "box",
+     "cylinder standing up",
+     "cone"
+    ],
+    "builtBottomToTop": [
+     "box",
+     "cylinder standing up",
+     "cone"
+    ],
+    "stillOnShelf": [
+     "cube",
+     "roof prism"
+    ]
+   },
+   "missScene": {
+    "pictureCard": [
+     "box",
+     "cylinder standing up",
+     "cone"
+    ],
+    "builtBottomToTop": [
+     "box",
+     "cylinder on its side"
+    ],
+    "stillOnShelf": [
+     "cube",
+     "cone",
+     "roof prism"
+    ]
+   },
+   "demand": {
+    "support": "partial",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.05,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "a neighbouring rule fits the screen +1",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "apart",
+    "target": [
+     {
+      "kind": "box"
+     },
+     {
+      "kind": "cube"
+     },
+     {
+      "kind": "cylinder",
+      "standing": true
+     },
+     {
+      "kind": "cone"
+     }
+    ],
+    "trays": [
+     "cube",
+     "box",
+     "cylinder",
+     "cone"
+    ]
+   },
+   "ask": "Take the lighthouse apart. Put each block in the tray for its kind.",
+   "goal": "The box, the cube, the cylinder and the cone are each in their own tray.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#solid-3",
+     "to": "#tray-cone"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-2",
+     "to": "#tray-cylinder"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-1",
+     "to": "#tray-cube"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-0",
+     "to": "#tray-box"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#solid-3",
+     "to": "#tray-cone"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-2",
+     "to": "#tray-cylinder"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-1",
+     "to": "#tray-cube"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-0",
+     "to": "#tray-cube"
+    }
+   ],
+   "scene": {
+    "trays": [
+     "cube",
+     "box",
+     "cylinder",
+     "cone"
+    ],
+    "piecesStillInToy": 4,
+    "trayContents": [
+     {
+      "tray": "cube",
+      "pieces": 0
+     },
+     {
+      "tray": "box",
+      "pieces": 0
+     },
+     {
+      "tray": "cylinder",
+      "pieces": 0
+     },
+     {
+      "tray": "cone",
+      "pieces": 0
+     }
+    ]
+   },
+   "proofScene": {
+    "trays": [
+     "cube",
+     "box",
+     "cylinder",
+     "cone"
+    ],
+    "piecesStillInToy": 0,
+    "trayContents": [
+     {
+      "tray": "cube",
+      "pieces": 1
+     },
+     {
+      "tray": "box",
+      "pieces": 1
+     },
+     {
+      "tray": "cylinder",
+      "pieces": 1
+     },
+     {
+      "tray": "cone",
+      "pieces": 1
+     }
+    ]
+   },
+   "missScene": {
+    "trays": [
+     "cube",
+     "box",
+     "cylinder",
+     "cone"
+    ],
+    "piecesStillInToy": 0,
+    "trayContents": [
+     {
+      "tray": "cube",
+      "pieces": 2
+     },
+     {
+      "tray": "box",
+      "pieces": 0
+     },
+     {
+      "tray": "cylinder",
+      "pieces": 1
+     },
+     {
+      "tray": "cone",
+      "pieces": 1
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.75,
+    "reasons": [
+     "the task runs backwards or is newly arranged +1.3",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "build",
+    "outlineOnly": true,
+    "target": [
+     {
+      "kind": "cylinder",
+      "standing": true
+     },
+     {
+      "kind": "cone"
+     }
+    ],
+    "shelf": [
+     "cube",
+     "cone",
+     "prism",
+     "cylinder",
+     "box"
+    ]
+   },
+   "ask": "Build the tower in the outline from two blocks. Say which two solids it is.",
+   "goal": "A standing cylinder with the cone on top; the outline shows a rectangle under a triangle.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#solid-3",
+     "to": "#floor"
+    },
+    {
+     "do": "click",
+     "target": "#solid-3"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-1",
+     "to": "#floor"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#solid-0",
+     "to": "#floor"
+    },
+    {
+     "do": "drag",
+     "target": "#solid-2",
+     "to": "#floor"
+    }
+   ],
+   "scene": {
+    "pictureCard": "a dark outline of a building, no faces drawn",
+    "builtBottomToTop": [],
+    "stillOnShelf": [
+     "cube",
+     "cone",
+     "roof prism",
+     "cylinder on its side",
+     "box"
+    ]
+   },
+   "proofScene": {
+    "pictureCard": "a dark outline of a building, no faces drawn",
+    "builtBottomToTop": [
+     "cylinder standing up",
+     "cone"
+    ],
+    "stillOnShelf": [
+     "cube",
+     "roof prism",
+     "box"
+    ]
+   },
+   "missScene": {
+    "pictureCard": "a dark outline of a building, no faces drawn",
+    "builtBottomToTop": [
+     "cube",
+     "roof prism"
+    ],
+    "stillOnShelf": [
+     "cone",
+     "cylinder on its side",
+     "box"
+    ]
+   },
+   "spoken": {
+    "answer": "cylinder and cone",
+    "misrules": [
+     {
+      "says": "rectangle and triangle",
+      "because": "named the flat shapes of the outline, not the solids"
+     }
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.1,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  }
+ ]
+}

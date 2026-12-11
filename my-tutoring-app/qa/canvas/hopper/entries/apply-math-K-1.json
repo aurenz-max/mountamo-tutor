@@ -88,7 +88,7 @@
  },
  {
   "id": "moving-day",
-  "covers": ["math-k:MD4"],
+  "covers": ["math-k:MD4", "math-g1:C02"],
   "title": "Moving Day",
   "lane": "curriculum",
   "bloom": "apply",
@@ -146,6 +146,7 @@
  },
  {
   "id": "clock-shop",
+  "covers": ["math-g1:C05"],
   "title": "Clock Shop",
   "lane": "curriculum",
   "bloom": "apply",
@@ -174,6 +175,7 @@
  },
  {
   "id": "apple-scales",
+  "covers": ["math-g1:OPS001-11-c", "math-g1:OPS001-09-a"],
   "title": "Apple Scales",
   "lane": "curriculum",
   "bloom": "apply",
@@ -202,6 +204,7 @@
  },
  {
   "id": "parcel-tower",
+  "covers": ["math-g1:B08"],
   "title": "Parcel Tower",
   "lane": "curriculum",
   "bloom": "apply",

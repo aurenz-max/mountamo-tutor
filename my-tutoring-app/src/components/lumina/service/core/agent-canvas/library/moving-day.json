@@ -1,0 +1,1117 @@
+{
+ "id": "moving-day",
+ "title": "Moving Day",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "measure",
+   "place"
+  ],
+  "mechanism": "compare lengths by measuring both",
+  "summary": "The learner lays cubes along furniture standing or lying in the hall and along gaps in a new room, then moves in only the pieces that fit, adds two lengths to fill one gap, and compares a gap given in cubes with furniture measured in long blocks worth two cubes."
+ },
+ "practice": {
+  "bloom": "apply",
+  "knows": "Measuring a length by laying same-sized units end to end with no gaps, and comparing two lengths."
+ },
+ "request": {
+  "topic": "Measuring and comparing lengths",
+  "grade": "grade 1",
+  "objective": "Compare two lengths that cannot be put side by side by measuring both with the same unit, laid end to end with no gaps."
+ },
+ "source": "function Display({ params, lumina }) {\r\n  // Gaps along the back wall of the new room; furniture in the hall. Tap a measuring lane to lay a unit end to end.\r\n  // Drag a piece into a gap to move it there, or back out to the hall. With `split`, the room and the hall are two\r\n  // places the child walks between, so a gap and a piece are never on screen together: the units laid along the gap\r\n  // (shown small on the gap's door tile in the hall) are the only way to compare them.\r\n  const gaps = params?.gaps ?? [{ len: 6 }];\r\n  const pieces = params?.pieces ?? [{ name: 'bench', emoji: '🪑', len: 5, standing: false }, { name: 'sofa', emoji: '🛋️', len: 7, standing: false }];\r\n  const unit = params?.unit ?? 1; // 1: a cube; 2: a long block worth 2 cubes\r\n  const exact = params?.exact ?? false;\r\n  const split = params?.split ?? false;\r\n\r\n  const U = 22;\r\n  const maxLen = Math.max(...gaps.map((g) => g.len), ...pieces.map((p) => p.len));\r\n  const capOf = Math.ceil((maxLen + 2) / unit);\r\n\r\n  const [laid, setLaid] = useState(() => (params?.gapsMeasured ? Object.fromEntries(gaps.map((g, j) => ['gap-' + j, Math.ceil(g.len / unit)])) : {}));\r\n  const [where, setWhere] = useState(() => pieces.map(() => null));\r\n  const [held, setHeld] = useState(null);\r\n  const [place, setPlace] = useState('room');\r\n  const showRoom = !split || place === 'room';\r\n  const showHall = !split || place === 'hall';\r\n  const svgRef = useRef(null);\r\n\r\n  const unitWord = unit === 2 ? 'long blocks' : 'cubes';\r\n  const count = (key) => laid[key] ?? 0;\r\n\r\n  useEffect(() => {\r\n    const load = gaps.map((g, j) => pieces.reduce((s, p, i) => (where[i] === j ? s + p.len : s), 0));\r\n    const within = load.every((l, j) => l <= gaps[j].len);\r\n    const full = exact\r\n      ? load.every((l, j) => l === gaps[j].len)\r\n      : pieces.every((p, i) => where[i] !== null || gaps.every((g, j) => p.len > g.len - load[j]));\r\n    lumina.goal(within && full && where.some((w) => w !== null));\r\n    lumina.scene({\r\n      ...(split ? { childIsIn: place === 'room' ? 'the new room (the hall furniture is out of sight)' : 'the hall (the gaps are out of sight; each gap door shows the units laid along it)' } : {}),\r\n      measuringWith: unitWord,\r\n      gaps: gaps.map((g, j) => ({\r\n        gap: j + 1,\r\n        ...(g.card ? { cardSays: g.len + ' cubes long' } : { laidAlongIt: count('gap-' + j) + ' ' + unitWord }),\r\n        holds: pieces.filter((_, i) => where[i] === j).map((p) => p.name),\r\n      })),\r\n      hall: pieces.map((p, i) => ({ piece: p.name, stands: p.standing ? 'on its end' : 'lying down', laidAlongIt: count('piece-' + i) + ' ' + unitWord, movedToGap: where[i] === null ? 'not moved' : where[i] + 1 })),\r\n    });\r\n  }, [laid, where, place]);\r\n\r\n  const tapLane = (key, e) => { e.stopPropagation(); setLaid((l) => ({ ...l, [key]: Math.min(capOf, (l[key] ?? 0) + 1) })); };\r\n\r\n  // Layout. Back wall on top with gaps between wall cupboards; the hall below.\r\n  const WALL_Y = 54, GAP_H = 52;\r\n  const gapBoxes = [];\r\n  {\r\n    const widths = gaps.map((g) => (g.card ? 70 : g.len * U));\r\n    const total = widths.reduce((a, b) => a + b, 0);\r\n    const block = Math.max(24, Math.min(70, (640 - total) / (gaps.length + 1)));\r\n    let x = 20 + (640 - total - block * (gaps.length + 1)) / 2 + block;\r\n    widths.forEach((w, j) => { gapBoxes.push({ x, y: WALL_Y, w, h: GAP_H }); x += w + block; });\r\n  }\r\n  const tileBoxes = gaps.map((g, j) => ({ x: 36 + j * 150, y: 50, w: 132, h: 94 }));\r\n  const dropBoxes = split && place === 'hall' ? tileBoxes : gapBoxes;\r\n  const FLOOR = 372;\r\n  const pieceBoxes = [];\r\n  {\r\n    const sizes = pieces.map((p) => (p.standing ? { w: 44, h: p.len * U, lane: 30 } : { w: p.len * U, h: 40, lane: 2 * U }));\r\n    const total = sizes.reduce((a, s) => a + s.w + s.lane, 0);\r\n    const gapX = Math.min(48, (640 - total) / (pieces.length + 1));\r\n    let x = 20 + (640 - total - gapX * (pieces.length - 1)) / 2;\r\n    sizes.forEach((s, i) => {\r\n      const y = pieces[i].standing ? FLOOR - s.h : FLOOR - 70;\r\n      pieceBoxes.push({ x, y, w: s.w, h: s.h, standing: pieces[i].standing });\r\n      x += s.w + s.lane + gapX;\r\n    });\r\n  }\r\n\r\n  const grab = (i, e) => {\r\n    e.stopPropagation();\r\n    e.currentTarget.setPointerCapture(e.pointerId);\r\n    const p = svgPoint(svgRef.current, e);\r\n    setHeld({ i, x: p.x, y: p.y });\r\n  };\r\n  const move = (e) => { if (held) { const p = svgPoint(svgRef.current, e); setHeld({ ...held, x: p.x, y: p.y }); } };\r\n  const drop = (e) => {\r\n    if (!held) return;\r\n    const p = svgPoint(svgRef.current, e);\r\n    const j = dropBoxes.findIndex((b) => p.x > b.x - 20 && p.x < b.x + b.w + 20 && p.y > b.y - 30 && p.y < b.y + b.h + 40);\r\n    setWhere((w) => w.map((v, i) => (i === held.i ? (j >= 0 ? j : null) : v)));\r\n    setHeld(null);\r\n  };\r\n\r\n  // A measuring lane: a dashed track as long as the thing beside it, with the units the child laid packed end to end\r\n  // from its start. Units may run past its end, as a ruler laid too far would.\r\n  const lane = (key, x, y, vertical, units) => {\r\n    const n = count(key);\r\n    const len = units * U;\r\n    return (\r\n      <g key={key}>\r\n        <rect x={x} y={vertical ? y - len : y} width={vertical ? 26 : len} height={vertical ? len : 26} rx=\"4\" fill=\"#0b1222\" stroke=\"#334155\" strokeDasharray=\"5 5\" pointerEvents=\"none\" />\r\n        <rect id={'lane-' + key} x={x} y={vertical ? y - len : y} width={vertical ? 44 : len} height={vertical ? len : 44} fill=\"transparent\" onClick={(e) => tapLane(key, e)} style={{ cursor: 'pointer' }} />\r\n        {Array.from({ length: n }, (_, k) => {\r\n          const a = k * unit * U, b = unit * U - 2;\r\n          return (\r\n            <rect key={k} x={vertical ? x + 2 : x + a + 1} y={vertical ? y - a - b - 1 : y + 2} width={vertical ? 22 : b} height={vertical ? b : 22} rx=\"3\"\r\n              fill={unit === 2 ? '#f97316' : '#fbbf24'} stroke=\"#78350f\" strokeWidth=\"1.5\" pointerEvents=\"none\" />\r\n          );\r\n        })}\r\n        {n < capOf ? (() => {\r\n          const a = n * unit * U, b = unit * U;\r\n          return <rect id={'next-' + key} x={vertical ? x : x + a + b / 2 - 22} y={vertical ? y - a - b / 2 - 22 : y} width=\"44\" height=\"44\" fill=\"transparent\" onClick={(e) => tapLane(key, e)} style={{ cursor: 'pointer' }} />;\r\n        })() : null}\r\n      </g>\r\n    );\r\n  };\r\n\r\n  const chipFor = (i, x, y) => (\r\n    <g key={'chip' + i} id={'chip-' + i} onPointerDown={(e) => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none' }}>\r\n      <rect x={x - 22} y={y - 22} width=\"44\" height=\"44\" rx=\"10\" fill=\"#334155\" stroke=\"#94a3b8\" />\r\n      <text x={x} y={y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"28\">{pieces[i].emoji}</text>\r\n    </g>\r\n  );\r\n  const button = (id, x, y, w, label, go) => (\r\n    <g id={id} onClick={(e) => { e.stopPropagation(); setPlace(go); }} style={{ cursor: 'pointer' }}>\r\n      <rect x={x} y={y} width={w} height=\"52\" rx=\"12\" fill=\"#334155\" stroke=\"#94a3b8\" strokeWidth=\"1.5\" />\r\n      <text x={x + w / 2} y={y + 27} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#e2e8f0\">{label}</text>\r\n    </g>\r\n  );\r\n\r\n  return (\r\n    <Panel title=\"Moving Day\" caption={'Tap a dashed lane to lay ' + unitWord + ' along it. Drag furniture into a gap.'}>\r\n      <svg ref={svgRef} viewBox=\"0 0 680 400\" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n        <rect width=\"680\" height=\"400\" fill=\"#0f172a\" />\r\n        <rect x=\"12\" y=\"20\" width=\"656\" height=\"132\" rx=\"10\" fill=\"#1e293b\" stroke=\"#334155\" />\r\n        <text x=\"24\" y=\"42\" fontSize=\"15\" fill=\"#cbd5e1\">{showRoom ? '🏠 new room, back wall' : '🚪 doors to the gaps'}</text>\r\n        {!showRoom ? tileBoxes.map((b, j) => {\r\n          const inGap = pieces.map((_, i) => i).filter((i) => where[i] === j && !(held && held.i === i));\r\n          const n = count('gap-' + j);\r\n          return (\r\n            <g key={'t' + j}>\r\n              <rect id={'gap-' + j} x={b.x} y={b.y} width={b.w} height={b.h} rx=\"6\" fill=\"#a16207\" stroke=\"#451a03\" strokeWidth=\"2\" />\r\n              <text x={b.x + 10} y={b.y + 20} fontSize=\"14\" fontWeight=\"700\" fill=\"#fef3c7\">gap {j + 1}</text>\r\n              {Array.from({ length: n }, (_, k) => <rect key={k} x={b.x + 10 + (k % 10) * 11} y={b.y + 28 + Math.floor(k / 10) * 11} width=\"9\" height=\"9\" rx=\"1.5\" fill={unit === 2 ? '#f97316' : '#fbbf24'} stroke=\"#78350f\" />)}\r\n              {inGap.map((i, k) => chipFor(i, b.x + 32 + k * 48, b.y + b.h - 26))}\r\n            </g>\r\n          );\r\n        }) : null}\r\n        {split && !showRoom ? button('go-room', 520, 84, 132, '🏠 room', 'room') : null}\r\n        {showRoom && gapBoxes.map((b, j) => {\r\n          const g = gaps[j];\r\n          const inGap = pieces.map((_, i) => i).filter((i) => where[i] === j && !(held && held.i === i));\r\n          return (\r\n            <g key={'g' + j}>\r\n              {g.card\r\n                ? <rect id={'gap-' + j} x={b.x} y={b.y - 4} width={b.w} height={b.h + 8} rx=\"4\" fill=\"#a16207\" stroke=\"#451a03\" strokeWidth=\"2\" />\r\n                : <rect id={'gap-' + j} x={b.x} y={b.y} width={b.w} height={b.h} fill=\"#0f172a\" stroke=\"#64748b\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />}\r\n              {g.card ? <circle cx={b.x + b.w - 12} cy={b.y + b.h / 2} r=\"4\" fill=\"#fde68a\" /> : null}\r\n              {g.card ? (\r\n                <text x={b.x + b.w / 2} y={b.y + b.h + 24} textAnchor=\"middle\" fontSize=\"16\" fontWeight=\"700\" fill=\"#fde68a\">🚪 gap behind a door: {g.len} cubes long</text>\r\n              ) : null}\r\n              {inGap.map((i, k) => chipFor(i, b.x + 28 + k * 52, b.y + b.h / 2))}\r\n              {!g.card ? lane('gap-' + j, b.x, b.y + b.h + 8, false, g.len) : null}\r\n            </g>\r\n          );\r\n        })}\r\n        <rect x=\"12\" y={FLOOR} width=\"656\" height=\"10\" rx=\"3\" fill=\"#78350f\" />\r\n        <text x=\"24\" y=\"196\" fontSize=\"15\" fill=\"#cbd5e1\">🚚 hall</text>\r\n        {split && !showHall ? button('go-hall', 240, 250, 200, '🚪 go to the hall', 'hall') : null}\r\n        {unit === 2 ? (\r\n          <g>\r\n            <rect x=\"430\" y=\"182\" width={2 * U - 2} height=\"22\" rx=\"3\" fill=\"#f97316\" stroke=\"#78350f\" strokeWidth=\"1.5\" />\r\n            <text x={482} y=\"198\" fontSize=\"15\" fill=\"#cbd5e1\">is as long as</text>\r\n            <rect x={592} y=\"182\" width={U - 2} height=\"22\" rx=\"3\" fill=\"#fbbf24\" stroke=\"#78350f\" strokeWidth=\"1.5\" />\r\n            <rect x={592 + U} y=\"182\" width={U - 2} height=\"22\" rx=\"3\" fill=\"#fbbf24\" stroke=\"#78350f\" strokeWidth=\"1.5\" />\r\n          </g>\r\n        ) : null}\r\n        {pieceBoxes.map((b, i) => {\r\n          const p = pieces[i];\r\n          if (!showHall || where[i] !== null || (held && held.i === i)) return null;\r\n          return (\r\n            <g key={'p' + i}>\r\n              <g id={'piece-' + i} onPointerDown={(e) => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none' }}>\r\n                <rect x={b.x} y={b.y - 4} width={b.w} height={b.h + 8} fill=\"transparent\" />\r\n                <rect x={b.x} y={b.y} width={b.w} height={b.h} rx=\"6\" fill=\"#92400e\" stroke=\"#451a03\" strokeWidth=\"2\" />\r\n                <rect x={b.x + 3} y={b.y + 3} width={b.w - 6} height=\"6\" rx=\"3\" fill=\"#b45309\" />\r\n                <text x={b.x + b.w / 2} y={b.y + Math.min(b.h / 2, 26) + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\">{p.emoji}</text>\r\n              </g>\r\n              {b.standing ? lane('piece-' + i, b.x + b.w + 4, FLOOR - 2, true, p.len) : lane('piece-' + i, b.x, b.y + b.h + 2, false, p.len)}\r\n            </g>\r\n          );\r\n        })}\r\n        {held ? chipFor(held.i, held.x, held.y) : null}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "gaps": [
+     {
+      "len": 6
+     }
+    ],
+    "pieces": [
+     {
+      "name": "TV stand",
+      "emoji": "📺",
+      "len": 5,
+      "standing": false
+     },
+     {
+      "name": "sofa",
+      "emoji": "🛋️",
+      "len": 7,
+      "standing": false
+     }
+    ]
+   },
+   "ask": "Move in the furniture that fits in the gap.",
+   "goal": "The TV stand (5 cubes) is in the 6-cube gap; the sofa (7) stays in the hall.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#piece-0",
+     "to": "#gap-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#piece-1",
+     "to": "#gap-0"
+    }
+   ],
+   "scene": {
+    "measuringWith": "cubes",
+    "gaps": [
+     {
+      "gap": 1,
+      "laidAlongIt": "0 cubes",
+      "holds": []
+     }
+    ],
+    "hall": [
+     {
+      "piece": "TV stand",
+      "stands": "lying down",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     },
+     {
+      "piece": "sofa",
+      "stands": "lying down",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     }
+    ]
+   },
+   "proofScene": {
+    "measuringWith": "cubes",
+    "gaps": [
+     {
+      "gap": 1,
+      "laidAlongIt": "0 cubes",
+      "holds": [
+       "TV stand"
+      ]
+     }
+    ],
+    "hall": [
+     {
+      "piece": "TV stand",
+      "stands": "lying down",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": 1
+     },
+     {
+      "piece": "sofa",
+      "stands": "lying down",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     }
+    ]
+   },
+   "missScene": {
+    "measuringWith": "cubes",
+    "gaps": [
+     {
+      "gap": 1,
+      "laidAlongIt": "0 cubes",
+      "holds": [
+       "sofa"
+      ]
+     }
+    ],
+    "hall": [
+     {
+      "piece": "TV stand",
+      "stands": "lying down",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     },
+     {
+      "piece": "sofa",
+      "stands": "lying down",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": 1
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0,
+    "reasons": []
+   }
+  },
+  {
+   "params": {
+    "gaps": [
+     {
+      "len": 6
+     }
+    ],
+    "exact": true,
+    "split": true,
+    "pieces": [
+     {
+      "name": "mirror",
+      "emoji": "🪞",
+      "len": 5,
+      "standing": true
+     },
+     {
+      "name": "ladder",
+      "emoji": "🪜",
+      "len": 6,
+      "standing": true
+     },
+     {
+      "name": "sofa",
+      "emoji": "🛋️",
+      "len": 7,
+      "standing": false
+     }
+    ]
+   },
+   "ask": "Which piece fills the gap exactly? Move it in.",
+   "goal": "The ladder (6 cubes, standing up) is in the 6-cube gap. The mirror (5) is shorter, the sofa (7) longer.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#next-gap-0"
+    },
+    {
+     "do": "click",
+     "target": "#next-gap-0"
+    },
+    {
+     "do": "click",
+     "target": "#next-gap-0"
+    },
+    {
+     "do": "click",
+     "target": "#next-gap-0"
+    },
+    {
+     "do": "click",
+     "target": "#next-gap-0"
+    },
+    {
+     "do": "click",
+     "target": "#next-gap-0"
+    },
+    {
+     "do": "click",
+     "target": "#go-hall",
+     "shot": "room-measured"
+    },
+    {
+     "do": "click",
+     "target": "#next-piece-1"
+    },
+    {
+     "do": "click",
+     "target": "#next-piece-1"
+    },
+    {
+     "do": "click",
+     "target": "#next-piece-1"
+    },
+    {
+     "do": "click",
+     "target": "#next-piece-1"
+    },
+    {
+     "do": "click",
+     "target": "#next-piece-1"
+    },
+    {
+     "do": "click",
+     "target": "#next-piece-1",
+     "shot": "measured"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-1",
+     "to": "#gap-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#go-hall"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-0",
+     "to": "#gap-0"
+    }
+   ],
+   "scene": {
+    "childIsIn": "the new room (the hall furniture is out of sight)",
+    "measuringWith": "cubes",
+    "gaps": [
+     {
+      "gap": 1,
+      "laidAlongIt": "0 cubes",
+      "holds": []
+     }
+    ],
+    "hall": [
+     {
+      "piece": "mirror",
+      "stands": "on its end",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     },
+     {
+      "piece": "ladder",
+      "stands": "on its end",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     },
+     {
+      "piece": "sofa",
+      "stands": "lying down",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     }
+    ]
+   },
+   "proofScene": {
+    "childIsIn": "the hall (the gaps are out of sight; each gap door shows the units laid along it)",
+    "measuringWith": "cubes",
+    "gaps": [
+     {
+      "gap": 1,
+      "laidAlongIt": "6 cubes",
+      "holds": [
+       "ladder"
+      ]
+     }
+    ],
+    "hall": [
+     {
+      "piece": "mirror",
+      "stands": "on its end",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     },
+     {
+      "piece": "ladder",
+      "stands": "on its end",
+      "laidAlongIt": "6 cubes",
+      "movedToGap": 1
+     },
+     {
+      "piece": "sofa",
+      "stands": "lying down",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     }
+    ]
+   },
+   "missScene": {
+    "childIsIn": "the hall (the gaps are out of sight; each gap door shows the units laid along it)",
+    "measuringWith": "cubes",
+    "gaps": [
+     {
+      "gap": 1,
+      "laidAlongIt": "0 cubes",
+      "holds": [
+       "mirror"
+      ]
+     }
+    ],
+    "hall": [
+     {
+      "piece": "mirror",
+      "stands": "on its end",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": 1
+     },
+     {
+      "piece": "ladder",
+      "stands": "on its end",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     },
+     {
+      "piece": "sofa",
+      "stands": "lying down",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     }
+    ]
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.1,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "14 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "gaps": [
+     {
+      "len": 9
+     }
+    ],
+    "exact": true,
+    "split": true,
+    "pieces": [
+     {
+      "name": "stool",
+      "emoji": "🪑",
+      "len": 3,
+      "standing": false
+     },
+     {
+      "name": "mirror",
+      "emoji": "🪞",
+      "len": 5,
+      "standing": true
+     },
+     {
+      "name": "ladder",
+      "emoji": "🪜",
+      "len": 6,
+      "standing": true
+     }
+    ]
+   },
+   "ask": "Pick two pieces that together are as long as the gap. Move them in.",
+   "goal": "The stool (3) and the ladder (6) are in the 9-cube gap: 3 and 6 make 9. The two shortest, 3 and 5, make 8.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#go-hall"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-0",
+     "to": "#gap-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-2",
+     "to": "#gap-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#go-hall"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-0",
+     "to": "#gap-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-1",
+     "to": "#gap-0"
+    }
+   ],
+   "scene": {
+    "childIsIn": "the new room (the hall furniture is out of sight)",
+    "measuringWith": "cubes",
+    "gaps": [
+     {
+      "gap": 1,
+      "laidAlongIt": "0 cubes",
+      "holds": []
+     }
+    ],
+    "hall": [
+     {
+      "piece": "stool",
+      "stands": "lying down",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     },
+     {
+      "piece": "mirror",
+      "stands": "on its end",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     },
+     {
+      "piece": "ladder",
+      "stands": "on its end",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     }
+    ]
+   },
+   "proofScene": {
+    "childIsIn": "the hall (the gaps are out of sight; each gap door shows the units laid along it)",
+    "measuringWith": "cubes",
+    "gaps": [
+     {
+      "gap": 1,
+      "laidAlongIt": "0 cubes",
+      "holds": [
+       "stool",
+       "ladder"
+      ]
+     }
+    ],
+    "hall": [
+     {
+      "piece": "stool",
+      "stands": "lying down",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": 1
+     },
+     {
+      "piece": "mirror",
+      "stands": "on its end",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     },
+     {
+      "piece": "ladder",
+      "stands": "on its end",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": 1
+     }
+    ]
+   },
+   "missScene": {
+    "childIsIn": "the hall (the gaps are out of sight; each gap door shows the units laid along it)",
+    "measuringWith": "cubes",
+    "gaps": [
+     {
+      "gap": 1,
+      "laidAlongIt": "0 cubes",
+      "holds": [
+       "stool",
+       "mirror"
+      ]
+     }
+    ],
+    "hall": [
+     {
+      "piece": "stool",
+      "stands": "lying down",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": 1
+     },
+     {
+      "piece": "mirror",
+      "stands": "on its end",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": 1
+     },
+     {
+      "piece": "ladder",
+      "stands": "on its end",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     }
+    ]
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.5,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "unit": 2,
+    "exact": true,
+    "gaps": [
+     {
+      "len": 6,
+      "card": true
+     }
+    ],
+    "pieces": [
+     {
+      "name": "box",
+      "emoji": "📦",
+      "len": 4,
+      "standing": false
+     },
+     {
+      "name": "cabinet",
+      "emoji": "🗄️",
+      "len": 6,
+      "standing": false
+     },
+     {
+      "name": "bed",
+      "emoji": "🛏️",
+      "len": 8,
+      "standing": false
+     }
+    ]
+   },
+   "ask": "The gap is behind a door. Measure with long blocks. Move in the piece that fills it exactly.",
+   "goal": "The cabinet (3 long blocks, 6 cubes) is behind the door in the 6-cube gap. The bed is 4 long blocks, the count nearest 6.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#next-piece-2"
+    },
+    {
+     "do": "click",
+     "target": "#next-piece-2"
+    },
+    {
+     "do": "click",
+     "target": "#next-piece-2"
+    },
+    {
+     "do": "click",
+     "target": "#next-piece-2",
+     "shot": "measured"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-1",
+     "to": "#gap-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#piece-2",
+     "to": "#gap-0"
+    }
+   ],
+   "scene": {
+    "measuringWith": "long blocks",
+    "gaps": [
+     {
+      "gap": 1,
+      "cardSays": "6 cubes long",
+      "holds": []
+     }
+    ],
+    "hall": [
+     {
+      "piece": "box",
+      "stands": "lying down",
+      "laidAlongIt": "0 long blocks",
+      "movedToGap": "not moved"
+     },
+     {
+      "piece": "cabinet",
+      "stands": "lying down",
+      "laidAlongIt": "0 long blocks",
+      "movedToGap": "not moved"
+     },
+     {
+      "piece": "bed",
+      "stands": "lying down",
+      "laidAlongIt": "0 long blocks",
+      "movedToGap": "not moved"
+     }
+    ]
+   },
+   "proofScene": {
+    "measuringWith": "long blocks",
+    "gaps": [
+     {
+      "gap": 1,
+      "cardSays": "6 cubes long",
+      "holds": [
+       "cabinet"
+      ]
+     }
+    ],
+    "hall": [
+     {
+      "piece": "box",
+      "stands": "lying down",
+      "laidAlongIt": "0 long blocks",
+      "movedToGap": "not moved"
+     },
+     {
+      "piece": "cabinet",
+      "stands": "lying down",
+      "laidAlongIt": "0 long blocks",
+      "movedToGap": 1
+     },
+     {
+      "piece": "bed",
+      "stands": "lying down",
+      "laidAlongIt": "4 long blocks",
+      "movedToGap": "not moved"
+     }
+    ]
+   },
+   "missScene": {
+    "measuringWith": "long blocks",
+    "gaps": [
+     {
+      "gap": 1,
+      "cardSays": "6 cubes long",
+      "holds": [
+       "bed"
+      ]
+     }
+    ],
+    "hall": [
+     {
+      "piece": "box",
+      "stands": "lying down",
+      "laidAlongIt": "0 long blocks",
+      "movedToGap": "not moved"
+     },
+     {
+      "piece": "cabinet",
+      "stands": "lying down",
+      "laidAlongIt": "0 long blocks",
+      "movedToGap": "not moved"
+     },
+     {
+      "piece": "bed",
+      "stands": "lying down",
+      "laidAlongIt": "0 long blocks",
+      "movedToGap": 1
+     }
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.8,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1",
+     "5 actions to build the answer +0.6"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner compares the number of long blocks with the number of cubes on the card",
+     "says": "Now you can measure with cubes, the same unit as the card.",
+     "params": {
+      "unit": 1,
+      "exact": true,
+      "gaps": [
+       {
+        "len": 6,
+        "card": true
+       }
+      ],
+      "pieces": [
+       {
+        "name": "box",
+        "emoji": "📦",
+        "len": 4,
+        "standing": false
+       },
+       {
+        "name": "cabinet",
+        "emoji": "🗄️",
+        "len": 6,
+        "standing": false
+       },
+       {
+        "name": "bed",
+        "emoji": "🛏️",
+        "len": 8,
+        "standing": false
+       }
+      ]
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#next-piece-2"
+      },
+      {
+       "do": "click",
+       "target": "#next-piece-2"
+      },
+      {
+       "do": "click",
+       "target": "#next-piece-2"
+      },
+      {
+       "do": "click",
+       "target": "#next-piece-2",
+       "shot": "measured"
+      },
+      {
+       "do": "drag",
+       "target": "#piece-1",
+       "to": "#gap-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#piece-2",
+       "to": "#gap-0"
+      }
+     ],
+     "scene": {
+      "measuringWith": "cubes",
+      "gaps": [
+       {
+        "gap": 1,
+        "cardSays": "6 cubes long",
+        "holds": []
+       }
+      ],
+      "hall": [
+       {
+        "piece": "box",
+        "stands": "lying down",
+        "laidAlongIt": "0 cubes",
+        "movedToGap": "not moved"
+       },
+       {
+        "piece": "cabinet",
+        "stands": "lying down",
+        "laidAlongIt": "0 cubes",
+        "movedToGap": "not moved"
+       },
+       {
+        "piece": "bed",
+        "stands": "lying down",
+        "laidAlongIt": "0 cubes",
+        "movedToGap": "not moved"
+       }
+      ]
+     },
+     "proofScene": {
+      "measuringWith": "cubes",
+      "gaps": [
+       {
+        "gap": 1,
+        "cardSays": "6 cubes long",
+        "holds": [
+         "cabinet"
+        ]
+       }
+      ],
+      "hall": [
+       {
+        "piece": "box",
+        "stands": "lying down",
+        "laidAlongIt": "0 cubes",
+        "movedToGap": "not moved"
+       },
+       {
+        "piece": "cabinet",
+        "stands": "lying down",
+        "laidAlongIt": "0 cubes",
+        "movedToGap": 1
+       },
+       {
+        "piece": "bed",
+        "stands": "lying down",
+        "laidAlongIt": "4 cubes",
+        "movedToGap": "not moved"
+       }
+      ]
+     },
+     "missScene": {
+      "measuringWith": "cubes",
+      "gaps": [
+       {
+        "gap": 1,
+        "cardSays": "6 cubes long",
+        "holds": [
+         "bed"
+        ]
+       }
+      ],
+      "hall": [
+       {
+        "piece": "box",
+        "stands": "lying down",
+        "laidAlongIt": "0 cubes",
+        "movedToGap": "not moved"
+       },
+       {
+        "piece": "cabinet",
+        "stands": "lying down",
+        "laidAlongIt": "0 cubes",
+        "movedToGap": "not moved"
+       },
+       {
+        "piece": "bed",
+        "stands": "lying down",
+        "laidAlongIt": "0 cubes",
+        "movedToGap": 1
+       }
+      ]
+     },
+     "difficulty": {
+      "band": "hard",
+      "score": 2.8,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "a neighbouring rule fits the screen +1",
+       "5 actions to build the answer +0.6"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "gaps": [
+     {
+      "len": 5
+     },
+     {
+      "len": 7
+     },
+     {
+      "len": 4
+     }
+    ],
+    "exact": true,
+    "pieces": [
+     {
+      "name": "mirror",
+      "emoji": "🪞",
+      "len": 4,
+      "standing": true
+     },
+     {
+      "name": "sofa",
+      "emoji": "🛋️",
+      "len": 7,
+      "standing": false
+     },
+     {
+      "name": "ladder",
+      "emoji": "🪜",
+      "len": 5,
+      "standing": true
+     }
+    ],
+    "gapsMeasured": true,
+    "split": true
+   },
+   "ask": "The gaps are measured. Put each piece in the gap that is just its length.",
+   "goal": "Cubes already lie along the three gaps (5, 7, 4). The ladder (5) in the first gap, the sofa (7) in the middle, the mirror (4) in the last.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#go-hall"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-0",
+     "to": "#gap-2"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-1",
+     "to": "#gap-1"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-2",
+     "to": "#gap-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#go-hall"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-2",
+     "to": "#gap-2"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-0",
+     "to": "#gap-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-1",
+     "to": "#gap-1"
+    }
+   ],
+   "scene": {
+    "childIsIn": "the new room (the hall furniture is out of sight)",
+    "measuringWith": "cubes",
+    "gaps": [
+     {
+      "gap": 1,
+      "laidAlongIt": "5 cubes",
+      "holds": []
+     },
+     {
+      "gap": 2,
+      "laidAlongIt": "7 cubes",
+      "holds": []
+     },
+     {
+      "gap": 3,
+      "laidAlongIt": "4 cubes",
+      "holds": []
+     }
+    ],
+    "hall": [
+     {
+      "piece": "mirror",
+      "stands": "on its end",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     },
+     {
+      "piece": "sofa",
+      "stands": "lying down",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     },
+     {
+      "piece": "ladder",
+      "stands": "on its end",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": "not moved"
+     }
+    ]
+   },
+   "proofScene": {
+    "childIsIn": "the hall (the gaps are out of sight; each gap door shows the units laid along it)",
+    "measuringWith": "cubes",
+    "gaps": [
+     {
+      "gap": 1,
+      "laidAlongIt": "5 cubes",
+      "holds": [
+       "ladder"
+      ]
+     },
+     {
+      "gap": 2,
+      "laidAlongIt": "7 cubes",
+      "holds": [
+       "sofa"
+      ]
+     },
+     {
+      "gap": 3,
+      "laidAlongIt": "4 cubes",
+      "holds": [
+       "mirror"
+      ]
+     }
+    ],
+    "hall": [
+     {
+      "piece": "mirror",
+      "stands": "on its end",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": 3
+     },
+     {
+      "piece": "sofa",
+      "stands": "lying down",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": 2
+     },
+     {
+      "piece": "ladder",
+      "stands": "on its end",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": 1
+     }
+    ]
+   },
+   "missScene": {
+    "childIsIn": "the hall (the gaps are out of sight; each gap door shows the units laid along it)",
+    "measuringWith": "cubes",
+    "gaps": [
+     {
+      "gap": 1,
+      "laidAlongIt": "5 cubes",
+      "holds": [
+       "mirror"
+      ]
+     },
+     {
+      "gap": 2,
+      "laidAlongIt": "7 cubes",
+      "holds": [
+       "sofa"
+      ]
+     },
+     {
+      "gap": 3,
+      "laidAlongIt": "4 cubes",
+      "holds": [
+       "ladder"
+      ]
+     }
+    ],
+    "hall": [
+     {
+      "piece": "mirror",
+      "stands": "on its end",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": 1
+     },
+     {
+      "piece": "sofa",
+      "stands": "lying down",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": 2
+     },
+     {
+      "piece": "ladder",
+      "stands": "on its end",
+      "laidAlongIt": "0 cubes",
+      "movedToGap": 3
+     }
+    ]
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.65,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,407 @@
+{
+  "id": "bus-stops",
+  "title": "Bus Route",
+  "request": {
+    "topic": "Story problems with the start unknown",
+    "grade": "grade 1",
+    "objective": "Solve adding and taking-away story problems with the start unknown by working back from the end, across one or more changes."
+  },
+  "program": "program.tsx",
+  "practice": {
+    "bloom": "apply",
+    "knows": "Adding to and taking from within 20, and that taking away undoes adding."
+  },
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "predict"
+    ],
+    "mechanism": "work back from the end: start unknown",
+    "summary": "The learner loads riders on a bus at the depot so that, after people get on and off at the stops, it reaches the station with the number on the sign or with every seat full, working back from the end to find the start."
+  },
+  "polish": [
+    "Written by Claude Code from hopper entry bus-stops (12-07). Go drives the route and the riders change at each stop, but Check judges the load at the depot, never the run (bar 11). Problems 1-2 allow test runs; 3 allows one; 4 none. Nearest built canvas: bus-stop (one stop, start or change unknown); this one chains stops and ends on a full bus.",
+    "Read 12-07: the bus drove off the stage's right edge at the station; it now stops inside. People at the stops drawn at 26px so a child can count them.",
+    "Eval 12-07: problem 4 ask cut to 16 words (age-ask).",
+    "Blind 12-07: the queue showed 8 people and a child could take 8 as the most that can board (problem 2 needs 12). The queue now runs back into an open depot door, so more are always waiting.",
+    "Judge 12-07 (must): problem 4 stacked three stops, working back, no number at the station and no run; cut to two stops (3 off, 4 on) on a 10-seat bus. Problem 2 allows 2 runs, not unlimited, so the tempting case is not solved by run and adjust.",
+    "Judge 12-07 (should): riders who get on leave the stop once the bus has been there, so no rider is drawn at the stop and in a window; the stop pole starts below its rider group.",
+    "Blind 12-07: problem 4's caption named Go, which that problem does not have; the caption names Go only when the route can be run."
+  ],
+  "problems": [
+    {
+      "params": {
+        "stops": [
+          3
+        ],
+        "target": 7
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "How many riders should leave the depot? Say it, then load the bus.",
+      "goal": "4 riders loaded: 4 and 3 more make 7.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#go",
+          "shot": "go"
+        },
+        {
+          "do": "wait",
+          "ms": 2000,
+          "shot": "arrived"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        }
+      ],
+      "missIdea": "adds the 3 to the 7 and loads 10"
+    },
+    {
+      "params": {
+        "stops": [
+          -5
+        ],
+        "target": 7,
+        "runs": 2
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "How many riders should leave the depot? Say it, then load the bus.",
+      "goal": "12 riders loaded: 5 get off and 7 are left.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        }
+      ],
+      "missIdea": "sees 'get off' and takes 5 away from 7"
+    },
+    {
+      "params": {
+        "stops": [
+          -2,
+          6
+        ],
+        "target": 10,
+        "runs": 1
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Two stops this time. How many riders should leave the depot? Say it, then load.",
+      "goal": "6 riders loaded: 6, 2 off makes 4, 6 on makes 10.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        }
+      ],
+      "missIdea": "does each stop forward from 10 instead of undoing it"
+    },
+    {
+      "params": {
+        "stops": [
+          -3,
+          4
+        ],
+        "target": "full",
+        "seats": 10,
+        "runs": 0
+      },
+      "demand": {
+        "support": "none",
+        "case": "reversed"
+      },
+      "ask": "Load the bus so every seat is full at the station. Say how many leave the depot.",
+      "goal": "9 riders loaded: 3 off leaves 6, 4 on makes 10, every seat. Loading 10 overfills the bus at the second stop.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        },
+        {
+          "do": "click",
+          "target": "#queue"
+        }
+      ],
+      "missIdea": "fills every seat at the depot",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner fills the bus at the depot, or cannot tell how many seats there are",
+          "says": "The bus now says how many seats it has.",
+          "params": {
+            "seatSign": true
+          }
+        }
+      ]
+    }
+  ]
+}

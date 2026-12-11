@@ -1,0 +1,319 @@
+{
+ "id": "split-the-array",
+ "title": "Split the Array",
+ "serves": {
+  "grades": [
+   "3"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "distributive property splits an array",
+  "summary": "The learner drags a split line through a dot array to break one hard multiplication into two known facts, then adds the two parts for the total: the distributive property, up to an array past the times table (5 rows of 14)."
+ },
+ "request": {
+  "topic": "Splitting an array into two known facts to multiply",
+  "grade": "grade 3",
+  "objective": "Use the distributive property to multiply: split an array into two smaller arrays whose facts you know, find each part and add the parts to get the total (3.OA.B.5)."
+ },
+ "source": "// Split the array (3.OA.B.5, the distributive property). An array of dots, `down` rows of `across`. The child drags a\n// line that snaps between columns and splits the array into two smaller arrays, then says how many dots in all: the\n// big product is the two smaller products added.\n// \"A fact you know\" (the goal): each part is a times-table fact, at least one and at most ten columns wide. Check accepts\n// every split with that property (8 x 3 + 8 x 3 as well as 8 x 5 + 8 x 1), not only the proof's.\n// Nothing prints a product or the total. While `labels` is on, each part shows its own fact as rows x columns (\"6 x 5\")\n// so the child knows which facts to recall; later problems drop it and the child reads the parts off the dots.\n// Say and show: the total is one sayable number. Misrules: one part only, and the two parts multiplied.\nfunction Display({ params, lumina }) {\n  const num = (v, d) => Number(v) || d;\n  const down = num(params.down, 6), across = num(params.across, 7);\n  const labels = params.labels !== false;\n  const [cut, setCut] = useState(0);\n\n  const easy = n => n === 1 || n === 2 || n === 5 || n === 10;\n  const known = cols => cols >= 1 && cols <= 10;\n  const splits = Array.from({ length: across - 1 }, (_, i) => i + 1).filter(c => known(c) && known(across - c));\n\n  useEffect(() => {\n    const total = down * across;\n    // The misrules use the split with the widest easy part on the left (at ten when there is one).\n    const c = splits.slice().sort((a, b) => (easy(b) ? b : 0) - (easy(a) ? a : 0) || b - a)[0] || 1;\n    const a = down * c, b = down * (across - c);\n    const misrules = [\n      { says: a, because: 'gave one part only and did not add the other part' },\n      { says: a * b, because: 'multiplied the two parts instead of adding them' },\n      { says: b, because: 'gave one part only and did not add the other part' },\n    ].filter((m, i, all) => m.says !== total && m.says <= 9999 && all.findIndex(x => x.says === m.says) === i);\n    lumina.answer(total, misrules);\n  }, []);\n  useEffect(() => {\n    lumina.goal(splits.includes(cut));\n    lumina.scene(cut > 0 && cut < across\n      ? { rows: down, columns: across, split: 'after column ' + cut, leftPart: down + ' rows of ' + cut, rightPart: down + ' rows of ' + (across - cut), factsWritten: labels }\n      : { rows: down, columns: across, split: 'none: the line is at the edge' });\n  }, [cut]);\n\n  const cell = Math.floor(Math.min(48, 600 / across, 330 / down));\n  const X0 = Math.round((680 - across * cell) / 2), Y0 = 78, W = across * cell, Hh = down * cell;\n  const H = Y0 + Hh + (labels ? 70 : 30);\n  const split = cut > 0 && cut < across;\n  const fillOf = col => (!split ? '#94a3b8' : col < cut ? '#22d3ee' : '#fbbf24');\n  const drag = ({ x }) => setCut(Math.max(0, Math.min(across, Math.round((x - X0) / cell))));\n  const lx = X0 + cut * cell;\n\n  return (\n    <Panel title=\"Split the Array\" caption=\"Drag the line sideways to split the dots into two parts.\">\n      <svg viewBox={'0 0 680 ' + H} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height={H} fill=\"#0f172a\" />\n        <rect x={X0 - 8} y={Y0 - 8} width={W + 16} height={Hh + 16} rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {Array.from({ length: down * across }, (_, k) => {\n          const r = Math.floor(k / across), col = k % across;\n          return <circle key={k} cx={X0 + col * cell + cell / 2} cy={Y0 + r * cell + cell / 2} r={cell * 0.3} fill={fillOf(col)} />;\n        })}\n        {Array.from({ length: across + 1 }, (_, i) => (\n          <g key={i}>\n            <line x1={X0 + i * cell} y1={Y0 - 22} x2={X0 + i * cell} y2={Y0 - 12} stroke=\"#64748b\" strokeWidth=\"2\" />\n            <circle id={'gap-' + i} cx={X0 + i * cell} cy={Y0 + Hh / 2} r=\"2\" fill=\"transparent\" pointerEvents=\"none\" />\n          </g>\n        ))}\n        {split && labels && [[0, cut], [cut, across]].map(([a, b], i) => (\n          <text key={i} x={X0 + ((a + b) / 2) * cell} y={Y0 + Hh + 44} textAnchor=\"middle\" fontSize=\"20\" fontWeight=\"700\" fill=\"#e2e8f0\">\n            {down + ' × ' + (b - a)}\n          </text>\n        ))}\n        <Handle id=\"split\" x={lx} y={Y0 - 40} r={22} onDrag={drag} onDrop={drag}>\n          <g>\n            <rect x=\"-22\" y=\"-22\" width=\"44\" height={Hh + 62} fill=\"transparent\" />\n            <line x1=\"0\" y1=\"18\" x2=\"0\" y2={Hh + 48} stroke=\"#f8fafc\" strokeWidth=\"4\" strokeDasharray=\"10 6\" strokeLinecap=\"round\" />\n            <circle r=\"20\" fill=\"#818cf8\" stroke=\"#f8fafc\" strokeWidth=\"2.5\" />\n            <path d=\"M -9 0 L -3 -6 L -3 6 Z M 9 0 L 3 -6 L 3 6 Z\" fill=\"#0f172a\" />\n          </g>\n        </Handle>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "down": 6,
+    "across": 7,
+    "labels": true
+   },
+   "ask": "This array is 6 rows of 7. Split it into two facts you know. How many dots are there in all?",
+   "goal": "Any split of the 7 columns into two parts (1|6 to 6|1): each part is a times-table fact, for example 6 x 5 and 6 x 2, 30 + 12 = 42. The line left at an edge is no split.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#split",
+     "to": "#gap-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#split",
+     "to": "#gap-7"
+    }
+   ],
+   "scene": {
+    "rows": 6,
+    "columns": 7,
+    "split": "none: the line is at the edge"
+   },
+   "proofScene": {
+    "rows": 6,
+    "columns": 7,
+    "split": "after column 5",
+    "leftPart": "6 rows of 5",
+    "rightPart": "6 rows of 2",
+    "factsWritten": true
+   },
+   "missScene": {
+    "rows": 6,
+    "columns": 7,
+    "split": "none: the line is at the edge"
+   },
+   "spoken": {
+    "answer": 42,
+    "misrules": [
+     {
+      "says": 30,
+      "because": "gave one part only and did not add the other part"
+     },
+     {
+      "says": 360,
+      "because": "multiplied the two parts instead of adding them"
+     },
+     {
+      "says": 12,
+      "because": "gave one part only and did not add the other part"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "down": 8,
+    "across": 6,
+    "labels": true
+   },
+   "ask": "This array is 8 rows of 6. Split it into two facts you know. How many dots are there in all?",
+   "goal": "Any split of the 6 columns into two parts: each part is a times-table fact, for example 8 x 5 and 8 x 1 or 8 x 3 and 8 x 3, 48 in all. The line left at an edge is no split.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#split",
+     "to": "#gap-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#split",
+     "to": "#gap-6"
+    }
+   ],
+   "scene": {
+    "rows": 8,
+    "columns": 6,
+    "split": "none: the line is at the edge"
+   },
+   "proofScene": {
+    "rows": 8,
+    "columns": 6,
+    "split": "after column 5",
+    "leftPart": "8 rows of 5",
+    "rightPart": "8 rows of 1",
+    "factsWritten": true
+   },
+   "missScene": {
+    "rows": 8,
+    "columns": 6,
+    "split": "none: the line is at the edge"
+   },
+   "spoken": {
+    "answer": 48,
+    "misrules": [
+     {
+      "says": 40,
+      "because": "gave one part only and did not add the other part"
+     },
+     {
+      "says": 320,
+      "because": "multiplied the two parts instead of adding them"
+     },
+     {
+      "says": 8,
+      "because": "gave one part only and did not add the other part"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "down": 4,
+    "across": 12,
+    "labels": true
+   },
+   "ask": "This array is 4 rows of 12. Split it into two facts you know. How many dots are there in all?",
+   "goal": "Any split with both parts ten columns or fewer (2|10 to 10|2), for example 4 x 10 and 4 x 2, 40 + 8 = 48. A part of 11 columns is past the times table.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#split",
+     "to": "#gap-10"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#split",
+     "to": "#gap-11"
+    }
+   ],
+   "scene": {
+    "rows": 4,
+    "columns": 12,
+    "split": "none: the line is at the edge"
+   },
+   "proofScene": {
+    "rows": 4,
+    "columns": 12,
+    "split": "after column 10",
+    "leftPart": "4 rows of 10",
+    "rightPart": "4 rows of 2",
+    "factsWritten": true
+   },
+   "missScene": {
+    "rows": 4,
+    "columns": 12,
+    "split": "after column 11",
+    "leftPart": "4 rows of 11",
+    "rightPart": "4 rows of 1",
+    "factsWritten": true
+   },
+   "spoken": {
+    "answer": 48,
+    "misrules": [
+     {
+      "says": 40,
+      "because": "gave one part only and did not add the other part"
+     },
+     {
+      "says": 320,
+      "because": "multiplied the two parts instead of adding them"
+     },
+     {
+      "says": 8,
+      "because": "gave one part only and did not add the other part"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "down": 7,
+    "across": 7,
+    "labels": false
+   },
+   "ask": "This array is 7 rows of 7. Split it into two facts you know. How many dots are there in all?",
+   "goal": "Any split of the 7 columns into two parts, for example 7 x 5 and 7 x 2, 35 + 14 = 49. The line left at an edge is no split.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#split",
+     "to": "#gap-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#split",
+     "to": "#gap-7"
+    }
+   ],
+   "scene": {
+    "rows": 7,
+    "columns": 7,
+    "split": "none: the line is at the edge"
+   },
+   "proofScene": {
+    "rows": 7,
+    "columns": 7,
+    "split": "after column 2",
+    "leftPart": "7 rows of 2",
+    "rightPart": "7 rows of 5",
+    "factsWritten": false
+   },
+   "missScene": {
+    "rows": 7,
+    "columns": 7,
+    "split": "none: the line is at the edge"
+   },
+   "spoken": {
+    "answer": 49,
+    "misrules": [
+     {
+      "says": 35,
+      "because": "gave one part only and did not add the other part"
+     },
+     {
+      "says": 490,
+      "because": "multiplied the two parts instead of adding them"
+     },
+     {
+      "says": 14,
+      "because": "gave one part only and did not add the other part"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "down": 5,
+    "across": 14,
+    "labels": false
+   },
+   "ask": "This array is 5 rows of 14, past the times table. Split it into two facts you know. How many dots are there in all?",
+   "goal": "Any split with both parts ten columns or fewer (4|10 to 10|4): every part is a times-5 fact, 50 + 20 = 70 at ten.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#split",
+     "to": "#gap-10"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#split",
+     "to": "#gap-12"
+    }
+   ],
+   "scene": {
+    "rows": 5,
+    "columns": 14,
+    "split": "none: the line is at the edge"
+   },
+   "proofScene": {
+    "rows": 5,
+    "columns": 14,
+    "split": "after column 10",
+    "leftPart": "5 rows of 10",
+    "rightPart": "5 rows of 4",
+    "factsWritten": false
+   },
+   "missScene": {
+    "rows": 5,
+    "columns": 14,
+    "split": "after column 12",
+    "leftPart": "5 rows of 12",
+    "rightPart": "5 rows of 2",
+    "factsWritten": false
+   },
+   "spoken": {
+    "answer": 70,
+    "misrules": [
+     {
+      "says": 50,
+      "because": "gave one part only and did not add the other part"
+     },
+     {
+      "says": 1000,
+      "because": "multiplied the two parts instead of adding them"
+     },
+     {
+      "says": 20,
+      "because": "gave one part only and did not add the other part"
+     }
+    ]
+   }
+  }
+ ]
+}

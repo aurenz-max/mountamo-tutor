@@ -1,0 +1,653 @@
+{
+ "id": "robot-track",
+ "title": "Robot Track",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "add and take away as moves",
+  "summary": "The learner writes a robot's program from move cards (+5, -7, +10) so it lands on a flag: finding the jump between two numbers, splitting one jump into two moves, choosing a backwards move, and planning a three-move trip with tens; Run plays the program on a number track."
+ },
+ "practice": {
+  "bloom": "apply",
+  "knows": "Adding moves forward on the number line and taking away moves back; a hop of 5 lands five numbers on, not counting the start."
+ },
+ "request": {
+  "topic": "Adding and subtracting as moves on a number track",
+  "grade": "grade 1",
+  "objective": "Plan a sequence of add and take-away moves that takes a robot from a start number to a target number: one move, two moves that make the same jump, a move backwards, and a long trip with tens."
+ },
+ "source": "function Display({ params, lumina }) {\n  // A robot on a number track. The child taps move cards into the program slots (tap a slot to empty it) so the\n  // robot ends on the flag. Run plays the program as hops; Check judges the program, not the run.\n  const start = params?.start ?? 4;\n  const target = params?.target ?? 9;\n  const slots = params?.slots ?? 1;\n  const cards = params?.cards ?? [1, 2, 3, 4, 5, 6];\n  const lo = params?.from ?? 0;\n  const hi = params?.to ?? 12;\n  const labels = params?.labels ?? 'all'; // 'all' | 'fives' | 'ends'\n  const say = params?.say ?? false;\n\n  const [prog, setProg] = useState(() => Array.from({ length: slots }, () => null));\n  const [hops, setHops] = useState(0); // how many cards the robot has played\n  const timer = useRef(null);\n\n  const cardText = (c) => (c > 0 ? '+' + c : '−' + -c);\n  const cardId = (c) => (c > 0 ? 'p' + c : 'm' + -c);\n  const posAfter = (k) => prog.slice(0, k).reduce((a, c) => a + (c ?? 0), start);\n\n  useEffect(() => {\n    const full = prog.every((c) => c !== null);\n    lumina.goal(full && posAfter(slots) === target);\n    lumina.scene({\n      robotStartsOn: start,\n      flagOn: target,\n      programSlots: prog.map((c) => (c === null ? 'empty' : cardText(c))),\n      cardsToChooseFrom: cards.map(cardText),\n      robotNowOn: posAfter(hops),\n      trackNumbersShown: labels === 'all' ? 'every number' : labels === 'fives' ? 'every fifth number' : 'only the start and the flag',\n    });\n  }, [prog, hops]);\n\n  useEffect(() => {\n    if (!say || slots !== 1) return;\n    const d = target - start;\n    const mis = [];\n    const counted = d > 0 ? d + 1 : d - 1;\n    mis.push({ says: Math.abs(counted), because: 'counted the square the robot starts on as a step' });\n    if (target !== Math.abs(d) && target !== Math.abs(counted)) mis.push({ says: target, because: 'gave the flag number, not the move' });\n    lumina.answer(Math.abs(d), mis);\n  }, []);\n  useEffect(() => () => clearTimeout(timer.current), []);\n\n  const reset = () => { clearTimeout(timer.current); setHops(0); };\n  const tapCard = (c) => { reset(); setProg((p) => { const i = p.indexOf(null); if (i < 0) return p; const n = p.slice(); n[i] = c; return n; }); };\n  const tapSlot = (i) => { reset(); setProg((p) => { const n = p.slice(); n[i] = null; return n; }); };\n  const run = () => {\n    if (!prog.every((c) => c !== null)) return;\n    clearTimeout(timer.current);\n    setHops(0);\n    let k = 0;\n    const step = () => { k += 1; setHops(k); if (k < slots) timer.current = setTimeout(step, 650); };\n    timer.current = setTimeout(step, 350);\n  };\n\n  const LINE_Y = 168, X_L = 40, X_R = 640;\n  const xOf = (v) => X_L + ((Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * (X_R - X_L);\n  const showLabel = (v) => labels === 'all' || (labels === 'fives' && v % 5 === 0) || v === start || v === target;\n  const robotAt = posAfter(hops);\n  const full = prog.every((c) => c !== null);\n\n  const SLOT_W = 96, SLOT_H = 56;\n  const slotX = (i) => 340 - (slots * (SLOT_W + 12)) / 2 + i * (SLOT_W + 12);\n  const CARD_W = 66, CARD_H = 52;\n  const cardX = (k) => 340 - (cards.length * (CARD_W + 10)) / 2 + k * (CARD_W + 10);\n\n  return (\n    <Panel title=\"Robot Track\" caption=\"Tap a card to put it in the program; tap a program card to take it out. Run plays it.\">\n      <svg viewBox=\"0 0 680 400\" style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"400\" fill=\"#0f172a\" />\n        <line x1={X_L - 10} y1={LINE_Y} x2={X_R + 10} y2={LINE_Y} stroke=\"#e2e8f0\" strokeWidth=\"3\" />\n        {Array.from({ length: hi - lo + 1 }, (_, k) => {\n          const v = lo + k, x = xOf(v), big = v % 5 === 0;\n          return (\n            <g key={'t' + v}>\n              <line x1={x} y1={LINE_Y - (big ? 10 : 7)} x2={x} y2={LINE_Y + (big ? 10 : 7)} stroke=\"#e2e8f0\" strokeWidth={big ? 2.5 : 1.5} />\n              {showLabel(v) ? <text x={x} y={LINE_Y + 30} textAnchor=\"middle\" fontSize={hi - lo > 20 ? 13 : 16} fontWeight={v === start || v === target ? 800 : 500} fill=\"#cbd5e1\">{v}</text> : null}\n            </g>\n          );\n        })}\n        {Array.from({ length: hops }, (_, k) => {\n          const a = xOf(posAfter(k)), b = xOf(posAfter(k + 1)), mid = (a + b) / 2, h = Math.min(60, 14 + Math.abs(b - a) / 3);\n          return <path key={'h' + k} d={'M' + a + ' ' + (LINE_Y - 6) + ' Q' + mid + ' ' + (LINE_Y - 6 - 2 * h) + ' ' + b + ' ' + (LINE_Y - 6)} fill=\"none\" stroke=\"#22d3ee\" strokeWidth=\"3\" strokeDasharray=\"7 5\" />;\n        })}\n        <text x={xOf(target)} y={LINE_Y - 22} textAnchor=\"middle\" fontSize=\"30\">🚩</text>\n        <text x={xOf(robotAt)} y={LINE_Y - 56} textAnchor=\"middle\" fontSize=\"34\" style={{ transition: 'x 0.5s ease' }}>🤖</text>\n\n        <text x=\"30\" y=\"226\" fontSize=\"15\" fill=\"#cbd5e1\">program</text>\n        {prog.map((c, i) => (\n          <g key={'s' + i} id={'slot-' + i} onClick={() => tapSlot(i)} style={{ cursor: c === null ? 'default' : 'pointer' }}>\n            <rect x={slotX(i)} y=\"208\" width={SLOT_W} height={SLOT_H} rx=\"10\" fill={c === null ? '#0b1222' : '#334155'} stroke={c === null ? '#64748b' : '#94a3b8'} strokeWidth=\"2\" strokeDasharray={c === null ? '6 5' : undefined} />\n            {c !== null ? <text x={slotX(i) + SLOT_W / 2} y=\"238\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"26\" fontWeight=\"800\" fill={c > 0 ? '#86efac' : '#fda4af'}>{cardText(c)}</text> : null}\n          </g>\n        ))}\n        <g id=\"run\" onClick={run} style={{ cursor: full ? 'pointer' : 'default' }} opacity={full ? 1 : 0.4}>\n          <rect x=\"560\" y=\"208\" width=\"96\" height=\"56\" rx=\"12\" fill=\"#334155\" stroke=\"#94a3b8\" />\n          <text x=\"608\" y=\"238\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"20\" fontWeight=\"700\" fill=\"#e2e8f0\">▶ Run</text>\n        </g>\n\n        <rect x=\"20\" y=\"292\" width=\"640\" height=\"88\" rx=\"12\" fill=\"#1e293b\" stroke=\"#334155\" />\n        {cards.map((c, k) => (\n          <g key={'c' + k} id={'card-' + cardId(c)} onClick={() => tapCard(c)} style={{ cursor: 'pointer' }}>\n            <rect x={cardX(k)} y=\"310\" width={CARD_W} height={CARD_H} rx=\"8\" fill=\"#f8fafc\" stroke=\"#475569\" strokeWidth=\"2\" />\n            <text x={cardX(k) + CARD_W / 2} y=\"337\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"24\" fontWeight=\"800\" fill={c > 0 ? '#15803d' : '#be123c'}>{cardText(c)}</text>\n          </g>\n        ))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "start": 4,
+    "target": 9,
+    "slots": 1,
+    "cards": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from": 0,
+    "to": 12,
+    "labels": "all",
+    "say": true
+   },
+   "ask": "Which card gets the robot to the flag? Say it, then put it in.",
+   "goal": "+5: from 4, five hops land on 9.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-p5"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    },
+    {
+     "do": "wait",
+     "ms": 900,
+     "shot": "run"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-p6"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "scene": {
+    "robotStartsOn": 4,
+    "flagOn": 9,
+    "programSlots": [
+     "empty"
+    ],
+    "cardsToChooseFrom": [
+     "+1",
+     "+2",
+     "+3",
+     "+4",
+     "+5",
+     "+6"
+    ],
+    "robotNowOn": 4,
+    "trackNumbersShown": "every number"
+   },
+   "proofScene": {
+    "robotStartsOn": 4,
+    "flagOn": 9,
+    "programSlots": [
+     "+5"
+    ],
+    "cardsToChooseFrom": [
+     "+1",
+     "+2",
+     "+3",
+     "+4",
+     "+5",
+     "+6"
+    ],
+    "robotNowOn": 9,
+    "trackNumbersShown": "every number"
+   },
+   "missScene": {
+    "robotStartsOn": 4,
+    "flagOn": 9,
+    "programSlots": [
+     "+6"
+    ],
+    "cardsToChooseFrom": [
+     "+1",
+     "+2",
+     "+3",
+     "+4",
+     "+5",
+     "+6"
+    ],
+    "robotNowOn": 10,
+    "trackNumbersShown": "every number"
+   },
+   "spoken": {
+    "answer": 5,
+    "misrules": [
+     {
+      "says": 6,
+      "because": "counted the square the robot starts on as a step"
+     },
+     {
+      "says": 9,
+      "because": "gave the flag number, not the move"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.15,
+    "reasons": [
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": 4,
+    "target": 9,
+    "slots": 2,
+    "cards": [
+     1,
+     2,
+     3,
+     4,
+     6
+    ],
+    "from": 0,
+    "to": 12,
+    "labels": "all"
+   },
+   "ask": "Now there are two slots. Get the robot to the flag.",
+   "goal": "Two cards that make 5: 1 and 4, or 2 and 3, in either order.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-p2"
+    },
+    {
+     "do": "click",
+     "target": "#card-p3"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    },
+    {
+     "do": "wait",
+     "ms": 1600,
+     "shot": "run"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-p3"
+    },
+    {
+     "do": "click",
+     "target": "#card-p3"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    }
+   ],
+   "scene": {
+    "robotStartsOn": 4,
+    "flagOn": 9,
+    "programSlots": [
+     "empty",
+     "empty"
+    ],
+    "cardsToChooseFrom": [
+     "+1",
+     "+2",
+     "+3",
+     "+4",
+     "+6"
+    ],
+    "robotNowOn": 4,
+    "trackNumbersShown": "every number"
+   },
+   "proofScene": {
+    "robotStartsOn": 4,
+    "flagOn": 9,
+    "programSlots": [
+     "+2",
+     "+3"
+    ],
+    "cardsToChooseFrom": [
+     "+1",
+     "+2",
+     "+3",
+     "+4",
+     "+6"
+    ],
+    "robotNowOn": 9,
+    "trackNumbersShown": "every number"
+   },
+   "missScene": {
+    "robotStartsOn": 4,
+    "flagOn": 9,
+    "programSlots": [
+     "+3",
+     "+3"
+    ],
+    "cardsToChooseFrom": [
+     "+1",
+     "+2",
+     "+3",
+     "+4",
+     "+6"
+    ],
+    "robotNowOn": 10,
+    "trackNumbersShown": "every number"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.9,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": 15,
+    "target": 8,
+    "slots": 1,
+    "cards": [
+     3,
+     5,
+     7,
+     -3,
+     -5,
+     -7
+    ],
+    "from": 0,
+    "to": 25,
+    "labels": "fives"
+   },
+   "ask": "The flag is behind the robot. Get it there.",
+   "goal": "−7: from 15, seven hops back land on 8.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-m7"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    },
+    {
+     "do": "wait",
+     "ms": 900,
+     "shot": "run"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-p7"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "scene": {
+    "robotStartsOn": 15,
+    "flagOn": 8,
+    "programSlots": [
+     "empty"
+    ],
+    "cardsToChooseFrom": [
+     "+3",
+     "+5",
+     "+7",
+     "−3",
+     "−5",
+     "−7"
+    ],
+    "robotNowOn": 15,
+    "trackNumbersShown": "every fifth number"
+   },
+   "proofScene": {
+    "robotStartsOn": 15,
+    "flagOn": 8,
+    "programSlots": [
+     "−7"
+    ],
+    "cardsToChooseFrom": [
+     "+3",
+     "+5",
+     "+7",
+     "−3",
+     "−5",
+     "−7"
+    ],
+    "robotNowOn": 8,
+    "trackNumbersShown": "every fifth number"
+   },
+   "missScene": {
+    "robotStartsOn": 15,
+    "flagOn": 8,
+    "programSlots": [
+     "+7"
+    ],
+    "cardsToChooseFrom": [
+     "+3",
+     "+5",
+     "+7",
+     "−3",
+     "−5",
+     "−7"
+    ],
+    "robotNowOn": 22,
+    "trackNumbersShown": "every fifth number"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.05,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the task runs backwards or is newly arranged +1.3",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": 23,
+    "target": 47,
+    "slots": 3,
+    "cards": [
+     1,
+     2,
+     4,
+     5,
+     10,
+     -1
+    ],
+    "from": 20,
+    "to": 50,
+    "labels": "ends"
+   },
+   "ask": "A long trip with three slots. Get the robot to the flag.",
+   "goal": "Two +10s and a +4, in any order: 23, 33, 43, 47.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-p10"
+    },
+    {
+     "do": "click",
+     "target": "#card-p10"
+    },
+    {
+     "do": "click",
+     "target": "#card-p4"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    },
+    {
+     "do": "wait",
+     "ms": 2300,
+     "shot": "run"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-p10"
+    },
+    {
+     "do": "click",
+     "target": "#card-p10"
+    },
+    {
+     "do": "click",
+     "target": "#card-p5"
+    },
+    {
+     "do": "click",
+     "target": "#run"
+    },
+    {
+     "do": "wait",
+     "ms": 2300
+    }
+   ],
+   "scene": {
+    "robotStartsOn": 23,
+    "flagOn": 47,
+    "programSlots": [
+     "empty",
+     "empty",
+     "empty"
+    ],
+    "cardsToChooseFrom": [
+     "+1",
+     "+2",
+     "+4",
+     "+5",
+     "+10",
+     "−1"
+    ],
+    "robotNowOn": 23,
+    "trackNumbersShown": "only the start and the flag"
+   },
+   "proofScene": {
+    "robotStartsOn": 23,
+    "flagOn": 47,
+    "programSlots": [
+     "+10",
+     "+10",
+     "+4"
+    ],
+    "cardsToChooseFrom": [
+     "+1",
+     "+2",
+     "+4",
+     "+5",
+     "+10",
+     "−1"
+    ],
+    "robotNowOn": 47,
+    "trackNumbersShown": "only the start and the flag"
+   },
+   "missScene": {
+    "robotStartsOn": 23,
+    "flagOn": 47,
+    "programSlots": [
+     "+10",
+     "+10",
+     "+5"
+    ],
+    "cardsToChooseFrom": [
+     "+1",
+     "+2",
+     "+4",
+     "+5",
+     "+10",
+     "−1"
+    ],
+    "robotNowOn": 48,
+    "trackNumbersShown": "only the start and the flag"
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.25,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "4 actions to build the answer +0.45"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner lands next to the flag, or cannot find where the robot is on the track",
+     "says": "Now every fifth number on the track is written.",
+     "params": {
+      "start": 23,
+      "target": 47,
+      "slots": 3,
+      "cards": [
+       1,
+       2,
+       4,
+       5,
+       10,
+       -1
+      ],
+      "from": 20,
+      "to": 50,
+      "labels": "fives"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#card-p10"
+      },
+      {
+       "do": "click",
+       "target": "#card-p10"
+      },
+      {
+       "do": "click",
+       "target": "#card-p4"
+      },
+      {
+       "do": "click",
+       "target": "#run"
+      },
+      {
+       "do": "wait",
+       "ms": 2300,
+       "shot": "run"
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#card-p10"
+      },
+      {
+       "do": "click",
+       "target": "#card-p10"
+      },
+      {
+       "do": "click",
+       "target": "#card-p5"
+      },
+      {
+       "do": "click",
+       "target": "#run"
+      },
+      {
+       "do": "wait",
+       "ms": 2300
+      }
+     ],
+     "scene": {
+      "robotStartsOn": 23,
+      "flagOn": 47,
+      "programSlots": [
+       "empty",
+       "empty",
+       "empty"
+      ],
+      "cardsToChooseFrom": [
+       "+1",
+       "+2",
+       "+4",
+       "+5",
+       "+10",
+       "−1"
+      ],
+      "robotNowOn": 23,
+      "trackNumbersShown": "every fifth number"
+     },
+     "proofScene": {
+      "robotStartsOn": 23,
+      "flagOn": 47,
+      "programSlots": [
+       "+10",
+       "+10",
+       "+4"
+      ],
+      "cardsToChooseFrom": [
+       "+1",
+       "+2",
+       "+4",
+       "+5",
+       "+10",
+       "−1"
+      ],
+      "robotNowOn": 47,
+      "trackNumbersShown": "every fifth number"
+     },
+     "missScene": {
+      "robotStartsOn": 23,
+      "flagOn": 47,
+      "programSlots": [
+       "+10",
+       "+10",
+       "+5"
+      ],
+      "cardsToChooseFrom": [
+       "+1",
+       "+2",
+       "+4",
+       "+5",
+       "+10",
+       "−1"
+      ],
+      "robotNowOn": 48,
+      "trackNumbersShown": "every fifth number"
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 2.25,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "the case looks different from the taught one +0.6",
+       "4 actions to build the answer +0.45"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+  "id": "clock-shop",
+  "title": "Clock Shop",
+  "request": {
+    "topic": "Telling time to the hour and half hour",
+    "grade": "grade 1",
+    "objective": "Tell time in hours and half hours on an analog clock: at half past, the short hand is halfway to the next number."
+  },
+  "program": "program.tsx",
+  "practice": {
+    "bloom": "apply",
+    "knows": "Reading a clock to the hour and the half hour: the short hand shows the hour, the long hand the minutes."
+  },
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "order"
+    ],
+    "mechanism": "both geared hands show one time",
+    "summary": "The learner turns the geared hands of a shop clock to a ticket time on the hour or half hour, sets a time given as one hour after lunch, hangs four morning clocks in order of time, and sets a half hour on a face with no numbers."
+  },
+  "polish": [
+    "Written by Claude Code from hopper entry clock-shop (12-07). The hands are geared like a real clock: the long hand moves in 5-minute steps and carries the hour past 12, the short hand snaps to hours and half hours and the long hand follows. So a child cannot set the short hand on 7 and the long hand on 6 apart; at half past the short hand is drawn halfway.",
+    "Clock drawing taken from station-clocks (CANVAS_MANIPULATIVES clock). Start times keep the two hands apart so each can be grabbed.",
+    "Read 12-07: on the small clocks the numerals sat on the tick marks, and the long hand covered the numeral it pointed at; numerals moved in on small faces and both hands shortened.",
+    "Eval 12-07: the plays' aim points moved out to the numerals' ring, where a child aims and the half-hour places are 31px apart; the hands still snap by angle."
+  ],
+  "problems": [
+    {
+      "params": {
+        "mode": "set",
+        "hour": 3,
+        "minute": 0,
+        "start": {
+          "hour": 10,
+          "minute": 0
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "A customer needs this clock set to the time on the ticket.",
+      "goal": "The clock shows 3 o'clock: long hand on 12, short hand on 3.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hand-min",
+          "to": "#min-spot-3"
+        }
+      ],
+      "missIdea": "turns the long hand to the 3 for 3 o'clock"
+    },
+    {
+      "params": {
+        "mode": "set",
+        "hour": 7,
+        "minute": 30,
+        "start": {
+          "hour": 2,
+          "minute": 0
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Set this clock to the half hour on the ticket.",
+      "goal": "The clock shows half past 7: long hand on 6, short hand halfway between 7 and 8.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-15"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-14"
+        }
+      ],
+      "missIdea": "puts the short hand straight on 7, which makes 7 o'clock"
+    },
+    {
+      "params": {
+        "mode": "set",
+        "hour": 1,
+        "minute": 0,
+        "start": {
+          "hour": 9,
+          "minute": 0
+        },
+        "ticket": "nap time:\n1 hour after lunch",
+        "ref": {
+          "label": "lunch",
+          "emoji": "🍎",
+          "hour": 12,
+          "minute": 0
+        }
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Set this clock for nap time. Say the time too.",
+      "goal": "The clock shows 1 o'clock, one hour after the lunch clock's 12 o'clock.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-0"
+        }
+      ],
+      "missIdea": "copies the lunch clock and sets 12 o'clock"
+    },
+    {
+      "params": {
+        "mode": "order",
+        "clocks": [
+          {
+            "hour": 10,
+            "minute": 0
+          },
+          {
+            "hour": 7,
+            "minute": 30
+          },
+          {
+            "hour": 9,
+            "minute": 30
+          },
+          {
+            "hour": 7,
+            "minute": 0
+          }
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "ask": "Hang these morning clocks in order, earliest time first.",
+      "goal": "Hooks first to last: 7 o'clock, half past 7, half past 9, 10 o'clock. Half past 9 has its short hand near 10, so it looks later than 10 o'clock to a child who reads the nearest number.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#clock-3",
+          "to": "#hook-0"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-1",
+          "to": "#hook-1"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-2",
+          "to": "#hook-2"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-0",
+          "to": "#hook-3",
+          "shot": "hung"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#clock-3",
+          "to": "#hook-0"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-1",
+          "to": "#hook-1"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-0",
+          "to": "#hook-2"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-2",
+          "to": "#hook-3"
+        }
+      ],
+      "missIdea": "reads half past 9 as 10 from the short hand and hangs it after 10 o'clock",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner hangs half past 9 after 10 o'clock, or puts half past 7 before 7 o'clock",
+          "says": "Each clock now has its time written under it too.",
+          "params": {
+            "digits": true
+          }
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "set",
+        "hour": 9,
+        "minute": 30,
+        "start": {
+          "hour": 4,
+          "minute": 0
+        },
+        "numbers": false
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "This clock has no numbers. Set it to the ticket time.",
+      "goal": "The clock shows half past 9: long hand at the bottom, short hand halfway between the 9 and 10 places.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-19"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-5"
+        }
+      ],
+      "missIdea": "counts the marks the wrong way round from 12 and ends at half past 2",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner counts the marks the wrong way, or cannot find the 9",
+          "says": "Now the numbers are back on the clock.",
+          "params": {
+            "numbers": true
+          }
+        }
+      ]
+    }
+  ]
+}

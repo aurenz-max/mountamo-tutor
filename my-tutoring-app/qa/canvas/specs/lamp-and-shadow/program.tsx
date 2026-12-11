@@ -1,0 +1,147 @@
+function Display({ params, lumina }) {
+  // A tabletop seen from above. Toys stand on it; dashed patches are marked on the table. The child drags a lamp from
+  // the shelf onto the table; each toy throws a shadow on the side away from the lamp. The goal: every patch lies in a
+  // shadow. params.toys: [{ x, y, emoji }], params.marks: [{ x, y }], params.lamps: how many lamps on the shelf,
+  // params.rays: faint light lines from the lamp past each toy, params.dark: shadows are not drawn (predict only),
+  // params.say: the ask has the child say which side of the toy the lamp goes.
+  const toys = Array.isArray(params?.toys) && params.toys.length ? params.toys : [{ x: 300, y: 170, emoji: '🧸' }];
+  const marks = Array.isArray(params?.marks) && params.marks.length ? params.marks : [{ x: 400, y: 170 }];
+  const nLamps = Math.max(1, Math.min(2, Number(params?.lamps) || 1));
+  const rays = params?.rays === true;
+  const dark = params?.dark === true;
+  const say = params?.say ?? null; // e.g. { answer: 'below', options: [...], mis: [...] }
+
+  const TABLE = { x: 20, y: 16, w: 640, h: 300 };
+  const SHELF_Y = 360;
+  const R = 20, LEN = 130, MARK_R = 22;
+  const dock = (i) => ({ x: 70 + i * 90, y: SHELF_Y });
+
+  const [lamps, setLamps] = useState(() => Array.from({ length: nLamps }, (_, i) => dock(i)));
+  const svgRef = useRef(null);
+  const dragRef = useRef(null);
+
+  const onTable = (p) => p.x > TABLE.x + 8 && p.x < TABLE.x + TABLE.w - 8 && p.y > TABLE.y + 8 && p.y < TABLE.y + TABLE.h - 8;
+  const lit = lamps.filter(onTable);
+
+  // A shadow: from the toy, away from the lamp, widening a little.
+  const shadowOf = (t, L) => {
+    const dx = t.x - L.x, dy = t.y - L.y, d = Math.hypot(dx, dy) || 1;
+    const u = { x: dx / d, y: dy / d }, n = { x: -u.y, y: u.x };
+    return { t, u, n };
+  };
+  const covers = (s, m) => {
+    const ax = m.x - s.t.x, ay = m.y - s.t.y;
+    const a = ax * s.u.x + ay * s.u.y, b = ax * s.n.x + ay * s.n.y;
+    return a > R * 0.5 && a < LEN && Math.abs(b) < R * (1 + 0.5 * (a / LEN));
+  };
+  const shadows = [];
+  lit.forEach((L) => toys.forEach((t) => shadows.push(shadowOf(t, L))));
+  const covered = marks.map((m) => shadows.some((s) => covers(s, m)));
+  const met = covered.every(Boolean);
+
+  const side = (L, t) => {
+    const dx = L.x - t.x, dy = L.y - t.y;
+    const h = Math.abs(dx) < 25 ? '' : dx > 0 ? 'right' : 'left';
+    const v = Math.abs(dy) < 25 ? '' : dy > 0 ? 'below' : 'above';
+    return [v, h].filter(Boolean).join(' and ') || 'on top';
+  };
+
+  useEffect(() => {
+    lumina.goal(met);
+    lumina.scene({
+      toys: toys.map((t) => t.emoji),
+      markedPatches: marks.length,
+      lampsOnTable: lit.map((L) => 'lamp ' + side(L, toys[Math.floor(toys.length / 2)]) + ' of the middle toy'),
+      lampsOnShelf: lamps.length - lit.length,
+      shadowsDrawn: dark ? 'no, the shadows are not shown' : 'yes',
+      lightLinesDrawn: rays,
+    });
+  }, [lamps]);
+
+  useEffect(() => {
+    if (!say) return;
+    lumina.answer(say.answer, say.mis || [], say.options);
+  }, []);
+
+  const down = (i, e) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragRef.current = i;
+  };
+  const move = (e) => {
+    const i = dragRef.current;
+    if (i === null || i === undefined || !svgRef.current) return;
+    const p = svgPoint(svgRef.current, e);
+    setLamps((ls) => ls.map((L, k) => (k === i ? { x: Math.max(30, Math.min(650, p.x)), y: Math.max(30, Math.min(385, p.y)) } : L)));
+  };
+  const up = () => {
+    const i = dragRef.current;
+    dragRef.current = null;
+    if (i === null || i === undefined) return;
+    setLamps((ls) => ls.map((L, k) => {
+      if (k !== i) return L;
+      if (!onTable(L)) return dock(k);
+      // A lamp cannot stand on a toy: nudge it off.
+      let p = { ...L };
+      toys.forEach((t) => {
+        const dx = p.x - t.x, dy = p.y - t.y, d = Math.hypot(dx, dy);
+        if (d < 52) { const s = 52 / (d || 1); p = { x: t.x + (d ? dx * s : 52), y: t.y + (d ? dy * s : 0) }; }
+      });
+      return p;
+    }));
+  };
+
+  const poly = (s) => {
+    const { t, u, n } = s, w0 = R, w1 = R * 1.5;
+    const pts = [
+      [t.x + n.x * w0, t.y + n.y * w0],
+      [t.x + u.x * LEN + n.x * w1, t.y + u.y * LEN + n.y * w1],
+      [t.x + u.x * LEN - n.x * w1, t.y + u.y * LEN - n.y * w1],
+      [t.x - n.x * w0, t.y - n.y * w0],
+    ];
+    return pts.map((p) => p.join(',')).join(' ');
+  };
+
+  return (
+    <Panel title="Shadow on the Mark" caption={(nLamps > 1 ? 'Drag the lamps from the shelf onto the table. Drag a lamp back to the shelf to take it off.' : 'Drag the lamp from the shelf onto the table. Drag it back to the shelf to take it off.') + (dark ? ' Shadows are hidden.' : '')}>
+      <svg ref={svgRef} viewBox="0 0 680 400" onPointerMove={move} onPointerUp={up}
+        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <defs>
+          <radialGradient id="glow">
+            <stop offset="0%" stopColor="#fde68a" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#fde68a" stopOpacity="0" />
+          </radialGradient>
+          <clipPath id="tableClip"><rect x={TABLE.x} y={TABLE.y} width={TABLE.w} height={TABLE.h} rx="14" /></clipPath>
+        </defs>
+        <rect width="680" height="400" fill="#0f172a" />
+        <rect x={TABLE.x} y={TABLE.y} width={TABLE.w} height={TABLE.h} rx="14" fill="#5b4636" stroke="#7c5e46" strokeWidth="3" />
+        {lit.map((L, k) => <circle key={'g' + k} cx={L.x} cy={L.y} r="260" fill="url(#glow)" clipPath="url(#tableClip)" style={{ pointerEvents: 'none' }} />)}
+        {!dark && shadows.map((s, k) => <polygon key={'s' + k} points={poly(s)} clipPath="url(#tableClip)" fill="#020617" opacity="0.72" style={{ pointerEvents: 'none' }} />)}
+        {marks.map((m, k) => (
+          <circle key={'m' + k} id={'mark-' + k} cx={m.x} cy={m.y} r={MARK_R} fill="none" stroke="#f8fafc" strokeWidth="2.5" strokeDasharray="6 5" />
+        ))}
+        {rays && lit.map((L, k) => toys.map((t, j) => {
+          const s = shadowOf(t, L);
+          return [1, -1].map((sg) => (
+            <line key={'r' + k + j + sg} x1={L.x} y1={L.y} x2={t.x + s.n.x * R * sg + s.u.x * LEN} y2={t.y + s.n.y * R * sg + s.u.y * LEN}
+              stroke="#fde68a" strokeWidth="1.5" strokeDasharray="3 5" opacity="0.7" style={{ pointerEvents: 'none' }} />
+          ));
+        }))}
+        {toys.map((t, k) => (
+          <g key={'t' + k} id={'toy-' + k}>
+            <ellipse cx={t.x} cy={t.y + 4} rx={R} ry={R * 0.8} fill="#1e293b" opacity="0.5" />
+            <text x={t.x} y={t.y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="40" style={{ pointerEvents: 'none' }}>{t.emoji || '🧸'}</text>
+          </g>
+        ))}
+        <rect x="20" y="328" width="640" height="64" rx="12" fill="#1e293b" stroke="#334155" />
+        <text x="640" y="366" textAnchor="end" fontSize="15" fill="#94a3b8">shelf</text>
+        {lamps.map((L, k) => (
+          <g key={'l' + k} id={'lamp-' + k} onPointerDown={(e) => down(k, e)} style={{ cursor: 'grab', touchAction: 'none' }}>
+            <circle cx={L.x} cy={L.y} r="26" fill="transparent" />
+            <circle cx={L.x} cy={L.y} r="20" fill={onTable(L) ? '#fde047' : '#a16207'} stroke="#facc15" strokeWidth="2" />
+            <text x={L.x} y={L.y + 1} textAnchor="middle" dominantBaseline="middle" fontSize="22" style={{ pointerEvents: 'none' }}>💡</text>
+          </g>
+        ))}
+      </svg>
+    </Panel>
+  );
+}

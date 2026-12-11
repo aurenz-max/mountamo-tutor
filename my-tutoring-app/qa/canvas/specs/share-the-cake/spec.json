@@ -1,0 +1,226 @@
+{
+  "id": "share-the-cake",
+  "title": "Share the Cake",
+  "request": {
+    "topic": "Equal shares: halves and fourths",
+    "grade": "grade 1",
+    "objective": "Partition circles and rectangles into two and four equal shares, and see that equal shares of the same whole can have different shapes."
+  },
+  "program": "program.tsx",
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "equal shares of a whole",
+    "summary": "The learner cuts square, long and round cakes with knives so that two or four friends get equal shares, where a cut off the middle or strips of mixed width give pieces of different sizes."
+  },
+  "polish": [
+    "Written by Claude Code from hopper entry share-the-cake (12-07). A cut snaps to one of eleven places across the cake; the places are not drawn. The Serve step of the entry is not built: Check judges the cuts.",
+    "Last problem: only the slanted knives are on the rack, so the four shares of the square must be triangles, a different equal split from the strips of problem 2.",
+    "Eval 12-07: cut lines are drawn only as long as the cake is wide, so their boxes stay on the stage."
+  ],
+  "problems": [
+    {
+      "params": {
+        "cake": "square",
+        "friends": 2,
+        "knives": [
+          "h",
+          "v"
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Two friends want the same amount of cake. Cut it so they each get a fair share.",
+      "goal": "One cut through the middle of the square: two equal halves.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#knife-v",
+          "to": "#spot-v-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#knife-v",
+          "to": "#spot-v--2"
+        }
+      ],
+      "missIdea": "makes two pieces with one cut off the middle, because two pieces is two shares"
+    },
+    {
+      "params": {
+        "cake": "long",
+        "friends": 4,
+        "knives": [
+          "h",
+          "v"
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Four friends share this long cake. Cut it so they each get a fair share.",
+      "goal": "The long cake is cut into four equal pieces: three up-and-down cuts at the quarters, or a cross through the middle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#knife-v",
+          "to": "#spot-v--3"
+        },
+        {
+          "do": "drag",
+          "target": "#knife-v",
+          "to": "#spot-v-0"
+        },
+        {
+          "do": "drag",
+          "target": "#knife-v",
+          "to": "#spot-v-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#knife-v",
+          "to": "#spot-v--4"
+        },
+        {
+          "do": "drag",
+          "target": "#knife-v",
+          "to": "#spot-v-0"
+        },
+        {
+          "do": "drag",
+          "target": "#knife-v",
+          "to": "#spot-v-3"
+        }
+      ],
+      "missIdea": "cuts four strips of different widths because four pieces is four shares"
+    },
+    {
+      "params": {
+        "cake": "round",
+        "friends": 2,
+        "knives": [
+          "h",
+          "v",
+          "d1"
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Two friends share a round cake. Cut it so they each get a fair share.",
+      "goal": "One cut through the centre of the round cake, in any direction.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#knife-d1",
+          "to": "#spot-d1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#knife-v",
+          "to": "#spot-v-2"
+        }
+      ],
+      "missIdea": "cuts across the round cake away from the middle, so one piece is bigger"
+    },
+    {
+      "params": {
+        "cake": "round",
+        "friends": 4,
+        "knives": [
+          "h",
+          "v",
+          "d1",
+          "d2"
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Four friends share a round cake. Cut it so they each get a fair share.",
+      "goal": "Two cuts that cross at the centre at right angles: four equal quarters.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#knife-h",
+          "to": "#spot-h-0"
+        },
+        {
+          "do": "drag",
+          "target": "#knife-v",
+          "to": "#spot-v-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#knife-h",
+          "to": "#spot-h-0"
+        },
+        {
+          "do": "drag",
+          "target": "#knife-v",
+          "to": "#spot-v-3"
+        }
+      ],
+      "missIdea": "makes four pieces with two cuts that do not cross at the middle"
+    },
+    {
+      "params": {
+        "cake": "square",
+        "friends": 4,
+        "knives": [
+          "d1",
+          "d2"
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "Four friends share this square cake. Use only the slanted knives. Cut fair shares.",
+      "goal": "Both corner-to-corner cuts through the centre: four equal triangles.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#knife-d1",
+          "to": "#spot-d1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#knife-d2",
+          "to": "#spot-d2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#knife-d1",
+          "to": "#spot-d1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#knife-d2",
+          "to": "#spot-d2-2"
+        }
+      ],
+      "missIdea": "cuts one diagonal through the middle and the other beside it, making four pieces that are not the same"
+    }
+  ]
+}

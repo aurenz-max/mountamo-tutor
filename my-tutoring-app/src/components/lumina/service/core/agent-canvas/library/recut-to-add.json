@@ -1,0 +1,418 @@
+{
+ "id": "recut-to-add",
+ "title": "Recut and Join",
+ "serves": {
+  "grades": [
+   "5"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "recut to like-sized parts, then join",
+  "summary": "The learner recuts two shaded fraction bars into parts of the same size, joins or takes away the shaded amounts and names the result: adding and subtracting fractions with unlike denominators through equivalent fractions, ending with thirds plus fourths."
+ },
+ "request": {
+  "topic": "Adding and subtracting fractions with unlike denominators",
+  "grade": "grade 5",
+  "objective": "Add and subtract fractions with unlike denominators by replacing them with equivalent fractions: recut two shaded bars into parts of the same size, join the amounts and name the sum or difference (5.NF.A.1)."
+ },
+ "source": "// Recut to add (5.NF.A.1). Two bars of the same length, each cut into its own equal parts with an amount shaded, and an\r\n// empty bottom bar. Parts of different sizes cannot be counted together, so the child recuts each bar with its own\r\n// stepper. A recut keeps the shaded amount and only splits it: a bar can be cut only into a multiple of its starting\r\n// parts, so the shaded amount always ends on a cut line. The join control always acts: with parts of the same size it\r\n// puts both amounts (or the first minus the second) into the bottom bar, cut the same way; with different sizes it drops\r\n// the pieces in as they are, which cannot be counted as one kind of part (the misconception, shown, not refused).\r\n// Say and show: the sum or difference is one sayable fraction; Check judges that the join was made with matching parts.\r\nfunction Display({ params, lumina }) {\r\n  const num = (v, d) => Number(v) || d;\r\n  const aParts0 = num(params.aParts, 2), aShaded0 = num(params.aShaded, 1);\r\n  const bParts0 = num(params.bParts, 4), bShaded0 = num(params.bShaded, 1);\r\n  const takeAway = params.op === 'subtract', MAX = 12;\r\n  const [aParts, setAParts] = useState(aParts0);\r\n  const [bParts, setBParts] = useState(bParts0);\r\n  const [joined, setJoined] = useState(null); // { mixed, parts, first, second, aParts, bParts } when the join was made\r\n  const aShaded = aShaded0 * (aParts / aParts0), bShaded = bShaded0 * (bParts / bParts0);\r\n  const same = aParts === bParts;\r\n\r\n  useEffect(() => {\r\n    const gcd = (x, y) => (y ? gcd(y, x % y) : x);\r\n    const frac = (n, d) => { const g = gcd(n, d) || 1; return n / g + '/' + d / g; };\r\n    const raw = (n, d) => n + '/' + d;\r\n    const d = (aParts0 * bParts0) / gcd(aParts0, bParts0);\r\n    const n = takeAway ? aShaded0 * (d / aParts0) - bShaded0 * (d / bParts0) : aShaded0 * (d / aParts0) + bShaded0 * (d / bParts0);\r\n    const said = frac(n, d);\r\n    const tops = takeAway ? aShaded0 - bShaded0 : aShaded0 + bShaded0;\r\n    const bottoms = takeAway ? aParts0 - bParts0 : aParts0 + bParts0;\r\n    const misrules = [\r\n      { says: bottoms > 0 && tops >= 0 ? raw(tops, bottoms) : null,\r\n        because: takeAway ? 'took the top numbers away and the bottom numbers away, counting parts of different sizes together'\r\n          : 'added the top numbers and the bottom numbers, counting parts of different sizes together' },\r\n      { says: tops > 0 ? raw(tops, Math.max(aParts0, bParts0)) : null,\r\n        because: takeAway ? 'took shaded pieces away from shaded pieces though they are different sizes'\r\n          : 'counted the shaded pieces though they are different sizes' },\r\n    ].filter((m, i, all) => m.says && m.says !== said && all.findIndex(x => x.says === m.says) === i);\r\n    lumina.answer(said, misrules);\r\n  }, []);\r\n  useEffect(() => {\r\n    lumina.goal(!!joined && !joined.mixed);\r\n    lumina.scene({ joinOrTakeAway: takeAway ? 'take the second amount away from the first' : 'put both amounts together',\r\n      firstBarEqualParts: aParts, firstBarShadedParts: aShaded, secondBarEqualParts: bParts, secondBarShadedParts: bShaded,\r\n      bottomBarEqualParts: joined && !joined.mixed ? joined.parts : 0,\r\n      bottomBarShadedParts: joined && !joined.mixed ? (takeAway ? joined.first - joined.second : joined.first + joined.second) : 0,\r\n      bottomBarPieces: !joined ? 'empty' : !joined.mixed ? 'parts all the same size'\r\n        : joined.first + ' pieces of a bar cut in ' + joined.aParts + (takeAway ? ', with ' : ' and ') + joined.second\r\n          + ' pieces of a bar cut in ' + joined.bParts + (takeAway ? ' marked to take away' : '') + ': pieces of two sizes' });\r\n  }, [aParts, bParts, joined]);\r\n\r\n  // A recut clears the bottom bar: it holds only a join made from what the bars show now.\r\n  const recut = (set, start, dir) => {\r\n    set(v => { const next = v + dir * start; return next >= start && next <= MAX ? next : v; });\r\n    setJoined(null);\r\n  };\r\n  const join = () => setJoined({ mixed: !same, parts: aParts, first: aShaded, second: bShaded, aParts, bParts });\r\n\r\n  const X0 = 40, W = 440, H = 52, TOP_A = 34, TOP_B = 124, TOP_S = 262;\r\n  const AMBER = '#fbbf24', CYAN = '#22d3ee';\r\n  const bar = (y, parts, shaded, fill) => Array.from({ length: parts }, (_, i) => (\r\n    <rect key={parts + '-' + i} x={X0 + (i * W) / parts} y={y} width={W / parts} height={H}\r\n      fill={i < shaded ? fill : '#1e293b'} stroke=\"#64748b\" strokeWidth=\"2\" />\r\n  ));\r\n  const outline = y => <rect x={X0} y={y} width={W} height={H} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" pointerEvents=\"none\" />;\r\n  // A stepper dims at its end (the starting cut, or twelve parts), where a press does nothing. Twelve is the largest cut\r\n  // on every problem, so a dim plus there points at nothing the child has not already reached.\r\n  const step = (id, x, y, sign, act, can) => (\r\n    <g id={id} onPointerDown={act} style={{ cursor: can ? 'pointer' : 'default' }} opacity={can ? 1 : 0.35}>\r\n      <circle cx={x} cy={y} r=\"23\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\r\n      <text x={x} y={y + 9} textAnchor=\"middle\" fontSize=\"28\" fill=\"#e2e8f0\">{sign}</text>\r\n    </g>\r\n  );\r\n  const stepper = (p, y, set, start, now) => (\r\n    <g>\r\n      <rect x=\"500\" y={y - 4} width=\"160\" height={H + 8} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\r\n      {step(p + '-minus', 530, y + H / 2, '−', () => recut(set, start, -1), now - start >= start)}\r\n      <text x=\"580\" y={y + H / 2 + 6} textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\">parts</text>\r\n      {step(p + '-plus', 630, y + H / 2, '+', () => recut(set, start, 1), now + start <= MAX)}\r\n    </g>\r\n  );\r\n  const bottom = () => {\r\n    if (!joined) return <rect x={X0} y={TOP_S} width={W} height={H} fill=\"#0f172a\" />;\r\n    const { parts, first, second } = joined;\r\n    if (joined.mixed) {\r\n      // Pieces of two sizes laid end to end: the first amount in its own parts, then the second in its own parts\r\n      // (take away: the second's pieces drawn dashed over the end of the first). No cut line runs through the rest.\r\n      const wa = W / joined.aParts, wb = W / joined.bParts, endA = X0 + first * wa;\r\n      const out = [<rect key=\"empty\" x={X0} y={TOP_S} width={W} height={H} fill=\"#1e293b\" />];\r\n      for (let i = 0; i < first; i++) out.push(<rect key={'a' + i} x={X0 + i * wa} y={TOP_S} width={wa} height={H} fill={AMBER} stroke=\"#0f172a\" strokeWidth=\"2\" />);\r\n      for (let i = 0; i < second; i++) {\r\n        const x = takeAway ? endA - (i + 1) * wb : endA + i * wb;\r\n        if (x < X0 - 0.5 || x + wb > X0 + W + 0.5) continue;\r\n        out.push(takeAway\r\n          ? <rect key={'b' + i} x={x + 4} y={TOP_S + 4} width={wb - 8} height={H - 8} rx=\"4\" fill=\"#0f172a\" fillOpacity=\"0.5\" stroke=\"#cbd5e1\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\r\n          : <rect key={'b' + i} x={x} y={TOP_S} width={wb} height={H} fill={CYAN} stroke=\"#0f172a\" strokeWidth=\"2\" />);\r\n      }\r\n      return out;\r\n    }\r\n    return Array.from({ length: parts }, (_, i) => {\r\n      const x = X0 + (i * W) / parts, w = W / parts;\r\n      if (takeAway && i < first - second) return <rect key={i} x={x} y={TOP_S} width={w} height={H} fill={AMBER} stroke=\"#0f172a\" strokeWidth=\"2\" />;\r\n      if (takeAway && i < first) return (\r\n        <g key={i}>\r\n          <rect x={x} y={TOP_S} width={w} height={H} fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\r\n          <rect x={x + 4} y={TOP_S + 4} width={w - 8} height={H - 8} rx=\"4\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\r\n        </g>\r\n      );\r\n      if (!takeAway && i < first + second) return <rect key={i} x={x} y={TOP_S} width={w} height={H} fill={i < first ? AMBER : CYAN} stroke=\"#0f172a\" strokeWidth=\"2\" />;\r\n      return <rect key={i} x={x} y={TOP_S} width={w} height={H} fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />;\r\n    });\r\n  };\r\n\r\n  return (\r\n    <Panel title=\"Recut and Join\" caption={'Tap plus or minus to recut a bar. Tap ' + (takeAway ? 'Take away' : 'Join') + ' to put the amounts in the bottom bar.'}>\r\n      <svg viewBox=\"0 0 680 330\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n        <rect width=\"680\" height=\"330\" fill=\"#0f172a\" />\r\n        <text x={X0} y={TOP_A - 10} fontSize=\"15\" fill=\"#cbd5e1\">First bar</text>\r\n        {bar(TOP_A, aParts, aShaded, AMBER)}\r\n        {outline(TOP_A)}\r\n        {stepper('a', TOP_A, setAParts, aParts0, aParts)}\r\n        <text x={X0} y={TOP_B - 10} fontSize=\"15\" fill=\"#cbd5e1\">Second bar</text>\r\n        {bar(TOP_B, bParts, bShaded, takeAway ? '#94a3b8' : CYAN)}\r\n        {outline(TOP_B)}\r\n        {stepper('b', TOP_B, setBParts, bParts0, bParts)}\r\n\r\n        <g id=\"join\" onPointerDown={join} style={{ cursor: 'pointer' }}>\r\n          <rect x=\"250\" y=\"192\" width=\"180\" height=\"46\" rx=\"14\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\r\n          <text x=\"340\" y=\"221\" textAnchor=\"middle\" fontSize=\"18\" fill=\"#e2e8f0\">{takeAway ? 'Take away' : 'Join'}</text>\r\n        </g>\r\n\r\n        <text x={X0} y={TOP_S - 10} fontSize=\"15\" fill=\"#cbd5e1\">Bottom bar</text>\r\n        {bottom()}\r\n        {outline(TOP_S)}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "aParts": 2,
+    "aShaded": 1,
+    "bParts": 4,
+    "bShaded": 1,
+    "op": "add"
+   },
+   "ask": "Put the two shaded amounts together in the bottom bar. What fraction of a bar is shaded there?",
+   "goal": "The bottom bar holds 3/4: the half is recut into two fourths, and two fourths and a fourth are three fourths.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ],
+   "scene": {
+    "joinOrTakeAway": "put both amounts together",
+    "firstBarEqualParts": 2,
+    "firstBarShadedParts": 1,
+    "secondBarEqualParts": 4,
+    "secondBarShadedParts": 1,
+    "bottomBarEqualParts": 0,
+    "bottomBarShadedParts": 0,
+    "bottomBarPieces": "empty"
+   },
+   "proofScene": {
+    "joinOrTakeAway": "put both amounts together",
+    "firstBarEqualParts": 4,
+    "firstBarShadedParts": 2,
+    "secondBarEqualParts": 4,
+    "secondBarShadedParts": 1,
+    "bottomBarEqualParts": 4,
+    "bottomBarShadedParts": 3,
+    "bottomBarPieces": "parts all the same size"
+   },
+   "missScene": {
+    "joinOrTakeAway": "put both amounts together",
+    "firstBarEqualParts": 2,
+    "firstBarShadedParts": 1,
+    "secondBarEqualParts": 4,
+    "secondBarShadedParts": 1,
+    "bottomBarEqualParts": 0,
+    "bottomBarShadedParts": 0,
+    "bottomBarPieces": "1 pieces of a bar cut in 2 and 1 pieces of a bar cut in 4: pieces of two sizes"
+   },
+   "spoken": {
+    "answer": "3/4",
+    "misrules": [
+     {
+      "says": "2/6",
+      "because": "added the top numbers and the bottom numbers, counting parts of different sizes together"
+     },
+     {
+      "says": "2/4",
+      "because": "counted the shaded pieces though they are different sizes"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "aParts": 3,
+    "aShaded": 2,
+    "bParts": 6,
+    "bShaded": 1,
+    "op": "add"
+   },
+   "ask": "Join the two shaded amounts in the bottom bar. What fraction of a bar do they fill?",
+   "goal": "The bottom bar holds 5/6: two thirds recut into four sixths, and one more sixth.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#b-plus"
+    },
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ],
+   "scene": {
+    "joinOrTakeAway": "put both amounts together",
+    "firstBarEqualParts": 3,
+    "firstBarShadedParts": 2,
+    "secondBarEqualParts": 6,
+    "secondBarShadedParts": 1,
+    "bottomBarEqualParts": 0,
+    "bottomBarShadedParts": 0,
+    "bottomBarPieces": "empty"
+   },
+   "proofScene": {
+    "joinOrTakeAway": "put both amounts together",
+    "firstBarEqualParts": 6,
+    "firstBarShadedParts": 4,
+    "secondBarEqualParts": 6,
+    "secondBarShadedParts": 1,
+    "bottomBarEqualParts": 6,
+    "bottomBarShadedParts": 5,
+    "bottomBarPieces": "parts all the same size"
+   },
+   "missScene": {
+    "joinOrTakeAway": "put both amounts together",
+    "firstBarEqualParts": 3,
+    "firstBarShadedParts": 2,
+    "secondBarEqualParts": 12,
+    "secondBarShadedParts": 2,
+    "bottomBarEqualParts": 0,
+    "bottomBarShadedParts": 0,
+    "bottomBarPieces": "2 pieces of a bar cut in 3 and 2 pieces of a bar cut in 12: pieces of two sizes"
+   },
+   "spoken": {
+    "answer": "5/6",
+    "misrules": [
+     {
+      "says": "3/9",
+      "because": "added the top numbers and the bottom numbers, counting parts of different sizes together"
+     },
+     {
+      "says": "3/6",
+      "because": "counted the shaded pieces though they are different sizes"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "aParts": 2,
+    "aShaded": 1,
+    "bParts": 3,
+    "bShaded": 1,
+    "op": "add"
+   },
+   "ask": "Now the bars are cut in halves and in thirds. Join the two shaded amounts. What fraction of a bar do they fill?",
+   "goal": "The bottom bar holds 5/6: neither bar's parts fit the other, so both are recut into sixths: three sixths and two sixths.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#b-plus"
+    },
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ],
+   "scene": {
+    "joinOrTakeAway": "put both amounts together",
+    "firstBarEqualParts": 2,
+    "firstBarShadedParts": 1,
+    "secondBarEqualParts": 3,
+    "secondBarShadedParts": 1,
+    "bottomBarEqualParts": 0,
+    "bottomBarShadedParts": 0,
+    "bottomBarPieces": "empty"
+   },
+   "proofScene": {
+    "joinOrTakeAway": "put both amounts together",
+    "firstBarEqualParts": 6,
+    "firstBarShadedParts": 3,
+    "secondBarEqualParts": 6,
+    "secondBarShadedParts": 2,
+    "bottomBarEqualParts": 6,
+    "bottomBarShadedParts": 5,
+    "bottomBarPieces": "parts all the same size"
+   },
+   "missScene": {
+    "joinOrTakeAway": "put both amounts together",
+    "firstBarEqualParts": 6,
+    "firstBarShadedParts": 3,
+    "secondBarEqualParts": 3,
+    "secondBarShadedParts": 1,
+    "bottomBarEqualParts": 0,
+    "bottomBarShadedParts": 0,
+    "bottomBarPieces": "3 pieces of a bar cut in 6 and 1 pieces of a bar cut in 3: pieces of two sizes"
+   },
+   "spoken": {
+    "answer": "5/6",
+    "misrules": [
+     {
+      "says": "2/5",
+      "because": "added the top numbers and the bottom numbers, counting parts of different sizes together"
+     },
+     {
+      "says": "2/3",
+      "because": "counted the shaded pieces though they are different sizes"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "aParts": 4,
+    "aShaded": 3,
+    "bParts": 2,
+    "bShaded": 1,
+    "op": "subtract"
+   },
+   "ask": "Take the second shaded amount away from the first. What fraction of a bar is left?",
+   "goal": "The bottom bar holds 1/4: the half is recut into two fourths, and three fourths take away two fourths leaves a fourth.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#b-plus"
+    },
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ],
+   "scene": {
+    "joinOrTakeAway": "take the second amount away from the first",
+    "firstBarEqualParts": 4,
+    "firstBarShadedParts": 3,
+    "secondBarEqualParts": 2,
+    "secondBarShadedParts": 1,
+    "bottomBarEqualParts": 0,
+    "bottomBarShadedParts": 0,
+    "bottomBarPieces": "empty"
+   },
+   "proofScene": {
+    "joinOrTakeAway": "take the second amount away from the first",
+    "firstBarEqualParts": 4,
+    "firstBarShadedParts": 3,
+    "secondBarEqualParts": 4,
+    "secondBarShadedParts": 2,
+    "bottomBarEqualParts": 4,
+    "bottomBarShadedParts": 1,
+    "bottomBarPieces": "parts all the same size"
+   },
+   "missScene": {
+    "joinOrTakeAway": "take the second amount away from the first",
+    "firstBarEqualParts": 4,
+    "firstBarShadedParts": 3,
+    "secondBarEqualParts": 2,
+    "secondBarShadedParts": 1,
+    "bottomBarEqualParts": 0,
+    "bottomBarShadedParts": 0,
+    "bottomBarPieces": "3 pieces of a bar cut in 4, with 1 pieces of a bar cut in 2 marked to take away: pieces of two sizes"
+   },
+   "spoken": {
+    "answer": "1/4",
+    "misrules": [
+     {
+      "says": "2/2",
+      "because": "took the top numbers away and the bottom numbers away, counting parts of different sizes together"
+     },
+     {
+      "says": "2/4",
+      "because": "took shaded pieces away from shaded pieces though they are different sizes"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "aParts": 3,
+    "aShaded": 2,
+    "bParts": 4,
+    "bShaded": 1,
+    "op": "add"
+   },
+   "ask": "The bars are cut in thirds and in fourths. Join the two shaded amounts. What fraction of a bar do they fill?",
+   "goal": "The bottom bar holds 11/12: both bars recut into twelfths, eight twelfths and three twelfths.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#a-plus",
+     "shot": "first-recut"
+    },
+    {
+     "do": "click",
+     "target": "#b-plus"
+    },
+    {
+     "do": "click",
+     "target": "#b-plus"
+    },
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#a-plus"
+    },
+    {
+     "do": "click",
+     "target": "#b-plus"
+    },
+    {
+     "do": "click",
+     "target": "#join"
+    }
+   ],
+   "scene": {
+    "joinOrTakeAway": "put both amounts together",
+    "firstBarEqualParts": 3,
+    "firstBarShadedParts": 2,
+    "secondBarEqualParts": 4,
+    "secondBarShadedParts": 1,
+    "bottomBarEqualParts": 0,
+    "bottomBarShadedParts": 0,
+    "bottomBarPieces": "empty"
+   },
+   "proofScene": {
+    "joinOrTakeAway": "put both amounts together",
+    "firstBarEqualParts": 12,
+    "firstBarShadedParts": 8,
+    "secondBarEqualParts": 12,
+    "secondBarShadedParts": 3,
+    "bottomBarEqualParts": 12,
+    "bottomBarShadedParts": 11,
+    "bottomBarPieces": "parts all the same size"
+   },
+   "missScene": {
+    "joinOrTakeAway": "put both amounts together",
+    "firstBarEqualParts": 6,
+    "firstBarShadedParts": 4,
+    "secondBarEqualParts": 8,
+    "secondBarShadedParts": 2,
+    "bottomBarEqualParts": 0,
+    "bottomBarShadedParts": 0,
+    "bottomBarPieces": "4 pieces of a bar cut in 6 and 2 pieces of a bar cut in 8: pieces of two sizes"
+   },
+   "spoken": {
+    "answer": "11/12",
+    "misrules": [
+     {
+      "says": "3/7",
+      "because": "added the top numbers and the bottom numbers, counting parts of different sizes together"
+     },
+     {
+      "says": "3/4",
+      "because": "counted the shaded pieces though they are different sizes"
+     }
+    ]
+   }
+  }
+ ]
+}
