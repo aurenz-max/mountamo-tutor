@@ -1,0 +1,310 @@
+[
+ {
+  "id": "trace-the-road",
+  "title": "Trace the Road",
+  "lane": "interest",
+  "topic": "pk-modalities",
+  "hook": "Can I drive the car?",
+  "subject": "literacy",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "trace",
+  "skill": "pre-writing: follow a path with one finger",
+  "modality": "trace",
+  "idea": "A finger can keep to a line from its start to its end: the hand movement letters are made of.",
+  "hands": "Put a finger on the car and drive it along the dotted road to the house.",
+  "draws": "Nearest is letter-trails (this phase): a road, not a letter, so the hand learns to follow before it learns a shape. The car only moves along the road, as far as the finger stays near it.",
+  "ladder": [
+   "A straight road",
+   "A curved road (one bend)",
+   "A zigzag road",
+   "A road round a pond, back to the start (a circle)"
+  ],
+  "miss": "Drags the car straight across the grass to the house.",
+  "react": "The car stops at the edge of the road and waits there, wheels turning; the finger can pick it up again.",
+  "goal": "The car has been driven along the road to its end.",
+  "nearest": "robot-track (canvas), finger tracing in a K handwriting primitive",
+  "size": "S",
+  "added": "2026-12-11",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 drive to the house</text><rect x='0' y='20' width='240' height='140' fill='#3f6212'/><path d='M30 130 Q120 40 210 120' stroke='#78716c' stroke-width='22'/><path d='M30 130 Q120 40 210 120' stroke='#fef3c7' stroke-width='2.5' stroke-dasharray='6 6'/><text x='28' y='140' font-size='26'>🚗</text><text x='214' y='124' font-size='26'>🏠</text><circle cx='30' cy='130' r='18' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "letter-trails",
+  "title": "Letter Trails",
+  "lane": "interest",
+  "topic": "pk-modalities",
+  "hook": "How do you write a?",
+  "subject": "literacy",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "trace",
+  "skill": "letter formation: start point, stroke order and direction",
+  "modality": "trace",
+  "idea": "A letter is made the same way each time: it starts at the green dot and its strokes go in order.",
+  "hands": "Drag the ladybug from the green dot along each stroke of a big letter.",
+  "draws": "Nearest is trace-the-road (this phase): a letter is several strokes with a set start and direction. A stroke starts only from its green dot, so a child who traces backwards sees the bug wait.",
+  "ladder": [
+   "c: one curve, round to the left",
+   "o: a curve that closes where it began",
+   "a: a curve, then a line down",
+   "t: a line down, then a line across",
+   "d: a curve, then a tall line, with only the dots shown"
+  ],
+  "miss": "Starts at the bottom of the c and traces it backwards, or traces a's line before its curve.",
+  "react": "The ladybug stays on the green dot until it is moved from there along the stroke; a finger that runs off the stroke leaves the bug where it was.",
+  "goal": "Every stroke of the letter is traced from its start, in order.",
+  "nearest": "trace-the-road (this phase), letter formation primitives (none for PK)",
+  "size": "S",
+  "added": "2026-12-11",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 trace the letter c</text><rect x='40' y='20' width='160' height='130' rx='14' fill='#1e293b'/><path d='M150 58 A38 38 0 1 0 150 118' stroke='#cbd5e1' stroke-width='16' stroke-linecap='round'/><path d='M150 58 A38 38 0 1 0 150 118' stroke='#0f172a' stroke-width='2' stroke-dasharray='4 6'/><circle cx='150' cy='58' r='11' fill='#22c55e'/><text x='150' y='64' font-size='16'>🐞</text></svg>"
+ },
+ {
+  "id": "letter-hunt",
+  "title": "Letter Hunt",
+  "lane": "interest",
+  "topic": "pk-modalities",
+  "hook": "Where is my letter?",
+  "subject": "literacy",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "pick",
+  "skill": "letter recognition: find every b",
+  "modality": "choose",
+  "idea": "A letter keeps its name wherever it is and whatever it is printed on; b, d and p are different letters.",
+  "hands": "Toy blocks lie in the playroom. Tap every block with the letter the tutor names; it hops into the wagon.",
+  "draws": "Nearest is letter-spotter (native, K). Blocks and a wagon: two or three targets among four or five, with the look-alikes last.",
+  "ladder": [
+   "Two b blocks among m, s and o",
+   "Three b blocks, some turned and coloured differently",
+   "b among d blocks",
+   "b among d and p blocks",
+   "Find m among n and w"
+  ],
+  "miss": "Taps every round letter, or taps d for b.",
+  "react": "A tapped block hops into the wagon; tapping it again puts it back on the rug. Nothing tells right from wrong before Check.",
+  "goal": "The wagon holds every block with the named letter and no other.",
+  "nearest": "letter-spotter (native)",
+  "size": "S",
+  "added": "2026-12-11",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 find every b</text><rect x='0' y='96' width='240' height='64' fill='#7c2d12'/><rect x='20' y='60' width='42' height='42' rx='6' fill='#f59e0b'/><text x='41' y='92' font-size='30' fill='#1e293b'>b</text><rect x='76' y='66' width='42' height='42' rx='6' fill='#3b82f6'/><text x='97' y='98' font-size='30' fill='#fff'>d</text><rect x='132' y='60' width='42' height='42' rx='6' fill='#22c55e'/><text x='153' y='92' font-size='30' fill='#fff'>b</text><path d='M184 120h50l-6 22h-38z' fill='#dc2626'/><circle cx='196' cy='146' r='6' fill='#1e293b'/><circle cx='222' cy='146' r='6' fill='#1e293b'/></svg>"
+ },
+ {
+  "id": "first-sound-basket",
+  "title": "First Sound Basket",
+  "lane": "interest",
+  "topic": "pk-modalities",
+  "hook": "Which ones start like sun?",
+  "subject": "literacy",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "put-in",
+  "skill": "beginning sounds: same first sound",
+  "modality": "place",
+  "idea": "Words that start with the same sound go together, whatever the things are.",
+  "hands": "Tap a picture to hear its name. Drag the ones that start like the sun into the basket.",
+  "draws": "Nearest is phoneme-explorer (native, K). Pictures, a basket and the tutor's voice: a word is heard by tapping, never read.",
+  "ladder": [
+   "Sun: sock and cat (one goes in)",
+   "Sun: sock, seal and dog (two go in)",
+   "Ball: bus, bed and moon",
+   "Mop: moon, mouse and cup",
+   "Fish: fox, fan and a big whale"
+  ],
+  "miss": "Puts in the things that go with the sun (a hat, the sky) instead of the ones that sound like it.",
+  "react": "A picture in the basket says its name again when tapped; it can be dragged back out. Nothing tells right from wrong before Check.",
+  "goal": "The basket holds every picture that starts with the key word's first sound and no other.",
+  "nearest": "phoneme-explorer, sound-swap (native)",
+  "size": "S",
+  "added": "2026-12-11",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 tap to hear, start like sun</text><text x='40' y='70' font-size='40'>☀️</text><path d='M150 110h70l-10 40h-50z' fill='#b45309'/><ellipse cx='185' cy='110' rx='35' ry='8' fill='#78350f'/><text x='70' y='140' font-size='30'>🧦</text><text x='120' y='140' font-size='30'>🐱</text><circle cx='70' cy='130' r='20' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "rhyme-pairs",
+  "title": "Rhyme Pairs",
+  "lane": "interest",
+  "topic": "pk-modalities",
+  "hook": "Does cat rhyme with hat?",
+  "subject": "literacy",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "match",
+  "skill": "rhyme: words that end the same",
+  "modality": "place",
+  "idea": "Two words rhyme when they end with the same sound.",
+  "hands": "Tap a picture to hear it. Drag a picture onto the one it rhymes with.",
+  "draws": "Nearest is rhyme-house (canvas, K, said) and rhyme-studio (native). Here a four-year-old hears every word by tapping and pairs pictures with one drag each.",
+  "ladder": [
+   "Cat: hat or dog",
+   "Bee: tree or bed, then cake: snake or kite",
+   "Two pairs: mouse/house, fish/dish",
+   "Two pairs with a same-start decoy: sock/clock beside sun",
+   "Three pairs: frog/log, bear/chair, moon/spoon"
+  ],
+  "miss": "Pairs things that go together (cat with dog, bee with flower) or that start the same.",
+  "react": "A picture let go on another sits beside it as a pair; dragged away it goes back to its place. Nothing tells right from wrong before Check.",
+  "goal": "Every picture is paired with the one that rhymes with it.",
+  "nearest": "rhyme-house (canvas), rhyme-studio (native)",
+  "size": "S",
+  "added": "2026-12-11",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 tap to hear, find the rhyme</text><rect x='20' y='40' width='60' height='60' rx='12' fill='#1e293b'/><text x='50' y='84' font-size='36'>🐱</text><rect x='160' y='30' width='60' height='60' rx='12' fill='#1e293b'/><text x='190' y='74' font-size='36'>🎩</text><rect x='160' y='96' width='60' height='60' rx='12' fill='#1e293b'/><text x='190' y='140' font-size='36'>🐶</text><path d='M84 70h70' stroke='#38bdf8' stroke-width='2.5' stroke-dasharray='5 5'/></svg>"
+ },
+ {
+  "id": "clap-the-word",
+  "title": "Clap the Word",
+  "lane": "interest",
+  "topic": "pk-modalities",
+  "hook": "How many claps in banana?",
+  "subject": "literacy",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "echo",
+  "skill": "syllables: one beat per part of a word",
+  "modality": "choose",
+  "idea": "A word has beats, and the number of beats is not how big the thing is.",
+  "hands": "Tap the drum once for each beat in the pictured word. A tap on the last bead takes it back.",
+  "draws": "Nearest is a K syllable primitive. One drum, beads that show each tap, and the answer can be said: two, three.",
+  "ladder": [
+   "Apple: 2",
+   "Banana: 3",
+   "Hippo: 2 (a big animal, a short word)",
+   "Ladybug: 3 (a tiny thing, a long word)",
+   "Caterpillar: 4"
+  ],
+  "miss": "Taps once for a small thing and many times for a big one, or taps the letters.",
+  "react": "Each tap rings the drum and drops one bead on the string; tapping the last bead lifts it off. No sound or colour changes when the count is right.",
+  "goal": "The beads on the string equal the word's beats.",
+  "nearest": "syllable primitives (native K)",
+  "size": "S",
+  "added": "2026-12-11",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 drum the beats in banana</text><text x='60' y='80' font-size='44'>🍌</text><ellipse cx='170' cy='96' rx='44' ry='14' fill='#dc2626'/><rect x='126' y='96' width='88' height='34' fill='#b91c1c'/><ellipse cx='170' cy='96' rx='44' ry='14' fill='#fde68a'/><path d='M40 140h160' stroke='#64748b' stroke-width='2'/><circle cx='60' cy='140' r='9' fill='#22d3ee'/><circle cx='84' cy='140' r='9' fill='#22d3ee'/></svg>"
+ },
+ {
+  "id": "echo-drums",
+  "title": "Echo Drums",
+  "lane": "interest",
+  "topic": "pk-modalities",
+  "hook": "Can I play it back?",
+  "subject": "literacy",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "echo",
+  "skill": "auditory memory: copy a short pattern",
+  "modality": "choose",
+  "idea": "A pattern can be heard and played back: the same beats, in the same order.",
+  "hands": "Tap the bear to hear its pattern. Tap your drums to play it back; tapping the bear again starts over.",
+  "draws": "Nearest is sound-sort (canvas, G1, sorts single tones). The pattern is in time, so the child holds it in mind, then plays it.",
+  "ladder": [
+   "Two beats on one drum, the bear's drum bounces as it plays",
+   "Three beats",
+   "Big drum then little drum",
+   "Little, little, big",
+   "The bear plays behind a curtain: little, big, big"
+  ],
+  "miss": "Plays the right number of beats on whichever drum is nearer, or plays it in the wrong order.",
+  "react": "Each tap shows a dot under the drums, big or small, in order; tapping the bear plays its pattern again and clears the dots.",
+  "goal": "The child's taps since the bear last played equal the bear's pattern.",
+  "nearest": "sound-sort (canvas)",
+  "size": "S",
+  "added": "2026-12-11",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 copy the bear</text><text x='60' y='76' font-size='44'>🐻</text><ellipse cx='60' cy='112' rx='26' ry='8' fill='#f59e0b'/><ellipse cx='150' cy='110' rx='34' ry='10' fill='#dc2626'/><rect x='116' y='110' width='68' height='26' fill='#b91c1c'/><ellipse cx='206' cy='118' rx='22' ry='7' fill='#2563eb'/><rect x='184' y='118' width='44' height='18' fill='#1d4ed8'/><circle cx='120' cy='150' r='6' fill='#fbbf24'/><circle cx='138' cy='150' r='4' fill='#fbbf24'/></svg>"
+ },
+ {
+  "id": "memory-pairs",
+  "title": "Memory Pairs",
+  "lane": "interest",
+  "topic": "pk-modalities",
+  "hook": "Where was the other one?",
+  "subject": "literacy",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "match",
+  "skill": "visual memory: remember where a picture was",
+  "modality": "choose",
+  "idea": "A picture seen once can be found again: remember where it was.",
+  "hands": "Tap two cards to turn them over. Two the same stay up; two different turn back.",
+  "draws": "Nearest is none in the catalog. A wrong second card when its partner had already been seen counts as the first try.",
+  "ladder": [
+   "Four cards, two pairs of animals",
+   "Four cards, two look-alike dogs and two cats",
+   "Six cards, three pairs",
+   "Six cards: a mother and her baby make a pair"
+  ],
+  "miss": "Turns cards at random without using what it has already seen.",
+  "react": "Two different cards wiggle and turn back face down; a pair stays face up.",
+  "goal": "Every pair is face up.",
+  "nearest": "none",
+  "size": "S",
+  "added": "2026-12-11",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 find the pairs</text><rect x='30' y='40' width='40' height='54' rx='6' fill='#6366f1'/><rect x='80' y='40' width='40' height='54' rx='6' fill='#1e293b' stroke='#64748b'/><text x='100' y='76' font-size='24'>🐸</text><rect x='130' y='40' width='40' height='54' rx='6' fill='#6366f1'/><rect x='180' y='40' width='40' height='54' rx='6' fill='#6366f1'/><circle cx='150' cy='67' r='26' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "paint-pots",
+  "title": "Paint Pots",
+  "lane": "interest",
+  "topic": "pk-modalities",
+  "hook": "What colour is it?",
+  "subject": "science",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "pick",
+  "skill": "colour names, and two colours mix to make a third",
+  "modality": "choose",
+  "idea": "Colours have names, and two paints together make a new colour.",
+  "hands": "Tap a paint pot to paint the picture or to pour it into the mixing bowl.",
+  "draws": "Nearest is none at PK. A picture to paint and pots to tap; later a bowl where two paints mix. The colour can be said.",
+  "ladder": [
+   "Make the balloon red (three pots)",
+   "What colour is a banana? Paint it (four pots)",
+   "Paint the frog the colour of grass",
+   "Mix red and yellow: what colour do they make?",
+   "Make green in the bowl (red, yellow and blue pots)"
+  ],
+  "miss": "Paints the thing with the colour last tapped, or mixes all three and gets brown.",
+  "react": "The paint splashes on and stays; another pot paints over it. A tap on the bowl tips it out.",
+  "goal": "The picture or the bowl shows the named colour.",
+  "nearest": "none",
+  "size": "S",
+  "added": "2026-12-11",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 make the balloon red</text><text x='60' y='86' font-size='54'>🎈</text><path d='M120 110h30v34h-30z' fill='#dc2626'/><path d='M160 110h30v34h-30z' fill='#facc15'/><path d='M200 110h30v34h-30z' fill='#2563eb'/><circle cx='135' cy='127' r='20' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "sink-or-float",
+  "title": "Sink or Float",
+  "lane": "interest",
+  "topic": "pk-modalities",
+  "hook": "Will it float?",
+  "subject": "science",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "sort",
+  "skill": "predict and test: sink or float",
+  "modality": "experiment",
+  "idea": "Whether a thing floats is not about how big it is: test it and see.",
+  "hands": "Drag each toy to the float mat or the sink mat. It drops into the tub and the child watches what it does; a toy can be moved to the other mat.",
+  "draws": "Nearest is material-not-size (canvas, G1-2, a water tank). Two mats, one drag a toy, and the tub answers; a first guess the tub shows wrong counts as the first try.",
+  "ladder": [
+   "A duck and a rock",
+   "A leaf and a key",
+   "A big log and a small marble",
+   "An apple, a coin and a spoon",
+   "A pumpkin, a crayon and a ball"
+  ],
+  "miss": "Puts every big thing on the sink mat and every small thing on the float mat.",
+  "react": "The toy drops in: it bobs at the top or settles on the bottom, wherever it was put. Moving its card to the other mat is the child's own fix.",
+  "goal": "Every toy is on the mat that matches what it did in the tub.",
+  "nearest": "material-not-size (canvas)",
+  "size": "S",
+  "added": "2026-12-11",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 will it float?</text><rect x='50' y='70' width='140' height='70' rx='10' fill='#1d4ed8'/><rect x='50' y='70' width='140' height='10' fill='#60a5fa'/><text x='90' y='86' font-size='22'>🦆</text><text x='150' y='134' font-size='20'>🪨</text><rect x='4' y='30' width='40' height='40' rx='8' stroke='#475569' stroke-dasharray='6 5'/><rect x='196' y='30' width='40' height='40' rx='8' stroke='#475569' stroke-dasharray='6 5'/></svg>"
+ }
+]
