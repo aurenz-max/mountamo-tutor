@@ -36,14 +36,16 @@ export interface CanvasFrameProps {
   onGoal?: (met: boolean) => void;
   onScene?: (facts: unknown) => void;
   onAct?: (act: CanvasAct) => void;
+  /** The program already showed the child that a choice was wrong, before any Check (`lumina.event('wrong-try', what)`). */
+  onWrongTry?: (what: string) => void;
   onError?: (message: string) => void;
 }
 
-export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, swap, locked, onGoal, onScene, onAct, onError }) => {
+export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, swap, locked, onGoal, onScene, onAct, onWrongTry, onError }) => {
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(520);
-  const handlers = useRef({ onGoal, onScene, onAct, onError });
-  handlers.current = { onGoal, onScene, onAct, onError };
+  const handlers = useRef({ onGoal, onScene, onAct, onWrongTry, onError });
+  handlers.current = { onGoal, onScene, onAct, onWrongTry, onError };
   // With `swap` the page loads once; what it shows is tracked as `<problem id>#<run>`.
   const firstRun = useRef(run);
   const [loaded, setLoaded] = useState(false);
@@ -60,6 +62,7 @@ export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, 
       else if (msg.kind === 'goal') h.onGoal?.(msg.data === true);
       else if (msg.kind === 'scene') h.onScene?.(msg.data);
       else if (msg.kind === 'act' && msg.data && typeof msg.data === 'object') h.onAct?.(msg.data as CanvasAct);
+      else if (msg.kind === 'event' && (msg.data as { type?: unknown } | null)?.type === 'wrong-try') h.onWrongTry?.(String((msg.data as { payload?: unknown }).payload ?? '').slice(0, 120));
       else if (msg.kind === 'error') h.onError?.(String(msg.data));
     };
     window.addEventListener('message', onMessage);

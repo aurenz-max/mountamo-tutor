@@ -96,7 +96,7 @@ export class TeachingSession {
     return true;
   }
   submit(responseId: string, response: string, source: TeachingAttempt['source'], correct: boolean, spokenCorrection = false, tutorResponse?: string,
-    miss?: string) {
+    miss?: string, missedFirst?: string) {
     if (this.responses.has(responseId)) return false;
     // A new, recognizable spoken correction is itself another attempt. It must not
     // disappear because the child answered faster than the dialogue observer.
@@ -109,7 +109,11 @@ export class TeachingSession {
       assisted: this.state.assisted, answerExposure: this.state.answerExposure,
       ...(this.state.levers.length ? { levers: [...this.state.levers] } : {}), ...(practice ? { practice: true as const } : {}),
       ...(!correct && miss ? { miss } : {}) };
-    this.publish({ phase: 'checked', lastResponse: attempt, attempts: [...this.state.attempts, attempt] });
+    // The surface showed the learner that an earlier choice on this item was wrong before this first check (agent-canvas
+    // `wrong-try`): that choice was the first try, so it is recorded ahead of the right answer.
+    const early: TeachingAttempt[] = correct && missedFirst && !this.state.attempts.some(a => a.itemId === attempt.itemId)
+      ? [{ ...attempt, response: missedFirst, correct: false, miss: 'wrong_first_try' }] : [];
+    this.publish({ phase: 'checked', lastResponse: attempt, attempts: [...this.state.attempts, ...early, attempt] });
     return true;
   }
   retry() {

@@ -19,7 +19,8 @@ import type { AgentCanvasData } from './AgentCanvas';
 import { agentCanvasBoss, validateAgentCanvasData } from './agentCanvas.boss';
 import type { CanvasChallenge } from './agentCanvasWorkspace';
 
-beforeEach(() => { installRuntimeTimers(); });
+// jsdom has no scrollIntoView; the results panel calls it.
+beforeEach(() => { installRuntimeTimers(); Element.prototype.scrollIntoView = () => {}; });
 afterEach(() => { cleanup(); restoreRuntimeTimers(); });
 
 const PAGE = '<!doctype html><html><body><div id="root"></div><script>/* lumina-display */</script></body></html>';
@@ -214,4 +215,26 @@ it('an explain item is said to a character: the tutor gets the idea as a meaning
   h.close();
   // Words that give the idea away never launch.
   expect(() => validateAgentCanvasData({ ...data, challenges: [{ ...explain, ask: 'Say that the one stands for one full carton of ten.' }, data.challenges[1]] })).toThrow(/says the idea/);
+});
+
+it('a wrong choice the canvas already showed to be wrong is the first try: a right Check then scores 67', () => {
+  seam.evaluationContext = { lesson: 'test' };
+  const h = mount();
+  const early = (what: string) => post(h, 'event', { type: 'wrong-try', payload: what });
+  post(h, 'event', { type: 'other', payload: 'x' });
+  early('dump truck'); early('crane');
+  // Start over keeps it.
+  post(h, 'act', { type: 'tap', id: 'machine' }); h.press('Start over');
+  post(h, 'goal', true); h.press('Check');
+  const attempts = h.state().task!.workspace!.attempts;
+  expect(attempts.map(a => a.correct)).toEqual([false, true]);
+  expect(JSON.stringify(attempts[0])).toContain('dump truck');
+  h.dispatch('advance'); h.confirmVisible();
+  // The next problem starts clean.
+  post(h, 'goal', true); h.press('Check'); h.dispatch('advance'); h.confirmVisible(); h.settle();
+  expect(seam.submit).toHaveBeenCalledOnce();
+  const [, score, metrics] = seam.submit.mock.calls[0];
+  expect(score).toBe(84);
+  expect(metrics).toMatchObject({ firstTryCount: 1, attemptsCount: 3 });
+  h.close();
 });
