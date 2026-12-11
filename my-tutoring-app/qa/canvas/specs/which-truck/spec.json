@@ -1,0 +1,192 @@
+{
+  "id": "which-truck",
+  "title": "Which Truck?",
+  "request": {
+    "topic": "Construction machines and the jobs they do",
+    "grade": "preschool (age 4)",
+    "objective": "Match a machine to the job it does: the excavator digs, the dump truck carries, the crane lifts, the road roller flattens."
+  },
+  "from": "written by Claude Code (no model call) as a preschool exemplar, USER 2026-12-10",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object family, one hand action (tap one of three machines), no camera, nothing to read, one step per problem. The job changes between problems, never the control.",
+    "The wrong machine drives in, tries its own move, changes nothing and drives home. It can be tapped again at once and another machine can be tapped while it is still there.",
+    "The right machine does the job on the site. That is the world answering, as the user asked; Check still gives the verdict, and the goal holds from the tap, so Check during the work is right.",
+    "The right machine is parked in a different place from one problem to the next.",
+    "The machine art comes from digger-scoops/machine-art.tsx through inline-art.mjs; edit body.tsx, not program.tsx.",
+    "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
+    "Shown only: the same machine is called excavator or digger, truck or dump truck, so a one-word said key would refuse right names.",
+    "Once the right machine starts work the job stays done: a tap on another machine no longer undoes it. During the drive in, the last machine tapped is the choice."
+  ],
+  "problems": [
+    {
+      "params": {
+        "job": "dig",
+        "machines": [
+          "truck",
+          "excavator",
+          "crane"
+        ]
+      },
+      "ask": "The little tree needs a hole. Which machine can dig it?",
+      "goal": "The excavator is at the site digging the hole.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#park-excavator"
+        },
+        {
+          "do": "wait",
+          "ms": 1300,
+          "shot": "dig"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#park-truck"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
+      ]
+    },
+    {
+      "params": {
+        "job": "carry",
+        "machines": [
+          "roller",
+          "truck",
+          "excavator"
+        ]
+      },
+      "ask": "So much dirt! Which machine can carry it away?",
+      "goal": "The dump truck parks under the bin, takes the dirt and drives out from under it.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#park-truck"
+        },
+        {
+          "do": "wait",
+          "ms": 1900,
+          "shot": "load"
+        },
+        {
+          "do": "wait",
+          "ms": 2200
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#park-roller"
+        },
+        {
+          "do": "wait",
+          "ms": 1200,
+          "shot": "try"
+        },
+        {
+          "do": "wait",
+          "ms": 2200
+        }
+      ]
+    },
+    {
+      "params": {
+        "job": "lift",
+        "machines": [
+          "crane",
+          "truck",
+          "excavator"
+        ]
+      },
+      "ask": "The beam goes way up high. Which machine can lift it?",
+      "goal": "The crane lifts the beam to the top of the tower.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#park-crane"
+        },
+        {
+          "do": "wait",
+          "ms": 2500,
+          "shot": "lift"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#park-excavator"
+        },
+        {
+          "do": "wait",
+          "ms": 1200,
+          "shot": "try"
+        },
+        {
+          "do": "wait",
+          "ms": 2200
+        }
+      ]
+    },
+    {
+      "params": {
+        "job": "flatten",
+        "machines": [
+          "crane",
+          "roller",
+          "truck"
+        ]
+      },
+      "ask": "The road is bumpy. Which machine can make it flat?",
+      "goal": "The road roller rolls the bumps flat.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#park-roller"
+        },
+        {
+          "do": "wait",
+          "ms": 1800,
+          "shot": "roll"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#park-truck"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "each machine is built for one job",
+    "summary": "Match construction machines to their jobs: the child picks the excavator to dig, the dump truck to carry, the crane to lift or the road roller to flatten, and watches it work."
+  }
+}
