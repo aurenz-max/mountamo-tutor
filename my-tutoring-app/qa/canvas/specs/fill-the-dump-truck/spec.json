@@ -1,0 +1,286 @@
+{
+  "id": "fill-the-dump-truck",
+  "title": "Fill the Dump Truck",
+  "request": {
+    "topic": "Dump trucks: full, not full, one more",
+    "grade": "preschool (age 4)",
+    "objective": "Tell full from not full: keep adding one more until a container is full, then stop."
+  },
+  "from": "written by Claude Code (no model call) as a preschool exemplar, USER 2026-12-10",
+  "program": "program.tsx",
+  "polish": [
+    "Named fill-the-dump-truck because fill-the-truck is a promoted Grade 1 canvas (garbage trucks, addends within 12).",
+    "Preschool bar (age 4): one object family, one hand action (drag a lump to a truck), no camera, nothing to read, at most 4 lumps to a truck, one step per problem.",
+    "The bed is cut low so the empty space shows. No slot, number or mark says how many fit; the bed's length does.",
+    "A lump too many sits on top, rolls off the back and goes home. It costs nothing, so the idea the canvas can judge is the stop: a truck with space left is not full.",
+    "A drop anywhere over a truck, cab included, goes in the bed.",
+    "The machine art comes from digger-scoops/machine-art.tsx through inline-art.mjs; edit body.tsx, not program.tsx.",
+    "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
+    "The last problem has two lumps in each truck and one full, so the number of lumps does not give the answer: full is about the space left."
+  ],
+  "problems": [
+    {
+      "params": {
+        "trucks": [
+          {
+            "size": 2,
+            "has": 0
+          }
+        ],
+        "dirt": 3
+      },
+      "ask": "Fill up the truck with dirt.",
+      "goal": "The short bed is full: two lumps, no empty space.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lump-0",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#lump-1",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lump-0",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "trucks": [
+          {
+            "size": 3,
+            "has": 0
+          }
+        ],
+        "dirt": 5
+      },
+      "ask": "Keep filling until the truck is full.",
+      "goal": "The bed is full: three lumps, no empty space.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lump-0",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#lump-1",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#lump-2",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#lump-3",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 100,
+          "shot": "one-too-many"
+        },
+        {
+          "do": "wait",
+          "ms": 1700
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lump-0",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#lump-1",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "trucks": [
+          {
+            "size": 4,
+            "has": 2
+          }
+        ],
+        "dirt": 4
+      },
+      "ask": "Some dirt is in already. Fill it up.",
+      "goal": "The bed is full: the two lumps that were there and two more.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lump-0",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#lump-1",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lump-0",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "trucks": [
+          {
+            "size": 3,
+            "has": 3
+          },
+          {
+            "size": 3,
+            "has": 2
+          }
+        ],
+        "dirt": 1
+      },
+      "ask": "One truck is not full. Put one more in it.",
+      "goal": "The red truck, the one with space left, has one more lump, so both are full.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lump-0",
+          "to": "#truck-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lump-0",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 1700
+        }
+      ]
+    },
+    {
+      "params": {
+        "trucks": [
+          {
+            "size": 2,
+            "has": 2
+          },
+          {
+            "size": 4,
+            "has": 2
+          }
+        ],
+        "dirt": 3
+      },
+      "ask": "One truck is not full. Fill it up.",
+      "goal": "The long red truck is filled with two more lumps; the short blue one was full already.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lump-0",
+          "to": "#truck-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#lump-1",
+          "to": "#truck-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lump-0",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 1700
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place",
+      "measure"
+    ],
+    "mechanism": "full means no room for one more",
+    "summary": "Full, not full and one more: the child drags lumps of dirt into a dump truck until it is full, and finds which truck still has room."
+  }
+}

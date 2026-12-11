@@ -231,6 +231,7 @@ try {
         const sc = await probes.shortcuts(stage, html, rest.inspected.interactive, named, len, runs, 7 + n);
         findings.push(...probes.shortcutFindings(sc));
         findings.push(...probes.ageFitFindings(band, p, rest.inspected.interactive));
+        findings.push(...probes.preschoolFindings(band, p, rest.inspected, source));
         const aim = await probes.precision(stage, html, p.proof ?? [], probes.AGE_BUDGET[band].jitter);
         findings.push(...probes.precisionFindings(aim, probes.AGE_BUDGET[band].jitter));
         run.problems.push({ n, params: p.params ?? {}, findings, shortcuts: sc, layout: { rootW: rest.inspected.rootW, rootH: rest.inspected.rootH, interactive: rest.inspected.interactive.length } });

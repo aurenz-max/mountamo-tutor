@@ -21,6 +21,10 @@ export interface Layout {
   smallText: Array<{ text: string; px: number }>;
   /** Things the child can grab or tap (pointer/grab cursor, buttons, inputs) smaller than 44px on a side. */
   smallTargets: Array<{ id: string; w: number; h: number }>;
+  /** Every thing the child can grab or tap, at its drawn size. */
+  targets: Array<{ id: string; w: number; h: number }>;
+  /** Every word or numeral drawn (a picture character is not one). */
+  words: string[];
   /** Pairs of words whose boxes cover each other. */
   overlaps: Array<[string, string]>;
   /** Words or named elements drawn past the stage edge. */
@@ -121,9 +125,10 @@ export function readLayout(page: Page): Promise<Layout> {
       const parentCur = el.parentElement ? getComputedStyle(el.parentElement).cursor : '';
       return /pointer|grab/.test(cur) && cur !== parentCur; // the element that sets the cursor, not every child under it
     });
-    const smallTargets = interactiveEls.map(el => ({ el, r: el.getBoundingClientRect() }))
-      .filter(({ r }) => Math.min(r.width, r.height) < 43.5)
-      .map(({ el, r }) => ({ id: el.id || el.tagName.toLowerCase(), w: Math.round(r.width), h: Math.round(r.height) }));
+    const measured = interactiveEls.map(el => ({ el, r: el.getBoundingClientRect() }));
+    const sized = ({ el, r }: { el: Element; r: DOMRect }) => ({ id: el.id || el.tagName.toLowerCase(), w: Math.round(r.width), h: Math.round(r.height) });
+    const targets = measured.map(sized);
+    const smallTargets = measured.filter(({ r }) => Math.min(r.width, r.height) < 43.5).map(sized);
     const controlOverlaps: Array<[string, string]> = [];
     // Boxes overlap by design in an isometric stack or a band inside a shape; a tap lands on what is drawn on top.
     // So a pair counts only when one of the two cannot be hit at its own centre.
@@ -146,7 +151,7 @@ export function readLayout(page: Page): Promise<Layout> {
     }
     return {
       rootW: Math.round(R.width), rootH: Math.round(R.height), scrollW: document.documentElement.scrollWidth,
-      stageFill, smallText, smallTargets, overlaps: overlaps.slice(0, 12), controlOverlaps: controlOverlaps.slice(0, 12), offStage: Array.from(new Set(offStage)).slice(0, 12), dimText,
+      stageFill, smallText, smallTargets, targets, words: words.filter(w => !emojiOnly(w.text)).map(w => w.text), overlaps: overlaps.slice(0, 12), controlOverlaps: controlOverlaps.slice(0, 12), offStage: Array.from(new Set(offStage)).slice(0, 12), dimText,
       interactive: interactiveEls.map(el => el.id).filter(Boolean), colors: Array.from(colors).sort(),
     };
   });
@@ -283,8 +288,10 @@ export async function shortcuts(stage: CanvasStage, html: string, interactive: s
  * be asked to read, hold and do, written as numbers so every canvas is measured the same way. The numbers are a first
  * setting: move them when the user's "too hard" votes disagree with what they pass.
  */
-export type AgeBand = 'K-1' | '2-3' | '4-5';
+export type AgeBand = 'PK' | 'K-1' | '2-3' | '4-5';
 export const AGE_BUDGET: Record<AgeBand, { phases: number; moves: number; askWords: number; kinds: number; jitter: number }> = {
+  // Preschool (USER 2026-12-10): one hand action per canvas and one step per problem.
+  PK: { phases: 1, moves: 1, askWords: 14, kinds: 2, jitter: 28 },
   'K-1': { phases: 3, moves: 2, askWords: 18, kinds: 3, jitter: 20 },
   '2-3': { phases: 5, moves: 3, askWords: 24, kinds: 4, jitter: 16 },
   '4-5': { phases: 7, moves: 4, askWords: 32, kinds: 6, jitter: 12 },
@@ -292,6 +299,7 @@ export const AGE_BUDGET: Record<AgeBand, { phases: number; moves: number; askWor
 
 /** The band of the youngest grade a canvas serves: the hardest child to fit. */
 export function bandOf(grades: readonly string[]): AgeBand {
+  if (grades.some(g => /^\s*(pk|pre)/i.test(g))) return 'PK';
   const n = grades.map(g => (/k/i.test(g) ? 0 : parseInt(String(g).replace(/\D/g, ''), 10))).filter(v => Number.isFinite(v));
   const low = n.length ? Math.min(...n) : 4;
   return low <= 1 ? 'K-1' : low <= 3 ? '2-3' : '4-5';
@@ -300,10 +308,10 @@ export function bandOf(grades: readonly string[]): AgeBand {
 /** Load findings from the spec and the rest screen: how much the child reads, how many steps and kinds of move the known solution takes, how many kinds of control are on screen. */
 export function ageFitFindings(band: AgeBand, problem: { ask?: string; proof?: readonly PlayStep[] }, interactive: readonly string[]): Finding[] {
   const b = AGE_BUDGET[band], f: Finding[] = [];
-  const over = (value: number, budget: number, probe: string, detail: string) => {
+  const over = (value: number, budget: number, probe: string, detail: string, severity: Finding['severity'] = 'minor') => {
     // Minor until calibrated: on 11-22 three canvases the user had approved (apple-orchard, class-vote, picture-chain)
     // went over these budgets, so the numbers inform the judge and do not send a canvas to heal on their own.
-    if (value > budget) f.push({ severity: 'minor', probe, detail: `${detail} (${value}; the ${band} budget is ${budget})` });
+    if (value > budget) f.push({ severity, probe, detail: `${detail} (${value}; the ${band} budget is ${budget})` });
   };
   // Ten apples dragged to one tree is one kind of move done ten times, and one phase: a number at the end of an id
   // names a copy, not a new thing to work out. A phase ends when the child switches to a different kind of move.
@@ -311,11 +319,34 @@ export function ageFitFindings(band: AgeBand, problem: { ask?: string; proof?: r
   // of move (drag a card to a part), as #thing-tap and #thing-tv are one kind of control (11-22, two batches).
   const family = (sel: string) => sel.replace(/[-_]?\d+\b/g, '').replace(/^([#.]?[A-Za-z]+)[-_][\w-]*$/, '$1');
   const kind = (s: PlayStep) => `${s.do} ${family(s.target ?? s.label ?? '')} ${family(s.to ?? '')}`;
+  const hand = band === 'PK' ? 'major' : 'minor'; // one hand action is the preschool bar itself, not an estimate
   const acts = (problem.proof ?? []).filter(s => s.do !== 'wait').map(kind);
-  over(acts.filter((k, i) => k !== acts[i - 1]).length, b.phases, 'age-phases', 'the known solution switches between kinds of move this many times: each switch is a step to plan');
-  over(new Set(acts).size, b.moves, 'age-moves', 'the known solution uses this many different kinds of move, each one a thing to work out');
+  over(acts.filter((k, i) => k !== acts[i - 1]).length, b.phases, 'age-phases', 'the known solution switches between kinds of move this many times: each switch is a step to plan', hand);
+  over(new Set(acts).size, b.moves, 'age-moves', 'the known solution uses this many different kinds of move, each one a thing to work out', hand);
   over((problem.ask ?? '').split(/\s+/).filter(Boolean).length, b.askWords, 'age-ask', 'the ask is this many words to hold in mind');
   over(new Set(interactive.map(family)).size, b.kinds, 'age-controls', 'this many kinds of control are on the first screen');
+  return f;
+}
+
+/** The preschool bar (USER 2026-12-10): the smallest target, the tallest stage with no scrolling, the largest quantity. */
+export const PRESCHOOL = { target: 64, height: 640, quantity: 5 };
+const NUMBER_WORDS = ['six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+
+/** What a PK canvas asks of a four-year-old's hands and eyes, from its first screen and its source. Other bands: none. */
+export function preschoolFindings(band: AgeBand, problem: { ask?: string }, rest: Pick<Layout, 'targets' | 'words' | 'rootH' | 'scrollW'>, source = ''): Finding[] {
+  if (band !== 'PK') return [];
+  const f: Finding[] = [];
+  const add = (probe: string, detail: string) => f.push({ severity: 'major', probe, detail });
+  const small = rest.targets.filter(t => Math.min(t.w, t.h) < PRESCHOOL.target);
+  if (small.length) add('pk-touch-target', `under ${PRESCHOOL.target}px: ${small.slice(0, 5).map(t => `${t.id} ${t.w}x${t.h}`).join(', ')}`);
+  if (rest.rootH > PRESCHOOL.height || rest.scrollW > 724) add('pk-scroll', `the stage is ${rest.scrollW}x${rest.rootH}px, so the child has to scroll; it fits 720x${PRESCHOOL.height}`);
+  // A canvas that listens for the wheel zooms, pans or scrolls its own world.
+  if (/onWheel|['"]wheel['"]|overflow(-?[xy])?\s*:\s*['"]?(auto|scroll)/i.test(source)) add('pk-camera', 'the program zooms, pans or scrolls');
+  const read = rest.words.filter(w => /[a-z]{2,}/i.test(w));
+  if (read.length) add('pk-reading', `the first screen shows words: ${read.slice(0, 4).map(w => `"${w}"`).join(', ')}`);
+  const said = `${problem.ask ?? ''} ${rest.words.join(' ')}`.toLowerCase();
+  const big = [...(said.match(/\d+/g) ?? []).filter(d => Number(d) > PRESCHOOL.quantity), ...NUMBER_WORDS.filter(w => new RegExp(`\\b${w}\\b`).test(said))];
+  if (big.length) add('pk-quantity', `asks for or shows ${Array.from(new Set(big)).join(', ')}; the most is ${PRESCHOOL.quantity}`);
   return f;
 }
 

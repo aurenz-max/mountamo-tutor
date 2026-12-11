@@ -1,0 +1,296 @@
+{
+  "id": "digger-scoops",
+  "title": "Digger Scoops",
+  "request": {
+    "topic": "Excavators and dump trucks: count out scoops",
+    "grade": "preschool (age 4)",
+    "objective": "Count out a set of 1, 2 or 3: make exactly that many scoops, then stop."
+  },
+  "from": "written by Claude Code (no model call) as a preschool exemplar, USER 2026-12-10",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object family, one hand action (tap), no camera, nothing to read, at most 3 to count, one step per problem.",
+    "Every tap is one scoop, however fast: the arm works through the taps in turn, so a child who says one, two, three and taps three times gets three. Taps under 0.18 s apart are one. A scoop counts from the tap, so Check during a swing is judged fairly.",
+    "Too many is fixed in the world: a tap on the truck tips the dirt out and the child counts again. A sixth scoop rolls off.",
+    "The machine art is written once in machine-art.tsx; inline-art.mjs copies it into program.tsx from body.tsx. Edit those, not program.tsx.",
+    "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
+    "A tap the digger has not got to yet shows at once as a lump waiting beside the pile. A tap on the truck during a swing does nothing, so the arm passing over it is safe to touch."
+  ],
+  "problems": [
+    {
+      "params": {
+        "want": 1,
+        "card": "lumps",
+        "place": "row",
+        "start": 0
+      },
+      "ask": "Put one scoop of dirt in the truck.",
+      "goal": "One scoop is in the truck.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": 2,
+        "card": "lumps",
+        "place": "row",
+        "start": 0
+      },
+      "ask": "Put two scoops in the truck.",
+      "goal": "Two scoops are in the truck.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 100,
+          "shot": "dig"
+        },
+        {
+          "do": "wait",
+          "ms": 1700
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": 3,
+        "card": "lumps",
+        "place": "row",
+        "start": 0
+      },
+      "ask": "Put three scoops in the truck.",
+      "goal": "Three scoops are in the truck.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 250,
+          "shot": "reach"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": 2,
+        "card": "dots",
+        "place": "scatter",
+        "start": 0
+      },
+      "ask": "One scoop for every dot.",
+      "goal": "Two scoops are in the truck, one for each dot.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": 3,
+        "card": "dots",
+        "place": "scatter",
+        "start": 1
+      },
+      "ask": "One scoop is in already. Make it three.",
+      "goal": "Three scoops are in the truck: the one that was there and two more.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        },
+        {
+          "do": "click",
+          "target": "#digger"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "one tap, one scoop, stop at the number",
+    "summary": "Count out a set to 3: the child makes exactly one, two or three digger scoops into a dump truck to match a picture card, counting one at a time and stopping (excavators, diggers and dump trucks)."
+  }
+}
