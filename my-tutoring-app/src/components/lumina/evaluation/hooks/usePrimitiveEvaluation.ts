@@ -274,15 +274,19 @@ export function usePrimitiveEvaluation<TMetrics extends PrimitiveMetrics>(
     // lessons; letting those win would tag and grade remediation against the
     // wrong subskill. Cross-objective components have no objectiveOwn and keep
     // their explicit/problem-level ids or lesson fallback.
-    const resolvedSkillId = objectiveOwn?.skillId || skillId || evaluationContext?.curriculumSkillId;
-    const resolvedSubskillId = objectiveOwn?.subskillId || subskillId || evaluationContext?.curriculumSubskillId;
+    // A component marked `ownSkill` (a preschool canvas placed for the lesson's topic) practises a skill that is no
+    // objective of this lesson: it submits free-form under that skill, with no lesson id, objective or topic to map it
+    // back onto.
+    const manifestItem = exhibitContext.manifestItems.find((candidate) => candidate.instanceId === instanceId);
+    const ownSkill = manifestItem?.config?.ownSkill as { title: string; skill: string; subject: string } | undefined;
+    const resolvedSkillId = ownSkill ? undefined : objectiveOwn?.skillId || skillId || evaluationContext?.curriculumSkillId;
+    const resolvedSubskillId = ownSkill ? undefined : objectiveOwn?.subskillId || subskillId || evaluationContext?.curriculumSubskillId;
 
     // The submitted eval mode is a CATALOG key (handoff slice 3): a single-key
     // manifest pin for this instance wins, a reported catalog mode is kept, a
     // challenge type listed under one mode becomes that mode, anything else is
     // kept and warned about once in development. Written back into the
     // metrics, because capture and the backend both read `metrics.evalMode`.
-    const manifestItem = exhibitContext.manifestItems.find((candidate) => candidate.instanceId === instanceId);
     const reportedEvalMode = metrics.evalMode ?? ('challengeType' in metrics ? String(metrics.challengeType) : undefined);
     const resolvedEvalMode = resolveSubmittedEvalMode(primitiveType, reportedEvalMode, manifestItem?.config?.targetEvalMode);
     warnUnresolvedEvalMode(primitiveType, resolvedEvalMode);
@@ -315,17 +319,17 @@ export function usePrimitiveEvaluation<TMetrics extends PrimitiveMetrics>(
     //      lesson manifest's subject, so a 2-part lesson's primitive attributes to its own
     //      subject. Falls back to the manifest/provider subject when the primitive has none.
     const effectiveSubject = idSource === 'free-form'
-      ? (contentSubject?.trim() || evaluationContext?.curriculumSubject)
+      ? (ownSkill?.subject || contentSubject?.trim() || evaluationContext?.curriculumSubject)
       : evaluationContext?.curriculumSubject;
 
     // Build lesson context from EvaluationContext + component-level props.
     // Always include it so the backend has topic/grade for curriculum mapping.
     const lessonContext = {
-      topic: evaluationContext?.topic,
+      topic: ownSkill ? ownSkill.title : evaluationContext?.topic,
       gradeLevel: evaluationContext?.gradeLevel,
-      componentIntent,
+      componentIntent: ownSkill ? ownSkill.skill : componentIntent,
       primitiveType: primitiveType as string,
-      objectiveText,
+      objectiveText: ownSkill ? ownSkill.skill : objectiveText,
       curriculumSubject: effectiveSubject,
       idSource,
       remediationForPrimitiveType: remediationIdentity?.primitiveType,
@@ -345,7 +349,7 @@ export function usePrimitiveEvaluation<TMetrics extends PrimitiveMetrics>(
       metrics: submittedMetrics,
       skillId: resolvedSkillId,
       subskillId: resolvedSubskillId,
-      objectiveId: objectiveId || objectiveOwn?.id,
+      objectiveId: ownSkill ? undefined : objectiveId || objectiveOwn?.id,
       exhibitId,
       lessonContext,
       studentWork,

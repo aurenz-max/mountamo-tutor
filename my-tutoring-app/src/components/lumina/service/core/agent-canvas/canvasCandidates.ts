@@ -26,6 +26,8 @@ export interface CanvasOffer {
   pilot: boolean;
   /** The lesson objectives it matched. */
   objectiveIds: string[];
+  /** Preschool: it shares the lesson's topic and practises its own skill, so its result is never an objective's evidence. */
+  topicOnly?: boolean;
 }
 
 export interface PracticeOffers { canvases: CanvasOffer[] }
@@ -35,6 +37,24 @@ const NONE: PracticeOffers = { canvases: [] };
 const PER_OBJECTIVE = 2;
 /** The same for a preschool lesson, which is made of several short canvases (USER 2026-12-10). */
 const PER_OBJECTIVE_PRESCHOOL = 4;
+/**
+ * How long a preschool lesson's canvases run: at most this many canvases, problems per canvas (the rest of a longer
+ * canvas is not shown), and problems in all. The manifest's final assessment comes after them.
+ */
+export const PRESCHOOL_LESSON = { canvases: 4, perCanvas: 4, problems: 12 };
+
+/** The leading offers that fit a preschool lesson, in order. One that does not fit is passed over for a shorter one. */
+export function preschoolRun<T extends { entry: Pick<CanvasLibraryEntry, 'problems'> }>(offers: readonly T[]): T[] {
+  let left = PRESCHOOL_LESSON.problems;
+  const run: T[] = [];
+  for (const o of offers) {
+    const n = Math.min(PRESCHOOL_LESSON.perCanvas, o.entry.problems);
+    if (run.length === PRESCHOOL_LESSON.canvases || n > left) continue;
+    left -= n;
+    run.push(o);
+  }
+  return run;
+}
 const TIMEOUT_MS = 6000;
 
 const BANDS: Record<string, string[]> = {
@@ -107,7 +127,7 @@ export async function practiceCandidates(ask: {
   // A preschool lesson built from several canvases, once the pool has preschool canvases to build it from.
   const run = !!ask.several && isPreschoolLesson(ask.gradeLevel, ask.objectives) && union.some(p => isPreschoolCanvas(p.entry));
   const asks = run
-    ? `A lesson for a preschool child (age 4) is being planned as a few short hands-on canvases in a row. The canvases marked grade PK are made for this child. For each objective, list up to ${PER_OBJECTIVE_PRESCHOOL} grade PK canvases, easiest first, whose activity practises the objective's skill or an easier first step of that skill. One on the same topic that practises an unrelated skill is not a match. Only when no grade PK canvas fits an objective, list the grade K canvases that practise exactly its skill; answer an empty list when there are none.`
+    ? `A lesson for a preschool child (age 4) is being planned as a few short hands-on canvases in a row. The canvases marked grade PK are made for this child. For each objective, list up to ${PER_OBJECTIVE_PRESCHOOL} grade PK canvases, easiest first, whose activity practises the objective's skill or an easier first step of that skill. One on the same topic that practises an unrelated skill is not a match for an objective: list it under "topic" instead, with every other grade PK canvas about the lesson's topic (the same things, place or story), closest first. A canvas that shares neither the skill nor the topic goes nowhere. Only when no grade PK canvas fits an objective, list the grade K canvases that practise exactly its skill; answer an empty list when there are none.`
     : "A lesson is being planned. For each objective, list the hands-on canvases whose activity practises that objective's skill: working through it must be doing what the objective asks, at this level. One on the same topic that practises a different skill is not a match. Most objectives match none; answer an empty list for those.";
 
   // No enum on the ids: a grade band's pool (about 200 canvases) made the schema too branchy to serve (400
@@ -126,6 +146,7 @@ export async function practiceCandidates(ask: {
           required: ['objective', 'canvases'],
         },
       },
+      ...(run ? { topic: { type: Type.ARRAY, items: { type: Type.STRING }, description: "Grade PK canvas ids exactly as listed that are about the lesson's topic but practise none of its objectives. Empty when there are none." } } : {}),
     },
     required: ['matches'],
   };
@@ -143,7 +164,7 @@ Canvases:\n${union.map(p => canvasLine(p.entry)).join('\n')}`;
     const timeout = new Promise<null>(r => setTimeout(() => r(null), TIMEOUT_MS));
     const response = await Promise.race([call, timeout]);
     if (!response) { console.warn('[canvasCandidates] timed out; no canvas offers'); return NONE; }
-    const parsed = JSON.parse(response.text ?? '{}') as { matches?: Array<{ objective?: number; canvases?: string[] }> };
+    const parsed = JSON.parse(response.text ?? '{}') as { matches?: Array<{ objective?: number; canvases?: string[] }>; topic?: string[] };
     const offers = new Map<string, CanvasOffer>();
     for (const m of parsed.matches ?? []) {
       const i = (m.objective ?? 0) - 1;
@@ -160,8 +181,18 @@ Canvases:\n${union.map(p => canvasLine(p.entry)).join('\n')}`;
         offers.set(id, offer);
       }
     }
-    const list = Array.from(offers.values());
-    const said = list.map(c => `${c.entry.id}${c.pilot ? ' (pilot)' : ''} -> ${c.objectiveIds.join(',')}`);
+    let list = Array.from(offers.values());
+    if (run) {
+      // Every objective's easiest canvas before any objective's second; then the ones that only share the topic.
+      const rank = new Map(list.map(c => [c, Math.min(...c.objectiveIds.map(id => list.filter(x => x.objectiveIds.includes(id)).indexOf(c)))]));
+      const matched = [...list].sort((a, b) => rank.get(a)! - rank.get(b)!);
+      const inPool = new Map(union.map(p => [p.entry.id, p]));
+      const topic = Array.from(new Set(parsed.topic ?? []))
+        .map(id => inPool.get(id))
+        .filter((p): p is NonNullable<typeof p> => !!p && !offers.has(p.entry.id) && isPreschoolCanvas(p.entry));
+      list = preschoolRun([...matched, ...topic.map(p => ({ entry: p.entry, pilot: p.pilot, objectiveIds: [], topicOnly: true }))]);
+    }
+    const said = list.map(c => `${c.entry.id}${c.pilot ? ' (pilot)' : ''} -> ${c.topicOnly ? 'topic' : c.objectiveIds.join(',')}`);
     console.log(`[canvasCandidates] ${union.length} canvases eligible, offered: ${said.join('; ') || 'none'}`);
     return { canvases: list };
   } catch (e) {

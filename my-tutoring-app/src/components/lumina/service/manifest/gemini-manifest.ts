@@ -1,4 +1,4 @@
-import { practiceCandidates, findCanvas, isPreschoolCanvas, isPreschoolLesson, type CanvasOffer } from '../core/agent-canvas/canvasCandidates';
+import { practiceCandidates, findCanvas, isPreschoolCanvas, isPreschoolLesson, PRESCHOOL_LESSON, type CanvasOffer } from '../core/agent-canvas/canvasCandidates';
 import { Type, Schema, ThinkingLevel } from "@google/genai";
 
 import {
@@ -353,7 +353,7 @@ export const withCanvasOffers = (
       ...host,
       ...(run ? { affordances: { ...host.affordances, reader: 'none', role: ['introduce', 'visualize', 'apply'] } } : {}),
       id: `${CANVAS_ENTRY_PREFIX}${o.entry.id}`,
-      description: `Hands-on canvas "${o.entry.title}" (${run ? 'Introduce, Visualize or Apply' : 'Apply'}; the learner will ${o.entry.action.join(' and ')}; models ${o.entry.mechanism}): ${o.entry.summary} The learner operates it through ${o.entry.problems} problems that get harder and remove support; each was played to its goal and through a wrong attempt in a browser before it shipped.${matched.length ? ` Matched to objective ${matched.join(' and ')}.` : ''}`,
+      description: `Hands-on canvas "${o.entry.title}" (${run ? 'Introduce, Visualize or Apply' : 'Apply'}; the learner will ${o.entry.action.join(' and ')}; models ${o.entry.mechanism}): ${o.entry.summary} The learner operates it through ${o.entry.problems} problems that get harder and remove support; each was played to its goal and through a wrong attempt in a browser before it shipped.${matched.length ? ` Matched to objective ${matched.join(' and ')}.` : o.topicOnly ? ` Shares the lesson's topic; its skill is its own.` : ''}`,
       constraints: `Grades ${o.entry.grades.join(', ')}. ${run ? 'Any phase of the objective it practises, with other canvases before or after it; use it once in the lesson.' : 'The Apply step of the objective it practises, at most one canvas per objective.'} The manifest must NOT supply the canvas, its values or its goal.`,
       // Not a registered component id: `applyCanvasPicks` maps it back to 'agent-canvas' before anything else reads it.
     } as unknown as (typeof UNIVERSAL_CATALOG)[number];
@@ -361,7 +361,7 @@ export const withCanvasOffers = (
 };
 
 /** The canvas offer for a preschool lesson: several short canvases in a row are the lesson. */
-const preschoolCanvasBlock = (offers: readonly CanvasOffer[], count: number): string => `CANVASES (catalog ids starting '${CANVAS_ENTRY_PREFIX}') — this lesson is for a preschool child who cannot read and can do one simple hand action at a time. A canvas fills the screen with one small world: the child taps or drags one thing, the tutor speaks the task, and a wrong move can be tried again at once. Those marked Grades PK are made for this child, and nothing else in the catalog is as easy to operate, so the lesson is made of them: ${count > 4 ? 'place 3 or 4 of them' : count === 1 ? 'place it' : `place all ${count} of them`}, easiest first, each once, in the block of an objective it matched. Retrieval has already checked that each one practises that objective's skill or its first step, so they belong here even when their titles differ from the topic. A PK canvas can be the Introduce, Visualize or Apply step, in place of an article, a simulator or another counting or sorting tool, and one objective can hold several: an objective with canvases needs no other component. A canvas marked only for Grade K is the Apply step of its objective. Use the catalog id exactly as listed (for example '${CANVAS_ENTRY_PREFIX}${offers[0].entry.id}') and write the intent as the skill the child practises.
+const preschoolCanvasBlock = (offers: readonly CanvasOffer[], count: number): string => `CANVASES (catalog ids starting '${CANVAS_ENTRY_PREFIX}') — this lesson is for a preschool child who cannot read and can do one simple hand action at a time. A canvas fills the screen with one small world: the child taps or drags one thing, the tutor speaks the task, and a wrong move can be tried again at once. Those marked Grades PK are made for this child, and nothing else in the catalog is as easy to operate, so the lesson is made of them: ${count === 1 ? 'place it' : `place all ${count} of them`}, easiest first, each once, in the block of an objective it matched. Retrieval has already checked that each matched one practises that objective's skill or its first step, so they belong here even when their titles differ from the topic.${offers.some(o => o.topicOnly) ? " One that shares the lesson's topic is there because the child came for that topic: place it after the matched ones, in the last objective's block." : ''} A PK canvas can be the Introduce, Visualize or Apply step, in place of an article, a simulator or another counting or sorting tool, and one objective can hold several: an objective with canvases needs no other component. A canvas marked only for Grade K is the Apply step of its objective. Use the catalog id exactly as listed (for example '${CANVAS_ENTRY_PREFIX}${offers[0].entry.id}') and write the intent as the skill the child practises.
 
 `;
 
@@ -369,8 +369,10 @@ const preschoolCanvasBlock = (offers: readonly CanvasOffer[], count: number): st
  * Map each `canvas:<id>` pick back to the host primitive with `config.canvasId`, so the generator serves that canvas
  * and does not choose again. An id outside the library and the pilot keeps the host with no id (the generator's own
  * pick runs). Returns the canvases placed.
+ * `offers`: a preschool lesson's, whose canvases run short (`PRESCHOOL_LESSON`). One that only shares the topic carries
+ * `config.ownSkill`, which keeps its result out of the objective whose block it sits in (`usePrimitiveEvaluation`).
  */
-export const applyCanvasPicks = (manifest: ExhibitManifest, studentId?: string | null): string[] => {
+export const applyCanvasPicks = (manifest: ExhibitManifest, studentId?: string | null, offers?: readonly CanvasOffer[]): string[] => {
   const placed: string[] = [];
   for (const block of manifest.objectiveBlocks ?? []) {
     for (const c of block.components ?? []) {
@@ -380,7 +382,9 @@ export const applyCanvasPicks = (manifest: ExhibitManifest, studentId?: string |
       const found = findCanvas(id);
       if (found) {
         // A pilot canvas carries the student, so the finished lesson can record whose vote it is.
-        c.config = { ...(c.config ?? {}), canvasId: id, ...(found.pilot && studentId ? { pilotStudentId: studentId } : {}) };
+        c.config = { ...(c.config ?? {}), canvasId: id, ...(found.pilot && studentId ? { pilotStudentId: studentId } : {}),
+          ...(offers ? { maxProblems: PRESCHOOL_LESSON.perCanvas } : {}),
+          ...(offers?.some(o => o.entry.id === id && o.topicOnly) ? { ownSkill: { title: found.entry.title, skill: found.entry.summary, subject: found.entry.subject } } : {}) };
         placed.push(id);
       } else {
         console.warn(`[manifest] curator picked unknown canvas "${id}"; the generator will choose`);
@@ -668,7 +672,7 @@ Return ONLY valid JSON matching the schema.`;
     const rawManifest = JSON.parse(jsonStr) as ExhibitManifest;
 
     // A `canvas:<id>` pick becomes the host primitive with that canvas, before eval modes resolve against the catalog.
-    const placedCanvases = applyCanvasPicks(rawManifest, promptOptions?.studentId);
+    const placedCanvases = applyCanvasPicks(rawManifest, promptOptions?.studentId, preschoolCanvases ? canvasOffers : undefined);
     if (canvasOffers.length) console.log(`[manifest] offered ${canvasOffers.map(o => o.entry.id).join(', ')}; placed ${placedCanvases.join(', ') || 'none'}`);
 
     // Dedicated eval-mode resolution stage — the authoritative selector. Runs one
