@@ -31,7 +31,7 @@ h1{font:800 clamp(30px,5vw,46px)/1.05 var(--display);margin:0 0 8px;text-wrap:ba
 .rules li{color:var(--soft);margin:4px 0}
 h3{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:18px 0 8px}
 .cov{display:grid;gap:6px}
-.cov.cur{grid-template-columns:minmax(110px,150px) repeat(4,1fr)}
+.cov.cur{grid-template-columns:minmax(110px,150px) repeat(5,1fr)}
 .cov.int{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 .cov .h{font:500 12px var(--mono);color:var(--soft);align-self:center}
 .cell{position:relative;overflow:hidden;text-align:left;font:700 13px var(--body);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 10px;cursor:pointer;min-height:38px;display:flex;justify-content:space-between;gap:8px;align-items:center}
@@ -86,7 +86,7 @@ h2{font:600 22px var(--display);margin:0 0 4px}
 .dem td.m{font:500 12px var(--mono);white-space:nowrap}
 .dem td small{color:var(--soft);display:block}
 .unaud{color:var(--soft);font-size:14px;margin:8px 0 0}
-@media (max-width:560px){.cov.cur{grid-template-columns:90px repeat(4,1fr)}}
+@media (max-width:560px){.cov.cur{grid-template-columns:90px repeat(5,1fr)}}
 @media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--soft)}}
 </style>
 <div class="wrap">
@@ -108,7 +108,7 @@ const H = /*HOPPER*/null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const E = H.entries;
-const F = { lane: 'all', cell: '', status: 'all', bloom: 'all', q: '' };
+const F = { lane: 'all', grade: 'all', cell: '', status: 'all', bloom: 'all', q: '' };
 const bandsOf = e => Object.entries(H.bands).filter(([, gs]) => e.grades.some(g => gs.includes(g))).map(([b]) => b);
 $('#about').textContent = H.about;
 $('#rules').innerHTML = H.constraints.map(c => `<li>${esc(c)}</li>`).join('');
@@ -130,6 +130,7 @@ const fb = (k, v, label) => `<button data-k="${k}" data-v="${v}" aria-pressed="$
 function drawFilters(){
   const q = $('#q'); const keep = q && document.activeElement === q;
   $('#filters').innerHTML = fb('lane','all','All') + fb('lane','curriculum','Curriculum') + fb('lane','interest','Interest') + '<span class="sep"></span>'
+    + fb('grade','all','Any age') + fb('grade','PK','Preschool') + '<span class="sep"></span>'
     + fb('bloom','all','Any kind') + fb('bloom','apply','Apply practice') + '<span class="sep"></span>'
     + fb('status','all','Any status') + fb('status','idea','Idea') + fb('status','built','Built')
     + `<input id="q" type="search" placeholder="Search title, idea, id" aria-label="Search entries" value="${esc(F.q)}">`;
@@ -145,6 +146,7 @@ document.addEventListener('input', ev => { if (ev.target.id === 'q') { F.q = ev.
 
 function match(e){
   if (F.lane !== 'all' && e.lane !== F.lane) return false;
+  if (F.grade !== 'all' && !e.grades.includes(F.grade)) return false;
   if (F.bloom === 'apply' && e.bloom !== 'apply') return false;
   if (F.status === 'idea' && e.status !== 'idea') return false;
   if (F.status === 'built' && e.status === 'idea') return false;
@@ -152,22 +154,24 @@ function match(e){
     if (F.cell.includes(':')) { const [s, b] = F.cell.split(':'); if (e.lane !== 'curriculum' || e.subject !== s || !bandsOf(e).includes(b)) return false; }
     else if (e.lane !== 'interest' || e.topic !== F.cell) return false;
   }
-  if (F.q) { const q = F.q.toLowerCase(); if (![e.id, e.title, e.idea, e.hands, e.hook || '', e.nearest].join(' ').toLowerCase().includes(q)) return false; }
+  if (F.q) { const q = F.q.toLowerCase(); if (![e.id, e.title, e.idea, e.hands, e.hook || '', e.nearest, e.skill || '', e.pattern || ''].join(' ').toLowerCase().includes(q)) return false; }
   return true;
 }
 function card(e){
   const sk = e.sketch ? `<div class="sk">${e.sketch}</div>` : '<div class="sk none">no sketch</div>';
   return `<details class="card"><summary>${sk}
     <div class="ttl">${esc(e.title)}</div>
-    <div class="tags"><span class="tag ${e.subject}">${esc(H.subjects[e.subject])}</span><span class="tag">gr ${e.grades.join(', ')}</span><span class="tag">${esc(e.modality)}</span><span class="tag">${e.size}</span>${e.bloom==='apply'?'<span class="tag st">apply</span>':''}${e.status!=='idea'?`<span class="tag st">${e.status}</span>`:''}</div>
+    <div class="tags"><span class="tag ${e.subject}">${esc(H.subjects[e.subject])}</span><span class="tag">gr ${e.grades.join(', ')}</span><span class="tag">${esc(e.modality)}</span><span class="tag">${e.size}</span>${e.pattern?`<span class="tag st">${esc(e.pattern)}</span>`:''}${e.bloom==='apply'?'<span class="tag st">apply</span>':''}${e.status!=='idea'?`<span class="tag st">${e.status}</span>`:''}</div>
     ${e.hook ? `<div class="hook">${esc(e.hook)}</div>` : ''}
     <div class="idea">${esc(e.idea)}</div></summary>
     <div class="body">
       ${e.knows ? `<div><h4>Already knows (the canvas does not teach it)</h4><p>${esc(e.knows)}</p></div>` : ''}
+      ${e.pattern ? `<div><h4>Skill and shared pattern</h4><p>${esc(e.skill)}. ${esc(H.patterns[e.pattern])}</p></div>` : ''}
       <div><h4>Hands</h4><p>${esc(e.hands)}</p></div>
       <div><h4>What it draws that the nearest activity cannot</h4><p>${esc(e.draws)}</p></div>
       <div><h4>Problem ladder</h4><ol>${e.ladder.map(l=>`<li>${esc(l)}</li>`).join('')}</ol></div>
       <div><h4>Miss play</h4><p>${esc(e.miss)}</p></div>
+      ${e.react ? `<div><h4>What the world does on a wrong move</h4><p>${esc(e.react)}</p></div>` : ''}
       <div><h4>Goal (code)</h4><p>${esc(e.goal)}</p></div>
       ${e.says ? `<div><h4>Says</h4><p>${esc(e.says)}</p></div>` : ''}
       ${e.homes ? `<div><h4>Curriculum home</h4><p>${esc(e.homes)}</p></div>` : ''}

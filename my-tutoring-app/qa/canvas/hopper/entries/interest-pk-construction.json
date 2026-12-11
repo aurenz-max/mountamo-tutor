@@ -1,0 +1,302 @@
+[
+ {
+  "id": "digger-garage",
+  "title": "Digger Garage",
+  "lane": "interest",
+  "topic": "pk-construction",
+  "hook": "Where does the big digger sleep?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "match",
+  "skill": "big and small: match by size",
+  "modality": "place",
+  "idea": "A thing fits where the space is its size: the big digger goes in the big garage and the small one in the small garage.",
+  "hands": "Drag the one vehicle at the gate to the garage that is just its size.",
+  "draws": "Nearest is picture-chain (canvas: order by size in three or four drags). Here size is found by driving one real machine into one real door, in one drag.",
+  "ladder": [
+   "A big digger, with a big garage and a small one far apart in size",
+   "A small digger: it can get into the big garage too, so roomy is not the same as just right",
+   "Three garages: small, middle, big",
+   "A dump truck drawn facing the other way, with the garages in a mixed order"
+  ],
+  "miss": "Always picks the big garage because everything goes in it.",
+  "react": "Too big: the machine bumps the door frame, beeps and rolls back. Too small: it rolls in, the garage light shows the empty space round it, and it rolls out.",
+  "goal": "The parked vehicle's size equals the garage's size.",
+  "nearest": "picture-chain (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 park the digger</text><rect x='0' y='128' width='240' height='32' fill='#713f12'/><rect x='0' y='128' width='240' height='6' fill='#a16207'/><rect x='8' y='44' width='88' height='84' fill='#b91c1c'/><path d='M2 44L52 22L102 44z' fill='#7f1d1d'/><rect x='18' y='56' width='68' height='72' fill='#111827'/><rect x='112' y='82' width='50' height='46' fill='#1d4ed8'/><path d='M106 82L137 66L168 82z' fill='#1e3a8a'/><rect x='119' y='92' width='36' height='36' fill='#111827'/><g transform='translate(178 96) scale(0.7)'><rect x='0' y='32' width='50' height='13' fill='#334155' rx='6'/><circle cx='8' cy='38' r='4' fill='#94a3b8'/><circle cx='42' cy='38' r='4' fill='#94a3b8'/><rect x='6' y='14' width='38' height='18' fill='#fbbf24'/><rect x='6' y='14' width='38' height='4' fill='#fde68a'/><rect x='10' y='0' width='16' height='14' fill='#bae6fd'/><path d='M40 20L58 0L72 18' stroke='#f59e0b' stroke-width='5'/><path d='M64 18h16l-4 13h-9z' fill='#94a3b8'/></g><circle cx='204' cy='112' r='28' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "hard-hats",
+  "title": "Hard Hats On!",
+  "lane": "interest",
+  "topic": "pk-construction",
+  "hook": "Can I be a builder too?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "one-each",
+  "skill": "one-to-one matching",
+  "modality": "manipulate",
+  "idea": "One each means every builder gets one hat and nobody gets two.",
+  "hands": "Drag a hat from the shelf onto each builder's head. There are more hats than builders, so the shelf does not say when to stop.",
+  "draws": "Nearest is not-enough (canvas: five friends, too few toys, a spoken count). This is the step before it: two or three builders, enough hats, no counting asked.",
+  "ladder": [
+   "One builder, two hats",
+   "Two builders standing together",
+   "Three builders, one far off beside the digger",
+   "Three builders, and one already has a hat on"
+  ],
+  "miss": "Gives both hats to the nearest builder, or keeps going until the shelf is empty.",
+  "react": "A second hat slides off the head and rolls back to the shelf. A builder without a hat taps their own head.",
+  "goal": "Every builder wears exactly one hat.",
+  "nearest": "not-enough (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 a hat for every builder</text><rect x='0' y='134' width='240' height='26' fill='#713f12'/><rect x='0' y='134' width='240' height='6' fill='#a16207'/><rect x='31' y='112' width='18' height='22' fill='#f97316' rx='4'/><rect x='31' y='121' width='18' height='4' fill='#fde047'/><circle cx='40' cy='102' r='11' fill='#e0ac69'/><circle cx='36' cy='101' r='1.5' fill='#1e293b'/><circle cx='44' cy='101' r='1.5' fill='#1e293b'/><rect x='83' y='112' width='18' height='22' fill='#f97316' rx='4'/><rect x='83' y='121' width='18' height='4' fill='#fde047'/><circle cx='92' cy='102' r='11' fill='#e0ac69'/><circle cx='88' cy='101' r='1.5' fill='#1e293b'/><circle cx='96' cy='101' r='1.5' fill='#1e293b'/><rect x='203' y='112' width='18' height='22' fill='#f97316' rx='4'/><rect x='203' y='121' width='18' height='4' fill='#fde047'/><circle cx='212' cy='102' r='11' fill='#e0ac69'/><circle cx='208' cy='101' r='1.5' fill='#1e293b'/><circle cx='216' cy='101' r='1.5' fill='#1e293b'/><g transform='translate(128 106) scale(0.7)'><rect x='0' y='32' width='50' height='13' fill='#334155' rx='6'/><circle cx='8' cy='38' r='4' fill='#94a3b8'/><circle cx='42' cy='38' r='4' fill='#94a3b8'/><rect x='6' y='14' width='38' height='18' fill='#fbbf24'/><rect x='6' y='14' width='38' height='4' fill='#fde68a'/><rect x='10' y='0' width='16' height='14' fill='#bae6fd'/><path d='M40 20L58 0L72 18' stroke='#f59e0b' stroke-width='5'/><path d='M64 18h16l-4 13h-9z' fill='#94a3b8'/></g><rect x='44' y='56' width='130' height='6' fill='#92400e'/><rect x='44' y='56' width='130' height='2' fill='#d97706'/><path d='M60 52a12 11 0 0 1 24 0z' fill='#facc15'/><rect x='57' y='51' width='30' height='4' fill='#facc15'/><rect x='70' y='41' width='4' height='10' fill='#ffffff77'/><path d='M98 52a12 11 0 0 1 24 0z' fill='#fb923c'/><rect x='95' y='51' width='30' height='4' fill='#fb923c'/><rect x='108' y='41' width='4' height='10' fill='#ffffff77'/><path d='M136 52a12 11 0 0 1 24 0z' fill='#facc15'/><rect x='133' y='51' width='30' height='4' fill='#facc15'/><rect x='146' y='41' width='4' height='10' fill='#ffffff77'/><circle cx='110' cy='47' r='17' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "who-needs-dirt",
+  "title": "Who Needs Dirt?",
+  "lane": "interest",
+  "topic": "pk-construction",
+  "hook": "Is that truck all full?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "pick",
+  "skill": "full and empty",
+  "modality": "choose",
+  "idea": "Full means no more fits. Empty means there is nothing inside.",
+  "hands": "Tap the truck that is empty (or full, when the tutor asks for full). The digger drives up to the truck the child tapped.",
+  "draws": "Nearest is cups-to-fill (canvas: many pours to make a jar full). This asks only which is which, in one tap. The sibling canvas fills a truck; this one reads trucks already loaded.",
+  "ladder": [
+   "Two trucks, one heaped and one empty: which is empty?",
+   "Asked the other way: which is full?",
+   "Three trucks, one half loaded: which is full?",
+   "Mixer drums with a clear side in place of truck beds: which is empty?"
+  ],
+  "miss": "Taps the truck with dirt whatever was asked, or takes half for full.",
+  "react": "The tapped truck tips its bed: dirt slides out, or only a puff of dust. Then it loads up again as it was.",
+  "goal": "The selected truck's fill is the one asked for (nothing, or all it holds).",
+  "nearest": "cups-to-fill (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 which truck is empty?</text><rect x='0' y='126' width='240' height='34' fill='#713f12'/><rect x='0' y='126' width='240' height='6' fill='#a16207'/><path d='M20 84q22-40 40 0z' fill='#92400e'/><path d='M28 78q12-22 20-4z' fill='#b45309'/><g transform='translate(16 78) scale(1.1)'><path d='M0 8h44l-6 22h-32z' fill='#f59e0b'/><path d='M0 8l6-5h38v5z' fill='#fde68a'/><rect x='46' y='4' width='20' height='26' fill='#f59e0b'/><rect x='52' y='9' width='12' height='9' fill='#bae6fd'/><rect x='2' y='30' width='66' height='4' fill='#475569'/><circle cx='14' cy='37' r='8' fill='#1e293b' stroke='#94a3b8'/><circle cx='14' cy='37' r='3.2' fill='#94a3b8'/><circle cx='54' cy='37' r='8' fill='#1e293b' stroke='#94a3b8'/><circle cx='54' cy='37' r='3.2' fill='#94a3b8'/></g><g transform='translate(142 78) scale(1.1)'><path d='M0 8h44l-6 22h-32z' fill='#22c55e'/><path d='M0 8l6-5h38v5z' fill='#fde68a'/><rect x='46' y='4' width='20' height='26' fill='#22c55e'/><rect x='52' y='9' width='12' height='9' fill='#bae6fd'/><rect x='2' y='30' width='66' height='4' fill='#475569'/><circle cx='14' cy='37' r='8' fill='#1e293b' stroke='#94a3b8'/><circle cx='14' cy='37' r='3.2' fill='#94a3b8'/><circle cx='54' cy='37' r='8' fill='#1e293b' stroke='#94a3b8'/><circle cx='54' cy='37' r='3.2' fill='#94a3b8'/></g><rect x='8' y='48' width='92' height='86' rx='8' stroke='#38bdf8' stroke-width='2'/><rect x='134' y='48' width='92' height='86' rx='8' stroke='#38bdf8' stroke-width='2'/></svg>"
+ },
+ {
+  "id": "crane-pull",
+  "title": "Crane Pull",
+  "lane": "interest",
+  "topic": "pk-construction",
+  "hook": "How strong is the crane?",
+  "subject": "science",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "pick",
+  "skill": "heavy and light",
+  "modality": "choose",
+  "idea": "A heavy load pulls its spring down further. Big things are not always heavy.",
+  "hands": "Two loads hang from springs on a crane. Tap the heavy one (or the light one).",
+  "draws": "Nearest is seesaw-lift (canvas, Grade 1: choose a place on a board). Here weight is seen in one look, by how far the spring stretches, and answered in one tap.",
+  "ladder": [
+   "A rock and a leaf: which is heavy?",
+   "A small iron block and a big sack of feathers: the big one is light",
+   "Two boxes that look the same, one spring stretched further",
+   "The same two boxes: which is light?"
+  ],
+  "miss": "Taps the bigger load because big means heavy.",
+  "react": "The crane lifts the tapped load: a heavy one creaks up slowly, a light one flies up and bobs. Both come back down.",
+  "goal": "The selected load is the heavier (or lighter) one by its weight value, never its drawn size.",
+  "nearest": "seesaw-lift (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 which one is heavy?</text><rect x='0' y='142' width='240' height='18' fill='#713f12'/><rect x='0' y='142' width='240' height='6' fill='#a16207'/><rect x='14' y='28' width='212' height='10' fill='#f59e0b'/><rect x='14' y='28' width='10' height='114' fill='#d97706'/><rect x='14' y='28' width='212' height='3' fill='#fde68a'/><path d='M80 38v4l-6 3 12 5-12 5 12 5-6 3v9' stroke='#cbd5e1' stroke-width='2'/><path d='M180 38v6l-6 6 12 10-12 10 12 10-6 6v22' stroke='#cbd5e1' stroke-width='2'/><path d='M58 72h44q14 42-22 44q-36-2-22-44z' fill='#e7e5e4'/><path d='M58 72h44l-8-6h-28z' fill='#a8a29e'/><rect x='166' y='108' width='28' height='24' fill='#475569'/><path d='M166 108l6-6h28l-6 6z' fill='#94a3b8'/><path d='M194 108l6-6v24l-6 6z' fill='#00000066'/></svg>"
+ },
+ {
+  "id": "rocks-and-logs",
+  "title": "Rocks and Logs",
+  "lane": "interest",
+  "topic": "pk-construction",
+  "hook": "What goes in which truck?",
+  "subject": "science",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "sort",
+  "skill": "sort by one attribute (kind)",
+  "modality": "place",
+  "idea": "Sorting means putting things that are alike together.",
+  "hands": "Drag each thing the bulldozer pushed up to the truck that already has one like it in the back.",
+  "draws": "Nearest is rock-table (canvas: four to seven samples and a magnifier). Two trucks, three things at most, and each truck carries its sample in place of a label.",
+  "ladder": [
+   "One rock to load: a rock truck and a log truck",
+   "Three things, rocks and logs, of different sizes",
+   "Sort by colour now: red bricks and yellow bricks",
+   "Big rocks and small rocks: size is the only difference"
+  ],
+  "miss": "Fills one truck with everything, or goes by size when the trucks are for rocks and logs.",
+  "react": "The wrong truck tips its bed and the thing slides gently back to the ground.",
+  "goal": "Every loose thing is in the truck whose sample shares the sorted attribute.",
+  "nearest": "rock-table (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 load the trucks</text><rect x='0' y='92' width='240' height='68' fill='#713f12'/><rect x='0' y='92' width='240' height='6' fill='#a16207'/><g transform='translate(38 48) scale(0.8)'><path d='M-14 10l3-16 12-6 12 8 3 14z' fill='#78716c'/><path d='M-11-6l12-6 12 8-13 3z' fill='#a8a29e'/></g><g transform='translate(16 48) scale(1)'><path d='M0 8h44l-6 22h-32z' fill='#f59e0b'/><path d='M0 8l6-5h38v5z' fill='#fde68a'/><rect x='46' y='4' width='20' height='26' fill='#f59e0b'/><rect x='52' y='9' width='12' height='9' fill='#bae6fd'/><rect x='2' y='30' width='66' height='4' fill='#475569'/><circle cx='14' cy='37' r='8' fill='#1e293b' stroke='#94a3b8'/><circle cx='14' cy='37' r='3.2' fill='#94a3b8'/><circle cx='54' cy='37' r='8' fill='#1e293b' stroke='#94a3b8'/><circle cx='54' cy='37' r='3.2' fill='#94a3b8'/></g><rect x='156' y='42' width='34' height='10' fill='#92400e' rx='5'/><circle cx='157' cy='47' r='5' fill='#fbbf24'/><g transform='translate(150 48) scale(1)'><path d='M0 8h44l-6 22h-32z' fill='#22c55e'/><path d='M0 8l6-5h38v5z' fill='#fde68a'/><rect x='46' y='4' width='20' height='26' fill='#22c55e'/><rect x='52' y='9' width='12' height='9' fill='#bae6fd'/><rect x='2' y='30' width='66' height='4' fill='#475569'/><circle cx='14' cy='37' r='8' fill='#1e293b' stroke='#94a3b8'/><circle cx='14' cy='37' r='3.2' fill='#94a3b8'/><circle cx='54' cy='37' r='8' fill='#1e293b' stroke='#94a3b8'/><circle cx='54' cy='37' r='3.2' fill='#94a3b8'/></g><g transform='translate(62 130) scale(1)'><path d='M-14 10l3-16 12-6 12 8 3 14z' fill='#78716c'/><path d='M-11-6l12-6 12 8-13 3z' fill='#a8a29e'/></g><rect x='100' y='122' width='40' height='13' fill='#92400e' rx='6'/><circle cx='102' cy='128' r='6' fill='#fbbf24'/><g transform='translate(182 130) scale(1.4)'><path d='M-14 10l3-16 12-6 12 8 3 14z' fill='#78716c'/><path d='M-11-6l12-6 12 8-13 3z' fill='#a8a29e'/></g><circle cx='120' cy='128' r='24' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "cone-road",
+  "title": "Cone Road",
+  "lane": "interest",
+  "topic": "pk-construction",
+  "hook": "Why are there cones on the road?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "next",
+  "skill": "AB pattern",
+  "modality": "place",
+  "idea": "A pattern goes over and over the same way, so you can tell what comes next.",
+  "hands": "Cones and barrels stand along a new road with one empty place. Drag a cone or a barrel into it.",
+  "draws": "Nearest is bead-string (canvas, K: up to eight beads and two gaps). Two things that differ in shape and colour, five at most, one place to fill.",
+  "ladder": [
+   "Cone, barrel, cone, barrel, ?",
+   "Barrel first, so cone is not always the answer",
+   "The empty place is in the middle",
+   "Road signs, red and yellow: the same rule in another thing"
+  ],
+  "miss": "Copies the neighbour of the empty place.",
+  "react": "The roller drives along and beeps for each thing, high for cones and low for barrels, so two alike in a row can be heard. The piece lifts out again.",
+  "goal": "The filled place holds the thing the repeating unit gives for it.",
+  "nearest": "bead-string (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 what comes next?</text><rect x='0' y='44' width='240' height='116' fill='#713f12'/><rect x='0' y='44' width='240' height='6' fill='#a16207'/><rect x='0' y='54' width='240' height='54' fill='#475569'/><rect x='0' y='54' width='240' height='4' fill='#94a3b8'/><path d='M14 100h30l-15-38z' fill='#f97316'/><path d='M20 86h18l-3-8h-12z' fill='#fff'/><path d='M98 100h30l-15-38z' fill='#f97316'/><path d='M104 86h18l-3-8h-12z' fill='#fff'/><rect x='58' y='66' width='26' height='34' fill='#2563eb' rx='4'/><ellipse cx='71' cy='67' rx='13' ry='4' fill='#93c5fd'/><rect x='142' y='66' width='26' height='34' fill='#2563eb' rx='4'/><ellipse cx='155' cy='67' rx='13' ry='4' fill='#93c5fd'/><rect stroke='#e2e8f0' x='184' y='60' width='42' height='42' rx='6' stroke-dasharray='4 3'/><path d='M66 152h30l-15-36z' fill='#f97316'/><path d='M72 138h18l-3-8h-12z' fill='#fff'/><rect x='146' y='120' width='26' height='32' fill='#2563eb' rx='4'/><ellipse cx='159' cy='121' rx='13' ry='4' fill='#93c5fd'/><circle cx='81' cy='136' r='21' stroke='#38bdf8' stroke-width='2.5'/><circle cx='159' cy='136' r='21' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "fix-the-digger",
+  "title": "Fix the Digger",
+  "lane": "interest",
+  "topic": "pk-construction",
+  "hook": "Can you fix my broken digger?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "match",
+  "skill": "shape matching",
+  "modality": "place",
+  "idea": "A shape fits the hole that is the same shape, whatever its colour.",
+  "hands": "One part has fallen off a big digger and left a hole: a wheel (circle), a window (square) or a roof light (triangle). Drag the part that fits.",
+  "draws": "Nearest is finish-the-shape and window-fixer (canvases: stretch a band, cover a hole with pieces). One hole, two or three parts, one drag, and the digger drives off.",
+  "ladder": [
+   "A round hole: a circle and a square",
+   "A square hole: neither part is the colour of the digger",
+   "Three parts, and one is the right colour but the wrong shape",
+   "The right part lies turned in the tray and straightens as it is picked up"
+  ],
+  "miss": "Picks the part in the digger's colour.",
+  "react": "A part that does not fit wobbles on the hole, with the hole still showing round it, and drops softly back to the tray.",
+  "goal": "The part in the hole has the hole's shape.",
+  "nearest": "finish-the-shape, window-fixer (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 fix the digger</text><rect x='0' y='108' width='240' height='52' fill='#713f12'/><rect x='0' y='108' width='240' height='6' fill='#a16207'/><g transform='translate(62 24) scale(1.8)'><g transform='translate(0 0) scale(1)'><rect x='0' y='32' width='50' height='13' fill='#334155' rx='6'/><circle cx='8' cy='38' r='4' fill='#94a3b8'/><circle cx='42' cy='38' r='4' fill='#94a3b8'/><rect x='6' y='14' width='38' height='18' fill='#fbbf24'/><rect x='6' y='14' width='38' height='4' fill='#fde68a'/><rect x='10' y='0' width='16' height='14' fill='#bae6fd'/><path d='M40 20L58 0L72 18' stroke='#f59e0b' stroke-width='5'/><path d='M64 18h16l-4 13h-9z' fill='#94a3b8'/></g></g><circle cx='135' cy='90' r='14' fill='#0f172a' stroke='#e2e8f0' stroke-dasharray='4 3'/><path d='M44 152h34l-17-30z' fill='#22c55e'/><rect x='105' y='123' width='30' height='30' fill='#fbbf24'/><circle cx='180' cy='138' r='15' fill='#ef4444'/><circle cx='176' cy='133' r='4' fill='#fca5a5'/><circle cx='61' cy='140' r='22' stroke='#38bdf8' stroke-width='2.5'/><circle cx='120' cy='138' r='24' stroke='#38bdf8' stroke-width='2.5'/><circle cx='180' cy='138' r='21' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "digger-dog",
+  "title": "Digger Dog",
+  "lane": "interest",
+  "topic": "pk-construction",
+  "hook": "Where is the doggy hiding?",
+  "subject": "literacy",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "put-in",
+  "skill": "in, on and under",
+  "modality": "manipulate",
+  "idea": "In, on and under tell where a thing is.",
+  "hands": "The tutor says where the dog goes. Drag the dog in the truck's bed, on its roof or under it. The three places are large and far apart.",
+  "draws": "Nearest is same-spot (canvas: copy a relation over three pictures). One dog, one truck, one spoken place, one drag.",
+  "ladder": [
+   "In the truck: in and under are offered",
+   "Under the truck: the same scene",
+   "On the roof: all three places",
+   "A digger in place of the truck: in the bucket"
+  ],
+  "miss": "Puts the dog in the bed every time, because dogs ride in trucks.",
+  "react": "The dog stays where it was dropped and barks there: ears up on the roof, eyes shining underneath, head over the side of the bed. Drag it again to move it.",
+  "goal": "The dog's place is the one asked for.",
+  "nearest": "same-spot (canvas), spatial-scene (native)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 put the dog under the truck</text><rect x='0' y='138' width='240' height='22' fill='#713f12'/><rect x='0' y='138' width='240' height='6' fill='#a16207'/><g transform='translate(56 44) scale(1.8)'><path d='M0 8h44l-6 22h-32z' fill='#f59e0b'/><path d='M0 8l6-5h38v5z' fill='#fde68a'/><rect x='46' y='4' width='20' height='26' fill='#f59e0b'/><rect x='52' y='9' width='12' height='9' fill='#bae6fd'/><rect x='2' y='30' width='66' height='4' fill='#475569'/><circle cx='14' cy='37' r='8' fill='#1e293b' stroke='#94a3b8'/><circle cx='14' cy='37' r='3.2' fill='#94a3b8'/><circle cx='54' cy='37' r='8' fill='#1e293b' stroke='#94a3b8'/><circle cx='54' cy='37' r='3.2' fill='#94a3b8'/></g><text x='26' y='134' font-size='30' fill='#e2e8f0'>🐶</text><circle cx='26' cy='124' r='20' stroke='#38bdf8' stroke-width='2.5'/><rect stroke='#e2e8f0' x='60' y='26' width='74' height='32' rx='6' stroke-dasharray='4 3'/><rect stroke='#e2e8f0' x='140' y='20' width='44' height='28' rx='6' stroke-dasharray='4 3'/><rect stroke='#e2e8f0' x='96' y='112' width='44' height='26' rx='6' stroke-dasharray='4 3'/></svg>"
+ },
+ {
+  "id": "build-it-up",
+  "title": "Build It Up",
+  "lane": "interest",
+  "topic": "pk-construction",
+  "hook": "How do they build a house?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "next",
+  "skill": "first, next and last",
+  "modality": "place",
+  "idea": "Building goes in order: first the hole, next the walls, then the roof.",
+  "hands": "Three picture boards stand in a row and one is empty. Drag one of the two pictures below into it.",
+  "draws": "Nearest is what-came-between and picture-chain (canvases: four everyday pictures). Two pictures to pick from and one job the child has seen diggers do.",
+  "ladder": [
+   "Hole, walls, ?: the last one",
+   "?, walls, house: the first one",
+   "Loading a truck: empty, ?, heaped",
+   "Knocking down: house, ?, rubble, so the house comes first this time"
+  ],
+  "miss": "Always puts in the finished house, because that is the one wanted.",
+  "react": "The three boards play as a tiny film. In a wrong order the house pops away and comes back. The picture lifts out again.",
+  "goal": "The pictures' stage numbers run in order across the boards.",
+  "nearest": "what-came-between, picture-chain (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 what came first?</text><rect stroke='#e2e8f0' x='12' y='30' width='64' height='64' rx='6' stroke-dasharray='4 3'/><rect x='88' y='30' width='64' height='64' fill='#1e3a5f' rx='6'/><rect x='88' y='74' width='64' height='20' fill='#713f12'/><rect x='104' y='52' width='32' height='22' fill='#b45309'/><rect x='108' y='56' width='9' height='9' fill='#111827'/><rect x='164' y='30' width='64' height='64' fill='#1e3a5f' rx='6'/><rect x='164' y='74' width='64' height='20' fill='#713f12'/><rect x='180' y='52' width='32' height='22' fill='#b45309'/><rect x='184' y='56' width='9' height='9' fill='#111827'/><path d='M174 52l22-18 22 18z' fill='#ef4444'/><rect x='40' y='104' width='64' height='52' fill='#334155' rx='6'/><rect x='40' y='130' width='64' height='26' fill='#713f12'/><path d='M54 130q18 34 36 0z' fill='#111827'/><rect x='136' y='104' width='64' height='52' fill='#334155' rx='6'/><rect x='136' y='140' width='64' height='16' fill='#713f12'/><rect x='152' y='120' width='32' height='20' fill='#b45309'/><text x='168' y='122' font-size='18' fill='#e2e8f0'>🎈</text><circle cx='72' cy='130' r='26' stroke='#38bdf8' stroke-width='2.5'/><circle cx='168' cy='130' r='26' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "more-rocks",
+  "title": "More Rocks!",
+  "lane": "interest",
+  "topic": "pk-construction",
+  "hook": "Which truck has more rocks?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "pick",
+  "skill": "more and less",
+  "modality": "choose",
+  "idea": "More means a bigger number of things, and one big rock is still only one.",
+  "hands": "Two dump trucks, one to three rocks in each. Tap the truck with more rocks.",
+  "draws": "Nearest is match-up (canvas: tie four to eight strings, then say which is more). Up to 3, seen at a glance, one tap.",
+  "ladder": [
+   "Three rocks against one",
+   "Two against three",
+   "One huge rock against three pebbles",
+   "Which truck has fewer rocks?"
+  ],
+  "miss": "Taps the truck whose rocks look biggest.",
+  "react": "The tapped truck tips its rocks out in a row, one bump for each, then loads them again.",
+  "goal": "The selected truck holds the larger (or smaller) count.",
+  "nearest": "match-up, left-is-less (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 which truck has more rocks?</text><rect x='0' y='126' width='240' height='34' fill='#713f12'/><rect x='0' y='126' width='240' height='6' fill='#a16207'/><g transform='translate(40 74) scale(1.6)'><path d='M-14 10l3-16 12-6 12 8 3 14z' fill='#78716c'/><path d='M-11-6l12-6 12 8-13 3z' fill='#a8a29e'/></g><g transform='translate(14 78) scale(1.1)'><path d='M0 8h44l-6 22h-32z' fill='#f59e0b'/><path d='M0 8l6-5h38v5z' fill='#fde68a'/><rect x='46' y='4' width='20' height='26' fill='#f59e0b'/><rect x='52' y='9' width='12' height='9' fill='#bae6fd'/><rect x='2' y='30' width='66' height='4' fill='#475569'/><circle cx='14' cy='37' r='8' fill='#1e293b' stroke='#94a3b8'/><circle cx='14' cy='37' r='3.2' fill='#94a3b8'/><circle cx='54' cy='37' r='8' fill='#1e293b' stroke='#94a3b8'/><circle cx='54' cy='37' r='3.2' fill='#94a3b8'/></g><g transform='translate(152 82) scale(0.8)'><path d='M-14 10l3-16 12-6 12 8 3 14z' fill='#78716c'/><path d='M-11-6l12-6 12 8-13 3z' fill='#a8a29e'/></g><g transform='translate(168 80) scale(0.8)'><path d='M-14 10l3-16 12-6 12 8 3 14z' fill='#78716c'/><path d='M-11-6l12-6 12 8-13 3z' fill='#a8a29e'/></g><g transform='translate(184 83) scale(0.8)'><path d='M-14 10l3-16 12-6 12 8 3 14z' fill='#78716c'/><path d='M-11-6l12-6 12 8-13 3z' fill='#a8a29e'/></g><g transform='translate(142 78) scale(1.1)'><path d='M0 8h44l-6 22h-32z' fill='#22c55e'/><path d='M0 8l6-5h38v5z' fill='#fde68a'/><rect x='46' y='4' width='20' height='26' fill='#22c55e'/><rect x='52' y='9' width='12' height='9' fill='#bae6fd'/><rect x='2' y='30' width='66' height='4' fill='#475569'/><circle cx='14' cy='37' r='8' fill='#1e293b' stroke='#94a3b8'/><circle cx='14' cy='37' r='3.2' fill='#94a3b8'/><circle cx='54' cy='37' r='8' fill='#1e293b' stroke='#94a3b8'/><circle cx='54' cy='37' r='3.2' fill='#94a3b8'/></g><rect x='6' y='46' width='94' height='88' rx='8' stroke='#38bdf8' stroke-width='2'/><rect x='134' y='46' width='94' height='88' rx='8' stroke='#38bdf8' stroke-width='2'/></svg>"
+ }
+]

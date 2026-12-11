@@ -1,0 +1,182 @@
+[
+ {
+  "id": "fire-truck-each",
+  "title": "Fire Truck to the Rescue",
+  "lane": "interest",
+  "topic": "pk-rescue",
+  "hook": "Can the fire truck put out all the fires?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "one-each",
+  "skill": "one-to-one matching",
+  "modality": "manipulate",
+  "idea": "One truck for each fire: none left burning and none with two.",
+  "hands": "Drag a fire truck from the station to each little campfire that needs watching.",
+  "draws": "Nearest is who-helps (canvas, K: several tools and helpers). One kind of truck, two or three fires, one each.",
+  "ladder": [
+   "One fire, two trucks",
+   "Two fires",
+   "Three fires in a row",
+   "Three fires, and one already has its truck"
+  ],
+  "miss": "Sends every truck to the biggest fire.",
+  "react": "A second truck finds the spot taken, honks and backs up to the station. A fire without a truck gives a small puff of smoke.",
+  "goal": "Every fire has exactly one truck.",
+  "nearest": "who-helps, not-enough (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 one truck for each fire</text><rect x='0' y='60' width='240' height='100' fill='#3f6212'/><rect x='0' y='60' width='240' height='6' fill='#4d7c0f'/><rect x='8' y='34' width='68' height='56' fill='#b91c1c'/><rect x='16' y='50' width='24' height='40' fill='#111827'/><rect x='44' y='50' width='24' height='40' fill='#111827'/><ellipse cx='112' cy='86' rx='20' ry='6' fill='#1c1917'/><g transform='translate(112 84) scale(1)'><path d='M-12 0q-8-18 6-32q2 10 8 12q4-8 2-14q16 16 8 34z' fill='#f97316'/><path d='M-5 0q-3-10 5-16q8 8 4 16z' fill='#fde047'/></g><ellipse cx='160' cy='86' rx='20' ry='6' fill='#1c1917'/><g transform='translate(160 84) scale(1)'><path d='M-12 0q-8-18 6-32q2 10 8 12q4-8 2-14q16 16 8 34z' fill='#f97316'/><path d='M-5 0q-3-10 5-16q8 8 4 16z' fill='#fde047'/></g><ellipse cx='208' cy='86' rx='20' ry='6' fill='#1c1917'/><g transform='translate(208 84) scale(1)'><path d='M-12 0q-8-18 6-32q2 10 8 12q4-8 2-14q16 16 8 34z' fill='#f97316'/><path d='M-5 0q-3-10 5-16q8 8 4 16z' fill='#fde047'/></g><text x='60' y='148' font-size='32' fill='#e2e8f0'>🚒</text><text x='120' y='148' font-size='32' fill='#e2e8f0'>🚒</text><text x='180' y='148' font-size='32' fill='#e2e8f0'>🚒</text><circle cx='120' cy='138' r='21' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "ladder-up",
+  "title": "Ladder Up",
+  "lane": "interest",
+  "topic": "pk-rescue",
+  "hook": "How does the ladder reach so high?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "match",
+  "skill": "long and short: match by length",
+  "modality": "place",
+  "idea": "A high window needs a long ladder and a low window needs a short one.",
+  "hands": "A cat waits at a window. Drag the ladder that reaches just up to it.",
+  "draws": "Nearest is boom-reach (canvas: a crane's height and reach). Two ladders, one window, and length is seen against the wall.",
+  "ladder": [
+   "A high window: a long ladder and a short one",
+   "A low window",
+   "A middle window: three ladders",
+   "Three ladders lying on their sides in the grass"
+  ],
+  "miss": "Always picks the longest ladder.",
+  "react": "A short ladder stands against the wall below the cat, who looks down at it. A long one pokes up past the window into the sky. Both slide back down.",
+  "goal": "The ladder's length equals the window's height.",
+  "nearest": "boom-reach, longer-not-bigger (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 help the cat</text><rect x='0' y='138' width='240' height='22' fill='#3f6212'/><rect x='0' y='138' width='240' height='6' fill='#4d7c0f'/><rect x='14' y='24' width='84' height='114' fill='#9a3412'/><rect x='14' y='24' width='84' height='5' fill='#fdba74'/><rect x='36' y='42' width='38' height='32' fill='#111827'/><text x='55' y='70' font-size='26' fill='#e2e8f0'>🐱</text><path d='M128 66v72M144 66v72' stroke='#cbd5e1' stroke-width='3'/><path d='M136 74v64' stroke='#cbd5e1' stroke-width='16' stroke-dasharray='3 9'/><path d='M170 104v34M186 104v34' stroke='#cbd5e1' stroke-width='3'/><path d='M178 112v26' stroke='#cbd5e1' stroke-width='16' stroke-dasharray='3 9'/><path d='M210 34v104M226 34v104' stroke='#cbd5e1' stroke-width='3'/><path d='M218 42v96' stroke='#cbd5e1' stroke-width='16' stroke-dasharray='3 9'/><circle cx='178' cy='120' r='19' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "kitten-basket",
+  "title": "Kitten Basket",
+  "lane": "interest",
+  "topic": "pk-rescue",
+  "hook": "How do firefighters get cats down?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "put-in",
+  "skill": "count out 1 to 3",
+  "modality": "manipulate",
+  "idea": "Counting out means stopping at the number you were told.",
+  "hands": "Kittens sit on a wide branch. Drag as many as the tutor says into the rescue basket.",
+  "draws": "Nearest is last-number (canvas: move all and say how many). Here there are more kittens than asked for, so the child has to stop.",
+  "ladder": [
+   "One kitten",
+   "Two kittens",
+   "Three kittens, out of five",
+   "One kitten is in already: make it two"
+  ],
+  "miss": "Rescues every kitten.",
+  "react": "Each kitten mews as it lands and the basket sways. Kittens hop back out when dragged.",
+  "goal": "The kittens in the basket equal the number asked for.",
+  "nearest": "last-number (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 two kittens in the basket</text><rect x='0' y='134' width='240' height='26' fill='#3f6212'/><rect x='0' y='134' width='240' height='6' fill='#4d7c0f'/><rect x='8' y='20' width='22' height='116' fill='#78350f'/><circle cx='16' cy='30' r='34' fill='#166534'/><circle cx='10' cy='24' r='22' fill='#22c55e'/><rect x='20' y='74' width='150' height='12' fill='#92400e' rx='6'/><text x='54' y='74' font-size='28' fill='#e2e8f0'>🐱</text><text x='86' y='74' font-size='28' fill='#e2e8f0'>🐱</text><text x='118' y='74' font-size='28' fill='#e2e8f0'>🐱</text><text x='150' y='74' font-size='28' fill='#e2e8f0'>🐱</text><circle cx='118' cy='66' r='17' stroke='#38bdf8' stroke-width='2.5'/><path d='M206 20v76M186 112l20-16 20 16' stroke='#cbd5e1' stroke-width='2'/><path d='M178 112h56l-8 32h-40z' fill='#f97316'/><ellipse cx='206' cy='112' rx='28' ry='8' fill='#7c2d12'/></svg>"
+ },
+ {
+  "id": "boat-or-truck",
+  "title": "Boat or Truck?",
+  "lane": "interest",
+  "topic": "pk-rescue",
+  "hook": "Why can't a boat drive on the road?",
+  "subject": "science",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "sort",
+  "skill": "sort: water or road",
+  "modality": "place",
+  "idea": "Boats go on the water and cars go on the road.",
+  "hands": "Rescue machines wait in the yard. Drag each one to the water or to the road.",
+  "draws": "Nearest is land-or-water (hopper, K: a map of trips). Two places, three machines at most.",
+  "ladder": [
+   "One boat",
+   "A boat and a fire truck",
+   "Three machines: a big ship, a tiny police car, a big truck",
+   "Three new ones: rowing boat, bus, sailing boat"
+  ],
+  "miss": "Puts everything on the road.",
+  "react": "A car at the water splashes its wheels and reverses out. A boat on the road sits there, rocks and slides back.",
+  "goal": "Every machine is where it can go.",
+  "nearest": "land-or-water (hopper entry)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 where does it go?</text><rect x='0' y='20' width='240' height='140' fill='#3f6212'/><rect x='0' y='20' width='240' height='6' fill='#4d7c0f'/><path d='M0 26H114q-14 34 0 70H0z' fill='#1d4ed8'/><path d='M0 34H100q-12 26 0 52H0z' fill='#3b82f6'/><path d='M14 50q10-8 20 0t20 0M40 74q10-8 20 0t20 0' stroke='#bfdbfe' stroke-width='2'/><rect x='126' y='26' width='114' height='70' fill='#475569'/><path d='M130 61h106' stroke='#fde047' stroke-width='4' stroke-dasharray='14 10'/><text x='74' y='148' font-size='36' fill='#e2e8f0'>🚤</text><text x='166' y='148' font-size='36' fill='#e2e8f0'>🚑</text><circle cx='74' cy='135' r='23' stroke='#38bdf8' stroke-width='2.5'/><circle cx='166' cy='135' r='23' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "find-the-other-boot",
+  "title": "Find the Other Boot",
+  "lane": "interest",
+  "topic": "pk-rescue",
+  "hook": "Where are my fire boots?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "match",
+  "skill": "same and different: match a pair",
+  "modality": "place",
+  "idea": "A pair is two that are the same.",
+  "hands": "A firefighter has one boot on. Drag the boot that is the same onto the other foot.",
+  "draws": "Nearest is right-stuff (canvas: test materials). Nothing to test: one boot to look at and match.",
+  "ladder": [
+   "A red boot: one red, one blue",
+   "A tall boot: one tall, one short, both yellow",
+   "A striped boot: striped, spotted or plain",
+   "Mittens in place of boots"
+  ],
+  "miss": "Grabs the nearest boot.",
+  "react": "The firefighter takes a hop with an odd pair, looks down, and the boot slips off.",
+  "goal": "The boot put on has the same attributes as the one already worn.",
+  "nearest": "make-the-opposite (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 find the same boot</text><rect x='0' y='134' width='240' height='26' fill='#3f6212'/><rect x='0' y='134' width='240' height='6' fill='#4d7c0f'/><circle cx='62' cy='42' r='17' fill='#e0ac69'/><path d='M42 36a20 18 0 0 1 40 0z' fill='#dc2626'/><rect x='38' y='34' width='48' height='5' fill='#dc2626'/><circle cx='56' cy='44' r='2' fill='#111827'/><circle cx='68' cy='44' r='2' fill='#111827'/><rect x='44' y='58' width='36' height='44' fill='#1e3a8a'/><rect x='44' y='78' width='36' height='6' fill='#fde047'/><rect x='46' y='102' width='12' height='20' fill='#1e3a8a'/><rect x='66' y='102' width='12' height='20' fill='#1e3a8a'/><path d='M44 108h16v22h-24q0-8 8-8z' fill='#facc15'/><rect stroke='#e2e8f0' x='64' y='104' width='34' height='30' rx='6' stroke-dasharray='4 3'/><path d='M128 100h18v24h-28q0-10 10-10z' fill='#3b82f6'/><path d='M176 82h18v42h-28q0-10 10-10z' fill='#facc15'/><path d='M214 100h18v24h-28q0-10 10-10z' fill='#facc15'/><circle cx='134' cy='112' r='23' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "where-is-kitty",
+  "title": "Where Is Kitty?",
+  "lane": "interest",
+  "topic": "pk-rescue",
+  "hook": "Where did the kitty go?",
+  "subject": "literacy",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "pick",
+  "skill": "in, on and under",
+  "modality": "choose",
+  "idea": "On, in and under tell you where to look.",
+  "hands": "Three kittens hide round one fire truck. Tap the one the tutor names by its place.",
+  "draws": "Nearest is same-spot (canvas: place three things). The child finds instead of placing, in one tap. It pairs with Digger Dog, which places.",
+  "ladder": [
+   "Under the truck: one under, one on top",
+   "On the truck",
+   "In the truck: all three places",
+   "A bed in place of the truck"
+  ],
+  "miss": "Taps the easiest kitten to see.",
+  "react": "The tapped kitten pops its head out and mews from its place, then settles.",
+  "goal": "The selected kitten is in the place named.",
+  "nearest": "same-spot (canvas), spatial-scene (native)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 tap the kitty under the truck</text><rect x='0' y='138' width='240' height='22' fill='#3f6212'/><rect x='0' y='138' width='240' height='6' fill='#4d7c0f'/><rect x='38' y='50' width='164' height='58' fill='#dc2626'/><path d='M38 50l10-9h154l-10 9z' fill='#fca5a5'/><rect x='48' y='60' width='42' height='30' fill='#bae6fd'/><rect x='38' y='96' width='164' height='12' fill='#fde68a'/><circle cx='66' cy='120' r='17' fill='#1e293b' stroke='#94a3b8'/><circle cx='66' cy='120' r='6' fill='#94a3b8'/><circle cx='176' cy='120' r='17' fill='#1e293b' stroke='#94a3b8'/><circle cx='176' cy='120' r='6' fill='#94a3b8'/><text x='69' y='88' font-size='24' fill='#e2e8f0'>🐱</text><text x='152' y='42' font-size='26' fill='#e2e8f0'>🐱</text><text x='120' y='134' font-size='24' fill='#e2e8f0'>🐱</text></svg>"
+ }
+]

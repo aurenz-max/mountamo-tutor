@@ -1,0 +1,182 @@
+[
+ {
+  "id": "build-a-rocket",
+  "title": "Build a Rocket",
+  "lane": "interest",
+  "topic": "pk-space",
+  "hook": "Can we build a rocket?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "match",
+  "skill": "shape matching",
+  "modality": "place",
+  "idea": "Each place on the rocket takes the piece with the same shape.",
+  "hands": "One piece is missing from the rocket. Drag the piece with the same shape into the hole, and it can blast off.",
+  "draws": "Nearest is finish-the-shape (canvas: complete an outline). Solid pieces, one hole, one drag, then a launch.",
+  "ladder": [
+   "The round window",
+   "The pointed nose (triangle)",
+   "The body (a rectangle): a square is offered too",
+   "The fin: a triangle turned on its side"
+  ],
+  "miss": "Picks the piece with the rocket's colour.",
+  "react": "A piece that does not fit floats off into space and drifts back to the tray.",
+  "goal": "The piece placed has the shape of the hole.",
+  "nearest": "finish-the-shape (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><rect x='0' y='0' width='240' height='160' fill='#0b1026'/><circle cx='20' cy='34' r='1.5' fill='#fef9c3'/><circle cx='60' cy='24' r='1.5' fill='#fef9c3'/><circle cx='105' cy='40' r='1.5' fill='#fef9c3'/><circle cx='150' cy='26' r='1.5' fill='#fef9c3'/><circle cx='200' cy='36' r='1.5' fill='#fef9c3'/><circle cx='225' cy='70' r='1.5' fill='#fef9c3'/><circle cx='12' cy='80' r='1.5' fill='#fef9c3'/><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 find the missing piece</text><rect x='86' y='62' width='44' height='66' fill='#e2e8f0'/><rect x='116' y='62' width='14' height='66' fill='#94a3b8'/><path d='M86 98l-20 34h20zM130 98l20 34h-20z' fill='#ef4444'/><circle stroke='#e2e8f0' cx='108' cy='86' r='14' fill='#0b1026' stroke-dasharray='4 3'/><path d='M86 62l22-36 22 36z' fill='#ef4444'/><rect x='12' y='130' width='28' height='24' fill='#22c55e'/><circle cx='192' cy='142' r='14' fill='#fbbf24'/><circle cx='188' cy='138' r='4' fill='#fef3c7'/><path d='M208 68h30l-15-28z' fill='#38bdf8'/><circle cx='26' cy='142' r='20' stroke='#38bdf8' stroke-width='2.5'/><circle cx='192' cy='142' r='20' stroke='#38bdf8' stroke-width='2.5'/><circle cx='223' cy='58' r='21' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "fuel-the-rocket",
+  "title": "Fuel the Rocket",
+  "lane": "interest",
+  "topic": "pk-space",
+  "hook": "What makes the rocket go up?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "put-in",
+  "skill": "count out 1 to 5",
+  "modality": "manipulate",
+  "idea": "You count things in one at a time and stop at the number.",
+  "hands": "Drag glowing fuel balls into the rocket's tank, as many as the tutor says.",
+  "draws": "Nearest is fuel-or-cargo (hopper, Grade 4). Only the count matters here, up to five.",
+  "ladder": [
+   "One ball",
+   "Two balls",
+   "One is in already: make it three",
+   "Five balls, out of six"
+  ],
+  "miss": "Fills the tank with every ball.",
+  "react": "Each ball lands with a whoosh and a puff of steam, so the puffs can be counted. A ball pulls back out.",
+  "goal": "The balls in the tank equal the number asked for.",
+  "nearest": "last-number (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><rect x='0' y='0' width='240' height='160' fill='#0b1026'/><circle cx='20' cy='34' r='1.5' fill='#fef9c3'/><circle cx='60' cy='24' r='1.5' fill='#fef9c3'/><circle cx='105' cy='40' r='1.5' fill='#fef9c3'/><circle cx='150' cy='26' r='1.5' fill='#fef9c3'/><circle cx='200' cy='36' r='1.5' fill='#fef9c3'/><circle cx='225' cy='70' r='1.5' fill='#fef9c3'/><circle cx='12' cy='80' r='1.5' fill='#fef9c3'/><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 two fuel balls</text><path d='M0 132Q120 112 240 132V160H0z' fill='#64748b'/><ellipse cx='40' cy='152' rx='18' ry='6' fill='#475569'/><ellipse cx='190' cy='162' rx='22' ry='7' fill='#475569'/><path d='M152 62q36-56 72 0v66h-72z' fill='#e2e8f0'/><path d='M200 34q24 20 24 28v66h-20z' fill='#94a3b8'/><rect x='162' y='76' width='44' height='44' fill='#0f172a' rx='8'/><circle cx='184' cy='54' r='9' fill='#38bdf8'/><path d='M152 100l-16 30h16zM224 100l14 30h-14z' fill='#ef4444'/><circle cx='26' cy='112' r='13' fill='#f97316'/><circle cx='22' cy='108' r='5' fill='#fde047'/><circle cx='62' cy='122' r='13' fill='#f97316'/><circle cx='58' cy='118' r='5' fill='#fde047'/><circle cx='98' cy='112' r='13' fill='#f97316'/><circle cx='94' cy='108' r='5' fill='#fde047'/><circle cx='44' cy='86' r='13' fill='#f97316'/><circle cx='40' cy='82' r='5' fill='#fde047'/><circle cx='82' cy='88' r='13' fill='#f97316'/><circle cx='78' cy='84' r='5' fill='#fde047'/><circle cx='82' cy='88' r='18' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "one-helmet-each",
+  "title": "Space Helmets",
+  "lane": "interest",
+  "topic": "pk-space",
+  "hook": "Why do astronauts wear a bubble?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "one-each",
+  "skill": "one-to-one matching",
+  "modality": "manipulate",
+  "idea": "Every astronaut needs one helmet.",
+  "hands": "Drag a helmet onto each astronaut animal.",
+  "draws": "Nearest is not-enough (canvas). Enough for everyone, and it can be put on somebody's head.",
+  "ladder": [
+   "Two astronauts",
+   "Three, one floating upside down",
+   "Three, and one already has a helmet",
+   "Three of very different sizes"
+  ],
+  "miss": "Puts two helmets on one friend.",
+  "react": "A second helmet bounces off the first and floats back. A friend without one holds their breath with round cheeks.",
+  "goal": "Every astronaut wears exactly one helmet.",
+  "nearest": "not-enough (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><rect x='0' y='0' width='240' height='160' fill='#0b1026'/><circle cx='20' cy='34' r='1.5' fill='#fef9c3'/><circle cx='60' cy='24' r='1.5' fill='#fef9c3'/><circle cx='105' cy='40' r='1.5' fill='#fef9c3'/><circle cx='150' cy='26' r='1.5' fill='#fef9c3'/><circle cx='200' cy='36' r='1.5' fill='#fef9c3'/><circle cx='225' cy='70' r='1.5' fill='#fef9c3'/><circle cx='12' cy='80' r='1.5' fill='#fef9c3'/><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 a helmet for everyone</text><path d='M0 90Q120 70 240 90V160H0z' fill='#64748b'/><ellipse cx='40' cy='110' rx='18' ry='6' fill='#475569'/><ellipse cx='190' cy='120' rx='22' ry='7' fill='#475569'/><rect x='31' y='84' width='30' height='28' fill='#e2e8f0' rx='8'/><rect x='40' y='92' width='12' height='8' fill='#ef4444'/><text x='46' y='84' font-size='30' fill='#e2e8f0'>🐶</text><rect x='105' y='84' width='30' height='28' fill='#e2e8f0' rx='8'/><rect x='114' y='92' width='12' height='8' fill='#ef4444'/><text x='120' y='84' font-size='30' fill='#e2e8f0'>🐵</text><rect x='181' y='84' width='30' height='28' fill='#e2e8f0' rx='8'/><rect x='190' y='92' width='12' height='8' fill='#ef4444'/><text x='196' y='84' font-size='30' fill='#e2e8f0'>🐰</text><circle cx='62' cy='138' r='17' fill='#bae6fd55' stroke='#e2e8f0'/><ellipse cx='56' cy='131' rx='5' ry='3' fill='#fff'/><circle cx='120' cy='138' r='17' fill='#bae6fd55' stroke='#e2e8f0'/><ellipse cx='114' cy='131' rx='5' ry='3' fill='#fff'/><circle cx='178' cy='138' r='17' fill='#bae6fd55' stroke='#e2e8f0'/><ellipse cx='172' cy='131' rx='5' ry='3' fill='#fff'/><circle cx='120' cy='138' r='21' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "big-planet",
+  "title": "Biggest Planet",
+  "lane": "interest",
+  "topic": "pk-space",
+  "hook": "Which planet is the biggest?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "pick",
+  "skill": "big and small",
+  "modality": "choose",
+  "idea": "The biggest one is bigger than all the others.",
+  "hands": "Planets hang in the sky. Tap the biggest (or the smallest).",
+  "draws": "Nearest is earths-across (canvas: measure planets with Earths). By eye, one tap, two or three planets.",
+  "ladder": [
+   "Two planets",
+   "Three planets: the biggest",
+   "Three planets: the smallest",
+   "The brightest one is not the biggest, and one has a wide ring round a small ball"
+  ],
+  "miss": "Taps the brightest, or the one with rings.",
+  "react": "The tapped planet rolls in front of another so the two can be compared, then rolls back.",
+  "goal": "The selected planet has the largest (or smallest) radius.",
+  "nearest": "earths-across, planet-lineup (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><rect x='0' y='0' width='240' height='160' fill='#0b1026'/><circle cx='20' cy='34' r='1.5' fill='#fef9c3'/><circle cx='60' cy='24' r='1.5' fill='#fef9c3'/><circle cx='105' cy='40' r='1.5' fill='#fef9c3'/><circle cx='150' cy='26' r='1.5' fill='#fef9c3'/><circle cx='200' cy='36' r='1.5' fill='#fef9c3'/><circle cx='225' cy='70' r='1.5' fill='#fef9c3'/><circle cx='12' cy='80' r='1.5' fill='#fef9c3'/><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 which is the biggest?</text><circle cx='50' cy='66' r='30' fill='#b45309'/><ellipse cx='46.4' cy='62.4' rx='25.2' ry='25.2' fill='#fbbf24'/><ellipse cx='39.5' cy='54' rx='8.4' ry='6' fill='#ffffff66'/><ellipse cx='50' cy='66' rx='46' ry='10' stroke='#fde68a' stroke-width='4' transform='rotate(-15 50 66)'/><circle cx='178' cy='78' r='44' fill='#1e40af'/><ellipse cx='172.7' cy='72.7' rx='37' ry='37' fill='#60a5fa'/><ellipse cx='162.6' cy='60.4' rx='12.3' ry='8.8' fill='#ffffff66'/><circle cx='98' cy='126' r='20' fill='#991b1b'/><ellipse cx='95.6' cy='123.6' rx='16.8' ry='16.8' fill='#f87171'/><ellipse cx='91' cy='118' rx='5.6' ry='4' fill='#ffffff66'/></svg>"
+ },
+ {
+  "id": "day-or-night",
+  "title": "Day or Night?",
+  "lane": "interest",
+  "topic": "pk-space",
+  "hook": "Where does the sun go to sleep?",
+  "subject": "science",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "sort",
+  "skill": "sort into two groups",
+  "modality": "place",
+  "idea": "Some things happen in the day and some at night.",
+  "hands": "Drag each picture to the day window or to the night window.",
+  "draws": "Nearest is my-day-strip (canvas, K: five cards under a moving sun). Two windows, three pictures at most.",
+  "ladder": [
+   "The sun",
+   "Stars and a child on a swing",
+   "Pyjamas, breakfast, stars",
+   "One window is half covered by a curtain: day or night must be told from what is already in it"
+  ],
+  "miss": "Puts them all in the day window.",
+  "react": "In the day window a star fades away to nothing and floats back. In the night window the sun dims and rolls back.",
+  "goal": "Every picture is in the window it belongs to.",
+  "nearest": "my-day-strip (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 day or night?</text><rect x='0' y='18' width='240' height='142' fill='#3f2d20'/><rect x='14' y='24' width='98' height='72' fill='#7dd3fc'/><ellipse cx='40' cy='50' rx='16' ry='8' fill='#fff'/><ellipse cx='84' cy='40' rx='14' ry='6' fill='#fff'/><rect x='14' y='78' width='98' height='18' fill='#65a30d'/><rect x='128' y='24' width='98' height='72' fill='#0b1026'/><path d='M196 36a14 14 0 1 0 12 22a18 18 0 0 1-12-22z' fill='#fef9c3'/><rect x='128' y='78' width='98' height='18' fill='#1a2e05'/><rect x='14' y='24' width='98' height='72' stroke='#d97706' stroke-width='5'/><rect x='128' y='24' width='98' height='72' stroke='#d97706' stroke-width='5'/><text x='78' y='148' font-size='32' fill='#e2e8f0'>🛌</text><text x='164' y='148' font-size='32' fill='#e2e8f0'>🌈</text><circle cx='78' cy='137' r='22' stroke='#38bdf8' stroke-width='2.5'/><circle cx='164' cy='137' r='22' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "star-string",
+  "title": "Star String",
+  "lane": "interest",
+  "topic": "pk-space",
+  "hook": "Can I hang up the stars?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "next",
+  "skill": "AB pattern",
+  "modality": "place",
+  "idea": "Big, little, big, little: a pattern repeats.",
+  "hands": "A string of lights has one empty hook. Drag a star or a moon to it.",
+  "draws": "Nearest is bead-string (canvas). The last problem repeats a size, which beads of one size cannot show.",
+  "ladder": [
+   "Star, moon, star, ?",
+   "Moon first",
+   "The gap is in the middle",
+   "Big star, little star, big star, ?: size repeats"
+  ],
+  "miss": "Adds another of the last one.",
+  "react": "The string lights up one by one with a bell, high for a star and low for a moon, so two alike in a row can be heard.",
+  "goal": "The filled hook holds what the pattern gives.",
+  "nearest": "bead-string (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><rect x='0' y='0' width='240' height='160' fill='#0b1026'/><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 what comes next?</text><path d='M0 28Q120 70 240 28' stroke='#94a3b8' stroke-width='2'/><text x='28' y='66' font-size='30' fill='#e2e8f0'>⭐</text><text x='74' y='80' font-size='30' fill='#e2e8f0'>🌙</text><text x='120' y='82' font-size='30' fill='#e2e8f0'>⭐</text><text x='166' y='78' font-size='30' fill='#e2e8f0'>🌙</text><rect stroke='#e2e8f0' x='192' y='40' width='38' height='38' rx='6' stroke-dasharray='4 3'/><text x='84' y='144' font-size='34' fill='#e2e8f0'>🌙</text><text x='156' y='144' font-size='34' fill='#e2e8f0'>⭐</text><circle cx='84' cy='132' r='23' stroke='#38bdf8' stroke-width='2.5'/><circle cx='156' cy='132' r='23' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ }
+]

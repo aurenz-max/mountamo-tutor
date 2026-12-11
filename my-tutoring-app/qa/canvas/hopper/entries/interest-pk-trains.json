@@ -1,0 +1,182 @@
+[
+ {
+  "id": "next-train-car",
+  "title": "Next Train Car",
+  "lane": "interest",
+  "topic": "pk-trains",
+  "hook": "What colour is the next car?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "next",
+  "skill": "AB pattern",
+  "modality": "place",
+  "idea": "Red, blue, red, blue: a pattern repeats, so you can know the next one.",
+  "hands": "A train has one empty hook. Drag one of the two cars on the siding to it.",
+  "draws": "Nearest is bead-string (canvas). Here every problem makes a train longer, and the cars couple with a clunk.",
+  "ladder": [
+   "Red, blue, red, ?",
+   "The train starts with blue",
+   "The gap is in the middle",
+   "Coal car, log car: the kinds repeat and every car is grey"
+  ],
+  "miss": "Picks the favourite colour, or copies the last car.",
+  "react": "The train toots high for a red car and low for a blue one, so two alike in a row can be heard. The car uncouples when dragged off.",
+  "goal": "The car at the gap is the one the pattern gives.",
+  "nearest": "bead-string, rod-trains (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 what comes next?</text><rect x='0' y='86' width='240' height='74' fill='#3f6212'/><rect x='0' y='86' width='240' height='6' fill='#4d7c0f'/><rect x='0' y='78' width='240' height='3' fill='#94a3b8'/><path d='M4 84H240' stroke='#78350f' stroke-width='5' stroke-dasharray='7 9'/><g transform='translate(196 50) scale(1)'><rect x='0' y='-12' width='16' height='32' fill='#16a34a'/><rect x='3' y='-8' width='10' height='10' fill='#bae6fd'/><rect x='16' y='2' width='28' height='18' fill='#16a34a'/><rect x='34' y='-10' width='7' height='12' fill='#334155'/><path d='M9 23h.1M34 23h.1' stroke='#020617' stroke-width='13' stroke-linecap='round'/></g><g transform='translate(150 50) scale(1)'><rect x='0' y='0' width='40' height='20' fill='#ef4444'/><path d='M0 0l4-5h40l-4 5z' fill='#ffffff66'/><path d='M9 23h.1M31 23h.1' stroke='#020617' stroke-width='11' stroke-linecap='round'/></g><g transform='translate(106 50) scale(1)'><rect x='0' y='0' width='40' height='20' fill='#3b82f6'/><path d='M0 0l4-5h40l-4 5z' fill='#ffffff66'/><path d='M9 23h.1M31 23h.1' stroke='#020617' stroke-width='11' stroke-linecap='round'/></g><g transform='translate(62 50) scale(1)'><rect x='0' y='0' width='40' height='20' fill='#ef4444'/><path d='M0 0l4-5h40l-4 5z' fill='#ffffff66'/><path d='M9 23h.1M31 23h.1' stroke='#020617' stroke-width='11' stroke-linecap='round'/></g><rect stroke='#e2e8f0' x='12' y='42' width='44' height='32' rx='6' stroke-dasharray='4 3'/><rect x='0' y='146' width='240' height='3' fill='#94a3b8'/><path d='M4 152H240' stroke='#78350f' stroke-width='5' stroke-dasharray='7 9'/><g transform='translate(44 118) scale(1)'><rect x='0' y='0' width='46' height='20' fill='#3b82f6'/><path d='M0 0l4-5h46l-4 5z' fill='#ffffff66'/><path d='M9 23h.1M37 23h.1' stroke='#020617' stroke-width='11' stroke-linecap='round'/></g><g transform='translate(144 118) scale(1)'><rect x='0' y='0' width='46' height='20' fill='#ef4444'/><path d='M0 0l4-5h46l-4 5z' fill='#ffffff66'/><path d='M9 23h.1M37 23h.1' stroke='#020617' stroke-width='11' stroke-linecap='round'/></g><circle cx='67' cy='126' r='28' stroke='#38bdf8' stroke-width='2.5'/><circle cx='167' cy='126' r='28' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "all-aboard",
+  "title": "All Aboard",
+  "lane": "interest",
+  "topic": "pk-trains",
+  "hook": "Can the animals ride the train?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "one-each",
+  "skill": "one-to-one matching",
+  "modality": "manipulate",
+  "idea": "One seat each: every animal gets a seat of its own.",
+  "hands": "Drag each animal on the platform to a train car. Every car has one seat.",
+  "draws": "Nearest is party-chairs (canvas, K: count the chairs needed, then send). Here the matching itself is the task, at two or three.",
+  "ladder": [
+   "Two animals, two cars",
+   "Two animals, three cars: one rides empty and that is fine",
+   "Three animals, and a bear already sits in one of four cars",
+   "Three animals of very different sizes"
+  ],
+  "miss": "Puts everyone in the car behind the engine.",
+  "react": "A second animal bounces off the cushion and lands back on the platform.",
+  "goal": "Every animal is in a car and no car has two.",
+  "nearest": "party-chairs, not-enough (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 one seat each</text><rect x='0' y='88' width='240' height='3' fill='#94a3b8'/><path d='M4 94H240' stroke='#78350f' stroke-width='5' stroke-dasharray='7 9'/><g transform='translate(190 60) scale(1)'><rect x='0' y='-12' width='16' height='32' fill='#ef4444'/><rect x='3' y='-8' width='10' height='10' fill='#bae6fd'/><rect x='16' y='2' width='28' height='18' fill='#ef4444'/><rect x='34' y='-10' width='7' height='12' fill='#334155'/><path d='M9 23h.1M34 23h.1' stroke='#020617' stroke-width='13' stroke-linecap='round'/></g><g transform='translate(10 60) scale(1)'><rect x='0' y='0' width='52' height='20' fill='#3b82f6'/><path d='M0 0l4-5h52l-4 5z' fill='#ffffff66'/><path d='M9 23h.1M43 23h.1' stroke='#020617' stroke-width='11' stroke-linecap='round'/></g><rect x='26' y='44' width='22' height='16' fill='#fbbf24' rx='4'/><g transform='translate(70 60) scale(1)'><rect x='0' y='0' width='52' height='20' fill='#3b82f6'/><path d='M0 0l4-5h52l-4 5z' fill='#ffffff66'/><path d='M9 23h.1M43 23h.1' stroke='#020617' stroke-width='11' stroke-linecap='round'/></g><rect x='86' y='44' width='22' height='16' fill='#fbbf24' rx='4'/><g transform='translate(130 60) scale(1)'><rect x='0' y='0' width='52' height='20' fill='#3b82f6'/><path d='M0 0l4-5h52l-4 5z' fill='#ffffff66'/><path d='M9 23h.1M43 23h.1' stroke='#020617' stroke-width='11' stroke-linecap='round'/></g><rect x='146' y='44' width='22' height='16' fill='#fbbf24' rx='4'/><rect x='0' y='106' width='240' height='54' fill='#475569'/><rect x='0' y='106' width='240' height='5' fill='#fde047'/><text x='70' y='146' font-size='30' fill='#e2e8f0'>🐻</text><text x='160' y='146' font-size='30' fill='#e2e8f0'>🐰</text><circle cx='70' cy='136' r='20' stroke='#38bdf8' stroke-width='2.5'/><circle cx='160' cy='136' r='20' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "log-train",
+  "title": "Log Train",
+  "lane": "interest",
+  "topic": "pk-trains",
+  "hook": "What is the train carrying?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "put-in",
+  "skill": "count out 1 to 3",
+  "modality": "manipulate",
+  "idea": "Counting out means stopping when you have said the number you need.",
+  "hands": "The tutor asks for one, two or three logs. Drag logs one at a time onto the flat car.",
+  "draws": "Nearest is truck-trips and last-number (canvases: up to 10). A pile of five logs, three asked for at most, and no places drawn for the answer.",
+  "ladder": [
+   "One log",
+   "Three logs",
+   "Two logs, and the pile is scattered",
+   "One log is already on: make it three"
+  ],
+  "miss": "Loads every log in the pile.",
+  "react": "The car sinks a little with a thump for each log, so the thumps can be counted. A log drags back to the pile.",
+  "goal": "The logs on the car equal the number asked for.",
+  "nearest": "last-number, truck-trips (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 put on two logs</text><rect x='0' y='94' width='240' height='66' fill='#3f6212'/><rect x='0' y='94' width='240' height='6' fill='#4d7c0f'/><rect x='0' y='86' width='240' height='3' fill='#94a3b8'/><path d='M4 92H240' stroke='#78350f' stroke-width='5' stroke-dasharray='7 9'/><g transform='translate(184 58) scale(1)'><rect x='0' y='-12' width='16' height='32' fill='#ef4444'/><rect x='3' y='-8' width='10' height='10' fill='#bae6fd'/><rect x='16' y='2' width='28' height='18' fill='#ef4444'/><rect x='34' y='-10' width='7' height='12' fill='#334155'/><path d='M9 23h.1M34 23h.1' stroke='#020617' stroke-width='13' stroke-linecap='round'/></g><rect x='40' y='74' width='130' height='8' fill='#64748b'/><rect x='40' y='74' width='130' height='3' fill='#cbd5e1'/><circle cx='64' cy='86' r='7' fill='#1e293b' stroke='#94a3b8'/><circle cx='146' cy='86' r='7' fill='#1e293b' stroke='#94a3b8'/><rect x='40' y='139' width='44' height='13' fill='#92400e' rx='6'/><circle cx='43' cy='146' r='6' fill='#fbbf24'/><rect x='90' y='139' width='44' height='13' fill='#92400e' rx='6'/><circle cx='93' cy='146' r='6' fill='#fbbf24'/><rect x='140' y='139' width='44' height='13' fill='#92400e' rx='6'/><circle cx='143' cy='146' r='6' fill='#fbbf24'/><rect x='65' y='123' width='44' height='13' fill='#92400e' rx='6'/><circle cx='68' cy='130' r='6' fill='#fbbf24'/><rect x='115' y='123' width='44' height='13' fill='#92400e' rx='6'/><circle cx='118' cy='130' r='6' fill='#fbbf24'/><circle cx='137' cy='130' r='24' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "long-train",
+  "title": "Long Train",
+  "lane": "interest",
+  "topic": "pk-trains",
+  "hook": "Which train is the longest?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "pick",
+  "skill": "long and short",
+  "modality": "choose",
+  "idea": "Longer means it reaches further from end to end.",
+  "hands": "Two trains start level at the same buffer. Tap the long one (or the short one).",
+  "draws": "Nearest is longer-not-bigger and fair-measure (canvases: numbers and units). A comparison by eye from a level start, in one tap.",
+  "ladder": [
+   "One car against three",
+   "Two cars against three",
+   "A short train with tall cars against a long low one",
+   "Which one is short?"
+  ],
+  "miss": "Taps the taller train.",
+  "react": "The tapped train drives into a tunnel: a long one leaves its tail sticking out, a short one goes all the way in. It backs out again.",
+  "goal": "The selected train is longer (or shorter) from end to end.",
+  "nearest": "longer-not-bigger, fair-measure (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 which train is long?</text><rect x='10' y='24' width='6' height='130' fill='#ef4444'/><rect x='0' y='76' width='240' height='3' fill='#94a3b8'/><path d='M4 82H240' stroke='#78350f' stroke-width='5' stroke-dasharray='7 9'/><rect x='0' y='144' width='240' height='3' fill='#94a3b8'/><path d='M4 150H240' stroke='#78350f' stroke-width='5' stroke-dasharray='7 9'/><g transform='translate(18 38) scale(1.4)'><rect x='0' y='-12' width='16' height='32' fill='#16a34a'/><rect x='3' y='-8' width='10' height='10' fill='#bae6fd'/><rect x='16' y='2' width='28' height='18' fill='#16a34a'/><rect x='34' y='-10' width='7' height='12' fill='#334155'/><path d='M9 23h.1M34 23h.1' stroke='#020617' stroke-width='13' stroke-linecap='round'/></g><g transform='translate(80 42) scale(1.4)'><rect x='0' y='0' width='38' height='20' fill='#fb923c'/><path d='M0 0l4-5h38l-4 5z' fill='#ffffff66'/><path d='M9 23h.1M29 23h.1' stroke='#020617' stroke-width='11' stroke-linecap='round'/></g><g transform='translate(18 121) scale(0.8)'><rect x='0' y='-12' width='16' height='32' fill='#a855f7'/><rect x='3' y='-8' width='10' height='10' fill='#bae6fd'/><rect x='16' y='2' width='28' height='18' fill='#a855f7'/><rect x='34' y='-10' width='7' height='12' fill='#334155'/><path d='M9 23h.1M34 23h.1' stroke='#020617' stroke-width='13' stroke-linecap='round'/></g><g transform='translate(56 119) scale(0.9)'><rect x='0' y='0' width='48' height='20' fill='#38bdf8'/><path d='M0 0l4-5h48l-4 5z' fill='#ffffff66'/><path d='M9 23h.1M39 23h.1' stroke='#020617' stroke-width='11' stroke-linecap='round'/></g><g transform='translate(104 119) scale(0.9)'><rect x='0' y='0' width='48' height='20' fill='#38bdf8'/><path d='M0 0l4-5h48l-4 5z' fill='#ffffff66'/><path d='M9 23h.1M39 23h.1' stroke='#020617' stroke-width='11' stroke-linecap='round'/></g><g transform='translate(152 119) scale(0.9)'><rect x='0' y='0' width='48' height='20' fill='#38bdf8'/><path d='M0 0l4-5h48l-4 5z' fill='#ffffff66'/><path d='M9 23h.1M39 23h.1' stroke='#020617' stroke-width='11' stroke-linecap='round'/></g></svg>"
+ },
+ {
+  "id": "mend-the-track",
+  "title": "Mend the Track",
+  "lane": "interest",
+  "topic": "pk-trains",
+  "hook": "How does the train stay on?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "match",
+  "skill": "match a straight or curved shape",
+  "modality": "place",
+  "idea": "A straight gap needs a straight piece and a curved gap needs a curved piece.",
+  "hands": "A train waits at a gap in its track. Drag the piece that fits.",
+  "draws": "Nearest is robot-track (canvas: plan a route). One gap, two pieces, no route to plan.",
+  "ladder": [
+   "A straight gap",
+   "A curved gap",
+   "Two curves offered, one long and one short",
+   "Two curves that bend opposite ways"
+  ],
+  "miss": "Puts a straight piece in because it reaches across.",
+  "react": "The train rolls up, stops with a soft toot where the rails do not meet, and backs away. The piece drags off.",
+  "goal": "The piece in the gap has the gap's shape.",
+  "nearest": "robot-track (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 fix the track</text><rect x='0' y='20' width='240' height='140' fill='#3f6212'/><rect x='0' y='20' width='240' height='6' fill='#4d7c0f'/><path d='M0 78H76M116 118V160' stroke='#94a3b8' stroke-width='13'/><path d='M0 78H76M116 118V160' stroke='#78350f' stroke-width='13' stroke-dasharray='3 6'/><g transform='translate(14 48) scale(1)'><rect x='0' y='-12' width='16' height='32' fill='#ef4444'/><rect x='3' y='-8' width='10' height='10' fill='#bae6fd'/><rect x='16' y='2' width='28' height='18' fill='#ef4444'/><rect x='34' y='-10' width='7' height='12' fill='#334155'/><path d='M9 23h.1M34 23h.1' stroke='#020617' stroke-width='13' stroke-linecap='round'/></g><path d='M166 50h54' stroke='#94a3b8' stroke-width='13'/><path d='M166 50h54' stroke='#78350f' stroke-width='13' stroke-dasharray='3 6'/><path d='M172 100q40 0 40 40' stroke='#94a3b8' stroke-width='13'/><path d='M172 100q40 0 40 40' stroke='#78350f' stroke-width='13' stroke-dasharray='3 6'/><circle cx='193' cy='50' r='32' stroke='#38bdf8' stroke-width='2.5'/><circle cx='196' cy='116' r='32' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "front-or-back",
+  "title": "Front or Back?",
+  "lane": "interest",
+  "topic": "pk-trains",
+  "hook": "Who is at the front?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "pick",
+  "skill": "first and last",
+  "modality": "choose",
+  "idea": "First is at the front, and the front is the way the train is going.",
+  "hands": "Three animals ride a train, one in each car. Tap the animal that is first (or last).",
+  "draws": "Nearest is race-ribbons (canvas, K: 1st to 10th). Only first and last, three riders, and the engine shows which end is the front.",
+  "ladder": [
+   "Going right: who is first?",
+   "Going right: who is last?",
+   "Going left: who is first?",
+   "No train: three ducks walk to a pond"
+  ],
+  "miss": "Always taps the left one.",
+  "react": "The tapped animal rings a bell and the whole train chugs forward a little.",
+  "goal": "The selected rider is at the end asked for, by the way the train travels.",
+  "nearest": "race-ribbons (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 who is first?</text><rect x='0' y='112' width='240' height='48' fill='#3f6212'/><rect x='0' y='112' width='240' height='6' fill='#4d7c0f'/><rect x='0' y='104' width='240' height='3' fill='#94a3b8'/><path d='M4 110H240' stroke='#78350f' stroke-width='5' stroke-dasharray='7 9'/><g transform='translate(58 74) scale(-1.1 1.1)'><g transform='translate(0 0) scale(1)'><rect x='0' y='-12' width='16' height='32' fill='#16a34a'/><rect x='3' y='-8' width='10' height='10' fill='#bae6fd'/><rect x='16' y='2' width='28' height='18' fill='#16a34a'/><rect x='34' y='-10' width='7' height='12' fill='#334155'/><path d='M9 23h.1M34 23h.1' stroke='#020617' stroke-width='13' stroke-linecap='round'/></g></g><text x='89' y='76' font-size='26' fill='#e2e8f0'>🐶</text><g transform='translate(64 78) scale(1)'><rect x='0' y='0' width='50' height='20' fill='#ef4444'/><path d='M0 0l4-5h50l-4 5z' fill='#ffffff66'/><path d='M9 23h.1M41 23h.1' stroke='#020617' stroke-width='11' stroke-linecap='round'/></g><text x='147' y='76' font-size='26' fill='#e2e8f0'>🐸</text><g transform='translate(122 78) scale(1)'><rect x='0' y='0' width='50' height='20' fill='#3b82f6'/><path d='M0 0l4-5h50l-4 5z' fill='#ffffff66'/><path d='M9 23h.1M41 23h.1' stroke='#020617' stroke-width='11' stroke-linecap='round'/></g><text x='205' y='76' font-size='26' fill='#e2e8f0'>🐷</text><g transform='translate(180 78) scale(1)'><rect x='0' y='0' width='50' height='20' fill='#eab308'/><path d='M0 0l4-5h50l-4 5z' fill='#ffffff66'/><path d='M9 23h.1M41 23h.1' stroke='#020617' stroke-width='11' stroke-linecap='round'/></g><path d='M60 136H20l10-8M20 136l10 8' stroke='#94a3b8' stroke-width='3'/></svg>"
+ }
+]
