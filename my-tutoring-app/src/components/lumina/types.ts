@@ -2036,6 +2036,12 @@ export interface ComponentDefinition {
   id: ComponentId;
   description: string;
   constraints?: string; // e.g. "Max 1 per page" or "Requires numeric data"
+  /**
+   * A 3D scene the learner works by orbiting, panning or steering a camera (three.js). Too much for a toddler or
+   * preschooler to operate, so `catalogForGradeLevel` (gemini-manifest.ts) never shows it to a toddler or preschool
+   * lesson, its specialist suggestions or its detours.
+   */
+  scene3d?: true;
   /** Optional AI tutoring scaffold. When present, sent to backend during WebSocket auth. */
   tutoring?: TutoringScaffold;
   /**
