@@ -53,8 +53,10 @@ export interface Progress extends UseChallengeProgressReturn {
   /**
    * The primitive's own check of the learner's work: `response` in words (never the key), the verdict,
    * and on a miss what it shows (`TeachingAttempt.miss`). Counts the attempt and records a correct result.
+   * `missedFirst`: a wrong choice the surface already showed to be wrong before this first check; a right check then
+   * scores as the second try.
    */
-  commitCheck: (response: string, correct: boolean, miss?: string) => void;
+  commitCheck: (response: string, correct: boolean, miss?: string, missedFirst?: string) => void;
   /** Workspace only: false while a checked answer waits for Try again or Next challenge. */
   canAttempt?: boolean;
   /** Workspace only: the runtime moved past the last item, by Next challenge or the tutor. `isComplete` is true earlier, at the last right answer. */
@@ -154,8 +156,9 @@ export function useWorkspaceProgressFor(primitiveId: string) {
       // existing completion path (submit on `false`) still runs; the Next button is hidden.
       advance: () => false,
       reset: () => {},
-      commitCheck: (response, correct, miss) => {
+      commitCheck: (response, correct, miss, missedFirst) => {
         const now = current.current;
+        if (correct && missedFirst && attemptCount.current === 0 && !now.practice) { attemptCount.current = 1; misses.current = 1; }
         setAttempts(++attemptCount.current);
         // An easier practice item (a simplify lever) is not the session's challenge: it records nothing.
         if (!correct && !now.practice) misses.current += 1;
@@ -164,7 +167,7 @@ export function useWorkspaceProgressFor(primitiveId: string) {
           setResults(prev => [...prev.filter(r => r.challengeId !== base.challengeId),
             underOwn(prev.find(r => r.challengeId === base.challengeId), base)]);
         }
-        now.commitGesture({ response, correct, miss, cue: () => '' });
+        now.commitGesture({ response, correct, miss, missedFirst, cue: () => '' });
       },
       canAttempt: run.canAttempt, sessionFinished: run.stage === 'done', practiceSolved: run.practiceSolved, recordsEvaluation, publishWorkspace: run.publishWorkspace,
       requestHear: run.requestHear,

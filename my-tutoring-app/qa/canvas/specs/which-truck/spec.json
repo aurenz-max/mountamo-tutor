@@ -16,7 +16,8 @@
     "The machine art comes from digger-scoops/machine-art.tsx through inline-art.mjs; edit body.tsx, not program.tsx.",
     "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
     "Shown only: the same machine is called excavator or digger, truck or dump truck, so a one-word said key would refuse right names.",
-    "Once the right machine starts work the job stays done: a tap on another machine no longer undoes it. During the drive in, the last machine tapped is the choice."
+    "Once the right machine starts work the job stays done: a tap on another machine no longer undoes it. During the drive in, the last machine tapped is the choice.",
+    "The right machine is parked middle, right, left, right: never the same place twice in a row. The first machine tapped is in the scene, so it is in the recorded work."
   ],
   "problems": [
     {
@@ -61,8 +62,8 @@
         "job": "carry",
         "machines": [
           "roller",
-          "truck",
-          "excavator"
+          "excavator",
+          "truck"
         ]
       },
       "ask": "So much dirt! Which machine can carry it away?",
@@ -145,8 +146,8 @@
         "job": "flatten",
         "machines": [
           "crane",
-          "roller",
-          "truck"
+          "truck",
+          "roller"
         ]
       },
       "ask": "The road is bumpy. Which machine can make it flat?",

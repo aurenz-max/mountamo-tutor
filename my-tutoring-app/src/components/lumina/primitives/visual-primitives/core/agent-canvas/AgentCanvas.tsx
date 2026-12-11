@@ -88,6 +88,8 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
   const [tries, setTries] = useState<CanvasTry[]>([]);
   const [verdict, setVerdict] = useState<'correct' | 'incorrect' | null>(null);
   const [feedback, setFeedback] = useState<{ text: string; status: 'correct' | 'incorrect' } | null>(null);
+  /** Per problem, the wrong choice its canvas already showed to be wrong. Start over does not clear it. */
+  const wrongTries = useRef(new Map<string, string>());
   const finish = useRef<(result: TeachingEvaluationResult) => void>(() => {});
   /** Load the page fresh: nothing it reported before holds. */
   const reload = () => { setRun(n => n + 1); setGoal(null); setScene(null); setPageError(null); setActs(0); };
@@ -146,7 +148,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
     setFeedback({ text: correct ? 'Yes, that works.' : 'Not yet. Look at what the canvas shows, then change something.', status: correct ? 'correct' : 'incorrect' });
     const work = describeCanvasWork(scene);
     setTries(t => [...t, { work, correct }]);
-    progress.commitCheck(work, correct, correct ? undefined : 'goal_unmet');
+    progress.commitCheck(work, correct, correct ? undefined : 'goal_unmet', wrongTries.current.get(current.id));
     // The workspace plays the credit sound itself (`useTeachingWorkspace`); a miss is the host's.
     if (!correct) SoundManager.playIncorrect();
   };
@@ -219,7 +221,8 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
             <>
               <CanvasFrame key={swapPage ? 'one-page' : current.id} html={html} title={current.title} run={run} locked={locked}
                 swap={swapPage && baked.current ? { id: current.id, params: current.params ?? {}, bakedId: baked.current.id } : undefined}
-                onGoal={setGoal} onScene={setScene} onAct={onAct} onError={setPageError} />
+                onGoal={setGoal} onScene={setScene} onAct={onAct}
+                onWrongTry={what => { if (!locked && !wrongTries.current.has(current.id)) wrongTries.current.set(current.id, `the first choice on the canvas was wrong: ${what}`); }} onError={setPageError} />
               {pageError && <p className="text-sm text-rose-300">The canvas reported an error. Press Start over.</p>}
               {/* An explain item: the character and its wrong idea sit under the canvas the child talks about. */}
               {explain && (

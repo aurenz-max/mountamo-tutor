@@ -523,12 +523,12 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
       result: heard });
   };
 
-  const submitGestureResponse = (response: string, miss?: string) => {
+  const submitGestureResponse = (response: string, miss?: string, missedFirst?: string) => {
     const open = currentItem();
     if (!mounted.current || !activeRef.current || suspended.current || open.id !== item.id
       || (open.response !== 'gesture' && !open.acceptsGesture)) return;
     const correct = checkResponse(response);
-    if (correct === null || !session.submit(`gesture:${++gestureSequence.current}`, response, 'gesture', correct, false, undefined, miss)) return;
+    if (correct === null || !session.submit(`gesture:${++gestureSequence.current}`, response, 'gesture', correct, false, undefined, miss, missedFirst)) return;
     // The checked gesture answers the item: speech heard before it no longer waits for a verdict.
     if (open.response === 'speech') rescope();
     const credited = session.getSnapshot();

@@ -199,11 +199,12 @@ function Display({ params, lumina }) {
   const [run, setRun] = useState(null); // { m, t0 }: the machine on the site
   const [now, setNow] = useState(0);
   const [tried, setTried] = useState([]);
+  const first = useRef(null); // the first machine tapped on this problem
   const IN = 900, TRY = 1300, OUT = 800, WORK = { dig: 2900, carry: 2600, lift: 3200, flatten: 2600 }[job];
 
   useEffect(() => {
     lumina.goal(!!run && run.m === who);
-    lumina.scene({ onTheSite: JOBS[job].says, parked: park.filter(m => !run || run.m !== m).map(m => NAMES[m]), machineOnTheSite: run ? NAMES[run.m] : 'none', machinesThatDroveInAndWentHome: tried.length ? tried.map(m => NAMES[m]) : 'none' });
+    lumina.scene({ firstMachineTapped: first.current ? NAMES[first.current] : 'none yet', onTheSite: JOBS[job].says, parked: park.filter(m => !run || run.m !== m).map(m => NAMES[m]), machineOnTheSite: run ? NAMES[run.m] : 'none', machinesThatDroveInAndWentHome: tried.length ? tried.map(m => NAMES[m]) : 'none' });
   }, [run, tried]);
 
   useEffect(() => {
@@ -223,6 +224,11 @@ function Display({ params, lumina }) {
   const tap = m => {
     if (run && (run.m === m || (run.m === who && performance.now() - run.t0 > IN))) return; // already on the site, or the job is under way and stays done
     if (run && run.m !== who) setTried(a => (a.includes(run.m) ? a : [...a, run.m]));
+    if (!first.current) {
+      first.current = m;
+      // The site shows a wrong machine failing, so the first tap is the first try: the host records it.
+      if (m !== who) lumina.event('wrong-try', NAMES[m]);
+    }
     const t = performance.now();
     setNow(t); setRun({ m, t0: t });
   };

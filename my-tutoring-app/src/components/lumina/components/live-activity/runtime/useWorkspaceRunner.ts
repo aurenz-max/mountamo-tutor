@@ -60,7 +60,9 @@ export interface WorkspaceRunOptions<Item extends WorkspaceRunItem> {
 /** A placement the activity checked at its source. `cue` is the legacy runner's report of it. */
 export interface GestureCommit { response: string; correct: boolean; cue: () => string;
   /** What a wrong answer shows, from the primitive's own check (`TeachingAttempt.miss`). */
-  miss?: string }
+  miss?: string;
+  /** A wrong choice the surface had already shown to be wrong before this item's first check. */
+  missedFirst?: string }
 
 export interface WorkspaceRun<Item extends WorkspaceRunItem> {
   currentItem: Item;
@@ -230,10 +232,10 @@ export function useWorkspaceRunner<Item extends WorkspaceRunItem>(options: Works
       stillness.current = setTimeout(() => { stillness.current = null; commit(); }, ms);
     },
     clearStillness,
-    commitGesture: ({ response, correct, miss }) => {
+    commitGesture: ({ response, correct, miss, missedFirst }) => {
       clearStillness();
       checked.current = { itemId: lesson.currentItemId(), correct };
-      lesson.submitGestureResponse(response, miss);
+      lesson.submitGestureResponse(response, miss, missedFirst);
     },
     presentStimulus: () => !!lesson.present(), publishWorkspace: lesson.publishWorkspace, noteLearner: lesson.noteLearner,
     requestHear: lesson.requestHear,
