@@ -41,6 +41,10 @@ const result = spawnSync(
     encoding: 'utf8',
     shell: process.platform === 'win32', // .cmd shim needs a shell on Windows
     maxBuffer: 64 * 1024 * 1024,
+    // The whole-app check outgrew node's default ~4 GB heap on 2026-12-11 (the canvas library imports each entry's
+    // JSON, which tsc types in full) and died with "heap out of memory", read here as DID NOT RUN. A caller's own
+    // NODE_OPTIONS wins.
+    env: { ...process.env, NODE_OPTIONS: process.env.NODE_OPTIONS || '--max-old-space-size=8192' },
   }
 );
 
