@@ -1,0 +1,451 @@
+{
+  "id": "echo-drums",
+  "title": "Echo Drums",
+  "request": {
+    "topic": "Listening: copy a beat pattern",
+    "grade": "preschool (age 4)",
+    "objective": "Hear a short beat pattern and play it back: the same beats, in the same order."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object family (drums), one hand action (tap), nothing to read, one pattern per problem, at most 3 beats.",
+    "No title, caption or word is drawn: the tutor says the ask.",
+    "The bear and its drums are one tap target (276 x 300); each child drum has a transparent hit box of at least 116 x 116.",
+    "Each tap on a child drum sounds it (Web Audio, guarded) and adds a dot under the drums in order: a big dot for the big drum, a small dot for the little drum. No colour or sound differs when the taps match.",
+    "Tapping the bear plays its pattern and clears the dots, so the dots are always the child's taps since the bear last played. A drum tapped while the bear is still playing wobbles with no beat and no dot.",
+    "Check judges the taps, not the listening (bar rule 11): the goal is the dots equal the pattern, whether or not the bear was tapped first.",
+    "The big drum is low and loud, the little drum high and quiet: the child can hear which drum the bear used.",
+    "Problem 5 puts the bear's drums behind a curtain: the pattern is only heard. A speaker shape shows on the curtain while it plays.",
+    "The little drum is first on the page, so tapping the bear then every drum once plays little, big: no pattern is little, big.",
+    "Five dots at most: a sixth tap starts a new row with that tap.",
+    "The rug colour differs between problems with the same drums, so no two problems share a first screen; the pattern is never in the scene."
+  ],
+  "problems": [
+    {
+      "params": {
+        "drums": [
+          "big"
+        ],
+        "pattern": [
+          "big",
+          "big"
+        ],
+        "rug": "#7c3aed"
+      },
+      "ask": "Listen to the bear, then play the same beats!",
+      "goal": "Two taps on the drum since the bear last played.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 1950,
+          "shot": "heard"
+        },
+        {
+          "do": "click",
+          "target": "#drum-big"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "click",
+          "target": "#drum-big"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 1950
+        },
+        {
+          "do": "click",
+          "target": "#drum-big"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "drums": [
+          "big"
+        ],
+        "pattern": [
+          "big",
+          "big",
+          "big"
+        ],
+        "rug": "#0e7490"
+      },
+      "ask": "The bear has a new beat. Can you play it back?",
+      "goal": "Three taps on the drum since the bear last played.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 2600,
+          "shot": "heard"
+        },
+        {
+          "do": "click",
+          "target": "#drum-big"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "click",
+          "target": "#drum-big"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "click",
+          "target": "#drum-big"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 2600
+        },
+        {
+          "do": "click",
+          "target": "#drum-big"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "click",
+          "target": "#drum-big"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "drums": [
+          "little",
+          "big"
+        ],
+        "pattern": [
+          "big",
+          "little"
+        ],
+        "rug": "#be185d"
+      },
+      "ask": "Now there are two drums. Play the bear's beat back!",
+      "goal": "Big drum then little drum since the bear last played.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 1950,
+          "shot": "heard"
+        },
+        {
+          "do": "click",
+          "target": "#drum-big"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "click",
+          "target": "#drum-little"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 1950
+        },
+        {
+          "do": "click",
+          "target": "#drum-little"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "click",
+          "target": "#drum-big"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "drums": [
+          "little",
+          "big"
+        ],
+        "pattern": [
+          "little",
+          "little",
+          "big"
+        ],
+        "rug": "#15803d"
+      },
+      "ask": "Listen closely to the bear, then copy its beat.",
+      "goal": "Little, little, big since the bear last played.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 2600,
+          "shot": "heard"
+        },
+        {
+          "do": "click",
+          "target": "#drum-little"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "click",
+          "target": "#drum-little"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "click",
+          "target": "#drum-big"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 2600
+        },
+        {
+          "do": "click",
+          "target": "#drum-little"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "click",
+          "target": "#drum-little"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "click",
+          "target": "#drum-little"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "drums": [
+          "little",
+          "big"
+        ],
+        "pattern": [
+          "little",
+          "big",
+          "big"
+        ],
+        "rug": "#c2410c",
+        "curtain": true
+      },
+      "ask": "The bear is hiding its drums! Listen, then play it back.",
+      "goal": "Little, big, big since the bear last played.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 2600,
+          "shot": "heard"
+        },
+        {
+          "do": "click",
+          "target": "#drum-little"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "click",
+          "target": "#drum-big"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "click",
+          "target": "#drum-big"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 2600
+        },
+        {
+          "do": "click",
+          "target": "#drum-little"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "click",
+          "target": "#drum-little"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "click",
+          "target": "#drum-big"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "order"
+    ],
+    "mechanism": "hear a beat pattern, play it back",
+    "summary": "Auditory memory: the child hears a bear play a short pattern of big and little drum beats and taps the same beats back in the same order."
+  }
+}

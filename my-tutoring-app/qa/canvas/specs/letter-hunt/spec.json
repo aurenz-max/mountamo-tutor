@@ -1,0 +1,423 @@
+{
+  "id": "letter-hunt",
+  "title": "Letter Hunt",
+  "request": {
+    "topic": "Letter recognition: find every b",
+    "grade": "preschool (age 4)",
+    "objective": "Find every block with the named letter among look-alike letters (b, d, p; m, n, w)."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object family (toy blocks), one hand action (tap), nothing to read but the letters themselves.",
+    "Blocks are 84 px cubes (72 px in the wagon) with a top and side face, a shared shade and a shadow on the rug.",
+    "A tapped block hops into the wagon; a tapped block in the wagon hops back to its own place. Right and wrong blocks hop the same way.",
+    "The ask names the letter as a capital so the printed prompt never shows the lowercase shape the child must find.",
+    "Tilts stay under 20 degrees: a b turned upside down is a q, so a big turn would change the letter.",
+    "Block colours vary inside one letter, so colour never sorts the letters.",
+    "Every problem has a distractor, so tapping every block puts a wrong letter in the wagon."
+  ],
+  "problems": [
+    {
+      "params": {
+        "target": "b",
+        "blocks": [
+          {
+            "ch": "m",
+            "color": "#ef4444",
+            "tilt": 0
+          },
+          {
+            "ch": "b",
+            "color": "#3b82f6",
+            "tilt": 0
+          },
+          {
+            "ch": "o",
+            "color": "#f59e0b",
+            "tilt": 0
+          },
+          {
+            "ch": "s",
+            "color": "#22c55e",
+            "tilt": 0
+          },
+          {
+            "ch": "b",
+            "color": "#3b82f6",
+            "tilt": 0
+          }
+        ]
+      },
+      "ask": "Find every letter B.",
+      "goal": "The wagon holds the two b blocks and nothing else.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#block-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "click",
+          "target": "#block-4"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#block-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "click",
+          "target": "#block-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "click",
+          "target": "#block-4"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "target": "b",
+        "blocks": [
+          {
+            "ch": "b",
+            "color": "#f59e0b",
+            "tilt": -14
+          },
+          {
+            "ch": "n",
+            "color": "#3b82f6",
+            "tilt": 6
+          },
+          {
+            "ch": "b",
+            "color": "#22c55e",
+            "tilt": 16
+          },
+          {
+            "ch": "t",
+            "color": "#ef4444",
+            "tilt": -8
+          },
+          {
+            "ch": "b",
+            "color": "#a855f7",
+            "tilt": -6
+          }
+        ]
+      },
+      "ask": "Find every letter B on the rug.",
+      "goal": "The wagon holds the three b blocks (different colours, tilted) and nothing else.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#block-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "click",
+          "target": "#block-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "click",
+          "target": "#block-4"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#block-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "click",
+          "target": "#block-4"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "target": "b",
+        "blocks": [
+          {
+            "ch": "d",
+            "color": "#22c55e",
+            "tilt": 0
+          },
+          {
+            "ch": "b",
+            "color": "#ef4444",
+            "tilt": -6
+          },
+          {
+            "ch": "d",
+            "color": "#f59e0b",
+            "tilt": 8
+          },
+          {
+            "ch": "d",
+            "color": "#3b82f6",
+            "tilt": 0
+          },
+          {
+            "ch": "b",
+            "color": "#a855f7",
+            "tilt": 4
+          }
+        ]
+      },
+      "ask": "Find every B. Look closely!",
+      "goal": "The wagon holds the two b blocks and none of the d blocks.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#block-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "click",
+          "target": "#block-4"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#block-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "click",
+          "target": "#block-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "click",
+          "target": "#block-4"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "target": "b",
+        "blocks": [
+          {
+            "ch": "p",
+            "color": "#3b82f6",
+            "tilt": 0
+          },
+          {
+            "ch": "d",
+            "color": "#ef4444",
+            "tilt": -8
+          },
+          {
+            "ch": "b",
+            "color": "#f59e0b",
+            "tilt": 6
+          },
+          {
+            "ch": "p",
+            "color": "#22c55e",
+            "tilt": -4
+          },
+          {
+            "ch": "b",
+            "color": "#a855f7",
+            "tilt": 10
+          }
+        ]
+      },
+      "ask": "Find every letter B.",
+      "goal": "The wagon holds the two b blocks and none of the d or p blocks.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#block-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "click",
+          "target": "#block-4"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#block-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "click",
+          "target": "#block-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "click",
+          "target": "#block-4"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "target": "m",
+        "blocks": [
+          {
+            "ch": "w",
+            "color": "#a855f7",
+            "tilt": 4
+          },
+          {
+            "ch": "m",
+            "color": "#f59e0b",
+            "tilt": -8
+          },
+          {
+            "ch": "n",
+            "color": "#22c55e",
+            "tilt": 0
+          },
+          {
+            "ch": "m",
+            "color": "#3b82f6",
+            "tilt": 10
+          },
+          {
+            "ch": "n",
+            "color": "#ef4444",
+            "tilt": -6
+          }
+        ]
+      },
+      "ask": "Now find every letter M.",
+      "goal": "The wagon holds the two m blocks and none of the n or w blocks.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#block-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "click",
+          "target": "#block-3"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#block-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "click",
+          "target": "#block-3"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "click",
+          "target": "#block-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "find every block with one letter",
+    "summary": "The child finds every toy block with a named lowercase letter and puts it in a wagon, telling b from d and p and m from n and w."
+  }
+}

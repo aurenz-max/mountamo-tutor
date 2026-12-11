@@ -1,0 +1,364 @@
+{
+  "id": "sink-or-float",
+  "title": "Sink or Float",
+  "request": {
+    "topic": "Sink or float: predict and test",
+    "grade": "preschool (age 4)",
+    "objective": "Predict whether a thing will sink or float, test it in water, and sort it by what it did: size does not decide."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object family (toys and their cards), one hand action (drag), nothing to read, one tub test per toy.",
+    "No title, caption or word is drawn: the two mats carry pictures only (a block bobbing on a wave, a block resting on the bottom).",
+    "Dropping a toy on a mat leaves its card there and drops the toy into the glass tub, where it floats or sinks by its own nature: the world shows the result, as the seed asks.",
+    "A first mat that disagrees with what the tub then shows calls lumina.event('wrong-try', '<toy> on the <mat> mat') once per problem.",
+    "A card can be dragged to the other mat (the child fixes the sort); the toy in the tub stays where it went.",
+    "Both mats are the same colour: neither looks right or wrong, and nothing changes colour when every card matches.",
+    "Drop zones are the whole left and right sides below the shelf (each mat plus 30 px), so a drop off the mat still lands. A drop on the tub or the wall sends the toy back to the shelf.",
+    "A tap on a toy or a card only makes it hop: tapping everything never meets the goal.",
+    "Size is pulled apart from sinking: a big log floats and a small marble sinks (problem 3), a big pumpkin floats and a small bolt sinks (problem 5).",
+    "The wall tiles change colour between problems so no two problems share a first screen.",
+    "Problem 3's proof is the plain right sort; moving a card after the tub answers is the child's fix, played by hand, not the proof."
+  ],
+  "problems": [
+    {
+      "params": {
+        "toys": [
+          {
+            "kind": "duck"
+          },
+          {
+            "kind": "rock"
+          }
+        ],
+        "tiles": "#e0f2fe"
+      },
+      "ask": "Will it float or sink? Put each toy on a mat.",
+      "goal": "The duck on the float mat and the rock on the sink mat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#mat-float"
+        },
+        {
+          "do": "wait",
+          "ms": 1600,
+          "shot": "first"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#mat-sink"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#mat-sink"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#mat-float"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ]
+    },
+    {
+      "params": {
+        "toys": [
+          {
+            "kind": "leaf"
+          },
+          {
+            "kind": "key"
+          }
+        ],
+        "tiles": "#fce7f3"
+      },
+      "ask": "Float or sink? Try the leaf and the key.",
+      "goal": "The leaf on the float mat and the key on the sink mat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#mat-float"
+        },
+        {
+          "do": "wait",
+          "ms": 1600,
+          "shot": "first"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#mat-sink"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#mat-sink"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#mat-float"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ]
+    },
+    {
+      "params": {
+        "toys": [
+          {
+            "kind": "log",
+            "size": "big"
+          },
+          {
+            "kind": "marble",
+            "size": "small"
+          }
+        ],
+        "tiles": "#dcfce7"
+      },
+      "ask": "A big log and a little marble. Which one floats?",
+      "goal": "The big log on the float mat and the small marble on the sink mat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#mat-float"
+        },
+        {
+          "do": "wait",
+          "ms": 1600,
+          "shot": "tested"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#mat-sink"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#mat-sink"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#mat-float"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ]
+    },
+    {
+      "params": {
+        "toys": [
+          {
+            "kind": "apple"
+          },
+          {
+            "kind": "coin"
+          },
+          {
+            "kind": "spoon"
+          }
+        ],
+        "tiles": "#fef9c3"
+      },
+      "ask": "Three things to test! Float or sink?",
+      "goal": "The apple on the float mat; the coin and the spoon on the sink mat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#mat-float"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#mat-sink"
+        },
+        {
+          "do": "wait",
+          "ms": 1600,
+          "shot": "first"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-2",
+          "to": "#mat-sink"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#mat-sink"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#mat-float"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        },
+        {
+          "do": "drag",
+          "target": "#toy-2",
+          "to": "#mat-float"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ]
+    },
+    {
+      "params": {
+        "toys": [
+          {
+            "kind": "pumpkin",
+            "size": "big"
+          },
+          {
+            "kind": "crayon"
+          },
+          {
+            "kind": "bolt",
+            "size": "small"
+          }
+        ],
+        "tiles": "#ede9fe"
+      },
+      "ask": "Test the pumpkin, the crayon and the bolt. Float or sink?",
+      "goal": "The pumpkin and the crayon on the float mat; the bolt on the sink mat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#mat-float"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#mat-float"
+        },
+        {
+          "do": "wait",
+          "ms": 1600,
+          "shot": "first"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-2",
+          "to": "#mat-sink"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#mat-sink"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#mat-float"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        },
+        {
+          "do": "drag",
+          "target": "#toy-2",
+          "to": "#mat-float"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "predict",
+      "sort"
+    ],
+    "mechanism": "predict, then test sink or float",
+    "summary": "Predict and test: the child puts each toy on a float or sink mat, watches it float or sink in a tub of water, and sorts it by what it did, learning that size does not decide."
+  }
+}

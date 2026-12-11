@@ -1,0 +1,401 @@
+{
+ "id": "first-sound-basket",
+ "title": "First Sound Basket",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "same first sound as the key word",
+  "summary": "Beginning sounds: the child hears picture names and sorts into a basket the pictures whose names start with the same sound as the key word (sun, sock, seal), leaving out pictures that only go with it in meaning or rhyme with it."
+ },
+ "request": {
+  "topic": "Beginning sounds: pictures that start like the key word",
+  "grade": "preschool (age 4)",
+  "objective": "Hear the first sound of a word and find the pictures whose names start with the same sound."
+ },
+ "source": "function Display({ params, lumina }) {\n  // First sound basket (preschool, age 4). A woven basket stands in a playroom with one picture hung on its front: the\n  // key word. Picture cards lie on a rug. The child taps a picture to hear its name (the live tutor says it) and drags\n  // the pictures that start like the key word into the basket. A card in the basket can be tapped again or dragged out.\n  // params.key: { name, emoji, sound? } the picture on the basket. params.pics: [{ name, emoji, sound? }] the rug cards\n  // (2-4). `sound` is the first sound when the first letter does not spell it; it defaults to the first letter.\n  // Nothing tells right from wrong before Check: a card landing in the basket always makes the same bump.\n  const W = 680, H = 440, FLOOR = 214;\n  const key = params.key && params.key.name ? params.key : { name: 'sun', emoji: '☀️' };\n  const pics = (Array.isArray(params.pics) && params.pics.length ? params.pics : [{ name: 'sock', emoji: '🧦' }, { name: 'cloud', emoji: '☁️' }]).slice(0, 4);\n  const soundOf = w => String(w.sound || String(w.name)[0]).toLowerCase();\n  const BX = 372, BW = 288, BT = 252, BB = 414; // the basket: left edge, width, rim, foot\n  const KX = BX + BW / 2, KY = BT + 86; // the key picture on the basket's front\n\n  const [inB, setInB] = useState([]); // indexes of the cards in the basket, in the order they went in\n  const [drag, setDrag] = useState(null); // { who, finger, x, y, x0, y0 }; who is a card index or 'key'\n  const [bounce, setBounce] = useState(null); // { who, n }\n  const [thump, setThump] = useState(0);\n  const svgRef = useRef(null);\n\n  useEffect(() => {\n    const want = soundOf(key);\n    lumina.goal(pics.every((p, i) => (soundOf(p) === want) === inB.includes(i)));\n    lumina.scene({\n      pictureOnTheBasket: key.name,\n      inTheBasket: inB.map(i => pics[i].name).join(', ') || 'nothing',\n      onTheRug: pics.filter((p, i) => !inB.includes(i)).map(p => p.name).join(', ') || 'nothing',\n    });\n  }, [inB]);\n\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = (who, e) => {\n    if (drag) return;\n    e.preventDefault(); e.stopPropagation();\n    svgRef.current.setPointerCapture(e.pointerId);\n    const p = point(e);\n    setDrag({ who, finger: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y });\n  };\n  const onMove = e => { if (!drag || e.pointerId !== drag.finger) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };\n  const onUp = e => {\n    if (!drag || e.pointerId !== drag.finger) return;\n    const p = point(e), who = drag.who;\n    setDrag(null);\n    if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) {\n      // A tap: the picture hops and the tutor says its name. Nothing else.\n      lumina.say(who === 'key' ? key.name : pics[who].name);\n      setBounce(b => ({ who, n: (b ? b.n : 0) + 1 }));\n      return;\n    }\n    if (who === 'key') return; // the key picture is tied to the basket\n    const inside = p.x > BX - 34 && p.x < BX + BW + 34 && p.y > BT - 150 && p.y < BB + 30;\n    if (inside && !inB.includes(who)) setThump(n => n + 1);\n    setInB(b => (inside ? (b.includes(who) ? b : [...b, who]) : b.filter(x => x !== who)));\n  };\n\n  const home = i => {\n    const n = pics.length;\n    if (n === 4) return { x: [116, 256][i % 2], y: [284, 384][Math.floor(i / 2)] };\n    return { x: 188 + (i - (n - 1) / 2) * 118, y: 330 };\n  };\n  const inSpot = k => ({ x: KX + (k - (inB.length - 1) / 2) * 70, y: BT - 44 });\n\n  const hop = who => bounce && bounce.who === who && !(drag && drag.who === who);\n  const art = (emoji, size) => <text y=\"3\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={size} style={{ pointerEvents: 'none' }}>{emoji}</text>;\n  const cardEl = i => {\n    const held = drag && drag.who === i, k = inB.indexOf(i);\n    const p = held ? drag : k >= 0 ? inSpot(k) : home(i);\n    const s = held ? 1.06 : k >= 0 ? 0.82 : 1;\n    return <g key={i} id={'pic-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) scale(${s})`, transition: held ? 'none' : 'transform .35s cubic-bezier(.4,1.5,.6,1)' }}>\n      <circle r=\"50\" fill=\"transparent\" />\n      {k < 0 && !held && <ellipse cy=\"48\" rx=\"40\" ry=\"8\" fill=\"#000\" opacity=\"0.3\" />}\n      <g key={hop(i) ? 'h' + bounce.n : 'still'} className={hop(i) ? 'fsHop' : ''}>\n        <rect x=\"-44\" y=\"-44\" width=\"88\" height=\"88\" rx=\"16\" fill=\"#fffaf0\" stroke=\"#64748b\" strokeWidth=\"2.5\" />\n        <rect x=\"-44\" y=\"-44\" width=\"88\" height=\"88\" rx=\"16\" fill=\"url(#fsShade)\" />\n        {art(pics[i].emoji, 54)}\n      </g>\n    </g>;\n  };\n  const order = pics.map((_, i) => i);\n  const inBasket = order.filter(i => inB.includes(i) && !(drag && drag.who === i));\n  const outside = order.filter(i => !inB.includes(i) || (drag && drag.who === i)).sort((a, b) => (drag && drag.who === a ? 1 : 0) - (drag && drag.who === b ? 1 : 0));\n\n  // The woven front: a trapezoid, narrower at the foot.\n  const front = `M ${BX} ${BT} H ${BX + BW} L ${BX + BW - 26} ${BB - 14} Q ${BX + BW - 30} ${BB} ${BX + BW - 46} ${BB} H ${BX + 46} Q ${BX + 30} ${BB} ${BX + 26} ${BB - 14} Z`;\n\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={e => { if (drag && e.pointerId === drag.finger) setDrag(null); }}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"fsShade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0.35\" /><stop offset=\"0.5\" stopColor=\"#fff\" stopOpacity=\"0\" /><stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.3\" /></linearGradient>\n          <linearGradient id=\"fsWall\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#dbeafe\" /><stop offset=\"1\" stopColor=\"#bfdbfe\" /></linearGradient>\n          <linearGradient id=\"fsFloor\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#c08552\" /><stop offset=\"1\" stopColor=\"#8a5426\" /></linearGradient>\n          <linearGradient id=\"fsSky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#7dd3fc\" /><stop offset=\"1\" stopColor=\"#e0f2fe\" /></linearGradient>\n          <clipPath id=\"fsFront\"><path d={front} /></clipPath>\n          <style>{`.fsHop{animation:fsHop .55s ease-out}@keyframes fsHop{0%{transform:translateY(0)}35%{transform:translateY(-26px)}65%{transform:translateY(0)}82%{transform:translateY(-8px)}100%{transform:translateY(0)}}.fsThump{animation:fsThump .4s ease-out;transform-box:fill-box;transform-origin:50% 100%}@keyframes fsThump{35%{transform:scale(1.04,.94)}70%{transform:scale(.99,1.03)}}`}</style>\n        </defs>\n        {/* the playroom: a wall with a window and a shelf, a wooden floor and a round rug */}\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" />\n          <rect width={W} height={H} rx=\"14\" fill=\"url(#fsWall)\" />\n          {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={i * 60 + 30} cy={(i % 2) * 40 + 40} r=\"5\" fill=\"#93c5fd\" opacity=\"0.5\" />)}\n          <g transform=\"translate(90 34)\">\n            <rect x=\"-6\" y=\"-4\" width=\"176\" height=\"132\" rx=\"6\" fill=\"#000\" opacity=\"0.12\" /><rect x=\"-12\" y=\"-10\" width=\"172\" height=\"130\" rx=\"6\" fill=\"#fff\" />\n            <rect width=\"148\" height=\"110\" fill=\"url(#fsSky)\" /><circle cx=\"30\" cy=\"28\" r=\"14\" fill=\"#fde047\" />\n            <path d=\"M 0 110 V 80 Q 40 58 80 80 T 148 74 V 110 Z\" fill=\"#65a30d\" /><path d=\"M 112 110 V 76\" stroke=\"#78350f\" strokeWidth=\"6\" /><circle cx=\"112\" cy=\"62\" r=\"20\" fill=\"#4d7c0f\" />\n            <path d=\"M 74 0 V 110 M 0 55 H 148\" stroke=\"#fff\" strokeWidth=\"6\" />\n          </g>\n          <g transform=\"translate(430 112)\">\n            <rect x=\"4\" y=\"10\" width=\"190\" height=\"12\" rx=\"2\" fill=\"#000\" opacity=\"0.14\" /><path d=\"M 0 0 l 8 -6 h 182 l -8 6 Z\" fill=\"#d9a066\" /><rect width=\"182\" height=\"12\" rx=\"2\" fill=\"#b5763a\" />\n            {[[16, 44, '#ef4444'], [32, 52, '#3b82f6'], [48, 40, '#f59e0b'], [62, 48, '#10b981']].map(([x, h, c]) => <g key={x}><rect x={x} y={-h} width=\"14\" height={h} rx=\"2\" fill={c} /><rect x={x} y={-h} width=\"14\" height={h} rx=\"2\" fill=\"url(#fsShade)\" /></g>)}\n            <path d=\"M 124 0 V -22 H 154 V 0 Z\" fill=\"#ea580c\" />{[-30, 0, 30].map(r => <path key={r} d=\"M 139 -22 q -8 -18 0 -34 q 8 16 0 34\" fill=\"#16a34a\" transform={`rotate(${r} 139 -22)`} />)}\n          </g>\n          <rect y={FLOOR - 12} width={W} height=\"12\" fill=\"#f8fafc\" /><rect y={FLOOR - 2} width={W} height=\"3\" fill=\"#94a3b8\" />\n          <path d={`M 0 ${FLOOR} H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill=\"url(#fsFloor)\" />\n          {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M ${i * 85} ${FLOOR} L ${(i - 4) * 150 + 340} ${H}`} stroke=\"#6b3f1a\" strokeOpacity=\"0.4\" strokeWidth=\"2\" />)}\n          <ellipse cx=\"188\" cy=\"338\" rx=\"178\" ry=\"96\" fill=\"#000\" opacity=\"0.16\" />\n          <ellipse cx=\"188\" cy=\"334\" rx=\"174\" ry=\"94\" fill=\"#7c3aed\" /><ellipse cx=\"188\" cy=\"334\" rx=\"150\" ry=\"78\" fill=\"none\" stroke=\"#ddd6fe\" strokeWidth=\"6\" />\n          <ellipse cx=\"188\" cy=\"334\" rx=\"122\" ry=\"60\" fill=\"#8b5cf6\" />\n          {Array.from({ length: 14 }, (_, i) => <circle key={i} cx={188 + Math.cos(i * 0.449) * 162} cy={334 + Math.sin(i * 0.449) * 86} r=\"4\" fill=\"#ede9fe\" opacity=\"0.8\" />)}\n        </g>\n        {/* the basket: shadow and the dark inside, then the cards in it, then the woven front */}\n        <g style={{ pointerEvents: 'none' }}>\n          <ellipse cx={KX} cy={BB + 6} rx={BW * 0.52} ry=\"13\" fill=\"#000\" opacity=\"0.35\" />\n          <ellipse cx={KX} cy={BT} rx={BW / 2} ry=\"22\" fill=\"#3b2208\" />\n          <ellipse cx={KX} cy={BT + 4} rx={BW / 2 - 14} ry=\"14\" fill=\"#1f1204\" />\n        </g>\n        {inBasket.map(cardEl)}\n        <g id=\"basket\" key={'t' + thump} className={thump ? 'fsThump' : ''} style={{ pointerEvents: 'none' }}>\n          <path d={front} fill=\"#c2843f\" stroke=\"#5b3410\" strokeWidth=\"2.5\" />\n          <g clipPath=\"url(#fsFront)\">\n            {Array.from({ length: 8 }, (_, r) => Array.from({ length: 11 }, (_, c) => (\n              <rect key={r + '-' + c} x={BX + c * 28 - (r % 2) * 14} y={BT + 8 + r * 20} width=\"26\" height=\"16\" rx=\"7\" fill={(r + c) % 2 ? '#d99a52' : '#b87633'} stroke=\"#7c4a1a\" strokeWidth=\"1\" />\n            )))}\n            {Array.from({ length: 11 }, (_, c) => <path key={c} d={`M ${BX + 13 + c * 28} ${BT} V ${BB}`} stroke=\"#6b3f14\" strokeWidth=\"2\" opacity=\"0.35\" />)}\n          </g>\n          <path d={front} fill=\"url(#fsShade)\" />\n          {[0, 1].map(s => <path key={s} d={s ? `M ${BX + BW - 4} ${BT + 22} q 30 6 28 34 q -2 24 -30 26` : `M ${BX + 4} ${BT + 22} q -30 6 -28 34 q 2 24 30 26`} fill=\"none\" stroke=\"#8a5523\" strokeWidth=\"9\" strokeLinecap=\"round\" />)}\n          <rect x={BX - 8} y={BT - 9} width={BW + 16} height=\"18\" rx=\"9\" fill=\"#a86a2c\" stroke=\"#5b3410\" strokeWidth=\"2\" />\n          <rect x={BX - 8} y={BT - 9} width={BW + 16} height=\"18\" rx=\"9\" fill=\"none\" stroke=\"#e0b07a\" strokeWidth=\"3\" strokeDasharray=\"10 8\" />\n          <path d={`M ${KX - 34} ${BT + 6} L ${KX} ${KY - 50} L ${KX + 34} ${BT + 6}`} fill=\"none\" stroke=\"#5b3410\" strokeWidth=\"3\" />\n        </g>\n        {/* the key picture, tied to the basket's front: tap it to hear it */}\n        <g id=\"key\" onPointerDown={e => grab('key', e)} style={{ cursor: 'pointer', touchAction: 'none', transform: `translate(${KX}px, ${KY}px)` }}>\n          <circle r=\"54\" fill=\"transparent\" />\n          <g key={hop('key') ? 'k' + bounce.n : 'still'} className={hop('key') ? 'fsHop' : ''}>\n            <circle r=\"50\" fill=\"#fffaf0\" stroke=\"#7c2d12\" strokeWidth=\"5\" /><circle r=\"50\" fill=\"url(#fsShade)\" />\n            <circle r=\"43\" fill=\"none\" stroke=\"#fdba74\" strokeWidth=\"2\" strokeDasharray=\"5 5\" />\n            {art(key.emoji, 58)}\n          </g>\n        </g>\n        {outside.map(cardEl)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "key": {
+     "name": "sun",
+     "emoji": "☀️"
+    },
+    "pics": [
+     {
+      "name": "sock",
+      "emoji": "🧦"
+     },
+     {
+      "name": "cloud",
+      "emoji": "☁️"
+     }
+    ]
+   },
+   "ask": "Which picture starts like sun? Put it in the basket.",
+   "goal": "The basket holds the sock and not the cloud.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pic-0",
+     "to": "#basket"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#key"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#pic-1",
+     "to": "#basket"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "pictureOnTheBasket": "sun",
+    "inTheBasket": "nothing",
+    "onTheRug": "sock, cloud"
+   },
+   "proofScene": {
+    "pictureOnTheBasket": "sun",
+    "inTheBasket": "sock",
+    "onTheRug": "cloud"
+   },
+   "missScene": {
+    "pictureOnTheBasket": "sun",
+    "inTheBasket": "cloud",
+    "onTheRug": "sock"
+   }
+  },
+  {
+   "params": {
+    "key": {
+     "name": "sun",
+     "emoji": "☀️"
+    },
+    "pics": [
+     {
+      "name": "dog",
+      "emoji": "🐶"
+     },
+     {
+      "name": "sock",
+      "emoji": "🧦"
+     },
+     {
+      "name": "seal",
+      "emoji": "🦭"
+     }
+    ]
+   },
+   "ask": "Find the pictures that start like sun. Put them in the basket.",
+   "goal": "The basket holds the sock and the seal, and the dog stays on the rug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pic-1",
+     "to": "#basket"
+    },
+    {
+     "do": "wait",
+     "ms": 400,
+     "shot": "one"
+    },
+    {
+     "do": "drag",
+     "target": "#pic-2",
+     "to": "#basket"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pic-0",
+     "to": "#basket"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#pic-1",
+     "to": "#basket"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#pic-2",
+     "to": "#basket"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "pictureOnTheBasket": "sun",
+    "inTheBasket": "nothing",
+    "onTheRug": "dog, sock, seal"
+   },
+   "proofScene": {
+    "pictureOnTheBasket": "sun",
+    "inTheBasket": "sock, seal",
+    "onTheRug": "dog"
+   },
+   "missScene": {
+    "pictureOnTheBasket": "sun",
+    "inTheBasket": "dog, sock, seal",
+    "onTheRug": "nothing"
+   }
+  },
+  {
+   "params": {
+    "key": {
+     "name": "ball",
+     "emoji": "⚽"
+    },
+    "pics": [
+     {
+      "name": "bus",
+      "emoji": "🚌"
+     },
+     {
+      "name": "kite",
+      "emoji": "🪁"
+     },
+     {
+      "name": "bed",
+      "emoji": "🛏️"
+     }
+    ]
+   },
+   "ask": "Now the basket has a ball. Which pictures start like ball?",
+   "goal": "The basket holds the bus and the bed, and the kite stays on the rug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pic-0",
+     "to": "#basket"
+    },
+    {
+     "do": "wait",
+     "ms": 400,
+     "shot": "one"
+    },
+    {
+     "do": "drag",
+     "target": "#pic-2",
+     "to": "#basket"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pic-1",
+     "to": "#basket"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#pic-0",
+     "to": "#basket"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "pictureOnTheBasket": "ball",
+    "inTheBasket": "nothing",
+    "onTheRug": "bus, kite, bed"
+   },
+   "proofScene": {
+    "pictureOnTheBasket": "ball",
+    "inTheBasket": "bus, bed",
+    "onTheRug": "kite"
+   },
+   "missScene": {
+    "pictureOnTheBasket": "ball",
+    "inTheBasket": "kite, bus",
+    "onTheRug": "bed"
+   }
+  },
+  {
+   "params": {
+    "key": {
+     "name": "moon",
+     "emoji": "🌙"
+    },
+    "pics": [
+     {
+      "name": "spoon",
+      "emoji": "🥄"
+     },
+     {
+      "name": "mouse",
+      "emoji": "🐭"
+     },
+     {
+      "name": "star",
+      "emoji": "⭐"
+     }
+    ]
+   },
+   "ask": "Which picture starts like moon? Put it in the basket.",
+   "goal": "The basket holds the mouse only.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pic-1",
+     "to": "#basket"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pic-0",
+     "to": "#basket"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "pictureOnTheBasket": "moon",
+    "inTheBasket": "nothing",
+    "onTheRug": "spoon, mouse, star"
+   },
+   "proofScene": {
+    "pictureOnTheBasket": "moon",
+    "inTheBasket": "mouse",
+    "onTheRug": "spoon, star"
+   },
+   "missScene": {
+    "pictureOnTheBasket": "moon",
+    "inTheBasket": "spoon",
+    "onTheRug": "mouse, star"
+   }
+  },
+  {
+   "params": {
+    "key": {
+     "name": "fish",
+     "emoji": "🐟"
+    },
+    "pics": [
+     {
+      "name": "whale",
+      "emoji": "🐋"
+     },
+     {
+      "name": "fox",
+      "emoji": "🦊"
+     },
+     {
+      "name": "turtle",
+      "emoji": "🐢"
+     },
+     {
+      "name": "fire",
+      "emoji": "🔥"
+     }
+    ]
+   },
+   "ask": "Find every picture that starts like fish. Put them in the basket.",
+   "goal": "The basket holds the fox and the fire; the whale and the turtle stay on the rug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pic-1",
+     "to": "#basket"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#pic-3",
+     "to": "#basket"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pic-0",
+     "to": "#basket"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#pic-2",
+     "to": "#basket"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "pictureOnTheBasket": "fish",
+    "inTheBasket": "nothing",
+    "onTheRug": "whale, fox, turtle, fire"
+   },
+   "proofScene": {
+    "pictureOnTheBasket": "fish",
+    "inTheBasket": "fox, fire",
+    "onTheRug": "whale, turtle"
+   },
+   "missScene": {
+    "pictureOnTheBasket": "fish",
+    "inTheBasket": "whale, turtle",
+    "onTheRug": "fox, fire"
+   }
+  }
+ ]
+}

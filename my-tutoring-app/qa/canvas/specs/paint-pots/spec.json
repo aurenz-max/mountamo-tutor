@@ -1,0 +1,267 @@
+{
+  "id": "paint-pots",
+  "title": "Paint Pots",
+  "request": {
+    "topic": "Colour names, and two paints mix to make a new colour",
+    "grade": "preschool (age 4)",
+    "objective": "Name and choose colours (red, yellow, green), and find that two paints mixed make a new colour (red and yellow make orange, blue and yellow make green)."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object family (paint pots), one hand action (tap), no word drawn; the pots show their paint, never a colour name.",
+    "Pictures (balloon, banana, frog) start as grey shapes with a dark outline on an easel; a tapped pot throws a splash and the picture takes that colour after it lands. Another pot paints over it.",
+    "Bowl problems: a tapped pot pours into a white mixing bowl; the paint surface shows the mix (red+yellow orange, blue+yellow green, red+blue purple, three or more brown). A tap on the bowl tips it out.",
+    "Pots are 84 px tins with a hit box of 100 px, on a wooden table; the target pot is never last in table order, so tapping every pot once ends on another colour (or brown in the bowl).",
+    "The said answer is a colour only where the ask does not name it (banana yellow, frog green, red+yellow orange); misrules are computed: an unripe banana, the dirt under the grass, and one of the two paints poured in.",
+    "Problem 5's proof pours a wrong pair first and tips the bowl, so the tip-out fix is played.",
+    "The wall is a neutral cream, so no colour in the room hints at a target colour (a green wall beside a grass question).",
+    "Problem 1 has four pots, so a random tap lands on red about one time in four."
+  ],
+  "problems": [
+    {
+      "params": {
+        "mode": "picture",
+        "thing": "balloon",
+        "pots": [
+          "red",
+          "yellow",
+          "blue",
+          "green"
+        ],
+        "target": "red",
+        "said": false
+      },
+      "ask": "Make the balloon red.",
+      "goal": "The balloon is painted red.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pot-red"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pot-red"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        },
+        {
+          "do": "click",
+          "target": "#pot-blue"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "picture",
+        "thing": "banana",
+        "pots": [
+          "yellow",
+          "green",
+          "red",
+          "blue"
+        ],
+        "target": "yellow",
+        "said": true
+      },
+      "ask": "What color is a banana? Paint it.",
+      "goal": "The banana is painted yellow.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pot-yellow"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pot-green"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "picture",
+        "thing": "frog",
+        "pots": [
+          "green",
+          "blue",
+          "brown",
+          "yellow"
+        ],
+        "target": "green",
+        "said": true
+      },
+      "ask": "Paint the frog the color of grass.",
+      "goal": "The frog is painted green.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pot-green"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pot-green"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        },
+        {
+          "do": "click",
+          "target": "#pot-yellow"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "bowl",
+        "pots": [
+          "red",
+          "yellow",
+          "blue"
+        ],
+        "target": "orange",
+        "said": true
+      },
+      "ask": "Mix red and yellow. What color do they make?",
+      "goal": "The bowl holds orange: red and yellow mixed.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pot-red"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        },
+        {
+          "do": "click",
+          "target": "#pot-yellow"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pot-red"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        },
+        {
+          "do": "click",
+          "target": "#pot-yellow"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        },
+        {
+          "do": "click",
+          "target": "#pot-blue"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "bowl",
+        "pots": [
+          "blue",
+          "red",
+          "yellow"
+        ],
+        "target": "green",
+        "said": false
+      },
+      "ask": "Make green in the bowl.",
+      "goal": "The bowl holds green: blue and yellow mixed, nothing else.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pot-blue"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        },
+        {
+          "do": "click",
+          "target": "#pot-yellow"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pot-blue"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        },
+        {
+          "do": "click",
+          "target": "#pot-red"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose",
+      "experiment"
+    ],
+    "mechanism": "colour names and mixing two paints",
+    "summary": "The child paints pictures with the named colour (a red balloon, a yellow banana, a frog the colour of grass) and mixes two paints in a bowl to make orange and green."
+  }
+}

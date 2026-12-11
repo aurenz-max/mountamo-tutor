@@ -1,0 +1,339 @@
+{
+  "id": "first-sound-basket",
+  "title": "First Sound Basket",
+  "request": {
+    "topic": "Beginning sounds: pictures that start like the key word",
+    "grade": "preschool (age 4)",
+    "objective": "Hear the first sound of a word and find the pictures whose names start with the same sound."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object family (picture cards), one hand action (drag), nothing to read on screen; the tutor says the ask.",
+    "A tap (moved under 12 px) on any card or on the key picture makes it hop and calls lumina.say with its name only, so a child who cannot read hears every word in the tutor's voice; never the first sound, never right or wrong.",
+    "The key picture hangs on the basket's front, so the word to match is always on screen and can be heard again.",
+    "A card let go anywhere over the basket (34 px margin, up to 150 px above the rim) goes in; let go anywhere else it goes back to its spot on the rug, so a card can be taken out again.",
+    "Every card landing in the basket makes the same bump: the basket never reacts differently to a right or a wrong picture.",
+    "Every key word's first sound is its first letter here; a word whose spelling does not give its first sound would carry params sound.",
+    "Each problem's wrong picture is a real decoy: a thing that goes with the key in meaning (cloud with sun, kite with ball, whale and turtle with fish), or in problem 4 a rhyme (spoon with moon), so the child must listen to the start of the word, not the end or the meaning.",
+    "Seed changes: cat (problem 1) became cloud and moon (problem 3) became kite so the decoy goes with the key; mop became moon because the only mop-like emoji, a broom, is named broom by a child; fan was dropped because its emoji does not render on every system and fire took its place; dog stays in problem 2 as the plain decoy where everything-in is the miss.",
+    "Problem 1 has the child tap the key first in the proof and the miss, so the tap path (no move, a lumina.say) is played by the gate.",
+    "Proofs are drags only: tapping to hear a name is help the child may use, not a step of the solution (PK one-hand-action probe)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "key": {
+          "name": "sun",
+          "emoji": "☀️"
+        },
+        "pics": [
+          {
+            "name": "sock",
+            "emoji": "🧦"
+          },
+          {
+            "name": "cloud",
+            "emoji": "☁️"
+          }
+        ]
+      },
+      "ask": "Which picture starts like sun? Put it in the basket.",
+      "goal": "The basket holds the sock and not the cloud.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pic-0",
+          "to": "#basket"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#key"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#pic-1",
+          "to": "#basket"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "key": {
+          "name": "sun",
+          "emoji": "☀️"
+        },
+        "pics": [
+          {
+            "name": "dog",
+            "emoji": "🐶"
+          },
+          {
+            "name": "sock",
+            "emoji": "🧦"
+          },
+          {
+            "name": "seal",
+            "emoji": "🦭"
+          }
+        ]
+      },
+      "ask": "Find the pictures that start like sun. Put them in the basket.",
+      "goal": "The basket holds the sock and the seal, and the dog stays on the rug.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pic-1",
+          "to": "#basket"
+        },
+        {
+          "do": "wait",
+          "ms": 400,
+          "shot": "one"
+        },
+        {
+          "do": "drag",
+          "target": "#pic-2",
+          "to": "#basket"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pic-0",
+          "to": "#basket"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#pic-1",
+          "to": "#basket"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#pic-2",
+          "to": "#basket"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "key": {
+          "name": "ball",
+          "emoji": "⚽"
+        },
+        "pics": [
+          {
+            "name": "bus",
+            "emoji": "🚌"
+          },
+          {
+            "name": "kite",
+            "emoji": "🪁"
+          },
+          {
+            "name": "bed",
+            "emoji": "🛏️"
+          }
+        ]
+      },
+      "ask": "Now the basket has a ball. Which pictures start like ball?",
+      "goal": "The basket holds the bus and the bed, and the kite stays on the rug.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pic-0",
+          "to": "#basket"
+        },
+        {
+          "do": "wait",
+          "ms": 400,
+          "shot": "one"
+        },
+        {
+          "do": "drag",
+          "target": "#pic-2",
+          "to": "#basket"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pic-1",
+          "to": "#basket"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#pic-0",
+          "to": "#basket"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "key": {
+          "name": "moon",
+          "emoji": "🌙"
+        },
+        "pics": [
+          {
+            "name": "spoon",
+            "emoji": "🥄"
+          },
+          {
+            "name": "mouse",
+            "emoji": "🐭"
+          },
+          {
+            "name": "star",
+            "emoji": "⭐"
+          }
+        ]
+      },
+      "ask": "Which picture starts like moon? Put it in the basket.",
+      "goal": "The basket holds the mouse only.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pic-1",
+          "to": "#basket"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pic-0",
+          "to": "#basket"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "key": {
+          "name": "fish",
+          "emoji": "🐟"
+        },
+        "pics": [
+          {
+            "name": "whale",
+            "emoji": "🐋"
+          },
+          {
+            "name": "fox",
+            "emoji": "🦊"
+          },
+          {
+            "name": "turtle",
+            "emoji": "🐢"
+          },
+          {
+            "name": "fire",
+            "emoji": "🔥"
+          }
+        ]
+      },
+      "ask": "Find every picture that starts like fish. Put them in the basket.",
+      "goal": "The basket holds the fox and the fire; the whale and the turtle stay on the rug.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pic-1",
+          "to": "#basket"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#pic-3",
+          "to": "#basket"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pic-0",
+          "to": "#basket"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#pic-2",
+          "to": "#basket"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "same first sound as the key word",
+    "summary": "Beginning sounds: the child hears picture names and sorts into a basket the pictures whose names start with the same sound as the key word (sun, sock, seal), leaving out pictures that only go with it in meaning or rhyme with it."
+  }
+}

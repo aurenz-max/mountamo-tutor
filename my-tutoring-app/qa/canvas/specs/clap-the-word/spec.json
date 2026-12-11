@@ -1,0 +1,302 @@
+{
+  "id": "clap-the-word",
+  "title": "Clap the Word",
+  "request": {
+    "topic": "Syllables: one beat per part of a word",
+    "grade": "preschool (age 4)",
+    "objective": "Drum one beat for each syllable of a pictured word, and say how many beats it has; the number of beats is not how big the thing is."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object (the drum), one hand action (tap), no word drawn; the picture is an emoji at 120 px on a card.",
+    "Each drum tap bounces the drum, plays a falling drum tone (Web Audio) and drops one bead on the string, so the child's count is drawn as beads, never as a number.",
+    "A tap on the last bead lifts it off: the fix for one tap too many. Only the last bead answers a tap.",
+    "A tap on the picture asks the tutor to say its name (lumina.say), for a child who cannot read it.",
+    "The said answer is the number of beats; misrules are computed from params: one for the one thing pictured, the letter count when it is 5 or less, and the size rule (a big animal is a long word, a tiny bug a short one).",
+    "At most 5 beads; the drum still bounces and sounds when the string is full.",
+    "Hippo (big, 2) and ladybug (tiny, 3) set the size of the thing against the length of the word.",
+    "Beads are all one colour: a colour that first appears at the fourth bead would read as a signal, and counting is by beads, not colours."
+  ],
+  "problems": [
+    {
+      "params": {
+        "word": "apple",
+        "emoji": "🍎",
+        "beats": 2
+      },
+      "ask": "How many beats in apple? Drum it.",
+      "goal": "Two beads on the string: ap-ple.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 750
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 750
+        }
+      ]
+    },
+    {
+      "params": {
+        "word": "banana",
+        "emoji": "🍌",
+        "beats": 3
+      },
+      "ask": "How many beats in banana? Drum it.",
+      "goal": "Three beads on the string: ba-na-na.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 750
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 750
+        }
+      ]
+    },
+    {
+      "params": {
+        "word": "hippo",
+        "emoji": "🦛",
+        "beats": 2,
+        "size": "big"
+      },
+      "ask": "How many beats in hippo? Drum it.",
+      "goal": "Two beads: hip-po. A big animal, a short word.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 750
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 750
+        }
+      ]
+    },
+    {
+      "params": {
+        "word": "ladybug",
+        "emoji": "🐞",
+        "beats": 3,
+        "size": "tiny"
+      },
+      "ask": "How many beats in ladybug? Drum it.",
+      "goal": "Three beads: la-dy-bug. A tiny bug, a long word.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 750
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 750
+        }
+      ]
+    },
+    {
+      "params": {
+        "word": "caterpillar",
+        "emoji": "🐛",
+        "beats": 4,
+        "size": "tiny"
+      },
+      "ask": "How many beats in caterpillar? Drum it.",
+      "goal": "Four beads: cat-er-pil-lar.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#drum"
+        },
+        {
+          "do": "wait",
+          "ms": 750
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "one tap per syllable beat",
+    "summary": "The child drums one beat for each syllable of a pictured word (apple, banana, hippo, ladybug, caterpillar) and says how many beats it has, learning that a big thing can have a short word."
+  }
+}

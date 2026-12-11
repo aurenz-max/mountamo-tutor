@@ -1,0 +1,447 @@
+{
+  "id": "letter-trails",
+  "title": "Letter Trails",
+  "request": {
+    "topic": "Letter formation: start dot, stroke order and direction",
+    "grade": "preschool (age 4)",
+    "objective": "Trace a letter's strokes from the start dot, in order and in the right direction."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object (the ladybug), one hand action (drag), no title or caption; the only thing drawn to read is the one letter being traced.",
+    "The ladybug only moves forward along the current stroke, to the nearest stroke point within 40 px of the finger and at most 60 px along at once: a stroke can be made only from its green dot and in its direction.",
+    "A stroke traced from its end, a stroke out of order or a finger that leaves the stroke leaves the ladybug where it was (on its dot if it had not moved).",
+    "The traced part is drawn cyan as the child's own work; it can only be made by following correctly, and nothing else changes when the letter is finished, so it is not a verdict before Check.",
+    "Strokes are sampled in code: c is a 240 degree arc from 1 o'clock counterclockwise, o a full circle from 1 o'clock, a and d a closed circle then a line down on the right, t a tall line then a line across.",
+    "Small letters sit between the dashed middle line and the base line, tall strokes start at the top line, as on handwriting paper.",
+    "The last problem (d) removes the support: a faint thin outline and the start dot only (guide: 'faint').",
+    "No lumina.answer: the canvas practises how the letter is made, not naming it."
+  ],
+  "problems": [
+    {
+      "params": {
+        "letter": "c",
+        "guide": "full"
+      },
+      "ask": "Trace the letter c with the ladybug.",
+      "goal": "The c is traced from its green dot, round to the left, to its end.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7",
+          "shot": "stroke-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#way-1-7",
+          "to": "#bug"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "o",
+        "guide": "full"
+      },
+      "ask": "Now trace the letter o with the ladybug.",
+      "goal": "The o is traced from its green dot all the way round to the left, back to the dot.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10",
+          "shot": "stroke-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "a",
+        "guide": "full"
+      },
+      "ask": "Trace the letter a with the ladybug.",
+      "goal": "The a is traced: its round part first from the green dot, then its line down.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10",
+          "shot": "stroke-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4",
+          "shot": "stroke-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "t",
+        "guide": "full"
+      },
+      "ask": "Trace the letter t with the ladybug.",
+      "goal": "The t is traced: its tall line from the top down, then its line across.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5",
+          "shot": "stroke-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2",
+          "shot": "stroke-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#way-1-5",
+          "to": "#bug"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "d",
+        "guide": "faint"
+      },
+      "ask": "Trace the letter d. Only the dot is here to help!",
+      "goal": "The d is traced with only a faint guide: its round part first, then its tall line down.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10",
+          "shot": "stroke-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5",
+          "shot": "stroke-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "letter strokes from the start dot, in order",
+    "summary": "Letter formation: the child traces c, o, a, t and d stroke by stroke from the green start dot, in the right order and direction."
+  }
+}
