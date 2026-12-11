@@ -61,7 +61,7 @@ const safe = (js: string) => js.replace(/<\/script/gi, '<\\/script');
 
 export function displayDocument(js: string, params: Record<string, unknown>): string {
   const bootstrap = `
-window.__lumina = { errors: [], scene: null, goal: null, answer: null, events: [], controls: {} };
+window.__lumina = { errors: [], scene: null, goal: null, answer: null, events: [], says: [], controls: {} };
 function __post(kind, data) {
   try { var s = JSON.stringify(data); if (s.length > 4000) return; parent.postMessage({ source: 'lumina-display', kind: kind, data: data }, '*'); } catch (e) {}
 }
@@ -72,7 +72,11 @@ var lumina = {
   // The one value a child can say to answer the ask (agent-kit/canvas/canvasSpoken.ts). Read by the author's stage
   // only: it is never posted, so the key does not travel to the host at play time.
   answer: function (value, misrules, choices) { window.__lumina.answer = { value: value, misrules: misrules || [], choices: choices || null }; },
-  event: function (type, payload) { window.__lumina.events.push({ type: type, payload: payload }); __post('event', { type: type, payload: payload }); }
+  event: function (type, payload) { window.__lumina.events.push({ type: type, payload: payload }); __post('event', { type: type, payload: payload }); },
+  // Have a word said aloud when the child taps a picture (a picture's name, never the answer). The host asks the live
+  // tutor to say it once (agent-kit/canvas/CanvasFrame.tsx 'say'), so every word is in the tutor's voice. Letters,
+  // spaces, hyphens and apostrophes only, 40 characters at most.
+  say: function (word) { var w = String(word == null ? '' : word).replace(/[^A-Za-z' -]/g, '').replace(/\\s+/g, ' ').trim().slice(0, 40); if (!w) return; window.__lumina.says.push(w); __post('say', w); }
 };
 // What the child's hands did, for the host (its sounds and its record of the work): a tap on a named element or a
 // button, or a drag that ended somewhere else. Posted by this shell, so a display's author writes nothing for it.
@@ -110,7 +114,7 @@ var lumina = {
   window.addEventListener('message', function (e) {
     var m = e.data;
     if (e.source !== window.parent || !m || m.source !== 'lumina-host' || m.kind !== 'params') return;
-    window.__lumina.scene = null; window.__lumina.goal = null; window.__lumina.answer = null; window.__lumina.events = [];
+    window.__lumina.scene = null; window.__lumina.goal = null; window.__lumina.answer = null; window.__lumina.events = []; window.__lumina.says = [];
     show(m.data && typeof m.data === 'object' ? m.data : {});
   });
   new ResizeObserver(function () { __post('height', document.documentElement.scrollHeight); }).observe(document.body);

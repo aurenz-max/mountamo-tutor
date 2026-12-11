@@ -25,7 +25,7 @@ import PhaseSummaryPanel from '../../../../components/PhaseSummaryPanel';
 import { SoundManager } from '../../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../../pip/WorkspacePip';
 import { CanvasFrame, acceptsParams, type CanvasAct } from '../../../../service/agent-kit/canvas/CanvasFrame';
-import { canvasPage, canvasScene, describeCanvasWork, type CanvasChallenge, type CanvasTry } from './agentCanvasWorkspace';
+import { canvasHearRequest, canvasPage, canvasScene, describeCanvasWork, type CanvasChallenge, type CanvasTry } from './agentCanvasWorkspace';
 import { agentCanvasBoss, agentCanvasLevers } from './agentCanvas.boss';
 import { useAuthoredLevers } from '../../../../service/agent-kit/useAuthoredLevers';
 import { CanvasPilotVote } from './CanvasPilotVote';
@@ -222,6 +222,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
               <CanvasFrame key={swapPage ? 'one-page' : current.id} html={html} title={current.title} run={run} locked={locked}
                 swap={swapPage && baked.current ? { id: current.id, params: current.params ?? {}, bakedId: baked.current.id } : undefined}
                 onGoal={setGoal} onScene={setScene} onAct={onAct}
+                onSay={word => { if (!locked) progress.requestHear?.(canvasHearRequest(word)); }}
                 onWrongTry={what => { if (!locked && !wrongTries.current.has(current.id)) wrongTries.current.set(current.id, `the first choice on the canvas was wrong: ${what}`); }} onError={setPageError} />
               {pageError && <p className="text-sm text-rose-300">The canvas reported an error. Press Start over.</p>}
               {/* An explain item: the character and its wrong idea sit under the canvas the child talks about. */}
