@@ -1,0 +1,168 @@
+{
+  "id": "whose-footprint",
+  "title": "Whose Footprint?",
+  "request": {
+    "topic": "Dinosaurs and their feet",
+    "grade": "preschool (age 4)",
+    "objective": "Match a footprint to the animal whose foot has that shape and size."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed, USER 2026-12-10",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object family, one hand action, no camera, nothing to read, one step per problem, large targets.",
+    "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
+    "The animal stamps beside the print and steps aside, so its own print lies next to the first. Right and wrong get the same reaction: the two prints match or they do not, and the child sees it. The first Check counts as the first try."
+  ],
+  "problems": [
+    {
+      "params": {
+        "print": "rex",
+        "animals": [
+          "neck",
+          "rex"
+        ]
+      },
+      "ask": "Who made this footprint? Bring them here!",
+      "goal": "T. rex is in the mud: its three-toed print matches.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#animal-rex",
+          "to": "#mud"
+        },
+        {
+          "do": "wait",
+          "ms": 700,
+          "shot": "stamp"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#animal-neck",
+          "to": "#mud"
+        },
+        {
+          "do": "wait",
+          "ms": 2100
+        }
+      ]
+    },
+    {
+      "params": {
+        "print": "neck",
+        "animals": [
+          "rex",
+          "duck",
+          "neck"
+        ]
+      },
+      "ask": "What a round footprint! Who made it?",
+      "goal": "The long-neck is in the mud: its round print matches.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#animal-neck",
+          "to": "#mud"
+        },
+        {
+          "do": "wait",
+          "ms": 2100
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#animal-rex",
+          "to": "#mud"
+        },
+        {
+          "do": "wait",
+          "ms": 2100
+        }
+      ]
+    },
+    {
+      "params": {
+        "print": "duck",
+        "animals": [
+          "neck",
+          "duck",
+          "rex"
+        ]
+      },
+      "ask": "A little footprint! Who was here?",
+      "goal": "The duck is in the mud: its small webbed print matches.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#animal-duck",
+          "to": "#mud"
+        },
+        {
+          "do": "wait",
+          "ms": 2100
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#animal-rex",
+          "to": "#mud"
+        },
+        {
+          "do": "wait",
+          "ms": 2100
+        }
+      ]
+    },
+    {
+      "params": {
+        "print": "baby",
+        "animals": [
+          "baby",
+          "rex"
+        ]
+      },
+      "ask": "Mama or baby? Who made this one?",
+      "goal": "The baby T. rex is in the mud: the same shape, small.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#animal-baby",
+          "to": "#mud"
+        },
+        {
+          "do": "wait",
+          "ms": 2100
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#animal-rex",
+          "to": "#mud"
+        },
+        {
+          "do": "wait",
+          "ms": 2100
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a foot makes a print of its shape",
+    "summary": "Match by shape and size: the child finds which dinosaur made a footprint, comparing three-toed, round and webbed feet, big and small. Preschool matching."
+  }
+}

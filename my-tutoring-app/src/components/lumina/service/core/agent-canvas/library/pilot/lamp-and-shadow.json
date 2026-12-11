@@ -1,0 +1,581 @@
+{
+ "id": "lamp-and-shadow",
+ "title": "Shadow on the Mark",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "place",
+   "predict"
+  ],
+  "mechanism": "shadow falls away from the light",
+  "summary": "The learner moves a lamp around toys on a table so their shadows cover marked spots: placing the light on the side opposite where the shadow must fall, for one toy, a row of toys, a slanted spot with the shadows hidden, and two lamps at once."
+ },
+ "request": {
+  "topic": "Shadows",
+  "grade": "grade 1",
+  "objective": "Move a light source around an object and predict which way its shadow falls: the shadow is on the side of the object away from the light."
+ },
+ "source": "function Display({ params, lumina }) {\r\n  // A tabletop seen from above. Toys stand on it; dashed patches are marked on the table. The child drags a lamp from\r\n  // the shelf onto the table; each toy throws a shadow on the side away from the lamp. The goal: every patch lies in a\r\n  // shadow. params.toys: [{ x, y, emoji }], params.marks: [{ x, y }], params.lamps: how many lamps on the shelf,\r\n  // params.rays: faint light lines from the lamp past each toy, params.dark: shadows are not drawn (predict only),\r\n  // params.say: the ask has the child say which side of the toy the lamp goes.\r\n  const toys = Array.isArray(params?.toys) && params.toys.length ? params.toys : [{ x: 300, y: 170, emoji: '🧸' }];\r\n  const marks = Array.isArray(params?.marks) && params.marks.length ? params.marks : [{ x: 400, y: 170 }];\r\n  const nLamps = Math.max(1, Math.min(2, Number(params?.lamps) || 1));\r\n  const rays = params?.rays === true;\r\n  const dark = params?.dark === true;\r\n  const say = params?.say ?? null; // e.g. { answer: 'below', options: [...], mis: [...] }\r\n\r\n  const TABLE = { x: 20, y: 16, w: 640, h: 300 };\r\n  const SHELF_Y = 360;\r\n  const R = 20, LEN = 130, MARK_R = 22;\r\n  const dock = (i) => ({ x: 70 + i * 90, y: SHELF_Y });\r\n\r\n  const [lamps, setLamps] = useState(() => Array.from({ length: nLamps }, (_, i) => dock(i)));\r\n  const svgRef = useRef(null);\r\n  const dragRef = useRef(null);\r\n\r\n  const onTable = (p) => p.x > TABLE.x + 8 && p.x < TABLE.x + TABLE.w - 8 && p.y > TABLE.y + 8 && p.y < TABLE.y + TABLE.h - 8;\r\n  const lit = lamps.filter(onTable);\r\n\r\n  // A shadow: from the toy, away from the lamp, widening a little.\r\n  const shadowOf = (t, L) => {\r\n    const dx = t.x - L.x, dy = t.y - L.y, d = Math.hypot(dx, dy) || 1;\r\n    const u = { x: dx / d, y: dy / d }, n = { x: -u.y, y: u.x };\r\n    return { t, u, n };\r\n  };\r\n  const covers = (s, m) => {\r\n    const ax = m.x - s.t.x, ay = m.y - s.t.y;\r\n    const a = ax * s.u.x + ay * s.u.y, b = ax * s.n.x + ay * s.n.y;\r\n    return a > R * 0.5 && a < LEN && Math.abs(b) < R * (1 + 0.5 * (a / LEN));\r\n  };\r\n  const shadows = [];\r\n  lit.forEach((L) => toys.forEach((t) => shadows.push(shadowOf(t, L))));\r\n  const covered = marks.map((m) => shadows.some((s) => covers(s, m)));\r\n  const met = covered.every(Boolean);\r\n\r\n  const side = (L, t) => {\r\n    const dx = L.x - t.x, dy = L.y - t.y;\r\n    const h = Math.abs(dx) < 25 ? '' : dx > 0 ? 'right' : 'left';\r\n    const v = Math.abs(dy) < 25 ? '' : dy > 0 ? 'below' : 'above';\r\n    return [v, h].filter(Boolean).join(' and ') || 'on top';\r\n  };\r\n\r\n  useEffect(() => {\r\n    lumina.goal(met);\r\n    lumina.scene({\r\n      toys: toys.map((t) => t.emoji),\r\n      markedPatches: marks.length,\r\n      lampsOnTable: lit.map((L) => 'lamp ' + side(L, toys[Math.floor(toys.length / 2)]) + ' of the middle toy'),\r\n      lampsOnShelf: lamps.length - lit.length,\r\n      shadowsDrawn: dark ? 'no, the shadows are not shown' : 'yes',\r\n      lightLinesDrawn: rays,\r\n    });\r\n  }, [lamps]);\r\n\r\n  useEffect(() => {\r\n    if (!say) return;\r\n    lumina.answer(say.answer, say.mis || [], say.options);\r\n  }, []);\r\n\r\n  const down = (i, e) => {\r\n    e.currentTarget.setPointerCapture(e.pointerId);\r\n    dragRef.current = i;\r\n  };\r\n  const move = (e) => {\r\n    const i = dragRef.current;\r\n    if (i === null || i === undefined || !svgRef.current) return;\r\n    const p = svgPoint(svgRef.current, e);\r\n    setLamps((ls) => ls.map((L, k) => (k === i ? { x: Math.max(30, Math.min(650, p.x)), y: Math.max(30, Math.min(385, p.y)) } : L)));\r\n  };\r\n  const up = () => {\r\n    const i = dragRef.current;\r\n    dragRef.current = null;\r\n    if (i === null || i === undefined) return;\r\n    setLamps((ls) => ls.map((L, k) => {\r\n      if (k !== i) return L;\r\n      if (!onTable(L)) return dock(k);\r\n      // A lamp cannot stand on a toy: nudge it off.\r\n      let p = { ...L };\r\n      toys.forEach((t) => {\r\n        const dx = p.x - t.x, dy = p.y - t.y, d = Math.hypot(dx, dy);\r\n        if (d < 52) { const s = 52 / (d || 1); p = { x: t.x + (d ? dx * s : 52), y: t.y + (d ? dy * s : 0) }; }\r\n      });\r\n      return p;\r\n    }));\r\n  };\r\n\r\n  const poly = (s) => {\r\n    const { t, u, n } = s, w0 = R, w1 = R * 1.5;\r\n    const pts = [\r\n      [t.x + n.x * w0, t.y + n.y * w0],\r\n      [t.x + u.x * LEN + n.x * w1, t.y + u.y * LEN + n.y * w1],\r\n      [t.x + u.x * LEN - n.x * w1, t.y + u.y * LEN - n.y * w1],\r\n      [t.x - n.x * w0, t.y - n.y * w0],\r\n    ];\r\n    return pts.map((p) => p.join(',')).join(' ');\r\n  };\r\n\r\n  return (\r\n    <Panel title=\"Shadow on the Mark\" caption={(nLamps > 1 ? 'Drag the lamps from the shelf onto the table. Drag a lamp back to the shelf to take it off.' : 'Drag the lamp from the shelf onto the table. Drag it back to the shelf to take it off.') + (dark ? ' Shadows are hidden.' : '')}>\r\n      <svg ref={svgRef} viewBox=\"0 0 680 400\" onPointerMove={move} onPointerUp={up}\r\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n        <defs>\r\n          <radialGradient id=\"glow\">\r\n            <stop offset=\"0%\" stopColor=\"#fde68a\" stopOpacity=\"0.45\" />\r\n            <stop offset=\"100%\" stopColor=\"#fde68a\" stopOpacity=\"0\" />\r\n          </radialGradient>\r\n          <clipPath id=\"tableClip\"><rect x={TABLE.x} y={TABLE.y} width={TABLE.w} height={TABLE.h} rx=\"14\" /></clipPath>\r\n        </defs>\r\n        <rect width=\"680\" height=\"400\" fill=\"#0f172a\" />\r\n        <rect x={TABLE.x} y={TABLE.y} width={TABLE.w} height={TABLE.h} rx=\"14\" fill=\"#5b4636\" stroke=\"#7c5e46\" strokeWidth=\"3\" />\r\n        {lit.map((L, k) => <circle key={'g' + k} cx={L.x} cy={L.y} r=\"260\" fill=\"url(#glow)\" clipPath=\"url(#tableClip)\" style={{ pointerEvents: 'none' }} />)}\r\n        {!dark && shadows.map((s, k) => <polygon key={'s' + k} points={poly(s)} clipPath=\"url(#tableClip)\" fill=\"#020617\" opacity=\"0.72\" style={{ pointerEvents: 'none' }} />)}\r\n        {marks.map((m, k) => (\r\n          <circle key={'m' + k} id={'mark-' + k} cx={m.x} cy={m.y} r={MARK_R} fill=\"none\" stroke=\"#f8fafc\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" />\r\n        ))}\r\n        {rays && lit.map((L, k) => toys.map((t, j) => {\r\n          const s = shadowOf(t, L);\r\n          return [1, -1].map((sg) => (\r\n            <line key={'r' + k + j + sg} x1={L.x} y1={L.y} x2={t.x + s.n.x * R * sg + s.u.x * LEN} y2={t.y + s.n.y * R * sg + s.u.y * LEN}\r\n              stroke=\"#fde68a\" strokeWidth=\"1.5\" strokeDasharray=\"3 5\" opacity=\"0.7\" style={{ pointerEvents: 'none' }} />\r\n          ));\r\n        }))}\r\n        {toys.map((t, k) => (\r\n          <g key={'t' + k} id={'toy-' + k}>\r\n            <ellipse cx={t.x} cy={t.y + 4} rx={R} ry={R * 0.8} fill=\"#1e293b\" opacity=\"0.5\" />\r\n            <text x={t.x} y={t.y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"40\" style={{ pointerEvents: 'none' }}>{t.emoji || '🧸'}</text>\r\n          </g>\r\n        ))}\r\n        <rect x=\"20\" y=\"328\" width=\"640\" height=\"64\" rx=\"12\" fill=\"#1e293b\" stroke=\"#334155\" />\r\n        <text x=\"640\" y=\"366\" textAnchor=\"end\" fontSize=\"15\" fill=\"#94a3b8\">shelf</text>\r\n        {lamps.map((L, k) => (\r\n          <g key={'l' + k} id={'lamp-' + k} onPointerDown={(e) => down(k, e)} style={{ cursor: 'grab', touchAction: 'none' }}>\r\n            <circle cx={L.x} cy={L.y} r=\"26\" fill=\"transparent\" />\r\n            <circle cx={L.x} cy={L.y} r=\"20\" fill={onTable(L) ? '#fde047' : '#a16207'} stroke=\"#facc15\" strokeWidth=\"2\" />\r\n            <text x={L.x} y={L.y + 1} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"22\" style={{ pointerEvents: 'none' }}>💡</text>\r\n          </g>\r\n        ))}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "toys": [
+     {
+      "x": 300,
+      "y": 170,
+      "emoji": "🧸"
+     }
+    ],
+    "marks": [
+     {
+      "x": 400,
+      "y": 170
+     }
+    ],
+    "lamps": 1,
+    "rays": true
+   },
+   "ask": "Make the teddy's shadow cover the mark.",
+   "goal": "Lamp to the left of the teddy, so the shadow falls right onto the mark.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#lamp-0",
+     "dx": 130,
+     "dy": -190
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#lamp-0",
+     "to": "#mark-0"
+    }
+   ],
+   "scene": {
+    "toys": [
+     "🧸"
+    ],
+    "markedPatches": 1,
+    "lampsOnTable": [],
+    "lampsOnShelf": 1,
+    "shadowsDrawn": "yes",
+    "lightLinesDrawn": true
+   },
+   "proofScene": {
+    "toys": [
+     "🧸"
+    ],
+    "markedPatches": 1,
+    "lampsOnTable": [
+     "lamp left of the middle toy"
+    ],
+    "lampsOnShelf": 0,
+    "shadowsDrawn": "yes",
+    "lightLinesDrawn": true
+   },
+   "missScene": {
+    "toys": [
+     "🧸"
+    ],
+    "markedPatches": 1,
+    "lampsOnTable": [
+     "lamp right of the middle toy"
+    ],
+    "lampsOnShelf": 0,
+    "shadowsDrawn": "yes",
+    "lightLinesDrawn": true
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0,
+    "reasons": []
+   }
+  },
+  {
+   "params": {
+    "toys": [
+     {
+      "x": 340,
+      "y": 190,
+      "emoji": "🐻"
+     }
+    ],
+    "marks": [
+     {
+      "x": 340,
+      "y": 95
+     }
+    ],
+    "lamps": 1,
+    "say": {
+     "answer": "below",
+     "options": [
+      "above",
+      "below",
+      "left",
+      "right"
+     ],
+     "mis": [
+      {
+       "says": "above",
+       "because": "put the lamp on the mark, as if the light paints the shadow"
+      }
+     ]
+    }
+   },
+   "ask": "Say where the lamp goes: above, below, left or right of the bear. Then put it there.",
+   "goal": "Lamp below the bear, so the shadow falls up onto the mark.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#lamp-0",
+     "dx": 270,
+     "dy": -80
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#lamp-0",
+     "to": "#mark-0"
+    }
+   ],
+   "scene": {
+    "toys": [
+     "🐻"
+    ],
+    "markedPatches": 1,
+    "lampsOnTable": [],
+    "lampsOnShelf": 1,
+    "shadowsDrawn": "yes",
+    "lightLinesDrawn": false
+   },
+   "proofScene": {
+    "toys": [
+     "🐻"
+    ],
+    "markedPatches": 1,
+    "lampsOnTable": [
+     "lamp below of the middle toy"
+    ],
+    "lampsOnShelf": 0,
+    "shadowsDrawn": "yes",
+    "lightLinesDrawn": false
+   },
+   "missScene": {
+    "toys": [
+     "🐻"
+    ],
+    "markedPatches": 1,
+    "lampsOnTable": [
+     "lamp above of the middle toy"
+    ],
+    "lampsOnShelf": 0,
+    "shadowsDrawn": "yes",
+    "lightLinesDrawn": false
+   },
+   "spoken": {
+    "answer": "below",
+    "misrules": [
+     {
+      "says": "above",
+      "because": "put the lamp on the mark, as if the light paints the shadow"
+     }
+    ],
+    "choices": [
+     "above",
+     "below",
+     "left",
+     "right"
+    ]
+   },
+   "demand": {
+    "support": "partial",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.6,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "a neighbouring rule fits the screen +1"
+    ]
+   }
+  },
+  {
+   "params": {
+    "toys": [
+     {
+      "x": 200,
+      "y": 200,
+      "emoji": "🚗"
+     },
+     {
+      "x": 340,
+      "y": 200,
+      "emoji": "🧸"
+     },
+     {
+      "x": 480,
+      "y": 200,
+      "emoji": "🦆"
+     }
+    ],
+    "marks": [
+     {
+      "x": 131,
+      "y": 151
+     },
+     {
+      "x": 340,
+      "y": 115
+     },
+     {
+      "x": 549,
+      "y": 151
+     }
+    ],
+    "lamps": 1
+   },
+   "ask": "One lamp, three toys. Make a shadow cover every mark.",
+   "goal": "Lamp below the middle toy: the three shadows fan out upward onto the three marks.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#lamp-0",
+     "dx": 270,
+     "dy": -60
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#lamp-0",
+     "to": "#mark-1"
+    }
+   ],
+   "scene": {
+    "toys": [
+     "🚗",
+     "🧸",
+     "🦆"
+    ],
+    "markedPatches": 3,
+    "lampsOnTable": [],
+    "lampsOnShelf": 1,
+    "shadowsDrawn": "yes",
+    "lightLinesDrawn": false
+   },
+   "proofScene": {
+    "toys": [
+     "🚗",
+     "🧸",
+     "🦆"
+    ],
+    "markedPatches": 3,
+    "lampsOnTable": [
+     "lamp below of the middle toy"
+    ],
+    "lampsOnShelf": 0,
+    "shadowsDrawn": "yes",
+    "lightLinesDrawn": false
+   },
+   "missScene": {
+    "toys": [
+     "🚗",
+     "🧸",
+     "🦆"
+    ],
+    "markedPatches": 3,
+    "lampsOnTable": [
+     "lamp above of the middle toy"
+    ],
+    "lampsOnShelf": 0,
+    "shadowsDrawn": "yes",
+    "lightLinesDrawn": false
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.2,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6"
+    ]
+   }
+  },
+  {
+   "params": {
+    "toys": [
+     {
+      "x": 340,
+      "y": 160,
+      "emoji": "🐰"
+     }
+    ],
+    "marks": [
+     {
+      "x": 278,
+      "y": 222
+     }
+    ],
+    "lamps": 1,
+    "dark": true
+   },
+   "ask": "This time the shadow is hidden. Put the lamp so the mark is in shadow.",
+   "goal": "Lamp up and to the right of the rabbit, opposite the mark.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#lamp-0",
+     "dx": 370,
+     "dy": -300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#lamp-0",
+     "to": "#mark-0"
+    }
+   ],
+   "scene": {
+    "toys": [
+     "🐰"
+    ],
+    "markedPatches": 1,
+    "lampsOnTable": [],
+    "lampsOnShelf": 1,
+    "shadowsDrawn": "no, the shadows are not shown",
+    "lightLinesDrawn": false
+   },
+   "proofScene": {
+    "toys": [
+     "🐰"
+    ],
+    "markedPatches": 1,
+    "lampsOnTable": [
+     "lamp above and right of the middle toy"
+    ],
+    "lampsOnShelf": 0,
+    "shadowsDrawn": "no, the shadows are not shown",
+    "lightLinesDrawn": false
+   },
+   "missScene": {
+    "toys": [
+     "🐰"
+    ],
+    "markedPatches": 1,
+    "lampsOnTable": [
+     "lamp below and left of the middle toy"
+    ],
+    "lampsOnShelf": 0,
+    "shadowsDrawn": "no, the shadows are not shown",
+    "lightLinesDrawn": false
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.8,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner puts the lamp on the mark, or cannot picture where the shadow goes",
+     "says": "Now you can see the shadow while you move the lamp.",
+     "params": {
+      "toys": [
+       {
+        "x": 340,
+        "y": 160,
+        "emoji": "🐰"
+       }
+      ],
+      "marks": [
+       {
+        "x": 278,
+        "y": 222
+       }
+      ],
+      "lamps": 1,
+      "dark": false
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#lamp-0",
+       "dx": 370,
+       "dy": -300
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#lamp-0",
+       "to": "#mark-0"
+      }
+     ],
+     "scene": {
+      "toys": [
+       "🐰"
+      ],
+      "markedPatches": 1,
+      "lampsOnTable": [],
+      "lampsOnShelf": 1,
+      "shadowsDrawn": "yes",
+      "lightLinesDrawn": false
+     },
+     "proofScene": {
+      "toys": [
+       "🐰"
+      ],
+      "markedPatches": 1,
+      "lampsOnTable": [
+       "lamp above and right of the middle toy"
+      ],
+      "lampsOnShelf": 0,
+      "shadowsDrawn": "yes",
+      "lightLinesDrawn": false
+     },
+     "missScene": {
+      "toys": [
+       "🐰"
+      ],
+      "markedPatches": 1,
+      "lampsOnTable": [
+       "lamp below and left of the middle toy"
+      ],
+      "lampsOnShelf": 0,
+      "shadowsDrawn": "yes",
+      "lightLinesDrawn": false
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.8,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "the case looks different from the taught one +0.6"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "toys": [
+     {
+      "x": 340,
+      "y": 166,
+      "emoji": "🧸"
+     }
+    ],
+    "marks": [
+     {
+      "x": 255,
+      "y": 166
+     },
+     {
+      "x": 340,
+      "y": 250
+     }
+    ],
+    "lamps": 2
+   },
+   "ask": "Two lamps and two marks. Cover both marks with shadow.",
+   "goal": "One lamp right of the teddy (shadow left), one lamp above it (shadow down).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#lamp-0",
+     "dx": 370,
+     "dy": -194
+    },
+    {
+     "do": "drag",
+     "target": "#lamp-1",
+     "dx": 180,
+     "dy": -294
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#lamp-0",
+     "to": "#mark-0"
+    },
+    {
+     "do": "drag",
+     "target": "#lamp-1",
+     "to": "#mark-1"
+    }
+   ],
+   "scene": {
+    "toys": [
+     "🧸"
+    ],
+    "markedPatches": 2,
+    "lampsOnTable": [],
+    "lampsOnShelf": 2,
+    "shadowsDrawn": "yes",
+    "lightLinesDrawn": false
+   },
+   "proofScene": {
+    "toys": [
+     "🧸"
+    ],
+    "markedPatches": 2,
+    "lampsOnTable": [
+     "lamp right of the middle toy",
+     "lamp above of the middle toy"
+    ],
+    "lampsOnShelf": 0,
+    "shadowsDrawn": "yes",
+    "lightLinesDrawn": false
+   },
+   "missScene": {
+    "toys": [
+     "🧸"
+    ],
+    "markedPatches": 2,
+    "lampsOnTable": [
+     "lamp left of the middle toy",
+     "lamp below of the middle toy"
+    ],
+    "lampsOnShelf": 0,
+    "shadowsDrawn": "yes",
+    "lightLinesDrawn": false
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.35,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  }
+ ]
+}

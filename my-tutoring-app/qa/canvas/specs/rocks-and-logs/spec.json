@@ -1,0 +1,304 @@
+{
+  "id": "rocks-and-logs",
+  "title": "Rocks and Logs",
+  "request": {
+    "topic": "Construction: loading the right truck",
+    "grade": "preschool (age 4)",
+    "objective": "Sort things into two groups by one attribute: kind, then colour, then size."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed, USER 2026-12-10",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object family, one hand action, no camera, nothing to read, one step per problem, large targets.",
+    "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
+    "Each truck carries one thing already; that sample is the label.",
+    "A thing beside the other kind will not settle and rocks on top. It stays there, so Check judges the child's own sort and the first Check counts as the first try.",
+    "The machine art comes from digger-scoops/machine-art.tsx through inline-art.mjs; edit body.tsx, not program.tsx."
+  ],
+  "problems": [
+    {
+      "params": {
+        "trucks": [
+          "rock",
+          "log"
+        ],
+        "things": [
+          "log",
+          "rock"
+        ]
+      },
+      "ask": "Load the trucks. Rocks with rocks, logs with logs.",
+      "goal": "The log is in the log truck and the rock is in the rock truck.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#truck-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "trucks": [
+          "log",
+          "rock"
+        ],
+        "things": [
+          "pebble",
+          "stick",
+          "rock"
+        ]
+      },
+      "ask": "Little ones too! Rocks with rocks, and logs with logs.",
+      "goal": "Both rocks, big and little, ride with the rock; the little log rides with the log.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#truck-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#truck-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#truck-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "trucks": [
+          "yellow",
+          "red"
+        ],
+        "things": [
+          "red",
+          "yellow",
+          "red"
+        ]
+      },
+      "ask": "Now look at the colors. Put the same colors together.",
+      "goal": "Red bricks are in the truck with the red brick, the yellow one with the yellow.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#truck-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#truck-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "trucks": [
+          "big",
+          "small"
+        ],
+        "things": [
+          "small",
+          "big",
+          "small"
+        ]
+      },
+      "ask": "All rocks! Big with big, and small with small.",
+      "goal": "The big rock is with the big rock; the small ones are with the small rock.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#truck-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#truck-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#truck-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "sort by one attribute",
+    "summary": "Sort by one attribute: the child loads rocks and logs into two trucks by kind, then bricks by color and rocks by size. Preschool sorting and grouping things that are alike."
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "id": "hard-hats",
+  "title": "Hard Hats On!",
+  "request": {
+    "topic": "Construction: every builder needs a hat",
+    "grade": "preschool (age 4)",
+    "objective": "Give each builder exactly one hat (one-to-one matching)."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed, USER 2026-12-10",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object family, one hand action, no camera, nothing to read, one step per problem, large targets.",
+    "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
+    "There are more hats than builders, so an empty rack never says when to stop.",
+    "A second hat on a head slides off and rolls back to the rack; a builder with no hat pats their own head.",
+    "The machine art comes from digger-scoops/machine-art.tsx through inline-art.mjs; edit body.tsx, not program.tsx."
+  ],
+  "problems": [
+    {
+      "params": {
+        "builders": [
+          {
+            "x": 270
+          },
+          {
+            "x": 430
+          }
+        ],
+        "hats": 3,
+        "digger": 0
+      },
+      "ask": "Give every builder a hat.",
+      "goal": "Both builders wear a hat; one hat stays on the rack.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hat-0",
+          "to": "#builder-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400,
+          "shot": "one"
+        },
+        {
+          "do": "drag",
+          "target": "#hat-1",
+          "to": "#builder-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hat-0",
+          "to": "#builder-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#hat-1",
+          "to": "#builder-0"
+        },
+        {
+          "do": "wait",
+          "ms": 350,
+          "shot": "slide"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "builders": [
+          {
+            "x": 90
+          },
+          {
+            "x": 215
+          },
+          {
+            "x": 600
+          }
+        ],
+        "hats": 5,
+        "digger": 296
+      },
+      "ask": "One hat for each builder, the far one too!",
+      "goal": "All three builders wear a hat, the far one too.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hat-0",
+          "to": "#builder-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#hat-1",
+          "to": "#builder-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#hat-4",
+          "to": "#builder-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hat-0",
+          "to": "#builder-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#hat-1",
+          "to": "#builder-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "builders": [
+          {
+            "x": 250
+          },
+          {
+            "x": 400,
+            "hat": true
+          },
+          {
+            "x": 550
+          }
+        ],
+        "hats": 4,
+        "digger": 0
+      },
+      "ask": "Who still needs a hat? Put it on them!",
+      "goal": "The two bare-headed builders get a hat; the one in the middle keeps theirs.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hat-0",
+          "to": "#builder-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#hat-3",
+          "to": "#builder-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hat-0",
+          "to": "#builder-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#hat-1",
+          "to": "#builder-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "one-to-one matching",
+    "summary": "One-to-one matching: the child gives each builder exactly one hard hat, with hats left over. Preschool one for each, one each."
+  }
+}

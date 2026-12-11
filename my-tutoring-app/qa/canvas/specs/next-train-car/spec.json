@@ -1,0 +1,192 @@
+{
+  "id": "next-train-car",
+  "title": "Next Train Car",
+  "request": {
+    "topic": "Trains: what car comes next",
+    "grade": "preschool (age 4)",
+    "objective": "Continue an AB pattern by placing the missing one."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed, USER 2026-12-10",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object family, one hand action, no camera, nothing to read, one step per problem, large targets.",
+    "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
+    "Whichever car goes in, the cars hop in turn behind the engine, one kind high and the other low, each with a puff of its colour. Right and wrong get the same reaction, so nothing on screen is a verdict and the first Check counts as the first try."
+  ],
+  "problems": [
+    {
+      "params": {
+        "cars": [
+          "red",
+          "blue",
+          "red",
+          "?"
+        ],
+        "siding": [
+          "red",
+          "blue"
+        ]
+      },
+      "ask": "Red, blue, red... Which car comes next?",
+      "goal": "The blue car is in the gap.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car-blue",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 1500,
+          "shot": "hop"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car-red",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 1700,
+          "shot": "hop"
+        },
+        {
+          "do": "wait",
+          "ms": 2200
+        }
+      ]
+    },
+    {
+      "params": {
+        "cars": [
+          "yellow",
+          "green",
+          "yellow",
+          "green",
+          "?"
+        ],
+        "siding": [
+          "yellow",
+          "green"
+        ]
+      },
+      "ask": "A longer train! Which car comes next?",
+      "goal": "The yellow car is in the gap.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car-yellow",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car-green",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ]
+    },
+    {
+      "params": {
+        "cars": [
+          "blue",
+          "yellow",
+          "?",
+          "yellow"
+        ],
+        "siding": [
+          "yellow",
+          "blue"
+        ]
+      },
+      "ask": "A car is missing in the middle! Which one goes there?",
+      "goal": "The blue car is in the gap.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car-blue",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car-yellow",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
+      ]
+    },
+    {
+      "params": {
+        "cars": [
+          "logs",
+          "coal",
+          "logs",
+          "?"
+        ],
+        "siding": [
+          "coal",
+          "logs"
+        ]
+      },
+      "ask": "Logs, coal, logs... What comes next?",
+      "goal": "The coal car is in the gap.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car-coal",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car-logs",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a repeating AB pattern",
+    "summary": "Continue an AB pattern: the child puts the missing car in a train whose cars repeat red, blue, red, blue. Preschool repeating patterns, what comes next."
+  }
+}
