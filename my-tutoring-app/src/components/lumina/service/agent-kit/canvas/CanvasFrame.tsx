@@ -16,6 +16,9 @@ import React, { useEffect, useRef, useState } from 'react';
 /** A tap on a named element or button, or a drag that ended somewhere else. */
 export interface CanvasAct { type: 'tap' | 'drop'; id: string | null; to?: string | null }
 
+/** A word the page asked to have said: the page shell's rule again, since the frame trusts nothing it is posted. */
+export const canvasWord = (raw: string): string => raw.replace(/[^A-Za-z' -]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+
 /** The page shell's marker for taking params by message (`gen-display/document.ts`). */
 export const PARAMS_MESSAGE = 'lumina-host';
 /** True when a page's shell mounts a new problem from posted params. */
@@ -38,14 +41,16 @@ export interface CanvasFrameProps {
   onAct?: (act: CanvasAct) => void;
   /** The program already showed the child that a choice was wrong, before any Check (`lumina.event('wrong-try', what)`). */
   onWrongTry?: (what: string) => void;
+  /** The program asked for a word to be said aloud (`lumina.say`, a tapped picture's name). */
+  onSay?: (word: string) => void;
   onError?: (message: string) => void;
 }
 
-export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, swap, locked, onGoal, onScene, onAct, onWrongTry, onError }) => {
+export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, swap, locked, onGoal, onScene, onAct, onWrongTry, onSay, onError }) => {
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(520);
-  const handlers = useRef({ onGoal, onScene, onAct, onWrongTry, onError });
-  handlers.current = { onGoal, onScene, onAct, onWrongTry, onError };
+  const handlers = useRef({ onGoal, onScene, onAct, onWrongTry, onSay, onError });
+  handlers.current = { onGoal, onScene, onAct, onWrongTry, onSay, onError };
   // With `swap` the page loads once; what it shows is tracked as `<problem id>#<run>`.
   const firstRun = useRef(run);
   const [loaded, setLoaded] = useState(false);
@@ -63,6 +68,7 @@ export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, 
       else if (msg.kind === 'scene') h.onScene?.(msg.data);
       else if (msg.kind === 'act' && msg.data && typeof msg.data === 'object') h.onAct?.(msg.data as CanvasAct);
       else if (msg.kind === 'event' && (msg.data as { type?: unknown } | null)?.type === 'wrong-try') h.onWrongTry?.(String((msg.data as { payload?: unknown }).payload ?? '').slice(0, 120));
+      else if (msg.kind === 'say' && typeof msg.data === 'string') { const w = canvasWord(msg.data); if (w) h.onSay?.(w); }
       else if (msg.kind === 'error') h.onError?.(String(msg.data));
     };
     window.addEventListener('message', onMessage);

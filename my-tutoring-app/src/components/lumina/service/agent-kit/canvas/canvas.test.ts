@@ -59,6 +59,17 @@ describe.skipIf(!existsSync(CHROME))('canvas stage', () => {
     const run = await stage.play(html, [{ do: 'click', target: '#nothing' }, { do: 'set', label: 'Launch' }]);
     expect(run.stepErrors.join(' | ')).toMatch(/step 1 \(click #nothing\).*step 2 \(set "Launch"\): no kit control labelled "Launch"; the controls are: Test/);
   }, 30_000);
+  it('lumina.say posts one cleaned word per tap; an empty word posts nothing', async () => {
+    const said = compileDisplay(`function Display({ params, lumina }) {
+      useEffect(() => { lumina.goal(false); lumina.scene({}); }, []);
+      return <svg viewBox="0 0 200 100"><rect id="cat" width="100" height="100" onClick={() => lumina.say('cat!  "now"')} /><rect id="none" x="100" width="100" height="100" onClick={() => lumina.say('42')} /></svg>;
+    }`);
+    if (!said.ok) throw new Error(said.errors.join());
+    const run = await stage.play(displayDocument(said.js, {}), [{ do: 'click', target: '#cat' }, { do: 'click', target: '#none' }],
+      { inspect: page => page.evaluate(() => (window as unknown as { __lumina: { says: string[] } }).__lumina.says) });
+    expect(run.after.errors).toEqual([]);
+    expect(run.inspected).toEqual(['cat now']);
+  }, 30_000);
 });
 
 describe('canvas ship checks', () => {
