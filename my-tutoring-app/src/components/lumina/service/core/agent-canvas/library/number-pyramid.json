@@ -1,0 +1,890 @@
+{
+ "id": "number-pyramid",
+ "title": "Number Wall",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "each brick is the sum below it",
+  "summary": "The learner fills gaps in a number wall where every brick is the sum of the two bricks under it: adding up from the bottom row, finding a bottom brick by subtracting, doing two gaps in the right order, and filling a four-row wall."
+ },
+ "practice": {
+  "bloom": "apply",
+  "knows": "Adding within 20, and finding a missing part by taking the known part from the whole."
+ },
+ "request": {
+  "topic": "Adding and subtracting within 20",
+  "grade": "grade 1",
+  "objective": "Use the relation between addition and subtraction: fill a wall where each brick is the sum of the two below it, adding up and subtracting down."
+ },
+ "source": "function Display({ params, lumina }) {\r\n  // A wall of number bricks: every brick holds the sum of the two bricks it sits on. Some bricks are missing; the\r\n  // child drags number bricks from the pile into the gaps. Drag a placed brick off the wall to take it back.\r\n  const rows = params?.rows ?? [[2, 3, 4], [5, 7], [12]]; // bottom row first\r\n  const gaps = params?.gaps ?? [[1, 0], [1, 1], [2, 0]]; // [row, index]\r\n  const pile = params?.pile ?? [5, 6, 7, 9, 12];\r\n  const plus = params?.plus ?? false;\r\n  const say = params?.say ?? false;\r\n\r\n  const isGap = (r, i) => gaps.some(([gr, gi]) => gr === r && gi === i);\r\n  const keyOf = (r, i) => r + '-' + i;\r\n  const [placed, setPlaced] = useState({});\r\n  const [held, setHeld] = useState(null);\r\n  const svgRef = useRef(null);\r\n\r\n  const valueAt = (r, i) => (isGap(r, i) ? placed[keyOf(r, i)] : rows[r][i]);\r\n\r\n  useEffect(() => {\r\n    let ok = gaps.every(([r, i]) => placed[keyOf(r, i)] !== undefined);\r\n    for (let r = 1; ok && r < rows.length; r++) {\r\n      for (let i = 0; i < rows[r].length; i++) {\r\n        if (valueAt(r, i) !== valueAt(r - 1, i) + valueAt(r - 1, i + 1)) ok = false;\r\n      }\r\n    }\r\n    lumina.goal(ok);\r\n    lumina.scene({\r\n      wallRowsBottomToTop: rows.map((row, r) => row.map((_, i) => {\r\n        const v = valueAt(r, i);\r\n        return v === undefined ? 'empty' : isGap(r, i) ? v + ' (placed by the child)' : v;\r\n      })),\r\n      numberBricksInThePile: pile,\r\n    });\r\n  }, [placed]);\r\n\r\n  useEffect(() => {\r\n    // One gap: say its number. In the bottom row the answer is a difference, and the wrong rule adds the brick above\r\n    // to the brick beside the gap.\r\n    if (!say || gaps.length !== 1) return;\r\n    const [r, i] = gaps[0];\r\n    const mis = [];\r\n    if (r === 0) {\r\n      [i - 1, i].forEach((j) => {\r\n        if (j < 0 || j >= rows[1].length) return;\r\n        const other = rows[0][j === i ? i + 1 : i - 1];\r\n        const v = rows[1][j] + other;\r\n        if (!mis.some((m) => m.says === v)) mis.push({ says: v, because: 'added the brick above to the brick beside the gap' });\r\n      });\r\n    }\r\n    lumina.answer(rows[r][i], mis.slice(0, 3));\r\n  }, []);\r\n\r\n  const W = 76, H = 44, GAPX = plus ? 22 : 6;\r\n  const n0 = rows[0].length;\r\n  const wallW = n0 * W + (n0 - 1) * GAPX;\r\n  const X0 = 30 + (400 - wallW) / 2, Y0 = 340;\r\n  const brickPos = (r, i) => ({ x: X0 + r * (W + GAPX) / 2 + i * (W + GAPX), y: Y0 - r * (H + 8) - H });\r\n\r\n  const PILE = (k) => ({ x: 470 + (k % 2) * 96, y: 70 + Math.floor(k / 2) * 58 });\r\n\r\n  const grabPile = (k, e) => {\r\n    e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId);\r\n    const p = svgPoint(svgRef.current, e);\r\n    setHeld({ v: pile[k], from: null, x: p.x, y: p.y });\r\n  };\r\n  const grabWall = (key, e) => {\r\n    e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId);\r\n    const p = svgPoint(svgRef.current, e);\r\n    setHeld({ v: placed[key], from: key, x: p.x, y: p.y });\r\n  };\r\n  const move = (e) => { if (held) { const p = svgPoint(svgRef.current, e); setHeld({ ...held, x: p.x, y: p.y }); } };\r\n  const drop = (e) => {\r\n    if (!held) return;\r\n    const p = svgPoint(svgRef.current, e);\r\n    const target = gaps.map(([r, i]) => ({ key: keyOf(r, i), b: brickPos(r, i) }))\r\n      .find(({ b }) => p.x > b.x - 10 && p.x < b.x + W + 10 && p.y > b.y - 10 && p.y < b.y + H + 10);\r\n    setPlaced((pl) => {\r\n      const next = { ...pl };\r\n      if (held.from) delete next[held.from];\r\n      if (target) next[target.key] = held.v;\r\n      return next;\r\n    });\r\n    setHeld(null);\r\n  };\r\n\r\n  const brick = (x, y, v, kind, extra, key) => (\r\n    <g key={key} {...(extra || {})}>\r\n      <rect x={x} y={y} width={W} height={H} rx=\"6\"\r\n        fill={kind === 'given' ? '#7c2d12' : kind === 'empty' ? '#0b1222' : '#b45309'}\r\n        stroke={kind === 'empty' ? '#64748b' : '#451a03'} strokeWidth=\"2\" strokeDasharray={kind === 'empty' ? '6 5' : undefined} />\r\n      {kind !== 'empty' ? <rect x={x + 3} y={y + 3} width={W - 6} height=\"6\" rx=\"3\" fill=\"#ffffff\" opacity=\"0.12\" /> : null}\r\n      {v !== undefined ? <text x={x + W / 2} y={y + H / 2 + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"24\" fontWeight=\"800\" fill=\"#fff7ed\">{v}</text> : null}\r\n    </g>\r\n  );\r\n\r\n  return (\r\n    <Panel title=\"Number Wall\" caption=\"Drag a number brick from the pile into a gap. Drag it off the wall to take it back.\">\r\n      <svg ref={svgRef} viewBox=\"0 0 680 400\" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n        <rect width=\"680\" height=\"400\" fill=\"#0f172a\" />\r\n        <rect x=\"20\" y={Y0} width=\"420\" height=\"12\" rx=\"3\" fill=\"#57534e\" />\r\n        {rows.map((row, r) => row.map((_, i) => {\r\n          const { x, y } = brickPos(r, i);\r\n          const key = keyOf(r, i);\r\n          if (!isGap(r, i)) return brick(x, y, rows[r][i], 'given', {}, 'b' + key);\r\n          const v = placed[key];\r\n          const lifted = held && held.from === key;\r\n          if (v === undefined || lifted) return <g key={'b' + key} id={'gap-' + key}>{brick(x, y, undefined, 'empty', {}, 'e' + key)}</g>;\r\n          return <g key={'b' + key} id={'gap-' + key}>{brick(x, y, v, 'placed', { id: 'on-' + key, onPointerDown: (e) => grabWall(key, e), style: { cursor: 'grab', touchAction: 'none' } }, 'p' + key)}</g>;\r\n        }))}\r\n        {plus ? rows.slice(1).map((row, r1) => row.map((_, i) => {\r\n          const a = brickPos(r1, i), b = brickPos(r1, i + 1);\r\n          return <text key={'plus' + r1 + i} x={(a.x + W + b.x) / 2} y={a.y + H / 2 + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"18\" fontWeight=\"800\" fill=\"#fbbf24\">+</text>;\r\n        })) : null}\r\n        <rect x=\"452\" y=\"36\" width=\"210\" height={Math.ceil(pile.length / 2) * 58 + 30} rx=\"10\" fill=\"#1e293b\" stroke=\"#334155\" />\r\n        <text x=\"466\" y=\"56\" fontSize=\"14\" fill=\"#cbd5e1\">🧱 brick pile</text>\r\n        {pile.map((v, k) => { const q = PILE(k); return brick(q.x, q.y, v, 'placed', { id: 'pile-' + k, onPointerDown: (e) => grabPile(k, e), style: { cursor: 'grab', touchAction: 'none' } }, 'pile' + k); })}\r\n        {held ? <g pointerEvents=\"none\" opacity=\"0.9\">{brick(held.x - W / 2, held.y - H / 2, held.v, 'placed', {}, 'held')}</g> : null}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "rows": [
+     [
+      2,
+      3,
+      4
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      12
+     ]
+    ],
+    "gaps": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "pile": [
+     5,
+     6,
+     7,
+     9,
+     12,
+     14
+    ],
+    "plus": true
+   },
+   "ask": "Fill the gaps in the number wall.",
+   "goal": "5 (2+3), 7 (3+4), then 12 (5+7) on top.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pile-0",
+     "to": "#gap-1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#pile-2",
+     "to": "#gap-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#pile-4",
+     "to": "#gap-2-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pile-0",
+     "to": "#gap-1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#pile-2",
+     "to": "#gap-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#pile-3",
+     "to": "#gap-2-0"
+    }
+   ],
+   "scene": {
+    "wallRowsBottomToTop": [
+     [
+      2,
+      3,
+      4
+     ],
+     [
+      "empty",
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "numberBricksInThePile": [
+     5,
+     6,
+     7,
+     9,
+     12,
+     14
+    ]
+   },
+   "proofScene": {
+    "wallRowsBottomToTop": [
+     [
+      2,
+      3,
+      4
+     ],
+     [
+      "5 (placed by the child)",
+      "7 (placed by the child)"
+     ],
+     [
+      "12 (placed by the child)"
+     ]
+    ],
+    "numberBricksInThePile": [
+     5,
+     6,
+     7,
+     9,
+     12,
+     14
+    ]
+   },
+   "missScene": {
+    "wallRowsBottomToTop": [
+     [
+      2,
+      3,
+      4
+     ],
+     [
+      "5 (placed by the child)",
+      "7 (placed by the child)"
+     ],
+     [
+      "9 (placed by the child)"
+     ]
+    ],
+    "numberBricksInThePile": [
+     5,
+     6,
+     7,
+     9,
+     12,
+     14
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.3,
+    "reasons": [
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     [
+      3,
+      4,
+      2
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      13
+     ]
+    ],
+    "gaps": [
+     [
+      0,
+      1
+     ]
+    ],
+    "pile": [
+     4,
+     5,
+     8,
+     10,
+     11
+    ],
+    "say": true
+   },
+   "ask": "A brick at the bottom is missing. Say which number goes there, then put it in.",
+   "goal": "4: 3 and 4 make 7, and 4 and 2 make 6.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pile-0",
+     "to": "#gap-0-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pile-3",
+     "to": "#gap-0-1"
+    }
+   ],
+   "scene": {
+    "wallRowsBottomToTop": [
+     [
+      3,
+      "empty",
+      2
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      13
+     ]
+    ],
+    "numberBricksInThePile": [
+     4,
+     5,
+     8,
+     10,
+     11
+    ]
+   },
+   "proofScene": {
+    "wallRowsBottomToTop": [
+     [
+      3,
+      "4 (placed by the child)",
+      2
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      13
+     ]
+    ],
+    "numberBricksInThePile": [
+     4,
+     5,
+     8,
+     10,
+     11
+    ]
+   },
+   "missScene": {
+    "wallRowsBottomToTop": [
+     [
+      3,
+      "10 (placed by the child)",
+      2
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      13
+     ]
+    ],
+    "numberBricksInThePile": [
+     4,
+     5,
+     8,
+     10,
+     11
+    ]
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "added the brick above to the brick beside the gap"
+     },
+     {
+      "says": 8,
+      "because": "added the brick above to the brick beside the gap"
+     }
+    ]
+   },
+   "demand": {
+    "support": "partial",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.6,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "a neighbouring rule fits the screen +1"
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     [
+      2,
+      6,
+      5
+     ],
+     [
+      8,
+      11
+     ],
+     [
+      19
+     ]
+    ],
+    "gaps": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "pile": [
+     6,
+     8,
+     10,
+     11,
+     13,
+     15
+    ]
+   },
+   "ask": "Two bricks are missing. Fill both.",
+   "goal": "Bottom middle 6 (8 take away 2), then 11 (6+5), which also makes 8+11 = 19.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pile-0",
+     "to": "#gap-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#pile-3",
+     "to": "#gap-1-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pile-2",
+     "to": "#gap-0-1"
+    },
+    {
+     "do": "drag",
+     "target": "#pile-5",
+     "to": "#gap-1-1"
+    }
+   ],
+   "scene": {
+    "wallRowsBottomToTop": [
+     [
+      2,
+      "empty",
+      5
+     ],
+     [
+      8,
+      "empty"
+     ],
+     [
+      19
+     ]
+    ],
+    "numberBricksInThePile": [
+     6,
+     8,
+     10,
+     11,
+     13,
+     15
+    ]
+   },
+   "proofScene": {
+    "wallRowsBottomToTop": [
+     [
+      2,
+      "6 (placed by the child)",
+      5
+     ],
+     [
+      8,
+      "11 (placed by the child)"
+     ],
+     [
+      19
+     ]
+    ],
+    "numberBricksInThePile": [
+     6,
+     8,
+     10,
+     11,
+     13,
+     15
+    ]
+   },
+   "missScene": {
+    "wallRowsBottomToTop": [
+     [
+      2,
+      "10 (placed by the child)",
+      5
+     ],
+     [
+      8,
+      "15 (placed by the child)"
+     ],
+     [
+      19
+     ]
+    ],
+    "numberBricksInThePile": [
+     6,
+     8,
+     10,
+     11,
+     13,
+     15
+    ]
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.35,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     [
+      1,
+      2,
+      3,
+      2
+     ],
+     [
+      3,
+      5,
+      5
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      18
+     ]
+    ],
+    "gaps": [
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "pile": [
+     2,
+     4,
+     5,
+     7,
+     8,
+     9,
+     18,
+     20
+    ]
+   },
+   "ask": "A tall wall. Fill every gap.",
+   "goal": "Bottom right 2 (5 take away 3), 5 (2+3), 8 (3+5), 18 (8+10).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pile-0",
+     "to": "#gap-0-3"
+    },
+    {
+     "do": "drag",
+     "target": "#pile-2",
+     "to": "#gap-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#pile-4",
+     "to": "#gap-2-0"
+    },
+    {
+     "do": "drag",
+     "target": "#pile-6",
+     "to": "#gap-3-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pile-4",
+     "to": "#gap-0-3"
+    },
+    {
+     "do": "drag",
+     "target": "#pile-2",
+     "to": "#gap-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#pile-4",
+     "to": "#gap-2-0"
+    },
+    {
+     "do": "drag",
+     "target": "#pile-6",
+     "to": "#gap-3-0"
+    }
+   ],
+   "scene": {
+    "wallRowsBottomToTop": [
+     [
+      1,
+      2,
+      3,
+      "empty"
+     ],
+     [
+      3,
+      "empty",
+      5
+     ],
+     [
+      "empty",
+      10
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "numberBricksInThePile": [
+     2,
+     4,
+     5,
+     7,
+     8,
+     9,
+     18,
+     20
+    ]
+   },
+   "proofScene": {
+    "wallRowsBottomToTop": [
+     [
+      1,
+      2,
+      3,
+      "2 (placed by the child)"
+     ],
+     [
+      3,
+      "5 (placed by the child)",
+      5
+     ],
+     [
+      "8 (placed by the child)",
+      10
+     ],
+     [
+      "18 (placed by the child)"
+     ]
+    ],
+    "numberBricksInThePile": [
+     2,
+     4,
+     5,
+     7,
+     8,
+     9,
+     18,
+     20
+    ]
+   },
+   "missScene": {
+    "wallRowsBottomToTop": [
+     [
+      1,
+      2,
+      3,
+      "8 (placed by the child)"
+     ],
+     [
+      3,
+      "5 (placed by the child)",
+      5
+     ],
+     [
+      "8 (placed by the child)",
+      10
+     ],
+     [
+      "18 (placed by the child)"
+     ]
+    ],
+    "numberBricksInThePile": [
+     2,
+     4,
+     5,
+     7,
+     8,
+     9,
+     18,
+     20
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.25,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "4 actions to build the answer +0.45"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner adds for the bottom-right gap, or cannot see which two bricks make each one",
+     "says": "Now plus signs show which two bricks make the one above.",
+     "params": {
+      "rows": [
+       [
+        1,
+        2,
+        3,
+        2
+       ],
+       [
+        3,
+        5,
+        5
+       ],
+       [
+        8,
+        10
+       ],
+       [
+        18
+       ]
+      ],
+      "gaps": [
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "pile": [
+       2,
+       4,
+       5,
+       7,
+       8,
+       9,
+       18,
+       20
+      ],
+      "plus": true
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#pile-0",
+       "to": "#gap-0-3"
+      },
+      {
+       "do": "drag",
+       "target": "#pile-2",
+       "to": "#gap-1-1"
+      },
+      {
+       "do": "drag",
+       "target": "#pile-4",
+       "to": "#gap-2-0"
+      },
+      {
+       "do": "drag",
+       "target": "#pile-6",
+       "to": "#gap-3-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#pile-4",
+       "to": "#gap-0-3"
+      },
+      {
+       "do": "drag",
+       "target": "#pile-2",
+       "to": "#gap-1-1"
+      },
+      {
+       "do": "drag",
+       "target": "#pile-4",
+       "to": "#gap-2-0"
+      },
+      {
+       "do": "drag",
+       "target": "#pile-6",
+       "to": "#gap-3-0"
+      }
+     ],
+     "scene": {
+      "wallRowsBottomToTop": [
+       [
+        1,
+        2,
+        3,
+        "empty"
+       ],
+       [
+        3,
+        "empty",
+        5
+       ],
+       [
+        "empty",
+        10
+       ],
+       [
+        "empty"
+       ]
+      ],
+      "numberBricksInThePile": [
+       2,
+       4,
+       5,
+       7,
+       8,
+       9,
+       18,
+       20
+      ]
+     },
+     "proofScene": {
+      "wallRowsBottomToTop": [
+       [
+        1,
+        2,
+        3,
+        "2 (placed by the child)"
+       ],
+       [
+        3,
+        "5 (placed by the child)",
+        5
+       ],
+       [
+        "8 (placed by the child)",
+        10
+       ],
+       [
+        "18 (placed by the child)"
+       ]
+      ],
+      "numberBricksInThePile": [
+       2,
+       4,
+       5,
+       7,
+       8,
+       9,
+       18,
+       20
+      ]
+     },
+     "missScene": {
+      "wallRowsBottomToTop": [
+       [
+        1,
+        2,
+        3,
+        "8 (placed by the child)"
+       ],
+       [
+        3,
+        "5 (placed by the child)",
+        5
+       ],
+       [
+        "8 (placed by the child)",
+        10
+       ],
+       [
+        "18 (placed by the child)"
+       ]
+      ],
+      "numberBricksInThePile": [
+       2,
+       4,
+       5,
+       7,
+       8,
+       9,
+       18,
+       20
+      ]
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 2.25,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "the case looks different from the taught one +0.6",
+       "4 actions to build the answer +0.45"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

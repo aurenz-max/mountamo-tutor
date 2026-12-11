@@ -8,6 +8,17 @@
     "objective": "Use the distributive property to multiply: split an array into two smaller arrays whose facts you know, find each part and add the parts to get the total (3.OA.B.5)."
   },
   "program": "program.tsx",
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "distributive property splits an array",
+    "summary": "The learner drags a split line through a dot array to break one hard multiplication into two known facts, then adds the two parts for the total: the distributive property, up to an array past the times table (5 rows of 14)."
+  },
   "polish": [
     "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 3, split-the-array).",
     "The line snaps between columns; a step is one column, 42-48px wide. The grip and the whole line are the drag target (44px wide).",

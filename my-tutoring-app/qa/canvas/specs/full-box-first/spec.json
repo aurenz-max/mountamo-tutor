@@ -1,0 +1,479 @@
+{
+  "id": "full-box-first",
+  "title": "Full Box First",
+  "request": {
+    "topic": "Adding and subtracting past ten by making a ten",
+    "grade": "grade 1",
+    "objective": "Add within 20 by splitting the second number to finish a ten first (8 + 5 = 8 + 2 + 3), and subtract past ten by taking the loose ones first and then from the ten (14 - 6 = 14 - 4 - 2)."
+  },
+  "program": "program.tsx",
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "count"
+    ],
+    "mechanism": "make a ten to add and subtract",
+    "summary": "The learner packs new eggs into a box of ten before the loose tray, so an addition past ten splits the second number to finish the ten, and fills an order by taking the loose eggs before opening the full box, then types the total or what is left."
+  },
+  "polish": [
+    "Written by Claude Code from hopper entry full-box-first (12-07). Old eggs are brown and new eggs cream, so the split of the second number shows in the box and on the tray.",
+    "The keypad is dimmed until the basket is empty (add) or an egg is on the plate (take), so it shows only when it can act.",
+    "Eval 12-07: asks shortened to the K-1 word budget.",
+    "Eval 12-07 (blind play): the covered basket shows one egg peeking from under the cloth and the caption says to drag an egg out from under it; before, nothing showed the cloth could be dragged."
+  ],
+  "problems": [
+    {
+      "params": {
+        "mode": "add",
+        "box": 8,
+        "add": 3
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "New eggs came in. Fill the box first, then the tray. Type how many eggs now.",
+      "goal": "The box holds 10, the tray holds 1, the basket is empty and 11 is typed. Two empty cups are in view.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#egg-n0",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n1",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n2",
+          "to": "#tray",
+          "shot": "packed"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#egg-n0",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n1",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n2",
+          "to": "#tray"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        }
+      ],
+      "missIdea": "puts every new egg on the loose tray and counts them all one by one, so no ten is finished"
+    },
+    {
+      "params": {
+        "mode": "add",
+        "box": 9,
+        "add": 6
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "More eggs came in. Fill the box first, then the tray. Type how many eggs now.",
+      "goal": "The box holds 10, the tray holds 5 and 15 is typed: the 6 splits into 1 and 5.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#egg-n0",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n1",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n2",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n3",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n4",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n5",
+          "to": "#tray",
+          "shot": "packed"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#egg-n0",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n1",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n2",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n3",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n4",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n5",
+          "to": "#tray"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-0"
+        }
+      ],
+      "missIdea": "fills the box and types 10, forgetting the eggs left over on the tray"
+    },
+    {
+      "params": {
+        "mode": "add",
+        "box": 6,
+        "add": 8
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "A big basket came in. Fill the box first, then the tray. Type how many eggs now.",
+      "goal": "The box holds 10, the tray holds 4 and 14 is typed: the bigger number arrives second and splits into 4 and 4.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#egg-n0",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n1",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n2",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n3",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n4",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n5",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n6",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n7",
+          "to": "#tray",
+          "shot": "packed"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#egg-n0",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n1",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n2",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n3",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n4",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n5",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n6",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-n7",
+          "to": "#tray"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-4"
+        }
+      ],
+      "missIdea": "leaves the 6 in the box alone and lays all 8 new eggs out loose, counting on one at a time"
+    },
+    {
+      "params": {
+        "mode": "take",
+        "box": 10,
+        "loose": 4,
+        "order": 6
+      },
+      "demand": {
+        "support": "shown",
+        "case": "reversed"
+      },
+      "ask": "Fill the order: loose eggs first, then from the box. Type how many are left.",
+      "goal": "The plate holds 6: all 4 loose eggs and 2 from the box. 8 is typed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#egg-l0",
+          "to": "#plate"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-l1",
+          "to": "#plate"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-l2",
+          "to": "#plate"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-l3",
+          "to": "#plate"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-b0",
+          "to": "#plate"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-b1",
+          "to": "#plate",
+          "shot": "packed"
+        },
+        {
+          "do": "click",
+          "target": "#key-8"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#egg-b0",
+          "to": "#plate"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-b1",
+          "to": "#plate"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-b2",
+          "to": "#plate"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-b3",
+          "to": "#plate"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-b4",
+          "to": "#plate"
+        },
+        {
+          "do": "drag",
+          "target": "#egg-b5",
+          "to": "#plate"
+        },
+        {
+          "do": "click",
+          "target": "#key-8"
+        }
+      ],
+      "missIdea": "breaks the full box first and leaves the 4 loose eggs behind"
+    },
+    {
+      "params": {
+        "mode": "add",
+        "box": 7,
+        "add": 5,
+        "covered": true
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "The tag says how many eggs are under the cloth. Fill the box first. Type how many now.",
+      "goal": "The box holds 10, the tray holds 2 and 12 is typed. The new eggs are hidden; only the tag shows 5.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cloth",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#cloth",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#cloth",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#cloth",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#cloth",
+          "to": "#tray",
+          "shot": "packed"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cloth",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#cloth",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#cloth",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#cloth",
+          "to": "#tray"
+        },
+        {
+          "do": "drag",
+          "target": "#cloth",
+          "to": "#tray"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-2"
+        }
+      ],
+      "missIdea": "tips every hidden egg onto the tray without finishing the ten"
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "id": "apple-scales",
+  "title": "Apple Scales",
+  "request": {
+    "topic": "The equal sign: both sides the same amount",
+    "grade": "grade 1",
+    "objective": "Understand the equal sign as the same amount on both sides: put numbered baskets on a balance so both pans hold the same total, with sums on either side."
+  },
+  "program": "program.tsx",
+  "practice": {
+    "bloom": "apply",
+    "knows": "Adding within 10 and within 20."
+  },
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "equal sign as same amount both sides",
+    "summary": "The learner puts numbered baskets of apples on the two pans of a balance so both pans hold the same total, with two baskets on a pan, a sum on the left or the right, and a missing addend, so 5 + 3 can equal 6 + 2."
+  },
+  "polish": [
+    "Written by Claude Code from hopper entry apple-scales (12-07). The beam is held level by a peg and never tilts, so the child cannot nudge baskets until it looks level: the build is the one commit and Check judges it.",
+    "Problem 5 ask cut to 14 words (age-ask)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "left": [
+          5,
+          3
+        ],
+        "right": [],
+        "needRight": 1,
+        "tray": [
+          5,
+          9,
+          8,
+          3
+        ],
+        "showApples": true
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Put one basket on the right pan so both pans hold the same number of apples.",
+      "goal": "The 8 basket alone on the right pan, against 5 and 3 on the left.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#basket-2",
+          "to": "#pan-right"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#basket-0",
+          "to": "#pan-right"
+        }
+      ],
+      "missIdea": "copies a basket that is already on the left"
+    },
+    {
+      "params": {
+        "left": [
+          4,
+          4
+        ],
+        "right": [],
+        "needRight": 2,
+        "tray": [
+          8,
+          6,
+          2,
+          5,
+          1,
+          7
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Put two baskets on the right pan so the pans hold the same number.",
+      "goal": "Two baskets on the right that make 8: 6 and 2, or 7 and 1.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#basket-1",
+          "to": "#pan-right"
+        },
+        {
+          "do": "drag",
+          "target": "#basket-2",
+          "to": "#pan-right"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#basket-0",
+          "to": "#pan-right"
+        },
+        {
+          "do": "drag",
+          "target": "#basket-4",
+          "to": "#pan-right"
+        }
+      ],
+      "missIdea": "treats the right pan as the answer box: puts the 8 there, then adds another basket because two were asked for"
+    },
+    {
+      "params": {
+        "left": [],
+        "right": [
+          9
+        ],
+        "needLeft": 2,
+        "tray": [
+          4,
+          6,
+          3,
+          9,
+          5
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "reversed"
+      },
+      "ask": "The 9 is on the right this time. Put two baskets on the left pan to match it.",
+      "goal": "Two baskets on the left that make 9: 4 and 5, or 6 and 3.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#basket-0",
+          "to": "#pan-left"
+        },
+        {
+          "do": "drag",
+          "target": "#basket-4",
+          "to": "#pan-left"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#basket-3",
+          "to": "#pan-left"
+        },
+        {
+          "do": "drag",
+          "target": "#basket-2",
+          "to": "#pan-left"
+        }
+      ],
+      "missIdea": "copies the 9 onto the left and adds a basket because two are asked for"
+    },
+    {
+      "params": {
+        "left": [
+          3
+        ],
+        "right": [
+          5,
+          2
+        ],
+        "needLeft": 2,
+        "tray": [
+          7,
+          4,
+          2,
+          5
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Add one basket to the left pan so both pans hold the same number.",
+      "goal": "The 4 goes on the left with the 3, making 7 like 5 and 2.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#basket-1",
+          "to": "#pan-left"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#basket-0",
+          "to": "#pan-left"
+        }
+      ],
+      "missIdea": "adds the right pan to get 7 and puts the 7 on the left as the answer",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner puts the 7 on the left",
+          "says": "Now the apples show in every basket. Count each pan.",
+          "params": {
+            "showApples": true
+          }
+        }
+      ]
+    },
+    {
+      "params": {
+        "left": [],
+        "right": [],
+        "needLeft": null,
+        "needRight": null,
+        "use": 4,
+        "tray": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "Use four baskets so both pans hold the same number. One stays in the tray.",
+      "goal": "Four baskets on the scale with equal pans (for example 3 and 6 against 4 and 5, leaving the 2).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#basket-1",
+          "to": "#pan-left"
+        },
+        {
+          "do": "drag",
+          "target": "#basket-4",
+          "to": "#pan-left"
+        },
+        {
+          "do": "drag",
+          "target": "#basket-2",
+          "to": "#pan-right"
+        },
+        {
+          "do": "drag",
+          "target": "#basket-3",
+          "to": "#pan-right"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#basket-0",
+          "to": "#pan-left"
+        },
+        {
+          "do": "drag",
+          "target": "#basket-1",
+          "to": "#pan-left"
+        },
+        {
+          "do": "drag",
+          "target": "#basket-3",
+          "to": "#pan-left"
+        },
+        {
+          "do": "drag",
+          "target": "#basket-2",
+          "to": "#pan-right"
+        },
+        {
+          "do": "drag",
+          "target": "#basket-4",
+          "to": "#pan-right"
+        }
+      ],
+      "missIdea": "uses every basket: the pans match, but five baskets are on the scale",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner cannot find a pair",
+          "says": "The apples now show in the baskets.",
+          "params": {
+            "showApples": true
+          }
+        }
+      ]
+    }
+  ]
+}

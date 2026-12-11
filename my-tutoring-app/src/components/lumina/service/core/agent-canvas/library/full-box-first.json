@@ -1,0 +1,686 @@
+{
+ "id": "full-box-first",
+ "title": "Full Box First",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "count"
+  ],
+  "mechanism": "make a ten to add and subtract",
+  "summary": "The learner packs new eggs into a box of ten before the loose tray, so an addition past ten splits the second number to finish the ten, and fills an order by taking the loose eggs before opening the full box, then types the total or what is left."
+ },
+ "request": {
+  "topic": "Adding and subtracting past ten by making a ten",
+  "grade": "grade 1",
+  "objective": "Add within 20 by splitting the second number to finish a ten first (8 + 5 = 8 + 2 + 3), and subtract past ten by taking the loose ones first and then from the ten (14 - 6 = 14 - 4 - 2)."
+ },
+ "source": "function Display({ params, lumina }) {\n  // 'add': new eggs arrive in a basket; pack them. 'take': an order slip asks for eggs; send them.\n  const mode = params?.mode ?? 'add';\n  const inBox = params?.box ?? 8; // eggs already in the box of ten\n  const loose = params?.loose ?? 0; // eggs already on the loose tray\n  const arriving = params?.add ?? 3; // new eggs in the basket (add)\n  const order = params?.order ?? 0; // eggs the slip asks for (take)\n  const covered = params?.covered ?? false; // the basket sits under a cloth; only its tag shows\n\n  const startEggs = () => {\n    const eggs = [];\n    for (let i = 0; i < inBox; i += 1) eggs.push({ id: 'b' + i, old: true, at: 'box' });\n    for (let i = 0; i < loose; i += 1) eggs.push({ id: 'l' + i, old: true, at: 'tray' });\n    if (mode === 'add') for (let i = 0; i < arriving; i += 1) eggs.push({ id: 'n' + i, old: false, at: 'basket' });\n    return eggs;\n  };\n  const [eggs, setEggs] = useState(startEggs);\n  const [drag, setDrag] = useState(null);\n  const [typed, setTyped] = useState('');\n  const svgRef = useRef(null);\n\n  const count = (where) => eggs.filter((e) => e.at === where).length;\n  const answer = mode === 'add' ? inBox + loose + arriving : inBox + loose - order;\n\n  useEffect(() => {\n    const boxN = count('box'), trayN = count('tray'), basketN = count('basket'), plateN = count('plate');\n    if (mode === 'add') {\n      lumina.goal(basketN === 0 && boxN === 10 && trayN === answer - 10 && typed === String(answer));\n    } else {\n      const takenFromTray = eggs.filter((e) => e.at === 'plate' && e.id[0] === 'l').length;\n      lumina.goal(plateN === order && takenFromTray === Math.min(order, loose) && typed === String(answer));\n    }\n    lumina.scene({\n      eggsInBoxOfTen: boxN,\n      emptyCupsInBox: 10 - boxN,\n      eggsOnLooseTray: trayN,\n      ...(mode === 'add'\n        ? (covered ? { basketIsUnderACloth: true, tagOnBasketSays: arriving, eggsStillUnderCloth: basketN } : { newEggsInBasket: basketN })\n        : { orderSlipAsksFor: order, eggsOnOrderPlate: plateN }),\n      numberTyped: typed,\n    });\n  }, [eggs, typed]);\n\n  useEffect(() => {\n    if (mode === 'add') {\n      lumina.answer(answer, [\n        { says: 10, because: 'filled the box and forgot the eggs left over' },\n        { says: 10 + arriving, because: 'counted the box as ten and added every new egg' },\n      ].filter((m) => m.says !== answer));\n    } else {\n      lumina.answer(answer, [\n        { says: inBox, because: 'took the loose eggs and forgot the rest of the order' },\n        { says: order, because: 'said how many were taken, not how many are left' },\n      ].filter((m) => m.says !== answer));\n    }\n  }, []);\n\n  const BOX = { x: 24, y: 44, w: 300, h: 136 };\n  const TRAY = { x: 356, y: 44, w: 300, h: 136 };\n  const LOW = { x: 24, y: 222, w: 300, h: 136 };\n  const PLATE = { x: 356, y: 222, w: 300, h: 136 };\n  const inside = (p, r) => p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h;\n  const cell = (r, k) => ({ x: r.x + 34 + (k % 5) * 58, y: r.y + 38 + Math.floor(k / 5) * 62 });\n\n  const grab = (id, e) => {\n    e.stopPropagation();\n    e.currentTarget.setPointerCapture(e.pointerId);\n    const p = svgPoint(svgRef.current, e);\n    setDrag({ id, x: p.x, y: p.y });\n  };\n  const move = (e) => { if (drag) { const p = svgPoint(svgRef.current, e); setDrag({ ...drag, x: p.x, y: p.y }); } };\n  const drop = (e) => {\n    if (!drag) return;\n    const p = svgPoint(svgRef.current, e);\n    const id = drag.id;\n    setDrag(null);\n    setEggs((list) => {\n      const egg = list.find((x) => x.id === id);\n      let to = egg.at;\n      if (inside(p, BOX) && list.filter((x) => x.at === 'box' && x.id !== id).length < 10) to = 'box';\n      else if (inside(p, TRAY) && list.filter((x) => x.at === 'tray' && x.id !== id).length < 10) to = 'tray';\n      else if (mode === 'add' && inside(p, LOW) && !egg.old) to = 'basket';\n      else if (mode === 'take' && inside(p, PLATE)) to = 'plate';\n      if (to === egg.at) return list;\n      return list.filter((x) => x.id !== id).concat({ ...egg, at: to });\n    });\n  };\n\n  const where = (egg) => {\n    if (drag && drag.id === egg.id) return { x: drag.x, y: drag.y };\n    const same = eggs.filter((x) => x.at === egg.at);\n    const k = same.indexOf(egg);\n    if (egg.at === 'box') return cell(BOX, k);\n    if (egg.at === 'tray') return cell(TRAY, k);\n    if (egg.at === 'plate') return cell(PLATE, k);\n    return cell(LOW, k);\n  };\n\n  const drawEgg = (egg) => {\n    const p = where(egg);\n    return (\n      <g key={egg.id} id={'egg-' + egg.id} transform={'translate(' + p.x + ',' + p.y + ')'} onPointerDown={(e) => grab(egg.id, e)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>\n        <rect x=\"-26\" y=\"-28\" width=\"52\" height=\"56\" fill=\"transparent\" />\n        <ellipse rx=\"16\" ry=\"21\" fill={egg.old ? '#c98a4b' : '#fef3c7'} stroke={egg.old ? '#8a5a2b' : '#d6b97a'} strokeWidth=\"2\" />\n      </g>\n    );\n  };\n\n  const basketEggs = eggs.filter((e) => e.at === 'basket');\n  const otherEggs = eggs.filter((e) => e.at !== 'basket' && !(drag && drag.id === e.id));\n  const dragged = drag ? eggs.find((e) => e.id === drag.id) : null;\n\n  const pressDigit = (d) => setTyped((t) => (t.length < 2 ? t + d : t));\n  const erase = () => setTyped((t) => t.slice(0, -1));\n  const keyStyle = { width: 50, height: 48, borderRadius: 10, border: '1px solid #475569', background: '#1e293b', color: '#e2e8f0', fontSize: 22, fontWeight: 700, cursor: 'pointer' };\n  const canType = mode === 'add' ? basketEggs.length === 0 : count('plate') > 0;\n\n  return (\n    <Panel title=\"Egg Packing\" caption={(covered && basketEggs.length ? 'Drag an egg out from under the cloth. ' : 'Drag an egg to move it. ') + (canType ? 'Tap the keys to type the number.' : '')}>\n      <svg ref={svgRef} viewBox=\"0 0 680 372\" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"372\" fill=\"#0f172a\" />\n\n        <text x={BOX.x} y=\"32\" fontSize=\"16\" fill=\"#cbd5e1\">box of ten</text>\n        <g id=\"box\">\n          <rect x={BOX.x} y={BOX.y} width={BOX.w} height={BOX.h} rx=\"14\" fill=\"#a8a29e\" stroke=\"#78716c\" strokeWidth=\"2\" />\n          {Array.from({ length: 10 }, (_, k) => { const c = cell(BOX, k); return <circle key={k} cx={c.x} cy={c.y} r=\"25\" fill=\"#78716c\" stroke=\"#57534e\" strokeWidth=\"2\" />; })}\n        </g>\n\n        <text x={TRAY.x} y=\"32\" fontSize=\"16\" fill=\"#cbd5e1\">loose tray</text>\n        <rect id=\"tray\" x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n\n        {mode === 'add' ? (\n          <g>\n            <text x={LOW.x} y=\"210\" fontSize=\"16\" fill=\"#cbd5e1\">new eggs</text>\n            <rect id=\"basket\" x={LOW.x} y={LOW.y} width={LOW.w} height={LOW.h} rx=\"18\" fill=\"#7c5a3a\" stroke=\"#5b3f26\" strokeWidth=\"2\" />\n            {covered ? null : basketEggs.map(drawEgg)}\n            {covered ? (\n              <g id=\"cloth\" onPointerDown={(e) => { if (basketEggs.length) grab(basketEggs[0].id, e); }} onPointerUp={drop} style={{ cursor: basketEggs.length ? 'grab' : 'default', touchAction: 'none' }}>\n                <path d={'M' + (LOW.x + 6) + ' ' + (LOW.y + 30) + ' Q' + (LOW.x + 150) + ' ' + (LOW.y - 14) + ' ' + (LOW.x + 294) + ' ' + (LOW.y + 30) + ' L' + (LOW.x + 294) + ' ' + (LOW.y + 130) + ' L' + (LOW.x + 6) + ' ' + (LOW.y + 130) + ' Z'} fill=\"#be123c\" stroke=\"#9f1239\" strokeWidth=\"2\" />\n                {Array.from({ length: 5 }, (_, k) => <line key={k} x1={LOW.x + 40 + k * 55} y1={LOW.y + 24} x2={LOW.x + 40 + k * 55} y2={LOW.y + 128} stroke=\"#fda4af\" strokeWidth=\"3\" opacity=\"0.5\" />)}\n                {basketEggs.length ? <ellipse cx={LOW.x + 262} cy={LOW.y + 112} rx=\"16\" ry=\"21\" fill=\"#fef3c7\" stroke=\"#d6b97a\" strokeWidth=\"2\" /> : null}\n                <rect x={LOW.x + 110} y={LOW.y + 50} width=\"80\" height=\"56\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n                <text x={LOW.x + 150} y={LOW.y + 80} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"34\" fontWeight=\"800\" fill=\"#0f172a\">{arriving}</text>\n              </g>\n            ) : null}\n          </g>\n        ) : (\n          <g>\n            <rect id=\"order-slip\" x={LOW.x + 70} y={LOW.y} width=\"160\" height={LOW.h} rx=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n            <text x={LOW.x + 150} y={LOW.y + 30} textAnchor=\"middle\" fontSize=\"16\" fill=\"#475569\">ORDER</text>\n            <text x={LOW.x + 150} y={LOW.y + 84} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"56\" fontWeight=\"800\" fill=\"#0f172a\">{order}</text>\n            <text x={PLATE.x} y=\"210\" fontSize=\"16\" fill=\"#cbd5e1\">order plate</text>\n            <rect id=\"plate\" x={PLATE.x} y={PLATE.y} width={PLATE.w} height={PLATE.h} rx=\"40\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n          </g>\n        )}\n\n        {otherEggs.map(drawEgg)}\n        {dragged ? drawEgg(dragged) : null}\n      </svg>\n\n      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, marginTop: 10, opacity: canType ? 1 : 0.35, pointerEvents: canType ? 'auto' : 'none' }}>\n        <div>\n          <div style={{ color: '#94a3b8', fontSize: 15, marginBottom: 4, textAlign: 'center' }}>{mode === 'add' ? 'eggs now' : 'eggs left'}</div>\n          <div id=\"typed\" style={{ width: 90, height: 52, borderRadius: 12, border: '2px solid #475569', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 32, fontWeight: 800, color: '#e2e8f0' }}>{typed}</div>\n        </div>\n        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 50px)', gap: 5 }}>\n          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d) => (\n            <button key={d} id={'key-' + d} type=\"button\" style={keyStyle} onClick={() => pressDigit(String(d))}>{d}</button>\n          ))}\n          <button id=\"key-erase\" type=\"button\" style={{ ...keyStyle, gridColumn: 'span 2', width: 105, fontSize: 16 }} onClick={erase}>Erase</button>\n        </div>\n      </div>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "mode": "add",
+    "box": 8,
+    "add": 3
+   },
+   "ask": "New eggs came in. Fill the box first, then the tray. Type how many eggs now.",
+   "goal": "The box holds 10, the tray holds 1, the basket is empty and 11 is typed. Two empty cups are in view.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#egg-n0",
+     "to": "#box"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n1",
+     "to": "#box"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n2",
+     "to": "#tray",
+     "shot": "packed"
+    },
+    {
+     "do": "click",
+     "target": "#key-1"
+    },
+    {
+     "do": "click",
+     "target": "#key-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#egg-n0",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n1",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n2",
+     "to": "#tray"
+    },
+    {
+     "do": "click",
+     "target": "#key-1"
+    },
+    {
+     "do": "click",
+     "target": "#key-1"
+    }
+   ],
+   "scene": {
+    "eggsInBoxOfTen": 8,
+    "emptyCupsInBox": 2,
+    "eggsOnLooseTray": 0,
+    "newEggsInBasket": 3,
+    "numberTyped": ""
+   },
+   "proofScene": {
+    "eggsInBoxOfTen": 10,
+    "emptyCupsInBox": 0,
+    "eggsOnLooseTray": 1,
+    "newEggsInBasket": 0,
+    "numberTyped": "11"
+   },
+   "missScene": {
+    "eggsInBoxOfTen": 8,
+    "emptyCupsInBox": 2,
+    "eggsOnLooseTray": 3,
+    "newEggsInBasket": 0,
+    "numberTyped": "11"
+   },
+   "spoken": {
+    "answer": 11,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "filled the box and forgot the eggs left over"
+     },
+     {
+      "says": 13,
+      "because": "counted the box as ten and added every new egg"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.6,
+    "reasons": [
+     "5 actions to build the answer +0.6"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "add",
+    "box": 9,
+    "add": 6
+   },
+   "ask": "More eggs came in. Fill the box first, then the tray. Type how many eggs now.",
+   "goal": "The box holds 10, the tray holds 5 and 15 is typed: the 6 splits into 1 and 5.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#egg-n0",
+     "to": "#box"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n1",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n2",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n3",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n4",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n5",
+     "to": "#tray",
+     "shot": "packed"
+    },
+    {
+     "do": "click",
+     "target": "#key-1"
+    },
+    {
+     "do": "click",
+     "target": "#key-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#egg-n0",
+     "to": "#box"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n1",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n2",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n3",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n4",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n5",
+     "to": "#tray"
+    },
+    {
+     "do": "click",
+     "target": "#key-1"
+    },
+    {
+     "do": "click",
+     "target": "#key-0"
+    }
+   ],
+   "scene": {
+    "eggsInBoxOfTen": 9,
+    "emptyCupsInBox": 1,
+    "eggsOnLooseTray": 0,
+    "newEggsInBasket": 6,
+    "numberTyped": ""
+   },
+   "proofScene": {
+    "eggsInBoxOfTen": 10,
+    "emptyCupsInBox": 0,
+    "eggsOnLooseTray": 5,
+    "newEggsInBasket": 0,
+    "numberTyped": "15"
+   },
+   "missScene": {
+    "eggsInBoxOfTen": 10,
+    "emptyCupsInBox": 0,
+    "eggsOnLooseTray": 5,
+    "newEggsInBasket": 0,
+    "numberTyped": "10"
+   },
+   "spoken": {
+    "answer": 15,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "filled the box and forgot the eggs left over"
+     },
+     {
+      "says": 16,
+      "because": "counted the box as ten and added every new egg"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.9,
+    "reasons": [
+     "8 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "add",
+    "box": 6,
+    "add": 8
+   },
+   "ask": "A big basket came in. Fill the box first, then the tray. Type how many eggs now.",
+   "goal": "The box holds 10, the tray holds 4 and 14 is typed: the bigger number arrives second and splits into 4 and 4.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#egg-n0",
+     "to": "#box"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n1",
+     "to": "#box"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n2",
+     "to": "#box"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n3",
+     "to": "#box"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n4",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n5",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n6",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n7",
+     "to": "#tray",
+     "shot": "packed"
+    },
+    {
+     "do": "click",
+     "target": "#key-1"
+    },
+    {
+     "do": "click",
+     "target": "#key-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#egg-n0",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n1",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n2",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n3",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n4",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n5",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n6",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-n7",
+     "to": "#tray"
+    },
+    {
+     "do": "click",
+     "target": "#key-1"
+    },
+    {
+     "do": "click",
+     "target": "#key-4"
+    }
+   ],
+   "scene": {
+    "eggsInBoxOfTen": 6,
+    "emptyCupsInBox": 4,
+    "eggsOnLooseTray": 0,
+    "newEggsInBasket": 8,
+    "numberTyped": ""
+   },
+   "proofScene": {
+    "eggsInBoxOfTen": 10,
+    "emptyCupsInBox": 0,
+    "eggsOnLooseTray": 4,
+    "newEggsInBasket": 0,
+    "numberTyped": "14"
+   },
+   "missScene": {
+    "eggsInBoxOfTen": 6,
+    "emptyCupsInBox": 4,
+    "eggsOnLooseTray": 8,
+    "newEggsInBasket": 0,
+    "numberTyped": "14"
+   },
+   "spoken": {
+    "answer": 14,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "filled the box and forgot the eggs left over"
+     },
+     {
+      "says": 18,
+      "because": "counted the box as ten and added every new egg"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.5,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "10 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "take",
+    "box": 10,
+    "loose": 4,
+    "order": 6
+   },
+   "ask": "Fill the order: loose eggs first, then from the box. Type how many are left.",
+   "goal": "The plate holds 6: all 4 loose eggs and 2 from the box. 8 is typed.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#egg-l0",
+     "to": "#plate"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-l1",
+     "to": "#plate"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-l2",
+     "to": "#plate"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-l3",
+     "to": "#plate"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-b0",
+     "to": "#plate"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-b1",
+     "to": "#plate",
+     "shot": "packed"
+    },
+    {
+     "do": "click",
+     "target": "#key-8"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#egg-b0",
+     "to": "#plate"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-b1",
+     "to": "#plate"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-b2",
+     "to": "#plate"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-b3",
+     "to": "#plate"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-b4",
+     "to": "#plate"
+    },
+    {
+     "do": "drag",
+     "target": "#egg-b5",
+     "to": "#plate"
+    },
+    {
+     "do": "click",
+     "target": "#key-8"
+    }
+   ],
+   "scene": {
+    "eggsInBoxOfTen": 10,
+    "emptyCupsInBox": 0,
+    "eggsOnLooseTray": 4,
+    "orderSlipAsksFor": 6,
+    "eggsOnOrderPlate": 0,
+    "numberTyped": ""
+   },
+   "proofScene": {
+    "eggsInBoxOfTen": 8,
+    "emptyCupsInBox": 2,
+    "eggsOnLooseTray": 0,
+    "orderSlipAsksFor": 6,
+    "eggsOnOrderPlate": 6,
+    "numberTyped": "8"
+   },
+   "missScene": {
+    "eggsInBoxOfTen": 4,
+    "emptyCupsInBox": 6,
+    "eggsOnLooseTray": 4,
+    "orderSlipAsksFor": 6,
+    "eggsOnOrderPlate": 6,
+    "numberTyped": "8"
+   },
+   "spoken": {
+    "answer": 8,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "took the loose eggs and forgot the rest of the order"
+     },
+     {
+      "says": 6,
+      "because": "said how many were taken, not how many are left"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.2,
+    "reasons": [
+     "the task runs backwards or is newly arranged +1.3",
+     "7 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "add",
+    "box": 7,
+    "add": 5,
+    "covered": true
+   },
+   "ask": "The tag says how many eggs are under the cloth. Fill the box first. Type how many now.",
+   "goal": "The box holds 10, the tray holds 2 and 12 is typed. The new eggs are hidden; only the tag shows 5.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cloth",
+     "to": "#box"
+    },
+    {
+     "do": "drag",
+     "target": "#cloth",
+     "to": "#box"
+    },
+    {
+     "do": "drag",
+     "target": "#cloth",
+     "to": "#box"
+    },
+    {
+     "do": "drag",
+     "target": "#cloth",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#cloth",
+     "to": "#tray",
+     "shot": "packed"
+    },
+    {
+     "do": "click",
+     "target": "#key-1"
+    },
+    {
+     "do": "click",
+     "target": "#key-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cloth",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#cloth",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#cloth",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#cloth",
+     "to": "#tray"
+    },
+    {
+     "do": "drag",
+     "target": "#cloth",
+     "to": "#tray"
+    },
+    {
+     "do": "click",
+     "target": "#key-1"
+    },
+    {
+     "do": "click",
+     "target": "#key-2"
+    }
+   ],
+   "scene": {
+    "eggsInBoxOfTen": 7,
+    "emptyCupsInBox": 3,
+    "eggsOnLooseTray": 0,
+    "basketIsUnderACloth": true,
+    "tagOnBasketSays": 5,
+    "eggsStillUnderCloth": 5,
+    "numberTyped": ""
+   },
+   "proofScene": {
+    "eggsInBoxOfTen": 10,
+    "emptyCupsInBox": 0,
+    "eggsOnLooseTray": 2,
+    "basketIsUnderACloth": true,
+    "tagOnBasketSays": 5,
+    "eggsStillUnderCloth": 0,
+    "numberTyped": "12"
+   },
+   "missScene": {
+    "eggsInBoxOfTen": 7,
+    "emptyCupsInBox": 3,
+    "eggsOnLooseTray": 5,
+    "basketIsUnderACloth": true,
+    "tagOnBasketSays": 5,
+    "eggsStillUnderCloth": 0,
+    "numberTyped": "12"
+   },
+   "spoken": {
+    "answer": 12,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "filled the box and forgot the eggs left over"
+     },
+     {
+      "says": 15,
+      "because": "counted the box as ten and added every new egg"
+     }
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.7,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "7 actions to build the answer +0.9"
+    ]
+   }
+  }
+ ]
+}

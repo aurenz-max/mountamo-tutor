@@ -1,0 +1,363 @@
+{
+ "id": "station-clocks",
+ "title": "Station Clocks",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "measure"
+  ],
+  "mechanism": "one time on a hand and a digital clock",
+  "summary": "The learner sets a station wall clock to match the departures board and types the board time for a wall clock, for hours and half hours, where at half past the short hand sits halfway between two numbers."
+ },
+ "request": {
+  "topic": "Telling time to the hour and half hour",
+  "grade": "grade 1",
+  "objective": "Tell and write time in hours and half hours using analog and digital clocks."
+ },
+ "source": "function Display({ params, lumina }) {\n  // 'set': the board shows the time; set the wall clock's hands. 'type': the wall clock shows the time; type it on the board.\n  const mode = params?.mode ?? 'set';\n  const h = params?.hour ?? 3;\n  const m = params?.minute ?? 0;\n  const start = params?.start ?? { hour: 10, minute: 10 };\n\n  const C = { x: 478, y: 214 }, R = 160;\n  const wantHourIdx = (h % 12) * 2 + (m >= 30 ? 1 : 0);\n  const [minIdx, setMinIdx] = useState(Math.round(start.minute / 5) % 12);\n  const [hourIdx, setHourIdx] = useState(((start.hour % 12) * 2) % 24);\n  const [typed, setTyped] = useState('');\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const word = (n) => (n === 0 ? 12 : n);\n  const shown = (s) => (s.length >= 3 ? s.slice(0, -2) + ':' + s.slice(-2) : s);\n\n  useEffect(() => {\n    const hourWords = (idx) => (idx % 2 === 0 ? 'on ' + word(idx / 2) : 'between ' + word((idx - 1) / 2) + ' and ' + word(((idx + 1) / 2) % 12));\n    if (mode === 'set') {\n      lumina.goal(minIdx === m / 5 && hourIdx === wantHourIdx);\n      lumina.scene({ departuresBoardShows: h + ':' + String(m).padStart(2, '0'), wallClockLongHandPointsAt: word(minIdx), wallClockShortHandIs: hourWords(hourIdx) });\n    } else {\n      lumina.goal(typed === String(h) + String(m).padStart(2, '0'));\n      lumina.scene({ wallClockLongHandPointsAt: word(m / 5), wallClockShortHandIs: hourWords(wantHourIdx), departuresBoardTyped: shown(typed) || 'blank' });\n    }\n  }, [minIdx, hourIdx, typed]);\n\n  useEffect(() => {\n    if (mode === 'type') {\n      const said = m === 0 ? h + \" o'clock\" : 'half past ' + h;\n      const longAsHour = m === 0 ? \"12 o'clock\" : \"6 o'clock\";\n      lumina.answer(said, [{ says: longAsHour, because: 'read the long hand as the hour' }]);\n    }\n  }, []);\n\n  const angleOf = (p) => { let a = Math.atan2(p.x - C.x, -(p.y - C.y)); if (a < 0) a += 2 * Math.PI; return a; };\n  const grab = (which, e) => {\n    e.stopPropagation();\n    e.currentTarget.setPointerCapture(e.pointerId);\n    setDrag({ which, a: angleOf(svgPoint(svgRef.current, e)) });\n  };\n  const move = (e) => { if (drag) setDrag({ ...drag, a: angleOf(svgPoint(svgRef.current, e)) }); };\n  const drop = (e) => {\n    if (!drag) return;\n    const a = angleOf(svgPoint(svgRef.current, e));\n    if (drag.which === 'min') setMinIdx(Math.round(a / (Math.PI / 6)) % 12);\n    else setHourIdx(Math.round(a / (Math.PI / 12)) % 24);\n    setDrag(null);\n  };\n\n  const minA = mode === 'set' ? (drag && drag.which === 'min' ? drag.a : (minIdx * Math.PI) / 6) : ((m / 5) * Math.PI) / 6;\n  const hourA = mode === 'set' ? (drag && drag.which === 'hour' ? drag.a : (hourIdx * Math.PI) / 12) : (wantHourIdx * Math.PI) / 12;\n  const tip = (a, r) => ({ x: C.x + r * Math.sin(a), y: C.y - r * Math.cos(a) });\n\n  const hand = (which, a, len, width, color) => {\n    const t = tip(a, len);\n    const can = mode === 'set';\n    return (\n      <g id={'hand-' + which} onPointerDown={can ? (e) => grab(which, e) : undefined} onPointerUp={can ? (e) => { e.stopPropagation(); drop(e); } : undefined} style={{ cursor: can ? 'grab' : 'default', touchAction: 'none' }}>\n        <line x1={C.x} y1={C.y} x2={t.x} y2={t.y} stroke=\"transparent\" strokeWidth=\"30\" strokeLinecap=\"round\" />\n        <line x1={C.x} y1={C.y} x2={t.x} y2={t.y} stroke={color} strokeWidth={width} strokeLinecap=\"round\" />\n        {can ? <circle cx={t.x} cy={t.y} r=\"22\" fill=\"transparent\" /> : null}\n      </g>\n    );\n  };\n\n  const keyStyle = { fill: '#1e293b', stroke: '#475569' };\n  const press = (d) => setTyped((s) => (s.length < 4 ? s + d : s));\n\n  const boardText = mode === 'set' ? h + ':' + String(m).padStart(2, '0') : shown(typed);\n\n  return (\n    <Panel title=\"Station Clocks\" caption={mode === 'set' ? 'Drag the tip of a hand to turn it.' : 'Tap the keys to put the time on the board. Erase takes back a digit.'}>\n      <svg ref={svgRef} viewBox=\"0 0 680 400\" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"400\" fill=\"#0f172a\" />\n\n        <g id=\"board\">\n          <rect x=\"24\" y=\"24\" width=\"240\" height=\"132\" rx=\"12\" fill=\"#111827\" stroke=\"#475569\" strokeWidth=\"2\" />\n          <text x=\"44\" y=\"52\" fontSize=\"15\" fill=\"#cbd5e1\">🚆 next train</text>\n          <rect x=\"44\" y=\"64\" width=\"200\" height=\"76\" rx=\"8\" fill={mode === 'type' ? 'none' : '#000'} stroke={mode === 'type' ? '#475569' : 'none'} strokeWidth=\"2\" strokeDasharray={mode === 'type' ? '6 5' : undefined} />\n          <text x=\"144\" y=\"104\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"50\" fontWeight=\"800\" fill=\"#fbbf24\" fontFamily=\"monospace\">{boardText}</text>\n        </g>\n\n        {mode === 'type' ? (\n          <g>\n            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d, i) => (\n              <g key={d} id={'key-' + d} onClick={() => press(String(d))} style={{ cursor: 'pointer' }}>\n                <rect x={24 + (i % 4) * 61} y={180 + Math.floor(i / 4) * 62} width=\"54\" height=\"54\" rx=\"10\" {...keyStyle} strokeWidth=\"1.5\" />\n                <text x={51 + (i % 4) * 61} y={208 + Math.floor(i / 4) * 62} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"24\" fontWeight=\"700\" fill=\"#e2e8f0\">{d}</text>\n              </g>\n            ))}\n            <g id=\"key-erase\" onClick={() => setTyped((s) => s.slice(0, -1))} style={{ cursor: 'pointer' }}>\n              <rect x=\"146\" y=\"304\" width=\"115\" height=\"54\" rx=\"10\" {...keyStyle} strokeWidth=\"1.5\" />\n              <text x=\"203\" y=\"332\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"18\" fill=\"#e2e8f0\">Erase</text>\n            </g>\n          </g>\n        ) : null}\n\n        <g id=\"wall-clock\">\n          <circle cx={C.x} cy={C.y + 6} r={R + 8} fill=\"#020617\" opacity=\"0.6\" />\n          <circle cx={C.x} cy={C.y} r={R + 8} fill=\"#78350f\" />\n          <circle cx={C.x} cy={C.y} r={R} fill=\"#f8fafc\" stroke=\"#d6d3d1\" strokeWidth=\"2\" />\n          {Array.from({ length: 60 }, (_, k) => {\n            const a = (k * Math.PI) / 30, big = k % 5 === 0;\n            const p1 = tip(a, R - 4), p2 = tip(a, R - (big ? 18 : 9));\n            return <line key={k} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke=\"#334155\" strokeWidth={big ? 3 : 1.2} />;\n          })}\n          {Array.from({ length: 12 }, (_, k) => { const p = tip(((k + 1) * Math.PI) / 6, R - 38); return <text key={k} x={p.x} y={p.y + 1} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"24\" fontWeight=\"700\" fill=\"#0f172a\">{k + 1}</text>; })}\n        </g>\n        {Array.from({ length: 12 }, (_, k) => { const p = tip((k * Math.PI) / 6, R * 0.68); return <circle key={'m' + k} id={'min-spot-' + k} cx={p.x} cy={p.y} r=\"2\" fill=\"transparent\" pointerEvents=\"none\" />; })}\n        {Array.from({ length: 24 }, (_, k) => { const p = tip((k * Math.PI) / 12, R * 0.5); return <circle key={'h' + k} id={'hour-spot-' + k} cx={p.x} cy={p.y} r=\"2\" fill=\"transparent\" pointerEvents=\"none\" />; })}\n        {hand('hour', hourA, R * 0.5, 10, '#1e293b')}\n        {hand('min', minA, R * 0.68, 5, '#0891b2')}\n        <circle cx={C.x} cy={C.y} r=\"9\" fill=\"#1e293b\" />\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "mode": "set",
+    "hour": 3,
+    "minute": 0
+   },
+   "ask": "The next train leaves at the time on the board. Set the wall clock to the same time.",
+   "goal": "Long hand on 12, short hand on 3.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#hand-min",
+     "to": "#min-spot-0"
+    },
+    {
+     "do": "drag",
+     "target": "#hand-hour",
+     "to": "#hour-spot-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#hand-min",
+     "to": "#min-spot-3"
+    },
+    {
+     "do": "drag",
+     "target": "#hand-hour",
+     "to": "#hour-spot-0"
+    }
+   ],
+   "scene": {
+    "departuresBoardShows": "3:00",
+    "wallClockLongHandPointsAt": 2,
+    "wallClockShortHandIs": "on 10"
+   },
+   "proofScene": {
+    "departuresBoardShows": "3:00",
+    "wallClockLongHandPointsAt": 12,
+    "wallClockShortHandIs": "on 3"
+   },
+   "missScene": {
+    "departuresBoardShows": "3:00",
+    "wallClockLongHandPointsAt": 3,
+    "wallClockShortHandIs": "on 12"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.15,
+    "reasons": [
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "type",
+    "hour": 8,
+    "minute": 0
+   },
+   "ask": "The board is blank. Put the wall clock time on the board.",
+   "goal": "8:00 typed. The wall clock shows 8 o'clock.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#key-8"
+    },
+    {
+     "do": "click",
+     "target": "#key-0"
+    },
+    {
+     "do": "click",
+     "target": "#key-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#key-1"
+    },
+    {
+     "do": "click",
+     "target": "#key-2"
+    },
+    {
+     "do": "click",
+     "target": "#key-0"
+    },
+    {
+     "do": "click",
+     "target": "#key-8"
+    }
+   ],
+   "scene": {
+    "wallClockLongHandPointsAt": 12,
+    "wallClockShortHandIs": "on 8",
+    "departuresBoardTyped": "blank"
+   },
+   "proofScene": {
+    "wallClockLongHandPointsAt": 12,
+    "wallClockShortHandIs": "on 8",
+    "departuresBoardTyped": "8:00"
+   },
+   "missScene": {
+    "wallClockLongHandPointsAt": 12,
+    "wallClockShortHandIs": "on 8",
+    "departuresBoardTyped": "12:08"
+   },
+   "spoken": {
+    "answer": "8 o'clock",
+    "misrules": [
+     {
+      "says": "12 o'clock",
+      "because": "read the long hand as the hour"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.6,
+    "reasons": [
+     "the task runs backwards or is newly arranged +1.3",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "set",
+    "hour": 7,
+    "minute": 30
+   },
+   "ask": "The next train leaves at this half hour. Set the wall clock to match the board.",
+   "goal": "Long hand on 6, short hand halfway between 7 and 8.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#hand-min",
+     "to": "#min-spot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#hand-hour",
+     "to": "#hour-spot-15"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#hand-min",
+     "to": "#min-spot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#hand-hour",
+     "to": "#hour-spot-14"
+    }
+   ],
+   "scene": {
+    "departuresBoardShows": "7:30",
+    "wallClockLongHandPointsAt": 2,
+    "wallClockShortHandIs": "on 10"
+   },
+   "proofScene": {
+    "departuresBoardShows": "7:30",
+    "wallClockLongHandPointsAt": 6,
+    "wallClockShortHandIs": "between 7 and 8"
+   },
+   "missScene": {
+    "departuresBoardShows": "7:30",
+    "wallClockLongHandPointsAt": 6,
+    "wallClockShortHandIs": "on 7"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.75,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "type",
+    "hour": 11,
+    "minute": 30
+   },
+   "ask": "Put the time on the wall clock onto the board.",
+   "goal": "11:30 typed. The wall clock shows half past 11.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#key-1"
+    },
+    {
+     "do": "click",
+     "target": "#key-1"
+    },
+    {
+     "do": "click",
+     "target": "#key-3"
+    },
+    {
+     "do": "click",
+     "target": "#key-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#key-6"
+    },
+    {
+     "do": "click",
+     "target": "#key-1"
+    },
+    {
+     "do": "click",
+     "target": "#key-1"
+    }
+   ],
+   "scene": {
+    "wallClockLongHandPointsAt": 6,
+    "wallClockShortHandIs": "between 11 and 12",
+    "departuresBoardTyped": "blank"
+   },
+   "proofScene": {
+    "wallClockLongHandPointsAt": 6,
+    "wallClockShortHandIs": "between 11 and 12",
+    "departuresBoardTyped": "11:30"
+   },
+   "missScene": {
+    "wallClockLongHandPointsAt": 6,
+    "wallClockShortHandIs": "between 11 and 12",
+    "departuresBoardTyped": "6:11"
+   },
+   "spoken": {
+    "answer": "half past 11",
+    "misrules": [
+     {
+      "says": "6 o'clock",
+      "because": "read the long hand as the hour"
+     }
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.95,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the task runs backwards or is newly arranged +1.3",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "set",
+    "hour": 12,
+    "minute": 30,
+    "start": {
+     "hour": 1,
+     "minute": 0
+    }
+   },
+   "ask": "The last train leaves at the time on the board. Set the wall clock.",
+   "goal": "Long hand on 6, short hand halfway between 12 and 1. The clock starts at 1 o'clock.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#hand-min",
+     "to": "#min-spot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#hand-hour",
+     "to": "#hour-spot-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#hand-min",
+     "to": "#min-spot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#hand-hour",
+     "to": "#hour-spot-2"
+    }
+   ],
+   "scene": {
+    "departuresBoardShows": "12:30",
+    "wallClockLongHandPointsAt": 12,
+    "wallClockShortHandIs": "on 1"
+   },
+   "proofScene": {
+    "departuresBoardShows": "12:30",
+    "wallClockLongHandPointsAt": 6,
+    "wallClockShortHandIs": "between 12 and 1"
+   },
+   "missScene": {
+    "departuresBoardShows": "12:30",
+    "wallClockLongHandPointsAt": 6,
+    "wallClockShortHandIs": "on 1"
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.35,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  }
+ ]
+}

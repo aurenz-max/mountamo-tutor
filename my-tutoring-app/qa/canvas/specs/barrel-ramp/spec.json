@@ -1,0 +1,227 @@
+{
+  "id": "barrel-ramp",
+  "title": "Barrel Ramp",
+  "request": {
+    "topic": "Simple machines: ramps",
+    "grade": "grade 1",
+    "objective": "A ramp lets a weak push raise a heavy thing: a longer, gentler ramp needs less push than a short, steep one."
+  },
+  "program": "program.tsx",
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "a gentler ramp needs less push",
+    "summary": "The learner drags the foot of a plank to build a ramp up onto a truck that a worker's push can climb: a longer, gentler ramp for a weaker worker or a heavier barrel, and lowering the truck bed when a wall leaves too little ground. Roll tests the push."
+  },
+  "polish": [
+    "Written by Claude Code from hopper entry barrel-ramp (12-08). Push strength is a drawn arrow (long or short) and the barrel is tagged HEAVY; no numbers. Roll animates the barrel reaching the bed or rolling back from part way, but the goal is the ramp's steepness against what the push allows, so Check needs no Roll. The hopper's two-ramp problem became the heavy barrel, and its 'pick the lower truck' became a truck bed that lowers.",
+    "Sweep 12-08: worker figure mirrored to face the barrel; problem 4 proof checks the build without Roll (age-moves counted the optional test as a third kind of move).",
+    "Blind round 1 (12-08): the barrel waits on the plank above its foot and the worker stands behind it on the plank or the ground, so a failed roll no longer drops the worker below the ground and nothing overlaps the wall; on the bed the worker stands behind the barrel; the push arrow rides above the barrel; the bed's lower/raise control is a 44px round button; problem 1 starts at run 40."
+  ],
+  "problems": [
+    {
+      "params": {
+        "worker": "strong",
+        "barrel": "light",
+        "heights": [
+          60
+        ],
+        "start": 40
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Make a ramp so the worker can push the barrel onto the truck.",
+      "goal": "Any ramp at least as long as the bed is high (rise over run 1 or less).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#foot",
+          "dx": -80,
+          "dy": 0
+        },
+        {
+          "do": "click",
+          "target": "#roll"
+        },
+        {
+          "do": "wait",
+          "ms": 2000,
+          "shot": "roll"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#foot",
+          "dx": -10,
+          "dy": 0
+        },
+        {
+          "do": "click",
+          "target": "#roll"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ],
+      "missIdea": "keeps the ramp short and steep because a short path looks easier"
+    },
+    {
+      "params": {
+        "worker": "weak",
+        "barrel": "light",
+        "heights": [
+          90
+        ],
+        "start": 60
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "This worker's push is weaker. Make a ramp the barrel can go up.",
+      "goal": "A ramp at least twice as long as the bed is high.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#foot",
+          "dx": -140,
+          "dy": 0
+        },
+        {
+          "do": "click",
+          "target": "#roll"
+        },
+        {
+          "do": "wait",
+          "ms": 2000,
+          "shot": "roll"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#foot",
+          "dx": -60,
+          "dy": 0
+        },
+        {
+          "do": "click",
+          "target": "#roll"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ],
+      "missIdea": "lengthens the ramp only a little, as much as the strong worker needed"
+    },
+    {
+      "params": {
+        "worker": "weak",
+        "barrel": "heavy",
+        "heights": [
+          60
+        ],
+        "start": 120
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Now the barrel is heavy. Make a ramp the worker can push it up.",
+      "goal": "A ramp at least four times as long as the bed is high.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#foot",
+          "dx": -140,
+          "dy": 0
+        },
+        {
+          "do": "click",
+          "target": "#roll"
+        },
+        {
+          "do": "wait",
+          "ms": 2000,
+          "shot": "roll"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#foot",
+          "dx": -40,
+          "dy": 0
+        },
+        {
+          "do": "click",
+          "target": "#roll"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ],
+      "missIdea": "makes the ramp a light barrel would need and expects the heavy one to go up too"
+    },
+    {
+      "params": {
+        "worker": "weak",
+        "barrel": "light",
+        "heights": [
+          100,
+          50
+        ],
+        "start": 80,
+        "wall": 296
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "The wall leaves only a little ground. Get the barrel onto the truck.",
+      "goal": "Lower the truck bed, then a ramp at least twice as long as the low bed is high.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#truck"
+        },
+        {
+          "do": "drag",
+          "target": "#foot",
+          "dx": -40,
+          "dy": 0,
+          "shot": "ramp"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#foot",
+          "dx": -80,
+          "dy": 0
+        },
+        {
+          "do": "click",
+          "target": "#roll"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ],
+      "missIdea": "stretches the ramp to the wall on the high bed, which is still too steep"
+    }
+  ]
+}

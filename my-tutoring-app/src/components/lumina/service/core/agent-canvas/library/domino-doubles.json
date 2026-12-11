@@ -1,0 +1,657 @@
+{
+ "id": "domino-doubles",
+ "title": "Domino Doubles",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "place"
+  ],
+  "mechanism": "related facts step by one",
+  "summary": "The learner changes dominoes one pip at a time and slides each total tag along a number strip, so a column of plus-one facts or a double and its near double show their totals one place apart, and builds the double a near-double fact comes from."
+ },
+ "request": {
+  "topic": "Patterns in addition facts: plus one, doubles, doubles plus one",
+  "grade": "grade 1",
+  "objective": "Find the next fact in a column of related facts from the one before: one more pip makes the total one more, and a near double is one more or one less than a double."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Each row: a domino (a, b pips), its tag on a number strip.\n  // tag: a number to start on, or null (tag waits in its slot). fixed: the tag cannot move.\n  // edit: the halves take taps. digits: the domino shows numerals, not pips.\n  // want: a number (the domino must total it) or 'double' (a double one pip away from row `of`).\n  const rows = params?.rows ?? [\n    { a: 5, b: 1, tag: 6, fixed: true },\n    { a: 6, b: 1, tag: 7, fixed: true },\n    { a: 7, b: 1, tag: null },\n  ];\n  const lo = params?.from ?? 5, hi = params?.to ?? 11;\n\n  const [pips, setPips] = useState(() => rows.map((r) => [r.a, r.b]));\n  const [tags, setTags] = useState(() => rows.map((r) => r.tag ?? null));\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const total = (i) => pips[i][0] + pips[i][1];\n  const wantOk = (r, i) => {\n    if (r.want === undefined) return true;\n    if (r.want === 'double') return pips[i][0] === pips[i][1] && Math.abs(total(i) - total(r.of)) === 1;\n    return total(i) === r.want && (!r.edit || pips[i][0] !== pips[i][1]);\n  };\n\n  useEffect(() => {\n    lumina.goal(rows.every((r, i) => tags[i] === total(i) && wantOk(r, i)));\n    lumina.scene({\n      dominoes: rows.map((r, i) => ({\n        row: i + 1,\n        halves: r.digits ? 'numerals ' + pips[i][0] + ' and ' + pips[i][1] : pips[i][0] + ' pips and ' + pips[i][1] + ' pips',\n        tagOn: tags[i] === null ? 'not placed' : tags[i],\n        tagCanMove: !r.fixed,\n      })),\n    });\n  }, [pips, tags]);\n\n  useEffect(() => {\n    const t = rows.findIndex((r) => r.say);\n    if (t >= 0) {\n      const v = typeof rows[t].want === 'number' ? rows[t].want : rows[t].a + rows[t].b, d = Math.min(rows[t].a, rows[t].b);\n      lumina.answer(v, [\n        { says: 2 * d, because: 'stopped at the double' },\n        { says: v + 1, because: 'moved two places for one more pip' },\n      ].filter((m) => m.says !== v));\n    }\n  }, []);\n\n  const ROW_H = rows.some((r) => r.edit) ? 122 : 92, TOP = 20;\n  const rowY = (i) => TOP + i * ROW_H;\n  const STRIP_X = 250, STRIP_W = 410;\n  const n = hi - lo + 1, cw = STRIP_W / n;\n  const cellX = (v) => STRIP_X + (v - lo) * cw;\n\n  const grab = (i, e) => {\n    if (rows[i].fixed) return;\n    e.stopPropagation();\n    e.currentTarget.setPointerCapture(e.pointerId);\n    const p = svgPoint(svgRef.current, e);\n    setDrag({ i, x: p.x, y: p.y });\n  };\n  const move = (e) => { if (drag) { const p = svgPoint(svgRef.current, e); setDrag({ ...drag, x: p.x, y: p.y }); } };\n  const drop = (e) => {\n    if (!drag) return;\n    const p = svgPoint(svgRef.current, e);\n    const i = drag.i;\n    setDrag(null);\n    const y0 = rowY(i);\n    let v = null;\n    if (p.x >= STRIP_X && p.x < STRIP_X + STRIP_W && p.y > y0 - 10 && p.y < y0 + 80) v = lo + Math.floor((p.x - STRIP_X) / cw);\n    setTags((t) => t.map((x, k) => (k === i ? v : x)));\n  };\n\n  const PIP = [[], [[1, 1]], [[0, 0], [2, 2]], [[0, 0], [1, 1], [2, 2]], [[0, 0], [2, 0], [0, 2], [2, 2]], [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]],\n    [[0, 0], [2, 0], [0, 1], [2, 1], [0, 2], [2, 2]], [[0, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [2, 2]],\n    [[0, 0], [1, 0], [2, 0], [0, 1], [2, 1], [0, 2], [1, 2], [2, 2]], [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [1, 2], [2, 2]]];\n\n  const half = (i, k) => {\n    const r = rows[i], x = 24 + k * 78, y = rowY(i) + 4, c = pips[i][k];\n    return (\n      <g key={k}>\n        <g id={'half-' + i + '-' + k} onClick={r.edit ? () => setPips((p) => p.map((v, j) => (j === i ? v.map((q, h) => (h === k && q < 9 ? q + 1 : q)) : v))) : undefined} style={{ cursor: r.edit ? 'pointer' : 'default' }}>\n          <rect x={x} y={y} width=\"76\" height=\"66\" rx=\"8\" fill=\"#f8fafc\" stroke={r.edit ? '#64748b' : '#cbd5e1'} strokeWidth=\"2\" />\n          {r.digits\n            ? <text x={x + 38} y={y + 35} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"34\" fontWeight=\"800\" fill=\"#0f172a\">{c}</text>\n            : PIP[c].map(([px, py], j) => <circle key={j} cx={x + 16 + px * 22} cy={y + 11 + py * 22} r=\"7\" fill=\"#0f172a\" />)}\n        </g>\n        {r.edit ? (\n          <g id={'less-' + i + '-' + k} onClick={() => setPips((p) => p.map((v, j) => (j === i ? v.map((q, h) => (h === k && q > 0 ? q - 1 : q)) : v)))} style={{ cursor: c > 0 ? 'pointer' : 'default', opacity: c > 0 ? 1 : 0.3 }}>\n            <rect x={x + 16} y={y + 68} width=\"44\" height=\"44\" rx=\"8\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"1.5\" />\n            <text x={x + 38} y={y + 90} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"22\" fontWeight=\"800\" fill=\"#e2e8f0\">−</text>\n          </g>\n        ) : null}\n      </g>\n    );\n  };\n\n  const tagAt = (i) => {\n    if (drag && drag.i === i) return { x: drag.x, y: drag.y };\n    const y = rowY(i) + 37;\n    if (tags[i] === null) return { x: 215, y };\n    return { x: cellX(tags[i]) + cw / 2, y };\n  };\n\n  return (\n    <Panel title=\"Domino Doubles\" caption=\"Tap a domino half to add a pip, tap its minus to take one off. Drag a tag along its number strip.\">\n      <svg ref={svgRef} viewBox={'0 0 680 ' + (TOP + rows.length * ROW_H + 10)} onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height={TOP + rows.length * ROW_H + 10} fill=\"#0f172a\" />\n        {rows.map((r, i) => (\n          <g key={i}>\n            <rect x=\"20\" y={rowY(i)} width=\"162\" height=\"74\" rx=\"10\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n            {half(i, 0)}{half(i, 1)}\n            <line x1=\"101\" y1={rowY(i) + 8} x2=\"101\" y2={rowY(i) + 66} stroke=\"#0f172a\" strokeWidth=\"3\" />\n            {r.tag === null || r.tag === undefined ? <rect x=\"190\" y={rowY(i) + 15} width=\"50\" height=\"44\" rx=\"8\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" /> : null}\n            {Array.from({ length: n }, (_, k) => (\n              <g key={k} id={'cell-' + i + '-' + (lo + k)}>\n                <rect x={cellX(lo + k) + 2} y={rowY(i) + 12} width={cw - 4} height=\"50\" rx=\"6\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"1.5\" strokeDasharray=\"6 5\" />\n                <text x={cellX(lo + k) + cw / 2} y={rowY(i) + 38} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"18\" fill=\"#94a3b8\">{tags[i] === lo + k && !(drag && drag.i === i) ? '' : lo + k}</text>\n              </g>\n            ))}\n          </g>\n        ))}\n        {rows.map((r, i) => { const t = tagAt(i); return (\n          <g key={'t' + i} id={'tag-' + i} transform={'translate(' + t.x + ',' + t.y + ')'} onPointerDown={(e) => grab(i, e)} onPointerUp={(e) => { e.stopPropagation(); drop(e); }} style={{ cursor: r.fixed ? 'default' : 'grab', touchAction: 'none' }}>\n            <rect x={-Math.max(22, cw / 2 - 4)} y=\"-24\" width={Math.max(44, cw - 8)} height=\"48\" rx=\"8\" fill={r.fixed ? '#cbd5e1' : '#fbbf24'} stroke={r.fixed ? '#94a3b8' : '#a16207'} strokeWidth=\"2\" />\n            <circle cx=\"0\" cy=\"-15\" r=\"3.5\" fill=\"#422006\" />\n            <text y=\"5\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"22\" fontWeight=\"800\" fill=\"#422006\">{tags[i] === null || (drag && drag.i === i) ? '' : tags[i]}</text>\n          </g>); })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "from": 5,
+    "to": 11,
+    "rows": [
+     {
+      "a": 5,
+      "b": 1,
+      "tag": 6,
+      "fixed": true
+     },
+     {
+      "a": 6,
+      "b": 1,
+      "tag": 7,
+      "fixed": true
+     },
+     {
+      "a": 7,
+      "b": 1,
+      "tag": null,
+      "say": true
+     }
+    ]
+   },
+   "ask": "Put the tag of the last domino on its total.",
+   "goal": "The last domino is 7 and 1, and its tag is on 8, one place past the 7 above it.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag-2",
+     "to": "#cell-2-8"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag-2",
+     "to": "#cell-2-9"
+    }
+   ],
+   "scene": {
+    "dominoes": [
+     {
+      "row": 1,
+      "halves": "5 pips and 1 pips",
+      "tagOn": 6,
+      "tagCanMove": false
+     },
+     {
+      "row": 2,
+      "halves": "6 pips and 1 pips",
+      "tagOn": 7,
+      "tagCanMove": false
+     },
+     {
+      "row": 3,
+      "halves": "7 pips and 1 pips",
+      "tagOn": "not placed",
+      "tagCanMove": true
+     }
+    ]
+   },
+   "proofScene": {
+    "dominoes": [
+     {
+      "row": 1,
+      "halves": "5 pips and 1 pips",
+      "tagOn": 6,
+      "tagCanMove": false
+     },
+     {
+      "row": 2,
+      "halves": "6 pips and 1 pips",
+      "tagOn": 7,
+      "tagCanMove": false
+     },
+     {
+      "row": 3,
+      "halves": "7 pips and 1 pips",
+      "tagOn": 8,
+      "tagCanMove": true
+     }
+    ]
+   },
+   "missScene": {
+    "dominoes": [
+     {
+      "row": 1,
+      "halves": "5 pips and 1 pips",
+      "tagOn": 6,
+      "tagCanMove": false
+     },
+     {
+      "row": 2,
+      "halves": "6 pips and 1 pips",
+      "tagOn": 7,
+      "tagCanMove": false
+     },
+     {
+      "row": 3,
+      "halves": "7 pips and 1 pips",
+      "tagOn": 9,
+      "tagCanMove": true
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 8,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "stopped at the double"
+     },
+     {
+      "says": 9,
+      "because": "moved two places for one more pip"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0,
+    "reasons": []
+   }
+  },
+  {
+   "params": {
+    "from": 10,
+    "to": 16,
+    "rows": [
+     {
+      "a": 6,
+      "b": 6,
+      "tag": 12,
+      "fixed": true
+     },
+     {
+      "a": 6,
+      "b": 6,
+      "tag": 12,
+      "edit": true,
+      "want": 13,
+      "say": true
+     }
+    ]
+   },
+   "ask": "Make the second domino 6 and 7. Then move its tag to its total.",
+   "goal": "The second domino holds 6 and 7 pips and its tag is on 13.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#half-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-1",
+     "to": "#cell-1-13"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#half-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-1",
+     "to": "#cell-1-14"
+    }
+   ],
+   "scene": {
+    "dominoes": [
+     {
+      "row": 1,
+      "halves": "6 pips and 6 pips",
+      "tagOn": 12,
+      "tagCanMove": false
+     },
+     {
+      "row": 2,
+      "halves": "6 pips and 6 pips",
+      "tagOn": 12,
+      "tagCanMove": true
+     }
+    ]
+   },
+   "proofScene": {
+    "dominoes": [
+     {
+      "row": 1,
+      "halves": "6 pips and 6 pips",
+      "tagOn": 12,
+      "tagCanMove": false
+     },
+     {
+      "row": 2,
+      "halves": "6 pips and 7 pips",
+      "tagOn": 13,
+      "tagCanMove": true
+     }
+    ]
+   },
+   "missScene": {
+    "dominoes": [
+     {
+      "row": 1,
+      "halves": "6 pips and 6 pips",
+      "tagOn": 12,
+      "tagCanMove": false
+     },
+     {
+      "row": 2,
+      "halves": "6 pips and 7 pips",
+      "tagOn": 14,
+      "tagCanMove": true
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 13,
+    "misrules": [
+     {
+      "says": 12,
+      "because": "stopped at the double"
+     },
+     {
+      "says": 14,
+      "because": "moved two places for one more pip"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.15,
+    "reasons": [
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "from": 12,
+    "to": 18,
+    "rows": [
+     {
+      "a": 7,
+      "b": 8,
+      "tag": null,
+      "edit": true,
+      "want": "double",
+      "of": 1
+     },
+     {
+      "a": 7,
+      "b": 8,
+      "tag": 15,
+      "fixed": true
+     }
+    ]
+   },
+   "ask": "7 and 8 came from a double. Change the top domino into that double and tag its total.",
+   "goal": "The top domino is a double one pip away from 7 and 8 (7 and 7, or 8 and 8) and its tag shows its total.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#less-0-1",
+     "shot": "double"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-0",
+     "to": "#cell-0-14"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag-0",
+     "to": "#cell-0-15"
+    }
+   ],
+   "scene": {
+    "dominoes": [
+     {
+      "row": 1,
+      "halves": "7 pips and 8 pips",
+      "tagOn": "not placed",
+      "tagCanMove": true
+     },
+     {
+      "row": 2,
+      "halves": "7 pips and 8 pips",
+      "tagOn": 15,
+      "tagCanMove": false
+     }
+    ]
+   },
+   "proofScene": {
+    "dominoes": [
+     {
+      "row": 1,
+      "halves": "7 pips and 7 pips",
+      "tagOn": 14,
+      "tagCanMove": true
+     },
+     {
+      "row": 2,
+      "halves": "7 pips and 8 pips",
+      "tagOn": 15,
+      "tagCanMove": false
+     }
+    ]
+   },
+   "missScene": {
+    "dominoes": [
+     {
+      "row": 1,
+      "halves": "7 pips and 8 pips",
+      "tagOn": 15,
+      "tagCanMove": true
+     },
+     {
+      "row": 2,
+      "halves": "7 pips and 8 pips",
+      "tagOn": 15,
+      "tagCanMove": false
+     }
+    ]
+   },
+   "demand": {
+    "support": "partial",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.05,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the task runs backwards or is newly arranged +1.3",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "from": 5,
+    "to": 13,
+    "rows": [
+     {
+      "a": 3,
+      "b": 3,
+      "tag": 6
+     },
+     {
+      "a": 4,
+      "b": 4,
+      "tag": 8
+     },
+     {
+      "a": 5,
+      "b": 5,
+      "tag": 11,
+      "say": true
+     },
+     {
+      "a": 6,
+      "b": 6,
+      "tag": 12
+     }
+    ]
+   },
+   "ask": "One tag in this column of doubles is wrong. Fix it.",
+   "goal": "The 5 and 5 tag moves from 11 to 10; the others stay.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag-2",
+     "to": "#cell-2-10"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag-2",
+     "to": "#cell-2-9"
+    }
+   ],
+   "scene": {
+    "dominoes": [
+     {
+      "row": 1,
+      "halves": "3 pips and 3 pips",
+      "tagOn": 6,
+      "tagCanMove": true
+     },
+     {
+      "row": 2,
+      "halves": "4 pips and 4 pips",
+      "tagOn": 8,
+      "tagCanMove": true
+     },
+     {
+      "row": 3,
+      "halves": "5 pips and 5 pips",
+      "tagOn": 11,
+      "tagCanMove": true
+     },
+     {
+      "row": 4,
+      "halves": "6 pips and 6 pips",
+      "tagOn": 12,
+      "tagCanMove": true
+     }
+    ]
+   },
+   "proofScene": {
+    "dominoes": [
+     {
+      "row": 1,
+      "halves": "3 pips and 3 pips",
+      "tagOn": 6,
+      "tagCanMove": true
+     },
+     {
+      "row": 2,
+      "halves": "4 pips and 4 pips",
+      "tagOn": 8,
+      "tagCanMove": true
+     },
+     {
+      "row": 3,
+      "halves": "5 pips and 5 pips",
+      "tagOn": 10,
+      "tagCanMove": true
+     },
+     {
+      "row": 4,
+      "halves": "6 pips and 6 pips",
+      "tagOn": 12,
+      "tagCanMove": true
+     }
+    ]
+   },
+   "missScene": {
+    "dominoes": [
+     {
+      "row": 1,
+      "halves": "3 pips and 3 pips",
+      "tagOn": 6,
+      "tagCanMove": true
+     },
+     {
+      "row": 2,
+      "halves": "4 pips and 4 pips",
+      "tagOn": 8,
+      "tagCanMove": true
+     },
+     {
+      "row": 3,
+      "halves": "5 pips and 5 pips",
+      "tagOn": 9,
+      "tagCanMove": true
+     },
+     {
+      "row": 4,
+      "halves": "6 pips and 6 pips",
+      "tagOn": 12,
+      "tagCanMove": true
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 10,
+    "misrules": [
+     {
+      "says": 11,
+      "because": "moved two places for one more pip"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1,
+    "reasons": [
+     "a neighbouring rule fits the screen +1"
+    ]
+   }
+  },
+  {
+   "params": {
+    "from": 14,
+    "to": 20,
+    "rows": [
+     {
+      "a": 9,
+      "b": 8,
+      "tag": null,
+      "edit": true,
+      "want": "double",
+      "of": 1
+     },
+     {
+      "a": 9,
+      "b": 8,
+      "tag": null,
+      "digits": true,
+      "say": true
+     }
+    ]
+   },
+   "ask": "Build a double that helps with 9 and 8 on the top domino. Tag both dominoes.",
+   "goal": "The top domino is 8 and 8 or 9 and 9 with its tag on its total, and the 9 and 8 tag is on 17.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#less-0-0",
+     "shot": "double"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-0",
+     "to": "#cell-0-16"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-1",
+     "to": "#cell-1-17"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#less-0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-0",
+     "to": "#cell-0-16"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-1",
+     "to": "#cell-1-18"
+    }
+   ],
+   "scene": {
+    "dominoes": [
+     {
+      "row": 1,
+      "halves": "9 pips and 8 pips",
+      "tagOn": "not placed",
+      "tagCanMove": true
+     },
+     {
+      "row": 2,
+      "halves": "numerals 9 and 8",
+      "tagOn": "not placed",
+      "tagCanMove": true
+     }
+    ]
+   },
+   "proofScene": {
+    "dominoes": [
+     {
+      "row": 1,
+      "halves": "8 pips and 8 pips",
+      "tagOn": 16,
+      "tagCanMove": true
+     },
+     {
+      "row": 2,
+      "halves": "numerals 9 and 8",
+      "tagOn": 17,
+      "tagCanMove": true
+     }
+    ]
+   },
+   "missScene": {
+    "dominoes": [
+     {
+      "row": 1,
+      "halves": "8 pips and 8 pips",
+      "tagOn": 16,
+      "tagCanMove": true
+     },
+     {
+      "row": 2,
+      "halves": "numerals 9 and 8",
+      "tagOn": 18,
+      "tagCanMove": true
+     }
+    ]
+   },
+   "spoken": {
+    "answer": 17,
+    "misrules": [
+     {
+      "says": 16,
+      "because": "stopped at the double"
+     },
+     {
+      "says": 18,
+      "because": "moved two places for one more pip"
+     }
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.1,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+  "id": "domino-doubles",
+  "title": "Domino Doubles",
+  "request": {
+    "topic": "Patterns in addition facts: plus one, doubles, doubles plus one",
+    "grade": "grade 1",
+    "objective": "Find the next fact in a column of related facts from the one before: one more pip makes the total one more, and a near double is one more or one less than a double."
+  },
+  "program": "program.tsx",
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "place"
+    ],
+    "mechanism": "related facts step by one",
+    "summary": "The learner changes dominoes one pip at a time and slides each total tag along a number strip, so a column of plus-one facts or a double and its near double show their totals one place apart, and builds the double a near-double fact comes from."
+  },
+  "polish": [
+    "Written by Claude Code from hopper entry domino-doubles (12-07). Each row has its own number strip, so the tags of a column of related facts make a stair the child can see. Given tags are grey and fixed; the child's tags are amber.",
+    "Problem 5 of the entry (dominoes hidden) became numerals on the target domino, so the child still builds the double with pips.",
+    "A cell hides its number while a tag sits on it, so the number is not drawn twice (overlap probe).",
+    "Problems 3 and 5: the editable domino starts as the near double in pips (7|8, 9|8), so making the double is one pip change, not 14-16 counting taps (judge should, 12-07).",
+    "Minus buttons 44px tall (were 32); editable rows 122 tall."
+  ],
+  "problems": [
+    {
+      "params": {
+        "from": 5,
+        "to": 11,
+        "rows": [
+          {
+            "a": 5,
+            "b": 1,
+            "tag": 6,
+            "fixed": true
+          },
+          {
+            "a": 6,
+            "b": 1,
+            "tag": 7,
+            "fixed": true
+          },
+          {
+            "a": 7,
+            "b": 1,
+            "tag": null,
+            "say": true
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Put the tag of the last domino on its total.",
+      "goal": "The last domino is 7 and 1, and its tag is on 8, one place past the 7 above it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tag-2",
+          "to": "#cell-2-8"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tag-2",
+          "to": "#cell-2-9"
+        }
+      ],
+      "missIdea": "puts the tag on 9, adding the one twice"
+    },
+    {
+      "params": {
+        "from": 10,
+        "to": 16,
+        "rows": [
+          {
+            "a": 6,
+            "b": 6,
+            "tag": 12,
+            "fixed": true
+          },
+          {
+            "a": 6,
+            "b": 6,
+            "tag": 12,
+            "edit": true,
+            "want": 13,
+            "say": true
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Make the second domino 6 and 7. Then move its tag to its total.",
+      "goal": "The second domino holds 6 and 7 pips and its tag is on 13.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#half-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#cell-1-13"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#half-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#cell-1-14"
+        }
+      ],
+      "missIdea": "moves the tag two places for one more pip, counting both halves"
+    },
+    {
+      "params": {
+        "from": 12,
+        "to": 18,
+        "rows": [
+          {
+            "a": 7,
+            "b": 8,
+            "tag": null,
+            "edit": true,
+            "want": "double",
+            "of": 1
+          },
+          {
+            "a": 7,
+            "b": 8,
+            "tag": 15,
+            "fixed": true
+          }
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "reversed"
+      },
+      "ask": "7 and 8 came from a double. Change the top domino into that double and tag its total.",
+      "goal": "The top domino is a double one pip away from 7 and 8 (7 and 7, or 8 and 8) and its tag shows its total.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#less-0-1",
+          "shot": "double"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-0",
+          "to": "#cell-0-14"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tag-0",
+          "to": "#cell-0-15"
+        }
+      ],
+      "missIdea": "leaves 7 and 8 as they are and tags 15: does not see the double inside a near double"
+    },
+    {
+      "params": {
+        "from": 5,
+        "to": 13,
+        "rows": [
+          {
+            "a": 3,
+            "b": 3,
+            "tag": 6
+          },
+          {
+            "a": 4,
+            "b": 4,
+            "tag": 8
+          },
+          {
+            "a": 5,
+            "b": 5,
+            "tag": 11,
+            "say": true
+          },
+          {
+            "a": 6,
+            "b": 6,
+            "tag": 12
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "One tag in this column of doubles is wrong. Fix it.",
+      "goal": "The 5 and 5 tag moves from 11 to 10; the others stay.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tag-2",
+          "to": "#cell-2-10"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tag-2",
+          "to": "#cell-2-9"
+        }
+      ],
+      "missIdea": "thinks each fact in the column is one more than the last, so puts 9 after 8"
+    },
+    {
+      "params": {
+        "from": 14,
+        "to": 20,
+        "rows": [
+          {
+            "a": 9,
+            "b": 8,
+            "tag": null,
+            "edit": true,
+            "want": "double",
+            "of": 1
+          },
+          {
+            "a": 9,
+            "b": 8,
+            "tag": null,
+            "digits": true,
+            "say": true
+          }
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "Build a double that helps with 9 and 8 on the top domino. Tag both dominoes.",
+      "goal": "The top domino is 8 and 8 or 9 and 9 with its tag on its total, and the 9 and 8 tag is on 17.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#less-0-0",
+          "shot": "double"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-0",
+          "to": "#cell-0-16"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#cell-1-17"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#less-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-0",
+          "to": "#cell-0-16"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#cell-1-18"
+        }
+      ],
+      "missIdea": "from 8 and 8, moves two places for 9 and 8"
+    }
+  ]
+}

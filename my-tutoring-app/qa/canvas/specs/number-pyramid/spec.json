@@ -1,0 +1,346 @@
+{
+  "id": "number-pyramid",
+  "title": "Number Wall",
+  "request": {
+    "topic": "Adding and subtracting within 20",
+    "grade": "grade 1",
+    "objective": "Use the relation between addition and subtraction: fill a wall where each brick is the sum of the two below it, adding up and subtracting down."
+  },
+  "program": "program.tsx",
+  "practice": {
+    "bloom": "apply",
+    "knows": "Adding within 20, and finding a missing part by taking the known part from the whole."
+  },
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "each brick is the sum below it",
+    "summary": "The learner fills gaps in a number wall where every brick is the sum of the two bricks under it: adding up from the bottom row, finding a bottom brick by subtracting, doing two gaps in the right order, and filling a four-row wall."
+  },
+  "polish": [
+    "Written by Claude Code from hopper entry number-pyramid (12-08). The pile always holds decoys, including the number the 'adds where it must subtract' rule gives. Plus signs between bricks are a support param, shown on problem 1 and offered as the help on problem 4.",
+    "Read 12-08: asks no longer state the wall's rule (it is what the practice assumes is known); problem 1's miss is the top as the sum of the whole bottom row (9)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "rows": [
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            12
+          ]
+        ],
+        "gaps": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "pile": [
+          5,
+          6,
+          7,
+          9,
+          12,
+          14
+        ],
+        "plus": true
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Fill the gaps in the number wall.",
+      "goal": "5 (2+3), 7 (3+4), then 12 (5+7) on top.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pile-0",
+          "to": "#gap-1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#pile-2",
+          "to": "#gap-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#pile-4",
+          "to": "#gap-2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pile-0",
+          "to": "#gap-1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#pile-2",
+          "to": "#gap-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#pile-3",
+          "to": "#gap-2-0"
+        }
+      ],
+      "missIdea": "adds the three bottom bricks for the top brick (9)"
+    },
+    {
+      "params": {
+        "rows": [
+          [
+            3,
+            4,
+            2
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            13
+          ]
+        ],
+        "gaps": [
+          [
+            0,
+            1
+          ]
+        ],
+        "pile": [
+          4,
+          5,
+          8,
+          10,
+          11
+        ],
+        "say": true
+      },
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "ask": "A brick at the bottom is missing. Say which number goes there, then put it in.",
+      "goal": "4: 3 and 4 make 7, and 4 and 2 make 6.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pile-0",
+          "to": "#gap-0-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pile-3",
+          "to": "#gap-0-1"
+        }
+      ],
+      "missIdea": "adds the 7 above to the 3 beside the gap and puts in 10"
+    },
+    {
+      "params": {
+        "rows": [
+          [
+            2,
+            6,
+            5
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            19
+          ]
+        ],
+        "gaps": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "pile": [
+          6,
+          8,
+          10,
+          11,
+          13,
+          15
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Two bricks are missing. Fill both.",
+      "goal": "Bottom middle 6 (8 take away 2), then 11 (6+5), which also makes 8+11 = 19.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pile-0",
+          "to": "#gap-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#pile-3",
+          "to": "#gap-1-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pile-2",
+          "to": "#gap-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#pile-5",
+          "to": "#gap-1-1"
+        }
+      ],
+      "missIdea": "adds 8 and 2 for the bottom gap (10), then 10 and 5 (15)"
+    },
+    {
+      "params": {
+        "rows": [
+          [
+            1,
+            2,
+            3,
+            2
+          ],
+          [
+            3,
+            5,
+            5
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            18
+          ]
+        ],
+        "gaps": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "pile": [
+          2,
+          4,
+          5,
+          7,
+          8,
+          9,
+          18,
+          20
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "A tall wall. Fill every gap.",
+      "goal": "Bottom right 2 (5 take away 3), 5 (2+3), 8 (3+5), 18 (8+10).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pile-0",
+          "to": "#gap-0-3"
+        },
+        {
+          "do": "drag",
+          "target": "#pile-2",
+          "to": "#gap-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#pile-4",
+          "to": "#gap-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#pile-6",
+          "to": "#gap-3-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pile-4",
+          "to": "#gap-0-3"
+        },
+        {
+          "do": "drag",
+          "target": "#pile-2",
+          "to": "#gap-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#pile-4",
+          "to": "#gap-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#pile-6",
+          "to": "#gap-3-0"
+        }
+      ],
+      "missIdea": "adds 5 and 3 for the bottom-right gap instead of taking 3 from 5",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner adds for the bottom-right gap, or cannot see which two bricks make each one",
+          "says": "Now plus signs show which two bricks make the one above.",
+          "params": {
+            "plus": true
+          }
+        }
+      ]
+    }
+  ]
+}

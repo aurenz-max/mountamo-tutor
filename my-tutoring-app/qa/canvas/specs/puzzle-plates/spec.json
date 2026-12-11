@@ -1,0 +1,435 @@
+{
+  "id": "puzzle-plates",
+  "title": "Puzzle Plates",
+  "request": {
+    "topic": "Halves and fourths of a whole",
+    "grade": "grade 1",
+    "objective": "Name equal shares of a whole as halves or fourths, and see that a fourth of a whole is smaller than a half of the same whole."
+  },
+  "program": "program.tsx",
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "choose"
+    ],
+    "mechanism": "halves and fourths of one whole",
+    "summary": "The learner rebuilds round and square pies from mixed pieces onto plates and tags each whole by its shares, a half or a fourth, then gives a bear the bigger share of the same pie, where a fourth is smaller than a half even on a bigger plate."
+  },
+  "polish": [
+    "Written by Claude Code from hopper entry puzzle-plates (12-07). A plate is right when it holds one whole of one kind of pie in equal pieces; three pizzas of one kind (problem 3) can be rebuilt in any matching way.",
+    "Problem 5 ask cut to 13 words (age-ask); the bigger plate is on screen, the ask no longer names it.",
+    "Problem 5 runs the comparison backwards: the nearly full bear wants less pie, so the answer is a fourth (judge should, 12-07: problem 5 repeated problem 4).",
+    "A piece dropped where it would cover a piece already on that plate goes back to the counter; two same-corner quarters used to stack invisibly (blind round 2, problem 3).",
+    "Problem 3 miss re-aimed so each mixed plate is a half plus the two fourths of the other side (the overlap guard had bounced the old miss; judge round 3)."
+  ],
+  "problems": [
+    {
+      "params": {
+        "mode": "rebuild",
+        "pies": [
+          {
+            "shape": "round",
+            "parts": 2,
+            "kind": "cherry"
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Put the pie back together on the plate. Then tag the plate with what one piece is.",
+      "goal": "Both cherry pieces on the plate and the plate tagged half.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-0-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0-1",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-half",
+          "to": "#tag-place-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-0-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0-1",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-fourth",
+          "to": "#tag-place-0"
+        }
+      ],
+      "missIdea": "calls a piece of a pie cut in two a fourth, naming the share without counting the pieces"
+    },
+    {
+      "params": {
+        "mode": "rebuild",
+        "pies": [
+          {
+            "shape": "round",
+            "parts": 2,
+            "kind": "cherry"
+          },
+          {
+            "shape": "square",
+            "parts": 4,
+            "kind": "berry"
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Put each pie back together on its own plate. Tag each plate with what one piece is.",
+      "goal": "Cherry halves on one plate tagged half, berry square fourths on the other tagged fourth.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-0-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0-1",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1-0",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1-1",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1-2",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1-3",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-half",
+          "to": "#tag-place-0",
+          "shot": "tagged"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-fourth",
+          "to": "#tag-place-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-0-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0-1",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1-0",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1-1",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1-2",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1-3",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-half",
+          "to": "#tag-place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-half",
+          "to": "#tag-place-1"
+        }
+      ],
+      "missIdea": "calls any one piece a half"
+    },
+    {
+      "params": {
+        "mode": "rebuild",
+        "pies": [
+          {
+            "shape": "round",
+            "parts": 4,
+            "kind": "pizza"
+          },
+          {
+            "shape": "round",
+            "parts": 2,
+            "kind": "pizza"
+          },
+          {
+            "shape": "round",
+            "parts": 4,
+            "kind": "pizza"
+          }
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "ask": "Three pizzas got mixed up. Put each back together on its own plate and tag it.",
+      "goal": "Each plate holds one whole pizza in equal pieces: four fourths, two halves, four fourths, each tagged to match.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-0-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0-1",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0-2",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0-3",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1-0",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1-1",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-2-0",
+          "to": "#plate-2"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-2-1",
+          "to": "#plate-2"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-2-2",
+          "to": "#plate-2"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-2-3",
+          "to": "#plate-2",
+          "shot": "rebuilt"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-fourth",
+          "to": "#tag-place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-half",
+          "to": "#tag-place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-fourth",
+          "to": "#tag-place-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-1-0",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0-2",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0-3",
+          "to": "#plate-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1-1",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0-0",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0-1",
+          "to": "#plate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-2-0",
+          "to": "#plate-2"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-2-1",
+          "to": "#plate-2"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-2-2",
+          "to": "#plate-2"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-2-3",
+          "to": "#plate-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-half",
+          "to": "#tag-place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-half",
+          "to": "#tag-place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-fourth",
+          "to": "#tag-place-2"
+        }
+      ],
+      "missIdea": "fills a plate with a half and two fourths: it covers the plate, but the shares are not equal"
+    },
+    {
+      "params": {
+        "mode": "bear",
+        "pies": [
+          {
+            "shape": "round",
+            "parts": 2,
+            "kind": "cherry"
+          },
+          {
+            "shape": "round",
+            "parts": 4,
+            "kind": "cherry"
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "The bear wants more pie. Is a half or a fourth more pie? Give the bear that piece.",
+      "goal": "The bear has one half of the cherry pie.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-0-0",
+          "to": "#bear-plate"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-1-0",
+          "to": "#bear-plate"
+        }
+      ],
+      "missIdea": "thinks a fourth is bigger because four is more than two"
+    },
+    {
+      "params": {
+        "mode": "bear",
+        "bigPlate": true,
+        "pies": [
+          {
+            "shape": "round",
+            "parts": 2,
+            "kind": "berry"
+          },
+          {
+            "shape": "round",
+            "parts": 4,
+            "kind": "berry"
+          }
+        ],
+        "wants": "less"
+      },
+      "demand": {
+        "support": "none",
+        "case": "reversed"
+      },
+      "ask": "The bear is nearly full. Which is less pie, a half or a fourth? Give it that piece.",
+      "goal": "The bear has one fourth of the berry pie; the pie cut in fourths sits on a bigger plate.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-1-2",
+          "to": "#bear-plate"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-0-1",
+          "to": "#bear-plate"
+        }
+      ],
+      "missIdea": "thinks two is less than four, so a half is the smaller piece; the bigger plate under the fourths adds to it"
+    }
+  ]
+}

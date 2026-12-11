@@ -75,7 +75,10 @@
   "size": "S",
   "lane": "curriculum",
   "added": "2026-11-14",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='20' y='24' width='160' height='20' fill='#f97316' stroke='none'/><path d='M20 52 v8 M180 52 v8' stroke='#94a3b8'/><rect x='20' y='66' width='160' height='20' stroke='#e2e8f0' stroke-dasharray='4 3'/><rect x='20' y='66' width='80' height='20' fill='#fde047' stroke='none'/><rect x='100' y='66' width='48' height='20' fill='#22c55e' stroke='none'/><circle cx='148' cy='76' r='6' fill='#38bdf8' stroke='none'/><rect x='8' y='108' width='224' height='44' rx='6' fill='#1e293b' stroke='#334155'/><g stroke='none'><rect x='16' y='118' width='16' height='14' fill='#f8fafc'/><rect x='38' y='118' width='32' height='14' fill='#ef4444'/><rect x='76' y='118' width='48' height='14' fill='#22c55e'/><rect x='130' y='118' width='64' height='14' fill='#a855f7'/><rect x='16' y='136' width='80' height='12' fill='#fde047'/><rect x='102' y='136' width='96' height='12' fill='#15803d'/></g></svg>"
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='20' y='24' width='160' height='20' fill='#f97316' stroke='none'/><path d='M20 52 v8 M180 52 v8' stroke='#94a3b8'/><rect x='20' y='66' width='160' height='20' stroke='#e2e8f0' stroke-dasharray='4 3'/><rect x='20' y='66' width='80' height='20' fill='#fde047' stroke='none'/><rect x='100' y='66' width='48' height='20' fill='#22c55e' stroke='none'/><circle cx='148' cy='76' r='6' fill='#38bdf8' stroke='none'/><rect x='8' y='108' width='224' height='44' rx='6' fill='#1e293b' stroke='#334155'/><g stroke='none'><rect x='16' y='118' width='16' height='14' fill='#f8fafc'/><rect x='38' y='118' width='32' height='14' fill='#ef4444'/><rect x='76' y='118' width='48' height='14' fill='#22c55e'/><rect x='130' y='118' width='64' height='14' fill='#a855f7'/><rect x='16' y='136' width='80' height='12' fill='#fde047'/><rect x='102' y='136' width='96' height='12' fill='#15803d'/></g></svg>",
+  "covers": [
+   "math-g1:A10"
+  ]
  },
  {
   "id": "robot-track",

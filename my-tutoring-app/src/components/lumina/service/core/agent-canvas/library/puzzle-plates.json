@@ -1,0 +1,747 @@
+{
+ "id": "puzzle-plates",
+ "title": "Puzzle Plates",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "choose"
+  ],
+  "mechanism": "halves and fourths of one whole",
+  "summary": "The learner rebuilds round and square pies from mixed pieces onto plates and tags each whole by its shares, a half or a fourth, then gives a bear the bigger share of the same pie, where a fourth is smaller than a half even on a bigger plate."
+ },
+ "request": {
+  "topic": "Halves and fourths of a whole",
+  "grade": "grade 1",
+  "objective": "Name equal shares of a whole as halves or fourths, and see that a fourth of a whole is smaller than a half of the same whole."
+ },
+ "source": "function Display({ params, lumina }) {\r\n  // 'rebuild': put the pieces back on plates as whole pies and tag each plate. 'bear': give the bear the piece that is more pie.\r\n  const mode = params?.mode ?? 'rebuild';\r\n  const pies = params?.pies ?? [{ shape: 'round', parts: 2, kind: 'cherry' }];\r\n  const bigPlate = params?.bigPlate ?? false; // bear: the fourths sit on a bigger plate\r\n  const wants = params?.wants ?? 'more'; // bear: 'more' pie (a half) or 'less' pie (a fourth)\r\n  const wantParts = wants === 'less' ? 4 : 2;\r\n\r\n  const FILL = { cherry: '#e11d48', berry: '#6366f1', pizza: '#f59e0b' };\r\n  const CRUST = { cherry: '#fda4af', berry: '#a5b4fc', pizza: '#fde68a' };\r\n  const R = 50;\r\n\r\n  // Every piece: which pie, which slot.\r\n  const pieces = [];\r\n  pies.forEach((p, i) => { for (let k = 0; k < p.parts; k += 1) pieces.push({ id: i + '-' + k, pie: i, slot: k }); });\r\n  // Lay them out of order on the counter.\r\n  const counterOrder = pieces.map((_, j) => j).sort((a, b) => ((a * 7 + 3) % 11) - ((b * 7 + 3) % 11));\r\n\r\n  const [at, setAt] = useState(() => pieces.map(() => (mode === 'bear' ? 'home' : 'counter'))); // 'counter' | plate index | 'home' | 'bear'\r\n  const [tags, setTags] = useState(() => pies.map(() => null));\r\n  const [drag, setDrag] = useState(null);\r\n  const svgRef = useRef(null);\r\n\r\n  const plateCount = mode === 'rebuild' ? pies.length : 0;\r\n  const plateX = (i) => 680 * 0.42 / Math.max(1, plateCount) * (2 * i + 1) + 10;\r\n  const PLATE_Y = 108;\r\n\r\n  useEffect(() => {\r\n    if (mode === 'rebuild') {\r\n      const plateOk = (pl) => {\r\n        const here = pieces.filter((p, j) => at[j] === pl);\r\n        if (!here.length) return false;\r\n        const kinds = new Set(here.map((p) => pies[p.pie].kind + '/' + pies[p.pie].parts + '/' + pies[p.pie].shape));\r\n        if (kinds.size !== 1) return false;\r\n        const parts = pies[here[0].pie].parts;\r\n        const slots = new Set(here.map((p) => p.slot));\r\n        return here.length === parts && slots.size === parts && tags[pl] === (parts === 2 ? 'half' : 'fourth');\r\n      };\r\n      lumina.goal(pies.every((_, pl) => plateOk(pl)) && at.every((a) => a !== 'counter'));\r\n      lumina.scene({\r\n        plates: pies.map((_, pl) => ({ plate: pl + 1, piecesOnIt: pieces.filter((p, j) => at[j] === pl).map((p) => pies[p.pie].kind + ' ' + pies[p.pie].shape + ' piece'), tag: tags[pl] ?? 'no tag' })),\r\n        piecesStillOnCounter: at.filter((a) => a === 'counter').length,\r\n      });\r\n    } else {\r\n      const given = pieces.filter((p, j) => at[j] === 'bear');\r\n      lumina.goal(given.length === 1 && pies[given[0].pie].parts === wantParts);\r\n      lumina.scene({\r\n        twoPlatesOfTheSamePie: pies.map((p) => ({ cutInto: p.parts + ' equal pieces', plate: bigPlate && p.parts === 4 ? 'big plate' : 'small plate' })),\r\n        bearHas: given.length ? 'a piece from the pie cut into ' + pies[given[0].pie].parts : 'nothing yet',\r\n      });\r\n    }\r\n  }, [at, tags]);\r\n\r\n  useEffect(() => {\r\n    if (mode === 'bear') {\r\n      if (wants === 'less') lumina.answer('fourth', [{ says: 'half', because: 'thought two is less than four, so a half is smaller' }], ['half', 'fourth']);\r\n      else lumina.answer('half', [{ says: 'fourth', because: 'thought four is more than two, so a fourth is bigger' }], ['half', 'fourth']);\r\n    }\r\n  }, []);\r\n\r\n  // Piece shape drawn around its pie's centre (0, 0).\r\n  const piecePath = (p) => {\r\n    const pie = pies[p.pie];\r\n    if (pie.shape === 'square') {\r\n      const s = R * 1.8;\r\n      if (pie.parts === 2) return p.slot === 0 ? `M${-s / 2} ${-s / 2} H0 V${s / 2} H${-s / 2} Z` : `M0 ${-s / 2} H${s / 2} V${s / 2} H0 Z`;\r\n      const qx = p.slot % 2 === 0 ? -1 : 1, qy = p.slot < 2 ? -1 : 1;\r\n      return `M0 0 H${qx * s / 2} V${qy * s / 2} H0 Z`;\r\n    }\r\n    const a0 = -Math.PI / 2 + (p.slot * 2 * Math.PI) / pie.parts, a1 = a0 + (2 * Math.PI) / pie.parts;\r\n    return `M0 0 L${R * Math.cos(a0)} ${R * Math.sin(a0)} A${R} ${R} 0 0 1 ${R * Math.cos(a1)} ${R * Math.sin(a1)} Z`;\r\n  };\r\n  // The quarters of the plate a piece covers (TL, TR, BL, BR).\r\n  const cells = (p) => {\r\n    const pie = pies[p.pie];\r\n    if (pie.shape === 'square') return pie.parts === 2 ? (p.slot === 0 ? ['TL', 'BL'] : ['TR', 'BR']) : [['TL', 'TR', 'BL', 'BR'][p.slot]];\r\n    return pie.parts === 2 ? (p.slot === 0 ? ['TR', 'BR'] : ['BL', 'TL']) : [['TR', 'BR', 'BL', 'TL'][p.slot]];\r\n  };\r\n  // Where the piece's middle sits from its pie's centre.\r\n  const pieceMid = (p) => {\r\n    const pie = pies[p.pie];\r\n    if (pie.shape === 'square') {\r\n      const s = R * 1.8;\r\n      if (pie.parts === 2) return { x: p.slot === 0 ? -s / 4 : s / 4, y: 0 };\r\n      return { x: (p.slot % 2 === 0 ? -1 : 1) * s / 4, y: (p.slot < 2 ? -1 : 1) * s / 4 };\r\n    }\r\n    const am = -Math.PI / 2 + ((p.slot + 0.5) * 2 * Math.PI) / pie.parts;\r\n    const d = pie.parts === 2 ? R * 0.42 : R * 0.55;\r\n    return { x: d * Math.cos(am), y: d * Math.sin(am) };\r\n  };\r\n\r\n  const counterSpot = (j) => { const k = counterOrder.indexOf(j); return { x: 70 + (k % 5) * 108, y: 294 + Math.floor(k / 5) * 80 }; };\r\n  const homeCentre = (pieIdx) => ({ x: pieIdx === 0 ? 150 : 530, y: 140 });\r\n  const BEAR = { x: 340, y: 330 };\r\n\r\n  // Centre of the pie a piece is drawn around, for where it is now.\r\n  const pieCentre = (j) => {\r\n    const p = pieces[j], m = pieceMid(p);\r\n    if (drag && drag.j === j) return { x: drag.x - m.x, y: drag.y - m.y };\r\n    const a = at[j];\r\n    if (a === 'counter') { const s = counterSpot(j); return { x: s.x - m.x, y: s.y - m.y }; }\r\n    if (a === 'home') return homeCentre(p.pie);\r\n    if (a === 'bear') return { x: BEAR.x + 120 - m.x, y: BEAR.y + 10 - m.y };\r\n    return { x: plateX(a), y: PLATE_Y };\r\n  };\r\n\r\n  const grab = (j, e) => {\r\n    e.stopPropagation();\r\n    e.currentTarget.setPointerCapture(e.pointerId);\r\n    const p = svgPoint(svgRef.current, e);\r\n    setDrag({ kind: 'piece', j, x: p.x, y: p.y });\r\n  };\r\n  const grabTag = (word, e) => {\r\n    e.stopPropagation();\r\n    e.currentTarget.setPointerCapture(e.pointerId);\r\n    const p = svgPoint(svgRef.current, e);\r\n    setDrag({ kind: 'tag', word, x: p.x, y: p.y });\r\n  };\r\n  const move = (e) => { if (drag) { const p = svgPoint(svgRef.current, e); setDrag({ ...drag, x: p.x, y: p.y }); } };\r\n  const drop = (e) => {\r\n    if (!drag) return;\r\n    const p = svgPoint(svgRef.current, e);\r\n    const d = drag;\r\n    setDrag(null);\r\n    if (d.kind === 'tag') {\r\n      const pl = pies.findIndex((_, i) => Math.abs(p.x - plateX(i)) < 70 && p.y > PLATE_Y + 60 && p.y < PLATE_Y + 130);\r\n      if (pl >= 0) setTags((t) => t.map((v, i) => (i === pl ? d.word : v)));\r\n      return;\r\n    }\r\n    let to = mode === 'bear' ? 'home' : 'counter';\r\n    if (mode === 'rebuild') {\r\n      const pl = pies.findIndex((_, i) => Math.hypot(p.x - plateX(i), p.y - PLATE_Y) < 80);\r\n      // A piece that would lie on top of one already on the plate goes back to the counter, so none hides under another.\r\n      const taken = pl >= 0 && pieces.some((q, k) => k !== d.j && at[k] === pl && cells(q).some((c) => cells(pieces[d.j]).includes(c)));\r\n      if (pl >= 0 && !taken) to = pl;\r\n    } else if (Math.hypot(p.x - (BEAR.x + 120), p.y - (BEAR.y + 10)) < 80) to = 'bear';\r\n    setAt((a) => a.map((v, j) => (j === d.j ? to : to === 'bear' && v === 'bear' ? 'home' : v)));\r\n  };\r\n\r\n  const drawPiece = (j) => {\r\n    const p = pieces[j], c = pieCentre(j), m = pieceMid(p), kind = pies[p.pie].kind;\r\n    return (\r\n      <g key={p.id} id={'piece-' + p.id} transform={'translate(' + c.x + ',' + c.y + ')'} onPointerDown={(e) => grab(j, e)} onPointerUp={(e) => { e.stopPropagation(); drop(e); }} style={{ cursor: 'grab', touchAction: 'none' }}>\r\n        <rect x={m.x - 26} y={m.y - 24} width=\"52\" height=\"48\" fill=\"transparent\" />\r\n        <path d={piecePath(p)} fill={FILL[kind]} stroke={CRUST[kind]} strokeWidth=\"5\" strokeLinejoin=\"round\" />\r\n        <path d={piecePath(p)} fill=\"none\" stroke=\"#7c2d12\" strokeWidth=\"1.5\" strokeLinejoin=\"round\" />\r\n      </g>\r\n    );\r\n  };\r\n\r\n  const plate = (x, y, r, id) => (\r\n    <g id={id}>\r\n      <ellipse cx={x} cy={y + 6} rx={r} ry={r} fill=\"#0b1220\" opacity=\"0.6\" />\r\n      <circle cx={x} cy={y} r={r} fill=\"#e2e8f0\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\r\n      <circle cx={x} cy={y} r={r - 12} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"2\" />\r\n    </g>\r\n  );\r\n\r\n  const tagCard = (word, x, y, id, onDown) => (\r\n    <g id={id} onPointerDown={onDown} onPointerUp={(e) => { e.stopPropagation(); drop(e); }} style={{ cursor: onDown ? 'grab' : 'default', touchAction: 'none' }}>\r\n      <rect x={x - 46} y={y - 22} width=\"92\" height=\"44\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#a16207\" strokeWidth=\"2\" />\r\n      <circle cx={x - 34} cy={y} r=\"4\" fill=\"#a16207\" />\r\n      <text x={x + 6} y={y + 1} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"20\" fontWeight=\"700\" fill=\"#422006\">{word}</text>\r\n    </g>\r\n  );\r\n\r\n  const order = drag && drag.kind === 'piece' ? pieces.map((_, j) => j).filter((j) => j !== drag.j).concat(drag.j) : pieces.map((_, j) => j);\r\n\r\n  if (mode === 'bear') {\r\n    return (\r\n      <Panel title=\"Puzzle Plates\" caption=\"Drag one piece to the bear's plate. Drag it back to change your mind.\">\r\n        <svg ref={svgRef} viewBox=\"0 0 680 430\" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n          <rect width=\"680\" height=\"430\" fill=\"#0f172a\" />\r\n          {pies.map((p, i) => { const c = homeCentre(i); return <g key={i}>{plate(c.x, c.y, bigPlate && p.parts === 4 ? 104 : 72, 'plate-' + i)}</g>; })}\r\n          <text x={BEAR.x - 60} y={BEAR.y + 30} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"80\">🐻</text>\r\n          <g id=\"bear-plate\">{plate(BEAR.x + 120, BEAR.y + 10, 64, 'bear-plate-dish')}</g>\r\n          {order.map(drawPiece)}\r\n        </svg>\r\n      </Panel>\r\n    );\r\n  }\r\n\r\n  return (\r\n    <Panel title=\"Puzzle Plates\" caption=\"Drag the pieces onto the plates. Drag a tag under a plate.\">\r\n      <svg ref={svgRef} viewBox=\"0 0 680 430\" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\r\n        <rect width=\"680\" height=\"430\" fill=\"#0f172a\" />\r\n        {pies.map((_, i) => (\r\n          <g key={i}>\r\n            {plate(plateX(i), PLATE_Y, 76, 'plate-' + i)}\r\n            <rect id={'tag-place-' + i} x={plateX(i) - 50} y={PLATE_Y + 72} width=\"100\" height=\"50\" rx=\"10\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\r\n            {tags[i] ? tagCard(tags[i], plateX(i), PLATE_Y + 97, 'tag-on-' + i, null) : null}\r\n          </g>\r\n        ))}\r\n        <rect x=\"16\" y=\"238\" width=\"540\" height=\"188\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\r\n        <text x=\"30\" y=\"258\" fontSize=\"15\" fill=\"#cbd5e1\">counter</text>\r\n        <rect x=\"566\" y=\"16\" width=\"104\" height=\"406\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\r\n        <text x=\"618\" y=\"42\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#cbd5e1\">tags</text>\r\n        <g transform=\"translate(-10,0)\">\r\n          {tagCard('half', 628, 84, 'tag-half', (e) => grabTag('half', e))}\r\n          {tagCard('fourth', 628, 144, 'tag-fourth', (e) => grabTag('fourth', e))}\r\n        </g>\r\n        {order.map(drawPiece)}\r\n        {drag && drag.kind === 'tag' ? <g pointerEvents=\"none\">{tagCard(drag.word, drag.x, drag.y, 'tag-moving', null)}</g> : null}\r\n      </svg>\r\n    </Panel>\r\n  );\r\n}\r\n",
+ "problems": [
+  {
+   "params": {
+    "mode": "rebuild",
+    "pies": [
+     {
+      "shape": "round",
+      "parts": 2,
+      "kind": "cherry"
+     }
+    ]
+   },
+   "ask": "Put the pie back together on the plate. Then tag the plate with what one piece is.",
+   "goal": "Both cherry pieces on the plate and the plate tagged half.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#piece-0-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-0-1",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-half",
+     "to": "#tag-place-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#piece-0-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-0-1",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-fourth",
+     "to": "#tag-place-0"
+    }
+   ],
+   "scene": {
+    "plates": [
+     {
+      "plate": 1,
+      "piecesOnIt": [],
+      "tag": "no tag"
+     }
+    ],
+    "piecesStillOnCounter": 2
+   },
+   "proofScene": {
+    "plates": [
+     {
+      "plate": 1,
+      "piecesOnIt": [
+       "cherry round piece",
+       "cherry round piece"
+      ],
+      "tag": "half"
+     }
+    ],
+    "piecesStillOnCounter": 0
+   },
+   "missScene": {
+    "plates": [
+     {
+      "plate": 1,
+      "piecesOnIt": [
+       "cherry round piece",
+       "cherry round piece"
+      ],
+      "tag": "fourth"
+     }
+    ],
+    "piecesStillOnCounter": 0
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.3,
+    "reasons": [
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "rebuild",
+    "pies": [
+     {
+      "shape": "round",
+      "parts": 2,
+      "kind": "cherry"
+     },
+     {
+      "shape": "square",
+      "parts": 4,
+      "kind": "berry"
+     }
+    ]
+   },
+   "ask": "Put each pie back together on its own plate. Tag each plate with what one piece is.",
+   "goal": "Cherry halves on one plate tagged half, berry square fourths on the other tagged fourth.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#piece-0-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-0-1",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-1-0",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-1-1",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-1-2",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-1-3",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-half",
+     "to": "#tag-place-0",
+     "shot": "tagged"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-fourth",
+     "to": "#tag-place-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#piece-0-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-0-1",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-1-0",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-1-1",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-1-2",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-1-3",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-half",
+     "to": "#tag-place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-half",
+     "to": "#tag-place-1"
+    }
+   ],
+   "scene": {
+    "plates": [
+     {
+      "plate": 1,
+      "piecesOnIt": [],
+      "tag": "no tag"
+     },
+     {
+      "plate": 2,
+      "piecesOnIt": [],
+      "tag": "no tag"
+     }
+    ],
+    "piecesStillOnCounter": 6
+   },
+   "proofScene": {
+    "plates": [
+     {
+      "plate": 1,
+      "piecesOnIt": [
+       "cherry round piece",
+       "cherry round piece"
+      ],
+      "tag": "half"
+     },
+     {
+      "plate": 2,
+      "piecesOnIt": [
+       "berry square piece",
+       "berry square piece",
+       "berry square piece",
+       "berry square piece"
+      ],
+      "tag": "fourth"
+     }
+    ],
+    "piecesStillOnCounter": 0
+   },
+   "missScene": {
+    "plates": [
+     {
+      "plate": 1,
+      "piecesOnIt": [
+       "cherry round piece",
+       "cherry round piece"
+      ],
+      "tag": "half"
+     },
+     {
+      "plate": 2,
+      "piecesOnIt": [
+       "berry square piece",
+       "berry square piece",
+       "berry square piece",
+       "berry square piece"
+      ],
+      "tag": "half"
+     }
+    ],
+    "piecesStillOnCounter": 0
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.5,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "8 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "rebuild",
+    "pies": [
+     {
+      "shape": "round",
+      "parts": 4,
+      "kind": "pizza"
+     },
+     {
+      "shape": "round",
+      "parts": 2,
+      "kind": "pizza"
+     },
+     {
+      "shape": "round",
+      "parts": 4,
+      "kind": "pizza"
+     }
+    ]
+   },
+   "ask": "Three pizzas got mixed up. Put each back together on its own plate and tag it.",
+   "goal": "Each plate holds one whole pizza in equal pieces: four fourths, two halves, four fourths, each tagged to match.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#piece-0-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-0-1",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-0-2",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-0-3",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-1-0",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-1-1",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-2-0",
+     "to": "#plate-2"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-2-1",
+     "to": "#plate-2"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-2-2",
+     "to": "#plate-2"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-2-3",
+     "to": "#plate-2",
+     "shot": "rebuilt"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-fourth",
+     "to": "#tag-place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-half",
+     "to": "#tag-place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-fourth",
+     "to": "#tag-place-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#piece-1-0",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-0-2",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-0-3",
+     "to": "#plate-0"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-1-1",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-0-0",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-0-1",
+     "to": "#plate-1"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-2-0",
+     "to": "#plate-2"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-2-1",
+     "to": "#plate-2"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-2-2",
+     "to": "#plate-2"
+    },
+    {
+     "do": "drag",
+     "target": "#piece-2-3",
+     "to": "#plate-2"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-half",
+     "to": "#tag-place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-half",
+     "to": "#tag-place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tag-fourth",
+     "to": "#tag-place-2"
+    }
+   ],
+   "scene": {
+    "plates": [
+     {
+      "plate": 1,
+      "piecesOnIt": [],
+      "tag": "no tag"
+     },
+     {
+      "plate": 2,
+      "piecesOnIt": [],
+      "tag": "no tag"
+     },
+     {
+      "plate": 3,
+      "piecesOnIt": [],
+      "tag": "no tag"
+     }
+    ],
+    "piecesStillOnCounter": 10
+   },
+   "proofScene": {
+    "plates": [
+     {
+      "plate": 1,
+      "piecesOnIt": [
+       "pizza round piece",
+       "pizza round piece",
+       "pizza round piece",
+       "pizza round piece"
+      ],
+      "tag": "fourth"
+     },
+     {
+      "plate": 2,
+      "piecesOnIt": [
+       "pizza round piece",
+       "pizza round piece"
+      ],
+      "tag": "half"
+     },
+     {
+      "plate": 3,
+      "piecesOnIt": [
+       "pizza round piece",
+       "pizza round piece",
+       "pizza round piece",
+       "pizza round piece"
+      ],
+      "tag": "fourth"
+     }
+    ],
+    "piecesStillOnCounter": 0
+   },
+   "missScene": {
+    "plates": [
+     {
+      "plate": 1,
+      "piecesOnIt": [
+       "pizza round piece",
+       "pizza round piece",
+       "pizza round piece"
+      ],
+      "tag": "half"
+     },
+     {
+      "plate": 2,
+      "piecesOnIt": [
+       "pizza round piece",
+       "pizza round piece",
+       "pizza round piece"
+      ],
+      "tag": "half"
+     },
+     {
+      "plate": 3,
+      "piecesOnIt": [
+       "pizza round piece",
+       "pizza round piece",
+       "pizza round piece",
+       "pizza round piece"
+      ],
+      "tag": "fourth"
+     }
+    ],
+    "piecesStillOnCounter": 0
+   },
+   "demand": {
+    "support": "partial",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.5,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "a neighbouring rule fits the screen +1",
+     "13 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "bear",
+    "pies": [
+     {
+      "shape": "round",
+      "parts": 2,
+      "kind": "cherry"
+     },
+     {
+      "shape": "round",
+      "parts": 4,
+      "kind": "cherry"
+     }
+    ]
+   },
+   "ask": "The bear wants more pie. Is a half or a fourth more pie? Give the bear that piece.",
+   "goal": "The bear has one half of the cherry pie.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#piece-0-0",
+     "to": "#bear-plate"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#piece-1-0",
+     "to": "#bear-plate"
+    }
+   ],
+   "scene": {
+    "twoPlatesOfTheSamePie": [
+     {
+      "cutInto": "2 equal pieces",
+      "plate": "small plate"
+     },
+     {
+      "cutInto": "4 equal pieces",
+      "plate": "small plate"
+     }
+    ],
+    "bearHas": "nothing yet"
+   },
+   "proofScene": {
+    "twoPlatesOfTheSamePie": [
+     {
+      "cutInto": "2 equal pieces",
+      "plate": "small plate"
+     },
+     {
+      "cutInto": "4 equal pieces",
+      "plate": "small plate"
+     }
+    ],
+    "bearHas": "a piece from the pie cut into 2"
+   },
+   "missScene": {
+    "twoPlatesOfTheSamePie": [
+     {
+      "cutInto": "2 equal pieces",
+      "plate": "small plate"
+     },
+     {
+      "cutInto": "4 equal pieces",
+      "plate": "small plate"
+     }
+    ],
+    "bearHas": "a piece from the pie cut into 4"
+   },
+   "spoken": {
+    "answer": "half",
+    "misrules": [
+     {
+      "says": "fourth",
+      "because": "thought four is more than two, so a fourth is bigger"
+     }
+    ],
+    "choices": [
+     "half",
+     "fourth"
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0,
+    "reasons": []
+   }
+  },
+  {
+   "params": {
+    "mode": "bear",
+    "bigPlate": true,
+    "pies": [
+     {
+      "shape": "round",
+      "parts": 2,
+      "kind": "berry"
+     },
+     {
+      "shape": "round",
+      "parts": 4,
+      "kind": "berry"
+     }
+    ],
+    "wants": "less"
+   },
+   "ask": "The bear is nearly full. Which is less pie, a half or a fourth? Give it that piece.",
+   "goal": "The bear has one fourth of the berry pie; the pie cut in fourths sits on a bigger plate.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#piece-1-2",
+     "to": "#bear-plate"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#piece-0-1",
+     "to": "#bear-plate"
+    }
+   ],
+   "scene": {
+    "twoPlatesOfTheSamePie": [
+     {
+      "cutInto": "2 equal pieces",
+      "plate": "small plate"
+     },
+     {
+      "cutInto": "4 equal pieces",
+      "plate": "big plate"
+     }
+    ],
+    "bearHas": "nothing yet"
+   },
+   "proofScene": {
+    "twoPlatesOfTheSamePie": [
+     {
+      "cutInto": "2 equal pieces",
+      "plate": "small plate"
+     },
+     {
+      "cutInto": "4 equal pieces",
+      "plate": "big plate"
+     }
+    ],
+    "bearHas": "a piece from the pie cut into 4"
+   },
+   "missScene": {
+    "twoPlatesOfTheSamePie": [
+     {
+      "cutInto": "2 equal pieces",
+      "plate": "small plate"
+     },
+     {
+      "cutInto": "4 equal pieces",
+      "plate": "big plate"
+     }
+    ],
+    "bearHas": "a piece from the pie cut into 2"
+   },
+   "spoken": {
+    "answer": "fourth",
+    "misrules": [
+     {
+      "says": "half",
+      "because": "thought two is less than four, so a half is smaller"
+     }
+    ],
+    "choices": [
+     "half",
+     "fourth"
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.5,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the task runs backwards or is newly arranged +1.3"
+    ]
+   }
+  }
+ ]
+}

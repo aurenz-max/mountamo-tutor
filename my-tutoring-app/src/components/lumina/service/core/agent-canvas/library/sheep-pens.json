@@ -1,0 +1,878 @@
+{
+ "id": "sheep-pens",
+ "title": "Sheep Pens",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "sort",
+   "place"
+  ],
+  "mechanism": "shapes defined by closed sides and corners",
+  "summary": "The learner puts sheep only in fences that are closed (a pen with a gap lets them out at night), then sorts turned, recoloured and resized pens into yards by how many corners they have, so the shape is decided by its sides and corners and not by its colour, size or turn."
+ },
+ "request": {
+  "topic": "Closed shapes, sides and corners",
+  "grade": "grade 1",
+  "objective": "Decide whether a shape is closed, count its sides and corners, and sort shapes by their corners while ignoring colour, size and which way they are turned."
+ },
+ "source": "function Display({ params, lumina }) {\n  // 'pens': put a sheep in every pen that will keep it. 'sort': move each closed pen into the yard for its corners.\n  const mode = params?.mode ?? 'pens';\n  const pens = params?.pens ?? [\n    { kind: 'triangle', color: '#f59e0b' },\n    { kind: 'square', color: '#e2e8f0' },\n    { kind: 'square', color: '#ef4444', gap: 0.3 },\n  ];\n  const yards = params?.yards ?? [3, 4];\n\n  const SHAPES = {\n    triangle: [[0, -1], [0.95, 0.75], [-0.95, 0.75]],\n    thin: [[0, -1.15], [0.38, 0.9], [-0.38, 0.9]],\n    square: [[-0.8, -0.8], [0.8, -0.8], [0.8, 0.8], [-0.8, 0.8]],\n    rectangle: [[-1.1, -0.6], [1.1, -0.6], [1.1, 0.6], [-1.1, 0.6]],\n    trapezoid: [[-0.5, -0.7], [0.5, -0.7], [1.05, 0.7], [-1.05, 0.7]],\n    pentagon: [[0, -1], [0.95, -0.3], [0.6, 0.85], [-0.6, 0.85], [-0.95, -0.3]],\n    hexagon: [[-0.5, -0.87], [0.5, -0.87], [1, 0], [0.5, 0.87], [-0.5, 0.87], [-1, 0]],\n  };\n  const corners = (p) => SHAPES[p.kind].length;\n\n  const [sheepAt, setSheepAt] = useState(() => pens.map(() => null)); // sheep i -> pen index or null\n  const [penAt, setPenAt] = useState(() => pens.map(() => null)); // pen i -> yard corners or null\n  const [night, setNight] = useState(false);\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  useEffect(() => {\n    if (mode === 'pens') {\n      const held = pens.map((_, i) => sheepAt.some((s) => s === i));\n      lumina.goal(pens.every((p, i) => (p.gap ? !held[i] : held[i])));\n      lumina.scene({\n        pens: pens.map((p, i) => ({ pen: i + 1, fenceColour: p.color, fenceHasAGap: !!p.gap, sheepInside: sheepAt.filter((s) => s === i).length })),\n        sheepStillInTheField: sheepAt.filter((s) => s === null).length,\n        isNight: night,\n      });\n    } else {\n      lumina.goal(pens.every((p, i) => (p.gap ? penAt[i] === null : penAt[i] === corners(p))));\n      lumina.scene({\n        yardSigns: yards.map((y) => y + ' corners'),\n        pens: pens.map((p, i) => ({ pen: i + 1, fenceColour: p.color, fenceHasAGap: !!p.gap, inYard: penAt[i] === null ? 'still in the field' : penAt[i] + ' corners' })),\n      });\n    }\n  }, [sheepAt, penAt, night]);\n\n  // Pens mode layout\n  const penCentre = (i) => ({ x: 680 / (pens.length + 1) * (i + 1), y: 150 });\n  const sheepHome = (i) => ({ x: 120 + i * 80, y: 338 });\n  // Sort mode layout\n  const YW = (680 - 48 - (yards.length - 1) * 16) / yards.length;\n  const yardRect = (k) => ({ x: 24 + k * (YW + 16), y: 214, w: YW, h: 170 });\n  const fieldSpot = (i) => ({ x: 680 / (pens.length + 1) * (i + 1), y: 100 });\n  const inYardSpot = (i) => {\n    const k = yards.indexOf(penAt[i]);\n    const r = yardRect(k);\n    const mates = pens.map((_, j) => j).filter((j) => penAt[j] === penAt[i]);\n    const m = mates.indexOf(i), per = Math.max(1, Math.floor(r.w / 74));\n    return { x: r.x + 44 + (m % per) * 74, y: r.y + 84 + Math.floor(m / per) * 56 };\n  };\n\n  const inside = (p, r) => p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h;\n\n  const grab = (what, i, e) => {\n    e.stopPropagation();\n    e.currentTarget.setPointerCapture(e.pointerId);\n    const p = svgPoint(svgRef.current, e);\n    setDrag({ what, i, x: p.x, y: p.y });\n  };\n  const move = (e) => { if (drag) { const p = svgPoint(svgRef.current, e); setDrag({ ...drag, x: p.x, y: p.y }); } };\n  const drop = (e) => {\n    if (!drag) return;\n    const p = svgPoint(svgRef.current, e);\n    const { what, i } = drag;\n    setDrag(null);\n    if (what === 'sheep') {\n      const hit = pens.findIndex((_, j) => { const c = penCentre(j); return Math.abs(p.x - c.x) < 70 && Math.abs(p.y - c.y) < 70; });\n      setSheepAt((s) => s.map((v, k) => (k === i ? (hit >= 0 ? hit : null) : v)));\n      setNight(false);\n    } else {\n      const k = yards.findIndex((_, j) => inside(p, yardRect(j)));\n      setPenAt((s) => s.map((v, j) => (j === i ? (k >= 0 ? yards[k] : null) : v)));\n    }\n  };\n\n  const outline = (pen, cx, cy, r, key) => {\n    const rot = ((pen.turn ?? 0) * Math.PI) / 180;\n    const pts = SHAPES[pen.kind].map(([x, y]) => [cx + r * (x * Math.cos(rot) - y * Math.sin(rot)), cy + r * (x * Math.sin(rot) + y * Math.cos(rot))]);\n    const n = pts.length;\n    let d = '';\n    if (pen.gap) {\n      // The first side is broken in the middle by a gap of the given share of the side.\n      const [a, b] = [pts[0], pts[1]];\n      const g0 = 0.5 - pen.gap / 2, g1 = 0.5 + pen.gap / 2;\n      const at = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];\n      const s = at(g1);\n      d = 'M' + s[0] + ' ' + s[1] + ' L' + b[0] + ' ' + b[1];\n      for (let k = 2; k <= n; k += 1) d += ' L' + pts[k % n][0] + ' ' + pts[k % n][1];\n      const e = at(g0);\n      d += ' L' + e[0] + ' ' + e[1];\n    } else {\n      d = 'M' + pts.map((q) => q[0] + ' ' + q[1]).join(' L') + ' Z';\n    }\n    return (\n      <g key={key}>\n        <path d={d} fill=\"none\" stroke=\"#3f2a14\" strokeWidth={r > 30 ? 9 : 7} strokeLinejoin=\"round\" strokeLinecap=\"round\" opacity=\"0.5\" transform=\"translate(2,3)\" />\n        <path d={d} fill=\"none\" stroke={pen.color} strokeWidth={r > 30 ? 6 : 5} strokeLinejoin=\"round\" strokeLinecap=\"round\" />\n        {pts.map((q, k) => <circle key={k} cx={q[0]} cy={q[1]} r={r > 30 ? 4.5 : 3.5} fill={pen.color} />)}\n      </g>\n    );\n  };\n\n  if (mode === 'pens') {\n    const sheepPos = (i) => {\n      if (drag && drag.what === 'sheep' && drag.i === i) return { x: drag.x, y: drag.y };\n      const at = sheepAt[i];\n      if (at === null) return sheepHome(i);\n      const c = penCentre(at);\n      const mates = sheepAt.map((v, k) => (v === at ? k : -1)).filter((k) => k >= 0);\n      return { x: c.x + (mates.indexOf(i) - (mates.length - 1) / 2) * 30, y: c.y + 8 };\n    };\n    return (\n      <Panel title=\"Sheep Pens\" caption=\"Drag a sheep into a pen or back to the grass. Tap the moon to see the night.\">\n        <svg ref={svgRef} viewBox=\"0 0 680 390\" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n          <rect width=\"680\" height=\"390\" fill=\"#0f172a\" />\n          <rect x=\"12\" y=\"40\" width=\"656\" height=\"338\" rx=\"18\" fill={night ? '#14321f' : '#3f6212'} opacity={night ? 1 : 0.75} />\n          {pens.map((p, i) => { const c = penCentre(i); return (\n            <g key={i} id={'pen-' + i}>\n              <rect x={c.x - 70} y={c.y - 70} width=\"140\" height=\"140\" fill=\"transparent\" />\n              {outline(p, c.x, c.y, 58, 'o')}\n            </g>); })}\n          <text x=\"40\" y=\"306\" fontSize=\"15\" fill=\"#e2e8f0\">sheep</text>\n          {pens.map((_, i) => { const p = sheepPos(i); return (\n            <g key={i} id={'sheep-' + i} transform={'translate(' + p.x + ',' + p.y + ')'} onPointerDown={(e) => grab('sheep', i, e)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>\n              <rect x=\"-24\" y=\"-24\" width=\"48\" height=\"48\" fill=\"transparent\" />\n              <text textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"34\">🐑</text>\n            </g>); })}\n          <g id=\"night\" onClick={() => { setSheepAt((s) => s.map((v) => (v !== null && pens[v].gap ? null : v))); setNight((n) => !n); }} style={{ cursor: 'pointer' }}>\n            <rect x=\"590\" y=\"310\" width=\"62\" height=\"56\" rx=\"12\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n            <text x=\"621\" y=\"340\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\">{night ? '☀️' : '🌙'}</text>\n          </g>\n          <text x=\"24\" y=\"26\" fontSize=\"15\" fill=\"#cbd5e1\">{night ? 'night' : 'day'}</text>\n        </svg>\n      </Panel>\n    );\n  }\n\n  const penPos = (i) => {\n    if (drag && drag.what === 'pen' && drag.i === i) return { x: drag.x, y: drag.y, r: 34 };\n    if (penAt[i] === null) return { ...fieldSpot(i), r: 46 };\n    return { ...inYardSpot(i), r: 26 };\n  };\n  return (\n    <Panel title=\"Sheep Pens\" caption=\"Drag a pen into a yard or back to the field.\">\n      <svg ref={svgRef} viewBox=\"0 0 680 396\" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"396\" fill=\"#0f172a\" />\n        <rect x=\"12\" y=\"20\" width=\"656\" height=\"170\" rx=\"18\" fill=\"#3f6212\" opacity=\"0.75\" />\n        <text x=\"28\" y=\"42\" fontSize=\"15\" fill=\"#e2e8f0\">field</text>\n        {yards.map((y, k) => { const r = yardRect(k); return (\n          <g key={y} id={'yard-' + y}>\n            <rect x={r.x} y={r.y} width={r.w} height={r.h} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n            <rect x={r.x + 10} y={r.y + 8} width=\"112\" height=\"28\" rx=\"6\" fill=\"#a16207\" />\n            <text x={r.x + 66} y={r.y + 23} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"16\" fontWeight=\"700\" fill=\"#fef3c7\">{y + ' corners'}</text>\n          </g>); })}\n        {pens.map((p, i) => { const q = penPos(i); return (\n          <g key={i} id={'pen-' + i} onPointerDown={(e) => grab('pen', i, e)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>\n            <rect x={q.x - q.r - 8} y={q.y - q.r - 8} width={2 * q.r + 16} height={2 * q.r + 16} fill=\"transparent\" />\n            {outline(p, q.x, q.y, q.r * (p.size ?? 1), 'o')}\n          </g>); })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "mode": "pens",
+    "pens": [
+     {
+      "kind": "triangle",
+      "color": "#f59e0b"
+     },
+     {
+      "kind": "square",
+      "color": "#e2e8f0"
+     },
+     {
+      "kind": "square",
+      "color": "#ef4444",
+      "gap": 0.3
+     }
+    ]
+   },
+   "ask": "The sheep need pens for the night. Put a sheep in every pen that will keep it in.",
+   "goal": "Pens 1 and 2 (closed) hold a sheep; pen 3 has a wide gap and holds none.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sheep-0",
+     "to": "#pen-0"
+    },
+    {
+     "do": "drag",
+     "target": "#sheep-1",
+     "to": "#pen-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sheep-0",
+     "to": "#pen-0"
+    },
+    {
+     "do": "drag",
+     "target": "#sheep-1",
+     "to": "#pen-1"
+    },
+    {
+     "do": "drag",
+     "target": "#sheep-2",
+     "to": "#pen-2"
+    }
+   ],
+   "scene": {
+    "pens": [
+     {
+      "pen": 1,
+      "fenceColour": "#f59e0b",
+      "fenceHasAGap": false,
+      "sheepInside": 0
+     },
+     {
+      "pen": 2,
+      "fenceColour": "#e2e8f0",
+      "fenceHasAGap": false,
+      "sheepInside": 0
+     },
+     {
+      "pen": 3,
+      "fenceColour": "#ef4444",
+      "fenceHasAGap": true,
+      "sheepInside": 0
+     }
+    ],
+    "sheepStillInTheField": 3,
+    "isNight": false
+   },
+   "proofScene": {
+    "pens": [
+     {
+      "pen": 1,
+      "fenceColour": "#f59e0b",
+      "fenceHasAGap": false,
+      "sheepInside": 1
+     },
+     {
+      "pen": 2,
+      "fenceColour": "#e2e8f0",
+      "fenceHasAGap": false,
+      "sheepInside": 1
+     },
+     {
+      "pen": 3,
+      "fenceColour": "#ef4444",
+      "fenceHasAGap": true,
+      "sheepInside": 0
+     }
+    ],
+    "sheepStillInTheField": 1,
+    "isNight": false
+   },
+   "missScene": {
+    "pens": [
+     {
+      "pen": 1,
+      "fenceColour": "#f59e0b",
+      "fenceHasAGap": false,
+      "sheepInside": 1
+     },
+     {
+      "pen": 2,
+      "fenceColour": "#e2e8f0",
+      "fenceHasAGap": false,
+      "sheepInside": 1
+     },
+     {
+      "pen": 3,
+      "fenceColour": "#ef4444",
+      "fenceHasAGap": true,
+      "sheepInside": 1
+     }
+    ],
+    "sheepStillInTheField": 0,
+    "isNight": false
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.15,
+    "reasons": [
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "pens",
+    "pens": [
+     {
+      "kind": "triangle",
+      "color": "#f59e0b",
+      "gap": 0.12
+     },
+     {
+      "kind": "rectangle",
+      "color": "#e2e8f0",
+      "turn": 25
+     },
+     {
+      "kind": "pentagon",
+      "color": "#f472b6"
+     },
+     {
+      "kind": "square",
+      "color": "#ef4444",
+      "turn": 45
+     }
+    ]
+   },
+   "ask": "More sheep came home. Put a sheep in every pen that will keep it in.",
+   "goal": "The turned rectangle, the pentagon and the turned square hold a sheep; the triangle with a small gap holds none.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sheep-1",
+     "to": "#pen-1"
+    },
+    {
+     "do": "drag",
+     "target": "#sheep-2",
+     "to": "#pen-2"
+    },
+    {
+     "do": "drag",
+     "target": "#sheep-3",
+     "to": "#pen-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sheep-0",
+     "to": "#pen-0"
+    },
+    {
+     "do": "drag",
+     "target": "#sheep-1",
+     "to": "#pen-1"
+    },
+    {
+     "do": "drag",
+     "target": "#sheep-2",
+     "to": "#pen-2"
+    },
+    {
+     "do": "drag",
+     "target": "#sheep-3",
+     "to": "#pen-3"
+    }
+   ],
+   "scene": {
+    "pens": [
+     {
+      "pen": 1,
+      "fenceColour": "#f59e0b",
+      "fenceHasAGap": true,
+      "sheepInside": 0
+     },
+     {
+      "pen": 2,
+      "fenceColour": "#e2e8f0",
+      "fenceHasAGap": false,
+      "sheepInside": 0
+     },
+     {
+      "pen": 3,
+      "fenceColour": "#f472b6",
+      "fenceHasAGap": false,
+      "sheepInside": 0
+     },
+     {
+      "pen": 4,
+      "fenceColour": "#ef4444",
+      "fenceHasAGap": false,
+      "sheepInside": 0
+     }
+    ],
+    "sheepStillInTheField": 4,
+    "isNight": false
+   },
+   "proofScene": {
+    "pens": [
+     {
+      "pen": 1,
+      "fenceColour": "#f59e0b",
+      "fenceHasAGap": true,
+      "sheepInside": 0
+     },
+     {
+      "pen": 2,
+      "fenceColour": "#e2e8f0",
+      "fenceHasAGap": false,
+      "sheepInside": 1
+     },
+     {
+      "pen": 3,
+      "fenceColour": "#f472b6",
+      "fenceHasAGap": false,
+      "sheepInside": 1
+     },
+     {
+      "pen": 4,
+      "fenceColour": "#ef4444",
+      "fenceHasAGap": false,
+      "sheepInside": 1
+     }
+    ],
+    "sheepStillInTheField": 1,
+    "isNight": false
+   },
+   "missScene": {
+    "pens": [
+     {
+      "pen": 1,
+      "fenceColour": "#f59e0b",
+      "fenceHasAGap": true,
+      "sheepInside": 1
+     },
+     {
+      "pen": 2,
+      "fenceColour": "#e2e8f0",
+      "fenceHasAGap": false,
+      "sheepInside": 1
+     },
+     {
+      "pen": 3,
+      "fenceColour": "#f472b6",
+      "fenceHasAGap": false,
+      "sheepInside": 1
+     },
+     {
+      "pen": 4,
+      "fenceColour": "#ef4444",
+      "fenceHasAGap": false,
+      "sheepInside": 1
+     }
+    ],
+    "sheepStillInTheField": 0,
+    "isNight": false
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.5,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "sort",
+    "yards": [
+     3,
+     4
+    ],
+    "pens": [
+     {
+      "kind": "triangle",
+      "color": "#ef4444"
+     },
+     {
+      "kind": "square",
+      "color": "#ef4444"
+     },
+     {
+      "kind": "triangle",
+      "color": "#60a5fa"
+     },
+     {
+      "kind": "rectangle",
+      "color": "#60a5fa"
+     }
+    ]
+   },
+   "ask": "The farmer keeps pens in yards by their corners. Move each pen into its yard.",
+   "goal": "Both triangles are in the 3 corners yard and the square and rectangle in the 4 corners yard. Each colour has one of each kind.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pen-0",
+     "to": "#yard-3"
+    },
+    {
+     "do": "drag",
+     "target": "#pen-1",
+     "to": "#yard-4"
+    },
+    {
+     "do": "drag",
+     "target": "#pen-2",
+     "to": "#yard-3"
+    },
+    {
+     "do": "drag",
+     "target": "#pen-3",
+     "to": "#yard-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pen-0",
+     "to": "#yard-3"
+    },
+    {
+     "do": "drag",
+     "target": "#pen-1",
+     "to": "#yard-3"
+    },
+    {
+     "do": "drag",
+     "target": "#pen-2",
+     "to": "#yard-4"
+    },
+    {
+     "do": "drag",
+     "target": "#pen-3",
+     "to": "#yard-4"
+    }
+   ],
+   "scene": {
+    "yardSigns": [
+     "3 corners",
+     "4 corners"
+    ],
+    "pens": [
+     {
+      "pen": 1,
+      "fenceColour": "#ef4444",
+      "fenceHasAGap": false,
+      "inYard": "still in the field"
+     },
+     {
+      "pen": 2,
+      "fenceColour": "#ef4444",
+      "fenceHasAGap": false,
+      "inYard": "still in the field"
+     },
+     {
+      "pen": 3,
+      "fenceColour": "#60a5fa",
+      "fenceHasAGap": false,
+      "inYard": "still in the field"
+     },
+     {
+      "pen": 4,
+      "fenceColour": "#60a5fa",
+      "fenceHasAGap": false,
+      "inYard": "still in the field"
+     }
+    ]
+   },
+   "proofScene": {
+    "yardSigns": [
+     "3 corners",
+     "4 corners"
+    ],
+    "pens": [
+     {
+      "pen": 1,
+      "fenceColour": "#ef4444",
+      "fenceHasAGap": false,
+      "inYard": "3 corners"
+     },
+     {
+      "pen": 2,
+      "fenceColour": "#ef4444",
+      "fenceHasAGap": false,
+      "inYard": "4 corners"
+     },
+     {
+      "pen": 3,
+      "fenceColour": "#60a5fa",
+      "fenceHasAGap": false,
+      "inYard": "3 corners"
+     },
+     {
+      "pen": 4,
+      "fenceColour": "#60a5fa",
+      "fenceHasAGap": false,
+      "inYard": "4 corners"
+     }
+    ]
+   },
+   "missScene": {
+    "yardSigns": [
+     "3 corners",
+     "4 corners"
+    ],
+    "pens": [
+     {
+      "pen": 1,
+      "fenceColour": "#ef4444",
+      "fenceHasAGap": false,
+      "inYard": "3 corners"
+     },
+     {
+      "pen": 2,
+      "fenceColour": "#ef4444",
+      "fenceHasAGap": false,
+      "inYard": "3 corners"
+     },
+     {
+      "pen": 3,
+      "fenceColour": "#60a5fa",
+      "fenceHasAGap": false,
+      "inYard": "4 corners"
+     },
+     {
+      "pen": 4,
+      "fenceColour": "#60a5fa",
+      "fenceHasAGap": false,
+      "inYard": "4 corners"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.45,
+    "reasons": [
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "sort",
+    "yards": [
+     3,
+     4
+    ],
+    "pens": [
+     {
+      "kind": "triangle",
+      "color": "#f59e0b",
+      "turn": 180
+     },
+     {
+      "kind": "thin",
+      "color": "#e2e8f0",
+      "turn": 30,
+      "size": 0.7
+     },
+     {
+      "kind": "square",
+      "color": "#f59e0b",
+      "turn": 45
+     },
+     {
+      "kind": "rectangle",
+      "color": "#e2e8f0",
+      "size": 0.6
+     }
+    ]
+   },
+   "ask": "Move each pen into the yard for its corners.",
+   "goal": "The upside-down triangle and the thin turned triangle are in the 3 corners yard; the turned square and the small rectangle in the 4 corners yard.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pen-0",
+     "to": "#yard-3"
+    },
+    {
+     "do": "drag",
+     "target": "#pen-1",
+     "to": "#yard-3"
+    },
+    {
+     "do": "drag",
+     "target": "#pen-2",
+     "to": "#yard-4"
+    },
+    {
+     "do": "drag",
+     "target": "#pen-3",
+     "to": "#yard-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pen-0",
+     "to": "#yard-3"
+    },
+    {
+     "do": "drag",
+     "target": "#pen-2",
+     "to": "#yard-3"
+    },
+    {
+     "do": "drag",
+     "target": "#pen-1",
+     "to": "#yard-4"
+    },
+    {
+     "do": "drag",
+     "target": "#pen-3",
+     "to": "#yard-4"
+    }
+   ],
+   "scene": {
+    "yardSigns": [
+     "3 corners",
+     "4 corners"
+    ],
+    "pens": [
+     {
+      "pen": 1,
+      "fenceColour": "#f59e0b",
+      "fenceHasAGap": false,
+      "inYard": "still in the field"
+     },
+     {
+      "pen": 2,
+      "fenceColour": "#e2e8f0",
+      "fenceHasAGap": false,
+      "inYard": "still in the field"
+     },
+     {
+      "pen": 3,
+      "fenceColour": "#f59e0b",
+      "fenceHasAGap": false,
+      "inYard": "still in the field"
+     },
+     {
+      "pen": 4,
+      "fenceColour": "#e2e8f0",
+      "fenceHasAGap": false,
+      "inYard": "still in the field"
+     }
+    ]
+   },
+   "proofScene": {
+    "yardSigns": [
+     "3 corners",
+     "4 corners"
+    ],
+    "pens": [
+     {
+      "pen": 1,
+      "fenceColour": "#f59e0b",
+      "fenceHasAGap": false,
+      "inYard": "3 corners"
+     },
+     {
+      "pen": 2,
+      "fenceColour": "#e2e8f0",
+      "fenceHasAGap": false,
+      "inYard": "3 corners"
+     },
+     {
+      "pen": 3,
+      "fenceColour": "#f59e0b",
+      "fenceHasAGap": false,
+      "inYard": "4 corners"
+     },
+     {
+      "pen": 4,
+      "fenceColour": "#e2e8f0",
+      "fenceHasAGap": false,
+      "inYard": "4 corners"
+     }
+    ]
+   },
+   "missScene": {
+    "yardSigns": [
+     "3 corners",
+     "4 corners"
+    ],
+    "pens": [
+     {
+      "pen": 1,
+      "fenceColour": "#f59e0b",
+      "fenceHasAGap": false,
+      "inYard": "3 corners"
+     },
+     {
+      "pen": 2,
+      "fenceColour": "#e2e8f0",
+      "fenceHasAGap": false,
+      "inYard": "4 corners"
+     },
+     {
+      "pen": 3,
+      "fenceColour": "#f59e0b",
+      "fenceHasAGap": false,
+      "inYard": "3 corners"
+     },
+     {
+      "pen": 4,
+      "fenceColour": "#e2e8f0",
+      "fenceHasAGap": false,
+      "inYard": "4 corners"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.45,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "sort",
+    "yards": [
+     3,
+     4,
+     5
+    ],
+    "pens": [
+     {
+      "kind": "pentagon",
+      "color": "#f472b6",
+      "turn": 20
+     },
+     {
+      "kind": "trapezoid",
+      "color": "#22d3ee"
+     },
+     {
+      "kind": "pentagon",
+      "color": "#f59e0b",
+      "gap": 0.3
+     },
+     {
+      "kind": "triangle",
+      "color": "#e2e8f0",
+      "turn": 90
+     }
+    ]
+   },
+   "ask": "Move every pen that can keep sheep into the yard for its corners.",
+   "goal": "The closed pentagon is in the 5 corners yard, the trapezoid in the 4 corners yard, the turned triangle in the 3 corners yard, and the open pentagon stays in the field.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pen-0",
+     "to": "#yard-5"
+    },
+    {
+     "do": "drag",
+     "target": "#pen-1",
+     "to": "#yard-4"
+    },
+    {
+     "do": "drag",
+     "target": "#pen-3",
+     "to": "#yard-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pen-0",
+     "to": "#yard-5"
+    },
+    {
+     "do": "drag",
+     "target": "#pen-1",
+     "to": "#yard-4"
+    },
+    {
+     "do": "drag",
+     "target": "#pen-2",
+     "to": "#yard-5"
+    },
+    {
+     "do": "drag",
+     "target": "#pen-3",
+     "to": "#yard-3"
+    }
+   ],
+   "scene": {
+    "yardSigns": [
+     "3 corners",
+     "4 corners",
+     "5 corners"
+    ],
+    "pens": [
+     {
+      "pen": 1,
+      "fenceColour": "#f472b6",
+      "fenceHasAGap": false,
+      "inYard": "still in the field"
+     },
+     {
+      "pen": 2,
+      "fenceColour": "#22d3ee",
+      "fenceHasAGap": false,
+      "inYard": "still in the field"
+     },
+     {
+      "pen": 3,
+      "fenceColour": "#f59e0b",
+      "fenceHasAGap": true,
+      "inYard": "still in the field"
+     },
+     {
+      "pen": 4,
+      "fenceColour": "#e2e8f0",
+      "fenceHasAGap": false,
+      "inYard": "still in the field"
+     }
+    ]
+   },
+   "proofScene": {
+    "yardSigns": [
+     "3 corners",
+     "4 corners",
+     "5 corners"
+    ],
+    "pens": [
+     {
+      "pen": 1,
+      "fenceColour": "#f472b6",
+      "fenceHasAGap": false,
+      "inYard": "5 corners"
+     },
+     {
+      "pen": 2,
+      "fenceColour": "#22d3ee",
+      "fenceHasAGap": false,
+      "inYard": "4 corners"
+     },
+     {
+      "pen": 3,
+      "fenceColour": "#f59e0b",
+      "fenceHasAGap": true,
+      "inYard": "still in the field"
+     },
+     {
+      "pen": 4,
+      "fenceColour": "#e2e8f0",
+      "fenceHasAGap": false,
+      "inYard": "3 corners"
+     }
+    ]
+   },
+   "missScene": {
+    "yardSigns": [
+     "3 corners",
+     "4 corners",
+     "5 corners"
+    ],
+    "pens": [
+     {
+      "pen": 1,
+      "fenceColour": "#f472b6",
+      "fenceHasAGap": false,
+      "inYard": "5 corners"
+     },
+     {
+      "pen": 2,
+      "fenceColour": "#22d3ee",
+      "fenceHasAGap": false,
+      "inYard": "4 corners"
+     },
+     {
+      "pen": 3,
+      "fenceColour": "#f59e0b",
+      "fenceHasAGap": true,
+      "inYard": "5 corners"
+     },
+     {
+      "pen": 4,
+      "fenceColour": "#e2e8f0",
+      "fenceHasAGap": false,
+      "inYard": "3 corners"
+     }
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.1,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  }
+ ]
+}

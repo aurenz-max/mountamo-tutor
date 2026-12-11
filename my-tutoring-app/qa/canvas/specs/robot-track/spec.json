@@ -1,0 +1,108 @@
+{
+  "id": "robot-track",
+  "title": "Robot Track",
+  "request": {
+    "topic": "Adding and subtracting as moves on a number track",
+    "grade": "grade 1",
+    "objective": "Plan a sequence of add and take-away moves that takes a robot from a start number to a target number: one move, two moves that make the same jump, a move backwards, and a long trip with tens."
+  },
+  "program": "program.tsx",
+  "practice": {
+    "bloom": "apply",
+    "knows": "Adding moves forward on the number line and taking away moves back; a hop of 5 lands five numbers on, not counting the start."
+  },
+  "serves": {
+    "grades": ["1"],
+    "subject": "MATHEMATICS",
+    "action": ["build"],
+    "mechanism": "add and take away as moves",
+    "summary": "The learner writes a robot's program from move cards (+5, -7, +10) so it lands on a flag: finding the jump between two numbers, splitting one jump into two moves, choosing a backwards move, and planning a three-move trip with tens; Run plays the program on a number track."
+  },
+  "polish": [
+    "Written by Claude Code from hopper entry robot-track (12-08). Cards are tapped into slots (a slot tapped empties it); Run hops the robot card by card. The goal is the program's sum and a full program, so Check judges the program whether or not Run was pressed. Track labels are a support param: every number, every fifth, or only the start and the flag."
+  ],
+  "problems": [
+    {
+      "params": { "start": 4, "target": 9, "slots": 1, "cards": [1, 2, 3, 4, 5, 6], "from": 0, "to": 12, "labels": "all", "say": true },
+      "demand": { "support": "shown", "case": "familiar" },
+      "ask": "Which card gets the robot to the flag? Say it, then put it in.",
+      "goal": "+5: from 4, five hops land on 9.",
+      "proof": [
+        { "do": "click", "target": "#card-p5" },
+        { "do": "click", "target": "#run" },
+        { "do": "wait", "ms": 900, "shot": "run" }
+      ],
+      "miss": [
+        { "do": "click", "target": "#card-p6" },
+        { "do": "click", "target": "#run" },
+        { "do": "wait", "ms": 900 }
+      ],
+      "missIdea": "counts the square the robot starts on as a hop and picks +6"
+    },
+    {
+      "params": { "start": 4, "target": 9, "slots": 2, "cards": [1, 2, 3, 4, 6], "from": 0, "to": 12, "labels": "all" },
+      "demand": { "support": "shown", "case": "varied" },
+      "ask": "Now there are two slots. Get the robot to the flag.",
+      "goal": "Two cards that make 5: 1 and 4, or 2 and 3, in either order.",
+      "proof": [
+        { "do": "click", "target": "#card-p2" },
+        { "do": "click", "target": "#card-p3" },
+        { "do": "click", "target": "#run" },
+        { "do": "wait", "ms": 1600, "shot": "run" }
+      ],
+      "miss": [
+        { "do": "click", "target": "#card-p3" },
+        { "do": "click", "target": "#card-p3" },
+        { "do": "click", "target": "#run" },
+        { "do": "wait", "ms": 1600 }
+      ],
+      "missIdea": "counts the start square on each hop and makes 6 (3 and 3), landing on 10"
+    },
+    {
+      "params": { "start": 15, "target": 8, "slots": 1, "cards": [3, 5, 7, -3, -5, -7], "from": 0, "to": 25, "labels": "fives" },
+      "demand": { "support": "partial", "case": "reversed" },
+      "ask": "The flag is behind the robot. Get it there.",
+      "goal": "−7: from 15, seven hops back land on 8.",
+      "proof": [
+        { "do": "click", "target": "#card-m7" },
+        { "do": "click", "target": "#run" },
+        { "do": "wait", "ms": 900, "shot": "run" }
+      ],
+      "miss": [
+        { "do": "click", "target": "#card-p7" },
+        { "do": "click", "target": "#run" },
+        { "do": "wait", "ms": 900 }
+      ],
+      "missIdea": "finds the distance 7 but ignores the direction and picks +7"
+    },
+    {
+      "params": { "start": 23, "target": 47, "slots": 3, "cards": [1, 2, 4, 5, 10, -1], "from": 20, "to": 50, "labels": "ends" },
+      "demand": { "support": "none", "case": "varied" },
+      "ask": "A long trip with three slots. Get the robot to the flag.",
+      "goal": "Two +10s and a +4, in any order: 23, 33, 43, 47.",
+      "proof": [
+        { "do": "click", "target": "#card-p10" },
+        { "do": "click", "target": "#card-p10" },
+        { "do": "click", "target": "#card-p4" },
+        { "do": "click", "target": "#run" },
+        { "do": "wait", "ms": 2300, "shot": "run" }
+      ],
+      "miss": [
+        { "do": "click", "target": "#card-p10" },
+        { "do": "click", "target": "#card-p10" },
+        { "do": "click", "target": "#card-p5" },
+        { "do": "click", "target": "#run" },
+        { "do": "wait", "ms": 2300 }
+      ],
+      "missIdea": "counts 43 as the first step of the last hop and picks +5, landing on 48",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner lands next to the flag, or cannot find where the robot is on the track",
+          "says": "Now every fifth number on the track is written.",
+          "params": { "labels": "fives" }
+        }
+      ]
+    }
+  ]
+}

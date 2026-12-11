@@ -33,8 +33,8 @@ the owning queue, `qa/<lane>/` or the commit message, never here.
 
 | # | Lane | Queue · executor | Next pull |
 |---|---|---|---|
-| 28 | Canvas backlog from audited demand | `my-tutoring-app/qa/canvas/hopper/` (`hopper.html`) · `/canvas-backlog`, `/canvas-primitive` | `/loop /canvas-backlog` on the NEXT DEMAND scope of `build.mjs`; build with `/canvas-primitive <entry id>`, 5 at a time, then `/canvas-eval` (20 K entries built; next `sticker-chart`). Then the `covers` join on the studio hopper; a serve check per subskill |
-| 29 | Audit the remaining 21 subject-grades | `my-tutoring-app/qa/curriculum-coverage/` · `/curriculum-lumina-audit` | Science K, then Science G1, then Math G1. Read-only, no model call |
+| 28 | Canvas backlog from audited demand | `my-tutoring-app/qa/canvas/hopper/` (`hopper.html`) · `/canvas-backlog`, `/canvas-primitive` | Math G1: promote the 9 cleared 12-07 (`math-g1/REPORT.md`); remaining G1 ranks wait on CV1; K next is `sticker-chart`. `/loop /canvas-backlog` on NEXT DEMAND. Then the studio `covers` join |
+| 29 | Audit the remaining 21 subject-grades | `my-tutoring-app/qa/curriculum-coverage/` · `/curriculum-lumina-audit` | Science K, then Science G1. Math G1 done 12-07 (57/111 at level 2+); its converge, add-mode and repair items are queued in `math-g1/REPORT.md`. Read-only, no model call |
 | 27 | Canvases replace legacy sims | `my-tutoring-app/qa/canvas/CANVAS_SUBSTITUTION_QUEUE.md` · `/canvas-primitive`, `/canvas-eval` | CS-1 to CS-17 built. Clear through `/canvas-eval` (user audits about 1 in 10), promote, `canvas-manifest-bench` per native, then retire slices |
 | 30 | Clear and promote built canvases | `my-tutoring-app/qa/canvas/eval/ledger.json`, `eval/sheet.html` · `/canvas-eval` | Heal the 13 at `heal`; move `ready` to `cleared`; promote the 21 pilot canvases once cleared (135 of 168 are in the library) |
 | 15 | Studio plans | `my-tutoring-app/qa/studio/hopper/` · `/studio-backlog`, `/practice-studio` | `/loop /practice-studio` from the hopper. The first decision below comes before more kit work |

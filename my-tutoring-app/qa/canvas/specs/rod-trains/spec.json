@@ -1,0 +1,344 @@
+{
+  "id": "rod-trains",
+  "title": "Rod Trains",
+  "request": {
+    "topic": "Ways to make a number",
+    "grade": "grade 1",
+    "objective": "Make a number in different ways from two or three parts, seeing each part as a length and the whole as their total length."
+  },
+  "program": "program.tsx",
+  "practice": {
+    "bloom": "apply",
+    "knows": "Number pairs that make 10 and adding within 10."
+  },
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "number as length, parts make whole",
+    "summary": "The learner lays coloured number rods end to end in tracks to make trains exactly as long as a whole rod: one pair for 10, four different pairs for 10, every pair for 7 with unnumbered rods, three parts for 8, and the missing part of 9."
+  },
+  "polish": [
+    "Written by Claude Code from hopper entry rod-trains (12-07). Rods in the usual classroom colours; a train that is too long runs past the whole rod's end, which is the length the child compares, not a verdict. Rods numbered on problems 1, 2 and 5, colour only on 3 and 4.",
+    "Read 12-07: unnumbered rods still showed unit lines, so the child could count squares; the lines show only on numbered rods.",
+    "Eval 12-07: the 1 rod gets a 44px grab area; the 10 rod's numeral is dark on orange (contrast).",
+    "Judge 12-07 (must): problems 2-3 failed a turned-around pair, a rule the ask never stated. A turned-around train now counts as a different train; the misses are now a last train that stops short (4+5) and two equal rods that look like they fill 7 (3+3). The header names the whole rod's colour when rods carry no numbers."
+  ],
+  "problems": [
+    {
+      "params": {
+        "whole": 10,
+        "tracks": 1,
+        "parts": 2,
+        "labels": true
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Make a train with two rods, just as long as the long rod.",
+      "goal": "Two rods that add to 10 lie in the track, e.g. 3 and 7.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tray-3",
+          "to": "#track-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-7",
+          "to": "#track-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tray-4",
+          "to": "#track-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-7",
+          "to": "#track-0"
+        }
+      ],
+      "missIdea": "picks two rods that look about right and runs one past the end (4 and 7)"
+    },
+    {
+      "params": {
+        "whole": 10,
+        "tracks": 4,
+        "parts": 2,
+        "labels": true,
+        "distinct": true
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Make four different trains of two rods, each as long as the long rod.",
+      "goal": "Four tracks each hold two rods that make 10, and no two trains are the same rods in the same order.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tray-1",
+          "to": "#track-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-9",
+          "to": "#track-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-2",
+          "to": "#track-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-8",
+          "to": "#track-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-3",
+          "to": "#track-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-7",
+          "to": "#track-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-4",
+          "to": "#track-3"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-6",
+          "to": "#track-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tray-1",
+          "to": "#track-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-9",
+          "to": "#track-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-2",
+          "to": "#track-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-8",
+          "to": "#track-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-3",
+          "to": "#track-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-7",
+          "to": "#track-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-4",
+          "to": "#track-3"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-5",
+          "to": "#track-3"
+        }
+      ],
+      "missIdea": "takes the next rods in order for the last train (4 and 5) without checking it reaches the end"
+    },
+    {
+      "params": {
+        "whole": 7,
+        "tracks": 3,
+        "parts": 2,
+        "labels": false,
+        "distinct": true
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "These rods have no numbers. Make three different two-rod trains as long as the grey rod.",
+      "goal": "Three different two-rod trains that make 7, for example 1+6, 2+5, 3+4 (a train turned around counts as different).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tray-1",
+          "to": "#track-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-6",
+          "to": "#track-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-2",
+          "to": "#track-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-5",
+          "to": "#track-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-3",
+          "to": "#track-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-4",
+          "to": "#track-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tray-1",
+          "to": "#track-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-6",
+          "to": "#track-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-2",
+          "to": "#track-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-5",
+          "to": "#track-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-3",
+          "to": "#track-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-3",
+          "to": "#track-2"
+        }
+      ],
+      "missIdea": "with no numbers, picks two rods that look like they fill it and stops one short (3 and 3)"
+    },
+    {
+      "params": {
+        "whole": 8,
+        "tracks": 1,
+        "parts": 3,
+        "labels": false
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "Make a train of three rods, just as long as the brown rod.",
+      "goal": "Three rods that add to 8, e.g. 2, 3 and 3, or 1, 3 and 4.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tray-2",
+          "to": "#track-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-3",
+          "to": "#track-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-3",
+          "to": "#track-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tray-3",
+          "to": "#track-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-3",
+          "to": "#track-0"
+        },
+        {
+          "do": "drag",
+          "target": "#tray-3",
+          "to": "#track-0"
+        }
+      ],
+      "missIdea": "uses three of one rod that looks right and runs past the end (3, 3, 3)",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner runs past the end or stops short and cannot tell which rod to change",
+          "says": "Now every rod shows its number.",
+          "params": {
+            "labels": true
+          }
+        }
+      ]
+    },
+    {
+      "params": {
+        "whole": 9,
+        "tracks": 1,
+        "parts": 2,
+        "labels": true,
+        "given": [
+          4
+        ],
+        "say": true
+      },
+      "demand": {
+        "support": "partial",
+        "case": "reversed"
+      },
+      "ask": "One rod is on the track. Which rod finishes the train? Say it and put it on.",
+      "goal": "The 5 rod after the 4 makes 9.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tray-5",
+          "to": "#track-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tray-4",
+          "to": "#track-0"
+        }
+      ],
+      "missIdea": "puts the same rod on again"
+    }
+  ]
+}

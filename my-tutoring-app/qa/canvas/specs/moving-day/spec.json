@@ -1,0 +1,433 @@
+{
+  "id": "moving-day",
+  "title": "Moving Day",
+  "request": {
+    "topic": "Measuring and comparing lengths",
+    "grade": "grade 1",
+    "objective": "Compare two lengths that cannot be put side by side by measuring both with the same unit, laid end to end with no gaps."
+  },
+  "program": "program.tsx",
+  "practice": {
+    "bloom": "apply",
+    "knows": "Measuring a length by laying same-sized units end to end with no gaps, and comparing two lengths."
+  },
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "measure",
+      "place"
+    ],
+    "mechanism": "compare lengths by measuring both",
+    "summary": "The learner lays cubes along furniture standing or lying in the hall and along gaps in a new room, then moves in only the pieces that fit, adds two lengths to fill one gap, and compares a gap given in cubes with furniture measured in long blocks worth two cubes."
+  },
+  "polish": [
+    "Written by Claude Code from hopper entry moving-day (12-07). Placing a piece files it in the gap as a chip, not drawn to scale in the gap, so a child cannot try each piece and see whether it sticks out: measuring is the only way to know before Check.",
+    "Each measuring lane is as long as the thing beside it; laid units may run past its end, as a ruler laid too far would. Tapping a lane lays the next unit touching the last, so units never have spaces.",
+    "Read 12-07: the lane's middle was a laid cube once three were down, so a tap there took cubes back (the proof laid 5, showed 3). The next empty place is now its own tap target and tapping a laid unit takes back it and every unit after it. The card says cubes in words, since the cubes are drawn as yellow squares, not ice. Long-block key spaced off its text.",
+    "Eval 12-07: each measuring lane and its next place have a 44px hit area; the drawn lane is unchanged.",
+    "Blind 12-07: a tap on a laid unit mid-lane took units back. Now only a tap on the last unit takes it back; a tap on any other laid unit lays the next, like the lane.",
+    "Blind 12-07: problem 3's 'no space left over' read as unmet because placed pieces show as chips; the ask now says the two pieces together are as long as the gap.",
+    "Blind 12-07: problem 5 took ~41 taps for six measures; the gaps now start with their cubes laid (gapsMeasured), so the child measures the furniture only.",
+    "Eval 12-07: laid units take no taps (a tap on one reaches the lane and lays the next); the last unit has a 44px take-back target.",
+    "Blind round 2: the last unit's take-back target covered the lane's middle, so tapping there stalled at 4-5 units. Take-back removed: laying units never changes the goal, a unit past the end is ordinary measuring, and the lesson has Start over.",
+    "Judge 12-07 (must): on problems 2, 3 and 5 the gaps and the furniture were on one screen at one scale, so they could be compared by eye. With `split` the room and the hall are two places (a door button in each); in the hall each gap is a door tile showing the units laid along it, small, so the laid units are the only bridge. Lying pieces' grab area is 48px tall.",
+    "Judge round 4 (must): the piece that fit was always the shortest (or the two shortest). Problem 2 is now an exact fit with the middle piece (5, 6, 7 for a 6 gap); problem 3's answer is 3 and 6, while the two shortest make 8; problem 4 is an exact fit with the middle piece in long blocks, and its miss is the bed whose block count is nearest the card's 6.",
+    "Judge round 4 (should, taken): standing pieces are now things carried and laid down in the gap (a ladder, a mirror), not a bookcase that would stand there on its width."
+  ],
+  "problems": [
+    {
+      "params": {
+        "gaps": [
+          {
+            "len": 6
+          }
+        ],
+        "pieces": [
+          {
+            "name": "TV stand",
+            "emoji": "📺",
+            "len": 5,
+            "standing": false
+          },
+          {
+            "name": "sofa",
+            "emoji": "🛋️",
+            "len": 7,
+            "standing": false
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Move in the furniture that fits in the gap.",
+      "goal": "The TV stand (5 cubes) is in the 6-cube gap; the sofa (7) stays in the hall.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-0",
+          "to": "#gap-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#gap-0"
+        }
+      ],
+      "missIdea": "moves in the bigger sofa because the gap looks big"
+    },
+    {
+      "params": {
+        "gaps": [
+          {
+            "len": 6
+          }
+        ],
+        "exact": true,
+        "split": true,
+        "pieces": [
+          {
+            "name": "mirror",
+            "emoji": "🪞",
+            "len": 5,
+            "standing": true
+          },
+          {
+            "name": "ladder",
+            "emoji": "🪜",
+            "len": 6,
+            "standing": true
+          },
+          {
+            "name": "sofa",
+            "emoji": "🛋️",
+            "len": 7,
+            "standing": false
+          }
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Which piece fills the gap exactly? Move it in.",
+      "goal": "The ladder (6 cubes, standing up) is in the 6-cube gap. The mirror (5) is shorter, the sofa (7) longer.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#next-gap-0"
+        },
+        {
+          "do": "click",
+          "target": "#next-gap-0"
+        },
+        {
+          "do": "click",
+          "target": "#next-gap-0"
+        },
+        {
+          "do": "click",
+          "target": "#next-gap-0"
+        },
+        {
+          "do": "click",
+          "target": "#next-gap-0"
+        },
+        {
+          "do": "click",
+          "target": "#next-gap-0"
+        },
+        {
+          "do": "click",
+          "target": "#go-hall",
+          "shot": "room-measured"
+        },
+        {
+          "do": "click",
+          "target": "#next-piece-1"
+        },
+        {
+          "do": "click",
+          "target": "#next-piece-1"
+        },
+        {
+          "do": "click",
+          "target": "#next-piece-1"
+        },
+        {
+          "do": "click",
+          "target": "#next-piece-1"
+        },
+        {
+          "do": "click",
+          "target": "#next-piece-1"
+        },
+        {
+          "do": "click",
+          "target": "#next-piece-1",
+          "shot": "measured"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#gap-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#go-hall"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0",
+          "to": "#gap-0"
+        }
+      ],
+      "missIdea": "moves in the shortest piece because a short piece always fits"
+    },
+    {
+      "params": {
+        "gaps": [
+          {
+            "len": 9
+          }
+        ],
+        "exact": true,
+        "split": true,
+        "pieces": [
+          {
+            "name": "stool",
+            "emoji": "🪑",
+            "len": 3,
+            "standing": false
+          },
+          {
+            "name": "mirror",
+            "emoji": "🪞",
+            "len": 5,
+            "standing": true
+          },
+          {
+            "name": "ladder",
+            "emoji": "🪜",
+            "len": 6,
+            "standing": true
+          }
+        ]
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Pick two pieces that together are as long as the gap. Move them in.",
+      "goal": "The stool (3) and the ladder (6) are in the 9-cube gap: 3 and 6 make 9. The two shortest, 3 and 5, make 8.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#go-hall"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0",
+          "to": "#gap-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-2",
+          "to": "#gap-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#go-hall"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0",
+          "to": "#gap-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#gap-0"
+        }
+      ],
+      "missIdea": "moves in the two shortest pieces"
+    },
+    {
+      "params": {
+        "unit": 2,
+        "exact": true,
+        "gaps": [
+          {
+            "len": 6,
+            "card": true
+          }
+        ],
+        "pieces": [
+          {
+            "name": "box",
+            "emoji": "📦",
+            "len": 4,
+            "standing": false
+          },
+          {
+            "name": "cabinet",
+            "emoji": "🗄️",
+            "len": 6,
+            "standing": false
+          },
+          {
+            "name": "bed",
+            "emoji": "🛏️",
+            "len": 8,
+            "standing": false
+          }
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "The gap is behind a door. Measure with long blocks. Move in the piece that fills it exactly.",
+      "goal": "The cabinet (3 long blocks, 6 cubes) is behind the door in the 6-cube gap. The bed is 4 long blocks, the count nearest 6.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#next-piece-2"
+        },
+        {
+          "do": "click",
+          "target": "#next-piece-2"
+        },
+        {
+          "do": "click",
+          "target": "#next-piece-2"
+        },
+        {
+          "do": "click",
+          "target": "#next-piece-2",
+          "shot": "measured"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#gap-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-2",
+          "to": "#gap-0"
+        }
+      ],
+      "missIdea": "compares the count of long blocks with the cubes on the card: 4 long blocks is nearest 6, so it moves in the bed",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner compares the number of long blocks with the number of cubes on the card",
+          "says": "Now you can measure with cubes, the same unit as the card.",
+          "params": {
+            "unit": 1
+          }
+        }
+      ]
+    },
+    {
+      "params": {
+        "gaps": [
+          {
+            "len": 5
+          },
+          {
+            "len": 7
+          },
+          {
+            "len": 4
+          }
+        ],
+        "exact": true,
+        "pieces": [
+          {
+            "name": "mirror",
+            "emoji": "🪞",
+            "len": 4,
+            "standing": true
+          },
+          {
+            "name": "sofa",
+            "emoji": "🛋️",
+            "len": 7,
+            "standing": false
+          },
+          {
+            "name": "ladder",
+            "emoji": "🪜",
+            "len": 5,
+            "standing": true
+          }
+        ],
+        "gapsMeasured": true,
+        "split": true
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "The gaps are measured. Put each piece in the gap that is just its length.",
+      "goal": "Cubes already lie along the three gaps (5, 7, 4). The ladder (5) in the first gap, the sofa (7) in the middle, the mirror (4) in the last.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#go-hall"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0",
+          "to": "#gap-2"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#gap-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-2",
+          "to": "#gap-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#go-hall"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-2",
+          "to": "#gap-2"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0",
+          "to": "#gap-0"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#gap-1"
+        }
+      ],
+      "missIdea": "swaps the two standing pieces by eye, putting the 5-cube ladder in the 4-cube gap"
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "id": "station-clocks",
+  "title": "Station Clocks",
+  "request": {
+    "topic": "Telling time to the hour and half hour",
+    "grade": "grade 1",
+    "objective": "Tell and write time in hours and half hours using analog and digital clocks."
+  },
+  "program": "program.tsx",
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "measure"
+    ],
+    "mechanism": "one time on a hand and a digital clock",
+    "summary": "The learner sets a station wall clock to match the departures board and types the board time for a wall clock, for hours and half hours, where at half past the short hand sits halfway between two numbers."
+  },
+  "polish": [
+    "Written by Claude Code from hopper entry station-clocks (12-07). The hands turn independently and snap: the long hand to the twelve numbers, the short hand to each number and each halfway place. Clock drawn per CANVAS_MANIPULATIVES (60 ticks, short thick hour hand, long thin cyan minute hand).",
+    "The long hand stops short of the numerals so the number it points at stays readable."
+  ],
+  "problems": [
+    {
+      "params": {
+        "mode": "set",
+        "hour": 3,
+        "minute": 0
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "The next train leaves at the time on the board. Set the wall clock to the same time.",
+      "goal": "Long hand on 12, short hand on 3.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hand-min",
+          "to": "#min-spot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hand-min",
+          "to": "#min-spot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-0"
+        }
+      ],
+      "missIdea": "swaps the hands: long hand on 3 and short hand on 12"
+    },
+    {
+      "params": {
+        "mode": "type",
+        "hour": 8,
+        "minute": 0
+      },
+      "demand": {
+        "support": "shown",
+        "case": "reversed"
+      },
+      "ask": "The board is blank. Put the wall clock time on the board.",
+      "goal": "8:00 typed. The wall clock shows 8 o'clock.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#key-8"
+        },
+        {
+          "do": "click",
+          "target": "#key-0"
+        },
+        {
+          "do": "click",
+          "target": "#key-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-2"
+        },
+        {
+          "do": "click",
+          "target": "#key-0"
+        },
+        {
+          "do": "click",
+          "target": "#key-8"
+        }
+      ],
+      "missIdea": "reads the long hand first and writes 12 as the hour"
+    },
+    {
+      "params": {
+        "mode": "set",
+        "hour": 7,
+        "minute": 30
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "The next train leaves at this half hour. Set the wall clock to match the board.",
+      "goal": "Long hand on 6, short hand halfway between 7 and 8.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hand-min",
+          "to": "#min-spot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-15"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hand-min",
+          "to": "#min-spot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-14"
+        }
+      ],
+      "missIdea": "puts the short hand straight on 7 at half past 7"
+    },
+    {
+      "params": {
+        "mode": "type",
+        "hour": 11,
+        "minute": 30
+      },
+      "demand": {
+        "support": "none",
+        "case": "reversed"
+      },
+      "ask": "Put the time on the wall clock onto the board.",
+      "goal": "11:30 typed. The wall clock shows half past 11.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-3"
+        },
+        {
+          "do": "click",
+          "target": "#key-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#key-6"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        }
+      ],
+      "missIdea": "reads the long hand first: 6, then 11"
+    },
+    {
+      "params": {
+        "mode": "set",
+        "hour": 12,
+        "minute": 30,
+        "start": {
+          "hour": 1,
+          "minute": 0
+        }
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "The last train leaves at the time on the board. Set the wall clock.",
+      "goal": "Long hand on 6, short hand halfway between 12 and 1. The clock starts at 1 o'clock.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hand-min",
+          "to": "#min-spot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hand-min",
+          "to": "#min-spot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-2"
+        }
+      ],
+      "missIdea": "reads 12:30 as near 1 and points the short hand at 1"
+    }
+  ]
+}
