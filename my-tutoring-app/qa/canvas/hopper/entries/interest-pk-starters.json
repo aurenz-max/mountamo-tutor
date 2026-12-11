@@ -1,0 +1,147 @@
+[
+ {
+  "id": "wake-the-puppy",
+  "title": "Wake the Puppy",
+  "lane": "interest",
+  "topic": "pk-starters",
+  "hook": "Can I wake the puppy up?",
+  "subject": "literacy",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "pick",
+  "skill": "gesture: tap the one",
+  "modality": "choose",
+  "idea": "You tap a thing to choose it.",
+  "hands": "Tap the sleeping puppy.",
+  "draws": "Nothing existing teaches the platform's gestures. The task is trivial so the gesture is the only new thing: a tap chooses, and it can be changed.",
+  "ladder": [
+   "One huge sleeping puppy: tap it",
+   "A puppy and a ball: tap the puppy",
+   "A puppy on the other side, with a shoe and a ball"
+  ],
+  "miss": "Presses and drags the puppy, or taps the background.",
+  "react": "A drag makes the puppy wriggle and snuggle down again. A tapped ball bounces once. A tap on nothing makes a soft ripple.",
+  "goal": "The puppy is the selected thing.",
+  "nearest": "none",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 tap the puppy</text><rect x='0' y='96' width='240' height='64' fill='#3f6212'/><rect x='0' y='96' width='240' height='6' fill='#4d7c0f'/><ellipse cx='120' cy='118' rx='76' ry='26' fill='#7c2d12'/><ellipse cx='120' cy='112' rx='64' ry='18' fill='#b45309'/><text x='120' y='118' font-size='60' fill='#e2e8f0'>🐶</text><text x='176' y='62' font-size='10' fill='#94a3b8'>z z z</text><circle cx='120' cy='98' r='40' stroke='#38bdf8' stroke-width='3' stroke-dasharray='8 6'/></svg>"
+ },
+ {
+  "id": "ball-in-the-box",
+  "title": "Ball in the Box",
+  "lane": "interest",
+  "topic": "pk-starters",
+  "hook": "Where does the ball go?",
+  "subject": "literacy",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "put-in",
+  "skill": "gesture: drag it in",
+  "modality": "manipulate",
+  "idea": "You put a finger on a thing, hold it, and move it.",
+  "hands": "Drag the ball into the toy box.",
+  "draws": "Nothing existing teaches the platform's gestures. One ball, one huge box, and a short way to go that grows.",
+  "ladder": [
+   "The ball is right next to the box",
+   "The ball is across the screen",
+   "Two toys to put away, one at a time"
+  ],
+  "miss": "Taps the ball and waits, or lets go half way.",
+  "react": "A tap makes the ball hop towards the box and back, which shows the way. Let go half way and it stays just there, ready to be picked up.",
+  "goal": "Every toy is in the box.",
+  "nearest": "none",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 put the ball in the box</text><rect x='0' y='120' width='240' height='40' fill='#78350f'/><rect x='0' y='120' width='240' height='6' fill='#b45309'/><rect x='128' y='76' width='88' height='60' fill='#1d4ed8'/><path d='M128 76l6-6h88l-6 6z' fill='#93c5fd'/><path d='M216 76l6-6v60l-6 6z' fill='#00000066'/><path d='M128 76l6-6h88l-6 6z' fill='#0f172a'/><text x='172' y='118' font-size='30' fill='#e2e8f0'>⭐</text><circle cx='52' cy='112' r='24' fill='#ef4444'/><ellipse cx='44' cy='102' rx='8' ry='6' fill='#fca5a5'/><circle cx='52' cy='112' r='30' stroke='#38bdf8' stroke-width='2.5'/><path d='M86 92q20-22 38-24' stroke='#38bdf8' stroke-width='2.5' stroke-dasharray='5 4'/></svg>"
+ },
+ {
+  "id": "bone-for-each-dog",
+  "title": "A Bone for Each Dog",
+  "lane": "interest",
+  "topic": "pk-starters",
+  "hook": "Can I give the doggies a treat?",
+  "subject": "literacy",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "one-each",
+  "skill": "gesture: give one to each",
+  "modality": "manipulate",
+  "idea": "One for you and one for you: everyone gets one.",
+  "hands": "Drag a bone to each dog.",
+  "draws": "Nothing existing teaches the platform's gestures. It teaches that the job goes on until everyone has one, which every one-each canvas uses.",
+  "ladder": [
+   "One dog",
+   "Two dogs",
+   "Three dogs"
+  ],
+  "miss": "Stops after one dog.",
+  "react": "A dog with no bone wags and looks up. A second bone for the same dog drops to the floor.",
+  "goal": "Every dog has exactly one bone.",
+  "nearest": "none",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 a bone for each dog</text><rect x='0' y='88' width='240' height='72' fill='#3f6212'/><rect x='0' y='88' width='240' height='6' fill='#4d7c0f'/><text x='70' y='96' font-size='56' fill='#e2e8f0'>🐶</text><text x='170' y='96' font-size='56' fill='#e2e8f0'>🐶</text><rect x='40' y='131' width='24' height='6' fill='#f5f5f4'/><circle cx='40' cy='130' r='4.5' fill='#f5f5f4'/><circle cx='40' cy='138' r='4.5' fill='#f5f5f4'/><circle cx='64' cy='130' r='4.5' fill='#f5f5f4'/><circle cx='64' cy='138' r='4.5' fill='#f5f5f4'/><rect x='94' y='131' width='24' height='6' fill='#f5f5f4'/><circle cx='94' cy='130' r='4.5' fill='#f5f5f4'/><circle cx='94' cy='138' r='4.5' fill='#f5f5f4'/><circle cx='118' cy='130' r='4.5' fill='#f5f5f4'/><circle cx='118' cy='138' r='4.5' fill='#f5f5f4'/><rect x='148' y='131' width='24' height='6' fill='#f5f5f4'/><circle cx='148' cy='130' r='4.5' fill='#f5f5f4'/><circle cx='148' cy='138' r='4.5' fill='#f5f5f4'/><circle cx='172' cy='130' r='4.5' fill='#f5f5f4'/><circle cx='172' cy='138' r='4.5' fill='#f5f5f4'/><circle cx='106' cy='134' r='22' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "press-the-button",
+  "title": "All Done!",
+  "lane": "interest",
+  "topic": "pk-starters",
+  "hook": "What does the button do?",
+  "subject": "literacy",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "check",
+  "skill": "gesture: press Check when done",
+  "modality": "choose",
+  "idea": "When your work is done, you press Check to show it.",
+  "hands": "Finish the snowman with one drag (or none), then press Check.",
+  "draws": "Nothing existing teaches Check. The first problem is already done, so the only thing left to do is press.",
+  "ladder": [
+   "The snowman is finished: just press Check",
+   "Put the hat on, then press Check",
+   "The hat is on the cat: move it to the snowman, then press Check"
+  ],
+  "miss": "Waits after the hat is on, or presses Check before doing anything.",
+  "react": "While the child waits, the snowman looks over at the Check button. The tutor says it is time to press.",
+  "goal": "The snowman has its hat when Check is pressed.",
+  "nearest": "none",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 all done? press Check</text><rect x='0' y='118' width='240' height='42' fill='#cbd5e1'/><rect x='0' y='118' width='240' height='6' fill='#f1f5f9'/><circle cx='90' cy='106' r='30' fill='#e2e8f0'/><circle cx='88' cy='102' r='26' fill='#fff'/><circle cx='90' cy='64' r='21' fill='#e2e8f0'/><circle cx='89' cy='62' r='18' fill='#fff'/><circle cx='83' cy='60' r='2.5' fill='#111827'/><circle cx='97' cy='60' r='2.5' fill='#111827'/><path d='M90 66l16 4-16 3z' fill='#f97316'/><rect x='72' y='42' width='36' height='5' fill='#1e293b'/><rect x='79' y='24' width='22' height='20' fill='#334155'/><rect x='156' y='112' width='72' height='34' fill='#16a34a' rx='12'/><text x='192' y='134' font-size='14' fill='#e2e8f0'>Check</text><circle cx='192' cy='129' r='42' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "oops-move-it",
+  "title": "Oops, Move It!",
+  "lane": "interest",
+  "topic": "pk-starters",
+  "hook": "What if I got it wrong?",
+  "subject": "literacy",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "put-in",
+  "skill": "gesture: change your mind",
+  "modality": "manipulate",
+  "idea": "You can always pick a thing up and move it again.",
+  "hands": "Something silly is already in the wrong place. Pick it up and put it where it belongs.",
+  "draws": "Nothing existing starts from a wrong move. A child who knows a move can be undone is not afraid to try.",
+  "ladder": [
+   "A shoe in the soup: put it on the mat",
+   "A fish in the tree: put it in the pond",
+   "Two cars are in the bed and the teddy is on the floor: swap only what is wrong"
+  ],
+  "miss": "Leaves the silly thing there because it was already placed.",
+  "react": "The thing looks funny where it is: the soup bubbles round the shoe. Drop it anywhere and it stays, ready to be picked up again.",
+  "goal": "Every thing is where it belongs.",
+  "nearest": "calm-the-corner (canvas) only in mending something",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 oops! move the fish</text><rect x='0' y='104' width='240' height='56' fill='#3f6212'/><rect x='0' y='104' width='240' height='6' fill='#4d7c0f'/><rect x='44' y='64' width='16' height='48' fill='#78350f'/><circle cx='52' cy='46' r='34' fill='#166534'/><circle cx='46' cy='40' r='24' fill='#22c55e'/><text x='58' y='58' font-size='28' fill='#e2e8f0'>🐠</text><circle cx='58' cy='48' r='20' stroke='#38bdf8' stroke-width='2.5'/><ellipse cx='172' cy='124' rx='56' ry='24' fill='#1d4ed8'/><ellipse cx='172' cy='120' rx='48' ry='17' fill='#60a5fa'/></svg>"
+ }
+]

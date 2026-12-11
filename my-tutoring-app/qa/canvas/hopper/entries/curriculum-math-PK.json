@@ -1,0 +1,302 @@
+[
+ {
+  "id": "quick-look",
+  "title": "Quick Look",
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "pick",
+  "skill": "subitize 1 to 3",
+  "modality": "choose",
+  "idea": "One, two and three are seen all at once, with no counting.",
+  "hands": "A lid lifts off a plate for a moment and drops back. Tap the plate below that has the same number. Tap the lid to look again, as often as wanted.",
+  "draws": "Nearest is ten-frame subitizing (native) and hidden-cubes (canvas). One to three, pictures to match, no number word or numeral needed.",
+  "ladder": [
+   "One or three",
+   "One, two or three, in the same arrangement",
+   "Two or three, in a different arrangement",
+   "Different things: three berries, three buttons"
+  ],
+  "miss": "Matches the arrangement or the object in place of the number.",
+  "react": "The tapped plate slides up beside the lid and waits there until another is tapped.",
+  "goal": "The selected plate holds as many as the covered one.",
+  "covers": [],
+  "homes": "K.CC.B.4 readiness: subitize to 3",
+  "nearest": "hidden-cubes (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 find the same number</text><rect x='0' y='84' width='240' height='76' fill='#78350f'/><rect x='0' y='84' width='240' height='6' fill='#b45309'/><ellipse cx='120' cy='68' rx='36' ry='15' fill='#475569'/><ellipse cx='120' cy='64' rx='36' ry='15' fill='#e2e8f0'/><ellipse cx='120' cy='64' rx='26' ry='10' fill='#cbd5e1'/><path d='M82 60q4-34 38-34t38 34z' fill='#94a3b8'/><path d='M92 50q8-20 26-20q-16 6-18 20z' fill='#e2e8f0'/><circle cx='120' cy='24' r='5' fill='#cbd5e1'/><ellipse cx='44' cy='128' rx='36' ry='15' fill='#475569'/><ellipse cx='44' cy='124' rx='36' ry='15' fill='#e2e8f0'/><ellipse cx='44' cy='124' rx='26' ry='10' fill='#cbd5e1'/><circle cx='44' cy='122' r='6' fill='#ef4444'/><circle cx='42' cy='120' r='2' fill='#fca5a5'/><ellipse cx='120' cy='128' rx='36' ry='15' fill='#475569'/><ellipse cx='120' cy='124' rx='36' ry='15' fill='#e2e8f0'/><ellipse cx='120' cy='124' rx='26' ry='10' fill='#cbd5e1'/><circle cx='107' cy='124' r='6' fill='#ef4444'/><circle cx='105' cy='122' r='2' fill='#fca5a5'/><circle cx='120' cy='117' r='6' fill='#ef4444'/><circle cx='118' cy='115' r='2' fill='#fca5a5'/><circle cx='133' cy='124' r='6' fill='#ef4444'/><circle cx='131' cy='122' r='2' fill='#fca5a5'/><ellipse cx='196' cy='128' rx='36' ry='15' fill='#475569'/><ellipse cx='196' cy='124' rx='36' ry='15' fill='#e2e8f0'/><ellipse cx='196' cy='124' rx='26' ry='10' fill='#cbd5e1'/><circle cx='188' cy='122' r='6' fill='#ef4444'/><circle cx='186' cy='120' r='2' fill='#fca5a5'/><circle cx='204' cy='122' r='6' fill='#ef4444'/><circle cx='202' cy='120' r='2' fill='#fca5a5'/></svg>"
+ },
+ {
+  "id": "cookies-on-a-plate",
+  "title": "Cookies on a Plate",
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "put-in",
+  "skill": "count out a set to 5",
+  "modality": "manipulate",
+  "idea": "To give five, count one at a time and stop at five.",
+  "hands": "Drag cookies from the tray to the plate, as many as the tutor says.",
+  "draws": "Nearest is last-number (canvas: count all of them). The tray holds more than asked for, and no places are drawn on the plate.",
+  "ladder": [
+   "Two cookies",
+   "Three cookies",
+   "Four, and the cookies are all different",
+   "Two are on the plate: make it five"
+  ],
+  "miss": "Moves all the cookies.",
+  "react": "Each cookie clinks on the plate. Cookies go back to the tray when dragged.",
+  "goal": "The cookies on the plate equal the number asked for.",
+  "covers": [],
+  "homes": "K.CC.B.5 readiness: count out to 5",
+  "nearest": "last-number, ten-and-some (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 three cookies</text><rect x='0' y='78' width='240' height='82' fill='#78350f'/><rect x='0' y='78' width='240' height='6' fill='#b45309'/><g transform='translate(172 96) scale(1.4)'><ellipse cx='0' cy='4' rx='36' ry='15' fill='#475569'/><ellipse cx='0' cy='0' rx='36' ry='15' fill='#e2e8f0'/><ellipse cx='0' cy='0' rx='26' ry='10' fill='#cbd5e1'/></g><rect x='10' y='90' width='92' height='56' fill='#475569'/><path d='M10 90l6-6h92l-6 6z' fill='#94a3b8'/><path d='M102 90l6-6v56l-6 6z' fill='#00000066'/><circle cx='28' cy='106' r='11' fill='#b45309'/><circle cx='28' cy='105' r='9' fill='#d97706'/><circle cx='25' cy='103' r='1.8' fill='#451a03'/><circle cx='31' cy='108' r='1.8' fill='#451a03'/><circle cx='56' cy='106' r='11' fill='#b45309'/><circle cx='56' cy='105' r='9' fill='#d97706'/><circle cx='53' cy='103' r='1.8' fill='#451a03'/><circle cx='59' cy='108' r='1.8' fill='#451a03'/><circle cx='84' cy='106' r='11' fill='#b45309'/><circle cx='84' cy='105' r='9' fill='#d97706'/><circle cx='81' cy='103' r='1.8' fill='#451a03'/><circle cx='87' cy='108' r='1.8' fill='#451a03'/><circle cx='28' cy='132' r='11' fill='#b45309'/><circle cx='28' cy='131' r='9' fill='#d97706'/><circle cx='25' cy='129' r='1.8' fill='#451a03'/><circle cx='31' cy='134' r='1.8' fill='#451a03'/><circle cx='56' cy='132' r='11' fill='#b45309'/><circle cx='56' cy='131' r='9' fill='#d97706'/><circle cx='53' cy='129' r='1.8' fill='#451a03'/><circle cx='59' cy='134' r='1.8' fill='#451a03'/><circle cx='84' cy='132' r='11' fill='#b45309'/><circle cx='84' cy='131' r='9' fill='#d97706'/><circle cx='81' cy='129' r='1.8' fill='#451a03'/><circle cx='87' cy='134' r='1.8' fill='#451a03'/><circle cx='84' cy='106' r='17' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "spoon-for-each",
+  "title": "A Spoon for Each",
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "one-each",
+  "skill": "one-to-one matching",
+  "modality": "manipulate",
+  "idea": "One spoon for each bowl: they come out even.",
+  "hands": "Drag one spoon to each bowl on the table.",
+  "draws": "Nearest is partners and match-up (canvases: pairs and strings, four or more). Two to four, and set like a real table.",
+  "ladder": [
+   "Two bowls",
+   "Three bowls close together",
+   "Three bowls spread out, one far",
+   "Four bowls, and one has its spoon"
+  ],
+  "miss": "Puts every spoon in one bowl.",
+  "react": "A second spoon slides out onto the cloth.",
+  "goal": "Every bowl has exactly one spoon.",
+  "covers": [],
+  "homes": "K.CC.B.4a readiness: one to one",
+  "nearest": "match-up, party-chairs (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 a spoon for each bowl</text><rect x='0' y='40' width='240' height='120' fill='#78350f'/><rect x='0' y='40' width='240' height='6' fill='#b45309'/><path d='M22 72h44l-8 18h-28z' fill='#ef4444'/><ellipse cx='44' cy='72' rx='22' ry='6' fill='#1e3a8a'/><path d='M98 72h44l-8 18h-28z' fill='#3b82f6'/><ellipse cx='120' cy='72' rx='22' ry='6' fill='#1e3a8a'/><path d='M174 72h44l-8 18h-28z' fill='#22c55e'/><ellipse cx='196' cy='72' rx='22' ry='6' fill='#1e3a8a'/><ellipse cx='50' cy='124' rx='8' ry='11' fill='#e2e8f0'/><ellipse cx='48' cy='122' rx='4' ry='6' fill='#94a3b8'/><rect x='48' y='134' width='4' height='20' fill='#cbd5e1'/><ellipse cx='96' cy='124' rx='8' ry='11' fill='#e2e8f0'/><ellipse cx='94' cy='122' rx='4' ry='6' fill='#94a3b8'/><rect x='94' y='134' width='4' height='20' fill='#cbd5e1'/><ellipse cx='142' cy='124' rx='8' ry='11' fill='#e2e8f0'/><ellipse cx='140' cy='122' rx='4' ry='6' fill='#94a3b8'/><rect x='140' y='134' width='4' height='20' fill='#cbd5e1'/><ellipse cx='188' cy='124' rx='8' ry='11' fill='#e2e8f0'/><ellipse cx='186' cy='122' rx='4' ry='6' fill='#94a3b8'/><rect x='186' y='134' width='4' height='20' fill='#cbd5e1'/><circle cx='142' cy='134' r='22' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "who-has-more",
+  "title": "Who Has More?",
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "pick",
+  "skill": "compare two groups to 4",
+  "modality": "choose",
+  "idea": "The group with more has some left over when you match them up.",
+  "hands": "Two teddies each have some blocks. Tap the teddy with more.",
+  "draws": "Nearest is match-up (canvas). The lining up is the world's reply to a tap, not eight drags the child has to make.",
+  "ladder": [
+   "Four against one",
+   "Three against two",
+   "Two big blocks against three small",
+   "Same number each: tap the middle, because nobody has more"
+  ],
+  "miss": "Taps the bigger blocks.",
+  "react": "The tapped teddy lines its blocks up beside the other's, one by one, then puts them back in a heap.",
+  "goal": "The selected teddy holds the larger count, or the middle when the counts are equal.",
+  "covers": [],
+  "homes": "K.CC.C.6 readiness: more, fewer, same to 4",
+  "nearest": "match-up, left-is-less (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 who has more?</text><rect x='0' y='84' width='240' height='76' fill='#78350f'/><rect x='0' y='84' width='240' height='6' fill='#b45309'/><text x='56' y='82' font-size='50' fill='#e2e8f0'>🧸</text><text x='184' y='82' font-size='50' fill='#e2e8f0'>🧸</text><rect x='38' y='112' width='34' height='30' fill='#dc2626'/><path d='M38 112l6-6h34l-6 6z' fill='#f87171'/><path d='M72 112l6-6v30l-6 6z' fill='#00000066'/><rect x='72' y='112' width='34' height='30' fill='#dc2626'/><path d='M72 112l6-6h34l-6 6z' fill='#f87171'/><path d='M106 112l6-6v30l-6 6z' fill='#00000066'/><rect x='148' y='122' width='17' height='17' fill='#2563eb'/><path d='M148 122l6-6h17l-6 6z' fill='#93c5fd'/><path d='M165 122l6-6v17l-6 6z' fill='#00000066'/><rect x='170' y='122' width='17' height='17' fill='#2563eb'/><path d='M170 122l6-6h17l-6 6z' fill='#93c5fd'/><path d='M187 122l6-6v17l-6 6z' fill='#00000066'/><rect x='192' y='122' width='17' height='17' fill='#2563eb'/><path d='M192 122l6-6h17l-6 6z' fill='#93c5fd'/><path d='M209 122l6-6v17l-6 6z' fill='#00000066'/></svg>"
+ },
+ {
+  "id": "give-the-same",
+  "title": "Give the Same",
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "put-in",
+  "skill": "make the same number to 4",
+  "modality": "manipulate",
+  "idea": "Same number means as many here as there.",
+  "hands": "One bunny has some carrots. Drag carrots to the other bunny until both have the same number.",
+  "draws": "Nearest is pet-shop-tanks (canvas: move fish between two tanks). Only one side changes, up to four, and the first bunny's carrots stay in view to check against.",
+  "ladder": [
+   "One carrot",
+   "Two carrots",
+   "Three, laid in a ring where the child's go in a row",
+   "One is there already: make it match three"
+  ],
+  "miss": "Gives all the carrots.",
+  "react": "Each carrot crunches down on the mat. Carrots drag back.",
+  "goal": "The second bunny's count equals the first's.",
+  "covers": [],
+  "homes": "K.CC.C.6 readiness: make equal",
+  "nearest": "pet-shop-tanks (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 make it the same</text><rect x='0' y='70' width='240' height='90' fill='#78350f'/><rect x='0' y='70' width='240' height='6' fill='#b45309'/><text x='50' y='64' font-size='42' fill='#e2e8f0'>🐰</text><text x='190' y='64' font-size='42' fill='#e2e8f0'>🐰</text><rect x='14' y='78' width='74' height='34' fill='#166534' rx='6'/><rect x='152' y='78' width='74' height='34' fill='#166534' rx='6'/><text x='36' y='104' font-size='22' fill='#e2e8f0'>🥕</text><text x='66' y='104' font-size='22' fill='#e2e8f0'>🥕</text><text x='70' y='148' font-size='26' fill='#e2e8f0'>🥕</text><text x='100' y='148' font-size='26' fill='#e2e8f0'>🥕</text><text x='130' y='148' font-size='26' fill='#e2e8f0'>🥕</text><text x='160' y='148' font-size='26' fill='#e2e8f0'>🥕</text><circle cx='130' cy='140' r='17' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "sock-baskets",
+  "title": "Sock Baskets",
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "sort",
+  "skill": "sort by colour",
+  "modality": "place",
+  "idea": "Things that share a colour can go together, whatever else is different.",
+  "hands": "Drag each sock to the basket with a sock like it.",
+  "draws": "Nearest is sort-it-again (canvas, K: invent two labels for twelve buttons). The rule is shown by a sample and there are three socks at most.",
+  "ladder": [
+   "One red sock",
+   "Two red and one blue",
+   "Big and small socks: colour still decides",
+   "Spotty and stripy socks, all red: now the pattern decides"
+  ],
+  "miss": "Sorts by size when colour is the rule.",
+  "react": "A sock in the wrong basket pops out over the side and lands back on the floor.",
+  "goal": "Every sock is in the basket whose sample shares the sorted attribute.",
+  "covers": [],
+  "homes": "K.MD.B.3 readiness: sort",
+  "nearest": "sort-it-again, rock-table (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 sort the socks</text><rect x='0' y='92' width='240' height='68' fill='#78350f'/><rect x='0' y='92' width='240' height='6' fill='#b45309'/><path d='M44 34h16v26l18 8q4 12-8 12h-26z' fill='#ef4444'/><rect x='42' y='34' width='20' height='6' fill='#ffffff88'/><path d='M14 64h88l-10 44h-68z' fill='#b45309'/><rect x='14' y='64' width='88' height='7' fill='#f59e0b'/><path d='M168 34h16v26l18 8q4 12-8 12h-26z' fill='#3b82f6'/><rect x='166' y='34' width='20' height='6' fill='#ffffff88'/><path d='M138 64h88l-10 44h-68z' fill='#b45309'/><rect x='138' y='64' width='88' height='7' fill='#f59e0b'/><path d='M40 114h16v26l18 8q4 12-8 12h-26z' fill='#3b82f6'/><rect x='38' y='114' width='20' height='6' fill='#ffffff88'/><path d='M104 114h16v26l18 8q4 12-8 12h-26z' fill='#ef4444'/><rect x='102' y='114' width='20' height='6' fill='#ffffff88'/><path d='M168 114h16v26l18 8q4 12-8 12h-26z' fill='#ef4444'/><rect x='166' y='114' width='20' height='6' fill='#ffffff88'/><circle cx='116' cy='132' r='24' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "what-next",
+  "title": "What Goes Next?",
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "next",
+  "skill": "AB pattern",
+  "modality": "place",
+  "idea": "A pattern says the same thing over and over, so the next one is known.",
+  "hands": "A row of blocks has one empty place. Drag one of the two blocks into it.",
+  "draws": "Nearest is bead-string (canvas, K: copies six beads, then up to eight with two gaps). Four or five blocks, always one gap.",
+  "ladder": [
+   "Red, blue, red, ?",
+   "The gap is first",
+   "Square, circle: every block is the same colour, so shape repeats",
+   "Two patterns in a stack: fill the one with a gap"
+  ],
+  "miss": "Copies the block beside the gap.",
+  "react": "The row plays like a xylophone, one note a block, so two alike in a row can be heard.",
+  "goal": "The block placed is the one the repeating unit gives.",
+  "covers": [],
+  "homes": "Pre-K patterns: AB",
+  "nearest": "bead-string (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 what goes next?</text><rect x='0' y='84' width='240' height='76' fill='#78350f'/><rect x='0' y='84' width='240' height='6' fill='#b45309'/><rect x='14' y='50' width='34' height='34' fill='#dc2626'/><path d='M14 50l6-6h34l-6 6z' fill='#fca5a5'/><path d='M48 50l6-6v34l-6 6z' fill='#00000066'/><rect x='58' y='50' width='34' height='34' fill='#2563eb'/><path d='M58 50l6-6h34l-6 6z' fill='#93c5fd'/><path d='M92 50l6-6v34l-6 6z' fill='#00000066'/><rect x='102' y='50' width='34' height='34' fill='#dc2626'/><path d='M102 50l6-6h34l-6 6z' fill='#fca5a5'/><path d='M136 50l6-6v34l-6 6z' fill='#00000066'/><rect x='146' y='50' width='34' height='34' fill='#2563eb'/><path d='M146 50l6-6h34l-6 6z' fill='#93c5fd'/><path d='M180 50l6-6v34l-6 6z' fill='#00000066'/><rect stroke='#e2e8f0' x='192' y='44' width='40' height='40' rx='6' stroke-dasharray='4 3'/><rect x='64' y='112' width='34' height='34' fill='#2563eb'/><path d='M64 112l6-6h34l-6 6z' fill='#93c5fd'/><path d='M98 112l6-6v34l-6 6z' fill='#00000066'/><rect x='142' y='112' width='34' height='34' fill='#dc2626'/><path d='M142 112l6-6h34l-6 6z' fill='#fca5a5'/><path d='M176 112l6-6v34l-6 6z' fill='#00000066'/><circle cx='84' cy='127' r='27' stroke='#38bdf8' stroke-width='2.5'/><circle cx='162' cy='127' r='27' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "shape-box",
+  "title": "Shape Box",
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "match",
+  "skill": "shape matching",
+  "modality": "place",
+  "idea": "A circle is a circle whether it is big, small, red or blue.",
+  "hands": "Drag the block to the hole of its own shape in the lid of a wooden box.",
+  "draws": "Nearest is turned-shapes (canvas, K: tap every triangle on a tray). One block, one drag, the classic toy.",
+  "ladder": [
+   "A circle: circle and square holes",
+   "A triangle: three holes",
+   "A square and a rectangle hole: a square block",
+   "A triangle lying on its point: it turns to fit when dropped"
+  ],
+  "miss": "Drops the block in the nearest hole.",
+  "react": "A block that does not fit clonks on the lid and rolls back down.",
+  "goal": "The block is in the hole of its shape.",
+  "covers": [],
+  "homes": "K.G.A.2 readiness: match shapes",
+  "nearest": "turned-shapes, finish-the-shape (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 which hole?</text><rect x='0' y='112' width='240' height='48' fill='#78350f'/><rect x='0' y='112' width='240' height='6' fill='#b45309'/><path d='M20 56l24-26h172l-24 26z' fill='#d97706'/><rect x='20' y='56' width='172' height='62' fill='#92400e'/><path d='M192 56l24-26v62l-24 26z' fill='#78350f'/><ellipse cx='64' cy='43' rx='17' ry='8' fill='#0f172a'/><path d='M104 50l9-15h24l-9 15z' fill='#0f172a'/><path d='M158 50l20-15 8 15z' fill='#0f172a'/><path d='M96 154h44l-22-32z' fill='#22c55e'/><path d='M118 122l22 32h-12z' fill='#15803d'/><circle cx='118' cy='141' r='22' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "three-bears-beds",
+  "title": "Three Bears' Beds",
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "match",
+  "skill": "size order of three",
+  "modality": "place",
+  "idea": "Small, middle and big go in order, and the middle one is bigger than one and smaller than the other.",
+  "hands": "Three beds stand from small to big. One bear at a time comes in: drag it to the bed its size.",
+  "draws": "Nearest is picture-chain (canvas, K: put four animals in size order). One bear per drag, and the bed that is the right length shows the fit.",
+  "ladder": [
+   "The big bear",
+   "The small bear",
+   "The middle bear, with the other two already asleep",
+   "The beds stand in a mixed order"
+  ],
+  "miss": "Thinks of only big and small, so the middle bear goes in the big bed.",
+  "react": "Too big a bear: its feet hang over the end and it climbs out. Too small: it slides about under the blanket and climbs out.",
+  "goal": "The bear's size equals the bed's size.",
+  "covers": [],
+  "homes": "K.MD.A.2 readiness: order three by size",
+  "nearest": "picture-chain (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 where does this bear sleep?</text><rect x='0' y='98' width='240' height='62' fill='#78350f'/><rect x='0' y='98' width='240' height='6' fill='#b45309'/><rect x='10' y='81' width='5' height='17' fill='#92400e'/><rect x='10' y='90' width='40' height='7' fill='#1d4ed8'/><path d='M10 90l6-6h40l-6 6z' fill='#93c5fd'/><path d='M50 90l6-6v7l-6 6z' fill='#00000066'/><rect x='16' y='84' width='10' height='5' fill='#f8fafc' rx='3'/><rect x='62' y='72.5' width='5' height='25.5' fill='#92400e'/><rect x='62' y='86' width='60' height='10.5' fill='#1d4ed8'/><path d='M62 86l6-6h60l-6 6z' fill='#93c5fd'/><path d='M122 86l6-6v10.5l-6 6z' fill='#00000066'/><rect x='68' y='78' width='15' height='7.5' fill='#f8fafc' rx='3'/><rect x='140' y='64' width='5' height='34' fill='#92400e'/><rect x='140' y='82' width='88' height='14' fill='#1d4ed8'/><path d='M140 82l6-6h88l-6 6z' fill='#93c5fd'/><path d='M228 82l6-6v14l-6 6z' fill='#00000066'/><rect x='146' y='72' width='22' height='10' fill='#f8fafc' rx='3'/><text x='120' y='150' font-size='40' fill='#e2e8f0'>🐻</text><circle cx='120' cy='137' r='23' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "all-gone",
+  "title": "All Gone!",
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "pick",
+  "skill": "none, one, some",
+  "modality": "choose",
+  "idea": "None means there is not even one, and there is a number for it.",
+  "hands": "Birds sit on three branches. Tap the branch the tutor asks for: none, one, or two.",
+  "draws": "Nearest is not-enough (canvas: the last problem answers 0) and zero-holds (Grade 2). Zero as something you can see and tap.",
+  "ladder": [
+   "Two birds on one branch, none on the other: which has none?",
+   "Which has one? (none, one, three)",
+   "Which has none? (none, one, two)",
+   "Ponds with ducks: which has none?"
+  ],
+  "miss": "Taps a branch with birds, because an empty branch does not look like an answer.",
+  "react": "The tapped branch shakes: its birds flutter up and land again, or only a leaf falls.",
+  "goal": "The selected branch holds the number asked for.",
+  "covers": [],
+  "homes": "K.CC.A.3 readiness: zero",
+  "nearest": "not-enough (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 which branch has none?</text><rect x='0' y='18' width='240' height='142' fill='#0c4a6e'/><rect x='104' y='20' width='30' height='140' fill='#78350f'/><rect x='104' y='20' width='10' height='140' fill='#92400e'/><rect x='10' y='60' width='96' height='9' fill='#92400e' rx='4'/><ellipse cx='14' cy='58' rx='12' ry='8' fill='#22c55e'/><rect x='134' y='86' width='96' height='9' fill='#92400e' rx='4'/><ellipse cx='228' cy='84' rx='12' ry='8' fill='#22c55e'/><rect x='10' y='124' width='96' height='9' fill='#92400e' rx='4'/><ellipse cx='14' cy='122' rx='12' ry='8' fill='#22c55e'/><text x='44' y='60' font-size='26' fill='#e2e8f0'>🐦</text><text x='74' y='60' font-size='26' fill='#e2e8f0'>🐦</text><text x='60' y='124' font-size='26' fill='#e2e8f0'>🐦</text></svg>"
+ }
+]

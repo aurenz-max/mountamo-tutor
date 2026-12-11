@@ -52,6 +52,12 @@ for (const file of readdirSync(join(dir, 'entries')).filter(f => f.endsWith('.js
     if (!Array.isArray(e.grades) || !e.grades.length || e.grades.some(g => !GRADES.includes(g))) bad(`grades must be from ${GRADES.join(' ')}`);
     if (!Array.isArray(e.ladder) || e.ladder.length < 3 || e.ladder.length > 5) bad('ladder must have 3-5 problems');
     if (!['S', 'M', 'L'].includes(e.size)) bad('size must be S, M or L');
+    // A preschool entry names its shared interaction pattern and what the world does on a wrong move.
+    if ((e.grades || []).includes('PK')) {
+      if (!cfg.patterns[e.pattern]) bad(`a PK entry needs pattern: one of ${Object.keys(cfg.patterns).join(' ')}`);
+      if (!e.react) bad('a PK entry needs react: what the world does on a wrong move');
+      if (!e.skill) bad('a PK entry needs skill');
+    }
     // An Apply practice entry: the child uses a rule they were already taught, in a case the screen does not label.
     if (e.bloom !== undefined) {
       if (e.bloom !== 'apply') bad("bloom must be 'apply' (the only level marked so far)");
@@ -105,7 +111,7 @@ for (const s of Object.keys(cfg.subjects)) for (const b of Object.keys(cfg.bands
   cells.push({ kind: 'curriculum', key: `${s}:${b}`, target: cfg.target.cell, n: inCell.length, apply: inCell.filter(e => e.bloom === 'apply').length });
 }
 for (const t of Object.keys(cfg.topics)) {
-  cells.push({ kind: 'interest', key: t, target: cfg.target.topic, n: entries.filter(e => e.lane === 'interest' && e.topic === t).length });
+  cells.push({ kind: 'interest', key: t, target: cfg.topics[t].target || cfg.target.topic, n: entries.filter(e => e.lane === 'interest' && e.topic === t).length });
 }
 
 if (errors.length) { console.error(errors.join('\n')); console.error(`\n${errors.length} problem(s). hopper.html not written.`); process.exit(1); }
@@ -158,6 +164,8 @@ const applyOpen = cells.filter(c => c.kind === 'curriculum' && !late(c) && c.app
   .sort((a, b) => (cfg.applyOrder || []).indexOf(a.key.split(':')[0]) - (cfg.applyOrder || []).indexOf(b.key.split(':')[0]));
 console.log(`apply practice: ${entries.filter(e => e.bloom === 'apply').length} entries; ${applyOpen[0] ? `NEXT APPLY: ${applyOpen[0].key} (${applyOpen[0].apply}/${cfg.target.apply})` : 'every curriculum cell is at its apply target'}`);
 console.log(next ? `NEXT:${next.key} (${next.kind}, ${next.n}/${next.target})` : 'NEXT: none. Every cell is at its target: add topics or raise target in hopper.json.');
+const pk = entries.filter(e => e.grades.includes('PK'));
+console.log(`preschool: ${pk.length} entries; ${Object.keys(cfg.patterns).map(p => `${p} ${pk.filter(e => e.pattern === p).length}`).join(', ')}`);
 // Demand: audited subskills with nothing in the hopper. This outranks cell counts for the curriculum lane.
 for (const sc of demand.scopes) console.log(`demand ${sc.scope}: ${sc.total} subskills · ${sc.totals.built} built · ${sc.totals.entry} entry only · ${sc.totals.notfit} not a canvas · ${sc.totals.open} open (${sc.untaught} below level 2)`);
 console.log(`no audit (not counted): ${demand.unaudited.join(' ') || 'none'}`);

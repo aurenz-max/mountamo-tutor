@@ -1,0 +1,182 @@
+[
+ {
+  "id": "apple-for-each-pig",
+  "title": "An Apple for Each Pig",
+  "lane": "interest",
+  "topic": "pk-farm",
+  "hook": "Can I feed the piggies?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "one-each",
+  "skill": "one-to-one matching",
+  "modality": "manipulate",
+  "idea": "Everyone gets one: each pig has one apple and no pig is left out.",
+  "hands": "Drag apples from the tree, one to each bowl.",
+  "draws": "Nearest is not-enough (canvas). Two or three pigs, plenty of apples, no count to say.",
+  "ladder": [
+   "Two pigs",
+   "Three pigs, one lying down at the back",
+   "Three pigs, and one bowl already has its apple",
+   "Two horses and a pig: everyone, not only the pigs"
+  ],
+  "miss": "Gives the nearest pig all the apples.",
+  "react": "A second apple rolls out of the bowl. A pig with none looks up and oinks.",
+  "goal": "Every bowl holds exactly one apple.",
+  "nearest": "not-enough (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 one apple for each pig</text><rect x='0' y='108' width='240' height='52' fill='#3f6212'/><rect x='0' y='108' width='240' height='6' fill='#4d7c0f'/><rect x='34' y='74' width='12' height='40' fill='#78350f'/><circle cx='40' cy='52' r='32' fill='#166534'/><circle cx='34' cy='44' r='22' fill='#22c55e'/><circle cx='26' cy='46' r='8' fill='#ef4444'/><circle cx='48' cy='38' r='8' fill='#ef4444'/><circle cx='54' cy='62' r='8' fill='#ef4444'/><circle cx='30' cy='68' r='8' fill='#ef4444'/><circle cx='54' cy='62' r='17' stroke='#38bdf8' stroke-width='2.5'/><text x='106' y='106' font-size='36' fill='#e2e8f0'>🐷</text><path d='M84 126h44l-8 18h-28z' fill='#3b82f6'/><ellipse cx='106' cy='126' rx='22' ry='6' fill='#1e3a8a'/><text x='160' y='106' font-size='36' fill='#e2e8f0'>🐷</text><path d='M138 126h44l-8 18h-28z' fill='#3b82f6'/><ellipse cx='160' cy='126' rx='22' ry='6' fill='#1e3a8a'/><text x='212' y='106' font-size='36' fill='#e2e8f0'>🐷</text><path d='M190 126h44l-8 18h-28z' fill='#3b82f6'/><ellipse cx='212' cy='126' rx='22' ry='6' fill='#1e3a8a'/></svg>"
+ },
+ {
+  "id": "find-my-mama",
+  "title": "Find My Mama",
+  "lane": "interest",
+  "topic": "pk-farm",
+  "hook": "Where is the baby's mama?",
+  "subject": "science",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "match",
+  "skill": "match things that go together",
+  "modality": "place",
+  "idea": "Baby animals belong with their own kind.",
+  "hands": "One baby animal stands in the yard. Drag it to its mother.",
+  "draws": "Nearest is like-the-parents (canvas: several traits). One baby, two or three mothers, one drag.",
+  "ladder": [
+   "A piglet: pig or cow",
+   "A puppy: cow or dog",
+   "A chick: hen, duck or sheep (the chick looks least like its mother)",
+   "Find the baby: the mother walks and two babies wait"
+  ],
+  "miss": "Takes the baby to the biggest animal.",
+  "react": "A mother of another kind sniffs and makes her own sound, the baby answers with its sound and trots back.",
+  "goal": "The two animals are the same kind.",
+  "nearest": "like-the-parents (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 find the mama</text><rect x='0' y='70' width='240' height='90' fill='#3f6212'/><rect x='0' y='70' width='240' height='6' fill='#4d7c0f'/><rect x='96' y='34' width='48' height='38' fill='#b91c1c'/><path d='M90 36l30-18 30 18z' fill='#7f1d1d'/><text x='44' y='104' font-size='56' fill='#e2e8f0'>🐄</text><text x='196' y='104' font-size='56' fill='#e2e8f0'>🐖</text><ellipse cx='120' cy='148' rx='26' ry='7' fill='#1a2e05'/><text x='120' y='146' font-size='26' fill='#e2e8f0'>🐷</text><circle cx='120' cy='136' r='22' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "egg-basket",
+  "title": "Egg Basket",
+  "lane": "interest",
+  "topic": "pk-farm",
+  "hook": "Where do eggs come from?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "put-in",
+  "skill": "count out a set to 5",
+  "modality": "manipulate",
+  "idea": "A number tells how many to take, not how many there are.",
+  "hands": "Drag eggs from the straw into the basket until it has the number the tutor asked for.",
+  "draws": "Nearest is egg-orders (canvas: tens and ones). Loose eggs, five at most.",
+  "ladder": [
+   "One egg",
+   "Three eggs",
+   "Two eggs, from two nests far apart",
+   "Five eggs, out of six"
+  ],
+  "miss": "Takes every egg.",
+  "react": "The hen clucks once for each egg that goes in. Eggs lift back out.",
+  "goal": "The eggs in the basket equal the number asked for.",
+  "nearest": "egg-orders, last-number (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 three eggs, please</text><rect x='0' y='124' width='240' height='36' fill='#3f6212'/><rect x='0' y='124' width='240' height='6' fill='#4d7c0f'/><path d='M130 80q39-66 78 0' stroke='#d97706' stroke-width='5'/><path d='M124 80h90l-12 52h-66z' fill='#b45309'/><ellipse cx='169' cy='80' rx='45' ry='11' fill='#78350f'/><path d='M132 98h76M136 114h68' stroke='#78350f' stroke-width='2'/><ellipse cx='54' cy='120' rx='50' ry='18' fill='#ca8a04'/><ellipse cx='22' cy='110' rx='9' ry='12' fill='#fef3c7'/><ellipse cx='19' cy='106' rx='3' ry='4' fill='#fff'/><ellipse cx='44' cy='104' rx='9' ry='12' fill='#fef3c7'/><ellipse cx='41' cy='100' rx='3' ry='4' fill='#fff'/><ellipse cx='68' cy='110' rx='9' ry='12' fill='#fef3c7'/><ellipse cx='65' cy='106' rx='3' ry='4' fill='#fff'/><ellipse cx='34' cy='122' rx='9' ry='12' fill='#fef3c7'/><ellipse cx='31' cy='118' rx='3' ry='4' fill='#fff'/><ellipse cx='58' cy='124' rx='9' ry='12' fill='#fef3c7'/><ellipse cx='55' cy='120' rx='3' ry='4' fill='#fff'/><ellipse cx='82' cy='122' rx='9' ry='12' fill='#fef3c7'/><ellipse cx='79' cy='118' rx='3' ry='4' fill='#fff'/><text x='50' y='84' font-size='38' fill='#e2e8f0'>🐔</text><circle cx='68' cy='110' r='17' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "barn-or-pond",
+  "title": "Barn or Pond",
+  "lane": "interest",
+  "topic": "pk-farm",
+  "hook": "Where do the animals live?",
+  "subject": "science",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "sort",
+  "skill": "sort into two groups",
+  "modality": "place",
+  "idea": "Some animals live in the water and some live on land.",
+  "hands": "Drag each animal to the barn or to the pond.",
+  "draws": "Nearest is pack-the-bags and sort-it-again (canvases: three homes or a rule to invent, twelve taps or more). Two homes drawn as places, three animals at most.",
+  "ladder": [
+   "One cow",
+   "A fish and a sheep",
+   "A tiny hen and two big fish: size does not count",
+   "Night time: the animals show only as dark shapes"
+  ],
+  "miss": "Sends everything to the barn.",
+  "react": "A cow at the pond dips a hoof, shakes it and walks back. A fish at the barn flops and hops back.",
+  "goal": "Every animal is in the place it lives.",
+  "nearest": "sort-it-again, pack-the-bags (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 where does it live?</text><rect x='0' y='54' width='240' height='106' fill='#3f6212'/><rect x='0' y='54' width='240' height='6' fill='#4d7c0f'/><rect x='16' y='52' width='76' height='56' fill='#b91c1c'/><path d='M8 54L54 22l46 32z' fill='#7f1d1d'/><rect x='36' y='70' width='36' height='38' fill='#111827'/><ellipse cx='176' cy='86' rx='56' ry='28' fill='#1d4ed8'/><ellipse cx='176' cy='82' rx='48' ry='20' fill='#60a5fa'/><text x='84' y='152' font-size='30' fill='#e2e8f0'>🐑</text><text x='154' y='152' font-size='30' fill='#e2e8f0'>🐟</text><circle cx='84' cy='141' r='19' stroke='#38bdf8' stroke-width='2.5'/><circle cx='154' cy='141' r='19' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "odd-sheep",
+  "title": "The Odd Sheep",
+  "lane": "interest",
+  "topic": "pk-farm",
+  "hook": "Why is that sheep looking at me?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "pick",
+  "skill": "same and different",
+  "modality": "choose",
+  "idea": "Things can be the same in almost every way and different in one.",
+  "hands": "Three animals stand in a field. Tap the one that is not the same.",
+  "draws": "Nearest is what-is-a-zib (canvas: find a rule from clues). One difference, three animals, one tap.",
+  "ladder": [
+   "Colour: two white sheep and a black one",
+   "Size: two big and one small",
+   "What it does: two eating and one asleep",
+   "Kind: two sheep and a goat, all white"
+  ],
+  "miss": "Taps the one in the middle, or its favourite.",
+  "react": "The tapped animal steps up beside a friend so the two stand side by side, then steps back.",
+  "goal": "The selected animal is the one whose changed attribute differs from the other two.",
+  "nearest": "what-is-a-zib, riddle-cards (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 which is not the same?</text><rect x='0' y='100' width='240' height='60' fill='#3f6212'/><rect x='0' y='100' width='240' height='6' fill='#4d7c0f'/><g transform='translate(46 122) scale(1)'><rect x='-16' y='-12' width='6' height='22' fill='#1e293b'/><rect x='10' y='-12' width='6' height='22' fill='#1e293b'/><ellipse cx='0' cy='-24' rx='30' ry='22' fill='#cbd5e1'/><ellipse cx='0' cy='-30' rx='25' ry='15' fill='#fff'/><ellipse cx='-28' cy='-34' rx='10' ry='13' fill='#475569'/><circle cx='-30' cy='-37' r='2' fill='#fff'/></g><g transform='translate(120 122) scale(1)'><rect x='-16' y='-12' width='6' height='22' fill='#1e293b'/><rect x='10' y='-12' width='6' height='22' fill='#1e293b'/><ellipse cx='0' cy='-24' rx='30' ry='22' fill='#cbd5e1'/><ellipse cx='0' cy='-30' rx='25' ry='15' fill='#fff'/><ellipse cx='-28' cy='-34' rx='10' ry='13' fill='#475569'/><circle cx='-30' cy='-37' r='2' fill='#fff'/></g><g transform='translate(200 122) scale(0.6)'><rect x='-16' y='-12' width='6' height='22' fill='#1e293b'/><rect x='10' y='-12' width='6' height='22' fill='#1e293b'/><ellipse cx='0' cy='-24' rx='30' ry='22' fill='#cbd5e1'/><ellipse cx='0' cy='-30' rx='25' ry='15' fill='#fff'/><ellipse cx='-28' cy='-34' rx='10' ry='13' fill='#475569'/><circle cx='-30' cy='-37' r='2' fill='#fff'/></g></svg>"
+ },
+ {
+  "id": "who-is-hungry",
+  "title": "Who Is Hungry?",
+  "lane": "interest",
+  "topic": "pk-farm",
+  "hook": "Did the doggy eat it all?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "pick",
+  "skill": "full and empty",
+  "modality": "choose",
+  "idea": "An empty bowl has nothing in it.",
+  "hands": "Each animal has a bowl. Tap the animal whose bowl is empty.",
+  "draws": "Nearest is cups-to-fill (canvas). The empty bowl is somebody's missing dinner, so the word has a reason.",
+  "ladder": [
+   "Two animals: one full bowl, one empty",
+   "Which bowl is full?",
+   "Three animals, one bowl with one last bite left in it",
+   "Glasses of milk, seen from the side"
+  ],
+  "miss": "Taps a favourite animal, or takes nearly empty for empty.",
+  "react": "The tapped animal tips its bowl: food slides or nothing does. The bowl tips back.",
+  "goal": "The selected bowl is the empty (or full) one.",
+  "nearest": "cups-to-fill (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 whose bowl is empty?</text><rect x='0' y='96' width='240' height='64' fill='#3f6212'/><rect x='0' y='96' width='240' height='6' fill='#4d7c0f'/><text x='44' y='94' font-size='44' fill='#e2e8f0'>🐶</text><path d='M22 122h44l-8 18h-28z' fill='#ef4444'/><ellipse cx='44' cy='122' rx='22' ry='6' fill='#1e3a8a'/><text x='120' y='94' font-size='44' fill='#e2e8f0'>🐱</text><path d='M98 122h44l-8 18h-28z' fill='#3b82f6'/><ellipse cx='120' cy='122' rx='22' ry='6' fill='#1e3a8a'/><text x='196' y='94' font-size='44' fill='#e2e8f0'>🐴</text><path d='M174 122h44l-8 18h-28z' fill='#a855f7'/><ellipse cx='196' cy='122' rx='22' ry='6' fill='#1e3a8a'/><path d='M24 122q20-24 40 0z' fill='#b45309'/><path d='M176 122q20-22 40 0z' fill='#ca8a04'/></svg>"
+ }
+]

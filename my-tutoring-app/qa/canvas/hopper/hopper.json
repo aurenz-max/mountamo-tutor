@@ -1,6 +1,7 @@
 {
  "about": "Canvas hopper: the backlog of canvases to build. Each entry is a design seed for /canvas-primitive, not a spec: the idea, what the child's hands do, a sketch of the first screen, what it draws that the nearest activity cannot, a 3-5 problem ladder (one structural change per step), the wrong attempt the miss play encodes, and the goal code checks. Two lanes: curriculum (subject by grade band) and interest (learn about a topic a child asks for). Grown by /canvas-backlog; status is read from the spec folders and the library.",
  "constraints": [
+  "A PK entry (age 4, USER 12-10) has one object family and one hand action, one step per problem, quantities within 3 (at most 5), no reading, camera, pan or scroll, large targets, no answer in the layout, one of the shared patterns, and react: what the world does on a wrong move, which is a physical reply and never a verdict.",
   "A concept in the primitive catalog still gets an entry (USER 11-22). Catalog presence is recorded in nearest, never used to skip. The test is where quality comes from (substitution queue R3): a hand-written sim stays at the quality of the day it was written, and a canvas is rewritten by the current model.",
   "Canvas runs sandboxed: no mic, no word library, no network, no images. Literacy canvases work in print, pictures (emoji and drawn shapes) and morphology; phoneme work and open speech stay native.",
   "Values come from params picked by the author, keyed by lumina.goal in code. No verdict on screen; no readout beside its target.",
@@ -20,6 +21,9 @@
   "social-studies": "Social studies"
  },
  "bands": {
+  "PK": [
+   "PK"
+  ],
   "K-1": [
    "K",
    "1"
@@ -38,7 +42,17 @@
    "8"
   ]
  },
+ "patterns": {
+  "put-in": "Put it in: drag things into one big place (as many as asked, or in, on, under)",
+  "match": "Match it: drag one thing to the one it fits",
+  "one-each": "One to each: give every friend one",
+  "pick": "Pick the one: tap the one that was asked for",
+  "sort": "Two homes: drag each thing to the home of its kind",
+  "next": "What goes here: fill the one empty place in a row",
+  "check": "Press Check when done (starter only)"
+ },
  "modalities": {
+  "choose": "Tap the one that fits what was asked; the thing answers by what it does",
   "manipulate": "Slide, stack and trade physical math objects whose structure is the idea",
   "pour-weigh": "Physical quantities: pour, fill, weigh, cut, with the measure as the thing",
   "machine": "A device with a rule: gears, exchange machines, conveyors; test inputs, set the rule",
@@ -53,6 +67,39 @@
   "take-apart": "Open something up and put its parts back so it works"
  },
  "topics": {
+  "pk-starters": {
+   "title": "Preschool: how Lumina works",
+   "ask": "What do I do with my finger?",
+   "target": 5
+  },
+  "pk-construction": {
+   "title": "Preschool: diggers and trucks",
+   "ask": "Hey dada, can we learn about excavators and dump trucks?"
+  },
+  "pk-trains": {
+   "title": "Preschool: trains",
+   "ask": "Choo choo! Can I drive the train?"
+  },
+  "pk-farm": {
+   "title": "Preschool: farm animals",
+   "ask": "What does the cow say?"
+  },
+  "pk-dinosaurs": {
+   "title": "Preschool: dinosaurs",
+   "ask": "Is T. rex scary?"
+  },
+  "pk-rescue": {
+   "title": "Preschool: fire trucks and rescue",
+   "ask": "Where is the fire truck going?"
+  },
+  "pk-space": {
+   "title": "Preschool: rockets and space",
+   "ask": "Can we go to the moon?"
+  },
+  "pk-ocean": {
+   "title": "Preschool: ocean animals",
+   "ask": "What is under the water?"
+  },
   "dinosaurs": {
    "title": "Dinosaurs",
    "ask": "How big were they, what did they eat, how do we know?"
@@ -215,6 +262,7 @@
   }
  },
  "deferBands": [
+  "PK",
   "6-8"
  ]
 }

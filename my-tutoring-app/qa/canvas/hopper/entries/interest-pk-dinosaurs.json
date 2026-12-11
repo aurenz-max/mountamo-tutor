@@ -1,0 +1,182 @@
+[
+ {
+  "id": "whose-footprint",
+  "title": "Whose Footprint?",
+  "lane": "interest",
+  "topic": "pk-dinosaurs",
+  "hook": "Who made that big foot?",
+  "subject": "science",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "match",
+  "skill": "match by shape",
+  "modality": "place",
+  "idea": "A foot makes a print of its own shape.",
+  "hands": "A print is pressed in the mud. Drag the dinosaur that made it onto the print.",
+  "draws": "Nearest is dino-trackway (hopper, Grade 2: read speed from the gaps). One print, two or three feet, shape only.",
+  "ladder": [
+   "A three-toed print: T. rex or a round-footed long-neck",
+   "A round print",
+   "Two three-toed dinosaurs, a big one and a baby",
+   "A duck and a T. rex: the print is tiny"
+  ],
+  "miss": "Picks T. rex every time.",
+  "react": "The dinosaur stamps beside the print and leaves its own, so the two lie side by side. Then its print fades.",
+  "goal": "The dinosaur's foot shape and size equal the print's.",
+  "nearest": "dino-trackway (hopper entry)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 who made this print?</text><rect x='0' y='18' width='240' height='142' fill='#57371f'/><ellipse cx='120' cy='62' rx='50' ry='38' fill='#3b2412'/><path d='M120 92l-9-22-22-18 25 6 6-28 6 28 25-6-22 18z' fill='#140b05'/><ellipse cx='60' cy='148' rx='28' ry='6' fill='#3b2412'/><text x='60' y='146' font-size='40' fill='#e2e8f0'>🦖</text><circle cx='60' cy='132' r='26' stroke='#38bdf8' stroke-width='2.5'/><ellipse cx='180' cy='148' rx='28' ry='6' fill='#3b2412'/><text x='180' y='146' font-size='40' fill='#e2e8f0'>🦕</text><circle cx='180' cy='132' r='26' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "dino-nest",
+  "title": "Dino Nest",
+  "lane": "interest",
+  "topic": "pk-dinosaurs",
+  "hook": "How many babies are in there?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "pick",
+  "skill": "see 1, 2 or 3 at a glance",
+  "modality": "choose",
+  "idea": "One, two and three can be seen at once, however they are arranged.",
+  "hands": "Three nests hold different numbers of eggs. Tap the nest with the number the tutor says.",
+  "draws": "Nearest is hidden-cubes (canvas: part of a total is hidden). Nothing hidden, one to three, one tap.",
+  "ladder": [
+   "One and three: find one",
+   "One, two, three: find two",
+   "Three in a ring, three in a row and two: find two",
+   "Two huge eggs and three small ones: find three"
+  ],
+  "miss": "Taps the nest with the most eggs, or the biggest.",
+  "react": "The eggs in the tapped nest wobble one after another, then settle.",
+  "goal": "The selected nest holds the number asked for.",
+  "nearest": "hidden-cubes (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 find the nest with two eggs</text><rect x='0' y='60' width='240' height='100' fill='#3f6212'/><rect x='0' y='60' width='240' height='6' fill='#4d7c0f'/><ellipse cx='44' cy='106' rx='36' ry='20' fill='#92400e'/><ellipse cx='44' cy='100' rx='28' ry='12' fill='#451a03'/><ellipse cx='44' cy='94' rx='9' ry='13' fill='#d9f99d'/><ellipse cx='41' cy='89' rx='3' ry='4' fill='#fff'/><ellipse cx='120' cy='106' rx='36' ry='20' fill='#92400e'/><ellipse cx='120' cy='100' rx='28' ry='12' fill='#451a03'/><ellipse cx='107' cy='94' rx='9' ry='13' fill='#d9f99d'/><ellipse cx='104' cy='89' rx='3' ry='4' fill='#fff'/><ellipse cx='131' cy='96' rx='9' ry='13' fill='#d9f99d'/><ellipse cx='128' cy='91' rx='3' ry='4' fill='#fff'/><ellipse cx='120' cy='86' rx='9' ry='13' fill='#d9f99d'/><ellipse cx='117' cy='81' rx='3' ry='4' fill='#fff'/><ellipse cx='196' cy='106' rx='36' ry='20' fill='#92400e'/><ellipse cx='196' cy='100' rx='28' ry='12' fill='#451a03'/><ellipse cx='187' cy='94' rx='9' ry='13' fill='#d9f99d'/><ellipse cx='184' cy='89' rx='3' ry='4' fill='#fff'/><ellipse cx='207' cy='92' rx='9' ry='13' fill='#d9f99d'/><ellipse cx='204' cy='87' rx='3' ry='4' fill='#fff'/></svg>"
+ },
+ {
+  "id": "dino-bedtime",
+  "title": "Dino Bedtime",
+  "lane": "interest",
+  "topic": "pk-dinosaurs",
+  "hook": "Where do dinosaurs sleep?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "sort",
+  "skill": "sort by size",
+  "modality": "place",
+  "idea": "Things can be grouped by size: big ones together and small ones together.",
+  "hands": "Drag each dinosaur to the big cave or the small cave.",
+  "draws": "Nearest is rock-table (canvas). Big and small only, and the caves themselves show the rule.",
+  "ladder": [
+   "One big dinosaur and one small",
+   "Three dinosaurs, two of them small",
+   "The same kind of dinosaur, big and small",
+   "A small one with a long tall neck: kind and colour do not count"
+  ],
+  "miss": "Sorts by kind or colour.",
+  "react": "A big one gets stuck at the small cave and backs out. A small one in the big cave calls, hears its echo, and runs out.",
+  "goal": "Each dinosaur's size equals its cave's.",
+  "nearest": "rock-table (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 time for bed</text><rect x='0' y='96' width='240' height='64' fill='#3f6212'/><rect x='0' y='96' width='240' height='6' fill='#4d7c0f'/><path d='M4 98Q60-4 116 98z' fill='#57534e'/><path d='M28 98Q60 34 92 98z' fill='#0c0a09'/><path d='M146 98Q184 46 222 98z' fill='#78716c'/><path d='M166 98Q184 70 202 98z' fill='#0c0a09'/><text x='80' y='154' font-size='46' fill='#e2e8f0'>🦕</text><text x='170' y='150' font-size='22' fill='#e2e8f0'>🦖</text><circle cx='80' cy='136' r='23' stroke='#38bdf8' stroke-width='2.5'/><circle cx='170' cy='142' r='17' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "stego-plates",
+  "title": "Stego Plates",
+  "lane": "interest",
+  "topic": "pk-dinosaurs",
+  "hook": "What are the pointy things on its back?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "put-in",
+  "skill": "count out 1 to 5",
+  "modality": "manipulate",
+  "idea": "You make a number by putting things on one at a time and stopping.",
+  "hands": "Drag plates onto the stegosaurus's back, as many as the tutor says.",
+  "draws": "Nearest is ten-and-some (canvas). The child builds a dinosaur, and the count is how many plates it gets.",
+  "ladder": [
+   "One plate",
+   "Three plates",
+   "Two are on already: make it three",
+   "Five plates, out of six"
+  ],
+  "miss": "Puts on every plate in the pile.",
+  "react": "Each plate clicks on and the tail wags once. Plates pull off again.",
+  "goal": "The plates on the back equal the number asked for.",
+  "nearest": "ten-and-some, last-number (canvases)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 give it three plates</text><rect x='0' y='106' width='240' height='54' fill='#3f6212'/><rect x='0' y='106' width='240' height='6' fill='#4d7c0f'/><path d='M28 100Q36 46 92 46Q150 44 164 80L218 94L158 104z' fill='#16a34a'/><path d='M44 70Q56 50 92 50Q136 50 152 72Q96 58 44 70z' fill='#4ade80'/><rect x='58' y='96' width='18' height='30' fill='#15803d'/><rect x='124' y='96' width='18' height='30' fill='#15803d'/><ellipse cx='26' cy='92' rx='20' ry='13' fill='#16a34a'/><circle cx='18' cy='88' r='2.5' fill='#111827'/><path d='M22 156l11-26 11 26z' fill='#f97316'/><path d='M33 130l11 26h-8z' fill='#c2410c'/><path d='M66 156l11-26 11 26z' fill='#f97316'/><path d='M77 130l11 26h-8z' fill='#c2410c'/><path d='M110 156l11-26 11 26z' fill='#f97316'/><path d='M121 130l11 26h-8z' fill='#c2410c'/><path d='M154 156l11-26 11 26z' fill='#f97316'/><path d='M165 130l11 26h-8z' fill='#c2410c'/><path d='M198 156l11-26 11 26z' fill='#f97316'/><path d='M209 130l11 26h-8z' fill='#c2410c'/><circle cx='121' cy='146' r='18' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "dinner-for-dinos",
+  "title": "Dinner for Dinos",
+  "lane": "interest",
+  "topic": "pk-dinosaurs",
+  "hook": "What do dinosaurs eat?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "one-each",
+  "skill": "one-to-one matching",
+  "modality": "manipulate",
+  "idea": "Each dinosaur gets one leafy branch.",
+  "hands": "Drag one branch to each long-neck.",
+  "draws": "Nearest is tooth-test (hopper: what each one eats). Here everyone eats leaves and the idea is one each.",
+  "ladder": [
+   "Two long-necks",
+   "Three, with a baby down low",
+   "Three, and one is already chewing",
+   "Four, two on each side of a pond"
+  ],
+  "miss": "Gives the tallest one all the branches.",
+  "react": "A dinosaur with its mouth full lets a second branch drop. A hungry one stretches its neck.",
+  "goal": "Every dinosaur has exactly one branch.",
+  "nearest": "not-enough (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 one branch each</text><rect x='0' y='108' width='240' height='52' fill='#3f6212'/><rect x='0' y='108' width='240' height='6' fill='#4d7c0f'/><text x='50' y='112' font-size='62' fill='#e2e8f0'>🦕</text><text x='130' y='112' font-size='62' fill='#e2e8f0'>🦕</text><text x='204' y='112' font-size='36' fill='#e2e8f0'>🦕</text><path d='M40 154q8-20 22-24' stroke='#92400e' stroke-width='3'/><ellipse cx='46' cy='138' rx='8' ry='5' fill='#22c55e'/><ellipse cx='60' cy='142' rx='8' ry='5' fill='#16a34a'/><path d='M86 154q8-20 22-24' stroke='#92400e' stroke-width='3'/><ellipse cx='92' cy='138' rx='8' ry='5' fill='#22c55e'/><ellipse cx='106' cy='142' rx='8' ry='5' fill='#16a34a'/><path d='M132 154q8-20 22-24' stroke='#92400e' stroke-width='3'/><ellipse cx='138' cy='138' rx='8' ry='5' fill='#22c55e'/><ellipse cx='152' cy='142' rx='8' ry='5' fill='#16a34a'/><path d='M178 154q8-20 22-24' stroke='#92400e' stroke-width='3'/><ellipse cx='184' cy='138' rx='8' ry='5' fill='#22c55e'/><ellipse cx='198' cy='142' rx='8' ry='5' fill='#16a34a'/><circle cx='144' cy='142' r='20' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ },
+ {
+  "id": "dino-dance",
+  "title": "Dino Dance",
+  "lane": "interest",
+  "topic": "pk-dinosaurs",
+  "hook": "Can dinosaurs dance?",
+  "subject": "math",
+  "grades": [
+   "PK"
+  ],
+  "pattern": "next",
+  "skill": "AB pattern",
+  "modality": "place",
+  "idea": "A dance goes stomp, jump, stomp, jump: the same two moves over and over.",
+  "hands": "A strip of dance pictures has one empty place. Drag in stomp or jump, and the dinosaur dances the strip.",
+  "draws": "Nearest is bead-string (canvas). The pattern is a movement the child can do standing up.",
+  "ladder": [
+   "Stomp, jump, stomp, ?",
+   "Jump comes first",
+   "The gap is in the middle",
+   "Roar, sleep: two new moves"
+  ],
+  "miss": "Repeats the last move.",
+  "react": "The dinosaur dances the whole strip, so the same move twice in a row can be seen. The picture lifts out again.",
+  "goal": "The filled place holds the move the pattern gives.",
+  "nearest": "bead-string (canvas)",
+  "size": "S",
+  "added": "2026-12-10",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='none' stroke-width='1.5' text-anchor='middle'><text x='120' y='13' font-size='10' fill='#94a3b8'>🔊 what is the next move?</text><rect x='0' y='96' width='240' height='64' fill='#3f6212'/><rect x='0' y='96' width='240' height='6' fill='#4d7c0f'/><rect x='14' y='28' width='48' height='48' fill='#7c2d12' rx='6'/><text x='38' y='68' font-size='26' fill='#e2e8f0'>🦖</text><rect x='22' y='70' width='32' height='4' fill='#fdba74'/><rect x='70' y='28' width='48' height='48' fill='#0e7490' rx='6'/><text x='94' y='56' font-size='26' fill='#e2e8f0'>🦖</text><path d='M82 69h24' stroke='#67e8f9' stroke-width='2'/><rect x='126' y='28' width='48' height='48' fill='#7c2d12' rx='6'/><text x='150' y='68' font-size='26' fill='#e2e8f0'>🦖</text><rect x='134' y='70' width='32' height='4' fill='#fdba74'/><rect stroke='#e2e8f0' x='182' y='28' width='48' height='48' rx='6' stroke-dasharray='4 3'/><rect x='62' y='104' width='46' height='46' fill='#7c2d12' rx='6'/><text x='85' y='142' font-size='24' fill='#e2e8f0'>🦖</text><rect x='70' y='144' width='30' height='4' fill='#fdba74'/><rect x='134' y='104' width='46' height='46' fill='#0e7490' rx='6'/><text x='157' y='132' font-size='24' fill='#e2e8f0'>🦖</text><path d='M146 144h22' stroke='#67e8f9' stroke-width='2'/><circle cx='85' cy='127' r='28' stroke='#38bdf8' stroke-width='2.5'/><circle cx='157' cy='127' r='28' stroke='#38bdf8' stroke-width='2.5'/></svg>"
+ }
+]
