@@ -1,0 +1,334 @@
+{
+  "id": "trace-the-road",
+  "title": "Trace the Road",
+  "request": {
+    "topic": "Pre-writing: follow a path with one finger",
+    "grade": "preschool (age 4)",
+    "objective": "Keep a finger on a path from its start to its end: straight, bending, zigzag and round."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object (the car), one hand action (drag), nothing to read, no title or caption.",
+    "The car only moves along the road: to the nearest road point ahead of it within 45 px of the finger, at most 80 px along the road at once, so a finger cutting across the grass leaves the car where the road turns.",
+    "Lifting the finger leaves the car where it is; it can be grabbed again and driven on.",
+    "The car is drawn from above and turns with the road; when the finger is off the road the car bobs in place (the same for any drag), a physical reply, not a verdict.",
+    "A dashed ring round the car on the first screen shows where to put the finger; it goes as soon as the car moves.",
+    "Nothing changes when the car reaches the house: the lesson's Check gives the verdict.",
+    "The road is points sampled in code (line, quadratic bend, zigzag polyline, 300 degree circle round a pond); invisible #mark-n points on the road are for plays only."
+  ],
+  "problems": [
+    {
+      "params": {
+        "road": "straight"
+      },
+      "ask": "Drive the car to the house!",
+      "goal": "The car has been driven along the straight road to the house.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-1"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-2"
+        },
+        {
+          "do": "wait",
+          "ms": 250,
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-3"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-4"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#house",
+          "oy": -150
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "road": "bend"
+      },
+      "ask": "This road bends. Drive the car to the house.",
+      "goal": "The car has been driven along the bending road to the house.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-1"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-2"
+        },
+        {
+          "do": "wait",
+          "ms": 250,
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-3"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-4"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-5"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#house"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "road": "zigzag"
+      },
+      "ask": "A zigzag road! Drive the car to the house.",
+      "goal": "The car has been driven along every zig and zag of the road to the house.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-1"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-2"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-3"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-4"
+        },
+        {
+          "do": "wait",
+          "ms": 250,
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-5"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-6"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-7"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-8"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#house"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "road": "pond"
+      },
+      "ask": "This road goes round the pond. Drive the car home.",
+      "goal": "The car has been driven all the way round the pond to the house.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-1"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-2"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-3"
+        },
+        {
+          "do": "wait",
+          "ms": 250,
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-4"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-5"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-6"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#mark-7"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#house"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "follow a path with one finger",
+    "summary": "Pre-writing: the child keeps one finger on a path and drives a car along straight, bending, zigzag and round roads from start to end."
+  }
+}

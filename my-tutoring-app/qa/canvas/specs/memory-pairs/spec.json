@@ -1,0 +1,454 @@
+{
+  "id": "memory-pairs",
+  "title": "Memory Pairs",
+  "request": {
+    "topic": "Visual memory: find the pairs",
+    "grade": "preschool (age 4)",
+    "objective": "Remember where a picture was seen and turn its partner to make a pair."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object family (cards), one hand action (tap), nothing to read, one board per problem.",
+    "No title, caption or word is drawn: the tutor says the ask. Cards are 124 x 152.",
+    "Two unlike cards wiggle and turn back after about a second; a tap meanwhile turns them back at once and opens the new card, so a quick child is never blocked.",
+    "A pair stays face up with no colour, tick or sound of its own: Check gives the verdict.",
+    "Pairs are placed so turning cards in page order never makes a pair (no pair sits side by side as cards 1-2, 3-4 or 5-6).",
+    "Memory evidence: when the second card does not match while the first card's partner had already been seen face up, the canvas calls lumina.event('wrong-try') once per problem.",
+    "Pairs come from params (`pair`), not identical pictures: problem 2 has a standing dog and a dog face that pair only with their own copy; problem 4 pairs a mother with her baby (hen and chick, a big and a small cow, a big and a small sheep).",
+    "Six cards are never counted: the scene says 'two rows of three' and 'all of them', never a number over five.",
+    "The card backs change colour between problems so no two problems share a first screen."
+  ],
+  "problems": [
+    {
+      "params": {
+        "cards": [
+          {
+            "pic": "🐸",
+            "pair": "frog",
+            "name": "frog"
+          },
+          {
+            "pic": "🐟",
+            "pair": "fish",
+            "name": "fish"
+          },
+          {
+            "pic": "🐸",
+            "pair": "frog",
+            "name": "frog"
+          },
+          {
+            "pic": "🐟",
+            "pair": "fish",
+            "name": "fish"
+          }
+        ],
+        "cols": 2,
+        "back": "#4f46e5"
+      },
+      "ask": "Turn two cards. Can you find the pairs?",
+      "goal": "Both pairs are face up.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400,
+          "shot": "one"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          {
+            "pic": "🐕",
+            "pair": "dog",
+            "name": "dog standing"
+          },
+          {
+            "pic": "🐶",
+            "pair": "dogface",
+            "name": "dog face"
+          },
+          {
+            "pic": "🐶",
+            "pair": "dogface",
+            "name": "dog face"
+          },
+          {
+            "pic": "🐕",
+            "pair": "dog",
+            "name": "dog standing"
+          }
+        ],
+        "cols": 2,
+        "back": "#0f766e"
+      },
+      "ask": "These dogs look alike. Find the cards that are just the same.",
+      "goal": "The two standing dogs and the two dog faces are face up.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400,
+          "shot": "one"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          {
+            "pic": "🐘",
+            "pair": "elephant",
+            "name": "elephant"
+          },
+          {
+            "pic": "🦁",
+            "pair": "lion",
+            "name": "lion"
+          },
+          {
+            "pic": "🐵",
+            "pair": "monkey",
+            "name": "monkey"
+          },
+          {
+            "pic": "🦁",
+            "pair": "lion",
+            "name": "lion"
+          },
+          {
+            "pic": "🐘",
+            "pair": "elephant",
+            "name": "elephant"
+          },
+          {
+            "pic": "🐵",
+            "pair": "monkey",
+            "name": "monkey"
+          }
+        ],
+        "cols": 3,
+        "back": "#be123c"
+      },
+      "ask": "More cards now! Find every pair.",
+      "goal": "All three pairs are face up.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400,
+          "shot": "one"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-5"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          {
+            "pic": "🐔",
+            "pair": "hen",
+            "name": "hen"
+          },
+          {
+            "pic": "🐄",
+            "pair": "cow",
+            "name": "big cow"
+          },
+          {
+            "pic": "🐑",
+            "pair": "sheep",
+            "name": "big sheep"
+          },
+          {
+            "pic": "🐤",
+            "pair": "hen",
+            "name": "chick",
+            "small": true
+          },
+          {
+            "pic": "🐑",
+            "pair": "sheep",
+            "name": "little lamb",
+            "small": true
+          },
+          {
+            "pic": "🐄",
+            "pair": "cow",
+            "name": "little calf",
+            "small": true
+          }
+        ],
+        "cols": 3,
+        "back": "#b45309"
+      },
+      "ask": "Find each mommy animal and her baby.",
+      "goal": "Hen with chick, cow with calf, sheep with lamb, all face up.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400,
+          "shot": "one"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-5"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-4"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-4"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "remember where a picture was",
+    "summary": "Visual memory: the child turns face-down cards two at a time and remembers where each picture was to find the pairs, including look-alikes and a mother with her baby."
+  }
+}

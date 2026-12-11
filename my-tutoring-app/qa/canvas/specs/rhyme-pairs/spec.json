@@ -1,0 +1,403 @@
+{
+  "id": "rhyme-pairs",
+  "title": "Rhyme Pairs",
+  "request": {
+    "topic": "Rhyme: pictures whose names end the same",
+    "grade": "preschool (age 4)",
+    "objective": "Hear two words and pair each picture with the one whose name rhymes with it."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object family (picture cards), one hand action (drag), nothing to read on screen; the tutor says the ask.",
+    "A tap (moved under 12 px) on any card, board or blanket, makes it hop and calls lumina.say with its name only; never the rhyme, never right or wrong.",
+    "A card let go anywhere over a board row (the picture or its dashed place, 72 px up or down) pairs with that row; a row holds one card and a new card sends the old one back to the blanket; let go anywhere else it goes back to the blanket.",
+    "Every landing makes the same small pop of the dashed place: nothing differs for a rhyme or not.",
+    "The rhyme of each board picture is a param (keys[].rhyme), never drawn or put in the scene; the scene says only which picture sits beside which.",
+    "Each problem has a real decoy: meaning (dog with cat, flower with bee, cheese with mouse, bus with car, honey with bear, star with moon) and same first sound (bed with bee, sun with sock).",
+    "Seed changes: fish/dish became cake/snake (from the seed's problem 2) because the dish emoji is a plate a child names plate; sock got car/star as its second pair so problem 4 has two pairs and a same-start decoy (sun).",
+    "Problem 3's proof puts the cheese by the mouse first, then the house on the same place, so the gate plays the swap back to the blanket.",
+    "Problem 1 taps the cat and the hat in the proof and the cat in the miss, so the tap path (no move, a lumina.say) is played by the gate.",
+    "Proofs are drags only: tapping to hear is optional help, not a step of the solution."
+  ],
+  "problems": [
+    {
+      "params": {
+        "keys": [
+          {
+            "name": "cat",
+            "emoji": "🐱",
+            "rhyme": "hat"
+          }
+        ],
+        "loose": [
+          {
+            "name": "dog",
+            "emoji": "🐶"
+          },
+          {
+            "name": "hat",
+            "emoji": "🎩"
+          }
+        ]
+      },
+      "ask": "Which picture rhymes with cat? Put it next to the cat.",
+      "goal": "The hat is beside the cat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pic-1",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#key-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#pic-0",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "keys": [
+          {
+            "name": "bee",
+            "emoji": "🐝",
+            "rhyme": "tree"
+          }
+        ],
+        "loose": [
+          {
+            "name": "bed",
+            "emoji": "🛏️"
+          },
+          {
+            "name": "flower",
+            "emoji": "🌻"
+          },
+          {
+            "name": "tree",
+            "emoji": "🌳"
+          }
+        ]
+      },
+      "ask": "Find the picture that rhymes with bee.",
+      "goal": "The tree is beside the bee.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pic-2",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pic-1",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "keys": [
+          {
+            "name": "mouse",
+            "emoji": "🐭",
+            "rhyme": "house"
+          },
+          {
+            "name": "cake",
+            "emoji": "🎂",
+            "rhyme": "snake"
+          }
+        ],
+        "loose": [
+          {
+            "name": "cheese",
+            "emoji": "🧀"
+          },
+          {
+            "name": "house",
+            "emoji": "🏠"
+          },
+          {
+            "name": "snake",
+            "emoji": "🐍"
+          }
+        ]
+      },
+      "ask": "Two pictures now. Give each one a picture that rhymes with it.",
+      "goal": "The house is beside the mouse and the snake is beside the cake.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pic-0",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400,
+          "shot": "cheese"
+        },
+        {
+          "do": "drag",
+          "target": "#pic-1",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400,
+          "shot": "house"
+        },
+        {
+          "do": "drag",
+          "target": "#pic-2",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pic-0",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#pic-2",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "keys": [
+          {
+            "name": "sock",
+            "emoji": "🧦",
+            "rhyme": "clock"
+          },
+          {
+            "name": "car",
+            "emoji": "🚗",
+            "rhyme": "star"
+          }
+        ],
+        "loose": [
+          {
+            "name": "sun",
+            "emoji": "☀️"
+          },
+          {
+            "name": "star",
+            "emoji": "⭐"
+          },
+          {
+            "name": "bus",
+            "emoji": "🚌"
+          },
+          {
+            "name": "clock",
+            "emoji": "⏰"
+          }
+        ]
+      },
+      "ask": "Give the sock and the car each a picture that rhymes.",
+      "goal": "The clock is beside the sock and the star is beside the car.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pic-3",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400,
+          "shot": "one"
+        },
+        {
+          "do": "drag",
+          "target": "#pic-1",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pic-0",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#pic-2",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "keys": [
+          {
+            "name": "frog",
+            "emoji": "🐸",
+            "rhyme": "log"
+          },
+          {
+            "name": "bear",
+            "emoji": "🐻",
+            "rhyme": "chair"
+          },
+          {
+            "name": "moon",
+            "emoji": "🌙",
+            "rhyme": "spoon"
+          }
+        ],
+        "loose": [
+          {
+            "name": "star",
+            "emoji": "⭐"
+          },
+          {
+            "name": "chair",
+            "emoji": "🪑"
+          },
+          {
+            "name": "honey",
+            "emoji": "🍯"
+          },
+          {
+            "name": "spoon",
+            "emoji": "🥄"
+          },
+          {
+            "name": "log",
+            "emoji": "🪵"
+          }
+        ]
+      },
+      "ask": "Three pictures now. Find a rhyme for each one.",
+      "goal": "The log is beside the frog, the chair beside the bear and the spoon beside the moon.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pic-4",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400,
+          "shot": "one"
+        },
+        {
+          "do": "drag",
+          "target": "#pic-1",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400,
+          "shot": "two"
+        },
+        {
+          "do": "drag",
+          "target": "#pic-3",
+          "to": "#spot-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pic-4",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#pic-2",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#pic-0",
+          "to": "#spot-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "words that end the same",
+    "summary": "Rhyme: the child hears picture names and pairs each picture with the one whose name rhymes with it (cat and hat, frog and log), passing over pictures that only go with it in meaning or start with the same sound."
+  }
+}

@@ -1,0 +1,450 @@
+{
+ "id": "rhyme-pairs",
+ "title": "Rhyme Pairs",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "words that end the same",
+  "summary": "Rhyme: the child hears picture names and pairs each picture with the one whose name rhymes with it (cat and hat, frog and log), passing over pictures that only go with it in meaning or start with the same sound."
+ },
+ "request": {
+  "topic": "Rhyme: pictures whose names end the same",
+  "grade": "preschool (age 4)",
+  "objective": "Hear two words and pair each picture with the one whose name rhymes with it."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Rhyme pairs (preschool, age 4). In a garden, picture cards stand on a wooden board at the left, each with an empty\n  // dashed place beside it. More picture cards lie on a picnic blanket at the right. The child taps any picture to hear\n  // its name (the live tutor says it) and drags a blanket card onto a board row to pair it with that picture; dragged\n  // away it goes back to the blanket. A row holds one card: a new card sends the old one back.\n  // params.keys: [{ name, emoji, rhyme }] the board pictures (1-3) and the name of the blanket card that rhymes with\n  // each. params.loose: [{ name, emoji }] the blanket cards (2-5). Nothing tells right from wrong before Check.\n  const W = 680, H = 440, GRASS = 150;\n  const keys = (Array.isArray(params.keys) && params.keys.length ? params.keys : [{ name: 'cat', emoji: '🐱', rhyme: 'hat' }]).slice(0, 3);\n  const loose = (Array.isArray(params.loose) && params.loose.length ? params.loose : [{ name: 'dog', emoji: '🐶' }, { name: 'hat', emoji: '🎩' }]).slice(0, 5);\n  const KEYX = 86, SPOTX = 206;\n  const rowY = k => (keys.length === 1 ? 260 : keys.length === 2 ? [196, 330][k] : [130, 250, 370][k]);\n\n  const [placed, setPlaced] = useState(() => keys.map(() => null)); // per board row: the blanket card index on it, or null\n  const [drag, setDrag] = useState(null); // { who, finger, x, y, x0, y0 }; who is 'k<n>' or a card index\n  const [bounce, setBounce] = useState(null); // { who, n }\n  const [plop, setPlop] = useState(null); // { k, n } the row a card just landed on\n  const svgRef = useRef(null);\n\n  useEffect(() => {\n    lumina.goal(keys.every((key, k) => placed[k] !== null && loose[placed[k]].name === key.rhyme));\n    lumina.scene({\n      pairs: keys.map((key, k) => key.name + ' with ' + (placed[k] === null ? 'nothing' : loose[placed[k]].name)).join('; '),\n      onTheBlanket: loose.filter((c, i) => !placed.includes(i)).map(c => c.name).join(', ') || 'nothing',\n    });\n  }, [placed]);\n\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = (who, e) => {\n    if (drag) return;\n    e.preventDefault(); e.stopPropagation();\n    svgRef.current.setPointerCapture(e.pointerId);\n    const p = point(e);\n    setDrag({ who, finger: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y });\n  };\n  const onMove = e => { if (!drag || e.pointerId !== drag.finger) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };\n  const onUp = e => {\n    if (!drag || e.pointerId !== drag.finger) return;\n    const p = point(e), who = drag.who;\n    setDrag(null);\n    const isKey = typeof who === 'string';\n    if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) {\n      // A tap: the picture hops and the tutor says its name. Nothing else.\n      lumina.say(isKey ? keys[Number(who.slice(1))].name : loose[who].name);\n      setBounce(b => ({ who, n: (b ? b.n : 0) + 1 }));\n      return;\n    }\n    if (isKey) return; // the board pictures stay on the board\n    // Let go over a board row (the picture or its place): the card pairs with that row. Anywhere else: back to the blanket.\n    let row = -1, best = 999;\n    if (p.x > 0 && p.x < 300) keys.forEach((_, k) => { const d = Math.abs(p.y - rowY(k)); if (d < best && d < 72) { best = d; row = k; } });\n    if (row >= 0) setPlop(o => ({ k: row, n: (o ? o.n : 0) + 1 }));\n    setPlaced(pl => pl.map((c, k) => (k === row ? who : c === who ? null : c)));\n  };\n\n  const home = i => {\n    const n = loose.length;\n    if (n <= 3) return { x: 490 + (i - (n - 1) / 2) * 112, y: 262 };\n    if (n === 4) return { x: [434, 546][i % 2], y: [200, 320][Math.floor(i / 2)] };\n    return i < 3 ? { x: 378 + i * 112, y: 196 } : { x: 434 + (i - 3) * 112, y: 322 };\n  };\n  const hop = who => bounce && bounce.who === who && !(drag && drag.who === who);\n  const card = (emoji, hopping, n) => <g key={hopping ? 'h' + n : 'still'} className={hopping ? 'rpHop' : ''}>\n    <rect x=\"-44\" y=\"-44\" width=\"88\" height=\"88\" rx=\"16\" fill=\"#fffaf0\" stroke=\"#64748b\" strokeWidth=\"2.5\" />\n    <rect x=\"-44\" y=\"-44\" width=\"88\" height=\"88\" rx=\"16\" fill=\"url(#rpShade)\" />\n    <text y=\"3\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"54\" style={{ pointerEvents: 'none' }}>{emoji}</text>\n  </g>;\n  const looseEl = i => {\n    const held = drag && drag.who === i, k = placed.indexOf(i);\n    const p = held ? drag : k >= 0 ? { x: SPOTX, y: rowY(k) } : home(i);\n    return <g key={i} id={'pic-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) scale(${held ? 1.06 : 1})`, transition: held ? 'none' : 'transform .35s cubic-bezier(.4,1.5,.6,1)' }}>\n      <circle r=\"50\" fill=\"transparent\" />\n      {!held && <ellipse cy=\"48\" rx=\"38\" ry=\"7\" fill=\"#000\" opacity=\"0.28\" />}\n      {card(loose[i].emoji, hop(i), bounce ? bounce.n : 0)}\n    </g>;\n  };\n  const order = loose.map((_, i) => i).sort((a, b) => (drag && drag.who === a ? 1 : 0) - (drag && drag.who === b ? 1 : 0));\n\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={e => { if (drag && e.pointerId === drag.finger) setDrag(null); }}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"rpShade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0.35\" /><stop offset=\"0.5\" stopColor=\"#fff\" stopOpacity=\"0\" /><stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.3\" /></linearGradient>\n          <linearGradient id=\"rpSky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#60a5fa\" /><stop offset=\"1\" stopColor=\"#dbeafe\" /></linearGradient>\n          <linearGradient id=\"rpGrass\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#65a30d\" /><stop offset=\"1\" stopColor=\"#3f6212\" /></linearGradient>\n          <linearGradient id=\"rpWood\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#c8894b\" /><stop offset=\"1\" stopColor=\"#8a5426\" /></linearGradient>\n          <pattern id=\"rpCheck\" width=\"40\" height=\"40\" patternUnits=\"userSpaceOnUse\"><rect width=\"40\" height=\"40\" fill=\"#fef2f2\" /><rect width=\"20\" height=\"20\" fill=\"#ef4444\" opacity=\"0.75\" /><rect x=\"20\" y=\"20\" width=\"20\" height=\"20\" fill=\"#ef4444\" opacity=\"0.75\" /><rect width=\"40\" height=\"20\" fill=\"#ef4444\" opacity=\"0.18\" /></pattern>\n          <style>{`.rpHop{animation:rpHop .55s ease-out}@keyframes rpHop{0%{transform:translateY(0)}35%{transform:translateY(-26px)}65%{transform:translateY(0)}82%{transform:translateY(-8px)}100%{transform:translateY(0)}}.rpPlop{animation:rpPlop .4s ease-out;transform-box:fill-box;transform-origin:50% 50%}@keyframes rpPlop{40%{transform:scale(1.06)}100%{transform:scale(1)}}`}</style>\n        </defs>\n        {/* the garden: sky, hills, a fence, grass, a wooden board at the left and a picnic blanket at the right */}\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" />\n          <rect width={W} height={H} rx=\"14\" fill=\"url(#rpSky)\" />\n          <circle cx=\"610\" cy=\"46\" r=\"22\" fill=\"#fde047\" /><circle cx=\"610\" cy=\"46\" r=\"32\" fill=\"#fde047\" opacity=\"0.25\" />\n          {[[150, 40], [420, 58]].map(([x, y]) => <g key={x} fill=\"#fff\" opacity=\"0.9\"><ellipse cx={x} cy={y} rx=\"36\" ry=\"13\" /><ellipse cx={x + 22} cy={y - 8} rx=\"22\" ry=\"13\" /><ellipse cx={x - 18} cy={y - 5} rx=\"17\" ry=\"10\" /></g>)}\n          <path d={`M 0 ${GRASS} Q 140 ${GRASS - 50} 300 ${GRASS - 12} T ${W} ${GRASS - 22} V ${GRASS + 20} H 0 Z`} fill=\"#84cc16\" opacity=\"0.7\" />\n          {Array.from({ length: 18 }, (_, i) => <g key={i}><rect x={i * 40 + 8} y={GRASS - 44} width=\"18\" height=\"56\" rx=\"3\" fill=\"#fef3c7\" stroke=\"#a16207\" strokeOpacity=\"0.4\" /><path d={`M ${i * 40 + 8} ${GRASS - 40} l 9 -10 l 9 10`} fill=\"#fef3c7\" /></g>)}\n          <rect y={GRASS - 30} width={W} height=\"8\" fill=\"#fde68a\" /><rect y={GRASS - 8} width={W} height=\"8\" fill=\"#fde68a\" />\n          <path d={`M 0 ${GRASS} H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill=\"url(#rpGrass)\" />\n          {Array.from({ length: 30 }, (_, i) => <path key={i} d={`M ${(i * 53) % W} ${GRASS + 20 + ((i * 37) % 260)} l 3 -9 l 3 9`} fill=\"none\" stroke=\"#a3e635\" strokeWidth=\"2\" opacity=\"0.6\" />)}\n          <rect x=\"18\" y={rowY(0) - 70} width=\"276\" height={rowY(keys.length - 1) - rowY(0) + 140} rx=\"14\" fill=\"#000\" opacity=\"0.22\" transform=\"translate(5 6)\" />\n          <rect x=\"18\" y={rowY(0) - 70} width=\"276\" height={rowY(keys.length - 1) - rowY(0) + 140} rx=\"14\" fill=\"url(#rpWood)\" stroke=\"#5b3410\" strokeWidth=\"2.5\" />\n          {keys.map((_, k) => k > 0 && <path key={k} d={`M 30 ${(rowY(k - 1) + rowY(k)) / 2} H 282`} stroke=\"#5b3410\" strokeWidth=\"2\" opacity=\"0.5\" />)}\n          {[34, 278].map(x => [rowY(0) - 56, rowY(keys.length - 1) + 56].map(y => <circle key={x + '-' + y} cx={x} cy={y} r=\"4\" fill=\"#fcd34d\" stroke=\"#78350f\" />))}\n          <path d={`M 316 ${H - 30} L 340 ${GRASS + 18} H 656 L 670 ${H - 30} Z`} fill=\"#000\" opacity=\"0.2\" transform=\"translate(4 6)\" />\n          <path d={`M 316 ${H - 30} L 340 ${GRASS + 18} H 656 L 670 ${H - 30} Z`} fill=\"url(#rpCheck)\" stroke=\"#b91c1c\" strokeWidth=\"2\" />\n        </g>\n        {/* each board row: a picture to tap, and a dashed place beside it */}\n        {keys.map((key, k) => {\n          const who = 'k' + k;\n          return <g key={who}>\n            <g id={'spot-' + k} className={plop && plop.k === k ? 'rpPlop' : ''} key={'s' + (plop && plop.k === k ? plop.n : 0)} style={{ pointerEvents: 'none' }}>\n              <rect x={SPOTX - 48} y={rowY(k) - 48} width=\"96\" height=\"96\" rx=\"16\" fill=\"#000\" fillOpacity=\"0.18\" stroke=\"#fef3c7\" strokeWidth=\"3\" strokeDasharray=\"6 5\" />\n            </g>\n            <path d={`M ${KEYX + 48} ${rowY(k)} H ${SPOTX - 52}`} stroke=\"#fef3c7\" strokeWidth=\"3\" strokeLinecap=\"round\" strokeDasharray=\"2 7\" style={{ pointerEvents: 'none' }} />\n            <g id={'key-' + k} onPointerDown={e => grab(who, e)} style={{ cursor: 'pointer', touchAction: 'none', transform: `translate(${KEYX}px, ${rowY(k)}px)` }}>\n              <circle r=\"50\" fill=\"transparent\" />\n              {card(key.emoji, hop(who), bounce ? bounce.n : 0)}\n            </g>\n          </g>;\n        })}\n        {order.map(looseEl)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "keys": [
+     {
+      "name": "cat",
+      "emoji": "🐱",
+      "rhyme": "hat"
+     }
+    ],
+    "loose": [
+     {
+      "name": "dog",
+      "emoji": "🐶"
+     },
+     {
+      "name": "hat",
+      "emoji": "🎩"
+     }
+    ]
+   },
+   "ask": "Which picture rhymes with cat? Put it next to the cat.",
+   "goal": "The hat is beside the cat.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pic-1",
+     "to": "#spot-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#key-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#pic-0",
+     "to": "#spot-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "pairs": "cat with nothing",
+    "onTheBlanket": "dog, hat"
+   },
+   "proofScene": {
+    "pairs": "cat with hat",
+    "onTheBlanket": "dog"
+   },
+   "missScene": {
+    "pairs": "cat with dog",
+    "onTheBlanket": "hat"
+   }
+  },
+  {
+   "params": {
+    "keys": [
+     {
+      "name": "bee",
+      "emoji": "🐝",
+      "rhyme": "tree"
+     }
+    ],
+    "loose": [
+     {
+      "name": "bed",
+      "emoji": "🛏️"
+     },
+     {
+      "name": "flower",
+      "emoji": "🌻"
+     },
+     {
+      "name": "tree",
+      "emoji": "🌳"
+     }
+    ]
+   },
+   "ask": "Find the picture that rhymes with bee.",
+   "goal": "The tree is beside the bee.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pic-2",
+     "to": "#spot-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pic-1",
+     "to": "#spot-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "pairs": "bee with nothing",
+    "onTheBlanket": "bed, flower, tree"
+   },
+   "proofScene": {
+    "pairs": "bee with tree",
+    "onTheBlanket": "bed, flower"
+   },
+   "missScene": {
+    "pairs": "bee with flower",
+    "onTheBlanket": "bed, tree"
+   }
+  },
+  {
+   "params": {
+    "keys": [
+     {
+      "name": "mouse",
+      "emoji": "🐭",
+      "rhyme": "house"
+     },
+     {
+      "name": "cake",
+      "emoji": "🎂",
+      "rhyme": "snake"
+     }
+    ],
+    "loose": [
+     {
+      "name": "cheese",
+      "emoji": "🧀"
+     },
+     {
+      "name": "house",
+      "emoji": "🏠"
+     },
+     {
+      "name": "snake",
+      "emoji": "🐍"
+     }
+    ]
+   },
+   "ask": "Two pictures now. Give each one a picture that rhymes with it.",
+   "goal": "The house is beside the mouse and the snake is beside the cake.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pic-0",
+     "to": "#spot-0"
+    },
+    {
+     "do": "wait",
+     "ms": 400,
+     "shot": "cheese"
+    },
+    {
+     "do": "drag",
+     "target": "#pic-1",
+     "to": "#spot-0"
+    },
+    {
+     "do": "wait",
+     "ms": 400,
+     "shot": "house"
+    },
+    {
+     "do": "drag",
+     "target": "#pic-2",
+     "to": "#spot-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pic-0",
+     "to": "#spot-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#pic-2",
+     "to": "#spot-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "pairs": "mouse with nothing; cake with nothing",
+    "onTheBlanket": "cheese, house, snake"
+   },
+   "proofScene": {
+    "pairs": "mouse with house; cake with snake",
+    "onTheBlanket": "cheese"
+   },
+   "missScene": {
+    "pairs": "mouse with cheese; cake with snake",
+    "onTheBlanket": "house"
+   }
+  },
+  {
+   "params": {
+    "keys": [
+     {
+      "name": "sock",
+      "emoji": "🧦",
+      "rhyme": "clock"
+     },
+     {
+      "name": "car",
+      "emoji": "🚗",
+      "rhyme": "star"
+     }
+    ],
+    "loose": [
+     {
+      "name": "sun",
+      "emoji": "☀️"
+     },
+     {
+      "name": "star",
+      "emoji": "⭐"
+     },
+     {
+      "name": "bus",
+      "emoji": "🚌"
+     },
+     {
+      "name": "clock",
+      "emoji": "⏰"
+     }
+    ]
+   },
+   "ask": "Give the sock and the car each a picture that rhymes.",
+   "goal": "The clock is beside the sock and the star is beside the car.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pic-3",
+     "to": "#spot-0"
+    },
+    {
+     "do": "wait",
+     "ms": 400,
+     "shot": "one"
+    },
+    {
+     "do": "drag",
+     "target": "#pic-1",
+     "to": "#spot-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pic-0",
+     "to": "#spot-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#pic-2",
+     "to": "#spot-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "pairs": "sock with nothing; car with nothing",
+    "onTheBlanket": "sun, star, bus, clock"
+   },
+   "proofScene": {
+    "pairs": "sock with clock; car with star",
+    "onTheBlanket": "sun, bus"
+   },
+   "missScene": {
+    "pairs": "sock with sun; car with bus",
+    "onTheBlanket": "star, clock"
+   }
+  },
+  {
+   "params": {
+    "keys": [
+     {
+      "name": "frog",
+      "emoji": "🐸",
+      "rhyme": "log"
+     },
+     {
+      "name": "bear",
+      "emoji": "🐻",
+      "rhyme": "chair"
+     },
+     {
+      "name": "moon",
+      "emoji": "🌙",
+      "rhyme": "spoon"
+     }
+    ],
+    "loose": [
+     {
+      "name": "star",
+      "emoji": "⭐"
+     },
+     {
+      "name": "chair",
+      "emoji": "🪑"
+     },
+     {
+      "name": "honey",
+      "emoji": "🍯"
+     },
+     {
+      "name": "spoon",
+      "emoji": "🥄"
+     },
+     {
+      "name": "log",
+      "emoji": "🪵"
+     }
+    ]
+   },
+   "ask": "Three pictures now. Find a rhyme for each one.",
+   "goal": "The log is beside the frog, the chair beside the bear and the spoon beside the moon.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pic-4",
+     "to": "#spot-0"
+    },
+    {
+     "do": "wait",
+     "ms": 400,
+     "shot": "one"
+    },
+    {
+     "do": "drag",
+     "target": "#pic-1",
+     "to": "#spot-1"
+    },
+    {
+     "do": "wait",
+     "ms": 400,
+     "shot": "two"
+    },
+    {
+     "do": "drag",
+     "target": "#pic-3",
+     "to": "#spot-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pic-4",
+     "to": "#spot-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#pic-2",
+     "to": "#spot-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#pic-0",
+     "to": "#spot-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "pairs": "frog with nothing; bear with nothing; moon with nothing",
+    "onTheBlanket": "star, chair, honey, spoon, log"
+   },
+   "proofScene": {
+    "pairs": "frog with log; bear with chair; moon with spoon",
+    "onTheBlanket": "star, honey"
+   },
+   "missScene": {
+    "pairs": "frog with log; bear with honey; moon with star",
+    "onTheBlanket": "chair, spoon"
+   }
+  }
+ ]
+}

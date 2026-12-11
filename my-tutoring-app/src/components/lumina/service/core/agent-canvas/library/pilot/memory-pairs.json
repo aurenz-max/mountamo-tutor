@@ -1,0 +1,556 @@
+{
+ "id": "memory-pairs",
+ "title": "Memory Pairs",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "remember where a picture was",
+  "summary": "Visual memory: the child turns face-down cards two at a time and remembers where each picture was to find the pairs, including look-alikes and a mother with her baby."
+ },
+ "request": {
+  "topic": "Visual memory: find the pairs",
+  "grade": "preschool (age 4)",
+  "objective": "Remember where a picture was seen and turn its partner to make a pair."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Memory pairs (preschool, age 4). Cards lie face down on a play table. Tap a card to turn it; tap a second one: two\n  // that go together stay face up, two that do not wiggle and turn back after a moment (a tap during that turns them\n  // back at once and opens the new card).\n  // params.cards: [{ pic, pair, name, small }] in grid order (rows left to right); cards with the same `pair` go together,\n  // so a mother and her baby can be a pair. A plain string is its own pair key. params.cols: 2 or 3. params.back: card back colour.\n  const W = 680, H = 430;\n  const raw = Array.isArray(params.cards) && params.cards.length ? params.cards : ['🐸', '🐟', '🐸', '🐟'];\n  const cards = raw.slice(0, 6).map(c => (typeof c === 'string' ? { pic: c, pair: c, name: c } : { pic: c.pic || '🐸', pair: c.pair || c.pic, name: c.name || c.pair || c.pic, small: !!c.small }));\n  const cols = Number(params.cols) || (cards.length > 4 ? 3 : 2);\n  const back = params.back || '#4f46e5';\n  const CW = 124, CH = 152, GAP = 26;\n  const rows = Math.ceil(cards.length / cols);\n  const X0 = (W - (cols * CW + (cols - 1) * GAP)) / 2, Y0 = 209 - (rows * CH + (rows - 1) * GAP) / 2;\n  const partner = i => cards.findIndex((c, k) => k !== i && c.pair === cards[i].pair);\n\n  const [matched, setMatched] = useState([]); // indices that stay face up\n  const [open, setOpen] = useState([]);       // the one or two cards turned now\n  const [wrong, setWrong] = useState(false);  // the two open cards do not go together and are about to turn back\n  const [seen, setSeen] = useState([]);       // every card that has been face up\n  const [hop, setHop] = useState(null);\n  const [press, setPress] = useState(null);\n  const timer = useRef(null);\n  const told = useRef(false);\n  const svgRef = useRef(null);\n\n  useEffect(() => () => clearTimeout(timer.current), []);\n\n  useEffect(() => {\n    const down = cards.length - matched.length - open.length;\n    lumina.goal(matched.length === cards.length);\n    lumina.scene({\n      cardsOnTheTable: cards.length === 6 ? 'two rows of three' : 'two rows of two',\n      cardsFaceDown: down === cards.length ? 'all of them' : down === 0 ? 'none' : down,\n      picturesStayingFaceUp: matched.length ? matched.map(i => cards[i].name) : 'none',\n      picturesJustTurned: open.length ? open.map(i => cards[i].name) : 'none',\n      cardBacks: ({ '#4f46e5': 'blue', '#0f766e': 'green', '#be123c': 'red', '#b45309': 'orange' })[back] || 'patterned',\n    });\n  }, [matched, open]);\n\n  const tap = i => {\n    if (matched.includes(i)) { setHop(h => ({ i, n: (h ? h.n : 0) + 1 })); return; }\n    if (open.length === 2) { // two unlike cards are still showing: turn them back now and open this one\n      clearTimeout(timer.current); setWrong(false);\n      setOpen([i]); setSeen(s => (s.includes(i) ? s : [...s, i]));\n      return;\n    }\n    if (open.length === 0) { setOpen([i]); setSeen(s => (s.includes(i) ? s : [...s, i])); return; }\n    const j = open[0];\n    if (j === i) return;\n    setSeen(s => (s.includes(i) ? s : [...s, i]));\n    if (cards[j].pair === cards[i].pair) { setMatched(m => [...m, j, i]); setOpen([]); return; }\n    // Not a pair. If the first card's partner had already been seen, the child could have found it: the first try.\n    const p = partner(j);\n    if (!told.current && p >= 0 && seen.includes(p)) { told.current = true; lumina.event('wrong-try', `${cards[j].name} then ${cards[i].name}`); }\n    setOpen([j, i]); setWrong(true);\n    timer.current = setTimeout(() => { setOpen([]); setWrong(false); }, 1100);\n  };\n\n  const point = e => svgPoint(svgRef.current, e);\n  const down = (i, e) => { if (press) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setPress({ i, x0: p.x, y0: p.y, finger: e.pointerId }); };\n  const up = e => {\n    if (!press || e.pointerId !== press.finger) return;\n    const p = point(e), i = press.i;\n    setPress(null);\n    if (Math.abs(p.x - press.x0) + Math.abs(p.y - press.y0) < 12) tap(i);\n  };\n\n  const card = (c, i) => {\n    const x = X0 + (i % cols) * (CW + GAP), y = Y0 + Math.floor(i / cols) * (CH + GAP);\n    const up2 = matched.includes(i) || open.includes(i);\n    const wig = wrong && open.includes(i);\n    const hopping = hop && hop.i === i;\n    return <g key={i} id={'card-' + i} onPointerDown={e => down(i, e)} transform={`translate(${x + CW / 2} ${y + CH / 2})`} style={{ cursor: 'pointer', touchAction: 'none' }}>\n      <rect x={-CW / 2 + 6} y={-CH / 2 + 10} width={CW} height={CH} rx=\"14\" fill=\"#000\" opacity=\"0.3\" />\n      <g key={(up2 ? 'u' : 'd') + (wig ? 'w' : '') + (hopping ? hop.n : '')} className={wig ? 'mpWig' : hopping ? 'mpHop' : 'mpFlip'}>\n        {up2 ? <g>\n          <rect x={-CW / 2} y={-CH / 2} width={CW} height={CH} rx=\"14\" fill=\"#fffbeb\" stroke=\"#64748b\" strokeWidth=\"3\" />\n          <rect x={-CW / 2 + 9} y={-CH / 2 + 9} width={CW - 18} height={CH - 18} rx=\"9\" fill=\"none\" stroke=\"#fcd34d\" strokeWidth=\"2\" />\n          <ellipse cy={c.small ? 34 : 44} rx={c.small ? 22 : 38} ry=\"6\" fill=\"#000\" opacity=\"0.12\" />\n          <text y={c.small ? 14 : 6} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={c.small ? 46 : 72}>{c.pic}</text>\n        </g> : <g>\n          <rect x={-CW / 2} y={-CH / 2} width={CW} height={CH} rx=\"14\" fill={back} stroke=\"#64748b\" strokeWidth=\"3\" />\n          <rect x={-CW / 2} y={-CH / 2} width={CW} height={CH} rx=\"14\" fill=\"url(#mpShade)\" />\n          <rect x={-CW / 2 + 10} y={-CH / 2 + 10} width={CW - 20} height={CH - 20} rx=\"9\" fill=\"none\" stroke=\"#fff\" strokeOpacity=\"0.55\" strokeWidth=\"2.5\" />\n          {[[-26, -42], [26, -42], [0, 0], [-26, 42], [26, 42]].map(([sx, sy], k) => <path key={k} transform={`translate(${sx} ${sy}) scale(0.5)`} d=\"M 0 -24 L 7 -8 L 24 -7 L 11 4 L 15 21 L 0 12 L -15 21 L -11 4 L -24 -7 L -7 -8 Z\" fill=\"#fde68a\" opacity=\"0.8\" />)}\n        </g>}\n      </g>\n    </g>;\n  };\n\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerUp={up} onPointerCancel={() => setPress(null)}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"mpShade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0.32\" /><stop offset=\"0.5\" stopColor=\"#fff\" stopOpacity=\"0\" /><stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.3\" /></linearGradient>\n          <linearGradient id=\"mpWood\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#c0814a\" /><stop offset=\"1\" stopColor=\"#8a5426\" /></linearGradient>\n          <radialGradient id=\"mpFelt\" cx=\"0.5\" cy=\"0.45\" r=\"0.7\"><stop offset=\"0\" stopColor=\"#16a34a\" /><stop offset=\"1\" stopColor=\"#14532d\" /></radialGradient>\n          <style>{`.mpFlip{animation:mpF .28s ease-out;transform-box:fill-box;transform-origin:center}@keyframes mpF{0%{transform:scaleX(0.05)}100%{transform:scaleX(1)}}.mpWig{animation:mpW .5s ease-in-out .25s;transform-box:fill-box;transform-origin:center}@keyframes mpW{20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}.mpHop{animation:mpH .4s ease-out}@keyframes mpH{40%{transform:translateY(-14px)}}`}</style>\n        </defs>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" />\n          <rect width={W} height={H} rx=\"14\" fill=\"url(#mpWood)\" />\n          {Array.from({ length: 8 }, (_, i) => <path key={i} d={`M 0 ${30 + i * 56} Q 340 ${18 + i * 56} ${W} ${34 + i * 56}`} fill=\"none\" stroke=\"#6b3f1a\" strokeOpacity=\"0.35\" strokeWidth=\"2\" />)}\n          <rect x=\"44\" y=\"34\" width={W - 88} height={H - 64} rx=\"26\" fill=\"#000\" opacity=\"0.25\" />\n          <rect x=\"38\" y=\"26\" width={W - 88} height={H - 64} rx=\"26\" fill=\"#78350f\" />\n          <rect x=\"50\" y=\"38\" width={W - 112} height={H - 88} rx=\"18\" fill=\"url(#mpFelt)\" />\n          <rect x=\"62\" y=\"50\" width={W - 136} height={H - 112} rx=\"12\" fill=\"none\" stroke=\"#bbf7d0\" strokeOpacity=\"0.35\" strokeWidth=\"3\" strokeDasharray=\"10 8\" />\n        </g>\n        {cards.map(card)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "cards": [
+     {
+      "pic": "🐸",
+      "pair": "frog",
+      "name": "frog"
+     },
+     {
+      "pic": "🐟",
+      "pair": "fish",
+      "name": "fish"
+     },
+     {
+      "pic": "🐸",
+      "pair": "frog",
+      "name": "frog"
+     },
+     {
+      "pic": "🐟",
+      "pair": "fish",
+      "name": "fish"
+     }
+    ],
+    "cols": 2,
+    "back": "#4f46e5"
+   },
+   "ask": "Turn two cards. Can you find the pairs?",
+   "goal": "Both pairs are face up.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 400,
+     "shot": "one"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    }
+   ],
+   "scene": {
+    "cardsOnTheTable": "two rows of two",
+    "cardsFaceDown": "all of them",
+    "picturesStayingFaceUp": "none",
+    "picturesJustTurned": "none",
+    "cardBacks": "blue"
+   },
+   "proofScene": {
+    "cardsOnTheTable": "two rows of two",
+    "cardsFaceDown": "none",
+    "picturesStayingFaceUp": [
+     "frog",
+     "frog",
+     "fish",
+     "fish"
+    ],
+    "picturesJustTurned": "none",
+    "cardBacks": "blue"
+   },
+   "missScene": {
+    "cardsOnTheTable": "two rows of two",
+    "cardsFaceDown": "all of them",
+    "picturesStayingFaceUp": "none",
+    "picturesJustTurned": "none",
+    "cardBacks": "blue"
+   }
+  },
+  {
+   "params": {
+    "cards": [
+     {
+      "pic": "🐕",
+      "pair": "dog",
+      "name": "dog standing"
+     },
+     {
+      "pic": "🐶",
+      "pair": "dogface",
+      "name": "dog face"
+     },
+     {
+      "pic": "🐶",
+      "pair": "dogface",
+      "name": "dog face"
+     },
+     {
+      "pic": "🐕",
+      "pair": "dog",
+      "name": "dog standing"
+     }
+    ],
+    "cols": 2,
+    "back": "#0f766e"
+   },
+   "ask": "These dogs look alike. Find the cards that are just the same.",
+   "goal": "The two standing dogs and the two dog faces are face up.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-3"
+    },
+    {
+     "do": "wait",
+     "ms": 400,
+     "shot": "one"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    }
+   ],
+   "scene": {
+    "cardsOnTheTable": "two rows of two",
+    "cardsFaceDown": "all of them",
+    "picturesStayingFaceUp": "none",
+    "picturesJustTurned": "none",
+    "cardBacks": "green"
+   },
+   "proofScene": {
+    "cardsOnTheTable": "two rows of two",
+    "cardsFaceDown": "none",
+    "picturesStayingFaceUp": [
+     "dog standing",
+     "dog standing",
+     "dog face",
+     "dog face"
+    ],
+    "picturesJustTurned": "none",
+    "cardBacks": "green"
+   },
+   "missScene": {
+    "cardsOnTheTable": "two rows of two",
+    "cardsFaceDown": "all of them",
+    "picturesStayingFaceUp": "none",
+    "picturesJustTurned": "none",
+    "cardBacks": "green"
+   }
+  },
+  {
+   "params": {
+    "cards": [
+     {
+      "pic": "🐘",
+      "pair": "elephant",
+      "name": "elephant"
+     },
+     {
+      "pic": "🦁",
+      "pair": "lion",
+      "name": "lion"
+     },
+     {
+      "pic": "🐵",
+      "pair": "monkey",
+      "name": "monkey"
+     },
+     {
+      "pic": "🦁",
+      "pair": "lion",
+      "name": "lion"
+     },
+     {
+      "pic": "🐘",
+      "pair": "elephant",
+      "name": "elephant"
+     },
+     {
+      "pic": "🐵",
+      "pair": "monkey",
+      "name": "monkey"
+     }
+    ],
+    "cols": 3,
+    "back": "#be123c"
+   },
+   "ask": "More cards now! Find every pair.",
+   "goal": "All three pairs are face up.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-4"
+    },
+    {
+     "do": "wait",
+     "ms": 400,
+     "shot": "one"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-3"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-5"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-4"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    }
+   ],
+   "scene": {
+    "cardsOnTheTable": "two rows of three",
+    "cardsFaceDown": "all of them",
+    "picturesStayingFaceUp": "none",
+    "picturesJustTurned": "none",
+    "cardBacks": "red"
+   },
+   "proofScene": {
+    "cardsOnTheTable": "two rows of three",
+    "cardsFaceDown": "none",
+    "picturesStayingFaceUp": [
+     "elephant",
+     "elephant",
+     "lion",
+     "lion",
+     "monkey",
+     "monkey"
+    ],
+    "picturesJustTurned": "none",
+    "cardBacks": "red"
+   },
+   "missScene": {
+    "cardsOnTheTable": "two rows of three",
+    "cardsFaceDown": 4,
+    "picturesStayingFaceUp": [
+     "elephant",
+     "elephant"
+    ],
+    "picturesJustTurned": "none",
+    "cardBacks": "red"
+   }
+  },
+  {
+   "params": {
+    "cards": [
+     {
+      "pic": "🐔",
+      "pair": "hen",
+      "name": "hen"
+     },
+     {
+      "pic": "🐄",
+      "pair": "cow",
+      "name": "big cow"
+     },
+     {
+      "pic": "🐑",
+      "pair": "sheep",
+      "name": "big sheep"
+     },
+     {
+      "pic": "🐤",
+      "pair": "hen",
+      "name": "chick",
+      "small": true
+     },
+     {
+      "pic": "🐑",
+      "pair": "sheep",
+      "name": "little lamb",
+      "small": true
+     },
+     {
+      "pic": "🐄",
+      "pair": "cow",
+      "name": "little calf",
+      "small": true
+     }
+    ],
+    "cols": 3,
+    "back": "#b45309"
+   },
+   "ask": "Find each mommy animal and her baby.",
+   "goal": "Hen with chick, cow with calf, sheep with lamb, all face up.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-3"
+    },
+    {
+     "do": "wait",
+     "ms": 400,
+     "shot": "one"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-5"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-4"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-3"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-4"
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    }
+   ],
+   "scene": {
+    "cardsOnTheTable": "two rows of three",
+    "cardsFaceDown": "all of them",
+    "picturesStayingFaceUp": "none",
+    "picturesJustTurned": "none",
+    "cardBacks": "orange"
+   },
+   "proofScene": {
+    "cardsOnTheTable": "two rows of three",
+    "cardsFaceDown": "none",
+    "picturesStayingFaceUp": [
+     "hen",
+     "chick",
+     "big cow",
+     "little calf",
+     "big sheep",
+     "little lamb"
+    ],
+    "picturesJustTurned": "none",
+    "cardBacks": "orange"
+   },
+   "missScene": {
+    "cardsOnTheTable": "two rows of three",
+    "cardsFaceDown": 4,
+    "picturesStayingFaceUp": [
+     "hen",
+     "chick"
+    ],
+    "picturesJustTurned": "none",
+    "cardBacks": "orange"
+   }
+  }
+ ]
+}
