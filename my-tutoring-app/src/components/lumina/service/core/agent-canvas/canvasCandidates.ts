@@ -33,23 +33,37 @@ const NONE: PracticeOffers = { canvases: [] };
 
 /** At most this many canvases offered per objective. */
 const PER_OBJECTIVE = 2;
+/** The same for a preschool lesson, which is made of several short canvases (USER 2026-12-10). */
+const PER_OBJECTIVE_PRESCHOOL = 4;
 const TIMEOUT_MS = 6000;
 
 const BANDS: Record<string, string[]> = {
-  toddler: ['K'], preschool: ['K'], kindergarten: ['K'],
+  toddler: ['PK', 'K'], preschool: ['PK', 'K'], kindergarten: ['K'],
   elementary: ['1', '2', '3', '4', '5'], 'middle-school': ['6', '7', '8'], 'high-school': ['9', '10', '11', '12'],
 };
 
-/** The library grade labels an objective is at: its own grade when it has one, else the lesson's band. Null = any. */
+/**
+ * The library grade labels an objective is at: its own grade when it has one, else the lesson's band. Null = any.
+ * Preschool is PK first, then K: an objective is offered K canvases only when no PK canvas matches it, so a preschool
+ * lesson still has a canvas while the PK tier is small (`practiceCandidates` drops the K matches otherwise).
+ */
 export function gradesFor(grade?: string | null, gradeLevel?: string | null): string[] | null {
   const g = grade?.trim().toUpperCase();
   if (g) {
+    if (/^(PK|PRE|TODDLER)/.test(g)) return BANDS.preschool;
     if (g === 'K' || g.startsWith('KIND')) return ['K'];
     const n = g.match(/\d+/)?.[0];
     if (n) return [String(Number(n))];
   }
   return BANDS[(gradeLevel ?? '').trim().toLowerCase()] ?? null;
 }
+
+/** A canvas made for preschool (age 3-5). */
+export const isPreschoolCanvas = (c: Pick<CanvasLibraryEntry, 'grades'>): boolean => c.grades.some(g => g.toUpperCase() === 'PK');
+
+/** Every objective of the lesson is at preschool. An objective's own grade wins: a Grade K objective is not. */
+export const isPreschoolLesson = (gradeLevel?: string | null, objectives?: ReadonlyArray<{ grade?: string }>): boolean =>
+  (objectives?.length ? objectives : [{} as { grade?: string }]).every(o => gradesFor(o.grade, gradeLevel)?.[0] === 'PK');
 
 /** The pool a lesson may draw from: the library, plus unheld pilot canvases for a pilot student. */
 export function canvasPool(studentId?: string | null): Array<{ entry: CanvasLibraryEntry; pilot: boolean }> {
@@ -80,6 +94,8 @@ export async function practiceCandidates(ask: {
   gradeLevel?: string;
   objectives?: Array<{ id: string; text: string; grade?: string }>;
   studentId?: string | null;
+  /** The lesson may place several canvases for one objective (the lesson manifest; a Pulse item takes one). */
+  several?: boolean;
 }): Promise<PracticeOffers> {
   const pool = canvasPool(ask.studentId);
   const objectives = ask.objectives?.length ? ask.objectives : [{ id: 'topic', text: ask.topic }];
@@ -88,7 +104,14 @@ export async function practiceCandidates(ask: {
   const eligible = objectives.map(o => pool.filter(p => fits(p.entry.grades, o)));
   const union = Array.from(new Map(eligible.flat().map(p => [p.entry.id, p])).values());
   if (!union.length) return NONE;
+  // A preschool lesson built from several canvases, once the pool has preschool canvases to build it from.
+  const run = !!ask.several && isPreschoolLesson(ask.gradeLevel, ask.objectives) && union.some(p => isPreschoolCanvas(p.entry));
+  const asks = run
+    ? `A lesson for a preschool child (age 4) is being planned as a few short hands-on canvases in a row. The canvases marked grade PK are made for this child. For each objective, list up to ${PER_OBJECTIVE_PRESCHOOL} grade PK canvases, easiest first, whose activity practises the objective's skill or an easier first step of that skill. One on the same topic that practises an unrelated skill is not a match. Only when no grade PK canvas fits an objective, list the grade K canvases that practise exactly its skill; answer an empty list when there are none.`
+    : "A lesson is being planned. For each objective, list the hands-on canvases whose activity practises that objective's skill: working through it must be doing what the objective asks, at this level. One on the same topic that practises a different skill is not a match. Most objectives match none; answer an empty list for those.";
 
+  // No enum on the ids: a grade band's pool (about 200 canvases) made the schema too branchy to serve (400
+  // INVALID_ARGUMENT, so every elementary-band lesson got no canvas; 2026-12-09). Ids outside the pool are dropped below.
   const schema: Schema = {
     type: Type.OBJECT,
     properties: {
@@ -98,7 +121,7 @@ export async function practiceCandidates(ask: {
           type: Type.OBJECT,
           properties: {
             objective: { type: Type.INTEGER, description: 'The objective number.' },
-            canvases: { type: Type.ARRAY, items: { type: Type.STRING, enum: union.map(p => p.entry.id) }, description: 'Canvas ids that practise this objective, best first. Empty when none does.' },
+            canvases: { type: Type.ARRAY, items: { type: Type.STRING }, description: `Canvas ids exactly as listed that practise this objective, ${run ? 'easiest' : 'best'} first. Empty when none does.` },
           },
           required: ['objective', 'canvases'],
         },
@@ -106,7 +129,7 @@ export async function practiceCandidates(ask: {
     },
     required: ['matches'],
   };
-  const prompt = `A lesson is being planned. For each objective, list the hands-on canvases whose activity practises that objective's skill: working through it must be doing what the objective asks, at this level. One on the same topic that practises a different skill is not a match. Most objectives match none; answer an empty list for those.
+  const prompt = `${asks}
 
 Lesson topic: ${ask.topic}
 
@@ -127,7 +150,10 @@ Canvases:\n${union.map(p => canvasLine(p.entry)).join('\n')}`;
       const o = objectives[i];
       if (!o) continue;
       const allowed = new Map(eligible[i].map(p => [p.entry.id, p]));
-      for (const id of (m.canvases ?? []).filter(id => allowed.has(id)).slice(0, PER_OBJECTIVE)) {
+      const named = (m.canvases ?? []).filter(id => allowed.has(id));
+      // Preschool: K canvases only for an objective no PK canvas matched.
+      const pk = gradesFor(o.grade, ask.gradeLevel)?.[0] === 'PK' ? named.filter(id => isPreschoolCanvas(allowed.get(id)!.entry)) : [];
+      for (const id of (pk.length ? pk : named).slice(0, run && pk.length ? PER_OBJECTIVE_PRESCHOOL : PER_OBJECTIVE)) {
         const p = allowed.get(id)!;
         const offer = offers.get(id) ?? { entry: p.entry, pilot: p.pilot, objectiveIds: [] };
         offer.objectiveIds.push(o.id);

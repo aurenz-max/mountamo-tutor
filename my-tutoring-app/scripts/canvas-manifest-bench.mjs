@@ -4,6 +4,10 @@
 // resolution per run, metered by the shared client).
 //
 // Usage: node scripts/canvas-manifest-bench.mjs --ids=ten-first,sound-sort [--student=1004] [--extra=slope|negative|excavator]
+// --topic="excavators and dump trucks" [--band=elementary] [--runs=3]: the free-topic launch path (the brief writes the
+// objectives, then retrieval and the manifest), expecting any canvas.
+// --pk=<ids>: treat these K canvases as PK in this run only (no file changes), to try a preschool lesson before PK canvases
+// exist. With --topic and --band=preschool, passes when the lesson places two or more canvases.
 // --extra=excavator: a three-objective excavator lesson at grades 1 and 2 (the 12-09 lesson that got practice-studio twice).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -34,8 +38,9 @@ if (arg('extra') === 'negative') cases.push(
 );
 const EXCAVATOR = ['Name the main parts of an excavator (boom, arm, bucket, tracks, cab) and the job each part does', 'Explain how an excavator uses hydraulics to push the arm and lift heavy loads', 'Describe how an excavator digs and loads a truck at a construction site'];
 if (arg('extra') === 'excavator') for (const grade of ['1', '2']) cases.push({ expect: 'any canvas', topic: 'Excavators', grade, objectives: EXCAVATOR });
+if (arg('topic')) for (let i = 0; i < Number(arg('runs') ?? 3); i++) cases.push({ expect: 'any canvas', topic: arg('topic'), bandName: arg('band') ?? 'elementary', brief: true });
 if (!cases.length) throw new Error('need --ids=<spec ids>');
-const band = (g) => (g === 'K' ? 'kindergarten' : Number(g) <= 5 ? 'elementary' : Number(g) <= 8 ? 'middle-school' : 'high-school');
+const band = (g) => (g === 'PK' ? 'preschool' : g === 'K' ? 'kindergarten' : Number(g) <= 5 ? 'elementary' : Number(g) <= 8 ? 'middle-school' : 'high-school');
 
 const server = await vite.createServer({ root, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } } });
 const rows = [];
@@ -43,22 +48,36 @@ try {
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
   const { generateExhibitManifestStreaming } = await runner.import('/src/components/lumina/service/manifest/gemini-manifest.ts');
   const { practiceCandidates } = await runner.import('/src/components/lumina/service/core/agent-canvas/canvasCandidates.ts');
+  const { generateIntroBriefing } = await runner.import('/src/components/lumina/service/geminiService.ts');
+  if (arg('pk')) {
+    const { findCanvas } = await runner.import('/src/components/lumina/service/core/agent-canvas/canvasCandidates.ts');
+    for (const id of arg('pk').split(',')) {
+      const found = findCanvas(id);
+      if (!found) throw new Error(`--pk: no library or pilot canvas "${id}"`);
+      found.entry.grades = ['PK', ...found.entry.grades.filter(g => g !== 'PK')];
+    }
+  }
   for (const c of cases) {
-    const objectives = (c.objectives ?? [c.objective]).map((text, i) => ({ id: `obj${i + 1}`, text, verb: 'apply', icon: '', grade: c.grade }));
     const t0 = Date.now();
-    const found = await practiceCandidates({ topic: c.topic, gradeLevel: band(c.grade), objectives, studentId });
+    const gradeLevel = c.bandName ?? band(c.grade);
+    const objectives = c.brief
+      ? (await generateIntroBriefing(c.topic, gradeLevel)).objectives
+      : (c.objectives ?? [c.objective]).map((text, i) => ({ id: `obj${i + 1}`, text, verb: 'apply', icon: '', grade: c.grade }));
+    if (c.brief) console.log(`objectives: ${objectives.map(o => o.text).join(' | ')}`);
+    const found = await practiceCandidates({ topic: c.topic, gradeLevel, objectives, studentId, several: true });
     const offers = found.canvases;
-    const manifest = await generateExhibitManifestStreaming(c.topic, band(c.grade), objectives, null, {}, { studentId, canvasOffers: offers });
+    const manifest = await generateExhibitManifestStreaming(c.topic, gradeLevel, objectives, null, {}, { studentId, canvasOffers: offers });
     const comps = (manifest.objectiveBlocks ?? []).flatMap(b => b.components.map(x => x.componentId === 'agent-canvas' ? `agent-canvas[${x.config?.canvasId ?? '?'}]` : x.componentId));
     const placed = (manifest.objectiveBlocks ?? []).flatMap(b => b.components).flatMap(x => (x.componentId === 'agent-canvas' ? [x.config?.canvasId] : []));
-    const row = { expect: c.expect, offered: offers.map(o => o.entry.id), placed, components: comps, ms: Date.now() - t0 };
+    const row = { expect: c.expect, gradeLevel, pk: offers.filter(o => o.entry.grades.includes('PK')).map(o => o.entry.id), offeredFor: Object.fromEntries(offers.map(o => [o.entry.id, o.objectiveIds])), objectives: objectives.map(o => o.text), offered: offers.map(o => o.entry.id), placed, components: comps, ms: Date.now() - t0 };
     rows.push(row);
     console.log(`${c.expect}: offered [${row.offered.join(', ')}] placed [${placed.join(', ')}] | ${comps.join(' > ')} (${Math.round(row.ms / 1000)} s)`);
   }
 } finally {
   await server.close();
 }
-const hit = rows.filter(r => r.offered.includes(r.expect)).length, placed = rows.filter(r => r.placed.includes(r.expect)).length;
+const want = (r, list) => (r.expect === 'any canvas' ? list.length >= (r.pk.length > 1 ? 2 : 1) : list.includes(r.expect));
+const hit = rows.filter(r => want(r, r.offered)).length, placed = rows.filter(r => want(r, r.placed)).length;
 console.log(`\noffered its own canvas ${hit}/${rows.length}; placed it ${placed}/${rows.length}`);
 mkdirSync(resolve(root, 'qa/canvas/bench'), { recursive: true });
 const out = resolve(root, 'qa/canvas/bench', `manifest-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.json`);
