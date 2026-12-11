@@ -1,4 +1,4 @@
-import { practiceCandidates, findCanvas, type CanvasOffer } from '../core/agent-canvas/canvasCandidates';
+import { practiceCandidates, findCanvas, isPreschoolCanvas, isPreschoolLesson, type CanvasOffer } from '../core/agent-canvas/canvasCandidates';
 import { Type, Schema, ThinkingLevel } from "@google/genai";
 
 import {
@@ -333,11 +333,14 @@ export const CANVAS_ENTRY_PREFIX = 'canvas:';
  * The catalog with this lesson's canvas offers as their own entries, in place of the generic `agent-canvas` host. A
  * canvas the curator can see is one that matched an objective; without offers no canvas is shown at all.
  * practice-studio is never shown (USER 2026-12-09: sunset from the manifest; canvases are the Apply step).
+ * `preschool`: a preschool lesson is made of several canvases (USER 2026-12-10), so a PK canvas is offered for any phase
+ * and more than one per objective. A K canvas offered to it (no PK one matched) keeps the Apply text.
  */
 export const withCanvasOffers = (
   catalog: typeof UNIVERSAL_CATALOG,
   offers: readonly CanvasOffer[],
   objectives?: Array<{ id: string }>,
+  preschool = false,
 ): typeof UNIVERSAL_CATALOG => {
   const host = catalog.find(c => c.id === 'agent-canvas');
   const rest = catalog.filter(c => c.id !== 'agent-canvas' && c.id !== 'practice-studio');
@@ -345,15 +348,22 @@ export const withCanvasOffers = (
   if (!host || !offers.length) return rest;
   return [...rest, ...offers.map(o => {
     const matched = o.objectiveIds.map(number).filter(Boolean);
+    const run = preschool && isPreschoolCanvas(o.entry);
     return {
       ...host,
+      ...(run ? { affordances: { ...host.affordances, reader: 'none', role: ['introduce', 'visualize', 'apply'] } } : {}),
       id: `${CANVAS_ENTRY_PREFIX}${o.entry.id}`,
-      description: `Hands-on canvas "${o.entry.title}" (Apply; the learner will ${o.entry.action.join(' and ')}; models ${o.entry.mechanism}): ${o.entry.summary} The learner operates it through ${o.entry.problems} problems that get harder and remove support; each was played to its goal and through a wrong attempt in a browser before it shipped.${matched.length ? ` Matched to objective ${matched.join(' and ')}.` : ''}`,
-      constraints: `Grades ${o.entry.grades.join(', ')}. The Apply step of the objective it practises, at most one canvas per objective. The manifest must NOT supply the canvas, its values or its goal.`,
+      description: `Hands-on canvas "${o.entry.title}" (${run ? 'Introduce, Visualize or Apply' : 'Apply'}; the learner will ${o.entry.action.join(' and ')}; models ${o.entry.mechanism}): ${o.entry.summary} The learner operates it through ${o.entry.problems} problems that get harder and remove support; each was played to its goal and through a wrong attempt in a browser before it shipped.${matched.length ? ` Matched to objective ${matched.join(' and ')}.` : ''}`,
+      constraints: `Grades ${o.entry.grades.join(', ')}. ${run ? 'Any phase of the objective it practises, with other canvases before or after it; use it once in the lesson.' : 'The Apply step of the objective it practises, at most one canvas per objective.'} The manifest must NOT supply the canvas, its values or its goal.`,
       // Not a registered component id: `applyCanvasPicks` maps it back to 'agent-canvas' before anything else reads it.
     } as unknown as (typeof UNIVERSAL_CATALOG)[number];
   })];
 };
+
+/** The canvas offer for a preschool lesson: several short canvases in a row are the lesson. */
+const preschoolCanvasBlock = (offers: readonly CanvasOffer[], count: number): string => `CANVASES (catalog ids starting '${CANVAS_ENTRY_PREFIX}') — this lesson is for a preschool child who cannot read and can do one simple hand action at a time. A canvas fills the screen with one small world: the child taps or drags one thing, the tutor speaks the task, and a wrong move can be tried again at once. Those marked Grades PK are made for this child, and nothing else in the catalog is as easy to operate, so the lesson is made of them: ${count > 4 ? 'place 3 or 4 of them' : count === 1 ? 'place it' : `place all ${count} of them`}, easiest first, each once, in the block of an objective it matched. Retrieval has already checked that each one practises that objective's skill or its first step, so they belong here even when their titles differ from the topic. A PK canvas can be the Introduce, Visualize or Apply step, in place of an article, a simulator or another counting or sorting tool, and one objective can hold several: an objective with canvases needs no other component. A canvas marked only for Grade K is the Apply step of its objective. Use the catalog id exactly as listed (for example '${CANVAS_ENTRY_PREFIX}${offers[0].entry.id}') and write the intent as the skill the child practises.
+
+`;
 
 /**
  * Map each `canvas:<id>` pick back to the host primitive with `config.canvasId`, so the generator serves that canvas
@@ -455,9 +465,10 @@ export const generateExhibitManifestStreaming = async (
     let canvasOffers = promptOptions?.canvasOffers;
     if (canvasOffers === undefined) {
       callbacks?.onProgress?.('🧩 Matching hands-on canvases to objectives…');
-      canvasOffers = (await practiceCandidates({ topic, gradeLevel, objectives, studentId: promptOptions?.studentId })).canvases;
+      canvasOffers = (await practiceCandidates({ topic, gradeLevel, objectives, studentId: promptOptions?.studentId, several: true })).canvases;
     }
-    const { catalogContext, affordanceLegend } = buildCatalogContext(affordanceTags, withCanvasOffers(UNIVERSAL_CATALOG, canvasOffers, objectives));
+    const preschool = isPreschoolLesson(gradeLevel, objectives);
+    const { catalogContext, affordanceLegend } = buildCatalogContext(affordanceTags, withCanvasOffers(UNIVERSAL_CATALOG, canvasOffers, objectives, preschool));
 
     // Within-block ordering rule: the Introduce / Visualize / Apply phase ladder.
     //
@@ -501,7 +512,8 @@ ${objectives.map((obj, i) => `${i + 1}. ${obj.text} [${obj.verb}]${obj.grade ? `
 
     // The canvases offered to this lesson (`withCanvasOffers` lists each one in the catalog). Explained beside deep-dive
     // and the specialists so the curator learns what job a canvas does.
-    const canvasBlock = !canvasOffers.length ? '' : `CANVASES (catalog ids starting '${CANVAS_ENTRY_PREFIX}', Apply) — hands-on canvases matched to this lesson's objectives: the student operates a small world (drags, places, sets, runs) through 3-5 problems that get harder. Every problem was played to its goal and through a wrong attempt in a browser before it shipped, so they are among the most reliable practice in the catalog. Each canvas entry names the skill it practises and the objective it matched. Every canvas listed here belongs in this lesson: place each one as the Apply step of the objective it matched, ahead of any quiz or other practice: the student builds the answer with their hands. A specialist manipulative can still be the Visualize step of the same objective. At most one canvas per objective. Use the catalog id exactly as listed (for example '${CANVAS_ENTRY_PREFIX}${canvasOffers[0].entry.id}') and write the intent as the skill the student practises.
+    const preschoolCanvases = preschool ? canvasOffers.filter(o => isPreschoolCanvas(o.entry)).length : 0;
+    const canvasBlock = !canvasOffers.length ? '' : preschoolCanvases ? preschoolCanvasBlock(canvasOffers, preschoolCanvases) : `CANVASES (catalog ids starting '${CANVAS_ENTRY_PREFIX}', Apply) — hands-on canvases matched to this lesson's objectives: the student operates a small world (drags, places, sets, runs) through 3-5 problems that get harder. Every problem was played to its goal and through a wrong attempt in a browser before it shipped, so they are among the most reliable practice in the catalog. Each canvas entry names the skill it practises and the objective it matched. Every canvas listed here belongs in this lesson: place each one as the Apply step of the objective it matched, ahead of any quiz or other practice: the student builds the answer with their hands. A specialist manipulative can still be the Visualize step of the same objective. At most one canvas per objective. Use the catalog id exactly as listed (for example '${CANVAS_ENTRY_PREFIX}${canvasOffers[0].entry.id}') and write the intent as the skill the student practises.
 
 `;
     const prompt = `You are the Lead Curator designing an educational exhibit using an OBJECTIVE-CENTRIC approach.

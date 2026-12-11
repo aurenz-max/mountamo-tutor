@@ -27,7 +27,7 @@ const MAX_ENUM = 60;
 
 interface LibraryCanvas { id: string; title: string; source: string; problems: CanvasProblem[] }
 
-const gradeWords = (g?: string) => (!g ? 'elementary' : g.toUpperCase() === 'K' ? 'Kindergarten' : /^\d+$/.test(g) ? `grade ${g}` : g);
+const gradeWords = (g?: string) => (!g ? 'elementary' : g.toUpperCase() === 'PK' ? 'preschool' : g.toUpperCase() === 'K' ? 'Kindergarten' : /^\d+$/.test(g) ? `grade ${g}` : g);
 
 /** The library canvas that teaches this objective, or null. The model reads the objective; code only offers what exists. */
 export async function pickCanvas(ask: { topic: string; grade: string; objective: string }, all: readonly CanvasLibraryEntry[] = CANVAS_LIBRARY): Promise<CanvasLibraryEntry | null> {
