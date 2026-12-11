@@ -3,7 +3,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 const dir = 'qa/canvas/specs/';
 const art = readFileSync(`${dir}digger-scoops/machine-art.tsx`, 'utf8').trimEnd();
-for (const id of ['digger-scoops', 'fill-the-dump-truck', 'which-truck']) {
+for (const id of ['digger-scoops', 'fill-the-dump-truck', 'which-truck', 'hard-hats', 'rocks-and-logs']) {
   const body = `${dir}${id}/body.tsx`;
   if (existsSync(body)) writeFileSync(`${dir}${id}/program.tsx`, readFileSync(body, 'utf8').replace('//ART', () => art));
 }

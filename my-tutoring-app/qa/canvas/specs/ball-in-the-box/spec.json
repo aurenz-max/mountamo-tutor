@@ -1,0 +1,153 @@
+{
+  "id": "ball-in-the-box",
+  "title": "Ball in the Box",
+  "request": {
+    "topic": "First drags: putting toys away",
+    "grade": "preschool (age 4)",
+    "objective": "Drag a thing with one finger and let go over a place."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed, USER 2026-12-10",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object family, one hand action, no camera, nothing to read, one step per problem, large targets.",
+    "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
+    "A tap makes the toy hop towards the box and back: it shows the way without a word.",
+    "A toy let go half way stays on the floor there and can be picked up again."
+  ],
+  "problems": [
+    {
+      "params": {
+        "toys": [
+          {
+            "kind": "ball",
+            "x": 270,
+            "y": 350
+          }
+        ],
+        "box": "right"
+      },
+      "ask": "Put the ball in the toy box!",
+      "goal": "The ball is in the box.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#box"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#toy-0"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ]
+    },
+    {
+      "params": {
+        "toys": [
+          {
+            "kind": "bear",
+            "x": 600,
+            "y": 344
+          }
+        ],
+        "box": "left"
+      },
+      "ask": "Teddy is far away! Put teddy in the toy box.",
+      "goal": "The teddy bear is in the box.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#box"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "dx": -200,
+          "dy": 10
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "toys": [
+          {
+            "kind": "car",
+            "x": 90,
+            "y": 350
+          },
+          {
+            "kind": "ball",
+            "x": 270,
+            "y": 362
+          }
+        ],
+        "box": "right"
+      },
+      "ask": "Put away the car and the ball.",
+      "goal": "Both toys are in the box.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#box"
+        },
+        {
+          "do": "wait",
+          "ms": 400,
+          "shot": "one"
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#box"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#box"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "drag a thing and let go",
+    "summary": "Learn to drag: the child puts a ball, a teddy bear and a toy car into a toy box with one finger. A first hands-on starter for a preschool child new to the screen."
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "press-the-button",
+  "title": "All Done!",
+  "request": {
+    "topic": "First Check: show you are done",
+    "grade": "preschool (age 4)",
+    "objective": "Finish one small job, then press Check to show it."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed, USER 2026-12-10",
+  "program": "program.tsx",
+  "polish": [
+    "Preschool bar (age 4): one object family, one hand action, no camera, nothing to read, one step per problem, large targets.",
+    "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
+    "The seed's first problem, already finished, cannot pass the gate (the goal must be unmet at rest), so the first problem is one short drag.",
+    "When the snowman has his thing he looks down and points down, and the bird flies to the bottom edge above the buttons and pecks. This starter teaches pressing Check, so showing that the job is finished is the lesson."
+  ],
+  "problems": [
+    {
+      "params": {
+        "lost": "hat",
+        "who": "snow"
+      },
+      "ask": "Give the snowman his hat. Then press Check!",
+      "goal": "The snowman wears the hat when Check is pressed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lost",
+          "to": "#snowman"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lost",
+          "dx": 110,
+          "dy": 0
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "lost": "hat",
+        "who": "cat"
+      },
+      "ask": "Silly cat! Give the snowman his hat, then press Check.",
+      "goal": "The hat is off the cat and on the snowman when Check is pressed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lost",
+          "to": "#snowman"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lost",
+          "dx": -110,
+          "dy": 110
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "lost": "nose",
+        "who": "rabbit"
+      },
+      "ask": "The snowman lost his carrot nose! Put it on, then press Check.",
+      "goal": "The carrot is on the snowman as his nose when Check is pressed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lost",
+          "to": "#snowman"
+        },
+        {
+          "do": "wait",
+          "ms": 1600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lost",
+          "dx": 140,
+          "dy": 10
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "finish, then press Check",
+    "summary": "Learn to press Check when the job is done: the child gives a snowman his hat or his carrot nose and then presses the button. A first hands-on starter for a preschool child."
+  }
+}

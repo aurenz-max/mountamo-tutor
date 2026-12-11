@@ -59,7 +59,7 @@ function Display({ params, lumina }) {
   // The wrist's path, in the digger's own units: rest, into the pile, curl, up and over the truck, open, back.
   const REST = [214, -120, 50];
   const arm = digging ? MA.keys([[0, ...REST], [330, 196, -62, -8], [560, 178, -56, 70], [950, 318, -176, 78], [1080, 330, -172, 70], [1260, 330, -172, -46], [1340, 328, -174, -40], [1500, ...REST]], t) : REST;
-  const loaded = digging && t > 430 && t < 1150;
+  const loaded = digging && t > 430 && t < 1120;
   // Where lump k rests in the bed.
   const R = 22, spot = k => ({ x: [24, 66, 108, 45, 87][k], y: [-25, -25, -25, -58, -58][k] });
   const inBed = landed;

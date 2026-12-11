@@ -234,22 +234,22 @@
     "trucks": [
      {
       "size": 3,
-      "has": 3
+      "has": 2
      },
      {
       "size": 3,
-      "has": 2
+      "has": 3
      }
     ],
     "dirt": 1
    },
    "ask": "One truck is not full. Put one more in it.",
-   "goal": "The red truck, the one with space left, has one more lump, so both are full.",
+   "goal": "The blue truck, the one with space left, has one more lump, so both are full.",
    "proof": [
     {
      "do": "drag",
      "target": "#lump-0",
-     "to": "#truck-1"
+     "to": "#truck-0"
     },
     {
      "do": "wait",
@@ -260,7 +260,7 @@
     {
      "do": "drag",
      "target": "#lump-0",
-     "to": "#truck-0"
+     "to": "#truck-1"
     },
     {
      "do": "wait",
@@ -268,8 +268,8 @@
     }
    ],
    "scene": {
-    "blueTruck": "middle-sized bed with 3 lumps of dirt in it",
-    "redTruck": "middle-sized bed with 2 lumps of dirt in it",
+    "blueTruck": "middle-sized bed with 2 lumps of dirt in it",
+    "redTruck": "middle-sized bed with 3 lumps of dirt in it",
     "lumpsOnTheGround": 1,
     "lumpsThatRolledOff": 0
    },
@@ -280,8 +280,8 @@
     "lumpsThatRolledOff": 0
    },
    "missScene": {
-    "blueTruck": "middle-sized bed with 3 lumps of dirt in it",
-    "redTruck": "middle-sized bed with 2 lumps of dirt in it",
+    "blueTruck": "middle-sized bed with 2 lumps of dirt in it",
+    "redTruck": "middle-sized bed with 3 lumps of dirt in it",
     "lumpsOnTheGround": 1,
     "lumpsThatRolledOff": 1
    }

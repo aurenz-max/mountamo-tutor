@@ -16,7 +16,8 @@
     "A drop anywhere over a truck, cab included, goes in the bed.",
     "The machine art comes from digger-scoops/machine-art.tsx through inline-art.mjs; edit body.tsx, not program.tsx.",
     "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
-    "The last problem has two lumps in each truck and one full, so the number of lumps does not give the answer: full is about the space left."
+    "The last problem has two lumps in each truck and one full, so the number of lumps does not give the answer: full is about the space left.",
+    "The truck with space is the blue left one in problem 4 and the red right one in problem 5."
   ],
   "problems": [
     {
@@ -188,22 +189,22 @@
         "trucks": [
           {
             "size": 3,
-            "has": 3
+            "has": 2
           },
           {
             "size": 3,
-            "has": 2
+            "has": 3
           }
         ],
         "dirt": 1
       },
       "ask": "One truck is not full. Put one more in it.",
-      "goal": "The red truck, the one with space left, has one more lump, so both are full.",
+      "goal": "The blue truck, the one with space left, has one more lump, so both are full.",
       "proof": [
         {
           "do": "drag",
           "target": "#lump-0",
-          "to": "#truck-1"
+          "to": "#truck-0"
         },
         {
           "do": "wait",
@@ -214,7 +215,7 @@
         {
           "do": "drag",
           "target": "#lump-0",
-          "to": "#truck-0"
+          "to": "#truck-1"
         },
         {
           "do": "wait",
