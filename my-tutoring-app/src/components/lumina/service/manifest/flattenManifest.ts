@@ -120,8 +120,11 @@ export const flattenManifestToLayout = (
     for (const block of manifest.objectiveBlocks) {
       const { objectiveText, objectiveVerb, subskillId, skillId, grade, evidence } = resolveObjective(block);
       for (const component of block.components) {
+        // A preschool canvas that only shares the topic: in this block for the tutor and the screen, never as the
+        // objective's evidence (`usePrimitiveEvaluation` reads the same mark).
+        const ownSkill = !!(component.config as { ownSkill?: unknown } | undefined)?.ownSkill;
         const declaredScope = getComponentById(component.componentId)?.misconceptionScope;
-        const matchingMisconception = activeMisconceptions.find(m =>
+        const matchingMisconception = ownSkill ? undefined : activeMisconceptions.find(m =>
           misconceptionMatchesComponent(m, component.componentId, declaredScope, skillId),
         );
         layout.push({
@@ -139,14 +142,13 @@ export const flattenManifestToLayout = (
             objectiveVerb,
             // Attribution keys — this component's evidence belongs to ITS
             // objective's subskill (undefined on unresolved/free-form lessons).
-            subskillId,
-            skillId,
+            ...(ownSkill ? {} : { subskillId, skillId }),
             // Canonical grade for this objective → ctx.grade at the generator boundary.
             objectiveGrade: grade,
             objectiveSubject: lessonSubject,
             // The lesson's evidence spec wins over a curator echo; a tester's
             // explicit config.evidence stands when the lesson carries none.
-            ...(evidence ? { evidence } : {}),
+            ...(evidence && !ownSkill ? { evidence } : {}),
             // Private per-objective generation signal. Components must never
             // render this raw diagnosis.
             ...(matchingMisconception

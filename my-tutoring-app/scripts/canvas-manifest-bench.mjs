@@ -8,6 +8,7 @@
 // objectives, then retrieval and the manifest), expecting any canvas.
 // --pk=<ids>: treat these K canvases as PK in this run only (no file changes), to try a preschool lesson before PK canvases
 // exist. With --topic and --band=preschool, passes when the lesson places two or more canvases.
+// --offer=<ids>: skip retrieval and offer these canvases for every objective (tests the curator's text alone).
 // --extra=excavator: a three-objective excavator lesson at grades 1 and 2 (the 12-09 lesson that got practice-studio twice).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -47,10 +48,9 @@ const rows = [];
 try {
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
   const { generateExhibitManifestStreaming } = await runner.import('/src/components/lumina/service/manifest/gemini-manifest.ts');
-  const { practiceCandidates } = await runner.import('/src/components/lumina/service/core/agent-canvas/canvasCandidates.ts');
+  const { practiceCandidates, findCanvas } = await runner.import('/src/components/lumina/service/core/agent-canvas/canvasCandidates.ts');
   const { generateIntroBriefing } = await runner.import('/src/components/lumina/service/geminiService.ts');
   if (arg('pk')) {
-    const { findCanvas } = await runner.import('/src/components/lumina/service/core/agent-canvas/canvasCandidates.ts');
     for (const id of arg('pk').split(',')) {
       const found = findCanvas(id);
       if (!found) throw new Error(`--pk: no library or pilot canvas "${id}"`);
@@ -64,14 +64,18 @@ try {
       ? (await generateIntroBriefing(c.topic, gradeLevel)).objectives
       : (c.objectives ?? [c.objective]).map((text, i) => ({ id: `obj${i + 1}`, text, verb: 'apply', icon: '', grade: c.grade }));
     if (c.brief) console.log(`objectives: ${objectives.map(o => o.text).join(' | ')}`);
-    const found = await practiceCandidates({ topic: c.topic, gradeLevel, objectives, studentId, several: true });
+    const forced = arg('offer')?.split(',').map(id => ({ ...findCanvas(id), objectiveIds: objectives.map(o => o.id) }));
+    const found = forced ? { canvases: forced } : await practiceCandidates({ topic: c.topic, gradeLevel, objectives, studentId, several: true });
     const offers = found.canvases;
     const manifest = await generateExhibitManifestStreaming(c.topic, gradeLevel, objectives, null, {}, { studentId, canvasOffers: offers });
     const comps = (manifest.objectiveBlocks ?? []).flatMap(b => b.components.map(x => x.componentId === 'agent-canvas' ? `agent-canvas[${x.config?.canvasId ?? '?'}]` : x.componentId));
     const placed = (manifest.objectiveBlocks ?? []).flatMap(b => b.components).flatMap(x => (x.componentId === 'agent-canvas' ? [x.config?.canvasId] : []));
-    const row = { expect: c.expect, gradeLevel, pk: offers.filter(o => o.entry.grades.includes('PK')).map(o => o.entry.id), offeredFor: Object.fromEntries(offers.map(o => [o.entry.id, o.objectiveIds])), objectives: objectives.map(o => o.text), offered: offers.map(o => o.entry.id), placed, components: comps, ms: Date.now() - t0 };
+    // Problems as served: 5 of one canvas at most (MAX_PROBLEMS in agent-canvas.ts), fewer in a preschool lesson.
+    const canvasComps = (manifest.objectiveBlocks ?? []).flatMap(b => b.components).filter(x => x.componentId === 'agent-canvas');
+    const problems = canvasComps.reduce((n, x) => n + Math.min(x.config?.maxProblems ?? 5, findCanvas(x.config?.canvasId)?.entry.problems ?? 0), 0);
+    const row = { problems, assessment: manifest.finalAssessment?.componentId ?? null, expect: c.expect, gradeLevel, pk: offers.filter(o => o.entry.grades.includes('PK')).map(o => o.entry.id), offeredFor: Object.fromEntries(offers.map(o => [o.entry.id, o.topicOnly ? 'topic' : o.objectiveIds])), objectives: objectives.map(o => o.text), offered: offers.map(o => o.entry.id), placed, components: comps, ms: Date.now() - t0 };
     rows.push(row);
-    console.log(`${c.expect}: offered [${row.offered.join(', ')}] placed [${placed.join(', ')}] | ${comps.join(' > ')} (${Math.round(row.ms / 1000)} s)`);
+    console.log(`${c.expect}: offered [${row.offered.join(', ')}] (${Object.entries(row.offeredFor).map(([id, f]) => `${id}=${f}`).join('; ')}) placed [${placed.join(', ')}] | ${comps.join(' > ')} | ${problems} canvas problems, then ${row.assessment ?? 'no assessment'} (${Math.round(row.ms / 1000)} s)`);
   }
 } finally {
   await server.close();

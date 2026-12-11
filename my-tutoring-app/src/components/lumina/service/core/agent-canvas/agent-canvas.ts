@@ -59,11 +59,12 @@ ${library.map(canvasLine).join('\n')}`;
 }
 
 /** A library (or pilot) canvas as a lesson: its program, and its problems in order. */
-export async function libraryLesson(entry: CanvasLibraryEntry, grade?: string, opts: { pilot?: boolean; studentId?: string; difficulty?: CanvasBand } = {}): Promise<AgentCanvasData> {
+export async function libraryLesson(entry: CanvasLibraryEntry, grade?: string, opts: { pilot?: boolean; studentId?: string; difficulty?: CanvasBand; maxProblems?: number } = {}): Promise<AgentCanvasData> {
   const c = await entry.load() as LibraryCanvas;
   // An explain item is said, not built: it follows the built problems and does not take one of their places.
-  const built = pickProblems(c.problems.filter(p => !p.teach), MAX_PROBLEMS, opts.difficulty);
-  const problems = [...built, ...c.problems.filter(p => p.teach).slice(0, MAX_ITEMS - built.length)];
+  const most = opts.maxProblems ?? MAX_PROBLEMS;
+  const built = pickProblems(c.problems.filter(p => !p.teach), most, opts.difficulty);
+  const problems = [...built, ...c.problems.filter(p => p.teach).slice(0, (opts.maxProblems ?? MAX_ITEMS) - built.length)];
   const lesson = canvasLesson({ title: c.title, ask: problems[0].ask ?? '', goal: problems[0].goal ?? '', html: '', source: c.source, params: problems[0].params,
     proof: problems[0].proof, scene: null, problems, agentDebug: { library: c.id, ...(opts.pilot ? { pilot: true } : {}) } as never }, { grade });
   return { ...lesson, canvasId: c.id, ...(opts.pilot ? { pilot: { studentId: opts.studentId ?? null } } : {}) };
@@ -77,7 +78,7 @@ export async function generateAgentCanvas(gctx: GenerationContext): Promise<Agen
   const asked = String(gctx.supportTier ?? gctx.raw.difficulty ?? '').toLowerCase();
   const difficulty = asked === 'easy' || asked === 'medium' || asked === 'hard' ? asked : undefined;
   const placed = typeof gctx.raw.canvasId === 'string' ? findCanvas(gctx.raw.canvasId) : null;
-  if (placed) return libraryLesson(placed.entry, grade, { pilot: placed.pilot, ...(difficulty ? { difficulty } : {}), ...(typeof gctx.raw.pilotStudentId === 'string' ? { studentId: gctx.raw.pilotStudentId } : {}) });
+  if (placed) return libraryLesson(placed.entry, grade, { pilot: placed.pilot, ...(difficulty ? { difficulty } : {}), ...(typeof gctx.raw.maxProblems === 'number' ? { maxProblems: gctx.raw.maxProblems } : {}), ...(typeof gctx.raw.pilotStudentId === 'string' ? { studentId: gctx.raw.pilotStudentId } : {}) });
   const entry = await pickCanvas({ topic: gctx.topic, grade, objective });
   if (entry) return libraryLesson(entry, grade, difficulty ? { difficulty } : {});
   if (process.env.LUMINA_CANVAS_LIVE === '1') {

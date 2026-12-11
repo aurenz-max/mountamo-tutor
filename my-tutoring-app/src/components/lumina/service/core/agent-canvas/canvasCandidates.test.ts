@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { canvasPool, findCanvas, gradesFor, isPreschoolLesson, practiceCandidates, type CanvasOffer } from './canvasCandidates';
+import { PRESCHOOL_LESSON, canvasPool, findCanvas, gradesFor, isPreschoolLesson, practiceCandidates, preschoolRun, type CanvasOffer } from './canvasCandidates';
 import { CANVAS_LIBRARY } from './library';
 import { CANVAS_PILOT } from './library/pilot';
 import { UNIVERSAL_CATALOG, applyCanvasPicks, withCanvasOffers } from '../../manifest/gemini-manifest';
+import { flattenManifestToLayout } from '../../manifest/flattenManifest';
 import type { ExhibitManifest } from '../../../types';
 
 vi.mock('./pilotVotes', async (orig) => ({ ...(await orig<typeof import('./pilotVotes')>()), heldCanvasIds: () => held }));
@@ -46,13 +47,50 @@ describe('preschool lessons', () => {
   const offered = async (several: boolean, gradeLevel = 'preschool') =>
     Object.fromEntries((await practiceCandidates({ topic: 't', gradeLevel, objectives, several })).canvases.map(o => [o.entry.id, o.objectiveIds]));
 
-  it('offers up to four PK canvases for one objective, and K ones only where no PK one matched', async () => {
+  it('offers several PK canvases for one objective, K ones only where no PK one matched, every objective before a second', async () => {
     tagPk();
     reply([kIds[0], ...pkIds], kIds);
     const out = await offered(true);
-    expect(Object.keys(out).filter(id => out[id].includes('obj1'))).toEqual(pkIds.slice(0, 4));
-    expect(Object.keys(out).filter(id => out[id].includes('obj2'))).toEqual(kIds.slice(0, 2));
+    expect(Object.keys(out).filter(id => out[id].includes('obj1'))).toEqual(pkIds.slice(0, 2));
+    expect(Object.keys(out).filter(id => out[id].includes('obj2'))).toEqual(kIds.slice(0, 1));
     expect(generateContent.mock.calls[0][0].contents).toContain('preschool child');
+  });
+
+  describe('topic matches', () => {
+    const topical = async (canvases: string[], topic: string[], gradeLevel = 'preschool', several = true) => {
+      generateContent.mockResolvedValue({ text: JSON.stringify({ matches: [{ objective: 1, canvases }], topic }) });
+      return (await practiceCandidates({ topic: 't', gradeLevel, objectives, several })).canvases;
+    };
+    it('follow the skill matches, and only as PK canvases of the pool', async () => {
+      tagPk();
+      const out = await topical([pkIds[1]], [pkIds[0], pkIds[1], kIds[0], 'not-a-canvas']);
+      expect(out.map(o => [o.entry.id, !!o.topicOnly])).toEqual([[pkIds[1], false], [pkIds[0], true]]);
+      expect(out[1].objectiveIds).toEqual([]);
+    });
+    it('are neither asked for nor offered in another band or a Pulse item', async () => {
+      tagPk();
+      for (const [grade, several] of [['kindergarten', true], ['elementary', true], ['preschool', false]] as const) {
+        expect((await topical([], [pkIds[0]], grade, several))).toEqual([]);
+        const call = generateContent.mock.calls.at(-1)![0];
+        expect(call.config.responseSchema.properties.topic).toBeUndefined();
+      }
+    });
+    it('are cut where the lesson would run past its problem total', () => {
+      const c = (id: string, problems: number) => ({ entry: { id, problems } });
+      const run = (...ns: number[]) => preschoolRun(ns.map((n, i) => c(`${i}`, n))).map(o => Math.min(PRESCHOOL_LESSON.perCanvas, o.entry.problems));
+      expect(run(5, 5, 4, 4)).toEqual([4, 4, 4]);
+      expect(run(3, 3, 3, 3, 3)).toEqual([3, 3, 3, 3]);
+      expect(run(4, 3, 4, 4, 1)).toEqual([4, 3, 4, 1]);
+    });
+    it('are marked so no objective is credited, and the skill matches are not', () => {
+      const offers: CanvasOffer[] = [{ entry: K[0], pilot: false, objectiveIds: ['obj1'] }, { entry: K[1], pilot: false, objectiveIds: [], topicOnly: true }];
+      const manifest = { topic: 't', gradeLevel: 'preschool', objectiveBlocks: [{ objectiveId: 'obj1', components: [0, 1].map(i => ({ componentId: `canvas:${K[i].id}`, instanceId: `${i}`, title: 't', intent: 'i' })) }] } as unknown as ExhibitManifest;
+      applyCanvasPicks(manifest, null, offers);
+      const [skill, topic] = flattenManifestToLayout(manifest, [{ id: 'obj1', text: 'Count', verb: 'do', subskillId: 'S1', skillId: 'K1', evidence: { act: 'x' } as never }]);
+      expect(skill.config).toMatchObject({ subskillId: 'S1', skillId: 'K1', maxProblems: 4, evidence: { act: 'x' } });
+      expect(topic.config).toMatchObject({ maxProblems: 4, ownSkill: { title: K[1].title, skill: K[1].summary, subject: K[1].subject } });
+      for (const key of ['subskillId', 'skillId', 'evidence']) expect(topic.config).not.toHaveProperty(key);
+    });
   });
 
   it('with no PK canvas in the pool, and for a Pulse item, asks and caps as the other bands do', async () => {
