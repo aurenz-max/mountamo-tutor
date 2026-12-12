@@ -1,0 +1,325 @@
+{
+  "id": "big-and-little-letters",
+  "title": "Big and Little Letters",
+  "request": {
+    "topic": "Letters: big and little",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Match a big letter to its little one."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A nest takes any egg, and an egg can be moved again.",
+    "It climbs from letters that only change size, to letters that change a little, to letters that look quite different."
+  ],
+  "problems": [
+    {
+      "params": {
+        "hens": [
+          "S",
+          "O",
+          "C"
+        ],
+        "eggs": [
+          "o",
+          "c",
+          "s"
+        ]
+      },
+      "ask": "Each hen lost her egg. Find the egg with her letter.",
+      "goal": "Little s, o and c lie with big S, O and C.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#egg-0",
+          "to": "#nest-O"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#egg-1",
+          "to": "#nest-C"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#egg-2",
+          "to": "#nest-S"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#egg-0",
+          "to": "#nest-C"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#egg-1",
+          "to": "#nest-S"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#egg-2",
+          "to": "#nest-O"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "hens": [
+          "T",
+          "K",
+          "P"
+        ],
+        "eggs": [
+          "k",
+          "p",
+          "t"
+        ]
+      },
+      "ask": "Bring the little letters home to the big ones.",
+      "goal": "Little t, k and p lie with big T, K and P.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#egg-0",
+          "to": "#nest-K"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#egg-1",
+          "to": "#nest-P"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#egg-2",
+          "to": "#nest-T"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#egg-0",
+          "to": "#nest-P"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#egg-1",
+          "to": "#nest-T"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#egg-2",
+          "to": "#nest-K"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "hens": [
+          "B",
+          "M",
+          "H"
+        ],
+        "eggs": [
+          "m",
+          "h",
+          "b"
+        ]
+      },
+      "ask": "These change a little. Which egg goes with which hen?",
+      "goal": "Little b, m and h lie with big B, M and H.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#egg-0",
+          "to": "#nest-M"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#egg-1",
+          "to": "#nest-H"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#egg-2",
+          "to": "#nest-B"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#egg-0",
+          "to": "#nest-H"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#egg-1",
+          "to": "#nest-B"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#egg-2",
+          "to": "#nest-M"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "hens": [
+          "A",
+          "E",
+          "R"
+        ],
+        "eggs": [
+          "e",
+          "r",
+          "a"
+        ]
+      },
+      "ask": "These look very different! Can you still find them?",
+      "goal": "Little a, e and r lie with big A, E and R.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#egg-0",
+          "to": "#nest-E"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#egg-1",
+          "to": "#nest-R"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#egg-2",
+          "to": "#nest-A"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#egg-0",
+          "to": "#nest-R"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#egg-1",
+          "to": "#nest-A"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#egg-2",
+          "to": "#nest-E"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "one letter has a big and a little form",
+    "summary": "Bring eggs with little letters to the hens with the same big letter, from S and s to A and a. Big and little letters, ready for kindergarten."
+  }
+}

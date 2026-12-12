@@ -1,0 +1,410 @@
+{
+ "id": "which-is-heavier",
+ "title": "Which Is Heavier?",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "measure"
+  ],
+  "mechanism": "the heavier side of a balance sinks",
+  "summary": "Put things on a balance, see which side sinks, and give Bear the heavier or the lighter one. Heavy and light, ready for kindergarten."
+ },
+ "request": {
+  "topic": "Weight: heavy and light",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Use a balance to find which of two or three things is heavier."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Which is heavier? (ready for kindergarten): heavy and light on a balance. Two or three things stand on a shelf. The\n  // child puts them on the two pans, and the heavy side sinks. Bear stands by the right pan and wants the heaviest thing on\n  // his side, or the lightest. Things can be swapped as often as wanted.\n  // params.things: 2-3 of { pic, weight, size }, left to right, all weights different; pic 'box' is a wrapped box that does\n  // not show what is in it. params.want: 'heaviest' | 'lightest'.\n  const W = 680, H = 470, CX = 250, BY = 96, ARM = 150;\n  const things = (Array.isArray(params.things) && params.things.length > 1 ? params.things : [{ pic: '🪨', weight: 5 }, { pic: '🎈', weight: 1 }]).slice(0, 3);\n  const best = things.reduce((a, t, i) => ((params.want === 'lightest' ? t.weight < things[a].weight : t.weight > things[a].weight) ? i : a), 0);\n  const [at, setAt] = useState(() => things.map(() => 'shelf')); // 'shelf' | 'left' | 'right'\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n  const load = s => things.reduce((a, t, i) => a + (at[i] === s && !(drag && drag.i === i) ? Number(t.weight) : 0), 0);\n  const l = load('left'), r = load('right'), tilt = l === r ? 0 : (r > l ? 1 : -1) * Math.min(15, 6 + Math.abs(r - l) * 3);\n  const say = t => (t.pic === 'box' ? `the ${t.colour || 'red'} box` : t.pic);\n\n  useEffect(() => { lumina.goal(at[best] === 'right' && at.includes('left')); lumina.scene({ farPan: things.filter((t, i) => at[i] === 'left').map(say), bearsPan: things.filter((t, i) => at[i] === 'right').map(say), balance: tilt === 0 ? 'level' : tilt > 0 ? \"Bear's side is down\" : \"Bear's side is up\", onTheShelf: things.filter((t, i) => at[i] === 'shelf').map(say) }); }, [at, tilt]);\n\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = (i, e) => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ i, id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };\n  const move = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };\n  const up = e => {\n    if (!drag || e.pointerId !== drag.id) return;\n    const p = point(e), i = drag.i; setDrag(null);\n    if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return;\n    const to = p.y > 352 ? 'shelf' : p.x < CX ? 'left' : 'right';\n    setAt(a => a.map((v, j) => (j === i ? to : v === to && to !== 'shelf' ? 'shelf' : v))); // a pan holds one thing\n  };\n  const rad = tilt * Math.PI / 180, end = s => ({ x: CX + s * ARM * Math.cos(rad), y: BY + s * ARM * Math.sin(rad) });\n  const PAN = { left: end(-1), right: end(1) };\n  const spot = i => (at[i] === 'shelf' ? { x: W / 2 + (i - (things.length - 1) / 2) * 190, y: 398 } : { x: PAN[at[i]].x, y: PAN[at[i]].y + 126 });\n  const thing = i => {\n    const t = things[i], held = drag && drag.i === i, p = held ? drag : spot(i), s = Number(t.size) || 1;\n    return <g key={i} id={'thing-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .45s ease-in-out' }}><circle r=\"46\" fill=\"transparent\" />\n      {t.pic === 'box' ? <g><rect x=\"-38\" y=\"-36\" width=\"76\" height=\"76\" rx=\"6\" fill={{ red: '#f87171', blue: '#60a5fa', green: '#4ade80' }[t.colour] || '#f87171'} stroke=\"#1e293b\" strokeOpacity=\"0.6\" strokeWidth=\"3\" /><rect x=\"-7\" y=\"-36\" width=\"14\" height=\"76\" fill=\"#fef3c7\" /><rect x=\"-38\" y=\"-5\" width=\"76\" height=\"13\" fill=\"#fef3c7\" /><path d=\"M 0 -36 Q -28 -62 -30 -42 Q -26 -32 0 -36 Q 28 -62 30 -42 Q 26 -32 0 -36 Z\" fill=\"#fde68a\" stroke=\"#1e293b\" strokeOpacity=\"0.5\" strokeWidth=\"2\" /></g> : <text y={40 - 40 * s} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={82 * s}>{t.pic}</text>}</g>;\n  };\n  const all = things.map((_, i) => i);\n\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs><linearGradient id=\"whWall\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#a7d8d0\" /><stop offset=\"1\" stopColor=\"#def3ee\" /></linearGradient><linearGradient id=\"whBrass\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#fde68a\" /><stop offset=\"1\" stopColor=\"#ca8a04\" /></linearGradient></defs>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" /><rect width={W} height={H} rx=\"14\" fill=\"url(#whWall)\" />{Array.from({ length: 12 }, (_, i) => <path key={i} d={`M ${i * 60 + 12} 0 V 330`} stroke=\"#fff\" strokeOpacity=\"0.35\" strokeWidth=\"14\" />)}\n          <path d={`M 0 326 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill=\"#d9a86c\" /><rect y=\"322\" width={W} height=\"12\" fill=\"#92612c\" /><rect x=\"36\" y=\"440\" width=\"608\" height=\"14\" rx=\"6\" fill=\"#92612c\" />\n          {/* the balance */}\n          <ellipse cx={CX} cy=\"330\" rx=\"92\" ry=\"9\" fill=\"#000\" opacity=\"0.22\" /><path d={`M ${CX - 9} ${BY} L ${CX - 14} 306 H ${CX + 14} L ${CX + 9} ${BY} Z`} fill=\"url(#whBrass)\" stroke=\"#78350f\" strokeWidth=\"3\" /><path d={`M ${CX - 74} 326 Q ${CX - 60} 300 ${CX} 300 Q ${CX + 60} 300 ${CX + 74} 326 Z`} fill=\"url(#whBrass)\" stroke=\"#78350f\" strokeWidth=\"3\" />\n          <g style={{ transform: `rotate(${tilt}deg)`, transformOrigin: `${CX}px ${BY}px`, transition: 'transform .45s ease-in-out' }}><rect x={CX - ARM - 8} y={BY - 8} width={2 * ARM + 16} height=\"16\" rx=\"8\" fill=\"url(#whBrass)\" stroke=\"#78350f\" strokeWidth=\"3\" /></g><circle cx={CX} cy={BY} r=\"16\" fill=\"#fef3c7\" stroke=\"#78350f\" strokeWidth=\"3\" />\n          {['left', 'right'].map(s => <g key={s} style={{ transform: `translate(${PAN[s].x}px, ${PAN[s].y}px)`, transition: 'transform .45s ease-in-out' }}><path d=\"M 0 0 L -62 166 M 0 0 L 62 166\" stroke=\"#78350f\" strokeWidth=\"3\" /><path d=\"M -74 164 H 74 Q 62 192 0 192 Q -62 192 -74 164 Z\" fill=\"url(#whBrass)\" stroke=\"#78350f\" strokeWidth=\"3\" /><circle r=\"6\" fill=\"#78350f\" /></g>)}\n          {/* Bear by his pan */}\n          <ellipse cx=\"572\" cy=\"330\" rx=\"66\" ry=\"9\" fill=\"#000\" opacity=\"0.22\" /><g transform=\"translate(572 0)\" stroke=\"#713f12\" strokeWidth=\"3\">{[-1, 1].map(s => <g key={s}><ellipse cx={s * 26} cy=\"314\" rx=\"25\" ry=\"17\" fill=\"#c98c42\" /><ellipse cx={s * 54} cy={s < 0 ? 214 : 240} rx=\"14\" ry=\"36\" fill=\"#c98c42\" transform={`rotate(${s < 0 ? 62 : -24} ${s * 54} ${s < 0 ? 214 : 240})`} /><circle cx={s * 38} cy=\"106\" r=\"19\" fill=\"#c98c42\" /><circle cx={s * 38} cy=\"106\" r=\"10\" fill=\"#f3d9b1\" stroke=\"none\" /></g>)}<ellipse cy=\"256\" rx=\"53\" ry=\"60\" fill=\"#c98c42\" /><ellipse cy=\"262\" rx=\"31\" ry=\"40\" fill=\"#f3d9b1\" stroke=\"none\" /><circle cy=\"148\" r=\"54\" fill=\"#c98c42\" /><ellipse cy=\"168\" rx=\"27\" ry=\"20\" fill=\"#f3d9b1\" stroke=\"none\" /><ellipse cy=\"159\" rx=\"10\" ry=\"7\" fill=\"#1c1917\" stroke=\"none\" /><path d=\"M -11 174 Q 0 183 11 174\" fill=\"none\" stroke=\"#1c1917\" strokeLinecap=\"round\" />{[-21, 21].map(x => <g key={x} stroke=\"none\"><circle cx={x} cy=\"140\" r=\"7\" fill=\"#1c1917\" /><circle cx={x + 2.4} cy=\"137\" r=\"2.5\" fill=\"#fff\" /></g>)}</g>\n        </g>\n        <rect id=\"pan-left\" x={CX - ARM - 8} y=\"216\" width=\"16\" height=\"16\" fill=\"#fff\" fillOpacity=\"0.001\" style={{ pointerEvents: 'none' }} /><rect id=\"pan-right\" x={CX + ARM - 8} y=\"216\" width=\"16\" height=\"16\" fill=\"#fff\" fillOpacity=\"0.001\" style={{ pointerEvents: 'none' }} />\n        {all.filter(i => !drag || drag.i !== i).map(thing)}{drag && thing(drag.i)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "things": [
+     {
+      "pic": "🪶",
+      "weight": 1
+     },
+     {
+      "pic": "🍉",
+      "weight": 5
+     }
+    ],
+    "want": "heaviest"
+   },
+   "ask": "Put both on the balance. Give Bear the heavier one.",
+   "goal": "The melon is on Bear's pan, the feather on the other.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#pan-left"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#pan-right"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#pan-left"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#pan-right"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "farPan": [],
+    "bearsPan": [],
+    "balance": "level",
+    "onTheShelf": [
+     "🪶",
+     "🍉"
+    ]
+   },
+   "proofScene": {
+    "farPan": [
+     "🪶"
+    ],
+    "bearsPan": [
+     "🍉"
+    ],
+    "balance": "Bear's side is down",
+    "onTheShelf": []
+   },
+   "missScene": {
+    "farPan": [
+     "🍉"
+    ],
+    "bearsPan": [
+     "🪶"
+    ],
+    "balance": "Bear's side is up",
+    "onTheShelf": []
+   }
+  },
+  {
+   "params": {
+    "things": [
+     {
+      "pic": "🪨",
+      "weight": 5,
+      "size": 0.62
+     },
+     {
+      "pic": "🎈",
+      "weight": 1,
+      "size": 1.15
+     }
+    ],
+    "want": "heaviest"
+   },
+   "ask": "A small stone, a big balloon. Give Bear the heavier one.",
+   "goal": "The stone is on Bear's pan, the balloon on the other.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#pan-right"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#pan-left"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#pan-left"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#pan-right"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "farPan": [],
+    "bearsPan": [],
+    "balance": "level",
+    "onTheShelf": [
+     "🪨",
+     "🎈"
+    ]
+   },
+   "proofScene": {
+    "farPan": [
+     "🎈"
+    ],
+    "bearsPan": [
+     "🪨"
+    ],
+    "balance": "Bear's side is down",
+    "onTheShelf": []
+   },
+   "missScene": {
+    "farPan": [
+     "🪨"
+    ],
+    "bearsPan": [
+     "🎈"
+    ],
+    "balance": "Bear's side is up",
+    "onTheShelf": []
+   }
+  },
+  {
+   "params": {
+    "things": [
+     {
+      "pic": "box",
+      "colour": "red",
+      "weight": 2
+     },
+     {
+      "pic": "box",
+      "colour": "blue",
+      "weight": 4
+     }
+    ],
+    "want": "lightest"
+   },
+   "ask": "What is in them? Now give Bear the lighter box.",
+   "goal": "The red box is on Bear's pan, and his side is up.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#pan-right"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#pan-left"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#pan-left"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#pan-right"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "farPan": [],
+    "bearsPan": [],
+    "balance": "level",
+    "onTheShelf": [
+     "the red box",
+     "the blue box"
+    ]
+   },
+   "proofScene": {
+    "farPan": [
+     "the blue box"
+    ],
+    "bearsPan": [
+     "the red box"
+    ],
+    "balance": "Bear's side is up",
+    "onTheShelf": []
+   },
+   "missScene": {
+    "farPan": [
+     "the red box"
+    ],
+    "bearsPan": [
+     "the blue box"
+    ],
+    "balance": "Bear's side is down",
+    "onTheShelf": []
+   }
+  },
+  {
+   "params": {
+    "things": [
+     {
+      "pic": "box",
+      "colour": "green",
+      "weight": 3
+     },
+     {
+      "pic": "box",
+      "colour": "red",
+      "weight": 5
+     },
+     {
+      "pic": "box",
+      "colour": "blue",
+      "weight": 1
+     }
+    ],
+    "want": "heaviest"
+   },
+   "ask": "Three boxes now. Give Bear the heaviest of them all.",
+   "goal": "The red box is on Bear's pan and another on the other pan.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#pan-right"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#pan-left"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#pan-left"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#pan-left"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#pan-right"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#pan-right"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#pan-left"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "farPan": [],
+    "bearsPan": [],
+    "balance": "level",
+    "onTheShelf": [
+     "the green box",
+     "the red box",
+     "the blue box"
+    ]
+   },
+   "proofScene": {
+    "farPan": [
+     "the green box"
+    ],
+    "bearsPan": [
+     "the red box"
+    ],
+    "balance": "Bear's side is down",
+    "onTheShelf": [
+     "the blue box"
+    ]
+   },
+   "missScene": {
+    "farPan": [
+     "the blue box"
+    ],
+    "bearsPan": [
+     "the green box"
+    ],
+    "balance": "Bear's side is down",
+    "onTheShelf": [
+     "the red box"
+    ]
+   }
+  }
+ ]
+}

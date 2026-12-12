@@ -1,0 +1,262 @@
+{
+  "id": "silly-picture",
+  "title": "Silly Picture",
+  "request": {
+    "topic": "Words: what is wrong here",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Find what is wrong in a picture."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A tap puts a magnifying glass over a thing, the same for every thing.",
+    "Every other thing belongs where it is, so the place decides and not the thing.",
+    "On the last problem bird and fish belong in the room, but each needs its own home."
+  ],
+  "problems": [
+    {
+      "params": {
+        "place": "farm",
+        "silly": 1,
+        "things": [
+          {
+            "pic": "🐄",
+            "x": 420,
+            "y": 352,
+            "name": "a cow on the grass",
+            "size": 110
+          },
+          {
+            "pic": "🐟",
+            "x": 150,
+            "y": 128,
+            "name": "a fish in the tree"
+          },
+          {
+            "pic": "🚜",
+            "x": 584,
+            "y": 356,
+            "name": "a tractor on the grass",
+            "size": 110
+          },
+          {
+            "pic": "🐔",
+            "x": 238,
+            "y": 380,
+            "name": "a hen on the grass"
+          }
+        ]
+      },
+      "ask": "Look at the farm. Something is silly! What is it?",
+      "goal": "The glass is over the fish in the tree.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "place": "sea",
+        "silly": 2,
+        "things": [
+          {
+            "pic": "⛵",
+            "x": 540,
+            "y": 104,
+            "name": "a boat on the water",
+            "size": 110
+          },
+          {
+            "pic": "🐙",
+            "x": 130,
+            "y": 318,
+            "name": "an octopus under the water",
+            "size": 100
+          },
+          {
+            "pic": "🚗",
+            "x": 420,
+            "y": 326,
+            "name": "a car under the water",
+            "size": 100
+          },
+          {
+            "pic": "🐠",
+            "x": 256,
+            "y": 240,
+            "name": "a fish under the water"
+          }
+        ]
+      },
+      "ask": "Now the sea. What does not go here?",
+      "goal": "The glass is over the car under the water.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "place": "snow",
+        "silly": 0,
+        "things": [
+          {
+            "pic": "🌻",
+            "x": 474,
+            "y": 306,
+            "name": "a sunflower in the snow",
+            "size": 120
+          },
+          {
+            "pic": "⛄",
+            "x": 190,
+            "y": 300,
+            "name": "a snowman in the snow",
+            "size": 130
+          },
+          {
+            "pic": "🛷",
+            "x": 330,
+            "y": 386,
+            "name": "a sledge in the snow",
+            "size": 100
+          },
+          {
+            "pic": "🐧",
+            "x": 594,
+            "y": 380,
+            "name": "a penguin in the snow"
+          }
+        ]
+      },
+      "ask": "It is icy cold here. What is silly?",
+      "goal": "The glass is over the sunflower in the snow.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-3"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "place": "pets",
+        "silly": 2,
+        "things": [
+          {
+            "pic": "🐹",
+            "x": 160,
+            "y": 124,
+            "name": "a hamster in a cage",
+            "in": "cage",
+            "size": 84
+          },
+          {
+            "pic": "🐠",
+            "x": 500,
+            "y": 126,
+            "name": "a fish in a bowl",
+            "in": "bowl",
+            "size": 78
+          },
+          {
+            "pic": "🐦",
+            "x": 180,
+            "y": 350,
+            "name": "a bird in a bowl of water",
+            "in": "bowl",
+            "size": 78
+          },
+          {
+            "pic": "🐶",
+            "x": 480,
+            "y": 350,
+            "name": "a dog in a basket",
+            "in": "basket",
+            "size": 104
+          }
+        ]
+      },
+      "ask": "Look where the pets are. Who is in the wrong place?",
+      "goal": "The glass is over the bird in the bowl of water.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a thing is silly when it cannot be where it is",
+    "summary": "Find the fish in the tree, the car in the sea, the sunflower in the snow and the bird in the fish bowl. What is wrong in a picture, ready for kindergarten."
+  }
+}

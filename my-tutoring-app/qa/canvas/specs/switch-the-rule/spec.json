@@ -1,0 +1,430 @@
+{
+  "id": "switch-the-rule",
+  "title": "Switch the Rule",
+  "request": {
+    "topic": "Thinking: sort one way, then another",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Sort by one rule, then switch to another."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "Every card matches one box by colour and the other by shape, so the old rule gives exactly the wrong box.",
+    "The cards of problem 2 are the cards of problem 1: only the game changes.",
+    "The sign on the wall shows the game. Nothing says a card is in the wrong box."
+  ],
+  "problems": [
+    {
+      "params": {
+        "rule": "colour",
+        "boxes": [
+          {
+            "shape": "star",
+            "colour": "red"
+          },
+          {
+            "shape": "fish",
+            "colour": "blue"
+          }
+        ],
+        "cards": [
+          {
+            "shape": "star",
+            "colour": "blue"
+          },
+          {
+            "shape": "fish",
+            "colour": "red"
+          },
+          {
+            "shape": "star",
+            "colour": "blue"
+          }
+        ]
+      },
+      "ask": "The colour game! Red goes with red, blue with blue.",
+      "goal": "The blue cards are with the blue fish, the red one with the red star.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#box-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#box-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#box-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#box-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#box-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#box-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "rule": "shape",
+        "boxes": [
+          {
+            "shape": "star",
+            "colour": "red"
+          },
+          {
+            "shape": "fish",
+            "colour": "blue"
+          }
+        ],
+        "cards": [
+          {
+            "shape": "star",
+            "colour": "blue"
+          },
+          {
+            "shape": "fish",
+            "colour": "red"
+          },
+          {
+            "shape": "star",
+            "colour": "blue"
+          }
+        ]
+      },
+      "ask": "Now the shape game! Stars with the star, fish with the fish.",
+      "goal": "The stars are with the red star, the fish with the blue fish.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#box-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#box-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#box-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#box-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#box-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#box-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "rule": "shape",
+        "boxes": [
+          {
+            "shape": "boat",
+            "colour": "green"
+          },
+          {
+            "shape": "heart",
+            "colour": "yellow"
+          }
+        ],
+        "cards": [
+          {
+            "shape": "boat",
+            "colour": "yellow"
+          },
+          {
+            "shape": "heart",
+            "colour": "green"
+          },
+          {
+            "shape": "heart",
+            "colour": "green"
+          },
+          {
+            "shape": "boat",
+            "colour": "yellow"
+          }
+        ]
+      },
+      "ask": "Still the shape game. Where does each one go?",
+      "goal": "The boats are with the green boat, the hearts with the yellow heart.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#box-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#box-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#box-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#box-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#box-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#box-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#box-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#box-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "rule": "colour",
+        "boxes": [
+          {
+            "shape": "boat",
+            "colour": "green"
+          },
+          {
+            "shape": "heart",
+            "colour": "yellow"
+          }
+        ],
+        "cards": [
+          {
+            "shape": "boat",
+            "colour": "yellow"
+          },
+          {
+            "shape": "heart",
+            "colour": "green"
+          },
+          {
+            "shape": "heart",
+            "colour": "green"
+          },
+          {
+            "shape": "boat",
+            "colour": "yellow"
+          }
+        ]
+      },
+      "ask": "Switch! Back to the colour game. Where do they go now?",
+      "goal": "The yellow cards are with the yellow heart, the green ones with the green boat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#box-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#box-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#box-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#box-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#box-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#box-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#box-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#box-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "the same card can go two ways; the rule decides",
+    "summary": "Sort cards by colour, then the same cards by shape, then switch back. Changing a rule, ready for kindergarten."
+  }
+}

@@ -1,0 +1,34 @@
+function Display({ params, lumina }) {
+  // Silly picture (ready for kindergarten): find what is wrong in a picture. A scene has four things in it and one of them
+  // cannot be there. The child taps a thing and a magnifying glass goes over it, the same for every thing.
+  // params.place: 'farm' | 'sea' | 'snow' | 'pets'. params.things: four of { pic, x, y, name, size, flip }. params.silly: the place (from
+  // 0) of the wrong one in that list. In 'pets', in: 'bowl' | 'cage' | 'basket' | 'tank' draws what it sits in.
+  const W = 680, H = 460;
+  const things = (Array.isArray(params.things) ? params.things : []).slice(0, 4), place = params.place || 'farm';
+  const [pick, setPick] = useState(null);
+  useEffect(() => { lumina.goal(pick === Number(params.silly)); lumina.scene({ picture: place, thingsInIt: things.map(t => t.name), glassOver: pick === null ? 'nothing yet' : things[pick].name }); }, [pick]);
+
+  const L = { stroke: '#1e293b', strokeOpacity: 0.55, strokeWidth: 2.5, strokeLinejoin: 'round' };
+  const BACK = {
+    farm: <g><rect width={W} height={H} rx="14" fill="url(#spDay)" /><circle cx="610" cy="60" r="32" fill="#fde047" /><path d={`M 0 226 Q 170 190 340 222 T ${W} 212 V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#93c872" /><g transform="translate(330 226)"><path d="M -70 0 V -74 L -46 -112 L 0 -134 L 46 -112 L 70 -74 V 0 Z" fill="#c2352b" {...L} /><rect x="-28" y="-58" width="56" height="58" fill="#5b1a12" stroke="#fff" strokeWidth="5" /></g><g transform="translate(142 300)"><path d="M -18 0 Q -10 -60 -20 -96 H 20 Q 10 -60 18 0 Z" fill="#92400e" {...L} /><circle cy="-164" r="78" fill="#4d9a3a" {...L} /><circle cx="-56" cy="-122" r="48" fill="#58a845" /><circle cx="54" cy="-124" r="48" fill="#458c34" /></g>{Array.from({ length: 9 }, (_, i) => <path key={i} d={`M ${270 + i * 46} 300 v -38 l 8 -10 l 8 10 v 38 Z`} fill="#fff" stroke="#cbd5e1" strokeWidth="2" />)}<rect x="264" y="270" width="400" height="9" fill="#fff" stroke="#cbd5e1" strokeWidth="2" /></g>,
+    sea: <g><rect width={W} height={H} rx="14" fill="url(#spDay)" /><circle cx="84" cy="56" r="30" fill="#fde047" /><path d={`M 0 154 Q 42 136 85 154 T 170 154 T 255 154 T 340 154 T 425 154 T 510 154 T 595 154 T 680 154 V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="url(#spSea)" /><path d={`M 0 410 Q 170 384 340 406 T ${W} 400 V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#e7cf96" />{[[46, 412], [352, 412], [640, 408]].map(([x, y]) => <path key={x} d={`M ${x} ${y} q -18 -40 2 -74 q 20 34 2 74 M ${x + 22} ${y} q -10 -26 6 -50 q 14 26 -2 50`} fill="#2f9e6e" stroke="#14532d" strokeWidth="2" />)}{[[300, 220], [314, 250], [560, 330], [206, 360]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="7" fill="none" stroke="#e0f2fe" strokeWidth="3" />)}</g>,
+    snow: <g><rect width={W} height={H} rx="14" fill="#a9c1e4" /><path d="M 0 210 L 120 90 L 220 190 L 330 70 L 470 210 L 560 130 L 680 220 V 300 H 0 Z" fill="#dfe9f7" /><path d="M 330 70 L 296 108 L 326 100 L 346 116 L 366 104 Z M 120 90 L 92 120 L 118 114 L 146 118 Z" fill="#fff" /><path d={`M 0 232 Q 170 202 340 228 T ${W} 220 V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#f8fbff" />{[[60, 250], [610, 250]].map(([x, y]) => <g key={x} transform={`translate(${x} ${y})`}><path d="M 0 -120 L 44 -40 H 24 L 58 24 H -58 L -24 -40 H -44 Z" fill="#2f7d5b" /><path d="M 0 -120 L 24 -76 Q 6 -66 -4 -78 Q -14 -68 -24 -76 Z M -50 10 Q -24 -6 0 10 Q 26 -6 50 10 L 58 24 H -58 Z" fill="#fff" /></g>)}{Array.from({ length: 34 }, (_, i) => <circle key={i} cx={(i * 173) % 670 + 5} cy={(i * 67) % 300 + 8} r={3 + (i % 3)} fill="#fff" />)}</g>,
+    pets: <g><rect width={W} height={H} rx="14" fill="#fbd9a0" />{Array.from({ length: 12 }, (_, i) => <path key={i} d={`M ${i * 60 + 12} 0 V 340`} stroke="#fff" strokeOpacity="0.5" strokeWidth="16" />)}<path d={`M 0 330 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#a9744a" /><rect x="30" y="196" width="620" height="16" rx="4" fill="#92400e" /><rect x="30" y="420" width="620" height="16" rx="4" fill="#78350f" /></g>,
+  };
+  const HOLD = {
+    cage: [<g key="a"><path d="M -66 62 V -22 Q -66 -74 0 -74 Q 66 -74 66 -22 V 62 Z" fill="#fff" fillOpacity="0.55" /></g>, <g key="b" stroke="#64748b" strokeWidth="4" fill="none"><path d="M -66 62 V -22 Q -66 -74 0 -74 Q 66 -74 66 -22 V 62 Z" />{[-40, -14, 14, 40].map(x => <path key={x} d={`M ${x} 62 V ${x * x > 1000 ? -62 : -72}`} strokeWidth="3" />)}<path d="M 0 -74 V -88" /><rect x="-72" y="58" width="144" height="12" rx="4" fill="#94a3b8" /></g>],
+    bowl: [<path key="a" d="M -38 -66 Q -76 -40 -72 8 Q -66 66 0 68 Q 66 66 72 8 Q 76 -40 38 -66 Z" fill="#7dd3fc" />, <g key="b"><path d="M -38 -66 Q -76 -40 -72 8 Q -66 66 0 68 Q 66 66 72 8 Q 76 -40 38 -66 Z" fill="#38bdf8" fillOpacity="0.25" stroke="#0369a1" strokeWidth="4" /><path d="M -56 -20 Q -60 10 -46 34" stroke="#fff" strokeWidth="6" fill="none" strokeLinecap="round" /><ellipse cy="-66" rx="40" ry="8" fill="none" stroke="#0369a1" strokeWidth="4" /></g>],
+    basket: [null, <g key="b"><path d="M -76 22 H 76 L 62 70 H -62 Z" fill="#c98b4a" {...L} /><path d="M -72 38 H 72 M -66 54 H 66 M -40 24 V 68 M 0 24 V 68 M 40 24 V 68" stroke="#78350f" strokeOpacity="0.6" strokeWidth="3" /></g>],
+  };
+
+  return (
+    <Panel>
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <defs><linearGradient id="spDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8fd0f7" /><stop offset="1" stopColor="#eaf7fe" /></linearGradient><linearGradient id="spSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#38a8dc" /><stop offset="1" stopColor="#12669c" /></linearGradient></defs>
+        <g style={{ pointerEvents: 'none' }}><rect width={W} height={H} fill="#0f172a" />{BACK[place]}</g>
+        {things.map((t, i) => <g key={i} id={'thing-' + i} onClick={() => setPick(i)} style={{ cursor: 'pointer' }} transform={`translate(${t.x} ${t.y})`}><rect x="-56" y="-56" width="112" height="112" fill="transparent" /><g style={{ pointerEvents: 'none' }}>{t.in && HOLD[t.in][0]}<g transform={t.flip ? 'scale(-1 1)' : undefined}><text y={t.in === 'basket' ? -10 : 0} textAnchor="middle" dominantBaseline="central" fontSize={t.size || 92}>{t.pic}</text></g>{t.in && HOLD[t.in][1]}</g></g>)}
+        {pick !== null && <g style={{ pointerEvents: 'none', transform: `translate(${things[pick].x}px, ${things[pick].y}px)`, transition: 'transform .3s ease-out' }}><path d="M 56 56 L 96 96" stroke="#78350f" strokeWidth="20" strokeLinecap="round" /><circle r="76" fill="#fff" fillOpacity="0.16" stroke="#1e293b" strokeWidth="13" /><circle r="76" fill="none" stroke="#cbd5e1" strokeWidth="6" /></g>}
+      </svg>
+    </Panel>
+  );
+}
