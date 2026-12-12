@@ -1,0 +1,251 @@
+{
+ "id": "more-fish",
+ "title": "More Fish",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "more is how many, not how big or how far apart",
+  "summary": "Feed the tank with more fish when they are big, small, close together or far apart, then the one with fewer. More and fewer, for age 4."
+ },
+ "request": {
+  "topic": "Number: more and fewer",
+  "grade": "preschool (age 4)",
+  "objective": "Find the group with more, or with fewer."
+ },
+ "source": "function Display({ params, lumina }) {\n  // More fish (preschool, age 4): more is how many, not how big or how spread out. Two tanks of fish and a shaker of food.\n  // The child drags the shaker to the tank with more fish, or with fewer, and food falls in there; the fish of that tank\n  // look up. It works the same for both tanks, and the shaker can be taken to the other.\n  // params.tanks: two of { n: 1-5, size: 0.6-1.3, spread: 0.3-1, colour }. params.want: 'more' | 'fewer'.\n  const W = 680, H = 460, TX = [174, 506], TW = 300, TOP = 62, BOT = 296;\n  const tanks = (Array.isArray(params.tanks) && params.tanks.length === 2 ? params.tanks : [{ n: 4 }, { n: 1 }]);\n  const more = tanks[0].n > tanks[1].n ? 0 : 1, want = params.want === 'fewer' ? 1 - more : more;\n  const [over, setOver] = useState(-1);\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  useEffect(() => { lumina.goal(over === want); lumina.scene({ leftTank: `${tanks[0].n} ${tanks[0].colour} fish`, rightTank: `${tanks[1].n} ${tanks[1].colour} fish`, foodIn: over < 0 ? 'no tank yet' : over ? 'the right tank' : 'the left tank' }); }, [over]);\n\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = e => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };\n  const move = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };\n  const up = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e); setDrag(null); if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return; setOver(p.y > 316 ? -1 : p.x < 340 ? 0 : 1); };\n  const PLACE = { 1: [[0, 0]], 2: [[-1, 0.5], [1, -0.5]], 3: [[-1, 0.6], [0.1, -0.8], [1, 0.5]], 4: [[-1, -0.6], [0.8, -0.8], [-0.6, 0.8], [1, 0.6]], 5: [[-1, -0.7], [0.9, -0.8], [0, 0], [-0.9, 0.8], [1, 0.8]] };\n  const COL = { orange: ['#fb923c', '#9a3412'], purple: ['#c084fc', '#6b21a8'], yellow: ['#fde047', '#a16207'], red: ['#f87171', '#991b1b'] };\n  const fish = (t, k) => { const f = tanks[t], [x, y] = PLACE[f.n][k], sp = Number(f.spread) || 1, s = Number(f.size) || 1, [c, d] = COL[f.colour] || COL.orange; return <g key={k} style={{ transform: `translate(${x * 92 * sp}px, ${y * 62 * sp}px) scale(${k % 2 ? -s : s}, ${s}) rotate(${over === t ? -24 : 0}deg)`, transition: 'transform .5s ease-out' }}><path d=\"M -22 0 L -46 -18 Q -40 0 -46 18 Z\" fill={c} stroke={d} strokeWidth=\"3\" strokeLinejoin=\"round\" /><path d=\"M -6 -18 Q 4 -32 16 -17 Z\" fill={c} stroke={d} strokeWidth=\"3\" strokeLinejoin=\"round\" /><ellipse rx=\"31\" ry=\"20\" fill={c} stroke={d} strokeWidth=\"3\" /><path d=\"M -22 -8 Q 0 -20 20 -10\" fill=\"none\" stroke=\"#fff\" strokeOpacity=\"0.6\" strokeWidth=\"5\" strokeLinecap=\"round\" /><circle cx=\"16\" cy=\"-4\" r=\"5.5\" fill=\"#fff\" stroke=\"#1c1917\" strokeWidth=\"1.5\" /><circle cx=\"17\" cy=\"-4\" r=\"2.8\" fill=\"#1c1917\" /></g>; };\n  const p = drag || (over < 0 ? { x: 340, y: 396 } : { x: TX[over], y: 46 }), shake = !drag && over >= 0;\n\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs><linearGradient id=\"mfWall\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#f7d7c4\" /><stop offset=\"1\" stopColor=\"#fbeadf\" /></linearGradient><linearGradient id=\"mfWater\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#a5e3f7\" /><stop offset=\"1\" stopColor=\"#3a9fd0\" /></linearGradient></defs>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" /><rect width={W} height={H} rx=\"14\" fill=\"url(#mfWall)\" />{Array.from({ length: 12 }, (_, i) => <path key={i} d={`M ${i * 60 + 10} 0 V 310`} stroke=\"#fff\" strokeOpacity=\"0.4\" strokeWidth=\"14\" />)}<path d={`M 0 306 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill=\"#b97a45\" /><rect y=\"304\" width={W} height=\"10\" fill=\"#8a5425\" /><ellipse cx=\"340\" cy=\"436\" rx=\"66\" ry=\"10\" fill=\"#7a4a20\" opacity=\"0.6\" />\n          {[0, 1].map(t => <g key={t}><ellipse cx={TX[t]} cy=\"308\" rx=\"150\" ry=\"10\" fill=\"#000\" opacity=\"0.22\" /><rect x={TX[t] - TW / 2} y={TOP + 16} width={TW} height={BOT - TOP - 16} rx=\"10\" fill=\"url(#mfWater)\" /><path d={`M ${TX[t] - TW / 2 + 4} ${BOT - 22} Q ${TX[t]} ${BOT - 38} ${TX[t] + TW / 2 - 4} ${BOT - 22} V ${BOT - 6} H ${TX[t] - TW / 2 + 4} Z`} fill=\"#f2c9a0\" />{[-124, 118].map(x => <path key={x} d={`M ${TX[t] + x} ${BOT - 22} q -14 -34 2 -70 q 16 32 -2 70`} fill=\"#3aa86c\" opacity=\"0.9\" />)}\n            <g transform={`translate(${TX[t]} 176)`}>{Array.from({ length: tanks[t].n }, (_, k) => fish(t, k))}</g>\n            {shake && over === t && Array.from({ length: 9 }, (_, k) => <circle key={k} cx={TX[t] - 44 + k * 11} cy={96 + (k * 37) % 46} r=\"4.5\" fill=\"#92400e\" />)}\n            <rect x={TX[t] - TW / 2} y={TOP} width={TW} height={BOT - TOP} rx=\"10\" fill=\"#fff\" fillOpacity=\"0.1\" stroke=\"#475569\" strokeWidth=\"5\" /><path d={`M ${TX[t] - TW / 2 + 14} 94 V 210`} stroke=\"#fff\" strokeWidth=\"7\" strokeLinecap=\"round\" opacity=\"0.6\" /></g>)}\n        </g>\n        {[0, 1].map(t => <rect key={t} id={'tank-' + t} x={TX[t] - 8} y=\"168\" width=\"16\" height=\"16\" fill=\"#fff\" fillOpacity=\"0.001\" style={{ pointerEvents: 'none' }} />)}\n        <g id=\"food\" onPointerDown={grab} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) rotate(${shake ? 168 : 0}deg) scale(${shake ? 0.72 : 1})`, transition: drag ? 'none' : 'transform .35s ease-out' }}><rect x=\"-48\" y=\"-50\" width=\"96\" height=\"100\" fill=\"transparent\" /><rect x=\"-28\" y=\"-26\" width=\"56\" height=\"66\" rx=\"9\" fill=\"#34d399\" stroke=\"#065f46\" strokeWidth=\"4\" /><rect x=\"-32\" y=\"-44\" width=\"64\" height=\"20\" rx=\"7\" fill=\"#fef3c7\" stroke=\"#065f46\" strokeWidth=\"4\" />{[-16, 0, 16].map(x => <circle key={x} cx={x} cy=\"-34\" r=\"3\" fill=\"#065f46\" />)}<g transform=\"translate(2 10) scale(.5)\"><path d=\"M -22 0 L -46 -18 Q -40 0 -46 18 Z\" fill=\"#fff\" /><ellipse rx=\"31\" ry=\"20\" fill=\"#fff\" /><circle cx=\"16\" cy=\"-4\" r=\"4\" fill=\"#065f46\" /></g></g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "want": "more",
+    "tanks": [
+     {
+      "n": 4,
+      "colour": "orange",
+      "size": 0.9
+     },
+     {
+      "n": 1,
+      "colour": "purple",
+      "size": 0.9
+     }
+    ]
+   },
+   "ask": "Feed the tank that has more fish.",
+   "goal": "The food is in the left tank, with four fish.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#food",
+     "to": "#tank-0"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#food",
+     "to": "#tank-1"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "leftTank": "4 orange fish",
+    "rightTank": "1 purple fish",
+    "foodIn": "no tank yet"
+   },
+   "proofScene": {
+    "leftTank": "4 orange fish",
+    "rightTank": "1 purple fish",
+    "foodIn": "the left tank"
+   },
+   "missScene": {
+    "leftTank": "4 orange fish",
+    "rightTank": "1 purple fish",
+    "foodIn": "the right tank"
+   }
+  },
+  {
+   "params": {
+    "want": "more",
+    "tanks": [
+     {
+      "n": 2,
+      "colour": "red",
+      "size": 1.3,
+      "spread": 0.75
+     },
+     {
+      "n": 3,
+      "colour": "yellow",
+      "size": 0.7,
+      "spread": 0.9
+     }
+    ]
+   },
+   "ask": "Big fish, little fish. Which tank has more fish?",
+   "goal": "The food is in the right tank, with three small fish.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#food",
+     "to": "#tank-1"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#food",
+     "to": "#tank-0"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "leftTank": "2 red fish",
+    "rightTank": "3 yellow fish",
+    "foodIn": "no tank yet"
+   },
+   "proofScene": {
+    "leftTank": "2 red fish",
+    "rightTank": "3 yellow fish",
+    "foodIn": "the right tank"
+   },
+   "missScene": {
+    "leftTank": "2 red fish",
+    "rightTank": "3 yellow fish",
+    "foodIn": "the left tank"
+   }
+  },
+  {
+   "params": {
+    "want": "more",
+    "tanks": [
+     {
+      "n": 3,
+      "colour": "purple",
+      "size": 0.8,
+      "spread": 0.5
+     },
+     {
+      "n": 2,
+      "colour": "orange",
+      "size": 0.8,
+      "spread": 1.02
+     }
+    ]
+   },
+   "ask": "Some are close, some far apart. Which tank has more?",
+   "goal": "The food is in the left tank, with three fish close together.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#food",
+     "to": "#tank-0"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#food",
+     "to": "#tank-1"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "leftTank": "3 purple fish",
+    "rightTank": "2 orange fish",
+    "foodIn": "no tank yet"
+   },
+   "proofScene": {
+    "leftTank": "3 purple fish",
+    "rightTank": "2 orange fish",
+    "foodIn": "the left tank"
+   },
+   "missScene": {
+    "leftTank": "3 purple fish",
+    "rightTank": "2 orange fish",
+    "foodIn": "the right tank"
+   }
+  },
+  {
+   "params": {
+    "want": "fewer",
+    "tanks": [
+     {
+      "n": 5,
+      "colour": "yellow",
+      "size": 0.75
+     },
+     {
+      "n": 4,
+      "colour": "red",
+      "size": 0.95
+     }
+    ]
+   },
+   "ask": "Now feed the tank that has fewer fish.",
+   "goal": "The food is in the right tank, with four fish.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#food",
+     "to": "#tank-1"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#food",
+     "to": "#tank-0"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "leftTank": "5 yellow fish",
+    "rightTank": "4 red fish",
+    "foodIn": "no tank yet"
+   },
+   "proofScene": {
+    "leftTank": "5 yellow fish",
+    "rightTank": "4 red fish",
+    "foodIn": "the right tank"
+   },
+   "missScene": {
+    "leftTank": "5 yellow fish",
+    "rightTank": "4 red fish",
+    "foodIn": "the left tank"
+   }
+  }
+ ]
+}

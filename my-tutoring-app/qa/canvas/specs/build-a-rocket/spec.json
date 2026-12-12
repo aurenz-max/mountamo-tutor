@@ -1,0 +1,185 @@
+{
+  "id": "build-a-rocket",
+  "title": "Build a Rocket",
+  "request": {
+    "topic": "Shapes: the same shape",
+    "grade": "preschool (age 3)",
+    "objective": "Match a piece to a hole by its shape."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, from a preschool hopper seed, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "Any piece goes on the rocket; another shape leaves dark showing or sticks out.",
+    "Colour does not help: a red piece is offered beside a red rocket, and it is the wrong shape."
+  ],
+  "problems": [
+    {
+      "params": {
+        "gone": "circle",
+        "pieces": [
+          "circle",
+          "square",
+          "triangle"
+        ],
+        "colours": [
+          "green",
+          "red",
+          "yellow"
+        ]
+      },
+      "ask": "The window is gone! Which piece fits?",
+      "goal": "The circle is in the window hole.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-0",
+          "to": "#hole"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#hole"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "gone": "triangle",
+        "pieces": [
+          "square",
+          "triangle",
+          "circle"
+        ],
+        "colours": [
+          "red",
+          "yellow",
+          "blue"
+        ]
+      },
+      "ask": "The top is gone. Which piece fits?",
+      "goal": "The triangle is on top of the rocket.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#hole"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-0",
+          "to": "#hole"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "gone": "rectangle",
+        "pieces": [
+          "square",
+          "rectangle",
+          "circle"
+        ],
+        "colours": [
+          "yellow",
+          "blue",
+          "green"
+        ]
+      },
+      "ask": "The middle is gone. Which piece fits?",
+      "goal": "The rectangle is in the middle of the rocket.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#hole"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-0",
+          "to": "#hole"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "gone": "fin",
+        "pieces": [
+          "fin",
+          "circle",
+          "square"
+        ],
+        "colours": [
+          "blue",
+          "red",
+          "green"
+        ]
+      },
+      "ask": "One last piece! Which one fits?",
+      "goal": "The triangle on its side is in the place of the fin.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-0",
+          "to": "#hole"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#hole"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a piece fits the hole that has its shape",
+    "summary": "Finish a rocket with the circle, triangle or rectangle that fits the hole, whatever its colour. Matching shapes, for age 3."
+  }
+}

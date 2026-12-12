@@ -1,0 +1,40 @@
+function Display({ params, lumina }) {
+  // More fish (preschool, age 4): more is how many, not how big or how spread out. Two tanks of fish and a shaker of food.
+  // The child drags the shaker to the tank with more fish, or with fewer, and food falls in there; the fish of that tank
+  // look up. It works the same for both tanks, and the shaker can be taken to the other.
+  // params.tanks: two of { n: 1-5, size: 0.6-1.3, spread: 0.3-1, colour }. params.want: 'more' | 'fewer'.
+  const W = 680, H = 460, TX = [174, 506], TW = 300, TOP = 62, BOT = 296;
+  const tanks = (Array.isArray(params.tanks) && params.tanks.length === 2 ? params.tanks : [{ n: 4 }, { n: 1 }]);
+  const more = tanks[0].n > tanks[1].n ? 0 : 1, want = params.want === 'fewer' ? 1 - more : more;
+  const [over, setOver] = useState(-1);
+  const [drag, setDrag] = useState(null);
+  const svgRef = useRef(null);
+
+  useEffect(() => { lumina.goal(over === want); lumina.scene({ leftTank: `${tanks[0].n} ${tanks[0].colour} fish`, rightTank: `${tanks[1].n} ${tanks[1].colour} fish`, foodIn: over < 0 ? 'no tank yet' : over ? 'the right tank' : 'the left tank' }); }, [over]);
+
+  const point = e => svgPoint(svgRef.current, e);
+  const grab = e => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };
+  const move = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };
+  const up = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e); setDrag(null); if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return; setOver(p.y > 316 ? -1 : p.x < 340 ? 0 : 1); };
+  const PLACE = { 1: [[0, 0]], 2: [[-1, 0.5], [1, -0.5]], 3: [[-1, 0.6], [0.1, -0.8], [1, 0.5]], 4: [[-1, -0.6], [0.8, -0.8], [-0.6, 0.8], [1, 0.6]], 5: [[-1, -0.7], [0.9, -0.8], [0, 0], [-0.9, 0.8], [1, 0.8]] };
+  const COL = { orange: ['#fb923c', '#9a3412'], purple: ['#c084fc', '#6b21a8'], yellow: ['#fde047', '#a16207'], red: ['#f87171', '#991b1b'] };
+  const fish = (t, k) => { const f = tanks[t], [x, y] = PLACE[f.n][k], sp = Number(f.spread) || 1, s = Number(f.size) || 1, [c, d] = COL[f.colour] || COL.orange; return <g key={k} style={{ transform: `translate(${x * 92 * sp}px, ${y * 62 * sp}px) scale(${k % 2 ? -s : s}, ${s}) rotate(${over === t ? -24 : 0}deg)`, transition: 'transform .5s ease-out' }}><path d="M -22 0 L -46 -18 Q -40 0 -46 18 Z" fill={c} stroke={d} strokeWidth="3" strokeLinejoin="round" /><path d="M -6 -18 Q 4 -32 16 -17 Z" fill={c} stroke={d} strokeWidth="3" strokeLinejoin="round" /><ellipse rx="31" ry="20" fill={c} stroke={d} strokeWidth="3" /><path d="M -22 -8 Q 0 -20 20 -10" fill="none" stroke="#fff" strokeOpacity="0.6" strokeWidth="5" strokeLinecap="round" /><circle cx="16" cy="-4" r="5.5" fill="#fff" stroke="#1c1917" strokeWidth="1.5" /><circle cx="17" cy="-4" r="2.8" fill="#1c1917" /></g>; };
+  const p = drag || (over < 0 ? { x: 340, y: 396 } : { x: TX[over], y: 46 }), shake = !drag && over >= 0;
+
+  return (
+    <Panel>
+      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <defs><linearGradient id="mfWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f7d7c4" /><stop offset="1" stopColor="#fbeadf" /></linearGradient><linearGradient id="mfWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a5e3f7" /><stop offset="1" stopColor="#3a9fd0" /></linearGradient></defs>
+        <g style={{ pointerEvents: 'none' }}>
+          <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="url(#mfWall)" />{Array.from({ length: 12 }, (_, i) => <path key={i} d={`M ${i * 60 + 10} 0 V 310`} stroke="#fff" strokeOpacity="0.4" strokeWidth="14" />)}<path d={`M 0 306 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#b97a45" /><rect y="304" width={W} height="10" fill="#8a5425" /><ellipse cx="340" cy="436" rx="66" ry="10" fill="#7a4a20" opacity="0.6" />
+          {[0, 1].map(t => <g key={t}><ellipse cx={TX[t]} cy="308" rx="150" ry="10" fill="#000" opacity="0.22" /><rect x={TX[t] - TW / 2} y={TOP + 16} width={TW} height={BOT - TOP - 16} rx="10" fill="url(#mfWater)" /><path d={`M ${TX[t] - TW / 2 + 4} ${BOT - 22} Q ${TX[t]} ${BOT - 38} ${TX[t] + TW / 2 - 4} ${BOT - 22} V ${BOT - 6} H ${TX[t] - TW / 2 + 4} Z`} fill="#f2c9a0" />{[-124, 118].map(x => <path key={x} d={`M ${TX[t] + x} ${BOT - 22} q -14 -34 2 -70 q 16 32 -2 70`} fill="#3aa86c" opacity="0.9" />)}
+            <g transform={`translate(${TX[t]} 176)`}>{Array.from({ length: tanks[t].n }, (_, k) => fish(t, k))}</g>
+            {shake && over === t && Array.from({ length: 9 }, (_, k) => <circle key={k} cx={TX[t] - 44 + k * 11} cy={96 + (k * 37) % 46} r="4.5" fill="#92400e" />)}
+            <rect x={TX[t] - TW / 2} y={TOP} width={TW} height={BOT - TOP} rx="10" fill="#fff" fillOpacity="0.1" stroke="#475569" strokeWidth="5" /><path d={`M ${TX[t] - TW / 2 + 14} 94 V 210`} stroke="#fff" strokeWidth="7" strokeLinecap="round" opacity="0.6" /></g>)}
+        </g>
+        {[0, 1].map(t => <rect key={t} id={'tank-' + t} x={TX[t] - 8} y="168" width="16" height="16" fill="#fff" fillOpacity="0.001" style={{ pointerEvents: 'none' }} />)}
+        <g id="food" onPointerDown={grab} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) rotate(${shake ? 168 : 0}deg) scale(${shake ? 0.72 : 1})`, transition: drag ? 'none' : 'transform .35s ease-out' }}><rect x="-48" y="-50" width="96" height="100" fill="transparent" /><rect x="-28" y="-26" width="56" height="66" rx="9" fill="#34d399" stroke="#065f46" strokeWidth="4" /><rect x="-32" y="-44" width="64" height="20" rx="7" fill="#fef3c7" stroke="#065f46" strokeWidth="4" />{[-16, 0, 16].map(x => <circle key={x} cx={x} cy="-34" r="3" fill="#065f46" />)}<g transform="translate(2 10) scale(.5)"><path d="M -22 0 L -46 -18 Q -40 0 -46 18 Z" fill="#fff" /><ellipse rx="31" ry="20" fill="#fff" /><circle cx="16" cy="-4" r="4" fill="#065f46" /></g></g>
+      </svg>
+    </Panel>
+  );
+}

@@ -1,0 +1,151 @@
+{
+  "id": "octopus-hide",
+  "title": "Octopus Hides",
+  "request": {
+    "topic": "Listening: in, on and under",
+    "grade": "preschool (age 3)",
+    "objective": "Put something in, on or under."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, from a preschool hopper seed, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "The octopus turns the colour of any place where it lands and stays there.",
+    "It starts in a different place each time, so the place asked for has to be heard.",
+    "The last problem has a crab to leave alone."
+  ],
+  "problems": [
+    {
+      "params": {
+        "want": "in",
+        "start": "sand"
+      },
+      "ask": "Hide Octopus in the chest!",
+      "goal": "The octopus is in the treasure chest.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#octopus",
+          "to": "#place-in"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#octopus",
+          "to": "#place-on"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": "under",
+        "start": "in"
+      },
+      "ask": "Now hide Octopus under the rock!",
+      "goal": "The octopus is under the rock.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#octopus",
+          "to": "#place-under"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#octopus",
+          "to": "#place-on"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": "on",
+        "start": "under"
+      },
+      "ask": "Put Octopus on the rock!",
+      "goal": "The octopus is on top of the rock.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#octopus",
+          "to": "#place-on"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#octopus",
+          "to": "#place-in"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": "under",
+        "start": "sand",
+        "crab": true
+      },
+      "ask": "Crab stays. Octopus goes under the rock!",
+      "goal": "The octopus is under the rock and the crab has not moved.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#octopus",
+          "to": "#place-under"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#crab",
+          "to": "#place-under"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "in, on and under tell where",
+    "summary": "Hide an octopus in a chest, on a rock or under it, where the words say. In, on and under, for age 3."
+  }
+}
