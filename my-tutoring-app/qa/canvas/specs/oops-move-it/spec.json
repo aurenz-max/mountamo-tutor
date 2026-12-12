@@ -1,0 +1,197 @@
+{
+  "id": "oops-move-it",
+  "title": "Oops, Move It!",
+  "request": {
+    "topic": "Where things belong",
+    "grade": "preschool (age 3)",
+    "objective": "Fix what is in the wrong place and leave the rest."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "A thing stays wherever it is put, silly or not, and can be picked up again.",
+    "It climbs from one thing out of place, to two that changed places, to all three."
+  ],
+  "problems": [
+    {
+      "params": {
+        "at": {
+          "fish": "bed",
+          "bird": "nest",
+          "teddy": "bed"
+        }
+      },
+      "ask": "Oops! Fish is in the bed. Fix it!",
+      "goal": "The fish is in the pond, the bird in the nest, the teddy in the bed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "at": {
+          "fish": "pond",
+          "bird": "nest",
+          "teddy": "nest"
+        }
+      },
+      "ask": "Something is silly! Can you fix it?",
+      "goal": "The teddy is in the bed and the others have not moved.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "at": {
+          "fish": "nest",
+          "bird": "pond",
+          "teddy": "bed"
+        }
+      },
+      "ask": "Oh no! Two are mixed up. Fix them!",
+      "goal": "The fish is in the pond and the bird in the nest.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "at": {
+          "fish": "nest",
+          "bird": "bed",
+          "teddy": "pond"
+        }
+      },
+      "ask": "All mixed up! Where does each one go?",
+      "goal": "Fish in the pond, bird in the nest, teddy in the bed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "place"
+    ],
+    "mechanism": "each thing has a place where it belongs",
+    "summary": "Put the fish back in the pond, the bird in the nest and the teddy in bed. Fixing what is silly, for age 3."
+  }
+}

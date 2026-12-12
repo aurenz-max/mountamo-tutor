@@ -1,0 +1,329 @@
+{
+  "id": "picture-puzzle",
+  "title": "Picture Puzzle",
+  "request": {
+    "topic": "Parts make a whole picture",
+    "grade": "preschool (age 4)",
+    "objective": "Put four pieces together to make a picture."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "A place takes any piece, and a new piece sends the old one back.",
+    "It climbs from two loose pieces, to three, to all four.",
+    "Lines and colours that run on from one piece to the next show what fits."
+  ],
+  "problems": [
+    {
+      "params": {
+        "picture": "duck",
+        "loose": [
+          3,
+          1
+        ]
+      },
+      "ask": "Two pieces fell out! Can you finish the picture?",
+      "goal": "The duck picture is whole.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-3",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-3",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "picture": "truck",
+        "loose": [
+          2,
+          0,
+          3
+        ]
+      },
+      "ask": "Now a truck. Where does each piece go?",
+      "goal": "The truck picture is whole.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-3",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-2",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-3",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "picture": "cat",
+        "loose": [
+          3,
+          0,
+          1,
+          2
+        ]
+      },
+      "ask": "Who is it? Put all four pieces together!",
+      "goal": "The cat picture is whole.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-3",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-3",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "picture": "house",
+        "loose": [
+          1,
+          2,
+          0,
+          3
+        ]
+      },
+      "ask": "One more! Build the whole picture.",
+      "goal": "The house picture is whole.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-3",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-0",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piece-3",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "parts fit together to make one whole",
+    "summary": "Put a duck, a truck, a cat and a house together from two, three and four pieces. First jigsaws, for age 4."
+  }
+}

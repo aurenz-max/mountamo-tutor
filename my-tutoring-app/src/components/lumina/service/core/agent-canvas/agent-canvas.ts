@@ -78,7 +78,8 @@ export async function generateAgentCanvas(gctx: GenerationContext): Promise<Agen
   const asked = String(gctx.supportTier ?? gctx.raw.difficulty ?? '').toLowerCase();
   const difficulty = asked === 'easy' || asked === 'medium' || asked === 'hard' ? asked : undefined;
   const placed = typeof gctx.raw.canvasId === 'string' ? findCanvas(gctx.raw.canvasId) : null;
-  if (placed) return libraryLesson(placed.entry, grade, { pilot: placed.pilot, ...(difficulty ? { difficulty } : {}), ...(typeof gctx.raw.maxProblems === 'number' ? { maxProblems: gctx.raw.maxProblems } : {}), ...(typeof gctx.raw.pilotStudentId === 'string' ? { studentId: gctx.raw.pilotStudentId } : {}) });
+  // The child sees this grade as a badge: without a curriculum grade, only the band's name, not its writing advice.
+  if (placed) return libraryLesson(placed.entry, gradeWords(gctx.grade ?? gctx.gradeContext?.split(' - ')[0]), { pilot: placed.pilot, ...(difficulty ? { difficulty } : {}), ...(typeof gctx.raw.maxProblems === 'number' ? { maxProblems: gctx.raw.maxProblems } : {}), ...(typeof gctx.raw.pilotStudentId === 'string' ? { studentId: gctx.raw.pilotStudentId } : {}) });
   const entry = await pickCanvas({ topic: gctx.topic, grade, objective });
   if (entry) return libraryLesson(entry, grade, difficulty ? { difficulty } : {});
   if (process.env.LUMINA_CANVAS_LIVE === '1') {

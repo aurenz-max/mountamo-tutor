@@ -1,0 +1,294 @@
+{
+  "id": "rain-and-bow",
+  "title": "Two Words, One Word",
+  "request": {
+    "topic": "Sounds: two small words make one big word",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Put two spoken words together into one word, and hear the two words inside a longer one."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A tap on a window or a card says its name and nothing else, so a child who cannot read hears every word.",
+    "One wrong card goes with the first word in meaning and the other with the second, so the child has to put the two words together.",
+    "The last two problems run it backwards: the whole word and one part are there and the other part is missing.",
+    "Every card sits in the window the same way."
+  ],
+  "problems": [
+    {
+      "params": {
+        "first": {
+          "name": "rain",
+          "emoji": "🌧️"
+        },
+        "second": {
+          "name": "bow",
+          "emoji": "🎀"
+        },
+        "cards": [
+          {
+            "name": "umbrella",
+            "emoji": "☂️"
+          },
+          {
+            "name": "rainbow",
+            "emoji": "🌈"
+          },
+          {
+            "name": "present",
+            "emoji": "🎁"
+          }
+        ],
+        "answer": "rainbow"
+      },
+      "ask": "Rain and bow. Which word do they make?",
+      "goal": "The rainbow is in the big window.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#window-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "first": {
+          "name": "snow",
+          "emoji": "❄️"
+        },
+        "second": {
+          "name": "man",
+          "emoji": "👨"
+        },
+        "cards": [
+          {
+            "name": "snowman",
+            "emoji": "⛄"
+          },
+          {
+            "name": "baby",
+            "emoji": "👶"
+          },
+          {
+            "name": "glove",
+            "emoji": "🧤"
+          }
+        ],
+        "answer": "snowman"
+      },
+      "ask": "Snow and man. What do they make together?",
+      "goal": "The snowman is in the big window.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "first": {
+          "name": "cup",
+          "emoji": "🥤"
+        },
+        "second": {
+          "name": "cake",
+          "emoji": "🍰"
+        },
+        "cards": [
+          {
+            "name": "cookie",
+            "emoji": "🍪"
+          },
+          {
+            "name": "teapot",
+            "emoji": "🫖"
+          },
+          {
+            "name": "cupcake",
+            "emoji": "🧁"
+          }
+        ],
+        "answer": "cupcake"
+      },
+      "ask": "Say cup. Say cake. Now say them together!",
+      "goal": "The cupcake is in the big window.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "first": {
+          "name": "sun",
+          "emoji": "☀️"
+        },
+        "whole": {
+          "name": "sunflower",
+          "emoji": "🌻"
+        },
+        "cards": [
+          {
+            "name": "flower",
+            "emoji": "🌸"
+          },
+          {
+            "name": "moon",
+            "emoji": "🌙"
+          },
+          {
+            "name": "tree",
+            "emoji": "🌳"
+          }
+        ],
+        "answer": "flower"
+      },
+      "ask": "Sunflower! Sun and which other word?",
+      "goal": "The flower is in the empty second window.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "second": {
+          "name": "ball",
+          "emoji": "⚽"
+        },
+        "whole": {
+          "name": "football",
+          "emoji": "🏈"
+        },
+        "cards": [
+          {
+            "name": "hand",
+            "emoji": "✋"
+          },
+          {
+            "name": "shoe",
+            "emoji": "👟"
+          },
+          {
+            "name": "foot",
+            "emoji": "🦶"
+          }
+        ],
+        "answer": "foot"
+      },
+      "ask": "Football! Which word comes before ball?",
+      "goal": "The foot is in the empty first window.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a long word can hold two small words",
+    "summary": "Put rain and bow together to make rainbow, then find the word that is missing from sunflower and football. Hearing words in words, ready for kindergarten."
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "id": "bunny-maze",
+  "title": "Bunny Maze",
+  "request": {
+    "topic": "Planning: find the way",
+    "grade": "preschool (age 4)",
+    "objective": "Look ahead and find a way through a maze."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "The bunny hops along behind the finger and never through a hedge. A way that ends just ends; it comes back the same way.",
+    "Prints show where the bunny has been.",
+    "On the last problem the short way has a sleeping fox on it, who sends the bunny home: the long way is the way."
+  ],
+  "problems": [
+    {
+      "params": {
+        "map": [
+          "B...##",
+          "#.#.##",
+          "#.#..C",
+          "#..###"
+        ]
+      },
+      "ask": "Help Bunny hop to the carrot!",
+      "goal": "The bunny is at the carrot.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-0-3"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-2-3"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-2-5"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-0-1"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-3-1"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-3-2"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        }
+      ]
+    },
+    {
+      "params": {
+        "map": [
+          "##..#C",
+          "#.#.#.",
+          "B.....",
+          "#.#.##"
+        ]
+      },
+      "ask": "Which way is the carrot now?",
+      "goal": "The bunny is at the carrot.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-2-5"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-0-5"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-2-3"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-0-3"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-0-2"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        }
+      ]
+    },
+    {
+      "params": {
+        "map": [
+          "B.#...",
+          "#.#.#.",
+          "#...#.",
+          "##.##C"
+        ]
+      },
+      "ask": "This way is long. Look first, then hop!",
+      "goal": "The bunny is at the carrot.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-0-1"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-2-1"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-2-3"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-0-3"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-0-5"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-3-5"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-0-1"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-2-1"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-2-2"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-3-2"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        }
+      ]
+    },
+    {
+      "params": {
+        "map": [
+          "B.F..#",
+          ".###.#",
+          ".#...C",
+          "...###"
+        ]
+      },
+      "ask": "Shh, a fox is sleeping! Find another way to the carrot.",
+      "goal": "The bunny is at the carrot and went round the fox.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-3-0"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-3-2"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-2-2"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-2-5"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#sq-0-2"
+        },
+        {
+          "do": "wait",
+          "ms": 260
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "look ahead: some ways go on and some end",
+    "summary": "Lead a bunny through hedges to a carrot, past ways that end and round a sleeping fox. Planning a path, for age 4."
+  }
+}
