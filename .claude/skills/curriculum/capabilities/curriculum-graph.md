@@ -106,6 +106,7 @@ venv/Scripts/python -m scripts.graph_jev_pilot.run_pilot dump --subjects MATHEMA
 venv/Scripts/python -m scripts.graph_jev_pilot.run_pilot estimate --subjects MATHEMATICS    # pairs left + cost
 venv/Scripts/python -m scripts.graph_jev_pilot.run_pilot judge --subjects MATHEMATICS --grades G3 G4 G5
 venv/Scripts/python -m scripts.graph_jev_pilot.validate scripts/graph_jev_pilot/<sheet>_pairs.json
+venv/Scripts/python -m scripts.graph_jev_pilot.marble_check <os-taxonomy clone> --subject MATHEMATICS   # free external check; see the script header
 ```
 `judge` is incremental (already-scored pairs are skipped) and costs about
 $1.70 per 131k pairs (math G3–G5, 10-11: $2.36, 2 min). Report the

@@ -234,6 +234,7 @@ CLOSED 10-12 by the switch above (no flag: switched outright). Rows kept for his
 | G2 | Science + social studies spot labels (20 pairs each) | user, `/curriculum-graph` |
 | G3 | Measure easier-form transfer (7.9) on a persona session; it decides whether the mastery gain is real | user session, `/pulse-agent lab replay transfer` |
 | G4 | Re-run the lab frontier sweep after the sampler fix | `/pulse-agent lab` |
+| G5 | External check against the Marble taxonomy (12-11, `marble_check.py`, free; joined on standard codes, so leads only). Math: AUC 0.96 on 131 Marble hard edges vs 6,093 unconnected code pairs; 83 of 137 hard edges in the model, 15 scored ≥ 0.6 but outside the top 3, 33 scored low. Owed: read the 33 low-scored and 3 conflict rows in `backend/reports/graph-jev-pilot-2026-10-11/marble_check_mathematics.md` (start with 5.NBT.6→5.NBT.7, 3.OA.1→3.OA.4, 1.OA.3/1.OA.2, 4.MD.5/4.MD.7) and decide per row: Jev miss, Marble wrong, or join artefact. Then run the other three subjects. Kindergarten cannot join until its subskills carry `standards_alignment` | `/curriculum curriculum-graph` |
 
 ## What this does not do
 
