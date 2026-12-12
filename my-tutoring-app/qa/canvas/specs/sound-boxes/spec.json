@@ -1,0 +1,238 @@
+{
+  "id": "sound-boxes",
+  "title": "Sound Boxes",
+  "request": {
+    "topic": "Sounds: find the same sound",
+    "grade": "preschool (age 4)",
+    "objective": "Listen to a sound, keep it in mind, and find the same one."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "The boxes all look different and none looks like the friend's, so only listening tells.",
+    "Every box can be heard as often as the child likes.",
+    "It climbs from very different sounds, to three kinds of drum, to high, middle and low notes."
+  ],
+  "problems": [
+    {
+      "params": {
+        "friend": "bear",
+        "paint": "#c084fc",
+        "boxes": [
+          "drum",
+          "bell",
+          "splash"
+        ],
+        "mine": "bell"
+      },
+      "ask": "Tap and listen! Put the box like Bear's on the mat.",
+      "goal": "The box with the bell sound is on the mat, the same as Bear's.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#friend-box"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#box-1",
+          "to": "#mat"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#friend-box"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#box-0",
+          "to": "#mat"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "frog",
+        "paint": "#4ade80",
+        "boxes": [
+          "shaker",
+          "boing",
+          "bird"
+        ],
+        "mine": "bird"
+      },
+      "ask": "Listen! Which box sounds like Froggy's? Put it on the mat.",
+      "goal": "The box with the bird sound is on the mat, the same as Froggy's.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#friend-box"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#box-2",
+          "to": "#mat"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#friend-box"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#box-1",
+          "to": "#mat"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "dog",
+        "paint": "#fb923c",
+        "boxes": [
+          "littledrum",
+          "tap",
+          "drum"
+        ],
+        "mine": "littledrum"
+      },
+      "ask": "These are drums! Which sounds like Doggy's? Put it on the mat.",
+      "goal": "The box with the little drum is on the mat, the same as Doggy's.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#friend-box"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#box-0",
+          "to": "#mat"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#friend-box"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#box-2",
+          "to": "#mat"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "bunny",
+        "paint": "#f472b6",
+        "boxes": [
+          "high",
+          "low",
+          "middle"
+        ],
+        "mine": "low"
+      },
+      "ask": "High or low? Put the box like Bunny's on the mat.",
+      "goal": "The box with the low note is on the mat, the same as Bunny's.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#friend-box"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#box-1",
+          "to": "#mat"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#friend-box"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#box-0",
+          "to": "#mat"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "two sounds are the same when nothing about them differs",
+    "summary": "Tap boxes to hear bells, drums and notes, and find the one that sounds just like your friend's. Careful listening, for age 4."
+  }
+}
