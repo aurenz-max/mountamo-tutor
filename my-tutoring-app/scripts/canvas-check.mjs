@@ -247,6 +247,7 @@ try {
         else if (missIds.filter(m => m === t).length < 2) blocking.push(`targets: "${t}" needs at least 2 problems whose missId is it (one to find it, one to recheck)`);
       }
       for (const m of missIds) if (!targets.includes(m)) blocking.push(`targets: a problem's missId "${m}" is not in serves.targets`);
+      if (problems.filter(p => !p.teach).length > 5) blocking.push('targets: at most 5 built problems; a lesson shows 5 (MAX_PROBLEMS), so a sixth would cut the recheck');
       if (!problems[problems.length - 1]?.missId) blocking.push('targets: the last problem is the recheck, so it needs a missId');
       const scenes = problems.filter(p => p.missId).map(p => JSON.stringify(p.missScene ?? null));
       if (scenes.some(sc => sc === 'null' || sc === '{}')) blocking.push('targets: a problem with a missId has no scene after its wrong attempt, so code cannot recognise that attempt');

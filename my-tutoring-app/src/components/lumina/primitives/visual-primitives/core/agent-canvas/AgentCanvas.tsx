@@ -29,6 +29,7 @@ import { canvasHearRequest, canvasPage, canvasScene, describeCanvasWork, type Ca
 import { agentCanvasBoss, agentCanvasLevers } from './agentCanvas.boss';
 import { useAuthoredLevers } from '../../../../service/agent-kit/useAuthoredLevers';
 import { CanvasPilotVote } from './CanvasPilotVote';
+import { namedEvidence, reportNamedEvidence } from './namedMisconception';
 
 // ============================================================================
 // Data contract
@@ -74,7 +75,7 @@ const useCanvasProgress = useWorkspaceProgressFor('agent-canvas');
 
 const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runtimePlanItemId }) => {
   const { title, description, challenges = [], page, challengeType, gradeBand, instanceId, skillId, subskillId, objectiveId,
-    exhibitId, onEvaluationSubmit } = data;
+    exhibitId, onEvaluationSubmit, canvasId } = data;
   const workspace = useRef<TeachingWorkspace | null>(null);
   const stableInstanceId = useRef(instanceId || `agent-canvas-${Date.now()}`);
   const resolvedInstanceId = instanceId || stableInstanceId.current;
@@ -147,6 +148,9 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
     setVerdict(correct ? 'correct' : 'incorrect');
     setFeedback({ text: correct ? 'Yes, that works.' : 'Not yet. Look at what the canvas shows, then change something.', status: correct ? 'correct' : 'incorrect' });
     const work = describeCanvasWork(scene);
+    // A problem built to test a named misconception: this Check is evidence for or against it.
+    const named = session ? namedEvidence(current, { correct, scene, earlierTries: tries.length, helped: current.id !== session.id }) : null;
+    if (named && current.missId) reportNamedEvidence(named, { missId: current.missId, source: `canvas:${canvasId ?? title}#${current.id}`, subskillId });
     setTries(t => [...t, { work, correct }]);
     progress.commitCheck(work, correct, correct ? undefined : 'goal_unmet', wrongTries.current.get(current.id));
     // The workspace plays the credit sound itself (`useTeachingWorkspace`); a miss is the host's.

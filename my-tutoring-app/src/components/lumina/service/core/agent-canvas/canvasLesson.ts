@@ -24,6 +24,8 @@ export interface CanvasProblem {
   scene?: unknown;
   proofScene?: unknown;
   missScene?: unknown;
+  /** The named misconception whose wrong build `miss` plays (a misconception canvas). */
+  missId?: string;
   /** What the page reported with lumina.answer on this problem's params, when its ask can be said. */
   spoken?: CanvasSpoken;
   /** Practice capabilities (`agent-kit/canvas/canvasPractice.ts`), each written by the gate after it played them. */
@@ -35,9 +37,9 @@ export interface CanvasProblem {
 type Challenge = AgentCanvasData['challenges'][number];
 
 /** One problem (or one lever's changed problem) as a challenge on the lesson's shared page. */
-const challengeOf = (id: string, title: string, p: Pick<CanvasProblem, 'params' | 'proof' | 'miss' | 'scene' | 'proofScene' | 'missScene' | 'spoken' | 'difficulty' | 'teach'>, ask: string, goal: string): Challenge => ({
+const challengeOf = (id: string, title: string, p: Pick<CanvasProblem, 'params' | 'proof' | 'miss' | 'scene' | 'proofScene' | 'missScene' | 'missId' | 'spoken' | 'difficulty' | 'teach'>, ask: string, goal: string): Challenge => ({
   id, title, ask, goal, params: p.params ?? {}, proof: p.proof ?? [], miss: p.miss ?? [], scene: p.scene ?? null,
-  ...(p.proofScene != null ? { proofScene: p.proofScene } : {}), ...(p.missScene != null ? { missScene: p.missScene } : {}),
+  ...(p.proofScene != null ? { proofScene: p.proofScene } : {}), ...(p.missScene != null ? { missScene: p.missScene } : {}), ...(p.missId ? { missId: p.missId } : {}),
   // An explain item is judged on meaning, so the page's one-value answer is not its key.
   ...(p.spoken && !p.teach ? { spoken: p.spoken } : {}), ...(p.difficulty ? { difficulty: p.difficulty } : {}), ...(p.teach ? { teach: p.teach } : {}),
 });

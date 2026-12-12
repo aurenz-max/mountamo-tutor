@@ -702,6 +702,40 @@ async def record_attempt_note(request: AttemptNoteIn, user_context: dict = Depen
         return {'stored': False, 'reason': 'internal_error'}
 
 
+class NamedMisconceptionEventIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    # Id from the frontend registry. Opaque here: stored and matched, never interpreted.
+    misconception_id: str = Field(..., min_length=1, max_length=80, pattern=r"^[a-z0-9.-]+$")
+    # 'shown': the learner made the move that idea produces. 'passed': a first-try pass on a problem built to test it.
+    event: Literal["shown", "passed"]
+    # Which content and problem gave the evidence. Opaque; two passes must come from different sources.
+    source: str = Field(..., min_length=1, max_length=160)
+    primitive_type: str = Field(..., min_length=1, max_length=120, pattern=r"^[a-z0-9-]+$")
+    misconception_text: Optional[str] = Field(default=None, max_length=600)
+    subskill_id: Optional[str] = None
+
+
+@router.post("/misconceptions/named")
+async def record_named_misconception_event(
+    request: NamedMisconceptionEventIn,
+    user_context: dict = Depends(get_user_context),
+):
+    """Evidence about one named misconception from content built to test it. Fail-soft like the other writes."""
+    firestore = get_firestore_service()
+    student_id = user_context.get("student_id")
+    if firestore is None or student_id is None:
+        return {"stored": False, "reason": "unavailable"}
+    try:
+        return await firestore.record_named_misconception_event(
+            student_id=int(student_id), misconception_id=request.misconception_id, event=request.event,
+            source=request.source, primitive_type=request.primitive_type,
+            misconception_text=request.misconception_text, subskill_id=request.subskill_id,
+            firebase_uid=user_context.get("firebase_uid"))
+    except Exception as e:
+        logger.error(f"[MISCONCEPTION] Named event failed for student {student_id}, id {request.misconception_id}: {e}")
+        return {"stored": False, "reason": "internal_error"}
+
+
 class MisconceptionIn(BaseModel):
     model_config = {"extra": "forbid"}
     grade: Optional[str] = None

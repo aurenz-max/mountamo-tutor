@@ -1,4 +1,5 @@
 import { practiceCandidates, findCanvas, isPreschoolCanvas, isPreschoolLesson, PRESCHOOL_LESSON, type CanvasOffer } from '../core/agent-canvas/canvasCandidates';
+import { MISCONCEPTIONS } from '../misconceptions/registry';
 import { Type, Schema, ThinkingLevel } from "@google/genai";
 
 import {
@@ -336,6 +337,12 @@ export const CANVAS_ENTRY_PREFIX = 'canvas:';
  * `preschool`: a preschool lesson is made of several canvases (USER 2026-12-10), so a PK canvas is offered for any phase
  * and more than one per objective. A K canvas offered to it (no PK one matched) keeps the Apply text.
  */
+/** A canvas built for a wrong idea on this learner's record says so, in the registry's words. A fact about the offer. */
+const targetedLine = (o: CanvasOffer): string => {
+  const ideas = (o.targets ?? []).map(id => MISCONCEPTIONS.get(id)?.idea).filter(Boolean);
+  return ideas.length ? ` Built to find and fix a wrong idea this learner has shown: ${ideas.map(i => `"${i}"`).join(' and ')}` : '';
+};
+
 export const withCanvasOffers = (
   catalog: typeof UNIVERSAL_CATALOG,
   offers: readonly CanvasOffer[],
@@ -353,7 +360,7 @@ export const withCanvasOffers = (
       ...host,
       ...(run ? { affordances: { ...host.affordances, reader: 'none', role: ['introduce', 'visualize', 'apply'] } } : {}),
       id: `${CANVAS_ENTRY_PREFIX}${o.entry.id}`,
-      description: `Hands-on canvas "${o.entry.title}" (${run ? 'Introduce, Visualize or Apply' : 'Apply'}; the learner will ${o.entry.action.join(' and ')}; models ${o.entry.mechanism}): ${o.entry.summary} The learner operates it through ${o.entry.problems} problems that get harder and remove support; each was played to its goal and through a wrong attempt in a browser before it shipped.${matched.length ? ` Matched to objective ${matched.join(' and ')}.` : o.topicOnly ? ` Shares the lesson's topic; its skill is its own.` : ''}`,
+      description: `Hands-on canvas "${o.entry.title}" (${run ? 'Introduce, Visualize or Apply' : 'Apply'}; the learner will ${o.entry.action.join(' and ')}; models ${o.entry.mechanism}): ${o.entry.summary} The learner operates it through ${o.entry.problems} problems that get harder and remove support; each was played to its goal and through a wrong attempt in a browser before it shipped.${matched.length ? ` Matched to objective ${matched.join(' and ')}.` : o.topicOnly ? ` Shares the lesson's topic; its skill is its own.` : ''}${targetedLine(o)}`,
       constraints: `Grades ${o.entry.grades.join(', ')}. ${run ? 'Any phase of the objective it practises, with other canvases before or after it; use it once in the lesson.' : 'The Apply step of the objective it practises, at most one canvas per objective.'} The manifest must NOT supply the canvas, its values or its goal.`,
       // Not a registered component id: `applyCanvasPicks` maps it back to 'agent-canvas' before anything else reads it.
     } as unknown as (typeof UNIVERSAL_CATALOG)[number];
@@ -469,7 +476,9 @@ export const generateExhibitManifestStreaming = async (
     let canvasOffers = promptOptions?.canvasOffers;
     if (canvasOffers === undefined) {
       callbacks?.onProgress?.('🧩 Matching hands-on canvases to objectives…');
-      canvasOffers = (await practiceCandidates({ topic, gradeLevel, objectives, studentId: promptOptions?.studentId, several: true })).canvases;
+      // The child's named misconceptions go with the objectives: a canvas built for one that is relevant here is offered.
+      const misconceptionIds = (studentContext?.activeMisconceptions ?? []).map(m => m.misconceptionId).filter((id): id is string => !!id);
+      canvasOffers = (await practiceCandidates({ topic, gradeLevel, objectives, studentId: promptOptions?.studentId, several: true, misconceptionIds })).canvases;
     }
     const preschool = isPreschoolLesson(gradeLevel, objectives);
     const { catalogContext, affordanceLegend } = buildCatalogContext(affordanceTags, withCanvasOffers(UNIVERSAL_CATALOG, canvasOffers, objectives, preschool));
