@@ -22,7 +22,6 @@ export const LITERACY_G2: MisconceptionScope = {
     'LA001-03-c': ['affix.letters-always-affix', 'decode.ed-own-beat'],
     'LA001-04-a': ['decode.irregular-sounded-out', 'decode.first-letter-is-enough'],
     'LA001-05-a': ['decode.first-letter-is-enough', 'decode.context-guess'],
-    'LA001-05-b': ['prosody.pause-at-line-end'],
     'LA001-05-c': ['read.sense-not-checked', 'decode.context-guess'],
 
     // Writing
@@ -42,7 +41,6 @@ export const LITERACY_G2: MisconceptionScope = {
     'LA003-02-a': ['question.why-as-what-happened', 'text.own-knowledge-as-answer'],
     'LA003-02-b': ['question.already-answered', 'question.telling-is-asking'],
     'LA003-03-a': ['sentence.fragment-is-enough'],
-    'LA003-03-b': ['retell.favorite-part'],
 
     // Grammar and punctuation
     'LA004-01-a': ['noun.collective-any-plural'],
