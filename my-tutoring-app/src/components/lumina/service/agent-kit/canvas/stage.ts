@@ -11,6 +11,7 @@
  */
 import { existsSync } from 'node:fs';
 import type { Browser, Page } from 'playwright-core';
+import { TEST_BROWSER_ARGS } from '../testBrowser.mjs';
 
 const CHROME_DEFAULT = 'C:/Users/xbox3/AppData/Local/ms-playwright/chromium-1169/chrome-win/chrome.exe';
 const SETTLE_MS = 250;
@@ -93,7 +94,7 @@ export class CanvasStage {
       // Resolved at run time, never bundled: playwright-core is a dev dependency.
       const pkg = 'playwright-core';
       const { chromium } = await import(/* webpackIgnore: true */ /* @vite-ignore */ pkg) as typeof import('playwright-core');
-      return chromium.launch({ args: ['--disable-audio-output', '--disable-audio-input', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'], executablePath: exe, headless: true });
+      return chromium.launch({ args: TEST_BROWSER_ARGS, executablePath: exe, headless: true });
     })();
     return this.browser;
   }
