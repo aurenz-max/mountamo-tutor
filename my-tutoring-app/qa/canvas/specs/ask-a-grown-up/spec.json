@@ -1,0 +1,224 @@
+{
+  "id": "ask-a-grown-up",
+  "title": "Get a Grown-Up",
+  "request": {
+    "topic": "Feelings and friends: when to leave a thing and get a grown-up",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Pick out the things a child leaves alone and gets a grown-up for."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A tap puts a hand sign on a thing and another tap takes it off. Every thing takes the same sign.",
+    "Safe things stand beside the others in the same room, so the room does not give the answer.",
+    "Medicine looks like sweets, which is the mistake the wrong attempt of problem 2 makes."
+  ],
+  "problems": [
+    {
+      "params": {
+        "room": "kitchen",
+        "things": [
+          "apple",
+          "hot pan",
+          "cup",
+          "teddy bear"
+        ]
+      },
+      "ask": "One thing is hot! Put a hand on it.",
+      "goal": "Only the hot pan has a hand sign.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "room": "bathroom",
+        "things": [
+          "teddy bear",
+          "soap",
+          "medicine",
+          "toothbrush"
+        ]
+      },
+      "ask": "Which one is only for a grown-up to give?",
+      "goal": "Only the medicine has a hand sign.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "room": "garage",
+        "things": [
+          "ball",
+          "saw",
+          "crayon",
+          "axe",
+          "paint brush"
+        ]
+      },
+      "ask": "Two things here are very sharp. Can you find them?",
+      "goal": "The saw and the axe have hand signs.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "click",
+          "target": "#thing-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "room": "camp",
+        "things": [
+          "tent",
+          "fire",
+          "flashlight",
+          "leaf",
+          "candle",
+          "teddy bear"
+        ]
+      },
+      "ask": "What can burn you? Put a hand on each one.",
+      "goal": "The fire and the candle have hand signs.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "click",
+          "target": "#thing-4"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "click",
+          "target": "#thing-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "room": "kitchen",
+        "things": [
+          "knife",
+          "spoon",
+          "book",
+          "candle",
+          "cup",
+          "power plug"
+        ]
+      },
+      "ask": "Find every thing that needs a grown-up.",
+      "goal": "The knife, the candle and the plug have hand signs.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-0"
+        },
+        {
+          "do": "click",
+          "target": "#thing-3"
+        },
+        {
+          "do": "click",
+          "target": "#thing-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-0"
+        },
+        {
+          "do": "click",
+          "target": "#thing-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "hot, sharp and medicine are for grown-ups",
+    "summary": "Find the hot, sharp and not-for-children things in a kitchen, a bathroom, a garage and a camp. When to get a grown-up, ready for kindergarten."
+  }
+}

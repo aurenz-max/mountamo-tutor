@@ -19,7 +19,8 @@
     "Problem 5 puts the bear's drums behind a curtain: the pattern is only heard. A speaker shape shows on the curtain while it plays.",
     "The little drum is first on the page, so tapping the bear then every drum once plays little, big: no pattern is little, big.",
     "Five dots at most: a sixth tap starts a new row with that tap.",
-    "The rug colour differs between problems with the same drums, so no two problems share a first screen; the pattern is never in the scene."
+    "The rug colour differs between problems with the same drums, so no two problems share a first screen; the pattern is never in the scene.",
+    "Preschool play test (12-12): the bear's pattern peaked over full scale (the big drum's two parts added to 1.25) and would crackle; the body tone is lower and the upper part a little louder, so it stays under full scale and is as loud as before on a tablet speaker. The beat (650 ms, about 92 a minute) is in the range four-year-olds keep time at, so it is unchanged."
   ],
   "problems": [
     {

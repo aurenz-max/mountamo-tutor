@@ -11,11 +11,13 @@ persisted at students/{id}/dailySessionPlans/{date}, and re-read on every
 visit so student progress survives navigation.
 """
 
-from fastapi import APIRouter, HTTPException, Query, Depends, BackgroundTasks
-from typing import Optional
-from datetime import datetime
+from fastapi import APIRouter, HTTPException, Path, Query, Depends, BackgroundTasks
+from pydantic import BaseModel
+from typing import Literal, Optional
+from datetime import date, datetime
 import logging
 
+from ...core.config import settings
 from ...core.middleware import get_user_context
 from ...services.planning_service import PlanningService
 from ...dependencies import get_planning_service
@@ -194,6 +196,55 @@ async def complete_session_block(
         raise
     except Exception as e:
         logger.error(f"Error completing block {block_id} for student {student_id}: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# ============================================================================
+# PLAY DAYS: preschool play days a child has opened and finished.
+# Progress through a list of lessons, not evidence: the canvases inside a day
+# submit their own results through the normal eval path.
+# ============================================================================
+
+class PlayDayEvent(BaseModel):
+    event: Literal["started", "finished"]
+    date: date  # the child's local calendar day
+
+
+def _check_play_access(user_context: dict, student_id: int) -> None:
+    if user_context["student_id"] != student_id and not getattr(settings, "ALLOW_ANY_STUDENT_ANALYTICS", False):
+        raise HTTPException(status_code=403, detail=f"Access denied to student {student_id}")
+
+
+@router.get("/play-days/{student_id}")
+async def get_play_days(
+    student_id: int,
+    user_context: dict = Depends(get_user_context),
+    service: PlanningService = Depends(get_planning_service),
+):
+    """{days: {day_id: {started_on?, finished_on?}}}"""
+    _check_play_access(user_context, student_id)
+    try:
+        return {"student_id": student_id, "days": await service.firestore.get_play_days(student_id)}
+    except Exception as e:
+        logger.error(f"Error reading play days for student {student_id}: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/play-days/{student_id}/{day_id}")
+async def record_play_day(
+    student_id: int,
+    body: PlayDayEvent,
+    day_id: str = Path(..., pattern=r"^play-[a-z0-9-]{1,60}$"),
+    user_context: dict = Depends(get_user_context),
+    service: PlanningService = Depends(get_planning_service),
+):
+    """Record that a play day was opened or finished. Idempotent."""
+    _check_play_access(user_context, student_id)
+    try:
+        await service.firestore.record_play_day(student_id, day_id, body.event, body.date.isoformat())
+        return {"success": True}
+    except Exception as e:
+        logger.error(f"Error saving play day {day_id} for student {student_id}: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 

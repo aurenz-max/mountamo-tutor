@@ -11,7 +11,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { appendVote, isPilotStudent } from '@/components/lumina/service/core/agent-canvas/pilotVotes';
+import { appendVote, heldCanvasIds, isPilotStudent } from '@/components/lumina/service/core/agent-canvas/pilotVotes';
 import { findCanvas } from '@/components/lumina/service/core/agent-canvas/canvasCandidates';
 
 export const runtime = 'nodejs';
@@ -28,6 +28,11 @@ function promote(id: string): Promise<{ ok: boolean; log: string }> {
         done({ ok: !error && /PROMOTED:/.test(stdout), log });
       });
   });
+}
+
+/** The canvases voted down and not yet fixed, for a play day, whose canvases are fixed by hand and not retrieved. */
+export async function GET() {
+  return NextResponse.json({ held: Array.from(heldCanvasIds()) });
 }
 
 export async function POST(request: NextRequest) {

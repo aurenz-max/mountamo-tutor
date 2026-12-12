@@ -10,7 +10,7 @@
    "sort"
   ],
   "mechanism": "same first sound as the key word",
-  "summary": "Beginning sounds: the child hears picture names and sorts into a basket the pictures whose names start with the same sound as the key word (sun, sock, seal), leaving out pictures that only go with it in meaning or rhyme with it."
+  "summary": "Beginning sounds: the child hears picture names and sorts into a basket the pictures whose names start with the same sound as the key word (sun, sock, snake), leaving out pictures that only go with it in meaning or rhyme with it."
  },
  "request": {
   "topic": "Beginning sounds: pictures that start like the key word",
@@ -104,13 +104,13 @@
       "emoji": "🧦"
      },
      {
-      "name": "seal",
-      "emoji": "🦭"
+      "name": "snake",
+      "emoji": "🐍"
      }
     ]
    },
    "ask": "Find the pictures that start like sun. Put them in the basket.",
-   "goal": "The basket holds the sock and the seal, and the dog stays on the rug.",
+   "goal": "The basket holds the sock and the snake, and the dog stays on the rug.",
    "proof": [
     {
      "do": "drag",
@@ -164,16 +164,16 @@
    "scene": {
     "pictureOnTheBasket": "sun",
     "inTheBasket": "nothing",
-    "onTheRug": "dog, sock, seal"
+    "onTheRug": "dog, sock, snake"
    },
    "proofScene": {
     "pictureOnTheBasket": "sun",
-    "inTheBasket": "sock, seal",
+    "inTheBasket": "sock, snake",
     "onTheRug": "dog"
    },
    "missScene": {
     "pictureOnTheBasket": "sun",
-    "inTheBasket": "dog, sock, seal",
+    "inTheBasket": "dog, sock, snake",
     "onTheRug": "nothing"
    }
   },

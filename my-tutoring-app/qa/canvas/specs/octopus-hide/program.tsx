@@ -1,0 +1,58 @@
+function Display({ params, lumina }) {
+  // Octopus hides (preschool, age 3): in, on and under. On the sea floor stand an open treasure chest and a rock like a
+  // table. The child drags the octopus in the chest, on the rock or under it. It turns the colour of the place where it
+  // lands and peeps out, the same for every place, and it can be moved again.
+  // params.want: 'in' | 'on' | 'under'. params.start: 'sand' | 'in' | 'on' | 'under'. params.crab: true when a crab that
+  // can be moved too stands by; it must stay where it is.
+  const W = 680, H = 460;
+  const AT = { in: { x: 166, y: 236 }, on: { x: 500, y: 118 }, under: { x: 500, y: 288 }, sand: { x: 316, y: 388 } }, CRAB = { x: 96, y: 402 };
+  const HUE = { in: ['#fbbf24', '#b45309'], on: ['#a3b18a', '#4d5d3a'], under: ['#818cf8', '#3730a3'], sand: ['#f472b6', '#9d174d'] };
+  const [at, setAt] = useState(AT[params.start] ? params.start : 'sand');
+  const [crab, setCrab] = useState('home');
+  const [drag, setDrag] = useState(null);
+  const svgRef = useRef(null);
+  const SAY = { in: 'in the chest', on: 'on the rock', under: 'under the rock', sand: 'out on the sand', home: 'where it was' };
+
+  useEffect(() => { lumina.goal(at === params.want && crab === 'home'); lumina.scene({ octopus: SAY[at], ...(params.crab ? { crab: SAY[crab] } : {}) }); }, [at, crab]);
+
+  const point = e => svgPoint(svgRef.current, e);
+  const grab = (who, e) => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ who, id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };
+  const move = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };
+  const up = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const p = point(e), who = drag.who; setDrag(null);
+    if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return;
+    const to = p.x < 300 && p.y < 340 ? 'in' : p.x > 360 && p.y < 196 ? 'on' : p.x > 360 && p.y < 344 ? 'under' : who === 'crab' ? 'home' : 'sand';
+    if (who === 'crab') { setCrab(to); if (to === at) setAt('sand'); } else { setAt(to); if (to === crab) setCrab('home'); }
+  };
+  const held = who => !!drag && drag.who === who;
+
+  const octopus = () => {
+    const p = held('octopus') ? drag : AT[at], [c, d] = HUE[held('octopus') ? 'sand' : at];
+    return <g id="octopus" onPointerDown={e => grab('octopus', e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held('octopus') ? 'none' : 'transform .35s ease-out' }}>
+      <rect x="-54" y="-54" width="108" height="108" fill="transparent" />{[-38, -22, -7, 8, 23, 38].map((x, i) => <path key={x} d={`M ${x * 0.7} 12 Q ${x * 1.1} 34 ${x * 1.15 + (i < 3 ? -9 : 9)} 44`} fill="none" stroke={d} strokeWidth="15" strokeLinecap="round" />)}{[-38, -22, -7, 8, 23, 38].map((x, i) => <path key={x} d={`M ${x * 0.7} 12 Q ${x * 1.1} 34 ${x * 1.15 + (i < 3 ? -9 : 9)} 44`} fill="none" stroke={c} strokeWidth="10" strokeLinecap="round" style={{ transition: 'stroke .4s' }} />)}
+      <path d="M -38 12 Q -46 -50 0 -52 Q 46 -50 38 12 Q 20 24 0 22 Q -20 24 -38 12 Z" fill={c} stroke={d} strokeWidth="3" style={{ transition: 'fill .4s' }} /><ellipse cx="-14" cy="-38" rx="12" ry="6" fill="#fff" opacity="0.4" transform="rotate(-18 -14 -38)" />{[-15, 15].map(x => <g key={x}><circle cx={x} cy="-14" r="11" fill="#fff" stroke={d} strokeWidth="2" /><circle cx={x} cy="-13" r="5.5" fill="#1c1917" /><circle cx={x + 2} cy="-16" r="2" fill="#fff" /></g>)}<path d="M -9 5 Q 0 12 9 5" fill="none" stroke="#1c1917" strokeWidth="3" strokeLinecap="round" /></g>;
+  };
+  const crabby = () => { const p = held('crab') ? drag : crab === 'home' ? CRAB : AT[crab]; return <g id="crab" onPointerDown={e => grab('crab', e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held('crab') ? 'none' : 'transform .35s ease-out' }}><rect x="-46" y="-44" width="92" height="88" fill="transparent" /><text textAnchor="middle" dominantBaseline="central" fontSize="82">🦀</text></g>; };
+  const inChest = [at === 'in' && !held('octopus') && 'octopus', crab === 'in' && !held('crab') && 'crab'].filter(Boolean);
+
+  return (
+    <Panel>
+      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <defs><linearGradient id="ohSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#56c5e8" /><stop offset="1" stopColor="#15689c" /></linearGradient><linearGradient id="ohRock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a8b39a" /><stop offset="1" stopColor="#65705c" /></linearGradient><linearGradient id="ohWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b9733a" /><stop offset="1" stopColor="#7a4319" /></linearGradient></defs>
+        <g style={{ pointerEvents: 'none' }}>
+          <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="url(#ohSea)" />{[[60, 0, 150], [230, 0, 330], [420, 0, 560]].map(([a, , b]) => <path key={a} d={`M ${a} 0 H ${a + 60} L ${b + 60} 350 H ${b - 30} Z`} fill="#fff" opacity="0.09" />)}
+          <path d={`M 0 346 Q 170 326 340 344 T ${W} 340 V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#ecd6a0" />{[[334, 70], [350, 44], [326, 24], [36, 130], [50, 100], [640, 60]].map(([x, y], i) => <circle key={x + ',' + y} cx={x} cy={y} r={6 + (i % 3) * 3} fill="none" stroke="#e0f7ff" strokeWidth="3" />)}{[[334, 346], [652, 350], [30, 346]].map(([x, y]) => <path key={x} d={`M ${x} ${y} q -20 -40 2 -78 q 22 36 -2 78 M ${x + 20} ${y} q -10 -28 7 -54 q 14 28 -7 54`} fill="#2f9e6e" stroke="#14532d" strokeWidth="2" />)}
+          {/* the rock: two legs and a flat top, dark underneath */}
+          <path d="M 408 206 H 594 V 344 H 408 Z" fill="#123a5c" /><path d="M 376 186 Q 372 160 406 160 Q 500 148 596 160 Q 628 162 626 188 Q 624 208 604 210 L 624 346 H 572 L 566 226 Q 566 212 552 212 H 450 Q 436 212 436 226 L 428 346 H 376 L 398 210 Q 378 208 376 186 Z" fill="url(#ohRock)" stroke="#3f4a38" strokeWidth="4" strokeLinejoin="round" /><path d="M 396 176 Q 500 162 604 176" fill="none" stroke="#d3dcc6" strokeWidth="7" strokeLinecap="round" opacity="0.8" />
+          {/* the chest, lid open behind */}
+          <ellipse cx="166" cy="350" rx="122" ry="12" fill="#000" opacity="0.2" /><path d="M 62 226 L 74 146 Q 166 112 258 146 L 270 226 Z" fill="url(#ohWood)" stroke="#4a260c" strokeWidth="4" strokeLinejoin="round" /><path d="M 78 222 L 88 158 Q 166 130 244 158 L 254 222 Z" fill="#4a260c" /><path d="M 62 226 H 270 V 262 H 62 Z" fill="#2c1505" />
+        </g>
+        {inChest.includes('octopus') && octopus()}{inChest.includes('crab') && crabby()}
+        <g style={{ pointerEvents: 'none' }}><path d="M 56 258 H 276 L 266 350 H 66 Z" fill="url(#ohWood)" stroke="#4a260c" strokeWidth="4" strokeLinejoin="round" />{[100, 232].map(x => <path key={x} d={`M ${x - 8} 258 H ${x + 8} V 350 H ${x - 8} Z`} fill="#fbbf24" stroke="#92400e" strokeWidth="2" />)}<rect x="148" y="250" width="36" height="38" rx="6" fill="#fbbf24" stroke="#92400e" strokeWidth="3" /><circle cx="166" cy="266" r="5" fill="#4a260c" /><path d="M 166 266 v 12" stroke="#4a260c" strokeWidth="4" /></g>
+        {['in', 'on', 'under'].map(k => <rect key={k} id={'place-' + k} x={AT[k].x - 8} y={AT[k].y - 8} width="16" height="16" fill="#fff" fillOpacity="0.001" style={{ pointerEvents: 'none' }} />)}
+        {params.crab && !inChest.includes('crab') && !held('crab') && crabby()}{!inChest.includes('octopus') && !held('octopus') && octopus()}{held('crab') && crabby()}{held('octopus') && octopus()}
+      </svg>
+    </Panel>
+  );
+}

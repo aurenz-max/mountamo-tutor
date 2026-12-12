@@ -1,0 +1,182 @@
+{
+  "id": "bear-board",
+  "title": "Bear's Stepping Stones",
+  "request": {
+    "topic": "Number: move as many as the dice says",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Read the dots on a dice and move that many spaces, counting hops and not the space you start on."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A tap on any stone works, and so does tapping the next stone again and again: the goal is the stone Bear ends on.",
+    "Bear hops one stone at a time, so the hops can be counted aloud.",
+    "A flag marks the stone Bear began on. Counting that stone as one is the usual wrong idea and ends one stone short.",
+    "The last stone is never the answer, so tapping every stone in turn does not finish a problem."
+  ],
+  "problems": [
+    {
+      "params": {
+        "dice": [
+          2
+        ],
+        "start": 0
+      },
+      "ask": "Hop Bear as many stones as the dice shows.",
+      "goal": "Bear is two stones past the flag.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#stone-2"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#stone-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ]
+    },
+    {
+      "params": {
+        "dice": [
+          3
+        ],
+        "start": 0
+      },
+      "ask": "Now the dice shows more! Hop Bear that many.",
+      "goal": "Bear is three stones past the flag.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#stone-3"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#stone-2"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ]
+    },
+    {
+      "params": {
+        "dice": [
+          4
+        ],
+        "start": 2
+      },
+      "ask": "Bear starts here this time. Hop what the dice shows.",
+      "goal": "Bear is four stones past the flag, which is not on the first stone.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#stone-6"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#stone-3"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ]
+    },
+    {
+      "params": {
+        "dice": [
+          5
+        ],
+        "start": 0
+      },
+      "ask": "A big one! Count the dots, then hop Bear.",
+      "goal": "Bear is five stones past the flag.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#stone-5"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#stone-4"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ]
+    },
+    {
+      "params": {
+        "dice": [
+          2,
+          1
+        ],
+        "start": 1
+      },
+      "ask": "Two dice! Hop for both of them.",
+      "goal": "Bear is three stones past the flag: two and one more.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#stone-4"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#stone-3"
+        },
+        {
+          "do": "wait",
+          "ms": 1900
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "a count of hops, not of stones",
+    "summary": "Read the dots on a dice and hop Bear that many stepping stones, from any stone, then with two dice. Counting moves to five, ready for kindergarten."
+  }
+}
