@@ -8,6 +8,7 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import * as vite from 'vite';
+import { TEST_BROWSER_ARGS } from '../src/components/lumina/service/agent-kit/testBrowser.mjs';
 
 if (!process.env.GEMINI_API_KEY) {
   const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
@@ -224,7 +225,7 @@ const root = process.cwd();
 const server = await vite.createServer({ root, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } } });
 const require = createRequire(import.meta.url);
 const { chromium } = require(PW);
-const browser = await chromium.launch({ args: ['--disable-audio-output', '--disable-audio-input', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'], executablePath: CHROME, headless: true });
+const browser = await chromium.launch({ args: TEST_BROWSER_ARGS, executablePath: CHROME, headless: true });
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
   const { ai } = await loader.import('/src/components/lumina/service/geminiClient.ts');
