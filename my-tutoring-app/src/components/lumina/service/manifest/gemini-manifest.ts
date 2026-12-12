@@ -329,6 +329,24 @@ export interface ManifestPromptOptions {
   planOffers?: PlanOffer[];
 }
 
+/** True for a toddler or preschool lesson: its band says so, or every objective carries a pre-K grade. */
+export const isPreschoolLesson = (gradeLevel?: string | null, objectiveGrades: ReadonlyArray<string | undefined> = []): boolean => {
+  if (['toddler', 'preschool'].includes((gradeLevel ?? '').trim().toLowerCase())) return true;
+  const grades = objectiveGrades.map(g => (g ?? '').trim().toUpperCase()).filter(Boolean);
+  return grades.length > 0 && grades.every(g => g === 'PK' || g.startsWith('PRE') || g === 'TODDLER');
+};
+
+/**
+ * The catalog a lesson at this level may choose from. A toddler or preschool lesson loses every `scene3d` primitive
+ * (orbit, pan or steer a 3D camera): a 3-5 year old cannot operate one, and a topic match (the construction-site
+ * diorama for "Excavators and dump trucks") otherwise pulls it in after the pre-K canvases.
+ */
+export const catalogForGradeLevel = <T extends { scene3d?: true }>(
+  catalog: readonly T[],
+  gradeLevel?: string | null,
+  objectiveGrades?: ReadonlyArray<string | undefined>,
+): T[] => (isPreschoolLesson(gradeLevel, objectiveGrades) ? catalog.filter(c => !c.scene3d) : [...catalog]);
+
 /** The catalog id the curator sees for one canvas. The manifest's pick is mapped back by `applyCanvasPicks`. */
 export const CANVAS_ENTRY_PREFIX = 'canvas:';
 
@@ -483,7 +501,9 @@ export const generateExhibitManifestStreaming = async (
       canvasOffers = found.canvases;
       planOffers = promptOptions?.planOffers ?? found.plans;
     }
-    const { catalogContext, affordanceLegend } = buildCatalogContext(affordanceTags, withCanvasOffers(UNIVERSAL_CATALOG, canvasOffers, objectives, planOffers));
+    const objectiveGrades = (objectives ?? []).map(o => o.grade);
+    const lessonCatalog = catalogForGradeLevel(UNIVERSAL_CATALOG, gradeLevel, objectiveGrades);
+    const { catalogContext, affordanceLegend } = buildCatalogContext(affordanceTags, withCanvasOffers(lessonCatalog, canvasOffers, objectives, planOffers));
 
     // Within-block ordering rule: the Introduce / Visualize / Apply phase ladder.
     //
@@ -522,6 +542,11 @@ ${objectives.map((obj, i) => `${i + 1}. ${obj.text} [${obj.verb}]${obj.grade ? `
         if (run.error) console.warn(`[manifest] specialist suggestions skipped: ${run.error}`);
         specialistSuggestions = run.perObjective;
       }
+    }
+    // A suggestion names only what this lesson's catalog still holds (no 3D scene for pre-K).
+    if (specialistSuggestions?.length && lessonCatalog.length < UNIVERSAL_CATALOG.length) {
+      const shown = new Set<string>(lessonCatalog.map(c => c.id));
+      specialistSuggestions = specialistSuggestions.map(s => ({ ...s, candidates: s.candidates.filter(c => shown.has(c.id)) }));
     }
     const suggestionsBlock = buildSpecialistSuggestionsBlock(objectives, specialistSuggestions);
 
