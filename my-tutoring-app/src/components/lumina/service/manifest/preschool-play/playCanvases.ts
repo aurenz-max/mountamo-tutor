@@ -41,6 +41,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Draw with a finger on a chalkboard: rain falling down, a road across, a round ball, a ribbon that crosses, a square window. The pre-writing strokes for a four-year-old." },
   "fence-the-lambs": { title: "Fence the Lambs", subject: "MATHEMATICS", strand: "Hands and lines", tier: "ready-for-k",
     skill: "Draw a fence with a finger around the lambs, leaving out a cow, a pig, a goat and a duck that gets in the way. Closed lines and careful drawing, ready for kindergarten." },
+  "fence-the-sheep": { title: "Fence the Sheep", subject: "MATHEMATICS", strand: "Hands and lines", tier: "age-4",
+    skill: "Draw a fence round the sheep with your finger and keep the wolf out. Inside and outside, for age 4." },
   // Listening and doing
   "wake-the-puppy": { title: "Wake the Puppy", subject: "LANGUAGE_ARTS", strand: "Listening and doing", tier: "age-3",
     skill: "Tap to wake the puppy, the kitty, or the puppy on the red cushion. Listening and first taps, for age 3." },
@@ -62,6 +64,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Load a truck with the big red box, the small boxes, the striped blue box and every box that is not yellow. Listening to describing words, ready for kindergarten." },
   "sandwich-shop": { title: "Sandwich Shop", subject: "LANGUAGE_ARTS", strand: "Listening and doing", tier: "ready-for-k",
     skill: "Build sandwiches from an order heard once, two to four things from the bottom up, and the last one with the word before. Listening and following steps, ready for kindergarten." },
+  "up-and-down": { title: "Up and Down", subject: "LANGUAGE_ARTS", strand: "Listening and doing", tier: "age-3",
+    skill: "Drive the lift up to the bed, down to the kitchen and to the bath in the middle. Up, down, top and bottom, for age 3." },
   // Words
   "copy-kitty": { title: "Copy Kitty", subject: "LANGUAGE_ARTS", strand: "Words", tier: "age-4",
     skill: "Watch Kitty do a move, then say the action word or tap its picture so Puppy does it, ending with two moves in order. Naming action words for a four-year-old." },
@@ -98,6 +102,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "See a melted snowman, a broken window, muddy paw prints, a bitten leaf and a popped balloon, and find what did it. Why things happen, ready for kindergarten." },
   "just-right": { title: "Just Right", subject: "LANGUAGE_ARTS", strand: "Stories", tier: "age-3",
     skill: "Try three hats, three soups and three baths to find the one that is just right. The Goldilocks idea, for age 3." },
+  "what-could-help": { title: "What Could Help?", subject: "LANGUAGE_ARTS", strand: "Stories", tier: "age-4",
+    skill: "Help a cat down from a tree, a dog over a river and a bear out of the rain. Problems and solutions, for age 4." },
   // Sounds
   "soft-voice-big-voice": { title: "Soft Voice, Big Voice", subject: "LANGUAGE_ARTS", strand: "Sounds", tier: "age-3",
     skill: "Use a soft voice to call a shy bunny out and a big loud voice to wake a sleeping lion, then call softly without waking the lion. Choosing voice volume for a three-year-old." },
@@ -140,6 +146,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Make a T, a P, an F and an R from wooden lines and curves. How letters are built, for age 4." },
   "mend-the-letter": { title: "Mend the Letter", subject: "LANGUAGE_ARTS", strand: "Letters", tier: "ready-for-k",
     skill: "Put the missing line or curve back on L, T, H, D and P, first with a card to look at and then from memory. How letters are made, ready for kindergarten." },
+  "is-it-writing": { title: "Is It Writing?", subject: "LANGUAGE_ARTS", strand: "Letters", tier: "age-4",
+    skill: "Find the card with a word, with letters and with numbers among pictures and scribbles. What writing looks like, for age 4." },
   // Number
   "give-the-same": { title: "Give the Same", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
     skill: "Give Bunny as many cookies, strawberries and cupcakes as Bear has. Making an equal group, for age 4." },
@@ -280,6 +288,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "See a present, a dropped ice cream, thunder and a taken truck, and give Bear the face that goes with each. Why someone feels that way, ready for kindergarten." },
   "the-right-present": { title: "The Right Present", subject: "SOCIAL_STUDIES", strand: "Feelings and friends", tier: "age-4",
     skill: "Look at a friend's shelf and choose the birthday present that friend would love. Thinking about somebody else, for age 4." },
+  "who-is-alone": { title: "Who Is Alone?", subject: "SOCIAL_STUDIES", strand: "Feelings and friends", tier: "age-3",
+    skill: "See which friend has nobody to play with and bring them the ball. Noticing others, for age 3." },
   // Memory and attention
   "bunny-maze": { title: "Bunny Maze", subject: "MATHEMATICS", strand: "Memory and attention", tier: "age-4",
     skill: "Lead a bunny through hedges to a carrot, past ways that end and round a sleeping fox. Planning a path, for age 4." },
@@ -318,4 +328,6 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Hear a bird sing two or three high and low notes and play them back on big and small bells. High and low sounds, ready for kindergarten." },
   "butterfly-wings": { title: "Butterfly Wings", subject: "MATHEMATICS", strand: "Colour, music and making", tier: "ready-for-k",
     skill: "Paint the spots on one butterfly wing so it matches the other side, near the body and far from it. Matching halves and colours, ready for kindergarten." },
+  "hide-by-color": { title: "Hide and Seek Colours", subject: "SCIENCE", strand: "Colour, music and making", tier: "age-3",
+    skill: "Hide a green frog, an orange cat and a blue bunny where nobody will see them. Matching colours, for age 3." },
 };
