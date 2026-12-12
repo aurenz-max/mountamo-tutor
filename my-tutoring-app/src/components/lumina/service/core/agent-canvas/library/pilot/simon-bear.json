@@ -1,0 +1,487 @@
+{
+ "id": "simon-bear",
+ "title": "Simon Bear",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "act on a signal and hold back without it",
+  "summary": "Play the drum, bell or horn Bear asks for when his hat is on, and keep still when it is off. Listening and self-control for a four-year-old."
+ },
+ "request": {
+  "topic": "Listening: do it only when Bear says",
+  "grade": "preschool (age 4)",
+  "objective": "Do what is said, and hold still when it is not meant."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Simon Bear (preschool, age 4): do what is said, and only then. Bear leads a band. He thinks of a drum, a bell or a horn.\n  // When his hat is on, the child plays that thing. When his hat is off, the child keeps still and Bear goes on by himself.\n  // Every instrument sounds whenever it is touched, and the game moves on alike after a right or a wrong touch. A turn\n  // with the hat on waits for the child, so nothing has to be fast.\n  // params.turns: [{ play: 'drum' | 'bell' | 'horn', hat: true | false }], the first with the hat on. params.band: 2-3 of the same names.\n  const W = 680, H = 450, STILL = 3600;\n  const PIC = { drum: '🥁', bell: '🔔', horn: '🎺' };\n  const turns = Array.isArray(params.turns) && params.turns.length ? params.turns : [{ play: 'drum', hat: true }, { play: 'bell', hat: false }, { play: 'drum', hat: true }];\n  const band = (Array.isArray(params.band) && params.band.length ? params.band : ['drum', 'bell']).slice(0, 3);\n  const [turn, setTurn] = useState(0);\n  const [pause, setPause] = useState(false); // Bear drops his thought for a moment between turns\n  const [slips, setSlips] = useState(0);\n  const [hit, setHit] = useState(null);\n  const timers = useRef([]), audio = useRef(null);\n  const over = turn >= turns.length, now = over ? null : turns[turn];\n  const later = (f, ms) => { timers.current.push(setTimeout(f, ms)); };\n  useEffect(() => () => timers.current.forEach(clearTimeout), []);\n\n  const next = () => { setPause(true); later(() => { setPause(false); setTurn(t => t + 1); }, 800); };\n  useEffect(() => {\n    if (over || pause) return undefined;\n    if (turn > 0) lumina.say(now.hat ? `Bear says ${now.play}` : now.play);\n    if (now.hat) return undefined;\n    const t = setTimeout(next, STILL);\n    return () => clearTimeout(t);\n  }, [turn, pause]);\n  useEffect(() => {\n    lumina.goal(over && slips === 0);\n    lumina.scene({ turn: over ? 'the song is over' : `${turn + 1} of ${turns.length}`, bearsHat: over ? 'off, he bows' : now.hat ? 'on' : 'off', bearThinksOf: over || pause ? 'nothing' : now.play, instruments: band });\n  }, [turn, pause, slips]);\n\n  const sound = what => {\n    try {\n      const Ctx = window.AudioContext || window.webkitAudioContext;\n      if (!audio.current) audio.current = new Ctx();\n      const ctx = audio.current, t = ctx.currentTime;\n      if (ctx.state === 'suspended') ctx.resume();\n      const osc = ctx.createOscillator(), gain = ctx.createGain(), long = what === 'drum' ? 0.22 : what === 'bell' ? 0.8 : 0.45;\n      osc.type = what === 'horn' ? 'sawtooth' : 'sine';\n      osc.frequency.setValueAtTime(what === 'drum' ? 170 : what === 'bell' ? 1180 : 392, t);\n      if (what === 'drum') osc.frequency.exponentialRampToValueAtTime(60, t + 0.2);\n      gain.gain.setValueAtTime(what === 'horn' ? 0.12 : 0.4, t); gain.gain.exponentialRampToValueAtTime(0.0001, t + long);\n      osc.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t + long + 0.02);\n    } catch (e) { /* no sound device: the instrument still jumps */ }\n  };\n  const touch = what => {\n    sound(what); setHit(h => ({ what, n: (h ? h.n : 0) + 1 }));\n    if (over || pause) return; // between turns a touch only makes its sound\n    if (!now.hat || now.play !== what) { if (!slips) lumina.event('wrong-try', now.hat ? `played the ${what} when Bear asked for the ${now.play}` : `played the ${what} while Bear's hat was off`); setSlips(s => s + 1); }\n    next();\n  };\n\n  const hatOn = !over && now.hat, X = i => W / 2 + (i - (band.length - 1) / 2) * 190, fur = '#b7791f', line = '#713f12';\n  return (\n    <Panel>\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <radialGradient id=\"siBall\" cx=\"0.38\" cy=\"0.28\" r=\"0.85\"><stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0.35\" /><stop offset=\"0.55\" stopColor=\"#fff\" stopOpacity=\"0\" /><stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.26\" /></radialGradient>\n          <linearGradient id=\"siWall\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#312e81\" /><stop offset=\"1\" stopColor=\"#6366f1\" /></linearGradient>\n          <linearGradient id=\"siWood\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#e0b07a\" /><stop offset=\"1\" stopColor=\"#a86a2c\" /></linearGradient>\n          <linearGradient id=\"siCloth\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stopColor=\"#9f1239\" /><stop offset=\"0.5\" stopColor=\"#e11d48\" /><stop offset=\"1\" stopColor=\"#9f1239\" /></linearGradient>\n          <style>{`.siHit{animation:siHit .35s ease-out}@keyframes siHit{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(-5deg)}100%{transform:scale(1)}}`}</style>\n        </defs>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" /><rect width={W} height={H} rx=\"14\" fill=\"url(#siWall)\" />\n          <path d=\"M 180 270 L 270 0 H 410 L 500 270 Z\" fill=\"#fef9c3\" opacity=\"0.16\" />\n          {[0, 1, 2].map(i => <g key={i}><path d={`M ${i * 38} 0 H ${i * 38 + 38} Q ${i * 38 + 30} 150 ${i * 30 + 26} 282 H ${i * 30 - 2} Z`} fill=\"url(#siCloth)\" /><path d={`M ${W - i * 38} 0 H ${W - i * 38 - 38} Q ${W - i * 38 - 30} 150 ${W - i * 30 - 26} 282 H ${W - i * 30 + 2} Z`} fill=\"url(#siCloth)\" /></g>)}\n          <path d={`M 0 262 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill=\"url(#siWood)\" />{[300, 344, 392].map(y => <path key={y} d={`M 0 ${y} H ${W}`} stroke=\"#78350f\" strokeOpacity=\"0.3\" strokeWidth=\"2\" />)}\n          {/* one lamp for each turn; a lamp goes out as its turn ends */}\n          {turns.map((_, i) => <circle key={i} cx={W / 2 + (i - (turns.length - 1) / 2) * 34} cy=\"20\" r=\"9\" fill={i < turn ? '#475569' : '#fde68a'} stroke=\"#1e1b4b\" strokeWidth=\"2.5\" />)}\n          <ellipse cx=\"250\" cy=\"282\" rx=\"96\" ry=\"14\" fill=\"#000\" opacity=\"0.28\" />\n          <g id=\"bear\" transform=\"translate(250 20)\">\n            {[-1, 1].map(s => <g key={s}><circle cx={s * 42} cy=\"76\" r=\"19\" fill={fur} stroke={line} strokeWidth=\"3\" /><circle cx={s * 42} cy=\"76\" r=\"10\" fill=\"#e7c78f\" /><ellipse cx={s * 28} cy=\"252\" rx=\"27\" ry=\"15\" fill={fur} stroke={line} strokeWidth=\"3\" /></g>)}\n            <path d=\"M -50 248 Q -66 166 0 160 Q 66 166 50 248 Z\" fill=\"#1d4ed8\" stroke=\"#1e3a8a\" strokeWidth=\"3\" />{[186, 208, 230].map(y => <circle key={y} cy={y} r=\"4.5\" fill=\"#fde047\" />)}\n            <circle cy=\"114\" r=\"58\" fill={fur} stroke={line} strokeWidth=\"3\" /><circle cy=\"114\" r=\"58\" fill=\"url(#siBall)\" /><ellipse cy=\"134\" rx=\"30\" ry=\"21\" fill=\"#e7c78f\" />\n            {[-22, 22].map(x => <g key={x}><circle cx={x} cy=\"106\" r=\"7.5\" fill=\"#1c1917\" /><circle cx={x + 2.5} cy=\"103\" r=\"2.6\" fill=\"#fff\" /></g>)}<ellipse cy=\"124\" rx=\"9\" ry=\"6.5\" fill=\"#1c1917\" /><path d=\"M -12 138 Q 0 148 12 138\" fill=\"none\" stroke=\"#1c1917\" strokeWidth=\"4\" strokeLinecap=\"round\" />\n            <ellipse cx=\"-50\" cy=\"204\" rx=\"13\" ry=\"28\" fill=\"#1d4ed8\" stroke=\"#1e3a8a\" strokeWidth=\"3\" transform=\"rotate(20 -50 204)\" />\n            {/* the hat: on his head, or down in his paw */}\n            <g id=\"hat\" style={{ transform: hatOn ? 'translate(0px, 66px)' : 'translate(-92px, 240px) rotate(-14deg)', transition: 'transform .3s ease-out' }}><path d=\"M -30 0 L -35 -42 Q 0 -54 35 -42 L 30 0 Z\" fill=\"#dc2626\" stroke=\"#7f1d1d\" strokeWidth=\"3\" /><path d=\"M -32 -14 H 32\" stroke=\"#fde047\" strokeWidth=\"9\" /><path d=\"M -40 2 Q 0 -10 40 2 Q 0 16 -40 2 Z\" fill=\"#1e293b\" /><circle cy=\"-30\" r=\"7\" fill=\"#fde047\" /></g>\n          </g>\n          {!over && !pause && <g transform=\"translate(456 130)\"><circle cx=\"-102\" cy=\"20\" r=\"8\" fill=\"#fff\" /><circle cx=\"-82\" cy=\"8\" r=\"12\" fill=\"#fff\" /><path d=\"M -56 38 Q -82 6 -56 -24 Q -44 -70 4 -62 Q 56 -76 68 -28 Q 92 2 64 36 Q 46 68 4 56 Q -38 68 -56 38 Z\" fill=\"#fff\" stroke=\"#c7d2fe\" strokeWidth=\"3\" /><text x=\"6\" y=\"0\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"74\">{PIC[now.play]}</text></g>}\n        </g>\n        {band.map((b, i) => <g key={b} id={'play-' + b} onClick={() => touch(b)} style={{ cursor: 'pointer' }} transform={`translate(${X(i)} 366)`}>\n          <rect x=\"-76\" y=\"-66\" width=\"152\" height=\"136\" fill=\"transparent\" />\n          <g style={{ pointerEvents: 'none' }}><ellipse cy=\"58\" rx=\"72\" ry=\"15\" fill=\"#000\" opacity=\"0.25\" /><ellipse cy=\"50\" rx=\"72\" ry=\"17\" fill=\"#c7d2fe\" stroke=\"#4338ca\" strokeWidth=\"3\" /><g key={hit && hit.what === b ? hit.n : 0} className={hit && hit.what === b ? 'siHit' : ''}><text textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"96\">{PIC[b]}</text></g></g>\n        </g>)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "band": [
+     "drum",
+     "bell"
+    ],
+    "turns": [
+     {
+      "play": "drum",
+      "hat": true
+     },
+     {
+      "play": "bell",
+      "hat": false
+     },
+     {
+      "play": "bell",
+      "hat": true
+     }
+    ]
+   },
+   "ask": "Hat on? Play what Bear wants. Hat off? Keep still!",
+   "goal": "The song is over and the child played only when the hat was on.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#play-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "wait",
+     "ms": 4600
+    },
+    {
+     "do": "click",
+     "target": "#play-bell"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#play-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "click",
+     "target": "#play-bell"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "click",
+     "target": "#play-bell"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "scene": {
+    "turn": "1 of 3",
+    "bearsHat": "on",
+    "bearThinksOf": "drum",
+    "instruments": [
+     "drum",
+     "bell"
+    ]
+   },
+   "proofScene": {
+    "turn": "the song is over",
+    "bearsHat": "off, he bows",
+    "bearThinksOf": "nothing",
+    "instruments": [
+     "drum",
+     "bell"
+    ]
+   },
+   "missScene": {
+    "turn": "the song is over",
+    "bearsHat": "off, he bows",
+    "bearThinksOf": "nothing",
+    "instruments": [
+     "drum",
+     "bell"
+    ]
+   }
+  },
+  {
+   "params": {
+    "band": [
+     "bell",
+     "drum"
+    ],
+    "turns": [
+     {
+      "play": "bell",
+      "hat": true
+     },
+     {
+      "play": "bell",
+      "hat": false
+     },
+     {
+      "play": "drum",
+      "hat": false
+     },
+     {
+      "play": "drum",
+      "hat": true
+     }
+    ]
+   },
+   "ask": "Watch Bear's hat! Play only when it is on.",
+   "goal": "The song is over and the child kept still for both hat-off turns.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#play-bell"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "wait",
+     "ms": 4600
+    },
+    {
+     "do": "wait",
+     "ms": 4600
+    },
+    {
+     "do": "click",
+     "target": "#play-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#play-bell"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "click",
+     "target": "#play-bell"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "wait",
+     "ms": 4600
+    },
+    {
+     "do": "click",
+     "target": "#play-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "scene": {
+    "turn": "1 of 4",
+    "bearsHat": "on",
+    "bearThinksOf": "bell",
+    "instruments": [
+     "bell",
+     "drum"
+    ]
+   },
+   "proofScene": {
+    "turn": "the song is over",
+    "bearsHat": "off, he bows",
+    "bearThinksOf": "nothing",
+    "instruments": [
+     "bell",
+     "drum"
+    ]
+   },
+   "missScene": {
+    "turn": "the song is over",
+    "bearsHat": "off, he bows",
+    "bearThinksOf": "nothing",
+    "instruments": [
+     "bell",
+     "drum"
+    ]
+   }
+  },
+  {
+   "params": {
+    "band": [
+     "horn",
+     "drum",
+     "bell"
+    ],
+    "turns": [
+     {
+      "play": "drum",
+      "hat": true
+     },
+     {
+      "play": "horn",
+      "hat": true
+     },
+     {
+      "play": "bell",
+      "hat": false
+     },
+     {
+      "play": "bell",
+      "hat": true
+     }
+    ]
+   },
+   "ask": "Now there is a horn too. Watch the hat!",
+   "goal": "The song is over and every turn was right.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#play-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "click",
+     "target": "#play-horn"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "wait",
+     "ms": 4600
+    },
+    {
+     "do": "click",
+     "target": "#play-bell"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#play-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "click",
+     "target": "#play-bell"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "wait",
+     "ms": 4600
+    },
+    {
+     "do": "click",
+     "target": "#play-bell"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "scene": {
+    "turn": "1 of 4",
+    "bearsHat": "on",
+    "bearThinksOf": "drum",
+    "instruments": [
+     "horn",
+     "drum",
+     "bell"
+    ]
+   },
+   "proofScene": {
+    "turn": "the song is over",
+    "bearsHat": "off, he bows",
+    "bearThinksOf": "nothing",
+    "instruments": [
+     "horn",
+     "drum",
+     "bell"
+    ]
+   },
+   "missScene": {
+    "turn": "the song is over",
+    "bearsHat": "off, he bows",
+    "bearThinksOf": "nothing",
+    "instruments": [
+     "horn",
+     "drum",
+     "bell"
+    ]
+   }
+  },
+  {
+   "params": {
+    "band": [
+     "drum",
+     "horn",
+     "bell"
+    ],
+    "turns": [
+     {
+      "play": "horn",
+      "hat": true
+     },
+     {
+      "play": "horn",
+      "hat": false
+     },
+     {
+      "play": "drum",
+      "hat": true
+     },
+     {
+      "play": "drum",
+      "hat": false
+     },
+     {
+      "play": "bell",
+      "hat": true
+     }
+    ]
+   },
+   "ask": "A long song! Hat on, play. Hat off, keep still.",
+   "goal": "The long song is over and every turn was right.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#play-horn"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "wait",
+     "ms": 4600
+    },
+    {
+     "do": "click",
+     "target": "#play-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "wait",
+     "ms": 4600
+    },
+    {
+     "do": "click",
+     "target": "#play-bell"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#play-horn"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "click",
+     "target": "#play-horn"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "click",
+     "target": "#play-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    },
+    {
+     "do": "wait",
+     "ms": 4600
+    },
+    {
+     "do": "click",
+     "target": "#play-bell"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "scene": {
+    "turn": "1 of 5",
+    "bearsHat": "on",
+    "bearThinksOf": "horn",
+    "instruments": [
+     "drum",
+     "horn",
+     "bell"
+    ]
+   },
+   "proofScene": {
+    "turn": "the song is over",
+    "bearsHat": "off, he bows",
+    "bearThinksOf": "nothing",
+    "instruments": [
+     "drum",
+     "horn",
+     "bell"
+    ]
+   },
+   "missScene": {
+    "turn": "the song is over",
+    "bearsHat": "off, he bows",
+    "bearThinksOf": "nothing",
+    "instruments": [
+     "drum",
+     "horn",
+     "bell"
+    ]
+   }
+  }
+ ]
+}

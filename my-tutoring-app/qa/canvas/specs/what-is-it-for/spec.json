@@ -1,0 +1,166 @@
+{
+  "id": "what-is-it-for",
+  "title": "What Is It For?",
+  "request": {
+    "topic": "Words: what things are for",
+    "grade": "preschool (age 4)",
+    "objective": "Say what a thing is used for by taking it where it helps."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "The thing stays wherever it is put, the same way in every picture.",
+    "Each problem shows three real needs, so the use decides, not which picture looks interesting.",
+    "Problem 4 sets the rain beside the snow: a coat and an umbrella are both for bad weather."
+  ],
+  "problems": [
+    {
+      "params": {
+        "thing": "broom",
+        "places": [
+          "rain",
+          "crumbs",
+          "dark"
+        ]
+      },
+      "ask": "What is a broom for? Take it where it helps.",
+      "goal": "The broom is at the crumbs.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing",
+          "to": "#place-crumbs"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing",
+          "to": "#place-dark"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "torch",
+        "places": [
+          "dark",
+          "teeth",
+          "crumbs"
+        ]
+      },
+      "ask": "What is a flashlight for? Take it where it helps.",
+      "goal": "The flashlight is at the dark cave.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing",
+          "to": "#place-dark"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing",
+          "to": "#place-crumbs"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "brush",
+        "places": [
+          "snow",
+          "teeth",
+          "rain"
+        ]
+      },
+      "ask": "What do we use this brush for? Take it there.",
+      "goal": "The toothbrush is at the teeth.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing",
+          "to": "#place-teeth"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing",
+          "to": "#place-snow"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "coat",
+        "places": [
+          "rain",
+          "snow",
+          "crumbs"
+        ]
+      },
+      "ask": "Brr! What is this warm coat for? Take it there.",
+      "goal": "The coat is at the child in the snow.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing",
+          "to": "#place-snow"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing",
+          "to": "#place-crumbs"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a thing is known by its use",
+    "summary": "Take a broom, a flashlight, a toothbrush and a warm coat to the place where each one helps. What things are for, for a four-year-old."
+  }
+}

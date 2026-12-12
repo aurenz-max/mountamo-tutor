@@ -1,0 +1,182 @@
+{
+  "id": "who-has-more",
+  "title": "Who Has More?",
+  "request": {
+    "topic": "Number: which group has more",
+    "grade": "preschool (age 4)",
+    "objective": "Tell which of two groups has more, or that they are the same."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "The ribbon stays wherever it is put; the cushion in the middle is there on every problem, so it does not give away the last one.",
+    "Problem 3 sets two big blocks against three small ones: the bigger heap to look at is not more.",
+    "No numeral is shown and no count is asked for; a child may count or match."
+  ],
+  "problems": [
+    {
+      "params": {
+        "left": {
+          "n": 1,
+          "size": "small",
+          "colour": "#22c55e"
+        },
+        "right": {
+          "n": 4,
+          "size": "small",
+          "colour": "#22c55e"
+        }
+      },
+      "ask": "Give the ribbon to the teddy with more blocks.",
+      "goal": "The ribbon is on the teddy with four blocks.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ribbon",
+          "to": "#teddy-right"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ribbon",
+          "to": "#teddy-left"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "left": {
+          "n": 3,
+          "size": "small",
+          "colour": "#3b82f6"
+        },
+        "right": {
+          "n": 2,
+          "size": "small",
+          "colour": "#3b82f6"
+        }
+      },
+      "ask": "Now who has more blocks?",
+      "goal": "The ribbon is on the teddy with three blocks.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ribbon",
+          "to": "#teddy-left"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ribbon",
+          "to": "#teddy-right"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "left": {
+          "n": 3,
+          "size": "small",
+          "colour": "#a855f7"
+        },
+        "right": {
+          "n": 2,
+          "size": "big",
+          "colour": "#a855f7"
+        }
+      },
+      "ask": "Big blocks and small blocks. Who has more blocks?",
+      "goal": "The ribbon is on the teddy with three small blocks.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ribbon",
+          "to": "#teddy-left"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ribbon",
+          "to": "#teddy-right"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "left": {
+          "n": 4,
+          "size": "small",
+          "colour": "#ef4444"
+        },
+        "right": {
+          "n": 4,
+          "size": "small",
+          "colour": "#ef4444"
+        }
+      },
+      "ask": "Who has more? If they have the same, use the cushion.",
+      "goal": "The ribbon is on the cushion between them.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ribbon",
+          "to": "#middle"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ribbon",
+          "to": "#teddy-right"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "the group with more has some left over when matched",
+    "summary": "Give a ribbon to the teddy with more blocks, or lay it between two teddies with the same. More, fewer and the same up to four, for a four-year-old."
+  }
+}

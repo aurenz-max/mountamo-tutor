@@ -1,0 +1,380 @@
+{
+  "id": "simon-bear",
+  "title": "Simon Bear",
+  "request": {
+    "topic": "Listening: do it only when Bear says",
+    "grade": "preschool (age 4)",
+    "objective": "Do what is said, and hold still when it is not meant."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "A turn with the hat on waits for the child, so nothing has to be fast. A turn with the hat off passes by itself.",
+    "Every instrument sounds whenever it is touched; the game goes on alike after a right or a wrong touch. The first slip sends wrong-try.",
+    "The later problems have more turns, a third instrument and two still turns in a row."
+  ],
+  "problems": [
+    {
+      "params": {
+        "band": [
+          "drum",
+          "bell"
+        ],
+        "turns": [
+          {
+            "play": "drum",
+            "hat": true
+          },
+          {
+            "play": "bell",
+            "hat": false
+          },
+          {
+            "play": "bell",
+            "hat": true
+          }
+        ]
+      },
+      "ask": "Hat on? Play what Bear wants. Hat off? Keep still!",
+      "goal": "The song is over and the child played only when the hat was on.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#play-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "wait",
+          "ms": 4600
+        },
+        {
+          "do": "click",
+          "target": "#play-bell"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#play-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "click",
+          "target": "#play-bell"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "click",
+          "target": "#play-bell"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ]
+    },
+    {
+      "params": {
+        "band": [
+          "bell",
+          "drum"
+        ],
+        "turns": [
+          {
+            "play": "bell",
+            "hat": true
+          },
+          {
+            "play": "bell",
+            "hat": false
+          },
+          {
+            "play": "drum",
+            "hat": false
+          },
+          {
+            "play": "drum",
+            "hat": true
+          }
+        ]
+      },
+      "ask": "Watch Bear's hat! Play only when it is on.",
+      "goal": "The song is over and the child kept still for both hat-off turns.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#play-bell"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "wait",
+          "ms": 4600
+        },
+        {
+          "do": "wait",
+          "ms": 4600
+        },
+        {
+          "do": "click",
+          "target": "#play-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#play-bell"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "click",
+          "target": "#play-bell"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "wait",
+          "ms": 4600
+        },
+        {
+          "do": "click",
+          "target": "#play-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ]
+    },
+    {
+      "params": {
+        "band": [
+          "horn",
+          "drum",
+          "bell"
+        ],
+        "turns": [
+          {
+            "play": "drum",
+            "hat": true
+          },
+          {
+            "play": "horn",
+            "hat": true
+          },
+          {
+            "play": "bell",
+            "hat": false
+          },
+          {
+            "play": "bell",
+            "hat": true
+          }
+        ]
+      },
+      "ask": "Now there is a horn too. Watch the hat!",
+      "goal": "The song is over and every turn was right.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#play-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "click",
+          "target": "#play-horn"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "wait",
+          "ms": 4600
+        },
+        {
+          "do": "click",
+          "target": "#play-bell"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#play-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "click",
+          "target": "#play-bell"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "wait",
+          "ms": 4600
+        },
+        {
+          "do": "click",
+          "target": "#play-bell"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ]
+    },
+    {
+      "params": {
+        "band": [
+          "drum",
+          "horn",
+          "bell"
+        ],
+        "turns": [
+          {
+            "play": "horn",
+            "hat": true
+          },
+          {
+            "play": "horn",
+            "hat": false
+          },
+          {
+            "play": "drum",
+            "hat": true
+          },
+          {
+            "play": "drum",
+            "hat": false
+          },
+          {
+            "play": "bell",
+            "hat": true
+          }
+        ]
+      },
+      "ask": "A long song! Hat on, play. Hat off, keep still.",
+      "goal": "The long song is over and every turn was right.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#play-horn"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "wait",
+          "ms": 4600
+        },
+        {
+          "do": "click",
+          "target": "#play-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "wait",
+          "ms": 4600
+        },
+        {
+          "do": "click",
+          "target": "#play-bell"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#play-horn"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "click",
+          "target": "#play-horn"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "click",
+          "target": "#play-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        },
+        {
+          "do": "wait",
+          "ms": 4600
+        },
+        {
+          "do": "click",
+          "target": "#play-bell"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "act on a signal and hold back without it",
+    "summary": "Play the drum, bell or horn Bear asks for when his hat is on, and keep still when it is off. Listening and self-control for a four-year-old."
+  }
+}
