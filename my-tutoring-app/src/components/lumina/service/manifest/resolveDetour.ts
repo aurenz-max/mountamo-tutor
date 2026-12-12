@@ -14,7 +14,7 @@ import { Type, type Schema, ThinkingLevel } from '@google/genai';
 import type { ManifestItem } from '../../types';
 import { ai } from '../geminiClient';
 import { UNIVERSAL_CATALOG } from './catalog';
-import { buildCatalogContext } from './gemini-manifest';
+import { buildCatalogContext, catalogForGradeLevel } from './gemini-manifest';
 
 export interface DetourNeed {
   /** What the student cannot do yet, in terms of the task (e.g. "adds the denominators"). */
@@ -99,7 +99,7 @@ function modeCards(c: Candidate): string {
  * mode that combines parts.
  */
 export async function resolveDetour(parent: DetourParent, need: DetourNeed): Promise<DetourResolution> {
-  const candidates = UNIVERSAL_CATALOG.filter(c => c.id !== parent.componentId);
+  const candidates = catalogForGradeLevel(UNIVERSAL_CATALOG, parent.gradeLevel, [parent.grade]).filter(c => c.id !== parent.componentId);
   const byId = new Map<string, Candidate>(candidates.map(c => [c.id, c]));
   const { catalogContext, affordanceLegend } = buildCatalogContext(true, candidates);
   const current = UNIVERSAL_CATALOG.find(c => c.id === parent.componentId);
