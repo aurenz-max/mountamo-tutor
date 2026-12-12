@@ -55,7 +55,7 @@ function writeIndex(dir, name, what, typeImport = '') {
   const head = typeImport || `export type CanvasSubject = ${SUBJECTS.map(v => `'${v}'`).join(' | ')};
 /** What the child does in the canvas. */
 export type CanvasAction = ${ACTIONS.map(v => `'${v}'`).join(' | ')};
-export interface CanvasLibraryEntry { id: string; title: string; grades: string[]; subject: CanvasSubject; action: CanvasAction[]; /** The idea the canvas's world models. */ mechanism: string; summary: string; problems: number; /** Apply practice: the rule the child already knows and uses here; the canvas never states it. */ knows?: string; /** The difficulty bands its problems cover, as code computed them. */ bands?: Array<'easy' | 'medium' | 'hard'>; load: () => Promise<unknown> }
+export interface CanvasLibraryEntry { id: string; title: string; grades: string[]; subject: CanvasSubject; action: CanvasAction[]; /** The idea the canvas's world models. */ mechanism: string; summary: string; problems: number; /** Apply practice: the rule the child already knows and uses here; the canvas never states it. */ knows?: string; /** The difficulty bands its problems cover, as code computed them. */ bands?: Array<'easy' | 'medium' | 'hard'>; /** Named misconceptions (service/misconceptions) it was built to test and fix. */ targets?: string[]; load: () => Promise<unknown> }
 
 `;
   writeFileSync(resolve(dir, 'index.ts'), `/**
@@ -64,7 +64,7 @@ export interface CanvasLibraryEntry { id: string; title: string; grades: string[
  * its canvas is served.
  */
 ${head}export const ${name}: CanvasLibraryEntry[] = [
-${entries.map(e => `  { id: ${JSON.stringify(e.id)}, title: ${JSON.stringify(e.title)}, grades: ${JSON.stringify(e.serves.grades)}, subject: ${JSON.stringify(e.serves.subject)}, action: ${JSON.stringify(e.serves.action)}, mechanism: ${JSON.stringify(e.serves.mechanism)}, summary: ${JSON.stringify(e.serves.summary)}, problems: ${e.problems.length}, ${e.practice?.knows ? `knows: ${JSON.stringify(e.practice.knows)}, ` : ''}${bandsIn(e.problems).length ? `bands: ${JSON.stringify(bandsIn(e.problems))}, ` : ''}load: () => import('./${e.id}.json').then(m => m.default) },`).join('\n')}
+${entries.map(e => `  { id: ${JSON.stringify(e.id)}, title: ${JSON.stringify(e.title)}, grades: ${JSON.stringify(e.serves.grades)}, subject: ${JSON.stringify(e.serves.subject)}, action: ${JSON.stringify(e.serves.action)}, mechanism: ${JSON.stringify(e.serves.mechanism)}, summary: ${JSON.stringify(e.serves.summary)}, problems: ${e.problems.length}, ${e.practice?.knows ? `knows: ${JSON.stringify(e.practice.knows)}, ` : ''}${bandsIn(e.problems).length ? `bands: ${JSON.stringify(bandsIn(e.problems))}, ` : ''}${e.serves.targets?.length ? `targets: ${JSON.stringify(e.serves.targets)}, ` : ''}load: () => import('./${e.id}.json').then(m => m.default) },`).join('\n')}
 ];
 `);
   return entries.length;
@@ -223,7 +223,7 @@ try {
       if (verdictKeys.length) advisories.push(`problem ${n}: the scene reports ${verdictKeys.join(', ')}; the scene must hold what is on screen, never the verdict`);
       const record = (kind, run, steps) => playLog.push({ version: n, steps, restGoal: run.rest.goal, afterGoal: run.after.goal, errors: run.after.errors, stepErrors: run.stepErrors, kept: `problem ${n} ${kind}` });
       record('proof', proof, p.proof ?? []); record('miss', miss, p.miss ?? []);
-      problems.push({ params: p.params ?? {}, ask: p.ask ?? spec.ask, goal: p.goal ?? spec.goal, proof: p.proof ?? [], miss: p.miss ?? [], scene: rest.scene, proofScene: proof.after.scene, missScene: miss.after.scene, ...(spoken ? { spoken } : {}),
+      problems.push({ params: p.params ?? {}, ask: p.ask ?? spec.ask, goal: p.goal ?? spec.goal, proof: p.proof ?? [], miss: p.miss ?? [], scene: rest.scene, proofScene: proof.after.scene, missScene: miss.after.scene, ...(p.missId ? { missId: p.missId } : {}), ...(spoken ? { spoken } : {}),
         ...(p.demand ? { demand: p.demand } : {}), ...(difficulty ? { difficulty } : {}), ...(levers.length ? { levers } : {}), ...(teach ? { teach } : {}) });
       console.log(`problem ${n} ${JSON.stringify(p.params ?? {})}: ${issues.length ? 'FAIL' : 'pass'}${difficulty ? ` [${difficulty.band} ${difficulty.score}]` : ''}${levers.length ? ` [levers: ${levers.map(l => l.kind).join(', ')}]` : ''}${teach ? ` (explained to ${teach.character})` : spoken ? ` (said or shown: ${JSON.stringify(spoken.answer)}; the tutor accepts: ${spokenKeyText(canvasSpokenKey(spoken))})` : ' (shown only)'}${issues.map(s => `\n   - ${s}`).join('')}`);
       blocking.push(...issues.map(s => `problem ${n}: ${s}`));
@@ -235,6 +235,23 @@ try {
   // The workspace runs at most 6 challenges (validateAgentCanvasData), so a 7th problem can never reach a child.
   // A DI spec's polish is where its design is read: which half carries the rule, where each misrule's number comes from.
   if (typeof spec.rule === 'string' && spec.rule.trim() && !(Array.isArray(spec.polish) && spec.polish.some(s => typeof s === 'string' && s.trim()))) blocking.push('spec: a spec with a rule needs polish lines (which half carries the rule, the misrules and where their numbers come from, what the picture leaves out)');
+  // A misconception canvas (`serves.targets`) is built for named misconceptions: a problem's `missId` says its recorded
+  // wrong attempt is the move that idea produces, and the last problem is the recheck, so it carries one too.
+  const targets = spec.serves?.targets, missIds = problems.map(p => p.missId).filter(Boolean);
+  if (targets !== undefined || missIds.length) {
+    const { MISCONCEPTIONS } = await runner.import('/src/components/lumina/service/misconceptions/registry.ts');
+    if (!Array.isArray(targets) || !targets.length || targets.length > 2) blocking.push('targets: serves.targets is 1 or 2 misconception ids');
+    else {
+      for (const t of targets) {
+        if (!MISCONCEPTIONS.has(t)) blocking.push(`targets: "${t}" is not in the misconception registry`);
+        else if (missIds.filter(m => m === t).length < 2) blocking.push(`targets: "${t}" needs at least 2 problems whose missId is it (one to find it, one to recheck)`);
+      }
+      for (const m of missIds) if (!targets.includes(m)) blocking.push(`targets: a problem's missId "${m}" is not in serves.targets`);
+      if (!problems[problems.length - 1]?.missId) blocking.push('targets: the last problem is the recheck, so it needs a missId');
+      const scenes = problems.filter(p => p.missId).map(p => JSON.stringify(p.missScene ?? null));
+      if (scenes.some(sc => sc === 'null' || sc === '{}')) blocking.push('targets: a problem with a missId has no scene after its wrong attempt, so code cannot recognise that attempt');
+    }
+  }
   if (problems.length > 6) blocking.push(`spec: ${problems.length} problems; a canvas lesson holds at most 6 (validateAgentCanvasData)`);
   // A spec that states practice (Bloom's Apply) also meets the part of the Apply bar code can check.
   blocking.push(...practiceIssues(spec.practice, problems).map(s => `practice: ${s}`));

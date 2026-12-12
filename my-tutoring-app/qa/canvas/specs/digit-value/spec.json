@@ -52,7 +52,8 @@
           "do": "click",
           "target": "#ones-plus"
         }
-      ]
+      ],
+      "missId": "place.digit-face-value"
     },
     {
       "params": {
@@ -218,17 +219,18 @@
       "miss": [
         {
           "do": "click",
-          "target": "#hundreds-plus"
+          "target": "#ones-plus"
         },
         {
           "do": "click",
-          "target": "#hundreds-plus"
+          "target": "#ones-plus"
         },
         {
           "do": "click",
-          "target": "#hundreds-plus"
+          "target": "#ones-plus"
         }
-      ]
+      ],
+      "missId": "place.digit-face-value"
     }
   ],
   "serves": {
@@ -240,6 +242,9 @@
       "build"
     ],
     "mechanism": "a digit's value comes from its place",
-    "summary": "The learner builds the value of an underlined digit with base-ten blocks, which shows that a digit is worth an amount set by its place."
+    "summary": "The learner builds the value of an underlined digit with base-ten blocks, which shows that a digit is worth an amount set by its place.",
+    "targets": [
+      "place.digit-face-value"
+    ]
   }
 }

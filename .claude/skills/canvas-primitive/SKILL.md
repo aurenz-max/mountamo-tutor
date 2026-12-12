@@ -176,6 +176,22 @@ played by the gate, and ruled by `service/agent-kit/canvas/canvasPractice.ts`. `
   canvas is practice of that rule. The rest of the Apply bar is read from the screenshots: `/canvas-backlog`, "Apply
   practice entries".
 
+### 4c. A misconception canvas (USER 2026-12-11; optional)
+
+A canvas built in advance to find and fix one named misconception from the registry
+(`my-tutoring-app/src/components/lumina/service/misconceptions/`). A lesson offers it to a child whose record holds that id.
+
+- `serves.targets`: 1 or 2 registry ids. One is the norm; two only when one world separates both.
+- A problem's `missId`: its recorded `miss` attempt is exactly the move that idea produces, and no other common error produces
+  the same end state. Code compares the child's scene after a wrong Check with that problem's `missScene`, so the scene must
+  hold the facts that tell this wrong build from any other.
+- Order: the first tagged problem finds the idea (the child holding it makes that move unprompted; nothing on screen warns
+  them). The middle problems make the idea fail visibly in the world. The last problem is the recheck: new values, no
+  support, tagged, so a first-try pass is evidence the idea is gone.
+- The gate blocks an id that is not registered, a target with fewer than 2 tagged problems, an untagged last problem, and a
+  tagged problem with no scene after its wrong attempt.
+- First example: `qa/canvas/specs/digit-value` (`place.digit-face-value`).
+
 ### 5. Check
 
 ```bash
