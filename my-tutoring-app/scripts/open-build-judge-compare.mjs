@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { GoogleGenAI, Type } from '@google/genai';
 import { cases as baseCases, worldFacts, builderFacts, SIZE, SYSTEM, LEAK } from './open-build-judge-probe.mjs';
+import { TEST_BROWSER_ARGS } from '../src/components/lumina/service/agent-kit/testBrowser.mjs';
 const cases = process.argv[5] ? (await import(process.argv[5])).cases : baseCases;
 const TAG = process.argv[5] ? 'hard' : 'compare';
 
@@ -65,7 +66,7 @@ async function judge(cond, c, png) {
   return { ms, out, checks };
 }
 
-const browser = await chromium.launch({ args: ['--disable-audio-output', '--disable-audio-input', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'], executablePath: 'C:/Users/xbox3/AppData/Local/ms-playwright/chromium-1169/chrome-win/chrome.exe' });
+const browser = await chromium.launch({ args: TEST_BROWSER_ARGS, executablePath: 'C:/Users/xbox3/AppData/Local/ms-playwright/chromium-1169/chrome-win/chrome.exe' });
 const page = await browser.newPage();
 const pngs = {};
 mkdirSync(new URL('../qa/open-build/renders/', import.meta.url), { recursive: true });

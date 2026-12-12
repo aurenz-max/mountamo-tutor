@@ -7,6 +7,7 @@ import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import * as vite from 'vite';
+import { TEST_BROWSER_ARGS } from '../src/components/lumina/service/agent-kit/testBrowser.mjs';
 
 if (!process.argv.includes('--run')) { console.log('Pass --run.'); process.exit(0); }
 const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : fallback; };
@@ -28,7 +29,7 @@ const server = await vite.createServer({ root, configFile: false, appType: 'cust
   resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } },
   esbuild: { jsx: 'automatic' },
 });
-const browser = await chromium.launch({ args: ['--disable-audio-output', '--disable-audio-input', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'], executablePath: EXE, headless: true });
+const browser = await chromium.launch({ args: TEST_BROWSER_ARGS, executablePath: EXE, headless: true });
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
   const React = (await import('react')).default;
