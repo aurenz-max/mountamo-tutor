@@ -1,0 +1,491 @@
+{
+  "id": "march-with-the-band",
+  "title": "March with the Band",
+  "request": {
+    "topic": "Music: keeping a steady beat",
+    "grade": "preschool (age 4)",
+    "objective": "Keep a steady beat with the band, and keep it going when the band stops."
+  },
+  "from": "written by Claude Code (no model call) as the demo of the canvas sound and beat kit (useBeat, playDrum, steadyTaps) and Buddy, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "The beat is judged by the gaps between the child's taps (each within 30% of the band's gap), not by landing on the band's own beats: a four-year-old's steady beat drifts against the band, and the pace is the skill.",
+    "Nothing shows whether the taps are steady: no strip of dots to match. The drum bounces on every tap, the same for a right and a wrong pace.",
+    "Problem 1 is slow and the band never stops; problem 2 is quick; problem 3 and 4 the band plays four beats and rests, so the child keeps the beat alone.",
+    "The misses are the usual ones: tapping as fast as you can, tapping at your own slow pace, and speeding up.",
+    "Each problem has its own band; a band that will rest has a bench beside it."
+  ],
+  "problems": [
+    {
+      "params": {
+        "bpm": 60,
+        "beats": 0,
+        "need": 4,
+        "street": "town",
+        "band": [
+          "bear",
+          "cat",
+          "frog"
+        ]
+      },
+      "ask": "Tap your drum with the band's beat.",
+      "goal": "Four taps in a row at the band's slow pace.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#band"
+        },
+        {
+          "do": "wait",
+          "ms": 700,
+          "shot": "band-playing"
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 830
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 830
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 830
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 830
+        },
+        {
+          "do": "click",
+          "target": "#my-drum",
+          "shot": "taps-done"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#band"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 60
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 60
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 60
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 60
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 60
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 60
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        }
+      ]
+    },
+    {
+      "params": {
+        "bpm": 100,
+        "beats": 0,
+        "need": 4,
+        "street": "park",
+        "band": [
+          "dog",
+          "bunny",
+          "lion"
+        ]
+      },
+      "ask": "The band is quick now. Keep their beat.",
+      "goal": "Four taps in a row at the band's quick pace.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#band"
+        },
+        {
+          "do": "wait",
+          "ms": 500,
+          "shot": "band-playing"
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 430
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 430
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 430
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 430
+        },
+        {
+          "do": "click",
+          "target": "#my-drum",
+          "shot": "taps-done"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#band"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 830
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 830
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 830
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 830
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        }
+      ]
+    },
+    {
+      "params": {
+        "bpm": 75,
+        "beats": 4,
+        "need": 4,
+        "street": "town",
+        "band": [
+          "bear",
+          "cat",
+          "frog"
+        ]
+      },
+      "ask": "Listen, then keep the beat when the band stops.",
+      "goal": "After the band rests, four taps in a row at its pace.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#band"
+        },
+        {
+          "do": "wait",
+          "ms": 3600,
+          "shot": "band-playing"
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 630
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 630
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 630
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 630
+        },
+        {
+          "do": "click",
+          "target": "#my-drum",
+          "shot": "taps-done"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#band"
+        },
+        {
+          "do": "wait",
+          "ms": 3600
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 630
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 160
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 30
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        }
+      ]
+    },
+    {
+      "params": {
+        "bpm": 95,
+        "beats": 4,
+        "need": 5,
+        "street": "park",
+        "band": [
+          "lion",
+          "dog",
+          "bunny"
+        ]
+      },
+      "ask": "Keep the band's beat going all by yourself.",
+      "goal": "After the band rests, five taps in a row at its quicker pace.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#band"
+        },
+        {
+          "do": "wait",
+          "ms": 2900,
+          "shot": "band-playing"
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 462
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 462
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 462
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 462
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 462
+        },
+        {
+          "do": "click",
+          "target": "#my-drum",
+          "shot": "taps-done"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#band"
+        },
+        {
+          "do": "wait",
+          "ms": 2900
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 462
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 462
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 930
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 462
+        },
+        {
+          "do": "click",
+          "target": "#my-drum"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "order"
+    ],
+    "mechanism": "a steady beat keeps an even pace",
+    "summary": "Tap a drum along with a marching band at a slow and a quick pace, then keep the beat going alone after the band rests. Keeping a steady beat for a four-year-old."
+  }
+}
