@@ -19,7 +19,7 @@ export const STAGE_WIDTH = 720;
 
 /** One thing a child does. `target` and `to` are CSS selectors (or Playwright's text=...). */
 export interface PlayStep {
-  do: 'click' | 'drag' | 'set' | 'press' | 'wait' | 'voice' | 'hear';
+  do: 'click' | 'drag' | 'set' | 'press' | 'wait' | 'voice' | 'hear' | 'draw';
   target?: string;
   /** drag: where it ends, as an element... */
   to?: string;
@@ -36,6 +36,8 @@ export interface PlayStep {
   level?: number;
   /** hear: what the child says, as the host passes it on once the child stops talking. */
   text?: string;
+  /** draw: one finger stroke through these points, in page pixels from the centre of `target`: [[0, -60], [60, 0], [0, 60]]. */
+  path?: Array<[number, number]>;
   /** Screenshot the stage after this step, under this name, so a reviewer sees the screens between rest and the end. */
   shot?: string;
 }
@@ -182,6 +184,15 @@ export class CanvasStage {
     }
     if (!step.target) throw new Error('needs a target');
     const from = await center(step.target);
+    if (step.do === 'draw') {
+      const pts = (Array.isArray(step.path) ? step.path : []).map(([x, y]) => ({ x: from.x + Number(x || 0), y: from.y + Number(y || 0) }));
+      if (pts.length < 1) throw new Error('draw needs a path of at least one point');
+      await page.mouse.move(pts[0].x, pts[0].y);
+      await page.mouse.down();
+      for (let i = 1; i < pts.length; i++) await page.mouse.move(pts[i].x, pts[i].y, { steps: Math.max(2, Math.round(Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y) / 8)) });
+      await page.mouse.up();
+      return;
+    }
     if (step.do === 'click') { await page.mouse.click(from.x, from.y); return; }
     const end = step.to ? await center(step.to) : { x: from.x + (Number(step.dx) || 0), y: from.y + (Number(step.dy) || 0) };
     const to = { x: end.x + (Number(step.ox) || 0), y: end.y + (Number(step.oy) || 0) };
