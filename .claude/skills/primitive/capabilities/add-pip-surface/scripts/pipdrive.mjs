@@ -18,6 +18,7 @@ import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { NO_USB_SCAN } from '../../../../../../my-tutoring-app/src/components/lumina/service/agent-kit/testBrowser.mjs';
 
 const [label, modeLabel = '', widthArg = '1400', secondsArg = '30', actionsArg = ''] = process.argv.slice(2);
 if (!label) { console.error('usage: node pipdrive.mjs "<Primitive label>" ["<Eval mode>"] [width] [seconds] [actions]'); process.exit(2); }
@@ -43,7 +44,7 @@ const silence = path.join(out, 'silence.wav');
 const browser = await chromium.launch({
   executablePath: process.env.PIP_CHROME ?? 'C:/Users/xbox3/AppData/Local/ms-playwright/chromium-1169/chrome-win/chrome.exe',
   headless: true,
-  args: ['--disable-audio-output', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-audio-capture=${silence}`, '--autoplay-policy=no-user-gesture-required'],
+  args: [NO_USB_SCAN, '--disable-audio-output', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-audio-capture=${silence}`, '--autoplay-policy=no-user-gesture-required'],
 });
 // The helper sidebar is not responsive: generate at 1400, then shrink.
 const context = await browser.newContext({ viewport: { width: Math.max(width, 1400), height: 1000 }, permissions: ['microphone'] });

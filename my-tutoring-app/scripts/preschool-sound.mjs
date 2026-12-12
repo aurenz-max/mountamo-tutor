@@ -11,6 +11,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
+import { NO_USB_SCAN } from '../src/components/lumina/service/agent-kit/testBrowser.mjs';
 
 const arg = (name) => process.argv.find(a => a.startsWith(`--${name}=`))?.split('=').slice(1).join('=');
 const root = process.cwd();
@@ -30,7 +31,7 @@ const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: fal
 const { compileDisplay, MAX_SPEC_SOURCE } = await runner.import('/src/components/lumina/service/gen-display/compile.ts');
 const { displayDocument } = await runner.import('/src/components/lumina/service/gen-display/document.ts');
 const { chromium } = await import('playwright-core');
-const browser = await chromium.launch({ executablePath: exe, headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
+const browser = await chromium.launch({ executablePath: exe, headless: true, args: [NO_USB_SCAN, '--autoplay-policy=no-user-gesture-required'] });
 
 // Every AudioContext the program opens is an offline one that records 4 seconds from the moment it is made.
 const shim = () => {

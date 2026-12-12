@@ -3,7 +3,8 @@ const { chromium } = require(process.argv[2] || 'playwright');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 (async () => {
-  const browser = await chromium.launch({ args: ['--disable-audio-output', '--disable-audio-input', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'], headless: true });
+  const { TEST_BROWSER_ARGS } = await import('../src/components/lumina/service/agent-kit/testBrowser.mjs');
+  const browser = await chromium.launch({ args: TEST_BROWSER_ARGS, headless: true });
   const page = await browser.newPage({ viewport: { width: 1500, height: 1050 } });
   const evaluations = [], errors = [], runs = [];
   try {
