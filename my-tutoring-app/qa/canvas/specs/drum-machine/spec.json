@@ -1,0 +1,401 @@
+{
+  "id": "drum-machine",
+  "title": "Drum Machine",
+  "request": {
+    "topic": "Music: hear a short song and build it again",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Listen to three to five sounds in order and put the same ones in the boxes."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The song is never shown, only played, as often as the child likes.",
+    "The child can play their own song and compare by ear. Nothing on screen compares the two.",
+    "Each wrong attempt has the right sounds in another order, or changes the last one."
+  ],
+  "problems": [
+    {
+      "params": {
+        "song": [
+          "big",
+          "big",
+          "clap"
+        ],
+        "beat": 620,
+        "friend": "frog"
+      },
+      "ask": "Tap Frog to hear a song. Make the same song.",
+      "goal": "Big drum, big drum, clap.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "click",
+          "target": "#sound-clap"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "click",
+          "target": "#sound-clap"
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "song": [
+          "shaker",
+          "clap",
+          "shaker",
+          "clap"
+        ],
+        "beat": 600,
+        "friend": "cat"
+      },
+      "ask": "Listen to Kitty's song. Can you make it?",
+      "goal": "Shaker, clap, shaker, clap.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#sound-shaker"
+        },
+        {
+          "do": "click",
+          "target": "#sound-clap"
+        },
+        {
+          "do": "click",
+          "target": "#sound-shaker"
+        },
+        {
+          "do": "click",
+          "target": "#sound-clap"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#sound-clap"
+        },
+        {
+          "do": "click",
+          "target": "#sound-shaker"
+        },
+        {
+          "do": "click",
+          "target": "#sound-clap"
+        },
+        {
+          "do": "click",
+          "target": "#sound-shaker"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "song": [
+          "big",
+          "clap",
+          "clap",
+          "big"
+        ],
+        "beat": 560,
+        "friend": "bear"
+      },
+      "ask": "Bear has a new song. Make the same one.",
+      "goal": "Big drum, clap, clap, big drum.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "click",
+          "target": "#sound-clap"
+        },
+        {
+          "do": "click",
+          "target": "#sound-clap"
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "click",
+          "target": "#sound-clap"
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "click",
+          "target": "#sound-clap"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "song": [
+          "clap",
+          "big",
+          "shaker",
+          "shaker"
+        ],
+        "beat": 560,
+        "friend": "lion"
+      },
+      "ask": "Three sounds in Lion's song! Listen, then make it.",
+      "goal": "Clap, big drum, shaker, shaker.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#sound-clap"
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "click",
+          "target": "#sound-shaker"
+        },
+        {
+          "do": "click",
+          "target": "#sound-shaker"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#sound-clap"
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "click",
+          "target": "#sound-shaker"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "song": [
+          "big",
+          "big",
+          "clap",
+          "big",
+          "clap"
+        ],
+        "beat": 520,
+        "friend": "dog"
+      },
+      "ask": "Puppy's song is the longest. Make it too.",
+      "goal": "Big drum, big drum, clap, big drum, clap.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "click",
+          "target": "#sound-clap"
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "click",
+          "target": "#sound-clap"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "click",
+          "target": "#sound-clap"
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "click",
+          "target": "#sound-big"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build",
+      "order"
+    ],
+    "mechanism": "sounds come in an order that can be kept in mind",
+    "summary": "Hear a song of three to five drum, clap and shaker sounds and build the same one in boxes, checking by ear. Listening memory and music, ready for kindergarten."
+  }
+}

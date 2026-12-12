@@ -1,0 +1,600 @@
+{
+  "id": "number-roads",
+  "title": "Number Roads",
+  "request": {
+    "topic": "Hands and lines: how the numbers one to five are written",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Drive along each number from its start, the way it is written."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The car only goes forward along the road, and only near the finger, so a number can only be made from its start and in its direction.",
+    "Four and five have a second road. The car moves to its start by itself.",
+    "The last number has no road, only a thin line."
+  ],
+  "problems": [
+    {
+      "params": {
+        "digit": 1,
+        "guide": "road"
+      },
+      "ask": "Drive down the number one.",
+      "goal": "The car has driven the whole one.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "digit": 3,
+        "guide": "road"
+      },
+      "ask": "Drive along the number three.",
+      "goal": "The car has driven the whole three.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "digit": 2,
+        "guide": "road"
+      },
+      "ask": "Now drive the number two.",
+      "goal": "The car has driven the whole two.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-13"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-13"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "digit": 4,
+        "guide": "road"
+      },
+      "ask": "The four has two roads. Drive them both.",
+      "goal": "The car has driven both roads of the four.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "digit": 5,
+        "guide": "thin"
+      },
+      "ask": "No road this time! Follow the line to make a five.",
+      "goal": "The car has driven both lines of the five.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a numeral is written from its start in one direction",
+    "summary": "Drive a little car along the numbers 1, 3, 2, 4 and 5, each from its start the way it is written, the last with only a thin line. Writing numbers, ready for kindergarten."
+  }
+}

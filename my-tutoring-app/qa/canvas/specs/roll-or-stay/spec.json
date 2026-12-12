@@ -1,0 +1,229 @@
+{
+  "id": "roll-or-stay",
+  "title": "Roll or Stay",
+  "request": {
+    "topic": "The world: round things roll",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Test what rolls down a ramp and sort the things that do."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The ramp does the teaching: round things roll to the bottom, things with flat sides stay at the top.",
+    "A child who is sure can sort without testing. Check looks only at what is in the wagon.",
+    "The last problem asks for the things that stay."
+  ],
+  "problems": [
+    {
+      "params": {
+        "things": [
+          "box",
+          "ball",
+          "book",
+          "orange"
+        ],
+        "want": "rolls"
+      },
+      "ask": "Try things on the ramp. Put what rolls in the wagon.",
+      "goal": "The ball and the orange are in the wagon and nothing else.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#ramp"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#ramp"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#wagon"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#wagon"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#wagon"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "ball of yarn",
+          "brick",
+          "teddy bear",
+          "tennis ball"
+        ],
+        "want": "rolls"
+      },
+      "ask": "Which ones roll? Put them in the wagon.",
+      "goal": "The yarn and the tennis ball are in the wagon and nothing else.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#wagon"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#wagon"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#wagon"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#wagon"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "cheese",
+          "basketball",
+          "orange",
+          "ball of yarn"
+        ],
+        "want": "rolls"
+      },
+      "ask": "What rolls this time? Find every one.",
+      "goal": "The basketball, the orange and the yarn are in the wagon and the cheese is not.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#wagon"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#wagon"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#wagon"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#wagon"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#wagon"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "present",
+          "tennis ball",
+          "brick",
+          "basketball"
+        ],
+        "want": "stays"
+      },
+      "ask": "Now load the things that stay and do not roll.",
+      "goal": "The present and the brick are in the wagon and nothing else.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#wagon"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#wagon"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#wagon"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#wagon"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "experiment",
+      "sort"
+    ],
+    "mechanism": "round things roll and flat sides stay put",
+    "summary": "Drop a ball, a book, yarn, a brick and more on a ramp, see what rolls, and load the ones that do, then the ones that stay. Guess and test, ready for kindergarten."
+  }
+}
