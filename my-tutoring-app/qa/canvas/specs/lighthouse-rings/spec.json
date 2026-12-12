@@ -1,0 +1,295 @@
+{
+  "id": "lighthouse-rings",
+  "title": "Lighthouse Builder",
+  "request": {
+    "topic": "The bottom number of a fraction counts every equal part of the whole",
+    "grade": "grade 3",
+    "objective": "Understand a fraction a/b as a parts out of b equal parts in the whole: stack a tower of equal rings so that a given fraction of the rings is red, and name the red part of a finished tower (3.NF.A.1)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A misconception canvas for frac.part-to-rest: the whole is built by the child, so reading 2/3 as \"2 red and 3 not red\" stacks 2 red and 3 white rings.",
+    "Only ring counts are in the scene of a problem with a missId (no stacking order, no test state), so the wrong build is recognised whatever order the rings went on.",
+    "Problems with the scaffold carry no missId: a first Check that is right after a test is not evidence that the idea is gone.",
+    "Any equal fraction is accepted (4 red of 6 for 2/3). The stack holds 8 rings.",
+    "Problem 2 starts with two white rings on: from an empty rock one tap on each ring made the half, and with two on, the idea finishes the tower with one red ring.",
+    "The scaffold has as many equal floors as the bottom number and always reaches the top ring, so on the wrong build the floors do not line up with the rings or with where the red ends."
+  ],
+  "problems": [
+    {
+      "params": {
+        "top": 2,
+        "bottom": 3
+      },
+      "ask": "Build a lighthouse with 2/3 of its rings red.",
+      "goal": "2 of every 3 rings are red: 2 red and 1 white (or 4 red and 2 white).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#red-ring"
+        },
+        {
+          "do": "click",
+          "target": "#red-ring"
+        },
+        {
+          "do": "click",
+          "target": "#white-ring"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#red-ring"
+        },
+        {
+          "do": "click",
+          "target": "#red-ring"
+        },
+        {
+          "do": "click",
+          "target": "#white-ring"
+        },
+        {
+          "do": "click",
+          "target": "#white-ring"
+        },
+        {
+          "do": "click",
+          "target": "#white-ring"
+        }
+      ],
+      "missId": "frac.part-to-rest"
+    },
+    {
+      "params": {
+        "top": 1,
+        "bottom": 2,
+        "start": "ww",
+        "scaffold": true
+      },
+      "ask": "Two rings are on already. Finish the lighthouse with 1/2 of its rings red. Test it with the scaffold.",
+      "goal": "Half the rings are red: as many red as white.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#red-ring"
+        },
+        {
+          "do": "click",
+          "target": "#red-ring"
+        },
+        {
+          "do": "click",
+          "target": "#scaffold"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#red-ring"
+        },
+        {
+          "do": "click",
+          "target": "#scaffold"
+        }
+      ]
+    },
+    {
+      "params": {
+        "top": 1,
+        "bottom": 4,
+        "start": "rwwww",
+        "scaffold": true
+      },
+      "ask": "The crew built this for an order of 1/4 red. Test it with the scaffold, then fix it.",
+      "goal": "1 of every 4 rings is red: 1 red and 3 white (or 2 red and 6 white).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#scaffold",
+          "shot": "tested"
+        },
+        {
+          "do": "click",
+          "target": "#hook"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#scaffold"
+        },
+        {
+          "do": "click",
+          "target": "#white-ring"
+        }
+      ]
+    },
+    {
+      "params": {
+        "name": true,
+        "start": "rwwrwwrw"
+      },
+      "ask": "What fraction of the rings are red? Put it on the sign.",
+      "goal": "3 of the 8 rings are red, so the sign says 3/8.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#top-plus"
+        },
+        {
+          "do": "click",
+          "target": "#top-plus"
+        },
+        {
+          "do": "click",
+          "target": "#top-plus"
+        },
+        {
+          "do": "click",
+          "target": "#bottom-plus"
+        },
+        {
+          "do": "click",
+          "target": "#bottom-plus"
+        },
+        {
+          "do": "click",
+          "target": "#bottom-plus"
+        },
+        {
+          "do": "click",
+          "target": "#bottom-plus"
+        },
+        {
+          "do": "click",
+          "target": "#bottom-plus"
+        },
+        {
+          "do": "click",
+          "target": "#bottom-plus"
+        },
+        {
+          "do": "click",
+          "target": "#bottom-plus"
+        },
+        {
+          "do": "click",
+          "target": "#bottom-plus",
+          "shot": "sign"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#top-plus"
+        },
+        {
+          "do": "click",
+          "target": "#top-plus"
+        },
+        {
+          "do": "click",
+          "target": "#top-plus"
+        },
+        {
+          "do": "click",
+          "target": "#bottom-plus"
+        },
+        {
+          "do": "click",
+          "target": "#bottom-plus"
+        },
+        {
+          "do": "click",
+          "target": "#bottom-plus"
+        },
+        {
+          "do": "click",
+          "target": "#bottom-plus"
+        },
+        {
+          "do": "click",
+          "target": "#bottom-plus"
+        }
+      ],
+      "missId": "frac.part-to-rest"
+    },
+    {
+      "params": {
+        "top": 2,
+        "bottom": 5
+      },
+      "ask": "Last order. Build a lighthouse with 2/5 of its rings red.",
+      "goal": "2 of the 5 rings are red: 2 red and 3 white.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#white-ring"
+        },
+        {
+          "do": "click",
+          "target": "#white-ring"
+        },
+        {
+          "do": "click",
+          "target": "#white-ring"
+        },
+        {
+          "do": "click",
+          "target": "#red-ring"
+        },
+        {
+          "do": "click",
+          "target": "#red-ring"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#red-ring"
+        },
+        {
+          "do": "click",
+          "target": "#red-ring"
+        },
+        {
+          "do": "click",
+          "target": "#white-ring"
+        },
+        {
+          "do": "click",
+          "target": "#white-ring"
+        },
+        {
+          "do": "click",
+          "target": "#white-ring"
+        },
+        {
+          "do": "click",
+          "target": "#white-ring"
+        },
+        {
+          "do": "click",
+          "target": "#white-ring"
+        }
+      ],
+      "missId": "frac.part-to-rest"
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "the bottom number counts all the parts",
+    "summary": "The learner stacks a tower of equal rings so that a given fraction of the rings is red and names the red part of a finished tower, which shows that the bottom number of a fraction counts every equal part of the whole, not only the parts left over.",
+    "targets": [
+      "frac.part-to-rest"
+    ]
+  }
+}

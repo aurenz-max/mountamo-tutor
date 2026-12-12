@@ -1,0 +1,390 @@
+{
+ "id": "lighthouse-rings",
+ "title": "Lighthouse Builder",
+ "serves": {
+  "grades": [
+   "3"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "the bottom number counts all the parts",
+  "summary": "The learner stacks a tower of equal rings so that a given fraction of the rings is red and names the red part of a finished tower, which shows that the bottom number of a fraction counts every equal part of the whole, not only the parts left over.",
+  "targets": [
+   "frac.part-to-rest"
+  ]
+ },
+ "request": {
+  "topic": "The bottom number of a fraction counts every equal part of the whole",
+  "grade": "grade 3",
+  "objective": "Understand a fraction a/b as a parts out of b equal parts in the whole: stack a tower of equal rings so that a given fraction of the rings is red, and name the red part of a finished tower (3.NF.A.1)."
+ },
+ "source": "// Part of the whole, not part to the rest (3.NF.A.1, frac.part-to-rest). A lighthouse is stacked from equal rings, red\n// or white, so the whole is something the child makes: a child who reads 2/3 as \"2 red and 3 not red\" stacks five\n// rings, and no other reading of the fraction ends there. Nothing is counted or named on screen.\n// params.top / params.bottom: the order card. params.start: rings already stacked, bottom first ('rwwww').\n// params.scaffold: a scaffold with `bottom` equal floors can be raised to the top ring, to test the tower.\n// params.name: the tower is finished and the child sets the two numbers on its sign instead.\nfunction Display({ params, lumina }) {\n  const top = Number(params.top) || 2, bottom = Number(params.bottom) || 3;\n  const naming = !!params.name, hasScaffold = !!params.scaffold;\n  const MAX = 8;\n  const [rings, setRings] = useState(() => String(params.start || '').split('').filter(c => c === 'r' || c === 'w').slice(0, MAX));\n  const [up, setUp] = useState(false);\n  const [sign, setSign] = useState({ top: 0, bottom: 0 });\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n  const red = rings.filter(c => c === 'r').length, all = rings.length;\n\n  useEffect(() => {\n    if (naming) lumina.answer(`${red}/${all}`, [\n      { says: `${red}/${all - red}`, because: 'put the white rings on the bottom, not all the rings' },\n      { says: `${all}/${red}`, because: 'put all the rings on top and the red rings on the bottom' },\n    ]);\n  }, []);\n  useEffect(() => {\n    if (naming) {\n      lumina.goal(sign.bottom > 0 && sign.top > 0 && sign.top * all === red * sign.bottom);\n      lumina.scene({ redRings: red, whiteRings: all - red, numberOnTopOfSign: sign.top || 'blank', numberOnBottomOfSign: sign.bottom || 'blank' });\n      return;\n    }\n    lumina.goal(all > 0 && red * bottom === top * all);\n    // The scaffold is in the scene only where there is one, so on the other problems a stack is told by its rings alone.\n    lumina.scene({ orderCard: `${top}/${bottom} red`, redRings: red, whiteRings: all - red, ...(hasScaffold ? { scaffoldRaised: up, equalFloorsInScaffold: bottom } : {}) });\n  }, [rings, up, sign]);\n\n  // ---------- geometry ----------\n  const CX = 322, RW = 116, RH = 32, BASE = 392, ARC = 8;\n  const topY = BASE - all * RH;\n  const DOCK = { r: { x: 524, y: 338 }, w: { x: 618, y: 338 } };\n  const add = c => setRings(a => (a.length < MAX ? [...a, c] : a));\n  const full = all >= MAX;\n\n  const down = (c, e) => { if (full) return; e.currentTarget.setPointerCapture(e.pointerId); const p = svgPoint(svgRef.current, e); setDrag({ c, x0: p.x, y0: p.y, x: p.x, y: p.y }); };\n  const move = e => { if (!drag) return; const p = svgPoint(svgRef.current, e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : d)); };\n  const drop = e => {\n    if (!drag) return;\n    const p = svgPoint(svgRef.current, e), tapped = Math.hypot(p.x - drag.x0, p.y - drag.y0) < 10;\n    if (tapped || Math.abs(p.x - CX) < 130) add(drag.c);\n    setDrag(null);\n  };\n\n  // One ring: a drum seen from a little above. Every ring is the same size.\n  const ring = (cx, y, c, key, w = RW, h = RH) => {\n    const a = `${w / 2},${ARC}`, l = cx - w / 2, fill = c === 'r' ? '#dc2626' : '#f1f5f9';\n    const body = `M${l},${y} v${h} a${a} 0 0 0 ${w},0 v${-h} a${a} 0 0 1 ${-w},0 z`;\n    return (\n      <g key={key}>\n        <path d={body} fill={fill} />\n        <path d={body} fill=\"url(#lhDrum)\" />\n        <ellipse cx={cx} cy={y} rx={w / 2} ry={ARC} fill={c === 'r' ? '#f87171' : '#ffffff'} />\n        <path d={body} fill=\"none\" stroke=\"#0f172a\" strokeWidth=\"1.5\" strokeOpacity=\"0.75\" />\n        {[-0.3, 0.3].map(t => <path key={t} d={`M${cx + t * w},${y + ARC * 0.85} v${h}`} stroke=\"#0f172a\" strokeOpacity=\"0.18\" strokeWidth=\"1.5\" />)}\n      </g>\n    );\n  };\n\n  const lampRoom = (\n    <g transform={`translate(${CX}, ${topY})`}>\n      <ellipse cx=\"0\" cy=\"-34\" rx=\"74\" ry=\"30\" fill=\"url(#lhGlow)\" />\n      <path d=\"M-14,-46 L-330,-84 L-330,-8 L-14,-26 Z\" fill=\"url(#lhBeamL)\" />\n      <path d=\"M14,-46 L370,-84 L370,-8 L14,-26 Z\" fill=\"url(#lhBeamR)\" />\n      <path d=\"M-64,-8 v7 a64,9 0 0 0 128,0 v-7 z\" fill=\"#475569\" />\n      <ellipse cx=\"0\" cy=\"-8\" rx=\"64\" ry=\"9\" fill=\"#64748b\" />\n      <path d=\"M-28,-54 v44 a28,5 0 0 0 56,0 v-44 z\" fill=\"#fde68a\" />\n      <circle cx=\"0\" cy=\"-34\" r=\"11\" fill=\"#fffbeb\" />\n      {[-28, -14, 0, 14, 28].map(x => <line key={x} x1={x} x2={x} y1=\"-54\" y2={Math.abs(x) === 28 ? -10 : -6} stroke=\"#334155\" strokeWidth=\"2.5\" />)}\n      {[-60, -40, -20, 0, 20, 40, 60].map(x => <line key={'r' + x} x1={x} x2={x} y1={-24 + (60 - Math.abs(x)) / 10} y2={-6 + (60 - Math.abs(x)) / 10} stroke=\"#94a3b8\" strokeWidth=\"2\" />)}\n      <path d=\"M-60,-24 q60,14 120,0\" fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"2.5\" />\n      <path d=\"M-36,-54 q36,9 72,0 q-8,-20 -36,-26 q-28,6 -36,26 z\" fill=\"#334155\" />\n      <path d=\"M-36,-54 q36,9 72,0 q-8,-20 -36,-26 q-28,6 -36,26 z\" fill=\"url(#lhDrum)\" />\n      <line x1=\"0\" x2=\"0\" y1=\"-80\" y2=\"-92\" stroke=\"#94a3b8\" strokeWidth=\"3\" /><circle cx=\"0\" cy=\"-93\" r=\"3.5\" fill=\"#94a3b8\" />\n    </g>\n  );\n\n  // The scaffold always reaches from the stone base to the top ring, whatever was stacked, in `bottom` equal floors.\n  const scaffold = up && all > 0 ? (\n    <g pointerEvents=\"none\">\n      {[-1, 1].map(s => [74, 108].map(d => <line key={s + '-' + d} x1={CX + s * d} x2={CX + s * d} y1={BASE + 8} y2={topY} stroke=\"#d97706\" strokeWidth=\"4\" />))}\n      {Array.from({ length: bottom }, (_, i) => {\n        const y0 = BASE - (i * all * RH) / bottom, y1 = BASE - ((i + 1) * all * RH) / bottom;\n        return [-1, 1].map(s => <line key={i + '-' + s} x1={CX + s * 74} x2={CX + s * 108} y1={s * (i % 2 ? -1 : 1) > 0 ? y0 : y1} y2={s * (i % 2 ? -1 : 1) > 0 ? y1 : y0} stroke=\"#b45309\" strokeWidth=\"2\" />);\n      })}\n      {Array.from({ length: bottom + 1 }, (_, i) => {\n        const y = BASE - (i * all * RH) / bottom;\n        return (\n          <g key={i}>\n            {[-1, 1].map(s => <rect key={s} x={s < 0 ? CX - 116 : CX + 64} y={y - 3} width=\"52\" height=\"6\" rx=\"1.5\" fill=\"#fbbf24\" stroke=\"#78350f\" strokeWidth=\"1\" />)}\n            <path d={`M${CX - 64},${y} a64,${ARC + 2} 0 0 0 128,0`} fill=\"none\" stroke=\"#78350f\" strokeWidth=\"6\" />\n            <path d={`M${CX - 64},${y} a64,${ARC + 2} 0 0 0 128,0`} fill=\"none\" stroke=\"#fbbf24\" strokeWidth=\"3.5\" />\n          </g>\n        );\n      })}\n    </g>\n  ) : null;\n\n  const supply = c => {\n    const at = DOCK[c];\n    return (\n      <g key={c} id={c === 'r' ? 'red-ring' : 'white-ring'} opacity={full ? 0.35 : 1} style={{ cursor: full ? 'default' : 'grab', touchAction: 'none' }}\n        onPointerDown={e => down(c, e)} onPointerUp={drop} onPointerCancel={() => setDrag(null)}>\n        <rect x={at.x - 45} y={at.y - 62} width=\"90\" height=\"86\" fill=\"transparent\" />\n        {ring(at.x, at.y - 16, c, 'a', 80, 26)}\n        {ring(at.x, at.y - 42, c, 'b', 80, 26)}\n      </g>\n    );\n  };\n\n  const frac = (x, y, a, b, size) => (\n    <g>\n      <text x={x} y={y} textAnchor=\"middle\" fontSize={size} fontWeight=\"800\" fill=\"#e2e8f0\">{a}</text>\n      <line x1={x - size * 0.5} x2={x + size * 0.5} y1={y + size * 0.24} y2={y + size * 0.24} stroke=\"#e2e8f0\" strokeWidth=\"4\" strokeLinecap=\"round\" />\n      <text x={x} y={y + size * 1.12} textAnchor=\"middle\" fontSize={size} fontWeight=\"800\" fill=\"#e2e8f0\">{b}</text>\n    </g>\n  );\n  const dial = (id, x, y, part, d) => {\n    const v = sign[part], can = d > 0 ? v < 9 : v > 0;\n    return (\n      <g id={id} opacity={can ? 1 : 0.35} style={{ cursor: can ? 'pointer' : 'default' }} onPointerDown={can ? () => setSign(s => ({ ...s, [part]: s[part] + d })) : undefined}>\n        <circle cx={x} cy={y} r=\"23\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n        <text x={x} y={y + 9} textAnchor=\"middle\" fontSize=\"28\" fill=\"#e2e8f0\">{d > 0 ? '+' : '−'}</text>\n      </g>\n    );\n  };\n\n  return (\n    <Panel title=\"Lighthouse Builder\" caption={naming ? 'Tap plus or minus to change a number on the sign.' : `Tap a ring or drag it to the tower. Tap the hook to lift the top ring off.${hasScaffold ? ' Tap the scaffold to raise or lower it.' : ''}`}>\n      <svg ref={svgRef} viewBox=\"0 0 680 460\" onPointerMove={move} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"lhSky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#0f172a\" /><stop offset=\"0.75\" stopColor=\"#1e3a5f\" /><stop offset=\"1\" stopColor=\"#35597f\" /></linearGradient>\n          <linearGradient id=\"lhSea\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#1d5b7a\" /><stop offset=\"1\" stopColor=\"#0b2e45\" /></linearGradient>\n          <linearGradient id=\"lhDrum\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stopColor=\"#000\" stopOpacity=\"0.42\" /><stop offset=\"0.3\" stopColor=\"#fff\" stopOpacity=\"0.22\" /><stop offset=\"0.55\" stopColor=\"#000\" stopOpacity=\"0.04\" /><stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.5\" /></linearGradient>\n          <radialGradient id=\"lhGlow\"><stop offset=\"0\" stopColor=\"#fde68a\" stopOpacity=\"0.65\" /><stop offset=\"1\" stopColor=\"#fde68a\" stopOpacity=\"0\" /></radialGradient>\n          <linearGradient id=\"lhBeamR\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stopColor=\"#fde68a\" stopOpacity=\"0.4\" /><stop offset=\"1\" stopColor=\"#fde68a\" stopOpacity=\"0\" /></linearGradient>\n          <linearGradient id=\"lhBeamL\" x1=\"1\" y1=\"0\" x2=\"0\" y2=\"0\"><stop offset=\"0\" stopColor=\"#fde68a\" stopOpacity=\"0.4\" /><stop offset=\"1\" stopColor=\"#fde68a\" stopOpacity=\"0\" /></linearGradient>\n        </defs>\n        <rect width=\"680\" height=\"460\" fill=\"#0f172a\" />\n        <rect width=\"680\" height=\"372\" fill=\"url(#lhSky)\" />\n        {[[40, 24], [196, 46], [232, 18], [420, 60], [452, 22], [516, 30], [640, 20], [210, 120], [438, 140], [186, 190]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i % 3 ? 1.4 : 2} fill=\"#e2e8f0\" opacity=\"0.8\" />)}\n        <path d=\"M0,372 q70,-34 150,-14 q60,-26 120,4 q80,-12 140,4 q90,-30 180,-4 q50,-12 90,0 v14 z\" fill=\"#1b3350\" />\n        <rect y=\"370\" width=\"680\" height=\"90\" fill=\"url(#lhSea)\" />\n        {[[30, 390, 60], [130, 436, 80], [420, 440, 70], [470, 384, 40], [70, 412, 40], [600, 446, 50]].map(([x, y, w], i) => <path key={i} d={`M${x},${y} q${w / 4},-5 ${w / 2},0 t${w / 2},0`} fill=\"none\" stroke=\"#7dd3fc\" strokeOpacity=\"0.4\" strokeWidth=\"2\" />)}\n        {/* the rock and the stone base: never part of the ring stack */}\n        <path d=\"M196,460 Q206,424 236,414 L252,404 L392,404 L420,418 Q446,432 454,460 Z\" fill=\"#475569\" />\n        <path d=\"M236,414 L252,404 L392,404 L420,418 Q340,430 236,414 Z\" fill=\"#64748b\" />\n        <path d=\"M262,434 l26,10 m40,-14 l30,14 m24,-16 l22,18\" stroke=\"#334155\" strokeWidth=\"3\" strokeLinecap=\"round\" fill=\"none\" />\n        <path d={`M${CX - 68},${BASE} v16 a68,9 0 0 0 136,0 v-16 z`} fill=\"#94a3b8\" /><path d={`M${CX - 68},${BASE} v16 a68,9 0 0 0 136,0 v-16 z`} fill=\"url(#lhDrum)\" />\n        <ellipse cx={CX} cy={BASE} rx=\"68\" ry=\"9\" fill=\"#cbd5e1\" />\n\n        <g id=\"tower\">\n          <rect x={CX - 110} y=\"96\" width=\"220\" height={BASE - 96} fill=\"transparent\" />\n          {!all ? <path d={`M${CX - RW / 2},${BASE - RH} v${RH} a${RW / 2},${ARC} 0 0 0 ${RW},0 v${-RH} a${RW / 2},${ARC} 0 0 0 ${-RW},0 a${RW / 2},${ARC} 0 0 0 ${RW},0`} fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"2\" strokeDasharray=\"6 5\" /> : null}\n          {rings.map((c, i) => ring(CX, BASE - (i + 1) * RH, c, i))}\n          {all ? lampRoom : null}\n        </g>\n        {scaffold}\n\n        {naming ? (\n          <g>\n            <rect x=\"476\" y=\"96\" width=\"186\" height=\"216\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n            <text x=\"569\" y=\"124\" textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\">red part of the rings</text>\n            {['top', 'bottom'].map((part, i) => {\n              const y = 170 + i * 90;\n              return (\n                <g key={part}>\n                  {dial(part + '-minus', 510, y, part, -1)}\n                  <rect x=\"543\" y={y - 28} width=\"52\" height=\"56\" rx=\"10\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n                  <text x=\"569\" y={y + 14} textAnchor=\"middle\" fontSize=\"40\" fontWeight=\"800\" fill=\"#e2e8f0\">{sign[part] || ''}</text>\n                  {dial(part + '-plus', 628, y, part, 1)}\n                </g>\n              );\n            })}\n            <line x1=\"540\" x2=\"598\" y1=\"215\" y2=\"215\" stroke=\"#e2e8f0\" strokeWidth=\"4\" strokeLinecap=\"round\" />\n            <rect x=\"563\" y=\"312\" width=\"12\" height=\"64\" fill=\"#78350f\" />\n          </g>\n        ) : (\n          <g>\n            {/* the order card */}\n            <rect x=\"24\" y=\"30\" width=\"132\" height=\"158\" rx=\"12\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n            <text x=\"90\" y=\"56\" textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\">Order</text>\n            {frac(90, 98, top, bottom, 42)}\n            <text x=\"90\" y=\"176\" textAnchor=\"middle\" fontSize=\"16\" fill=\"#fca5a5\">red</text>\n\n            {/* the barge with the rings, and its crane */}\n            <path d=\"M462,364 h212 l-14,34 h-184 z\" fill=\"#7c4a21\" /><path d=\"M462,364 h212 l-3,8 h-206 z\" fill=\"#b7793f\" />\n            <path d=\"M472,382 h192\" stroke=\"#5b3413\" strokeWidth=\"2\" />\n            <line x1=\"667\" x2=\"667\" y1=\"364\" y2=\"150\" stroke=\"#64748b\" strokeWidth=\"8\" /><line x1=\"669\" x2=\"520\" y1=\"152\" y2=\"152\" stroke=\"#94a3b8\" strokeWidth=\"7\" />\n            <line x1=\"664\" x2=\"620\" y1=\"196\" y2=\"154\" stroke=\"#64748b\" strokeWidth=\"4\" />\n            {supply('r')}{supply('w')}\n            <g id=\"hook\" opacity={all ? 1 : 0.35} style={{ cursor: all ? 'pointer' : 'default' }} onPointerDown={all ? () => setRings(a => a.slice(0, -1)) : undefined}>\n              <rect x=\"476\" y=\"152\" width=\"132\" height=\"84\" fill=\"transparent\" />\n              <line x1=\"542\" x2=\"542\" y1=\"154\" y2=\"180\" stroke=\"#cbd5e1\" strokeWidth=\"3\" />\n              <rect x=\"531\" y=\"176\" width=\"22\" height=\"12\" rx=\"3\" fill=\"#facc15\" />\n              <path d=\"M542,188 v7 a9,9 0 1 1 -9,9\" fill=\"none\" stroke=\"#facc15\" strokeWidth=\"5\" strokeLinecap=\"round\" />\n              <text x=\"542\" y=\"233\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#e2e8f0\">lift one off</text>\n            </g>\n            {hasScaffold ? (\n              <g id=\"scaffold\" opacity={all ? 1 : 0.35} style={{ cursor: all ? 'pointer' : 'default' }} onPointerDown={all ? () => setUp(u => !u) : undefined}>\n                <rect x=\"24\" y=\"262\" width=\"132\" height=\"92\" rx=\"12\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n                <path d=\"M62,324 V278 M118,324 V278 M54,280 H126 M54,302 H126 M54,324 H126 M62,302 L118,280 M62,324 L118,302\" stroke=\"#fbbf24\" strokeWidth=\"3.5\" strokeLinecap=\"round\" fill=\"none\" />\n                <text x=\"90\" y=\"345\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#e2e8f0\">scaffold</text>\n              </g>\n            ) : null}\n          </g>\n        )}\n        {drag && Math.hypot(drag.x - drag.x0, drag.y - drag.y0) >= 10 ? <g pointerEvents=\"none\">{ring(drag.x, drag.y - RH / 2, drag.c, 'held')}</g> : null}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "top": 2,
+    "bottom": 3
+   },
+   "ask": "Build a lighthouse with 2/3 of its rings red.",
+   "goal": "2 of every 3 rings are red: 2 red and 1 white (or 4 red and 2 white).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#red-ring"
+    },
+    {
+     "do": "click",
+     "target": "#red-ring"
+    },
+    {
+     "do": "click",
+     "target": "#white-ring"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#red-ring"
+    },
+    {
+     "do": "click",
+     "target": "#red-ring"
+    },
+    {
+     "do": "click",
+     "target": "#white-ring"
+    },
+    {
+     "do": "click",
+     "target": "#white-ring"
+    },
+    {
+     "do": "click",
+     "target": "#white-ring"
+    }
+   ],
+   "scene": {
+    "orderCard": "2/3 red",
+    "redRings": 0,
+    "whiteRings": 0
+   },
+   "proofScene": {
+    "orderCard": "2/3 red",
+    "redRings": 2,
+    "whiteRings": 1
+   },
+   "missScene": {
+    "orderCard": "2/3 red",
+    "redRings": 2,
+    "whiteRings": 3
+   },
+   "missId": "frac.part-to-rest"
+  },
+  {
+   "params": {
+    "top": 1,
+    "bottom": 2,
+    "start": "ww",
+    "scaffold": true
+   },
+   "ask": "Two rings are on already. Finish the lighthouse with 1/2 of its rings red. Test it with the scaffold.",
+   "goal": "Half the rings are red: as many red as white.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#red-ring"
+    },
+    {
+     "do": "click",
+     "target": "#red-ring"
+    },
+    {
+     "do": "click",
+     "target": "#scaffold"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#red-ring"
+    },
+    {
+     "do": "click",
+     "target": "#scaffold"
+    }
+   ],
+   "scene": {
+    "orderCard": "1/2 red",
+    "redRings": 0,
+    "whiteRings": 2,
+    "scaffoldRaised": false,
+    "equalFloorsInScaffold": 2
+   },
+   "proofScene": {
+    "orderCard": "1/2 red",
+    "redRings": 2,
+    "whiteRings": 2,
+    "scaffoldRaised": true,
+    "equalFloorsInScaffold": 2
+   },
+   "missScene": {
+    "orderCard": "1/2 red",
+    "redRings": 1,
+    "whiteRings": 2,
+    "scaffoldRaised": true,
+    "equalFloorsInScaffold": 2
+   }
+  },
+  {
+   "params": {
+    "top": 1,
+    "bottom": 4,
+    "start": "rwwww",
+    "scaffold": true
+   },
+   "ask": "The crew built this for an order of 1/4 red. Test it with the scaffold, then fix it.",
+   "goal": "1 of every 4 rings is red: 1 red and 3 white (or 2 red and 6 white).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#scaffold",
+     "shot": "tested"
+    },
+    {
+     "do": "click",
+     "target": "#hook"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#scaffold"
+    },
+    {
+     "do": "click",
+     "target": "#white-ring"
+    }
+   ],
+   "scene": {
+    "orderCard": "1/4 red",
+    "redRings": 1,
+    "whiteRings": 4,
+    "scaffoldRaised": false,
+    "equalFloorsInScaffold": 4
+   },
+   "proofScene": {
+    "orderCard": "1/4 red",
+    "redRings": 1,
+    "whiteRings": 3,
+    "scaffoldRaised": true,
+    "equalFloorsInScaffold": 4
+   },
+   "missScene": {
+    "orderCard": "1/4 red",
+    "redRings": 1,
+    "whiteRings": 5,
+    "scaffoldRaised": true,
+    "equalFloorsInScaffold": 4
+   }
+  },
+  {
+   "params": {
+    "name": true,
+    "start": "rwwrwwrw"
+   },
+   "ask": "What fraction of the rings are red? Put it on the sign.",
+   "goal": "3 of the 8 rings are red, so the sign says 3/8.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#top-plus"
+    },
+    {
+     "do": "click",
+     "target": "#top-plus"
+    },
+    {
+     "do": "click",
+     "target": "#top-plus"
+    },
+    {
+     "do": "click",
+     "target": "#bottom-plus"
+    },
+    {
+     "do": "click",
+     "target": "#bottom-plus"
+    },
+    {
+     "do": "click",
+     "target": "#bottom-plus"
+    },
+    {
+     "do": "click",
+     "target": "#bottom-plus"
+    },
+    {
+     "do": "click",
+     "target": "#bottom-plus"
+    },
+    {
+     "do": "click",
+     "target": "#bottom-plus"
+    },
+    {
+     "do": "click",
+     "target": "#bottom-plus"
+    },
+    {
+     "do": "click",
+     "target": "#bottom-plus",
+     "shot": "sign"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#top-plus"
+    },
+    {
+     "do": "click",
+     "target": "#top-plus"
+    },
+    {
+     "do": "click",
+     "target": "#top-plus"
+    },
+    {
+     "do": "click",
+     "target": "#bottom-plus"
+    },
+    {
+     "do": "click",
+     "target": "#bottom-plus"
+    },
+    {
+     "do": "click",
+     "target": "#bottom-plus"
+    },
+    {
+     "do": "click",
+     "target": "#bottom-plus"
+    },
+    {
+     "do": "click",
+     "target": "#bottom-plus"
+    }
+   ],
+   "scene": {
+    "redRings": 3,
+    "whiteRings": 5,
+    "numberOnTopOfSign": "blank",
+    "numberOnBottomOfSign": "blank"
+   },
+   "proofScene": {
+    "redRings": 3,
+    "whiteRings": 5,
+    "numberOnTopOfSign": 3,
+    "numberOnBottomOfSign": 8
+   },
+   "missScene": {
+    "redRings": 3,
+    "whiteRings": 5,
+    "numberOnTopOfSign": 3,
+    "numberOnBottomOfSign": 5
+   },
+   "missId": "frac.part-to-rest",
+   "spoken": {
+    "answer": "3/8",
+    "misrules": [
+     {
+      "says": "3/5",
+      "because": "put the white rings on the bottom, not all the rings"
+     },
+     {
+      "says": "8/3",
+      "because": "put all the rings on top and the red rings on the bottom"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "top": 2,
+    "bottom": 5
+   },
+   "ask": "Last order. Build a lighthouse with 2/5 of its rings red.",
+   "goal": "2 of the 5 rings are red: 2 red and 3 white.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#white-ring"
+    },
+    {
+     "do": "click",
+     "target": "#white-ring"
+    },
+    {
+     "do": "click",
+     "target": "#white-ring"
+    },
+    {
+     "do": "click",
+     "target": "#red-ring"
+    },
+    {
+     "do": "click",
+     "target": "#red-ring"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#red-ring"
+    },
+    {
+     "do": "click",
+     "target": "#red-ring"
+    },
+    {
+     "do": "click",
+     "target": "#white-ring"
+    },
+    {
+     "do": "click",
+     "target": "#white-ring"
+    },
+    {
+     "do": "click",
+     "target": "#white-ring"
+    },
+    {
+     "do": "click",
+     "target": "#white-ring"
+    },
+    {
+     "do": "click",
+     "target": "#white-ring"
+    }
+   ],
+   "scene": {
+    "orderCard": "2/5 red",
+    "redRings": 0,
+    "whiteRings": 0
+   },
+   "proofScene": {
+    "orderCard": "2/5 red",
+    "redRings": 2,
+    "whiteRings": 3
+   },
+   "missScene": {
+    "orderCard": "2/5 red",
+    "redRings": 2,
+    "whiteRings": 5
+   },
+   "missId": "frac.part-to-rest"
+  }
+ ]
+}
