@@ -27,7 +27,7 @@ function Display({ params, lumina }) {
           </g>
           <g id="part-eyes" onClick={() => tap('eyes')} style={{ cursor: 'pointer' }}><rect x="240" y="112" width="200" height="68" rx="34" {...ring('eyes')} /></g>
           <g id="part-ear-1" onClick={() => tap('ears')} style={{ cursor: 'pointer' }}><circle cx="178" cy="188" r="38" {...ring('ears')} /></g><g id="part-ear-2" onClick={() => tap('ears')} style={{ cursor: 'pointer' }}><circle cx="502" cy="188" r="38" {...ring('ears')} /></g>
-          <g id="part-nose" onClick={() => tap('nose')} style={{ cursor: 'pointer' }}><rect x="304" y="184" width="72" height="64" rx="28" {...ring('nose')} /></g>
+          <g id="part-nose" onClick={() => tap('nose')} style={{ cursor: 'pointer' }}><rect x="300" y="182" width="80" height="70" rx="30" {...ring('nose')} /></g>
           <g id="part-mouth" onClick={() => tap('mouth')} style={{ cursor: 'pointer' }}><rect x="280" y="254" width="120" height="72" rx="32" {...ring('mouth')} /></g>
           <g id="part-hand-1" onClick={() => tap('hands')} style={{ cursor: 'pointer' }}><circle cx="94" cy="336" r="62" {...ring('hands')} /></g><g id="part-hand-2" onClick={() => tap('hands')} style={{ cursor: 'pointer' }}><circle cx="586" cy="336" r="62" {...ring('hands')} /></g>
         </g>
