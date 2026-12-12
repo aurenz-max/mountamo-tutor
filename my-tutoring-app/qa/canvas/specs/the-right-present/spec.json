@@ -1,0 +1,194 @@
+{
+  "id": "the-right-present",
+  "title": "The Right Present",
+  "request": {
+    "topic": "Feelings and friends: what somebody else likes",
+    "grade": "preschool (age 4)",
+    "objective": "Tell what a friend would like from what the friend has."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "The friend takes whatever is given with the same nod, so nothing says which was right.",
+    "It climbs from things of one kind to things that share only a colour.",
+    "In the last one two presents share a kind with the shelf but not the colour."
+  ],
+  "problems": [
+    {
+      "params": {
+        "friend": "dog",
+        "wall": "#bfe3f5",
+        "shelf": [
+          "⚽|football",
+          "🏀|basketball",
+          "🎾|tennis ball"
+        ],
+        "presents": [
+          "🎸|guitar",
+          "🏐|volleyball",
+          "🧸|teddy bear"
+        ],
+        "loves": 1
+      },
+      "ask": "It's Doggy's birthday! Look at the shelf. What would Doggy love?",
+      "goal": "Doggy has the volleyball.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#present-1",
+          "to": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#present-0",
+          "to": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "cat",
+        "wall": "#f8dcae",
+        "shelf": [
+          "🥁|drum",
+          "🎺|trumpet",
+          "🎸|guitar"
+        ],
+        "presents": [
+          "🎻|violin",
+          "🚗|toy car",
+          "⚽|football"
+        ],
+        "loves": 0
+      },
+      "ask": "It's Kitty's birthday! Look at the shelf. What would Kitty love?",
+      "goal": "Kitty has the violin.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#present-0",
+          "to": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#present-1",
+          "to": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "lion",
+        "wall": "#cbe8c8",
+        "shelf": [
+          "🚒|fire engine",
+          "🚜|tractor",
+          "🚌|bus"
+        ],
+        "presents": [
+          "🎺|trumpet",
+          "🧸|teddy bear",
+          "🚂|steam train"
+        ],
+        "loves": 2
+      },
+      "ask": "It's Lion's birthday! Look at the shelf. What would Lion love?",
+      "goal": "Lion has the steam train.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#present-2",
+          "to": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#present-1",
+          "to": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "bunny",
+        "wall": "#d9cff5",
+        "shelf": [
+          "🍎|red apple",
+          "🚗|red car",
+          "🎈|red balloon"
+        ],
+        "presents": [
+          "🚌|yellow bus",
+          "🌹|red rose",
+          "🍌|yellow banana"
+        ],
+        "loves": 1
+      },
+      "ask": "All Bunny's things have one colour! What would Bunny love?",
+      "goal": "Bunny has the red rose.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#present-1",
+          "to": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#present-2",
+          "to": "#friend"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "what somebody has shows what they like",
+    "summary": "Look at a friend's shelf and choose the birthday present that friend would love. Thinking about somebody else, for age 4."
+  }
+}
