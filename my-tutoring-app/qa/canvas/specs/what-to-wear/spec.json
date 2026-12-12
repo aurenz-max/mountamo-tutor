@@ -1,0 +1,169 @@
+{
+  "id": "what-to-wear",
+  "title": "What Does Bear Need?",
+  "request": {
+    "topic": "The world: clothes for the weather",
+    "grade": "preschool (age 3)",
+    "objective": "Choose what to wear in rain, sun and snow."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "Bear puts on whatever he is given, also sunglasses in the snow, and another thing swaps with it.",
+    "Rain comes twice with a different answer, so the child looks at what keeps you dry and not at one picture."
+  ],
+  "problems": [
+    {
+      "params": {
+        "weather": "rain",
+        "things": [
+          "glasses",
+          "umbrella",
+          "crown"
+        ],
+        "fits": "umbrella"
+      },
+      "ask": "It is raining! What does Bear need?",
+      "goal": "Bear has the umbrella.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "weather": "sun",
+        "things": [
+          "glasses",
+          "boots",
+          "scarf"
+        ],
+        "fits": "glasses"
+      },
+      "ask": "The sun is so bright! What does Bear need?",
+      "goal": "Bear wears the sunglasses.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "weather": "snow",
+        "things": [
+          "ring",
+          "hat",
+          "glasses"
+        ],
+        "fits": "hat"
+      },
+      "ask": "Brr, it is snowing! What does Bear need?",
+      "goal": "Bear wears the woolly hat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "weather": "rain",
+        "things": [
+          "boots",
+          "scarf",
+          "ring"
+        ],
+        "fits": "boots"
+      },
+      "ask": "Puddles! What keeps his feet dry?",
+      "goal": "Bear wears the rubber boots.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "clothes keep out the wet, the cold or the bright sun",
+    "summary": "Dress Bear for rain, sun, snow and puddles. Weather and clothes for a three-year-old."
+  }
+}

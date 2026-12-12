@@ -1,0 +1,248 @@
+{
+  "id": "feed-the-hippo",
+  "title": "Feed the Hippo",
+  "request": {
+    "topic": "Number: give one, give two",
+    "grade": "preschool (age 3)",
+    "objective": "Give one, two or three things when asked for that many."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "The plate takes whatever it is given and food can be taken back, so the child decides when it is enough.",
+    "There is always more food than is asked for: stopping is the skill.",
+    "Hippo says nothing about too much or too little until Check."
+  ],
+  "problems": [
+    {
+      "params": {
+        "eater": "hippo",
+        "food": "🍎",
+        "out": 3,
+        "want": 1
+      },
+      "ask": "Hippo is hungry. Give him one apple.",
+      "goal": "One apple is on the plate.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#food-1",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#food-1",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "eater": "hippo",
+        "food": "🍉",
+        "out": 3,
+        "want": 2
+      },
+      "ask": "Now give Hippo two.",
+      "goal": "Two pieces of melon are on the plate.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#food-2",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#food-1",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#food-2",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "eater": "bunny",
+        "food": "🥕",
+        "out": 4,
+        "want": 2
+      },
+      "ask": "Give Bunny two carrots.",
+      "goal": "Two carrots are on the plate, two are left.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#food-1",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#food-2",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#food-1",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "eater": "bear",
+        "food": "🍓",
+        "out": 4,
+        "want": 3
+      },
+      "ask": "Give Bear three strawberries.",
+      "goal": "Three strawberries are on the plate, one is left.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#food-1",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#food-2",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#food-1",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#food-2",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#food-3",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "stop when there are as many as asked",
+    "summary": "Give a hungry hippo, bunny or bear one, two or three things to eat, with more food lying there than is asked for. First giving of a number for a three-year-old."
+  }
+}

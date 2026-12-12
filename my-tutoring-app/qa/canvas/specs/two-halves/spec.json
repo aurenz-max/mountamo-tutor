@@ -1,0 +1,169 @@
+{
+  "id": "two-halves",
+  "title": "Two Halves",
+  "request": {
+    "topic": "Shape: two parts make a whole",
+    "grade": "preschool (age 3)",
+    "objective": "Find the half that makes a picture whole."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "Any half settles on the board, so the child sees a pig-cat and can try again.",
+    "It climbs from three faces that look quite different, to a cut from side to side, to halves with nearly the same colour."
+  ],
+  "problems": [
+    {
+      "params": {
+        "whole": "🐱",
+        "halves": [
+          "🐸",
+          "🐱",
+          "🐷"
+        ],
+        "cut": "down"
+      },
+      "ask": "Half a cat! Find the other half.",
+      "goal": "The cat is whole.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#half-1",
+          "to": "#slot"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#half-0",
+          "to": "#slot"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "whole": "🍓",
+        "halves": [
+          "🍓",
+          "🍋",
+          "🍇"
+        ],
+        "cut": "across"
+      },
+      "ask": "Make the strawberry whole.",
+      "goal": "The strawberry is whole.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#half-0",
+          "to": "#slot"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#half-1",
+          "to": "#slot"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "whole": "🚗",
+        "halves": [
+          "🚌",
+          "🚗",
+          "🚂"
+        ],
+        "cut": "down"
+      },
+      "ask": "Make the car whole.",
+      "goal": "The car is whole.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#half-1",
+          "to": "#slot"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#half-0",
+          "to": "#slot"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "whole": "🐻",
+        "halves": [
+          "🐻",
+          "🐶",
+          "🦁"
+        ],
+        "cut": "across"
+      },
+      "ask": "Make Bear whole. Look well!",
+      "goal": "The bear is whole.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#half-0",
+          "to": "#slot"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#half-2",
+          "to": "#slot"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "two parts that belong together make one whole",
+    "summary": "Find the half that makes a cat, a strawberry, a car and a bear whole on a puzzle board. First parts and wholes for a three-year-old."
+  }
+}

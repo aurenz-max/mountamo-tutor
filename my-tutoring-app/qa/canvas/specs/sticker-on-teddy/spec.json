@@ -1,0 +1,152 @@
+{
+  "id": "sticker-on-teddy",
+  "title": "A Sticker on Teddy",
+  "request": {
+    "topic": "Words: parts of the body",
+    "grade": "preschool (age 3)",
+    "objective": "Know the nose, the tummy, a foot and an ear by name."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "The sticker sticks wherever it is let go and can be moved again.",
+    "Either foot and either ear is right.",
+    "On the last problem Teddy does a handstand: a foot is a foot when it is up in the air."
+  ],
+  "problems": [
+    {
+      "params": {
+        "part": "tummy"
+      },
+      "ask": "Put the sticker on Teddy's tummy.",
+      "goal": "The sticker is on the tummy.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sticker",
+          "to": "#on-tummy"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sticker",
+          "to": "#on-foot"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "part": "nose",
+        "fur": "grey",
+        "sticker": "heart"
+      },
+      "ask": "Now put it on Teddy's nose.",
+      "goal": "The sticker is on the nose.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sticker",
+          "to": "#on-nose"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sticker",
+          "to": "#on-tummy"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "part": "ear",
+        "fur": "white",
+        "sticker": "moon"
+      },
+      "ask": "Put the sticker on Teddy's ear.",
+      "goal": "The sticker is on an ear.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sticker",
+          "to": "#on-ear"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sticker",
+          "to": "#on-hand"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "part": "foot",
+        "handstand": true,
+        "sticker": "heart"
+      },
+      "ask": "Teddy is upside down! Put it on his foot.",
+      "goal": "The sticker is on a foot, up in the air.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sticker",
+          "to": "#on-foot"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sticker",
+          "to": "#on-ear"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a name belongs to a part, wherever the part is",
+    "summary": "Put a sticker on Teddy's tummy, nose, ear and foot as the tutor says, last with Teddy upside down. Body words for a three-year-old."
+  }
+}
