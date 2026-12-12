@@ -1,0 +1,357 @@
+{
+  "id": "fence-the-field",
+  "title": "Fence the Field",
+  "rule": "The perimeter is the whole distance around: every side counts, with a number written on it or not.",
+  "request": {
+    "topic": "Perimeter of a rectangle with some sides marked",
+    "grade": "grade 3",
+    "objective": "Find the perimeter of a rectangle when only some side lengths are written, using the equal opposite sides (3.MD.D.8)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). Built to find and fix perimeter.two-sides-only.",
+    "The rule is carried by the sides with no number: the fence has to pass them too. They are drawn like the others, with no question mark and no label, and the caption does not mention them.",
+    "Misrules are computed: the sum of the written lengths (10 for a 6 by 4 field) and across times down (24). On the square, across times down is also said.",
+    "The program prints no count of the panels loaded. Panels sit on the trailer in fives.",
+    "In problems 2 and 3 the crew can put the load up. It starts at the first marked corner, so the written numbers cover exactly the marked sides, an unmarked side stays open and the sheep walks out. Problems 1, 4 and 5 have no crew. Check judges the load only.",
+    "What changes: two sides marked, then three, then one side of a square, then a new field with the bottom and left sides marked."
+  ],
+  "problems": [
+    {
+      "params": {
+        "across": 6,
+        "down": 4,
+        "marked": [
+          "top",
+          "right"
+        ]
+      },
+      "ask": "Load just enough panels to fence all the way around this field. How many panels is that?",
+      "goal": "20 panels: 6 + 4 + 6 + 4.",
+      "demand": {
+        "support": "partial",
+        "case": "familiar"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        }
+      ],
+      "missId": "perimeter.two-sides-only"
+    },
+    {
+      "params": {
+        "across": 5,
+        "down": 3,
+        "marked": [
+          "top",
+          "right"
+        ],
+        "crew": true
+      },
+      "ask": "This sheep likes to wander. Load just enough panels to fence its field. How many panels is that?",
+      "goal": "16 panels: 5 + 3 + 5 + 3. Eight panels cover the two marked sides and the sheep walks out.",
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#put-up"
+        },
+        {
+          "do": "wait",
+          "ms": 3000,
+          "shot": "fenced"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#put-up"
+        },
+        {
+          "do": "wait",
+          "ms": 3000,
+          "shot": "open"
+        }
+      ]
+    },
+    {
+      "params": {
+        "across": 7,
+        "down": 2,
+        "marked": [
+          "top",
+          "right",
+          "bottom"
+        ],
+        "crew": true
+      },
+      "ask": "Load just enough panels to fence this long field. How many panels does it take?",
+      "goal": "18 panels: 7 + 2 + 7 + 2. Sixteen panels leave the short side with no number open.",
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#put-up"
+        },
+        {
+          "do": "wait",
+          "ms": 3000,
+          "shot": "fenced"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#put-up"
+        },
+        {
+          "do": "wait",
+          "ms": 3000,
+          "shot": "open"
+        }
+      ]
+    },
+    {
+      "params": {
+        "across": 6,
+        "down": 6,
+        "marked": [
+          "top"
+        ]
+      },
+      "ask": "This field is a square. Load just enough panels to fence all the way around it. How many is that?",
+      "goal": "24 panels: four sides of 6.",
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        }
+      ],
+      "missId": "perimeter.two-sides-only"
+    },
+    {
+      "params": {
+        "across": 8,
+        "down": 5,
+        "marked": [
+          "bottom",
+          "left"
+        ]
+      },
+      "ask": "A new field needs a fence all the way around. Load just enough panels. How many do you need?",
+      "goal": "26 panels: 8 + 5 + 8 + 5.",
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        }
+      ],
+      "missId": "perimeter.two-sides-only"
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "measure"
+    ],
+    "mechanism": "perimeter goes around every side",
+    "summary": "The learner loads one-meter panels to fence a rectangle with only some sides marked, which shows that the perimeter counts every side, including the sides with no number.",
+    "targets": [
+      "perimeter.two-sides-only"
+    ]
+  }
+}
