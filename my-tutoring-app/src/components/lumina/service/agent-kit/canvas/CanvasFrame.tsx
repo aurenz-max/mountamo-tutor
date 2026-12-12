@@ -12,6 +12,7 @@
  * is given `swap` (`acceptsParams`); an older saved page is reloaded per problem as before.
  */
 import React, { useEffect, useRef, useState } from 'react';
+import { heardText, type CanvasVoiceSource } from './canvasVoice';
 
 /** A tap on a named element or button, or a drag that ended somewhere else. */
 export interface CanvasAct { type: 'tap' | 'drop'; id: string | null; to?: string | null }
@@ -44,11 +45,20 @@ export interface CanvasFrameProps {
   /** The program asked for a word to be said aloud (`lumina.say`, a tapped picture's name). */
   onSay?: (word: string) => void;
   onError?: (message: string) => void;
+  /**
+   * The child's voice (`canvasVoice.ts`). Passed into the page only while the page listens (`lumina.listen`, which the
+   * kit's useVoice and useHeard call), and never while the frame is locked.
+   */
+  voice?: CanvasVoiceSource;
 }
 
-export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, swap, locked, onGoal, onScene, onAct, onWrongTry, onSay, onError }) => {
+/** At most this often the page is told the child's loudness: ~15 a second is smooth for a picture and cheap. */
+const VOICE_EVERY_MS = 66;
+
+export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, swap, locked, onGoal, onScene, onAct, onWrongTry, onSay, onError, voice }) => {
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(520);
+  const [listening, setListening] = useState(false);
   const handlers = useRef({ onGoal, onScene, onAct, onWrongTry, onSay, onError });
   handlers.current = { onGoal, onScene, onAct, onWrongTry, onSay, onError };
   // With `swap` the page loads once; what it shows is tracked as `<problem id>#<run>`.
@@ -69,11 +79,33 @@ export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, 
       else if (msg.kind === 'act' && msg.data && typeof msg.data === 'object') h.onAct?.(msg.data as CanvasAct);
       else if (msg.kind === 'event' && (msg.data as { type?: unknown } | null)?.type === 'wrong-try') h.onWrongTry?.(String((msg.data as { payload?: unknown }).payload ?? '').slice(0, 120));
       else if (msg.kind === 'say' && typeof msg.data === 'string') { const w = canvasWord(msg.data); if (w) h.onSay?.(w); }
+      else if (msg.kind === 'listen') setListening(msg.data === true);
       else if (msg.kind === 'error') h.onError?.(String(msg.data));
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
   }, []);
+
+  // A fresh page has not asked to listen yet.
+  useEffect(() => { if (!swap) setListening(false); }, [run, html, swap]);
+
+  // The child's voice into the page, while it listens and the child may act.
+  const hearing = listening && !locked && !!voice;
+  useEffect(() => {
+    if (!hearing || !voice) return;
+    const post = (kind: 'voice' | 'heard', data: unknown) => frame.current?.contentWindow?.postMessage({ source: PARAMS_MESSAGE, kind, data }, '*');
+    let lastAt = 0, lastLevel = 0;
+    const offLevel = voice.subscribeLevel(level => {
+      const now = Date.now(), v = Math.max(0, Math.min(1, level));
+      // Silence after sound always goes through, so a canvas never holds a stale loud voice.
+      if (now - lastAt < VOICE_EVERY_MS && !(v === 0 && lastLevel > 0)) return;
+      if (v === 0 && lastLevel === 0) return;
+      lastAt = now; lastLevel = v;
+      post('voice', v);
+    });
+    const offHeard = voice.subscribeHeard(h => { const text = heardText(h.text); if (text) post('heard', { text, done: h.done }); });
+    return () => { offLevel(); offHeard(); if (lastLevel > 0) post('voice', 0); };
+  }, [hearing, voice]);
 
   const want = swap ? `${swap.id}#${run}` : null;
   useEffect(() => {
@@ -94,6 +126,12 @@ export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, 
     <div className="relative mx-auto" style={{ maxWidth: 744 }}>
       <iframe key={swap ? 'swap' : run} ref={frame} title={title} srcDoc={html} sandbox="allow-scripts" data-canvas-frame=""
         onLoad={onLoad} className="block w-full rounded-2xl border-0 bg-transparent" style={{ height }} />
+      {hearing && (
+        <div className="pointer-events-none absolute right-3 top-3 flex items-center gap-1.5 rounded-full border border-cyan-300/50 bg-slate-900/80 px-3 py-1 text-sm text-cyan-100" data-canvas-listening="">
+          <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-cyan-300" aria-hidden="true" />
+          <span role="img" aria-label="listening">👂</span>
+        </div>
+      )}
       {locked && <div className="absolute inset-0" aria-hidden="true" />}
     </div>
   );

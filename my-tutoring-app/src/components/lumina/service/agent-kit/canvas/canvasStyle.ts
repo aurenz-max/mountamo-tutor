@@ -33,7 +33,10 @@ All Lumina canvases share one look, so a child moving between them sees one worl
 - Build worlds are the exception (USER 2026-11-29): when the child builds or runs a machine, vehicle or place (a train, a crane, an engine, a harbour), draw it with depth and detail so it feels state of the art, still in SVG. Give every solid body a front face plus a lighter top face offset up and to the right (the same offset for the whole picture), shade faces and cylinders with one shared overlay gradient over the flat colour (light at the top, dark at the bottom; a highlight band on a cylinder), and add the parts a child who loves the machine knows are there: bogies with springs and axle boxes, spoked or disc wheels with a rim highlight, handrails, ladders, rivets and panel lines, headlights with a glow, exhaust that drifts. Put a soft shadow under everything that stands on the ground and build the scene in layers (sky, far hills in haze, near ground, track bed with ties and two-tone rails). Define the shared gradients and filters once in <defs>. Detail never carries the answer: a right and a wrong build are drawn with the same care.
 - Panel title: a short name for the world ("Circuit Workshop"). Panel caption: one line on how to work the controls ("Tap a sound to hear it. Drag it into a box."), never what to make or how to solve it: the lesson shows the ask above the canvas. No other instruction text, no "Tip:" lines.
 - No row of buttons under the picture, no Reset or Clear (the lesson has Start over), and no live readout of the quantity the goal checks. A Test or Launch button inside the picture is welcome when the world must run before the child sees the result.
-- Nothing changes colour, shows a tick, turns green or says "Correct" when the goal is met: the lesson's Check does that.`;
+- Nothing changes colour, shows a tick, turns green or says "Correct" when the goal is met: the lesson's Check does that.
+- A character the child helps, feeds, wakes or tells what to do is the kit's Buddy (a bear, dog, cat, bunny, lion or frog with a mood and a move), so the same friends appear in every canvas. Its mood and moves answer what the child did in the world, the same way for a right and a wrong try: a puppy that was told to sleep sleeps.
+- Sound comes from the kit: playNote, playDrum and playSound for the world's own sounds, useBeat for a steady beat. Never write an AudioContext.
+- A canvas may be worked by voice (useVoice for how loud, useHeard for the words said). The rest of the screen still works by hand: every word a child can say has a picture to tap, and a loudness canvas draws the child's voice (rings that grow with it) so the child sees they are heard.`;
 
 /**
  * How the standard classroom manipulatives are drawn (USER 2026-11-28). The kit's displays (`displays.ts`) drew these
@@ -107,5 +110,6 @@ export function styleNotes(source: string): string[] {
   if (gradients > 10) notes.push(`it defines ${gradients} gradients: define a few shared overlays (shade, cylinder, glow) in <defs> and reuse them`);
   if (/\bTip:/.test(source)) notes.push('it has a "Tip:" line: at most one short line on how to operate a control');
   if (/(Correct|Well done|Great job|You did it)/i.test(source)) notes.push('it has praise or a verdict in its words: the lesson\'s Check gives the verdict');
+  if (/\bAudioContext\b/.test(source)) notes.push('it builds its own AudioContext: use the kit\'s playNote, playDrum, playSound or useBeat, so every canvas sounds alike and stays silent where there is no sound device');
   return notes;
 }
