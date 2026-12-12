@@ -1,0 +1,271 @@
+{
+  "id": "little-shop",
+  "title": "Little Shop",
+  "request": {
+    "topic": "Memory: keep a few things in mind, then get them",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Remember two, three or four things from a picture list and find them in a shop."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The list and the shelf are never seen together: the shutter is down while the list is open.",
+    "The child can open the list again as often as they like, and everything in the basket stays there.",
+    "Problem 3 has a red and a green apple, so \"an apple\" is not enough to remember.",
+    "A tap puts a thing in the basket and another tap puts it back. The basket takes anything."
+  ],
+  "problems": [
+    {
+      "params": {
+        "list": [
+          "milk",
+          "banana"
+        ],
+        "shelf": [
+          "apple",
+          "banana",
+          "bread",
+          "carrot",
+          "milk",
+          "cheese"
+        ]
+      },
+      "ask": "Look at the list. Then get the same things.",
+      "goal": "The milk and the banana are in the basket, nothing else.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 5700
+        },
+        {
+          "do": "click",
+          "target": "#good-1"
+        },
+        {
+          "do": "click",
+          "target": "#good-4"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 5700
+        },
+        {
+          "do": "click",
+          "target": "#good-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "list": [
+          "egg",
+          "carrot",
+          "bread"
+        ],
+        "shelf": [
+          "carrot",
+          "grapes",
+          "egg",
+          "milk",
+          "fish",
+          "bread"
+        ]
+      },
+      "ask": "Three things this time! Look, then get them.",
+      "goal": "The egg, the carrot and the bread are in the basket.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 5700
+        },
+        {
+          "do": "click",
+          "target": "#good-0"
+        },
+        {
+          "do": "click",
+          "target": "#good-2"
+        },
+        {
+          "do": "click",
+          "target": "#good-5"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 5700
+        },
+        {
+          "do": "click",
+          "target": "#good-0"
+        },
+        {
+          "do": "click",
+          "target": "#good-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "list": [
+          "green apple",
+          "cheese",
+          "corn"
+        ],
+        "shelf": [
+          "cheese",
+          "apple",
+          "banana",
+          "green apple",
+          "cookie",
+          "corn"
+        ]
+      },
+      "ask": "Look closely at the list. Now find those things.",
+      "goal": "The green apple, the cheese and the corn are in the basket.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 5700
+        },
+        {
+          "do": "click",
+          "target": "#good-0"
+        },
+        {
+          "do": "click",
+          "target": "#good-3"
+        },
+        {
+          "do": "click",
+          "target": "#good-5"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 5700
+        },
+        {
+          "do": "click",
+          "target": "#good-0"
+        },
+        {
+          "do": "click",
+          "target": "#good-1"
+        },
+        {
+          "do": "click",
+          "target": "#good-5"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "list": [
+          "fish",
+          "grapes",
+          "milk",
+          "cookie"
+        ],
+        "shelf": [
+          "bread",
+          "cookie",
+          "fish",
+          "egg",
+          "grapes",
+          "milk"
+        ]
+      },
+      "ask": "A long list! What do we need from the shop?",
+      "goal": "The fish, the grapes, the milk and the cookie are in the basket.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 5700
+        },
+        {
+          "do": "click",
+          "target": "#good-1"
+        },
+        {
+          "do": "click",
+          "target": "#good-2"
+        },
+        {
+          "do": "click",
+          "target": "#good-4"
+        },
+        {
+          "do": "click",
+          "target": "#good-5"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 5700
+        },
+        {
+          "do": "click",
+          "target": "#good-1"
+        },
+        {
+          "do": "click",
+          "target": "#good-2"
+        },
+        {
+          "do": "click",
+          "target": "#good-5"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "holding a short list in mind",
+    "summary": "Look at a picture list of two, three or four things, then find them in the shop after the list folds. Memory, ready for kindergarten."
+  }
+}

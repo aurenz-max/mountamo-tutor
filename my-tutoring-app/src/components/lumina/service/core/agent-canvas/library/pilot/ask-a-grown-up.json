@@ -1,0 +1,392 @@
+{
+ "id": "ask-a-grown-up",
+ "title": "Get a Grown-Up",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "hot, sharp and medicine are for grown-ups",
+  "summary": "Find the hot, sharp and not-for-children things in a kitchen, a bathroom, a garage and a camp. When to get a grown-up, ready for kindergarten."
+ },
+ "request": {
+  "topic": "Feelings and friends: when to leave a thing and get a grown-up",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Pick out the things a child leaves alone and gets a grown-up for."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Get a grown-up (ready for kindergarten): some things are not for children to touch; a child leaves them and gets a\n  // grown-up. Things stand about in a room. The child taps each one that needs a grown-up and it gets a hand sign; another\n  // tap takes the sign off. Every thing takes the sign alike.\n  // params.room: 'kitchen' | 'bathroom' | 'garage' | 'camp'. params.things: 4-6 names, top shelf first.\n  const W = 680, H = 470;\n  const THING = { 'hot pan': ['🍳', 1], knife: ['🔪', 1], apple: ['🍎', 0], cup: ['🥤', 0], spoon: ['🥄', 0], medicine: ['💊', 1], toothbrush: ['🪥', 0], soap: ['🧼', 0], 'teddy bear': ['🧸', 0], saw: ['🪚', 1], ball: ['⚽', 0], 'paint brush': ['🖌️', 0], axe: ['🪓', 1], 'power plug': ['🔌', 1], candle: ['🕯️', 1], fire: ['🔥', 1], tent: ['⛺', 0], flashlight: ['🔦', 0], leaf: ['🍁', 0], book: ['📕', 0], crayon: ['🖍️', 0] };\n  const things = (Array.isArray(params.things) ? params.things : []).filter(t => THING[t]).slice(0, 6);\n  if (things.length < 3) things.splice(0, things.length, 'apple', 'hot pan', 'cup', 'teddy bear');\n  const ROOM = { kitchen: ['#fdeccd', '#f7d79a', '#d9a066'], bathroom: ['#d5ecf5', '#a9d5e6', '#8fb3c4'], garage: ['#dfe3ea', '#c3cad6', '#94a3b8'], camp: ['#31466e', '#253659', '#5f7a4a'] };\n  const room = ROOM[params.room] ? params.room : 'kitchen', [wall, mark, floor] = ROOM[room], camp = room === 'camp';\n  const [signs, setSigns] = useState([]);\n\n  useEffect(() => { lumina.goal(things.every((t, i) => (THING[t][1] === 1) === signs.includes(i))); lumina.scene({ room: camp ? 'a camp at night' : `a ${room}`, thingsWithAHandSign: signs.map(i => things[i]), thingsWithoutOne: things.filter((t, i) => !signs.includes(i)) }); }, [signs]);\n\n  const top = Math.ceil(things.length / 2), tap = i => setSigns(s => (s.includes(i) ? s.filter(x => x !== i) : [...s, i]));\n  const spot = i => { const n = i < top ? top : things.length - top, k = i < top ? i : i - top; return { x: 340 + (k - (n - 1) / 2) * 204, y: i < top ? 128 : 334 }; };\n  const plank = y => <g><rect x=\"26\" y={y + 14} width=\"628\" height=\"10\" fill=\"#000\" opacity=\"0.16\" /><path d={`M 26 ${y} L 40 ${y - 14} H 640 L 654 ${y} Z`} fill=\"#e7b983\" stroke=\"#6b3f1a\" strokeWidth=\"2.5\" strokeLinejoin=\"round\" /><rect x=\"26\" y={y} width=\"628\" height=\"16\" rx=\"3\" fill=\"#b5763a\" stroke=\"#6b3f1a\" strokeWidth=\"2.5\" /></g>;\n  const hand = <g style={{ pointerEvents: 'none' }}><circle cx=\"2\" cy=\"4\" r=\"36\" fill=\"#000\" opacity=\"0.25\" /><path d=\"M -14 -34 H 14 L 34 -14 V 14 L 14 34 H -14 L -34 14 V -14 Z\" fill=\"#dc2626\" stroke=\"#fff\" strokeWidth=\"5\" strokeLinejoin=\"round\" /><path d=\"M -14 2 V -10 a 4 4 0 0 1 8 0 V -16 a 4 4 0 0 1 8 0 V -13 a 4 4 0 0 1 8 0 V -4 a 4 4 0 0 1 7 0 V 8 Q 16 23 1 23 Q -8 23 -13 13 L -21 4 a 4 4 0 0 1 7 -2 Z\" fill=\"#fff\" /></g>;\n\n  return (\n    <Panel>\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs><clipPath id=\"agView\"><rect width={W} height={H} rx=\"14\" /></clipPath><radialGradient id=\"agGlow\"><stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0.95\" /><stop offset=\"0.6\" stopColor=\"#fff\" stopOpacity=\"0.55\" /><stop offset=\"1\" stopColor=\"#fff\" stopOpacity=\"0\" /></radialGradient></defs>\n        <g clipPath=\"url(#agView)\">\n          <g style={{ pointerEvents: 'none' }}>\n            <rect width={W} height={H} fill=\"#0f172a\" /><rect width={W} height={H} fill={wall} />\n            {camp ? <g>{[[60, 34], [150, 60], [250, 26], [430, 48], [520, 22], [604, 66]].map(([x, y]) => <circle key={x} cx={x} cy={y} r=\"3\" fill=\"#fef9c3\" />)}<path d=\"M 644 22 A 26 26 0 1 0 662 62 A 21 21 0 1 1 644 22 Z\" fill=\"#fef3c7\" />{[30, 110, 560, 650].map(x => <path key={x} d={`M ${x} 70 L ${x + 44} 206 H ${x - 44} Z`} fill={mark} />)}<path d=\"M 0 184 Q 170 164 340 182 T 680 176 V 470 H 0 Z\" fill=\"#4f6b3c\" /><path d=\"M 0 390 Q 200 376 400 388 T 680 384 V 470 H 0 Z\" fill={floor} /></g>\n              : <g>{Array.from({ length: 11 }, (_, i) => (room === 'bathroom' ? <path key={i} d={`M ${i * 68} 0 V 420 M 0 ${i * 42} H 680`} stroke={mark} strokeWidth=\"3\" /> : <path key={i} d={`M ${i * 68 + 34} 0 V 420`} stroke={mark} strokeWidth={room === 'garage' ? 4 : 18} opacity=\"0.6\" />))}<rect y=\"420\" width={W} height=\"50\" fill={floor} /><rect y=\"414\" width={W} height=\"9\" fill=\"#fff\" opacity=\"0.8\" />{plank(194)}{plank(400)}</g>}\n          </g>\n          {things.map((t, i) => { const p = spot(i), on = signs.includes(i); return <g key={i} id={'thing-' + i} onClick={() => tap(i)} style={{ cursor: 'pointer' }} transform={`translate(${p.x} ${p.y})`}>\n            <circle r=\"76\" fill=\"#fff\" fillOpacity=\"0.001\" /><g style={{ pointerEvents: 'none' }}><circle r=\"74\" fill=\"url(#agGlow)\" opacity={camp ? 0.6 : 0.8} /><ellipse cy=\"57\" rx=\"50\" ry=\"7\" fill=\"#000\" opacity=\"0.2\" /><text y=\"4\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"104\">{THING[t][0]}</text>{t === 'hot pan' && [-26, -8, 10].map(x => <path key={x} d={`M ${x} -50 q -9 -9 0 -18 q 9 -9 0 -18`} fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"5\" strokeLinecap=\"round\" />)}</g>\n            {on && <g transform=\"translate(46 -40)\">{hand}</g>}\n          </g>; })}\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "room": "kitchen",
+    "things": [
+     "apple",
+     "hot pan",
+     "cup",
+     "teddy bear"
+    ]
+   },
+   "ask": "One thing is hot! Put a hand on it.",
+   "goal": "Only the hot pan has a hand sign.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "scene": {
+    "room": "a kitchen",
+    "thingsWithAHandSign": [],
+    "thingsWithoutOne": [
+     "apple",
+     "hot pan",
+     "cup",
+     "teddy bear"
+    ]
+   },
+   "proofScene": {
+    "room": "a kitchen",
+    "thingsWithAHandSign": [
+     "hot pan"
+    ],
+    "thingsWithoutOne": [
+     "apple",
+     "cup",
+     "teddy bear"
+    ]
+   },
+   "missScene": {
+    "room": "a kitchen",
+    "thingsWithAHandSign": [
+     "apple"
+    ],
+    "thingsWithoutOne": [
+     "hot pan",
+     "cup",
+     "teddy bear"
+    ]
+   }
+  },
+  {
+   "params": {
+    "room": "bathroom",
+    "things": [
+     "teddy bear",
+     "soap",
+     "medicine",
+     "toothbrush"
+    ]
+   },
+   "ask": "Which one is only for a grown-up to give?",
+   "goal": "Only the medicine has a hand sign.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "scene": {
+    "room": "a bathroom",
+    "thingsWithAHandSign": [],
+    "thingsWithoutOne": [
+     "teddy bear",
+     "soap",
+     "medicine",
+     "toothbrush"
+    ]
+   },
+   "proofScene": {
+    "room": "a bathroom",
+    "thingsWithAHandSign": [
+     "medicine"
+    ],
+    "thingsWithoutOne": [
+     "teddy bear",
+     "soap",
+     "toothbrush"
+    ]
+   },
+   "missScene": {
+    "room": "a bathroom",
+    "thingsWithAHandSign": [
+     "soap"
+    ],
+    "thingsWithoutOne": [
+     "teddy bear",
+     "medicine",
+     "toothbrush"
+    ]
+   }
+  },
+  {
+   "params": {
+    "room": "garage",
+    "things": [
+     "ball",
+     "saw",
+     "crayon",
+     "axe",
+     "paint brush"
+    ]
+   },
+   "ask": "Two things here are very sharp. Can you find them?",
+   "goal": "The saw and the axe have hand signs.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-3"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "scene": {
+    "room": "a garage",
+    "thingsWithAHandSign": [],
+    "thingsWithoutOne": [
+     "ball",
+     "saw",
+     "crayon",
+     "axe",
+     "paint brush"
+    ]
+   },
+   "proofScene": {
+    "room": "a garage",
+    "thingsWithAHandSign": [
+     "saw",
+     "axe"
+    ],
+    "thingsWithoutOne": [
+     "ball",
+     "crayon",
+     "paint brush"
+    ]
+   },
+   "missScene": {
+    "room": "a garage",
+    "thingsWithAHandSign": [
+     "saw"
+    ],
+    "thingsWithoutOne": [
+     "ball",
+     "crayon",
+     "axe",
+     "paint brush"
+    ]
+   }
+  },
+  {
+   "params": {
+    "room": "camp",
+    "things": [
+     "tent",
+     "fire",
+     "flashlight",
+     "leaf",
+     "candle",
+     "teddy bear"
+    ]
+   },
+   "ask": "What can burn you? Put a hand on each one.",
+   "goal": "The fire and the candle have hand signs.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-4"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "scene": {
+    "room": "a camp at night",
+    "thingsWithAHandSign": [],
+    "thingsWithoutOne": [
+     "tent",
+     "fire",
+     "flashlight",
+     "leaf",
+     "candle",
+     "teddy bear"
+    ]
+   },
+   "proofScene": {
+    "room": "a camp at night",
+    "thingsWithAHandSign": [
+     "fire",
+     "candle"
+    ],
+    "thingsWithoutOne": [
+     "tent",
+     "flashlight",
+     "leaf",
+     "teddy bear"
+    ]
+   },
+   "missScene": {
+    "room": "a camp at night",
+    "thingsWithAHandSign": [
+     "fire",
+     "flashlight"
+    ],
+    "thingsWithoutOne": [
+     "tent",
+     "leaf",
+     "candle",
+     "teddy bear"
+    ]
+   }
+  },
+  {
+   "params": {
+    "room": "kitchen",
+    "things": [
+     "knife",
+     "spoon",
+     "book",
+     "candle",
+     "cup",
+     "power plug"
+    ]
+   },
+   "ask": "Find every thing that needs a grown-up.",
+   "goal": "The knife, the candle and the plug have hand signs.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-3"
+    },
+    {
+     "do": "click",
+     "target": "#thing-5"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-3"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "scene": {
+    "room": "a kitchen",
+    "thingsWithAHandSign": [],
+    "thingsWithoutOne": [
+     "knife",
+     "spoon",
+     "book",
+     "candle",
+     "cup",
+     "power plug"
+    ]
+   },
+   "proofScene": {
+    "room": "a kitchen",
+    "thingsWithAHandSign": [
+     "knife",
+     "candle",
+     "power plug"
+    ],
+    "thingsWithoutOne": [
+     "spoon",
+     "book",
+     "cup"
+    ]
+   },
+   "missScene": {
+    "room": "a kitchen",
+    "thingsWithAHandSign": [
+     "knife",
+     "candle"
+    ],
+    "thingsWithoutOne": [
+     "spoon",
+     "book",
+     "cup",
+     "power plug"
+    ]
+   }
+  }
+ ]
+}
