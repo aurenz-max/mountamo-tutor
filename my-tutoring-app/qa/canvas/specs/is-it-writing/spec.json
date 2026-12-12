@@ -1,0 +1,166 @@
+{
+  "id": "is-it-writing",
+  "title": "Is It Writing?",
+  "request": {
+    "topic": "Letters: what writing looks like",
+    "grade": "preschool (age 4)",
+    "objective": "Tell writing from pictures, numbers and scribbles."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "No letter has to be known by name: the child only tells writing from what is not writing.",
+    "Any card goes on the big board the same way.",
+    "It climbs from a picture and shapes, to numbers, to a zigzag that only looks like writing."
+  ],
+  "problems": [
+    {
+      "params": {
+        "friend": "bear",
+        "wall": "#bfe0d2",
+        "cards": [
+          "picture:🌙",
+          "write:moon",
+          "shapes"
+        ],
+        "want": 1
+      },
+      "ask": "Bear wants to read a word. Which card has a word?",
+      "goal": "The card with the word is on the board.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "cat",
+        "wall": "#f7d9a8",
+        "cards": [
+          "write:B K M",
+          "number:4 7 2",
+          "picture:🌻"
+        ],
+        "want": 0
+      },
+      "ask": "Kitty is looking for letters. Which card has letters?",
+      "goal": "The card with letters is on the board.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "dog",
+        "wall": "#cdd8f7",
+        "cards": [
+          "write:S E B",
+          "number:5 3 8",
+          "loops"
+        ],
+        "want": 1
+      },
+      "ask": "Now find the numbers! Which card has numbers?",
+      "goal": "The card with numbers is on the board.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "bunny",
+        "wall": "#f5c9d3",
+        "cards": [
+          "write:run",
+          "zigzag",
+          "loops"
+        ],
+        "want": 0
+      },
+      "ask": "Two are only scribbles. Which one is real writing?",
+      "goal": "The card with real writing is on the board.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "writing is made of letters, and pictures, numbers and scribbles are not",
+    "summary": "Find the card with a word, with letters and with numbers among pictures and scribbles. What writing looks like, for age 4."
+  }
+}

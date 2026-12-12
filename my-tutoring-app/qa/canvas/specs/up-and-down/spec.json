@@ -1,0 +1,157 @@
+{
+  "id": "up-and-down",
+  "title": "Up and Down",
+  "request": {
+    "topic": "Listening: up, down, top, bottom",
+    "grade": "preschool (age 3)",
+    "objective": "Do what up, down, top, middle and bottom say."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "The lift stops at whichever floor is nearest, so a small hand does not have to be exact.",
+    "Two problems start at the top or the middle, so up is not always the answer."
+  ],
+  "problems": [
+    {
+      "params": {
+        "rider": "bear",
+        "start": 0,
+        "stop": 2,
+        "paint": "#f2a65a"
+      },
+      "ask": "Bear is sleepy. Take Bear up to the top!",
+      "goal": "The lift is at the top floor.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lift",
+          "to": "#floor-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lift",
+          "to": "#floor-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "rider": "dog",
+        "start": 2,
+        "stop": 0,
+        "paint": "#7fb7d8"
+      },
+      "ask": "Doggy is hungry. Take Doggy down to the bottom!",
+      "goal": "The lift is at the bottom floor.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lift",
+          "to": "#floor-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lift",
+          "to": "#floor-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "rider": "cat",
+        "start": 0,
+        "stop": 1,
+        "paint": "#c9a0dc"
+      },
+      "ask": "Bath time! Take Kitty to the middle!",
+      "goal": "The lift is at the middle floor.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lift",
+          "to": "#floor-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lift",
+          "to": "#floor-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "rider": "frog",
+        "start": 1,
+        "stop": 2,
+        "paint": "#e58a8a"
+      },
+      "ask": "Froggy is in the middle. Take Froggy up!",
+      "goal": "The lift is at the top floor.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lift",
+          "to": "#floor-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lift",
+          "to": "#floor-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "up and down tell which way to go",
+    "summary": "Drive the lift up to the bed, down to the kitchen and to the bath in the middle. Up, down, top and bottom, for age 3."
+  }
+}
