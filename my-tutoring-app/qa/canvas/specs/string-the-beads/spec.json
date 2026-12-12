@@ -1,0 +1,249 @@
+{
+  "id": "string-the-beads",
+  "title": "String the Beads",
+  "request": {
+    "topic": "Hands: big beads on a lace",
+    "grade": "preschool (age 3)",
+    "objective": "Bring a bead to the end of a lace and put it on, one after another."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "A bead goes on only at the stiff end of the lace, inside the dashed ring; let go anywhere else it rolls back to the tray.",
+    "A bead on the lace can be pulled off again, the fix on the problem where one bead does not belong.",
+    "The end points right, then left, then down, so the hand aims a new way each time."
+  ],
+  "problems": [
+    {
+      "params": {
+        "beads": [
+          {
+            "colour": "red"
+          }
+        ],
+        "end": "right"
+      },
+      "ask": "Put the bead on the string!",
+      "goal": "The bead is on the lace.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bead-0",
+          "to": "#tip"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bead-0",
+          "dx": -120,
+          "dy": -200
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "beads": [
+          {
+            "colour": "yellow"
+          },
+          {
+            "colour": "blue",
+            "shape": "cube"
+          }
+        ],
+        "end": "left"
+      },
+      "ask": "Two beads! Put them on the string.",
+      "goal": "Both beads are on the lace.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bead-0",
+          "to": "#tip"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#bead-1",
+          "to": "#tip"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bead-0",
+          "to": "#tip"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "beads": [
+          {
+            "colour": "green"
+          },
+          {
+            "colour": "red",
+            "shape": "cube"
+          },
+          {
+            "colour": "yellow"
+          }
+        ],
+        "end": "down"
+      },
+      "ask": "Put all the beads on the string.",
+      "goal": "All three beads are on the lace.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bead-0",
+          "to": "#tip"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#bead-1",
+          "to": "#tip"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#bead-2",
+          "to": "#tip"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bead-0",
+          "to": "#tip"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#bead-1",
+          "to": "#tip"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "beads": [
+          {
+            "colour": "red"
+          },
+          {
+            "colour": "blue"
+          },
+          {
+            "colour": "red",
+            "shape": "cube"
+          }
+        ],
+        "only": "red",
+        "end": "right"
+      },
+      "ask": "Only the red beads go on the string.",
+      "goal": "Both red beads are on the lace and the blue one is in the tray.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bead-0",
+          "to": "#tip"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#bead-2",
+          "to": "#tip"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bead-0",
+          "to": "#tip"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#bead-1",
+          "to": "#tip"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#bead-2",
+          "to": "#tip"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "aim a bead at the end of a lace",
+    "summary": "Drag big beads to the end of a lace so they go on, one, two, then three, and at last only the red ones. Hand and eye practice before writing, for a three-year-old."
+  }
+}

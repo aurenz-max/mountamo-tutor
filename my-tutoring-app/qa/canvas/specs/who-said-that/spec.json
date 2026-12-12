@@ -1,0 +1,162 @@
+{
+  "id": "who-said-that",
+  "title": "Who Said That?",
+  "request": {
+    "topic": "Sounds: who makes this sound",
+    "grade": "preschool (age 3)",
+    "objective": "Match a sound to the animal or thing that makes it."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "A tapped one jumps onto the stage, right or wrong alike; another tap sends a different one up.",
+    "No animal makes its sound when tapped: the child would only have to try them all.",
+    "Problem 4 leaves the farm: a drum, a bell and a train make sounds too."
+  ],
+  "problems": [
+    {
+      "params": {
+        "who": [
+          "duck",
+          "cow",
+          "cat"
+        ],
+        "sound": "cow",
+        "place": "farm"
+      },
+      "ask": "Moo! Who says moo?",
+      "goal": "The cow is on the stage.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#who-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#who-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "who": [
+          "dog",
+          "duck",
+          "pig"
+        ],
+        "sound": "duck",
+        "place": "farm"
+      },
+      "ask": "Quack, quack! Who said that?",
+      "goal": "The duck is on the stage.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#who-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#who-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "who": [
+          "sheep",
+          "cow",
+          "pig"
+        ],
+        "sound": "sheep",
+        "place": "farm"
+      },
+      "ask": "Baa, baa! Who said that?",
+      "goal": "The sheep is on the stage, not the cow, the other one that eats grass.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#who-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#who-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "who": [
+          "train",
+          "drum",
+          "bell"
+        ],
+        "sound": "train",
+        "place": "room"
+      },
+      "ask": "Choo, choo! What made that sound?",
+      "goal": "The train is on the stage.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#who-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#who-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a sound tells who made it",
+    "summary": "Listen to a sound the tutor makes (moo, quack, baa, choo choo) and tap the animal or thing that makes it. First listening for sounds, for a three-year-old."
+  }
+}
