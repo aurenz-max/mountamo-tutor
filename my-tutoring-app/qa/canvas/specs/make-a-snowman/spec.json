@@ -1,0 +1,344 @@
+{
+  "id": "make-a-snowman",
+  "title": "Make a Snowman",
+  "request": {
+    "topic": "Making: parts of a face and body",
+    "grade": "preschool (age 4)",
+    "objective": "Put the parts of a face and body where they belong."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "A part stays exactly where it is let go, also a nose on the tummy, and can be moved.",
+    "Two eyes or two ears may go either way round.",
+    "The parts change each time: hat, nose and scarf; then a face; then a snow bunny and a snow bear."
+  ],
+  "problems": [
+    {
+      "params": {
+        "parts": [
+          "nose",
+          "hat",
+          "scarf"
+        ]
+      },
+      "ask": "Dress the snowman: his nose, his scarf and his hat.",
+      "goal": "The nose is on the face, the scarf at the neck, the hat on top.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-0",
+          "to": "#for-nose-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-1",
+          "to": "#for-hat-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-2",
+          "to": "#for-scarf-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-0",
+          "to": "#for-hat-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-1",
+          "to": "#for-scarf-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-2",
+          "to": "#for-nose-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": [
+          "eye",
+          "nose",
+          "eye"
+        ]
+      },
+      "ask": "This snowman cannot see! Make his face.",
+      "goal": "Two eyes and the nose are on the face.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-0",
+          "to": "#for-eye-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-2",
+          "to": "#for-eye-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-1",
+          "to": "#for-nose-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-0",
+          "to": "#for-eye-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-1",
+          "to": "#for-nose-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-2",
+          "to": "#for-nose-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": [
+          "tall",
+          "eye",
+          "tall",
+          "eye"
+        ]
+      },
+      "ask": "Make a snow bunny! Where do ears and eyes go?",
+      "goal": "Two long ears are on top and two eyes on the face.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-0",
+          "to": "#for-tall-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-2",
+          "to": "#for-tall-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-1",
+          "to": "#for-eye-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-3",
+          "to": "#for-eye-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-0",
+          "to": "#for-eye-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-2",
+          "to": "#for-eye-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-1",
+          "to": "#for-tall-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-3",
+          "to": "#for-tall-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": [
+          "arm",
+          "ear",
+          "ear",
+          "arm"
+        ]
+      },
+      "ask": "Make a snow bear. Give it ears and arms.",
+      "goal": "Two round ears are on the head and two arms on the body.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-1",
+          "to": "#for-ear-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-2",
+          "to": "#for-ear-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-0",
+          "to": "#for-arm-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-3",
+          "to": "#for-arm-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-1",
+          "to": "#for-arm-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-2",
+          "to": "#for-arm-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-0",
+          "to": "#for-ear-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#part-3",
+          "to": "#for-ear-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a face and a body have their parts in set places",
+    "summary": "Give a snowman its nose, hat and scarf, then make a face, a snow bunny and a snow bear. Face and body parts for a four-year-old."
+  }
+}
