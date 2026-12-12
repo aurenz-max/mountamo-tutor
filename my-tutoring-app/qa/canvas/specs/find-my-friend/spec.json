@@ -1,0 +1,212 @@
+{
+  "id": "find-my-friend",
+  "title": "Find My Friend",
+  "request": {
+    "topic": "Listening: two things at once",
+    "grade": "preschool (age 4)",
+    "objective": "Listen for two or three things and find the one that has them all."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "Whoever is tapped steps forward and waves.",
+    "Every other friend has some of what was said but not all of it, so one word is not enough.",
+    "The last one is a riddle with the animal left unsaid."
+  ],
+  "problems": [
+    {
+      "params": {
+        "friends": [
+          {
+            "kind": "dog",
+            "hat": "red"
+          },
+          {
+            "kind": "cat",
+            "hat": "red"
+          },
+          {
+            "kind": "cat",
+            "hat": "blue"
+          },
+          {
+            "kind": "dog",
+            "hat": "blue"
+          }
+        ],
+        "who": 1
+      },
+      "ask": "Find the cat with the red hat!",
+      "goal": "The cat with the red hat stepped forward.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#friend-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#friend-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "kind": "bear",
+            "hat": "green",
+            "balloon": true
+          },
+          {
+            "kind": "bunny",
+            "balloon": true
+          },
+          {
+            "kind": "bear",
+            "balloon": true
+          },
+          {
+            "kind": "bear",
+            "hat": "green"
+          }
+        ],
+        "who": 2
+      },
+      "ask": "Find the bear with a balloon and no hat!",
+      "goal": "The bear with a balloon and no hat stepped forward.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#friend-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#friend-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "kind": "dog",
+            "hat": "blue",
+            "balloon": true
+          },
+          {
+            "kind": "dog",
+            "hat": "blue"
+          },
+          {
+            "kind": "cat",
+            "hat": "blue",
+            "balloon": true
+          },
+          {
+            "kind": "dog",
+            "hat": "red",
+            "balloon": true
+          }
+        ],
+        "who": 0
+      },
+      "ask": "Find the dog with a blue hat and a balloon!",
+      "goal": "The dog with the blue hat and the balloon stepped forward.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#friend-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#friend-3"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "kind": "bunny",
+            "balloon": true
+          },
+          {
+            "kind": "cat"
+          },
+          {
+            "kind": "bunny"
+          },
+          {
+            "kind": "frog",
+            "balloon": true
+          }
+        ],
+        "who": 2
+      },
+      "ask": "I have long ears and no balloon. Who am I?",
+      "goal": "The bunny with no balloon stepped forward.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#friend-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#friend-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "every word said has to fit",
+    "summary": "Find the cat with the red hat, the bear with a balloon and no hat, and guess a riddle. Listening for two things, for age 4."
+  }
+}
