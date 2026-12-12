@@ -1,0 +1,200 @@
+{
+  "id": "robot-talk",
+  "title": "Robot Talk",
+  "request": {
+    "topic": "Sounds: put the beats of a word together",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Hear a word in beats with gaps between them and find its picture."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The word is only heard, in the ask. The lamps show how many beats it has, never what it is.",
+    "A tap does not say the picture's name, so the child does the joining.",
+    "From problem 2 one picture is only a part of the word: cake for cupcake, corn for popcorn, butter for butterfly. That is the wrong attempt."
+  ],
+  "problems": [
+    {
+      "params": {
+        "pictures": [
+          "spider",
+          "tiger",
+          "dog",
+          "turtle"
+        ],
+        "word": "tiger",
+        "beats": 2
+      },
+      "ask": "Robot says: tie, ger. What does Robot mean?",
+      "goal": "The tiger is picked.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#picture-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#picture-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "pictures": [
+          "cake",
+          "pancakes",
+          "cupcake",
+          "apple"
+        ],
+        "word": "cupcake",
+        "beats": 2
+      },
+      "ask": "Robot says: cup, cake. Which one is it?",
+      "goal": "The cupcake is picked.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#picture-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#picture-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "pictures": [
+          "popcorn",
+          "lollipop",
+          "corn",
+          "unicorn"
+        ],
+        "word": "popcorn",
+        "beats": 2
+      },
+      "ask": "Put it together: pop, corn. What is it?",
+      "goal": "The popcorn is picked.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#picture-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#picture-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "pictures": [
+          "balloon",
+          "apple",
+          "banana",
+          "panda"
+        ],
+        "word": "banana",
+        "beats": 3
+      },
+      "ask": "Three beats now! Buh, nan, uh. What is it?",
+      "goal": "The banana is picked.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#picture-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#picture-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "pictures": [
+          "butter",
+          "butterfly",
+          "bee",
+          "sunflower"
+        ],
+        "word": "butterfly",
+        "beats": 3
+      },
+      "ask": "Listen to it all: butt, er, fly. What is it?",
+      "goal": "The butterfly is picked.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#picture-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#picture-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "beats said one by one join into a word",
+    "summary": "Hear Robot say tiger, cupcake, popcorn, banana and butterfly in slow beats and find the picture. Putting a word together, ready for kindergarten."
+  }
+}

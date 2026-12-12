@@ -1,0 +1,488 @@
+{
+ "id": "load-the-truck",
+ "title": "Load the Truck",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "two describing words both have to fit",
+  "summary": "Load a truck with the big red box, the small boxes, the striped blue box and every box that is not yellow. Listening to describing words, ready for kindergarten."
+ },
+ "request": {
+  "topic": "Listening and doing: find what fits every part of a description",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Listen to two describing words and load the boxes that fit both."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Load the truck (ready for kindergarten): listen to a description with two parts, such as big and red, and find what fits\n  // all of it. Boxes of two sizes, three colours, plain or striped, stand on the ground. The child drags them onto the truck.\n  // params.boxes: 4 or 5 of { size: 'big' | 'small', color: 'red' | 'blue' | 'yellow', stripes: true | false }.\n  // params.want: the numbers of the boxes that fit, from 0.\n  const W = 680, H = 470, COL = { red: ['#ef4444', '#991b1b'], blue: ['#3b82f6', '#1e3a8a'], yellow: ['#facc15', '#a16207'] };\n  const boxes = (Array.isArray(params.boxes) ? params.boxes : [{ size: 'big', color: 'red' }, { size: 'small', color: 'red' }, { size: 'big', color: 'blue' }, { size: 'small', color: 'blue' }]).filter(b => b && COL[b.color]).slice(0, 5), want = (Array.isArray(params.want) ? params.want : [0]).map(Number);\n  const [on, setOn] = useState([]);\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n  const name = b => `${b.size} ${b.color} box${b.stripes ? ' with stripes' : ''}`;\n  useEffect(() => { lumina.goal(boxes.every((_, i) => on.includes(i) === want.includes(i))); lumina.scene({ onTheTruck: on.map(i => name(boxes[i])), onTheGround: boxes.filter((_, i) => !on.includes(i)).map(name) }); }, [on]);\n\n  const side = b => (b.size === 'big' ? 96 : 60);\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = (i, e) => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ i, id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };\n  const move = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };\n  const up = e => {\n    if (!drag || e.pointerId !== drag.id) return;\n    const p = point(e), i = drag.i, there = p.y < 290; setDrag(null); playSound(there ? 'boing' : 'pop');\n    setOn(s => (there ? (s.includes(i) ? s : [...s, i]) : s.filter(x => x !== i)));\n  };\n  const box = i => {\n    const b = boxes[i], s = side(b), held = drag && drag.i === i, k = on.indexOf(i), [c, d] = COL[b.color], gap = 98;\n    const p = held ? drag : k >= 0 ? { x: 88 + k * gap, y: 224 - s / 2 } : { x: 340 + (i - (boxes.length - 1) / 2) * 130, y: 436 - s / 2 };\n    return <g key={i} id={'box-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .25s ease-out' }}>\n      <rect x=\"-40\" y={s / 2 - 80} width=\"80\" height=\"84\" fill=\"#fff\" fillOpacity=\"0.001\" />{k < 0 && !held && <ellipse cx=\"5\" cy={s / 2 + 1} rx={s * 0.6} ry=\"7\" fill=\"#000\" opacity=\"0.25\" />}\n      <path d={`M ${-s / 2} ${-s / 2} l 11 -11 h ${s} l -11 11 Z`} fill={c} stroke={d} strokeWidth=\"2.5\" strokeLinejoin=\"round\" /><path d={`M ${-s / 2} ${-s / 2} l 11 -11 h ${s} l -11 11 Z`} fill=\"#fff\" opacity=\"0.4\" /><path d={`M ${s / 2} ${-s / 2} l 11 -11 v ${s} l -11 11 Z`} fill={d} stroke={d} strokeWidth=\"2.5\" strokeLinejoin=\"round\" />\n      <rect x={-s / 2} y={-s / 2} width={s} height={s} fill={c} stroke={d} strokeWidth=\"3\" />{b.stripes && [0.18, 0.5, 0.82].map(t => <rect key={t} x={-s / 2 + s * t - s * 0.07} y={-s / 2 + 2} width={s * 0.14} height={s - 4} fill=\"#fff\" opacity=\"0.92\" />)}\n    </g>;\n  };\n  const wheel = x => <g key={x} transform={`translate(${x} 276)`}><circle r=\"32\" fill=\"#1f2937\" /><circle r=\"18\" fill=\"#cbd5e1\" stroke=\"#64748b\" strokeWidth=\"3\" />{[0, 72, 144, 216, 288].map(a => <circle key={a} cx={Math.cos(a * 0.01745) * 10} cy={Math.sin(a * 0.01745) * 10} r=\"2.6\" fill=\"#475569\" />)}</g>;\n  const all = boxes.map((_, i) => i);\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs><linearGradient id=\"ltSky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#9fd6f7\" /><stop offset=\"1\" stopColor=\"#f0f8ee\" /></linearGradient><linearGradient id=\"ltCab\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#4ade80\" /><stop offset=\"1\" stopColor=\"#15803d\" /></linearGradient><clipPath id=\"ltView\"><rect width={W} height={H} rx=\"14\" /></clipPath></defs>\n        <g clipPath=\"url(#ltView)\">\n          <g style={{ pointerEvents: 'none' }}>\n            <rect width={W} height={H} fill=\"#0f172a\" /><rect width={W} height={H} fill=\"url(#ltSky)\" /><path d=\"M 0 190 Q 170 150 340 180 T 680 168 V 470 H 0 Z\" fill=\"#a9d88d\" />\n            <rect y=\"268\" width=\"680\" height=\"62\" fill=\"#7b8698\" /><path d=\"M 0 320 H 680\" stroke=\"#fff\" strokeWidth=\"4\" strokeDasharray=\"34 26\" opacity=\"0.7\" /><rect y=\"330\" width=\"680\" height=\"140\" fill=\"#d9cdb4\" /><path d=\"M 0 330 H 680\" stroke=\"#9a948a\" strokeWidth=\"7\" />\n            <ellipse cx=\"338\" cy=\"308\" rx=\"312\" ry=\"9\" fill=\"#000\" opacity=\"0.25\" />\n            <path d=\"M 516 96 H 590 Q 610 98 618 118 L 640 176 Q 652 182 652 196 V 262 H 516 Z\" fill=\"url(#ltCab)\" stroke=\"#14532d\" strokeWidth=\"4\" strokeLinejoin=\"round\" /><path d=\"M 532 112 H 586 Q 598 114 604 128 L 620 172 H 532 Z\" fill=\"#e0f2fe\" stroke=\"#14532d\" strokeWidth=\"3.5\" strokeLinejoin=\"round\" /><path d=\"M 532 190 V 250 M 544 206 h 18\" stroke=\"#14532d\" strokeWidth=\"3.5\" strokeLinecap=\"round\" /><circle cx=\"642\" cy=\"224\" r=\"9\" fill=\"#fef9c3\" stroke=\"#a16207\" strokeWidth=\"2.5\" />\n            <path d=\"M 26 224 L 38 212 H 516 L 508 224 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" strokeWidth=\"3\" strokeLinejoin=\"round\" /><rect x=\"26\" y=\"224\" width=\"490\" height=\"28\" rx=\"4\" fill=\"#94a3b8\" stroke=\"#475569\" strokeWidth=\"3\" />{[60, 160, 260, 360, 460].map(x => <circle key={x} cx={x} cy=\"238\" r=\"4\" fill=\"#475569\" />)}{[112, 210, 572].map(wheel)}\n          </g>\n          <rect id=\"bed\" x=\"262\" y=\"150\" width=\"16\" height=\"16\" fill=\"#fff\" fillOpacity=\"0.001\" style={{ pointerEvents: 'none' }} />\n          {all.filter(i => !(drag && drag.i === i)).map(box)}{drag && box(drag.i)}\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "boxes": [
+     {
+      "size": "small",
+      "color": "red",
+      "stripes": false
+     },
+     {
+      "size": "big",
+      "color": "blue",
+      "stripes": false
+     },
+     {
+      "size": "big",
+      "color": "red",
+      "stripes": false
+     },
+     {
+      "size": "small",
+      "color": "blue",
+      "stripes": false
+     }
+    ],
+    "want": [
+     2
+    ]
+   },
+   "ask": "Put the big red box on the truck.",
+   "goal": "Only the big red box is on the truck.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#box-2",
+     "to": "#bed"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#box-0",
+     "to": "#bed"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "scene": {
+    "onTheTruck": [],
+    "onTheGround": [
+     "small red box",
+     "big blue box",
+     "big red box",
+     "small blue box"
+    ]
+   },
+   "proofScene": {
+    "onTheTruck": [
+     "big red box"
+    ],
+    "onTheGround": [
+     "small red box",
+     "big blue box",
+     "small blue box"
+    ]
+   },
+   "missScene": {
+    "onTheTruck": [
+     "small red box"
+    ],
+    "onTheGround": [
+     "big blue box",
+     "big red box",
+     "small blue box"
+    ]
+   }
+  },
+  {
+   "params": {
+    "boxes": [
+     {
+      "size": "small",
+      "color": "yellow",
+      "stripes": false
+     },
+     {
+      "size": "big",
+      "color": "red",
+      "stripes": false
+     },
+     {
+      "size": "small",
+      "color": "blue",
+      "stripes": false
+     },
+     {
+      "size": "big",
+      "color": "yellow",
+      "stripes": false
+     }
+    ],
+    "want": [
+     0,
+     2
+    ]
+   },
+   "ask": "Load all the small boxes.",
+   "goal": "Both small boxes are on the truck and no others.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#box-0",
+     "to": "#bed"
+    },
+    {
+     "do": "drag",
+     "target": "#box-2",
+     "to": "#bed"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#box-0",
+     "to": "#bed"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "scene": {
+    "onTheTruck": [],
+    "onTheGround": [
+     "small yellow box",
+     "big red box",
+     "small blue box",
+     "big yellow box"
+    ]
+   },
+   "proofScene": {
+    "onTheTruck": [
+     "small yellow box",
+     "small blue box"
+    ],
+    "onTheGround": [
+     "big red box",
+     "big yellow box"
+    ]
+   },
+   "missScene": {
+    "onTheTruck": [
+     "small yellow box"
+    ],
+    "onTheGround": [
+     "big red box",
+     "small blue box",
+     "big yellow box"
+    ]
+   }
+  },
+  {
+   "params": {
+    "boxes": [
+     {
+      "size": "big",
+      "color": "blue",
+      "stripes": false
+     },
+     {
+      "size": "small",
+      "color": "red",
+      "stripes": true
+     },
+     {
+      "size": "small",
+      "color": "blue",
+      "stripes": true
+     },
+     {
+      "size": "big",
+      "color": "yellow",
+      "stripes": false
+     }
+    ],
+    "want": [
+     2
+    ]
+   },
+   "ask": "Find the blue box with stripes. Put it on the truck.",
+   "goal": "Only the blue box with stripes is on the truck.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#box-2",
+     "to": "#bed"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#box-0",
+     "to": "#bed"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "scene": {
+    "onTheTruck": [],
+    "onTheGround": [
+     "big blue box",
+     "small red box with stripes",
+     "small blue box with stripes",
+     "big yellow box"
+    ]
+   },
+   "proofScene": {
+    "onTheTruck": [
+     "small blue box with stripes"
+    ],
+    "onTheGround": [
+     "big blue box",
+     "small red box with stripes",
+     "big yellow box"
+    ]
+   },
+   "missScene": {
+    "onTheTruck": [
+     "big blue box"
+    ],
+    "onTheGround": [
+     "small red box with stripes",
+     "small blue box with stripes",
+     "big yellow box"
+    ]
+   }
+  },
+  {
+   "params": {
+    "boxes": [
+     {
+      "size": "big",
+      "color": "red",
+      "stripes": true
+     },
+     {
+      "size": "small",
+      "color": "blue",
+      "stripes": true
+     },
+     {
+      "size": "big",
+      "color": "yellow",
+      "stripes": true
+     },
+     {
+      "size": "big",
+      "color": "blue",
+      "stripes": false
+     },
+     {
+      "size": "small",
+      "color": "yellow",
+      "stripes": false
+     }
+    ],
+    "want": [
+     0,
+     2
+    ]
+   },
+   "ask": "Load the big boxes that have stripes.",
+   "goal": "Both big striped boxes are on the truck and no others.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#box-0",
+     "to": "#bed"
+    },
+    {
+     "do": "drag",
+     "target": "#box-2",
+     "to": "#bed"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#box-0",
+     "to": "#bed"
+    },
+    {
+     "do": "drag",
+     "target": "#box-1",
+     "to": "#bed"
+    },
+    {
+     "do": "drag",
+     "target": "#box-2",
+     "to": "#bed"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "scene": {
+    "onTheTruck": [],
+    "onTheGround": [
+     "big red box with stripes",
+     "small blue box with stripes",
+     "big yellow box with stripes",
+     "big blue box",
+     "small yellow box"
+    ]
+   },
+   "proofScene": {
+    "onTheTruck": [
+     "big red box with stripes",
+     "big yellow box with stripes"
+    ],
+    "onTheGround": [
+     "small blue box with stripes",
+     "big blue box",
+     "small yellow box"
+    ]
+   },
+   "missScene": {
+    "onTheTruck": [
+     "big red box with stripes",
+     "small blue box with stripes",
+     "big yellow box with stripes"
+    ],
+    "onTheGround": [
+     "big blue box",
+     "small yellow box"
+    ]
+   }
+  },
+  {
+   "params": {
+    "boxes": [
+     {
+      "size": "small",
+      "color": "yellow",
+      "stripes": false
+     },
+     {
+      "size": "big",
+      "color": "red",
+      "stripes": false
+     },
+     {
+      "size": "big",
+      "color": "yellow",
+      "stripes": true
+     },
+     {
+      "size": "small",
+      "color": "blue",
+      "stripes": false
+     },
+     {
+      "size": "small",
+      "color": "red",
+      "stripes": true
+     }
+    ],
+    "want": [
+     1,
+     3,
+     4
+    ]
+   },
+   "ask": "Load every box that is not yellow.",
+   "goal": "The two red boxes and the blue box are on the truck; the yellow ones are not.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#box-1",
+     "to": "#bed"
+    },
+    {
+     "do": "drag",
+     "target": "#box-3",
+     "to": "#bed"
+    },
+    {
+     "do": "drag",
+     "target": "#box-4",
+     "to": "#bed"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#box-0",
+     "to": "#bed"
+    },
+    {
+     "do": "drag",
+     "target": "#box-2",
+     "to": "#bed"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "scene": {
+    "onTheTruck": [],
+    "onTheGround": [
+     "small yellow box",
+     "big red box",
+     "big yellow box with stripes",
+     "small blue box",
+     "small red box with stripes"
+    ]
+   },
+   "proofScene": {
+    "onTheTruck": [
+     "big red box",
+     "small blue box",
+     "small red box with stripes"
+    ],
+    "onTheGround": [
+     "small yellow box",
+     "big yellow box with stripes"
+    ]
+   },
+   "missScene": {
+    "onTheTruck": [
+     "small yellow box",
+     "big yellow box with stripes"
+    ],
+    "onTheGround": [
+     "big red box",
+     "small blue box",
+     "small red box with stripes"
+    ]
+   }
+  }
+ ]
+}

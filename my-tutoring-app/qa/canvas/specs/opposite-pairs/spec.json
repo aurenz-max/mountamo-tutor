@@ -1,0 +1,311 @@
+{
+  "id": "opposite-pairs",
+  "title": "Opposites",
+  "request": {
+    "topic": "Words: words that are as different as can be",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Match each picture with its opposite."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A tap says what a picture shows, on the line and on the table.",
+    "The first ask gives one pair as the example of what opposite means, and that pair is on the screen.",
+    "Two pairs with one card too many, then three pairs, then one too many again, then four."
+  ],
+  "problems": [
+    {
+      "params": {
+        "top": [
+          "big",
+          "happy"
+        ],
+        "cards": [
+          "sad",
+          "small",
+          "hot"
+        ]
+      },
+      "ask": "Big and small are opposites. Find the opposite for each.",
+      "goal": "Small is under big and sad is under happy.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "top": [
+          "full",
+          "cold"
+        ],
+        "cards": [
+          "open",
+          "hot",
+          "empty"
+        ]
+      },
+      "ask": "What is the opposite of full? And of cold?",
+      "goal": "Empty is under full and hot is under cold.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "top": [
+          "open",
+          "long",
+          "day"
+        ],
+        "cards": [
+          "short",
+          "night",
+          "closed"
+        ]
+      },
+      "ask": "Three pictures now. Put the opposite under each one.",
+      "goal": "Closed is under open, short under long, night under day.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "top": [
+          "slow",
+          "empty",
+          "sad"
+        ],
+        "cards": [
+          "happy",
+          "fast",
+          "full",
+          "cold"
+        ]
+      },
+      "ask": "Find the opposites. One card is left over!",
+      "goal": "Fast is under slow, full under empty, happy under sad.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "top": [
+          "small",
+          "night",
+          "closed",
+          "short"
+        ],
+        "cards": [
+          "long",
+          "day",
+          "open",
+          "big"
+        ]
+      },
+      "ask": "Four pairs! Can you find every opposite?",
+      "goal": "Big, day, open and long are under small, night, closed and short.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "an opposite is the other end of the same idea",
+    "summary": "Put small under big, sad under happy, empty under full and more, up to four pairs. Opposites, ready for kindergarten."
+  }
+}

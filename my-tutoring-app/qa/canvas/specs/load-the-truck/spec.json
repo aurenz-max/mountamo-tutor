@@ -1,0 +1,344 @@
+{
+  "id": "load-the-truck",
+  "title": "Load the Truck",
+  "request": {
+    "topic": "Listening and doing: find what fits every part of a description",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Listen to two describing words and load the boxes that fit both."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "Every box can go on the truck and come off again. Nothing shows whether it fits.",
+    "The wrong attempt always fits one of the two words and not the other, or takes the ones the ask leaves out.",
+    "Two words, then two boxes, then stripes, then two words for two boxes, then \"not\"."
+  ],
+  "problems": [
+    {
+      "params": {
+        "boxes": [
+          {
+            "size": "small",
+            "color": "red",
+            "stripes": false
+          },
+          {
+            "size": "big",
+            "color": "blue",
+            "stripes": false
+          },
+          {
+            "size": "big",
+            "color": "red",
+            "stripes": false
+          },
+          {
+            "size": "small",
+            "color": "blue",
+            "stripes": false
+          }
+        ],
+        "want": [
+          2
+        ]
+      },
+      "ask": "Put the big red box on the truck.",
+      "goal": "Only the big red box is on the truck.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#box-2",
+          "to": "#bed"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#box-0",
+          "to": "#bed"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          {
+            "size": "small",
+            "color": "yellow",
+            "stripes": false
+          },
+          {
+            "size": "big",
+            "color": "red",
+            "stripes": false
+          },
+          {
+            "size": "small",
+            "color": "blue",
+            "stripes": false
+          },
+          {
+            "size": "big",
+            "color": "yellow",
+            "stripes": false
+          }
+        ],
+        "want": [
+          0,
+          2
+        ]
+      },
+      "ask": "Load all the small boxes.",
+      "goal": "Both small boxes are on the truck and no others.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#box-0",
+          "to": "#bed"
+        },
+        {
+          "do": "drag",
+          "target": "#box-2",
+          "to": "#bed"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#box-0",
+          "to": "#bed"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          {
+            "size": "big",
+            "color": "blue",
+            "stripes": false
+          },
+          {
+            "size": "small",
+            "color": "red",
+            "stripes": true
+          },
+          {
+            "size": "small",
+            "color": "blue",
+            "stripes": true
+          },
+          {
+            "size": "big",
+            "color": "yellow",
+            "stripes": false
+          }
+        ],
+        "want": [
+          2
+        ]
+      },
+      "ask": "Find the blue box with stripes. Put it on the truck.",
+      "goal": "Only the blue box with stripes is on the truck.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#box-2",
+          "to": "#bed"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#box-0",
+          "to": "#bed"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          {
+            "size": "big",
+            "color": "red",
+            "stripes": true
+          },
+          {
+            "size": "small",
+            "color": "blue",
+            "stripes": true
+          },
+          {
+            "size": "big",
+            "color": "yellow",
+            "stripes": true
+          },
+          {
+            "size": "big",
+            "color": "blue",
+            "stripes": false
+          },
+          {
+            "size": "small",
+            "color": "yellow",
+            "stripes": false
+          }
+        ],
+        "want": [
+          0,
+          2
+        ]
+      },
+      "ask": "Load the big boxes that have stripes.",
+      "goal": "Both big striped boxes are on the truck and no others.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#box-0",
+          "to": "#bed"
+        },
+        {
+          "do": "drag",
+          "target": "#box-2",
+          "to": "#bed"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#box-0",
+          "to": "#bed"
+        },
+        {
+          "do": "drag",
+          "target": "#box-1",
+          "to": "#bed"
+        },
+        {
+          "do": "drag",
+          "target": "#box-2",
+          "to": "#bed"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          {
+            "size": "small",
+            "color": "yellow",
+            "stripes": false
+          },
+          {
+            "size": "big",
+            "color": "red",
+            "stripes": false
+          },
+          {
+            "size": "big",
+            "color": "yellow",
+            "stripes": true
+          },
+          {
+            "size": "small",
+            "color": "blue",
+            "stripes": false
+          },
+          {
+            "size": "small",
+            "color": "red",
+            "stripes": true
+          }
+        ],
+        "want": [
+          1,
+          3,
+          4
+        ]
+      },
+      "ask": "Load every box that is not yellow.",
+      "goal": "The two red boxes and the blue box are on the truck; the yellow ones are not.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#box-1",
+          "to": "#bed"
+        },
+        {
+          "do": "drag",
+          "target": "#box-3",
+          "to": "#bed"
+        },
+        {
+          "do": "drag",
+          "target": "#box-4",
+          "to": "#bed"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#box-0",
+          "to": "#bed"
+        },
+        {
+          "do": "drag",
+          "target": "#box-2",
+          "to": "#bed"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "two describing words both have to fit",
+    "summary": "Load a truck with the big red box, the small boxes, the striped blue box and every box that is not yellow. Listening to describing words, ready for kindergarten."
+  }
+}

@@ -11,7 +11,8 @@
   "polish": [
     "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
     "A bandage sticks wherever it is put, and a heart floats up each time, so nothing says which place was meant.",
-    "It climbs from one friend with one scrape, to finding who is hurt, to two scrapes."
+    "It climbs from one friend with one scrape, to finding who is hurt, to two scrapes.",
+    "Cloud gate (12-12): the bandage's grab area was 92x80 in the picture, 79px on the stage, under the age-3 bar of 80. It is now 108x100 (about 106x99px); the bandages sit 120 apart, so the areas still do not touch."
   ],
   "problems": [
     {
