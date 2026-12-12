@@ -1,0 +1,193 @@
+{
+  "id": "dino-dance",
+  "title": "Dino Dance",
+  "request": {
+    "topic": "Pattern: what comes next",
+    "grade": "preschool (age 4)",
+    "objective": "Finish a pattern of two moves."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, from a preschool hopper seed, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "After every drop the dinosaur dances the whole strip, so two moves alike in a row can be seen. The show is the same for any move.",
+    "A tap on the dinosaur dances it again.",
+    "The gap moves from the end to the middle."
+  ],
+  "problems": [
+    {
+      "params": {
+        "moves": [
+          "stomp",
+          "jump",
+          "stomp",
+          "jump"
+        ],
+        "gap": 3,
+        "tray": [
+          "jump",
+          "stomp",
+          "roar"
+        ]
+      },
+      "ask": "Stomp, jump, stomp... What comes next?",
+      "goal": "Jump is in the empty place.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#move-0",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#move-1",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
+      ]
+    },
+    {
+      "params": {
+        "moves": [
+          "roar",
+          "stomp",
+          "roar",
+          "stomp",
+          "roar"
+        ],
+        "gap": 4,
+        "tray": [
+          "stomp",
+          "roar",
+          "jump"
+        ]
+      },
+      "ask": "A new dance! What is the last move?",
+      "goal": "Roar is in the empty place.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#move-1",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#move-0",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
+      ]
+    },
+    {
+      "params": {
+        "moves": [
+          "jump",
+          "sleep",
+          "jump",
+          "sleep",
+          "jump"
+        ],
+        "gap": 2,
+        "tray": [
+          "sleep",
+          "jump",
+          "stomp"
+        ]
+      },
+      "ask": "One move is gone from the middle. Which one?",
+      "goal": "Jump is in the empty place.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#move-1",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#move-0",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
+      ]
+    },
+    {
+      "params": {
+        "moves": [
+          "sleep",
+          "roar",
+          "sleep",
+          "roar",
+          "sleep"
+        ],
+        "gap": 1,
+        "tray": [
+          "roar",
+          "sleep",
+          "stomp"
+        ]
+      },
+      "ask": "Sleep, something, sleep, roar, sleep! What is missing?",
+      "goal": "Roar is in the empty place.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#move-0",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#move-1",
+          "to": "#gap"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "order"
+    ],
+    "mechanism": "the same two moves over and over",
+    "summary": "Finish a dance of stomp and jump, or sleep and roar, and watch the dinosaur dance it. Two-part patterns, for age 4."
+  }
+}

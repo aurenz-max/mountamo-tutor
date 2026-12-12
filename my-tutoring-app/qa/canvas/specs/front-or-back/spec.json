@@ -1,0 +1,163 @@
+{
+  "id": "front-or-back",
+  "title": "Front or Back?",
+  "request": {
+    "topic": "Order: first and last",
+    "grade": "preschool (age 4)",
+    "objective": "Find who is first and who is last."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, from a preschool hopper seed, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "First is the one nearest the engine, whichever side of the screen that is.",
+    "A bell rings over any animal that is tapped, the same for each.",
+    "On the last problem there is no engine: the way the animals look and the pond show where the front is."
+  ],
+  "problems": [
+    {
+      "params": {
+        "riders": [
+          "🐶",
+          "🐰",
+          "🐻"
+        ],
+        "going": "right",
+        "want": "first"
+      },
+      "ask": "Off goes the train! Who is first?",
+      "goal": "The bell is over the bear, next to the engine.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#rider-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#rider-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "riders": [
+          "🐱",
+          "🐸",
+          "🐷"
+        ],
+        "going": "right",
+        "want": "last"
+      },
+      "ask": "Who is last on this train?",
+      "goal": "The bell is over the cat, farthest from the engine.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#rider-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#rider-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "riders": [
+          "🐼",
+          "🐮",
+          "🐯"
+        ],
+        "going": "left",
+        "want": "first"
+      },
+      "ask": "Now the train goes the other way. Who is first?",
+      "goal": "The bell is over the panda, next to the engine.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#rider-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#rider-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "riders": [
+          "🐢",
+          "🦆",
+          "🐑"
+        ],
+        "going": "left",
+        "want": "last",
+        "walk": true
+      },
+      "ask": "They are walking to the pond. Who is last?",
+      "goal": "The bell is over the sheep, farthest from the pond.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#rider-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#rider-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "first is at the front, by the way they are going",
+    "summary": "Find the first or the last animal on a train, going right and then left, and in a line walking to a pond. First and last, for age 4."
+  }
+}
