@@ -32,7 +32,7 @@ export const LITERACY_G1: MisconceptionScope = {
     // Reading accuracy and stories
     'LA003-01-a': ['decode.first-letter-is-enough', 'decode.context-guess'],
     'LA003-01-b': ['read.sense-not-checked', 'decode.context-guess'],
-    'LA003-04-a': ['story.object-as-character', 'story.first-named-is-main'],
+    'LA003-04-a': ['story.object-as-character'],
     'LA003-05-a': ['sequence.order-of-mention'],
     'LA003-05-b': ['sequence.order-of-mention'],
     'LA003-06-a': ['theme.plot-is-message', 'theme.topic-is-message', 'theme.any-good-advice'],
