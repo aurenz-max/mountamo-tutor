@@ -1,0 +1,429 @@
+{
+  "id": "fence-the-lambs",
+  "title": "Fence the Lambs",
+  "request": {
+    "topic": "Hands and lines: draw one line all the way around",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Draw a closed line around the lambs and leave the other animals out."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The newest line is the fence. An open line is no fence, and nothing on screen says so before Check.",
+    "First the lambs stand together; then the fence has to turn around an animal that is in the way.",
+    "The wrong attempts are a fence with a gap, one that misses a lamb, and one big ring around everybody.",
+    "Cloud gate (12-12): the field had no id and the kit's crosshair cursor, so the probes saw nothing to touch. The field is now #field with a pointer; drawing is unchanged."
+  ],
+  "problems": [
+    {
+      "params": {
+        "animals": [
+          [
+            "lamb",
+            210,
+            270
+          ],
+          [
+            "lamb",
+            330,
+            270
+          ],
+          [
+            "cow",
+            560,
+            270
+          ]
+        ]
+      },
+      "ask": "Draw a fence all the way around the lambs.",
+      "goal": "A closed line has both lambs inside and the cow outside.",
+      "proof": [
+        {
+          "do": "draw",
+          "target": "#field",
+          "path": [
+            [
+              -175,
+              -22
+            ],
+            [
+              53,
+              -22
+            ],
+            [
+              53,
+              105
+            ],
+            [
+              -175,
+              105
+            ],
+            [
+              -175,
+              -22
+            ]
+          ]
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "draw",
+          "target": "#field",
+          "path": [
+            [
+              -175,
+              105
+            ],
+            [
+              -175,
+              -22
+            ],
+            [
+              53,
+              -22
+            ],
+            [
+              53,
+              105
+            ]
+          ]
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "animals": [
+          [
+            "pig",
+            120,
+            200
+          ],
+          [
+            "lamb",
+            330,
+            190
+          ],
+          [
+            "lamb",
+            440,
+            310
+          ],
+          [
+            "goat",
+            120,
+            360
+          ],
+          [
+            "lamb",
+            560,
+            190
+          ]
+        ]
+      },
+      "ask": "Three lambs now. Draw a fence around them.",
+      "goal": "A closed line has the three lambs inside and the pig and goat outside.",
+      "proof": [
+        {
+          "do": "draw",
+          "target": "#field",
+          "path": [
+            [
+              -87,
+              -87
+            ],
+            [
+              263,
+              -87
+            ],
+            [
+              263,
+              144
+            ],
+            [
+              -87,
+              144
+            ],
+            [
+              -87,
+              -87
+            ]
+          ]
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "draw",
+          "target": "#field",
+          "path": [
+            [
+              -87,
+              -87
+            ],
+            [
+              140,
+              -87
+            ],
+            [
+              140,
+              144
+            ],
+            [
+              -87,
+              144
+            ],
+            [
+              -87,
+              -87
+            ]
+          ]
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "animals": [
+          [
+            "lamb",
+            130,
+            200
+          ],
+          [
+            "duck",
+            330,
+            190
+          ],
+          [
+            "lamb",
+            540,
+            200
+          ],
+          [
+            "lamb",
+            330,
+            370
+          ]
+        ]
+      },
+      "ask": "Keep the duck out! Fence in the lambs.",
+      "goal": "A closed line has the three lambs inside and the duck outside.",
+      "proof": [
+        {
+          "do": "draw",
+          "target": "#field",
+          "path": [
+            [
+              -245,
+              -83
+            ],
+            [
+              -122,
+              -83
+            ],
+            [
+              -96,
+              53
+            ],
+            [
+              88,
+              53
+            ],
+            [
+              114,
+              -83
+            ],
+            [
+              245,
+              -83
+            ],
+            [
+              245,
+              179
+            ],
+            [
+              -245,
+              179
+            ],
+            [
+              -245,
+              -83
+            ]
+          ]
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "draw",
+          "target": "#field",
+          "path": [
+            [
+              -245,
+              -87
+            ],
+            [
+              245,
+              -87
+            ],
+            [
+              245,
+              179
+            ],
+            [
+              -245,
+              179
+            ],
+            [
+              -245,
+              -87
+            ]
+          ]
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "animals": [
+          [
+            "lamb",
+            110,
+            200
+          ],
+          [
+            "cow",
+            110,
+            360
+          ],
+          [
+            "lamb",
+            300,
+            200
+          ],
+          [
+            "lamb",
+            500,
+            200
+          ],
+          [
+            "lamb",
+            500,
+            360
+          ],
+          [
+            "pig",
+            300,
+            360
+          ]
+        ]
+      },
+      "ask": "Find every lamb. Make a fence with no gap.",
+      "goal": "A closed line has the four lambs inside and the cow and pig outside.",
+      "proof": [
+        {
+          "do": "draw",
+          "target": "#field",
+          "path": [
+            [
+              -262,
+              -83
+            ],
+            [
+              219,
+              -83
+            ],
+            [
+              219,
+              175
+            ],
+            [
+              61,
+              175
+            ],
+            [
+              61,
+              48
+            ],
+            [
+              -262,
+              48
+            ],
+            [
+              -262,
+              -83
+            ]
+          ]
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "draw",
+          "target": "#field",
+          "path": [
+            [
+              -262,
+              -83
+            ],
+            [
+              219,
+              -83
+            ],
+            [
+              219,
+              48
+            ],
+            [
+              -262,
+              48
+            ],
+            [
+              -262,
+              -83
+            ]
+          ]
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a closed line has an inside and an outside",
+    "summary": "Draw a fence with a finger around the lambs, leaving out a cow, a pig, a goat and a duck that gets in the way. Closed lines and careful drawing, ready for kindergarten."
+  }
+}
