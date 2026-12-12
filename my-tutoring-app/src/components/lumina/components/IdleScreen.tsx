@@ -8,6 +8,8 @@ import { SoundManager } from '../utils/SoundManager';
 import { useStudent } from '../contexts/StudentContext';
 import { analyticsApi } from '@/lib/studentAnalyticsAPI';
 import type { GenerateOptions } from '../hooks/useExhibitSession';
+import { PLAY_DAYS, playDayNumber, type PlayDay } from '../service/manifest/preschool-play/playDays';
+import { todaysPlayDay } from '../service/manifest/preschool-play/playDayProgress';
 import { maxObjectivesForGrade } from '../service/curator-brief/objectiveBudget';
 
 // ── Cycling word animator ──────────────────────────────────────────────
@@ -189,6 +191,13 @@ export const IdleScreen: React.FC<IdleScreenProps> = ({
   // Recommended fill (Lesson Entry Contract fill mode #3): the IRT selector
   // pre-populates the same tray the student fills by hand.
   const { studentId, isAnonymous, ready: studentReady } = useStudent();
+  // Preschool: today's play day. Read after mount, because it lives in this browser's storage.
+  const [playDay, setPlayDay] = useState<PlayDay | null>(null);
+  const isPreschool = gradeLevel === 'preschool' || gradeLevel === 'toddler';
+  useEffect(() => {
+    setPlayDay(isPreschool && studentReady ? todaysPlayDay(studentId) : null);
+  }, [isPreschool, studentReady, studentId]);
+
   const [browsedSubject, setBrowsedSubject] = useState<{ name: string; grade?: string } | null>(null);
   const [recLoading, setRecLoading] = useState(false);
   const [recError, setRecError] = useState<string | null>(null);
@@ -339,6 +348,21 @@ export const IdleScreen: React.FC<IdleScreenProps> = ({
               />
             </div>
           </div>
+
+          {/* Preschool: one press starts today's play day, with nothing to read or type */}
+          {playDay && (
+            <div className="space-y-2">
+              <button
+                type="button"
+                onClick={() => onGenerate({ topic: playDay.title, gradeLevel: 'preschool', sessionShape: 'play', playDayId: playDay.id })}
+                className="inline-flex items-center gap-4 rounded-full bg-gradient-to-r from-amber-300 to-orange-400 px-10 py-6 text-2xl font-bold text-slate-900 shadow-2xl shadow-orange-500/30 transition-transform hover:scale-105 active:scale-95"
+              >
+                <span aria-hidden="true">🧸</span>
+                Play today: {playDay.title}
+              </button>
+              <p className="text-sm text-slate-500">Day {playDayNumber(playDay)} of {PLAY_DAYS.length}</p>
+            </div>
+          )}
 
           {/* The primary CTA: a topic search in Learn, a Pulse session in Practice */}
           {mode === 'learn' ? (
