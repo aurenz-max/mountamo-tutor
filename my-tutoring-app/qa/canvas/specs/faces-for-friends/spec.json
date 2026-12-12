@@ -1,0 +1,250 @@
+{
+  "id": "faces-for-friends",
+  "title": "A Face for Bear",
+  "request": {
+    "topic": "Feelings and friends: what happened tells how someone feels",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "See what happened to someone and choose the face that goes with it."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "Any face goes on any head and comes off again. Nothing shows whether it fits.",
+    "Where two feelings would both make sense, such as sad and mad for a truck that was taken, only one of them is on the tray.",
+    "In the last problem two friends feel different things at the same time."
+  ],
+  "problems": [
+    {
+      "params": {
+        "friends": [
+          {
+            "who": "bear",
+            "what": "present",
+            "feels": "happy"
+          }
+        ],
+        "faces": [
+          "sad",
+          "happy",
+          "sleepy",
+          "scared"
+        ]
+      },
+      "ask": "A present for Bear! Which face goes on Bear?",
+      "goal": "The happy face is on Bear.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#face-happy",
+          "to": "#head-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#face-sleepy",
+          "to": "#head-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "who": "bear",
+            "what": "ice cream fell",
+            "feels": "sad"
+          }
+        ],
+        "faces": [
+          "silly",
+          "sleepy",
+          "sad",
+          "happy"
+        ]
+      },
+      "ask": "Oh no, the ice cream fell. How does Bear feel?",
+      "goal": "The sad face is on Bear.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#face-sad",
+          "to": "#head-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#face-silly",
+          "to": "#head-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "who": "bear",
+            "what": "thunder",
+            "feels": "scared"
+          }
+        ],
+        "faces": [
+          "scared",
+          "happy",
+          "silly",
+          "sleepy"
+        ]
+      },
+      "ask": "Boom! Very loud thunder. How does Bear feel?",
+      "goal": "The scared face is on Bear.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#face-scared",
+          "to": "#head-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#face-happy",
+          "to": "#head-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "who": "bear",
+            "what": "truck taken",
+            "feels": "mad"
+          }
+        ],
+        "faces": [
+          "sleepy",
+          "silly",
+          "mad",
+          "happy"
+        ]
+      },
+      "ask": "Fox took the truck and did not ask! How does Bear feel?",
+      "goal": "The mad face is on Bear.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#face-mad",
+          "to": "#head-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#face-happy",
+          "to": "#head-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "who": "bear",
+            "what": "balloon",
+            "feels": "happy"
+          },
+          {
+            "who": "rabbit",
+            "what": "balloon flew away",
+            "feels": "sad"
+          }
+        ],
+        "faces": [
+          "sad",
+          "sleepy",
+          "happy",
+          "silly"
+        ]
+      },
+      "ask": "Bear has a balloon. Rabbit lost one. Give each a face.",
+      "goal": "Bear has the happy face and Rabbit the sad one.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#face-happy",
+          "to": "#head-0"
+        },
+        {
+          "do": "drag",
+          "target": "#face-sad",
+          "to": "#head-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#face-sad",
+          "to": "#head-0"
+        },
+        {
+          "do": "drag",
+          "target": "#face-happy",
+          "to": "#head-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "what happens to someone changes how they feel",
+    "summary": "See a present, a dropped ice cream, thunder and a taken truck, and give Bear the face that goes with each. Why someone feels that way, ready for kindergarten."
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "id": "show-fingers",
+  "title": "Show It on Your Fingers",
+  "request": {
+    "topic": "Number: make a number with fingers, and five and some more",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Lift fingers to show a number to nine, using a whole hand for five."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "Any fingers that make the number are right. The screen never shows a count.",
+    "From problem 3 the number is past five, so one hand is not enough.",
+    "Each wrong attempt stops one short, or puts up every finger."
+  ],
+  "problems": [
+    {
+      "params": {
+        "n": 3,
+        "hands": 1,
+        "sleeves": [
+          "#16a34a"
+        ]
+      },
+      "ask": "Tap the fingers to show three.",
+      "goal": "Three fingers are up.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#finger-1"
+        },
+        {
+          "do": "click",
+          "target": "#finger-2"
+        },
+        {
+          "do": "click",
+          "target": "#finger-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#finger-1"
+        },
+        {
+          "do": "click",
+          "target": "#finger-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 4,
+        "hands": 1,
+        "sleeves": [
+          "#dc2626"
+        ]
+      },
+      "ask": "Now show four.",
+      "goal": "Four fingers are up.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#finger-0"
+        },
+        {
+          "do": "click",
+          "target": "#finger-1"
+        },
+        {
+          "do": "click",
+          "target": "#finger-2"
+        },
+        {
+          "do": "click",
+          "target": "#finger-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#finger-0"
+        },
+        {
+          "do": "click",
+          "target": "#finger-1"
+        },
+        {
+          "do": "click",
+          "target": "#finger-2"
+        },
+        {
+          "do": "click",
+          "target": "#finger-3"
+        },
+        {
+          "do": "click",
+          "target": "#finger-4"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 6,
+        "hands": 2,
+        "sleeves": [
+          "#2563eb",
+          "#2563eb"
+        ]
+      },
+      "ask": "Show six. You need both hands!",
+      "goal": "Six fingers are up on two hands.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#finger-0"
+        },
+        {
+          "do": "click",
+          "target": "#finger-1"
+        },
+        {
+          "do": "click",
+          "target": "#finger-2"
+        },
+        {
+          "do": "click",
+          "target": "#finger-3"
+        },
+        {
+          "do": "click",
+          "target": "#finger-4"
+        },
+        {
+          "do": "click",
+          "target": "#finger-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#finger-0"
+        },
+        {
+          "do": "click",
+          "target": "#finger-1"
+        },
+        {
+          "do": "click",
+          "target": "#finger-2"
+        },
+        {
+          "do": "click",
+          "target": "#finger-3"
+        },
+        {
+          "do": "click",
+          "target": "#finger-4"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 8,
+        "hands": 2,
+        "sleeves": [
+          "#7c3aed",
+          "#7c3aed"
+        ]
+      },
+      "ask": "Can you show eight?",
+      "goal": "Eight fingers are up on two hands.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#finger-0"
+        },
+        {
+          "do": "click",
+          "target": "#finger-1"
+        },
+        {
+          "do": "click",
+          "target": "#finger-2"
+        },
+        {
+          "do": "click",
+          "target": "#finger-3"
+        },
+        {
+          "do": "click",
+          "target": "#finger-4"
+        },
+        {
+          "do": "click",
+          "target": "#finger-5"
+        },
+        {
+          "do": "click",
+          "target": "#finger-6"
+        },
+        {
+          "do": "click",
+          "target": "#finger-7"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#finger-0"
+        },
+        {
+          "do": "click",
+          "target": "#finger-1"
+        },
+        {
+          "do": "click",
+          "target": "#finger-2"
+        },
+        {
+          "do": "click",
+          "target": "#finger-3"
+        },
+        {
+          "do": "click",
+          "target": "#finger-4"
+        },
+        {
+          "do": "click",
+          "target": "#finger-5"
+        },
+        {
+          "do": "click",
+          "target": "#finger-6"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 9,
+        "hands": 2,
+        "sleeves": [
+          "#16a34a",
+          "#ea580c"
+        ]
+      },
+      "ask": "Show nine fingers. It is nearly all of them.",
+      "goal": "Nine fingers are up on two hands.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#finger-0"
+        },
+        {
+          "do": "click",
+          "target": "#finger-1"
+        },
+        {
+          "do": "click",
+          "target": "#finger-2"
+        },
+        {
+          "do": "click",
+          "target": "#finger-3"
+        },
+        {
+          "do": "click",
+          "target": "#finger-4"
+        },
+        {
+          "do": "click",
+          "target": "#finger-5"
+        },
+        {
+          "do": "click",
+          "target": "#finger-6"
+        },
+        {
+          "do": "click",
+          "target": "#finger-7"
+        },
+        {
+          "do": "click",
+          "target": "#finger-8"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#finger-0"
+        },
+        {
+          "do": "click",
+          "target": "#finger-1"
+        },
+        {
+          "do": "click",
+          "target": "#finger-2"
+        },
+        {
+          "do": "click",
+          "target": "#finger-3"
+        },
+        {
+          "do": "click",
+          "target": "#finger-4"
+        },
+        {
+          "do": "click",
+          "target": "#finger-5"
+        },
+        {
+          "do": "click",
+          "target": "#finger-6"
+        },
+        {
+          "do": "click",
+          "target": "#finger-7"
+        },
+        {
+          "do": "click",
+          "target": "#finger-8"
+        },
+        {
+          "do": "click",
+          "target": "#finger-9"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "six to nine are five and some more",
+    "summary": "Lift fingers on one hand for three and four, then on two hands for six, eight and nine. Numbers on fingers, ready for kindergarten."
+  }
+}
