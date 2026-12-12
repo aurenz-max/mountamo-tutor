@@ -291,7 +291,7 @@ function playSound(name, opts) {
   if (name === 'pop') { const o = lxTone(ctx, 600, t, 0.12, 0.4 * loud); o.frequency.exponentialRampToValueAtTime(1400, t + 0.06); lxNoise(ctx, t, 0.05, 0.3 * loud, 3000, 1); return; }
   if (name === 'boing') { const o = lxTone(ctx, 420, t, 0.55, 0.35 * loud, 'triangle'); o.frequency.exponentialRampToValueAtTime(140, t + 0.5); return; }
   if (name === 'chime') { [0, 0.12].forEach((d, i) => lxTone(ctx, i ? 1318.5 : 1046.5, t + d, 0.9, 0.18 * loud)); return; }
-  if (name === 'whoosh') { const f = lxNoise(ctx, t, 0.5, 0.3 * loud, 500, 0.7); f.frequency.exponentialRampToValueAtTime(3500, t + 0.45); return; }
+  if (name === 'whoosh') { const f = lxNoise(ctx, t, 0.5, 1.1 * loud, 500, 0.7); f.frequency.exponentialRampToValueAtTime(3500, t + 0.45); return; }
   if (name === 'splash') { lxNoise(ctx, t, 0.45, 0.45 * loud, 1800, 0.5); lxNoise(ctx, t + 0.08, 0.3, 0.2 * loud, 4200, 0.8); return; }
   if (name === 'munch') { [0, 0.16, 0.32].forEach((d) => lxNoise(ctx, t + d, 0.08, 0.4 * loud, 900, 1.1)); return; }
   if (name === 'snore') { const o = lxTone(ctx, 90, t, 1.2, 0.25 * loud, 'sawtooth'); o.frequency.linearRampToValueAtTime(70, t + 1.1); return; }
