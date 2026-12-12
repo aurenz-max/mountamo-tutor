@@ -31,6 +31,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Pre-writing: the child keeps one finger on a path and drives a car along straight, bending, zigzag and round roads from start to end." },
   "letter-trails": { title: "Letter Trails", subject: "LANGUAGE_ARTS", strand: "Hands and lines", tier: "ready-for-k",
     skill: "Letter formation: the child traces c, o, a, t and d stroke by stroke from the green start dot, in the right order and direction." },
+  "draw-the-shape": { title: "Draw the Shape", subject: "MATHEMATICS", strand: "Hands and lines", tier: "ready-for-k",
+    skill: "Copy a cross, a square, a triangle and a house by drawing straight lines from dot to dot. Drawing shapes before letters, ready for kindergarten." },
   // Listening and doing
   "octopus-hide": { title: "Octopus Hides", subject: "LANGUAGE_ARTS", strand: "Listening and doing", tier: "age-3",
     skill: "Hide an octopus in a chest, on a rock or under it, where the words say. In, on and under, for age 3." },
@@ -42,6 +44,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Hide a mouse behind a tree, put a dog in front of a house and a bunny between two things. Place words for a four-year-old." },
   "first-this-then-that": { title: "First This, Then That", subject: "LANGUAGE_ARTS", strand: "Listening and doing", tier: "ready-for-k",
     skill: "Hear two or three things to do in a room and do them in that order, also when the order is said with before. Following directions, ready for kindergarten." },
+  "lunch-line": { title: "Lunch Line", subject: "MATHEMATICS", strand: "Listening and doing", tier: "ready-for-k",
+    skill: "Give lunch to the first, the last, the second and the one just behind in a line of animals. Order words, ready for kindergarten." },
   // Words
   "who-is-sleeping": { title: "Who Is Sleeping?", subject: "LANGUAGE_ARTS", strand: "Words", tier: "age-3",
     skill: "Hear an action word (sleeping, jumping, eating, taking a bath) and find who is doing it. First action words for a three-year-old." },
@@ -60,6 +64,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Look at a page of The Three Little Pigs and pick the picture that comes next, from the straw house to the pot. Retelling a known story for a four-year-old." },
   "story-train": { title: "Story Train", subject: "LANGUAGE_ARTS", strand: "Stories", tier: "ready-for-k",
     skill: "Load three pictures of a small story into a train in order: first, next, last. Telling a story in order, ready for kindergarten." },
+  "start-the-book": { title: "Start the Book", subject: "LANGUAGE_ARTS", strand: "Stories", tier: "ready-for-k",
+    skill: "Pick the book that is ready to read, then show where reading starts, which word is next and where the next line begins. How books work, ready for kindergarten." },
   // Sounds
   "who-said-that": { title: "Who Said That?", subject: "LANGUAGE_ARTS", strand: "Sounds", tier: "age-3",
     skill: "Listen to a sound the tutor makes (moo, quack, baa, choo choo) and tap the animal or thing that makes it. First listening for sounds, for a three-year-old." },
@@ -71,6 +77,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Rhyme: the child hears picture names and pairs each picture with the one whose name rhymes with it (cat and hat, frog and log), passing over pictures that only go with it in meaning or start with the same sound." },
   "first-sound-basket": { title: "First Sound Basket", subject: "LANGUAGE_ARTS", strand: "Sounds", tier: "ready-for-k",
     skill: "Beginning sounds: the child hears picture names and sorts into a basket the pictures whose names start with the same sound as the key word (sun, sock, seal), leaving out pictures that only go with it in meaning or rhyme with it." },
+  "rain-and-bow": { title: "Two Words, One Word", subject: "LANGUAGE_ARTS", strand: "Sounds", tier: "ready-for-k",
+    skill: "Put rain and bow together to make rainbow, then find the word that is missing from sunflower and football. Hearing words in words, ready for kindergarten." },
   // Letters
   "same-fish": { title: "Same Fish", subject: "MATHEMATICS", strand: "Letters", tier: "age-3",
     skill: "Take a fish to the one that is just the same in colour, size and stripes or spots. Same and different, for age 3." },
@@ -82,6 +90,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "The child finds every toy block with a named lowercase letter and puts it in a wagon, telling b from d and p and m from n and w." },
   "big-and-little-letters": { title: "Big and Little Letters", subject: "LANGUAGE_ARTS", strand: "Letters", tier: "ready-for-k",
     skill: "Bring eggs with little letters to the hens with the same big letter, from S and s to A and a. Big and little letters, ready for kindergarten." },
+  "name-tag": { title: "Name on the Gate", subject: "LANGUAGE_ARTS", strand: "Letters", tier: "ready-for-k",
+    skill: "Build the names Sam, Noah, Deb and Holly from letter blocks, first under each letter, then from a name beside the gate. Letters of a name in order, ready for kindergarten." },
   // Number
   "fuel-the-rocket": { title: "Fuel the Rocket", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
     skill: "Count two, four or five fuel balls into a rocket, also when some are in already. Counting out, for age 4." },
@@ -111,6 +121,12 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Open the door with the number that is named, then the door that tells how many animals are waiting. The numerals one to five, ready for kindergarten." },
   "frogs-under-the-log": { title: "Frogs Under the Log", subject: "MATHEMATICS", strand: "Number", tier: "ready-for-k",
     skill: "Watch some of three, four or five frogs hop under a log and find how many are hiding. Parts of five, ready for kindergarten." },
+  "bear-board": { title: "Bear's Stepping Stones", subject: "MATHEMATICS", strand: "Number", tier: "ready-for-k",
+    skill: "Read the dots on a dice and hop Bear that many stepping stones, from any stone, then with two dice. Counting moves to five, ready for kindergarten." },
+  "number-train": { title: "Number Train", subject: "MATHEMATICS", strand: "Number", tier: "ready-for-k",
+    skill: "Put number cars one to five behind an engine: one gap, both ends, the whole train, then counting down. Numerals in order, ready for kindergarten." },
+  "fill-five-seats": { title: "Five Seats", subject: "MATHEMATICS", strand: "Number", tier: "ready-for-k",
+    skill: "Look at the empty seats on a five-seat bus and pick the group that fills it. How many more make five, ready for kindergarten." },
   // Size, shape and pattern
   "build-a-rocket": { title: "Build a Rocket", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "age-3",
     skill: "Finish a rocket with the circle, triangle or rectangle that fits the hole, whatever its colour. Matching shapes, for age 3." },
@@ -134,6 +150,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Cover the shadow of a house, an ice cream, a square and a rocket with the right blocks. Putting shapes together, ready for kindergarten." },
   "longer-snake": { title: "The Longer Snake", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "ready-for-k",
     skill: "Hang two or three snakes on poles against a wall and put them in order by length. Longer and shorter, ready for kindergarten." },
+  "shape-hunt": { title: "Cookie Shapes", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "ready-for-k",
+    skill: "Put icing on every triangle, circle or square cookie, also the turned, small and thin ones. Shape names, ready for kindergarten." },
   // Sorting and the world
   "crane-pull": { title: "Crane Pull", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-4",
     skill: "See three loads hang from springs on a crane and find the heaviest or the lightest, even when the boxes look alike. Heavy and light, for age 4." },
@@ -161,6 +179,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Put pictures of the sky, of children and of animals into the day window or the night window. Day and night, ready for kindergarten." },
   "which-is-heavier": { title: "Which Is Heavier?", subject: "MATHEMATICS", strand: "Sorting and the world", tier: "ready-for-k",
     skill: "Put things on a balance, see which side sinks, and give Bear the heavier or the lighter one. Heavy and light, ready for kindergarten." },
+  "alive-or-not": { title: "Alive or Not", subject: "SCIENCE", strand: "Sorting and the world", tier: "ready-for-k",
+    skill: "Put the living things in the garden, plants too, and leave out a robot, a train and a teddy bear. Alive or not alive, ready for kindergarten." },
   // Feelings and friends
   "how-does-bear-feel": { title: "How Does Bear Feel?", subject: "SOCIAL_STUDIES", strand: "Feelings and friends", tier: "age-3",
     skill: "See what happened to Bear (ice cream fell, a present, loud thunder) and choose or say the feeling: happy, sad or scared. First feelings words for a three-year-old." },
@@ -170,6 +190,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Share grapes between two or three friends so that each has the same, also when one took some already. Fair sharing for a four-year-old." },
   "my-turn-your-turn": { title: "My Turn, Your Turn", subject: "SOCIAL_STUDIES", strand: "Feelings and friends", tier: "ready-for-k",
     skill: "Build a tower with Bear and Bunny, one block each in turn, and wait while they think. Taking turns, ready for kindergarten." },
+  "ask-a-grown-up": { title: "Get a Grown-Up", subject: "SOCIAL_STUDIES", strand: "Feelings and friends", tier: "ready-for-k",
+    skill: "Find the hot, sharp and not-for-children things in a kitchen, a bathroom, a garage and a camp. When to get a grown-up, ready for kindergarten." },
   // Memory and attention
   "where-did-it-go": { title: "Where Did It Go?", subject: "LANGUAGE_ARTS", strand: "Memory and attention", tier: "age-3",
     skill: "Watch a small animal walk into one of three houses, then remember which door it is behind. First memory game for a three-year-old." },
@@ -181,6 +203,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Look at three, four or five toys, then find the one that is gone after the cloth comes down. Memory, ready for kindergarten." },
   "switch-the-rule": { title: "Switch the Rule", subject: "MATHEMATICS", strand: "Memory and attention", tier: "ready-for-k",
     skill: "Sort cards by colour, then the same cards by shape, then switch back. Changing a rule, ready for kindergarten." },
+  "little-shop": { title: "Little Shop", subject: "LANGUAGE_ARTS", strand: "Memory and attention", tier: "ready-for-k",
+    skill: "Look at a picture list of two, three or four things, then find them in the shop after the list folds. Memory, ready for kindergarten." },
   // Colour, music and making
   "pop-the-balloon": { title: "Pop the Balloon", subject: "SCIENCE", strand: "Colour, music and making", tier: "age-3",
     skill: "Hear a colour name (red, blue, green, yellow) and pop the balloons of that colour only. First colour names for a three-year-old." },

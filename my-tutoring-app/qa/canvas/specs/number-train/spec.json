@@ -1,0 +1,357 @@
+{
+  "id": "number-train",
+  "title": "Number Train",
+  "request": {
+    "topic": "Number: the numerals one to five in order",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Put the numerals one to five in counting order, and then in order counting down."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A car fits any empty place and can be taken out again. Nothing shows whether it belongs.",
+    "One gap, then the two ends, then three gaps, then the whole train, then counting down behind a five.",
+    "The paint goes with the number, never with the place, so there is no colour pattern to finish."
+  ],
+  "problems": [
+    {
+      "params": {
+        "order": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "gaps": [
+          2
+        ],
+        "yard": [
+          5,
+          3,
+          1
+        ]
+      },
+      "ask": "One car is missing. Which number goes there?",
+      "goal": "The three is in the empty place.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "gaps": [
+          0,
+          4
+        ],
+        "yard": [
+          5,
+          1
+        ]
+      },
+      "ask": "Now put on the first car and the last car.",
+      "goal": "The one is next to the engine and the five is at the end.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car-1",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#car-0",
+          "to": "#place-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#car-1",
+          "to": "#place-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "gaps": [
+          1,
+          3,
+          4
+        ],
+        "yard": [
+          4,
+          5,
+          2
+        ]
+      },
+      "ask": "Three cars came off! Put the numbers back in order.",
+      "goal": "The two, the four and the five are back in order.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car-0",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car-1",
+          "to": "#place-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car-0",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car-1",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car-2",
+          "to": "#place-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "gaps": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "yard": [
+          3,
+          1,
+          5,
+          2,
+          4
+        ]
+      },
+      "ask": "Make the whole train. Start with one by the engine.",
+      "goal": "One, two, three, four, five run back from the engine.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car-1",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#car-3",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car-4",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car-2",
+          "to": "#place-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car-1",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#car-0",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car-3",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car-4",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car-2",
+          "to": "#place-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "gaps": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "yard": [
+          2,
+          4,
+          1,
+          3
+        ]
+      },
+      "ask": "This train counts down, like a rocket! What comes after five?",
+      "goal": "Five, four, three, two, one run back from the engine.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car-3",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car-0",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car-2",
+          "to": "#place-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car-3",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car-1",
+          "to": "#place-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "order"
+    ],
+    "mechanism": "each counting number has its own place",
+    "summary": "Put number cars one to five behind an engine: one gap, both ends, the whole train, then counting down. Numerals in order, ready for kindergarten."
+  }
+}

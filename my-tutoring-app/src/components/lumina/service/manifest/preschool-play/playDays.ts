@@ -1,5 +1,5 @@
 /**
- * Preschool play days: about seven weeks of short lessons, each three ladder canvases that belong together, so a child
+ * Preschool play days: about eight weeks of short lessons, each three ladder canvases that belong together, so a child
  * who cannot read gets something new every day (USER 2026-12-12). Written by hand, built by code: no curator and no
  * manifest model call.
  *
@@ -77,6 +77,13 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['🏋️', 'Heavy Lifting Day', 'ready-for-k', 'fill-the-dump-truck', 'which-is-heavier', 'my-turn-your-turn'],
   ['🔍', 'Detective Day', 'ready-for-k', 'memory-pairs', 'what-is-missing', 'silly-picture'],
   ['🔀', 'Mix It Up Day', 'ready-for-k', 'letter-trails', 'switch-the-rule', 'not-that-one'],
+  ['🪨', 'Stepping Stones Day', 'ready-for-k', 'copy-the-tune', 'bear-board', 'lunch-line'],
+  ['🍪', 'Cookie Day', 'ready-for-k', 'draw-the-shape', 'shape-hunt', 'story-train'],
+  ['🌻', 'Garden Day', 'ready-for-k', 'first-sound-basket', 'alive-or-not', 'start-the-book'],
+  ['🚌', 'Bus Day', 'ready-for-k', 'trace-the-road', 'fill-five-seats', 'my-turn-your-turn'],
+  ['🌈', 'My Name Day', 'ready-for-k', 'rain-and-bow', 'name-tag', 'silly-picture'],
+  ['🛒', 'Shopping Day', 'ready-for-k', 'rhyme-pairs', 'little-shop', 'ask-a-grown-up'],
+  ['🔢', 'Number Train Day', 'ready-for-k', 'draw-the-shape', 'number-train', 'lunch-line'],
 ];
 
 /** A day is named for its new canvas, so adding a day in the middle renames no day a child has already played. */
