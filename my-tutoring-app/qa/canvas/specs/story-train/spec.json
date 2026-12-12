@@ -1,0 +1,310 @@
+{
+  "id": "story-train",
+  "title": "Story Train",
+  "request": {
+    "topic": "Stories: first, next and last",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Put three pictures of a story in order: first, next, last."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A car takes any picture, and the train looks the same when the order is wrong.",
+    "The muddle on the grass is never the right order, and never the same twice.",
+    "The candle and the apple get smaller, the chick and the snowman grow, so smallest first is not a rule that works."
+  ],
+  "problems": [
+    {
+      "params": {
+        "story": "chick",
+        "muddle": [
+          1,
+          0,
+          2
+        ]
+      },
+      "ask": "What happened first? Put it behind the engine. Then next, then last.",
+      "goal": "Egg, peeping chick, chick, from the engine back.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#picture-1",
+          "to": "#car-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#picture-0",
+          "to": "#car-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#picture-2",
+          "to": "#car-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#picture-0",
+          "to": "#car-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#picture-1",
+          "to": "#car-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#picture-2",
+          "to": "#car-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "story": "snowman",
+        "muddle": [
+          2,
+          0,
+          1
+        ]
+      },
+      "ask": "We made a snowman! Show first, next and last.",
+      "goal": "One ball, two balls, the snowman, from the engine back.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#picture-1",
+          "to": "#car-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#picture-2",
+          "to": "#car-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#picture-0",
+          "to": "#car-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#picture-0",
+          "to": "#car-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#picture-2",
+          "to": "#car-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#picture-1",
+          "to": "#car-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "story": "apple",
+        "muddle": [
+          2,
+          1,
+          0
+        ]
+      },
+      "ask": "Somebody ate the apple! Show first, next and last.",
+      "goal": "Whole apple, bitten apple, core, from the engine back.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#picture-2",
+          "to": "#car-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#picture-1",
+          "to": "#car-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#picture-0",
+          "to": "#car-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#picture-0",
+          "to": "#car-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#picture-1",
+          "to": "#car-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#picture-2",
+          "to": "#car-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "story": "candle",
+        "muddle": [
+          1,
+          2,
+          0
+        ]
+      },
+      "ask": "The candle burns and burns. Show first, next and last.",
+      "goal": "Tall, half burnt, tiny, from the engine back.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#picture-2",
+          "to": "#car-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#picture-0",
+          "to": "#car-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#picture-1",
+          "to": "#car-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#picture-1",
+          "to": "#car-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#picture-0",
+          "to": "#car-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#picture-2",
+          "to": "#car-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "order"
+    ],
+    "mechanism": "a story has a first, a next and a last",
+    "summary": "Load three pictures of a small story into a train in order: first, next, last. Telling a story in order, ready for kindergarten."
+  }
+}

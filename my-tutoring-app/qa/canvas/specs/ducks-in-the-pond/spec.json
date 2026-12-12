@@ -1,0 +1,324 @@
+{
+  "id": "ducks-in-the-pond",
+  "title": "Ducks in the Pond",
+  "request": {
+    "topic": "Number: count up to ten",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Count out up to ten things, each one once."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "There are always ducks to spare, so putting them all in is never the answer.",
+    "A tapped swimmer comes back out, so a miscount can be put right before Check.",
+    "No number is shown; the child keeps the count. Problem 4 starts with three already swimming.",
+    "Ten is above the preschool quantity limit on purpose: counting to ten is the last step before kindergarten."
+  ],
+  "problems": [
+    {
+      "params": {
+        "ducks": 7,
+        "want": 5
+      },
+      "ask": "Let five ducks swim in the pond.",
+      "goal": "Five ducks are swimming.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#duck-0"
+        },
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#duck-0"
+        },
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        },
+        {
+          "do": "click",
+          "target": "#duck-5"
+        },
+        {
+          "do": "click",
+          "target": "#duck-6"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "ducks": 10,
+        "want": 7
+      },
+      "ask": "Now seven ducks want to swim.",
+      "goal": "Seven ducks are swimming.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#duck-0"
+        },
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        },
+        {
+          "do": "click",
+          "target": "#duck-5"
+        },
+        {
+          "do": "click",
+          "target": "#duck-6"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#duck-0"
+        },
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        },
+        {
+          "do": "click",
+          "target": "#duck-5"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "ducks": 12,
+        "want": 10
+      },
+      "ask": "A big one! Let ten ducks swim.",
+      "goal": "Ten ducks are swimming.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#duck-0"
+        },
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        },
+        {
+          "do": "click",
+          "target": "#duck-5"
+        },
+        {
+          "do": "click",
+          "target": "#duck-6"
+        },
+        {
+          "do": "click",
+          "target": "#duck-7"
+        },
+        {
+          "do": "click",
+          "target": "#duck-8"
+        },
+        {
+          "do": "click",
+          "target": "#duck-9"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#duck-0"
+        },
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        },
+        {
+          "do": "click",
+          "target": "#duck-5"
+        },
+        {
+          "do": "click",
+          "target": "#duck-6"
+        },
+        {
+          "do": "click",
+          "target": "#duck-7"
+        },
+        {
+          "do": "click",
+          "target": "#duck-8"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "ducks": 11,
+        "want": 6,
+        "swimming": 3
+      },
+      "ask": "Some ducks are swimming already. Make it six altogether.",
+      "goal": "Six ducks are swimming.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        },
+        {
+          "do": "click",
+          "target": "#duck-5"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        },
+        {
+          "do": "click",
+          "target": "#duck-5"
+        },
+        {
+          "do": "click",
+          "target": "#duck-6"
+        },
+        {
+          "do": "click",
+          "target": "#duck-7"
+        },
+        {
+          "do": "click",
+          "target": "#duck-8"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "the last number said is how many",
+    "summary": "Count ducks into a pond: five, seven, ten, then up to six when three are swimming already. Counting out to ten, ready for kindergarten."
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "id": "build-the-house",
+  "title": "Build the House",
+  "request": {
+    "topic": "Shapes: put together to make a picture",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Put shapes together to make a bigger shape or picture."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The shadow on the plot has no lines inside, so the child has to see the parts in the whole.",
+    "A block settles on the nearest part whether it fills it or not; what sticks out shows it does not fit. There is one block too many each time.",
+    "Problem 3 makes one square from two triangles."
+  ],
+  "problems": [
+    {
+      "params": {
+        "picture": "house",
+        "blocks": [
+          "square",
+          "ball",
+          "roof"
+        ]
+      },
+      "ask": "Build the house on the sign. Which blocks make it?",
+      "goal": "A square with a triangle on top covers the shadow.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#part-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#part-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#part-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#part-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "picture": "icecream",
+        "blocks": [
+          "cone",
+          "square",
+          "ball"
+        ]
+      },
+      "ask": "Now build the ice cream. Which blocks make it?",
+      "goal": "A ball on a cone covers the shadow.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#part-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#part-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#part-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#part-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "picture": "square",
+        "blocks": [
+          "cornerA",
+          "ball",
+          "cornerB"
+        ]
+      },
+      "ask": "Can you make this big square? No square block is here!",
+      "goal": "Two triangles make the square.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#part-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#part-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#part-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#part-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "picture": "rocket",
+        "blocks": [
+          "fire",
+          "body",
+          "ball",
+          "nose"
+        ]
+      },
+      "ask": "Build the rocket. It needs three blocks.",
+      "goal": "Triangle, rectangle and the fire cover the shadow.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-3",
+          "to": "#part-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#part-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#part-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#part-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#part-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#block-3",
+          "to": "#part-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "shapes join into a new shape",
+    "summary": "Cover the shadow of a house, an ice cream, a square and a rocket with the right blocks. Putting shapes together, ready for kindergarten."
+  }
+}

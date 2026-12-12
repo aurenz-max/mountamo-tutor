@@ -1,0 +1,216 @@
+{
+  "id": "what-is-missing",
+  "title": "What Is Missing?",
+  "request": {
+    "topic": "Memory: notice what is gone",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Remember a few things and tell which one is gone."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The tray can be looked at again as often as wanted: a tap on the cloth brings it back. Nothing is hurried.",
+    "The other two toys on the shelf were never on the tray.",
+    "Problem 4 closes the gap, so the empty place does not help."
+  ],
+  "problems": [
+    {
+      "params": {
+        "tray": [
+          "🧸",
+          "⚽",
+          "🚗"
+        ],
+        "gone": 1,
+        "shelf": [
+          "⚽",
+          "🎺",
+          "🍎"
+        ]
+      },
+      "ask": "Look at the toys. One will go away. Which one?",
+      "goal": "The ball is on the mat.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 7200
+        },
+        {
+          "do": "click",
+          "target": "#toy-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 7200
+        },
+        {
+          "do": "click",
+          "target": "#toy-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "tray": [
+          "🐘",
+          "🚂",
+          "🥁",
+          "🪁"
+        ],
+        "gone": 2,
+        "shelf": [
+          "🦆",
+          "🥁",
+          "🧩"
+        ]
+      },
+      "ask": "Four toys now. Look well! Which one goes away?",
+      "goal": "The drum is on the mat.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 7200
+        },
+        {
+          "do": "click",
+          "target": "#toy-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 7200
+        },
+        {
+          "do": "click",
+          "target": "#toy-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "tray": [
+          "🚁",
+          "🦖",
+          "🎈",
+          "🧸",
+          "🚌"
+        ],
+        "gone": 0,
+        "shelf": [
+          "🚁",
+          "🚀",
+          "🐢"
+        ]
+      },
+      "ask": "Five toys! Look at them all. Which one is missing?",
+      "goal": "The helicopter is on the mat.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 7200
+        },
+        {
+          "do": "click",
+          "target": "#toy-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 7200
+        },
+        {
+          "do": "click",
+          "target": "#toy-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "tray": [
+          "🦁",
+          "🚒",
+          "🪀",
+          "🐸",
+          "🎸"
+        ],
+        "gone": 3,
+        "close": true,
+        "shelf": [
+          "🐢",
+          "🐸",
+          "🚜"
+        ]
+      },
+      "ask": "They will close up the gap! Which one is missing?",
+      "goal": "The frog is on the mat.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 7200
+        },
+        {
+          "do": "click",
+          "target": "#toy-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 7200
+        },
+        {
+          "do": "click",
+          "target": "#toy-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "remember the whole set to see what is gone",
+    "summary": "Look at three, four or five toys, then find the one that is gone after the cloth comes down. Memory, ready for kindergarten."
+  }
+}

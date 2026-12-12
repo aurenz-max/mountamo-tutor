@@ -1,0 +1,168 @@
+{
+  "id": "number-doors",
+  "title": "Number Doors",
+  "request": {
+    "topic": "Number: the numerals 1 to 5",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Know the numerals one to five, by name and as how many."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The doors are never in counting order, so the place in the row does not give the number.",
+    "Every door opens alike on the same empty hall.",
+    "The first two problems say the number; the last two show that many animals, so the numeral has to be matched to a count. The scene never tells the tutor the count to say it out loud."
+  ],
+  "problems": [
+    {
+      "params": {
+        "doors": [
+          2,
+          3,
+          1
+        ],
+        "knock": 3,
+        "friends": 0
+      },
+      "ask": "This present is for number three. Open that door.",
+      "goal": "Door three is open.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#door-3"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#door-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "doors": [
+          4,
+          2,
+          5,
+          1
+        ],
+        "knock": 5,
+        "friends": 0
+      },
+      "ask": "Now a present for number five. Open that door.",
+      "goal": "Door five is open.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#door-5"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#door-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "doors": [
+          3,
+          4,
+          1,
+          2
+        ],
+        "knock": 4,
+        "friends": 4,
+        "who": "mouse"
+      },
+      "ask": "How many mice? Open the door with that number.",
+      "goal": "Door four is open.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#door-4"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#door-3"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "doors": [
+          5,
+          2,
+          4,
+          1,
+          3
+        ],
+        "knock": 2,
+        "friends": 2,
+        "who": "dog"
+      },
+      "ask": "How many dogs? Open the door with that number.",
+      "goal": "Door two is open.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#door-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#door-3"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a numeral stands for how many",
+    "summary": "Open the door with the number that is named, then the door that tells how many animals are waiting. The numerals one to five, ready for kindergarten."
+  }
+}

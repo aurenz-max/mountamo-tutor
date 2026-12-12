@@ -1,0 +1,450 @@
+{
+ "id": "my-turn-your-turn",
+ "title": "My Turn, Your Turn",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "build"
+  ],
+  "mechanism": "a turn comes after waiting",
+  "summary": "Build a tower with Bear and Bunny, one block each in turn, and wait while they think. Taking turns, ready for kindergarten."
+ },
+ "request": {
+  "topic": "Friends: wait, then take a turn",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Wait for a friend, then take a turn."
+ },
+ "source": "function Display({ params, lumina }) {\n  // My turn, your turn (ready for kindergarten): wait, then take a turn. The child and one or two friends build a tower\n  // together. The child's blocks are blue; a tap on the blue pile puts one on. The friends take their turns by themselves\n  // and take their time. A blue block goes on whenever the pile is tapped, also out of turn, and the tower shows it.\n  // params.turns: the order of turns, 2-3 of 'me' | 'bear' | 'bunny'. params.height: blocks in the finished tower.\n  // params.think: how long a friend thinks, in milliseconds.\n  const W = 680, H = 460, BH = 38, BASE = 352;\n  const turns = Array.isArray(params.turns) && params.turns.length > 1 ? params.turns : ['me', 'bear'];\n  const height = Math.max(3, Math.min(7, Number(params.height) || 4)), think = Math.max(1200, Math.min(5000, Number(params.think) || 2400));\n  const COL = { me: '#3b82f6', bear: '#f59e0b', bunny: '#ec4899' };\n  const friends = turns.filter(t => t !== 'me');\n  const [tower, setTower] = useState([]); // who put each block on, bottom first\n  const [turn, setTurn] = useState(0); // whose turn it is, by place in turns\n  const timer = useRef(null), slipped = useRef(false);\n  const full = tower.length >= height, now = full ? null : turns[turn % turns.length];\n\n  useEffect(() => {\n    if (full || now === 'me') return undefined;\n    timer.current = setTimeout(() => { setTower(t => (t.length < height ? [...t, now] : t)); setTurn(n => n + 1); }, think);\n    return () => clearTimeout(timer.current);\n  }, [turn, full]);\n  useEffect(() => {\n    lumina.goal(full && tower.every((w, i) => w === turns[i % turns.length]));\n    lumina.scene({ towerFromTheBottom: tower.map(w => (w === 'me' ? 'child' : w)), blocksStillToGo: height - tower.length, whoseTurn: full ? 'the tower is finished' : now === 'me' ? 'the child' : `${now}, who is thinking` });\n  }, [tower, turn]);\n\n  const mine = () => {\n    if (full) return;\n    setTower(t => (t.length < height ? [...t, 'me'] : t));\n    if (now === 'me') setTurn(n => n + 1);\n    else if (!slipped.current) { slipped.current = true; lumina.event('wrong-try', `put a block on during ${now}'s turn`); }\n  };\n\n  const cube = (who, x, y, key) => <g key={key} transform={`translate(${x} ${y})`} stroke=\"#1e293b\" strokeOpacity=\"0.55\" strokeWidth=\"2\" strokeLinejoin=\"round\"><path d=\"M -40 0 l 12 -12 h 80 l -12 12 Z\" fill={COL[who]} /><path d=\"M -40 0 l 12 -12 h 80 l -12 12 Z\" fill=\"#fff\" opacity=\"0.4\" /><path d={`M 40 0 l 12 -12 v ${BH} l -12 12 Z`} fill={COL[who]} /><path d={`M 40 0 l 12 -12 v ${BH} l -12 12 Z`} fill=\"#000\" opacity=\"0.3\" /><rect x=\"-40\" width=\"80\" height={BH} fill={COL[who]} /><rect x=\"-30\" y=\"9\" width=\"60\" height={BH - 18} rx=\"6\" fill=\"#fff\" opacity=\"0.22\" stroke=\"none\" /></g>;\n  const pal = (who, x) => {\n    const [c, inner, line] = who === 'bear' ? ['#b7791f', '#e7c78f', '#713f12'] : ['#e7e5e4', '#fbcfe8', '#78716c'], busy = now === who;\n    return <g key={who} id={who} transform={`translate(${x} 356)`} style={{ pointerEvents: 'none' }}>\n      <ellipse rx=\"64\" ry=\"11\" fill=\"#000\" opacity=\"0.25\" />\n      {who === 'bear' ? [-1, 1].map(s => <g key={s}><circle cx={s * 33} cy=\"-164\" r=\"16\" fill={c} stroke={line} strokeWidth=\"2.5\" /><circle cx={s * 33} cy=\"-164\" r=\"8\" fill={inner} /></g>) : [-1, 1].map(s => <g key={s} transform={`rotate(${s * 10} ${s * 16} -160)`}><ellipse cx={s * 16} cy=\"-196\" rx=\"13\" ry=\"36\" fill={c} stroke={line} strokeWidth=\"2.5\" /><ellipse cx={s * 16} cy=\"-194\" rx=\"6\" ry=\"25\" fill={inner} /></g>)}\n      <path d=\"M -40 -10 Q -54 -82 0 -88 Q 54 -82 40 -10 Z\" fill={c} stroke={line} strokeWidth=\"2.5\" /><ellipse cy=\"-46\" rx=\"25\" ry=\"30\" fill={inner} />{[-1, 1].map(s => <ellipse key={s} cx={s * 24} cy=\"-8\" rx=\"22\" ry=\"12\" fill={c} stroke={line} strokeWidth=\"2.5\" />)}\n      <circle cy=\"-130\" r=\"47\" fill={c} stroke={line} strokeWidth=\"2.5\" /><circle cy=\"-130\" r=\"47\" fill=\"url(#mtBall)\" /><ellipse cy=\"-113\" rx=\"24\" ry=\"17\" fill={inner} />{[-18, 18].map(e => <g key={e}><circle cx={e} cy=\"-136\" r=\"6.5\" fill=\"#1c1917\" /><circle cx={e + (busy ? 0 : 2)} cy={busy ? -140 : -139} r=\"2.3\" fill=\"#fff\" /></g>)}<ellipse cy=\"-121\" rx=\"7\" ry=\"5\" fill=\"#1c1917\" /><path d=\"M -9 -109 Q 0 -101 9 -109\" fill=\"none\" stroke=\"#1c1917\" strokeWidth=\"3.5\" strokeLinecap=\"round\" />\n      {busy ? <g><g transform=\"translate(6 -48) scale(.62)\">{cube(who, 0, 0, 'h')}</g>{[-1, 1].map(s => <ellipse key={s} cx={s * 34} cy=\"-42\" rx=\"12\" ry=\"24\" fill={c} stroke={line} strokeWidth=\"2.5\" transform={`rotate(${s * 62} ${s * 34} -42)`} />)}<g transform={x < 500 ? 'scale(-1 1)' : undefined}><g fill=\"#fff\" stroke=\"#94a3b8\" strokeWidth=\"2\"><circle cx=\"44\" cy=\"-186\" r=\"5\" /><circle cx=\"56\" cy=\"-202\" r=\"8\" /><path d=\"M 44 -222 Q 36 -246 58 -248 Q 70 -264 88 -252 Q 108 -252 104 -234 Q 106 -216 86 -216 Q 66 -208 44 -222 Z\" /></g><g fill=\"#64748b\" className=\"mtDots\"><circle cx=\"62\" cy=\"-233\" r=\"4\" /><circle cx=\"75\" cy=\"-233\" r=\"4\" /><circle cx=\"88\" cy=\"-233\" r=\"4\" /></g></g></g> : [-1, 1].map(s => <ellipse key={s} cx={s * 44} cy=\"-46\" rx=\"12\" ry=\"26\" fill={c} stroke={line} strokeWidth=\"2.5\" transform={`rotate(${s * -22} ${s * 44} -46)`} />)}\n    </g>;\n  };\n  const left = height - tower.length;\n\n  return (\n    <Panel>\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <radialGradient id=\"mtBall\" cx=\"0.38\" cy=\"0.28\" r=\"0.85\"><stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0.4\" /><stop offset=\"0.55\" stopColor=\"#fff\" stopOpacity=\"0\" /><stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.24\" /></radialGradient>\n          <linearGradient id=\"mtWall\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#bbf7d0\" /><stop offset=\"1\" stopColor=\"#ecfdf5\" /></linearGradient>\n          <style>{`.mtDots{animation:mtD 1s ease-in-out infinite}@keyframes mtD{0%,100%{opacity:.25}50%{opacity:1}}`}</style>\n        </defs>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" /><rect width={W} height={H} rx=\"14\" fill=\"url(#mtWall)\" />\n          {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={i * 60 + 24} cy={(i % 2) * 80 + 40} r=\"8\" fill=\"#fff\" opacity=\"0.6\" />)}\n          <rect y=\"286\" width={W} height=\"11\" fill=\"#fff\" /><path d={`M 0 296 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill=\"#c89a68\" /><ellipse cx=\"340\" cy=\"380\" rx=\"320\" ry=\"64\" fill=\"#ddd6fe\" /><ellipse cx=\"340\" cy=\"380\" rx=\"300\" ry=\"54\" fill=\"none\" stroke=\"#7c3aed\" strokeOpacity=\"0.6\" strokeWidth=\"4\" strokeDasharray=\"12 9\" />\n          {/* the tower's post: its rings show how high it will be */}\n          <ellipse cx=\"346\" cy={BASE + 44} rx=\"76\" ry=\"13\" fill=\"#000\" opacity=\"0.22\" />{Array.from({ length: height }, (_, i) => <path key={i} d={`M 300 ${BASE - i * BH} v ${BH} h 80 v ${-BH} Z`} fill=\"#fff\" fillOpacity=\"0.35\" stroke=\"#7c3aed\" strokeOpacity=\"0.4\" strokeWidth=\"2.5\" strokeDasharray=\"8 7\" />)}\n        </g>\n        {friends.map((f, i) => pal(f, friends.length === 1 ? 560 : i ? 592 : 474))}\n        <g id=\"tower\" style={{ pointerEvents: 'none' }}>{tower.map((w, i) => cube(w, 340, BASE - i * BH, i))}</g>\n        <g id=\"my-pile\" onClick={mine} style={{ cursor: 'pointer' }}>\n          <rect x=\"46\" y=\"214\" width=\"190\" height=\"200\" fill=\"transparent\" /><g style={{ pointerEvents: 'none' }}><ellipse cx=\"144\" cy=\"394\" rx=\"96\" ry=\"13\" fill=\"#000\" opacity=\"0.22\" />{cube('me', 96, 350, 'a')}{cube('me', 188, 350, 'b')}{left > 1 && cube('me', 140, 312, 'c')}{left > 3 && cube('me', 140, 274, 'd')}</g>\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "turns": [
+     "me",
+     "bear"
+    ],
+    "height": 4,
+    "think": 2200
+   },
+   "ask": "You first, then Bear. Take turns to build the tower!",
+   "goal": "The tower is finished and every block was put on in turn.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 2450
+    },
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 2450
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 9600
+    }
+   ],
+   "scene": {
+    "towerFromTheBottom": [],
+    "blocksStillToGo": 4,
+    "whoseTurn": "the child"
+   },
+   "proofScene": {
+    "towerFromTheBottom": [
+     "child",
+     "bear",
+     "child",
+     "bear"
+    ],
+    "blocksStillToGo": 0,
+    "whoseTurn": "the tower is finished"
+   },
+   "missScene": {
+    "towerFromTheBottom": [
+     "child",
+     "child",
+     "child",
+     "bear"
+    ],
+    "blocksStillToGo": 0,
+    "whoseTurn": "the tower is finished"
+   }
+  },
+  {
+   "params": {
+    "turns": [
+     "bear",
+     "me"
+    ],
+    "height": 5,
+    "think": 3000
+   },
+   "ask": "Bear goes first this time. Wait for your turn!",
+   "goal": "The tower is finished and Bear went first each time.",
+   "proof": [
+    {
+     "do": "wait",
+     "ms": 3250
+    },
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 3250
+    },
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 3250
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 6400
+    },
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 16000
+    }
+   ],
+   "scene": {
+    "towerFromTheBottom": [],
+    "blocksStillToGo": 5,
+    "whoseTurn": "bear, who is thinking"
+   },
+   "proofScene": {
+    "towerFromTheBottom": [
+     "bear",
+     "child",
+     "bear",
+     "child",
+     "bear"
+    ],
+    "blocksStillToGo": 0,
+    "whoseTurn": "the tower is finished"
+   },
+   "missScene": {
+    "towerFromTheBottom": [
+     "child",
+     "child",
+     "bear",
+     "child",
+     "child"
+    ],
+    "blocksStillToGo": 0,
+    "whoseTurn": "the tower is finished"
+   }
+  },
+  {
+   "params": {
+    "turns": [
+     "me",
+     "bear",
+     "bunny"
+    ],
+    "height": 6,
+    "think": 2400
+   },
+   "ask": "Bunny plays too. You, then Bear, then Bunny.",
+   "goal": "The tower is finished and all three took turns.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 2650
+    },
+    {
+     "do": "wait",
+     "ms": 2650
+    },
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 2650
+    },
+    {
+     "do": "wait",
+     "ms": 2650
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 15600
+    }
+   ],
+   "scene": {
+    "towerFromTheBottom": [],
+    "blocksStillToGo": 6,
+    "whoseTurn": "the child"
+   },
+   "proofScene": {
+    "towerFromTheBottom": [
+     "child",
+     "bear",
+     "bunny",
+     "child",
+     "bear",
+     "bunny"
+    ],
+    "blocksStillToGo": 0,
+    "whoseTurn": "the tower is finished"
+   },
+   "missScene": {
+    "towerFromTheBottom": [
+     "child",
+     "child",
+     "child",
+     "bear",
+     "bunny"
+    ],
+    "blocksStillToGo": 1,
+    "whoseTurn": "the child"
+   }
+  },
+  {
+   "params": {
+    "turns": [
+     "bunny",
+     "bear",
+     "me"
+    ],
+    "height": 6,
+    "think": 3000
+   },
+   "ask": "Bunny first, then Bear, then you. Can you wait?",
+   "goal": "The tower is finished and the child waited for both friends.",
+   "proof": [
+    {
+     "do": "wait",
+     "ms": 3250
+    },
+    {
+     "do": "wait",
+     "ms": 3250
+    },
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 3250
+    },
+    {
+     "do": "wait",
+     "ms": 3250
+    },
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 6400
+    },
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#my-pile"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 19200
+    }
+   ],
+   "scene": {
+    "towerFromTheBottom": [],
+    "blocksStillToGo": 6,
+    "whoseTurn": "bunny, who is thinking"
+   },
+   "proofScene": {
+    "towerFromTheBottom": [
+     "bunny",
+     "bear",
+     "child",
+     "bunny",
+     "bear",
+     "child"
+    ],
+    "blocksStillToGo": 0,
+    "whoseTurn": "the tower is finished"
+   },
+   "missScene": {
+    "towerFromTheBottom": [
+     "child",
+     "child",
+     "bunny",
+     "bear",
+     "child",
+     "child"
+    ],
+    "blocksStillToGo": 0,
+    "whoseTurn": "the tower is finished"
+   }
+  }
+ ]
+}

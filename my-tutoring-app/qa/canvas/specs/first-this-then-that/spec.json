@@ -1,0 +1,255 @@
+{
+  "id": "first-this-then-that",
+  "title": "First This, Then That",
+  "request": {
+    "topic": "Listening: two things in order",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Do two or three things in the order they are said."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "Every tap does the thing, asked for or not, and a second tap undoes it. Nothing says the order was wrong.",
+    "Problem 3 says the second thing first (before you), so the words decide, not the order they are heard in.",
+    "Problem 4 has three things."
+  ],
+  "problems": [
+    {
+      "params": {
+        "things": [
+          "curtain",
+          "lamp",
+          "cat",
+          "plant"
+        ],
+        "order": [
+          "lamp",
+          "cat"
+        ]
+      },
+      "ask": "First switch on the lamp, then feed the cat.",
+      "goal": "The lamp was switched on and then the cat was fed, and nothing else.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-lamp"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "click",
+          "target": "#thing-cat"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-cat"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "click",
+          "target": "#thing-lamp"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "radio",
+          "plant",
+          "curtain",
+          "lamp"
+        ],
+        "order": [
+          "curtain",
+          "radio"
+        ]
+      },
+      "ask": "First open the curtain, then play the radio.",
+      "goal": "The curtain was opened and then the radio was played.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-curtain"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "click",
+          "target": "#thing-radio"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-radio"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "click",
+          "target": "#thing-curtain"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "plant",
+          "cat",
+          "lamp",
+          "radio"
+        ],
+        "order": [
+          "plant",
+          "cat"
+        ]
+      },
+      "ask": "Before you feed the cat, water the plant.",
+      "goal": "The plant was watered and then the cat was fed.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-plant"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "click",
+          "target": "#thing-cat"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-cat"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "click",
+          "target": "#thing-plant"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "cat",
+          "curtain",
+          "radio",
+          "plant"
+        ],
+        "order": [
+          "curtain",
+          "plant",
+          "radio"
+        ]
+      },
+      "ask": "Open the curtain, then water the plant, then play the radio.",
+      "goal": "The three things were done in that order.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-curtain"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "click",
+          "target": "#thing-plant"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "click",
+          "target": "#thing-radio"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-curtain"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "click",
+          "target": "#thing-radio"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "click",
+          "target": "#thing-plant"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "order"
+    ],
+    "mechanism": "first and then give an order",
+    "summary": "Hear two or three things to do in a room and do them in that order, also when the order is said with before. Following directions, ready for kindergarten."
+  }
+}
