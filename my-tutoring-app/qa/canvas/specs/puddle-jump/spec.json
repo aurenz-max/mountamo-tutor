@@ -1,0 +1,243 @@
+{
+  "id": "puddle-jump",
+  "title": "Puddle Jump",
+  "request": {
+    "topic": "Hands: drag and let go",
+    "grade": "preschool (age 3)",
+    "objective": "Drag and let go on a place."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "Every puddle splashes, so a splash does not say which one was meant.",
+    "It climbs from two puddles, to three, to the big one only, then the little one.",
+    "Let go on the grass and Piglet just stands there."
+  ],
+  "problems": [
+    {
+      "params": {
+        "puddles": [
+          {
+            "x": 190,
+            "y": 330,
+            "size": "middle"
+          },
+          {
+            "x": 490,
+            "y": 352,
+            "size": "middle"
+          }
+        ]
+      },
+      "ask": "Splash! Jump in every puddle!",
+      "goal": "Piglet has jumped in both puddles.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piglet",
+          "to": "#puddle-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piglet",
+          "to": "#puddle-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piglet",
+          "to": "#puddle-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "puddles": [
+          {
+            "x": 120,
+            "y": 372,
+            "size": "middle"
+          },
+          {
+            "x": 340,
+            "y": 310,
+            "size": "middle"
+          },
+          {
+            "x": 560,
+            "y": 378,
+            "size": "middle"
+          }
+        ]
+      },
+      "ask": "More puddles! Jump in all of them!",
+      "goal": "Piglet has jumped in all three puddles.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piglet",
+          "to": "#puddle-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piglet",
+          "to": "#puddle-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piglet",
+          "to": "#puddle-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piglet",
+          "to": "#puddle-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#piglet",
+          "to": "#puddle-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "puddles": [
+          {
+            "x": 82,
+            "y": 330,
+            "size": "small"
+          },
+          {
+            "x": 312,
+            "y": 352,
+            "size": "big"
+          },
+          {
+            "x": 556,
+            "y": 330,
+            "size": "middle"
+          }
+        ],
+        "into": 1
+      },
+      "ask": "Jump in the biggest puddle!",
+      "goal": "Piglet is in the big puddle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piglet",
+          "to": "#puddle-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piglet",
+          "to": "#puddle-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "puddles": [
+          {
+            "x": 124,
+            "y": 342,
+            "size": "big"
+          },
+          {
+            "x": 382,
+            "y": 338,
+            "size": "small"
+          },
+          {
+            "x": 566,
+            "y": 360,
+            "size": "middle"
+          }
+        ],
+        "into": 1
+      },
+      "ask": "Now jump in the smallest puddle!",
+      "goal": "Piglet is in the smallest puddle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piglet",
+          "to": "#puddle-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piglet",
+          "to": "#puddle-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "drag, aim and let go",
+    "summary": "Jump a piglet into every puddle, then the biggest and the smallest one. Dragging and letting go, for age 3."
+  }
+}

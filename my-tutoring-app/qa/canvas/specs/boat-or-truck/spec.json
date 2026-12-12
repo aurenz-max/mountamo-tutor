@@ -1,0 +1,307 @@
+{
+  "id": "boat-or-truck",
+  "title": "Water, Road or Sky?",
+  "request": {
+    "topic": "Where things go",
+    "grade": "preschool (age 3)",
+    "objective": "Put each thing where it goes: water, road or sky."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "A toy stays wherever it is put, a car on the sea too, and can be moved again.",
+    "It climbs from two toys to three, and the last ones are met less often."
+  ],
+  "problems": [
+    {
+      "params": {
+        "toys": [
+          {
+            "pic": "🚗",
+            "name": "car",
+            "goes": "road"
+          },
+          {
+            "pic": "⛵",
+            "name": "boat",
+            "goes": "sea"
+          }
+        ]
+      },
+      "ask": "Where does each one go?",
+      "goal": "The car is on the road and the boat is on the sea.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "toys": [
+          {
+            "pic": "✈️",
+            "name": "plane",
+            "goes": "sky"
+          },
+          {
+            "pic": "🚒",
+            "name": "fire truck",
+            "goes": "road"
+          }
+        ]
+      },
+      "ask": "Now a plane and a fire truck!",
+      "goal": "The plane is in the sky and the fire truck on the road.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "toys": [
+          {
+            "pic": "🚌",
+            "name": "bus",
+            "goes": "road"
+          },
+          {
+            "pic": "🚁",
+            "name": "helicopter",
+            "goes": "sky"
+          },
+          {
+            "pic": "🚢",
+            "name": "ship",
+            "goes": "sea"
+          }
+        ]
+      },
+      "ask": "Three this time! Where does each one go?",
+      "goal": "The bus is on the road, the helicopter in the sky and the ship on the sea.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#toy-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#toy-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "toys": [
+          {
+            "pic": "🛶",
+            "name": "canoe",
+            "goes": "sea"
+          },
+          {
+            "pic": "🚜",
+            "name": "tractor",
+            "goes": "road"
+          },
+          {
+            "pic": "🪂",
+            "name": "parachute",
+            "goes": "sky"
+          }
+        ]
+      },
+      "ask": "Canoe, tractor, parachute! Where do they go?",
+      "goal": "The canoe is on the sea, the tractor on the road and the parachute in the sky.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#toy-2",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#toy-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#toy-2",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "boats go on water, cars on roads, planes in the sky",
+    "summary": "Put a boat, a car, a plane and more on the water, the road or in the sky. Where things go, for age 3."
+  }
+}
