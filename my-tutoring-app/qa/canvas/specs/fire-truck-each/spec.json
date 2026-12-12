@@ -1,0 +1,229 @@
+{
+  "id": "fire-truck-each",
+  "title": "Fire Truck to the Rescue",
+  "request": {
+    "topic": "Number: one for each",
+    "grade": "preschool (age 3)",
+    "objective": "Give each fire one truck."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, from a preschool hopper seed, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "There is always one truck too many, so using them all is not one each.",
+    "A fire takes a second truck, and any truck can drive off again."
+  ],
+  "problems": [
+    {
+      "params": {
+        "fires": 1
+      },
+      "ask": "One truck for the fire, please!",
+      "goal": "The fire has one truck.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#truck-0",
+          "to": "#fire-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#truck-0",
+          "to": "#fire-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#truck-1",
+          "to": "#fire-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "fires": 2
+      },
+      "ask": "One truck for each fire!",
+      "goal": "Each of the two fires has one truck.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#truck-0",
+          "to": "#fire-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#truck-1",
+          "to": "#fire-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#truck-0",
+          "to": "#fire-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#truck-1",
+          "to": "#fire-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "fires": 3
+      },
+      "ask": "Three fires! One truck for each.",
+      "goal": "Each of the three fires has one truck.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#truck-0",
+          "to": "#fire-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#truck-1",
+          "to": "#fire-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#truck-2",
+          "to": "#fire-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#truck-0",
+          "to": "#fire-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#truck-1",
+          "to": "#fire-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#truck-2",
+          "to": "#fire-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "fires": 3,
+        "has": [
+          1
+        ]
+      },
+      "ask": "One truck is there. Help the other fires!",
+      "goal": "Each of the three fires has one truck.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#truck-1",
+          "to": "#fire-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#truck-2",
+          "to": "#fire-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#truck-1",
+          "to": "#fire-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#truck-2",
+          "to": "#fire-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "each one gets one: none left out, none with two",
+    "summary": "Send one fire truck to each campfire, up to three, with one truck left over. One for each, for age 3."
+  }
+}

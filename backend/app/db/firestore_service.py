@@ -628,6 +628,29 @@ class FirestoreService:
             "updated_at": data.get("updated_at"),
         }
 
+    # ---- Play days: which preschool play days a child has opened and finished ----
+    # The frontend owns what a day id means (lumina/service/manifest/preschool-play).
+
+    def _play_days_doc(self, student_id: int):
+        """Get reference to students/{student_id}/play_progress/days"""
+        return self._student_doc(student_id).collection('play_progress').document('days')
+
+    async def get_play_days(self, student_id: int) -> Dict[str, Any]:
+        """{day_id: {started_on?, finished_on?}}, dates as the child's local YYYY-MM-DD."""
+        doc = self._play_days_doc(student_id).get()
+        return ((doc.to_dict() or {}) if doc.exists else {}).get("days") or {}
+
+    async def record_play_day(self, student_id: int, day_id: str, event: str, date: str) -> None:
+        """Merge one date onto the day, so saves from two devices compose."""
+        self._play_days_doc(student_id).set(
+            {
+                "student_id": student_id,
+                "days": {day_id: {f"{event}_on": date}},
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+            },
+            merge=True,
+        )
+
     async def list_component_mastery(self, student_id: int) -> List[Dict[str, Any]]:
         """Every kind's tallies for one student: [{kind, components: {id: {attempts, correct, last_at}}}]."""
         out = []
