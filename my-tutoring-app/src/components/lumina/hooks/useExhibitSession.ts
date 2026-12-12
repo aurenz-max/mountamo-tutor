@@ -5,12 +5,15 @@ import {
   buildCompleteExhibitFromManifestStreaming,
   type ManifestProgressCallback,
 } from '../service/geminiClient-api';
-import { GameState, type ExhibitData, type IntroBriefingData } from '../types';
+import { GameState, type ExhibitData, type ExhibitManifest, type IntroBriefingData } from '../types';
 import type { GradeLevel } from '../components/GradeLevelSelector';
 import { fetchGenerationContext, fetchStudentPersona } from '../service/studentContext/fetchGenerationContext';
 import type { StudentGenerationContext } from '../service/studentContext/types';
 import type { EvidenceSpec } from '../service/agent-kit/evidence';
 import { buildPulseCheckManifest, buildPulseBrief } from '../service/manifest/pulse-check-manifest';
+import { buildPlayDayManifest, buildPlayDayBrief } from '../service/manifest/preschool-play/play-day-manifest';
+import { getPlayDay } from '../service/manifest/preschool-play/playDays';
+import { markPlayDayStarted } from '../service/manifest/preschool-play/playDayProgress';
 import { exhibitFromPackage, type LessonPackage } from '../service/qa/lessonBench/lessonPackage';
 import { setActiveLessonPackage } from '../service/qa/lessonBench/lessonBenchSession';
 
@@ -62,8 +65,12 @@ export interface GenerateOptions {
    * (brief → manifest → build). 'pulse' is the daily measurement beat: NO
    * narrative brief, NO manifest LLM — a code-built knowledge-check over the
    * preBuiltObjectives, launched fast. Measurement, not instruction.
+   * 'play' is a preschool play day (`playDayId`): three hand-picked canvases,
+   * built in code the same way, with no model call for the brief or manifest.
    */
-  sessionShape?: 'lesson' | 'pulse';
+  sessionShape?: 'lesson' | 'pulse' | 'play';
+  /** The play day to launch, with sessionShape 'play' (`preschool-play/playDays.ts`). */
+  playDayId?: string;
   /**
    * Mid-session continuity for the curator brief: one sentence describing
    * what the student finished MOMENTS AGO in this same session ("a Social
@@ -106,6 +113,28 @@ export interface ExhibitSession {
  * is injected into manifest generation. Personalization is strictly
  * fail-soft: any error or timeout falls back to the unpersonalized pipeline.
  */
+/** One status row per manifest item, all building: the code-built shapes have nothing to stream before the build. */
+const buildingStatuses = (layout: ExhibitManifest['layout']): ComponentStatus[] => (layout ?? []).map((item, index, all) => ({
+  id: item.instanceId,
+  name: item.componentId,
+  status: 'building' as const,
+  index: index + 1,
+  total: all.length,
+  title: item.title,
+  intent: item.intent,
+}));
+
+/** Canvases a grown-up voted to hold until they are fixed. None on any failure: a play day still runs. */
+async function fetchHeldCanvases(): Promise<string[]> {
+  try {
+    const res = await fetch('/api/lumina/canvas/vote', { signal: AbortSignal.timeout(4000) });
+    const body = res.ok ? await res.json() as { held?: unknown } : null;
+    return Array.isArray(body?.held) ? body.held.filter((id): id is string => typeof id === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
 export function useExhibitSession(studentId?: string): ExhibitSession {
   const [phase, setPhase] = useState<GameState>(GameState.IDLE);
   const [brief, setBrief] = useState<IntroBriefingData | null>(null);
@@ -158,16 +187,7 @@ export function useExhibitSession(studentId?: string): ExhibitSession {
         setBrief(pulseBrief);
         const manifest = buildPulseCheckManifest(topic, gradeLevel, preBuiltObjectives);
 
-        const pulseStatuses: ComponentStatus[] = (manifest.layout || []).map((item, index) => ({
-          id: item.instanceId,
-          name: item.componentId,
-          status: 'building' as const,
-          index: index + 1,
-          total: manifest.layout?.length || 1,
-          title: item.title,
-          intent: item.intent,
-        }));
-        setComponentStatuses(pulseStatuses);
+        setComponentStatuses(buildingStatuses(manifest.layout));
 
         const data = await buildCompleteExhibitFromManifestStreaming(
           manifest,
@@ -180,6 +200,35 @@ export function useExhibitSession(studentId?: string): ExhibitSession {
             },
           }
         );
+        setExhibit(data);
+        setPhase(GameState.PLAYING);
+      } catch (error) {
+        console.error(error);
+        setPhase(GameState.ERROR);
+      }
+      return;
+    }
+
+    // PLAY SHAPE: a preschool play day. The canvases are already authored and
+    // checked, so the build only loads them.
+    const playDay = options.sessionShape === 'play' ? getPlayDay(options.playDayId) : undefined;
+    if (options.sessionShape === 'play') {
+      try {
+        if (!playDay) throw new Error(`unknown play day "${options.playDayId}"`);
+        setMessage(`🧸 Getting ${playDay.title} ready…`);
+        const held = await fetchHeldCanvases();
+        const playBrief = buildPlayDayBrief(playDay, held);
+        setBrief(playBrief);
+        const manifest = buildPlayDayManifest(playDay, { studentId, held });
+        setComponentStatuses(buildingStatuses(manifest.layout));
+        const data = await buildCompleteExhibitFromManifestStreaming(manifest, playBrief, {
+          onComponentComplete: (event) => {
+            setComponentStatuses(prev => prev.map(c =>
+              c.id === event.instanceId ? { ...c, status: 'completed' as const } : c
+            ));
+          },
+        });
+        if (studentId) markPlayDayStarted(studentId, playDay.id);
         setExhibit(data);
         setPhase(GameState.PLAYING);
       } catch (error) {
