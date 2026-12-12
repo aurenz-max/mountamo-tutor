@@ -12,7 +12,7 @@ function Display({ params, lumina }) {
 
   useEffect(() => { setN(v => v + 1); lumina.goal(at >= 0 && at === Number(params.alone)); lumina.scene({ placesFromTheLeft: groups.map(who), ballIs: at < 0 ? 'on the path' : `with ${who(groups[at])}` }); }, [dnd.at]);
 
-  const p = dnd.pos('ball', at < 0 ? { x: 340, y: 398 } : { x: X[at], y: 316 }), it = dnd.item('ball'), held = dnd.held === 'ball';
+  const p = dnd.pos('ball', at < 0 ? { x: 600, y: 402 } : { x: X[at], y: 316 }), it = dnd.item('ball'), held = dnd.held === 'ball';
 
   return (
     <Panel>

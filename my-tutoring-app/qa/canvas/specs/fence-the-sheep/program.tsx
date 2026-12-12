@@ -24,7 +24,7 @@ function Display({ params, lumina }) {
 
   return (
     <Panel>
-      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...draw.svg} style={{ ...draw.svg.style, width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
+      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...draw.svg} id="field" style={{ ...draw.svg.style, width: '100%', height: 'auto', display: 'block', userSelect: 'none', cursor: 'pointer' }}>
         <rect width={W} height={H} fill="#0f172a" /><rect id="field" width={W} height={H} rx="14" fill={params.field || '#93cf70'} />
         <g style={{ pointerEvents: 'none' }}>
           {[[40, 50, 70], [250, 30, 90], [520, 60, 80], [110, 400, 90], [420, 410, 110], [640, 330, 60], [30, 230, 50]].map(([x, y, r]) => <ellipse key={x + ',' + y} cx={x} cy={y} rx={r} ry={r * 0.36} fill="#fff" opacity="0.1" />)}
