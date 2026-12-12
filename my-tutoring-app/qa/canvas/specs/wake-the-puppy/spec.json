@@ -1,0 +1,193 @@
+{
+  "id": "wake-the-puppy",
+  "title": "Wake the Puppy",
+  "request": {
+    "topic": "Listening: tap the one named",
+    "grade": "preschool (age 3)",
+    "objective": "Find the one that is named and tap it."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "Anything tapped does something: an animal wakes, a toy hops. Nothing says which was meant.",
+    "It climbs from a puppy among toys, to a puppy among animals, to puppies told apart by their cushion."
+  ],
+  "problems": [
+    {
+      "params": {
+        "on": [
+          {
+            "kind": "ball",
+            "cushion": "red"
+          },
+          {
+            "kind": "puppy",
+            "cushion": "blue"
+          },
+          {
+            "kind": "shoe",
+            "cushion": "yellow"
+          }
+        ],
+        "wake": 1
+      },
+      "ask": "Shh! Wake the puppy!",
+      "goal": "The puppy is awake.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#on-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#on-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "on": [
+          {
+            "kind": "bunny",
+            "cushion": "green"
+          },
+          {
+            "kind": "puppy",
+            "cushion": "yellow"
+          },
+          {
+            "kind": "kitty",
+            "cushion": "blue"
+          }
+        ],
+        "wake": 1
+      },
+      "ask": "Who is the puppy? Wake the puppy!",
+      "goal": "The puppy in the middle is awake.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#on-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#on-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "on": [
+          {
+            "kind": "puppy",
+            "cushion": "red"
+          },
+          {
+            "kind": "kitty",
+            "cushion": "blue"
+          },
+          {
+            "kind": "bunny",
+            "cushion": "green"
+          }
+        ],
+        "wake": 1
+      },
+      "ask": "Now wake the kitty!",
+      "goal": "The kitty is awake.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#on-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#on-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "on": [
+          {
+            "kind": "puppy",
+            "cushion": "yellow"
+          },
+          {
+            "kind": "puppy",
+            "cushion": "red"
+          },
+          {
+            "kind": "puppy",
+            "cushion": "blue"
+          }
+        ],
+        "wake": 1
+      },
+      "ask": "Wake the puppy on the red cushion!",
+      "goal": "The puppy on the red cushion is awake.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#on-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#on-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a name tells which one",
+    "summary": "Tap to wake the puppy, the kitty, or the puppy on the red cushion. Listening and first taps, for age 3."
+  }
+}

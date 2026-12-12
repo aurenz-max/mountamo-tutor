@@ -34,6 +34,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "draw-the-shape": { title: "Draw the Shape", subject: "MATHEMATICS", strand: "Hands and lines", tier: "ready-for-k",
     skill: "Copy a cross, a square, a triangle and a house by drawing straight lines from dot to dot. Drawing shapes before letters, ready for kindergarten." },
   // Listening and doing
+  "wake-the-puppy": { title: "Wake the Puppy", subject: "LANGUAGE_ARTS", strand: "Listening and doing", tier: "age-3",
+    skill: "Tap to wake the puppy, the kitty, or the puppy on the red cushion. Listening and first taps, for age 3." },
   "octopus-hide": { title: "Octopus Hides", subject: "LANGUAGE_ARTS", strand: "Listening and doing", tier: "age-3",
     skill: "Hide an octopus in a chest, on a rock or under it, where the words say. In, on and under, for age 3." },
   "where-is-kitty": { title: "Where Is Kitty?", subject: "LANGUAGE_ARTS", strand: "Listening and doing", tier: "age-3",
@@ -93,6 +95,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "name-tag": { title: "Name on the Gate", subject: "LANGUAGE_ARTS", strand: "Letters", tier: "ready-for-k",
     skill: "Build the names Sam, Noah, Deb and Holly from letter blocks, first under each letter, then from a name beside the gate. Letters of a name in order, ready for kindergarten." },
   // Number
+  "all-gone": { title: "All Gone!", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
+    skill: "Find the tree with no birds, with one bird, and the pond with no ducks. None and one, for age 4." },
   "fuel-the-rocket": { title: "Fuel the Rocket", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
     skill: "Count two, four or five fuel balls into a rocket, also when some are in already. Counting out, for age 4." },
   "more-fish": { title: "More Fish", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
@@ -128,6 +132,10 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "fill-five-seats": { title: "Five Seats", subject: "MATHEMATICS", strand: "Number", tier: "ready-for-k",
     skill: "Look at the empty seats on a five-seat bus and pick the group that fills it. How many more make five, ready for kindergarten." },
   // Size, shape and pattern
+  "picture-puzzle": { title: "Picture Puzzle", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "age-4",
+    skill: "Put a duck, a truck, a cat and a house together from two, three and four pieces. First jigsaws, for age 4." },
+  "shadow-match": { title: "Whose Shadow?", subject: "SCIENCE", strand: "Size, shape and pattern", tier: "age-3",
+    skill: "Take a banana, a giraffe, a bicycle and a horse to the shadow with the same outline. Looking closely, for age 3." },
   "build-a-rocket": { title: "Build a Rocket", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "age-3",
     skill: "Finish a rocket with the circle, triangle or rectangle that fits the hole, whatever its colour. Matching shapes, for age 3." },
   "ladder-up": { title: "Ladder Up", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "age-4",
@@ -153,6 +161,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "shape-hunt": { title: "Cookie Shapes", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "ready-for-k",
     skill: "Put icing on every triangle, circle or square cookie, also the turned, small and thin ones. Shape names, ready for kindergarten." },
   // Sorting and the world
+  "oops-move-it": { title: "Oops, Move It!", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-3",
+    skill: "Put the fish back in the pond, the bird in the nest and the teddy in bed. Fixing what is silly, for age 3." },
   "crane-pull": { title: "Crane Pull", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-4",
     skill: "See three loads hang from springs on a crane and find the heaviest or the lightest, even when the boxes look alike. Heavy and light, for age 4." },
   "front-or-back": { title: "Front or Back?", subject: "MATHEMATICS", strand: "Sorting and the world", tier: "age-4",
@@ -193,6 +203,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "ask-a-grown-up": { title: "Get a Grown-Up", subject: "SOCIAL_STUDIES", strand: "Feelings and friends", tier: "ready-for-k",
     skill: "Find the hot, sharp and not-for-children things in a kitchen, a bathroom, a garage and a camp. When to get a grown-up, ready for kindergarten." },
   // Memory and attention
+  "bunny-maze": { title: "Bunny Maze", subject: "MATHEMATICS", strand: "Memory and attention", tier: "age-4",
+    skill: "Lead a bunny through hedges to a carrot, past ways that end and round a sleeping fox. Planning a path, for age 4." },
   "where-did-it-go": { title: "Where Did It Go?", subject: "LANGUAGE_ARTS", strand: "Memory and attention", tier: "age-3",
     skill: "Watch a small animal walk into one of three houses, then remember which door it is behind. First memory game for a three-year-old." },
   "memory-pairs": { title: "Memory Pairs", subject: "LANGUAGE_ARTS", strand: "Memory and attention", tier: "age-4",
