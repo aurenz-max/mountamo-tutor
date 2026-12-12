@@ -434,12 +434,242 @@ function Buddy({ id, kind, x, y, size, mood, act, actKey, talking, color, onClic
   );
 }
 
-window.LuminaDisplay = { svgPoint, Handle, Panel, Row, Stack, Text, Slider, Choice, Button, Readout, Plane, NumberLine, Bars, Table, Formula, PALETTE, useVoice, useHeard, heardWord, playNote, playDrum, playSound, useBeat, steadyTaps, Buddy };
+// ---------------------------------------------------------------------------------------------------------------
+// Drag and drop for young hands (12-12). Items go into zones; a drop lands in the zone it is over or the nearest one
+// within reach, so a three-year-old's near miss still lands. A tap on an item picks it up and a tap on a zone puts it
+// there, for a child who cannot hold a drag. Positions are in the svg's viewBox units.
+// ---------------------------------------------------------------------------------------------------------------
+/**
+ * useDragDrop({ svgRef, zones: { id: { x, y, w, h } }, reach, start, onDrop(item, zone, point) }) gives
+ * { at: { item: zone|null }, held, hover, item(id) -> props for the item's <g> (id, pointer and tap handlers),
+ *   zone(id) -> props for a zone's shape (id, tap handler), svg -> props for the <svg>, pos(id, home) -> where to draw it,
+ *   inZone(zone) -> items there in the order they came, move(item, zone|null) }.
+ */
+function useDragDrop(opts) {
+  const zones = (opts && opts.zones) || {}, reach = (opts && opts.reach) == null ? 40 : opts.reach, svgRef = opts && opts.svgRef;
+  const [at, setAt] = React.useState(() => Object.assign({}, (opts && opts.start) || {}));
+  const [order, setOrder] = React.useState([]);
+  const [drag, setDrag] = React.useState(null);
+  const [picked, setPicked] = React.useState(null);
+  const zoneAt = (p) => {
+    let best = null, bestD = Infinity;
+    for (const id of Object.keys(zones)) {
+      const z = zones[id];
+      const dx = Math.max(z.x - p.x, 0, p.x - (z.x + z.w)), dy = Math.max(z.y - p.y, 0, p.y - (z.y + z.h)), d = Math.hypot(dx, dy);
+      if (d <= reach && d < bestD) { best = id; bestD = d; }
+    }
+    return best;
+  };
+  const move = (item, zone) => {
+    setAt((a) => Object.assign({}, a, { [item]: zone || null }));
+    setOrder((o) => o.filter((x) => x !== item).concat(zone ? [item] : []));
+    setPicked(null);
+  };
+  const point = (e) => svgPoint(svgRef.current, e);
+  const item = (id) => ({
+    id,
+    style: { cursor: 'grab', touchAction: 'none' },
+    onPointerDown: (e) => {
+      if (drag) return;
+      e.preventDefault(); e.stopPropagation();
+      if (svgRef.current) svgRef.current.setPointerCapture(e.pointerId);
+      const p = point(e);
+      setDrag({ id, finger: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y });
+    },
+  });
+  const zone = (id) => ({ id, onClick: (e) => { if (!picked) return; const p = point(e); move(picked, id); if (opts && opts.onDrop) opts.onDrop(picked, id, p); } });
+  const svg = {
+    onPointerMove: (e) => { if (!drag || e.pointerId !== drag.finger) return; const p = point(e); setDrag((d) => (d ? Object.assign({}, d, { x: p.x, y: p.y }) : null)); },
+    onPointerUp: (e) => {
+      if (!drag || e.pointerId !== drag.finger) return;
+      const p = point(e), d = drag;
+      setDrag(null);
+      if (Math.abs(p.x - d.x0) + Math.abs(p.y - d.y0) < 12) {
+        // A tap. With something already picked up, a tap on a thing that sits in a zone is a tap on that zone: the
+        // child is aiming at the plate, not at what is on it.
+        if (picked && picked !== d.id && at[d.id]) { const z = at[d.id]; move(picked, z); if (opts && opts.onDrop) opts.onDrop(picked, z, p); return; }
+        setPicked((k) => (k === d.id ? null : d.id));
+        return;
+      }
+      const z = zoneAt(p);
+      move(d.id, z);
+      if (opts && opts.onDrop) opts.onDrop(d.id, z, p);
+    },
+    onPointerCancel: () => setDrag(null),
+  };
+  const pos = (id, home) => (drag && drag.id === id ? { x: drag.x, y: drag.y } : home);
+  const inZone = (z) => order.filter((x) => at[x] === z);
+  return { at, held: drag ? drag.id : picked, picked, dragging: !!drag, hover: drag ? zoneAt(drag) : null, item, zone, svg, pos, inZone, move };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Drawing with a finger, and what was drawn (12-12). useDraw keeps the strokes; shapeOf names one stroke the way a
+// preschool teacher would: a dot, a line (down, across or slanted), a circle, a square, a triangle, a zigzag, a loop or
+// a scribble. crossOf finds a down line and an across line that cross. Coordinates are the svg's viewBox units.
+// ---------------------------------------------------------------------------------------------------------------
+/** useDraw({ svgRef, max }) gives { strokes: [[{x, y}]], drawing, svg -> props for the <svg>, path(stroke) -> an svg path d, clear(), undo() }. */
+function useDraw(opts) {
+  const svgRef = opts && opts.svgRef, max = (opts && opts.max) || 12;
+  const [strokes, setStrokes] = React.useState([]);
+  const [finger, setFinger] = React.useState(null);
+  const point = (e) => svgPoint(svgRef.current, e);
+  const svg = {
+    onPointerDown: (e) => {
+      if (finger !== null) return;
+      e.preventDefault();
+      if (svgRef.current) svgRef.current.setPointerCapture(e.pointerId);
+      const p = point(e);
+      setFinger(e.pointerId);
+      setStrokes((s) => s.slice(-(max - 1)).concat([[{ x: p.x, y: p.y }]]));
+    },
+    onPointerMove: (e) => {
+      if (e.pointerId !== finger) return;
+      const p = point(e);
+      setStrokes((s) => {
+        const last = s[s.length - 1], q = last[last.length - 1];
+        if (Math.hypot(p.x - q.x, p.y - q.y) < 3) return s;
+        return s.slice(0, -1).concat([last.concat([{ x: p.x, y: p.y }])]);
+      });
+    },
+    onPointerUp: (e) => { if (e.pointerId === finger) setFinger(null); },
+    onPointerCancel: () => setFinger(null),
+    style: { touchAction: 'none', cursor: 'crosshair' },
+  };
+  const path = (st) => st.map((p, i) => (i ? 'L ' : 'M ') + p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' ') + (st.length === 1 ? ' l 0.1 0' : '');
+  return { strokes, drawing: finger !== null, svg, path, clear: () => setStrokes([]), undo: () => setStrokes((s) => s.slice(0, -1)) };
+}
+
+function lxResample(st, step) {
+  const out = [st[0]];
+  let prev = st[0], acc = 0;
+  for (let i = 1; i < st.length; i++) {
+    let p = st[i], d = Math.hypot(p.x - prev.x, p.y - prev.y);
+    while (acc + d >= step && d > 0) {
+      const t = (step - acc) / d, q = { x: prev.x + (p.x - prev.x) * t, y: prev.y + (p.y - prev.y) * t };
+      out.push(q); prev = q; d = Math.hypot(p.x - prev.x, p.y - prev.y); acc = 0;
+    }
+    acc += d; prev = p;
+  }
+  if (out.length < 2 || Math.hypot(out[out.length - 1].x - st[st.length - 1].x, out[out.length - 1].y - st[st.length - 1].y) > step / 3) out.push(st[st.length - 1]);
+  return out;
+}
+
+/**
+ * What one stroke is: { kind: 'dot'|'line'|'circle'|'square'|'triangle'|'zigzag'|'loop'|'scribble', dir ('down'|'across'|'slant'
+ * for a line), closed, corners, box: { x, y, w, h }, center: { x, y }, length, from, to }.
+ */
+function shapeOf(st) {
+  const pts = st || [];
+  const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
+  const box = pts.length ? { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) } : { x: 0, y: 0, w: 0, h: 0 };
+  const center = { x: box.x + box.w / 2, y: box.y + box.h / 2 };
+  let length = 0;
+  for (let i = 1; i < pts.length; i++) length += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+  const base = { box, center, length, from: pts[0] || null, to: pts[pts.length - 1] || null, closed: false, corners: 0 };
+  if (pts.length < 2 || length < 16) return Object.assign(base, { kind: 'dot' });
+  const size = Math.max(box.w, box.h), r = lxResample(pts, Math.max(4, length / 64));
+  const a = r[0], b = r[r.length - 1], gap = Math.hypot(b.x - a.x, b.y - a.y);
+  const closed = gap <= Math.max(24, 0.22 * size) && length > 2.2 * size;
+  // Corners: where the heading turns sharply over a short window. A closed stroke is read round its join, so the
+  // corner where it starts counts like any other.
+  const ring = closed ? r.slice(0, -1) : r, n = ring.length, win = Math.max(2, Math.round(n / 16)), turns = [];
+  const at = (i) => ring[closed ? ((i % n) + n) % n : i];
+  for (let i = closed ? 0 : win; i < (closed ? n : n - win); i++) {
+    const p0 = at(i - win), p1 = at(i), p2 = at(i + win);
+    const h1 = Math.atan2(p1.y - p0.y, p1.x - p0.x), h2 = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+    let t = Math.abs(h2 - h1); if (t > Math.PI) t = 2 * Math.PI - t;
+    turns.push(t);
+  }
+  let corners = 0;
+  const sharp = turns.map((t) => t >= 0.95);
+  if (closed && sharp.every(Boolean)) corners = 0;
+  else {
+    // Count runs of sharp turns; on a closed stroke a run may wrap from the end to the start.
+    for (let i = 0; i < sharp.length; i++) if (sharp[i] && !sharp[i - 1 < 0 ? (closed ? sharp.length - 1 : -1) : i - 1]) corners += 1;
+  }
+  // A line: every point near the chord from start to end, however much the finger wobbled along it.
+  const dev = gap > 0 ? Math.max(...r.map((p) => Math.abs((b.x - a.x) * (a.y - p.y) - (a.x - p.x) * (b.y - a.y)) / gap)) : Infinity;
+  if (gap >= 0.8 * size && dev <= Math.max(10, 0.12 * gap)) {
+    const dx = Math.abs(b.x - a.x), dy = Math.abs(b.y - a.y);
+    return Object.assign(base, { kind: 'line', dir: dy > 2 * dx ? 'down' : dx > 2 * dy ? 'across' : 'slant', corners: 0 });
+  }
+  if (closed) {
+    // A closing join reads as a corner when the stroke starts mid-side; count corners away from the join only.
+    const rad = r.map((p) => Math.hypot(p.x - center.x, p.y - center.y)), mean = rad.reduce((s, v) => s + v, 0) / rad.length;
+    const spread = Math.sqrt(rad.reduce((s, v) => s + (v - mean) * (v - mean), 0) / rad.length) / (mean || 1);
+    const sides = Math.min(corners, 4);
+    if (corners >= 3 && corners <= 5 && spread > 0.06) return Object.assign(base, { kind: corners === 3 ? 'triangle' : 'square', closed, corners });
+    if (spread < 0.2 && corners <= 2) return Object.assign(base, { kind: 'circle', closed, corners });
+    if (sides >= 3) return Object.assign(base, { kind: corners === 3 ? 'triangle' : 'square', closed, corners });
+    return Object.assign(base, { kind: corners > 6 ? 'scribble' : 'loop', closed, corners });
+  }
+  if (corners >= 3 && length < 4 * (box.w + box.h)) return Object.assign(base, { kind: 'zigzag', corners });
+  return Object.assign(base, { kind: corners > 6 ? 'scribble' : 'loop', closed: false, corners });
+}
+
+/** Whether two strokes make a cross: one down line and one across line whose middles cross. Returns the crossing point or null. */
+function crossOf(s1, s2) {
+  const a = shapeOf(s1), b = shapeOf(s2);
+  const down = a.kind === 'line' && a.dir === 'down' ? a : b.kind === 'line' && b.dir === 'down' ? b : null;
+  const across = down === a ? b : a;
+  if (!down || across.kind !== 'line' || across.dir !== 'across') return null;
+  const x = down.center.x, y = across.center.y;
+  const inX = x > across.box.x + across.box.w * 0.15 && x < across.box.x + across.box.w * 0.85;
+  const inY = y > down.box.y + down.box.h * 0.15 && y < down.box.y + down.box.h * 0.85;
+  return inX && inY ? { x, y } : null;
+}
+
+/** Whether a point is inside a closed stroke (even-odd rule). */
+function encloses(st, p) {
+  let inside = false;
+  for (let i = 0, j = st.length - 1; i < st.length; j = i++) {
+    const a = st[i], b = st[j];
+    if ((a.y > p.y) !== (b.y > p.y) && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) inside = !inside;
+  }
+  return inside;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Stacking (12-12): blocks that stand or fall like real ones. settleStack works out where each block ends up when they
+// are let go in order at the x the child chose: it lands on what is under it, and it falls off when its middle is not
+// over what holds it, or when what holds it is a ball or a cone. Pure: call it on every render from the drops.
+// ---------------------------------------------------------------------------------------------------------------
+/**
+ * settleStack(drops, ground) with drops [{ id, x (middle), w, h, shape: 'box'|'ball'|'cone' }] in the order let go, and
+ * ground the y of the floor. Returns [{ id, x, y (bottom), w, h, shape, fell, on (id or null) }] in the same order, and
+ * .height (how high the standing stack reaches, in units above the ground) on the array.
+ */
+function settleStack(drops, ground) {
+  const out = [];
+  for (const d of drops || []) {
+    const left = d.x - d.w / 2, right = d.x + d.w / 2;
+    const under = out.filter((b) => !b.fell && b.x - b.w / 2 < right - 2 && b.x + b.w / 2 > left + 2);
+    let top = ground, holders = [];
+    for (const b of under) { const t = b.y - b.h; if (t < top - 0.5) { top = t; holders = [b]; } else if (Math.abs(t - top) <= 0.5) holders.push(b); }
+    let fell = false;
+    if (holders.length) {
+      const lo = Math.min(...holders.map((b) => b.x - b.w / 2)), hi = Math.max(...holders.map((b) => b.x + b.w / 2));
+      fell = holders.some((b) => b.shape === 'ball' || b.shape === 'cone') || d.x < lo || d.x > hi;
+    }
+    if (fell) {
+      const side = holders.length && d.x < (Math.min(...holders.map((b) => b.x - b.w / 2)) + Math.max(...holders.map((b) => b.x + b.w / 2))) / 2 ? -1 : 1;
+      const hx = holders.length ? (side < 0 ? Math.min(...holders.map((b) => b.x - b.w / 2)) - d.h / 2 - 6 : Math.max(...holders.map((b) => b.x + b.w / 2)) + d.h / 2 + 6) : d.x;
+      out.push({ id: d.id, x: hx, y: ground, w: d.w, h: d.h, shape: d.shape || 'box', fell: true, on: null, side });
+    } else {
+      out.push({ id: d.id, x: d.x, y: top, w: d.w, h: d.h, shape: d.shape || 'box', fell: false, on: holders.length ? holders[0].id : null });
+    }
+  }
+  out.height = out.filter((b) => !b.fell).reduce((m, b) => Math.max(m, ground - (b.y - b.h)), 0);
+  return out;
+}
+
+window.LuminaDisplay = { svgPoint, Handle, Panel, Row, Stack, Text, Slider, Choice, Button, Readout, Plane, NumberLine, Bars, Table, Formula, PALETTE, useVoice, useHeard, heardWord, playNote, playDrum, playSound, useBeat, steadyTaps, Buddy, useDragDrop, useDraw, shapeOf, crossOf, encloses, settleStack };
 `;
 
 /** The names a display may use without declaring them, in the order the page destructures them. */
 export const SDK_NAMES = ['svgPoint', 'Handle', 'Panel', 'Row', 'Stack', 'Text', 'Slider', 'Choice', 'Button', 'Readout', 'Plane', 'NumberLine', 'Bars', 'Table', 'Formula', 'PALETTE',
-  'useVoice', 'useHeard', 'heardWord', 'playNote', 'playDrum', 'playSound', 'useBeat', 'steadyTaps', 'Buddy'];
+  'useVoice', 'useHeard', 'heardWord', 'playNote', 'playDrum', 'playSound', 'useBeat', 'steadyTaps', 'Buddy',
+  'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack'];
 
 /** What the authoring agent is told about the kit: one line per component. */
 export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame every display starts with.
@@ -460,4 +690,8 @@ export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame e
 - playNote(note, { voice: 'bell'|'xylophone'|'pipe'|'bird', len, loud }): note is 'C4'..'G5', 'low'|'middle'|'high', or hertz. playDrum('big'|'little'|'clap'|'shaker'|'tap', { loud }). playSound('pop'|'boing'|'chime'|'whoosh'|'splash'|'munch'|'snore'). Call them from a tap or an effect; never write your own AudioContext.
 - useBeat(bpm, on, { sound, beats }): a steady beat while on: { count, period, offset(at?) }; with sound, each beat plays that drum; with beats, it stops after that many. steadyTaps(tapTimes, period, tol): how many of the last taps (performance.now() times) keep that beat, each gap within tol (0.3) of the period.
 - useVoice({ soft, loud }): the child's voice, for a canvas worked by speaking up or speaking softly: { level 0-1, band 'quiet'|'soft'|'loud', ms (time in this band now), softMs, loudMs, reset }. The lesson shows the child it is listening while the hook is mounted. Count time in a band (ms, softMs, loudMs), never a single frame.
-- useHeard((text, done) => ...): what the child said, lower case, while the hook is mounted; done is false while they are still talking. heardWord(text, ['red', 'blue']) is the first of those words said (a plural counts), or null. Every word the child can say also has a picture to tap, so a child who does not talk can still do the task.`;
+- useHeard((text, done) => ...): what the child said, lower case, while the hook is mounted; done is false while they are still talking. heardWord(text, ['red', 'blue']) is the first of those words said (a plural counts), or null. Every word the child can say also has a picture to tap, so a child who does not talk can still do the task.
+- useDragDrop({ svgRef, zones: { id: { x, y, w, h } }, reach: 40 }): things the child puts into places, for young hands. A drop lands in the zone under it or the nearest within reach; a tap on a thing picks it up and a tap on a zone puts it there. Returns { at: { item: zone|null }, held, hover, item(id), zone(id), svg, pos(id, home), inZone(zone), move }: spread {...dnd.svg} on the <svg ref={svgRef}>, {...dnd.item('apple')} on each thing's <g> (drawn at dnd.pos('apple', home)), {...dnd.zone('basket')} on each zone's shape. Draw a held or picked thing a little bigger; never colour a zone by whether the thing belongs there.
+- useDraw({ svgRef }): finger drawing: { strokes, drawing, svg, path(stroke), clear, undo }; spread {...draw.svg} on the <svg ref={svgRef}> and draw each stroke as <path d={draw.path(s)} />. shapeOf(stroke) names it: { kind: 'dot'|'line'|'circle'|'square'|'triangle'|'zigzag'|'loop'|'scribble', dir: 'down'|'across'|'slant' (a line), closed, corners, box, center, from, to }. crossOf(s1, s2) is the crossing point of a down line and an across line, or null. encloses(stroke, {x, y}) tells whether a closed stroke goes round a point. Judge what was drawn with these in lumina.goal; never redraw the child's line as a perfect shape.
+- useDragDrop also takes onDrop(item, zone, point): the point where it was let go, for a thing placed anywhere along a line or on a floor.
+- settleStack(drops, groundY): blocks that stand or fall like real ones. drops is [{ id, x (middle), w, h, shape: 'box'|'ball'|'cone' }] in the order the child let them go; it returns where each ends up ({ id, x, y (bottom), w, h, shape, fell, on }) and .height, how high the standing stack reaches. A block lands on what is under it and falls off when its middle is not over what holds it, or when it is put on a ball or a cone. Draw a fallen block lying on its side on the floor.`;

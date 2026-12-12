@@ -1,0 +1,635 @@
+{
+ "id": "chalk-shapes",
+ "title": "Chalk Shapes",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "pre-writing strokes: lines, circle, cross, square",
+  "summary": "Draw with a finger on a chalkboard: rain falling down, a road across, a round ball, a ribbon that crosses, a square window. The pre-writing strokes for a four-year-old."
+ },
+ "request": {
+  "topic": "Pre-writing strokes: lines, circle, cross, square",
+  "grade": "preschool (age 4)",
+  "objective": "Draw a line down, a line across, a circle, a cross and a square with one finger."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Chalk shapes (preschool, age 4): the pre-writing strokes in the order children learn them. A chalkboard picture\n  // needs one thing drawn: rain falling down from a cloud, a road across to a house, a ball for a seal, a ribbon\n  // down and across a present, a window on a house. The child draws with a finger in chalk; the chalk stays as drawn.\n  // The kit's useDraw keeps the strokes and shapeOf and crossOf say what each one is.\n  // params.make: 'rain' | 'road' | 'ball' | 'ribbon' | 'window'. params.chalk: the chalk colour.\n  const W = 680, H = 450;\n  const make = ['rain', 'road', 'ball', 'ribbon', 'window'].includes(params.make) ? params.make : 'rain';\n  const chalk = params.chalk || '#f8fafc';\n  const svgRef = useRef(null);\n  const draw = useDraw({ svgRef, max: 16 });\n  const done = draw.strokes.filter((s, i) => !(draw.drawing && i === draw.strokes.length - 1));\n  const shapes = done.map(shapeOf);\n\n  const BOX = { x: 240, y: 170, w: 200, h: 150 }, WALL = { x: 220, y: 180, w: 240, h: 200 };\n  const inside = (p, r) => p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h;\n  const met = () => {\n    if (make === 'rain') return shapes.filter(s => s.kind === 'line' && s.dir === 'down' && s.from.y > 100 && s.from.y < 220 && s.center.x > 220 && s.center.x < 460).length >= 2;\n    if (make === 'road') return shapes.some(s => s.kind === 'line' && s.dir === 'across' && s.box.w >= 250 && s.center.y > 250 && s.center.y < 420);\n    if (make === 'ball') return shapes.some(s => s.kind === 'circle' && s.box.w >= 50 && s.center.y < 270 && s.center.x > 220 && s.center.x < 460);\n    if (make === 'ribbon') { for (let i = 0; i < done.length; i++) for (let j = i + 1; j < done.length; j++) { const c = crossOf(done[i], done[j]); if (c && inside(c, BOX)) return true; } return false; }\n    return shapes.some(s => s.kind === 'square' && s.box.w >= 45 && s.box.h >= 45 && inside(s.center, WALL) && s.box.w < WALL.w);\n  };\n  useEffect(() => {\n    lumina.goal(met());\n    lumina.scene({ picture: { rain: 'a cloud over a field', road: 'a car on the left, a house on the right', ball: 'a seal with its nose up', ribbon: 'a present with no ribbon', window: 'a house with no window' }[make],\n      chalkMarks: shapes.length ? shapes.map(s => (s.kind === 'line' ? `a line going ${s.dir}` : `a ${s.kind}`)) : 'none yet' });\n  }, [done.length, draw.drawing]);\n\n  return (\n    <Panel title=\"The Chalkboard\" caption=\"Draw with your finger.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...draw.svg} style={{ ...draw.svg.style, width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect id=\"board\" x=\"10\" y=\"10\" width={W - 20} height={H - 20} rx=\"14\" fill=\"#1f3b2d\" stroke=\"#92400e\" strokeWidth=\"12\" />\n        <g style={{ pointerEvents: 'none' }} fill=\"none\" stroke=\"#cbd5e1\" strokeOpacity=\"0.75\" strokeWidth=\"5\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n          {make === 'rain' && <g><path d=\"M 250 120 Q 230 80 270 72 Q 290 34 340 48 Q 380 28 410 62 Q 450 66 440 104 Q 450 124 420 124 H 270 Q 248 126 250 120 Z\" />\n            <path d=\"M 40 400 Q 200 380 340 396 T 640 392\" /><path d=\"M 120 400 v -22 M 128 400 l 8 -18 M 560 396 v -24 M 568 396 l 8 -16\" /></g>}\n          {make === 'road' && <g><text x=\"110\" y=\"330\" fontSize=\"64\" textAnchor=\"middle\" fill=\"#fff\" stroke=\"none\">🚗</text>\n            <path d=\"M 520 330 V 250 L 580 206 L 640 250 V 330 Z\" /><path d=\"M 568 330 V 296 H 594 V 330\" /></g>}\n          {make === 'ball' && <g><text x=\"340\" y=\"400\" fontSize=\"110\" textAnchor=\"middle\" fill=\"#fff\" stroke=\"none\">🦭</text></g>}\n          {make === 'ribbon' && <g><rect x={BOX.x} y={BOX.y} width={BOX.w} height={BOX.h} rx=\"6\" /><path d={`M ${BOX.x - 10} ${BOX.y} H ${BOX.x + BOX.w + 10}`} /></g>}\n          {make === 'window' && <g><path d={`M ${WALL.x} ${WALL.y + WALL.h} V ${WALL.y} H ${WALL.x + WALL.w} V ${WALL.y + WALL.h}`} /><path d={`M ${WALL.x - 30} ${WALL.y + 4} L 340 80 L ${WALL.x + WALL.w + 30} ${WALL.y + 4}`} />\n            <path d={`M 370 ${WALL.y + WALL.h} V 300 H 420 V ${WALL.y + WALL.h}`} /><path d={`M 180 ${WALL.y + WALL.h} H 500`} /></g>}\n        </g>\n        <g style={{ pointerEvents: 'none' }} fill=\"none\" stroke={chalk} strokeWidth=\"9\" strokeLinecap=\"round\" strokeLinejoin=\"round\" opacity=\"0.95\">\n          {draw.strokes.map((s, i) => <path key={i} d={draw.path(s)} />)}\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "make": "rain",
+    "chalk": "#bae6fd"
+   },
+   "ask": "Make rain fall down from the cloud.",
+   "goal": "Two or more lines going down from under the cloud.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -50,
+       -90
+      ],
+      [
+       -50,
+       10
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       0,
+       -90
+      ],
+      [
+       0,
+       10
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       50,
+       -90
+      ],
+      [
+       50,
+       10
+      ]
+     ],
+     "shot": "rain"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -120,
+       -60
+      ],
+      [
+       120,
+       -60
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -120,
+       -20
+      ],
+      [
+       120,
+       -20
+      ]
+     ]
+    }
+   ],
+   "scene": {
+    "picture": "a cloud over a field",
+    "chalkMarks": "none yet"
+   },
+   "proofScene": {
+    "picture": "a cloud over a field",
+    "chalkMarks": [
+     "a line going down",
+     "a line going down",
+     "a line going down"
+    ]
+   },
+   "missScene": {
+    "picture": "a cloud over a field",
+    "chalkMarks": [
+     "a line going across",
+     "a line going across"
+    ]
+   }
+  },
+  {
+   "params": {
+    "make": "road",
+    "chalk": "#fde68a"
+   },
+   "ask": "Draw a road across, from the car to the house.",
+   "goal": "A long line going across, low in the picture.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -200,
+       110
+      ],
+      [
+       200,
+       110
+      ]
+     ]
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -100,
+       -40
+      ],
+      [
+       -100,
+       140
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       100,
+       -40
+      ],
+      [
+       100,
+       140
+      ]
+     ]
+    }
+   ],
+   "scene": {
+    "picture": "a car on the left, a house on the right",
+    "chalkMarks": "none yet"
+   },
+   "proofScene": {
+    "picture": "a car on the left, a house on the right",
+    "chalkMarks": [
+     "a line going across"
+    ]
+   },
+   "missScene": {
+    "picture": "a car on the left, a house on the right",
+    "chalkMarks": [
+     "a line going down",
+     "a line going down"
+    ]
+   }
+  },
+  {
+   "params": {
+    "make": "ball",
+    "chalk": "#fecaca"
+   },
+   "ask": "Draw a round ball for the seal.",
+   "goal": "A closed round line above the seal.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       0,
+       -150
+      ],
+      [
+       17,
+       -147
+      ],
+      [
+       32,
+       -139
+      ],
+      [
+       44,
+       -127
+      ],
+      [
+       52,
+       -112
+      ],
+      [
+       55,
+       -95
+      ],
+      [
+       52,
+       -78
+      ],
+      [
+       44,
+       -63
+      ],
+      [
+       32,
+       -51
+      ],
+      [
+       17,
+       -43
+      ],
+      [
+       0,
+       -40
+      ],
+      [
+       -17,
+       -43
+      ],
+      [
+       -32,
+       -51
+      ],
+      [
+       -44,
+       -63
+      ],
+      [
+       -52,
+       -78
+      ],
+      [
+       -55,
+       -95
+      ],
+      [
+       -52,
+       -112
+      ],
+      [
+       -44,
+       -127
+      ],
+      [
+       -32,
+       -139
+      ],
+      [
+       -17,
+       -147
+      ],
+      [
+       0,
+       -150
+      ]
+     ]
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       0,
+       -150
+      ],
+      [
+       9,
+       -149
+      ],
+      [
+       19,
+       -147
+      ],
+      [
+       27,
+       -143
+      ],
+      [
+       35,
+       -137
+      ],
+      [
+       42,
+       -131
+      ],
+      [
+       47,
+       -123
+      ],
+      [
+       51,
+       -114
+      ],
+      [
+       54,
+       -105
+      ],
+      [
+       55,
+       -96
+      ],
+      [
+       54,
+       -86
+      ],
+      [
+       52,
+       -77
+      ],
+      [
+       48,
+       -69
+      ],
+      [
+       43,
+       -61
+      ],
+      [
+       36,
+       -54
+      ],
+      [
+       29,
+       -48
+      ],
+      [
+       20,
+       -44
+      ],
+      [
+       11,
+       -41
+      ],
+      [
+       2,
+       -40
+      ],
+      [
+       -8,
+       -41
+      ],
+      [
+       -17,
+       -43
+      ]
+     ]
+    }
+   ],
+   "scene": {
+    "picture": "a seal with its nose up",
+    "chalkMarks": "none yet"
+   },
+   "proofScene": {
+    "picture": "a seal with its nose up",
+    "chalkMarks": [
+     "a circle"
+    ]
+   },
+   "missScene": {
+    "picture": "a seal with its nose up",
+    "chalkMarks": [
+     "a loop"
+    ]
+   }
+  },
+  {
+   "params": {
+    "make": "ribbon",
+    "chalk": "#f9a8d4"
+   },
+   "ask": "Put a ribbon on the present: one line down, one line across.",
+   "goal": "A down line and an across line that cross on the present.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       0,
+       -60
+      ],
+      [
+       0,
+       100
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -110,
+       20
+      ],
+      [
+       110,
+       20
+      ]
+     ],
+     "shot": "ribbon"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -110,
+       20
+      ],
+      [
+       110,
+       20
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -110,
+       60
+      ],
+      [
+       110,
+       60
+      ]
+     ]
+    }
+   ],
+   "scene": {
+    "picture": "a present with no ribbon",
+    "chalkMarks": "none yet"
+   },
+   "proofScene": {
+    "picture": "a present with no ribbon",
+    "chalkMarks": [
+     "a line going down",
+     "a line going across"
+    ]
+   },
+   "missScene": {
+    "picture": "a present with no ribbon",
+    "chalkMarks": [
+     "a line going across",
+     "a line going across"
+    ]
+   }
+  },
+  {
+   "params": {
+    "make": "window",
+    "chalk": "#f8fafc"
+   },
+   "ask": "Draw a square window on the house.",
+   "goal": "A closed line with four corners on the wall.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -90,
+       -10
+      ],
+      [
+       -20,
+       -10
+      ],
+      [
+       -20,
+       60
+      ],
+      [
+       -90,
+       60
+      ],
+      [
+       -90,
+       -12
+      ]
+     ]
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -55,
+       -13
+      ],
+      [
+       -43,
+       -11
+      ],
+      [
+       -33,
+       -6
+      ],
+      [
+       -24,
+       3
+      ],
+      [
+       -19,
+       13
+      ],
+      [
+       -17,
+       25
+      ],
+      [
+       -19,
+       37
+      ],
+      [
+       -24,
+       47
+      ],
+      [
+       -33,
+       56
+      ],
+      [
+       -43,
+       61
+      ],
+      [
+       -55,
+       63
+      ],
+      [
+       -67,
+       61
+      ],
+      [
+       -77,
+       56
+      ],
+      [
+       -86,
+       47
+      ],
+      [
+       -91,
+       37
+      ],
+      [
+       -93,
+       25
+      ],
+      [
+       -91,
+       13
+      ],
+      [
+       -86,
+       3
+      ],
+      [
+       -77,
+       -6
+      ],
+      [
+       -67,
+       -11
+      ],
+      [
+       -55,
+       -13
+      ]
+     ]
+    }
+   ],
+   "scene": {
+    "picture": "a house with no window",
+    "chalkMarks": "none yet"
+   },
+   "proofScene": {
+    "picture": "a house with no window",
+    "chalkMarks": [
+     "a square"
+    ]
+   },
+   "missScene": {
+    "picture": "a house with no window",
+    "chalkMarks": [
+     "a circle"
+    ]
+   }
+  }
+ ]
+}

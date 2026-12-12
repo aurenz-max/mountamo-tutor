@@ -1,0 +1,194 @@
+{
+  "id": "lost-hat",
+  "title": "The Lost Hat",
+  "request": {
+    "topic": "Memory: remember what you saw",
+    "grade": "preschool (age 3)",
+    "objective": "Look at a hat, then find it again."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "The friend puts on any hat, so wearing it does not say it was the one.",
+    "Tapping the cloud shows the hat and blows again, as often as the child likes.",
+    "It climbs from hats that differ in shape and colour to hats that differ in one of them."
+  ],
+  "problems": [
+    {
+      "params": {
+        "friend": "bear",
+        "hats": [
+          "crown yellow",
+          "cap red",
+          "party blue"
+        ],
+        "wore": 1
+      },
+      "ask": "Whoosh! Which hat was Bear's? Put it on!",
+      "goal": "Bear wears the red cap again.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 3400
+        },
+        {
+          "do": "click",
+          "target": "#hat-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 3400
+        },
+        {
+          "do": "click",
+          "target": "#hat-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "dog",
+        "hats": [
+          "party green",
+          "top purple",
+          "crown yellow"
+        ],
+        "wore": 0
+      },
+      "ask": "Look! Which hat was Doggy's? Put it on!",
+      "goal": "Doggy wears the green party hat again.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 3400
+        },
+        {
+          "do": "click",
+          "target": "#hat-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 3400
+        },
+        {
+          "do": "click",
+          "target": "#hat-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "cat",
+        "hats": [
+          "cap blue",
+          "cap yellow",
+          "cap red"
+        ],
+        "wore": 1
+      },
+      "ask": "Look at the colour! Which was Kitty's hat?",
+      "goal": "Kitty wears the yellow cap again.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 3400
+        },
+        {
+          "do": "click",
+          "target": "#hat-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 3400
+        },
+        {
+          "do": "click",
+          "target": "#hat-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "frog",
+        "hats": [
+          "top red",
+          "cap blue",
+          "top blue"
+        ],
+        "wore": 0
+      },
+      "ask": "Look closely! Which hat was Froggy's?",
+      "goal": "Froggy wears the tall red hat again.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 3400
+        },
+        {
+          "do": "click",
+          "target": "#hat-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 3400
+        },
+        {
+          "do": "click",
+          "target": "#hat-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "look first, then remember",
+    "summary": "See a friend's hat, watch the wind take it, then find the same one. Remembering, for age 3."
+  }
+}

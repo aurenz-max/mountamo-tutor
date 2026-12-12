@@ -1,0 +1,167 @@
+{
+  "id": "how-would-it-feel",
+  "title": "How Would It Feel?",
+  "request": {
+    "topic": "Feelings: what made it",
+    "grade": "preschool (age 4)",
+    "objective": "Tell how somebody feels from what happened."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "The friend makes whichever face is tapped, so the child can look at it beside what happened.",
+    "It climbs from happy and sad, to scared, to cross.",
+    "Sad and cross are never offered together, since either can be right.",
+    "Cloud gate (12-12): the off-stage probe measured each face card with its Buddy's whole body, which hangs below the card's window, so all three cards read as past the stage edge. The card's id is now on the card itself; nothing on screen changed."
+  ],
+  "problems": [
+    {
+      "params": {
+        "friend": "bear",
+        "what": "present",
+        "faces": [
+          "sad",
+          "happy",
+          "scared"
+        ],
+        "feels": "happy"
+      },
+      "ask": "A big present for Bear! How does Bear feel?",
+      "goal": "Bear has the happy face.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#face-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#face-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "bunny",
+        "what": "dropped",
+        "faces": [
+          "sad",
+          "sleepy",
+          "happy"
+        ],
+        "feels": "sad"
+      },
+      "ask": "Oh no, Bunny's ice cream fell down! How does Bunny feel?",
+      "goal": "Bunny has the sad face.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#face-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#face-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "lion",
+        "what": "thunder",
+        "faces": [
+          "happy",
+          "scared",
+          "sleepy"
+        ],
+        "feels": "scared"
+      },
+      "ask": "Boom, thunder! Lion wants to hide. How does Lion feel?",
+      "goal": "Lion has the scared face.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#face-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#face-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "dog",
+        "what": "tower",
+        "faces": [
+          "cross",
+          "happy",
+          "sleepy"
+        ],
+        "feels": "cross"
+      },
+      "ask": "Kitty knocked down Doggy's tower on purpose! How does Doggy feel?",
+      "goal": "Doggy has the cross face.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#face-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#face-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "what happens to us changes how we feel",
+    "summary": "See a present, a dropped ice cream, thunder and a broken tower, and choose how the friend feels. Feelings and causes, for age 4."
+  }
+}

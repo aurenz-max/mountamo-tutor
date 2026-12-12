@@ -1,0 +1,197 @@
+{
+  "id": "what-makes-it-jump",
+  "title": "What Makes Bear Jump?",
+  "request": {
+    "topic": "Sounds: try it and find out",
+    "grade": "preschool (age 3)",
+    "objective": "Try three instruments and find what each one does."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "Every instrument makes the friend do something and always the same thing, so trying is how the child finds out.",
+    "The last one played counts, so the child goes back to the one that was asked for."
+  ],
+  "problems": [
+    {
+      "params": {
+        "friend": "bear",
+        "band": [
+          {
+            "toy": "bell",
+            "act": "wave"
+          },
+          {
+            "toy": "drum",
+            "act": "jump"
+          },
+          {
+            "toy": "horn",
+            "act": "sleep"
+          }
+        ],
+        "want": "jump"
+      },
+      "ask": "Which one makes Bear jump? Try them!",
+      "goal": "The drum was played last, and Bear jumped.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#toy-1"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#toy-0"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "frog",
+        "band": [
+          {
+            "toy": "shaker",
+            "act": "dance"
+          },
+          {
+            "toy": "horn",
+            "act": "jump"
+          },
+          {
+            "toy": "bell",
+            "act": "sleep"
+          }
+        ],
+        "want": "dance"
+      },
+      "ask": "Which one makes Froggy dance? Try them!",
+      "goal": "The shaker was played last, and Froggy danced.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#toy-0"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#toy-1"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "lion",
+        "band": [
+          {
+            "toy": "drum",
+            "act": "spin"
+          },
+          {
+            "toy": "bell",
+            "act": "sleep"
+          },
+          {
+            "toy": "shaker",
+            "act": "jump"
+          }
+        ],
+        "want": "sleep"
+      },
+      "ask": "Shh! Which one puts Lion to sleep?",
+      "goal": "The bell was played last, and Lion fell asleep.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#toy-1"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#toy-2"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "bunny",
+        "band": [
+          {
+            "toy": "horn",
+            "act": "spin"
+          },
+          {
+            "toy": "drum",
+            "act": "wave"
+          },
+          {
+            "toy": "shaker",
+            "act": "dance"
+          }
+        ],
+        "want": "spin"
+      },
+      "ask": "Which one makes Bunny spin around?",
+      "goal": "The horn was played last, and Bunny spun around.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#toy-0"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#toy-1"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "experiment"
+    ],
+    "mechanism": "the same thing makes the same thing happen",
+    "summary": "Play a drum, a bell and a horn and find the one that makes Bear jump. Trying to find out, for age 3."
+  }
+}

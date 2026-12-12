@@ -1,0 +1,210 @@
+{
+  "id": "letter-board",
+  "title": "Letter Board",
+  "request": {
+    "topic": "Letters: the sound a letter stands for at the start of a word",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Match a letter to the pictures whose names start with its sound."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A tap says a picture's name, so the child listens for the start and does not have to know the picture.",
+    "In problems 1 and 3 the wrong attempt rhymes with the answer: spoon for moon, pear for bear.",
+    "The last letter has two pictures."
+  ],
+  "problems": [
+    {
+      "params": {
+        "letter": "M",
+        "pictures": [
+          "cat",
+          "moon",
+          "spoon",
+          "dog"
+        ]
+      },
+      "ask": "M says mmm. Which picture starts with that sound?",
+      "goal": "Only the moon is on the board.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#picture-1",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#picture-2",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "S",
+        "pictures": [
+          "cake",
+          "ball",
+          "snake",
+          "fish"
+        ]
+      },
+      "ask": "S says sss. Which picture goes on the board?",
+      "goal": "Only the snake is on the board.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#picture-2",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#picture-3",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "B",
+        "pictures": [
+          "pear",
+          "duck",
+          "bear",
+          "sun"
+        ]
+      },
+      "ask": "This is B, like the start of ball. Find its picture.",
+      "goal": "Only the bear is on the board.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#picture-2",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#picture-0",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "T",
+        "pictures": [
+          "turtle",
+          "dog",
+          "lion",
+          "key"
+        ]
+      },
+      "ask": "This is T, like the start of top. Find its picture.",
+      "goal": "Only the turtle is on the board.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#picture-0",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#picture-1",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "F",
+        "pictures": [
+          "fish",
+          "monkey",
+          "frog",
+          "pig"
+        ]
+      },
+      "ask": "F says fff. Two pictures start with it!",
+      "goal": "The fish and the frog are on the board and no others.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#picture-0",
+          "to": "#board"
+        },
+        {
+          "do": "drag",
+          "target": "#picture-2",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#picture-0",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "a letter stands for a starting sound",
+    "summary": "Pin up the pictures that start with M, S, B, T and F, tapping to hear each name. Letters and their sounds, ready for kindergarten."
+  }
+}
