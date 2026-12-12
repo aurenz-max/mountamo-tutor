@@ -10,7 +10,10 @@
    "build"
   ],
   "mechanism": "a digit's value comes from its place",
-  "summary": "The learner builds the value of an underlined digit with base-ten blocks, which shows that a digit is worth an amount set by its place."
+  "summary": "The learner builds the value of an underlined digit with base-ten blocks, which shows that a digit is worth an amount set by its place.",
+  "targets": [
+   "place.digit-face-value"
+  ]
  },
  "request": {
   "topic": "The value of a digit depends on its place",
@@ -78,6 +81,7 @@
     "tensBlocksInTray": 0,
     "onesBlocksInTray": 3
    },
+   "missId": "place.digit-face-value",
    "spoken": {
     "answer": 30,
     "misrules": [
@@ -373,15 +377,15 @@
    "miss": [
     {
      "do": "click",
-     "target": "#hundreds-plus"
+     "target": "#ones-plus"
     },
     {
      "do": "click",
-     "target": "#hundreds-plus"
+     "target": "#ones-plus"
     },
     {
      "do": "click",
-     "target": "#hundreds-plus"
+     "target": "#ones-plus"
     }
    ],
    "scene": {
@@ -410,10 +414,11 @@
     "underlinedDigitPositionFromLeft": 1,
     "digitsInNumber": 4,
     "thousandsBlocksInTray": 0,
-    "hundredsBlocksInTray": 3,
+    "hundredsBlocksInTray": 0,
     "tensBlocksInTray": 0,
-    "onesBlocksInTray": 0
+    "onesBlocksInTray": 3
    },
+   "missId": "place.digit-face-value",
    "spoken": {
     "answer": 3000,
     "misrules": [
