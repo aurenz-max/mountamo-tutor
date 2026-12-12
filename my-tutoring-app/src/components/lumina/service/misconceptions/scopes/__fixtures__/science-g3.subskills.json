@@ -1,0 +1,318 @@
+{
+  "source": "Published SCIENCE curriculum in backend/reports/curriculum-canonicalize-2026-10-11/backup.json (ids and first sentence of each description)",
+  "grade": "3",
+  "subskills": [
+    {
+      "id": "SCI001-01-a",
+      "description": "Observe objects in the push-pull-arena to determine if they remain stationary or move at a constant speed, indicating balanced forces."
+    },
+    {
+      "id": "SCI001-01-b",
+      "description": "Determine if two opposing forces cancel each other out in the push-pull-arena by manipulating virtual sliders to balance objects."
+    },
+    {
+      "id": "SCI001-01-c",
+      "description": "Analyze two opposing forces to predict if an object will shift or remain balanced based on given numerical force strengths."
+    },
+    {
+      "id": "SCI001-02-a",
+      "description": "Identify that an unbalanced force causes a change in motion such as starting, stopping, or changing direction in the push-pull-arena."
+    },
+    {
+      "id": "SCI001-02-b",
+      "description": "Predict the change in distance and speed of an object when force strength is adjusted within the push-pull-arena."
+    },
+    {
+      "id": "SCI001-02-c",
+      "description": "Experiment with different surface materials in the push-pull-arena to determine how friction affects the force required for movement."
+    },
+    {
+      "id": "SCI001-03-a",
+      "description": "Observe objects dropped from a height in the gravity-drop-tower to identify gravity as the constant downward force."
+    },
+    {
+      "id": "SCI001-03-b",
+      "description": "Compare fall times of different objects in the gravity-drop-tower to analyze the impact of air resistance versus pure gravity."
+    },
+    {
+      "id": "SCI001-03-c",
+      "description": "Investigate how drop height in the gravity-drop-tower influences the time an object takes to land."
+    },
+    {
+      "id": "SCI001-04-a",
+      "description": "Observe and label specific movement patterns in the race-track-lab such as back-and-forth, circular, or constant steady motion."
+    },
+    {
+      "id": "SCI001-04-b",
+      "description": "Use an observed, regular pattern in the race-track-lab to predict the future position of an object."
+    },
+    {
+      "id": "SCI001-04-c",
+      "description": "Measure and compare the distances traveled by two objects over equal time intervals in the race-track-lab to determine relative speed."
+    },
+    {
+      "id": "SCI001-05-a",
+      "description": "Sort a variety of everyday objects into magnetic and non-magnetic categories using the classification-sorter primitive."
+    },
+    {
+      "id": "SCI001-05-b",
+      "description": "Interact with a virtual magnet in the foundation-explorer to observe how it interacts with objects without direct contact."
+    },
+    {
+      "id": "SCI001-05-c",
+      "description": "Test how the strength of magnetic attraction changes as distance increases in the how-it-works model."
+    },
+    {
+      "id": "SCI001-06-a",
+      "description": "Discover that magnet poles interact by attracting or repelling when brought close together using the foundation-explorer."
+    },
+    {
+      "id": "SCI001-06-b",
+      "description": "Observe how rubbing different materials produces a static charge that acts at a distance to move small objects in the how-it-works simulation."
+    },
+    {
+      "id": "SCI001-06-c",
+      "description": "Analyze and compare magnetism and static electricity as non-contact forces to solve simple problems in the comparison-panel."
+    },
+    {
+      "id": "SCI002-01-a",
+      "description": "Students arrange the developmental milestones of a flowering plant in the correct temporal sequence from inception to reproduction."
+    },
+    {
+      "id": "SCI002-01-b",
+      "description": "Students order the stages of insect metamorphosis to show the transformation process."
+    },
+    {
+      "id": "SCI002-01-c",
+      "description": "Students organize the lifecycle phases of a mammal, emphasizing the shift from dependency to maturity."
+    },
+    {
+      "id": "SCI002-02-a",
+      "description": "Students analyze two different organism cycles to pinpoint the universal stages common to all living things."
+    },
+    {
+      "id": "SCI002-02-b",
+      "description": "Students contrast the dramatic life changes in a butterfly with the steady growth seen in a mammal."
+    },
+    {
+      "id": "SCI002-02-c",
+      "description": "Students examine the variety of ways organisms begin their life cycles to distinguish reproductive methods."
+    },
+    {
+      "id": "SCI002-03-a",
+      "description": "Students observe and compare visual attributes between offspring and their biological parents to identify consistent patterns."
+    },
+    {
+      "id": "SCI002-03-b",
+      "description": "Students explore cards representing different individuals to note natural variations within a single species."
+    },
+    {
+      "id": "SCI002-03-c",
+      "description": "Students trace physical traits in plant lineages to determine which features are passed down."
+    },
+    {
+      "id": "SCI002-04-a",
+      "description": "Students classify various animal and human characteristics based on whether they were innate or acquired through practice."
+    },
+    {
+      "id": "SCI002-04-b",
+      "description": "Students differentiate between instinctive actions present at birth and complex behaviors requiring practice."
+    },
+    {
+      "id": "SCI002-04-c",
+      "description": "Students investigate scenarios where animals gain skills through interaction and repeated practice in a simulated environment."
+    },
+    {
+      "id": "SCI002-05-a",
+      "description": "Students interact with a simulated environment to observe how external factors impact an organism's physical development."
+    },
+    {
+      "id": "SCI002-05-b",
+      "description": "Students predict the outcome of environmental shifts on an organism and assess the potential for trait adaptation."
+    },
+    {
+      "id": "SCI002-05-c",
+      "description": "Students link specific inherited traits to the environmental advantages they provide for survival."
+    },
+    {
+      "id": "SCI003-01-a",
+      "description": "Construct simple food chains by dragging and dropping organisms to link a producer, consumer, and predator."
+    },
+    {
+      "id": "SCI003-01-b",
+      "description": "Label organisms within a food chain as producers, consumers, or predators to categorize their roles."
+    },
+    {
+      "id": "SCI003-01-c",
+      "description": "Draw arrows between organisms to show the correct direction of energy flow from prey to predator."
+    },
+    {
+      "id": "SCI003-02-a",
+      "description": "Examine a simulated environment to identify dietary relationships and specific living spaces for various animals and plants."
+    },
+    {
+      "id": "SCI003-02-b",
+      "description": "Identify which non-living features like water, sunlight, and shelter are required for specific organisms to survive in their habitat."
+    },
+    {
+      "id": "SCI003-02-c",
+      "description": "Predict what happens to other organisms when one species is removed from or added to a habitat."
+    },
+    {
+      "id": "SCI003-03-a",
+      "description": "Observe how an environmental event like a flood or drought impacts the organisms within a virtual habitat."
+    },
+    {
+      "id": "SCI003-03-b",
+      "description": "Compare visual states of a habitat before and after a significant change to identify shifts in populations."
+    },
+    {
+      "id": "SCI003-03-c",
+      "description": "Identify which organisms are likely to thrive and which will struggle when a habitat changes."
+    },
+    {
+      "id": "SCI003-04-a",
+      "description": "Link animal physical features to specific survival advantages in the wild."
+    },
+    {
+      "id": "SCI003-04-b",
+      "description": "Connect plant structural traits like deep roots or thorns to their specific environmental challenges."
+    },
+    {
+      "id": "SCI003-04-c",
+      "description": "Analyze why an organism with a specific, beneficial trait is more likely to survive and pass that trait to the next generation."
+    },
+    {
+      "id": "SCI003-05-a",
+      "description": "Explore an extinct animal's physical traits to infer its original environment and lifestyle."
+    },
+    {
+      "id": "SCI003-05-b",
+      "description": "Arrange a series of organisms and their fossils onto a chronological timeline of Earth's history."
+    },
+    {
+      "id": "SCI003-05-c",
+      "description": "Use fossil evidence to justify the conclusion that both environments and the organisms living in them have changed over millions of years."
+    },
+    {
+      "id": "SCI003-06-a",
+      "description": "Sort various organisms including bacteria, fungi, plants, and animals into producers, consumers, and decomposers."
+    },
+    {
+      "id": "SCI003-06-b",
+      "description": "Incorporate decomposers into a food web model to illustrate the complete cycle of nutrient return to the soil."
+    },
+    {
+      "id": "SCI003-06-c",
+      "description": "Describe the sequence of steps that decomposers take to break down waste into nutrients that plants can use."
+    },
+    {
+      "id": "SCI004-01-a",
+      "description": "Record daily weather observations by entering temperature values, precipitation status, and wind conditions into a structured data table."
+    },
+    {
+      "id": "SCI004-01-b",
+      "description": "Analyze a completed table of weather data to identify recurring trends and patterns over a span of several days or weeks."
+    },
+    {
+      "id": "SCI004-01-c",
+      "description": "Synthesize data from a seasonal table to construct a summary description of typical weather conditions for that season."
+    },
+    {
+      "id": "SCI004-02-a",
+      "description": "Interact with a 3D model to observe how Earth's axial tilt directly influences the intensity and angle of sunlight throughout the year."
+    },
+    {
+      "id": "SCI004-02-b",
+      "description": "Compare daylight duration and average temperature changes across the four seasons using an interactive simulation."
+    },
+    {
+      "id": "SCI004-02-c",
+      "description": "Predict future weather conditions for specific months based on observed seasonal patterns and solar cycle data."
+    },
+    {
+      "id": "SCI004-03-a",
+      "description": "Categorize statements and scenarios as describing either short-term weather or long-term climate patterns."
+    },
+    {
+      "id": "SCI004-03-b",
+      "description": "Compare climate data panels of two different geographical regions to identify differences in temperature and precipitation ranges."
+    },
+    {
+      "id": "SCI004-03-c",
+      "description": "Analyze how a region's latitude influences its general climate by comparing equatorial and polar climate data panels."
+    },
+    {
+      "id": "SCI004-04-a",
+      "description": "Explore the key characteristics and impacts of severe weather hazards using digital fact files."
+    },
+    {
+      "id": "SCI004-04-b",
+      "description": "Identify warning signs and dangerous potential consequences of specific weather hazards via safety fact cards."
+    },
+    {
+      "id": "SCI004-04-c",
+      "description": "Examine the step-by-step formation process of a chosen weather hazard using an interactive sequential diagram."
+    },
+    {
+      "id": "SCI004-05-a",
+      "description": "Compare the effectiveness of different engineering solutions for mitigating the impact of specific weather hazards."
+    },
+    {
+      "id": "SCI004-05-b",
+      "description": "Draft a structural design for a building intended to withstand a specific weather hazard like a windstorm or flood."
+    },
+    {
+      "id": "SCI004-05-c",
+      "description": "Simulate, test, and refine a physical model design to see how well it holds up against a virtual simulation of hazard conditions."
+    },
+    {
+      "id": "SCI005-01-a",
+      "description": "Identify the primary engineering challenge by analyzing the needs of a fictional character or scenario."
+    },
+    {
+      "id": "SCI005-01-b",
+      "description": "Determine the necessary success criteria for a project to be considered effective."
+    },
+    {
+      "id": "SCI005-01-c",
+      "description": "Identify the limitations and constraints that bound the design process."
+    },
+    {
+      "id": "SCI005-02-a",
+      "description": "Create a preliminary sketch of a design on a structured grid to address a specific problem."
+    },
+    {
+      "id": "SCI005-02-b",
+      "description": "Generate a secondary, unique design approach to solve the exact same problem as the first."
+    },
+    {
+      "id": "SCI005-02-c",
+      "description": "Add labels to your design sketches explaining how specific features satisfy the design criteria."
+    },
+    {
+      "id": "SCI005-03-a",
+      "description": "Evaluate two different designs against the predefined success criteria in a comparative table."
+    },
+    {
+      "id": "SCI005-03-b",
+      "description": "Document the clear strengths and weaknesses for both potential design solutions."
+    },
+    {
+      "id": "SCI005-03-c",
+      "description": "Select the optimal solution and provide a written justification based on the analyzed data."
+    },
+    {
+      "id": "SCI005-04-a",
+      "description": "Create an ordered step-by-step plan for a fair test where only one variable is changed."
+    },
+    {
+      "id": "SCI005-04-b",
+      "description": "Simulate building a model and conducting tests to record performance results."
+    },
+    {
+      "id": "SCI005-04-c",
+      "description": "Use test results to propose a design improvement and re-test the updated version for performance gains."
+    }
+  ]
+}

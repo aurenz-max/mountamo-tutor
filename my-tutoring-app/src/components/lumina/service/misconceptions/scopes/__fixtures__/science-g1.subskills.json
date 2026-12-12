@@ -1,0 +1,378 @@
+{
+  "source": "Published SCIENCE curriculum in backend/reports/curriculum-canonicalize-2026-10-11/backup.json (ids and first sentence of each description)",
+  "grade": "1",
+  "subskills": [
+    {
+      "id": "SCI001-01-a",
+      "description": "Use the sound-wave-explorer to interact with virtual objects by plucking, striking, and blowing them to observe the resulting vibration animations."
+    },
+    {
+      "id": "SCI001-01-b",
+      "description": "Tap different virtual objects in the sound-wave-explorer and match the vibrating object to the corresponding visual representation of its sound wave."
+    },
+    {
+      "id": "SCI001-01-c",
+      "description": "Drag the strength slider in the sound-wave-explorer to change vibration force, then select the predicted outcome for whether the resulting sound will be loud or quiet using multiple-choice."
+    },
+    {
+      "id": "SCI001-01-d",
+      "description": "Click to stop a vibrating object in the sound-wave-explorer and observe the sound wave flatten and the audio cease."
+    },
+    {
+      "id": "SCI001-02-a",
+      "description": "Adjust the vibration speed in the sound-wave-explorer to hear pitch changes and match the resulting wave frequency to high or low pitch labels."
+    },
+    {
+      "id": "SCI001-02-b",
+      "description": "Adjust the vibration strength in the sound-wave-explorer to hear volume changes and match the wave amplitude to loud or soft labels."
+    },
+    {
+      "id": "SCI001-02-c",
+      "description": "Drag and drop everyday sound cards into a categorization-activity grid to sort them by pitch (high/low) and volume (loud/soft)."
+    },
+    {
+      "id": "SCI001-02-d",
+      "description": "Strike different virtual materials in the sound-wave-explorer, including a metal pipe, wooden block, glass pane, and rubber strip, and rank them by pitch."
+    },
+    {
+      "id": "SCI001-03-a",
+      "description": "Toggle the medium selector in the sound-wave-explorer to see how waves travel through air, water, and solid walls."
+    },
+    {
+      "id": "SCI001-03-b",
+      "description": "Select from multiple-choice options to predict whether sound will be louder or softer when traveling through various material pairs."
+    },
+    {
+      "id": "SCI001-03-c",
+      "description": "Drag a speaker icon farther from a listener icon in the sound-wave-explorer and select the volume label that describes the amplitude at each distance."
+    },
+    {
+      "id": "SCI001-04-a",
+      "description": "Toggle a light switch in the light-shadow-lab to illuminate a room and identify which hidden objects become visible."
+    },
+    {
+      "id": "SCI001-04-b",
+      "description": "Sort image cards of light sources (sun, lamp, flashlight, fire) and non-sources (table, book, chair) in a categorization-activity grid."
+    },
+    {
+      "id": "SCI001-04-c",
+      "description": "Categorize object cards into 'produces own light' and 'reflects light' groups using a categorization-activity grid."
+    },
+    {
+      "id": "SCI001-04-d",
+      "description": "Place objects in a virtual room with or without a light source in the light-shadow-lab and predict which objects will be visible using multiple-choice."
+    },
+    {
+      "id": "SCI001-05-a",
+      "description": "Drag materials like glass, cardboard, and wax paper into a light beam in the light-shadow-lab to see if light passes through fully, partially, or not at all."
+    },
+    {
+      "id": "SCI001-05-b",
+      "description": "Sort material cards into buckets for transparent, translucent, and opaque categories using a categorization-activity grid."
+    },
+    {
+      "id": "SCI001-05-c",
+      "description": "Place a material in the light beam in the light-shadow-lab and predict the type of shadow produced: dark, faint, or none."
+    },
+    {
+      "id": "SCI001-06-a",
+      "description": "Place opaque objects like a book, ball, or cup in front of a light source in the light-shadow-lab and observe the shadow form on the wall."
+    },
+    {
+      "id": "SCI001-06-b",
+      "description": "View a silhouette in the light-shadow-lab and select the matching object from multiple shadow shapes."
+    },
+    {
+      "id": "SCI001-06-c",
+      "description": "Drag an object closer to or farther from the light source in the light-shadow-lab to see the shadow grow or shrink; predict the size change first."
+    },
+    {
+      "id": "SCI001-06-d",
+      "description": "Drag the light source to different positions in the light-shadow-lab and predict the direction the shadow will point."
+    },
+    {
+      "id": "SCI001-07-a",
+      "description": "Match light-based communication devices like traffic lights or flashlights to their purpose using a matching-activity."
+    },
+    {
+      "id": "SCI001-07-b",
+      "description": "Match sound-based communication devices like sirens or bells to their purpose using a matching-activity."
+    },
+    {
+      "id": "SCI001-07-c",
+      "description": "Use the design-challenge to select components like bells, lights, or buzzers to build a signaling device to send a message across a distance."
+    },
+    {
+      "id": "SCI001-07-d",
+      "description": "Compare two student-built communication devices in a specific scenario, such as a foggy night or a noisy crowd, and select the one that works better."
+    },
+    {
+      "id": "SCI002-01-a",
+      "description": "Identify external body parts of various animals by selecting the correct labels for features on interactive diagrams."
+    },
+    {
+      "id": "SCI002-01-b",
+      "description": "Sort animal body parts into labeled bins based on the primary survival function they provide using interactive drag-and-drop classification."
+    },
+    {
+      "id": "SCI002-01-c",
+      "description": "Compare and contrast different animals that share similar body structures using an interactive side-by-side comparison with aligned attributes."
+    },
+    {
+      "id": "SCI002-02-a",
+      "description": "Identify and label the primary external parts of different plants by interacting with high-definition botanical images."
+    },
+    {
+      "id": "SCI002-02-b",
+      "description": "Sort plant structures into labeled bins based on the specific survival function they perform using interactive drag-and-drop classification."
+    },
+    {
+      "id": "SCI002-02-c",
+      "description": "Analyze and compare structures across different types of plants that serve similar survival purposes using interactive side-by-side comparison."
+    },
+    {
+      "id": "SCI002-03-a",
+      "description": "Identify how an animal uses specific body parts to thrive in its environment through guided structure-to-function-to-environment reasoning."
+    },
+    {
+      "id": "SCI002-03-b",
+      "description": "Analyze how plant structures allow them to survive in specific conditions through guided structure-to-function-to-environment reasoning."
+    },
+    {
+      "id": "SCI002-03-c",
+      "description": "Match various animals to their correct habitat based on the advantages provided by their specific external structures."
+    },
+    {
+      "id": "SCI002-04-a",
+      "description": "Identify human-scale problems that could be solved by observing natural structures through scaffolded scenario-based assessment."
+    },
+    {
+      "id": "SCI002-04-b",
+      "description": "Sort common human inventions into bins based on the natural biological structure that inspired them using interactive drag-and-drop classification."
+    },
+    {
+      "id": "SCI002-04-c",
+      "description": "Apply an observed natural structure to a problem scenario by selecting and justifying a biomimicry-inspired solution."
+    },
+    {
+      "id": "SCI002-05-a",
+      "description": "Identify parent behaviors that help offspring survive through interactive video or image analysis."
+    },
+    {
+      "id": "SCI002-05-b",
+      "description": "Sort various animal behaviors into labeled bins based on their purpose for survival using interactive drag-and-drop classification."
+    },
+    {
+      "id": "SCI002-05-c",
+      "description": "Provide evidence to describe how a parent cares for its young in a given scenario through scaffolded assessment."
+    },
+    {
+      "id": "SCI002-06-a",
+      "description": "Observe and note that offspring share traits with parents but differ in size and subtle details."
+    },
+    {
+      "id": "SCI002-06-b",
+      "description": "Identify inherited traits common to both parents and their offspring using an interactive side-by-side comparison."
+    },
+    {
+      "id": "SCI002-06-c",
+      "description": "Systematically compare a young animal to its parent to list both similarities and differences using interactive side-by-side comparison."
+    },
+    {
+      "id": "SCI002-07-a",
+      "description": "Observe that seedlings and young plants closely resemble their parent plants despite differences in size."
+    },
+    {
+      "id": "SCI002-07-b",
+      "description": "Identify specific traits that plants inherit from parents using an interactive side-by-side comparison of parent plant and seedling."
+    },
+    {
+      "id": "SCI002-07-c",
+      "description": "Compare a young plant to its parent to identify shared traits and developmental stage differences using interactive side-by-side comparison."
+    },
+    {
+      "id": "SCI002-08-a",
+      "description": "Observe that individual offspring from the same parents often display variations in traits using side-by-side comparison of siblings."
+    },
+    {
+      "id": "SCI002-08-b",
+      "description": "Distinguish between traits that vary among siblings and traits that remain consistent."
+    },
+    {
+      "id": "SCI002-08-c",
+      "description": "Sort a group of offspring into bins based on a specific trait that varies between them using interactive drag-and-drop classification."
+    },
+    {
+      "id": "SCI002-09-a",
+      "description": "Identify the four core survival needs for animals: food, water, air, and shelter."
+    },
+    {
+      "id": "SCI002-09-b",
+      "description": "Sort items into the four core survival need categories for plants using interactive drag-and-drop classification."
+    },
+    {
+      "id": "SCI002-09-c",
+      "description": "Predict the consequences when a survival need is missing or insufficient for a living thing through scaffolded scenario assessment."
+    },
+    {
+      "id": "SCI002-09-d",
+      "description": "Match various organisms to the specific resources available in a given simulated habitat."
+    },
+    {
+      "id": "SCI002-10-a",
+      "description": "Sort various organisms into primary groups such as mammals, birds, fish, reptiles, insects, and plants."
+    },
+    {
+      "id": "SCI002-10-b",
+      "description": "Sort key defining characteristics into the correct animal group bin using interactive drag-and-drop classification."
+    },
+    {
+      "id": "SCI002-10-c",
+      "description": "Classify an unfamiliar organism into a group based on observed features, comparing it against known examples."
+    },
+    {
+      "id": "SCI005-01-a",
+      "description": "Students investigate how moving the fulcrum on a seesaw changes the effort needed to lift a heavy friend or object."
+    },
+    {
+      "id": "SCI005-01-b",
+      "description": "Students operate a virtual pulley system to hoist a flag up a flagpole by experimenting with the number of wheels used."
+    },
+    {
+      "id": "SCI005-01-c",
+      "description": "Students determine how the length and steepness of a ramp affect the force needed to roll a heavy barrel up to a loading dock."
+    },
+    {
+      "id": "SCI005-01-d",
+      "description": "Students compare the ease of turning small knobs versus large wheels like those found on a water well crank or a door."
+    },
+    {
+      "id": "SCI005-02-a",
+      "description": "Students learn to control an excavator arm by manipulating the boom, stick, and bucket joints to perform simple digging tasks."
+    },
+    {
+      "id": "SCI005-02-b",
+      "description": "Students coordinate multiple excavator joints to dig dirt, lift the material, and dump it into a designated target zone."
+    },
+    {
+      "id": "SCI005-02-c",
+      "description": "Students operate a dump truck loading station to understand the difference between empty, half-full, and overloaded conditions."
+    },
+    {
+      "id": "SCI005-02-d",
+      "description": "Students estimate how many full truck loads are required to move a pile of dirt or gravel from one location to another."
+    },
+    {
+      "id": "SCI005-03-a",
+      "description": "Students assemble a bridge using beams and supports to span a gap, then test its strength by driving a car over it."
+    },
+    {
+      "id": "SCI005-03-b",
+      "description": "Students stack various blocks to build the tallest possible tower while learning why a wider base makes it more stable."
+    },
+    {
+      "id": "SCI005-03-c",
+      "description": "Students press on different straw shapes—triangles, squares, and pentagons—to observe which ones retain their shape under pressure."
+    },
+    {
+      "id": "SCI005-03-d",
+      "description": "Students select the appropriate foundation material, comparing how buildings on soft mud sink versus those on firm rock."
+    },
+    {
+      "id": "SCI005-04-a",
+      "description": "Students arrange simple construction steps like 'dig hole', 'pour concrete', and 'lay bricks' in the correct sequential order."
+    },
+    {
+      "id": "SCI005-04-b",
+      "description": "Students experiment with a gear train to watch how gears turn together and how their direction changes based on connection."
+    },
+    {
+      "id": "SCI005-04-c",
+      "description": "Students draw a top-down floor plan of a 2-3 room house on a grid, focusing on room placement and layout."
+    },
+    {
+      "id": "SCI005-04-d",
+      "description": "Students explore an interactive profile card of a backhoe to identify its specific parts, understand its function, and learn fun construction facts."
+    },
+    {
+      "id": "SCI003-01-a",
+      "description": "Observe the sun's position throughout the day using the virtual Earth model to see the arc from sunrise to sunset."
+    },
+    {
+      "id": "SCI003-01-b",
+      "description": "Watch the sun repeating its daily arc pattern over several simulated days to recognize predictable cycles."
+    },
+    {
+      "id": "SCI003-01-c",
+      "description": "Predict where the sun will be at specific times by rotating the Earth model to alignment points."
+    },
+    {
+      "id": "SCI003-01-d",
+      "description": "Answer questions verifying the sun's position relative to the time of day, such as identifying where the sun is at noon versus sunrise."
+    },
+    {
+      "id": "SCI003-02-a",
+      "description": "Rotate the virtual Earth relative to a light source to observe the physical creation of day and night."
+    },
+    {
+      "id": "SCI003-02-b",
+      "description": "Categorize objects based on whether they appear during the day or night by dragging them into the correct containers."
+    },
+    {
+      "id": "SCI003-02-c",
+      "description": "Sequence events in the day-night cycle, ordering them from sunrise through night in a logical progression."
+    },
+    {
+      "id": "SCI003-02-d",
+      "description": "Use a virtual telescope to explore objects visible only in the dark night sky."
+    },
+    {
+      "id": "SCI003-03-a",
+      "description": "Watch the moon phases change over a simulated month to observe the transformation of its appearance."
+    },
+    {
+      "id": "SCI003-03-b",
+      "description": "Match visual moon phase images to their correct names through interactive labeling."
+    },
+    {
+      "id": "SCI003-03-c",
+      "description": "Arrange moon phase images in the correct chronological order of the lunar cycle."
+    },
+    {
+      "id": "SCI003-03-d",
+      "description": "Predict the future appearance of the moon by applying knowledge of the lunar phase sequence."
+    },
+    {
+      "id": "SCI003-04-a",
+      "description": "Use binoculars to investigate why stars are visible at night but not during the day."
+    },
+    {
+      "id": "SCI003-04-b",
+      "description": "Observe and track the movement of stars across the night sky, noting the east-to-west direction."
+    },
+    {
+      "id": "SCI003-04-c",
+      "description": "Locate and identify specific star patterns by navigating the virtual night sky."
+    },
+    {
+      "id": "SCI003-04-d",
+      "description": "Answer questions about seasonal sky variations to explain why constellations appear at specific times of the year."
+    },
+    {
+      "id": "SCI003-05-a",
+      "description": "Adjust the seasonal slider to view changes in daylight length throughout the year."
+    },
+    {
+      "id": "SCI003-05-b",
+      "description": "Compare the arc height and duration of sunlight between summer and winter using side-by-side simulation."
+    },
+    {
+      "id": "SCI003-05-c",
+      "description": "Sort seasons by the amount of daylight they receive, from most to least."
+    },
+    {
+      "id": "SCI003-05-d",
+      "description": "Predict trends in daylight as seasons transition by answering interactive questions."
+    }
+  ]
+}
