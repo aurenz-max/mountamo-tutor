@@ -1,0 +1,168 @@
+{
+ "id": "soft-voice-big-voice",
+ "title": "Soft Voice, Big Voice",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a soft or loud voice is heard differently",
+  "summary": "Use a soft voice to call a shy bunny out and a big loud voice to wake a sleeping lion, then call softly without waking the lion. Choosing voice volume for a three-year-old."
+ },
+ "request": {
+  "topic": "Speaking: a soft voice and a loud voice",
+  "grade": "preschool (age 3)",
+  "objective": "Use a soft voice or a loud voice when it is needed."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Soft voice, big voice (preschool, age 3): the child uses their own voice, softly or loudly, and the meadow answers.\n  // A bunny hides in its hole and comes out only for a soft voice that keeps going; a shout sends it back down. A lion\n  // sleeps on a rock and wakes only for a big loud voice. Rings round the child's spot at the bottom grow with the voice,\n  // so the child sees they are heard. Worked by voice alone (the kit's useVoice); offline the tester's stand-in plays it.\n  // params.who: 'bunny' | 'lion' | 'both'. params.sky: 'day' | 'evening'.\n  const W = 680, H = 450;\n  const who = params.who === 'lion' || params.who === 'both' ? params.who : 'bunny';\n  const evening = params.sky === 'evening';\n  const hasBunny = who !== 'lion', hasLion = who !== 'bunny';\n  const v = useVoice();\n  const [bunny, setBunny] = useState('in');\n  const [lion, setLion] = useState('asleep');\n  const [startled, setStartled] = useState(0);\n\n  useEffect(() => {\n    if (v.band === 'soft' && v.ms >= 1500 && bunny !== 'out') setBunny('out');\n    else if (v.band === 'soft' && v.ms >= 500 && bunny === 'in') setBunny('peek');\n    if (v.band === 'loud' && v.ms >= 250) {\n      if (hasBunny && bunny !== 'in') { setBunny('in'); setStartled(n => n + 1); }\n      if (hasLion && lion === 'asleep' && v.ms >= 600) { setLion('awake'); playSound('boing'); }\n    }\n  }, [v.band, v.ms]);\n\n  useEffect(() => {\n    const goal = who === 'bunny' ? bunny === 'out' : who === 'lion' ? lion === 'awake' : bunny === 'out' && lion === 'asleep';\n    lumina.goal(goal);\n    lumina.scene({\n      ...(hasBunny ? { bunny: bunny === 'out' ? 'out of its hole' : bunny === 'peek' ? 'peeking out' : 'down in its hole' } : {}),\n      ...(hasLion ? { lion: lion } : {}),\n      childsVoiceNow: v.band === 'quiet' ? 'quiet' : v.band === 'soft' ? 'a soft voice' : 'a loud voice',\n      timesTheBunnyDuckedBackDown: startled,\n    });\n  }, [bunny, lion, v.band, startled]);\n\n  const BX = hasLion ? 210 : 340, HOLE = 330;\n  const bunnyY = bunny === 'out' ? 0 : bunny === 'peek' ? 52 : 96;\n  const ring = Math.round(v.level * 100) / 100;\n\n  return (\n    <Panel title=\"The Meadow\" caption=\"Use your voice. Watch who hears it.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"svSky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor={evening ? '#fca5a5' : '#7dd3fc'} /><stop offset=\"1\" stopColor={evening ? '#fde68a' : '#e0f2fe'} /></linearGradient>\n          <clipPath id=\"svHole\"><rect x={BX - 90} y=\"0\" width=\"180\" height={HOLE} /></clipPath>\n        </defs>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect width={W} height={H} rx=\"14\" fill=\"url(#svSky)\" />\n        {evening ? <circle cx=\"560\" cy=\"80\" r=\"34\" fill=\"#fb923c\" opacity=\"0.85\" /> : <circle cx=\"590\" cy=\"62\" r=\"28\" fill=\"#fde047\" />}\n        {[[90, 60], [300, 40]].map(([x, y]) => <g key={x} fill=\"#fff\" opacity=\"0.85\"><circle cx={x} cy={y} r=\"16\" /><circle cx={x + 22} cy={y - 8} r=\"20\" /><circle cx={x + 46} cy={y} r=\"15\" /></g>)}\n        <path d=\"M 0 250 Q 170 200 340 236 T 680 226 V 450 H 0 Z\" fill=\"#a3d65c\" />\n        <path d={`M 0 300 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill=\"#6fae3e\" />\n        {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M ${30 + i * 56} ${330 + (i % 3) * 30} l -5 -12 m 5 12 l 0 -15 m 0 15 l 5 -12`} stroke=\"#365314\" strokeOpacity=\"0.55\" strokeWidth=\"2.5\" fill=\"none\" />)}\n\n        {hasLion && <g>\n          <ellipse cx=\"520\" cy=\"300\" rx=\"120\" ry=\"16\" fill=\"#000\" opacity=\"0.2\" />\n          <path d=\"M 410 300 Q 420 236 500 228 Q 600 224 630 300 Z\" fill=\"#94a3b8\" stroke=\"#475569\" strokeWidth=\"3\" />\n          <path d=\"M 440 270 Q 470 250 500 254\" stroke=\"#cbd5e1\" strokeWidth=\"5\" fill=\"none\" strokeLinecap=\"round\" />\n          <Buddy id=\"lion\" kind=\"lion\" x={520} y={246} size={0.78} mood={lion === 'asleep' ? 'sleepy' : 'surprised'} act={lion === 'asleep' ? 'sleep' : 'jump'} actKey={lion} />\n        </g>}\n\n        {hasBunny && <g>\n          <g clipPath=\"url(#svHole)\">\n            <g style={{ transform: `translate(${BX}px, ${HOLE - 10 + bunnyY}px)`, transition: 'transform .7s cubic-bezier(.3,1.4,.5,1)' }}>\n              <Buddy id=\"bunny\" kind=\"bunny\" x={0} y={0} size={0.62} mood={bunny === 'out' ? 'happy' : 'scared'} actKey={startled} />\n            </g>\n          </g>\n          <ellipse cx={BX} cy={HOLE} rx=\"62\" ry=\"16\" fill=\"#3f2a14\" />\n          <path d={`M ${BX - 90} ${HOLE + 4} Q ${BX} ${HOLE + 36} ${BX + 90} ${HOLE + 4} L ${BX + 90} ${HOLE + 40} L ${BX - 90} ${HOLE + 40} Z`} fill=\"#6fae3e\" />\n          <path d={`M ${BX - 74} ${HOLE + 2} Q ${BX} ${HOLE + 26} ${BX + 74} ${HOLE + 2}`} stroke=\"#8a5a2b\" strokeWidth=\"8\" fill=\"none\" strokeLinecap=\"round\" />\n        </g>}\n\n        {/* the child's spot: rings grow with their voice */}\n        <g transform={`translate(${W / 2} ${H - 30})`}>\n          {[1, 2, 3].map(k => <path key={k} d={`M ${-40 - k * 26} 0 A ${40 + k * 26} ${40 + k * 26} 0 0 1 ${40 + k * 26} 0`} fill=\"none\" stroke=\"#f8fafc\" strokeWidth=\"5\" strokeLinecap=\"round\"\n            opacity={ring * 3 >= k - 0.6 ? 0.85 : 0.12} style={{ transition: 'opacity .1s' }} />)}\n          <circle r=\"34\" fill=\"#fde68a\" stroke=\"#92400e\" strokeWidth=\"3\" />\n          <text y=\"12\" textAnchor=\"middle\" fontSize=\"34\">🧒</text>\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "who": "bunny",
+    "sky": "day"
+   },
+   "ask": "Use a soft voice to call Bunny out.",
+   "goal": "A soft voice went on long enough that the bunny came out of its hole.",
+   "proof": [
+    {
+     "do": "voice",
+     "level": 0.3,
+     "ms": 2200,
+     "shot": "soft"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "voice",
+     "level": 0.85,
+     "ms": 2200
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "scene": {
+    "bunny": "down in its hole",
+    "childsVoiceNow": "quiet",
+    "timesTheBunnyDuckedBackDown": 0
+   },
+   "proofScene": {
+    "bunny": "out of its hole",
+    "childsVoiceNow": "quiet",
+    "timesTheBunnyDuckedBackDown": 0
+   },
+   "missScene": {
+    "bunny": "down in its hole",
+    "childsVoiceNow": "quiet",
+    "timesTheBunnyDuckedBackDown": 0
+   }
+  },
+  {
+   "params": {
+    "who": "lion",
+    "sky": "day"
+   },
+   "ask": "Use a big loud voice to wake Lion.",
+   "goal": "A loud voice went on long enough that the lion woke.",
+   "proof": [
+    {
+     "do": "voice",
+     "level": 0.85,
+     "ms": 1200
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "voice",
+     "level": 0.3,
+     "ms": 2200
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "lion": "asleep",
+    "childsVoiceNow": "quiet",
+    "timesTheBunnyDuckedBackDown": 0
+   },
+   "proofScene": {
+    "lion": "awake",
+    "childsVoiceNow": "quiet",
+    "timesTheBunnyDuckedBackDown": 0
+   },
+   "missScene": {
+    "lion": "asleep",
+    "childsVoiceNow": "quiet",
+    "timesTheBunnyDuckedBackDown": 0
+   }
+  },
+  {
+   "params": {
+    "who": "both",
+    "sky": "evening"
+   },
+   "ask": "Call Bunny softly. Let Lion sleep.",
+   "goal": "The bunny came out to a soft voice and the lion is still asleep.",
+   "proof": [
+    {
+     "do": "voice",
+     "level": 0.28,
+     "ms": 2400,
+     "shot": "soft"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "voice",
+     "level": 0.85,
+     "ms": 1200
+    },
+    {
+     "do": "voice",
+     "level": 0.3,
+     "ms": 2400
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "scene": {
+    "bunny": "down in its hole",
+    "lion": "asleep",
+    "childsVoiceNow": "quiet",
+    "timesTheBunnyDuckedBackDown": 0
+   },
+   "proofScene": {
+    "bunny": "out of its hole",
+    "lion": "asleep",
+    "childsVoiceNow": "quiet",
+    "timesTheBunnyDuckedBackDown": 0
+   },
+   "missScene": {
+    "bunny": "out of its hole",
+    "lion": "awake",
+    "childsVoiceNow": "quiet",
+    "timesTheBunnyDuckedBackDown": 0
+   }
+  }
+ ]
+}
