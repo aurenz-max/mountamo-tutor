@@ -16,44 +16,112 @@
   ],
   "problems": [
     {
-      "params": { "who": "bunny", "sky": "day" },
+      "params": {
+        "who": "bunny",
+        "sky": "day"
+      },
       "ask": "Use a soft voice to call Bunny out.",
       "goal": "A soft voice went on long enough that the bunny came out of its hole.",
       "proof": [
-        { "do": "voice", "level": 0.3, "ms": 2200, "shot": "soft" },
-        { "do": "wait", "ms": 800 }
+        {
+          "do": "voice",
+          "level": 0.3,
+          "ms": 2200,
+          "shot": "soft"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
       ],
       "miss": [
-        { "do": "voice", "level": 0.85, "ms": 2200 },
-        { "do": "wait", "ms": 800 }
+        {
+          "do": "voice",
+          "level": 0.85,
+          "ms": 2200
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
       ]
     },
     {
-      "params": { "who": "lion", "sky": "day" },
+      "params": {
+        "who": "lion",
+        "sky": "day"
+      },
       "ask": "Use a big loud voice to wake Lion.",
       "goal": "A loud voice went on long enough that the lion woke.",
       "proof": [
-        { "do": "voice", "level": 0.85, "ms": 1200 },
-        { "do": "wait", "ms": 900 }
+        {
+          "do": "voice",
+          "level": 0.85,
+          "ms": 1200
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
       ],
       "miss": [
-        { "do": "voice", "level": 0.3, "ms": 2200 },
-        { "do": "wait", "ms": 600 }
+        {
+          "do": "voice",
+          "level": 0.3,
+          "ms": 2200
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
       ]
     },
     {
-      "params": { "who": "both", "sky": "evening" },
+      "params": {
+        "who": "both",
+        "sky": "evening"
+      },
       "ask": "Call Bunny softly. Let Lion sleep.",
       "goal": "The bunny came out to a soft voice and the lion is still asleep.",
       "proof": [
-        { "do": "voice", "level": 0.28, "ms": 2400, "shot": "soft" },
-        { "do": "wait", "ms": 800 }
+        {
+          "do": "voice",
+          "level": 0.28,
+          "ms": 2400,
+          "shot": "soft"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
       ],
       "miss": [
-        { "do": "voice", "level": 0.85, "ms": 1200 },
-        { "do": "voice", "level": 0.3, "ms": 2400 },
-        { "do": "wait", "ms": 800 }
+        {
+          "do": "voice",
+          "level": 0.85,
+          "ms": 1200
+        },
+        {
+          "do": "voice",
+          "level": 0.3,
+          "ms": 2400
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
       ]
     }
-  ]
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a soft or loud voice is heard differently",
+    "summary": "Use a soft voice to call a shy bunny out and a big loud voice to wake a sleeping lion, then call softly without waking the lion. Choosing voice volume for a three-year-old."
+  }
 }

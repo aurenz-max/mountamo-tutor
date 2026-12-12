@@ -16,53 +16,163 @@
   ],
   "problems": [
     {
-      "params": { "show": ["jump"], "cards": ["sleep", "jump", "wave"], "place": "room" },
+      "params": {
+        "show": [
+          "jump"
+        ],
+        "cards": [
+          "sleep",
+          "jump",
+          "wave"
+        ],
+        "place": "room"
+      },
       "ask": "Tell Puppy to do what Kitty does.",
       "goal": "Puppy's last move is a jump.",
       "proof": [
-        { "do": "wait", "ms": 1600, "shot": "kitty-shows" },
-        { "do": "hear", "text": "Jump" },
-        { "do": "wait", "ms": 400 }
+        {
+          "do": "wait",
+          "ms": 1600,
+          "shot": "kitty-shows"
+        },
+        {
+          "do": "hear",
+          "text": "Jump"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
       ],
       "miss": [
-        { "do": "wait", "ms": 1200 },
-        { "do": "click", "target": "#card-sleep" },
-        { "do": "wait", "ms": 400 }
+        {
+          "do": "wait",
+          "ms": 1200
+        },
+        {
+          "do": "click",
+          "target": "#card-sleep"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
       ]
     },
     {
-      "params": { "show": ["sleep"], "cards": ["dance", "eat", "sleep"], "place": "garden" },
+      "params": {
+        "show": [
+          "sleep"
+        ],
+        "cards": [
+          "dance",
+          "eat",
+          "sleep"
+        ],
+        "place": "garden"
+      },
       "ask": "What is Kitty doing? Tell Puppy to do it.",
       "goal": "Puppy's last move is sleeping.",
       "proof": [
-        { "do": "wait", "ms": 1600 },
-        { "do": "click", "target": "#card-sleep" },
-        { "do": "wait", "ms": 400 }
+        {
+          "do": "wait",
+          "ms": 1600
+        },
+        {
+          "do": "click",
+          "target": "#card-sleep"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
       ],
       "miss": [
-        { "do": "wait", "ms": 1200 },
-        { "do": "hear", "text": "eat" },
-        { "do": "wait", "ms": 400 }
+        {
+          "do": "wait",
+          "ms": 1200
+        },
+        {
+          "do": "hear",
+          "text": "eat"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
       ]
     },
     {
-      "params": { "show": ["spin", "wave"], "cards": ["wave", "jump", "spin"], "place": "room" },
+      "params": {
+        "show": [
+          "spin",
+          "wave"
+        ],
+        "cards": [
+          "wave",
+          "jump",
+          "spin"
+        ],
+        "place": "room"
+      },
       "ask": "Kitty does two moves. Tell Puppy both, in order.",
       "goal": "Puppy's last two moves are spin, then wave.",
       "proof": [
-        { "do": "wait", "ms": 3600, "shot": "kitty-shows" },
-        { "do": "hear", "text": "spin around" },
-        { "do": "wait", "ms": 900 },
-        { "do": "click", "target": "#card-wave" },
-        { "do": "wait", "ms": 400 }
+        {
+          "do": "wait",
+          "ms": 3600,
+          "shot": "kitty-shows"
+        },
+        {
+          "do": "hear",
+          "text": "spin around"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        },
+        {
+          "do": "click",
+          "target": "#card-wave"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
       ],
       "miss": [
-        { "do": "wait", "ms": 1200 },
-        { "do": "click", "target": "#card-wave" },
-        { "do": "wait", "ms": 600 },
-        { "do": "hear", "text": "spin" },
-        { "do": "wait", "ms": 400 }
+        {
+          "do": "wait",
+          "ms": 1200
+        },
+        {
+          "do": "click",
+          "target": "#card-wave"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "hear",
+          "text": "spin"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
       ]
     }
-  ]
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "an action word names a move",
+    "summary": "Watch Kitty do a move, then say the action word or tap its picture so Puppy does it, ending with two moves in order. Naming action words for a four-year-old."
+  }
 }

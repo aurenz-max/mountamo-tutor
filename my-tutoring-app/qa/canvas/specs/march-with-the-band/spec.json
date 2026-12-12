@@ -476,5 +476,16 @@
         }
       ]
     }
-  ]
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "order"
+    ],
+    "mechanism": "a steady beat keeps an even pace",
+    "summary": "Tap a drum along with a marching band at a slow and a quick pace, then keep the beat going alone after the band rests. Keeping a steady beat for a four-year-old."
+  }
 }
