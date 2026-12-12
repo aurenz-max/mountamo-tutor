@@ -37,6 +37,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Letter formation: the child traces c, o, a, t and d stroke by stroke from the green start dot, in the right order and direction." },
   "draw-the-shape": { title: "Draw the Shape", subject: "MATHEMATICS", strand: "Hands and lines", tier: "ready-for-k",
     skill: "Copy a cross, a square, a triangle and a house by drawing straight lines from dot to dot. Drawing shapes before letters, ready for kindergarten." },
+  "chalk-shapes": { title: "Chalk Shapes", subject: "LANGUAGE_ARTS", strand: "Hands and lines", tier: "age-4",
+    skill: "Draw with a finger on a chalkboard: rain falling down, a road across, a round ball, a ribbon that crosses, a square window. The pre-writing strokes for a four-year-old." },
   // Listening and doing
   "wake-the-puppy": { title: "Wake the Puppy", subject: "LANGUAGE_ARTS", strand: "Listening and doing", tier: "age-3",
     skill: "Tap to wake the puppy, the kitty, or the puppy on the red cushion. Listening and first taps, for age 3." },
@@ -196,6 +198,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Put icing on every triangle, circle or square cookie, also the turned, small and thin ones. Shape names, ready for kindergarten." },
   "copy-the-tower": { title: "Copy the Tower", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "ready-for-k",
     skill: "Look at a picture of a block building and make the same one, from a tower of three to five blocks in three columns. Copying a design, ready for kindergarten." },
+  "tower-to-the-nest": { title: "Tower to the Nest", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "age-4",
+    skill: "Stack boxes, a ball and a cone into a tower that stands up to a nest; a block put on a ball or a cone, or hung over an edge, falls off. Which shapes stack, for a four-year-old." },
   // Sorting and the world
   "boat-or-truck": { title: "Water, Road or Sky?", subject: "SOCIAL_STUDIES", strand: "Sorting and the world", tier: "age-3",
     skill: "Put a boat, a car, a plane and more on the water, the road or in the sky. Where things go, for age 3." },
@@ -233,6 +237,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Put a hen, a sunflower, a person and a butterfly in order from the youngest to the oldest. How living things grow, ready for kindergarten." },
   "five-senses": { title: "Five Senses", subject: "SCIENCE", strand: "Sorting and the world", tier: "ready-for-k",
     skill: "Pick the ears for a bell, the eyes for a rainbow, the nose for a flower, the hands for a soft cat, then two parts for popcorn. The five senses, ready for kindergarten." },
+  "lunch-for-friends": { title: "Lunch for Friends", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-3",
+    skill: "Drag or tap each food onto the plate of the animal friend that eats it: a carrot for the bunny, a bone for the dog, fish for the cat. Sorting by who eats what for a three-year-old." },
   // Feelings and friends
   "boo-boo-bandage": { title: "Boo-Boo Bandage", subject: "SOCIAL_STUDIES", strand: "Feelings and friends", tier: "age-3",
     skill: "Put bandages where a bear, a bunny and a cat are hurt. Noticing and caring for a friend, for age 3." },
