@@ -12,7 +12,8 @@
     "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
     "Trying is how the child finds out: the bowls and baths show steam or ice only once they are tried.",
     "The friend shows what each one is like, the last one tried counts, and all can be tried again.",
-    "The last one turns the first around: the hat that fits a little friend is the smallest one."
+    "The last one turns the first around: the hat that fits a little friend is the smallest one.",
+    "Cloud gate (12-12): on problem 3 the warm bath was the last one, so trying every bath from left to right ended on the answer. The warm bath is now in the middle."
   ],
   "problems": [
     {
@@ -87,8 +88,8 @@
         "friend": "dog",
         "each": [
           "cold",
-          "hot",
-          "right"
+          "right",
+          "hot"
         ]
       },
       "ask": "Try the baths! Which one is just right?",
@@ -96,7 +97,7 @@
       "proof": [
         {
           "do": "click",
-          "target": "#try-2"
+          "target": "#try-1"
         },
         {
           "do": "wait",
