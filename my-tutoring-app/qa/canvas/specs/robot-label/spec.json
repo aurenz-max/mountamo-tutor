@@ -11,7 +11,7 @@
   "polish": [
     "Written by Claude Code (no model call). A misconception canvas for place.zero-place-dropped.",
     "The rule is carried by the label: it has no slots and no place names, so a child who leaves the zero out sees a label that looks finished. All ten digits are always in the tray, so the 0 is there and not pointed at.",
-    "The wrong build that names the idea is the order's digits with the zero missing (25 for 2 slabs and 5 cubes). A zero in the wrong place reads 250, a number joined as it is said reads 2005, and a miscount changes a digit, so none of them reads 25.",
+    "The wrong build that names the idea is the order's digits with the zero missing (25 for 2 slabs and 5 cubes). A zero in the wrong place reads 250, a number joined as it is said reads 2005, and a miscount changes a digit, so none of them reads 25. The key says 1 slab = 100, because a child who takes a slab for a ten would also write 25.",
     "Problems 2 to 4 have the robot: Pack makes it pack exactly what the label says, so 34 comes out as 3 sticks and 4 cubes beside an order of 3 slabs and 4 cubes. Problem 3 gives two orders that the idea labels the same.",
     "Problems 1 and 5 have no robot and no packing bay: nothing on screen answers back.",
     "The program computes the misrules from the order: zero left out, zero in the wrong place, numbers joined as said.",

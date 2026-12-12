@@ -218,6 +218,8 @@ function Display({ params, lumina }) {
           </g>
         )}
         <text x={rows[0].shelf.x + 4} y="76" fontSize="16" fill="#cbd5e1">{pair ? 'Orders' : 'Order'}</text>
+        {/* what a block holds, only for the kinds in the order: a child who takes a slab for a ten would also write 25 */}
+        <text x={rows[0].shelf.x + 66} y="76" fontSize="15" fill="#94a3b8">{[orders.some(o => o[0]) && '1 slab = 100', orders.some(o => o[1]) && '1 stick = 10'].filter(Boolean).join(',  ')}</text>
         {rows.map((r, i) => (
           <g key={i}>
             {rack(r.shelf.x, r.y, r.shelf.w)}
