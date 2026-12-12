@@ -1,0 +1,210 @@
+{
+  "id": "make-it-right",
+  "title": "Make It Right",
+  "request": {
+    "topic": "Feelings and friends: fix a thing that went wrong",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "When an accident happens, find what can make it right."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "Nobody is to blame in the ask. It is about what to do next.",
+    "Whatever is brought lies beside the accident, and the friend nods the same way at anything.",
+    "The wrong attempt is a nice thing that does not mend it, or one that makes it worse, such as scissors for a torn picture."
+  ],
+  "problems": [
+    {
+      "params": {
+        "scene": "spilled milk",
+        "friend": "bear",
+        "things": [
+          "balloon",
+          "milk",
+          "sponge",
+          "ball"
+        ]
+      },
+      "ask": "Oops, the milk spilled! What can clean it up?",
+      "goal": "The sponge is beside the milk.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#spot"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#spot"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "scene": "torn picture",
+        "friend": "cat",
+        "things": [
+          "scissors",
+          "tape",
+          "hat",
+          "banana"
+        ]
+      },
+      "ask": "Kitty's picture tore. What can fix it?",
+      "goal": "The tape is beside the picture.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#spot"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#spot"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "scene": "dry flower",
+        "friend": "frog",
+        "things": [
+          "kite",
+          "cookie",
+          "drum",
+          "watering can"
+        ]
+      },
+      "ask": "Nobody looked after the flower. What does it need now?",
+      "goal": "The watering can is beside the flower.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#spot"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#spot"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "scene": "cookie crumbs",
+        "friend": "lion",
+        "things": [
+          "broom",
+          "cookie",
+          "car",
+          "balloon"
+        ]
+      },
+      "ask": "Crumbs all over! What will help Lion clean up?",
+      "goal": "The broom is beside the crumbs.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#spot"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#spot"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "scene": "teddy with a torn arm",
+        "friend": "bunny",
+        "things": [
+          "ball",
+          "hat",
+          "thread",
+          "scissors"
+        ]
+      },
+      "ask": "Teddy's arm came off. What can put it back on?",
+      "goal": "The thread is beside Teddy.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#spot"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#spot"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "an accident can be put right",
+    "summary": "Find what helps after spilled milk, a torn picture, a dry flower, crumbs on the floor and a torn teddy. Putting things right, ready for kindergarten."
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "id": "block-ruler",
+  "title": "Block Ruler",
+  "request": {
+    "topic": "Size: how long a thing is in blocks",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Lay blocks end to end to measure how long something is."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "Blocks always start at the red line with the animal, and touch end to end.",
+    "Flat, then standing up, then one block longer than the thing, then too many blocks to start with.",
+    "The wrong attempt stops a block short, or matches the snake when one more was asked for."
+  ],
+  "problems": [
+    {
+      "params": {
+        "thing": "worm",
+        "len": 3
+      },
+      "ask": "Make a line of blocks just as long as Worm.",
+      "goal": "Three blocks reach from the start to the end of the worm.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "crocodile",
+        "len": 6
+      },
+      "ask": "How long is Crocodile? Measure with blocks.",
+      "goal": "Six blocks reach the end of the crocodile.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "flower",
+        "len": 5
+      },
+      "ask": "Stack blocks until they are as tall as the flower.",
+      "goal": "Five blocks reach the top of the flower.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "snake",
+        "len": 4,
+        "more": 1
+      },
+      "ask": "Make the blocks one block longer than Snake.",
+      "goal": "Five blocks go one past the end of the snake.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "caterpillar",
+        "len": 5,
+        "start": 8
+      },
+      "ask": "Too many blocks! Make them as long as Caterpillar.",
+      "goal": "Five blocks reach the end of the caterpillar.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#blocks"
+        },
+        {
+          "do": "click",
+          "target": "#blocks"
+        },
+        {
+          "do": "click",
+          "target": "#blocks"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#blocks"
+        },
+        {
+          "do": "click",
+          "target": "#blocks"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "measure"
+    ],
+    "mechanism": "length is how many blocks end to end",
+    "summary": "Lay blocks end to end beside a worm, a crocodile and a caterpillar, stack them beside a flower, and make a line one block longer than a snake. First measuring, ready for kindergarten."
+  }
+}
