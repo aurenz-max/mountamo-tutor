@@ -19,7 +19,8 @@
     "Seed changes: cat (problem 1) became cloud and moon (problem 3) became kite so the decoy goes with the key; mop became moon because the only mop-like emoji, a broom, is named broom by a child; fan was dropped because its emoji does not render on every system and fire took its place; dog stays in problem 2 as the plain decoy where everything-in is the miss.",
     "Problem 1 has the child tap the key first in the proof and the miss, so the tap path (no move, a lumina.say) is played by the gate.",
     "Proofs are drags only: tapping to hear a name is help the child may use, not a step of the solution (PK one-hand-action probe).",
-    "Problem 1 has three pictures, one that starts like sun: with two, half of all random drags were right (12-11)."
+    "Problem 1 has three pictures, one that starts like sun: with two, half of all random drags were right (12-11).",
+    "Preschool play test (12-12): the seal picture (🦭) reads as a walrus or a sea lion to a child, and it is an Emoji 13 picture that Windows 10 does not draw. It is now a snake (🐍), which starts with the same sound."
   ],
   "problems": [
     {
@@ -92,13 +93,13 @@
             "emoji": "🧦"
           },
           {
-            "name": "seal",
-            "emoji": "🦭"
+            "name": "snake",
+            "emoji": "🐍"
           }
         ]
       },
       "ask": "Find the pictures that start like sun. Put them in the basket.",
-      "goal": "The basket holds the sock and the seal, and the dog stays on the rug.",
+      "goal": "The basket holds the sock and the snake, and the dog stays on the rug.",
       "proof": [
         {
           "do": "drag",
@@ -339,6 +340,6 @@
       "sort"
     ],
     "mechanism": "same first sound as the key word",
-    "summary": "Beginning sounds: the child hears picture names and sorts into a basket the pictures whose names start with the same sound as the key word (sun, sock, seal), leaving out pictures that only go with it in meaning or rhyme with it."
+    "summary": "Beginning sounds: the child hears picture names and sorts into a basket the pictures whose names start with the same sound as the key word (sun, sock, snake), leaving out pictures that only go with it in meaning or rhyme with it."
   }
 }
