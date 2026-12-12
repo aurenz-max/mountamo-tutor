@@ -1,0 +1,313 @@
+{
+ "id": "big-bed-small-bed",
+ "title": "Big Bed, Small Bed",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "big goes with big, small with small",
+  "summary": "Put big and small friends into the bed of their size. First size words for a three-year-old."
+ },
+ "request": {
+  "topic": "Size: big and small",
+  "grade": "preschool (age 3)",
+  "objective": "Match a big thing with a big one and a small with a small."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Big bed, small bed (preschool, age 3): big and small. Two beds, one big and one small, and one or two sleepy friends on\n  // the rug. The child drags a friend to a bed. Any friend gets into any bed: a big one hangs over the sides of the small\n  // bed, a small one is lost in the big bed. A friend put in a full bed sends the other back to the rug.\n  // params.friends: [{ who: 'bear' | 'rabbit' | 'cat', size: 'big' | 'small' }] (1-2). params.beds: ['big', 'small'] in\n  // either order. params.covers: the two covers' colours, left to right.\n  const W = 680, H = 460, BASE = 288;\n  const PIC = { bear: '🧸', rabbit: '🐇', cat: '🐈' };\n  const friends = (Array.isArray(params.friends) && params.friends.length ? params.friends : [{ who: 'bear', size: 'big' }]).slice(0, 2);\n  const beds = params.beds && params.beds[0] === 'small' ? ['small', 'big'] : ['big', 'small'];\n  const covers = Array.isArray(params.covers) && params.covers.length === 2 ? params.covers : ['#60a5fa', '#f472b6'];\n  const font = f => (f.size === 'big' ? 136 : 74), K = b => (b === 'big' ? 1 : 0.56);\n  const BX = beds[0] === 'big' ? [196, 524] : [156, 484];\n  const home = i => ({ x: W / 2 + (i - (friends.length - 1) / 2) * 200, y: friends[i].size === 'big' ? 382 : 408 });\n  const [at, setAt] = useState(() => friends.map(() => -1));\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  useEffect(() => {\n    lumina.goal(friends.every((f, i) => at[i] >= 0 && beds[at[i]] === f.size));\n    lumina.scene({ friends: friends.map((f, i) => `the ${f.size} ${f.who} is ${at[i] < 0 ? 'on the rug' : `in the ${beds[at[i]]} bed`}`), beds: `${beds[0]} bed on the left, ${beds[1]} bed on the right` });\n  }, [at]);\n\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = (i, e) => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ i, finger: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };\n  const onMove = e => { if (!drag || e.pointerId !== drag.finger) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };\n  const onUp = e => {\n    if (!drag || e.pointerId !== drag.finger) return;\n    const p = point(e), i = drag.i;\n    setDrag(null);\n    if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return;\n    const b = p.y > 322 ? -1 : Math.abs(p.x - BX[0]) < Math.abs(p.x - BX[1]) ? 0 : 1;\n    setAt(a => a.map((x, j) => (j === i ? b : x === b ? -1 : x)));\n  };\n\n  const friend = i => {\n    const f = friends[i], held = drag && drag.i === i, b = at[i], k = b >= 0 ? K(beds[b]) : 1;\n    const p = held ? drag : b >= 0 ? { x: BX[b], y: BASE - 82 * k - font(f) * 0.2 } : home(i);\n    return <g key={i} id={\"friend-\" + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) scale(${held ? 1.06 : 1})`, transition: held ? 'none' : 'transform .35s ease-out' }}>\n      <circle r={Math.max(50, font(f) * 0.52)} fill=\"transparent\" />\n      {!held && b < 0 && <ellipse cy={font(f) * 0.49} rx={font(f) * 0.46} ry={font(f) * 0.08} fill=\"#000\" opacity=\"0.25\" />}\n      <text textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={font(f)} style={{ pointerEvents: 'none' }}>{PIC[f.who] || PIC.bear}</text>\n    </g>;\n  };\n  const inBed = b => friends.map((_, i) => i).filter(i => at[i] === b && !(drag && drag.i === i));\n\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"bsShade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0.35\" /><stop offset=\"0.5\" stopColor=\"#fff\" stopOpacity=\"0\" /><stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.28\" /></linearGradient>\n          <linearGradient id=\"bsWall\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#fde2c4\" /><stop offset=\"1\" stopColor=\"#fbcf9f\" /></linearGradient>\n        </defs>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" /><rect width={W} height={H} rx=\"14\" fill=\"url(#bsWall)\" />\n          {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M ${i * 60 + 18} 0 V 250`} stroke=\"#fff\" strokeOpacity=\"0.35\" strokeWidth=\"10\" />)}\n          <rect y=\"244\" width={W} height=\"10\" fill=\"#fffaf0\" /><path d={`M 0 254 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill=\"#a06a3f\" />\n          {Array.from({ length: 5 }, (_, i) => <path key={i} d={`M 0 ${286 + i * 38} H ${W}`} stroke=\"#6b3f1a\" strokeOpacity=\"0.3\" strokeWidth=\"2\" />)}\n          <ellipse cx=\"340\" cy=\"412\" rx=\"260\" ry=\"42\" fill=\"#99f6e4\" /><ellipse cx=\"340\" cy=\"412\" rx=\"240\" ry=\"34\" fill=\"none\" stroke=\"#14b8a6\" strokeWidth=\"4\" strokeDasharray=\"12 9\" />\n        </g>\n        {beds.map((b, i) => <g key={b} transform={`translate(${BX[i]} ${BASE}) scale(${K(b)})`} style={{ pointerEvents: 'none' }}>\n          <ellipse cy=\"22\" rx=\"156\" ry=\"17\" fill=\"#000\" opacity=\"0.28\" />\n          <path d=\"M -136 18 V -176 Q -136 -216 -96 -216 Q 0 -250 96 -216 Q 136 -216 136 -176 V 18 Z\" fill=\"#b45309\" stroke=\"#78350f\" strokeWidth=\"4\" /><path d=\"M -136 18 V -176 Q -136 -216 -96 -216 Q 0 -250 96 -216 Q 136 -216 136 -176 V 18 Z\" fill=\"url(#bsShade)\" />\n          <rect x=\"-116\" y=\"-120\" width=\"232\" height=\"90\" rx=\"10\" fill=\"#f8fafc\" /><path d=\"M -82 -94 Q -92 -150 -54 -148 Q 0 -156 54 -148 Q 92 -150 82 -94 Z\" fill=\"#fff\" stroke=\"#cbd5e1\" strokeWidth=\"3\" />\n        </g>)}\n        {[0, 1].map(b => inBed(b).map(friend))}\n        {beds.map((b, i) => <g key={b} id={\"bed-\" + b} transform={`translate(${BX[i]} ${BASE}) scale(${K(b)})`} style={{ pointerEvents: 'none' }}>\n          <path d=\"M -124 -78 Q 0 -98 124 -78 V -8 H -124 Z\" fill={covers[i]} /><path d=\"M -124 -78 Q 0 -98 124 -78 V -8 H -124 Z\" fill=\"url(#bsShade)\" /><path d=\"M -124 -74 Q 0 -94 124 -74\" fill=\"none\" stroke=\"#fff\" strokeWidth=\"14\" />\n          {[-80, -27, 27, 80].map(x => <circle key={x} cx={x} cy=\"-38\" r=\"9\" fill=\"#fff\" opacity=\"0.6\" />)}\n          <rect x=\"-144\" y=\"-14\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#b45309\" stroke=\"#78350f\" strokeWidth=\"4\" />{[-1, 1].map(s => <circle key={s} cx={s * 136} cy=\"-18\" r=\"13\" fill=\"#d97706\" stroke=\"#78350f\" strokeWidth=\"3\" />)}\n        </g>)}\n        {friends.map((_, i) => i).filter(i => at[i] < 0 || (drag && drag.i === i)).sort((a, b) => (drag && drag.i === a ? 1 : 0) - (drag && drag.i === b ? 1 : 0)).map(friend)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "friends": [
+     {
+      "who": "bear",
+      "size": "big"
+     }
+    ],
+    "beds": [
+     "big",
+     "small"
+    ],
+    "covers": [
+     "#60a5fa",
+     "#f472b6"
+    ]
+   },
+   "ask": "Put Big Bear in the big bed.",
+   "goal": "The big bear is in the big bed.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#friend-0",
+     "to": "#bed-big"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#friend-0",
+     "to": "#bed-small"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "friends": [
+     "the big bear is on the rug"
+    ],
+    "beds": "big bed on the left, small bed on the right"
+   },
+   "proofScene": {
+    "friends": [
+     "the big bear is in the big bed"
+    ],
+    "beds": "big bed on the left, small bed on the right"
+   },
+   "missScene": {
+    "friends": [
+     "the big bear is in the small bed"
+    ],
+    "beds": "big bed on the left, small bed on the right"
+   }
+  },
+  {
+   "params": {
+    "friends": [
+     {
+      "who": "bear",
+      "size": "small"
+     }
+    ],
+    "beds": [
+     "big",
+     "small"
+    ],
+    "covers": [
+     "#fbbf24",
+     "#a78bfa"
+    ]
+   },
+   "ask": "Little Bear wants the small bed.",
+   "goal": "The small bear is in the small bed.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#friend-0",
+     "to": "#bed-small"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#friend-0",
+     "to": "#bed-big"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "friends": [
+     "the small bear is on the rug"
+    ],
+    "beds": "big bed on the left, small bed on the right"
+   },
+   "proofScene": {
+    "friends": [
+     "the small bear is in the small bed"
+    ],
+    "beds": "big bed on the left, small bed on the right"
+   },
+   "missScene": {
+    "friends": [
+     "the small bear is in the big bed"
+    ],
+    "beds": "big bed on the left, small bed on the right"
+   }
+  },
+  {
+   "params": {
+    "friends": [
+     {
+      "who": "bear",
+      "size": "small"
+     },
+     {
+      "who": "bear",
+      "size": "big"
+     }
+    ],
+    "beds": [
+     "small",
+     "big"
+    ],
+    "covers": [
+     "#34d399",
+     "#fb923c"
+    ]
+   },
+   "ask": "Put each bear in the right bed.",
+   "goal": "Each bear is in the bed of its size.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#friend-0",
+     "to": "#bed-small"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "drag",
+     "target": "#friend-1",
+     "to": "#bed-big"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#friend-0",
+     "to": "#bed-big"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "drag",
+     "target": "#friend-1",
+     "to": "#bed-small"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "friends": [
+     "the small bear is on the rug",
+     "the big bear is on the rug"
+    ],
+    "beds": "small bed on the left, big bed on the right"
+   },
+   "proofScene": {
+    "friends": [
+     "the small bear is in the small bed",
+     "the big bear is in the big bed"
+    ],
+    "beds": "small bed on the left, big bed on the right"
+   },
+   "missScene": {
+    "friends": [
+     "the small bear is in the big bed",
+     "the big bear is in the small bed"
+    ],
+    "beds": "small bed on the left, big bed on the right"
+   }
+  },
+  {
+   "params": {
+    "friends": [
+     {
+      "who": "cat",
+      "size": "big"
+     },
+     {
+      "who": "rabbit",
+      "size": "small"
+     }
+    ],
+    "beds": [
+     "small",
+     "big"
+    ],
+    "covers": [
+     "#f87171",
+     "#38bdf8"
+    ]
+   },
+   "ask": "Big cat, small rabbit. Put them to bed.",
+   "goal": "The big cat is in the big bed and the small rabbit is in the small one.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#friend-0",
+     "to": "#bed-big"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "drag",
+     "target": "#friend-1",
+     "to": "#bed-small"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#friend-0",
+     "to": "#bed-small"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "drag",
+     "target": "#friend-1",
+     "to": "#bed-big"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "friends": [
+     "the big cat is on the rug",
+     "the small rabbit is on the rug"
+    ],
+    "beds": "small bed on the left, big bed on the right"
+   },
+   "proofScene": {
+    "friends": [
+     "the big cat is in the big bed",
+     "the small rabbit is in the small bed"
+    ],
+    "beds": "small bed on the left, big bed on the right"
+   },
+   "missScene": {
+    "friends": [
+     "the big cat is in the small bed",
+     "the small rabbit is in the big bed"
+    ],
+    "beds": "small bed on the left, big bed on the right"
+   }
+  }
+ ]
+}

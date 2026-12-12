@@ -1,0 +1,242 @@
+{
+  "id": "big-bed-small-bed",
+  "title": "Big Bed, Small Bed",
+  "request": {
+    "topic": "Size: big and small",
+    "grade": "preschool (age 3)",
+    "objective": "Match a big thing with a big one and a small with a small."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "Any friend gets into any bed. A big bear hangs over the small bed, a small one is lost in the big one; nothing pushes it out.",
+    "The beds change sides and covers between problems, so neither place nor colour answers.",
+    "Problems 3 and 4 have two friends and ask for both."
+  ],
+  "problems": [
+    {
+      "params": {
+        "friends": [
+          {
+            "who": "bear",
+            "size": "big"
+          }
+        ],
+        "beds": [
+          "big",
+          "small"
+        ],
+        "covers": [
+          "#60a5fa",
+          "#f472b6"
+        ]
+      },
+      "ask": "Put Big Bear in the big bed.",
+      "goal": "The big bear is in the big bed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend-0",
+          "to": "#bed-big"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend-0",
+          "to": "#bed-small"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "who": "bear",
+            "size": "small"
+          }
+        ],
+        "beds": [
+          "big",
+          "small"
+        ],
+        "covers": [
+          "#fbbf24",
+          "#a78bfa"
+        ]
+      },
+      "ask": "Little Bear wants the small bed.",
+      "goal": "The small bear is in the small bed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend-0",
+          "to": "#bed-small"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend-0",
+          "to": "#bed-big"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "who": "bear",
+            "size": "small"
+          },
+          {
+            "who": "bear",
+            "size": "big"
+          }
+        ],
+        "beds": [
+          "small",
+          "big"
+        ],
+        "covers": [
+          "#34d399",
+          "#fb923c"
+        ]
+      },
+      "ask": "Put each bear in the right bed.",
+      "goal": "Each bear is in the bed of its size.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend-0",
+          "to": "#bed-small"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#friend-1",
+          "to": "#bed-big"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend-0",
+          "to": "#bed-big"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#friend-1",
+          "to": "#bed-small"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "who": "cat",
+            "size": "big"
+          },
+          {
+            "who": "rabbit",
+            "size": "small"
+          }
+        ],
+        "beds": [
+          "small",
+          "big"
+        ],
+        "covers": [
+          "#f87171",
+          "#38bdf8"
+        ]
+      },
+      "ask": "Big cat, small rabbit. Put them to bed.",
+      "goal": "The big cat is in the big bed and the small rabbit is in the small one.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend-0",
+          "to": "#bed-big"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#friend-1",
+          "to": "#bed-small"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend-0",
+          "to": "#bed-small"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#friend-1",
+          "to": "#bed-big"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "big goes with big, small with small",
+    "summary": "Put big and small friends into the bed of their size. First size words for a three-year-old."
+  }
+}
