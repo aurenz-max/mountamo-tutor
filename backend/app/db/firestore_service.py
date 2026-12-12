@@ -22,6 +22,27 @@ from ..services import learning_observations, misconception_receipts
 logger = logging.getLogger(__name__)
 
 
+NAMED_PASSES_TO_RESOLVE = 2
+
+
+def named_pass_updates(active: Dict[str, Dict[str, Any]], misconception_id: str, source: str, timestamp: str) -> Dict[str, Dict[str, Any]]:
+    """Updates for one first-try pass on a problem built to test a named misconception.
+
+    Every active record holding that id gains the pass; passes on NAMED_PASSES_TO_RESOLVE
+    different problems resolve it. A re-detection rewrites the record, which drops its passes.
+    """
+    updates: Dict[str, Dict[str, Any]] = {}
+    for key, data in active.items():
+        if data.get("misconception_id") != misconception_id:
+            continue
+        passes = [p for p in (data.get("named_passes") or []) if p != source] + [source]
+        update: Dict[str, Any] = {"named_passes": passes}
+        if len(passes) >= NAMED_PASSES_TO_RESOLVE:
+            update.update({"status": "resolved", "resolved_at": timestamp, "resolved_by": "named-pass"})
+        updates[key] = update
+    return updates
+
+
 def _count_named(previous: Dict[str, Any], misconception_id: Optional[str]) -> Dict[str, int]:
     """Detections per named misconception on one slot, kept when the slot is overwritten."""
     counts = dict((previous or {}).get("named_detections") or {})
@@ -1198,6 +1219,52 @@ class FirestoreService:
         except Exception as e:
             logger.error(f"Error storing misconception in Firestore: {str(e)}")
             raise
+
+    async def record_named_misconception_event(
+        self,
+        student_id: int,
+        misconception_id: str,
+        event: str,
+        source: str,
+        primitive_type: str,
+        misconception_text: Optional[str] = None,
+        subskill_id: Optional[str] = None,
+        firebase_uid: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Evidence from content built to test one named misconception.
+
+        'shown': the learner made the move that idea produces. One record per id
+        (`named::<id>`), set active with no passes. 'passed': a first-try pass on such a
+        problem; see named_pass_updates. A pass for an id the learner does not hold stores nothing.
+        """
+        timestamp = datetime.now(timezone.utc).isoformat()
+        collection = self._misconceptions_subcollection(student_id)
+        active = {doc.id: doc.to_dict() for doc in collection.where('status', '==', 'active').stream()}
+        if event == "shown":
+            key = f"named::{misconception_id}"
+            doc_ref = collection.document(key)
+            old = doc_ref.get()
+            previous = old.to_dict() if old.exists else {}
+            await self._ensure_student_document(student_id, firebase_uid)
+            data = self._prepare_firestore_data(self._add_migration_metadata({
+                "student_id": student_id, "primitive_type": primitive_type, "scope": "primitive", "skill_id": None,
+                "subskill_id": subskill_id, "misconception_key": key,
+                "misconception_text": misconception_text or previous.get("misconception_text") or misconception_id,
+                "misconception_id": misconception_id, "source_attempt_id": source, "confidence": "high",
+                "evidence_tier": "content", "last_detected_at": timestamp, "status": "active", "resolved_at": None,
+                "firebase_uid": firebase_uid, "created_at": previous.get("created_at", timestamp),
+                "named_detections": _count_named(previous, misconception_id), "named_passes": [],
+            }))
+            doc_ref.set(data)
+            for other, item in active.items():
+                if other != key and item.get("misconception_id") == misconception_id and item.get("named_passes"):
+                    collection.document(other).update({"named_passes": []})
+            return {"stored": True, "status": "active", "misconceptionKey": key}
+        updates = named_pass_updates(active, misconception_id, source, timestamp)
+        for key, update in updates.items():
+            collection.document(key).update(update)
+        resolved = sum(1 for u in updates.values() if u.get("status") == "resolved")
+        return {"stored": bool(updates), "held": len(updates), "resolved": resolved}
 
     async def resolve_misconception(
         self,

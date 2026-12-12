@@ -29,6 +29,8 @@ export interface CanvasChallenge {
   scene: unknown;
   proofScene?: unknown;
   missScene?: unknown;
+  /** The named misconception (`service/misconceptions`) whose wrong build `miss` plays. Never shown. */
+  missId?: string;
   /** What the page reported with `lumina.answer` when its author played it: the child may say it, or show it and press
    *  Check. Absent on a canvas that is only shown. Never shown, and it reaches the tutor only as the judge's key. */
   spoken?: CanvasSpoken;

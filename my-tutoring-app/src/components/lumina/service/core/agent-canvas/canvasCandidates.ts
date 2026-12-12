@@ -19,6 +19,7 @@ import { ai } from '../../geminiClient';
 import { CANVAS_LIBRARY, type CanvasLibraryEntry } from './library';
 import { CANVAS_PILOT } from './library/pilot';
 import { heldCanvasIds, isPilotStudent } from './pilotVotes';
+import { knownMisconceptions } from '../../misconceptions/registry';
 
 export interface CanvasOffer {
   entry: CanvasLibraryEntry;
@@ -28,10 +29,11 @@ export interface CanvasOffer {
   objectiveIds: string[];
   /** Preschool: it shares the lesson's topic and practises its own skill, so its result is never an objective's evidence. */
   topicOnly?: boolean;
+  /** The named misconceptions this child holds that the canvas was built to test and fix (`targetedOffers`). */
+  targets?: string[];
 }
 
 export interface PracticeOffers { canvases: CanvasOffer[] }
-const NONE: PracticeOffers = { canvases: [] };
 
 /** At most this many canvases offered per objective. */
 const PER_OBJECTIVE = 2;
@@ -109,16 +111,67 @@ export function findCanvas(id: string): { entry: CanvasLibraryEntry; pilot: bool
   return pilot ? { entry: pilot, pilot: true } : null;
 }
 
+const gradeRank = (g: string): number => { const u = g.toUpperCase(); return u === 'PK' ? -1 : u === 'K' ? 0 : Number(u) || 99; };
+
+/**
+ * Canvases built for a misconception this child holds (USER 2026-12-11). Code only, no model call:
+ *   1. an objective's subskill names the misconceptions that can occur on it (the registry);
+ *   2. the ones the child's record holds are the relevant ones, whatever lesson first showed them;
+ *   3. a canvas whose `targets` names one is offered for that objective.
+ * A canvas from a lower grade is offered too: an idea first shown two grades back is fixed where it starts.
+ */
+export function targetedOffers(
+  pool: ReadonlyArray<{ entry: CanvasLibraryEntry; pilot: boolean }>,
+  objectives: ReadonlyArray<{ id: string; subskillId?: string; grade?: string }>,
+  heldIds: readonly string[] | undefined,
+  gradeLevel?: string,
+): CanvasOffer[] {
+  const held = new Set(heldIds ?? []);
+  const offers = new Map<string, CanvasOffer>();
+  if (!held.size) return [];
+  for (const o of objectives) {
+    const at = gradesFor(o.grade, gradeLevel)?.[0];
+    if (!o.subskillId || !at) continue;
+    const relevant = knownMisconceptions({ grade: at, subskillId: o.subskillId }).map(m => m.id).filter(id => held.has(id));
+    if (!relevant.length) continue;
+    for (const p of pool) {
+      const hit = (p.entry.targets ?? []).filter(t => relevant.includes(t));
+      if (!hit.length || !p.entry.grades.some(g => gradeRank(g) <= gradeRank(at))) continue;
+      const offer = offers.get(p.entry.id) ?? { entry: p.entry, pilot: p.pilot, objectiveIds: [], targets: [] };
+      if (!offer.objectiveIds.includes(o.id)) offer.objectiveIds.push(o.id);
+      offer.targets = Array.from(new Set([...(offer.targets ?? []), ...hit]));
+      offers.set(p.entry.id, offer);
+    }
+  }
+  return Array.from(offers.values());
+}
+
+/** Targeted offers first; a canvas the matcher also chose keeps one entry. */
+const withTargeted = (targeted: CanvasOffer[], matched: CanvasOffer[]): CanvasOffer[] => {
+  const byId = new Map(targeted.map(t => [t.entry.id, t]));
+  return [...targeted, ...matched.filter(m => {
+    const t = byId.get(m.entry.id);
+    if (t) for (const id of m.objectiveIds) if (!t.objectiveIds.includes(id)) t.objectiveIds.push(id);
+    return !t;
+  })];
+};
+
 export async function practiceCandidates(ask: {
   topic: string;
   gradeLevel?: string;
-  objectives?: Array<{ id: string; text: string; grade?: string }>;
+  objectives?: Array<{ id: string; text: string; grade?: string; subskillId?: string }>;
   studentId?: string | null;
+  /** Named misconceptions on the child's record; canvases built for the relevant ones are always offered. */
+  misconceptionIds?: readonly string[];
   /** The lesson may place several canvases for one objective (the lesson manifest; a Pulse item takes one). */
   several?: boolean;
 }): Promise<PracticeOffers> {
   const pool = canvasPool(ask.studentId);
-  const objectives = ask.objectives?.length ? ask.objectives : [{ id: 'topic', text: ask.topic }];
+  const objectives: Array<{ id: string; text: string; grade?: string; subskillId?: string }> = ask.objectives?.length ? ask.objectives : [{ id: 'topic', text: ask.topic }];
+  // Chosen by code before the model call, so a failed or slow match still offers them.
+  const targeted = targetedOffers(pool, objectives, ask.misconceptionIds, ask.gradeLevel);
+  const NONE: PracticeOffers = { canvases: targeted };
+  if (targeted.length) console.log(`[canvasCandidates] targeted: ${targeted.map(t => `${t.entry.id} -> ${t.targets?.join(',')}`).join('; ')}`);
   // Code filters by grade; the model only reads skills.
   const fits = (grades: string[], o: { grade?: string }) => { const at = gradesFor(o.grade, ask.gradeLevel); return !at || grades.some(g => at.includes(g.toUpperCase())); };
   const eligible = objectives.map(o => pool.filter(p => fits(p.entry.grades, o)));
@@ -194,7 +247,7 @@ Canvases:\n${union.map(p => canvasLine(p.entry)).join('\n')}`;
     }
     const said = list.map(c => `${c.entry.id}${c.pilot ? ' (pilot)' : ''} -> ${c.topicOnly ? 'topic' : c.objectiveIds.join(',')}`);
     console.log(`[canvasCandidates] ${union.length} canvases eligible, offered: ${said.join('; ') || 'none'}`);
-    return { canvases: list };
+    return { canvases: run ? list : withTargeted(targeted, list) };
   } catch (e) {
     console.warn('[canvasCandidates] failed; no canvas offers:', e instanceof Error ? e.message : e);
     return NONE;

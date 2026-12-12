@@ -188,8 +188,12 @@ A canvas built in advance to find and fix one named misconception from the regis
 - Order: the first tagged problem finds the idea (the child holding it makes that move unprompted; nothing on screen warns
   them). The middle problems make the idea fail visibly in the world. The last problem is the recheck: new values, no
   support, tagged, so a first-try pass is evidence the idea is gone.
-- The gate blocks an id that is not registered, a target with fewer than 2 tagged problems, an untagged last problem, and a
-  tagged problem with no scene after its wrong attempt.
+- The gate blocks an id that is not registered, a target with fewer than 2 tagged problems, more than 5 built problems (a
+  lesson shows 5, so a sixth would cut the recheck), an untagged last problem, and a tagged problem with no scene after its
+  wrong attempt.
+- Serving and evidence (code, no model call): `targetedOffers` in `service/core/agent-canvas/canvasCandidates.ts` offers the
+  canvas when the child's record holds a target that can occur on the lesson's subskill; the host reads each Check with
+  `namedEvidence` (`agent-canvas/namedMisconception.ts`). Check the whole path with `node scripts/misconception-canvas-probe.mjs`.
 - First example: `qa/canvas/specs/digit-value` (`place.digit-face-value`).
 
 ### 5. Check
