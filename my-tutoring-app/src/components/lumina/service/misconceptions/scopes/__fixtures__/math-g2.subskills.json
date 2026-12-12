@@ -1,0 +1,249 @@
+{
+ "source": "backend/reports/curriculum-canonicalize-2026-10-11/backup.json, curriculum_published MATHEMATICS grade 2",
+ "subskills": [
+  {
+   "id": "OPS002-01-a",
+   "description": "Add two two-digit numbers using place value blocks to build understanding without regrouping."
+  },
+  {
+   "id": "OPS002-01-b",
+   "description": "Add two two-digit numbers and perform regrouping by composing a ten from ten ones."
+  },
+  {
+   "id": "OPS002-01-c",
+   "description": "Solve one-step addition word problems within 100 by selecting the correct operation and calculating the total."
+  },
+  {
+   "id": "OPS002-02-a",
+   "description": "Subtract two-digit numbers using place value blocks without needing to decompose a ten."
+  },
+  {
+   "id": "OPS002-02-b",
+   "description": "Subtract two-digit numbers by decomposing a ten into ten ones to complete the subtraction."
+  },
+  {
+   "id": "OPS002-02-c",
+   "description": "Solve one-step subtraction word problems within 100 representing take-away or comparison situations."
+  },
+  {
+   "id": "OPS002-03-a",
+   "description": "Model and solve two-step word problems involving only addition by using tape diagrams."
+  },
+  {
+   "id": "OPS002-03-b",
+   "description": "Model and solve two-step word problems that combine addition and subtraction."
+  },
+  {
+   "id": "OPS002-03-c",
+   "description": "Solve two-step compare problems with an unknown quantity by using tape diagrams to relate quantities."
+  },
+  {
+   "id": "OPS002-04-a",
+   "description": "Develop automaticity with addition facts for sums up to 20."
+  },
+  {
+   "id": "OPS002-04-b",
+   "description": "Develop automaticity with subtraction facts within 20."
+  },
+  {
+   "id": "OPS002-04-c",
+   "description": "Complete a mixed set of timed addition and subtraction problems within 20 to test overall fluency."
+  },
+  {
+   "id": "OPS002-05-a",
+   "description": "Determine whether a group of objects is odd or even by attempting to pair every item."
+  },
+  {
+   "id": "OPS002-05-b",
+   "description": "Express an even number (up to 20) as the sum of two equal addends."
+  },
+  {
+   "id": "OPS002-05-c",
+   "description": "Skip-count by 2s starting from different points to recognize the pattern of even numbers."
+  },
+  {
+   "id": "OPS002-06-a",
+   "description": "Construct rectangular arrays of objects given dimensions up to 5 rows and 5 columns."
+  },
+  {
+   "id": "OPS002-06-b",
+   "description": "Represent a rectangular array as a repeated-addition equation."
+  },
+  {
+   "id": "OPS002-06-c",
+   "description": "Determine the total number of objects in multiple equal groups by using repeated addition."
+  },
+  {
+   "id": "NBT002-01-a",
+   "description": "Represent three-digit numbers by building them with hundreds flats, tens rods, and ones units."
+  },
+  {
+   "id": "NBT002-01-b",
+   "description": "Identify the value of a specific digit within a three-digit number by placing it into the correct column."
+  },
+  {
+   "id": "NBT002-01-c",
+   "description": "Understand that 100 is composed of exactly ten groups of ten by exchanging rods for a flat."
+  },
+  {
+   "id": "NBT002-02-a",
+   "description": "Translate numbers between standard numeral, word form, and expanded form."
+  },
+  {
+   "id": "NBT002-02-b",
+   "description": "Construct a numeral by identifying the quantity shown by a collection of base-ten blocks."
+  },
+  {
+   "id": "NBT002-02-c",
+   "description": "Decompose three-digit numbers into hundreds, tens, and ones as an expression of expanded form."
+  },
+  {
+   "id": "NBT002-03-a",
+   "description": "Count forward and backward by 5s starting from various numbers within 1000."
+  },
+  {
+   "id": "NBT002-03-b",
+   "description": "Skip-count forward and backward by 10s and 100s across hundreds boundaries."
+  },
+  {
+   "id": "NBT002-03-c",
+   "description": "Identify missing numbers and continue number sequences on a grid."
+  },
+  {
+   "id": "NBT002-04-a",
+   "description": "Analyze two numbers by comparing their hundreds, tens, and ones places in order."
+  },
+  {
+   "id": "NBT002-04-b",
+   "description": "Select the correct comparison symbol (>, <, or =) for given pairs of numbers."
+  },
+  {
+   "id": "NBT002-04-c",
+   "description": "Arrange three or more numbers in order from least to greatest."
+  },
+  {
+   "id": "NBT002-05-a",
+   "description": "Solve addition problems for three-digit numbers by grouping blocks into hundreds, tens, and ones."
+  },
+  {
+   "id": "NBT002-05-b",
+   "description": "Calculate sums within 1000 by regrouping ones into tens or tens into hundreds."
+  },
+  {
+   "id": "NBT002-05-c",
+   "description": "Calculate differences within 1000 by decomposing hundreds or tens into smaller units."
+  },
+  {
+   "id": "NBT002-06-a",
+   "description": "Determine the number that is 10 more or 10 less than any given three-digit number."
+  },
+  {
+   "id": "NBT002-06-b",
+   "description": "Determine the number that is 100 more or 100 less than any given three-digit number."
+  },
+  {
+   "id": "NBT002-06-c",
+   "description": "Represent jumps of 10 and 100 on an open number line."
+  },
+  {
+   "id": "MEAS002-01-a",
+   "description": "Students measure the length of various objects using a virtual ruler in inches to practice precision and unit understanding."
+  },
+  {
+   "id": "MEAS002-01-b",
+   "description": "Students measure objects in centimeters to understand length units in the metric system."
+  },
+  {
+   "id": "MEAS002-01-c",
+   "description": "Students select the appropriate measuring tool and unit type to determine the length of real-world objects."
+  },
+  {
+   "id": "MEAS002-02-a",
+   "description": "Students estimate the length of objects using mental benchmarks like the width of their finger or the length of a paper clip."
+  },
+  {
+   "id": "MEAS002-02-b",
+   "description": "Students measure the same object using two different units and analyze the relationship between the results."
+  },
+  {
+   "id": "MEAS002-02-c",
+   "description": "Students measure two separate objects and calculate the difference in their lengths to find how much longer one is than the other."
+  },
+  {
+   "id": "MEAS002-03-a",
+   "description": "Students solve addition and subtraction word problems involving lengths using tape diagrams as a visual support."
+  },
+  {
+   "id": "MEAS002-03-b",
+   "description": "Students represent whole numbers and lengths on a number line to visualize numerical distance."
+  },
+  {
+   "id": "MEAS002-04-a",
+   "description": "Students practice reading analog clocks to the nearest five minutes to understand how time is represented."
+  },
+  {
+   "id": "MEAS002-04-b",
+   "description": "Students distinguish between a.m. and p.m. while setting the analog clock to specific requested times."
+  },
+  {
+   "id": "MEAS002-04-c",
+   "description": "Students sequence daily events and reason about the passage of time relative to their daily schedule."
+  },
+  {
+   "id": "MEAS002-05-a",
+   "description": "Students count collections of mixed coins including pennies, nickels, dimes, and quarters to find total value."
+  },
+  {
+   "id": "MEAS002-05-b",
+   "description": "Students write money amounts using the dollar sign and decimal point to record coin totals accurately."
+  },
+  {
+   "id": "MEAS002-05-c",
+   "description": "Students solve word problems and create target amounts using combinations of coins to reach a specific goal."
+  },
+  {
+   "id": "MEAS002-06-a",
+   "description": "Students plot measurement data on a line plot to represent collections of data points."
+  },
+  {
+   "id": "MEAS002-06-b",
+   "description": "Students analyze a pre-filled line plot to answer questions about the data frequency and distribution."
+  },
+  {
+   "id": "MEAS002-06-c",
+   "description": "Students solve compare and put-together problems using data extracted directly from graphs."
+  },
+  {
+   "id": "GEOM002-01-a",
+   "description": "Identify common two-dimensional shapes by analyzing their specific number of sides and angles through interactive sorting."
+  },
+  {
+   "id": "GEOM002-01-b",
+   "description": "Draw various polygons on a digital canvas based on prompts that describe their required number of sides and corners."
+  },
+  {
+   "id": "GEOM002-01-c",
+   "description": "Explore three-dimensional figures to identify and count their faces, edges, and vertices by rotating them in 3D space."
+  },
+  {
+   "id": "GEOM002-02-a",
+   "description": "Divide a given rectangle into a specific grid of equal-sized squares to build an understanding of area as an array."
+  },
+  {
+   "id": "GEOM002-02-b",
+   "description": "Count the total number of squares within a partitioned rectangle by identifying the number of rows and columns."
+  },
+  {
+   "id": "GEOM002-03-a",
+   "description": "Partition circles into equal-sized portions representing halves, thirds, and fourths by dragging radial lines."
+  },
+  {
+   "id": "GEOM002-03-b",
+   "description": "Partition rectangles into equal portions of halves, thirds, and fourths using horizontal and vertical divisions."
+  },
+  {
+   "id": "GEOM002-03-c",
+   "description": "Recognize that identical wholes can be partitioned into equal shares using different shapes and configurations."
+  }
+ ]
+}
