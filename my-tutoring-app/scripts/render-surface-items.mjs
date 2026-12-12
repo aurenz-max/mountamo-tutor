@@ -12,6 +12,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
+import { TEST_BROWSER_ARGS } from '../src/components/lumina/service/agent-kit/testBrowser.mjs';
 
 const ROOT = process.cwd();
 const arg = (name, fallback) => process.argv.find(a => a.startsWith(`--${name}=`))?.split('=').slice(1).join('=') ?? fallback;
@@ -42,7 +43,7 @@ const comps = (trace.components ?? []).filter(c => c.componentId === componentId
 if (!comps.length) throw new Error(`no ${componentId} component in ${tracePath}`);
 mkdirSync(out, { recursive: true });
 const { chromium } = createRequire(import.meta.url)(PW);
-const browser = await chromium.launch({ args: ['--disable-audio-output', '--disable-audio-input', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'], executablePath: CHROME, headless: true });
+const browser = await chromium.launch({ args: TEST_BROWSER_ARGS, executablePath: CHROME, headless: true });
 let n = 0;
 for (const comp of comps) {
   for (const item of comp.data?.challenges ?? []) {
