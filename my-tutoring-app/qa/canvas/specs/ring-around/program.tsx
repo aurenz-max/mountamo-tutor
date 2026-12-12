@@ -4,7 +4,7 @@ function Display({ params, lumina }) {
   // can go on from anywhere, so a ring may take several strokes. The canvas asks only that the rope goes all the way round.
   // params.animals: [{ who: 'duck' | 'frog' | 'fish' | 'turtle', x, y, ring }]; ring: true for those that must be inside.
   // params.guide: true draws pale stones round the first animal to follow.
-  const W = 680, H = 450, CLEAR = 46, SECTORS = 12;
+  const W = 680, H = 450, CLEAR = 46, SECTORS = 12; // SECTORS: slices round an animal, for the tutor's 'most of the way'
   const PIC = { duck: '🦆', frog: '🐸', fish: '🐠', turtle: '🐢' };
   const animals = (Array.isArray(params.animals) && params.animals.length ? params.animals : [{ who: 'duck', x: 340, y: 225, ring: true }]).slice(0, 3);
   const [strokes, setStrokes] = useState([]); // each a list of [x, y]
@@ -18,11 +18,36 @@ function Display({ params, lumina }) {
     for (const s of strokes) for (const [x, y] of s) hit.add(Math.floor(((Math.atan2(y - a.y, x - a.x) + Math.PI) / (2 * Math.PI)) * SECTORS) % SECTORS);
     return hit.size;
   };
+  // Whether the rope shuts an animal in: the rope as a wall on a grid, thickened by GAP so one small gap is forgiven,
+  // and a flood from the animal that cannot reach the edge of the picture. Lines above and below, or a scribble
+  // beside it, do not shut it in, however many sides of it they touch.
+  const GAP = 22, CELL = 6;
+  const shut = useMemo(() => {
+    const gw = Math.ceil(W / CELL), gh = Math.ceil(H / CELL), wall = new Uint8Array(gw * gh), rc = Math.ceil(GAP / CELL);
+    for (const st of strokes) for (const [x, y] of st) {
+      const gx = Math.floor(x / CELL), gy = Math.floor(y / CELL);
+      for (let dy = -rc; dy <= rc; dy++) for (let dx = -rc; dx <= rc; dx++) {
+        const X = gx + dx, Y = gy + dy;
+        if (X >= 0 && Y >= 0 && X < gw && Y < gh && (dx * dx + dy * dy) * CELL * CELL <= GAP * GAP) wall[Y * gw + X] = 1;
+      }
+    }
+    return animals.map(a => {
+      const seen = new Uint8Array(gw * gh), start = Math.floor(a.y / CELL) * gw + Math.floor(a.x / CELL), todo = [start];
+      if (wall[start]) return false;
+      seen[start] = 1;
+      while (todo.length) {
+        const c = todo.pop(), x = c % gw, y = (c - x) / gw;
+        if (x === 0 || y === 0 || x === gw - 1 || y === gh - 1) return false;
+        for (const n of [c - 1, c + 1, c - gw, c + gw]) if (!seen[n] && !wall[n]) { seen[n] = 1; todo.push(n); }
+      }
+      return true;
+    });
+  }, [strokes]);
   useEffect(() => {
-    lumina.goal(animals.every(a => !!a.ring === (round(a) >= SECTORS - 1)));
+    lumina.goal(animals.every((a, i) => !!a.ring === shut[i]));
     lumina.scene({
       onThePond: animals.map(a => a.who), rope: strokes.length ? 'some rope is on the water' : 'no rope yet',
-      ropeGoesRound: animals.map(a => { const r = round(a); return `${a.who}: ${r >= SECTORS - 1 ? 'all the way round' : r > 7 ? 'most of the way' : r ? 'part of the way' : 'not at all'}`; }),
+      ropeGoesRound: animals.map((a, i) => { const r = round(a); return `${a.who}: ${shut[i] ? 'all the way round' : r > 7 ? 'most of the way' : r ? 'part of the way' : 'not at all'}`; }),
     });
   }, [strokes]);
 

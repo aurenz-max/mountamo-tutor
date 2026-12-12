@@ -42,6 +42,12 @@ function Display({ params, lumina }) {
       if (what === 'drum') osc.frequency.exponentialRampToValueAtTime(60, t + 0.2);
       gain.gain.setValueAtTime(what === 'horn' ? 0.12 : 0.4, t); gain.gain.exponentialRampToValueAtTime(0.0001, t + long);
       osc.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t + long + 0.02);
+      if (what === 'drum') { // an upper partial, so a tablet speaker (nothing below about 400 Hz) still carries the drum
+        const o2 = ctx.createOscillator(), g2 = ctx.createGain();
+        o2.type = 'triangle'; o2.frequency.setValueAtTime(420, t); o2.frequency.exponentialRampToValueAtTime(150, t + 0.15);
+        g2.gain.setValueAtTime(0.3, t); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+        o2.connect(g2); g2.connect(ctx.destination); o2.start(t); o2.stop(t + 0.18);
+      }
     } catch (e) { /* no sound device: the instrument still jumps */ }
   };
   const touch = what => {

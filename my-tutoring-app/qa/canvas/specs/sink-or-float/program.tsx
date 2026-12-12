@@ -8,7 +8,7 @@ function Display({ params, lumina }) {
   const TOYS = {
     duck: { pic: '🦆', name: 'duck', floats: true }, leaf: { pic: '🍁', name: 'leaf', floats: true }, log: { pic: '🪵', name: 'log', floats: true },
     apple: { pic: '🍎', name: 'apple', floats: true }, ball: { pic: '🏐', name: 'ball', floats: true }, pumpkin: { pic: '🎃', name: 'pumpkin', floats: true },
-    crayon: { pic: '🖍️', name: 'crayon', floats: true }, rock: { pic: '🪨', name: 'rock', floats: false }, key: { pic: '🔑', name: 'key', floats: false },
+    pencil: { pic: '✏️', name: 'pencil', floats: true }, crayon: { pic: '🖍️', name: 'crayon', floats: false }, rock: { pic: '🪨', name: 'rock', floats: false }, key: { pic: '🔑', name: 'key', floats: false },
     marble: { pic: null, name: 'marble', floats: false }, coin: { pic: '🪙', name: 'coin', floats: false }, spoon: { pic: '🥄', name: 'spoon', floats: false },
     bolt: { pic: '🔩', name: 'bolt', floats: false },
   };

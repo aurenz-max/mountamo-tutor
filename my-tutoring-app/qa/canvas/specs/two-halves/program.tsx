@@ -20,7 +20,7 @@ function Display({ params, lumina }) {
   const R = 100, off = side => (across ? [0, side * -R / 2] : [side * -R / 2, 0]);
   const half = (pic, side) => { const [ox, oy] = off(side); return <g transform={`translate(${-ox} ${-oy})`}><g clipPath={`url(#thCut${side > 0 ? 'A' : 'B'})`}><text textAnchor="middle" dominantBaseline="central" fontSize={F}>{pic}</text></g></g>; };
   const slot = { x: B.x + off(-1)[0], y: B.y + off(-1)[1] }, kept = { x: B.x + off(1)[0], y: B.y + off(1)[1] };
-  const piece = i => { const held = drag && drag.i === i, p = held ? drag : put === i ? slot : { x: 340 + (i - 1) * 200, y: 374 }; return <g key={i} id={'half-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) scale(${put === i || held ? 1 : 0.78})`, transition: held ? 'none' : 'transform .3s ease-out' }}><rect x={across ? -104 : -56} y={across ? -56 : -104} width={across ? 208 : 112} height={across ? 112 : 208} fill="transparent" /><g style={{ pointerEvents: 'none' }}>{half(halves[i], -1)}</g></g>; };
+  const piece = i => { const held = drag && drag.i === i, p = held ? drag : put === i ? slot : { x: 340 + (i - 1) * 200, y: 374 }; return <g key={i} id={'half-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) scale(${put === i || held ? 1 : 0.78})`, transition: held ? 'none' : 'transform .3s ease-out' }}><rect x={across ? -110 : -72} y={across ? -72 : -110} width={across ? 220 : 144} height={across ? 144 : 220} fill="transparent" /><g style={{ pointerEvents: 'none' }}>{half(halves[i], -1)}</g></g>; };
   const all = halves.map((_, i) => i);
 
   return (
