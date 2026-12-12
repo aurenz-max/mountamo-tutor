@@ -19,7 +19,8 @@
     "A tap on a toy or a card only makes it hop: tapping everything never meets the goal.",
     "Size is pulled apart from sinking: a big log floats and a small marble sinks (problem 3), a big pumpkin floats and a small bolt sinks (problem 5).",
     "The wall tiles change colour between problems so no two problems share a first screen.",
-    "Problem 3's proof is the plain right sort; moving a card after the tub answers is the child's fix, played by hand, not the proof."
+    "Problem 3's proof is the plain right sort; moving a card after the tub answers is the child's fix, played by hand, not the proof.",
+    "Preschool play test (12-12): the canvas said a crayon floats, and most wax crayons sink, so a child who tries it at home learns the canvas is wrong. The crayon is now a wooden pencil, which floats."
   ],
   "problems": [
     {
@@ -277,7 +278,7 @@
             "size": "big"
           },
           {
-            "kind": "crayon"
+            "kind": "pencil"
           },
           {
             "kind": "bolt",
@@ -286,8 +287,8 @@
         ],
         "tiles": "#ede9fe"
       },
-      "ask": "Test the pumpkin, the crayon and the bolt. Float or sink?",
-      "goal": "The pumpkin and the crayon on the float mat; the bolt on the sink mat.",
+      "ask": "Test the pumpkin, the pencil and the bolt. Float or sink?",
+      "goal": "The pumpkin and the pencil on the float mat; the bolt on the sink mat.",
       "proof": [
         {
           "do": "drag",

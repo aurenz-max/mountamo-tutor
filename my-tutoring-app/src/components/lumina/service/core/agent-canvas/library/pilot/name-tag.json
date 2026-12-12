@@ -1,0 +1,490 @@
+{
+ "id": "name-tag",
+ "title": "Name on the Gate",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build",
+   "order"
+  ],
+  "mechanism": "a name is its letters in one order",
+  "summary": "Build the names Sam, Noah, Deb and Holly from letter blocks, first under each letter, then from a name beside the gate. Letters of a name in order, ready for kindergarten."
+ },
+ "request": {
+  "topic": "Letters: a name is the same letters in the same order",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Build a short name from its letters, in order from left to right."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Name on the gate (ready for kindergarten): a name is the same letters in the same order, every time. A pet sits by its\n  // gate. Its name is shown on plates over the gate, or only in a bubble over the pet. The child drags letter blocks into the\n  // places on the gate, left to right. A block can go in any place and be taken out again.\n  // params.name: 3-5 letters, the first one big. params.blocks: the letters on the blocks, in the order they lie (may hold\n  // one that does not belong). params.pet: an emoji. params.plates: true shows each letter right over its place.\n  const W = 680, H = 450;\n  const name = String(params.name || 'Sam').slice(0, 5).split(''), blocks = (Array.isArray(params.blocks) && params.blocks.length ? params.blocks : ['m', 'S', 'a']).slice(0, 6).map(String);\n  const pet = params.pet || '🐶', plates = params.plates !== false;\n  const [at, setAt] = useState(() => blocks.map(() => -1)); // the place each block is in\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  useEffect(() => {\n    const inPlace = k => { const b = at.indexOf(k); return b < 0 ? 'empty' : blocks[b]; };\n    lumina.goal(name.every((l, k) => inPlace(k) === l));\n    lumina.scene({ nameIsShown: plates ? 'on plates right over the places' : 'in the bubble over the pet', nameLetters: name, lettersOnTheGate: name.map((_, k) => inPlace(k)), blocksOnTheGrass: blocks.filter((b, i) => at[i] < 0) });\n  }, [at]);\n\n  const FONT = \"'Comic Sans MS', 'Trebuchet MS', Verdana, sans-serif\", PAINT = ['#f87171', '#60a5fa', '#fbbf24', '#c084fc', '#fb923c', '#2dd4bf'];\n  const CX = name.length > 4 ? 426 : 436, PITCH = name.length > 4 ? 84 : 88, gx = k => CX + (k - (name.length - 1) / 2) * PITCH, GY = 206;\n  const home = i => ({ x: 340 + (i - (blocks.length - 1) / 2) * 106, y: 382 });\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = (i, e) => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ i, id: e.pointerId, x: p.x, y: p.y }); };\n  const move = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };\n  const up = e => {\n    if (!drag || e.pointerId !== drag.id) return;\n    const p = point(e), i = drag.i; setDrag(null);\n    let k = -1; if (Math.abs(p.y - GY) < 84) name.forEach((_, j) => { const d = Math.abs(p.x - gx(j)); if (d < 62 && (k < 0 || d < Math.abs(p.x - gx(k)))) k = j; });\n    setAt(a => a.map((v, j) => (j === i ? k : k >= 0 && v === k ? -1 : v)));\n  };\n  const letter = (l, size, y) => <text y={y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={size} fontWeight=\"700\" fontFamily={FONT} fill=\"#1e293b\" style={{ pointerEvents: 'none' }}>{l}</text>;\n  const block = i => {\n    const held = drag && drag.i === i, p = held ? drag : at[i] >= 0 ? { x: gx(at[i]), y: GY } : home(i);\n    return <g key={i} id={'block-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .25s ease-out' }}>\n      {at[i] < 0 && !held && <ellipse cx=\"4\" cy=\"44\" rx=\"44\" ry=\"8\" fill=\"#000\" opacity=\"0.22\" />}\n      <path d=\"M -38 -32 L -30 -42 H 46 L 38 -32 Z\" fill=\"#fff\" /><path d=\"M -38 -32 L -30 -42 H 46 L 38 -32 Z\" fill={PAINT[i]} opacity=\"0.5\" /><path d=\"M 38 -32 L 46 -42 V 32 L 38 42 Z\" fill={PAINT[i]} /><path d=\"M 38 -32 L 46 -42 V 32 L 38 42 Z\" fill=\"#000\" opacity=\"0.3\" />\n      <rect x=\"-38\" y=\"-32\" width=\"76\" height=\"74\" rx=\"8\" fill={PAINT[i]} stroke=\"#334155\" strokeWidth=\"2\" /><rect x=\"-30\" y=\"-24\" width=\"60\" height=\"58\" rx=\"5\" fill=\"#fffdf5\" />{letter(blocks[i], 50, 3)}\n    </g>;\n  };\n  const all = blocks.map((_, i) => i), gw = name.length * PITCH + 22;\n\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"ntSky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#a8dcf7\" /><stop offset=\"1\" stopColor=\"#eef9f0\" /></linearGradient>\n          <linearGradient id=\"ntWood\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#d9a066\" /><stop offset=\"1\" stopColor=\"#a96b32\" /></linearGradient>\n          <clipPath id=\"ntView\"><rect width={W} height={H} rx=\"14\" /></clipPath>\n        </defs>\n        <g clipPath=\"url(#ntView)\">\n          <g style={{ pointerEvents: 'none' }}>\n            <rect width={W} height={H} fill=\"#0f172a\" /><rect width={W} height={H} fill=\"url(#ntSky)\" />\n            <path d=\"M 0 190 Q 160 150 340 180 T 680 170 V 450 H 0 Z\" fill=\"#a9d88d\" /><path d=\"M 0 292 Q 200 280 400 290 T 680 286 V 450 H 0 Z\" fill=\"#78b85c\" />\n            {[20, 66, 112, 158].map(x => <path key={x} d={`M ${x - 17} 300 V 176 L ${x} 158 L ${x + 17} 176 V 300 Z`} fill=\"#fffaf0\" stroke=\"#a8a29e\" strokeWidth=\"2.5\" strokeLinejoin=\"round\" />)}<rect y=\"206\" width=\"186\" height=\"14\" fill=\"#fffaf0\" stroke=\"#a8a29e\" strokeWidth=\"2\" />\n            {/* the gate: two posts and a board with one place for each letter */}\n            {[-1, 1].map(s => <g key={s} transform={`translate(${CX + s * (gw / 2 + 4)} 0)`}><ellipse cy=\"306\" rx=\"20\" ry=\"6\" fill=\"#000\" opacity=\"0.2\" /><rect x=\"-12\" y=\"122\" width=\"24\" height=\"184\" rx=\"4\" fill=\"url(#ntWood)\" stroke=\"#6b3f1a\" strokeWidth=\"2.5\" /><circle cy=\"116\" r=\"14\" fill=\"#e0b07a\" stroke=\"#6b3f1a\" strokeWidth=\"2.5\" /></g>)}\n            <rect x={CX - gw / 2} y=\"148\" width={gw} height=\"118\" rx=\"8\" fill=\"url(#ntWood)\" stroke=\"#6b3f1a\" strokeWidth=\"3\" /><path d={`M ${CX - gw / 2 + 8} 156 H ${CX + gw / 2 - 8}`} stroke=\"#f3cf9d\" strokeWidth=\"4\" strokeLinecap=\"round\" />\n            {name.map((l, k) => <g key={k} transform={`translate(${gx(k)} 0)`}><rect x=\"-41\" y={GY - 43} width=\"82\" height=\"90\" rx=\"9\" fill=\"#5b3413\" fillOpacity=\"0.55\" stroke=\"#fde9c8\" strokeWidth=\"2.5\" strokeDasharray=\"7 6\" />\n              {plates && <g transform=\"translate(0 86)\"><path d=\"M -14 34 V 62 M 14 34 V 62\" stroke=\"#64748b\" strokeWidth=\"3\" /><rect x=\"-37\" y=\"-38\" width=\"74\" height=\"74\" rx=\"10\" fill=\"#fffdf5\" stroke=\"#64748b\" strokeWidth=\"3\" />{letter(l, 50, 2)}</g>}</g>)}\n            <ellipse cx=\"96\" cy=\"300\" rx=\"62\" ry=\"9\" fill=\"#000\" opacity=\"0.22\" /><text x=\"96\" y=\"234\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"128\">{pet}</text>\n            {!plates && <g transform=\"translate(124 62)\"><path d=\"M -18 38 L -26 92 L 12 38 Z\" fill=\"#fef3c7\" stroke=\"#b45309\" strokeWidth=\"4\" strokeLinejoin=\"round\" /><rect x={-name.length * 19 - 14} y=\"-38\" width={name.length * 38 + 28} height=\"78\" rx=\"18\" fill=\"#fef3c7\" stroke=\"#b45309\" strokeWidth=\"4\" />{name.map((l, k) => <g key={k} transform={`translate(${(k - (name.length - 1) / 2) * 38} 0)`}>{letter(l, 48, 1)}</g>)}</g>}\n          </g>\n          {name.map((_, k) => <rect key={k} id={'place-' + k} x={gx(k) - 8} y={GY - 8} width=\"16\" height=\"16\" fill=\"#fff\" fillOpacity=\"0.001\" style={{ pointerEvents: 'none' }} />)}\n          {all.filter(i => !(drag && drag.i === i)).map(block)}{drag && block(drag.i)}\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "name": "Sam",
+    "blocks": [
+     "m",
+     "S",
+     "a"
+    ],
+    "pet": "🐶"
+   },
+   "ask": "This dog is Sam. Put the letters on the gate.",
+   "goal": "S, a, m are on the gate in that order.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#block-1",
+     "to": "#place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#block-2",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#block-0",
+     "to": "#place-2"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#block-0",
+     "to": "#place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#block-1",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#block-2",
+     "to": "#place-2"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "scene": {
+    "nameIsShown": "on plates right over the places",
+    "nameLetters": [
+     "S",
+     "a",
+     "m"
+    ],
+    "lettersOnTheGate": [
+     "empty",
+     "empty",
+     "empty"
+    ],
+    "blocksOnTheGrass": [
+     "m",
+     "S",
+     "a"
+    ]
+   },
+   "proofScene": {
+    "nameIsShown": "on plates right over the places",
+    "nameLetters": [
+     "S",
+     "a",
+     "m"
+    ],
+    "lettersOnTheGate": [
+     "S",
+     "a",
+     "m"
+    ],
+    "blocksOnTheGrass": []
+   },
+   "missScene": {
+    "nameIsShown": "on plates right over the places",
+    "nameLetters": [
+     "S",
+     "a",
+     "m"
+    ],
+    "lettersOnTheGate": [
+     "m",
+     "S",
+     "a"
+    ],
+    "blocksOnTheGrass": []
+   }
+  },
+  {
+   "params": {
+    "name": "Noah",
+    "blocks": [
+     "o",
+     "h",
+     "N",
+     "a"
+    ],
+    "pet": "🐰"
+   },
+   "ask": "This bunny is Noah. Can you make the name?",
+   "goal": "N, o, a, h are on the gate in that order.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#block-2",
+     "to": "#place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#block-0",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#block-3",
+     "to": "#place-2"
+    },
+    {
+     "do": "drag",
+     "target": "#block-1",
+     "to": "#place-3"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#block-2",
+     "to": "#place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#block-3",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#block-0",
+     "to": "#place-2"
+    },
+    {
+     "do": "drag",
+     "target": "#block-1",
+     "to": "#place-3"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "scene": {
+    "nameIsShown": "on plates right over the places",
+    "nameLetters": [
+     "N",
+     "o",
+     "a",
+     "h"
+    ],
+    "lettersOnTheGate": [
+     "empty",
+     "empty",
+     "empty",
+     "empty"
+    ],
+    "blocksOnTheGrass": [
+     "o",
+     "h",
+     "N",
+     "a"
+    ]
+   },
+   "proofScene": {
+    "nameIsShown": "on plates right over the places",
+    "nameLetters": [
+     "N",
+     "o",
+     "a",
+     "h"
+    ],
+    "lettersOnTheGate": [
+     "N",
+     "o",
+     "a",
+     "h"
+    ],
+    "blocksOnTheGrass": []
+   },
+   "missScene": {
+    "nameIsShown": "on plates right over the places",
+    "nameLetters": [
+     "N",
+     "o",
+     "a",
+     "h"
+    ],
+    "lettersOnTheGate": [
+     "N",
+     "a",
+     "o",
+     "h"
+    ],
+    "blocksOnTheGrass": []
+   }
+  },
+  {
+   "params": {
+    "name": "Deb",
+    "blocks": [
+     "b",
+     "e",
+     "d",
+     "D"
+    ],
+    "pet": "🐱",
+    "plates": false
+   },
+   "ask": "This cat is Deb. Make Deb on the gate.",
+   "goal": "D, e, b are on the gate and the small d is left over.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#block-3",
+     "to": "#place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#block-1",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#block-0",
+     "to": "#place-2"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#block-3",
+     "to": "#place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#block-1",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#block-2",
+     "to": "#place-2"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "scene": {
+    "nameIsShown": "in the bubble over the pet",
+    "nameLetters": [
+     "D",
+     "e",
+     "b"
+    ],
+    "lettersOnTheGate": [
+     "empty",
+     "empty",
+     "empty"
+    ],
+    "blocksOnTheGrass": [
+     "b",
+     "e",
+     "d",
+     "D"
+    ]
+   },
+   "proofScene": {
+    "nameIsShown": "in the bubble over the pet",
+    "nameLetters": [
+     "D",
+     "e",
+     "b"
+    ],
+    "lettersOnTheGate": [
+     "D",
+     "e",
+     "b"
+    ],
+    "blocksOnTheGrass": [
+     "d"
+    ]
+   },
+   "missScene": {
+    "nameIsShown": "in the bubble over the pet",
+    "nameLetters": [
+     "D",
+     "e",
+     "b"
+    ],
+    "lettersOnTheGate": [
+     "D",
+     "e",
+     "d"
+    ],
+    "blocksOnTheGrass": [
+     "b"
+    ]
+   }
+  },
+  {
+   "params": {
+    "name": "Holly",
+    "blocks": [
+     "l",
+     "y",
+     "o",
+     "H",
+     "l"
+    ],
+    "pet": "🐸",
+    "plates": false
+   },
+   "ask": "This frog has a long name! Make Holly.",
+   "goal": "H, o, l, l, y are on the gate in that order.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#block-3",
+     "to": "#place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#block-2",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#block-0",
+     "to": "#place-2"
+    },
+    {
+     "do": "drag",
+     "target": "#block-4",
+     "to": "#place-3"
+    },
+    {
+     "do": "drag",
+     "target": "#block-1",
+     "to": "#place-4"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#block-3",
+     "to": "#place-0"
+    },
+    {
+     "do": "drag",
+     "target": "#block-0",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#block-2",
+     "to": "#place-2"
+    },
+    {
+     "do": "drag",
+     "target": "#block-4",
+     "to": "#place-3"
+    },
+    {
+     "do": "drag",
+     "target": "#block-1",
+     "to": "#place-4"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "scene": {
+    "nameIsShown": "in the bubble over the pet",
+    "nameLetters": [
+     "H",
+     "o",
+     "l",
+     "l",
+     "y"
+    ],
+    "lettersOnTheGate": [
+     "empty",
+     "empty",
+     "empty",
+     "empty",
+     "empty"
+    ],
+    "blocksOnTheGrass": [
+     "l",
+     "y",
+     "o",
+     "H",
+     "l"
+    ]
+   },
+   "proofScene": {
+    "nameIsShown": "in the bubble over the pet",
+    "nameLetters": [
+     "H",
+     "o",
+     "l",
+     "l",
+     "y"
+    ],
+    "lettersOnTheGate": [
+     "H",
+     "o",
+     "l",
+     "l",
+     "y"
+    ],
+    "blocksOnTheGrass": []
+   },
+   "missScene": {
+    "nameIsShown": "in the bubble over the pet",
+    "nameLetters": [
+     "H",
+     "o",
+     "l",
+     "l",
+     "y"
+    ],
+    "lettersOnTheGate": [
+     "H",
+     "l",
+     "o",
+     "l",
+     "y"
+    ],
+    "blocksOnTheGrass": []
+   }
+  }
+ ]
+}

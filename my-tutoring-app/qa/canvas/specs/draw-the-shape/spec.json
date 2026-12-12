@@ -1,0 +1,395 @@
+{
+  "id": "draw-the-shape",
+  "title": "Draw the Shape",
+  "request": {
+    "topic": "Hands and lines: copy a cross, a square and a triangle",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Copy a cross, a square, a triangle and a house made of straight lines."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The line runs straight from dot to dot and reaches for the nearest one, so a wobbly finger still draws the shape it meant.",
+    "One long drag round the corners and several short ones are the same drawing. A tap on a line rubs it out.",
+    "The same shape anywhere on the paper is right.",
+    "Each wrong attempt is the drawing a child stops at too early: one line of the cross, a square left open, a roof with no floor."
+  ],
+  "problems": [
+    {
+      "params": {
+        "lines": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        ],
+        "crayon": "#2563eb"
+      },
+      "ask": "Can you draw one just like this?",
+      "goal": "A line down and a line across make a cross.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dot-1",
+          "to": "#dot-7"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-3",
+          "to": "#dot-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dot-1",
+          "to": "#dot-7"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "lines": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "crayon": "#dc2626"
+      },
+      "ask": "Now draw a square. Go all the way round.",
+      "goal": "Four straight sides close into a square.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dot-0",
+          "to": "#dot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-2",
+          "to": "#dot-8"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-8",
+          "to": "#dot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-6",
+          "to": "#dot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dot-0",
+          "to": "#dot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-2",
+          "to": "#dot-8"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-8",
+          "to": "#dot-6"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "lines": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        ],
+        "crayon": "#7c3aed"
+      },
+      "ask": "This one has slanting sides. Draw the triangle.",
+      "goal": "Two slanting sides and a flat one make a triangle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dot-1",
+          "to": "#dot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-1",
+          "to": "#dot-5"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-3",
+          "to": "#dot-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dot-1",
+          "to": "#dot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-1",
+          "to": "#dot-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "lines": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        ],
+        "crayon": "#c2410c"
+      },
+      "ask": "A house! Can you draw the roof and the walls?",
+      "goal": "A triangle roof sits on a box.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dot-1",
+          "to": "#dot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-1",
+          "to": "#dot-5"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-3",
+          "to": "#dot-5"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-3",
+          "to": "#dot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-5",
+          "to": "#dot-8"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-6",
+          "to": "#dot-8"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dot-1",
+          "to": "#dot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-1",
+          "to": "#dot-5"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-3",
+          "to": "#dot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-5",
+          "to": "#dot-8"
+        },
+        {
+          "do": "drag",
+          "target": "#dot-6",
+          "to": "#dot-8"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "straight lines that meet make a shape",
+    "summary": "Copy a cross, a square, a triangle and a house by drawing straight lines from dot to dot. Drawing shapes before letters, ready for kindergarten."
+  }
+}

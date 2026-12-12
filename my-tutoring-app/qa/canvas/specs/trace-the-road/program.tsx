@@ -5,7 +5,7 @@ function Display({ params, lumina }) {
   // Lifting the finger leaves the car where it is. params.road: 'straight' | 'bend' | 'zigzag' | 'pond'.
   const W = 680, H = 450;
   const ROAD = ['straight', 'bend', 'zigzag', 'pond'].includes(params.road) ? params.road : 'straight';
-  const NEAR = 45, AHEAD = 80; // the finger must be within NEAR of the road; the car moves at most AHEAD along it at once
+  const NEAR = 45, AHEAD = 80, END = 24; // the finger must be within NEAR of the road; the car moves at most AHEAD along it at once; within END of the house it rolls in
 
   // The road as points sampled every 3 units, with the distance along the road at each point.
   const road = useMemo(() => {
@@ -48,7 +48,8 @@ function Display({ params, lumina }) {
     const p = point(e), { pts, cum } = road;
     let best = -1, bd = NEAR;
     for (let i = idx; i < pts.length && cum[i] <= prog + AHEAD; i++) { const d = Math.hypot(pts[i][0] - p.x, pts[i][1] - p.y); if (d <= bd) { bd = d; best = i; } }
-    if (best >= 0 && cum[best] > prog) setProg(cum[best]);
+    // Near the house counts as there: a young finger often lifts a little before the end, so the car rolls the last bit.
+    if (best >= 0 && cum[best] > prog) setProg(cum[best] >= road.len - END ? road.len : cum[best]);
     const off = best < 0;
     if (off !== drag.off) setDrag(d => (d ? { ...d, off } : d));
   };

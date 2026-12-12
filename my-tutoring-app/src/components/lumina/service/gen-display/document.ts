@@ -61,7 +61,7 @@ const safe = (js: string) => js.replace(/<\/script/gi, '<\\/script');
 
 export function displayDocument(js: string, params: Record<string, unknown>): string {
   const bootstrap = `
-window.__lumina = { errors: [], scene: null, goal: null, answer: null, events: [], says: [], controls: {} };
+window.__lumina = { errors: [], scene: null, goal: null, answer: null, events: [], says: [], controls: {}, listening: false, voice: 0, heard: [] };
 function __post(kind, data) {
   try { var s = JSON.stringify(data); if (s.length > 4000) return; parent.postMessage({ source: 'lumina-display', kind: kind, data: data }, '*'); } catch (e) {}
 }
@@ -76,8 +76,26 @@ var lumina = {
   // Have a word said aloud when the child taps a picture (a picture's name, never the answer). The host asks the live
   // tutor to say it once (agent-kit/canvas/CanvasFrame.tsx 'say'), so every word is in the tutor's voice. Letters,
   // spaces, hyphens and apostrophes only, 40 characters at most.
-  say: function (word) { var w = String(word == null ? '' : word).replace(/[^A-Za-z' -]/g, '').replace(/\\s+/g, ' ').trim().slice(0, 40); if (!w) return; window.__lumina.says.push(w); __post('say', w); }
+  say: function (word) { var w = String(word == null ? '' : word).replace(/[^A-Za-z' -]/g, '').replace(/\\s+/g, ' ').trim().slice(0, 40); if (!w) return; window.__lumina.says.push(w); __post('say', w); },
+  // Ask the host for the child's voice (12-12). While listening, the host posts how loud the child is (0-1) and the
+  // words it heard; the kit's useVoice and useHeard read them. The host shows the child it is listening.
+  listen: function (on) { on = !!on; if (window.__lumina.listening === on) return; window.__lumina.listening = on; __post('listen', on); }
 };
+// The child's voice, from the host (or the stage's 'voice' and 'hear' steps): loudness 0-1, and what was heard.
+window.addEventListener('message', function (e) {
+  var m = e.data;
+  if (e.source !== window.parent || !m || m.source !== 'lumina-host') return;
+  if (m.kind === 'voice') {
+    var v = Math.max(0, Math.min(1, Number(m.data) || 0));
+    window.__lumina.voice = v;
+    window.dispatchEvent(new CustomEvent('lumina-voice', { detail: v }));
+  } else if (m.kind === 'heard' && m.data && typeof m.data === 'object') {
+    var h = { text: String(m.data.text || '').replace(/[^A-Za-z' -]/g, ' ').replace(/\\s+/g, ' ').trim().toLowerCase().slice(0, 120), done: m.data.done !== false };
+    if (!h.text) return;
+    if (h.done) window.__lumina.heard.push(h.text);
+    window.dispatchEvent(new CustomEvent('lumina-heard', { detail: h }));
+  }
+});
 // What the child's hands did, for the host (its sounds and its record of the work): a tap on a named element or a
 // button, or a drag that ended somewhere else. Posted by this shell, so a display's author writes nothing for it.
 (function () {
@@ -114,7 +132,7 @@ var lumina = {
   window.addEventListener('message', function (e) {
     var m = e.data;
     if (e.source !== window.parent || !m || m.source !== 'lumina-host' || m.kind !== 'params') return;
-    window.__lumina.scene = null; window.__lumina.goal = null; window.__lumina.answer = null; window.__lumina.events = []; window.__lumina.says = [];
+    window.__lumina.scene = null; window.__lumina.goal = null; window.__lumina.answer = null; window.__lumina.events = []; window.__lumina.says = []; window.__lumina.heard = []; window.__lumina.voice = 0;
     show(m.data && typeof m.data === 'object' ? m.data : {});
   });
   new ResizeObserver(function () { __post('height', document.documentElement.scrollHeight); }).observe(document.body);

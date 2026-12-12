@@ -1,0 +1,205 @@
+{
+  "id": "what-happened",
+  "title": "What Happened?",
+  "request": {
+    "topic": "Stories: what came before",
+    "grade": "preschool (age 4)",
+    "objective": "Work out what came before from what is here now."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "Any card goes into the empty picture and a new one sends the old one back.",
+    "It climbs from something that changed, to what caused it."
+  ],
+  "problems": [
+    {
+      "params": {
+        "now": "chick",
+        "cards": [
+          {
+            "pic": "🍎",
+            "name": "apple"
+          },
+          {
+            "pic": "🥚",
+            "name": "egg"
+          },
+          {
+            "pic": "🎁",
+            "name": "present"
+          }
+        ],
+        "before": 1
+      },
+      "ask": "Look, a baby chick! What was there before?",
+      "goal": "The egg is in the empty picture, before the chick.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#before"
+        },
+        {
+          "do": "wait",
+          "ms": 550
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#before"
+        },
+        {
+          "do": "wait",
+          "ms": 550
+        }
+      ]
+    },
+    {
+      "params": {
+        "now": "melted",
+        "cards": [
+          {
+            "pic": "☀️",
+            "name": "hot sun"
+          },
+          {
+            "pic": "❄️",
+            "name": "snow"
+          },
+          {
+            "pic": "🌙",
+            "name": "moon"
+          }
+        ],
+        "before": 0
+      },
+      "ask": "Oh no, the ice cream melted! What made that happen?",
+      "goal": "The hot sun is in the empty picture, before the melted ice cream.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#before"
+        },
+        {
+          "do": "wait",
+          "ms": 550
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#before"
+        },
+        {
+          "do": "wait",
+          "ms": 550
+        }
+      ]
+    },
+    {
+      "params": {
+        "now": "wet-dog",
+        "cards": [
+          {
+            "pic": "🦴",
+            "name": "bone"
+          },
+          {
+            "pic": "⚽",
+            "name": "ball"
+          },
+          {
+            "pic": "🌧️",
+            "name": "rain"
+          }
+        ],
+        "before": 2
+      },
+      "ask": "Doggy is all wet! What happened before?",
+      "goal": "The rain is in the empty picture, before the wet dog.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#before"
+        },
+        {
+          "do": "wait",
+          "ms": 550
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#before"
+        },
+        {
+          "do": "wait",
+          "ms": 550
+        }
+      ]
+    },
+    {
+      "params": {
+        "now": "popped",
+        "cards": [
+          {
+            "pic": "🧸",
+            "name": "teddy"
+          },
+          {
+            "pic": "🌵",
+            "name": "prickly cactus"
+          },
+          {
+            "pic": "🧦",
+            "name": "sock"
+          }
+        ],
+        "before": 1
+      },
+      "ask": "Pop! What did the balloon bump into?",
+      "goal": "The prickly cactus is in the empty picture, before the popped balloon.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#before"
+        },
+        {
+          "do": "wait",
+          "ms": 550
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#before"
+        },
+        {
+          "do": "wait",
+          "ms": 550
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "what came before made what is here now",
+    "summary": "Find what came before the chick, the melted ice cream, the wet dog and the popped balloon. Cause in a story, for age 4."
+  }
+}
