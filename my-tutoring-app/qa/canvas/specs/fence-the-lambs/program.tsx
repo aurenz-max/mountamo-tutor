@@ -17,7 +17,7 @@ function Display({ params, lumina }) {
   const posts = []; if (line) { let run = 30; line.forEach((p, i) => { if (i) run += Math.hypot(p.x - line[i - 1].x, p.y - line[i - 1].y); if (run >= 30) { posts.push(p); run = 0; } }); }
   return (
     <Panel>
-      <svg ref={svgRef} {...draw.svg} viewBox={`0 0 ${W} ${H}`} style={{ ...draw.svg.style, width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
+      <svg ref={svgRef} id="field" {...draw.svg} viewBox={`0 0 ${W} ${H}`} style={{ ...draw.svg.style, width: '100%', height: 'auto', display: 'block', userSelect: 'none', cursor: 'pointer' }}>
         <defs><linearGradient id="flSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9fd6f7" /><stop offset="1" stopColor="#f0f8ee" /></linearGradient><linearGradient id="flGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a6d98a" /><stop offset="1" stopColor="#7cbf5e" /></linearGradient><clipPath id="flView"><rect width={W} height={H} rx="14" /></clipPath></defs>
         <g clipPath="url(#flView)" style={{ pointerEvents: 'none' }}>
           <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} fill="url(#flSky)" /><path d="M 0 96 Q 150 50 320 84 T 680 70 V 450 H 0 Z" fill="#bfe3a4" /><path d="M 0 112 Q 340 92 680 112 V 450 H 0 Z" fill="url(#flGrass)" />
