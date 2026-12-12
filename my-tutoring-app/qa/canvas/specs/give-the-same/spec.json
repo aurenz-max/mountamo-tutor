@@ -1,0 +1,266 @@
+{
+  "id": "give-the-same",
+  "title": "Give the Same",
+  "request": {
+    "topic": "Number: as many as",
+    "grade": "preschool (age 4)",
+    "objective": "Make a group with the same number as another."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "Bear's treats lie another way from Bunny's, so the plates match in number and not in looks.",
+    "Too many can go back to the tray, and the last problem starts with too many.",
+    "Nothing counts aloud or lights up when the plates match."
+  ],
+  "problems": [
+    {
+      "params": {
+        "bear": 2,
+        "bunny": 0,
+        "treat": "🍪",
+        "lay": "row"
+      },
+      "ask": "Bear has two cookies. Give Bunny the same!",
+      "goal": "Bunny has two cookies, as many as Bear.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#treat-0",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#treat-1",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#treat-0",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#treat-1",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#treat-2",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "bear": 3,
+        "bunny": 0,
+        "treat": "🍓",
+        "lay": "ring"
+      },
+      "ask": "Look at Bear's strawberries. Give Bunny just as many!",
+      "goal": "Bunny has three strawberries, as many as Bear.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#treat-0",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#treat-1",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#treat-2",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#treat-0",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#treat-1",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "bear": 4,
+        "bunny": 1,
+        "treat": "🧁",
+        "lay": "heap"
+      },
+      "ask": "Bunny has one cupcake. Make it the same as Bear!",
+      "goal": "Bunny has four cupcakes, as many as Bear.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#treat-1",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#treat-2",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#treat-3",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#treat-1",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#treat-2",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#treat-3",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#treat-4",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "bear": 3,
+        "bunny": 5,
+        "treat": "🍩",
+        "lay": "row"
+      },
+      "ask": "Uh-oh, Bunny has too many! Make it the same as Bear.",
+      "goal": "Bunny has three doughnuts, as many as Bear.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#treat-4",
+          "to": "#tray"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#treat-3",
+          "to": "#tray"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#treat-4",
+          "to": "#tray"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "the same number means as many here as there",
+    "summary": "Give Bunny as many cookies, strawberries and cupcakes as Bear has. Making an equal group, for age 4."
+  }
+}
