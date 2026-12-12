@@ -1,0 +1,296 @@
+{
+  "id": "which-is-heavier",
+  "title": "Which Is Heavier?",
+  "request": {
+    "topic": "Weight: heavy and light",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Use a balance to find which of two or three things is heavier."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "Things can be put on, taken off and swapped as often as wanted; the balance shows which side is heavy and nothing says right or wrong.",
+    "Problem 2 has a big light thing and a small heavy one.",
+    "On problems 3 and 4 the boxes look alike, so only the balance tells. Problem 4 has three, so one try is not enough."
+  ],
+  "problems": [
+    {
+      "params": {
+        "things": [
+          {
+            "pic": "🪶",
+            "weight": 1
+          },
+          {
+            "pic": "🍉",
+            "weight": 5
+          }
+        ],
+        "want": "heaviest"
+      },
+      "ask": "Put both on the balance. Give Bear the heavier one.",
+      "goal": "The melon is on Bear's pan, the feather on the other.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#pan-left"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#pan-right"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#pan-left"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#pan-right"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          {
+            "pic": "🪨",
+            "weight": 5,
+            "size": 0.62
+          },
+          {
+            "pic": "🎈",
+            "weight": 1,
+            "size": 1.15
+          }
+        ],
+        "want": "heaviest"
+      },
+      "ask": "A small stone, a big balloon. Give Bear the heavier one.",
+      "goal": "The stone is on Bear's pan, the balloon on the other.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#pan-right"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#pan-left"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#pan-left"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#pan-right"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          {
+            "pic": "box",
+            "colour": "red",
+            "weight": 2
+          },
+          {
+            "pic": "box",
+            "colour": "blue",
+            "weight": 4
+          }
+        ],
+        "want": "lightest"
+      },
+      "ask": "What is in them? Now give Bear the lighter box.",
+      "goal": "The red box is on Bear's pan, and his side is up.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#pan-right"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#pan-left"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#pan-left"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#pan-right"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          {
+            "pic": "box",
+            "colour": "green",
+            "weight": 3
+          },
+          {
+            "pic": "box",
+            "colour": "red",
+            "weight": 5
+          },
+          {
+            "pic": "box",
+            "colour": "blue",
+            "weight": 1
+          }
+        ],
+        "want": "heaviest"
+      },
+      "ask": "Three boxes now. Give Bear the heaviest of them all.",
+      "goal": "The red box is on Bear's pan and another on the other pan.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#pan-right"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#pan-left"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#pan-left"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#pan-left"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#pan-right"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#pan-right"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#pan-left"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "measure"
+    ],
+    "mechanism": "the heavier side of a balance sinks",
+    "summary": "Put things on a balance, see which side sinks, and give Bear the heavier or the lighter one. Heavy and light, ready for kindergarten."
+  }
+}

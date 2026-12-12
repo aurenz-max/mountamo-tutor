@@ -1,0 +1,587 @@
+{
+ "id": "big-and-little-letters",
+ "title": "Big and Little Letters",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "one letter has a big and a little form",
+  "summary": "Bring eggs with little letters to the hens with the same big letter, from S and s to A and a. Big and little letters, ready for kindergarten."
+ },
+ "request": {
+  "topic": "Letters: big and little",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Match a big letter to its little one."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Big and little letters (ready for kindergarten): a big letter and its little one. Three hens sit on nests, each with a\n  // big letter; three eggs lie below, each with a little one. The child drags each egg to a nest. A nest takes any egg, and\n  // an egg can be moved again. params.hens: three capitals, left to right. params.eggs: three small letters, left to right.\n  const W = 680, H = 460;\n  const hens = (Array.isArray(params.hens) && params.hens.length ? params.hens : ['S', 'O', 'C']).slice(0, 3);\n  const eggs = (Array.isArray(params.eggs) && params.eggs.length ? params.eggs : ['o', 'c', 's']).slice(0, 3);\n  const X = i => 340 + (i - 1) * 216;\n  const [at, setAt] = useState(() => eggs.map(() => -1));\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  useEffect(() => { lumina.goal(eggs.every((l, i) => at[i] >= 0 && hens[at[i]] === l.toUpperCase())); lumina.scene({ nests: hens.map((h, k) => ({ hen: `big ${h}`, eggs: eggs.filter((l, i) => at[i] === k).map(l => `little ${l}`) })), eggsInTheStraw: eggs.filter((l, i) => at[i] < 0).map(l => `little ${l}`) }); }, [at]);\n\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = (i, e) => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ i, id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };\n  const move = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };\n  const up = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e), i = drag.i; setDrag(null); if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return; setAt(a => a.map((v, j) => (j === i ? (p.y > 324 ? -1 : Math.max(0, Math.min(2, Math.round((p.x - 340) / 216) + 1))) : v))); };\n  const spot = i => { if (at[i] < 0) return { x: X(i), y: 388 }; const same = at.map((v, j) => (v === at[i] ? j : -1)).filter(j => j >= 0), k = same.indexOf(i); return { x: X(at[i]) + (k - (same.length - 1) / 2) * 62, y: 246 }; };\n  // Letters are drawn by the page's own round school face where there is one; a and g keep their written shape there.\n  const FONT = '\"Comic Sans MS\", \"Comic Neue\", \"Chalkboard SE\", \"Andika\", sans-serif';\n  const egg = i => { const held = drag && drag.i === i, p = held ? drag : spot(i); return <g key={i} id={'egg-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .3s ease-out' }}><path d=\"M 0 -48 C 26 -48 40 -12 40 8 C 40 32 22 46 0 46 C -22 46 -40 32 -40 8 C -40 -12 -26 -48 0 -48 Z\" fill=\"#fff7e6\" stroke=\"#b08d57\" strokeWidth=\"3\" /><path d=\"M 0 -48 C 26 -48 40 -12 40 8 C 40 32 22 46 0 46 C -22 46 -40 32 -40 8 C -40 -12 -26 -48 0 -48 Z\" fill=\"url(#blBall)\" /><text y={'gpqy'.includes(eggs[i]) ? 12 : 22} textAnchor=\"middle\" fontFamily={FONT} fontWeight=\"700\" fontSize=\"54\" fill=\"#1e293b\">{eggs[i]}</text></g>; };\n  const all = eggs.map((_, i) => i), C = [['#f8fafc', '#94a3b8'], ['#c98345', '#78350f'], ['#f1c27a', '#a16207']];\n\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs><radialGradient id=\"blBall\" cx=\"0.36\" cy=\"0.26\" r=\"0.9\"><stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0.55\" /><stop offset=\"0.5\" stopColor=\"#fff\" stopOpacity=\"0\" /><stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.16\" /></radialGradient><linearGradient id=\"blWall\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#b9552f\" /><stop offset=\"1\" stopColor=\"#d67a4a\" /></linearGradient></defs>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" /><rect width={W} height={H} rx=\"14\" fill=\"url(#blWall)\" />{Array.from({ length: 9 }, (_, i) => <path key={i} d={`M ${i * 85} 0 V 320`} stroke=\"#7c2d12\" strokeOpacity=\"0.4\" strokeWidth=\"4\" />)}\n          <path d={`M 0 310 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill=\"#f2d489\" />{Array.from({ length: 30 }, (_, i) => <path key={i} d={`M ${(i * 97) % 660 + 8} ${330 + (i * 53) % 118} l ${i % 2 ? 22 : -18} ${i % 3 ? 7 : -8}`} stroke=\"#c99a3c\" strokeWidth=\"3\" strokeLinecap=\"round\" />)}\n          {hens.map((h, i) => <g key={i} transform={`translate(${X(i)} 0)`}>\n            <path d=\"M 66 128 Q 112 84 100 64 Q 92 84 78 78 Q 84 96 60 104 Z\" fill={C[i][0]} stroke={C[i][1]} strokeWidth=\"3\" strokeLinejoin=\"round\" /><path d=\"M -78 168 Q -84 92 -20 88 H 40 Q 92 104 84 168 Q 78 214 0 214 Q -72 214 -78 168 Z\" fill={C[i][0]} stroke={C[i][1]} strokeWidth=\"3\" />\n            <g transform=\"translate(-52 58)\"><path d=\"M -14 -30 Q -18 -50 -4 -44 Q 2 -58 12 -44 Q 24 -48 20 -28 Z\" fill=\"#ef4444\" stroke=\"#991b1b\" strokeWidth=\"2\" /><circle r=\"33\" fill={C[i][0]} stroke={C[i][1]} strokeWidth=\"3\" /><path d=\"M -30 -6 L -52 4 L -29 12 Z\" fill=\"#f59e0b\" stroke=\"#92400e\" strokeWidth=\"2\" /><path d=\"M -24 14 q -8 18 2 20 q 10 -2 6 -18 Z\" fill=\"#ef4444\" /><circle cx=\"-12\" cy=\"-7\" r=\"5.5\" fill=\"#1c1917\" /><circle cx=\"-14\" cy=\"-9\" r=\"1.8\" fill=\"#fff\" /></g>\n            <circle cx=\"26\" cy=\"138\" r=\"48\" fill=\"#fffdf5\" stroke=\"#1e3a8a\" strokeWidth=\"4\" /><text x=\"26\" y=\"162\" textAnchor=\"middle\" fontFamily={FONT} fontWeight=\"700\" fontSize=\"68\" fill=\"#1e3a8a\">{h}</text>\n            <ellipse cy=\"306\" rx=\"104\" ry=\"10\" fill=\"#000\" opacity=\"0.2\" /><path d=\"M -104 214 Q -98 302 0 302 Q 98 302 104 214 Q 60 236 0 236 Q -60 236 -104 214 Z\" fill=\"#c8963e\" stroke=\"#7a5314\" strokeWidth=\"3\" /><path d=\"M -92 230 Q -40 262 40 250 M -84 252 Q 0 282 86 244 M -60 274 Q 0 292 64 270 M -88 224 L -50 270 M 90 224 L 44 278 M -20 240 L 10 298\" fill=\"none\" stroke=\"#7a5314\" strokeOpacity=\"0.6\" strokeWidth=\"4\" strokeLinecap=\"round\" />\n          </g>)}\n        </g>\n        {hens.map((h, i) => <rect key={h} id={'nest-' + h} x={X(i) - 8} y=\"242\" width=\"16\" height=\"16\" fill=\"#fff\" fillOpacity=\"0.001\" style={{ pointerEvents: 'none' }} />)}\n        {all.filter(i => !drag || drag.i !== i).map(egg)}{drag && egg(drag.i)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "hens": [
+     "S",
+     "O",
+     "C"
+    ],
+    "eggs": [
+     "o",
+     "c",
+     "s"
+    ]
+   },
+   "ask": "Each hen lost her egg. Find the egg with her letter.",
+   "goal": "Little s, o and c lie with big S, O and C.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#egg-0",
+     "to": "#nest-O"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#egg-1",
+     "to": "#nest-C"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#egg-2",
+     "to": "#nest-S"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#egg-0",
+     "to": "#nest-C"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#egg-1",
+     "to": "#nest-S"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#egg-2",
+     "to": "#nest-O"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "scene": {
+    "nests": [
+     {
+      "hen": "big S",
+      "eggs": []
+     },
+     {
+      "hen": "big O",
+      "eggs": []
+     },
+     {
+      "hen": "big C",
+      "eggs": []
+     }
+    ],
+    "eggsInTheStraw": [
+     "little o",
+     "little c",
+     "little s"
+    ]
+   },
+   "proofScene": {
+    "nests": [
+     {
+      "hen": "big S",
+      "eggs": [
+       "little s"
+      ]
+     },
+     {
+      "hen": "big O",
+      "eggs": [
+       "little o"
+      ]
+     },
+     {
+      "hen": "big C",
+      "eggs": [
+       "little c"
+      ]
+     }
+    ],
+    "eggsInTheStraw": []
+   },
+   "missScene": {
+    "nests": [
+     {
+      "hen": "big S",
+      "eggs": [
+       "little c"
+      ]
+     },
+     {
+      "hen": "big O",
+      "eggs": [
+       "little s"
+      ]
+     },
+     {
+      "hen": "big C",
+      "eggs": [
+       "little o"
+      ]
+     }
+    ],
+    "eggsInTheStraw": []
+   }
+  },
+  {
+   "params": {
+    "hens": [
+     "T",
+     "K",
+     "P"
+    ],
+    "eggs": [
+     "k",
+     "p",
+     "t"
+    ]
+   },
+   "ask": "Bring the little letters home to the big ones.",
+   "goal": "Little t, k and p lie with big T, K and P.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#egg-0",
+     "to": "#nest-K"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#egg-1",
+     "to": "#nest-P"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#egg-2",
+     "to": "#nest-T"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#egg-0",
+     "to": "#nest-P"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#egg-1",
+     "to": "#nest-T"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#egg-2",
+     "to": "#nest-K"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "scene": {
+    "nests": [
+     {
+      "hen": "big T",
+      "eggs": []
+     },
+     {
+      "hen": "big K",
+      "eggs": []
+     },
+     {
+      "hen": "big P",
+      "eggs": []
+     }
+    ],
+    "eggsInTheStraw": [
+     "little k",
+     "little p",
+     "little t"
+    ]
+   },
+   "proofScene": {
+    "nests": [
+     {
+      "hen": "big T",
+      "eggs": [
+       "little t"
+      ]
+     },
+     {
+      "hen": "big K",
+      "eggs": [
+       "little k"
+      ]
+     },
+     {
+      "hen": "big P",
+      "eggs": [
+       "little p"
+      ]
+     }
+    ],
+    "eggsInTheStraw": []
+   },
+   "missScene": {
+    "nests": [
+     {
+      "hen": "big T",
+      "eggs": [
+       "little p"
+      ]
+     },
+     {
+      "hen": "big K",
+      "eggs": [
+       "little t"
+      ]
+     },
+     {
+      "hen": "big P",
+      "eggs": [
+       "little k"
+      ]
+     }
+    ],
+    "eggsInTheStraw": []
+   }
+  },
+  {
+   "params": {
+    "hens": [
+     "B",
+     "M",
+     "H"
+    ],
+    "eggs": [
+     "m",
+     "h",
+     "b"
+    ]
+   },
+   "ask": "These change a little. Which egg goes with which hen?",
+   "goal": "Little b, m and h lie with big B, M and H.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#egg-0",
+     "to": "#nest-M"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#egg-1",
+     "to": "#nest-H"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#egg-2",
+     "to": "#nest-B"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#egg-0",
+     "to": "#nest-H"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#egg-1",
+     "to": "#nest-B"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#egg-2",
+     "to": "#nest-M"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "scene": {
+    "nests": [
+     {
+      "hen": "big B",
+      "eggs": []
+     },
+     {
+      "hen": "big M",
+      "eggs": []
+     },
+     {
+      "hen": "big H",
+      "eggs": []
+     }
+    ],
+    "eggsInTheStraw": [
+     "little m",
+     "little h",
+     "little b"
+    ]
+   },
+   "proofScene": {
+    "nests": [
+     {
+      "hen": "big B",
+      "eggs": [
+       "little b"
+      ]
+     },
+     {
+      "hen": "big M",
+      "eggs": [
+       "little m"
+      ]
+     },
+     {
+      "hen": "big H",
+      "eggs": [
+       "little h"
+      ]
+     }
+    ],
+    "eggsInTheStraw": []
+   },
+   "missScene": {
+    "nests": [
+     {
+      "hen": "big B",
+      "eggs": [
+       "little h"
+      ]
+     },
+     {
+      "hen": "big M",
+      "eggs": [
+       "little b"
+      ]
+     },
+     {
+      "hen": "big H",
+      "eggs": [
+       "little m"
+      ]
+     }
+    ],
+    "eggsInTheStraw": []
+   }
+  },
+  {
+   "params": {
+    "hens": [
+     "A",
+     "E",
+     "R"
+    ],
+    "eggs": [
+     "e",
+     "r",
+     "a"
+    ]
+   },
+   "ask": "These look very different! Can you still find them?",
+   "goal": "Little a, e and r lie with big A, E and R.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#egg-0",
+     "to": "#nest-E"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#egg-1",
+     "to": "#nest-R"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#egg-2",
+     "to": "#nest-A"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#egg-0",
+     "to": "#nest-R"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#egg-1",
+     "to": "#nest-A"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#egg-2",
+     "to": "#nest-E"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "scene": {
+    "nests": [
+     {
+      "hen": "big A",
+      "eggs": []
+     },
+     {
+      "hen": "big E",
+      "eggs": []
+     },
+     {
+      "hen": "big R",
+      "eggs": []
+     }
+    ],
+    "eggsInTheStraw": [
+     "little e",
+     "little r",
+     "little a"
+    ]
+   },
+   "proofScene": {
+    "nests": [
+     {
+      "hen": "big A",
+      "eggs": [
+       "little a"
+      ]
+     },
+     {
+      "hen": "big E",
+      "eggs": [
+       "little e"
+      ]
+     },
+     {
+      "hen": "big R",
+      "eggs": [
+       "little r"
+      ]
+     }
+    ],
+    "eggsInTheStraw": []
+   },
+   "missScene": {
+    "nests": [
+     {
+      "hen": "big A",
+      "eggs": [
+       "little r"
+      ]
+     },
+     {
+      "hen": "big E",
+      "eggs": [
+       "little a"
+      ]
+     },
+     {
+      "hen": "big R",
+      "eggs": [
+       "little e"
+      ]
+     }
+    ],
+    "eggsInTheStraw": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+  "id": "frogs-under-the-log",
+  "title": "Frogs Under the Log",
+  "request": {
+    "topic": "Number: how many are hiding",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Work out how many of three, four or five are hidden."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A tap on the log brings all the frogs out for another look.",
+    "The frogs that stay close up, so no gap shows how many went.",
+    "The card with as many frogs as are still in front is always there: counting only what can be seen gives that one."
+  ],
+  "problems": [
+    {
+      "params": {
+        "all": 3,
+        "hide": 1,
+        "cards": [
+          2,
+          1,
+          3
+        ]
+      },
+      "ask": "Three frogs! Some will hide. How many are hiding?",
+      "goal": "The card with one frog is picked.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 5300
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 5300
+        },
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "all": 4,
+        "hide": 3,
+        "cards": [
+          3,
+          1,
+          2
+        ]
+      },
+      "ask": "Four frogs now. How many are under the log?",
+      "goal": "The card with three frogs is picked.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 5300
+        },
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 5300
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "all": 5,
+        "hide": 2,
+        "cards": [
+          3,
+          2,
+          4
+        ]
+      },
+      "ask": "Five frogs! Watch them. How many are hiding?",
+      "goal": "The card with two frogs is picked.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 5300
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 5300
+        },
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "all": 5,
+        "hide": 4,
+        "cards": [
+          2,
+          4,
+          1
+        ]
+      },
+      "ask": "Five again. Look who is left! How many are hiding?",
+      "goal": "The card with four frogs is picked.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 5300
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 5300
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "the ones you see and the ones that hide make the whole",
+    "summary": "Watch some of three, four or five frogs hop under a log and find how many are hiding. Parts of five, ready for kindergarten."
+  }
+}

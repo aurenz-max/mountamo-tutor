@@ -1,0 +1,290 @@
+{
+  "id": "longer-snake",
+  "title": "The Longer Snake",
+  "request": {
+    "topic": "Size: longer and shorter",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Compare lengths by lining up the ends."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "In the grass no two snakes start at the same place, so one that sticks out farther is not always the longer one.",
+    "On a pole every tail goes to the wall: lining up is what makes the lengths easy to compare.",
+    "Any snake goes on any pole, and they swap."
+  ],
+  "problems": [
+    {
+      "params": {
+        "snakes": [
+          4,
+          6
+        ],
+        "shift": [
+          3,
+          0
+        ],
+        "top": "longest"
+      },
+      "ask": "Put the longer snake on the top pole.",
+      "goal": "The orange snake is on top and the green one below.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#snake-1",
+          "to": "#pole-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#snake-0",
+          "to": "#pole-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#snake-0",
+          "to": "#pole-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#snake-1",
+          "to": "#pole-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "snakes": [
+          7,
+          6
+        ],
+        "shift": [
+          0,
+          4
+        ],
+        "top": "longest"
+      },
+      "ask": "Which one is longer? Put it on top.",
+      "goal": "The green snake is on top, though the orange one sticks out more.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#snake-0",
+          "to": "#pole-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#snake-1",
+          "to": "#pole-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#snake-1",
+          "to": "#pole-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#snake-0",
+          "to": "#pole-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "snakes": [
+          5,
+          7,
+          3
+        ],
+        "shift": [
+          3,
+          0,
+          4
+        ],
+        "top": "longest"
+      },
+      "ask": "Three snakes! The longest on top, the shortest at the bottom.",
+      "goal": "From the top: orange, green, purple.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#snake-1",
+          "to": "#pole-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#snake-0",
+          "to": "#pole-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#snake-2",
+          "to": "#pole-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#snake-2",
+          "to": "#pole-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#snake-0",
+          "to": "#pole-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#snake-1",
+          "to": "#pole-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "snakes": [
+          6,
+          4,
+          5
+        ],
+        "shift": [
+          0,
+          4,
+          2
+        ],
+        "top": "shortest"
+      },
+      "ask": "Now the shortest goes on top, the longest at the bottom.",
+      "goal": "From the top: orange, purple, green.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#snake-1",
+          "to": "#pole-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#snake-2",
+          "to": "#pole-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#snake-0",
+          "to": "#pole-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#snake-0",
+          "to": "#pole-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#snake-2",
+          "to": "#pole-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#snake-1",
+          "to": "#pole-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "order"
+    ],
+    "mechanism": "lengths are compared from the same start",
+    "summary": "Hang two or three snakes on poles against a wall and put them in order by length. Longer and shorter, ready for kindergarten."
+  }
+}
