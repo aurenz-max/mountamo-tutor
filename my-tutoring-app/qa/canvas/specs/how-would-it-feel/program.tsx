@@ -31,7 +31,7 @@ function Display({ params, lumina }) {
           <Buddy kind={params.friend} x={196} y={312} size={1.34} mood={pick < 0 ? 'calm' : faces[pick]} />
           <path d={`M 0 334 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#4c5fa8" /><path d={`M 0 334 H ${W}`} stroke="#2e3c78" strokeWidth="5" />
         </g>
-        {faces.map((f, i) => <g key={i} id={'face-' + i} onClick={() => choose(i)} style={{ cursor: 'pointer' }} transform={`translate(${W / 2 + (i - (faces.length - 1) / 2) * 184} 397)`}><rect x="-66" y="-54" width="132" height="108" rx="18" fill="#000" opacity="0.25" /><rect x="-66" y="-58" width="132" height="108" rx="18" fill="#fffaf0" stroke={pick === i ? '#f1f5f9' : '#a9b4d6'} strokeWidth={pick === i ? 8 : 4} /><svg x="-50" y="-54" width="100" height="100" viewBox="-56 -170 112 112" style={{ pointerEvents: 'none' }}><Buddy kind={params.friend} x={0} y={0} size={1} mood={f} /></svg></g>)}
+        {faces.map((f, i) => <g key={i} transform={`translate(${W / 2 + (i - (faces.length - 1) / 2) * 184} 397)`}><rect x="-66" y="-54" width="132" height="108" rx="18" fill="#000" opacity="0.25" /><rect id={'face-' + i} onClick={() => choose(i)} style={{ cursor: 'pointer' }} x="-66" y="-58" width="132" height="108" rx="18" fill="#fffaf0" stroke={pick === i ? '#f1f5f9' : '#a9b4d6'} strokeWidth={pick === i ? 8 : 4} /><svg x="-50" y="-54" width="100" height="100" viewBox="-56 -170 112 112" style={{ pointerEvents: 'none' }}><Buddy kind={params.friend} x={0} y={0} size={1} mood={f} /></svg></g>)}
       </svg>
     </Panel>
   );

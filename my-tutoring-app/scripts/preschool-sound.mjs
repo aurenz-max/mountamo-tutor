@@ -6,7 +6,7 @@
 // proof once, records every sound the program schedules (the page's AudioContext is swapped for an offline one), and
 // measures it twice: as made, and through a 400 Hz high-pass filter that stands in for a small speaker.
 //
-// Usage (from my-tutoring-app/): node scripts/preschool-sound.mjs [--spec=a,b]
+// Usage (from my-tutoring-app/): node scripts/preschool-sound.mjs [--spec=a,b] [--also=#sel,#sel (more things to tap)]
 // Exit 1 when a sound is quieter on the speaker than BAR.speakerDb, or clips.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -19,7 +19,7 @@ const specsDir = resolve(root, 'qa/canvas/specs');
 const ladder = JSON.parse(readFileSync(resolve(root, 'qa/canvas/ladder/ladder.json'), 'utf8'));
 const ladderIds = ladder.flatMap(s => ['three', 'four', 'five'].flatMap(b => (s[b] ?? []).map(([id]) => id)));
 const ids = (arg('spec')?.split(',') ?? ladderIds).filter(id => existsSync(resolve(specsDir, id, 'spec.json')))
-  .filter(id => /AudioContext/.test(readFileSync(resolve(specsDir, id, 'program.tsx'), 'utf8')));
+  .filter(id => /AudioContext|playDrum|playSound|playNote/.test(readFileSync(resolve(specsDir, id, 'program.tsx'), 'utf8')));
 // The quietest a sound may be on a small speaker (peak level after the high-pass, dB below full scale). The bells and
 // beeps the ladder makes sit near -10 dB; a sound 10 dB below them is soft, 20 dB below is one a child in a room does not hear.
 const BAR = { speakerDb: -20 };
@@ -54,7 +54,15 @@ const shim = () => {
       src.buffer = buf; f.type = 'highpass'; f.frequency.value = 400; f.Q.value = 0.707;
       src.connect(f); f.connect(hp.destination); src.start();
       const sp = await hp.startRendering();
-      out.push({ peak: peak(buf), speaker: peak(sp) });
+      // Where the sound's energy sits (spectral centroid, Hz) over the loudest 8192 samples: two sounds a child must tell
+      // apart should differ here, or in level.
+      const d = buf.getChannelData(0); let at = 0, m = 0; for (let i = 0; i < d.length; i++) if (Math.abs(d[i]) > m) { m = Math.abs(d[i]); at = i; }
+      const N = 8192, x = new Float64Array(N), y = new Float64Array(N), s0 = Math.max(0, Math.min(d.length - N, at - 512));
+      for (let i = 0; i < N; i++) x[i] = (d[s0 + i] || 0) * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / N));
+      for (let i = 1, j = 0; i < N; i++) { let b = N >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { [x[i], x[j]] = [x[j], x[i]]; } }
+      for (let len = 2; len <= N; len <<= 1) { const a = -2 * Math.PI / len; for (let i = 0; i < N; i += len) for (let k = 0; k < len / 2; k++) { const c = Math.cos(a * k), sn = Math.sin(a * k), u = i + k, v = u + len / 2, tr = x[v] * c - y[v] * sn, ti = x[v] * sn + y[v] * c; x[v] = x[u] - tr; y[v] = y[u] - ti; x[u] += tr; y[u] += ti; } }
+      let num = 0, den = 0; for (let k = 1; k < N / 2; k++) { const mag = Math.hypot(x[k], y[k]); num += mag * k * 44100 / N; den += mag; }
+      out.push({ peak: peak(buf), speaker: peak(sp), centroid: den ? Math.round(num / den) : 0 });
     }
     return out;
   };
@@ -69,9 +77,9 @@ for (const id of ids) {
   const seen = new Set();
   for (const p of spec.problems) {
     const html = displayDocument(compiled.js, p.params ?? {});
-    const targets = Array.from(new Set((p.proof ?? []).filter(s => s.do === 'click' || s.do === 'drag').map(s => s.target)));
+    const targets = Array.from(new Set([...(p.proof ?? []), ...(p.miss ?? [])].filter(s => s.do === 'click' || s.do === 'drag').map(s => s.target).concat(arg('also')?.split(',') ?? [])));
     for (const target of targets) {
-      const key = `${target}`;
+      const key = `${JSON.stringify(p.params ?? {})}:${target}`; // the same target in another problem can make another sound
       if (seen.has(key)) continue;
       const context = await browser.newContext({ viewport: { width: 720, height: 900 } });
       const page = await context.newPage();
@@ -92,7 +100,8 @@ for (const id of ids) {
         if (db(speaker) < BAR.speakerDb) fails.push(`only ${db(speaker)} dB on a small speaker`);
         if (peak > 1) fails.push(`clips (peak ${peak.toFixed(2)})`);
         failures += fails.length ? 1 : 0;
-        console.log(`${id} ${target}: ${db(peak)} dB as made, ${db(speaker)} dB on a small speaker${fails.length ? `  <-- ${fails.join('; ')}` : ''}`);
+        const centroid = m.find(x => x.peak === peak)?.centroid ?? 0;
+        console.log(`${id} #${spec.problems.indexOf(p) + 1} ${target}: ${db(peak)} dB as made, ${db(speaker)} dB on a small speaker, centre ${centroid} Hz${fails.length ? `  <-- ${fails.join('; ')}` : ''}`);
       } catch (e) { console.log(`${id} ${target}: ${String(e.message).split('\n')[0]}`); }
       finally { await context.close(); }
     }
