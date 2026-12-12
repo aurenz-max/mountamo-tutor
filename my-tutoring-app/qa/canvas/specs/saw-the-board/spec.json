@@ -1,0 +1,303 @@
+{
+  "id": "saw-the-board",
+  "title": "Sawmill",
+  "request": {
+    "topic": "How many cuts make a number of equal parts",
+    "grade": "grade 3",
+    "objective": "Partition a whole into a given number of equal parts and tell the parts from the cuts that make them: set a saw so one pass cuts a board into fourths, thirds, sixths or eighths (3.G.A.2, 3.NF.A.1)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A misconception canvas for share.cuts-equal-parts: the saw spaces its blades evenly by itself, so the number of blades is the only thing the child decides and an uneven cut cannot be mistaken for the idea.",
+    "The scene of a problem with a missId holds the order, the wood and the blade count, nothing about where a blade was dropped, so the wrong setting is recognised however it was made.",
+    "Problems where the saw can be run carry no missId: a first Check that is right after a test is not evidence that the idea is gone.",
+    "The rack draws one blade, not three: three would show the answer to problem 1.",
+    "Check reads the blades, not the run (bar 11). Changing a blade or a box after a run puts a fresh board on the bench."
+  ],
+  "problems": [
+    {
+      "params": {
+        "parts": 4
+      },
+      "ask": "Set the saw to cut the board into 4 equal parts in one go.",
+      "goal": "3 blades on the saw: 3 cuts make 4 parts.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        }
+      ],
+      "missId": "share.cuts-equal-parts"
+    },
+    {
+      "params": {
+        "parts": 3,
+        "test": true
+      },
+      "ask": "Cut the board into 3 equal parts, one for each box. Run the saw to test it.",
+      "goal": "2 blades on the saw: 2 cuts make 3 parts, one for each box.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#lever"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#lever"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "blades": 4,
+        "test": true
+      },
+      "ask": "This saw is set. Put out one box for each part it will cut. How many boxes? Then run it.",
+      "goal": "5 boxes: 4 cuts make 5 parts.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#box-stack"
+        },
+        {
+          "do": "click",
+          "target": "#box-stack"
+        },
+        {
+          "do": "click",
+          "target": "#box-stack"
+        },
+        {
+          "do": "click",
+          "target": "#box-stack"
+        },
+        {
+          "do": "click",
+          "target": "#box-stack"
+        },
+        {
+          "do": "click",
+          "target": "#lever"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#box-stack"
+        },
+        {
+          "do": "click",
+          "target": "#box-stack"
+        },
+        {
+          "do": "click",
+          "target": "#box-stack"
+        },
+        {
+          "do": "click",
+          "target": "#box-stack"
+        },
+        {
+          "do": "click",
+          "target": "#lever"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": 6,
+        "order": "sixths",
+        "start": 2
+      },
+      "ask": "Two blades are on already. Set the saw to cut the board into sixths.",
+      "goal": "5 blades on the saw: 5 cuts make 6 parts.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        }
+      ],
+      "missId": "share.cuts-equal-parts"
+    },
+    {
+      "params": {
+        "parts": 8,
+        "order": "eighths",
+        "wood": "log"
+      },
+      "ask": "Now a log. Set the saw to cut it into eighths.",
+      "goal": "7 blades on the saw: 7 cuts make 8 parts.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack",
+          "shot": "set"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        },
+        {
+          "do": "click",
+          "target": "#blade-rack"
+        }
+      ],
+      "missId": "share.cuts-equal-parts"
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "predict"
+    ],
+    "mechanism": "one cut fewer than the parts",
+    "summary": "The learner sets how many blades a saw needs to cut a whole board into a given number of equal parts, and how many parts a set saw will make, which shows that the parts are counted by the pieces and not by the cuts.",
+    "targets": [
+      "share.cuts-equal-parts"
+    ]
+  }
+}
