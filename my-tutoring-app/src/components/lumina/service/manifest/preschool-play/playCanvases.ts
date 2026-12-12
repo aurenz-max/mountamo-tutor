@@ -49,6 +49,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "lunch-line": { title: "Lunch Line", subject: "MATHEMATICS", strand: "Listening and doing", tier: "ready-for-k",
     skill: "Give lunch to the first, the last, the second and the one just behind in a line of animals. Order words, ready for kindergarten." },
   // Words
+  "copy-kitty": { title: "Copy Kitty", subject: "LANGUAGE_ARTS", strand: "Words", tier: "age-4",
+    skill: "Watch Kitty do a move, then say the action word or tap its picture so Puppy does it, ending with two moves in order. Naming action words for a four-year-old." },
   "who-is-sleeping": { title: "Who Is Sleeping?", subject: "LANGUAGE_ARTS", strand: "Words", tier: "age-3",
     skill: "Hear an action word (sleeping, jumping, eating, taking a bath) and find who is doing it. First action words for a three-year-old." },
   "sticker-on-teddy": { title: "A Sticker on Teddy", subject: "LANGUAGE_ARTS", strand: "Words", tier: "age-3",
@@ -69,6 +71,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "start-the-book": { title: "Start the Book", subject: "LANGUAGE_ARTS", strand: "Stories", tier: "ready-for-k",
     skill: "Pick the book that is ready to read, then show where reading starts, which word is next and where the next line begins. How books work, ready for kindergarten." },
   // Sounds
+  "soft-voice-big-voice": { title: "Soft Voice, Big Voice", subject: "LANGUAGE_ARTS", strand: "Sounds", tier: "age-3",
+    skill: "Use a soft voice to call a shy bunny out and a big loud voice to wake a sleeping lion, then call softly without waking the lion. Choosing voice volume for a three-year-old." },
   "who-said-that": { title: "Who Said That?", subject: "LANGUAGE_ARTS", strand: "Sounds", tier: "age-3",
     skill: "Listen to a sound the tutor makes (moo, quack, baa, choo choo) and tap the animal or thing that makes it. First listening for sounds, for a three-year-old." },
   "echo-drums": { title: "Echo Drums", subject: "LANGUAGE_ARTS", strand: "Sounds", tier: "age-4",
@@ -218,6 +222,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "little-shop": { title: "Little Shop", subject: "LANGUAGE_ARTS", strand: "Memory and attention", tier: "ready-for-k",
     skill: "Look at a picture list of two, three or four things, then find them in the shop after the list folds. Memory, ready for kindergarten." },
   // Colour, music and making
+  "march-with-the-band": { title: "March with the Band", subject: "LANGUAGE_ARTS", strand: "Colour, music and making", tier: "age-4",
+    skill: "Tap a drum along with a marching band at a slow and a quick pace, then keep the beat going alone after the band rests. Keeping a steady beat for a four-year-old." },
   "pop-the-balloon": { title: "Pop the Balloon", subject: "SCIENCE", strand: "Colour, music and making", tier: "age-3",
     skill: "Hear a colour name (red, blue, green, yellow) and pop the balloons of that colour only. First colour names for a three-year-old." },
   "loud-and-soft": { title: "Loud and Soft", subject: "SCIENCE", strand: "Colour, music and making", tier: "age-3",
