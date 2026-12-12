@@ -1,0 +1,342 @@
+{
+  "source": "Published SCIENCE curriculum in backend/reports/curriculum-canonicalize-2026-10-11/backup.json (ids and first sentence of each description)",
+  "grade": "4",
+  "subskills": [
+    {
+      "id": "SCI001-01-a",
+      "description": "Calculate the speed of a vehicle by measuring the distance it travels over a specific period of time."
+    },
+    {
+      "id": "SCI001-01-b",
+      "description": "Analyze how increasing the speed of a moving object directly correlates to an increase in its kinetic energy."
+    },
+    {
+      "id": "SCI001-01-c",
+      "description": "Predict which of two objects carries more energy by evaluating their relative speeds on a virtual track."
+    },
+    {
+      "id": "SCI001-02-a",
+      "description": "Observe how a moving object imparts energy to a stationary object during a collision event."
+    },
+    {
+      "id": "SCI001-02-b",
+      "description": "Predict how the motion of a stationary object changes after being struck by a moving object."
+    },
+    {
+      "id": "SCI001-02-c",
+      "description": "Analyze how increasing the speed or mass of a moving object increases the amount of energy transferred in a collision."
+    },
+    {
+      "id": "SCI001-03-a",
+      "description": "Relate the height from which an object is dropped to the magnitude of the energy it possesses upon impact."
+    },
+    {
+      "id": "SCI001-03-b",
+      "description": "Identify the difference between stored potential energy due to position and moving kinetic energy."
+    },
+    {
+      "id": "SCI001-03-c",
+      "description": "Predict the energy transferred at impact based on the starting height of the object."
+    },
+    {
+      "id": "SCI001-04-a",
+      "description": "Determine if a circuit is open or closed and predict whether current will flow to power a device."
+    },
+    {
+      "id": "SCI001-04-b",
+      "description": "Identify the components of a simple circuit and describe the role of each part (battery, wire, bulb, switch)."
+    },
+    {
+      "id": "SCI001-04-c",
+      "description": "Trace the transformation of electrical energy into other forms like light, heat, or motion within a device."
+    },
+    {
+      "id": "SCI001-05-a",
+      "description": "Identify common scenarios where light energy is converted into heat."
+    },
+    {
+      "id": "SCI001-05-b",
+      "description": "Identify instances where motion energy results in the production of sound."
+    },
+    {
+      "id": "SCI001-05-c",
+      "description": "Analyze various household devices to determine the primary energy conversions occurring during their operation."
+    },
+    {
+      "id": "SCI001-06-a",
+      "description": "Classify different energy sources into renewable or nonrenewable categories based on their replenishability."
+    },
+    {
+      "id": "SCI001-06-b",
+      "description": "Compare energy sources by evaluating factors like reliability, availability, and environmental impact."
+    },
+    {
+      "id": "SCI001-06-c",
+      "description": "Trace the process of how raw energy sources are converted into usable electricity."
+    },
+    {
+      "id": "SCI002-01-a",
+      "description": "Identify amplitude as the vertical height or displacement of a wave from its resting position."
+    },
+    {
+      "id": "SCI002-01-b",
+      "description": "Determine wavelength by measuring the horizontal distance between consecutive wave peaks."
+    },
+    {
+      "id": "SCI002-01-c",
+      "description": "Read and label wave properties by analyzing visual wave models and extracting specific amplitude and wavelength values."
+    },
+    {
+      "id": "SCI002-02-a",
+      "description": "Observe how larger amplitude levels correspond to higher energy being transferred by the wave."
+    },
+    {
+      "id": "SCI002-02-b",
+      "description": "Connect observable effects like sound loudness or water ripple strength to the amount of energy in a wave."
+    },
+    {
+      "id": "SCI002-02-c",
+      "description": "Predict the relative energy level of a wave given its specific amplitude and wavelength characteristics."
+    },
+    {
+      "id": "SCI002-03-a",
+      "description": "Show that light travels in straight lines by creating and observing shadows."
+    },
+    {
+      "id": "SCI002-03-b",
+      "description": "Analyze reflection as light rays bouncing off surfaces and mirrors at specific angles."
+    },
+    {
+      "id": "SCI002-03-c",
+      "description": "Explain refraction as the phenomenon where light bends when passing between different mediums like air, water, or glass."
+    },
+    {
+      "id": "SCI002-04-a",
+      "description": "Describe how waves carry information signals such as sound or light to relay messages."
+    },
+    {
+      "id": "SCI002-04-b",
+      "description": "Interpret how digitized signals use patterns, such as binary or Morse code, to represent messages."
+    },
+    {
+      "id": "SCI002-04-c",
+      "description": "Connect wave principles to modern communication technologies that rely on signal transmission."
+    },
+    {
+      "id": "SCI002-05-a",
+      "description": "Compare and contrast waves with high versus low amplitudes in a side-by-side analysis."
+    },
+    {
+      "id": "SCI002-05-b",
+      "description": "Compare waves with long versus short wavelengths to identify structural frequency differences."
+    },
+    {
+      "id": "SCI002-05-c",
+      "description": "Match visual wave representations to the specific sounds or effects they are intended to illustrate."
+    },
+    {
+      "id": "SCI003-01-a",
+      "description": "Identify external physical features of various animals and describe the survival benefits they provide."
+    },
+    {
+      "id": "SCI003-01-b",
+      "description": "Examine primary plant parts and categorize them based on their biological function in growth and nutrient transport."
+    },
+    {
+      "id": "SCI003-01-c",
+      "description": "Match specific biological external structures to the survival functions they fulfill in diverse environments."
+    },
+    {
+      "id": "SCI003-02-a",
+      "description": "Identify major internal organs in animals and describe their anatomical role within a body system."
+    },
+    {
+      "id": "SCI003-02-b",
+      "description": "Analyze how specific internal structures enable an animal to grow and survive in its natural habitat."
+    },
+    {
+      "id": "SCI003-02-c",
+      "description": "Connect internal organ functions to the specific biological processes required for daily life."
+    },
+    {
+      "id": "SCI003-03-a",
+      "description": "Identify which plant structures are primarily responsible for gathering essential growth resources like water and sunlight."
+    },
+    {
+      "id": "SCI003-03-b",
+      "description": "Distinguish between plant structures used for growth and those specialized for reproduction."
+    },
+    {
+      "id": "SCI003-03-c",
+      "description": "Explain how specific plant structures act as adaptations to survive in varied environmental conditions."
+    },
+    {
+      "id": "SCI003-04-a",
+      "description": "Identify the various sense organs animals utilize to perceive environmental stimuli and gather information."
+    },
+    {
+      "id": "SCI003-04-b",
+      "description": "Match specific sense organs to the environmental signals they are specialized to detect."
+    },
+    {
+      "id": "SCI003-04-c",
+      "description": "Compare and contrast the sensory capabilities of various animals against human sensory limitations."
+    },
+    {
+      "id": "SCI003-05-a",
+      "description": "Describe the flow of information from sensory reception to neurological processing and final motor response."
+    },
+    {
+      "id": "SCI003-05-b",
+      "description": "Analyze how animals interpret environmental data to make behavioral choices that favor their survival."
+    },
+    {
+      "id": "SCI003-05-c",
+      "description": "Connect specific inputs processed by the brain to the resulting survival behaviors observed in nature."
+    },
+    {
+      "id": "SCI003-06-a",
+      "description": "Compare and contrast similar physical structures found across different animal species."
+    },
+    {
+      "id": "SCI003-06-b",
+      "description": "Evaluate and compare plant and animal structures that perform analogous functions like protection or support."
+    },
+    {
+      "id": "SCI003-06-c",
+      "description": "Articulate why specific anatomical forms represent the most efficient solutions for an organism's survival function."
+    },
+    {
+      "id": "SCI004-01-a",
+      "description": "Explore how liquid water enters cracks and freezes to wedge rocks apart, a process known as frost wedging."
+    },
+    {
+      "id": "SCI004-01-b",
+      "description": "Investigate how wind-blown sand polishes surfaces and how plant roots force their way into crevices to break rocks apart."
+    },
+    {
+      "id": "SCI004-01-c",
+      "description": "Analyze the progression from massive boulders down to sand and silt through the continuous action of weathering."
+    },
+    {
+      "id": "SCI004-02-a",
+      "description": "Sequence the steps of how flowing water picks up, carries, and transports sediment downstream."
+    },
+    {
+      "id": "SCI004-02-b",
+      "description": "Understand how glaciers grind the earth and how wind shapes landforms like sand dunes by carrying particles."
+    },
+    {
+      "id": "SCI004-02-c",
+      "description": "Sequence how velocity changes cause sediment to drop out of water or wind to form distinct layers."
+    },
+    {
+      "id": "SCI004-03-a",
+      "description": "Determine the relative age of rock strata by applying the principle that lower layers are usually older than upper layers."
+    },
+    {
+      "id": "SCI004-03-b",
+      "description": "Evaluate what fossils tell us about the environment where a creature lived, such as marine fossils in high mountain ranges."
+    },
+    {
+      "id": "SCI004-03-c",
+      "description": "Sequence geologic events by observing the physical evidence preserved within successive layers of earth."
+    },
+    {
+      "id": "SCI004-04-a",
+      "description": "Examine how the Earth's outer shell is divided into large, slow-moving tectonic plates that glide over a hotter layer beneath."
+    },
+    {
+      "id": "SCI004-04-b",
+      "description": "Connect the collisions and separation of plates to the formation of major landforms including mountains, volcanic chains, and earthquake zones."
+    },
+    {
+      "id": "SCI004-04-c",
+      "description": "Identify historical and scientific evidence, such as similar fossils found on separated continents, that prove Earth's surface changes over deep time."
+    },
+    {
+      "id": "SCI004-05-a",
+      "description": "Learn to interpret how contour lines represent elevation, where closer lines indicate steeper terrain and wider spacing indicates flat ground."
+    },
+    {
+      "id": "SCI004-05-b",
+      "description": "Identify iconic topographic map shapes that correspond to real-world landforms like mountain peaks, circular depressions, and river valleys."
+    },
+    {
+      "id": "SCI004-05-c",
+      "description": "Interpret map data by describing the terrain of a region based on the density and shape of its contour lines."
+    },
+    {
+      "id": "SCI004-06-a",
+      "description": "Review the processes that slowly alter Earth's landscape over long periods, including weathering and gradual erosion."
+    },
+    {
+      "id": "SCI004-06-b",
+      "description": "Identify catastrophic events that drastically alter the surface in seconds, minutes, or hours, such as volcanic eruptions or massive landslides."
+    },
+    {
+      "id": "SCI004-06-c",
+      "description": "Sequence various geological events on a timeline, distinguishing between those that occur rapidly and those that require immense amounts of time."
+    },
+    {
+      "id": "SCI005-01-a",
+      "description": "Students examine the origins of common fossil fuels and how these resources are extracted and processed for energy use."
+    },
+    {
+      "id": "SCI005-01-b",
+      "description": "Students classify different energy sources into renewable and nonrenewable categories based on their replenishment rate in nature."
+    },
+    {
+      "id": "SCI005-01-c",
+      "description": "Students compare various fuel sources by analyzing their intended uses, benefits, and environmental or economic trade-offs."
+    },
+    {
+      "id": "SCI005-02-a",
+      "description": "Students recognize and categorize various types of natural hazards based on their characteristic triggers and effects."
+    },
+    {
+      "id": "SCI005-02-b",
+      "description": "Students analyze how specific natural hazards impact infrastructure, communities, and environments through a cause-and-effect model."
+    },
+    {
+      "id": "SCI005-02-c",
+      "description": "Students explore strategies for predicting hazards and designing preparation plans to reduce the severity of impacts on lives and property."
+    },
+    {
+      "id": "SCI005-03-a",
+      "description": "Students explain the causal processes by which human activities like agriculture, industry, and urban development change local ecosystems."
+    },
+    {
+      "id": "SCI005-03-b",
+      "description": "Students identify common sources of pollution and the specific negative effects they have on water, air, and land health."
+    },
+    {
+      "id": "SCI005-03-c",
+      "description": "Students evaluate specific human behaviors and trace them to their direct environmental causes and long-term effects."
+    },
+    {
+      "id": "SCI005-04-a",
+      "description": "Students demonstrate understanding of conservation practices by identifying examples of reducing, reusing, and recycling in daily life."
+    },
+    {
+      "id": "SCI005-04-b",
+      "description": "Students evaluate the effectiveness of different solutions for reducing human impact on the environment based on cost, ease, and result."
+    },
+    {
+      "id": "SCI005-04-c",
+      "description": "Students articulate strategies for protecting natural resources, such as creating conservation plans for water and land."
+    },
+    {
+      "id": "SCI005-05-a",
+      "description": "Students classify natural resources into renewable and nonrenewable groups based on their availability and replenishment rates."
+    },
+    {
+      "id": "SCI005-05-b",
+      "description": "Students explore how different natural resources are harvested and used to support human needs such as shelter, food, and energy."
+    },
+    {
+      "id": "SCI005-05-c",
+      "description": "Students identify why limited resources must be conserved by analyzing the consequences of resource depletion and scarcity."
+    }
+  ]
+}

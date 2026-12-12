@@ -1,0 +1,130 @@
+{
+  "source": "Published SCIENCE curriculum in backend/reports/curriculum-canonicalize-2026-10-11/backup.json (ids and first sentence of each description)",
+  "grade": "2",
+  "subskills": [
+    {
+      "id": "SCI001-01-a",
+      "description": "Identify common objects and categorize them into their fundamental states of solid, liquid, or gas based on their observable characteristics."
+    },
+    {
+      "id": "SCI001-01-b",
+      "description": "Examine a variety of materials and sort them according to specific observable properties such as texture, hardness, color, or flexibility."
+    },
+    {
+      "id": "SCI001-01-c",
+      "description": "Group a collection of diverse materials into two categories based on a single chosen property of the student's own selection."
+    },
+    {
+      "id": "SCI001-02-a",
+      "description": "Test different material samples to determine which provides the necessary strength and stability for specific building construction goals."
+    },
+    {
+      "id": "SCI001-02-b",
+      "description": "Select the best material for a specific design job after reviewing the documented strength, flexibility, and durability properties of available choices."
+    },
+    {
+      "id": "SCI001-03-a",
+      "description": "Observe the changes in the state of matter of various substances when they are subjected to heating or cooling processes."
+    },
+    {
+      "id": "SCI001-03-b",
+      "description": "Predict whether the application of heating or cooling will cause a change to a specific material's state, structure, or appearance."
+    },
+    {
+      "id": "SCI001-04-a",
+      "description": "Identify and classify physical changes that can be undone to return the material to its original state through heating or cooling."
+    },
+    {
+      "id": "SCI001-04-b",
+      "description": "Identify and classify chemical changes that result in a new substance which cannot be reversed back to its original form."
+    },
+    {
+      "id": "SCI002-01-a",
+      "description": "Identify the essential components that plants require to flourish by dragging and dropping items into a virtual garden setup."
+    },
+    {
+      "id": "SCI002-01-b",
+      "description": "Determine the basic necessities animals require to survive and thrive within their specific environment."
+    },
+    {
+      "id": "SCI002-01-c",
+      "description": "Observe and manipulate variables in a simulated environment to investigate how varying levels of sunlight and water impact plant growth rate."
+    },
+    {
+      "id": "SCI002-02-a",
+      "description": "Arrange the developmental stages of various plants in the correct chronological order from seed to mature plant."
+    },
+    {
+      "id": "SCI002-02-b",
+      "description": "Investigate how animals interact with plants to facilitate reproduction through pollination and seed dispersal."
+    },
+    {
+      "id": "SCI002-03-a",
+      "description": "Explore and identify the diversity of organisms that exist within a specific ecosystem."
+    },
+    {
+      "id": "SCI002-03-b",
+      "description": "Contrast the living organisms found in two distinct environments to see how they differ based on the habitat type."
+    },
+    {
+      "id": "SCI002-04-a",
+      "description": "Analyze physical features of animals and determine how these traits aid in their survival within a habitat."
+    },
+    {
+      "id": "SCI002-04-b",
+      "description": "Create a display showing how specific plants and animals are interdependent within their shared habitat."
+    },
+    {
+      "id": "SCI003-01-a",
+      "description": "Students investigate how strong winds carry loose sediment to change land shapes over time by simulating sand dune shifts."
+    },
+    {
+      "id": "SCI003-01-b",
+      "description": "Learners explore how flowing water transports soil and rocks to create canyons and deltas through erosion and deposition patterns."
+    },
+    {
+      "id": "SCI003-01-c",
+      "description": "Students compare the effectiveness of different engineering designs for slowing erosion caused by wind or water."
+    },
+    {
+      "id": "SCI003-02-a",
+      "description": "Learners identify and categorize various landforms and water bodies by building digital map visualizations."
+    },
+    {
+      "id": "SCI003-02-b",
+      "description": "Students locate water across the globe and classify it by its physical state of matter on a map."
+    },
+    {
+      "id": "SCI003-03-a",
+      "description": "Students sort various Earth events based on the duration of time they take to occur, distinguishing between sudden impacts and gradual shifts."
+    },
+    {
+      "id": "SCI003-03-b",
+      "description": "Learners organize Earth events into a chronological timeline to demonstrate the relative timescale of natural changes."
+    },
+    {
+      "id": "SCI004-01-a",
+      "description": "Create a visual plan for an object by selecting and placing symbols or shapes to outline a solution for a given problem."
+    },
+    {
+      "id": "SCI004-01-b",
+      "description": "Stack modular segments to construct a structure that stands tall without collapsing under its own weight."
+    },
+    {
+      "id": "SCI004-01-c",
+      "description": "Design and place support beams to span a gap safely while carrying a required load."
+    },
+    {
+      "id": "SCI004-02-a",
+      "description": "Perform stress tests on various geometric structures to observe which shapes hold weight most effectively."
+    },
+    {
+      "id": "SCI004-02-b",
+      "description": "Analyze two different structure designs by comparing their performance data to choose the superior solution."
+    },
+    {
+      "id": "SCI004-03-a",
+      "description": "Organize the necessary steps into a logical sequence to successfully complete a construction project."
+    }
+  ]
+}
