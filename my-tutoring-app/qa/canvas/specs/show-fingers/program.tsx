@@ -17,7 +17,7 @@ function Display({ params, lumina }) {
       <rect x={x - 24} y={top} width="48" height={on ? 200 : 84} rx="24" fill={SKIN} stroke={LINE} strokeWidth="3.5" />{on ? <g><rect x={x - 13} y={top + 9} width="26" height="28" rx="12" fill={NAIL} stroke={LINE} strokeOpacity="0.4" strokeWidth="2" /><path d={`M ${x - 13} ${top + 84} h 26`} stroke={LINE} strokeOpacity="0.45" strokeWidth="3" strokeLinecap="round" /></g> : <path d={`M ${x - 13} 256 q 13 -9 26 0`} stroke={LINE} strokeOpacity="0.5" strokeWidth="3" fill="none" strokeLinecap="round" />}
     </g>; })}
     <rect x="-120" y="286" width="240" height="112" rx="40" fill={SKIN} stroke={LINE} strokeWidth="3.5" style={{ pointerEvents: 'none' }} /><rect x="-104" y="280" width="208" height="30" fill={SKIN} style={{ pointerEvents: 'none' }} />
-    <g id={'finger-' + (k0 + 4)} onClick={() => tap(k0 + 4)} style={{ cursor: 'pointer' }}><rect x="112" y="206" width="68" height="172" fill="#fff" fillOpacity="0.001" />
+    <g id={'finger-' + (k0 + 4)} onClick={() => tap(k0 + 4)} style={{ cursor: 'pointer' }}>{up.includes(k0 + 4) ? <rect x="112" y="206" width="68" height="172" fill="#fff" fillOpacity="0.001" /> : <rect x="24" y="306" width="124" height="72" fill="#fff" fillOpacity="0.001" />}
       {up.includes(k0 + 4) ? <g transform="translate(112 352) rotate(16)"><rect x="-22" y="-132" width="48" height="146" rx="24" fill={SKIN} stroke={LINE} strokeWidth="3.5" /><rect x="-11" y="-123" width="26" height="28" rx="12" fill={NAIL} stroke={LINE} strokeOpacity="0.4" strokeWidth="2" /></g>
         : <g><rect x="28" y="318" width="114" height="48" rx="24" fill={SKIN} stroke={LINE} strokeWidth="3.5" /><rect x="36" y="329" width="28" height="26" rx="12" fill={NAIL} stroke={LINE} strokeOpacity="0.4" strokeWidth="2" /></g>}</g>
   </g>;
@@ -27,7 +27,7 @@ function Display({ params, lumina }) {
         <defs><linearGradient id="sfWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fdeecb" /><stop offset="1" stopColor="#fbe0ae" /></linearGradient><clipPath id="sfView"><rect width={W} height={H} rx="14" /></clipPath></defs>
         <g clipPath="url(#sfView)">
           <g style={{ pointerEvents: 'none' }}><rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} fill="url(#sfWall)" />{Array.from({ length: 9 }, (_, i) => <rect key={i} x={i * 80 + 20} width="36" height={H} fill="#f6cf8e" opacity="0.35" />)}<path d="M 0 22 Q 170 62 340 22 T 680 22" stroke="#64748b" strokeWidth="3" fill="none" />{[40, 100, 160, 220, 280].flatMap(x => [x, x + 340]).map((x, i) => { const y = 22 + 20 * Math.sin(((x % 340) / 340) * Math.PI) * (x < 340 ? 1 : -1); return <path key={x} d={`M ${x - 16} ${y} h 32 l -16 30 Z`} fill={['#ef4444', '#3b82f6', '#facc15', '#22c55e', '#a855f7'][i % 5]} />; })}</g>
-          {two ? [hand(162, 1, 0), hand(518, -1, 5)] : hand(318, 1, 0)}
+          {two ? [hand(150, 1.06, 0), hand(530, -1.06, 5)] : hand(318, 1.06, 0)}
         </g>
       </svg>
     </Panel>
