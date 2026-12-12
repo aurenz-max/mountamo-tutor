@@ -1,0 +1,169 @@
+{
+  "id": "shadow-match",
+  "title": "Whose Shadow?",
+  "request": {
+    "topic": "Shapes: the same outline",
+    "grade": "preschool (age 3)",
+    "objective": "Match a thing to its shadow by its outline."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "The toy stands by any shadow, with both outlines in view.",
+    "A shadow has no colour and no face, so only the outline helps. The last two sets look more alike."
+  ],
+  "problems": [
+    {
+      "params": {
+        "toy": "🍌",
+        "toyName": "banana",
+        "shadows": [
+          "🍎",
+          "🍌",
+          "⭐"
+        ]
+      },
+      "ask": "Where is the banana's shadow?",
+      "goal": "The banana stands by its own shadow, in the middle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#shadow-1"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#shadow-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "toy": "🦒",
+        "toyName": "giraffe",
+        "shadows": [
+          "🦒",
+          "🐘",
+          "🐇"
+        ]
+      },
+      "ask": "Find the shadow of the giraffe!",
+      "goal": "The giraffe stands by its own shadow, on the left.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#shadow-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#shadow-1"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "toy": "🚲",
+        "toyName": "bicycle",
+        "shadows": [
+          "🚗",
+          "✈️",
+          "🚲"
+        ]
+      },
+      "ask": "Now the bicycle. Which shadow is it?",
+      "goal": "The bicycle stands by its own shadow, on the right.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#shadow-2"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#shadow-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "toy": "🐎",
+        "toyName": "horse",
+        "shadows": [
+          "🐄",
+          "🐎",
+          "🐖"
+        ]
+      },
+      "ask": "Look closely! Where is the horse's shadow?",
+      "goal": "The horse stands by its own shadow, in the middle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#shadow-1"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#shadow-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a shadow has the outline of the thing that makes it",
+    "summary": "Take a banana, a giraffe, a bicycle and a horse to the shadow with the same outline. Looking closely, for age 3."
+  }
+}

@@ -1,0 +1,251 @@
+{
+ "id": "oops-move-it",
+ "title": "Oops, Move It!",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "each thing has a place where it belongs",
+  "summary": "Put the fish back in the pond, the bird in the nest and the teddy in bed. Fixing what is silly, for age 3."
+ },
+ "request": {
+  "topic": "Where things belong",
+  "grade": "preschool (age 3)",
+  "objective": "Fix what is in the wrong place and leave the rest."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Oops, move it! (preschool, age 3): change what is wrong, leave what is right. A pond, a tree with a nest and a bed. A\n  // fish, a bird and a teddy are in them already, and one, two or all three are in a silly place. The child drags a thing\n  // to another place and it stays there, silly or not.\n  // params.at: where each starts, { fish, bird, teddy }, each 'pond' | 'nest' | 'bed'.\n  const W = 680, H = 460, WHO = ['fish', 'bird', 'teddy'], HOME = { fish: 'pond', bird: 'nest', teddy: 'bed' };\n  const PLACE = { pond: { x: 122, y: 362 }, nest: { x: 332, y: 142 }, bed: { x: 548, y: 284 } };\n  const [at, setAt] = useState(() => Object.fromEntries(WHO.map(w => [w, (params.at || {})[w] || HOME[w]])));\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n  const SAY = { pond: 'in the pond', nest: 'in the nest', bed: 'in the bed' };\n\n  useEffect(() => { lumina.goal(WHO.every(w => at[w] === HOME[w])); lumina.scene(Object.fromEntries(WHO.map(w => [w, SAY[at[w]]]))); }, [at]);\n\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = (w, e) => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ w, id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };\n  const move = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };\n  const up = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e), w = drag.w; setDrag(null); if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return; const to = Object.keys(PLACE).reduce((a, k) => (Math.hypot(p.x - PLACE[k].x, p.y - PLACE[k].y) < Math.hypot(p.x - PLACE[a].x, p.y - PLACE[a].y) ? k : a), 'pond'); setAt(a => ({ ...a, [w]: to })); };\n  const PIC = { fish: '🐟', bird: '🐦', teddy: '🧸' };\n  const spot = w => { const same = WHO.filter(v => at[v] === at[w]), k = same.indexOf(w), p = PLACE[at[w]]; return { x: p.x + (k - (same.length - 1) / 2) * 84, y: p.y }; };\n  const thing = w => { const held = drag && drag.w === w, p = held ? drag : spot(w); return <g key={w} id={'thing-' + WHO.indexOf(w)} onPointerDown={e => grab(w, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .35s ease-out' }}><circle r=\"46\" fill=\"transparent\" /><text textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"84\">{PIC[w]}</text></g>; };\n  const inn = k => WHO.filter(w => at[w] === k && !(drag && drag.w === w));\n\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs><linearGradient id=\"omSky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#8fd0f7\" /><stop offset=\"1\" stopColor=\"#eaf7fe\" /></linearGradient><radialGradient id=\"omLeaf\" cx=\"0.4\" cy=\"0.3\" r=\"0.8\"><stop offset=\"0\" stopColor=\"#86cf63\" /><stop offset=\"1\" stopColor=\"#3a8a3c\" /></radialGradient><linearGradient id=\"omWater\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#7ed0f2\" /><stop offset=\"1\" stopColor=\"#2f8fc4\" /></linearGradient></defs>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" /><rect width={W} height={H} rx=\"14\" fill=\"url(#omSky)\" /><circle cx=\"64\" cy=\"58\" r=\"29\" fill=\"#fde047\" />{[[170, 60], [560, 54]].map(([x, y]) => <path key={x} d={`M ${x - 46} ${y + 12} q -4 -24 20 -22 q 8 -24 32 -14 q 26 -6 28 18 q 20 2 14 18 Z`} fill=\"#fff\" />)}\n          <path d={`M 0 250 Q 170 224 340 246 T ${W} 240 V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill=\"#95cd72\" /><path d={`M 0 330 Q 200 312 400 334 T ${W} 326 V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill=\"#82bd5e\" />\n          {/* the tree */}<ellipse cx=\"334\" cy=\"402\" rx=\"84\" ry=\"12\" fill=\"#000\" opacity=\"0.2\" /><path d=\"M 306 400 Q 320 330 308 240 H 358 Q 348 330 366 400 Z\" fill=\"#8a5426\" stroke=\"#4a2a10\" strokeWidth=\"3.5\" /><g fill=\"url(#omLeaf)\" stroke=\"#2c6b2e\" strokeWidth=\"3\"><circle cx=\"238\" cy=\"186\" r=\"62\" /><circle cx=\"428\" cy=\"186\" r=\"62\" /><circle cx=\"276\" cy=\"112\" r=\"66\" /><circle cx=\"392\" cy=\"108\" r=\"66\" /><circle cx=\"334\" cy=\"206\" r=\"72\" /></g><circle cx=\"334\" cy=\"140\" r=\"76\" fill=\"#4fa04a\" />\n          <path d=\"M 262 152 Q 332 136 402 152 L 396 172 H 268 Z\" fill=\"#5c3a17\" />\n          {/* the bed */}<ellipse cx=\"548\" cy=\"404\" rx=\"128\" ry=\"12\" fill=\"#000\" opacity=\"0.2\" /><rect x=\"434\" y=\"222\" width=\"24\" height=\"180\" rx=\"9\" fill=\"#a8682f\" stroke=\"#5b3413\" strokeWidth=\"3.5\" /><rect x=\"642\" y=\"276\" width=\"22\" height=\"126\" rx=\"9\" fill=\"#a8682f\" stroke=\"#5b3413\" strokeWidth=\"3.5\" /><rect x=\"456\" y=\"306\" width=\"188\" height=\"66\" fill=\"#c98343\" stroke=\"#5b3413\" strokeWidth=\"3.5\" /><rect x=\"456\" y=\"284\" width=\"188\" height=\"32\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" strokeWidth=\"3\" /><ellipse cx=\"486\" cy=\"276\" rx=\"32\" ry=\"17\" fill=\"#e0e7ff\" stroke=\"#94a3b8\" strokeWidth=\"3\" />\n          {/* the pond */}<ellipse cx=\"122\" cy=\"386\" rx=\"116\" ry=\"50\" fill=\"#9a7a45\" /><ellipse cx=\"122\" cy=\"384\" rx=\"104\" ry=\"42\" fill=\"url(#omWater)\" />\n        </g>\n        {inn('pond').map(thing)}{inn('nest').map(thing)}{inn('bed').map(thing)}\n        <g style={{ pointerEvents: 'none' }}>\n          <path d=\"M 24 396 Q 122 376 220 396 Q 206 426 122 426 Q 38 426 24 396 Z\" fill=\"#5ab6e0\" opacity=\"0.6\" /><path d=\"M 44 406 q 14 -8 28 0 t 28 0 M 136 412 q 14 -8 28 0 t 28 0\" fill=\"none\" stroke=\"#e0f2fe\" strokeWidth=\"4\" strokeLinecap=\"round\" />\n          <path d=\"M 254 160 Q 332 180 410 160 Q 404 214 332 216 Q 260 214 254 160 Z\" fill=\"#b98545\" stroke=\"#5c3a17\" strokeWidth=\"4\" strokeLinejoin=\"round\" /><path d=\"M 266 176 L 320 206 M 300 172 L 366 208 M 398 176 L 340 206 M 360 172 L 296 206 M 264 188 H 400\" stroke=\"#5c3a17\" strokeWidth=\"3\" opacity=\"0.65\" />\n          <path d=\"M 458 322 Q 500 304 540 316 Q 592 328 642 312 V 366 H 458 Z\" fill=\"#f472b6\" stroke=\"#9d174d\" strokeWidth=\"3.5\" strokeLinejoin=\"round\" />{[[490, 344], [544, 346], [600, 344]].map(([x, y]) => <circle key={x} cx={x} cy={y} r=\"8\" fill=\"#fce7f3\" />)}\n        </g>\n        {Object.keys(PLACE).map(k => <rect key={k} id={'place-' + Object.keys(PLACE).indexOf(k)} x={PLACE[k].x - 8} y={PLACE[k].y - 8} width=\"16\" height=\"16\" fill=\"#fff\" fillOpacity=\"0.001\" style={{ pointerEvents: 'none' }} />)}\n        {drag && thing(drag.w)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "at": {
+     "fish": "bed",
+     "bird": "nest",
+     "teddy": "bed"
+    }
+   },
+   "ask": "Oops! Fish is in the bed. Fix it!",
+   "goal": "The fish is in the pond, the bird in the nest, the teddy in the bed.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#place-0"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#place-1"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    }
+   ],
+   "scene": {
+    "fish": "in the bed",
+    "bird": "in the nest",
+    "teddy": "in the bed"
+   },
+   "proofScene": {
+    "fish": "in the pond",
+    "bird": "in the nest",
+    "teddy": "in the bed"
+   },
+   "missScene": {
+    "fish": "in the nest",
+    "bird": "in the nest",
+    "teddy": "in the bed"
+   }
+  },
+  {
+   "params": {
+    "at": {
+     "fish": "pond",
+     "bird": "nest",
+     "teddy": "nest"
+    }
+   },
+   "ask": "Something is silly! Can you fix it?",
+   "goal": "The teddy is in the bed and the others have not moved.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#place-2"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#place-2"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    }
+   ],
+   "scene": {
+    "fish": "in the pond",
+    "bird": "in the nest",
+    "teddy": "in the nest"
+   },
+   "proofScene": {
+    "fish": "in the pond",
+    "bird": "in the nest",
+    "teddy": "in the bed"
+   },
+   "missScene": {
+    "fish": "in the pond",
+    "bird": "in the bed",
+    "teddy": "in the nest"
+   }
+  },
+  {
+   "params": {
+    "at": {
+     "fish": "nest",
+     "bird": "pond",
+     "teddy": "bed"
+    }
+   },
+   "ask": "Oh no! Two are mixed up. Fix them!",
+   "goal": "The fish is in the pond and the bird in the nest.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#place-0"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#place-1"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#place-0"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    }
+   ],
+   "scene": {
+    "fish": "in the nest",
+    "bird": "in the pond",
+    "teddy": "in the bed"
+   },
+   "proofScene": {
+    "fish": "in the pond",
+    "bird": "in the nest",
+    "teddy": "in the bed"
+   },
+   "missScene": {
+    "fish": "in the pond",
+    "bird": "in the pond",
+    "teddy": "in the bed"
+   }
+  },
+  {
+   "params": {
+    "at": {
+     "fish": "nest",
+     "bird": "bed",
+     "teddy": "pond"
+    }
+   },
+   "ask": "All mixed up! Where does each one go?",
+   "goal": "Fish in the pond, bird in the nest, teddy in the bed.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#place-0"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#place-1"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#place-2"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-0",
+     "to": "#place-0"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#place-1"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    }
+   ],
+   "scene": {
+    "fish": "in the nest",
+    "bird": "in the bed",
+    "teddy": "in the pond"
+   },
+   "proofScene": {
+    "fish": "in the pond",
+    "bird": "in the nest",
+    "teddy": "in the bed"
+   },
+   "missScene": {
+    "fish": "in the pond",
+    "bird": "in the nest",
+    "teddy": "in the pond"
+   }
+  }
+ ]
+}

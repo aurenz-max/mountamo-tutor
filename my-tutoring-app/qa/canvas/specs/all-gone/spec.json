@@ -1,0 +1,158 @@
+{
+  "id": "all-gone",
+  "title": "All Gone!",
+  "request": {
+    "topic": "Number: none",
+    "grade": "preschool (age 4)",
+    "objective": "Find none, and tell it from one."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "The squirrel sits down anywhere, beside whoever is there.",
+    "An empty place does not look like an answer, so none is asked for three times, with one in between."
+  ],
+  "problems": [
+    {
+      "params": {
+        "counts": [
+          2,
+          0,
+          3
+        ],
+        "want": 0
+      },
+      "ask": "Squirrel wants a tree with no birds. Which one?",
+      "goal": "The squirrel sits on the middle branch, where there are no birds.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "counts": [
+          0,
+          3,
+          1
+        ],
+        "want": 1
+      },
+      "ask": "Now Squirrel wants just one bird to play with.",
+      "goal": "The squirrel sits on the right, beside one bird.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "counts": [
+          1,
+          2,
+          0
+        ],
+        "want": 0
+      },
+      "ask": "Which tree has zero birds?",
+      "goal": "The squirrel sits on the right branch, where there are no birds.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "counts": [
+          0,
+          4,
+          1
+        ],
+        "want": 0,
+        "ponds": true
+      },
+      "ask": "Frog wants a pond with no ducks at all.",
+      "goal": "The frog sits at the left pond, where there are no ducks.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "none means not even one",
+    "summary": "Find the tree with no birds, with one bird, and the pond with no ducks. None and one, for age 4."
+  }
+}
