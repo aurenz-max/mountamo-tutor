@@ -1,0 +1,161 @@
+{
+  "id": "odd-one-out",
+  "title": "Odd One Out",
+  "request": {
+    "topic": "Thinking: the one that does not belong",
+    "grade": "preschool (age 4)",
+    "objective": "Find the one that does not belong with the others."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "Any thing hops out when it is tapped, and can go back.",
+    "It climbs from three that are the same, to three of a kind, to three that can do the same."
+  ],
+  "problems": [
+    {
+      "params": {
+        "things": [
+          "🐱",
+          "🐱",
+          "🚗",
+          "🐱"
+        ],
+        "odd": 2
+      },
+      "ask": "One does not belong. Take it out.",
+      "goal": "The car is on the grass.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "🍎",
+          "👟",
+          "🍌",
+          "🍇"
+        ],
+        "odd": 1
+      },
+      "ask": "Which one can you not eat?",
+      "goal": "The shoe is on the grass.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "⚽",
+          "🐶",
+          "🐰",
+          "🐻"
+        ],
+        "odd": 0
+      },
+      "ask": "One does not belong with the others. Take it out.",
+      "goal": "The ball is on the grass.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-3"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "🦋",
+          "✈️",
+          "🐘",
+          "🐦"
+        ],
+        "odd": 2
+      },
+      "ask": "Three of them can fly. Which one cannot?",
+      "goal": "The elephant is on the grass.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "things belong together by what they are or what they can do",
+    "summary": "Take the one that does not belong out of a wagon: a car among cats, a shoe among fruit, an elephant among things that fly. For a four-year-old."
+  }
+}

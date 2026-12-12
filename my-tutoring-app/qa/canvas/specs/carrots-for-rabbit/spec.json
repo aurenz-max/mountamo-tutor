@@ -1,0 +1,344 @@
+{
+  "id": "carrots-for-rabbit",
+  "title": "Carrots for Rabbit",
+  "request": {
+    "topic": "Number: count out four and five",
+    "grade": "preschool (age 4)",
+    "objective": "Count out four or five things and stop."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "More carrots grow than Rabbit asks for, so the child has to stop at the right number.",
+    "A carrot in the basket can be planted again.",
+    "On problems 3 and 4 some carrots lie in the basket already: count those too."
+  ],
+  "problems": [
+    {
+      "params": {
+        "grow": 6,
+        "want": 4
+      },
+      "ask": "Rabbit wants four carrots. Pull them out!",
+      "goal": "Four carrots are in the basket.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#carrot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#carrot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "grow": 8,
+        "want": 5
+      },
+      "ask": "Now Rabbit wants five carrots.",
+      "goal": "Five carrots are in the basket.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#carrot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-5"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-7"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#carrot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-5"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "grow": 5,
+        "has": 2,
+        "want": 4
+      },
+      "ask": "Rabbit has some already. Make it four.",
+      "goal": "Four carrots are in the basket, two of them from before.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#carrot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#carrot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "grow": 7,
+        "has": 1,
+        "want": 5
+      },
+      "ask": "One is in the basket. Rabbit wants five.",
+      "goal": "Five carrots are in the basket, one of them from before.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#carrot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#carrot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#carrot-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "say one number for each and stop at the one asked for",
+    "summary": "Pull four or five carrots out of a garden bed for Rabbit, also when some are in the basket already. Counting out for a four-year-old."
+  }
+}

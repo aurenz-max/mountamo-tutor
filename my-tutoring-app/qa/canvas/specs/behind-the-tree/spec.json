@@ -1,0 +1,157 @@
+{
+  "id": "behind-the-tree",
+  "title": "Behind the Tree",
+  "request": {
+    "topic": "Place words: behind, between, in front",
+    "grade": "preschool (age 4)",
+    "objective": "Put a friend behind, between or in front of things, as it is said."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "The friend settles behind a thing half hidden, or in front of it, covering it. Every place takes the friend alike.",
+    "The two things change, so behind is a place and not a spot on the screen."
+  ],
+  "problems": [
+    {
+      "params": {
+        "who": "🐭",
+        "left": "tree",
+        "right": "house",
+        "place": "behind-left"
+      },
+      "ask": "Mouse plays hide-and-seek. Put Mouse behind the tree.",
+      "goal": "The mouse is behind the tree.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#go-behind-left"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#go-front-left"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "who": "🐶",
+        "left": "bush",
+        "right": "house",
+        "place": "front-right"
+      },
+      "ask": "Put Dog in front of the house.",
+      "goal": "The dog is in front of the house.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#go-front-right"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#go-behind-right"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "who": "🐰",
+        "left": "tent",
+        "right": "tree",
+        "place": "between"
+      },
+      "ask": "Put Bunny between the tent and the tree.",
+      "goal": "The bunny is between the two.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#go-between"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#go-front-left"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "who": "🐻",
+        "left": "bush",
+        "right": "tent",
+        "place": "behind-right"
+      },
+      "ask": "Bear hides now. Put Bear behind the tent.",
+      "goal": "The bear is behind the tent.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#go-behind-right"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#go-between"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a place word tells where, seen from the thing it names",
+    "summary": "Hide a mouse behind a tree, put a dog in front of a house and a bunny between two things. Place words for a four-year-old."
+  }
+}

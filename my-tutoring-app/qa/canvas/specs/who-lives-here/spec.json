@@ -1,0 +1,325 @@
+{
+  "id": "who-lives-here",
+  "title": "Who Lives Here?",
+  "request": {
+    "topic": "The world: animals and their homes",
+    "grade": "preschool (age 4)",
+    "objective": "Match an animal to the place where it lives."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "Every home takes every animal, so a bee can sit in the pond until the child thinks again.",
+    "It climbs from homes a child knows to a web, an ant hill and a burrow. On problem 4 two animals share the pond and one home stays empty."
+  ],
+  "problems": [
+    {
+      "params": {
+        "homes": [
+          "nest",
+          "pond",
+          "kennel"
+        ],
+        "animals": [
+          "fish",
+          "dog",
+          "bird"
+        ]
+      },
+      "ask": "Everyone wants to go home. Who lives where?",
+      "goal": "The bird is in the nest, the fish in the pond, the dog in the kennel.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#animal-0",
+          "to": "#home-pond"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#animal-1",
+          "to": "#home-kennel"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#animal-2",
+          "to": "#home-nest"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#animal-0",
+          "to": "#home-kennel"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#animal-1",
+          "to": "#home-nest"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#animal-2",
+          "to": "#home-pond"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "homes": [
+          "barn",
+          "burrow",
+          "hive"
+        ],
+        "animals": [
+          "bee",
+          "cow",
+          "rabbit"
+        ]
+      },
+      "ask": "Take these three home. Who lives where?",
+      "goal": "The cow is in the barn, the rabbit in the burrow, the bee in the hive.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#animal-0",
+          "to": "#home-hive"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#animal-1",
+          "to": "#home-barn"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#animal-2",
+          "to": "#home-burrow"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#animal-0",
+          "to": "#home-barn"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#animal-1",
+          "to": "#home-burrow"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#animal-2",
+          "to": "#home-hive"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "homes": [
+          "hill",
+          "web",
+          "nest"
+        ],
+        "animals": [
+          "spider",
+          "bird",
+          "ant"
+        ]
+      },
+      "ask": "Small homes now. Who lives where?",
+      "goal": "The ant is at the ant hill, the spider in the web, the bird in the nest.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#animal-0",
+          "to": "#home-web"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#animal-1",
+          "to": "#home-nest"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#animal-2",
+          "to": "#home-hill"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#animal-0",
+          "to": "#home-nest"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#animal-1",
+          "to": "#home-hill"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#animal-2",
+          "to": "#home-web"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "homes": [
+          "hive",
+          "pond",
+          "burrow"
+        ],
+        "animals": [
+          "frog",
+          "rabbit",
+          "fish"
+        ]
+      },
+      "ask": "Look well! Two of them live in the same home.",
+      "goal": "The frog and the fish are in the pond, the rabbit in the burrow.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#animal-0",
+          "to": "#home-pond"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#animal-1",
+          "to": "#home-burrow"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#animal-2",
+          "to": "#home-pond"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#animal-0",
+          "to": "#home-burrow"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#animal-1",
+          "to": "#home-hive"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#animal-2",
+          "to": "#home-burrow"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "an animal lives where it can live its life",
+    "summary": "Take birds, bees, fish, dogs, rabbits, spiders and ants to their homes. Animals and homes for a four-year-old."
+  }
+}

@@ -1,0 +1,255 @@
+{
+ "id": "odd-one-out",
+ "title": "Odd One Out",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "things belong together by what they are or what they can do",
+  "summary": "Take the one that does not belong out of a wagon: a car among cats, a shoe among fruit, an elephant among things that fly. For a four-year-old."
+ },
+ "request": {
+  "topic": "Thinking: the one that does not belong",
+  "grade": "preschool (age 4)",
+  "objective": "Find the one that does not belong with the others."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Odd one out (preschool, age 4): the one that does not belong. Four things sit in a toy wagon. A tapped one hops out onto\n  // the grass, whichever it is; another tap puts a different one out, and a tap on the one outside puts it back.\n  // params.things: four emoji, left to right. params.odd: the place (from 0) of the one that does not belong.\n  const W = 680, H = 450;\n  const things = (Array.isArray(params.things) && params.things.length ? params.things : ['🐱', '🐱', '🚗', '🐱']).slice(0, 4);\n  const [out, setOut] = useState(null);\n  useEffect(() => { lumina.goal(out === Number(params.odd)); lumina.scene({ inTheWagon: things.filter((t, i) => i !== out), onTheGrass: out === null ? 'nothing yet' : things[out] }); }, [out]);\n  const X = i => 340 + (i - 1.5) * 138;\n\n  return (\n    <Panel>\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"ooSky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#c4b5fd\" /><stop offset=\"1\" stopColor=\"#fdf2f8\" /></linearGradient>\n          <linearGradient id=\"ooRed\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#f87171\" /><stop offset=\"1\" stopColor=\"#b91c1c\" /></linearGradient>\n        </defs>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" /><rect width={W} height={H} rx=\"14\" fill=\"url(#ooSky)\" />\n          {[[120, 46], [520, 36]].map(([x, y]) => <g key={x} transform={`translate(${x} ${y})`} fill=\"#fff\"><ellipse rx=\"54\" ry=\"13\" cy=\"8\" /><circle cx=\"-18\" r=\"17\" /><circle cx=\"12\" cy=\"-6\" r=\"21\" /></g>)}\n          <path d={`M 0 218 Q 170 190 340 214 T ${W} 206 V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill=\"#98cb78\" />\n          <ellipse cx=\"340\" cy=\"292\" rx=\"310\" ry=\"12\" fill=\"#000\" opacity=\"0.2\" />\n          <path d=\"M 622 214 Q 656 204 658 150 M 644 146 H 672\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"9\" strokeLinecap=\"round\" />\n          <rect x=\"44\" y=\"70\" width=\"592\" height=\"130\" rx=\"18\" fill=\"#7f1d1d\" /><rect x=\"58\" y=\"80\" width=\"564\" height=\"112\" rx=\"12\" fill=\"#fef2f2\" />\n          <ellipse id=\"grass\" cx=\"340\" cy=\"386\" rx=\"92\" ry=\"44\" fill=\"#bfe3a4\" stroke=\"#4d7c35\" strokeWidth=\"4\" strokeDasharray=\"12 9\" />\n        </g>\n        {things.map((t, i) => <g key={i} id={'thing-' + i} onClick={() => setOut(o => (o === i ? null : i))} style={{ cursor: 'pointer', transform: out === i ? 'translate(340px, 366px)' : `translate(${X(i)}px, 134px)`, transition: 'transform .4s ease-out' }}><rect x=\"-58\" y=\"-54\" width=\"116\" height=\"112\" fill=\"transparent\" /><text textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"96\" style={{ pointerEvents: 'none' }}>{t}</text></g>)}\n        <g style={{ pointerEvents: 'none' }}><path d=\"M 32 186 H 648 L 636 250 Q 634 262 620 262 H 60 Q 46 262 44 250 Z\" fill=\"url(#ooRed)\" stroke=\"#7f1d1d\" strokeWidth=\"4\" strokeLinejoin=\"round\" /><path d=\"M 60 206 H 620\" stroke=\"#fff\" strokeOpacity=\"0.5\" strokeWidth=\"6\" strokeLinecap=\"round\" />{[132, 548].map(x => <g key={x}><circle cx={x} cy=\"262\" r=\"32\" fill=\"#1e293b\" /><circle cx={x} cy=\"262\" r=\"17\" fill=\"#e2e8f0\" /><circle cx={x} cy=\"262\" r=\"6\" fill=\"#475569\" /></g>)}</g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "things": [
+     "🐱",
+     "🐱",
+     "🚗",
+     "🐱"
+    ],
+    "odd": 2
+   },
+   "ask": "One does not belong. Take it out.",
+   "goal": "The car is on the grass.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "inTheWagon": [
+     "🐱",
+     "🐱",
+     "🚗",
+     "🐱"
+    ],
+    "onTheGrass": "nothing yet"
+   },
+   "proofScene": {
+    "inTheWagon": [
+     "🐱",
+     "🐱",
+     "🐱"
+    ],
+    "onTheGrass": "🚗"
+   },
+   "missScene": {
+    "inTheWagon": [
+     "🐱",
+     "🚗",
+     "🐱"
+    ],
+    "onTheGrass": "🐱"
+   }
+  },
+  {
+   "params": {
+    "things": [
+     "🍎",
+     "👟",
+     "🍌",
+     "🍇"
+    ],
+    "odd": 1
+   },
+   "ask": "Which one can you not eat?",
+   "goal": "The shoe is on the grass.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "inTheWagon": [
+     "🍎",
+     "👟",
+     "🍌",
+     "🍇"
+    ],
+    "onTheGrass": "nothing yet"
+   },
+   "proofScene": {
+    "inTheWagon": [
+     "🍎",
+     "🍌",
+     "🍇"
+    ],
+    "onTheGrass": "👟"
+   },
+   "missScene": {
+    "inTheWagon": [
+     "🍎",
+     "👟",
+     "🍇"
+    ],
+    "onTheGrass": "🍌"
+   }
+  },
+  {
+   "params": {
+    "things": [
+     "⚽",
+     "🐶",
+     "🐰",
+     "🐻"
+    ],
+    "odd": 0
+   },
+   "ask": "One does not belong with the others. Take it out.",
+   "goal": "The ball is on the grass.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-3"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "inTheWagon": [
+     "⚽",
+     "🐶",
+     "🐰",
+     "🐻"
+    ],
+    "onTheGrass": "nothing yet"
+   },
+   "proofScene": {
+    "inTheWagon": [
+     "🐶",
+     "🐰",
+     "🐻"
+    ],
+    "onTheGrass": "⚽"
+   },
+   "missScene": {
+    "inTheWagon": [
+     "⚽",
+     "🐶",
+     "🐰"
+    ],
+    "onTheGrass": "🐻"
+   }
+  },
+  {
+   "params": {
+    "things": [
+     "🦋",
+     "✈️",
+     "🐘",
+     "🐦"
+    ],
+    "odd": 2
+   },
+   "ask": "Three of them can fly. Which one cannot?",
+   "goal": "The elephant is on the grass.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "inTheWagon": [
+     "🦋",
+     "✈️",
+     "🐘",
+     "🐦"
+    ],
+    "onTheGrass": "nothing yet"
+   },
+   "proofScene": {
+    "inTheWagon": [
+     "🦋",
+     "✈️",
+     "🐦"
+    ],
+    "onTheGrass": "🐘"
+   },
+   "missScene": {
+    "inTheWagon": [
+     "🦋",
+     "🐘",
+     "🐦"
+    ],
+    "onTheGrass": "✈️"
+   }
+  }
+ ]
+}
