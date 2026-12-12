@@ -1,0 +1,216 @@
+{
+  "id": "not-that-one",
+  "title": "Not That One",
+  "request": {
+    "topic": "Words: describing, and not",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Find the one that is described, also when the word is not."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "Bears differ only in size, shirt and hat, and at least one wrong bear fits each half of the description.",
+    "Any bear takes the balloon alike.",
+    "The balloon is purple and no shirt is, so it points to nobody."
+  ],
+  "problems": [
+    {
+      "params": {
+        "bears": [
+          {
+            "size": "big",
+            "shirt": "red",
+            "hat": true
+          },
+          {
+            "size": "big",
+            "shirt": "red",
+            "hat": false
+          },
+          {
+            "size": "big",
+            "shirt": "red",
+            "hat": true
+          }
+        ],
+        "who": 1
+      },
+      "ask": "Give the balloon to the bear who does not have a hat.",
+      "goal": "The bear with no hat has the balloon.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bear-1"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ]
+    },
+    {
+      "params": {
+        "bears": [
+          {
+            "size": "big",
+            "shirt": "green",
+            "hat": false
+          },
+          {
+            "size": "big",
+            "shirt": "red",
+            "hat": false
+          },
+          {
+            "size": "big",
+            "shirt": "blue",
+            "hat": false
+          }
+        ],
+        "who": 0
+      },
+      "ask": "Not the red bear. Not the blue bear. Who gets the balloon?",
+      "goal": "The bear in green has the balloon.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bear-1"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ]
+    },
+    {
+      "params": {
+        "bears": [
+          {
+            "size": "small",
+            "shirt": "yellow",
+            "hat": true
+          },
+          {
+            "size": "big",
+            "shirt": "yellow",
+            "hat": true
+          },
+          {
+            "size": "small",
+            "shirt": "yellow",
+            "hat": false
+          },
+          {
+            "size": "big",
+            "shirt": "yellow",
+            "hat": false
+          }
+        ],
+        "who": 1
+      },
+      "ask": "Find the bear with a hat who is not small.",
+      "goal": "The big bear with the hat has the balloon.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bear-1"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bear-0"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ]
+    },
+    {
+      "params": {
+        "bears": [
+          {
+            "size": "big",
+            "shirt": "blue",
+            "hat": true
+          },
+          {
+            "size": "small",
+            "shirt": "blue",
+            "hat": false
+          },
+          {
+            "size": "small",
+            "shirt": "green",
+            "hat": false
+          },
+          {
+            "size": "big",
+            "shirt": "green",
+            "hat": false
+          }
+        ],
+        "who": 2
+      },
+      "ask": "It goes to a small bear, but not the blue one.",
+      "goal": "The small bear in green has the balloon.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bear-2"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bear-1"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "not leaves out what is named",
+    "summary": "Give a balloon to the bear the tutor describes by size, shirt and hat, including what it is not. Describing words, ready for kindergarten."
+  }
+}

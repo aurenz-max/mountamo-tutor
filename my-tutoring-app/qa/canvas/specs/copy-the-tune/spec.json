@@ -1,0 +1,253 @@
+{
+  "id": "copy-the-tune",
+  "title": "Copy the Tune",
+  "request": {
+    "topic": "Music: high and low notes",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Hear high and low notes and play them back."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The bird sings as often as it is tapped, and each listen clears the beads for a new try.",
+    "The big bell is low and the small bell is high, as real bells are.",
+    "On problems 1 and 2 the bird hops with the notes; on 3 and 4 it sits still and only the sound tells.",
+    "Needs sound: a player who cannot hear can do problems 1 and 2 only."
+  ],
+  "problems": [
+    {
+      "params": {
+        "tune": [
+          "low",
+          "high"
+        ],
+        "hops": true
+      },
+      "ask": "Tap the bird to hear his tune. Play it on the bells!",
+      "goal": "Low then high was played.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bell-low"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "click",
+          "target": "#bell-high"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bell-high"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "click",
+          "target": "#bell-low"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "tune": [
+          "high",
+          "middle",
+          "low"
+        ],
+        "hops": true
+      },
+      "ask": "A longer tune. Tap the bird, then play it on the bells.",
+      "goal": "High, middle, low was played.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bell-high"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "click",
+          "target": "#bell-middle"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "click",
+          "target": "#bell-low"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bell-low"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "click",
+          "target": "#bell-middle"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "click",
+          "target": "#bell-high"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "tune": [
+          "high",
+          "low"
+        ],
+        "hops": false
+      },
+      "ask": "Now the bird sits still. Listen: which note is high?",
+      "goal": "High then low was played.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bell-high"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "click",
+          "target": "#bell-low"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bell-low"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "click",
+          "target": "#bell-high"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "tune": [
+          "low",
+          "low",
+          "high"
+        ],
+        "hops": false
+      },
+      "ask": "Listen well! Play three notes just like the bird.",
+      "goal": "Low, low, high was played.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bell-low"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "click",
+          "target": "#bell-low"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "click",
+          "target": "#bell-high"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bell-low"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "click",
+          "target": "#bell-high"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "click",
+          "target": "#bell-high"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "order"
+    ],
+    "mechanism": "big bells sound low and small bells sound high",
+    "summary": "Hear a bird sing two or three high and low notes and play them back on big and small bells. High and low sounds, ready for kindergarten."
+  }
+}

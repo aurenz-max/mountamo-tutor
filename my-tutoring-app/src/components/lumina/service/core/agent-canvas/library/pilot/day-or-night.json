@@ -1,0 +1,502 @@
+{
+ "id": "day-or-night",
+ "title": "Day or Night?",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "day is light and night is dark, and each has its own things",
+  "summary": "Put pictures of the sky, of children and of animals into the day window or the night window. Day and night, ready for kindergarten."
+ },
+ "request": {
+  "topic": "The world: day and night",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Tell what happens in the day and what at night."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Day or night (ready for kindergarten): what happens in the day and what at night. Two big windows: light outside one,\n  // dark outside the other. Two to four pictures lie on the rug. The child drags each into a window. A window takes any\n  // picture, and a picture can be moved again.\n  // params.cards: 2-4 of CARD's names, left to right. params.windows: ['day', 'night'] in either order.\n  const W = 680, H = 460;\n  const CARD = { sun: ['☀️', 'day', 'the sun'], moon: ['🌙', 'night', 'the moon'], owl: ['🦉', 'night', 'an owl awake'], bus: ['🚌', 'day', 'the school bus'], kite: ['🪁', 'day', 'flying a kite'], asleep: ['', 'night', 'a child fast asleep'], slide: ['', 'day', 'children on a slide'], bat: ['🦇', 'night', 'a bat out flying'], rooster: ['🐓', 'day', 'a rooster crowing'] };\n  const cards = (Array.isArray(params.cards) && params.cards.length ? params.cards : ['moon', 'sun']).filter(c => CARD[c]).slice(0, 4);\n  const windows = params.windows && params.windows[0] === 'night' ? ['night', 'day'] : ['day', 'night'];\n  const WX = [176, 504];\n  const home = i => ({ x: W / 2 + (i - (cards.length - 1) / 2) * 146, y: 384 });\n  const [at, setAt] = useState(() => cards.map(() => -1));\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  useEffect(() => {\n    lumina.goal(cards.every((c, i) => at[i] >= 0 && windows[at[i]] === CARD[c][1]));\n    lumina.scene({ windows: windows.map(w => (w === 'day' ? 'light outside' : 'dark outside')), onTheRug: cards.filter((c, i) => at[i] < 0).map(c => CARD[c][2]), inTheWindows: [0, 1].map(w => cards.filter((c, i) => at[i] === w).map(c => CARD[c][2])) });\n  }, [at]);\n\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = (i, e) => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ i, finger: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };\n  const onMove = e => { if (!drag || e.pointerId !== drag.finger) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };\n  const onUp = e => {\n    if (!drag || e.pointerId !== drag.finger) return;\n    const p = point(e), i = drag.i;\n    setDrag(null);\n    if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return;\n    const w = p.y > 312 ? -1 : p.x < W / 2 ? 0 : 1;\n    setAt(a => a.map((x, j) => (j === i ? w : x)));\n  };\n  const spot = i => { const same = at.map((x, j) => (x === at[i] ? j : -1)).filter(j => j >= 0), k = same.indexOf(i), n = same.length; return n < 3 ? { x: WX[at[i]] + (k - (n - 1) / 2) * 122, y: 158 } : { x: WX[at[i]] + (k % 2 ? 60 : -60), y: k < 2 ? 106 : 224 }; };\n\n  const picture = c => {\n    if (c === 'asleep') return <g><rect x=\"-44\" y=\"4\" width=\"88\" height=\"26\" rx=\"5\" fill=\"#f8fafc\" stroke=\"#64748b\" strokeWidth=\"2\" /><rect x=\"-50\" y=\"-26\" width=\"9\" height=\"66\" rx=\"3\" fill=\"#92400e\" /><rect x=\"42\" y=\"-4\" width=\"9\" height=\"44\" rx=\"3\" fill=\"#92400e\" /><ellipse cx=\"-26\" cy=\"0\" rx=\"16\" ry=\"9\" fill=\"#e2e8f0\" stroke=\"#94a3b8\" strokeWidth=\"1.5\" /><circle cx=\"-24\" cy=\"-6\" r=\"14\" fill=\"#d9a074\" stroke=\"#7c4a1e\" strokeWidth=\"2\" /><path d=\"M -38 -8 Q -36 -22 -22 -21 Q -10 -20 -11 -8 Q -20 -15 -38 -8 Z\" fill=\"#3b2314\" /><path d=\"M -32 -4 q 3 3 6 0 M -21 -4 q 3 3 6 0\" fill=\"none\" stroke=\"#1c1917\" strokeWidth=\"2\" strokeLinecap=\"round\" /><path d=\"M -8 -6 Q 14 -18 42 0 V 30 H -8 Z\" fill=\"#818cf8\" stroke=\"#3730a3\" strokeWidth=\"2\" /><path d=\"M 2 -36 h 11 l -11 12 h 11 M 22 -48 h 13 l -13 14 h 13\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"3.5\" strokeLinecap=\"round\" strokeLinejoin=\"round\" /></g>;\n    if (c === 'slide') return <g><path d=\"M -22 40 V -24 M -38 40 V -24 M -38 -8 H -22 M -38 8 H -22 M -38 24 H -22\" stroke=\"#64748b\" strokeWidth=\"4\" strokeLinecap=\"round\" /><path d=\"M -24 -26 Q 0 18 44 36\" fill=\"none\" stroke=\"#ef4444\" strokeWidth=\"10\" strokeLinecap=\"round\" /><circle cx=\"4\" cy=\"-22\" r=\"11\" fill=\"#d9a074\" stroke=\"#7c4a1e\" strokeWidth=\"2\" /><path d=\"M -7 -25 Q -4 -35 5 -34 Q 15 -32 15 -23 Q 4 -29 -7 -25 Z\" fill=\"#3b2314\" /><path d=\"M 2 -12 L 10 6 L 26 12\" fill=\"none\" stroke=\"#22c55e\" strokeWidth=\"11\" strokeLinecap=\"round\" strokeLinejoin=\"round\" /><path d=\"M 6 -6 L 20 -16\" stroke=\"#d9a074\" strokeWidth=\"5\" strokeLinecap=\"round\" /></g>;\n    return <text textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"78\">{CARD[c][0]}</text>;\n  };\n  const card = i => {\n    const held = drag && drag.i === i, p = held ? drag : at[i] >= 0 ? spot(i) : home(i);\n    return <g key={i} id={'card-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) scale(${held ? 1.08 : 1})`, transition: held ? 'none' : 'transform .35s ease-out' }}>\n      <rect x=\"-52\" y=\"-48\" width=\"112\" height=\"106\" rx=\"12\" fill=\"#000\" opacity=\"0.22\" /><rect x=\"-56\" y=\"-54\" width=\"112\" height=\"108\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#9a3412\" strokeWidth=\"3\" /><g style={{ pointerEvents: 'none' }}>{picture(cards[i])}</g>\n    </g>;\n  };\n  const list = cards.map((_, i) => i), isHeld = i => !!drag && drag.i === i;\n\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"dnDay\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#38bdf8\" /><stop offset=\"1\" stopColor=\"#e0f2fe\" /></linearGradient>\n          <linearGradient id=\"dnNight\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#0b1030\" /><stop offset=\"1\" stopColor=\"#312e81\" /></linearGradient>\n        </defs>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" /><rect width={W} height={H} rx=\"14\" fill=\"#e9c9a6\" />\n          {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M ${i * 60 + 12} 0 V 310`} stroke=\"#fff\" strokeOpacity=\"0.28\" strokeWidth=\"16\" />)}\n          <rect y=\"300\" width={W} height=\"12\" fill=\"#fff7ed\" /><path d={`M 0 312 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill=\"#9a6a3f\" /><ellipse cx=\"340\" cy=\"392\" rx=\"318\" ry=\"56\" fill=\"#99f6e4\" /><ellipse cx=\"340\" cy=\"392\" rx=\"298\" ry=\"47\" fill=\"none\" stroke=\"#0d9488\" strokeWidth=\"4\" strokeDasharray=\"12 9\" />\n        </g>\n        {windows.map((w, i) => <g key={w} id={'window-' + w} style={{ pointerEvents: 'none' }} transform={`translate(${WX[i]} 158)`}>\n          <rect x=\"-146\" y=\"-140\" width=\"292\" height=\"284\" rx=\"10\" fill=\"#fffaf0\" stroke=\"#92400e\" strokeWidth=\"4\" /><rect x=\"-130\" y=\"-124\" width=\"260\" height=\"252\" fill={w === 'day' ? 'url(#dnDay)' : 'url(#dnNight)'} />\n          {w === 'day' ? <g fill=\"#fff\" opacity=\"0.9\"><ellipse cx=\"-68\" cy=\"-90\" rx=\"38\" ry=\"11\" /><circle cx=\"-74\" cy=\"-98\" r=\"14\" /><ellipse cx=\"72\" cy=\"-70\" rx=\"32\" ry=\"10\" /><circle cx=\"78\" cy=\"-78\" r=\"12\" /></g> : <g fill=\"#fef9c3\">{[[-104, -98], [-44, -80], [14, -104], [70, -84], [110, -40], [-112, -26], [-70, 20], [36, -8], [96, 26]].map(([x, y]) => <path key={x} transform={`translate(${x} ${y})`} d=\"M 0 -6 L 1.6 -1.6 L 6 0 L 1.6 1.6 L 0 6 L -1.6 1.6 L -6 0 L -1.6 -1.6 Z\" />)}</g>}\n          <path d=\"M -130 96 Q -60 64 10 92 T 130 82 V 128 H -130 Z\" fill={w === 'day' ? '#84cc16' : '#1e293b'} /><path d=\"M 88 92 V 54\" stroke={w === 'day' ? '#92400e' : '#0f172a'} strokeWidth=\"9\" /><circle cx=\"88\" cy=\"42\" r=\"24\" fill={w === 'day' ? '#4d9a3a' : '#0f172a'} />\n          <rect x=\"-156\" y=\"136\" width=\"312\" height=\"14\" rx=\"4\" fill=\"#fffaf0\" stroke=\"#92400e\" strokeWidth=\"3\" />\n        </g>)}\n        {list.filter(i => at[i] >= 0 && !isHeld(i)).map(card)}{list.filter(i => at[i] < 0 && !isHeld(i)).map(card)}{drag && card(drag.i)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "cards": [
+     "moon",
+     "sun"
+    ],
+    "windows": [
+     "day",
+     "night"
+    ]
+   },
+   "ask": "Which window is day, and which is night? Put these in.",
+   "goal": "The sun is in the day window, the moon in the night window.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#window-night"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#window-day"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#window-day"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#window-day"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    }
+   ],
+   "scene": {
+    "windows": [
+     "light outside",
+     "dark outside"
+    ],
+    "onTheRug": [
+     "the moon",
+     "the sun"
+    ],
+    "inTheWindows": [
+     [],
+     []
+    ]
+   },
+   "proofScene": {
+    "windows": [
+     "light outside",
+     "dark outside"
+    ],
+    "onTheRug": [],
+    "inTheWindows": [
+     [
+      "the sun"
+     ],
+     [
+      "the moon"
+     ]
+    ]
+   },
+   "missScene": {
+    "windows": [
+     "light outside",
+     "dark outside"
+    ],
+    "onTheRug": [],
+    "inTheWindows": [
+     [
+      "the moon",
+      "the sun"
+     ],
+     []
+    ]
+   }
+  },
+  {
+   "params": {
+    "cards": [
+     "slide",
+     "asleep",
+     "bus"
+    ],
+    "windows": [
+     "day",
+     "night"
+    ]
+   },
+   "ask": "What do children do in the day, and what at night?",
+   "goal": "The slide and the bus are in the day, the sleeping child in the night.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#window-day"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#window-night"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#window-day"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#window-day"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#window-night"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#window-night"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    }
+   ],
+   "scene": {
+    "windows": [
+     "light outside",
+     "dark outside"
+    ],
+    "onTheRug": [
+     "children on a slide",
+     "a child fast asleep",
+     "the school bus"
+    ],
+    "inTheWindows": [
+     [],
+     []
+    ]
+   },
+   "proofScene": {
+    "windows": [
+     "light outside",
+     "dark outside"
+    ],
+    "onTheRug": [],
+    "inTheWindows": [
+     [
+      "children on a slide",
+      "the school bus"
+     ],
+     [
+      "a child fast asleep"
+     ]
+    ]
+   },
+   "missScene": {
+    "windows": [
+     "light outside",
+     "dark outside"
+    ],
+    "onTheRug": [],
+    "inTheWindows": [
+     [
+      "children on a slide"
+     ],
+     [
+      "a child fast asleep",
+      "the school bus"
+     ]
+    ]
+   }
+  },
+  {
+   "params": {
+    "cards": [
+     "owl",
+     "kite",
+     "moon"
+    ],
+    "windows": [
+     "night",
+     "day"
+    ]
+   },
+   "ask": "The windows changed places. Where does each picture go?",
+   "goal": "The owl and the moon are in the night, the kite in the day.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#window-night"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#window-day"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#window-night"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#window-day"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#window-day"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#window-night"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    }
+   ],
+   "scene": {
+    "windows": [
+     "dark outside",
+     "light outside"
+    ],
+    "onTheRug": [
+     "an owl awake",
+     "flying a kite",
+     "the moon"
+    ],
+    "inTheWindows": [
+     [],
+     []
+    ]
+   },
+   "proofScene": {
+    "windows": [
+     "dark outside",
+     "light outside"
+    ],
+    "onTheRug": [],
+    "inTheWindows": [
+     [
+      "an owl awake",
+      "the moon"
+     ],
+     [
+      "flying a kite"
+     ]
+    ]
+   },
+   "missScene": {
+    "windows": [
+     "dark outside",
+     "light outside"
+    ],
+    "onTheRug": [],
+    "inTheWindows": [
+     [
+      "the moon"
+     ],
+     [
+      "an owl awake",
+      "flying a kite"
+     ]
+    ]
+   }
+  },
+  {
+   "params": {
+    "cards": [
+     "rooster",
+     "bat",
+     "asleep",
+     "bus"
+    ],
+    "windows": [
+     "night",
+     "day"
+    ]
+   },
+   "ask": "Some animals wake up at night! Where does each picture go?",
+   "goal": "The bat and the sleeping child are in the night, the rooster and the bus in the day.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#window-day"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#window-night"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#window-night"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#card-3",
+     "to": "#window-day"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#window-day"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#window-day"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#window-night"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    },
+    {
+     "do": "drag",
+     "target": "#card-3",
+     "to": "#window-day"
+    },
+    {
+     "do": "wait",
+     "ms": 450
+    }
+   ],
+   "scene": {
+    "windows": [
+     "dark outside",
+     "light outside"
+    ],
+    "onTheRug": [
+     "a rooster crowing",
+     "a bat out flying",
+     "a child fast asleep",
+     "the school bus"
+    ],
+    "inTheWindows": [
+     [],
+     []
+    ]
+   },
+   "proofScene": {
+    "windows": [
+     "dark outside",
+     "light outside"
+    ],
+    "onTheRug": [],
+    "inTheWindows": [
+     [
+      "a bat out flying",
+      "a child fast asleep"
+     ],
+     [
+      "a rooster crowing",
+      "the school bus"
+     ]
+    ]
+   },
+   "missScene": {
+    "windows": [
+     "dark outside",
+     "light outside"
+    ],
+    "onTheRug": [],
+    "inTheWindows": [
+     [
+      "a child fast asleep"
+     ],
+     [
+      "a rooster crowing",
+      "a bat out flying",
+      "the school bus"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,322 @@
+{
+  "id": "day-or-night",
+  "title": "Day or Night?",
+  "request": {
+    "topic": "The world: day and night",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Tell what happens in the day and what at night."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A window takes any picture alike; nothing fades or bounces back.",
+    "The windows show only light or dark outside, no sun and no moon, and they change sides.",
+    "It climbs from the sun and the moon, to what children do, to animals that are awake at night."
+  ],
+  "problems": [
+    {
+      "params": {
+        "cards": [
+          "moon",
+          "sun"
+        ],
+        "windows": [
+          "day",
+          "night"
+        ]
+      },
+      "ask": "Which window is day, and which is night? Put these in.",
+      "goal": "The sun is in the day window, the moon in the night window.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#window-night"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#window-day"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#window-day"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#window-day"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          "slide",
+          "asleep",
+          "bus"
+        ],
+        "windows": [
+          "day",
+          "night"
+        ]
+      },
+      "ask": "What do children do in the day, and what at night?",
+      "goal": "The slide and the bus are in the day, the sleeping child in the night.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#window-day"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#window-night"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#window-day"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#window-day"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#window-night"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#window-night"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          "owl",
+          "kite",
+          "moon"
+        ],
+        "windows": [
+          "night",
+          "day"
+        ]
+      },
+      "ask": "The windows changed places. Where does each picture go?",
+      "goal": "The owl and the moon are in the night, the kite in the day.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#window-night"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#window-day"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#window-night"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#window-day"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#window-day"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#window-night"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          "rooster",
+          "bat",
+          "asleep",
+          "bus"
+        ],
+        "windows": [
+          "night",
+          "day"
+        ]
+      },
+      "ask": "Some animals wake up at night! Where does each picture go?",
+      "goal": "The bat and the sleeping child are in the night, the rooster and the bus in the day.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#window-day"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#window-night"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#window-night"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#window-day"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#window-day"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#window-day"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#window-night"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#window-day"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "day is light and night is dark, and each has its own things",
+    "summary": "Put pictures of the sky, of children and of animals into the day window or the night window. Day and night, ready for kindergarten."
+  }
+}

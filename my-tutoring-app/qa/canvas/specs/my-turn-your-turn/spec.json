@@ -1,0 +1,348 @@
+{
+  "id": "my-turn-your-turn",
+  "title": "My Turn, Your Turn",
+  "request": {
+    "topic": "Friends: wait, then take a turn",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Wait for a friend, then take a turn."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A blue block goes on whenever the pile is tapped, also out of turn. The tower then has two blue blocks together, and nothing calls it wrong.",
+    "The first block put on out of turn sends wrong-try.",
+    "The friend thinks longer each time, and problems 3 and 4 have two friends to wait for."
+  ],
+  "problems": [
+    {
+      "params": {
+        "turns": [
+          "me",
+          "bear"
+        ],
+        "height": 4,
+        "think": 2200
+      },
+      "ask": "You first, then Bear. Take turns to build the tower!",
+      "goal": "The tower is finished and every block was put on in turn.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "wait",
+          "ms": 2450
+        },
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "wait",
+          "ms": 2450
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "wait",
+          "ms": 9600
+        }
+      ]
+    },
+    {
+      "params": {
+        "turns": [
+          "bear",
+          "me"
+        ],
+        "height": 5,
+        "think": 3000
+      },
+      "ask": "Bear goes first this time. Wait for your turn!",
+      "goal": "The tower is finished and Bear went first each time.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 3250
+        },
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "wait",
+          "ms": 3250
+        },
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "wait",
+          "ms": 3250
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "wait",
+          "ms": 6400
+        },
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "wait",
+          "ms": 16000
+        }
+      ]
+    },
+    {
+      "params": {
+        "turns": [
+          "me",
+          "bear",
+          "bunny"
+        ],
+        "height": 6,
+        "think": 2400
+      },
+      "ask": "Bunny plays too. You, then Bear, then Bunny.",
+      "goal": "The tower is finished and all three took turns.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "wait",
+          "ms": 2650
+        },
+        {
+          "do": "wait",
+          "ms": 2650
+        },
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "wait",
+          "ms": 2650
+        },
+        {
+          "do": "wait",
+          "ms": 2650
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "wait",
+          "ms": 15600
+        }
+      ]
+    },
+    {
+      "params": {
+        "turns": [
+          "bunny",
+          "bear",
+          "me"
+        ],
+        "height": 6,
+        "think": 3000
+      },
+      "ask": "Bunny first, then Bear, then you. Can you wait?",
+      "goal": "The tower is finished and the child waited for both friends.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 3250
+        },
+        {
+          "do": "wait",
+          "ms": 3250
+        },
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "wait",
+          "ms": 3250
+        },
+        {
+          "do": "wait",
+          "ms": 3250
+        },
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "wait",
+          "ms": 6400
+        },
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "click",
+          "target": "#my-pile"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "wait",
+          "ms": 19200
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a turn comes after waiting",
+    "summary": "Build a tower with Bear and Bunny, one block each in turn, and wait while they think. Taking turns, ready for kindergarten."
+  }
+}
