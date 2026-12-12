@@ -1,0 +1,215 @@
+{
+  "id": "sound-spy",
+  "title": "Sound Spy",
+  "request": {
+    "topic": "Sounds: hear the first sound of a word and find it in a room",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Find the thing whose name starts with the sound."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The magnifying glass says the name of what it is over and nothing else. Only its last place counts.",
+    "One thing in every room rhymes with the answer: house and mouse, clock and sock.",
+    "First the sound is said alone; then the child takes it off the front of a word."
+  ],
+  "problems": [
+    {
+      "params": {
+        "things": [
+          "house",
+          "key",
+          "mouse",
+          "duck",
+          "bed"
+        ],
+        "want": "mouse",
+        "wall": "#dcebf7"
+      },
+      "ask": "I spy something that starts with mmm.",
+      "goal": "The glass is over the mouse.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#glass",
+          "to": "#spot-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#glass",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "clock",
+          "apple",
+          "moon",
+          "sock",
+          "bear"
+        ],
+        "want": "sock",
+        "wall": "#fde9c8"
+      },
+      "ask": "I spy something that starts with sss.",
+      "goal": "The glass is over the sock.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#glass",
+          "to": "#spot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#glass",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "tree",
+          "bee",
+          "cat",
+          "sun",
+          "key"
+        ],
+        "want": "bee",
+        "wall": "#d9f2e3"
+      },
+      "ask": "I spy something that starts like ball.",
+      "goal": "The glass is over the bee.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#glass",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#glass",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "box",
+          "leaf",
+          "dog",
+          "hat",
+          "fox"
+        ],
+        "want": "fox",
+        "wall": "#f0e2f7"
+      },
+      "ask": "I spy something that starts like fish.",
+      "goal": "The glass is over the fox.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#glass",
+          "to": "#spot-4"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#glass",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "goat",
+          "tiger",
+          "lion",
+          "boat",
+          "pig"
+        ],
+        "want": "goat",
+        "wall": "#fbdfe0"
+      },
+      "ask": "I spy something that starts like game.",
+      "goal": "The glass is over the goat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#glass",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#glass",
+          "to": "#spot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a word can be found by its first sound",
+    "summary": "Play I spy with a magnifying glass that says each name: find what starts with mmm, with sss, like ball, like fish and like game. First sounds, ready for kindergarten."
+  }
+}

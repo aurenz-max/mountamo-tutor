@@ -1,0 +1,312 @@
+{
+  "id": "birthday-candles",
+  "title": "Birthday Candles",
+  "request": {
+    "topic": "Number: read a numeral and count out that many",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Put on as many candles as the number on the card says."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The ask never says the number, so the child reads the card. The screen never shows a count.",
+    "Two cakes start with candles on them: one needs more, one has too many.",
+    "Any places are right. Each wrong attempt is one too few or one too many."
+  ],
+  "problems": [
+    {
+      "params": {
+        "age": 4,
+        "friend": "bear"
+      },
+      "ask": "Look at the card. Put that many candles on the cake.",
+      "goal": "Four candles are on the cake.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "age": 6,
+        "friend": "cat"
+      },
+      "ask": "Now read Kitty's number. Put on that many candles.",
+      "goal": "Six candles are on the cake.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-4"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-4"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "age": 7,
+        "start": 5,
+        "friend": "frog"
+      },
+      "ask": "Frog needs more candles. Make it match the card.",
+      "goal": "Seven candles are on the cake.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        },
+        {
+          "do": "click",
+          "target": "#place-7"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "age": 5,
+        "start": 8,
+        "friend": "bunny"
+      },
+      "ask": "Too many candles! Make it match Bunny's card.",
+      "goal": "Five candles are on the cake.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-7"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-7"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "age": 9,
+        "friend": "lion"
+      },
+      "ask": "Lion is the oldest. Put the right candles on Lion's cake.",
+      "goal": "Nine candles are on the cake.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-4"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        },
+        {
+          "do": "click",
+          "target": "#place-7"
+        },
+        {
+          "do": "click",
+          "target": "#place-8"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-0"
+        },
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-4"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        },
+        {
+          "do": "click",
+          "target": "#place-7"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "a numeral tells how many",
+    "summary": "Read a number from 4 to 9 on a card and put that many candles on a cake, adding more or taking some off. Numerals and counting out, ready for kindergarten."
+  }
+}
