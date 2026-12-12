@@ -18,6 +18,7 @@ import { DailyLessonPlan } from './DailyLessonPlan';
 import { SessionRibbon } from './components/SessionRibbon';
 import { fetchDailySessionPlan, localPlanDate, markSessionBlockComplete, markSessionBlockStarted, prettySubject, type DailySessionPlan, type LessonBlock } from '@/lib/sessionPlanAPI';
 import SessionBreakScreen from './components/SessionBreakScreen';
+import { markPlayDayFinished } from './service/manifest/preschool-play/playDayProgress';
 import { StudentProvider, useStudent } from './contexts/StudentContext';
 import StudentBadge from './components/StudentBadge';
 import { SaveProgressPrompt } from './components/SaveProgressPrompt';
@@ -635,6 +636,10 @@ function LuminaApp({ initialTopic, initialGrade }: AppProps) {
             }}
             onDetailItemClick={handleDetailItemClick}
             onExhibitComplete={handleExhibitComplete}
+            onStageFinished={() => {
+              const played = lastGenerateRef.current;
+              if (played?.sessionShape === 'play' && played.playDayId) markPlayDayFinished(studentId, played.playDayId);
+            }}
             onGenerateRelated={startGenerate}
             onExitLesson={reset}
           />

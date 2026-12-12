@@ -78,6 +78,8 @@ interface LessonScreenProps {
   onCompetencyUpdate: (updates: CompetencyUpdateSuggestion[]) => void;
   onDetailItemClick: (item: string) => void;
   onExhibitComplete: () => void;
+  /** The child rode the stage past its last section. */
+  onStageFinished?: () => void;
   onGenerateRelated: (options: GenerateOptions) => void;
   onExitLesson: () => void;
 }
@@ -92,6 +94,7 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
   onCompetencyUpdate,
   onDetailItemClick,
   onExhibitComplete,
+  onStageFinished,
   onGenerateRelated,
   onExitLesson,
 }) => {
@@ -173,7 +176,7 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
                 orderedComponents={exhibit.orderedComponents || []}
                 onDetailItemClick={onDetailItemClick}
                 onTermClick={onDetailItemClick}
-                onFinished={() => setStageFinished(true)}
+                onFinished={() => { setStageFinished(true); onStageFinished?.(); }}
               />
             ) : (
               <ManifestOrderRenderer
