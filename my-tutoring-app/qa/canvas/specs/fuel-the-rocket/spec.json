@@ -1,0 +1,314 @@
+{
+  "id": "fuel-the-rocket",
+  "title": "Fuel the Rocket",
+  "request": {
+    "topic": "Number: count out to five",
+    "grade": "preschool (age 4)",
+    "objective": "Count out up to five and stop."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, from a preschool hopper seed, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "The tank takes every ball, so stopping at the number is the child's to do. A ball comes out again.",
+    "One puff of steam rises for each ball in the tank.",
+    "On problem 3 one is in already, and five balls are left to tempt."
+  ],
+  "problems": [
+    {
+      "params": {
+        "want": 2,
+        "balls": 4
+      },
+      "ask": "Put two fuel balls in the rocket.",
+      "goal": "Two balls are in the tank.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ball-0",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-1",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ball-0",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-1",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-2",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": 4,
+        "balls": 6
+      },
+      "ask": "Now four fuel balls. Count them in!",
+      "goal": "Four balls are in the tank.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ball-0",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-1",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-2",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-3",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ball-0",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-1",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-2",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-3",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-4",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": 3,
+        "in": 1,
+        "balls": 6
+      },
+      "ask": "One is in already. Make it three!",
+      "goal": "Three balls are in the tank.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ball-1",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-2",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ball-1",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-2",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-3",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": 5,
+        "in": 2,
+        "balls": 6
+      },
+      "ask": "Two are in. Fill it up to five!",
+      "goal": "Five balls are in the tank.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ball-2",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-3",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-4",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ball-2",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-3",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-4",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#ball-5",
+          "to": "#tank"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "say one number for each ball and stop at the one asked for",
+    "summary": "Count two, four or five fuel balls into a rocket, also when some are in already. Counting out, for age 4."
+  }
+}
