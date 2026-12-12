@@ -1,0 +1,326 @@
+{
+  "id": "tow-to-garage",
+  "title": "Tow Truck",
+  "rule": "Rounding down keeps the digit: 43 is between 40 and 50 and nearer 40, so it rounds to 40, not 30.",
+  "request": {
+    "topic": "Rounding to the nearest ten and hundred",
+    "grade": "grade 3",
+    "objective": "Round two- and three-digit numbers to the nearest ten and the nearest hundred, where rounding down keeps the digit in the rounding place (NBT003-01-b, NBT003-01-c)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A misconception canvas for round.down-lowers-digit.",
+    "The rule is carried by the dial: its drums show any number, so 30 for 43 is as easy to set as 40 and nothing on the first screen offers or warns about it. The road and its garages are not drawn before Send, and Send is dim until a garage is set.",
+    "The wrong build that names the idea is the round-down number with its rounding digit one less (30 for 43, 550 for 562). Rounding up gives 50 or 570, copying the post gives 43 or 562, and rounding to the wrong place gives 600.",
+    "Problems 2 and 3 have the road map: Send opens it and the truck tows the car to the garage the dial names, so 110 for 124 is a tow that drives past the garage at 120. Turning the dial puts the car back.",
+    "Problem 4 rounds up with no map, so a child who has just learned to keep the digit cannot keep it every time.",
+    "Problems 1, 4 and 5 have no map and no Send: nothing on screen answers back. The goal reads the dial only, so a child who is sure can Check without sending.",
+    "The program computes the misrules: the digit one less, and rounded up anyway; on a number that rounds up, never rounds up, and later digits kept."
+  ],
+  "problems": [
+    {
+      "params": {
+        "km": 43,
+        "every": 10,
+        "drums": 2,
+        "map": false
+      },
+      "ask": "A car stopped at 43 km. Round 43 to the nearest ten and set the dial to that garage. Which garage is it?",
+      "goal": "The dial reads 40: 43 is 3 from 40 and 7 from 50.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        }
+      ],
+      "missId": "round.down-lowers-digit"
+    },
+    {
+      "params": {
+        "km": 124,
+        "every": 10,
+        "drums": 3,
+        "map": true
+      },
+      "ask": "This car stopped at 124 km. Round 124 to the nearest ten, set the dial and send the truck. Which garage is it?",
+      "goal": "The dial reads 120: a tow of 4 km that passes no other garage.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-2"
+        },
+        {
+          "do": "click",
+          "target": "#up-2"
+        },
+        {
+          "do": "click",
+          "target": "#send"
+        },
+        {
+          "do": "wait",
+          "ms": 1800,
+          "shot": "towed"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-2"
+        },
+        {
+          "do": "click",
+          "target": "#send"
+        },
+        {
+          "do": "wait",
+          "ms": 1800,
+          "shot": "towed"
+        }
+      ]
+    },
+    {
+      "params": {
+        "km": 632,
+        "every": 100,
+        "drums": 3,
+        "map": true
+      },
+      "ask": "Here the garages are 100 km apart. Round 632 to the nearest hundred, set the dial and send the truck. Which garage is it?",
+      "goal": "The dial reads 600: 632 is 32 from 600 and 68 from 700.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#down-1"
+        },
+        {
+          "do": "click",
+          "target": "#down-1"
+        },
+        {
+          "do": "click",
+          "target": "#down-1"
+        },
+        {
+          "do": "click",
+          "target": "#down-1"
+        },
+        {
+          "do": "click",
+          "target": "#send"
+        },
+        {
+          "do": "wait",
+          "ms": 1800,
+          "shot": "towed"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#send"
+        },
+        {
+          "do": "wait",
+          "ms": 1800,
+          "shot": "towed"
+        }
+      ]
+    },
+    {
+      "params": {
+        "km": 286,
+        "every": 100,
+        "drums": 3,
+        "map": false
+      },
+      "ask": "A car stopped at 286 km. Round 286 to the nearest hundred and set the dial. Which garage is it?",
+      "goal": "The dial reads 300: 286 is 14 from 300 and 86 from 200.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "km": 562,
+        "every": 10,
+        "drums": 3,
+        "map": false
+      },
+      "ask": "The last car stopped at 562 km. Round 562 to the nearest ten and set the dial. Which garage is it?",
+      "goal": "The dial reads 560: 562 is 2 from 560 and 8 from 570.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#down-2"
+        },
+        {
+          "do": "click",
+          "target": "#down-2"
+        },
+        {
+          "do": "click",
+          "target": "#down-2"
+        },
+        {
+          "do": "click",
+          "target": "#down-2",
+          "shot": "set"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-1"
+        },
+        {
+          "do": "click",
+          "target": "#up-2"
+        },
+        {
+          "do": "click",
+          "target": "#up-2"
+        },
+        {
+          "do": "click",
+          "target": "#up-2"
+        },
+        {
+          "do": "click",
+          "target": "#up-2"
+        },
+        {
+          "do": "click",
+          "target": "#up-2"
+        }
+      ],
+      "missId": "round.down-lowers-digit"
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "rounding down keeps the digit",
+    "summary": "The learner rounds a number to the nearest ten or hundred and sends a tow truck to the garage at that number, which shows that rounding down keeps the digit in the rounding place.",
+    "targets": [
+      "round.down-lowers-digit"
+    ]
+  }
+}
