@@ -160,7 +160,7 @@
     "action": [
       "choose"
     ],
-    "mechanism": "writing is made of letters, and pictures, numbers and scribbles are not",
+    "mechanism": "writing is made of letters",
     "summary": "Find the card with a word, with letters and with numbers among pictures and scribbles. What writing looks like, for age 4."
   }
 }
