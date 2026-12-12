@@ -8,8 +8,9 @@ import { SoundManager } from '../utils/SoundManager';
 import { useStudent } from '../contexts/StudentContext';
 import { analyticsApi } from '@/lib/studentAnalyticsAPI';
 import type { GenerateOptions } from '../hooks/useExhibitSession';
-import { PLAY_DAYS, playDayNumber, type PlayDay } from '../service/manifest/preschool-play/playDays';
-import { todaysPlayDay } from '../service/manifest/preschool-play/playDayProgress';
+import { PLAY_DAYS, getPlayDay, playDayNumber } from '../service/manifest/preschool-play/playDays';
+import { loadPlayLog, todaysPlayDay, type PlayLog } from '../service/manifest/preschool-play/playDayProgress';
+import { PlayPanel } from './PlayPanel';
 import { maxObjectivesForGrade } from '../service/curator-brief/objectiveBudget';
 
 // ── Cycling word animator ──────────────────────────────────────────────
@@ -191,12 +192,20 @@ export const IdleScreen: React.FC<IdleScreenProps> = ({
   // Recommended fill (Lesson Entry Contract fill mode #3): the IRT selector
   // pre-populates the same tray the student fills by hand.
   const { studentId, isAnonymous, ready: studentReady } = useStudent();
-  // Preschool: today's play day. Read after mount, because it lives in this browser's storage.
-  const [playDay, setPlayDay] = useState<PlayDay | null>(null);
+  // Preschool: the play days this child has had, and so today's.
+  const [playLog, setPlayLog] = useState<PlayLog | null>(null);
   const isPreschool = gradeLevel === 'preschool' || gradeLevel === 'toddler';
   useEffect(() => {
-    setPlayDay(isPreschool && studentReady ? todaysPlayDay(studentId) : null);
+    let cancelled = false;
+    setPlayLog(null);
+    if (isPreschool && studentReady) void loadPlayLog(studentId).then(log => { if (!cancelled) setPlayLog(log); });
+    return () => { cancelled = true; };
   }, [isPreschool, studentReady, studentId]);
+  const playDay = playLog ? todaysPlayDay(playLog) : null;
+  const handlePlay = useCallback((playDayId: string) => {
+    const day = getPlayDay(playDayId);
+    if (day) onGenerate({ topic: day.title, gradeLevel: 'preschool', sessionShape: 'play', playDayId });
+  }, [onGenerate]);
 
   const [browsedSubject, setBrowsedSubject] = useState<{ name: string; grade?: string } | null>(null);
   const [recLoading, setRecLoading] = useState(false);
@@ -354,10 +363,10 @@ export const IdleScreen: React.FC<IdleScreenProps> = ({
             <div className="space-y-2">
               <button
                 type="button"
-                onClick={() => onGenerate({ topic: playDay.title, gradeLevel: 'preschool', sessionShape: 'play', playDayId: playDay.id })}
+                onClick={() => handlePlay(playDay.id)}
                 className="inline-flex items-center gap-4 rounded-full bg-gradient-to-r from-amber-300 to-orange-400 px-10 py-6 text-2xl font-bold text-slate-900 shadow-2xl shadow-orange-500/30 transition-transform hover:scale-105 active:scale-95"
               >
-                <span aria-hidden="true">🧸</span>
+                <span aria-hidden="true">{playDay.emoji}</span>
                 Play today: {playDay.title}
               </button>
               <p className="text-sm text-slate-500">Day {playDayNumber(playDay)} of {PLAY_DAYS.length}</p>
@@ -422,6 +431,8 @@ export const IdleScreen: React.FC<IdleScreenProps> = ({
             {sessionRibbon}
           </div>
         )}
+
+        {playLog && playDay && <PlayPanel log={playLog} todayId={playDay.id} onPlay={handlePlay} />}
 
         {/* Curriculum Browser */}
         {studentReady && !isAnonymous && !curriculumOpen && (

@@ -79,6 +79,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "big-and-little-letters": { title: "Big and Little Letters", subject: "LANGUAGE_ARTS", strand: "Letters", tier: "ready-for-k",
     skill: "Bring eggs with little letters to the hens with the same big letter, from S and s to A and a. Big and little letters, ready for kindergarten." },
   // Number
+  "fire-truck-each": { title: "Fire Truck to the Rescue", subject: "MATHEMATICS", strand: "Number", tier: "age-3",
+    skill: "Send one fire truck to each campfire, up to three, with one truck left over. One for each, for age 3." },
   "bone-for-each-dog": { title: "A Bone for Each Dog", subject: "MATHEMATICS", strand: "Number", tier: "age-3",
     skill: "Give one bone to each dog, for one, two and three dogs, and stop with one bone left over. One-to-one matching for a three-year-old." },
   "quick-look": { title: "Quick Look", subject: "MATHEMATICS", strand: "Number", tier: "age-3",
@@ -102,6 +104,12 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "frogs-under-the-log": { title: "Frogs Under the Log", subject: "MATHEMATICS", strand: "Number", tier: "ready-for-k",
     skill: "Watch some of three, four or five frogs hop under a log and find how many are hiding. Parts of five, ready for kindergarten." },
   // Size, shape and pattern
+  "ladder-up": { title: "Ladder Up", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "age-4",
+    skill: "Pick the ladder that just reaches the cat in a low, middle or high window. Long and short, for age 4." },
+  "dino-dance": { title: "Dino Dance", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "age-4",
+    skill: "Finish a dance of stomp and jump, or sleep and roar, and watch the dinosaur dance it. Two-part patterns, for age 4." },
+  "mend-the-track": { title: "Mend the Track", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "age-3",
+    skill: "Mend a train track with the straight or the curved piece that joins both ends. Straight and curved, for age 3." },
   "shape-box": { title: "Shape Box", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "age-3",
     skill: "Post a circle, a square and a turned triangle through the hole of the same shape. First shapes for a three-year-old." },
   "big-bed-small-bed": { title: "Big Bed, Small Bed", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "age-3",
@@ -117,6 +125,10 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "longer-snake": { title: "The Longer Snake", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "ready-for-k",
     skill: "Hang two or three snakes on poles against a wall and put them in order by length. Longer and shorter, ready for kindergarten." },
   // Sorting and the world
+  "front-or-back": { title: "Front or Back?", subject: "MATHEMATICS", strand: "Sorting and the world", tier: "age-4",
+    skill: "Find the first or the last animal on a train, going right and then left, and in a line walking to a pond. First and last, for age 4." },
+  "dino-bedtime": { title: "Dino Bedtime", subject: "MATHEMATICS", strand: "Sorting and the world", tier: "age-3",
+    skill: "Put big dinosaurs to bed in the big cave and small ones in the small cave, whatever kind they are. Big and small, for age 3." },
   "find-my-mama": { title: "Find My Mama", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-3",
     skill: "Take a piglet, a puppy, a chick, a lamb and a calf to their mothers. First animal families for a three-year-old." },
   "sock-baskets": { title: "Sock Baskets", subject: "MATHEMATICS", strand: "Sorting and the world", tier: "age-3",
