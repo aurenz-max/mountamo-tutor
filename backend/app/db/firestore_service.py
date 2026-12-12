@@ -21,6 +21,15 @@ from ..services import learning_observations, misconception_receipts
 
 logger = logging.getLogger(__name__)
 
+
+def _count_named(previous: Dict[str, Any], misconception_id: Optional[str]) -> Dict[str, int]:
+    """Detections per named misconception on one slot, kept when the slot is overwritten."""
+    counts = dict((previous or {}).get("named_detections") or {})
+    if misconception_id:
+        counts[misconception_id] = int(counts.get(misconception_id, 0)) + 1
+    return counts
+
+
 class FirestoreService:
     """
     Firestore service for real-time analytics.
@@ -1108,6 +1117,7 @@ class FirestoreService:
         firebase_uid: Optional[str] = None,
         scope_context: Optional[Dict[str, str]] = None,
         learning_observation: Optional[Dict[str, Any]] = None,
+        misconception_id: Optional[str] = None,
     ) -> Dict[str, Any]:
         """Write (or overwrite) the active misconception for a subskill.
 
@@ -1136,6 +1146,7 @@ class FirestoreService:
                 "subskill_id": subskill_id,
                 "misconception_key": misconception_key,
                 "misconception_text": misconception_text,
+                "misconception_id": misconception_id,
                 "source_attempt_id": source_attempt_id,
                 "confidence": confidence,
                 "evidence_tier": evidence_tier,
@@ -1160,6 +1171,7 @@ class FirestoreService:
                     old = doc_ref.get(transaction=transaction)
                     previous = old.to_dict() if old.exists else {}
                     data = {**misconception_data,
+                            "named_detections": _count_named(previous, misconception_id),
                             "scope_context": scope_context,
                             "hypothesis_id": previous.get("hypothesis_id") or str(uuid.uuid4()),
                             "revision": int(previous.get("revision", 0)) + 1,
@@ -1171,8 +1183,10 @@ class FirestoreService:
             if existing_doc.exists:
                 existing_data = existing_doc.to_dict()
                 misconception_data["created_at"] = existing_data.get("created_at", timestamp)
+                misconception_data["named_detections"] = _count_named(existing_data, misconception_id)
             else:
                 misconception_data["created_at"] = timestamp
+                misconception_data["named_detections"] = _count_named({}, misconception_id)
 
             misconception_data = self._add_migration_metadata(misconception_data)
             firestore_data = self._prepare_firestore_data(misconception_data)

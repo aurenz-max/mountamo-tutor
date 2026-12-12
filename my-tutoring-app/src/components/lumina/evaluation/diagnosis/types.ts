@@ -123,6 +123,12 @@ export interface MisconceptionDiagnosis {
    * student, never student-visible copy.
    */
   misconceptionText: string;
+  /**
+   * Id of the named misconception this diagnosis matches, from
+   * service/misconceptions/registry.ts. Absent when the subskill has no
+   * registry entries or none of them fits the evidence.
+   */
+  misconceptionId?: string;
   /** Distiller's own confidence. `low` is downgraded to an abstain upstream. */
   confidence: 'high' | 'medium';
   /** Echo of the evidence tier the diagnosis was drawn from. Observability. */

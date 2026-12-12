@@ -588,6 +588,7 @@ async def get_generation_context(
                 "skillId": item.get("skill_id"),
                 "subskillId": item.get("subskill_id"),
                 "misconceptionKey": item.get("misconception_key") or key,
+                "misconceptionId": item.get("misconception_id"),
             }
             for key, item in active_misconceptions.items()
             if item.get("primitive_type") and item.get("scope")
@@ -713,6 +714,8 @@ class MisconceptionIn(BaseModel):
     subskill_id: Optional[str] = None
     skill_id: Optional[str] = None
     misconception_text: str = Field(..., min_length=1, max_length=600)
+    # Id of a named misconception from the frontend registry. Opaque here: stored and returned, never interpreted.
+    misconception_id: Optional[str] = Field(default=None, max_length=80, pattern=r"^[a-z0-9.-]+$")
     confidence: Optional[str] = None      # 'high' | 'medium' (distiller echo)
     evidence_tier: Optional[str] = None   # 'judge' | 'structured' (distiller echo)
     source_attempt_id: str
@@ -754,6 +757,7 @@ async def record_misconception(
             ),
             subskill_id=request.subskill_id,
             misconception_text=request.misconception_text,
+            misconception_id=request.misconception_id,
             source_attempt_id=request.source_attempt_id,
             confidence=request.confidence,
             evidence_tier=request.evidence_tier,

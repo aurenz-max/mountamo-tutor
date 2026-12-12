@@ -57,6 +57,7 @@ tier and explicit anchors — never the meaning of an observation.
 | Catalog-declared delivery, one generic branch | `service/generation/learningObservationServer.ts`, called from `service/geminiService.ts` |
 | Evidence contract and failure gate | `evaluation/diagnosis/types.ts` (`DiagnosisEvidence`, `isDiagnosableFailure`) |
 | Capture relay to the store | `evaluation/diagnosis/captureMisconception.ts` |
+| Named misconceptions per subskill (the distiller picks an id or none) | `service/misconceptions/` (`registry.ts`, `scopes/`), probe `scripts/misconception-registry-probe.mjs` |
 | Store and delivery limits | `backend/app/services/learning_observations.py` |
 | Worked consumer to copy | `service/math/areaModelRemediation.ts`, `primitives/visual-primitives/math/areaModelEvidence.ts`, `service/math/gemini-area-model.ts` |
 | Identity and resolution policy | `docs/PRD_MISCONCEPTION_LOOP.md` |
