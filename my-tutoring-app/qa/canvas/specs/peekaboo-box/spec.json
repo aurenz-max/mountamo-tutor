@@ -1,0 +1,163 @@
+{
+  "id": "peekaboo-box",
+  "title": "Peekaboo!",
+  "request": {
+    "topic": "Attention: know the whole from a part",
+    "grade": "preschool (age 3)",
+    "objective": "See a bit of somebody and tell who it is."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "Whoever is called comes and stands beside the hiding place, so the child can look at the two together.",
+    "It climbs from ears and colour, to one side of a face, to ears and sides that all have one colour."
+  ],
+  "problems": [
+    {
+      "params": {
+        "hiding": "bunny",
+        "place": "box",
+        "cards": [
+          "bear",
+          "bunny",
+          "frog"
+        ]
+      },
+      "ask": "Peekaboo! Who is hiding in the box?",
+      "goal": "The bunny was called.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "hiding": "lion",
+        "place": "door",
+        "cards": [
+          "lion",
+          "cat",
+          "dog"
+        ]
+      },
+      "ask": "Peekaboo! Who is behind the door?",
+      "goal": "The lion was called.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "hiding": "cat",
+        "place": "box",
+        "cards": [
+          "dog",
+          "bear",
+          "cat"
+        ],
+        "color": "#7dd3c0"
+      },
+      "ask": "Look at the ears! Who is in there?",
+      "goal": "The cat was called.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "hiding": "dog",
+        "place": "door",
+        "cards": [
+          "bear",
+          "dog",
+          "cat"
+        ],
+        "color": "#f9a8d4"
+      },
+      "ask": "Look at the ear! Who is hiding there?",
+      "goal": "The dog was called.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a part tells which whole it belongs to",
+    "summary": "See two ears in a box or half a face behind a door and say who is hiding. Parts and wholes, for age 3."
+  }
+}

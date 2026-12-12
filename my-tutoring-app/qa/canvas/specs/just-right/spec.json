@@ -1,0 +1,163 @@
+{
+  "id": "just-right",
+  "title": "Just Right",
+  "request": {
+    "topic": "Stories: too big, too small, just right",
+    "grade": "preschool (age 3)",
+    "objective": "Try three things and find the one that is just right."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "Trying is how the child finds out: the bowls and baths show steam or ice only once they are tried.",
+    "The friend shows what each one is like, the last one tried counts, and all can be tried again.",
+    "The last one turns the first around: the hat that fits a little friend is the smallest one."
+  ],
+  "problems": [
+    {
+      "params": {
+        "what": "hat",
+        "friend": "bear",
+        "each": [
+          1.6,
+          1,
+          0.55
+        ]
+      },
+      "ask": "Try the hats! Which one fits Bear?",
+      "goal": "Bear wears the hat that is the size of its head.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#try-1"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#try-0"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "what": "soup",
+        "friend": "bunny",
+        "each": [
+          "right",
+          "hot",
+          "cold"
+        ]
+      },
+      "ask": "Taste the soup! Which one is just right?",
+      "goal": "Bunny has the warm soup.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#try-0"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#try-1"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "what": "bath",
+        "friend": "dog",
+        "each": [
+          "cold",
+          "hot",
+          "right"
+        ]
+      },
+      "ask": "Try the baths! Which one is just right?",
+      "goal": "Doggy is in the warm bath.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#try-2"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#try-0"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "what": "hat",
+        "friend": "cat",
+        "each": [
+          0.6,
+          1,
+          1.6
+        ],
+        "size": 0.6
+      },
+      "ask": "Kitty is little! Which hat fits Kitty?",
+      "goal": "Little Kitty wears the smallest hat, the size of its head.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#try-0"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#try-1"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "experiment"
+    ],
+    "mechanism": "too much, too little and just right",
+    "summary": "Try three hats, three soups and three baths to find the one that is just right. The Goldilocks idea, for age 3."
+  }
+}
