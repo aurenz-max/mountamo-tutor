@@ -1,0 +1,224 @@
+{
+  "id": "same-fish",
+  "title": "Same Fish",
+  "request": {
+    "topic": "Same: just the same",
+    "grade": "preschool (age 3)",
+    "objective": "Find the one that is just the same."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, from a preschool hopper seed, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "The fish swims to any fish, nose to nose, so two that differ can be seen side by side.",
+    "It climbs from colour, to size, to marks, to one with the right colour and the wrong size."
+  ],
+  "problems": [
+    {
+      "params": {
+        "fish": {
+          "colour": "orange",
+          "big": true,
+          "marks": "plain"
+        },
+        "others": [
+          {
+            "colour": "blue",
+            "big": true,
+            "marks": "plain"
+          },
+          {
+            "colour": "orange",
+            "big": true,
+            "marks": "plain"
+          },
+          {
+            "colour": "pink",
+            "big": true,
+            "marks": "plain"
+          }
+        ]
+      },
+      "ask": "Find the fish that is just the same!",
+      "goal": "The orange fish is with the orange fish.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#swimmer",
+          "to": "#fish-1"
+        },
+        {
+          "do": "wait",
+          "ms": 550
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#swimmer",
+          "to": "#fish-0"
+        },
+        {
+          "do": "wait",
+          "ms": 550
+        }
+      ]
+    },
+    {
+      "params": {
+        "fish": {
+          "colour": "yellow",
+          "big": false,
+          "marks": "plain"
+        },
+        "others": [
+          {
+            "colour": "yellow",
+            "big": false,
+            "marks": "plain"
+          },
+          {
+            "colour": "yellow",
+            "big": true,
+            "marks": "plain"
+          }
+        ]
+      },
+      "ask": "Little fish! Who is just the same?",
+      "goal": "The small yellow fish is with the small one.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#swimmer",
+          "to": "#fish-0"
+        },
+        {
+          "do": "wait",
+          "ms": 550
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#swimmer",
+          "to": "#fish-1"
+        },
+        {
+          "do": "wait",
+          "ms": 550
+        }
+      ]
+    },
+    {
+      "params": {
+        "fish": {
+          "colour": "pink",
+          "big": true,
+          "marks": "stripes"
+        },
+        "others": [
+          {
+            "colour": "pink",
+            "big": true,
+            "marks": "plain"
+          },
+          {
+            "colour": "pink",
+            "big": true,
+            "marks": "stripes"
+          },
+          {
+            "colour": "pink",
+            "big": true,
+            "marks": "spots"
+          }
+        ]
+      },
+      "ask": "Look at the stripes. Who is the same?",
+      "goal": "The striped fish is with the striped fish.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#swimmer",
+          "to": "#fish-1"
+        },
+        {
+          "do": "wait",
+          "ms": 550
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#swimmer",
+          "to": "#fish-0"
+        },
+        {
+          "do": "wait",
+          "ms": 550
+        }
+      ]
+    },
+    {
+      "params": {
+        "fish": {
+          "colour": "blue",
+          "big": false,
+          "marks": "spots"
+        },
+        "others": [
+          {
+            "colour": "blue",
+            "big": true,
+            "marks": "spots"
+          },
+          {
+            "colour": "orange",
+            "big": false,
+            "marks": "spots"
+          },
+          {
+            "colour": "blue",
+            "big": false,
+            "marks": "spots"
+          }
+        ]
+      },
+      "ask": "Who is just the same now?",
+      "goal": "The small blue spotted fish is with the small blue spotted one.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#swimmer",
+          "to": "#fish-2"
+        },
+        {
+          "do": "wait",
+          "ms": 550
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#swimmer",
+          "to": "#fish-1"
+        },
+        {
+          "do": "wait",
+          "ms": 550
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "same means alike in every way you can see",
+    "summary": "Take a fish to the one that is just the same in colour, size and stripes or spots. Same and different, for age 3."
+  }
+}

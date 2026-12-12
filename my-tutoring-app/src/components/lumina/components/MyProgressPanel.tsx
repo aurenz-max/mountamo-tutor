@@ -27,6 +27,7 @@ import ComponentMasteryGrid from './ComponentMasteryGrid';
 import LearnerModelSection from './LearnerModelSection';
 import SavedLearningObservations from './SavedLearningObservations';
 import UnitSkillsPanel from './UnitSkillsPanel';
+import { PlayedDays } from './PlayPanel';
 import ProgressReport from './progressReport/ProgressReport';
 
 /** The curriculum-map hero, driven by the student's real grade + curriculum + mastery. */
@@ -97,6 +98,8 @@ export default function MyProgressPanel({ studentId, onBack }: MyProgressPanelPr
 
       {/* ── Snapshot — one-call profile read (level/XP/streak + subject mastery) ── */}
       <StudentProfileSummary studentId={studentId} />
+      {/* ── Preschool play days finished, the latest first; nothing for a child who has played none ── */}
+      <PlayedDays key={`pd-${studentId}`} studentId={String(studentId)} />
       {/* ── Letter sounds: per-child tallies below the subskill (service/componentMastery) ── */}
       <ComponentMasteryGrid key={`cm-${studentId}`} studentId={studentId} kind="letter_sound" />
       <ComponentMasteryGrid key={`cm-sp-${studentId}`} studentId={studentId} kind="spelling" />

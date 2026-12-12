@@ -1,0 +1,323 @@
+{
+  "id": "dino-bedtime",
+  "title": "Dino Bedtime",
+  "request": {
+    "topic": "Sorting: big and small",
+    "grade": "preschool (age 3)",
+    "objective": "Sort by size, big and small."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, from a preschool hopper seed, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "There are two kinds of dinosaur, and the kind does not count: only big and small do.",
+    "A cave takes any dinosaur. A big one in the small cave fills the whole mouth."
+  ],
+  "problems": [
+    {
+      "params": {
+        "bigCave": "left",
+        "dinos": [
+          {
+            "kind": "long",
+            "big": true
+          },
+          {
+            "kind": "long",
+            "big": false
+          }
+        ]
+      },
+      "ask": "Big one, big cave. Small one, small cave.",
+      "goal": "The big dinosaur is at the big cave, the small one at the small cave.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dino-0",
+          "to": "#cave-big"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#dino-1",
+          "to": "#cave-small"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dino-0",
+          "to": "#cave-small"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#dino-1",
+          "to": "#cave-big"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "bigCave": "left",
+        "dinos": [
+          {
+            "kind": "rex",
+            "big": false
+          },
+          {
+            "kind": "long",
+            "big": true
+          },
+          {
+            "kind": "long",
+            "big": false
+          }
+        ]
+      },
+      "ask": "Bedtime! Big cave or small cave?",
+      "goal": "The big one is at the big cave, both small ones at the small cave.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dino-0",
+          "to": "#cave-small"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#dino-1",
+          "to": "#cave-big"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#dino-2",
+          "to": "#cave-small"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dino-0",
+          "to": "#cave-big"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#dino-1",
+          "to": "#cave-big"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#dino-2",
+          "to": "#cave-big"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "bigCave": "right",
+        "dinos": [
+          {
+            "kind": "rex",
+            "big": true
+          },
+          {
+            "kind": "rex",
+            "big": false
+          },
+          {
+            "kind": "long",
+            "big": true
+          }
+        ]
+      },
+      "ask": "The caves moved! Who goes where?",
+      "goal": "Both big ones are at the big cave, the small one at the small cave.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dino-0",
+          "to": "#cave-big"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#dino-1",
+          "to": "#cave-small"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#dino-2",
+          "to": "#cave-big"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dino-0",
+          "to": "#cave-small"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#dino-1",
+          "to": "#cave-big"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#dino-2",
+          "to": "#cave-big"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "bigCave": "right",
+        "dinos": [
+          {
+            "kind": "long",
+            "big": false
+          },
+          {
+            "kind": "rex",
+            "big": true
+          },
+          {
+            "kind": "rex",
+            "big": false
+          }
+        ]
+      },
+      "ask": "Who sleeps in the big cave? And the small?",
+      "goal": "The big one is at the big cave, both small ones at the small cave.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dino-0",
+          "to": "#cave-small"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#dino-1",
+          "to": "#cave-big"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#dino-2",
+          "to": "#cave-small"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dino-0",
+          "to": "#cave-big"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#dino-1",
+          "to": "#cave-big"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#dino-2",
+          "to": "#cave-big"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "things go together by their size",
+    "summary": "Put big dinosaurs to bed in the big cave and small ones in the small cave, whatever kind they are. Big and small, for age 3."
+  }
+}

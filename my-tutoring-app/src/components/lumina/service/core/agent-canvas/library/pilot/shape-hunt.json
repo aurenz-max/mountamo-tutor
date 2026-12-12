@@ -1,0 +1,407 @@
+{
+ "id": "shape-hunt",
+ "title": "Cookie Shapes",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "sides and corners name a shape, not size or turn",
+  "summary": "Put icing on every triangle, circle or square cookie, also the turned, small and thin ones. Shape names, ready for kindergarten."
+ },
+ "request": {
+  "topic": "Shape: a shape keeps its name when it is turned, small or thin",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Find every triangle, circle or square, whatever its size or the way it is turned."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Cookie shapes (ready for kindergarten): a shape keeps its name when it is turned, small or thin. A baking tray holds\n  // cookies. The child taps every cookie of the named shape; a tapped cookie gets icing and sprinkles, another tap takes\n  // the icing off. Every cookie takes icing alike.\n  // params.find: 'triangle' | 'circle' | 'square'. params.cookies: 5 or 6 of { shape, turn (degrees), size (0.7-1.15) };\n  // shape: triangle, thin (a thin triangle), corner (a triangle with a square corner), circle, oval, square, rectangle,\n  // slice (a triangle with one round side), kite, star, heart.\n  const W = 680, H = 460;\n  const D = {\n    triangle: 'M 0 -56 L 56 42 H -56 Z', thin: 'M 0 -64 L 30 52 H -30 Z', corner: 'M -50 -56 V 46 H 58 Z',\n    circle: 'M -52 0 A 52 52 0 1 0 52 0 A 52 52 0 1 0 -52 0 Z', oval: 'M -68 0 A 68 40 0 1 0 68 0 A 68 40 0 1 0 -68 0 Z',\n    square: 'M -46 -46 H 46 V 46 H -46 Z', rectangle: 'M -68 -36 H 68 V 36 H -68 Z', slice: 'M 0 -60 L 52 26 Q 0 74 -52 26 Z',\n    kite: 'M 0 -62 L 40 -18 L 0 62 L -40 -18 Z', star: 'M 0 -60 L 17 -20 L 60 -18 L 26 9 L 38 52 L 0 27 L -38 52 L -26 9 L -60 -18 L -17 -20 Z',\n    heart: 'M 0 54 C -26 30 -62 8 -58 -24 C -54 -56 -14 -60 0 -30 C 14 -60 54 -56 58 -24 C 62 8 26 30 0 54 Z',\n  };\n  const KIND = { triangle: 'triangle', thin: 'triangle', corner: 'triangle', circle: 'circle', square: 'square' };\n  const SAYS = { triangle: 'triangle', thin: 'thin triangle', corner: 'triangle with a square corner', slice: 'shape with two straight sides and one round side' };\n  const find = ['triangle', 'circle', 'square'].includes(params.find) ? params.find : 'triangle';\n  const cookies = (Array.isArray(params.cookies) && params.cookies.length >= 4 ? params.cookies : [{ shape: 'triangle' }, { shape: 'circle' }, { shape: 'square' }, { shape: 'triangle', turn: 180 }, { shape: 'heart' }]).slice(0, 6).map(c => ({ shape: D[c.shape] ? c.shape : 'circle', turn: Number(c.turn) || 0, size: Math.max(0.7, Math.min(1.15, Number(c.size) || 1)) }));\n  const [iced, setIced] = useState([]);\n\n  useEffect(() => {\n    lumina.goal(cookies.every((c, i) => (KIND[c.shape] === find) === iced.includes(i)));\n    const name = c => `${c.size < 0.85 ? 'small ' : ''}${c.turn ? 'turned ' : ''}${SAYS[c.shape] || c.shape}`;\n    lumina.scene({ cookiesWithIcing: cookies.filter((c, i) => iced.includes(i)).map(name), plainCookies: cookies.filter((c, i) => !iced.includes(i)).map(name) });\n  }, [iced]);\n\n  const tap = i => setIced(s => (s.includes(i) ? s.filter(x => x !== i) : [...s, i]));\n  const top = Math.ceil(cookies.length / 2);\n  const spot = i => { const n = i < top ? top : cookies.length - top, k = i < top ? i : i - top; return { x: 340 + (k - (n - 1) / 2) * 196, y: i < top ? 136 : 314 }; };\n  const SPRINKLES = [[-16, 4, 20, '#2563eb'], [12, -6, -40, '#facc15'], [2, 20, 70, '#16a34a'], [-4, -16, 10, '#dc2626'], [18, 14, 35, '#7c3aed'], [-20, 22, -20, '#f97316']];\n\n  return (\n    <Panel>\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"shTray\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#8a97a8\" /><stop offset=\"1\" stopColor=\"#66748a\" /></linearGradient>\n          <linearGradient id=\"shDough\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#f6d08f\" /><stop offset=\"1\" stopColor=\"#dc9c4c\" /></linearGradient>\n          <pattern id=\"shCloth\" width=\"56\" height=\"56\" patternUnits=\"userSpaceOnUse\"><rect width=\"56\" height=\"56\" fill=\"#fdf2e4\" /><rect width=\"28\" height=\"56\" fill=\"#f4a3a3\" opacity=\"0.45\" /><rect width=\"56\" height=\"28\" fill=\"#f4a3a3\" opacity=\"0.45\" /></pattern>\n          <clipPath id=\"shView\"><rect width={W} height={H} rx=\"14\" /></clipPath>\n        </defs>\n        <g clipPath=\"url(#shView)\">\n          <g style={{ pointerEvents: 'none' }}>\n            <rect width={W} height={H} fill=\"#0f172a\" /><rect width={W} height={H} fill=\"url(#shCloth)\" />\n            <rect x=\"30\" y=\"34\" width=\"632\" height=\"410\" rx=\"34\" fill=\"#000\" opacity=\"0.22\" /><rect x=\"24\" y=\"24\" width=\"632\" height=\"410\" rx=\"34\" fill=\"#a9b5c4\" stroke=\"#4b5768\" strokeWidth=\"3\" /><rect x=\"40\" y=\"40\" width=\"600\" height=\"378\" rx=\"24\" fill=\"url(#shTray)\" stroke=\"#4b5768\" strokeWidth=\"2\" />\n            <path d=\"M 66 64 H 330 M 66 82 H 190\" stroke=\"#fff\" strokeWidth=\"6\" strokeLinecap=\"round\" opacity=\"0.16\" />\n          </g>\n          {cookies.map((c, i) => { const p = spot(i), on = iced.includes(i); return <g key={i} id={'cookie-' + i} onClick={() => tap(i)} style={{ cursor: 'pointer' }} transform={`translate(${p.x} ${p.y})`}>\n            <circle r=\"76\" fill=\"#fff\" fillOpacity=\"0.001\" />\n            <g style={{ pointerEvents: 'none' }} strokeLinejoin=\"round\">\n              <g transform={`translate(5 9) rotate(${c.turn}) scale(${c.size})`}><path d={D[c.shape]} fill=\"#1e293b\" stroke=\"#1e293b\" strokeWidth=\"12\" opacity=\"0.3\" /></g>\n              <g transform={`rotate(${c.turn}) scale(${c.size})`}><path d={D[c.shape]} fill=\"#a8672a\" stroke=\"#a8672a\" strokeWidth=\"14\" /><path d={D[c.shape]} fill=\"url(#shDough)\" stroke=\"#e2a95c\" strokeWidth=\"7\" />\n                {on ? <g clipPath={`url(#shIce${i})`}><clipPath id={'shIce' + i}><path d={D[c.shape]} transform=\"scale(.9)\" /></clipPath><path d={D[c.shape]} transform=\"scale(.86)\" fill=\"#fbcfe8\" stroke=\"#f472b6\" strokeWidth=\"5\" />{SPRINKLES.map(([x, y, r, col]) => <rect key={x + ',' + y} x={x - 7} y={y - 2.5} width=\"14\" height=\"5\" rx=\"2.5\" fill={col} transform={`rotate(${r} ${x} ${y})`} />)}</g>\n                  : [[-14, 6], [12, -8], [4, 22], [16, 16]].map(([x, y]) => <circle key={x} cx={x} cy={y} r=\"3.5\" fill=\"#b9762f\" opacity=\"0.7\" />)}</g>\n            </g>\n          </g>; })}\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "find": "triangle",
+    "cookies": [
+     {
+      "shape": "circle"
+     },
+     {
+      "shape": "triangle"
+     },
+     {
+      "shape": "square"
+     },
+     {
+      "shape": "triangle",
+      "turn": 180
+     },
+     {
+      "shape": "heart"
+     }
+    ]
+   },
+   "ask": "Put icing on every triangle.",
+   "goal": "The two triangles have icing, also the one standing on its point.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cookie-1"
+    },
+    {
+     "do": "click",
+     "target": "#cookie-3"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cookie-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "scene": {
+    "cookiesWithIcing": [],
+    "plainCookies": [
+     "circle",
+     "triangle",
+     "square",
+     "turned triangle",
+     "heart"
+    ]
+   },
+   "proofScene": {
+    "cookiesWithIcing": [
+     "triangle",
+     "turned triangle"
+    ],
+    "plainCookies": [
+     "circle",
+     "square",
+     "heart"
+    ]
+   },
+   "missScene": {
+    "cookiesWithIcing": [
+     "triangle"
+    ],
+    "plainCookies": [
+     "circle",
+     "square",
+     "turned triangle",
+     "heart"
+    ]
+   }
+  },
+  {
+   "params": {
+    "find": "circle",
+    "cookies": [
+     {
+      "shape": "circle",
+      "size": 1.15
+     },
+     {
+      "shape": "oval"
+     },
+     {
+      "shape": "circle",
+      "size": 0.7
+     },
+     {
+      "shape": "star"
+     },
+     {
+      "shape": "circle"
+     },
+     {
+      "shape": "oval",
+      "turn": 90
+     }
+    ]
+   },
+   "ask": "Now find every circle. Some are little!",
+   "goal": "The three circles have icing and the two long round ones do not.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cookie-0"
+    },
+    {
+     "do": "click",
+     "target": "#cookie-2"
+    },
+    {
+     "do": "click",
+     "target": "#cookie-4"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cookie-0"
+    },
+    {
+     "do": "click",
+     "target": "#cookie-1"
+    },
+    {
+     "do": "click",
+     "target": "#cookie-2"
+    },
+    {
+     "do": "click",
+     "target": "#cookie-4"
+    },
+    {
+     "do": "click",
+     "target": "#cookie-5"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "scene": {
+    "cookiesWithIcing": [],
+    "plainCookies": [
+     "circle",
+     "oval",
+     "small circle",
+     "star",
+     "circle",
+     "turned oval"
+    ]
+   },
+   "proofScene": {
+    "cookiesWithIcing": [
+     "circle",
+     "small circle",
+     "circle"
+    ],
+    "plainCookies": [
+     "oval",
+     "star",
+     "turned oval"
+    ]
+   },
+   "missScene": {
+    "cookiesWithIcing": [
+     "circle",
+     "oval",
+     "small circle",
+     "circle",
+     "turned oval"
+    ],
+    "plainCookies": [
+     "star"
+    ]
+   }
+  },
+  {
+   "params": {
+    "find": "square",
+    "cookies": [
+     {
+      "shape": "rectangle"
+     },
+     {
+      "shape": "square"
+     },
+     {
+      "shape": "triangle"
+     },
+     {
+      "shape": "square",
+      "turn": 45
+     },
+     {
+      "shape": "rectangle",
+      "turn": 90
+     },
+     {
+      "shape": "square",
+      "size": 0.7
+     }
+    ]
+   },
+   "ask": "Ice the squares. All the sides are the same.",
+   "goal": "The three squares have icing, also the turned one, and the two rectangles do not.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cookie-1"
+    },
+    {
+     "do": "click",
+     "target": "#cookie-3"
+    },
+    {
+     "do": "click",
+     "target": "#cookie-5"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cookie-1"
+    },
+    {
+     "do": "click",
+     "target": "#cookie-5"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "scene": {
+    "cookiesWithIcing": [],
+    "plainCookies": [
+     "rectangle",
+     "square",
+     "triangle",
+     "turned square",
+     "turned rectangle",
+     "small square"
+    ]
+   },
+   "proofScene": {
+    "cookiesWithIcing": [
+     "square",
+     "turned square",
+     "small square"
+    ],
+    "plainCookies": [
+     "rectangle",
+     "triangle",
+     "turned rectangle"
+    ]
+   },
+   "missScene": {
+    "cookiesWithIcing": [
+     "square",
+     "small square"
+    ],
+    "plainCookies": [
+     "rectangle",
+     "triangle",
+     "turned square",
+     "turned rectangle"
+    ]
+   }
+  },
+  {
+   "params": {
+    "find": "triangle",
+    "cookies": [
+     {
+      "shape": "thin"
+     },
+     {
+      "shape": "slice"
+     },
+     {
+      "shape": "corner"
+     },
+     {
+      "shape": "kite"
+     },
+     {
+      "shape": "triangle",
+      "turn": 200,
+      "size": 0.75
+     },
+     {
+      "shape": "square",
+      "turn": 45
+     }
+    ]
+   },
+   "ask": "Triangles again! Look for three straight sides.",
+   "goal": "The thin, the square-cornered and the small turned triangle have icing; the slice with a round side and the kite do not.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cookie-0"
+    },
+    {
+     "do": "click",
+     "target": "#cookie-2"
+    },
+    {
+     "do": "click",
+     "target": "#cookie-4"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cookie-1"
+    },
+    {
+     "do": "click",
+     "target": "#cookie-4"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "scene": {
+    "cookiesWithIcing": [],
+    "plainCookies": [
+     "thin triangle",
+     "shape with two straight sides and one round side",
+     "triangle with a square corner",
+     "kite",
+     "small turned triangle",
+     "turned square"
+    ]
+   },
+   "proofScene": {
+    "cookiesWithIcing": [
+     "thin triangle",
+     "triangle with a square corner",
+     "small turned triangle"
+    ],
+    "plainCookies": [
+     "shape with two straight sides and one round side",
+     "kite",
+     "turned square"
+    ]
+   },
+   "missScene": {
+    "cookiesWithIcing": [
+     "shape with two straight sides and one round side",
+     "small turned triangle"
+    ],
+    "plainCookies": [
+     "thin triangle",
+     "triangle with a square corner",
+     "kite",
+     "turned square"
+    ]
+   }
+  }
+ ]
+}

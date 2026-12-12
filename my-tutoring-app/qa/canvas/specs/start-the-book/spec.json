@@ -1,0 +1,180 @@
+{
+  "id": "start-the-book",
+  "title": "Start the Book",
+  "request": {
+    "topic": "Stories: where a book begins and which way it goes",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Find the front of a book, where reading starts, and which word comes next along and down the page."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "Nothing here asks the child to read. The words are print to look at: the place on the page is the answer.",
+    "The word Bear has just read has a yellow patch, so \"next\" has somewhere to start from.",
+    "The wrong attempt of problems 3 and 4 is the word just below, the usual slip for a child new to lines of print.",
+    "The paw goes wherever the child taps, on the picture too."
+  ],
+  "problems": [
+    {
+      "params": {
+        "show": "covers",
+        "books": [
+          "upside",
+          "front",
+          "back"
+        ],
+        "want": 1
+      },
+      "ask": "Which book is ready to open and read?",
+      "goal": "The book with its front up and the right way round is picked.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#book-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#book-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "show": "page",
+        "read": -1,
+        "want": 0
+      },
+      "ask": "Where do we start to read? Put the paw there.",
+      "goal": "The paw is on the first word of the top line.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#word-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#picture"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "show": "page",
+        "read": 0,
+        "want": 1
+      },
+      "ask": "Bear read the yellow word. Which word is next?",
+      "goal": "The paw is on the second word of the top line.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#word-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#word-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "show": "page",
+        "read": 2,
+        "want": 3
+      },
+      "ask": "That line is all done! Where does Bear read now?",
+      "goal": "The paw is on the first word of the bottom line.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#word-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#word-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "show": "page",
+        "read": 4,
+        "want": 5
+      },
+      "ask": "Nearly the end. Which word does Bear read last?",
+      "goal": "The paw is on the last word of the bottom line.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#word-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#word-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "print runs left to right, then down a line",
+    "summary": "Pick the book that is ready to read, then show where reading starts, which word is next and where the next line begins. How books work, ready for kindergarten."
+  }
+}

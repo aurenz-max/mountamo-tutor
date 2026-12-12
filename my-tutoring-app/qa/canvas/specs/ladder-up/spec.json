@@ -1,0 +1,166 @@
+{
+  "id": "ladder-up",
+  "title": "Ladder Up",
+  "request": {
+    "topic": "Size: long enough",
+    "grade": "preschool (age 4)",
+    "objective": "Match a length to a height."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, from a preschool hopper seed, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "Any ladder goes up: a short one stops under the cat, a long one sticks out above the window.",
+    "The longest is right only for the high window, so always taking it misses two of four.",
+    "On the last problem the ladders lie down, and have to be pictured standing."
+  ],
+  "problems": [
+    {
+      "params": {
+        "window": "high",
+        "ladders": [
+          "middle",
+          "long",
+          "short"
+        ]
+      },
+      "ask": "Kitty is stuck up high! Which ladder just reaches her?",
+      "goal": "The long ladder stands under the high window.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ladder-1",
+          "to": "#house"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ladder-2",
+          "to": "#house"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "window": "low",
+        "ladders": [
+          "short",
+          "long"
+        ]
+      },
+      "ask": "Now a low window. Which ladder stops right at the window?",
+      "goal": "The short ladder stands under the low window.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ladder-0",
+          "to": "#house"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ladder-1",
+          "to": "#house"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "window": "middle",
+        "ladders": [
+          "long",
+          "middle",
+          "short"
+        ]
+      },
+      "ask": "Not too long, not too short! Which one just reaches?",
+      "goal": "The middle ladder stands under the middle window.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ladder-1",
+          "to": "#house"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ladder-0",
+          "to": "#house"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "window": "middle",
+        "ladders": [
+          "short",
+          "middle",
+          "long"
+        ],
+        "lying": true
+      },
+      "ask": "The ladders are lying down. Which one will just reach Kitty?",
+      "goal": "The middle ladder stands under the middle window.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ladder-1",
+          "to": "#house"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ladder-2",
+          "to": "#house"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "measure"
+    ],
+    "mechanism": "a ladder reaches as high as it is long",
+    "summary": "Pick the ladder that just reaches the cat in a low, middle or high window. Long and short, for age 4."
+  }
+}
