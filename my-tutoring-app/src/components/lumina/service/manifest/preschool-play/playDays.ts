@@ -1,5 +1,5 @@
 /**
- * Preschool play days: six weeks of short lessons, each three ladder canvases that belong together, so a child
+ * Preschool play days: about seven weeks of short lessons, each three ladder canvases that belong together, so a child
  * who cannot read gets something new every day (USER 2026-12-12). Written by hand, built by code: no curator and no
  * manifest model call.
  *
@@ -41,6 +41,8 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['🛑', 'Round and Round Day', 'age-3', 'ring-around', 'same-sign', 'where-is-kitty'],
   ['🚒', 'Fire Truck Day', 'age-3', 'loud-and-soft', 'fire-truck-each', 'how-does-bear-feel'],
   ['🛤️', 'Mend the Track Day', 'age-3', 'string-the-beads', 'mend-the-track', 'sticker-on-teddy'],
+  ['🐠', 'Fishy Friends Day', 'age-3', 'wipe-the-window', 'same-fish', 'octopus-hide'],
+  ['🚀', 'Build a Rocket Day', 'age-3', 'ball-in-the-box', 'build-a-rocket', 'who-is-sleeping'],
 
   ['🚜', 'Digger Day', 'age-4', 'press-the-button', 'digger-scoops', 'what-is-it-for'],
   ['🦊', 'Forest Friends Day', 'age-4', 'who-said-that', 'who-lives-here', 'behind-the-tree'],
@@ -60,6 +62,9 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['🦖', 'Dino Dance Day', 'age-4', 'loud-and-soft', 'dino-dance', 'simon-bear'],
   ['🪜', 'Ladder Day', 'age-4', 'press-the-button', 'ladder-up', 'what-is-it-for'],
   ['🐘', 'Animal Parade Day', 'age-4', 'clap-the-word', 'front-or-back', 'behind-the-tree'],
+  ['🐙', 'Under the Sea Day', 'age-4', 'echo-drums', 'more-fish', 'octopus-hide'],
+  ['⛽', 'Blast Off Day', 'age-4', 'build-a-rocket', 'fuel-the-rocket', 'share-the-grapes'],
+  ['🏗️', 'Crane Day', 'age-4', 'mend-the-track', 'crane-pull', 'help-a-friend'],
 
   ['🦆', 'Duck Pond Day', 'ready-for-k', 'ring-around', 'ducks-in-the-pond', 'first-this-then-that'],
   ['🚪', 'Knock Knock Day', 'ready-for-k', 'digger-scoops', 'number-doors', 'my-turn-your-turn'],

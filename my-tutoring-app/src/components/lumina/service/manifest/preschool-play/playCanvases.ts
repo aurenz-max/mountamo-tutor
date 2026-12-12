@@ -32,6 +32,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "letter-trails": { title: "Letter Trails", subject: "LANGUAGE_ARTS", strand: "Hands and lines", tier: "ready-for-k",
     skill: "Letter formation: the child traces c, o, a, t and d stroke by stroke from the green start dot, in the right order and direction." },
   // Listening and doing
+  "octopus-hide": { title: "Octopus Hides", subject: "LANGUAGE_ARTS", strand: "Listening and doing", tier: "age-3",
+    skill: "Hide an octopus in a chest, on a rock or under it, where the words say. In, on and under, for age 3." },
   "where-is-kitty": { title: "Where Is Kitty?", subject: "LANGUAGE_ARTS", strand: "Listening and doing", tier: "age-3",
     skill: "Put a cat, a teddy bear or a ball in the box, on the bed or under the bed, as the tutor says. First place words for a three-year-old." },
   "simon-bear": { title: "Simon Bear", subject: "LANGUAGE_ARTS", strand: "Listening and doing", tier: "age-4",
@@ -70,6 +72,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "first-sound-basket": { title: "First Sound Basket", subject: "LANGUAGE_ARTS", strand: "Sounds", tier: "ready-for-k",
     skill: "Beginning sounds: the child hears picture names and sorts into a basket the pictures whose names start with the same sound as the key word (sun, sock, seal), leaving out pictures that only go with it in meaning or rhyme with it." },
   // Letters
+  "same-fish": { title: "Same Fish", subject: "MATHEMATICS", strand: "Letters", tier: "age-3",
+    skill: "Take a fish to the one that is just the same in colour, size and stripes or spots. Same and different, for age 3." },
   "same-sign": { title: "Same Sign", subject: "LANGUAGE_ARTS", strand: "Letters", tier: "age-3",
     skill: "Find the sign that is just the same as the dog is carrying: star, ring, cross, then arrows that differ only in the way they point. The step before telling letters apart." },
   "letter-twins": { title: "Letter Twins", subject: "LANGUAGE_ARTS", strand: "Letters", tier: "age-4",
@@ -79,6 +83,10 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "big-and-little-letters": { title: "Big and Little Letters", subject: "LANGUAGE_ARTS", strand: "Letters", tier: "ready-for-k",
     skill: "Bring eggs with little letters to the hens with the same big letter, from S and s to A and a. Big and little letters, ready for kindergarten." },
   // Number
+  "fuel-the-rocket": { title: "Fuel the Rocket", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
+    skill: "Count two, four or five fuel balls into a rocket, also when some are in already. Counting out, for age 4." },
+  "more-fish": { title: "More Fish", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
+    skill: "Feed the tank with more fish when they are big, small, close together or far apart, then the one with fewer. More and fewer, for age 4." },
   "fire-truck-each": { title: "Fire Truck to the Rescue", subject: "MATHEMATICS", strand: "Number", tier: "age-3",
     skill: "Send one fire truck to each campfire, up to three, with one truck left over. One for each, for age 3." },
   "bone-for-each-dog": { title: "A Bone for Each Dog", subject: "MATHEMATICS", strand: "Number", tier: "age-3",
@@ -104,6 +112,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "frogs-under-the-log": { title: "Frogs Under the Log", subject: "MATHEMATICS", strand: "Number", tier: "ready-for-k",
     skill: "Watch some of three, four or five frogs hop under a log and find how many are hiding. Parts of five, ready for kindergarten." },
   // Size, shape and pattern
+  "build-a-rocket": { title: "Build a Rocket", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "age-3",
+    skill: "Finish a rocket with the circle, triangle or rectangle that fits the hole, whatever its colour. Matching shapes, for age 3." },
   "ladder-up": { title: "Ladder Up", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "age-4",
     skill: "Pick the ladder that just reaches the cat in a low, middle or high window. Long and short, for age 4." },
   "dino-dance": { title: "Dino Dance", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "age-4",
@@ -125,6 +135,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "longer-snake": { title: "The Longer Snake", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "ready-for-k",
     skill: "Hang two or three snakes on poles against a wall and put them in order by length. Longer and shorter, ready for kindergarten." },
   // Sorting and the world
+  "crane-pull": { title: "Crane Pull", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-4",
+    skill: "See three loads hang from springs on a crane and find the heaviest or the lightest, even when the boxes look alike. Heavy and light, for age 4." },
   "front-or-back": { title: "Front or Back?", subject: "MATHEMATICS", strand: "Sorting and the world", tier: "age-4",
     skill: "Find the first or the last animal on a train, going right and then left, and in a line walking to a pond. First and last, for age 4." },
   "dino-bedtime": { title: "Dino Bedtime", subject: "MATHEMATICS", strand: "Sorting and the world", tier: "age-3",
