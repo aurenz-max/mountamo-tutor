@@ -510,6 +510,7 @@ async function handlePost(body: Record<string, unknown>) {
           subskillId: params.subskillId,
           evalMode: params.evalMode,
           gradeLevel: params.gradeLevel,
+          subject: params.subject,
         });
         return NextResponse.json(diagnosis);
       }

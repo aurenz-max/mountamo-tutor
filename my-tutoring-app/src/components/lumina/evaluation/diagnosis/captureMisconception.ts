@@ -98,6 +98,7 @@ export async function captureMisconception(
           subskillId,
           evalMode: result.metrics?.evalMode ?? (result.metrics as unknown as { challengeType?: string })?.challengeType,
           gradeLevel: opts.gradeLevel ?? result.lessonContext?.gradeLevel,
+          subject: result.lessonContext?.curriculumSubject,
         },
       }),
     });
@@ -123,6 +124,7 @@ export async function captureMisconception(
       primitive_type: primitiveType,
       scope,
       misconception_text: diagnosis.misconceptionText,
+      ...(diagnosis.misconceptionId ? { misconception_id: diagnosis.misconceptionId } : {}),
       confidence: diagnosis.confidence,
       evidence_tier: diagnosis.evidenceTier,
       source_attempt_id: result.attemptId,

@@ -17,6 +17,8 @@ export interface ActiveMisconception {
   skillId?: string | null;
   subskillId?: string | null;
   misconceptionKey?: string;
+  /** Named misconception from service/misconceptions/registry.ts, when the diagnosis matched one. */
+  misconceptionId?: string | null;
 }
 
 export interface ObjectiveStudentState {

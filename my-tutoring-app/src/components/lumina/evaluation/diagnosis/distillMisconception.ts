@@ -2,6 +2,7 @@ import 'server-only';
 import { Type, Schema } from '@google/genai';
 import { ai } from '../../service/geminiClient';
 import { HYPOTHESIS_CHECKS, verify } from '../../service/typesafe/verify';
+import { knownMisconceptions, type KnownMisconception } from '../../service/misconceptions/registry';
 import {
   type DiagnosisEvidence,
   type MisconceptionResult,
@@ -64,7 +65,26 @@ const misconceptionSchema: Schema = {
   required: ['abstain', 'misconceptionText', 'confidence', 'reason', 'teachingImplication', 'checkNext'],
 };
 
+/** The schema with a `misconceptionId` the model must pick from the registry's ids for this subskill, or 'none'. */
+function schemaWithKnown(known: KnownMisconception[]): Schema {
+  if (!known.length) return misconceptionSchema;
+  return {
+    ...misconceptionSchema,
+    properties: {
+      ...misconceptionSchema.properties,
+      misconceptionId: {
+        type: Type.STRING,
+        enum: [...known.map(k => k.id), 'none'],
+        description:
+          "The id of the known misconception whose wrong action the student's recorded responses show. 'none' when no entry fits or when abstaining.",
+      },
+    },
+    required: [...(misconceptionSchema.required ?? []), 'misconceptionId'],
+  };
+}
+
 interface RawDiagnosis {
+  misconceptionId: string;
   teachingImplication: string;
   checkNext: string;
   abstain: boolean;
@@ -81,6 +101,8 @@ export interface DistillOptions {
   subskillId?: string;
   evalMode?: string;
   gradeLevel?: string;
+  /** Published subject. With gradeLevel and subskillId it selects the registry entries offered to the model. */
+  subject?: string;
 }
 
 /**
@@ -100,7 +122,15 @@ function buildPrompt(
   evidence: DiagnosisEvidence,
   tier: 'judge' | 'structured',
   opts: DistillOptions,
+  known: KnownMisconception[] = [],
 ): string {
+  const knownBlock = known.length
+    ? `
+KNOWN MISCONCEPTIONS FOR THIS SKILL (a reference list, not evidence about this student):
+${known.map(k => `- ${k.id}: ${k.idea} Seen as: ${k.wrongAction}`).join('\n')}
+Set misconceptionId to the id of the entry whose wrong rule this student's recorded responses show. Pick an entry only when the responses show its wrong action; the same topic is not a match. Otherwise set misconceptionId to "none". The list does not make a misconception more likely: abstain exactly as you would without it, and still write misconceptionText from this student's evidence, not from the list.
+`
+    : '';
   const grade = opts.gradeLevel ? ` (grade ${opts.gradeLevel})` : '';
   const priors =
     evidence.priorAttempts && evidence.priorAttempts.length
@@ -145,8 +175,9 @@ Abstaining is the correct, successful outcome for weak evidence. Do NOT manufact
 
 NEVER include the correct answer, the number the student should have produced, or the phrase "more practice" / "needs practice" in misconceptionText.
 
+${knownBlock}
 Also provide teachingImplication and checkNext, grounded only in this evidence, without answer text.
-Return the JSON object: { abstain, misconceptionText, confidence, reason, teachingImplication, checkNext }.`;
+Return the JSON object: { abstain, misconceptionText, confidence, reason, teachingImplication, checkNext${known.length ? ', misconceptionId' : ''} }.`;
 }
 
 /** Pull a JSON object out of a plain-text response (fenced or bare). */
@@ -164,6 +195,7 @@ function parseLooseJson(text: string): Record<string, unknown> {
 function coerce(raw: Record<string, unknown>): RawDiagnosis {
   const conf = String(raw.confidence ?? 'low').toLowerCase();
   return {
+    misconceptionId: String(raw.misconceptionId ?? '').trim(),
     teachingImplication: String(raw.teachingImplication ?? '').trim().slice(0, 600),
     checkNext: String(raw.checkNext ?? '').trim().slice(0, 600),
     abstain: Boolean(raw.abstain),
@@ -193,7 +225,8 @@ export async function distillMisconception(
     };
   }
 
-  const prompt = buildPrompt(evidence, tier, opts);
+  const known = knownMisconceptions({ subject: opts.subject, grade: opts.gradeLevel, subskillId: opts.subskillId });
+  const prompt = buildPrompt(evidence, tier, opts, known);
 
   let raw: RawDiagnosis;
   try {
@@ -202,7 +235,7 @@ export async function distillMisconception(
       contents: [{ parts: [{ text: prompt }] }],
       config: {
         responseMimeType: 'application/json',
-        responseSchema: misconceptionSchema,
+        responseSchema: schemaWithKnown(known),
         maxOutputTokens: 2048,
         temperature: 0.4,
       },
@@ -260,6 +293,8 @@ export async function distillMisconception(
   const diagnosis: MisconceptionResult = {
     abstain: false,
     misconceptionText: raw.misconceptionText,
+    // Only an id the registry offered for this subskill is kept.
+    ...(known.some(k => k.id === raw.misconceptionId) ? { misconceptionId: raw.misconceptionId } : {}),
     teachingImplication: raw.teachingImplication,
     checkNext: raw.checkNext,
     confidence: raw.confidence,

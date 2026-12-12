@@ -78,3 +78,34 @@ describe('distillMisconception + verifier', () => {
     expect(verify).not.toHaveBeenCalled();
   });
 });
+
+describe('distillMisconception + registry', () => {
+  const scope = { score: 40, success: false, gradeLevel: 'Grade 1', subject: 'Mathematics', subskillId: 'NBT001-02-b' };
+  beforeEach(() => verify.mockResolvedValue({ mode: 'off', ran: false, pass: null, checks: [], failed: [], ms: 0 }));
+  const call = () => vi.mocked(ai.models.generateContent).mock.calls[0][0] as unknown as {
+    contents: { parts: { text: string }[] }[]; config: { responseSchema: { properties: Record<string, { enum?: string[] }>; required: string[] } } };
+
+  it('offers the subskill\'s named misconceptions and keeps the one the model picks', async () => {
+    vi.mocked(ai.models.generateContent).mockResolvedValue({ text: JSON.stringify({ ...written, misconceptionId: 'place.digit-face-value' }) } as never);
+    const r = await distillMisconception(evidence, scope);
+    expect(r).toMatchObject({ abstain: false, misconceptionId: 'place.digit-face-value' });
+    expect(call().config.responseSchema.properties.misconceptionId.enum).toEqual(['place.digit-face-value', 'place.tens-ones-reversed', 'none']);
+    expect(call().config.responseSchema.required).toContain('misconceptionId');
+    expect(call().contents[0].parts[0].text).toContain('place.tens-ones-reversed:');
+  });
+
+  it('drops "none" and any id the registry did not offer for this subskill', async () => {
+    for (const misconceptionId of ['none', 'coin.size-is-value', '']) {
+      vi.mocked(ai.models.generateContent).mockResolvedValue({ text: JSON.stringify({ ...written, misconceptionId }) } as never);
+      const r = await distillMisconception(evidence, scope);
+      expect(r.abstain).toBe(false);
+      expect(r).not.toHaveProperty('misconceptionId');
+    }
+  });
+
+  it('a subskill with no entries gets the schema and prompt it had before', async () => {
+    await distillMisconception(evidence, { ...scope, subskillId: 'OPS001-01-a' });
+    expect(call().config.responseSchema.properties).not.toHaveProperty('misconceptionId');
+    expect(call().contents[0].parts[0].text).not.toContain('KNOWN MISCONCEPTIONS');
+  });
+});
