@@ -12,7 +12,8 @@
     "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
     "Everything can be played as often as wanted; Check asks about the one played last.",
     "The rings that go out show the loudness too, for a child who cannot hear it.",
-    "On the last problem all three are the same drum, so only listening helps."
+    "On the last problem all three are the same drum, so only listening helps.",
+    "Preschool play test (12-12): each picture now has its own sound and loud or soft changes only how hard it is played, so the soft drum on the last problem sounds like a drum, not a beep. Every sound carries on a tablet speaker (the soft one about 12 dB under the loud one). The flute picture (🪈, Emoji 15, blank on older tablets and Windows 10) is now a bell."
   ],
   "problems": [
     {
@@ -68,7 +69,7 @@
             "loud": false
           },
           {
-            "pic": "🪈",
+            "pic": "🔔",
             "loud": false
           }
         ],

@@ -18,13 +18,19 @@ function Display({ params, lumina }) {
       if (!audio.current) audio.current = new Ctx();
       const ctx = audio.current, t = ctx.currentTime, loud = !!things[i].loud;
       if (ctx.state === 'suspended') ctx.resume();
-      (loud ? [0, 0.16, 0.32] : [0, 0.28]).forEach((d, k) => {
+      // Each picture has its own sound, and loud or soft changes only how hard it is played, so the same drum played
+      // soft is still a drum. Every sound has an upper part a tablet speaker carries; soft is about 15 dB below loud.
+      const pic = String(things[i].pic || ''), vol = loud ? 0.6 : 0.09;
+      const voice = /🥁/.test(pic) ? [[180, 80, 'sine', 1, 0.3], [360, 160, 'triangle', 0.6, 0.18]]
+        : /🔔|🎐/.test(pic) ? [[1180, 1180, 'sine', 0.8, 0.9], [2360, 2360, 'sine', 0.25, 0.5]]
+        : [[392, 380, 'sawtooth', 0.5, 0.4], [784, 760, 'triangle', 0.4, 0.4]];
+      (loud ? [0, 0.18, 0.36] : [0, 0.3]).forEach(d => voice.forEach(([f0, f1, type, part, len]) => {
         const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = loud ? 'sawtooth' : 'sine'; osc.frequency.setValueAtTime(loud ? 190 + i * 40 : 520 + i * 60 + k * 90, t + d);
-        if (loud) osc.frequency.exponentialRampToValueAtTime(110 + i * 30, t + d + 0.14);
-        gain.gain.setValueAtTime(0.0001, t + d); gain.gain.exponentialRampToValueAtTime(loud ? 0.5 : 0.05, t + d + 0.015); gain.gain.exponentialRampToValueAtTime(0.0001, t + d + (loud ? 0.2 : 0.5));
-        osc.connect(gain); gain.connect(ctx.destination); osc.start(t + d); osc.stop(t + d + 0.55);
-      });
+        osc.type = type; osc.frequency.setValueAtTime(f0, t + d);
+        if (f1 !== f0) osc.frequency.exponentialRampToValueAtTime(f1, t + d + len);
+        gain.gain.setValueAtTime(0.0001, t + d); gain.gain.exponentialRampToValueAtTime(vol * part, t + d + 0.01); gain.gain.exponentialRampToValueAtTime(0.0001, t + d + len);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(t + d); osc.stop(t + d + len + 0.02);
+      }));
     } catch (e) { /* no sound device: the rings still show how loud it was */ }
   };
   const X = i => 340 + (i - 1) * 204, fur = 'url(#lsFur)', ln = { stroke: '#713f12', strokeWidth: 3 };
