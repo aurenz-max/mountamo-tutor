@@ -77,6 +77,8 @@ export function restoreRuntimeTimers(): void {
 
 export const luminaAIContextSeam = () => ({
   useMicLevel: () => 0,
+  // The canvas voice bridge reads this; null is a host with no live lesson, so it passes nothing on.
+  useOptionalLuminaAIContext: () => null,
   useLuminaAIContext: () => ({
     isConnected: true, isListening: true, isAudioPlaying: seam.audio, sessionMode: 'lesson',
     activePrimitiveId: seam.activePrimitiveId, sessionResumeCount: 0, conversation: seam.conversation,

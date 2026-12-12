@@ -1,0 +1,68 @@
+{
+  "id": "copy-kitty",
+  "title": "Copy Kitty",
+  "request": {
+    "topic": "Words: action words",
+    "grade": "preschool (age 4)",
+    "objective": "Name an action word for a move you see, and tell a friend to do it."
+  },
+  "from": "written by Claude Code (no model call) as the demo of the canvas Buddy character and the heard-words ability (useHeard), USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Two ways to answer, one goal: the child says the move (useHeard, fed by the lesson's transcript) or taps its picture card (lumina.say says the word). Puppy does it either way.",
+    "Puppy knows six moves and only three have cards, so a child who says a move with no card still sees Puppy do it, right or wrong.",
+    "Kitty shows the move once by itself and again on every tap; Puppy's reply is a move, never a tick or a cheer.",
+    "Problem 3 shows two moves in a row and needs them in that order: the miss is the same two moves the other way round."
+  ],
+  "problems": [
+    {
+      "params": { "show": ["jump"], "cards": ["sleep", "jump", "wave"], "place": "room" },
+      "ask": "Tell Puppy to do what Kitty does.",
+      "goal": "Puppy's last move is a jump.",
+      "proof": [
+        { "do": "wait", "ms": 1600, "shot": "kitty-shows" },
+        { "do": "hear", "text": "Jump" },
+        { "do": "wait", "ms": 400 }
+      ],
+      "miss": [
+        { "do": "wait", "ms": 1200 },
+        { "do": "click", "target": "#card-sleep" },
+        { "do": "wait", "ms": 400 }
+      ]
+    },
+    {
+      "params": { "show": ["sleep"], "cards": ["dance", "eat", "sleep"], "place": "garden" },
+      "ask": "What is Kitty doing? Tell Puppy to do it.",
+      "goal": "Puppy's last move is sleeping.",
+      "proof": [
+        { "do": "wait", "ms": 1600 },
+        { "do": "click", "target": "#card-sleep" },
+        { "do": "wait", "ms": 400 }
+      ],
+      "miss": [
+        { "do": "wait", "ms": 1200 },
+        { "do": "hear", "text": "eat" },
+        { "do": "wait", "ms": 400 }
+      ]
+    },
+    {
+      "params": { "show": ["spin", "wave"], "cards": ["wave", "jump", "spin"], "place": "room" },
+      "ask": "Kitty does two moves. Tell Puppy both, in order.",
+      "goal": "Puppy's last two moves are spin, then wave.",
+      "proof": [
+        { "do": "wait", "ms": 3600, "shot": "kitty-shows" },
+        { "do": "hear", "text": "spin around" },
+        { "do": "wait", "ms": 900 },
+        { "do": "click", "target": "#card-wave" },
+        { "do": "wait", "ms": 400 }
+      ],
+      "miss": [
+        { "do": "wait", "ms": 1200 },
+        { "do": "click", "target": "#card-wave" },
+        { "do": "wait", "ms": 600 },
+        { "do": "hear", "text": "spin" },
+        { "do": "wait", "ms": 400 }
+      ]
+    }
+  ]
+}

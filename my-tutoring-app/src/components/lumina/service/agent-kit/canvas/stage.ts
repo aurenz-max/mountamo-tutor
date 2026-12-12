@@ -19,7 +19,7 @@ export const STAGE_WIDTH = 720;
 
 /** One thing a child does. `target` and `to` are CSS selectors (or Playwright's text=...). */
 export interface PlayStep {
-  do: 'click' | 'drag' | 'set' | 'press' | 'wait';
+  do: 'click' | 'drag' | 'set' | 'press' | 'wait' | 'voice' | 'hear';
   target?: string;
   /** drag: where it ends, as an element... */
   to?: string;
@@ -30,7 +30,12 @@ export interface PlayStep {
   /** set: a kit control's label and its new value. */
   label?: string; value?: unknown;
   key?: string;
+  /** wait: how long. voice: how long the child keeps making that sound. */
   ms?: number;
+  /** voice: how loud the child is, 0-1 (the host's scale, `canvasVoice.ts`): about 0.25 is a soft voice, 0.8 a shout. */
+  level?: number;
+  /** hear: what the child says, as the host passes it on once the child stops talking. */
+  text?: string;
   /** Screenshot the stage after this step, under this name, so a reviewer sees the screens between rest and the end. */
   shot?: string;
 }
@@ -74,7 +79,7 @@ export function restIssues(rest: Snapshot): string[] {
   return e;
 }
 
-const describe = (s: PlayStep) => `${s.do}${s.target ? ` ${s.target}` : ''}${s.label ? ` "${s.label}"` : ''}`;
+const describe = (s: PlayStep) => `${s.do}${s.target ? ` ${s.target}` : ''}${s.label ? ` "${s.label}"` : ''}${s.text ? ` "${s.text}"` : ''}${s.level != null ? ` ${s.level}` : ''}`;
 
 export class CanvasStage {
   private browser: Promise<Browser | null> | null = null;
@@ -147,6 +152,24 @@ export class CanvasStage {
     };
     if (step.do === 'wait') { await page.waitForTimeout(Math.min(MAX_WAIT_MS, Math.max(0, Number(step.ms) || 300))); return; }
     if (step.do === 'press') { await page.keyboard.press(String(step.key ?? 'Enter')); return; }
+    // The child's voice arrives the way the host sends it (`CanvasFrame` voice): loudness about every 60 ms while the
+    // child makes a sound, then silence; and what was heard, once they stop.
+    if (step.do === 'voice') {
+      const level = Math.max(0, Math.min(1, Number(step.level) || 0)), ms = Math.min(MAX_WAIT_MS, Math.max(60, Number(step.ms) || 1000));
+      await page.evaluate(([v, total]) => new Promise<void>(done => {
+        const post = (x: number) => window.postMessage({ source: 'lumina-host', kind: 'voice', data: x }, '*');
+        const start = performance.now();
+        const timer = setInterval(() => {
+          if (performance.now() - start >= total) { clearInterval(timer); post(0); done(); } else post(v);
+        }, 60);
+        post(v);
+      }), [level, ms] as [number, number]);
+      return;
+    }
+    if (step.do === 'hear') {
+      await page.evaluate(text => { window.postMessage({ source: 'lumina-host', kind: 'heard', data: { text, done: true } }, '*'); }, String(step.text ?? ''));
+      return;
+    }
     if (step.do === 'set') {
       const moved = await page.evaluate(([label, value]) => {
         const c = (window as unknown as { __lumina: { controls: Record<string, { set: (v: unknown) => void }> } }).__lumina.controls[label as string];

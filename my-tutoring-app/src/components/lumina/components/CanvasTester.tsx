@@ -20,6 +20,7 @@ import type { CanvasData, PlayRecord } from '../service/agent-kit/canvas/canvasA
 import type { PlayStep } from '../service/agent-kit/canvas/stage';
 import type { KitEvent } from '../service/agent-kit/trace';
 import { EventLine, RunProgress, readKitStream } from './KitRunProgress';
+import { pretendVoice } from '../service/agent-kit/canvas/canvasVoice';
 
 const GRADES = ['K', '1', '2', '3', '4', '5', '6', '7', '8'];
 const PRESETS: Array<{ label: string; grade: string; topic: string; objective: string }> = [
@@ -239,6 +240,35 @@ const ProblemStrip: React.FC<{ run: SavedRun }> = ({ run }) => {
   );
 };
 
+/**
+ * A stand-in for a child at a mic (offline play of a canvas that listens, `canvasVoice.ts`): hold a button for a soft
+ * voice or a loud one, or type what the child says. The canvas only receives it while it shows that it is listening.
+ */
+const VoiceStandIn: React.FC = () => {
+  const [held, setHeld] = useState<number | null>(null);
+  const [said, setSaid] = useState('');
+  useEffect(() => {
+    if (held === null) return;
+    pretendVoice.level(held);
+    const timer = setInterval(() => pretendVoice.level(held), 60);
+    return () => { clearInterval(timer); pretendVoice.level(0); };
+  }, [held]);
+  const hold = (level: number) => ({
+    onPointerDown: () => setHeld(level), onPointerUp: () => setHeld(null), onPointerLeave: () => setHeld(null), onPointerCancel: () => setHeld(null),
+  });
+  const send = () => { if (said.trim()) pretendVoice.heard({ text: said, done: true }); setSaid(''); };
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300" data-canvas-voice-standin="">
+      <span className="text-slate-400">Stand-in voice (for a canvas that listens):</span>
+      <button type="button" {...hold(0.3)} className={`rounded-lg border px-3 py-1 ${held === 0.3 ? 'border-cyan-300 bg-cyan-600/40' : 'border-slate-600'}`}>Hold: soft voice</button>
+      <button type="button" {...hold(0.85)} className={`rounded-lg border px-3 py-1 ${held === 0.85 ? 'border-cyan-300 bg-cyan-600/40' : 'border-slate-600'}`}>Hold: loud voice</button>
+      <input value={said} onChange={e => setSaid(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') send(); }} placeholder="The child says..."
+        className="w-40 rounded-lg border border-slate-600 bg-slate-900 px-2 py-1 text-slate-100" />
+      <button type="button" onClick={send} className="rounded-lg border border-slate-600 px-3 py-1">Say it</button>
+    </div>
+  );
+};
+
 /** The canvas as a lesson hosts it: the registered `agent-canvas` primitive on the teaching workspace, and the record it submits. */
 const LessonHost: React.FC<{ data: Loaded }> = ({ data }) => {
   const evaluationContext = useEvaluationContext();
@@ -280,6 +310,7 @@ const LessonHost: React.FC<{ data: Loaded }> = ({ data }) => {
           <Component data={{ ...lesson, instanceId, exhibitId: evaluationContext?.exhibitId, onEvaluationSubmit: setRecord }} />
         </TesterWorkspace>
       </div>
+      {tutorMode === 'offline' && <VoiceStandIn />}
       <p className="border-t border-slate-700 pt-3 text-xs text-slate-400" data-canvas-record="">
         {record
           ? <>Evaluation submitted: <span className="text-slate-200">{record.success ? 'passed' : 'not passed'}, score {record.score}</span>, {metrics?.attemptsCount ?? '?'} check(s), {metrics?.firstTryCount ?? '?'} of {metrics?.totalChallenges ?? '?'} right on the first check.</>
