@@ -2,7 +2,7 @@
   "id": "number-roads",
   "title": "Number Roads",
   "request": {
-    "topic": "Hands and lines: how the numbers one to five are written",
+    "topic": "Hands and lines: how the numbers two to five are written",
     "grade": "preschool (age 4 to 5, ready for kindergarten)",
     "objective": "Drive along each number from its start, the way it is written."
   },
@@ -12,69 +12,10 @@
     "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
     "The car only goes forward along the road, and only near the finger, so a number can only be made from its start and in its direction.",
     "Four and five have a second road. The car moves to its start by itself.",
-    "The last number has no road, only a thin line."
+    "The last number has no road, only a thin line.",
+    "There is no one: it is a single straight pull, which half of the random plays finished."
   ],
   "problems": [
-    {
-      "params": {
-        "digit": 1,
-        "guide": "road"
-      },
-      "ask": "Drive down the number one.",
-      "goal": "The car has driven the whole one.",
-      "proof": [
-        {
-          "do": "drag",
-          "target": "#car",
-          "to": "#way-1-1"
-        },
-        {
-          "do": "drag",
-          "target": "#car",
-          "to": "#way-1-2"
-        },
-        {
-          "do": "drag",
-          "target": "#car",
-          "to": "#way-1-3"
-        },
-        {
-          "do": "drag",
-          "target": "#car",
-          "to": "#way-1-4"
-        },
-        {
-          "do": "drag",
-          "target": "#car",
-          "to": "#way-1-5"
-        },
-        {
-          "do": "drag",
-          "target": "#car",
-          "to": "#way-1-6"
-        },
-        {
-          "do": "wait",
-          "ms": 300
-        }
-      ],
-      "miss": [
-        {
-          "do": "drag",
-          "target": "#car",
-          "to": "#way-1-6"
-        },
-        {
-          "do": "drag",
-          "target": "#car",
-          "to": "#way-1-5"
-        },
-        {
-          "do": "wait",
-          "ms": 300
-        }
-      ]
-    },
     {
       "params": {
         "digit": 3,
@@ -595,6 +536,6 @@
       "build"
     ],
     "mechanism": "a numeral is written from its start in one direction",
-    "summary": "Drive a little car along the numbers 1, 3, 2, 4 and 5, each from its start the way it is written, the last with only a thin line. Writing numbers, ready for kindergarten."
+    "summary": "Drive a little car along the numbers 3, 2, 4 and 5, each from its start the way it is written, the last with only a thin line. Writing numbers, ready for kindergarten."
   }
 }
