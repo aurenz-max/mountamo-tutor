@@ -15,7 +15,8 @@
     "The car is drawn from above and turns with the road; when the finger is off the road the car bobs in place (the same for any drag), a physical reply, not a verdict.",
     "A dashed ring round the car on the first screen shows where to put the finger; it goes as soon as the car moves.",
     "Nothing changes when the car reaches the house: the lesson's Check gives the verdict.",
-    "The road is points sampled in code (line, quadratic bend, zigzag polyline, 300 degree circle round a pond); invisible #mark-n points on the road are for plays only."
+    "The road is points sampled in code (line, quadratic bend, zigzag polyline, 300 degree circle round a pond); invisible #mark-n points on the road are for plays only.",
+    "Preschool play test (12-12): the car counted as home only within 6 units of the road's end, so a finger lifted a little early left it short of the house with no sign why. Within 24 units of the end the car now rolls the rest of the way in."
   ],
   "problems": [
     {
