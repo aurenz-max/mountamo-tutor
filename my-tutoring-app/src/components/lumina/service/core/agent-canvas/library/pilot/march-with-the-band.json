@@ -1,0 +1,579 @@
+{
+ "id": "march-with-the-band",
+ "title": "March with the Band",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "order"
+  ],
+  "mechanism": "a steady beat keeps an even pace",
+  "summary": "Tap a drum along with a marching band at a slow and a quick pace, then keep the beat going alone after the band rests. Keeping a steady beat for a four-year-old."
+ },
+ "request": {
+  "topic": "Music: keeping a steady beat",
+  "grade": "preschool (age 4)",
+  "objective": "Keep a steady beat with the band, and keep it going when the band stops."
+ },
+ "source": "function Display({ params, lumina }) {\n  // March with the band (preschool, age 4): keep a steady beat. Three friends march in a band. Tapping the band leader\n  // starts them: the big drum plays a steady beat and the friends step to it. The child taps their own drum along with\n  // it. Taps that come at the band's pace, one after another, keep the beat; tapping as fast as you can, or speeding up,\n  // does not. On the later problems the band plays a few beats and then rests, and the child keeps the beat going alone.\n  // The kit's useBeat, playDrum and steadyTaps; the friends are the kit's Buddy.\n  // params.bpm: the band's pace. params.beats: 0 plays until Check, or how many beats before the band rests.\n  // params.need: steady taps in a row. params.street: 'town' | 'park'. params.band: three Buddy kinds, leader first.\n  // A band that rests has a bench beside it, so the child can see the band will stop.\n  const W = 680, H = 450;\n  const bpm = Number(params.bpm) || 60, beats = Number(params.beats) || 0, need = Number(params.need) || 4;\n  const park = params.street === 'park';\n  const [on, setOn] = useState(false);\n  const [heard, setHeard] = useState(0);\n  const [taps, setTaps] = useState([]);\n  const beat = useBeat(bpm, on, { sound: 'big', beats });\n  const playing = on && (!beats || beat.count < beats);\n\n  useEffect(() => {\n    if (!beats || !on || beat.count < beats) return;\n    const t = setTimeout(() => setOn(false), beat.period);\n    return () => clearTimeout(t);\n  }, [beat.count, on]);\n\n  useEffect(() => {\n    lumina.goal(heard > 0 && steadyTaps(taps, beat.period) >= need);\n    lumina.scene({ band: playing ? 'marching and drumming' : heard ? 'resting' : 'waiting to start', timesTheBandPlayed: heard,\n      bandFriends: kinds.join(', '), benchWhereTheBandRests: beats > 0, tapsOnTheChildsDrum: taps.length, bandPace: bpm <= 70 ? 'slow' : bpm >= 95 ? 'quick' : 'walking pace' });\n  }, [taps, playing, heard]);\n\n  const start = () => { if (on) return; setHeard(h => h + 1); setOn(true); };\n  const tap = () => { playDrum('little'); setTaps(t => [...t.slice(-11), performance.now()]); };\n\n  const kinds = Array.isArray(params.band) && params.band.length === 3 ? params.band : ['bear', 'cat', 'frog'];\n  return (\n    <Panel title=\"The Parade\" caption=\"Tap the leader to start the band. Tap your drum.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'manipulation', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"mbSky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#93c5fd\" /><stop offset=\"1\" stopColor=\"#e0f2fe\" /></linearGradient>\n          <style>{'.mbHit{animation:mbHit .18s ease-out}@keyframes mbHit{0%{transform:scale(.92)}100%{transform:scale(1)}}.mbHit{transform-box:fill-box;transform-origin:50% 50%}'}</style>\n        </defs>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect width={W} height={H} rx=\"14\" fill=\"url(#mbSky)\" />\n        {park ? <g>\n          {[60, 190, 560].map(x => <g key={x}><rect x={x - 7} y=\"150\" width=\"14\" height=\"70\" fill=\"#92400e\" /><circle cx={x} cy=\"140\" r=\"40\" fill=\"#4d9a3a\" /><circle cx={x + 18} cy=\"124\" r=\"26\" fill=\"#63b04f\" /></g>)}\n        </g> : <g>\n          {[[20, 90, '#fca5a5'], [130, 60, '#fde68a'], [470, 80, '#a5b4fc'], [580, 50, '#fdba74']].map(([x, y, c]) => <g key={x}><rect x={x} y={y} width=\"96\" height={230 - y} fill={c} stroke=\"#475569\" strokeWidth=\"2\" />\n            {[0, 1].map(r => [0, 1].map(k => <rect key={r + '-' + k} x={x + 16 + k * 40} y={y + 18 + r * 46} width=\"24\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#475569\" strokeWidth=\"2\" />))}</g>)}\n          {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M ${i * 80} 30 l 40 22 l 40 -22`} fill=\"none\" stroke=\"#f472b6\" strokeWidth=\"2\" />)}\n          {Array.from({ length: 9 }, (_, i) => <path key={'f' + i} d={`M ${20 + i * 80} 41 l 10 18 l 10 -16 Z`} fill={['#f472b6', '#fbbf24', '#34d399'][i % 3]} />)}\n        </g>}\n        <rect x=\"0\" y=\"230\" width={W} height=\"220\" fill={park ? '#86b95a' : '#cbd5e1'} />\n        <rect x=\"0\" y=\"230\" width={W} height=\"10\" fill={park ? '#6a9a42' : '#94a3b8'} />\n\n        {beats > 0 && <g transform=\"translate(452 192)\">\n          <rect x=\"-4\" y=\"22\" width=\"8\" height=\"34\" fill=\"#78350f\" /><rect x=\"112\" y=\"22\" width=\"8\" height=\"34\" fill=\"#78350f\" />\n          <rect x=\"-12\" y=\"10\" width=\"140\" height=\"14\" rx=\"4\" fill=\"#b45309\" stroke=\"#78350f\" strokeWidth=\"2.5\" /><rect x=\"-12\" y=\"-16\" width=\"140\" height=\"12\" rx=\"4\" fill=\"#b45309\" stroke=\"#78350f\" strokeWidth=\"2.5\" />\n        </g>}\n        {/* the band: the leader with the big drum, then two friends */}\n        <g id=\"band\" onClick={start} style={{ cursor: 'pointer' }}>\n          <rect x=\"40\" y=\"96\" width=\"400\" height=\"210\" fill=\"transparent\" />\n          {kinds.map((k, i) => {\n            const x = 120 + i * 130;\n            return <g key={k}>\n              <Buddy kind={k} x={x} y={300} size={0.72} mood={playing ? 'happy' : 'calm'} act={playing ? (i % 2 ? 'jump' : 'nod') : null} actKey={playing ? beat.count : 0} />\n              {i === 0 && <g transform={`translate(${x + 4} 258)`}><g key={playing ? beat.count : 'still'} className={playing ? 'mbHit' : ''}>\n                <ellipse cx=\"0\" cy=\"0\" rx=\"34\" ry=\"10\" fill=\"#fef3c7\" stroke=\"#7c2d12\" strokeWidth=\"3\" /><path d=\"M -34 0 V 34 Q 0 46 34 34 V 0\" fill=\"#dc2626\" stroke=\"#7c2d12\" strokeWidth=\"3\" />\n                <path d=\"M -34 8 L -12 34 L 12 8 L 34 34\" fill=\"none\" stroke=\"#fde68a\" strokeWidth=\"3\" /></g></g>}\n              {i === 1 && <text x={x + 30} y=\"250\" fontSize=\"34\">🎺</text>}\n              {i === 2 && <text x={x + 26} y=\"250\" fontSize=\"34\">🪇</text>}\n            </g>;\n          })}\n          {!heard && <g transform=\"translate(120 84)\"><circle r=\"24\" fill=\"#fde68a\" stroke=\"#92400e\" strokeWidth=\"3\" /><path d=\"M -6 -11 L 12 0 L -6 11 Z\" fill=\"#92400e\" /></g>}\n        </g>\n\n        {/* the child's drum */}\n        <g id=\"my-drum\" onClick={tap} style={{ cursor: 'pointer' }} transform=\"translate(560 350)\">\n          <circle r=\"86\" fill=\"transparent\" />\n          <g key={taps.length} className={taps.length ? 'mbHit' : ''}>\n            <ellipse cx=\"0\" cy=\"40\" rx=\"78\" ry=\"14\" fill=\"#000\" opacity=\"0.2\" />\n            <path d=\"M -70 -30 V 30 Q 0 54 70 30 V -30\" fill=\"#2563eb\" stroke=\"#1e3a8a\" strokeWidth=\"4\" />\n            <path d=\"M -70 -20 L -35 30 L 0 -20 L 35 30 L 70 -20\" fill=\"none\" stroke=\"#fde68a\" strokeWidth=\"4\" />\n            <ellipse cx=\"0\" cy=\"-30\" rx=\"70\" ry=\"20\" fill=\"#fef9c3\" stroke=\"#1e3a8a\" strokeWidth=\"4\" />\n          </g>\n          <path d=\"M 64 -90 L 20 -42\" stroke=\"#92400e\" strokeWidth=\"8\" strokeLinecap=\"round\" /><circle cx=\"18\" cy=\"-40\" r=\"9\" fill=\"#fde68a\" stroke=\"#92400e\" strokeWidth=\"3\" />\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "bpm": 60,
+    "beats": 0,
+    "need": 4,
+    "street": "town",
+    "band": [
+     "bear",
+     "cat",
+     "frog"
+    ]
+   },
+   "ask": "Tap your drum with the band's beat.",
+   "goal": "Four taps in a row at the band's slow pace.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#band"
+    },
+    {
+     "do": "wait",
+     "ms": 700,
+     "shot": "band-playing"
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 830
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 830
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 830
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 830
+    },
+    {
+     "do": "click",
+     "target": "#my-drum",
+     "shot": "taps-done"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#band"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 60
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 60
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 60
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 60
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 60
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 60
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    }
+   ],
+   "scene": {
+    "band": "waiting to start",
+    "timesTheBandPlayed": 0,
+    "bandFriends": "bear, cat, frog",
+    "benchWhereTheBandRests": false,
+    "tapsOnTheChildsDrum": 0,
+    "bandPace": "slow"
+   },
+   "proofScene": {
+    "band": "marching and drumming",
+    "timesTheBandPlayed": 1,
+    "bandFriends": "bear, cat, frog",
+    "benchWhereTheBandRests": false,
+    "tapsOnTheChildsDrum": 5,
+    "bandPace": "slow"
+   },
+   "missScene": {
+    "band": "marching and drumming",
+    "timesTheBandPlayed": 1,
+    "bandFriends": "bear, cat, frog",
+    "benchWhereTheBandRests": false,
+    "tapsOnTheChildsDrum": 7,
+    "bandPace": "slow"
+   }
+  },
+  {
+   "params": {
+    "bpm": 100,
+    "beats": 0,
+    "need": 4,
+    "street": "park",
+    "band": [
+     "dog",
+     "bunny",
+     "lion"
+    ]
+   },
+   "ask": "The band is quick now. Keep their beat.",
+   "goal": "Four taps in a row at the band's quick pace.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#band"
+    },
+    {
+     "do": "wait",
+     "ms": 500,
+     "shot": "band-playing"
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 430
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 430
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 430
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 430
+    },
+    {
+     "do": "click",
+     "target": "#my-drum",
+     "shot": "taps-done"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#band"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 830
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 830
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 830
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 830
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    }
+   ],
+   "scene": {
+    "band": "waiting to start",
+    "timesTheBandPlayed": 0,
+    "bandFriends": "dog, bunny, lion",
+    "benchWhereTheBandRests": false,
+    "tapsOnTheChildsDrum": 0,
+    "bandPace": "quick"
+   },
+   "proofScene": {
+    "band": "marching and drumming",
+    "timesTheBandPlayed": 1,
+    "bandFriends": "dog, bunny, lion",
+    "benchWhereTheBandRests": false,
+    "tapsOnTheChildsDrum": 5,
+    "bandPace": "quick"
+   },
+   "missScene": {
+    "band": "marching and drumming",
+    "timesTheBandPlayed": 1,
+    "bandFriends": "dog, bunny, lion",
+    "benchWhereTheBandRests": false,
+    "tapsOnTheChildsDrum": 5,
+    "bandPace": "quick"
+   }
+  },
+  {
+   "params": {
+    "bpm": 75,
+    "beats": 4,
+    "need": 4,
+    "street": "town",
+    "band": [
+     "bear",
+     "cat",
+     "frog"
+    ]
+   },
+   "ask": "Listen, then keep the beat when the band stops.",
+   "goal": "After the band rests, four taps in a row at its pace.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#band"
+    },
+    {
+     "do": "wait",
+     "ms": 3600,
+     "shot": "band-playing"
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 630
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 630
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 630
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 630
+    },
+    {
+     "do": "click",
+     "target": "#my-drum",
+     "shot": "taps-done"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#band"
+    },
+    {
+     "do": "wait",
+     "ms": 3600
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 630
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 160
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 30
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    }
+   ],
+   "scene": {
+    "band": "waiting to start",
+    "timesTheBandPlayed": 0,
+    "bandFriends": "bear, cat, frog",
+    "benchWhereTheBandRests": true,
+    "tapsOnTheChildsDrum": 0,
+    "bandPace": "walking pace"
+   },
+   "proofScene": {
+    "band": "resting",
+    "timesTheBandPlayed": 1,
+    "bandFriends": "bear, cat, frog",
+    "benchWhereTheBandRests": true,
+    "tapsOnTheChildsDrum": 5,
+    "bandPace": "walking pace"
+   },
+   "missScene": {
+    "band": "resting",
+    "timesTheBandPlayed": 1,
+    "bandFriends": "bear, cat, frog",
+    "benchWhereTheBandRests": true,
+    "tapsOnTheChildsDrum": 5,
+    "bandPace": "walking pace"
+   }
+  },
+  {
+   "params": {
+    "bpm": 95,
+    "beats": 4,
+    "need": 5,
+    "street": "park",
+    "band": [
+     "lion",
+     "dog",
+     "bunny"
+    ]
+   },
+   "ask": "Keep the band's beat going all by yourself.",
+   "goal": "After the band rests, five taps in a row at its quicker pace.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#band"
+    },
+    {
+     "do": "wait",
+     "ms": 2900,
+     "shot": "band-playing"
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 462
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 462
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 462
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 462
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 462
+    },
+    {
+     "do": "click",
+     "target": "#my-drum",
+     "shot": "taps-done"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#band"
+    },
+    {
+     "do": "wait",
+     "ms": 2900
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 462
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 462
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 930
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    },
+    {
+     "do": "wait",
+     "ms": 462
+    },
+    {
+     "do": "click",
+     "target": "#my-drum"
+    }
+   ],
+   "scene": {
+    "band": "waiting to start",
+    "timesTheBandPlayed": 0,
+    "bandFriends": "lion, dog, bunny",
+    "benchWhereTheBandRests": true,
+    "tapsOnTheChildsDrum": 0,
+    "bandPace": "quick"
+   },
+   "proofScene": {
+    "band": "resting",
+    "timesTheBandPlayed": 1,
+    "bandFriends": "lion, dog, bunny",
+    "benchWhereTheBandRests": true,
+    "tapsOnTheChildsDrum": 6,
+    "bandPace": "quick"
+   },
+   "missScene": {
+    "band": "resting",
+    "timesTheBandPlayed": 1,
+    "bandFriends": "lion, dog, bunny",
+    "benchWhereTheBandRests": true,
+    "tapsOnTheChildsDrum": 5,
+    "bandPace": "quick"
+   }
+  }
+ ]
+}

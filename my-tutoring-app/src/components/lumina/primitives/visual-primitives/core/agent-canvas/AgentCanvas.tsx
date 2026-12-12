@@ -30,6 +30,8 @@ import { agentCanvasBoss, agentCanvasLevers } from './agentCanvas.boss';
 import { useAuthoredLevers } from '../../../../service/agent-kit/useAuthoredLevers';
 import { CanvasPilotVote } from './CanvasPilotVote';
 import { namedEvidence, reportNamedEvidence } from './namedMisconception';
+import { mergeVoice, pretendVoice, voiceFeed } from '../../../../service/agent-kit/canvas/canvasVoice';
+import { LessonVoiceBridge } from './LessonVoiceBridge';
 
 // ============================================================================
 // Data contract
@@ -77,6 +79,9 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
   const { title, description, challenges = [], page, challengeType, gradeBand, instanceId, skillId, subskillId, objectiveId,
     exhibitId, onEvaluationSubmit, canvasId } = data;
   const workspace = useRef<TeachingWorkspace | null>(null);
+  // The child's voice for a canvas that listens: the live lesson's (through the bridge) and the tester's stand-in.
+  const lessonVoice = useMemo(voiceFeed, []);
+  const voice = useMemo(() => mergeVoice(lessonVoice.source, pretendVoice.source), [lessonVoice]);
   const stableInstanceId = useRef(instanceId || `agent-canvas-${Date.now()}`);
   const resolvedInstanceId = instanceId || stableInstanceId.current;
 
@@ -219,13 +224,14 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
           <LuminaPrompt accent="cyan"><div className="text-base" data-canvas-prompt="">{current.ask}</div></LuminaPrompt>
         )}
 
+        <LessonVoiceBridge feed={lessonVoice} />
         <PipDock />
         <PipWorkspace className="space-y-3">
           {current && !allChallengesComplete && (
             <>
               <CanvasFrame key={swapPage ? 'one-page' : current.id} html={html} title={current.title} run={run} locked={locked}
                 swap={swapPage && baked.current ? { id: current.id, params: current.params ?? {}, bakedId: baked.current.id } : undefined}
-                onGoal={setGoal} onScene={setScene} onAct={onAct}
+                onGoal={setGoal} onScene={setScene} onAct={onAct} voice={voice}
                 onSay={word => { if (!locked) progress.requestHear?.(canvasHearRequest(word)); }}
                 onWrongTry={what => { if (!locked && !wrongTries.current.has(current.id)) wrongTries.current.set(current.id, `the first choice on the canvas was wrong: ${what}`); }} onError={setPageError} />
               {pageError && <p className="text-sm text-rose-300">The canvas reported an error. Press Start over.</p>}

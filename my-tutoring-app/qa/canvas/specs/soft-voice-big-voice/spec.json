@@ -1,0 +1,127 @@
+{
+  "id": "soft-voice-big-voice",
+  "title": "Soft Voice, Big Voice",
+  "request": {
+    "topic": "Speaking: a soft voice and a loud voice",
+    "grade": "preschool (age 3)",
+    "objective": "Use a soft voice or a loud voice when it is needed."
+  },
+  "from": "written by Claude Code (no model call) as the demo of the canvas voice ability (useVoice), USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Worked by the child's voice alone: the kit's useVoice, fed by the lesson's mic (canvasVoice.ts). Offline, the tester's stand-in buttons play it.",
+    "The voice has to last: the bunny needs about a second and a half of soft voice, the lion more than half a second of a loud one, so one bump of the mic does nothing.",
+    "Rings at the child's spot grow with their voice, so a child sees they are heard. They look the same for a right and a wrong voice.",
+    "The last problem needs both at once: soft enough for the bunny and never loud, since a shout wakes the lion and sends the bunny back down."
+  ],
+  "problems": [
+    {
+      "params": {
+        "who": "bunny",
+        "sky": "day"
+      },
+      "ask": "Use a soft voice to call Bunny out.",
+      "goal": "A soft voice went on long enough that the bunny came out of its hole.",
+      "proof": [
+        {
+          "do": "voice",
+          "level": 0.3,
+          "ms": 2200,
+          "shot": "soft"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ],
+      "miss": [
+        {
+          "do": "voice",
+          "level": 0.85,
+          "ms": 2200
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ]
+    },
+    {
+      "params": {
+        "who": "lion",
+        "sky": "day"
+      },
+      "ask": "Use a big loud voice to wake Lion.",
+      "goal": "A loud voice went on long enough that the lion woke.",
+      "proof": [
+        {
+          "do": "voice",
+          "level": 0.85,
+          "ms": 1200
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "voice",
+          "level": 0.3,
+          "ms": 2200
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "who": "both",
+        "sky": "evening"
+      },
+      "ask": "Call Bunny softly. Let Lion sleep.",
+      "goal": "The bunny came out to a soft voice and the lion is still asleep.",
+      "proof": [
+        {
+          "do": "voice",
+          "level": 0.28,
+          "ms": 2400,
+          "shot": "soft"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ],
+      "miss": [
+        {
+          "do": "voice",
+          "level": 0.85,
+          "ms": 1200
+        },
+        {
+          "do": "voice",
+          "level": 0.3,
+          "ms": 2400
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a soft or loud voice is heard differently",
+    "summary": "Use a soft voice to call a shy bunny out and a big loud voice to wake a sleeping lion, then call softly without waking the lion. Choosing voice volume for a three-year-old."
+  }
+}

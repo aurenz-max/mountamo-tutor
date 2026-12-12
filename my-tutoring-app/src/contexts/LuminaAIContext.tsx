@@ -1369,6 +1369,9 @@ export const LuminaAIProvider: React.FC<{
   );
 };
 
+/** The context, or null outside a LuminaAIProvider: for a surface that also runs where no lesson is live (a canvas in the tester). */
+export const useOptionalLuminaAIContext = () => useContext(LuminaAIContext);
+
 export const useLuminaAIContext = () => {
   const context = useContext(LuminaAIContext);
   if (!context) {
