@@ -1,0 +1,173 @@
+{
+  "id": "what-could-help",
+  "title": "What Could Help?",
+  "request": {
+    "topic": "Stories: a problem and what solves it",
+    "grade": "preschool (age 4)",
+    "objective": "Tell what would solve a problem in a story."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "Each thing does what it would really do: a ladder can be climbed, a ball just lies there.",
+    "It climbs from a problem where the thing is seen at work, to dark and rain where the child thinks about what light and cover do."
+  ],
+  "problems": [
+    {
+      "params": {
+        "problem": "tree",
+        "friend": "cat",
+        "things": [
+          "⚽|ball",
+          "ladder",
+          "🥄|spoon"
+        ],
+        "helps": 1
+      },
+      "ask": "Kitty is stuck up in the tree! What could help Kitty down?",
+      "goal": "The ladder is at the tree and Kitty is down on the grass.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    },
+    {
+      "params": {
+        "problem": "river",
+        "friend": "dog",
+        "things": [
+          "⛵|boat",
+          "🎩|hat",
+          "🍌|banana"
+        ],
+        "helps": 0
+      },
+      "ask": "Doggy wants to get across the water. What could help?",
+      "goal": "The boat is at the river and Doggy is on the other side.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    },
+    {
+      "params": {
+        "problem": "dark",
+        "friend": "bunny",
+        "things": [
+          "🧦|socks",
+          "🔦|torch",
+          "🎈|balloon"
+        ],
+        "helps": 1
+      },
+      "ask": "It's so dark! What could help Bunny see?",
+      "goal": "The torch is with Bunny and the room has light.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    },
+    {
+      "params": {
+        "problem": "rain",
+        "friend": "bear",
+        "things": [
+          "☂️|umbrella",
+          "👓|glasses",
+          "🥕|carrot"
+        ],
+        "helps": 0
+      },
+      "ask": "It's raining on Bear! What could keep Bear dry?",
+      "goal": "The umbrella is over Bear.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a problem in a story needs a thing that does the right job",
+    "summary": "Help a cat down from a tree, a dog over a river and a bear out of the rain. Problems and solutions, for age 4."
+  }
+}

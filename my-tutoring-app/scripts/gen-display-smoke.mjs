@@ -3,6 +3,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
+import { TEST_BROWSER_ARGS } from '../src/components/lumina/service/agent-kit/testBrowser.mjs';
 
 const outDir = process.argv.find(a => a.startsWith('--out='))?.split('=')[1];
 const root = process.cwd();
@@ -56,7 +57,7 @@ try {
   // The production path: the page inside a sandboxed iframe (opaque origin, no network), talking by postMessage.
   {
     const { chromium } = await import('playwright-core');
-    const browser = await chromium.launch({ args: ['--disable-audio-output', '--disable-audio-input', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'], executablePath: 'C:/Users/xbox3/AppData/Local/ms-playwright/chromium-1169/chrome-win/chrome.exe', headless: true });
+    const browser = await chromium.launch({ args: TEST_BROWSER_ARGS, executablePath: 'C:/Users/xbox3/AppData/Local/ms-playwright/chromium-1169/chrome-win/chrome.exe', headless: true });
     const page = await browser.newPage();
     const sneaky = displayDocument(compileDisplay(`function Display({ params, lumina }) {
       const [r, setR] = useState('pending');
