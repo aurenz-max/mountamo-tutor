@@ -1,0 +1,298 @@
+{
+  "id": "robot-label",
+  "title": "Robot Label",
+  "rule": "A zero keeps an empty place: 2 hundreds, no tens and 5 ones is written 205, not 25.",
+  "request": {
+    "topic": "A zero holds a place in a three-digit number",
+    "grade": "grade 3",
+    "objective": "Write the three-digit number that a set of hundreds, tens and ones makes, with a zero for a place that has none (NBT003-02-b, NBT003-02-c)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A misconception canvas for place.zero-place-dropped.",
+    "The rule is carried by the label: it has no slots and no place names, so a child who leaves the zero out sees a label that looks finished. All ten digits are always in the tray, so the 0 is there and not pointed at.",
+    "The wrong build that names the idea is the order's digits with the zero missing (25 for 2 slabs and 5 cubes). A zero in the wrong place reads 250, a number joined as it is said reads 2005, and a miscount changes a digit, so none of them reads 25. The key says 1 slab = 100, because a child who takes a slab for a ten would also write 25.",
+    "Problems 2 to 4 have the robot: Pack makes it pack exactly what the label says, so 34 comes out as 3 sticks and 4 cubes beside an order of 3 slabs and 4 cubes. Problem 3 gives two orders that the idea labels the same.",
+    "Problems 1 and 5 have no robot and no packing bay: nothing on screen answers back.",
+    "The program computes the misrules from the order: zero left out, zero in the wrong place, numbers joined as said.",
+    "The Pack test is not part of the goal: Check judges the labels."
+  ],
+  "problems": [
+    {
+      "params": {
+        "orders": "2,0,5",
+        "robot": false
+      },
+      "ask": "How many cubes are in this order? Write the number on the label.",
+      "goal": "The label reads 205: 2 slabs of 100, no sticks of 10 and 5 single cubes.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#digit-2",
+          "to": "#label-1"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-0",
+          "to": "#label-1"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-5",
+          "to": "#label-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#digit-2",
+          "to": "#label-1"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-5",
+          "to": "#label-1"
+        }
+      ],
+      "missId": "place.zero-place-dropped"
+    },
+    {
+      "params": {
+        "orders": "3,0,4",
+        "robot": true
+      },
+      "ask": "The robot packs what the label says. Label this order so the robot packs the same blocks. How many cubes is it?",
+      "goal": "The label reads 304, so the robot packs 3 slabs and 4 cubes.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#digit-3",
+          "to": "#label-1"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-0",
+          "to": "#label-1"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-4",
+          "to": "#label-1"
+        },
+        {
+          "do": "click",
+          "target": "#pack"
+        },
+        {
+          "do": "wait",
+          "ms": 1300,
+          "shot": "packed"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#digit-3",
+          "to": "#label-1"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-4",
+          "to": "#label-1"
+        },
+        {
+          "do": "click",
+          "target": "#pack"
+        },
+        {
+          "do": "wait",
+          "ms": 1300,
+          "shot": "packed"
+        }
+      ]
+    },
+    {
+      "params": {
+        "orders": "2,0,6;0,2,6",
+        "robot": true
+      },
+      "ask": "Here are two orders. Label each one so the robot packs the same blocks.",
+      "goal": "The top label reads 206 and the bottom label reads 26: the zero is what makes the two labels different.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#digit-2",
+          "to": "#label-1"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-0",
+          "to": "#label-1"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-6",
+          "to": "#label-1"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-2",
+          "to": "#label-2"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-6",
+          "to": "#label-2"
+        },
+        {
+          "do": "click",
+          "target": "#pack"
+        },
+        {
+          "do": "wait",
+          "ms": 1300,
+          "shot": "packed"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#digit-2",
+          "to": "#label-1"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-6",
+          "to": "#label-1"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-2",
+          "to": "#label-2"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-6",
+          "to": "#label-2"
+        },
+        {
+          "do": "click",
+          "target": "#pack"
+        },
+        {
+          "do": "wait",
+          "ms": 1300,
+          "shot": "packed"
+        }
+      ]
+    },
+    {
+      "params": {
+        "orders": "1,7,0",
+        "robot": true
+      },
+      "ask": "Label this order for the robot. How many cubes is it?",
+      "goal": "The label reads 170: 1 slab, 7 sticks and no single cubes.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#digit-1",
+          "to": "#label-1"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-7",
+          "to": "#label-1"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-0",
+          "to": "#label-1"
+        },
+        {
+          "do": "click",
+          "target": "#pack"
+        },
+        {
+          "do": "wait",
+          "ms": 1300,
+          "shot": "packed"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#digit-1",
+          "to": "#label-1"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-7",
+          "to": "#label-1"
+        },
+        {
+          "do": "click",
+          "target": "#pack"
+        },
+        {
+          "do": "wait",
+          "ms": 1300,
+          "shot": "packed"
+        }
+      ]
+    },
+    {
+      "params": {
+        "orders": "4,0,8",
+        "robot": false
+      },
+      "ask": "The robot is asleep. Write the number of cubes in this order on the label. How many is it?",
+      "goal": "The label reads 408: 4 slabs, no sticks and 8 single cubes.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#digit-4",
+          "to": "#label-1"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-0",
+          "to": "#label-1"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-8",
+          "to": "#label-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#digit-4",
+          "to": "#label-1"
+        },
+        {
+          "do": "drag",
+          "target": "#digit-8",
+          "to": "#label-1"
+        }
+      ],
+      "missId": "place.zero-place-dropped"
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "count"
+    ],
+    "mechanism": "a zero keeps an empty place",
+    "summary": "The learner writes the three-digit number for an order of hundreds, tens and ones blocks, with a zero for a place that has none, and a robot packs what the number says.",
+    "targets": [
+      "place.zero-place-dropped"
+    ]
+  }
+}
