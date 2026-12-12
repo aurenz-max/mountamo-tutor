@@ -1,0 +1,221 @@
+{
+  "id": "magnet-box",
+  "title": "Magnet Box",
+  "request": {
+    "topic": "The world: some things stick to a magnet",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Test things with a magnet and sort the ones it pulls."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The magnet does the teaching: metal tools jump onto it and other things stay where they are.",
+    "A child who is sure can sort without testing. Check looks only at what is in the box.",
+    "Problem 3 has a gold ring, which is shiny but does not stick. The last problem asks for the other ones."
+  ],
+  "problems": [
+    {
+      "params": {
+        "things": [
+          "banana",
+          "bolt",
+          "teddy bear",
+          "hammer"
+        ],
+        "want": "sticks"
+      },
+      "ask": "Try the magnet. Put the things that stick in the box.",
+      "goal": "The bolt and the hammer are in the box and nothing else.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#magnet",
+          "to": "#thing-1"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#box"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#box"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "safety pin",
+          "sock",
+          "wrench",
+          "leaf"
+        ],
+        "want": "sticks"
+      },
+      "ask": "What sticks this time? Put it in the box.",
+      "goal": "The safety pin and the wrench are in the box and nothing else.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#box"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#box"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "gold ring",
+          "scissors",
+          "apple",
+          "bolt"
+        ],
+        "want": "sticks"
+      },
+      "ask": "Look, a shiny ring! Test it. What goes in the box?",
+      "goal": "The scissors and the bolt are in the box and the ring is not.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#magnet",
+          "to": "#thing-0"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#box"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#box"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "duck",
+          "hammer",
+          "balloon",
+          "safety pin"
+        ],
+        "want": "does not stick"
+      },
+      "ask": "Now put in the things that do not stick.",
+      "goal": "The duck and the balloon are in the box and nothing else.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#box"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#box"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#box"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "experiment",
+      "sort"
+    ],
+    "mechanism": "a magnet pulls some metal things",
+    "summary": "Bring a magnet near a bolt, a sock, a gold ring and more, see what jumps onto it, and sort the things that stick. Guess and test, ready for kindergarten."
+  }
+}

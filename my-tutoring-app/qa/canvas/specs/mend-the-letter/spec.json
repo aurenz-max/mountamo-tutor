@@ -1,0 +1,207 @@
+{
+  "id": "mend-the-letter",
+  "title": "Mend the Letter",
+  "request": {
+    "topic": "Letters: the lines and curves a letter is made of",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Put back the line or curve that a letter is missing."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "Any part can go on and it sits in the gap as it is, so the child sees the letter it makes.",
+    "The first two letters have a card that shows the whole letter; the last three do not.",
+    "The wrong attempts make another letter: a big curve in place of a little one turns P into D."
+  ],
+  "problems": [
+    {
+      "params": {
+        "letter": "L",
+        "model": true,
+        "parts": [
+          "long line",
+          "big curve",
+          "short line",
+          "little curve"
+        ]
+      },
+      "ask": "This L is broken. Which part does it need?",
+      "goal": "The short line is on the L.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-2",
+          "to": "#letter"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-0",
+          "to": "#letter"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "T",
+        "model": true,
+        "parts": [
+          "short line",
+          "little curve",
+          "big curve",
+          "long line"
+        ]
+      },
+      "ask": "Mend the T. Make it look like the card.",
+      "goal": "The long line is on the T.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-3",
+          "to": "#letter"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-0",
+          "to": "#letter"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "H",
+        "parts": [
+          "big curve",
+          "short line",
+          "long line",
+          "little curve"
+        ]
+      },
+      "ask": "No card this time. Can you mend the H?",
+      "goal": "The short line is across the H.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-1",
+          "to": "#letter"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-2",
+          "to": "#letter"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "D",
+        "parts": [
+          "little curve",
+          "long line",
+          "big curve",
+          "short line"
+        ]
+      },
+      "ask": "Make this into a big D.",
+      "goal": "The big curve is on the D.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-2",
+          "to": "#letter"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-0",
+          "to": "#letter"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "P",
+        "parts": [
+          "short line",
+          "big curve",
+          "long line",
+          "little curve"
+        ]
+      },
+      "ask": "Now make it into a P.",
+      "goal": "The little curve is on the P.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-3",
+          "to": "#letter"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-1",
+          "to": "#letter"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "letters are made of lines and curves",
+    "summary": "Put the missing line or curve back on L, T, H, D and P, first with a card to look at and then from memory. How letters are made, ready for kindergarten."
+  }
+}

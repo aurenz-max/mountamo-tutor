@@ -1,0 +1,297 @@
+{
+  "id": "sandwich-shop",
+  "title": "Sandwich Shop",
+  "request": {
+    "topic": "Listening and doing: keep three and four steps in order",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Listen to an order and build the sandwich from the bottom up."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A tap on the plate takes the top thing off, so a mistake can be fixed.",
+    "Two things, then three, then four. The last ask says before, so the order of the words is not the order of the doing.",
+    "The wrong attempt holds the right foods in the wrong order, or leaves the last one out."
+  ],
+  "problems": [
+    {
+      "params": {
+        "order": [
+          "bread",
+          "cheese"
+        ],
+        "foods": [
+          "cheese",
+          "tomato",
+          "bread",
+          "egg"
+        ],
+        "friend": "bunny"
+      },
+      "ask": "Bunny wants bread first, then cheese on top.",
+      "goal": "Bread is on the plate with cheese on it.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#food-bread"
+        },
+        {
+          "do": "click",
+          "target": "#food-cheese"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#food-cheese"
+        },
+        {
+          "do": "click",
+          "target": "#food-bread"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          "bread",
+          "egg",
+          "bread"
+        ],
+        "foods": [
+          "egg",
+          "lettuce",
+          "cheese",
+          "bread"
+        ],
+        "friend": "dog"
+      },
+      "ask": "Puppy wants bread, then egg, then bread again.",
+      "goal": "Bread, egg, bread, from the bottom up.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#food-bread"
+        },
+        {
+          "do": "click",
+          "target": "#food-egg"
+        },
+        {
+          "do": "click",
+          "target": "#food-bread"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#food-bread"
+        },
+        {
+          "do": "click",
+          "target": "#food-egg"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          "bread",
+          "tomato",
+          "lettuce"
+        ],
+        "foods": [
+          "lettuce",
+          "bread",
+          "egg",
+          "tomato"
+        ],
+        "friend": "cat"
+      },
+      "ask": "Kitty wants bread, then tomato, then lettuce.",
+      "goal": "Bread, tomato, lettuce, from the bottom up.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#food-bread"
+        },
+        {
+          "do": "click",
+          "target": "#food-tomato"
+        },
+        {
+          "do": "click",
+          "target": "#food-lettuce"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#food-bread"
+        },
+        {
+          "do": "click",
+          "target": "#food-lettuce"
+        },
+        {
+          "do": "click",
+          "target": "#food-tomato"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          "bread",
+          "lettuce",
+          "cheese",
+          "bread"
+        ],
+        "foods": [
+          "tomato",
+          "cheese",
+          "bread",
+          "lettuce"
+        ],
+        "friend": "lion"
+      },
+      "ask": "A big one for Lion! Bread, lettuce, cheese, then bread.",
+      "goal": "Bread, lettuce, cheese, bread, from the bottom up.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#food-bread"
+        },
+        {
+          "do": "click",
+          "target": "#food-lettuce"
+        },
+        {
+          "do": "click",
+          "target": "#food-cheese"
+        },
+        {
+          "do": "click",
+          "target": "#food-bread"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#food-bread"
+        },
+        {
+          "do": "click",
+          "target": "#food-cheese"
+        },
+        {
+          "do": "click",
+          "target": "#food-lettuce"
+        },
+        {
+          "do": "click",
+          "target": "#food-bread"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          "bread",
+          "cheese",
+          "egg"
+        ],
+        "foods": [
+          "egg",
+          "bread",
+          "lettuce",
+          "cheese"
+        ],
+        "friend": "frog"
+      },
+      "ask": "Start with bread. Before the egg, put on cheese.",
+      "goal": "Bread, cheese, egg, from the bottom up.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#food-bread"
+        },
+        {
+          "do": "click",
+          "target": "#food-cheese"
+        },
+        {
+          "do": "click",
+          "target": "#food-egg"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#food-bread"
+        },
+        {
+          "do": "click",
+          "target": "#food-egg"
+        },
+        {
+          "do": "click",
+          "target": "#food-cheese"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build",
+      "order"
+    ],
+    "mechanism": "steps are done in the order they are said",
+    "summary": "Build sandwiches from an order heard once, two to four things from the bottom up, and the last one with the word before. Listening and following steps, ready for kindergarten."
+  }
+}

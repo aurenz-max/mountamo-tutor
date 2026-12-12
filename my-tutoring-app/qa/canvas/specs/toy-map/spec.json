@@ -1,0 +1,276 @@
+{
+  "id": "toy-map",
+  "title": "The Toy Map",
+  "request": {
+    "topic": "Memory and attention: a small map shows a real place",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Use a picture map to find the same spot in the garden."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The map does not show the soft places, only the X and what stands near it.",
+    "The garden gets more places to dig and two of the same tree; then the map shows only one thing.",
+    "The wrong attempt is next to the right landmark but on its other side, or at the other tree."
+  ],
+  "problems": [
+    {
+      "params": {
+        "marks": [
+          [
+            "tree",
+            0
+          ],
+          [
+            "house",
+            8
+          ]
+        ],
+        "spots": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "x": 1
+      },
+      "ask": "The X shows where a toy is. Put the spade there.",
+      "goal": "The spade is beside the tree, in the top row.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#spade",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#spade",
+          "to": "#spot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "marks": [
+          [
+            "pond",
+            4
+          ],
+          [
+            "house",
+            0
+          ],
+          [
+            "flowers",
+            8
+          ]
+        ],
+        "spots": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "x": 5
+      },
+      "ask": "Where is the toy now? Look at the map.",
+      "goal": "The spade is to the right of the pond.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#spade",
+          "to": "#spot-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#spade",
+          "to": "#spot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "marks": [
+          [
+            "tree",
+            1
+          ],
+          [
+            "tree",
+            7
+          ],
+          [
+            "pond",
+            3
+          ]
+        ],
+        "spots": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "x": 8
+      },
+      "ask": "Two trees! Find the spot with the X.",
+      "goal": "The spade is beside the bottom tree, on the right.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#spade",
+          "to": "#spot-8"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#spade",
+          "to": "#spot-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "marks": [
+          [
+            "swing",
+            4
+          ],
+          [
+            "mushroom",
+            2
+          ]
+        ],
+        "spots": [
+          0,
+          1,
+          3,
+          5,
+          6,
+          7,
+          8
+        ],
+        "x": 6
+      },
+      "ask": "Now there are lots of places. Where will you dig?",
+      "goal": "The spade is in the bottom left corner.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#spade",
+          "to": "#spot-6"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#spade",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "marks": [
+          [
+            "house",
+            1
+          ],
+          [
+            "tree",
+            3
+          ],
+          [
+            "flowers",
+            8
+          ]
+        ],
+        "mapShows": [
+          "house"
+        ],
+        "spots": [
+          0,
+          2,
+          4,
+          5,
+          6,
+          7
+        ],
+        "x": 7
+      },
+      "ask": "This map only shows the house. Can you find the toy?",
+      "goal": "The spade is in the bottom row, straight down from the house.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#spade",
+          "to": "#spot-7"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#spade",
+          "to": "#spot-4"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a map is a small picture of a place",
+    "summary": "Read a small picture map with an X and put the spade on the same spot in the garden, with more places to dig each time. First maps, ready for kindergarten."
+  }
+}
