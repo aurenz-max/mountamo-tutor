@@ -10,7 +10,8 @@
   "program": "program.tsx",
   "polish": [
     "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
-    "The song is never shown, only played, as often as the child likes.",
+    "The song is never shown, only played, as often as the child likes. The plays below are the building taps; a child taps the friend first to hear it.",
+    "Needs sound: a player who cannot hear cannot do it.",
     "The child can play their own song and compare by ear. Nothing on screen compares the two.",
     "Each wrong attempt has the right sounds in another order, or changes the last one."
   ],
@@ -30,14 +31,6 @@
       "proof": [
         {
           "do": "click",
-          "target": "#friend"
-        },
-        {
-          "do": "wait",
-          "ms": 400
-        },
-        {
-          "do": "click",
           "target": "#sound-big"
         },
         {
@@ -54,14 +47,6 @@
         }
       ],
       "miss": [
-        {
-          "do": "click",
-          "target": "#friend"
-        },
-        {
-          "do": "wait",
-          "ms": 400
-        },
         {
           "do": "click",
           "target": "#sound-big"
@@ -96,14 +81,6 @@
       "proof": [
         {
           "do": "click",
-          "target": "#friend"
-        },
-        {
-          "do": "wait",
-          "ms": 400
-        },
-        {
-          "do": "click",
           "target": "#sound-shaker"
         },
         {
@@ -124,14 +101,6 @@
         }
       ],
       "miss": [
-        {
-          "do": "click",
-          "target": "#friend"
-        },
-        {
-          "do": "wait",
-          "ms": 400
-        },
         {
           "do": "click",
           "target": "#sound-clap"
@@ -170,14 +139,6 @@
       "proof": [
         {
           "do": "click",
-          "target": "#friend"
-        },
-        {
-          "do": "wait",
-          "ms": 400
-        },
-        {
-          "do": "click",
           "target": "#sound-big"
         },
         {
@@ -198,14 +159,6 @@
         }
       ],
       "miss": [
-        {
-          "do": "click",
-          "target": "#friend"
-        },
-        {
-          "do": "wait",
-          "ms": 400
-        },
         {
           "do": "click",
           "target": "#sound-big"
@@ -244,14 +197,6 @@
       "proof": [
         {
           "do": "click",
-          "target": "#friend"
-        },
-        {
-          "do": "wait",
-          "ms": 400
-        },
-        {
-          "do": "click",
           "target": "#sound-clap"
         },
         {
@@ -272,14 +217,6 @@
         }
       ],
       "miss": [
-        {
-          "do": "click",
-          "target": "#friend"
-        },
-        {
-          "do": "wait",
-          "ms": 400
-        },
         {
           "do": "click",
           "target": "#sound-clap"
@@ -319,14 +256,6 @@
       "proof": [
         {
           "do": "click",
-          "target": "#friend"
-        },
-        {
-          "do": "wait",
-          "ms": 400
-        },
-        {
-          "do": "click",
           "target": "#sound-big"
         },
         {
@@ -351,14 +280,6 @@
         }
       ],
       "miss": [
-        {
-          "do": "click",
-          "target": "#friend"
-        },
-        {
-          "do": "wait",
-          "ms": 400
-        },
         {
           "do": "click",
           "target": "#sound-big"

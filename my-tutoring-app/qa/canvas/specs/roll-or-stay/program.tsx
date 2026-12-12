@@ -2,7 +2,7 @@ function Display({ params, lumina }) {
   // Roll or stay (ready for kindergarten): round things roll down a hill and things with flat sides stay put. The child drops things at the
   // top of the ramp to see, then puts the ones that were asked for in the wagon. A child who is sure can go straight to the wagon.
   // params.things: 4 names. params.want: 'rolls' or 'stays', what belongs in the wagon.
-  const W = 680, H = 480, PIC = { ball: ['⚽', 1], orange: ['🍊', 1], basketball: ['🏀', 1], 'ball of yarn': ['🧶', 1], 'tennis ball': ['🎾', 1], box: ['📦', 0], book: ['📕', 0], brick: ['🧱', 0], present: ['🎁', 0], 'teddy bear': ['🧸', 0], 'ice cube': ['🧊', 0], cheese: ['🧀', 0] };
+  const W = 680, H = 480, PIC = { ball: ['⚽', 1], orange: ['🍊', 1], basketball: ['🏀', 1], 'ball of yarn': ['🧶', 1], baseball: ['⚾', 1], box: ['📦', 0], book: ['📕', 0], brick: ['🧱', 0], present: ['🎁', 0], 'teddy bear': ['🧸', 0], 'ice cube': ['🧊', 0], cheese: ['🧀', 0] };
   const things = (Array.isArray(params.things) ? params.things : ['box', 'ball', 'book', 'orange']).filter(t => PIC[t]).slice(0, 4), want = params.want === 'stays' ? 0 : 1;
   const svgRef = useRef(null), dnd = useDragDrop({ svgRef, zones: { ramp: { x: 26, y: 30, w: 140, h: 100 }, wagon: { x: 490, y: 130, w: 176, h: 150 } }, reach: 34 }), ids = things.map((_, i) => 'thing-' + i);
   const [tried, setTried] = useState([]);

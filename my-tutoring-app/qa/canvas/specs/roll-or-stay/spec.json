@@ -25,27 +25,9 @@
         ],
         "want": "rolls"
       },
-      "ask": "Try things on the ramp. Put what rolls in the wagon.",
+      "ask": "What would roll down the ramp? Put it in the wagon.",
       "goal": "The ball and the orange are in the wagon and nothing else.",
       "proof": [
-        {
-          "do": "drag",
-          "target": "#thing-0",
-          "to": "#ramp"
-        },
-        {
-          "do": "wait",
-          "ms": 1200
-        },
-        {
-          "do": "drag",
-          "target": "#thing-1",
-          "to": "#ramp"
-        },
-        {
-          "do": "wait",
-          "ms": 1200
-        },
         {
           "do": "drag",
           "target": "#thing-1",
@@ -79,12 +61,12 @@
           "ball of yarn",
           "brick",
           "teddy bear",
-          "tennis ball"
+          "baseball"
         ],
         "want": "rolls"
       },
       "ask": "Which ones roll? Put them in the wagon.",
-      "goal": "The yarn and the tennis ball are in the wagon and nothing else.",
+      "goal": "The yarn and the baseball are in the wagon and nothing else.",
       "proof": [
         {
           "do": "drag",
@@ -172,7 +154,7 @@
       "params": {
         "things": [
           "present",
-          "tennis ball",
+          "baseball",
           "brick",
           "basketball"
         ],

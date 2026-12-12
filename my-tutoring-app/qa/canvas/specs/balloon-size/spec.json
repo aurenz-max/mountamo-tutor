@@ -63,14 +63,18 @@
     },
     {
       "params": {
-        "start": 5,
+        "start": 8,
         "min": 1,
-        "max": 1,
+        "max": 3,
         "color": "#3b82f6"
       },
-      "ask": "Too big! Make it smaller than the mouse.",
-      "goal": "The balloon is shorter than the mouse.",
+      "ask": "Too big! Make it smaller than Puppy.",
+      "goal": "The balloon is shorter than Puppy.",
       "proof": [
+        {
+          "do": "click",
+          "target": "#let-out"
+        },
         {
           "do": "click",
           "target": "#let-out"
@@ -106,6 +110,10 @@
           "target": "#let-out"
         },
         {
+          "do": "click",
+          "target": "#let-out"
+        },
+        {
           "do": "wait",
           "ms": 300
         }
@@ -113,7 +121,7 @@
     },
     {
       "params": {
-        "start": 1,
+        "start": 7,
         "min": 2,
         "max": 3,
         "color": "#22c55e"
@@ -123,11 +131,19 @@
       "proof": [
         {
           "do": "click",
-          "target": "#pump"
+          "target": "#let-out"
         },
         {
           "do": "click",
-          "target": "#pump"
+          "target": "#let-out"
+        },
+        {
+          "do": "click",
+          "target": "#let-out"
+        },
+        {
+          "do": "click",
+          "target": "#let-out"
         },
         {
           "do": "wait",
@@ -137,19 +153,11 @@
       "miss": [
         {
           "do": "click",
-          "target": "#pump"
+          "target": "#let-out"
         },
         {
           "do": "click",
-          "target": "#pump"
-        },
-        {
-          "do": "click",
-          "target": "#pump"
-        },
-        {
-          "do": "click",
-          "target": "#pump"
+          "target": "#let-out"
         },
         {
           "do": "wait",
@@ -159,7 +167,7 @@
     },
     {
       "params": {
-        "start": 8,
+        "start": 2,
         "min": 4,
         "max": 5,
         "color": "#a855f7"
@@ -169,15 +177,11 @@
       "proof": [
         {
           "do": "click",
-          "target": "#let-out"
+          "target": "#pump"
         },
         {
           "do": "click",
-          "target": "#let-out"
-        },
-        {
-          "do": "click",
-          "target": "#let-out"
+          "target": "#pump"
         },
         {
           "do": "wait",
@@ -187,23 +191,23 @@
       "miss": [
         {
           "do": "click",
-          "target": "#let-out"
+          "target": "#pump"
         },
         {
           "do": "click",
-          "target": "#let-out"
+          "target": "#pump"
         },
         {
           "do": "click",
-          "target": "#let-out"
+          "target": "#pump"
         },
         {
           "do": "click",
-          "target": "#let-out"
+          "target": "#pump"
         },
         {
           "do": "click",
-          "target": "#let-out"
+          "target": "#pump"
         },
         {
           "do": "wait",
@@ -213,7 +217,7 @@
     },
     {
       "params": {
-        "start": 3,
+        "start": 4,
         "min": 8,
         "max": 9,
         "color": "#f97316"
@@ -238,19 +242,11 @@
           "target": "#pump"
         },
         {
-          "do": "click",
-          "target": "#pump"
-        },
-        {
           "do": "wait",
           "ms": 300
         }
       ],
       "miss": [
-        {
-          "do": "click",
-          "target": "#pump"
-        },
         {
           "do": "click",
           "target": "#pump"
@@ -278,7 +274,7 @@
     "action": [
       "measure"
     ],
-    "mechanism": "one size can be bigger than one thing and smaller than another",
-    "summary": "Pump up a balloon or let air out to make it bigger than a puppy, smaller than a mouse, in between, and the biggest of all. Comparing words, ready for kindergarten."
+    "mechanism": "bigger than one thing, smaller than another",
+    "summary": "Pump up a balloon or let air out to make it bigger than a puppy, smaller than a puppy, in between, and the biggest of all. Comparing words, ready for kindergarten."
   }
 }

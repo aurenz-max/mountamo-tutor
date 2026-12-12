@@ -37,11 +37,11 @@
       "proof": [
         {
           "do": "click",
-          "target": "#who-bear"
+          "target": "#card-who-bear"
         },
         {
           "do": "click",
-          "target": "#where-beach"
+          "target": "#card-where-beach"
         },
         {
           "do": "wait",
@@ -51,11 +51,11 @@
       "miss": [
         {
           "do": "click",
-          "target": "#who-bear"
+          "target": "#card-who-bear"
         },
         {
           "do": "click",
-          "target": "#where-woods"
+          "target": "#card-where-woods"
         },
         {
           "do": "wait",
@@ -91,15 +91,15 @@
       "proof": [
         {
           "do": "click",
-          "target": "#who-bunny"
+          "target": "#card-who-bunny"
         },
         {
           "do": "click",
-          "target": "#where-woods"
+          "target": "#card-where-woods"
         },
         {
           "do": "click",
-          "target": "#what-apple"
+          "target": "#card-what-apple"
         },
         {
           "do": "wait",
@@ -109,15 +109,15 @@
       "miss": [
         {
           "do": "click",
-          "target": "#who-bunny"
+          "target": "#card-who-bunny"
         },
         {
           "do": "click",
-          "target": "#where-woods"
+          "target": "#card-where-woods"
         },
         {
           "do": "click",
-          "target": "#what-ball"
+          "target": "#card-what-ball"
         },
         {
           "do": "wait",
@@ -153,15 +153,15 @@
       "proof": [
         {
           "do": "click",
-          "target": "#who-dog"
+          "target": "#card-who-dog"
         },
         {
           "do": "click",
-          "target": "#where-snow"
+          "target": "#card-where-snow"
         },
         {
           "do": "click",
-          "target": "#what-ball"
+          "target": "#card-what-ball"
         },
         {
           "do": "wait",
@@ -171,15 +171,15 @@
       "miss": [
         {
           "do": "click",
-          "target": "#who-dog"
+          "target": "#card-who-dog"
         },
         {
           "do": "click",
-          "target": "#where-farm"
+          "target": "#card-where-farm"
         },
         {
           "do": "click",
-          "target": "#what-ball"
+          "target": "#card-what-ball"
         },
         {
           "do": "wait",
@@ -215,15 +215,15 @@
       "proof": [
         {
           "do": "click",
-          "target": "#who-cat"
+          "target": "#card-who-cat"
         },
         {
           "do": "click",
-          "target": "#where-farm"
+          "target": "#card-where-farm"
         },
         {
           "do": "click",
-          "target": "#what-cake"
+          "target": "#card-what-cake"
         },
         {
           "do": "wait",
@@ -233,15 +233,15 @@
       "miss": [
         {
           "do": "click",
-          "target": "#who-lion"
+          "target": "#card-who-lion"
         },
         {
           "do": "click",
-          "target": "#where-farm"
+          "target": "#card-where-farm"
         },
         {
           "do": "click",
-          "target": "#what-cake"
+          "target": "#card-what-cake"
         },
         {
           "do": "wait",
@@ -277,15 +277,15 @@
       "proof": [
         {
           "do": "click",
-          "target": "#what-shell"
+          "target": "#card-what-shell"
         },
         {
           "do": "click",
-          "target": "#who-frog"
+          "target": "#card-who-frog"
         },
         {
           "do": "click",
-          "target": "#where-beach"
+          "target": "#card-where-beach"
         },
         {
           "do": "wait",
@@ -295,15 +295,15 @@
       "miss": [
         {
           "do": "click",
-          "target": "#what-shell"
+          "target": "#card-what-shell"
         },
         {
           "do": "click",
-          "target": "#who-bunny"
+          "target": "#card-who-bunny"
         },
         {
           "do": "click",
-          "target": "#where-beach"
+          "target": "#card-where-beach"
         },
         {
           "do": "wait",
