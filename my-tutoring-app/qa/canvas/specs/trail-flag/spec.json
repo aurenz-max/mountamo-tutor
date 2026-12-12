@@ -1,0 +1,220 @@
+{
+  "id": "trail-flag",
+  "title": "Trail Flags",
+  "request": {
+    "topic": "On a number line the whole is the distance from 0 to 1",
+    "grade": "grade 3",
+    "objective": "Place a fraction on a number line that goes past 1 by taking the distance from 0 to 1 as the whole and cutting it into equal parts (3.NF.A.2)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A misconception canvas for frac.line-is-the-whole: stretching the band says what the child takes as the whole, planting the flag says how many parts, so the idea is read apart from counting marks wrong.",
+    "The fractions and posts are picked so that no band pulled past 1 has a mark on the right place (2/3 on 0 to 3 would: a band to 2 has its first mark there).",
+    "The band always has as many gaps as the bottom number, and it repeats along the trail wherever it was stretched to, so nothing on screen prefers the post at 1.",
+    "Problems where the hiker can walk carry no missId: a first Check that is right after a test is not evidence that the idea is gone.",
+    "Stretching the band to another post sends the flag back to its stand."
+  ],
+  "problems": [
+    {
+      "params": {
+        "top": 3,
+        "bottom": 4,
+        "end": 2
+      },
+      "ask": "Plant the flag at 3/4 on the trail.",
+      "goal": "The flag stands three fourths of the way from 0 to 1.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#band-ring",
+          "to": "#post-1"
+        },
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#mark-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#band-ring",
+          "to": "#post-2"
+        },
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#mark-3"
+        }
+      ],
+      "missId": "frac.line-is-the-whole"
+    },
+    {
+      "params": {
+        "top": 1,
+        "bottom": 2,
+        "end": 2,
+        "walk": true
+      },
+      "ask": "Plant the flag at 1/2. Then send the hiker and look at the bars.",
+      "goal": "The flag stands halfway from 0 to 1: the walk fills half of one whole.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#band-ring",
+          "to": "#post-1"
+        },
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#mark-1"
+        },
+        {
+          "do": "click",
+          "target": "#hiker-card"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#band-ring",
+          "to": "#post-2"
+        },
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#mark-1"
+        },
+        {
+          "do": "click",
+          "target": "#hiker-card"
+        }
+      ]
+    },
+    {
+      "params": {
+        "top": 1,
+        "bottom": 2,
+        "end": 3
+      },
+      "ask": "This trail goes on to 3. Plant the flag at 1/2.",
+      "goal": "The flag stands halfway from 0 to 1, however long the trail is.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#band-ring",
+          "to": "#post-1"
+        },
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#mark-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#band-ring",
+          "to": "#post-3"
+        },
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#mark-1"
+        }
+      ],
+      "missId": "frac.line-is-the-whole"
+    },
+    {
+      "params": {
+        "top": 5,
+        "bottom": 4,
+        "end": 2,
+        "walk": true
+      },
+      "ask": "Plant the flag at 5/4. Then send the hiker and look at the bars.",
+      "goal": "The flag stands one fourth past 1: the walk fills one whole and one fourth of the next.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#band-ring",
+          "to": "#post-1"
+        },
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#mark-5"
+        },
+        {
+          "do": "click",
+          "target": "#hiker-card"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#band-ring",
+          "to": "#post-2"
+        },
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#mark-4"
+        },
+        {
+          "do": "click",
+          "target": "#hiker-card"
+        }
+      ]
+    },
+    {
+      "params": {
+        "top": 5,
+        "bottom": 6,
+        "end": 3
+      },
+      "ask": "Last flag. Plant it at 5/6 on this trail.",
+      "goal": "The flag stands five sixths of the way from 0 to 1.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#band-ring",
+          "to": "#post-1"
+        },
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#mark-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#band-ring",
+          "to": "#post-3"
+        },
+        {
+          "do": "drag",
+          "target": "#flag",
+          "to": "#mark-5"
+        }
+      ],
+      "missId": "frac.line-is-the-whole"
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "measure",
+      "place"
+    ],
+    "mechanism": "the whole is the distance from 0 to 1",
+    "summary": "The learner stretches a band of equal gaps along a number line that goes past 1 and plants a flag at a fraction, which shows that the whole for a fraction is the distance from 0 to 1 and not the full length of the line.",
+    "targets": [
+      "frac.line-is-the-whole"
+    ]
+  }
+}
