@@ -1,0 +1,185 @@
+{
+  "id": "tower-to-the-nest",
+  "title": "Tower to the Nest",
+  "request": {
+    "topic": "Shapes: which shapes stack and which roll",
+    "grade": "preschool (age 4)",
+    "objective": "Build a tower that stands: blocks go on flat tops, a ball or a cone goes last."
+  },
+  "from": "written by Claude Code (no model call) as the demo of the canvas stacking ability (settleStack) and useDragDrop's onDrop, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Blocks stand or fall by one rule (the kit's settleStack): a block falls off when its middle hangs over the edge, and nothing stays on a ball or a cone.",
+    "The dashed line at the nest is part of the world, the height to reach; nothing changes when the tower gets there.",
+    "Problem 1 is boxes only; problem 2 adds a ball, problem 3 a cone and a fourth block, so where the round or pointed one goes is the thing to work out.",
+    "Every block can be dragged or tapped and then placed by a tap on the grass."
+  ],
+  "problems": [
+    {
+      "params": {
+        "blocks": [
+          "box",
+          "box",
+          "box"
+        ],
+        "nest": 3
+      },
+      "ask": "Build a tower up to the nest.",
+      "goal": "A standing tower three blocks high.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#yard"
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#block-0"
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#block-1",
+          "shot": "tower"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#yard",
+          "ox": -80
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#yard",
+          "ox": 80
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#block-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "blocks": [
+          "box",
+          "ball",
+          "box"
+        ],
+        "nest": 3
+      },
+      "ask": "Build a tower up to the nest. Use every block.",
+      "goal": "Both boxes standing with the ball on top.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#yard"
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#block-0"
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#block-2",
+          "shot": "tower"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#yard"
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#block-0"
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#block-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "blocks": [
+          "cone",
+          "box",
+          "box",
+          "box"
+        ],
+        "nest": 4
+      },
+      "ask": "The nest is higher. Build up to it with all four.",
+      "goal": "Three boxes standing with the cone on top.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#yard"
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#block-1"
+        },
+        {
+          "do": "drag",
+          "target": "#block-3",
+          "to": "#block-2"
+        },
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#block-3",
+          "shot": "tower"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#yard"
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#block-1"
+        },
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#block-2"
+        },
+        {
+          "do": "drag",
+          "target": "#block-3",
+          "to": "#block-0"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "flat tops stack, balls and cones do not",
+    "summary": "Stack boxes, a ball and a cone into a tower that stands up to a nest; a block put on a ball or a cone, or hung over an edge, falls off. Which shapes stack, for a four-year-old."
+  }
+}
