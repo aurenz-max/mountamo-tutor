@@ -1,0 +1,427 @@
+{
+  "id": "star-pictures",
+  "title": "Star Pictures",
+  "request": {
+    "topic": "Hands and lines: copy a picture",
+    "grade": "preschool (age 4)",
+    "objective": "Draw lines from point to point to copy a picture."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "A line holds between any two stars, and a tap on it takes it away.",
+    "The same stars are on the card and in the sky, so the child looks from one to the other.",
+    "It climbs from two lines, to a triangle with a star left over, to a square and a house roof."
+  ],
+  "problems": [
+    {
+      "params": {
+        "stars": [
+          [
+            18,
+            78
+          ],
+          [
+            50,
+            20
+          ],
+          [
+            82,
+            78
+          ]
+        ],
+        "lines": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "ask": "Join the stars to make the picture on the card!",
+      "goal": "The sky has the same two lines as the card.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#star-0",
+          "to": "#star-1"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#star-1",
+          "to": "#star-2"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#star-0",
+          "to": "#star-1"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#star-0",
+          "to": "#star-2"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        }
+      ]
+    },
+    {
+      "params": {
+        "stars": [
+          [
+            22,
+            82
+          ],
+          [
+            46,
+            16
+          ],
+          [
+            70,
+            82
+          ],
+          [
+            90,
+            28
+          ]
+        ],
+        "lines": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "ask": "Now a tent! Draw the same lines.",
+      "goal": "The sky has the same triangle as the card, and one star is left over.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#star-0",
+          "to": "#star-1"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#star-1",
+          "to": "#star-2"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#star-0",
+          "to": "#star-2"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#star-0",
+          "to": "#star-1"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#star-1",
+          "to": "#star-3"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#star-0",
+          "to": "#star-2"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        }
+      ]
+    },
+    {
+      "params": {
+        "stars": [
+          [
+            18,
+            20
+          ],
+          [
+            82,
+            20
+          ],
+          [
+            82,
+            82
+          ],
+          [
+            18,
+            82
+          ]
+        ],
+        "lines": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "ask": "A window this time. Make it the same!",
+      "goal": "The sky has the same square as the card.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#star-0",
+          "to": "#star-1"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#star-1",
+          "to": "#star-2"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#star-2",
+          "to": "#star-3"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#star-0",
+          "to": "#star-3"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#star-0",
+          "to": "#star-1"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#star-1",
+          "to": "#star-2"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#star-0",
+          "to": "#star-2"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        }
+      ]
+    },
+    {
+      "params": {
+        "stars": [
+          [
+            50,
+            14
+          ],
+          [
+            84,
+            44
+          ],
+          [
+            74,
+            88
+          ],
+          [
+            26,
+            88
+          ],
+          [
+            16,
+            44
+          ]
+        ],
+        "lines": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "ask": "Look closely! Copy the big star picture.",
+      "goal": "The sky has the same four lines as the card, with the bottom open.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#star-0",
+          "to": "#star-1"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#star-0",
+          "to": "#star-4"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#star-1",
+          "to": "#star-2"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#star-3",
+          "to": "#star-4"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#star-0",
+          "to": "#star-1"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#star-0",
+          "to": "#star-4"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#star-1",
+          "to": "#star-2"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        },
+        {
+          "do": "drag",
+          "target": "#star-2",
+          "to": "#star-3"
+        },
+        {
+          "do": "wait",
+          "ms": 250
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a line joins one point to another",
+    "summary": "Draw lines from star to star to copy a tent, a window and a bigger picture. Drawing with control, for age 4."
+  }
+}

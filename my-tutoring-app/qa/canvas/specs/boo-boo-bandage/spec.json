@@ -1,0 +1,232 @@
+{
+  "id": "boo-boo-bandage",
+  "title": "Boo-Boo Bandage",
+  "request": {
+    "topic": "Feelings: looking after a friend",
+    "grade": "preschool (age 3)",
+    "objective": "See where a friend is hurt and help."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "A bandage sticks wherever it is put, and a heart floats up each time, so nothing says which place was meant.",
+    "It climbs from one friend with one scrape, to finding who is hurt, to two scrapes."
+  ],
+  "problems": [
+    {
+      "params": {
+        "friends": [
+          {
+            "kind": "bear",
+            "hurt": [
+              "knee"
+            ]
+          }
+        ]
+      },
+      "ask": "Ouch! Bear's knee hurts. Put a bandage on!",
+      "goal": "The bandage is on Bear's knee.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bandage-0",
+          "to": "#part-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bandage-0",
+          "to": "#part-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "kind": "cat",
+            "hurt": []
+          },
+          {
+            "kind": "bunny",
+            "hurt": [
+              "head"
+            ]
+          },
+          {
+            "kind": "bear",
+            "hurt": []
+          }
+        ]
+      },
+      "ask": "Who got hurt? Help with a bandage!",
+      "goal": "The bandage is on Bunny's head.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bandage-0",
+          "to": "#part-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bandage-0",
+          "to": "#part-9"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "kind": "bear",
+            "hurt": [
+              "hand"
+            ]
+          },
+          {
+            "kind": "cat",
+            "hurt": [
+              "tummy"
+            ]
+          }
+        ]
+      },
+      "ask": "Two friends are hurt. Help them both!",
+      "goal": "One bandage is on Bear's hand and one on Cat's tummy.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bandage-0",
+          "to": "#part-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#bandage-1",
+          "to": "#part-5"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bandage-0",
+          "to": "#part-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#bandage-1",
+          "to": "#part-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "kind": "bunny",
+            "hurt": [
+              "knee",
+              "hand"
+            ]
+          },
+          {
+            "kind": "bear",
+            "hurt": []
+          },
+          {
+            "kind": "cat",
+            "hurt": []
+          }
+        ]
+      },
+      "ask": "Find every boo-boo. Help with the bandages!",
+      "goal": "Bandages are on Bunny's knee and hand.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bandage-0",
+          "to": "#part-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#bandage-1",
+          "to": "#part-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bandage-0",
+          "to": "#part-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "drag",
+          "target": "#bandage-1",
+          "to": "#part-7"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "place"
+    ],
+    "mechanism": "look where someone is hurt, then help there",
+    "summary": "Put bandages where a bear, a bunny and a cat are hurt. Noticing and caring for a friend, for age 3."
+  }
+}
