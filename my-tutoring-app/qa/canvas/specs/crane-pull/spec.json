@@ -1,0 +1,195 @@
+{
+  "id": "crane-pull",
+  "title": "Crane Pull",
+  "request": {
+    "topic": "Weight: heavy and light",
+    "grade": "preschool (age 4)",
+    "objective": "Find the heavy or the light one from how far it pulls."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, from a preschool hopper seed, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "Every load pulls its spring down by its weight, so the spring tells and the size does not.",
+    "Problem 2 has a small heavy block and a big light sack.",
+    "The crates of problems 3 and 4 look alike. A flag marks any load tapped."
+  ],
+  "problems": [
+    {
+      "params": {
+        "want": "heaviest",
+        "loads": [
+          {
+            "pic": "🍃",
+            "weight": 1
+          },
+          {
+            "pic": "🪨",
+            "weight": 6
+          },
+          {
+            "pic": "🍎",
+            "weight": 3
+          }
+        ]
+      },
+      "ask": "Look at the springs stretch! Tap the heavy one.",
+      "goal": "The flag is on the rock, which pulls its spring the farthest.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#load-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#load-0"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": "heaviest",
+        "loads": [
+          {
+            "pic": "iron",
+            "weight": 6
+          },
+          {
+            "pic": "sack",
+            "weight": 2
+          },
+          {
+            "pic": "🎈",
+            "weight": 1,
+            "size": 1.2
+          }
+        ]
+      },
+      "ask": "Big is not always heavy. Which one is the heaviest?",
+      "goal": "The flag is on the small iron block.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#load-0"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#load-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": "heaviest",
+        "loads": [
+          {
+            "pic": "box",
+            "weight": 2
+          },
+          {
+            "pic": "box",
+            "weight": 3.5
+          },
+          {
+            "pic": "box",
+            "weight": 5.5
+          }
+        ]
+      },
+      "ask": "The boxes look the same! Which one is the heaviest?",
+      "goal": "The flag is on the crate on the right, which hangs lowest.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#load-2"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#load-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": "lightest",
+        "loads": [
+          {
+            "pic": "box",
+            "weight": 5
+          },
+          {
+            "pic": "box",
+            "weight": 1.5
+          },
+          {
+            "pic": "box",
+            "weight": 3
+          }
+        ]
+      },
+      "ask": "Now find the lightest box.",
+      "goal": "The flag is on the crate in the middle, which hangs highest.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#load-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#load-0"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a heavier load pulls a spring down farther",
+    "summary": "See three loads hang from springs on a crane and find the heaviest or the lightest, even when the boxes look alike. Heavy and light, for age 4."
+  }
+}
