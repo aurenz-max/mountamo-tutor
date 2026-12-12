@@ -109,6 +109,9 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['🎉', 'Party Flags Day', 'ready-for-k', 'copy-the-tune', 'party-flags', 'not-that-one'],
   ['🧲', 'Magnet Box Day', 'ready-for-k', 'robot-talk', 'magnet-box', 'ask-a-grown-up'],
   ['🗺️', 'Toy Map Day', 'ready-for-k', 'letter-trails', 'toy-map', 'faces-for-friends'],
+  ['🎲', 'Domino Day', 'ready-for-k', 'number-roads', 'domino-match', 'balloon-size'],
+  ['📏', 'Block Ruler Day', 'ready-for-k', 'drum-machine', 'block-ruler', 'tell-the-tale'],
+  ['🛞', 'Roll or Stay Day', 'ready-for-k', 'sound-spy', 'roll-or-stay', 'make-it-right'],
 ];
 
 /** A day is named for its new canvas, so adding a day in the middle renames no day a child has already played. */
