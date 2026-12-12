@@ -13,7 +13,7 @@ import type { EvidenceSpec } from '../service/agent-kit/evidence';
 import { buildPulseCheckManifest, buildPulseBrief } from '../service/manifest/pulse-check-manifest';
 import { buildPlayDayManifest, buildPlayDayBrief } from '../service/manifest/preschool-play/play-day-manifest';
 import { getPlayDay } from '../service/manifest/preschool-play/playDays';
-import { markPlayDayStarted } from '../service/manifest/preschool-play/playDayProgress';
+import { recordPlayDay } from '../service/manifest/preschool-play/playDayProgress';
 import { exhibitFromPackage, type LessonPackage } from '../service/qa/lessonBench/lessonPackage';
 import { setActiveLessonPackage } from '../service/qa/lessonBench/lessonBenchSession';
 
@@ -69,7 +69,7 @@ export interface GenerateOptions {
    * built in code the same way, with no model call for the brief or manifest.
    */
   sessionShape?: 'lesson' | 'pulse' | 'play';
-  /** The play day to launch, with sessionShape 'play' (`preschool-play/playDays.ts`). */
+  /** The play day, or one canvas (`oneCanvasPlayId`), to launch with sessionShape 'play' (`preschool-play/playDays.ts`). */
   playDayId?: string;
   /**
    * Mid-session continuity for the curator brief: one sentence describing
@@ -228,7 +228,8 @@ export function useExhibitSession(studentId?: string): ExhibitSession {
             ));
           },
         });
-        if (studentId) markPlayDayStarted(studentId, playDay.id);
+        // Only once it is built: a failed build does not use a day up.
+        if (studentId) void recordPlayDay(studentId, playDay.id, 'started');
         setExhibit(data);
         setPhase(GameState.PLAYING);
       } catch (error) {

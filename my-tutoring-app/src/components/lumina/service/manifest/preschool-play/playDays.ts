@@ -1,5 +1,5 @@
 /**
- * Preschool play days: a month and a bit of short lessons, each three ladder canvases that belong together, so a child
+ * Preschool play days: six weeks of short lessons, each three ladder canvases that belong together, so a child
  * who cannot read gets something new every day (USER 2026-12-12). Written by hand, built by code: no curator and no
  * manifest model call.
  *
@@ -14,10 +14,11 @@ import { PLAY_CANVASES, type PlayTier } from './playCanvases';
 
 export interface PlayDay {
   id: string;
+  emoji: string;
   /** What the child hears the day called. */
   title: string;
   tier: PlayTier;
-  canvases: readonly [string, string, string];
+  canvases: readonly string[];
 }
 
 /** How many days later a canvas may come back. */
@@ -25,53 +26,68 @@ export const REST_DAYS = 5;
 /** The same cap a curated preschool lesson puts on one canvas (`PRESCHOOL_LESSON.perCanvas`). */
 export const PLAY_PROBLEMS_PER_CANVAS = 4;
 
-const DAYS: Array<[title: string, tier: PlayTier, warmUp: string, think: string, finish: string]> = [
-  ['Toy Box Day', 'age-3', 'ball-in-the-box', 'shape-box', 'bedtime-bear'],
-  ['Cats and Dogs Day', 'age-3', 'who-said-that', 'bone-for-each-dog', 'where-is-kitty'],
-  ['Balloon Day', 'age-3', 'pop-the-balloon', 'sock-baskets', 'how-does-bear-feel'],
-  ['Teddy Day', 'age-3', 'string-the-beads', 'big-bed-small-bed', 'sticker-on-teddy'],
-  ['Rain and Sun Day', 'age-3', 'wipe-the-window', 'what-to-wear', 'who-is-sleeping'],
-  ['Baby Animals Day', 'age-3', 'ring-around', 'find-my-mama', 'bedtime-bear'],
-  ['Peekaboo Day', 'age-3', 'loud-and-soft', 'where-did-it-go', 'where-is-kitty'],
-  ['Hungry Hippo Day', 'age-3', 'ball-in-the-box', 'feed-the-hippo', 'how-does-bear-feel'],
-  ['Put It Together Day', 'age-3', 'pop-the-balloon', 'two-halves', 'sticker-on-teddy'],
-  ['Look Quick Day', 'age-3', 'wipe-the-window', 'quick-look', 'who-is-sleeping'],
-  ['Round and Round Day', 'age-3', 'ring-around', 'same-sign', 'bedtime-bear'],
+const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string, think: string, finish: string]> = [
+  ['🧸', 'Toy Box Day', 'age-3', 'ball-in-the-box', 'shape-box', 'bedtime-bear'],
+  ['🐶', 'Cats and Dogs Day', 'age-3', 'who-said-that', 'bone-for-each-dog', 'where-is-kitty'],
+  ['🎈', 'Balloon Day', 'age-3', 'pop-the-balloon', 'sock-baskets', 'how-does-bear-feel'],
+  ['🐻', 'Teddy Day', 'age-3', 'string-the-beads', 'big-bed-small-bed', 'sticker-on-teddy'],
+  ['🌦️', 'Rain and Sun Day', 'age-3', 'wipe-the-window', 'what-to-wear', 'who-is-sleeping'],
+  ['🐣', 'Baby Animals Day', 'age-3', 'ring-around', 'find-my-mama', 'bedtime-bear'],
+  ['🙈', 'Peekaboo Day', 'age-3', 'loud-and-soft', 'where-did-it-go', 'where-is-kitty'],
+  ['🦛', 'Hungry Hippo Day', 'age-3', 'ball-in-the-box', 'feed-the-hippo', 'how-does-bear-feel'],
+  ['🧩', 'Put It Together Day', 'age-3', 'pop-the-balloon', 'two-halves', 'sticker-on-teddy'],
+  ['👀', 'Look Quick Day', 'age-3', 'wipe-the-window', 'quick-look', 'who-is-sleeping'],
+  ['🦕', 'Dino Bedtime Day', 'age-3', 'who-said-that', 'dino-bedtime', 'bedtime-bear'],
+  ['🛑', 'Round and Round Day', 'age-3', 'ring-around', 'same-sign', 'where-is-kitty'],
+  ['🚒', 'Fire Truck Day', 'age-3', 'loud-and-soft', 'fire-truck-each', 'how-does-bear-feel'],
+  ['🛤️', 'Mend the Track Day', 'age-3', 'string-the-beads', 'mend-the-track', 'sticker-on-teddy'],
 
-  ['Digger Day', 'age-4', 'press-the-button', 'digger-scoops', 'what-is-it-for'],
-  ['Forest Friends Day', 'age-4', 'who-said-that', 'who-lives-here', 'behind-the-tree'],
-  ['Hard Hat Day', 'age-4', 'trace-the-road', 'hard-hats', 'simon-bear'],
-  ['Bears and Pigs Day', 'age-4', 'loud-and-soft', 'three-bears-beds', 'three-pigs-next'],
-  ['Bunny Picnic Day', 'age-4', 'paint-pots', 'carrots-for-rabbit', 'share-the-grapes'],
-  ['Big Noisy Trucks Day', 'age-4', 'echo-drums', 'which-truck', 'what-is-it-for'],
-  ['Splash Day', 'age-4', 'wipe-the-window', 'sink-or-float', 'help-a-friend'],
-  ['Train Day', 'age-4', 'string-the-beads', 'next-train-car', 'simon-bear'],
-  ['Snow Day', 'age-4', 'make-a-snowman', 'whose-footprint', 'how-does-bear-feel'],
-  ['Snack Time Day', 'age-4', 'feed-the-hippo', 'who-has-more', 'share-the-grapes'],
-  ['Dump Truck Day', 'age-4', 'press-the-button', 'fill-the-dump-truck', 'three-pigs-next'],
-  ['Walk in the Woods Day', 'age-4', 'clap-the-word', 'rocks-and-logs', 'behind-the-tree'],
-  ['Find the Pair Day', 'age-4', 'sock-baskets', 'memory-pairs', 'help-a-friend'],
-  ['Twins Day', 'age-4', 'echo-drums', 'letter-twins', 'who-is-sleeping'],
-  ['Funny One Out Day', 'age-4', 'paint-pots', 'odd-one-out', 'sticker-on-teddy'],
+  ['🚜', 'Digger Day', 'age-4', 'press-the-button', 'digger-scoops', 'what-is-it-for'],
+  ['🦊', 'Forest Friends Day', 'age-4', 'who-said-that', 'who-lives-here', 'behind-the-tree'],
+  ['👷', 'Hard Hat Day', 'age-4', 'trace-the-road', 'hard-hats', 'simon-bear'],
+  ['🐷', 'Bears and Pigs Day', 'age-4', 'loud-and-soft', 'three-bears-beds', 'three-pigs-next'],
+  ['🐰', 'Bunny Picnic Day', 'age-4', 'paint-pots', 'carrots-for-rabbit', 'share-the-grapes'],
+  ['🚚', 'Big Noisy Trucks Day', 'age-4', 'echo-drums', 'which-truck', 'what-is-it-for'],
+  ['💦', 'Splash Day', 'age-4', 'wipe-the-window', 'sink-or-float', 'help-a-friend'],
+  ['🚂', 'Train Day', 'age-4', 'string-the-beads', 'next-train-car', 'simon-bear'],
+  ['⛄', 'Snow Day', 'age-4', 'make-a-snowman', 'whose-footprint', 'how-does-bear-feel'],
+  ['🍇', 'Snack Time Day', 'age-4', 'feed-the-hippo', 'who-has-more', 'share-the-grapes'],
+  ['🚛', 'Dump Truck Day', 'age-4', 'press-the-button', 'fill-the-dump-truck', 'three-pigs-next'],
+  ['🌲', 'Walk in the Woods Day', 'age-4', 'clap-the-word', 'rocks-and-logs', 'behind-the-tree'],
+  ['🧦', 'Find the Pair Day', 'age-4', 'sock-baskets', 'memory-pairs', 'help-a-friend'],
+  ['👯', 'Twins Day', 'age-4', 'echo-drums', 'letter-twins', 'who-is-sleeping'],
+  ['🤪', 'Funny One Out Day', 'age-4', 'paint-pots', 'odd-one-out', 'sticker-on-teddy'],
+  ['🦖', 'Dino Dance Day', 'age-4', 'loud-and-soft', 'dino-dance', 'simon-bear'],
+  ['🪜', 'Ladder Day', 'age-4', 'press-the-button', 'ladder-up', 'what-is-it-for'],
+  ['🐘', 'Animal Parade Day', 'age-4', 'clap-the-word', 'front-or-back', 'behind-the-tree'],
 
-  ['Duck Pond Day', 'ready-for-k', 'ring-around', 'ducks-in-the-pond', 'first-this-then-that'],
-  ['Knock Knock Day', 'ready-for-k', 'digger-scoops', 'number-doors', 'my-turn-your-turn'],
-  ['Build a House Day', 'ready-for-k', 'trace-the-road', 'build-the-house', 'three-pigs-next'],
-  ['Letter Hunt Day', 'ready-for-k', 'letter-trails', 'letter-hunt', 'silly-picture'],
-  ['Froggy Day', 'ready-for-k', 'rhyme-pairs', 'frogs-under-the-log', 'not-that-one'],
-  ['Sun and Moon Day', 'ready-for-k', 'copy-the-tune', 'day-or-night', 'bedtime-bear'],
-  ['Long Snake, Long Train Day', 'ready-for-k', 'next-train-car', 'longer-snake', 'story-train'],
-  ['Mother Hen Day', 'ready-for-k', 'first-sound-basket', 'big-and-little-letters', 'first-this-then-that'],
-  ['Heavy Lifting Day', 'ready-for-k', 'fill-the-dump-truck', 'which-is-heavier', 'my-turn-your-turn'],
-  ['Detective Day', 'ready-for-k', 'memory-pairs', 'what-is-missing', 'silly-picture'],
-  ['Mix It Up Day', 'ready-for-k', 'letter-trails', 'switch-the-rule', 'not-that-one'],
+  ['🦆', 'Duck Pond Day', 'ready-for-k', 'ring-around', 'ducks-in-the-pond', 'first-this-then-that'],
+  ['🚪', 'Knock Knock Day', 'ready-for-k', 'digger-scoops', 'number-doors', 'my-turn-your-turn'],
+  ['🏠', 'Build a House Day', 'ready-for-k', 'trace-the-road', 'build-the-house', 'three-pigs-next'],
+  ['🔤', 'Letter Hunt Day', 'ready-for-k', 'letter-trails', 'letter-hunt', 'silly-picture'],
+  ['🐸', 'Froggy Day', 'ready-for-k', 'rhyme-pairs', 'frogs-under-the-log', 'not-that-one'],
+  ['🌙', 'Sun and Moon Day', 'ready-for-k', 'copy-the-tune', 'day-or-night', 'bedtime-bear'],
+  ['🐍', 'Long Snake, Long Train Day', 'ready-for-k', 'next-train-car', 'longer-snake', 'story-train'],
+  ['🐔', 'Mother Hen Day', 'ready-for-k', 'first-sound-basket', 'big-and-little-letters', 'first-this-then-that'],
+  ['🏋️', 'Heavy Lifting Day', 'ready-for-k', 'fill-the-dump-truck', 'which-is-heavier', 'my-turn-your-turn'],
+  ['🔍', 'Detective Day', 'ready-for-k', 'memory-pairs', 'what-is-missing', 'silly-picture'],
+  ['🔀', 'Mix It Up Day', 'ready-for-k', 'letter-trails', 'switch-the-rule', 'not-that-one'],
 ];
 
-export const PLAY_DAYS: readonly PlayDay[] = DAYS.map(([title, tier, ...canvases], i) => ({
-  id: `play-${String(i + 1).padStart(2, '0')}`, title, tier, canvases,
+/** A day is named for its new canvas, so adding a day in the middle renames no day a child has already played. */
+export const PLAY_DAYS: readonly PlayDay[] = DAYS.map(([emoji, title, tier, ...canvases]) => ({
+  id: `play-${canvases[1]}`, emoji, title, tier, canvases,
 }));
 
-export const getPlayDay = (id: string | undefined): PlayDay | undefined => PLAY_DAYS.find(d => d.id === id);
+const ONE_CANVAS = 'canvas-';
+export const oneCanvasPlayId = (canvasId: string): string => `${ONE_CANVAS}${canvasId}`;
+
+/** A play day, or one canvas picked by hand and played on its own (`oneCanvasPlayId`). */
+export const getPlayDay = (id: string | undefined): PlayDay | undefined => {
+  const canvasId = id?.startsWith(ONE_CANVAS) ? id.slice(ONE_CANVAS.length) : undefined;
+  const canvas = canvasId ? PLAY_CANVASES[canvasId] : undefined;
+  return canvas ? { id: id!, emoji: '🧸', title: canvas.title, tier: canvas.tier, canvases: [canvasId!] } : PLAY_DAYS.find(d => d.id === id);
+};
 
 export const playDayNumber = (day: PlayDay): number => PLAY_DAYS.indexOf(day) + 1;
 

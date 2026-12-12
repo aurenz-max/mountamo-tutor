@@ -3,10 +3,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 const src = f => readFileSync(new URL(`../../../src/components/lumina/service/manifest/preschool-play/${f}`, import.meta.url), 'utf8');
 const title = Object.fromEntries([...src('playCanvases.ts').matchAll(/^ {2}"([a-z0-9-]+)": \{ title: "([^"]+)"/gm)].map(m => [m[1], m[2]]));
-const days = [...src('playDays.ts').matchAll(/^ {2}\['([^']+)', '([^']+)', '([^']+)', '([^']+)', '([^']+)'\],/gm)];
+const days = [...src('playDays.ts').matchAll(/^ {2}\['([^']+)', '([^']+)', '([^']+)', '([^']+)', '([^']+)', '([^']+)'\],/gm)];
 if (!days.length) throw new Error('no play days read');
 const met = new Set(), TIER = { 'age-3': 'Age 3', 'age-4': 'Age 4', 'ready-for-k': 'Ready for K' };
-const rows = days.map(([, name, tier, ...ids], i) => `| ${i + 1} | **${name}** | ${TIER[tier]} | ${ids.map(id => {
+const rows = days.map(([, emoji, name, tier, ...ids], i) => `| ${i + 1} | ${emoji} **${name}** | ${TIER[tier]} | ${ids.map(id => {
   if (!title[id]) throw new Error(`no canvas ${id}`);
   const back = met.has(id); met.add(id);
   return `${title[id]} \`${id}\`${back ? ' ↻' : ''}`;

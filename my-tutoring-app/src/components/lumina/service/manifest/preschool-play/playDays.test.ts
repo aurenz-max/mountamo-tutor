@@ -1,13 +1,16 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('@/lib/authApiClient', () => ({ authApi: {} })); // Firebase needs a key to load; nothing here saves.
+
 import { CANVAS_LIBRARY } from '../../core/agent-canvas/library';
 import { CANVAS_PILOT } from '../../core/agent-canvas/library/pilot';
 import { PRESCHOOL_LESSON, findCanvas, isPreschoolCanvas, preschoolRun } from '../../core/agent-canvas/canvasCandidates';
 import { generateComponentContent } from '../../geminiService';
 import { PLAY_CANVASES } from './playCanvases';
-import { PLAY_DAYS, PLAY_PROBLEMS_PER_CANVAS, REST_DAYS, playableCanvases } from './playDays';
+import { PLAY_DAYS, PLAY_PROBLEMS_PER_CANVAS, REST_DAYS, getPlayDay, oneCanvasPlayId, playableCanvases } from './playDays';
 import { buildPlayDayBrief, buildPlayDayManifest } from './play-day-manifest';
-import { localDate, playDayAfter } from './playDayProgress';
+import { finishedPlayDays, localDate, mergeLogs, todaysPlayDay } from './playDayProgress';
 
 const THINKING = ['Number', 'Size, shape and pattern', 'Letters', 'Sorting and the world', 'Memory and attention'];
 const FINISHERS = ['Listening and doing', 'Words', 'Stories', 'Feelings and friends'];
@@ -20,7 +23,8 @@ describe('play canvases', () => {
   it('describes every ladder canvas as the ladder and the library do', () => {
     const rungs = ladder.flatMap(s => (['three', 'four', 'five'] as const).flatMap((age, i) =>
       s[age].map(([id]) => ({ id, strand: s.strand, tier: TIERS[i] }))));
-    for (const r of rungs) expect(PLAY_CANVASES[r.id], `${r.id} is on the ladder: add it to playCanvases.ts and a play day`).toMatchObject({ strand: r.strand, tier: r.tier });
+    // A rung still being built has no library entry, so it cannot be played yet.
+    for (const r of rungs.filter(r => findCanvas(r.id))) expect(PLAY_CANVASES[r.id], `${r.id} is on the ladder: add it to playCanvases.ts and a play day`).toMatchObject({ strand: r.strand, tier: r.tier });
     const library = [...CANVAS_LIBRARY, ...CANVAS_PILOT];
     for (const [id, c] of Object.entries(PLAY_CANVASES)) {
       const entry = library.find(e => e.id === id);
@@ -78,6 +82,13 @@ describe('play-day manifest', () => {
     expect(buildPlayDayBrief(day).objectives.map(o => o.id)).toEqual(m.objectiveBlocks.map(b => b.objectiveId));
   });
 
+  it('plays one canvas on its own', () => {
+    const m = buildPlayDayManifest(getPlayDay(oneCanvasPlayId('quick-look'))!);
+    expect(m.topic).toBe('Quick Look');
+    expect(m.layout!.map(i => i.config!.canvasId)).toEqual(['quick-look']);
+    expect(getPlayDay(oneCanvasPlayId('no-such-canvas'))).toBeUndefined();
+  });
+
   it('leaves out a held canvas, but never empties a day', () => {
     const day = PLAY_DAYS[0];
     expect(buildPlayDayManifest(day, { held: [day.canvases[1]] }).layout!.map(i => i.config!.canvasId)).toEqual([day.canvases[0], day.canvases[2]]);
@@ -99,13 +110,25 @@ describe('play-day manifest', () => {
 });
 
 describe('which day is today', () => {
-  const p = (n: number, startedOn: string, finished: boolean) => ({ dayId: PLAY_DAYS[n].id, startedOn, finished });
-  it('starts at day 1, repeats a day left half way, and moves on when it is done or the date changes', () => {
-    expect(playDayAfter(null, '2026-12-12')).toBe(PLAY_DAYS[0]);
-    expect(playDayAfter(p(3, '2026-12-12', false), '2026-12-12')).toBe(PLAY_DAYS[3]);
-    expect(playDayAfter(p(3, '2026-12-12', true), '2026-12-12')).toBe(PLAY_DAYS[4]);
-    expect(playDayAfter(p(3, '2026-12-12', false), '2026-12-13')).toBe(PLAY_DAYS[4]);
-    expect(playDayAfter(p(PLAY_DAYS.length - 1, '2026-12-12', true), '2026-12-13')).toBe(PLAY_DAYS[0]);
+  const [one, two, three] = PLAY_DAYS;
+  const today = '2026-12-12';
+  it('gives every day its own id', () => expect(new Set(PLAY_DAYS.map(d => d.id)).size).toBe(PLAY_DAYS.length));
+
+  it('is the first day not had: one left half way comes back today only', () => {
+    expect(todaysPlayDay({}, today)).toBe(one);
+    expect(todaysPlayDay({ [one.id]: { started_on: today } }, today)).toBe(one);
+    expect(todaysPlayDay({ [one.id]: { started_on: today, finished_on: today } }, today)).toBe(two);
+    expect(todaysPlayDay({ [one.id]: { started_on: '2026-12-11' } }, today)).toBe(two);
+    // A day picked out of order is skipped when its turn comes.
+    expect(todaysPlayDay({ [one.id]: { finished_on: '2026-12-10' }, [two.id]: { finished_on: '2026-12-01' } }, today)).toBe(three);
+    const all = Object.fromEntries(PLAY_DAYS.map((d, i) => [d.id, { finished_on: i === 4 ? '2026-10-01' : '2026-11-01' }]));
+    expect(todaysPlayDay(all, today)).toBe(PLAY_DAYS[4]);
     expect(localDate(new Date(2026, 0, 5, 23, 30))).toBe('2026-01-05');
+  });
+
+  it('joins the profile and this browser, and lists finished days latest first', () => {
+    const log = mergeLogs({ [one.id]: { started_on: '2026-12-01' }, [two.id]: { finished_on: '2026-12-03' } }, { [one.id]: { finished_on: '2026-12-02' } });
+    expect(log[one.id]).toEqual({ started_on: '2026-12-01', finished_on: '2026-12-02' });
+    expect(finishedPlayDays(log).map(f => f.day.id)).toEqual([two.id, one.id]);
   });
 });
