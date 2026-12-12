@@ -29,7 +29,7 @@ export const MATH_MISCONCEPTIONS: readonly KnownMisconception[] = [
 
   // ── Place value ────────────────────────────────────────────────────────────
   M('place.digit-face-value',
-    'Each digit of a two-digit number stands for that many ones.',
+    'Each digit of a number stands for that many ones, wherever it sits.',
     'Says the 4 in 47 means four, or shows 47 as 4 single units and 7 single units.'),
   M('place.tens-ones-reversed',
     'The tens digit and the ones digit are read in the wrong positions.',
@@ -107,7 +107,7 @@ export const MATH_MISCONCEPTIONS: readonly KnownMisconception[] = [
     'A cue word (more, left, away, fewer, altogether) decides whether to add or subtract.',
     'Subtracts in a story that says "left" although the start is what is asked; adds whenever the story says "more".'),
   M('compare.larger-count-as-difference',
-    '"How many more" asks for the size of the bigger group.',
+    '"How many more" or "how much longer" asks for the bigger of the two amounts.',
     'With 8 and 5, answers 8 to "how many more", from a story or from a chart.'),
 
   // ── Measurement ────────────────────────────────────────────────────────────
@@ -180,4 +180,101 @@ export const MATH_MISCONCEPTIONS: readonly KnownMisconception[] = [
   M('share.more-pieces-bigger-share',
     'Cutting into more pieces makes each piece bigger, because four is more than two.',
     'Says a fourth of a shape is bigger than a half of the same shape.'),
+
+  // ── Adding and subtracting in columns ──────────────────────────────────────
+  M('sub.smaller-digit-from-larger',
+    'In each place, the smaller digit is taken from the larger one, whichever number it belongs to.',
+    'For 52 − 18 takes 2 from 8 and answers 46; never trades a ten or a hundred.'),
+  M('sub.trade-not-recorded',
+    'Trading a ten for ones, or a hundred for tens, leaves the place it came from as it was.',
+    'For 41 − 15 works 11 − 5 and then 4 − 1, and answers 36; the answer is too big by one ten or one hundred.'),
+  M('sub.zero-top-gives-zero',
+    'Nothing can be taken from a zero, so that place of the answer is zero.',
+    'For 70 − 24 answers 50; writes 0 wherever the top digit is 0.'),
+  M('story.stops-after-first-step',
+    'The first result worked out in a story is the answer.',
+    'For 50, then 20 more, then 10 given away, answers 70 and does not use the last number.'),
+
+  // ── Place value to 1000 ────────────────────────────────────────────────────
+  M('place.zero-place-dropped',
+    'A zero in a number stands for nothing, so it can be left out.',
+    'Writes 2 hundreds and 5 ones as 25; expands 403 as 40 + 3; reads 706 as 76.'),
+  M('place.written-as-spoken',
+    'A number is written by joining the numerals for each part that is said.',
+    'Writes two hundred forty-five as 20045 or 200405.'),
+  M('place.hundred-added-to-tens',
+    'A hundred more or less changes the tens digit, or is done by writing or removing a 1 in front.',
+    '100 more than 456 is given as 466 or 1456.'),
+  M('count.hundred-crossing',
+    'When tens run past 9 or below 0, the hundreds digit does not follow the normal change.',
+    'Ten after 390 is given as 300, 3100 or 500; ten before 400 is given as 490 or 300.'),
+  M('skip.familiar-list',
+    'A skip count always uses the familiar list that starts at the step number, wherever it starts.',
+    'Counting by twos from 3 goes 4, 6, 8; counting by hundreds from 150 goes 200, 300, 400.'),
+
+  // ── Odd and even ───────────────────────────────────────────────────────────
+  M('even.two-groups-any-size',
+    'A number is even when it can be put into two groups, even if the groups are not the same size.',
+    'Calls 7 even because it splits into 3 and 4; offers 6 + 4 as the two matching parts of 10.'),
+  M('even.judged-by-tens-digit',
+    'Any digit of a number can show whether it is odd or even.',
+    'Calls 12 odd because of the 1; calls 21 even because of the 2.'),
+
+  // ── Equal groups and arrays ────────────────────────────────────────────────
+  M('mult.adds-the-two-numbers',
+    'The number of groups and the size of a group are added to get the total.',
+    'For 3 groups of 4, or 3 rows of 4, answers 7.'),
+  M('array.rows-columns-swapped',
+    'The first number is how many are in each row or group, and the second is how many rows or groups there are.',
+    'For 2 rows of 3 builds 3 rows of 2, or writes 2 + 2 + 2.'),
+
+  // ── Rulers and number lines ────────────────────────────────────────────────
+  M('ruler.end-number-is-length',
+    'The number at the far end of an object is its length, wherever the object starts on the ruler.',
+    'An object from 3 to 8 is called 8 long; lines an object up with the 1 and reads off the last number.'),
+  M('ruler.counts-marks',
+    'Length is the number of marks an object touches, with the starting mark included.',
+    'An object from 0 to 5 is called 6 long; one from 3 to 8 is also called 6 long.'),
+  M('measure.bigger-unit-bigger-count',
+    'Measuring with a longer unit gives a larger number.',
+    'Predicts that a table will be more feet than inches, or more meters than centimeters.'),
+  M('numline.tick-is-one',
+    'Every step on a number line is worth one.',
+    'On a line marked in tens, the third tick after 0 is called 3; the labels at the ends are not used.'),
+
+  // ── Clock and money ────────────────────────────────────────────────────────
+  M('clock.hour-nearest-number',
+    'The hour is the number that the hour hand is closest to.',
+    'Reads 12:55 as 1:55 and 9:45 as 10:45; times early in the hour are read correctly.'),
+  M('clock.am-pm-by-daylight',
+    'a.m. means it is light outside and p.m. means it is dark.',
+    'Labels lunch or an afternoon game a.m., and a time before sunrise p.m.'),
+  M('coin.keeps-first-step',
+    'The skip count that starts a set of coins carries on for every coin in the set.',
+    'Two dimes and three pennies are counted 10, 20, 30, 40, 50.'),
+  M('money.cents-written-as-dollars',
+    'A dollar sign goes in front of a count of cents without changing the number.',
+    'Writes 78 cents as $78.'),
+  M('money.cents-zero-dropped',
+    'The zero in front of a single-digit number of cents is not needed.',
+    'Writes one dollar and five cents as $1.5.'),
+
+  // ── Line plots ─────────────────────────────────────────────────────────────
+  M('lineplot.stack-height-is-value',
+    'The height of a stack on a line plot shows the measurement itself.',
+    'Puts three marks above 3 to show one 3-inch object; asked for a length, gives the number of marks in a stack.'),
+  M('lineplot.largest-value-most-common',
+    'The most common value is the biggest number on the scale.',
+    'Asked which length is most common, picks the longest length although its stack is short.'),
+
+  // ── Solids and equal shares ────────────────────────────────────────────────
+  M('solid.counts-visible-only',
+    'A solid has only the faces, edges or corners that can be seen in the picture.',
+    'Counts 3 faces or 7 corners on a cube.'),
+  M('share.cuts-equal-parts',
+    'The number of cuts is the number of parts.',
+    'Draws three lines across a rectangle to make thirds and gets four parts.'),
+  M('share.must-look-alike',
+    'Equal shares must have the same shape.',
+    'Says a half cut on the diagonal and a half cut straight down are different amounts of the same rectangle.'),
 ];

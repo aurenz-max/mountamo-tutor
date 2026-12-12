@@ -1,5 +1,6 @@
 /** Mathematics scopes, one file per grade beside this one. */
 import type { MisconceptionScope } from '../types';
 import { MATH_G1 } from './mathG1';
+import { MATH_G2 } from './mathG2';
 
-export const MATH_SCOPES: readonly MisconceptionScope[] = [MATH_G1];
+export const MATH_SCOPES: readonly MisconceptionScope[] = [MATH_G1, MATH_G2];
