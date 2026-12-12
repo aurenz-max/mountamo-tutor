@@ -17,6 +17,10 @@ export interface PlayCanvas {
 
 export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   // Hands and lines
+  "star-pictures": { title: "Star Pictures", subject: "LANGUAGE_ARTS", strand: "Hands and lines", tier: "age-4",
+    skill: "Draw lines from star to star to copy a tent, a window and a bigger picture. Drawing with control, for age 4." },
+  "puddle-jump": { title: "Puddle Jump", subject: "LANGUAGE_ARTS", strand: "Hands and lines", tier: "age-3",
+    skill: "Jump a piglet into every puddle, then the biggest and the smallest one. Dragging and letting go, for age 3." },
   "ball-in-the-box": { title: "Ball in the Box", subject: "LANGUAGE_ARTS", strand: "Hands and lines", tier: "age-3",
     skill: "Learn to drag: the child puts a ball, a teddy bear and a toy car into a toy box with one finger. A first hands-on starter for a preschool child new to the screen." },
   "string-the-beads": { title: "String the Beads", subject: "LANGUAGE_ARTS", strand: "Hands and lines", tier: "age-3",
@@ -49,6 +53,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "lunch-line": { title: "Lunch Line", subject: "MATHEMATICS", strand: "Listening and doing", tier: "ready-for-k",
     skill: "Give lunch to the first, the last, the second and the one just behind in a line of animals. Order words, ready for kindergarten." },
   // Words
+  "copy-kitty": { title: "Copy Kitty", subject: "LANGUAGE_ARTS", strand: "Words", tier: "age-4",
+    skill: "Watch Kitty do a move, then say the action word or tap its picture so Puppy does it, ending with two moves in order. Naming action words for a four-year-old." },
   "who-is-sleeping": { title: "Who Is Sleeping?", subject: "LANGUAGE_ARTS", strand: "Words", tier: "age-3",
     skill: "Hear an action word (sleeping, jumping, eating, taking a bath) and find who is doing it. First action words for a three-year-old." },
   "sticker-on-teddy": { title: "A Sticker on Teddy", subject: "LANGUAGE_ARTS", strand: "Words", tier: "age-3",
@@ -60,6 +66,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "silly-picture": { title: "Silly Picture", subject: "LANGUAGE_ARTS", strand: "Words", tier: "ready-for-k",
     skill: "Find the fish in the tree, the car in the sea, the sunflower in the snow and the bird in the fish bowl. What is wrong in a picture, ready for kindergarten." },
   // Stories
+  "what-happened": { title: "What Happened?", subject: "LANGUAGE_ARTS", strand: "Stories", tier: "age-4",
+    skill: "Find what came before the chick, the melted ice cream, the wet dog and the popped balloon. Cause in a story, for age 4." },
   "bedtime-bear": { title: "Bedtime Bear", subject: "LANGUAGE_ARTS", strand: "Stories", tier: "age-3",
     skill: "Follow Bear through supper, bath, towel, pyjamas and bed, and pick what comes next each time. First story order for a three-year-old." },
   "three-pigs-next": { title: "Three Pigs: What Comes Next?", subject: "LANGUAGE_ARTS", strand: "Stories", tier: "age-4",
@@ -69,6 +77,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "start-the-book": { title: "Start the Book", subject: "LANGUAGE_ARTS", strand: "Stories", tier: "ready-for-k",
     skill: "Pick the book that is ready to read, then show where reading starts, which word is next and where the next line begins. How books work, ready for kindergarten." },
   // Sounds
+  "soft-voice-big-voice": { title: "Soft Voice, Big Voice", subject: "LANGUAGE_ARTS", strand: "Sounds", tier: "age-3",
+    skill: "Use a soft voice to call a shy bunny out and a big loud voice to wake a sleeping lion, then call softly without waking the lion. Choosing voice volume for a three-year-old." },
   "who-said-that": { title: "Who Said That?", subject: "LANGUAGE_ARTS", strand: "Sounds", tier: "age-3",
     skill: "Listen to a sound the tutor makes (moo, quack, baa, choo choo) and tap the animal or thing that makes it. First listening for sounds, for a three-year-old." },
   "echo-drums": { title: "Echo Drums", subject: "LANGUAGE_ARTS", strand: "Sounds", tier: "age-4",
@@ -95,6 +105,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "name-tag": { title: "Name on the Gate", subject: "LANGUAGE_ARTS", strand: "Letters", tier: "ready-for-k",
     skill: "Build the names Sam, Noah, Deb and Holly from letter blocks, first under each letter, then from a name beside the gate. Letters of a name in order, ready for kindergarten." },
   // Number
+  "give-the-same": { title: "Give the Same", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
+    skill: "Give Bunny as many cookies, strawberries and cupcakes as Bear has. Making an equal group, for age 4." },
   "all-gone": { title: "All Gone!", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
     skill: "Find the tree with no birds, with one bird, and the pond with no ducks. None and one, for age 4." },
   "fuel-the-rocket": { title: "Fuel the Rocket", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
@@ -161,6 +173,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "shape-hunt": { title: "Cookie Shapes", subject: "MATHEMATICS", strand: "Size, shape and pattern", tier: "ready-for-k",
     skill: "Put icing on every triangle, circle or square cookie, also the turned, small and thin ones. Shape names, ready for kindergarten." },
   // Sorting and the world
+  "boat-or-truck": { title: "Water, Road or Sky?", subject: "SOCIAL_STUDIES", strand: "Sorting and the world", tier: "age-3",
+    skill: "Put a boat, a car, a plane and more on the water, the road or in the sky. Where things go, for age 3." },
   "oops-move-it": { title: "Oops, Move It!", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-3",
     skill: "Put the fish back in the pond, the bird in the nest and the teddy in bed. Fixing what is silly, for age 3." },
   "crane-pull": { title: "Crane Pull", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-4",
@@ -192,6 +206,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "alive-or-not": { title: "Alive or Not", subject: "SCIENCE", strand: "Sorting and the world", tier: "ready-for-k",
     skill: "Put the living things in the garden, plants too, and leave out a robot, a train and a teddy bear. Alive or not alive, ready for kindergarten." },
   // Feelings and friends
+  "boo-boo-bandage": { title: "Boo-Boo Bandage", subject: "SOCIAL_STUDIES", strand: "Feelings and friends", tier: "age-3",
+    skill: "Put bandages where a bear, a bunny and a cat are hurt. Noticing and caring for a friend, for age 3." },
   "how-does-bear-feel": { title: "How Does Bear Feel?", subject: "SOCIAL_STUDIES", strand: "Feelings and friends", tier: "age-3",
     skill: "See what happened to Bear (ice cream fell, a present, loud thunder) and choose or say the feeling: happy, sad or scared. First feelings words for a three-year-old." },
   "help-a-friend": { title: "Help a Friend", subject: "SOCIAL_STUDIES", strand: "Feelings and friends", tier: "age-4",
@@ -218,6 +234,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "little-shop": { title: "Little Shop", subject: "LANGUAGE_ARTS", strand: "Memory and attention", tier: "ready-for-k",
     skill: "Look at a picture list of two, three or four things, then find them in the shop after the list folds. Memory, ready for kindergarten." },
   // Colour, music and making
+  "march-with-the-band": { title: "March with the Band", subject: "LANGUAGE_ARTS", strand: "Colour, music and making", tier: "age-4",
+    skill: "Tap a drum along with a marching band at a slow and a quick pace, then keep the beat going alone after the band rests. Keeping a steady beat for a four-year-old." },
   "pop-the-balloon": { title: "Pop the Balloon", subject: "SCIENCE", strand: "Colour, music and making", tier: "age-3",
     skill: "Hear a colour name (red, blue, green, yellow) and pop the balloons of that colour only. First colour names for a three-year-old." },
   "loud-and-soft": { title: "Loud and Soft", subject: "SCIENCE", strand: "Colour, music and making", tier: "age-3",
