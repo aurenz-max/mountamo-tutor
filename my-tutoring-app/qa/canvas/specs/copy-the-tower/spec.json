@@ -1,0 +1,551 @@
+{
+  "id": "copy-the-tower",
+  "title": "Copy the Tower",
+  "request": {
+    "topic": "Size, shape and pattern: build the same as a picture",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Look at a picture of a small building and put blocks together the same way."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A block lands on top of whatever is in that column, and comes off again. Nothing shows whether it belongs.",
+    "The same building a step to the left or right is the same building.",
+    "The wrong attempts are the usual ones: the right colours in the wrong order, and the plan turned round left to right.",
+    "From problem 3 there is a block too many, so using every block is not the way to finish."
+  ],
+  "problems": [
+    {
+      "params": {
+        "plan": [
+          [],
+          [
+            "red",
+            "blue",
+            "yellow"
+          ],
+          []
+        ],
+        "blocks": [
+          "yellow",
+          "red",
+          "blue"
+        ]
+      },
+      "ask": "Build a tower just like the one on the board.",
+      "goal": "Red is at the bottom, then blue, then yellow on top.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#col-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#col-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#col-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#col-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#col-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#col-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    },
+    {
+      "params": {
+        "plan": [
+          [
+            "blue"
+          ],
+          [
+            "red",
+            "yellow"
+          ],
+          []
+        ],
+        "blocks": [
+          "red",
+          "yellow",
+          "blue"
+        ]
+      },
+      "ask": "This one is low, then high. Can you make it?",
+      "goal": "The blue block is on the left of a red one with yellow on top.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#col-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#col-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#col-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#col-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#col-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#col-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    },
+    {
+      "params": {
+        "plan": [
+          [
+            "green"
+          ],
+          [
+            "blue",
+            "red"
+          ],
+          [
+            "yellow"
+          ]
+        ],
+        "blocks": [
+          "red",
+          "yellow",
+          "green",
+          "blue",
+          "red"
+        ]
+      },
+      "ask": "Build this house. You may have a block left over.",
+      "goal": "Green, then blue with red on top, then yellow.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#col-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-3",
+          "to": "#col-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#col-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#col-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#col-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#col-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-3",
+          "to": "#col-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#col-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    },
+    {
+      "params": {
+        "plan": [
+          [
+            "yellow",
+            "blue"
+          ],
+          [
+            "red"
+          ],
+          [
+            "green"
+          ]
+        ],
+        "blocks": [
+          "green",
+          "blue",
+          "red",
+          "blue",
+          "yellow"
+        ]
+      },
+      "ask": "Now a castle with one side up high. Copy it.",
+      "goal": "Yellow with blue on top, then red, then green.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-4",
+          "to": "#col-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#col-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#col-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#col-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#col-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#col-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-4",
+          "to": "#col-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#col-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    },
+    {
+      "params": {
+        "plan": [
+          [
+            "red",
+            "yellow"
+          ],
+          [
+            "blue"
+          ],
+          [
+            "green",
+            "red"
+          ]
+        ],
+        "blocks": [
+          "green",
+          "yellow",
+          "red",
+          "blue",
+          "red",
+          "yellow"
+        ]
+      },
+      "ask": "Last one! Two towers and a gate. Make the same.",
+      "goal": "Red with yellow on top, then blue, then green with red on top.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#col-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#col-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-3",
+          "to": "#col-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#col-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-4",
+          "to": "#col-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#col-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#col-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-3",
+          "to": "#col-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#col-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#block-4",
+          "to": "#col-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "each block has a place beside and above others",
+    "summary": "Look at a picture of a block building and make the same one, from a tower of three to five blocks in three columns. Copying a design, ready for kindergarten."
+  }
+}
