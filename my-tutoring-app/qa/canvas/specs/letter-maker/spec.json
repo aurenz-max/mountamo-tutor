@@ -1,0 +1,229 @@
+{
+  "id": "letter-maker",
+  "title": "Letter Maker",
+  "request": {
+    "topic": "Letters: what a letter is made of",
+    "grade": "preschool (age 4)",
+    "objective": "Make a letter from its lines and curves."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "Any part joins the stick in its own place, so a wrong part makes another letter and not an error.",
+    "It climbs from one part, to two that need a third left out, to a curve and a leg."
+  ],
+  "problems": [
+    {
+      "params": {
+        "letter": "T",
+        "friend": "bear",
+        "card": [
+          "cap"
+        ],
+        "parts": [
+          "foot",
+          "cap",
+          "bump"
+        ]
+      },
+      "ask": "This card has a T. Make a T with the stick!",
+      "goal": "The line across the top is on the stick and nothing else: a T.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-1",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-0",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "P",
+        "friend": "cat",
+        "card": [
+          "bump"
+        ],
+        "parts": [
+          "big",
+          "foot",
+          "bump"
+        ]
+      },
+      "ask": "Now make a P. Look: how big is the curve?",
+      "goal": "The small curve at the top is on the stick and nothing else: a P.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-2",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-0",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "F",
+        "friend": "dog",
+        "card": [
+          "top",
+          "mid"
+        ],
+        "parts": [
+          "mid",
+          "foot",
+          "top"
+        ]
+      },
+      "ask": "This one is F. Make it just like the card!",
+      "goal": "The top and middle lines are on the stick and nothing else: an F.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-2",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#part-0",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-2",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#part-0",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#part-1",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "R",
+        "friend": "frog",
+        "card": [
+          "bump",
+          "leg"
+        ],
+        "parts": [
+          "leg",
+          "belly",
+          "bump",
+          "foot"
+        ]
+      },
+      "ask": "This one is R. Make it just like the card!",
+      "goal": "The small top curve and the leg are on the stick and nothing else: an R.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#part-2",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#part-0",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#part-2",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#part-1",
+          "to": "#board"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a letter is told by its parts",
+    "summary": "Make a T, a P, an F and an R from wooden lines and curves. How letters are built, for age 4."
+  }
+}
