@@ -1,0 +1,556 @@
+{
+  "id": "chalk-shapes",
+  "title": "Chalk Shapes",
+  "request": {
+    "topic": "Pre-writing strokes: lines, circle, cross, square",
+    "grade": "preschool (age 4)",
+    "objective": "Draw a line down, a line across, a circle, a cross and a square with one finger."
+  },
+  "from": "written by Claude Code (no model call) as the demo of the canvas drawing ability (useDraw, shapeOf, crossOf), USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "The five strokes in the order children learn to draw them: down, across, circle, cross, square.",
+    "The chalk stays exactly as the child drew it. Nothing straightens it or turns it into a perfect shape, and nothing changes when it is right.",
+    "Where it is drawn counts too: rain starts under the cloud, the road runs low across the picture, the ribbon crosses on the present, the window is on the wall.",
+    "The misses are the usual ones at each step: a line the wrong way, a round line that is not closed, one ribbon line only, a circle for a window."
+  ],
+  "problems": [
+    {
+      "params": {
+        "make": "rain",
+        "chalk": "#bae6fd"
+      },
+      "ask": "Make rain fall down from the cloud.",
+      "goal": "Two or more lines going down from under the cloud.",
+      "proof": [
+        {
+          "do": "draw",
+          "target": "#board",
+          "path": [
+            [
+              -50,
+              -90
+            ],
+            [
+              -50,
+              10
+            ]
+          ]
+        },
+        {
+          "do": "draw",
+          "target": "#board",
+          "path": [
+            [
+              0,
+              -90
+            ],
+            [
+              0,
+              10
+            ]
+          ]
+        },
+        {
+          "do": "draw",
+          "target": "#board",
+          "path": [
+            [
+              50,
+              -90
+            ],
+            [
+              50,
+              10
+            ]
+          ],
+          "shot": "rain"
+        }
+      ],
+      "miss": [
+        {
+          "do": "draw",
+          "target": "#board",
+          "path": [
+            [
+              -120,
+              -60
+            ],
+            [
+              120,
+              -60
+            ]
+          ]
+        },
+        {
+          "do": "draw",
+          "target": "#board",
+          "path": [
+            [
+              -120,
+              -20
+            ],
+            [
+              120,
+              -20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "params": {
+        "make": "road",
+        "chalk": "#fde68a"
+      },
+      "ask": "Draw a road across, from the car to the house.",
+      "goal": "A long line going across, low in the picture.",
+      "proof": [
+        {
+          "do": "draw",
+          "target": "#board",
+          "path": [
+            [
+              -200,
+              110
+            ],
+            [
+              200,
+              110
+            ]
+          ]
+        }
+      ],
+      "miss": [
+        {
+          "do": "draw",
+          "target": "#board",
+          "path": [
+            [
+              -100,
+              -40
+            ],
+            [
+              -100,
+              140
+            ]
+          ]
+        },
+        {
+          "do": "draw",
+          "target": "#board",
+          "path": [
+            [
+              100,
+              -40
+            ],
+            [
+              100,
+              140
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "params": {
+        "make": "ball",
+        "chalk": "#fecaca"
+      },
+      "ask": "Draw a round ball for the seal.",
+      "goal": "A closed round line above the seal.",
+      "proof": [
+        {
+          "do": "draw",
+          "target": "#board",
+          "path": [
+            [
+              0,
+              -150
+            ],
+            [
+              17,
+              -147
+            ],
+            [
+              32,
+              -139
+            ],
+            [
+              44,
+              -127
+            ],
+            [
+              52,
+              -112
+            ],
+            [
+              55,
+              -95
+            ],
+            [
+              52,
+              -78
+            ],
+            [
+              44,
+              -63
+            ],
+            [
+              32,
+              -51
+            ],
+            [
+              17,
+              -43
+            ],
+            [
+              0,
+              -40
+            ],
+            [
+              -17,
+              -43
+            ],
+            [
+              -32,
+              -51
+            ],
+            [
+              -44,
+              -63
+            ],
+            [
+              -52,
+              -78
+            ],
+            [
+              -55,
+              -95
+            ],
+            [
+              -52,
+              -112
+            ],
+            [
+              -44,
+              -127
+            ],
+            [
+              -32,
+              -139
+            ],
+            [
+              -17,
+              -147
+            ],
+            [
+              0,
+              -150
+            ]
+          ]
+        }
+      ],
+      "miss": [
+        {
+          "do": "draw",
+          "target": "#board",
+          "path": [
+            [
+              0,
+              -150
+            ],
+            [
+              9,
+              -149
+            ],
+            [
+              19,
+              -147
+            ],
+            [
+              27,
+              -143
+            ],
+            [
+              35,
+              -137
+            ],
+            [
+              42,
+              -131
+            ],
+            [
+              47,
+              -123
+            ],
+            [
+              51,
+              -114
+            ],
+            [
+              54,
+              -105
+            ],
+            [
+              55,
+              -96
+            ],
+            [
+              54,
+              -86
+            ],
+            [
+              52,
+              -77
+            ],
+            [
+              48,
+              -69
+            ],
+            [
+              43,
+              -61
+            ],
+            [
+              36,
+              -54
+            ],
+            [
+              29,
+              -48
+            ],
+            [
+              20,
+              -44
+            ],
+            [
+              11,
+              -41
+            ],
+            [
+              2,
+              -40
+            ],
+            [
+              -8,
+              -41
+            ],
+            [
+              -17,
+              -43
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "params": {
+        "make": "ribbon",
+        "chalk": "#f9a8d4"
+      },
+      "ask": "Put a ribbon on the present: one line down, one line across.",
+      "goal": "A down line and an across line that cross on the present.",
+      "proof": [
+        {
+          "do": "draw",
+          "target": "#board",
+          "path": [
+            [
+              0,
+              -60
+            ],
+            [
+              0,
+              100
+            ]
+          ]
+        },
+        {
+          "do": "draw",
+          "target": "#board",
+          "path": [
+            [
+              -110,
+              20
+            ],
+            [
+              110,
+              20
+            ]
+          ],
+          "shot": "ribbon"
+        }
+      ],
+      "miss": [
+        {
+          "do": "draw",
+          "target": "#board",
+          "path": [
+            [
+              -110,
+              20
+            ],
+            [
+              110,
+              20
+            ]
+          ]
+        },
+        {
+          "do": "draw",
+          "target": "#board",
+          "path": [
+            [
+              -110,
+              60
+            ],
+            [
+              110,
+              60
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "params": {
+        "make": "window",
+        "chalk": "#f8fafc"
+      },
+      "ask": "Draw a square window on the house.",
+      "goal": "A closed line with four corners on the wall.",
+      "proof": [
+        {
+          "do": "draw",
+          "target": "#board",
+          "path": [
+            [
+              -90,
+              -10
+            ],
+            [
+              -20,
+              -10
+            ],
+            [
+              -20,
+              60
+            ],
+            [
+              -90,
+              60
+            ],
+            [
+              -90,
+              -12
+            ]
+          ]
+        }
+      ],
+      "miss": [
+        {
+          "do": "draw",
+          "target": "#board",
+          "path": [
+            [
+              -55,
+              -13
+            ],
+            [
+              -43,
+              -11
+            ],
+            [
+              -33,
+              -6
+            ],
+            [
+              -24,
+              3
+            ],
+            [
+              -19,
+              13
+            ],
+            [
+              -17,
+              25
+            ],
+            [
+              -19,
+              37
+            ],
+            [
+              -24,
+              47
+            ],
+            [
+              -33,
+              56
+            ],
+            [
+              -43,
+              61
+            ],
+            [
+              -55,
+              63
+            ],
+            [
+              -67,
+              61
+            ],
+            [
+              -77,
+              56
+            ],
+            [
+              -86,
+              47
+            ],
+            [
+              -91,
+              37
+            ],
+            [
+              -93,
+              25
+            ],
+            [
+              -91,
+              13
+            ],
+            [
+              -86,
+              3
+            ],
+            [
+              -77,
+              -6
+            ],
+            [
+              -67,
+              -11
+            ],
+            [
+              -55,
+              -13
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "pre-writing strokes: lines, circle, cross, square",
+    "summary": "Draw with a finger on a chalkboard: rain falling down, a road across, a round ball, a ribbon that crosses, a square window. The pre-writing strokes for a four-year-old."
+  }
+}

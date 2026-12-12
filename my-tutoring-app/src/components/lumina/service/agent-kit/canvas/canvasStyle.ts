@@ -35,6 +35,7 @@ All Lumina canvases share one look, so a child moving between them sees one worl
 - No row of buttons under the picture, no Reset or Clear (the lesson has Start over), and no live readout of the quantity the goal checks. A Test or Launch button inside the picture is welcome when the world must run before the child sees the result.
 - Nothing changes colour, shows a tick, turns green or says "Correct" when the goal is met: the lesson's Check does that.
 - A character the child helps, feeds, wakes or tells what to do is the kit's Buddy (a bear, dog, cat, bunny, lion or frog with a mood and a move), so the same friends appear in every canvas. Its mood and moves answer what the child did in the world, the same way for a right and a wrong try: a puppy that was told to sleep sleeps.
+- For a preschool canvas, things the child moves into places use the kit's useDragDrop, so a near miss lands and a tap-then-tap works; finger drawing uses useDraw with shapeOf; blocks that stack use settleStack.
 - Sound comes from the kit: playNote, playDrum and playSound for the world's own sounds, useBeat for a steady beat. Never write an AudioContext.
 - A canvas may be worked by voice (useVoice for how loud, useHeard for the words said). The rest of the screen still works by hand: every word a child can say has a picture to tap, and a loudness canvas draws the child's voice (rings that grow with it) so the child sees they are heard.`;
 

@@ -1,0 +1,188 @@
+{
+  "id": "lunch-for-friends",
+  "title": "Lunch for Friends",
+  "request": {
+    "topic": "Sorting: who eats what",
+    "grade": "preschool (age 3)",
+    "objective": "Give each animal friend the food it eats."
+  },
+  "from": "written by Claude Code (no model call) as the demo of the canvas drag-and-drop kit (useDragDrop) with Buddy, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Built on the kit's useDragDrop: a drop lands on the plate under it or the nearest plate within reach, so a near miss counts; a tap on a food and then a plate does the same for a child who cannot hold a drag.",
+    "A friend munches whatever it is given, right or wrong; the plate outline lights only while a food is held over it.",
+    "Problem 1 has two friends, problem 2 three, problem 3 has two foods for one friend and is played by taps.",
+    "The proof of problem 2 drops one food short of its plate, the way a three-year-old lets go."
+  ],
+  "problems": [
+    {
+      "params": {
+        "friends": [
+          "bunny",
+          "dog"
+        ],
+        "food": [
+          "bone",
+          "carrot"
+        ]
+      },
+      "ask": "Give each friend the food it eats.",
+      "goal": "The carrot is on the bunny's plate and the bone on the dog's.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#food-1",
+          "to": "#bunny"
+        },
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#dog",
+          "shot": "fed"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#bunny"
+        },
+        {
+          "do": "drag",
+          "target": "#food-1",
+          "to": "#dog"
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          "cat",
+          "bunny",
+          "dog"
+        ],
+        "food": [
+          "carrot",
+          "bone",
+          "fish"
+        ]
+      },
+      "ask": "Lunch for three. Who eats what?",
+      "goal": "Fish to the cat, carrot to the bunny, bone to the dog.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#food-2",
+          "to": "#cat",
+          "oy": -60
+        },
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#bunny"
+        },
+        {
+          "do": "drag",
+          "target": "#food-1",
+          "to": "#dog"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#food-2",
+          "to": "#dog"
+        },
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#bunny"
+        },
+        {
+          "do": "drag",
+          "target": "#food-1",
+          "to": "#cat"
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          "bear",
+          "cat"
+        ],
+        "food": [
+          "fish",
+          "honey",
+          "fish"
+        ]
+      },
+      "ask": "Bear and Cat are hungry. Give out all the food.",
+      "goal": "The honey to the bear and both fish to the cat.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#food-1"
+        },
+        {
+          "do": "click",
+          "target": "#bear"
+        },
+        {
+          "do": "click",
+          "target": "#food-0"
+        },
+        {
+          "do": "click",
+          "target": "#cat"
+        },
+        {
+          "do": "click",
+          "target": "#food-2"
+        },
+        {
+          "do": "click",
+          "target": "#cat",
+          "shot": "fed"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#food-1"
+        },
+        {
+          "do": "click",
+          "target": "#bear"
+        },
+        {
+          "do": "click",
+          "target": "#food-0"
+        },
+        {
+          "do": "click",
+          "target": "#cat"
+        },
+        {
+          "do": "click",
+          "target": "#food-2"
+        },
+        {
+          "do": "click",
+          "target": "#bear"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "each animal eats its own food",
+    "summary": "Drag or tap each food onto the plate of the animal friend that eats it: a carrot for the bunny, a bone for the dog, fish for the cat. Sorting by who eats what for a three-year-old."
+  }
+}

@@ -77,7 +77,7 @@ const STEP_SCHEMA = {
   items: {
     type: 'object',
     properties: {
-      do: { type: 'string', enum: ['click', 'drag', 'set', 'press', 'wait', 'voice', 'hear'] },
+      do: { type: 'string', enum: ['click', 'drag', 'set', 'press', 'wait', 'voice', 'hear', 'draw'] },
       target: { type: 'string', description: 'click and drag: a CSS selector for the element, such as #beam-2 (give your elements ids).' },
       to: { type: 'string', description: 'drag: a CSS selector for where it ends. Or use dx and dy.' },
       dx: { type: 'number', description: 'drag: page pixels moved right from the start.' },
@@ -88,6 +88,7 @@ const STEP_SCHEMA = {
       ms: { type: 'number', description: 'wait: milliseconds, for an animation or a run to finish (at most 6000). voice: how long the child makes the sound.' },
       level: { type: 'number', description: 'voice (a canvas using useVoice): how loud the child is, 0-1; about 0.25 is a soft voice and 0.8 a shout.' },
       text: { type: 'string', description: 'hear (a canvas using useHeard): what the child says, such as "the red one".' },
+      pathJson: { type: 'string', description: 'draw (a canvas using useDraw): one finger stroke as JSON points in page pixels from the centre of target, such as [[0,-60],[60,0],[0,60],[-60,0],[0,-60]] for a circle.' },
     },
     required: ['do'],
   },
@@ -182,14 +183,20 @@ A rewrite clears these, so play again after it. Then a reader who sees only the 
 
 const parseJson = (s: string): unknown => { try { return JSON.parse(s); } catch { return s; } };
 
+/** A draw step's points: pairs of finite numbers, at most 200. */
+const readPath = (v: unknown): Array<[number, number]> => (Array.isArray(v) ? v : [])
+  .filter((p): p is [number, number] => Array.isArray(p) && Number.isFinite(Number(p[0])) && Number.isFinite(Number(p[1])))
+  .slice(0, 200).map(p => [Number(p[0]), Number(p[1])]);
+
 function readSteps(v: unknown): PlayStep[] {
   return arr(v).map((s): PlayStep => ({
-    do: (['click', 'drag', 'set', 'press', 'wait', 'voice', 'hear'].includes(str(s.do)) ? str(s.do) : 'wait') as PlayStep['do'],
+    do: (['click', 'drag', 'set', 'press', 'wait', 'voice', 'hear', 'draw'].includes(str(s.do)) ? str(s.do) : 'wait') as PlayStep['do'],
     ...(str(s.target) ? { target: str(s.target) } : {}), ...(str(s.to) ? { to: str(s.to) } : {}),
     ...(num(s.dx) !== undefined ? { dx: num(s.dx) } : {}), ...(num(s.dy) !== undefined ? { dy: num(s.dy) } : {}),
     ...(str(s.label) ? { label: str(s.label) } : {}), ...(s.valueJson !== undefined ? { value: parseJson(String(s.valueJson)) } : {}),
     ...(str(s.key) ? { key: str(s.key) } : {}), ...(num(s.ms) !== undefined ? { ms: num(s.ms) } : {}),
     ...(num(s.level) !== undefined ? { level: num(s.level) } : {}), ...(str(s.text) ? { text: str(s.text) } : {}),
+    ...(str(s.pathJson) ? { path: readPath(parseJson(str(s.pathJson))) } : {}),
   }));
 }
 
