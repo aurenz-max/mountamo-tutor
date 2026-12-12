@@ -1,0 +1,194 @@
+{
+  "id": "loud-and-soft",
+  "title": "Loud and Soft",
+  "request": {
+    "topic": "Music: loud and soft sounds",
+    "grade": "preschool (age 3)",
+    "objective": "Tell a loud sound from a soft one."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "Everything can be played as often as wanted; Check asks about the one played last.",
+    "The rings that go out show the loudness too, for a child who cannot hear it.",
+    "On the last problem all three are the same drum, so only listening helps."
+  ],
+  "problems": [
+    {
+      "params": {
+        "things": [
+          {
+            "pic": "🥁",
+            "loud": true
+          },
+          {
+            "pic": "🔔",
+            "loud": false
+          },
+          {
+            "pic": "🎺",
+            "loud": true
+          }
+        ],
+        "want": "soft"
+      },
+      "ask": "Bear is asleep. Play something soft.",
+      "goal": "The soft bell was played last and Bear sleeps.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#play-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#play-0"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          {
+            "pic": "🎺",
+            "loud": true
+          },
+          {
+            "pic": "🎐",
+            "loud": false
+          },
+          {
+            "pic": "🪈",
+            "loud": false
+          }
+        ],
+        "want": "loud"
+      },
+      "ask": "Now wake Bear up! Play something loud.",
+      "goal": "The trumpet was played last and Bear is awake.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#play-0"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#play-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          {
+            "pic": "🎐",
+            "loud": false
+          },
+          {
+            "pic": "🎷",
+            "loud": true
+          },
+          {
+            "pic": "🥁",
+            "loud": true
+          }
+        ],
+        "want": "soft"
+      },
+      "ask": "Bear sleeps again. Play something soft.",
+      "goal": "The wind chime was played last and Bear sleeps.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#play-0"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#play-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          {
+            "pic": "🥁",
+            "loud": true
+          },
+          {
+            "pic": "🥁",
+            "loud": false
+          },
+          {
+            "pic": "🥁",
+            "loud": true
+          }
+        ],
+        "want": "soft"
+      },
+      "ask": "Three drums! Find the soft one.",
+      "goal": "The soft drum was played last and Bear sleeps.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#play-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#play-2"
+        },
+        {
+          "do": "wait",
+          "ms": 1000
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a loud sound carries far, a soft one does not",
+    "summary": "Play drums, bells and horns beside a sleeping bear, and find the soft one or the loud one. Loud and soft for a three-year-old."
+  }
+}

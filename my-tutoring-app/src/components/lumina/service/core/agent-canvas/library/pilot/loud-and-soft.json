@@ -1,0 +1,247 @@
+{
+ "id": "loud-and-soft",
+ "title": "Loud and Soft",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a loud sound carries far, a soft one does not",
+  "summary": "Play drums, bells and horns beside a sleeping bear, and find the soft one or the loud one. Loud and soft for a three-year-old."
+ },
+ "request": {
+  "topic": "Music: loud and soft sounds",
+  "grade": "preschool (age 3)",
+  "objective": "Tell a loud sound from a soft one."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Loud and soft (preschool, age 3): loud and soft sounds. Bear lies in bed; three things to play stand on the rug. Each\n  // tap plays one, and rings as wide as the sound is loud go out from it. A loud one wakes Bear; after a soft one he lies\n  // asleep. The child may play them all; Check asks about the one played last.\n  // params.things: three { pic, loud }, left to right. params.want: 'loud' | 'soft'.\n  const W = 680, H = 450;\n  const things = (Array.isArray(params.things) && params.things.length ? params.things : [{ pic: '🥁', loud: true }, { pic: '🔔', loud: false }, { pic: '🎺', loud: true }]).slice(0, 3);\n  const [last, setLast] = useState(null); // { i, k }: which was played, and the how-manieth play it is\n  const audio = useRef(null);\n  const awake = last ? !!things[last.i].loud : false;\n\n  useEffect(() => { lumina.goal(!!last && !!things[last.i].loud === (params.want === 'loud')); lumina.scene({ bearIs: awake ? 'awake' : 'asleep', playedLast: last ? `number ${last.i + 1} from the left, ${things[last.i].pic}` : 'nothing yet', timesPlayed: last ? last.k : 0 }); }, [last]);\n\n  const play = i => {\n    setLast(l => ({ i, k: (l ? l.k : 0) + 1 }));\n    try {\n      const Ctx = window.AudioContext || window.webkitAudioContext;\n      if (!audio.current) audio.current = new Ctx();\n      const ctx = audio.current, t = ctx.currentTime, loud = !!things[i].loud;\n      if (ctx.state === 'suspended') ctx.resume();\n      (loud ? [0, 0.16, 0.32] : [0, 0.28]).forEach((d, k) => {\n        const osc = ctx.createOscillator(), gain = ctx.createGain();\n        osc.type = loud ? 'sawtooth' : 'sine'; osc.frequency.setValueAtTime(loud ? 190 + i * 40 : 520 + i * 60 + k * 90, t + d);\n        if (loud) osc.frequency.exponentialRampToValueAtTime(110 + i * 30, t + d + 0.14);\n        gain.gain.setValueAtTime(0.0001, t + d); gain.gain.exponentialRampToValueAtTime(loud ? 0.5 : 0.05, t + d + 0.015); gain.gain.exponentialRampToValueAtTime(0.0001, t + d + (loud ? 0.2 : 0.5));\n        osc.connect(gain); gain.connect(ctx.destination); osc.start(t + d); osc.stop(t + d + 0.55);\n      });\n    } catch (e) { /* no sound device: the rings still show how loud it was */ }\n  };\n  const X = i => 340 + (i - 1) * 204, fur = 'url(#lsFur)', ln = { stroke: '#713f12', strokeWidth: 3 };\n\n  return (\n    <Panel>\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"lsWall\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#4c5a91\" /><stop offset=\"1\" stopColor=\"#8f9bcb\" /></linearGradient>\n          <radialGradient id=\"lsFur\" cx=\"0.4\" cy=\"0.3\" r=\"0.8\"><stop offset=\"0\" stopColor=\"#dca35a\" /><stop offset=\"1\" stopColor=\"#b0712a\" /></radialGradient>\n          <linearGradient id=\"lsQuilt\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#f9a8d4\" /><stop offset=\"1\" stopColor=\"#db5b9b\" /></linearGradient>\n          <style>{`.lsBig{animation:lsB .9s ease-out forwards}@keyframes lsB{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.3);opacity:0}}.lsSmall{animation:lsS .9s ease-out forwards}@keyframes lsS{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.02);opacity:0}}.lsZ{animation:lsZ 3s ease-in-out infinite}@keyframes lsZ{0%,100%{transform:translateY(4px);opacity:.5}50%{transform:translateY(-5px);opacity:1}}`}</style>\n        </defs>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" /><rect width={W} height={H} rx=\"14\" fill=\"url(#lsWall)\" />\n          <rect x=\"34\" y=\"26\" width=\"104\" height=\"108\" rx=\"8\" fill=\"#0b1030\" stroke=\"#fff7ed\" strokeWidth=\"8\" /><circle cx=\"94\" cy=\"66\" r=\"20\" fill=\"#fef3c7\" /><circle cx=\"104\" cy=\"59\" r=\"17\" fill=\"#0b1030\" />{[[56, 50], [62, 104], [116, 108]].map(([x, y]) => <circle key={x} cx={x} cy={y} r=\"3\" fill=\"#fff\" />)}\n          <path d={`M 0 256 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill=\"#8a6142\" /><rect y=\"250\" width={W} height=\"9\" fill=\"#fff7ed\" /><ellipse cx=\"340\" cy=\"372\" rx=\"324\" ry=\"70\" fill=\"#a7f3d0\" /><ellipse cx=\"340\" cy=\"372\" rx=\"304\" ry=\"60\" fill=\"none\" stroke=\"#059669\" strokeWidth=\"4\" strokeDasharray=\"12 9\" />\n          {/* the bed, seen from the side, and Bear */}\n          <rect x=\"178\" y=\"84\" width=\"18\" height=\"194\" rx=\"8\" fill=\"#92400e\" /><rect x=\"524\" y=\"140\" width=\"18\" height=\"138\" rx=\"8\" fill=\"#92400e\" /><rect x=\"190\" y=\"206\" width=\"342\" height=\"50\" rx=\"6\" fill=\"#b5763a\" stroke=\"#78350f\" strokeWidth=\"3\" /><rect x=\"192\" y=\"174\" width=\"338\" height=\"42\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#94a3b8\" strokeWidth=\"2.5\" /><ellipse cx=\"248\" cy=\"166\" rx=\"52\" ry=\"23\" fill=\"#e0e7ff\" stroke=\"#94a3b8\" strokeWidth=\"2.5\" />\n          <g style={{ transform: awake ? 'translate(22px, -34px)' : 'none', transition: 'transform .25s' }}>\n            {awake && <ellipse cx=\"256\" cy=\"190\" rx=\"40\" ry=\"44\" fill={fur} {...ln} />}\n            {[-1, 1].map(s => <g key={s}><circle cx={254 + s * 36} cy=\"106\" r=\"18\" fill={fur} {...ln} /><circle cx={254 + s * 36} cy=\"106\" r=\"9\" fill=\"#f3d9b1\" /></g>)}<circle cx=\"254\" cy=\"140\" r=\"49\" fill={fur} {...ln} /><ellipse cx=\"254\" cy=\"158\" rx=\"25\" ry=\"18\" fill=\"#f3d9b1\" /><ellipse cx=\"254\" cy=\"150\" rx=\"9\" ry=\"6\" fill=\"#1c1917\" />\n            {awake ? <g>{[234, 274].map(x => <g key={x}><circle cx={x} cy=\"132\" r=\"11\" fill=\"#fff\" stroke=\"#1c1917\" strokeWidth=\"2\" /><circle cx={x} cy=\"132\" r=\"5.5\" fill=\"#1c1917\" /></g>)}<ellipse cx=\"254\" cy=\"167\" rx=\"7\" ry=\"6\" fill=\"#7f1d1d\" /></g> : <path d=\"M 224 134 q 9 8 18 0 M 266 134 q 9 8 18 0 M 246 163 q 8 5 16 0\" fill=\"none\" stroke=\"#1c1917\" strokeWidth=\"4\" strokeLinecap=\"round\" />}\n          </g>\n          <path d=\"M 296 184 Q 350 136 430 158 Q 500 156 534 186 V 236 H 296 Z\" fill=\"url(#lsQuilt)\" stroke=\"#9d174d\" strokeWidth=\"3\" /><path d=\"M 350 160 V 236 M 410 156 V 236 M 470 160 V 236 M 298 200 H 534\" stroke=\"#fff\" strokeOpacity=\"0.5\" strokeWidth=\"3\" strokeDasharray=\"7 6\" />\n          {!awake && <path className=\"lsZ\" d=\"M 318 96 h 18 l -18 20 h 18 M 350 62 h 24 l -24 26 h 24\" fill=\"none\" stroke=\"#fff\" strokeWidth=\"5\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />}\n        </g>\n        {things.map((t, i) => <g key={i} transform={`translate(${X(i)} 356)`}>\n          {last && last.i === i && <g key={last.k} style={{ pointerEvents: 'none' }} fill=\"none\" stroke={t.loud ? '#f97316' : '#6366f1'}><circle r=\"66\" strokeWidth={t.loud ? 12 : 4} className={t.loud ? 'lsBig' : 'lsSmall'} />{t.loud && <circle r=\"46\" strokeWidth=\"10\" className=\"lsBig\" />}</g>}\n          <g id={'play-' + i} onClick={() => play(i)} style={{ cursor: 'pointer' }}><rect x=\"-66\" y=\"-60\" width=\"132\" height=\"120\" fill=\"transparent\" /><ellipse cy=\"50\" rx=\"50\" ry=\"9\" fill=\"#000\" opacity=\"0.2\" style={{ pointerEvents: 'none' }} /><text textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"104\" style={{ pointerEvents: 'none' }}>{t.pic}</text></g>\n        </g>)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "things": [
+     {
+      "pic": "🥁",
+      "loud": true
+     },
+     {
+      "pic": "🔔",
+      "loud": false
+     },
+     {
+      "pic": "🎺",
+      "loud": true
+     }
+    ],
+    "want": "soft"
+   },
+   "ask": "Bear is asleep. Play something soft.",
+   "goal": "The soft bell was played last and Bear sleeps.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#play-1"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#play-0"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "scene": {
+    "bearIs": "asleep",
+    "playedLast": "nothing yet",
+    "timesPlayed": 0
+   },
+   "proofScene": {
+    "bearIs": "asleep",
+    "playedLast": "number 2 from the left, 🔔",
+    "timesPlayed": 1
+   },
+   "missScene": {
+    "bearIs": "awake",
+    "playedLast": "number 1 from the left, 🥁",
+    "timesPlayed": 1
+   }
+  },
+  {
+   "params": {
+    "things": [
+     {
+      "pic": "🎺",
+      "loud": true
+     },
+     {
+      "pic": "🎐",
+      "loud": false
+     },
+     {
+      "pic": "🪈",
+      "loud": false
+     }
+    ],
+    "want": "loud"
+   },
+   "ask": "Now wake Bear up! Play something loud.",
+   "goal": "The trumpet was played last and Bear is awake.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#play-0"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#play-1"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "scene": {
+    "bearIs": "asleep",
+    "playedLast": "nothing yet",
+    "timesPlayed": 0
+   },
+   "proofScene": {
+    "bearIs": "awake",
+    "playedLast": "number 1 from the left, 🎺",
+    "timesPlayed": 1
+   },
+   "missScene": {
+    "bearIs": "asleep",
+    "playedLast": "number 2 from the left, 🎐",
+    "timesPlayed": 1
+   }
+  },
+  {
+   "params": {
+    "things": [
+     {
+      "pic": "🎐",
+      "loud": false
+     },
+     {
+      "pic": "🎷",
+      "loud": true
+     },
+     {
+      "pic": "🥁",
+      "loud": true
+     }
+    ],
+    "want": "soft"
+   },
+   "ask": "Bear sleeps again. Play something soft.",
+   "goal": "The wind chime was played last and Bear sleeps.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#play-0"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#play-1"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "scene": {
+    "bearIs": "asleep",
+    "playedLast": "nothing yet",
+    "timesPlayed": 0
+   },
+   "proofScene": {
+    "bearIs": "asleep",
+    "playedLast": "number 1 from the left, 🎐",
+    "timesPlayed": 1
+   },
+   "missScene": {
+    "bearIs": "awake",
+    "playedLast": "number 2 from the left, 🎷",
+    "timesPlayed": 1
+   }
+  },
+  {
+   "params": {
+    "things": [
+     {
+      "pic": "🥁",
+      "loud": true
+     },
+     {
+      "pic": "🥁",
+      "loud": false
+     },
+     {
+      "pic": "🥁",
+      "loud": true
+     }
+    ],
+    "want": "soft"
+   },
+   "ask": "Three drums! Find the soft one.",
+   "goal": "The soft drum was played last and Bear sleeps.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#play-1"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#play-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "scene": {
+    "bearIs": "asleep",
+    "playedLast": "nothing yet",
+    "timesPlayed": 0
+   },
+   "proofScene": {
+    "bearIs": "asleep",
+    "playedLast": "number 2 from the left, 🥁",
+    "timesPlayed": 1
+   },
+   "missScene": {
+    "bearIs": "awake",
+    "playedLast": "number 3 from the left, 🥁",
+    "timesPlayed": 1
+   }
+  }
+ ]
+}

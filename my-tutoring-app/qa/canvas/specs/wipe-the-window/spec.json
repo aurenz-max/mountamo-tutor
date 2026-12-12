@@ -1,0 +1,410 @@
+{
+  "id": "wipe-the-window",
+  "title": "Wipe the Window",
+  "request": {
+    "topic": "Hands: rub until it is all clean",
+    "grade": "preschool (age 3)",
+    "objective": "Move a sponge over a whole area until all of it is clean."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "A splat goes when the sponge passes over its middle. The sponge stays where it is let go, so a child can stop and go on.",
+    "Someone stands outside, so there is a reason to wipe.",
+    "It climbs from four splats, to two corners far apart, to a ring of splats, to the whole window."
+  ],
+  "problems": [
+    {
+      "params": {
+        "mud": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "friend": "🐶"
+      },
+      "ask": "Wipe off all the mud. Who is there?",
+      "goal": "All four splats are gone.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-5"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-7"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        }
+      ]
+    },
+    {
+      "params": {
+        "mud": [
+          0,
+          1,
+          7,
+          8
+        ],
+        "friend": "🐱"
+      },
+      "ask": "Mud up high and down low! Wipe it off.",
+      "goal": "The splats at the top and at the bottom are gone.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-8"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-7"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        }
+      ]
+    },
+    {
+      "params": {
+        "mud": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "friend": "🐻"
+      },
+      "ask": "Wipe all around. Who is hiding?",
+      "goal": "The bow of splats is gone.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-2"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-5"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        }
+      ]
+    },
+    {
+      "params": {
+        "mud": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "friend": "🦁"
+      },
+      "ask": "So much mud! Wipe the whole window.",
+      "goal": "All nine splats are gone.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-2"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-5"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-4"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-6"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-7"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-8"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-0"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-2"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-5"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "drag",
+          "target": "#sponge",
+          "to": "#spot-4"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "experiment"
+    ],
+    "mechanism": "rubbing every part makes the whole clean",
+    "summary": "Push a sponge over a muddy window until all of it is clean and the friend outside can be seen. A whole-hand rubbing move for a three-year-old."
+  }
+}

@@ -1,0 +1,301 @@
+{
+ "id": "feed-the-hippo",
+ "title": "Feed the Hippo",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "count"
+  ],
+  "mechanism": "stop when there are as many as asked",
+  "summary": "Give a hungry hippo, bunny or bear one, two or three things to eat, with more food lying there than is asked for. First giving of a number for a three-year-old."
+ },
+ "request": {
+  "topic": "Number: give one, give two",
+  "grade": "preschool (age 3)",
+  "objective": "Give one, two or three things when asked for that many."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Feed the hippo (preschool, age 3): give one, give two. Food lies on a picnic cloth; a hungry animal sits at its plate.\n  // The child drags food onto the plate. The plate takes whatever it is given, and food can be taken back again.\n  // params.eater: 'hippo' | 'bunny' | 'bear'. params.food: one emoji. params.out: how many lie on the cloth. params.want.\n  const W = 680, H = 460;\n  const eater = ['hippo', 'bunny', 'bear'].includes(params.eater) ? params.eater : 'hippo';\n  const out = Math.max(2, Math.min(4, Number(params.out) || 3)), want = Number(params.want) || 1;\n  const [on, setOn] = useState(() => Array(out).fill(false));\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n  const n = on.filter(Boolean).length;\n\n  useEffect(() => { lumina.goal(n === want); lumina.scene({ eater, foodOnThePlate: n, foodOnTheCloth: out - n }); }, [on]);\n\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = (i, e) => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ i, id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };\n  const move = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };\n  const up = e => {\n    if (!drag || e.pointerId !== drag.id) return;\n    const p = point(e), i = drag.i; setDrag(null);\n    if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return;\n    setOn(o => o.map((v, j) => (j === i ? p.y < 318 : v)));\n  };\n  const spot = i => { if (!on[i]) return { x: 340 + (i - (out - 1) / 2) * 132, y: 388 }; const k = on.slice(0, i).filter(Boolean).length; return { x: 340 + (k - (n - 1) / 2) * 88, y: 246 }; };\n  const C = { hippo: ['#94a3b8', '#e2b6c6', '#475569'], bunny: ['#e7e5e4', '#fbcfe8', '#78716c'], bear: ['#b7791f', '#e7c78f', '#713f12'] }[eater];\n  const food = i => { const held = drag && drag.i === i, p = held ? drag : spot(i); return <g key={i} id={'food-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .3s ease-out' }}><rect x=\"-43\" y=\"-43\" width=\"86\" height=\"86\" fill=\"transparent\" /><ellipse cy=\"36\" rx=\"30\" ry=\"6\" fill=\"#000\" opacity=\"0.2\" /><text textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"74\">{params.food || '🍎'}</text></g>; };\n  const all = on.map((_, i) => i);\n\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"fhSky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#bae6fd\" /><stop offset=\"1\" stopColor=\"#f0f9ff\" /></linearGradient>\n          <radialGradient id=\"fhBall\" cx=\"0.38\" cy=\"0.26\" r=\"0.9\"><stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0.42\" /><stop offset=\"0.5\" stopColor=\"#fff\" stopOpacity=\"0\" /><stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.24\" /></radialGradient>\n        </defs>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" /><rect width={W} height={H} rx=\"14\" fill=\"url(#fhSky)\" />\n          <path d={`M 0 190 Q 170 150 340 184 T ${W} 176 V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill=\"#a7d08c\" />\n          {[[70, 160], [612, 152]].map(([x, y]) => <g key={x} transform={`translate(${x} ${y})`}><rect x=\"-8\" y=\"16\" width=\"16\" height=\"56\" fill=\"#92400e\" /><circle r=\"40\" fill=\"#5fa052\" /><circle cx=\"-14\" cy=\"-10\" r=\"22\" fill=\"#79bb69\" /></g>)}\n          {/* the eater, behind its plate */}\n          <g transform=\"translate(340 116)\" stroke={C[2]} strokeWidth=\"3\">\n            <path d=\"M -96 118 Q -110 18 0 14 Q 110 18 96 118 Z\" fill={C[0]} />\n            {eater === 'bunny' ? [-1, 1].map(s => <g key={s} transform={`rotate(${s * 12} ${s * 24} -40)`}><ellipse cx={s * 26} cy=\"-66\" rx=\"17\" ry=\"42\" fill={C[0]} /><ellipse cx={s * 26} cy=\"-62\" rx=\"8\" ry=\"28\" fill={C[1]} stroke=\"none\" /></g>) : [-1, 1].map(s => <g key={s}><circle cx={s * (eater === 'hippo' ? 46 : 54)} cy={eater === 'hippo' ? -62 : -54} r={eater === 'hippo' ? 15 : 22} fill={C[0]} /><circle cx={s * (eater === 'hippo' ? 46 : 54)} cy={eater === 'hippo' ? -62 : -54} r={eater === 'hippo' ? 7 : 11} fill={C[1]} stroke=\"none\" /></g>)}\n            <ellipse cy=\"-12\" rx={eater === 'hippo' ? 66 : 70} ry={eater === 'hippo' ? 56 : 60} fill={C[0]} /><ellipse cy=\"-12\" rx=\"66\" ry=\"56\" fill=\"url(#fhBall)\" stroke=\"none\" />\n            {eater === 'hippo' ? <g><ellipse cy=\"28\" rx=\"86\" ry=\"44\" fill=\"#a3b1c4\" /><ellipse cy=\"28\" rx=\"86\" ry=\"44\" fill=\"url(#fhBall)\" stroke=\"none\" /><ellipse cx=\"-28\" cy=\"8\" rx=\"9\" ry=\"6\" fill=\"#475569\" stroke=\"none\" /><ellipse cx=\"28\" cy=\"8\" rx=\"9\" ry=\"6\" fill=\"#475569\" stroke=\"none\" /><path d=\"M -56 30 Q 0 74 56 30 Z\" fill=\"#9f1239\" /><path d=\"M -30 34 h 16 v 13 h -16 Z M 14 34 h 16 v 13 h -16 Z\" fill=\"#fff\" strokeWidth=\"1.5\" /></g> : <g><ellipse cy=\"14\" rx=\"34\" ry=\"25\" fill={C[1]} stroke=\"none\" /><ellipse cy=\"2\" rx=\"10\" ry=\"7\" fill=\"#1c1917\" stroke=\"none\" /><path d=\"M -20 14 Q 0 42 20 14 Z\" fill=\"#9f1239\" /></g>}\n            {[-26, 26].map(x => <g key={x} stroke=\"none\"><circle cx={x} cy=\"-30\" r=\"9\" fill=\"#1c1917\" /><circle cx={x + 3} cy=\"-34\" r=\"3\" fill=\"#fff\" /></g>)}\n          </g>\n        </g>\n        <g id=\"plate\" style={{ pointerEvents: 'none' }}><ellipse cx=\"340\" cy=\"268\" rx=\"206\" ry=\"46\" fill=\"#000\" opacity=\"0.2\" /><ellipse cx=\"340\" cy=\"260\" rx=\"206\" ry=\"46\" fill=\"#fff\" stroke=\"#94a3b8\" strokeWidth=\"3\" /><ellipse cx=\"340\" cy=\"256\" rx=\"156\" ry=\"31\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\" strokeWidth=\"3\" /></g>\n        <g style={{ pointerEvents: 'none' }}><path d=\"M 60 338 H 620 L 654 442 H 26 Z\" fill=\"#fef3c7\" stroke=\"#ea580c\" strokeWidth=\"4\" strokeLinejoin=\"round\" /><path d=\"M 78 352 H 602 L 628 428 H 52 Z\" fill=\"none\" stroke=\"#fb923c\" strokeWidth=\"3\" strokeDasharray=\"12 8\" /></g>\n        {all.filter(i => !drag || drag.i !== i).map(food)}{drag && food(drag.i)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "eater": "hippo",
+    "food": "🍎",
+    "out": 3,
+    "want": 1
+   },
+   "ask": "Hippo is hungry. Give him one apple.",
+   "goal": "One apple is on the plate.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#food-1",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#food-0",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#food-1",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "scene": {
+    "eater": "hippo",
+    "foodOnThePlate": 0,
+    "foodOnTheCloth": 3
+   },
+   "proofScene": {
+    "eater": "hippo",
+    "foodOnThePlate": 1,
+    "foodOnTheCloth": 2
+   },
+   "missScene": {
+    "eater": "hippo",
+    "foodOnThePlate": 2,
+    "foodOnTheCloth": 1
+   }
+  },
+  {
+   "params": {
+    "eater": "hippo",
+    "food": "🍉",
+    "out": 3,
+    "want": 2
+   },
+   "ask": "Now give Hippo two.",
+   "goal": "Two pieces of melon are on the plate.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#food-0",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#food-2",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#food-0",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#food-1",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#food-2",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "scene": {
+    "eater": "hippo",
+    "foodOnThePlate": 0,
+    "foodOnTheCloth": 3
+   },
+   "proofScene": {
+    "eater": "hippo",
+    "foodOnThePlate": 2,
+    "foodOnTheCloth": 1
+   },
+   "missScene": {
+    "eater": "hippo",
+    "foodOnThePlate": 3,
+    "foodOnTheCloth": 0
+   }
+  },
+  {
+   "params": {
+    "eater": "bunny",
+    "food": "🥕",
+    "out": 4,
+    "want": 2
+   },
+   "ask": "Give Bunny two carrots.",
+   "goal": "Two carrots are on the plate, two are left.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#food-1",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#food-2",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#food-1",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "scene": {
+    "eater": "bunny",
+    "foodOnThePlate": 0,
+    "foodOnTheCloth": 4
+   },
+   "proofScene": {
+    "eater": "bunny",
+    "foodOnThePlate": 2,
+    "foodOnTheCloth": 2
+   },
+   "missScene": {
+    "eater": "bunny",
+    "foodOnThePlate": 1,
+    "foodOnTheCloth": 3
+   }
+  },
+  {
+   "params": {
+    "eater": "bear",
+    "food": "🍓",
+    "out": 4,
+    "want": 3
+   },
+   "ask": "Give Bear three strawberries.",
+   "goal": "Three strawberries are on the plate, one is left.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#food-0",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#food-1",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#food-2",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#food-0",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#food-1",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#food-2",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#food-3",
+     "to": "#plate"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "scene": {
+    "eater": "bear",
+    "foodOnThePlate": 0,
+    "foodOnTheCloth": 4
+   },
+   "proofScene": {
+    "eater": "bear",
+    "foodOnThePlate": 3,
+    "foodOnTheCloth": 1
+   },
+   "missScene": {
+    "eater": "bear",
+    "foodOnThePlate": 4,
+    "foodOnTheCloth": 0
+   }
+  }
+ ]
+}
