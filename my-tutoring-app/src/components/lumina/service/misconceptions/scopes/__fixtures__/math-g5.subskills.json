@@ -1,0 +1,477 @@
+{
+ "source": "backend/reports/curriculum-canonicalize-2026-10-11/backup.json, curriculum_published MATHEMATICS grade 5",
+ "subskills": [
+  {
+   "id": "OPS005-01-a",
+   "description": "Evaluate simple numerical expressions containing one set of parentheses to determine the resulting value."
+  },
+  {
+   "id": "OPS005-01-b",
+   "description": "Calculate the value of expressions containing nested grouping symbols, such as brackets surrounding parentheses."
+  },
+  {
+   "id": "OPS005-01-c",
+   "description": "Solve complex expressions that utilize all three types of grouping symbols including braces, brackets, and parentheses."
+  },
+  {
+   "id": "OPS005-01-d",
+   "description": "Compare two grouped expressions to identify how the placement of grouping symbols fundamentally alters the final value."
+  },
+  {
+   "id": "OPS005-02-a",
+   "description": "Evaluate expressions with two distinct operations by prioritizing multiplication and division over addition and subtraction."
+  },
+  {
+   "id": "OPS005-02-b",
+   "description": "Solve expressions where multiplication and division occur sequentially by applying the left to right rule."
+  },
+  {
+   "id": "OPS005-02-c",
+   "description": "Determine the value of three and four operation expressions by applying the full PEMDAS sequence."
+  },
+  {
+   "id": "OPS005-02-d",
+   "description": "Execute multi-step computations that combine grouping symbols with the standard order of operations."
+  },
+  {
+   "id": "OPS005-02-e",
+   "description": "Analyze a worked order of operations problem to identify and correct specific procedural errors."
+  },
+  {
+   "id": "OPS005-03-a",
+   "description": "Translate simple verbal phrases into numerical expressions without performing any calculations."
+  },
+  {
+   "id": "OPS005-03-b",
+   "description": "Convert multi-step verbal phrases into numerical expressions, using parentheses to correctly indicate the order of operations."
+  },
+  {
+   "id": "OPS005-03-c",
+   "description": "Interpret and analyze the magnitude of an expression in words without calculating the final result."
+  },
+  {
+   "id": "OPS005-03-d",
+   "description": "Match real-world story scenarios with the specific numerical expression that models the situation."
+  },
+  {
+   "id": "OPS005-04-a",
+   "description": "Construct a sequence of numbers by repeatedly applying a single arithmetic rule."
+  },
+  {
+   "id": "OPS005-04-b",
+   "description": "Generate and compare two different numerical sequences based on distinct starting points and rules."
+  },
+  {
+   "id": "OPS005-04-c",
+   "description": "Identify and articulate the multiplicative relationship between the terms of two parallel number sequences."
+  },
+  {
+   "id": "OPS005-04-d",
+   "description": "Discover and define the complex two-step rule that generates a specific numerical pattern."
+  },
+  {
+   "id": "OPS005-05-a",
+   "description": "Transform the corresponding terms of two number sequences into ordered coordinate pairs."
+  },
+  {
+   "id": "OPS005-05-b",
+   "description": "Plot generated coordinate pairs onto a first-quadrant coordinate plane to visualize the pattern relationship."
+  },
+  {
+   "id": "OPS005-05-c",
+   "description": "Interpret plotted coordinate points on a graph to determine the underlying rules that created the patterns."
+  },
+  {
+   "id": "OPS005-05-d",
+   "description": "Explain the real-world meaning of the graphed relationship between two patterns."
+  },
+  {
+   "id": "NBT005-01-a",
+   "description": "Identify the place and value of digits in decimals to thousandths."
+  },
+  {
+   "id": "NBT005-01-b",
+   "description": "Recognize that a digit in one place represents 10 times the value of the place to its right and 1/10 of the value of the place to its left."
+  },
+  {
+   "id": "NBT005-01-c",
+   "description": "Decompose a decimal into the sum of its place values."
+  },
+  {
+   "id": "NBT005-01-d",
+   "description": "Construct a decimal number by placing specific digits into their correct place-value columns based on descriptive clues."
+  },
+  {
+   "id": "NBT005-02-a",
+   "description": "Write decimals in expanded form by showing the sum of each digit value."
+  },
+  {
+   "id": "NBT005-02-b",
+   "description": "Translate between standard numerical form and word form for decimals."
+  },
+  {
+   "id": "NBT005-02-c",
+   "description": "Represent decimals in expanded notation using fractions and powers of ten."
+  },
+  {
+   "id": "NBT005-02-d",
+   "description": "Convert flexibly among standard, expanded, and word forms for a given decimal."
+  },
+  {
+   "id": "NBT005-03-a",
+   "description": "Compare two decimals to thousandths by examining digits in each place value."
+  },
+  {
+   "id": "NBT005-03-b",
+   "description": "Order a set of decimals from least to greatest using place value understanding."
+  },
+  {
+   "id": "NBT005-03-c",
+   "description": "Round decimals to the nearest whole, tenth, or hundredth."
+  },
+  {
+   "id": "NBT005-03-d",
+   "description": "Round decimals by justifying decisions using the digit to the right."
+  },
+  {
+   "id": "NBT005-04-a",
+   "description": "Observe and explain the pattern of zeros when multiplying whole numbers by powers of 10."
+  },
+  {
+   "id": "NBT005-04-b",
+   "description": "Track the shift of the decimal point when multiplying or dividing decimals by powers of 10."
+  },
+  {
+   "id": "NBT005-04-c",
+   "description": "Use exponent notation (10 to the power of n) to denote powers of 10 and apply them to decimal calculations."
+  },
+  {
+   "id": "NBT005-05-a",
+   "description": "Calculate products of three-digit by one-digit numbers using area models and partial products."
+  },
+  {
+   "id": "NBT005-05-b",
+   "description": "Multiply two two-digit numbers using the area model and sum of partial products."
+  },
+  {
+   "id": "NBT005-05-c",
+   "description": "Solve multi-digit multiplication problems using the standard algorithm."
+  },
+  {
+   "id": "NBT005-05-d",
+   "description": "Solve multi-step word problems requiring multiplication of multi-digit numbers."
+  },
+  {
+   "id": "NBT005-06-a",
+   "description": "Divide three-digit dividends by one-digit divisors using partial quotients based on place value."
+  },
+  {
+   "id": "NBT005-06-b",
+   "description": "Execute division of up to four-digit dividends by two-digit divisors using place-value strategies."
+  },
+  {
+   "id": "NBT005-06-c",
+   "description": "Divide with two-digit divisors and interpret remainders in real-world contexts."
+  },
+  {
+   "id": "NBT005-06-d",
+   "description": "Solve multi-step division word problems and verify results using multiplication."
+  },
+  {
+   "id": "NBT005-07-a",
+   "description": "Perform addition of decimals to hundredths by aligning place values with base-ten blocks."
+  },
+  {
+   "id": "NBT005-07-b",
+   "description": "Perform subtraction of decimals to hundredths using base-ten block regrouping."
+  },
+  {
+   "id": "NBT005-07-c",
+   "description": "Add and subtract decimals to hundredths using the standard aligned algorithm."
+  },
+  {
+   "id": "NBT005-07-d",
+   "description": "Multiply decimals to hundredths by using estimation to correctly place the decimal point."
+  },
+  {
+   "id": "NBT005-07-e",
+   "description": "Divide decimals to hundredths using place-value reasoning and division models."
+  },
+  {
+   "id": "NF003-01-a",
+   "description": "Find a common denominator for two fractions using equivalent fractions displayed on partitioned fraction bars."
+  },
+  {
+   "id": "NF003-01-b",
+   "description": "Add two fractions with unlike denominators by combining shaded regions on visual fraction circles."
+  },
+  {
+   "id": "NF003-01-c",
+   "description": "Subtract two fractions with unlike denominators by physically removing a portion from a fraction bar model."
+  },
+  {
+   "id": "NF003-01-d",
+   "description": "Perform addition and subtraction of fractions with unlike denominators by jumping along a number line."
+  },
+  {
+   "id": "NF003-01-e",
+   "description": "Solve arithmetic problems involving the addition and subtraction of mixed numbers with unlike denominators."
+  },
+  {
+   "id": "NF003-02-a",
+   "description": "Model addition and subtraction word problems using bar models to represent fractions of a total."
+  },
+  {
+   "id": "NF003-02-b",
+   "description": "Apply standard addition and subtraction algorithms to solve real-world fraction word problems."
+  },
+  {
+   "id": "NF003-02-c",
+   "description": "Estimate sums and differences of fractions using benchmark values like 0, 1/2, and 1 to determine if an answer is reasonable."
+  },
+  {
+   "id": "NF003-02-d",
+   "description": "Solve multi-step fraction word problems that require adding and subtracting more than two fractional quantities."
+  },
+  {
+   "id": "NF003-03-a",
+   "description": "Interpret a fraction as the division of a numerator by a denominator using a visual bar-sharing model."
+  },
+  {
+   "id": "NF003-03-b",
+   "description": "Solve equal-sharing word problems where the result is a fraction or mixed number."
+  },
+  {
+   "id": "NF003-03-c",
+   "description": "Convert improper fractions to mixed numbers and vice versa using division and multiplication logic."
+  },
+  {
+   "id": "NF003-03-d",
+   "description": "Interpret the remainder of a division problem as a fractional part of the divisor."
+  },
+  {
+   "id": "NF003-04-a",
+   "description": "Multiply a fraction by a whole number using repeated addition represented on a number line."
+  },
+  {
+   "id": "NF003-04-b",
+   "description": "Find a fraction of a whole-number quantity using bar models for context."
+  },
+  {
+   "id": "NF003-04-c",
+   "description": "Multiply a fraction by a fraction using an interactive area model."
+  },
+  {
+   "id": "NF003-04-d",
+   "description": "Find the area of a rectangle with fractional side lengths by tiling the region with unit squares."
+  },
+  {
+   "id": "NF003-04-e",
+   "description": "Multiply fractions using the algorithm and connect it to the visual area model representations."
+  },
+  {
+   "id": "NF003-05-a",
+   "description": "Multiply mixed numbers using area models or by converting to improper fractions first."
+  },
+  {
+   "id": "NF003-05-b",
+   "description": "Predict whether a product is greater or less than a factor without computing by analyzing the size of the other factor."
+  },
+  {
+   "id": "NF003-05-c",
+   "description": "Explain why multiplying by a fraction greater than 1 increases a value and multiplying by a fraction less than 1 decreases it."
+  },
+  {
+   "id": "NF003-05-d",
+   "description": "Solve real-world resizing and scaling problems involving mixed numbers and fractions."
+  },
+  {
+   "id": "NF003-06-a",
+   "description": "Model dividing a unit fraction by a whole number using subdivided fraction bars."
+  },
+  {
+   "id": "NF003-06-b",
+   "description": "Divide a unit fraction by a whole number using partitioning jumps on a number line."
+  },
+  {
+   "id": "NF003-06-c",
+   "description": "Solve sharing word problems where a fraction of something is divided equally among a group."
+  },
+  {
+   "id": "NF003-06-d",
+   "description": "Verify division of unit fractions by checking the result through multiplication."
+  },
+  {
+   "id": "NF003-07-a",
+   "description": "Model dividing a whole number by a unit fraction by counting how many fractional parts fit into the whole using fraction bars."
+  },
+  {
+   "id": "NF003-07-b",
+   "description": "Divide a whole number by a unit fraction by counting fractional intervals on a number line."
+  },
+  {
+   "id": "NF003-07-c",
+   "description": "Solve measurement-division word problems involving dividing a whole number of items into fractional portions."
+  },
+  {
+   "id": "NF003-07-d",
+   "description": "Check the division of whole numbers by unit fractions by relating it to multiplication."
+  },
+  {
+   "id": "MEAS005-01-a",
+   "description": "Students convert between metric units of length by identifying the relationship between millimeter, centimeter, meter, and kilometer."
+  },
+  {
+   "id": "MEAS005-01-b",
+   "description": "Students convert between customary length units such as inches, feet, yards, and miles using equivalent measurement facts."
+  },
+  {
+   "id": "MEAS005-01-c",
+   "description": "Students translate between metric units of mass and capacity like grams, kilograms, milliliters, and liters."
+  },
+  {
+   "id": "MEAS005-01-d",
+   "description": "Students manipulate customary units of weight and volume such as ounces, pounds, cups, pints, quarts, and gallons."
+  },
+  {
+   "id": "MEAS005-01-e",
+   "description": "Students navigate conversions that require multi-step operations or secondary conversion factors."
+  },
+  {
+   "id": "MEAS005-02-a",
+   "description": "Students visualize word problems by creating bar models that incorporate necessary unit conversions before calculating the total or difference."
+  },
+  {
+   "id": "MEAS005-02-b",
+   "description": "Students apply length conversions to solve real-world scenarios involving measurement distances."
+  },
+  {
+   "id": "MEAS005-02-c",
+   "description": "Students solve complex problems using mass, liquid capacity, or monetary totals that require multiple units."
+  },
+  {
+   "id": "MEAS005-02-d",
+   "description": "Students compute results for word problems that involve fractional or decimal measurements in a single or multi-unit context."
+  },
+  {
+   "id": "MEAS005-03-a",
+   "description": "Students identify that volume is an attribute of solid figures that can be measured by filling them with unit cubes."
+  },
+  {
+   "id": "MEAS005-03-b",
+   "description": "Students pack rectangular prisms with unit cubes and count them to determine the total volume of the figure."
+  },
+  {
+   "id": "MEAS005-03-c",
+   "description": "Students count the number of unit cubes layer by layer to determine the volume of a given rectangular prism."
+  },
+  {
+   "id": "MEAS005-03-d",
+   "description": "Students measure volume by applying various cubic units like cubic inches, cubic centimeters, and cubic feet to rectangular shapes."
+  },
+  {
+   "id": "MEAS005-04-a",
+   "description": "Students connect the count of unit cubes to the formula V = l x w x h to discover a more efficient way to calculate volume."
+  },
+  {
+   "id": "MEAS005-04-b",
+   "description": "Students use the formula V = l x w x h to compute the volume of rectangular prisms with given dimensions."
+  },
+  {
+   "id": "MEAS005-04-c",
+   "description": "Students compute the volume of a prism using the formula V = B x h, where B represents the area of the base."
+  },
+  {
+   "id": "MEAS005-04-d",
+   "description": "Students find the volume of composite solid figures by breaking them into two non-overlapping rectangular prisms and adding the results."
+  },
+  {
+   "id": "MEAS005-04-e",
+   "description": "Students solve real-world problems by working backward to find a missing dimension when given the volume and other dimensions."
+  },
+  {
+   "id": "MEAS005-05-a",
+   "description": "Students interpret line plots displaying data measured in halves, quarters, and eighths."
+  },
+  {
+   "id": "MEAS005-05-b",
+   "description": "Students construct a line plot from a given data set of measurements recorded in fractional units."
+  },
+  {
+   "id": "MEAS005-05-c",
+   "description": "Students answer questions comparing values and finding totals by analyzing the data represented on a fractional line plot."
+  },
+  {
+   "id": "MEAS005-05-d",
+   "description": "Students resolve redistribution problems by analyzing line plot data and calculating how to share total amounts equally."
+  },
+  {
+   "id": "GEOM005-01-a",
+   "description": "Identify the x-axis, y-axis, and the origin (0,0) while learning how to correctly interpret the order of numbers within an ordered pair."
+  },
+  {
+   "id": "GEOM005-01-b",
+   "description": "Practice plotting specific points by selecting the exact grid intersection for a given ordered pair."
+  },
+  {
+   "id": "GEOM005-01-c",
+   "description": "Examine a first-quadrant coordinate plane and identify the correct ordered pair for a plotted point."
+  },
+  {
+   "id": "GEOM005-01-d",
+   "description": "Determine how the location of a point changes when the order of the coordinate values is swapped, such as comparing (2,5) versus (5,2)."
+  },
+  {
+   "id": "GEOM005-02-a",
+   "description": "Plot real-world data points on a coordinate grid, such as representing coordinates on a map or values in a simple table."
+  },
+  {
+   "id": "GEOM005-02-b",
+   "description": "Interpret the specific meaning of coordinate values when they represent real-world quantities, such as what the x and y numbers tell us about an object's position."
+  },
+  {
+   "id": "GEOM005-02-c",
+   "description": "Calculate the horizontal or vertical distance between two points on a grid by finding the difference between their matching coordinate values."
+  },
+  {
+   "id": "GEOM005-02-d",
+   "description": "Apply coordinate graphing to solve real-world problems, including determining locations or comparing distances between points of interest."
+  },
+  {
+   "id": "GEOM005-03-a",
+   "description": "Examine triangles and identify their defining attributes, such as side lengths and angle types (acute, right, obtuse)."
+  },
+  {
+   "id": "GEOM005-03-b",
+   "description": "Identify and describe the attributes of various quadrilaterals, including the presence of parallel sides, side equality, and right angles."
+  },
+  {
+   "id": "GEOM005-03-c",
+   "description": "Classify specific quadrilaterals such as trapezoids, parallelograms, rectangles, rhombi, and squares based on their shared properties."
+  },
+  {
+   "id": "GEOM005-03-d",
+   "description": "Evaluate a figure to determine if it belongs to a specific category based on whether it meets all defining criteria."
+  },
+  {
+   "id": "GEOM005-03-e",
+   "description": "Sort a collection of different 2D figures into multiple categories according to their shared geometric properties."
+  },
+  {
+   "id": "GEOM005-04-a",
+   "description": "Identify that the attributes belonging to a general category of shapes also apply to all subcategories within that group."
+  },
+  {
+   "id": "GEOM005-04-b",
+   "description": "Explain the logic behind hierarchical relationships, specifically why all squares are classified as rectangles and why all rectangles are parallelograms."
+  },
+  {
+   "id": "GEOM005-04-c",
+   "description": "Arrange different quadrilaterals into a hierarchy diagram that flows from the most general categories to the most specific ones."
+  },
+  {
+   "id": "GEOM005-04-d",
+   "description": "Evaluate the accuracy of statements regarding shape hierarchies by using geometric properties to justify true or false claims."
+  }
+ ]
+}
