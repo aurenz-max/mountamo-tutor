@@ -75,6 +75,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Make soup with only food, only fruit, only things we wear, then nothing we eat. Words for kinds of things, for age 4." },
   "opposite-pairs": { title: "Opposites", subject: "LANGUAGE_ARTS", strand: "Words", tier: "ready-for-k",
     skill: "Put small under big, sad under happy, empty under full and more, up to four pairs. Opposites, ready for kindergarten." },
+  "open-and-shut": { title: "Open and Shut", subject: "LANGUAGE_ARTS", strand: "Words", tier: "age-3",
+    skill: "Open the window, turn the light off, shut the open box. Words that are opposites, done by hand, for age 3." },
   // Stories
   "what-happened": { title: "What Happened?", subject: "LANGUAGE_ARTS", strand: "Stories", tier: "age-4",
     skill: "Find what came before the chick, the melted ice cream, the wet dog and the popped balloon. Cause in a story, for age 4." },
@@ -90,6 +92,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Take a sleepy bunny, a hungry bear and a muddy dog where they need to go. What comes next in a story, for age 3." },
   "what-made-that": { title: "What Made That Happen?", subject: "LANGUAGE_ARTS", strand: "Stories", tier: "ready-for-k",
     skill: "See a melted snowman, a broken window, muddy paw prints, a bitten leaf and a popped balloon, and find what did it. Why things happen, ready for kindergarten." },
+  "just-right": { title: "Just Right", subject: "LANGUAGE_ARTS", strand: "Stories", tier: "age-3",
+    skill: "Try three hats, three soups and three baths to find the one that is just right. The Goldilocks idea, for age 3." },
   // Sounds
   "soft-voice-big-voice": { title: "Soft Voice, Big Voice", subject: "LANGUAGE_ARTS", strand: "Sounds", tier: "age-3",
     skill: "Use a soft voice to call a shy bunny out and a big loud voice to wake a sleeping lion, then call softly without waking the lion. Choosing voice volume for a three-year-old." },
@@ -109,6 +113,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Play a drum, a bell and a horn and find the one that makes Bear jump. Trying to find out, for age 3." },
   "robot-talk": { title: "Robot Talk", subject: "LANGUAGE_ARTS", strand: "Sounds", tier: "ready-for-k",
     skill: "Hear Robot say tiger, cupcake, popcorn, banana and butterfly in slow beats and find the picture. Putting a word together, ready for kindergarten." },
+  "sound-boxes": { title: "Sound Boxes", subject: "LANGUAGE_ARTS", strand: "Sounds", tier: "age-4",
+    skill: "Tap boxes to hear bells, drums and notes, and find the one that sounds just like your friend's. Careful listening, for age 4." },
   // Letters
   "same-fish": { title: "Same Fish", subject: "MATHEMATICS", strand: "Letters", tier: "age-3",
     skill: "Take a fish to the one that is just the same in colour, size and stripes or spots. Same and different, for age 3." },
@@ -124,6 +130,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Build the names Sam, Noah, Deb and Holly from letter blocks, first under each letter, then from a name beside the gate. Letters of a name in order, ready for kindergarten." },
   "letter-board": { title: "Letter Board", subject: "LANGUAGE_ARTS", strand: "Letters", tier: "ready-for-k",
     skill: "Pin up the pictures that start with M, S, B, T and F, tapping to hear each name. Letters and their sounds, ready for kindergarten." },
+  "letter-maker": { title: "Letter Maker", subject: "LANGUAGE_ARTS", strand: "Letters", tier: "age-4",
+    skill: "Make a T, a P, an F and an R from wooden lines and curves. How letters are built, for age 4." },
   // Number
   "give-the-same": { title: "Give the Same", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
     skill: "Give Bunny as many cookies, strawberries and cupcakes as Bear has. Making an equal group, for age 4." },
@@ -256,6 +264,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "See a present, a dropped ice cream, thunder and a broken tower, and choose how the friend feels. Feelings and causes, for age 4." },
   "faces-for-friends": { title: "A Face for Bear", subject: "SOCIAL_STUDIES", strand: "Feelings and friends", tier: "ready-for-k",
     skill: "See a present, a dropped ice cream, thunder and a taken truck, and give Bear the face that goes with each. Why someone feels that way, ready for kindergarten." },
+  "the-right-present": { title: "The Right Present", subject: "SOCIAL_STUDIES", strand: "Feelings and friends", tier: "age-4",
+    skill: "Look at a friend's shelf and choose the birthday present that friend would love. Thinking about somebody else, for age 4." },
   // Memory and attention
   "bunny-maze": { title: "Bunny Maze", subject: "MATHEMATICS", strand: "Memory and attention", tier: "age-4",
     skill: "Lead a bunny through hedges to a carrot, past ways that end and round a sleeping fox. Planning a path, for age 4." },
@@ -275,6 +285,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "See a friend's hat, watch the wind take it, then find the same one. Remembering, for age 3." },
   "follow-the-arrows": { title: "Follow the Arrows", subject: "MATHEMATICS", strand: "Memory and attention", tier: "ready-for-k",
     skill: "Follow a strip of two to five arrows, one square each, and plant a flag where the tractor stops. A list of steps in order, ready for kindergarten." },
+  "peekaboo-box": { title: "Peekaboo!", subject: "SCIENCE", strand: "Memory and attention", tier: "age-3",
+    skill: "See two ears in a box or half a face behind a door and say who is hiding. Parts and wholes, for age 3." },
   // Colour, music and making
   "march-with-the-band": { title: "March with the Band", subject: "LANGUAGE_ARTS", strand: "Colour, music and making", tier: "age-4",
     skill: "Tap a drum along with a marching band at a slow and a quick pace, then keep the beat going alone after the band rests. Keeping a steady beat for a four-year-old." },
