@@ -1,0 +1,194 @@
+{
+  "id": "who-is-sleeping",
+  "title": "Who Is Sleeping?",
+  "request": {
+    "topic": "Words: what someone is doing",
+    "grade": "preschool (age 3)",
+    "objective": "Match an action word to a picture of someone doing it."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "All three are the same bunny on problems 1 to 3, so only the action tells them apart.",
+    "A tap moves the lamp over that rug, the same for every rug.",
+    "Problem 4 mixes a bear, a cat and a bunny: the action still decides, not the animal."
+  ],
+  "problems": [
+    {
+      "params": {
+        "friends": [
+          {
+            "does": "eat",
+            "who": "bunny"
+          },
+          {
+            "does": "sleep",
+            "who": "bunny"
+          },
+          {
+            "does": "jump",
+            "who": "bunny"
+          }
+        ],
+        "ask": "sleep"
+      },
+      "ask": "Who is sleeping?",
+      "goal": "The lamp shines on the sleeping bunny.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#friend-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#friend-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "does": "jump",
+            "who": "bunny"
+          },
+          {
+            "does": "read",
+            "who": "bunny"
+          },
+          {
+            "does": "wash",
+            "who": "bunny"
+          }
+        ],
+        "ask": "jump"
+      },
+      "ask": "Who is jumping?",
+      "goal": "The lamp shines on the jumping bunny.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#friend-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#friend-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "does": "cry",
+            "who": "bunny"
+          },
+          {
+            "does": "eat",
+            "who": "bunny"
+          },
+          {
+            "does": "read",
+            "who": "bunny"
+          }
+        ],
+        "ask": "eat"
+      },
+      "ask": "Who is eating?",
+      "goal": "The lamp shines on the bunny with the carrot.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#friend-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#friend-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "does": "wash",
+            "who": "bear"
+          },
+          {
+            "does": "sleep",
+            "who": "cat"
+          },
+          {
+            "does": "cry",
+            "who": "bunny"
+          }
+        ],
+        "ask": "wash"
+      },
+      "ask": "Who is taking a bath?",
+      "goal": "The lamp shines on the bear in the tub.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#friend-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#friend-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "an action word names what someone does",
+    "summary": "Hear an action word (sleeping, jumping, eating, taking a bath) and find who is doing it. First action words for a three-year-old."
+  }
+}

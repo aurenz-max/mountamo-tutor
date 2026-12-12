@@ -1,0 +1,208 @@
+{
+ "id": "where-is-kitty",
+ "title": "Where Is Kitty?",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "a place word tells where to put it",
+  "summary": "Put a cat, a teddy bear or a ball in the box, on the bed or under the bed, as the tutor says. First place words for a three-year-old."
+ },
+ "request": {
+  "topic": "Place words: in, on, under",
+  "grade": "preschool (age 3)",
+  "objective": "Put a thing in, on or under, as it is said."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Where is Kitty (preschool, age 3): in, on and under. A bedroom with one high bed and one open box. The child drags the\n  // friend to the place the tutor names. The friend settles where it is let go: on the bed, under it, in the box, or on\n  // the floor, and can be moved again. Every place takes it the same way.\n  // params.who: 'kitty' | 'ball' | 'teddy'. params.place: 'on' (the bed) | 'under' (the bed) | 'in' (the box).\n  // params.flip: true puts the bed on the right and the box on the left. params.cover: the bed cover's colour.\n  const W = 680, H = 450, FLOOR = 250;\n  const WHO = { kitty: ['🐈', 'the cat'], ball: ['⚽', 'the ball'], teddy: ['🧸', 'the teddy bear'] };\n  const who = WHO[params.who] ? params.who : 'kitty';\n  const want = ['on', 'under', 'in'].includes(params.place) ? params.place : 'on';\n  const flip = !!params.flip, cover = params.cover || '#f472b6';\n  const mx = x => (flip ? W - x : x); // everything that stands left or right goes through here\n  const START = { x: mx(452), y: 384 };\n  const SPOT = { on: { x: mx(226), y: 150 }, under: { x: mx(216), y: 312 }, in: { x: mx(574), y: 262 } };\n  const [at, setAt] = useState({ place: 'floor', ...START });\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  useEffect(() => {\n    lumina.goal(at.place === want);\n    lumina.scene({ room: 'a high bed and an open box', who: WHO[who][1], place: { on: 'on the bed', under: 'under the bed', in: 'in the box', floor: 'on the floor' }[at.place] });\n  }, [at]);\n\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = e => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ finger: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };\n  const onMove = e => { if (!drag || e.pointerId !== drag.finger) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };\n  const onUp = e => {\n    if (!drag || e.pointerId !== drag.finger) return;\n    const p = point(e), x = mx(p.x); // x as if the bed were on the left\n    setDrag(null);\n    if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return;\n    let place = 'floor';\n    if (x < 400 && p.y < 236) place = 'on';\n    else if (x < 392 && p.y < 362) place = 'under';\n    else if (x > 470 && p.y < 372) place = 'in';\n    setAt(place === 'floor' ? { place, x: Math.max(60, Math.min(W - 60, p.x)), y: Math.max(376, Math.min(396, p.y)) } : { place, ...SPOT[place] });\n  };\n\n  const friend = () => {\n    const p = drag || at, s = drag ? 1.06 : at.place === 'under' ? 0.92 : 1;\n    return <g id=\"friend\" onPointerDown={grab} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) scale(${s})`, transition: drag ? 'none' : 'transform .35s ease-out' }}>\n      <circle r=\"56\" fill=\"transparent\" />\n      {!drag && at.place === 'floor' && <ellipse cy=\"46\" rx=\"44\" ry=\"8\" fill=\"#000\" opacity=\"0.28\" />}\n      <text textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"92\" style={{ pointerEvents: 'none' }}>{WHO[who][0]}</text>\n    </g>;\n  };\n  const bx = mx(574);\n\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"wkShade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0.35\" /><stop offset=\"0.5\" stopColor=\"#fff\" stopOpacity=\"0\" /><stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.3\" /></linearGradient>\n          <linearGradient id=\"wkWall\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#cffafe\" /><stop offset=\"1\" stopColor=\"#a5e3ea\" /></linearGradient>\n          <linearGradient id=\"wkFloor\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#c08552\" /><stop offset=\"1\" stopColor=\"#8a5426\" /></linearGradient>\n        </defs>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" />\n          <rect width={W} height={H} rx=\"14\" fill=\"url(#wkWall)\" />\n          {Array.from({ length: 12 }, (_, i) => <path key={i} transform={`translate(${i * 60 + 26} ${(i % 2) * 56 + 36})`} d=\"M 0 -9 L 3 -3 L 9 -3 L 4 1 L 6 8 L 0 4 L -6 8 L -4 1 L -9 -3 L -3 -3 Z\" fill=\"#fff\" opacity=\"0.6\" />)}\n          <g transform={`translate(${mx(574) - 62} 34)`}><rect x=\"-8\" y=\"-8\" width=\"140\" height=\"116\" rx=\"6\" fill=\"#fff\" /><rect width=\"124\" height=\"100\" fill=\"#7dd3fc\" /><circle cx=\"92\" cy=\"28\" r=\"14\" fill=\"#fde047\" /><path d=\"M 0 100 V 76 Q 34 56 70 78 T 124 72 V 100 Z\" fill=\"#65a30d\" /><path d=\"M 62 0 V 100 M 0 50 H 124\" stroke=\"#fff\" strokeWidth=\"5\" /></g>\n          <rect y={FLOOR - 12} width={W} height=\"12\" fill=\"#f8fafc\" />\n          <path d={`M 0 ${FLOOR} H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill=\"url(#wkFloor)\" />\n          {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M ${i * 85} ${FLOOR} L ${(i - 4) * 150 + 340} ${H}`} stroke=\"#6b3f1a\" strokeOpacity=\"0.4\" strokeWidth=\"2\" />)}\n          {/* the space under the bed, then the far legs */}\n          <g transform={flip ? `translate(${W} 0) scale(-1 1)` : ''}>\n            <path d=\"M 46 250 H 388 V 344 L 372 356 H 62 L 46 344 Z\" fill=\"#000\" opacity=\"0.3\" />\n            {[76, 356].map(x => <rect key={x} x={x} y=\"230\" width=\"14\" height=\"92\" fill=\"#78350f\" />)}\n          </g>\n        </g>\n        <g id=\"under\" style={{ pointerEvents: 'none' }}><rect x={mx(216) - 110} y=\"262\" width=\"220\" height=\"90\" fill=\"#fff\" fillOpacity=\"0.001\" /></g>\n        {!drag && at.place === 'under' && friend()}\n        {/* the bed: head and foot boards, mattress, pillow, cover */}\n        <g id=\"bed\" style={{ pointerEvents: 'none' }} transform={flip ? `translate(${W} 0) scale(-1 1)` : ''}>\n          <rect x=\"36\" y=\"92\" width=\"24\" height=\"262\" rx=\"8\" fill=\"#b45309\" /><rect x=\"376\" y=\"146\" width=\"24\" height=\"208\" rx=\"8\" fill=\"#b45309\" /><rect x=\"36\" y=\"92\" width=\"24\" height=\"262\" rx=\"8\" fill=\"url(#wkShade)\" /><rect x=\"376\" y=\"146\" width=\"24\" height=\"208\" rx=\"8\" fill=\"url(#wkShade)\" />\n          <circle cx=\"48\" cy=\"88\" r=\"15\" fill=\"#d97706\" /><circle cx=\"388\" cy=\"142\" r=\"15\" fill=\"#d97706\" />\n          <path d=\"M 60 196 L 78 180 H 376 V 196 Z\" fill=\"#fff\" /><rect x=\"60\" y=\"194\" width=\"316\" height=\"34\" fill=\"#f1f5f9\" /><rect x=\"60\" y=\"226\" width=\"316\" height=\"18\" fill=\"#92400e\" />\n          <path d=\"M 70 182 Q 70 160 96 160 H 130 Q 152 162 148 184 Q 110 192 70 182 Z\" fill=\"#fff\" stroke=\"#cbd5e1\" strokeWidth=\"2\" />\n          <path d=\"M 152 186 L 164 178 H 376 V 196 H 152 Z\" fill={cover} /><path d=\"M 152 194 H 376 V 238 Q 264 250 152 238 Z\" fill={cover} /><path d=\"M 152 194 H 376 V 238 Q 264 250 152 238 Z\" fill=\"url(#wkShade)\" />\n          {[190, 240, 290, 340].map(x => <circle key={x} cx={x} cy=\"214\" r=\"7\" fill=\"#fff\" opacity=\"0.7\" />)}\n        </g>\n        {/* the open box: back and dark inside, then whoever is in it, then the front */}\n        <g style={{ pointerEvents: 'none' }}>\n          <ellipse cx={bx + 4} cy=\"356\" rx=\"94\" ry=\"12\" fill=\"#000\" opacity=\"0.3\" />\n          <path d={`M ${bx - 84} 270 L ${bx - 66} 244 H ${bx + 66} L ${bx + 84} 270 Z`} fill=\"#5b3410\" />\n          <path d={`M ${bx - 66} 244 L ${bx - 96} 226 L ${bx - 112} 250 L ${bx - 84} 270 Z M ${bx + 66} 244 L ${bx + 96} 226 L ${bx + 112} 250 L ${bx + 84} 270 Z`} fill=\"#e0b07a\" stroke=\"#92400e\" strokeWidth=\"2\" />\n        </g>\n        {!drag && at.place === 'in' && friend()}\n        <g id=\"box\" style={{ pointerEvents: 'none' }}>\n          <rect x={bx - 84} y=\"270\" width=\"168\" height=\"84\" fill=\"#d29a5b\" stroke=\"#92400e\" strokeWidth=\"2\" /><rect x={bx - 84} y=\"270\" width=\"168\" height=\"84\" fill=\"url(#wkShade)\" /><rect x={bx - 16} y=\"270\" width=\"32\" height=\"84\" fill=\"#f3d9a4\" opacity=\"0.8\" />\n        </g>\n        {(drag || at.place === 'on' || at.place === 'floor') && friend()}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "who": "kitty",
+    "place": "on",
+    "cover": "#f472b6"
+   },
+   "ask": "Put Kitty on the bed.",
+   "goal": "The cat is on the bed.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#friend",
+     "to": "#bed"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#friend",
+     "to": "#box"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "room": "a high bed and an open box",
+    "who": "the cat",
+    "place": "on the floor"
+   },
+   "proofScene": {
+    "room": "a high bed and an open box",
+    "who": "the cat",
+    "place": "on the bed"
+   },
+   "missScene": {
+    "room": "a high bed and an open box",
+    "who": "the cat",
+    "place": "in the box"
+   }
+  },
+  {
+   "params": {
+    "who": "kitty",
+    "place": "in",
+    "cover": "#818cf8"
+   },
+   "ask": "Put Kitty in the box.",
+   "goal": "The cat is in the box.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#friend",
+     "to": "#box"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#friend",
+     "to": "#bed"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "room": "a high bed and an open box",
+    "who": "the cat",
+    "place": "on the floor"
+   },
+   "proofScene": {
+    "room": "a high bed and an open box",
+    "who": "the cat",
+    "place": "in the box"
+   },
+   "missScene": {
+    "room": "a high bed and an open box",
+    "who": "the cat",
+    "place": "on the bed"
+   }
+  },
+  {
+   "params": {
+    "who": "teddy",
+    "place": "under",
+    "cover": "#34d399"
+   },
+   "ask": "Hide Teddy under the bed.",
+   "goal": "The teddy bear is under the bed.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#friend",
+     "to": "#under"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#friend",
+     "to": "#bed"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "room": "a high bed and an open box",
+    "who": "the teddy bear",
+    "place": "on the floor"
+   },
+   "proofScene": {
+    "room": "a high bed and an open box",
+    "who": "the teddy bear",
+    "place": "under the bed"
+   },
+   "missScene": {
+    "room": "a high bed and an open box",
+    "who": "the teddy bear",
+    "place": "on the bed"
+   }
+  },
+  {
+   "params": {
+    "who": "ball",
+    "place": "under",
+    "flip": true,
+    "cover": "#fbbf24"
+   },
+   "ask": "Roll the ball under the bed.",
+   "goal": "The ball is under the bed, with the bed on the other side.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#friend",
+     "to": "#under"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#friend",
+     "to": "#box"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "room": "a high bed and an open box",
+    "who": "the ball",
+    "place": "on the floor"
+   },
+   "proofScene": {
+    "room": "a high bed and an open box",
+    "who": "the ball",
+    "place": "under the bed"
+   },
+   "missScene": {
+    "room": "a high bed and an open box",
+    "who": "the ball",
+    "place": "in the box"
+   }
+  }
+ ]
+}

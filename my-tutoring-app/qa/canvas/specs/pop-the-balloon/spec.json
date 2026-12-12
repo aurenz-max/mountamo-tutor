@@ -1,0 +1,194 @@
+{
+  "id": "pop-the-balloon",
+  "title": "Pop the Balloon",
+  "request": {
+    "topic": "Colours by name",
+    "grade": "preschool (age 3)",
+    "objective": "Find a thing by the name of its colour."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "Every balloon pops the same way. Popping all of them does not meet the goal.",
+    "The flags and the table are white and grey; only the sky and the grass share a colour with a balloon, and neither can be touched.",
+    "Problem 3 has two of the named colour; problem 4 mixes shapes and sizes, so colour alone decides."
+  ],
+  "problems": [
+    {
+      "params": {
+        "balloons": [
+          {
+            "colour": "blue"
+          },
+          {
+            "colour": "red"
+          },
+          {
+            "colour": "yellow"
+          }
+        ],
+        "pop": "red"
+      },
+      "ask": "Pop the red balloon!",
+      "goal": "The red balloon is popped and the others are not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#balloon-1"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#balloon-0"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    },
+    {
+      "params": {
+        "balloons": [
+          {
+            "colour": "blue"
+          },
+          {
+            "colour": "orange"
+          },
+          {
+            "colour": "green"
+          }
+        ],
+        "pop": "blue"
+      },
+      "ask": "Now pop the blue balloon!",
+      "goal": "The blue balloon is popped and the others are not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#balloon-0"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#balloon-2"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    },
+    {
+      "params": {
+        "balloons": [
+          {
+            "colour": "green"
+          },
+          {
+            "colour": "purple"
+          },
+          {
+            "colour": "green"
+          }
+        ],
+        "pop": "green"
+      },
+      "ask": "Pop the green balloons. Find them both!",
+      "goal": "Both green balloons are popped and the purple one is not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#balloon-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "click",
+          "target": "#balloon-2"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#balloon-0"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    },
+    {
+      "params": {
+        "balloons": [
+          {
+            "colour": "red",
+            "shape": "heart"
+          },
+          {
+            "colour": "yellow",
+            "shape": "star",
+            "size": "small"
+          },
+          {
+            "colour": "blue",
+            "shape": "round"
+          }
+        ],
+        "pop": "yellow"
+      },
+      "ask": "Which one is yellow? Pop it!",
+      "goal": "The small yellow star is popped and the others are not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#balloon-1"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#balloon-0"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a colour word names a colour",
+    "summary": "Hear a colour name (red, blue, green, yellow) and pop the balloons of that colour only. First colour names for a three-year-old."
+  }
+}

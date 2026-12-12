@@ -1,0 +1,207 @@
+{
+  "id": "quick-look",
+  "title": "Quick Look",
+  "request": {
+    "topic": "Number: one, two, three at a glance",
+    "grade": "preschool (age 3)",
+    "objective": "See how many there are in a short look, up to three."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "The lid lifts by itself for two seconds; a tap on it gives another look, as often as wanted. No hurry is scored.",
+    "The things lie in a row, then in a heap, so the child sees how many and not a pattern.",
+    "On the last problem the plates hold lemons and the lid hides strawberries: how many is the same when the things are not.",
+    "Nothing on screen is a numeral."
+  ],
+  "problems": [
+    {
+      "params": {
+        "n": 1,
+        "spread": "row",
+        "under": "cookie",
+        "plates": "cookie",
+        "order": [
+          2,
+          1,
+          3
+        ],
+        "said": false
+      },
+      "ask": "Look quick! Which plate has the same?",
+      "goal": "The plate with one cookie is beside the lid.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 3100
+        },
+        {
+          "do": "click",
+          "target": "#plate-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 3100
+        },
+        {
+          "do": "click",
+          "target": "#plate-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 3,
+        "spread": "heap",
+        "under": "cookie",
+        "plates": "cookie",
+        "order": [
+          3,
+          1,
+          2
+        ],
+        "said": false
+      },
+      "ask": "Look again! Which plate has the same?",
+      "goal": "The plate with three cookies is beside the lid.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 3100
+        },
+        {
+          "do": "click",
+          "target": "#plate-3"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 3100
+        },
+        {
+          "do": "click",
+          "target": "#plate-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 2,
+        "spread": "tall",
+        "under": "berry",
+        "plates": "berry",
+        "order": [
+          1,
+          2,
+          3
+        ],
+        "said": true
+      },
+      "ask": "How many strawberries did you see?",
+      "goal": "The plate with two strawberries is beside the lid.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 3100
+        },
+        {
+          "do": "click",
+          "target": "#plate-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 3100
+        },
+        {
+          "do": "click",
+          "target": "#plate-3"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 3,
+        "spread": "tall",
+        "under": "berry",
+        "plates": "grape",
+        "order": [
+          1,
+          3,
+          2
+        ],
+        "said": true
+      },
+      "ask": "How many strawberries? Find that many lemons.",
+      "goal": "The plate with three lemons is beside the lid.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 3100
+        },
+        {
+          "do": "click",
+          "target": "#plate-3"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 3100
+        },
+        {
+          "do": "click",
+          "target": "#plate-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "see how many without counting",
+    "summary": "Look under a lid for a moment and find the plate with the same number, or say how many: one, two or three. First number sense for a three-year-old."
+  }
+}
