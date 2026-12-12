@@ -1,0 +1,208 @@
+{
+  "id": "follow-the-arrows",
+  "title": "Follow the Arrows",
+  "request": {
+    "topic": "Memory and attention: keep a list of moves in order",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Follow two to five arrows, one square each, and find where the tractor stops."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The tractor stays where it is, so the moves are made with a finger or in the mind.",
+    "The wrong attempt of problem 1 counts the square the tractor stands on, the usual slip in counting moves.",
+    "The tractor stops on a different square in every problem.",
+    "One way, then a turn, then up, then two turns, then a step back."
+  ],
+  "problems": [
+    {
+      "params": {
+        "start": [
+          0,
+          1
+        ],
+        "arrows": [
+          "right",
+          "right"
+        ]
+      },
+      "ask": "One arrow, one square. Where will the tractor stop?",
+      "goal": "The flag is two squares to the right of the tractor.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#square-2-1"
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#square-1-1"
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": [
+          1,
+          0
+        ],
+        "arrows": [
+          "right",
+          "right",
+          "down"
+        ]
+      },
+      "ask": "Follow every arrow. Put the flag where it stops.",
+      "goal": "The flag is two squares right and one down.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#square-3-1"
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#square-3-0"
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": [
+          3,
+          2
+        ],
+        "arrows": [
+          "left",
+          "left",
+          "up"
+        ]
+      },
+      "ask": "This tractor goes the other way. Where does it stop?",
+      "goal": "The flag is two squares left and one up.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#square-1-1"
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#square-1-2"
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": [
+          2,
+          2
+        ],
+        "arrows": [
+          "up",
+          "up",
+          "right",
+          "right"
+        ]
+      },
+      "ask": "Four arrows now! Where will the tractor stop?",
+      "goal": "The flag is two squares up and two right.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#square-4-0"
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#square-3-1"
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": [
+          0,
+          0
+        ],
+        "arrows": [
+          "down",
+          "right",
+          "right",
+          "down",
+          "left"
+        ]
+      },
+      "ask": "Look at each arrow. One goes back! Where does it stop?",
+      "goal": "The flag is one square right and two down.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#square-1-2"
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#square-2-2"
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "predict"
+    ],
+    "mechanism": "each arrow in a list is one move",
+    "summary": "Follow a strip of two to five arrows, one square each, and plant a flag where the tractor stops. A list of steps in order, ready for kindergarten."
+  }
+}

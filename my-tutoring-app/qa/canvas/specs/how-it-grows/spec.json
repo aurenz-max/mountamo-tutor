@@ -1,0 +1,357 @@
+{
+  "id": "how-it-grows",
+  "title": "How It Grows",
+  "request": {
+    "topic": "The world: living things grow in the same order",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Put the stages of a living thing in order, youngest first."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A card fits any place and can be taken out again. Nothing shows whether it belongs.",
+    "Hen, sunflower, person, butterfly: the same idea in four living things. The last problem adds a card from another one.",
+    "The wrong attempts start from the grown one, or swap the two in the middle."
+  ],
+  "problems": [
+    {
+      "params": {
+        "order": [
+          "egg",
+          "chick",
+          "hen"
+        ],
+        "cards": [
+          "hen",
+          "egg",
+          "chick"
+        ]
+      },
+      "ask": "How does a hen grow? Put the first one first.",
+      "goal": "Egg, chick, hen.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          "seed",
+          "sprout",
+          "sunflower"
+        ],
+        "cards": [
+          "sprout",
+          "sunflower",
+          "seed"
+        ]
+      },
+      "ask": "Now a sunflower. What comes first, next and last?",
+      "goal": "Seed, sprout, sunflower.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          "baby",
+          "child",
+          "grown-up",
+          "grandparent"
+        ],
+        "cards": [
+          "grown-up",
+          "baby",
+          "grandparent",
+          "child"
+        ]
+      },
+      "ask": "People grow too! Put the youngest one first.",
+      "goal": "Baby, child, grown-up, grandparent.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          "tiny egg on a leaf",
+          "caterpillar",
+          "cocoon",
+          "butterfly"
+        ],
+        "cards": [
+          "butterfly",
+          "cocoon",
+          "tiny egg on a leaf",
+          "caterpillar"
+        ]
+      },
+      "ask": "From an egg on a leaf to a butterfly. What happens?",
+      "goal": "Egg on a leaf, caterpillar, cocoon, butterfly.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          "seed",
+          "sprout",
+          "tall plant",
+          "sunflower"
+        ],
+        "cards": [
+          "tall plant",
+          "seed",
+          "chick",
+          "sunflower",
+          "sprout"
+        ]
+      },
+      "ask": "Grow a sunflower. One picture does not belong!",
+      "goal": "Seed, sprout, tall plant, sunflower; the chick stays on the grass.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "order"
+    ],
+    "mechanism": "a living thing grows in one order",
+    "summary": "Put a hen, a sunflower, a person and a butterfly in order from the youngest to the oldest. How living things grow, ready for kindergarten."
+  }
+}

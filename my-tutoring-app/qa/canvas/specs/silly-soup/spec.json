@@ -1,0 +1,370 @@
+{
+  "id": "silly-soup",
+  "title": "Silly Soup",
+  "request": {
+    "topic": "Words: food, fruit, things we wear",
+    "grade": "preschool (age 4)",
+    "objective": "Use a word that names a whole kind of thing."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "Anything floats in the pot, a shoe too, and can come out again.",
+    "It climbs from food or not, to fruit among other food, to things we wear, to what is not food."
+  ],
+  "problems": [
+    {
+      "params": {
+        "cook": "bear",
+        "soup": "#f59e0b",
+        "things": [
+          {
+            "pic": "🥕",
+            "name": "carrot",
+            "goes": true
+          },
+          {
+            "pic": "👟",
+            "name": "shoe"
+          },
+          {
+            "pic": "🌽",
+            "name": "corn",
+            "goes": true
+          },
+          {
+            "pic": "⚽",
+            "name": "ball"
+          }
+        ]
+      },
+      "ask": "Soup time! Put in only things we can eat.",
+      "goal": "The carrot and the corn are in the pot and nothing else.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        }
+      ]
+    },
+    {
+      "params": {
+        "cook": "bunny",
+        "soup": "#f472b6",
+        "things": [
+          {
+            "pic": "🍎",
+            "name": "apple",
+            "goes": true
+          },
+          {
+            "pic": "🥕",
+            "name": "carrot"
+          },
+          {
+            "pic": "🍌",
+            "name": "banana",
+            "goes": true
+          },
+          {
+            "pic": "🍞",
+            "name": "bread"
+          },
+          {
+            "pic": "🍇",
+            "name": "grapes",
+            "goes": true
+          }
+        ]
+      },
+      "ask": "Fruit soup! Put in only the fruit.",
+      "goal": "The apple, the banana and the grapes are in the pot and nothing else.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#thing-4",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        }
+      ]
+    },
+    {
+      "params": {
+        "cook": "frog",
+        "soup": "#4ade80",
+        "things": [
+          {
+            "pic": "🍕",
+            "name": "pizza"
+          },
+          {
+            "pic": "🧦",
+            "name": "socks",
+            "goes": true
+          },
+          {
+            "pic": "👕",
+            "name": "shirt",
+            "goes": true
+          },
+          {
+            "pic": "🚗",
+            "name": "toy car"
+          },
+          {
+            "pic": "👟",
+            "name": "shoe",
+            "goes": true
+          }
+        ]
+      },
+      "ask": "Silly soup! Put in only things we wear.",
+      "goal": "The socks, the shirt and the shoe are in the pot and nothing else.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#thing-4",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        }
+      ]
+    },
+    {
+      "params": {
+        "cook": "lion",
+        "soup": "#818cf8",
+        "things": [
+          {
+            "pic": "⚽",
+            "name": "ball",
+            "goes": true
+          },
+          {
+            "pic": "🍞",
+            "name": "bread"
+          },
+          {
+            "pic": "🔑",
+            "name": "key",
+            "goes": true
+          },
+          {
+            "pic": "✏️",
+            "name": "pencil",
+            "goes": true
+          },
+          {
+            "pic": "🍎",
+            "name": "apple"
+          }
+        ]
+      },
+      "ask": "Sillier soup! Put in everything that is not food.",
+      "goal": "The ball, the key and the pencil are in the pot and the food is on the table.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#pot"
+        },
+        {
+          "do": "wait",
+          "ms": 350
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "one word can name a whole kind of thing",
+    "summary": "Make soup with only food, only fruit, only things we wear, then nothing we eat. Words for kinds of things, for age 4."
+  }
+}

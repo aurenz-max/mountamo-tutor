@@ -1,0 +1,205 @@
+{
+  "id": "what-made-that",
+  "title": "What Made That Happen?",
+  "request": {
+    "topic": "Stories: what came before and made it happen",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Look at what happened and work out what made it happen."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A tap says a picture's name and nothing else.",
+    "Only one of the four could have done it. The wrong attempt is a thing that goes with the scene but could not do it, such as snow for a melted snowman.",
+    "The wrong thing stays in the frame like the right one."
+  ],
+  "problems": [
+    {
+      "params": {
+        "after": "melted snowman",
+        "pictures": [
+          "snowflake",
+          "sun",
+          "fish",
+          "sock"
+        ]
+      },
+      "ask": "Oh no, the snowman melted! What made that happen?",
+      "goal": "The sun is in the frame.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#picture-1",
+          "to": "#frame"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#picture-0",
+          "to": "#frame"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "after": "broken window",
+        "pictures": [
+          "teddy bear",
+          "banana",
+          "ball",
+          "flower"
+        ]
+      },
+      "ask": "Crash! The window broke. What did that?",
+      "goal": "The ball is in the frame.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#picture-2",
+          "to": "#frame"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#picture-0",
+          "to": "#frame"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "after": "paw prints",
+        "pictures": [
+          "fish",
+          "snake",
+          "dog",
+          "car"
+        ]
+      },
+      "ask": "Muddy feet all over! Who came in?",
+      "goal": "The dog is in the frame.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#picture-2",
+          "to": "#frame"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#picture-0",
+          "to": "#frame"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "after": "holes in a leaf",
+        "pictures": [
+          "caterpillar",
+          "sock",
+          "moon",
+          "flower"
+        ]
+      },
+      "ask": "Something took bites out of the leaf. What was it?",
+      "goal": "The caterpillar is in the frame.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#picture-0",
+          "to": "#frame"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#picture-3",
+          "to": "#frame"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "after": "popped balloon",
+        "pictures": [
+          "cloud",
+          "cactus",
+          "cookie",
+          "teddy bear"
+        ]
+      },
+      "ask": "Pop! The balloon is gone. What did it bump into?",
+      "goal": "The cactus is in the frame.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#picture-1",
+          "to": "#frame"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#picture-0",
+          "to": "#frame"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "what happens has something that made it happen",
+    "summary": "See a melted snowman, a broken window, muddy paw prints, a bitten leaf and a popped balloon, and find what did it. Why things happen, ready for kindergarten."
+  }
+}
