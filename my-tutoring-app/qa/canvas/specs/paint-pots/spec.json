@@ -16,7 +16,8 @@
     "The said answer is a colour only where the ask does not name it (banana yellow, frog green, red+yellow orange); misrules are computed: an unripe banana, the dirt under the grass, and one of the two paints poured in.",
     "Problem 5's proof pours a wrong pair first and tips the bowl, so the tip-out fix is played.",
     "The wall is a neutral cream, so no colour in the room hints at a target colour (a green wall beside a grass question).",
-    "Problem 1 has four pots, so a random tap lands on red about one time in four."
+    "Problem 1 has four pots, so a random tap lands on red about one time in four.",
+    "The first pot tapped on a picture is the first try: a wrong one sends wrong-try, so tapping pots until the colour is right finishes the picture and is not recorded as knowing the colour (12-11)."
   ],
   "problems": [
     {

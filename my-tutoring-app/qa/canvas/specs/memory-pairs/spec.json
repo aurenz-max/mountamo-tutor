@@ -15,9 +15,10 @@
     "A pair stays face up with no colour, tick or sound of its own: Check gives the verdict.",
     "Pairs are placed so turning cards in page order never makes a pair (no pair sits side by side as cards 1-2, 3-4 or 5-6).",
     "Memory evidence: when the second card does not match while the first card's partner had already been seen face up, the canvas calls lumina.event('wrong-try') once per problem.",
-    "Pairs come from params (`pair`), not identical pictures: problem 2 has a standing dog and a dog face that pair only with their own copy; problem 4 pairs a mother with her baby (hen and chick, a big and a small cow, a big and a small sheep).",
+    "Pairs come from params (`pair`), not identical pictures: problem 3 has a standing dog, a dog face and a poodle that pair only with their own copy; problem 4 pairs a mother with her baby (hen and chick, a big and a small cow, a big and a small sheep).",
     "Six cards are never counted: the scene says 'two rows of three' and 'all of them', never a number over five.",
-    "The card backs change colour between problems so no two problems share a first screen."
+    "The card backs change colour between problems so no two problems share a first screen.",
+    "Only the first board has four cards: on four, half of all random turns finish it without a memory miss, so it is the warm-up and the look-alike dogs moved to a six-card board (12-11)."
   ],
   "problems": [
     {
@@ -107,89 +108,6 @@
       "params": {
         "cards": [
           {
-            "pic": "🐕",
-            "pair": "dog",
-            "name": "dog standing"
-          },
-          {
-            "pic": "🐶",
-            "pair": "dogface",
-            "name": "dog face"
-          },
-          {
-            "pic": "🐶",
-            "pair": "dogface",
-            "name": "dog face"
-          },
-          {
-            "pic": "🐕",
-            "pair": "dog",
-            "name": "dog standing"
-          }
-        ],
-        "cols": 2,
-        "back": "#0f766e"
-      },
-      "ask": "These dogs look alike. Find the cards that are just the same.",
-      "goal": "The two standing dogs and the two dog faces are face up.",
-      "proof": [
-        {
-          "do": "click",
-          "target": "#card-0"
-        },
-        {
-          "do": "wait",
-          "ms": 300
-        },
-        {
-          "do": "click",
-          "target": "#card-3"
-        },
-        {
-          "do": "wait",
-          "ms": 400,
-          "shot": "one"
-        },
-        {
-          "do": "click",
-          "target": "#card-1"
-        },
-        {
-          "do": "wait",
-          "ms": 300
-        },
-        {
-          "do": "click",
-          "target": "#card-2"
-        },
-        {
-          "do": "wait",
-          "ms": 500
-        }
-      ],
-      "miss": [
-        {
-          "do": "click",
-          "target": "#card-0"
-        },
-        {
-          "do": "wait",
-          "ms": 300
-        },
-        {
-          "do": "click",
-          "target": "#card-1"
-        },
-        {
-          "do": "wait",
-          "ms": 1500
-        }
-      ]
-    },
-    {
-      "params": {
-        "cards": [
-          {
             "pic": "🐘",
             "pair": "elephant",
             "name": "elephant"
@@ -225,6 +143,131 @@
       },
       "ask": "More cards now! Find every pair.",
       "goal": "All three pairs are face up.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400,
+          "shot": "one"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-5"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          {
+            "pic": "🐕",
+            "pair": "dog",
+            "name": "dog standing"
+          },
+          {
+            "pic": "🐶",
+            "pair": "dogface",
+            "name": "dog face"
+          },
+          {
+            "pic": "🐩",
+            "pair": "poodle",
+            "name": "poodle"
+          },
+          {
+            "pic": "🐶",
+            "pair": "dogface",
+            "name": "dog face"
+          },
+          {
+            "pic": "🐕",
+            "pair": "dog",
+            "name": "dog standing"
+          },
+          {
+            "pic": "🐩",
+            "pair": "poodle",
+            "name": "poodle"
+          }
+        ],
+        "cols": 3,
+        "back": "#0f766e"
+      },
+      "ask": "These dogs look alike. Find the cards that are just the same.",
+      "goal": "All three pairs of dogs are face up, each with its own copy.",
       "proof": [
         {
           "do": "click",

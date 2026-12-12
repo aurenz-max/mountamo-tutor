@@ -18,7 +18,8 @@
     "Each problem's wrong picture is a real decoy: a thing that goes with the key in meaning (cloud with sun, kite with ball, whale and turtle with fish), or in problem 4 a rhyme (spoon with moon), so the child must listen to the start of the word, not the end or the meaning.",
     "Seed changes: cat (problem 1) became cloud and moon (problem 3) became kite so the decoy goes with the key; mop became moon because the only mop-like emoji, a broom, is named broom by a child; fan was dropped because its emoji does not render on every system and fire took its place; dog stays in problem 2 as the plain decoy where everything-in is the miss.",
     "Problem 1 has the child tap the key first in the proof and the miss, so the tap path (no move, a lumina.say) is played by the gate.",
-    "Proofs are drags only: tapping to hear a name is help the child may use, not a step of the solution (PK one-hand-action probe)."
+    "Proofs are drags only: tapping to hear a name is help the child may use, not a step of the solution (PK one-hand-action probe).",
+    "Problem 1 has three pictures, one that starts like sun: with two, half of all random drags were right (12-11)."
   ],
   "problems": [
     {
@@ -35,6 +36,10 @@
           {
             "name": "cloud",
             "emoji": "☁️"
+          },
+          {
+            "name": "bird",
+            "emoji": "🐦"
           }
         ]
       },

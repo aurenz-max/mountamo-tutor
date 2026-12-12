@@ -50,7 +50,11 @@ function Display({ params, lumina }) {
     const c = pots[i];
     setSplash(s => ({ i, k: (s ? s.k : 0) + 1 }));
     if (mode === 'bowl') setPoured(p => (p.includes(c) ? p : [...p, c]));
-    else setPainted(c);
+    else {
+      // Asked for a colour, the first pot tapped is the first try: painting through every pot is not knowing its name.
+      if (!painted && c !== target) lumina.event('wrong-try', c + ' paint first');
+      setPainted(c);
+    }
   };
   const tipBowl = () => { setTip(t => t + 1); setPoured([]); };
 
