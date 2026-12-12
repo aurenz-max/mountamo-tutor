@@ -1,0 +1,213 @@
+{
+  "id": "open-and-shut",
+  "title": "Open and Shut",
+  "request": {
+    "topic": "Words: open, shut, on, off",
+    "grade": "preschool (age 3)",
+    "objective": "Do what open, shut, on and off say."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "A tap opens what is shut and shuts what is open, every time, and can be undone with another tap.",
+    "It climbs from a word with the thing's name, to three things of one kind where only open and shut tell."
+  ],
+  "problems": [
+    {
+      "params": {
+        "things": [
+          {
+            "kind": "door",
+            "open": false
+          },
+          {
+            "kind": "window",
+            "open": false
+          },
+          {
+            "kind": "box",
+            "open": true
+          }
+        ],
+        "end": [
+          false,
+          true,
+          true
+        ],
+        "wall": "#fbe3b8"
+      },
+      "ask": "Open the window, please!",
+      "goal": "The window is open, and the door and box are as they were.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          {
+            "kind": "lamp",
+            "open": true
+          },
+          {
+            "kind": "box",
+            "open": false
+          },
+          {
+            "kind": "door",
+            "open": true
+          }
+        ],
+        "end": [
+          false,
+          false,
+          true
+        ],
+        "wall": "#c9e6d4"
+      },
+      "ask": "Turn the light off, please!",
+      "goal": "The light is off, and the box and door are as they were.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          {
+            "kind": "box",
+            "open": false
+          },
+          {
+            "kind": "box",
+            "open": false
+          },
+          {
+            "kind": "box",
+            "open": true
+          }
+        ],
+        "end": [
+          false,
+          false,
+          false
+        ],
+        "wall": "#f9cfc0"
+      },
+      "ask": "One box is open. Shut that one!",
+      "goal": "All three boxes are shut.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          {
+            "kind": "door",
+            "open": true
+          },
+          {
+            "kind": "door",
+            "open": false
+          },
+          {
+            "kind": "door",
+            "open": true
+          }
+        ],
+        "end": [
+          true,
+          true,
+          true
+        ],
+        "wall": "#cfdcf6"
+      },
+      "ask": "One door is shut. Open that one!",
+      "goal": "All three doors are open.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "open and shut name how a thing is and what to do to it",
+    "summary": "Open the window, turn the light off, shut the open box. Words that are opposites, done by hand, for age 3."
+  }
+}
