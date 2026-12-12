@@ -1,0 +1,356 @@
+{
+  "id": "ring-around",
+  "title": "Ring Around the Duck",
+  "request": {
+    "topic": "Drawing a circle",
+    "grade": "preschool (age 3)",
+    "objective": "Draw a round line that goes all the way round and closes."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "The finger lays a rope of floats. Any round shape counts, wobbly or not: the rope has to reach all the way round, with one small gap forgiven.",
+    "Lifting the finger keeps the rope, and the child can go on from anywhere, so a three-year-old may draw the ring in pieces.",
+    "The rope does not go over an animal: the animal ducks and the line skips it, so scribbling over it is not a ring.",
+    "Problem 1 has pale stones to follow; then no stones; then a frog to leave outside; then two animals in one ring.",
+    "Invisible #mark points are for plays only."
+  ],
+  "problems": [
+    {
+      "params": {
+        "animals": [
+          {
+            "who": "duck",
+            "x": 340,
+            "y": 225,
+            "ring": true
+          }
+        ],
+        "guide": true
+      },
+      "ask": "Draw a ring around the duck.",
+      "goal": "The rope goes all the way round the duck.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mark-0",
+          "to": "#mark-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-1",
+          "to": "#mark-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-2",
+          "to": "#mark-3"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-3",
+          "to": "#mark-4"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-4",
+          "to": "#mark-5"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-5",
+          "to": "#mark-6"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-6",
+          "to": "#mark-7"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-7",
+          "to": "#mark-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mark-0",
+          "to": "#mark-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-1",
+          "to": "#mark-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-2",
+          "to": "#mark-3"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-3",
+          "to": "#mark-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "animals": [
+          {
+            "who": "fish",
+            "x": 240,
+            "y": 225,
+            "ring": true
+          }
+        ]
+      },
+      "ask": "Now draw a ring around the fish!",
+      "goal": "The rope goes all the way round the fish, with no stones to follow.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mark-0",
+          "to": "#mark-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-1",
+          "to": "#mark-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-2",
+          "to": "#mark-3"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-3",
+          "to": "#mark-4"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-4",
+          "to": "#mark-5"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-5",
+          "to": "#mark-6"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-6",
+          "to": "#mark-7"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-7",
+          "to": "#mark-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mark-0",
+          "to": "#mark-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-1",
+          "to": "#mark-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-2",
+          "to": "#mark-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "animals": [
+          {
+            "who": "duck",
+            "x": 210,
+            "y": 225,
+            "ring": true
+          },
+          {
+            "who": "frog",
+            "x": 510,
+            "y": 225
+          }
+        ]
+      },
+      "ask": "Draw a ring around the duck, not the frog.",
+      "goal": "The rope goes round the duck and the frog is outside it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mark-0",
+          "to": "#mark-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-1",
+          "to": "#mark-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-2",
+          "to": "#mark-3"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-3",
+          "to": "#mark-4"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-4",
+          "to": "#mark-5"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-5",
+          "to": "#mark-6"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-6",
+          "to": "#mark-7"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-7",
+          "to": "#mark-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mark-0",
+          "to": "#mark-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-1",
+          "to": "#mark-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-2",
+          "to": "#mark-3"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-3",
+          "to": "#mark-4"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-4",
+          "to": "#mark-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "animals": [
+          {
+            "who": "duck",
+            "x": 260,
+            "y": 225,
+            "ring": true
+          },
+          {
+            "who": "turtle",
+            "x": 420,
+            "y": 225,
+            "ring": true
+          }
+        ]
+      },
+      "ask": "One big ring around them both!",
+      "goal": "The rope goes round the duck and the turtle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mark-0",
+          "to": "#mark-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-1",
+          "to": "#mark-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-2",
+          "to": "#mark-3"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-3",
+          "to": "#mark-4"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-4",
+          "to": "#mark-5"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-5",
+          "to": "#mark-6"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-6",
+          "to": "#mark-7"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-7",
+          "to": "#mark-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mark-0",
+          "to": "#mark-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-1",
+          "to": "#mark-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-2",
+          "to": "#mark-3"
+        },
+        {
+          "do": "drag",
+          "target": "#mark-3",
+          "to": "#mark-4"
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a round line that closes",
+    "summary": "Draw a ring with one finger all the way round a duck, then round one animal but not another, then round two. The first drawn circle, before any letter, for a three-year-old."
+  }
+}

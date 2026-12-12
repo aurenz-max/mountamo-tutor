@@ -1,0 +1,196 @@
+{
+  "id": "where-did-it-go",
+  "title": "Where Did It Go?",
+  "request": {
+    "topic": "Memory: where a thing went",
+    "grade": "preschool (age 3)",
+    "objective": "Remember which house a friend went into after the door shuts."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "The friend walks in by itself when the problem opens, then all doors shut; a door answers a tap only after that.",
+    "The first door opened is the first try: a wrong one opens on an empty house and sends wrong-try, so opening every door is not remembering.",
+    "The scene tells the tutor the friend is out of sight, never which house.",
+    "Problem 3 waits three seconds with the doors shut while a cloud drifts by; problem 4 hides two friends."
+  ],
+  "problems": [
+    {
+      "params": {
+        "friends": [
+          {
+            "who": "mouse",
+            "house": 0
+          }
+        ]
+      },
+      "ask": "Watch the mouse! Where did it go?",
+      "goal": "The door of the red house is open and the mouse is there.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 2700
+        },
+        {
+          "do": "click",
+          "target": "#house-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 2700
+        },
+        {
+          "do": "click",
+          "target": "#house-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "who": "bunny",
+            "house": 2
+          }
+        ]
+      },
+      "ask": "Watch Bunny! Where did Bunny go?",
+      "goal": "The door of the yellow house is open and Bunny is there.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 2700
+        },
+        {
+          "do": "click",
+          "target": "#house-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 2700
+        },
+        {
+          "do": "click",
+          "target": "#house-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "who": "hedgehog",
+            "house": 1
+          }
+        ],
+        "wait": 3000
+      },
+      "ask": "Watch the hedgehog, then wait. Where is it?",
+      "goal": "After a wait, the door of the blue house is open and the hedgehog is there.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 5700
+        },
+        {
+          "do": "click",
+          "target": "#house-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 5700
+        },
+        {
+          "do": "click",
+          "target": "#house-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "friends": [
+          {
+            "who": "kitten",
+            "house": 2
+          },
+          {
+            "who": "mouse",
+            "house": 0
+          }
+        ]
+      },
+      "ask": "Two friends are hiding. Where is the cat?",
+      "goal": "The door of the yellow house is open and the cat is there.",
+      "proof": [
+        {
+          "do": "wait",
+          "ms": 2700
+        },
+        {
+          "do": "click",
+          "target": "#house-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 2700
+        },
+        {
+          "do": "click",
+          "target": "#house-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "remember where a hidden thing is",
+    "summary": "Watch a small animal walk into one of three houses, then remember which door it is behind. First memory game for a three-year-old."
+  }
+}

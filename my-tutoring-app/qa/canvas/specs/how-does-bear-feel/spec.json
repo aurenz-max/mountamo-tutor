@@ -1,0 +1,166 @@
+{
+  "id": "how-does-bear-feel",
+  "title": "How Does Bear Feel?",
+  "request": {
+    "topic": "Feelings: happy, sad, scared",
+    "grade": "preschool (age 3)",
+    "objective": "Name a feeling and match it to a face and to what happened."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "Bear turns a blank face to the child; a tapped face goes onto Bear and another tap changes it, the same for every face.",
+    "Problem 1 names the feeling. The others show what happened, and the child may also say the feeling.",
+    "The three faces differ in mouth, brows and eyes, not in colour."
+  ],
+  "problems": [
+    {
+      "params": {
+        "event": "none",
+        "feel": "happy",
+        "faces": [
+          "sad",
+          "happy",
+          "scared"
+        ],
+        "said": false
+      },
+      "ask": "Make Bear happy!",
+      "goal": "Bear wears the happy face.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#face-happy"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#face-scared"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "event": "ice-cream",
+        "feel": "sad",
+        "faces": [
+          "sad",
+          "happy",
+          "scared"
+        ],
+        "said": true
+      },
+      "ask": "The ice cream fell! How does Bear feel?",
+      "goal": "Bear wears the sad face.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#face-sad"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#face-happy"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "event": "present",
+        "feel": "happy",
+        "faces": [
+          "scared",
+          "happy",
+          "sad"
+        ],
+        "said": true
+      },
+      "ask": "A present for Bear! How does Bear feel?",
+      "goal": "Bear wears the happy face.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#face-happy"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#face-sad"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "event": "thunder",
+        "feel": "scared",
+        "faces": [
+          "sad",
+          "scared",
+          "happy"
+        ],
+        "said": true
+      },
+      "ask": "Boom! Loud thunder! How does Bear feel?",
+      "goal": "Bear wears the scared face.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#face-scared"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#face-sad"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "what happened tells the feeling",
+    "summary": "See what happened to Bear (ice cream fell, a present, loud thunder) and choose or say the feeling: happy, sad or scared. First feelings words for a three-year-old."
+  }
+}

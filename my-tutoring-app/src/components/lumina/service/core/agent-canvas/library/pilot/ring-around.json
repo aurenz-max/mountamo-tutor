@@ -1,0 +1,467 @@
+{
+ "id": "ring-around",
+ "title": "Ring Around the Duck",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "a round line that closes",
+  "summary": "Draw a ring with one finger all the way round a duck, then round one animal but not another, then round two. The first drawn circle, before any letter, for a three-year-old."
+ },
+ "request": {
+  "topic": "Drawing a circle",
+  "grade": "preschool (age 3)",
+  "objective": "Draw a round line that goes all the way round and closes."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Ring around the duck (preschool, age 3): the round line that closes, drawn with one finger. A pond from above; the\n  // finger lays a rope of floats. The rope does not go over an animal. Lifting the finger keeps the rope and the child\n  // can go on from anywhere, so a ring may take several strokes. The canvas asks only that the rope goes all the way round.\n  // params.animals: [{ who: 'duck' | 'frog' | 'fish' | 'turtle', x, y, ring }]; ring: true for those that must be inside.\n  // params.guide: true draws pale stones round the first animal to follow.\n  const W = 680, H = 450, CLEAR = 46, SECTORS = 12;\n  const PIC = { duck: '🦆', frog: '🐸', fish: '🐠', turtle: '🐢' };\n  const animals = (Array.isArray(params.animals) && params.animals.length ? params.animals : [{ who: 'duck', x: 340, y: 225, ring: true }]).slice(0, 3);\n  const [strokes, setStrokes] = useState([]); // each a list of [x, y]\n  const [finger, setFinger] = useState(null); // { id, skip } skip: the finger is over an animal, so the next point starts a new piece\n  const [dive, setDive] = useState(null);     // { i, n } the animal the finger went over\n  const svgRef = useRef(null);\n\n  // How far round an animal the rope goes: the slices of the circle about it that hold some rope.\n  const round = a => {\n    const hit = new Set();\n    for (const s of strokes) for (const [x, y] of s) hit.add(Math.floor(((Math.atan2(y - a.y, x - a.x) + Math.PI) / (2 * Math.PI)) * SECTORS) % SECTORS);\n    return hit.size;\n  };\n  useEffect(() => {\n    lumina.goal(animals.every(a => !!a.ring === (round(a) >= SECTORS - 1)));\n    lumina.scene({\n      onThePond: animals.map(a => a.who), rope: strokes.length ? 'some rope is on the water' : 'no rope yet',\n      ropeGoesRound: animals.map(a => { const r = round(a); return `${a.who}: ${r >= SECTORS - 1 ? 'all the way round' : r > 7 ? 'most of the way' : r ? 'part of the way' : 'not at all'}`; }),\n    });\n  }, [strokes]);\n\n  const point = e => svgPoint(svgRef.current, e);\n  const add = (p, fresh) => {\n    const o = animals.findIndex(a => Math.hypot(p.x - a.x, p.y - a.y) < CLEAR);\n    if (o >= 0) { if (!finger || !finger.skip) setDive(d => ({ i: o, n: (d ? d.n : 0) + 1 })); return true; }\n    const q = [Math.max(14, Math.min(W - 14, p.x)), Math.max(14, Math.min(H - 14, p.y))];\n    setStrokes(all => {\n      if (fresh || !all.length) return [...all, [q]];\n      const last = all[all.length - 1], z = last[last.length - 1], d = Math.hypot(q[0] - z[0], q[1] - z[1]);\n      if (d < 5) return all;\n      const n = Math.ceil(d / 6), mid = Array.from({ length: n }, (_, k) => [z[0] + (q[0] - z[0]) * (k + 1) / n, z[1] + (q[1] - z[1]) * (k + 1) / n]);\n      return [...all.slice(0, -1), [...last, ...mid]];\n    });\n    return false;\n  };\n  const down = e => { if (finger) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const skip = add(point(e), true); setFinger({ id: e.pointerId, skip }); };\n  const move = e => { if (!finger || e.pointerId !== finger.id) return; const skip = add(point(e), finger.skip); if (skip !== finger.skip) setFinger({ id: finger.id, skip }); };\n  const up = e => {\n    if (!finger || e.pointerId !== finger.id) return;\n    setFinger(null);\n    setStrokes(all => all.filter(s => s.length > 3)); // a tap leaves no rope\n  };\n\n  // Points round the animals to ring, ids only, so a play can aim its strokes. Never drawn.\n  const mine = animals.filter(a => a.ring), cx = mine.reduce((s, a) => s + a.x, 0) / (mine.length || 1), cy = mine.reduce((s, a) => s + a.y, 0) / (mine.length || 1);\n  const spread = Math.max(0, ...mine.map(a => Math.abs(a.x - cx)));\n  const marks = Array.from({ length: 8 }, (_, k) => [cx + Math.cos(k * Math.PI / 4) * (112 + spread), cy + Math.sin(k * Math.PI / 4) * 130]);\n\n  return (\n    <Panel>\n      <svg ref={svgRef} id=\"pond\" viewBox={`0 0 ${W} ${H}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none', cursor: 'pointer' }}>\n        <defs>\n          <radialGradient id=\"raWater\" cx=\"0.5\" cy=\"0.45\" r=\"0.7\"><stop offset=\"0\" stopColor=\"#67c9ea\" /><stop offset=\"1\" stopColor=\"#1f7fb5\" /></radialGradient>\n          <linearGradient id=\"raGrass\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#7cc04b\" /><stop offset=\"1\" stopColor=\"#4d8f27\" /></linearGradient>\n          <style>{`.raDive{animation:raDive .6s ease-in-out}@keyframes raDive{40%{transform:translateY(12px) scale(.82)}100%{transform:translateY(0) scale(1)}}`}</style>\n        </defs>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" />\n          <rect width={W} height={H} rx=\"14\" fill=\"url(#raGrass)\" />\n          <path d=\"M 60 34 Q 340 -18 618 34 Q 690 220 622 414 Q 340 470 58 416 Q -10 220 60 34 Z\" fill=\"#b08a52\" /><path d=\"M 70 44 Q 340 -6 608 44 Q 676 220 612 404 Q 340 458 68 406 Q 4 220 70 44 Z\" fill=\"url(#raWater)\" />\n          {[[130, 90], [520, 80], [570, 330], [100, 350], [330, 50], [350, 410]].map(([x, y], i) => <path key={i} d={`M ${x - 30} ${y} q 15 -9 30 0 t 30 0`} fill=\"none\" stroke=\"#e0f2fe\" strokeOpacity=\"0.55\" strokeWidth=\"4\" strokeLinecap=\"round\" />)}\n          {[[36, 60], [654, 130], [30, 400], [648, 424]].map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r=\"11\" fill={i % 2 ? '#f472b6' : '#fde047'} /><circle cx={x} cy={y} r=\"4.5\" fill=\"#7c2d12\" /></g>)}\n          {params.guide && animals[0] && Array.from({ length: 20 }, (_, k) => { const a = k * Math.PI / 10; return <ellipse key={k} cx={animals[0].x + Math.cos(a) * 112} cy={animals[0].y + Math.sin(a) * 124} rx=\"11\" ry=\"8\" fill=\"#e0f2fe\" opacity=\"0.7\" />; })}\n          {marks.map(([x, y], k) => <circle key={k} id={'mark-' + k} cx={x} cy={y} r=\"3\" fill=\"#fff\" fillOpacity=\"0.01\" />)}\n          {strokes.map((s, i) => { const d = 'M ' + s.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L '); return <g key={i} fill=\"none\" strokeLinecap=\"round\" strokeLinejoin=\"round\"><path d={d} stroke=\"#0c4a6e\" strokeOpacity=\"0.35\" strokeWidth=\"18\" transform=\"translate(3 6)\" /><path d={d} stroke=\"#fff7ed\" strokeWidth=\"17\" /><path d={d} stroke=\"#f97316\" strokeWidth=\"17\" strokeDasharray=\"22 26\" strokeLinecap=\"butt\" /></g>; })}\n          {animals.map((a, i) => <g key={i} id={'animal-' + i} transform={`translate(${a.x} ${a.y})`}>\n            <ellipse cy=\"30\" rx=\"46\" ry=\"13\" fill=\"#0c4a6e\" opacity=\"0.28\" /><ellipse cy=\"28\" rx=\"56\" ry=\"17\" fill=\"none\" stroke=\"#e0f2fe\" strokeOpacity=\"0.5\" strokeWidth=\"3\" />\n            <g key={dive && dive.i === i ? 'd' + dive.n : 's'} className={dive && dive.i === i ? 'raDive' : ''}><text textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"80\">{PIC[a.who] || PIC.duck}</text></g>\n          </g>)}\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "animals": [
+     {
+      "who": "duck",
+      "x": 340,
+      "y": 225,
+      "ring": true
+     }
+    ],
+    "guide": true
+   },
+   "ask": "Draw a ring around the duck.",
+   "goal": "The rope goes all the way round the duck.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mark-0",
+     "to": "#mark-1"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-1",
+     "to": "#mark-2"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-2",
+     "to": "#mark-3"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-3",
+     "to": "#mark-4"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-4",
+     "to": "#mark-5"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-5",
+     "to": "#mark-6"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-6",
+     "to": "#mark-7"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-7",
+     "to": "#mark-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mark-0",
+     "to": "#mark-1"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-1",
+     "to": "#mark-2"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-2",
+     "to": "#mark-3"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-3",
+     "to": "#mark-4"
+    }
+   ],
+   "scene": {
+    "onThePond": [
+     "duck"
+    ],
+    "rope": "no rope yet",
+    "ropeGoesRound": [
+     "duck: not at all"
+    ]
+   },
+   "proofScene": {
+    "onThePond": [
+     "duck"
+    ],
+    "rope": "some rope is on the water",
+    "ropeGoesRound": [
+     "duck: all the way round"
+    ]
+   },
+   "missScene": {
+    "onThePond": [
+     "duck"
+    ],
+    "rope": "some rope is on the water",
+    "ropeGoesRound": [
+     "duck: part of the way"
+    ]
+   }
+  },
+  {
+   "params": {
+    "animals": [
+     {
+      "who": "fish",
+      "x": 240,
+      "y": 225,
+      "ring": true
+     }
+    ]
+   },
+   "ask": "Now draw a ring around the fish!",
+   "goal": "The rope goes all the way round the fish, with no stones to follow.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mark-0",
+     "to": "#mark-1"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-1",
+     "to": "#mark-2"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-2",
+     "to": "#mark-3"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-3",
+     "to": "#mark-4"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-4",
+     "to": "#mark-5"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-5",
+     "to": "#mark-6"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-6",
+     "to": "#mark-7"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-7",
+     "to": "#mark-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mark-0",
+     "to": "#mark-1"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-1",
+     "to": "#mark-2"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-2",
+     "to": "#mark-3"
+    }
+   ],
+   "scene": {
+    "onThePond": [
+     "fish"
+    ],
+    "rope": "no rope yet",
+    "ropeGoesRound": [
+     "fish: not at all"
+    ]
+   },
+   "proofScene": {
+    "onThePond": [
+     "fish"
+    ],
+    "rope": "some rope is on the water",
+    "ropeGoesRound": [
+     "fish: all the way round"
+    ]
+   },
+   "missScene": {
+    "onThePond": [
+     "fish"
+    ],
+    "rope": "some rope is on the water",
+    "ropeGoesRound": [
+     "fish: part of the way"
+    ]
+   }
+  },
+  {
+   "params": {
+    "animals": [
+     {
+      "who": "duck",
+      "x": 210,
+      "y": 225,
+      "ring": true
+     },
+     {
+      "who": "frog",
+      "x": 510,
+      "y": 225
+     }
+    ]
+   },
+   "ask": "Draw a ring around the duck, not the frog.",
+   "goal": "The rope goes round the duck and the frog is outside it.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mark-0",
+     "to": "#mark-1"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-1",
+     "to": "#mark-2"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-2",
+     "to": "#mark-3"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-3",
+     "to": "#mark-4"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-4",
+     "to": "#mark-5"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-5",
+     "to": "#mark-6"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-6",
+     "to": "#mark-7"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-7",
+     "to": "#mark-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mark-0",
+     "to": "#mark-1"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-1",
+     "to": "#mark-2"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-2",
+     "to": "#mark-3"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-3",
+     "to": "#mark-4"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-4",
+     "to": "#mark-5"
+    }
+   ],
+   "scene": {
+    "onThePond": [
+     "duck",
+     "frog"
+    ],
+    "rope": "no rope yet",
+    "ropeGoesRound": [
+     "duck: not at all",
+     "frog: not at all"
+    ]
+   },
+   "proofScene": {
+    "onThePond": [
+     "duck",
+     "frog"
+    ],
+    "rope": "some rope is on the water",
+    "ropeGoesRound": [
+     "duck: all the way round",
+     "frog: part of the way"
+    ]
+   },
+   "missScene": {
+    "onThePond": [
+     "duck",
+     "frog"
+    ],
+    "rope": "some rope is on the water",
+    "ropeGoesRound": [
+     "duck: most of the way",
+     "frog: part of the way"
+    ]
+   }
+  },
+  {
+   "params": {
+    "animals": [
+     {
+      "who": "duck",
+      "x": 260,
+      "y": 225,
+      "ring": true
+     },
+     {
+      "who": "turtle",
+      "x": 420,
+      "y": 225,
+      "ring": true
+     }
+    ]
+   },
+   "ask": "One big ring around them both!",
+   "goal": "The rope goes round the duck and the turtle.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mark-0",
+     "to": "#mark-1"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-1",
+     "to": "#mark-2"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-2",
+     "to": "#mark-3"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-3",
+     "to": "#mark-4"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-4",
+     "to": "#mark-5"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-5",
+     "to": "#mark-6"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-6",
+     "to": "#mark-7"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-7",
+     "to": "#mark-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mark-0",
+     "to": "#mark-1"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-1",
+     "to": "#mark-2"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-2",
+     "to": "#mark-3"
+    },
+    {
+     "do": "drag",
+     "target": "#mark-3",
+     "to": "#mark-4"
+    }
+   ],
+   "scene": {
+    "onThePond": [
+     "duck",
+     "turtle"
+    ],
+    "rope": "no rope yet",
+    "ropeGoesRound": [
+     "duck: not at all",
+     "turtle: not at all"
+    ]
+   },
+   "proofScene": {
+    "onThePond": [
+     "duck",
+     "turtle"
+    ],
+    "rope": "some rope is on the water",
+    "ropeGoesRound": [
+     "duck: all the way round",
+     "turtle: all the way round"
+    ]
+   },
+   "missScene": {
+    "onThePond": [
+     "duck",
+     "turtle"
+    ],
+    "rope": "some rope is on the water",
+    "ropeGoesRound": [
+     "duck: part of the way",
+     "turtle: part of the way"
+    ]
+   }
+  }
+ ]
+}

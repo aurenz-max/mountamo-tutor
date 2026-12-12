@@ -1,0 +1,239 @@
+{
+  "id": "bone-for-each-dog",
+  "title": "A Bone for Each Dog",
+  "request": {
+    "topic": "One for each, up to three",
+    "grade": "preschool (age 3)",
+    "objective": "Give one to each, and stop when everyone has one."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "There is always one bone too many, so putting every bone out is not the answer.",
+    "A bowl takes a second bone without a word, and any bone can be moved again.",
+    "Each dog's whole body and bowl takes the bone, so a young hand does not have to aim."
+  ],
+  "problems": [
+    {
+      "params": {
+        "dogs": 1
+      },
+      "ask": "The dog is hungry. Give it one bone.",
+      "goal": "The dog has one bone and one is left in the basket.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bone-0",
+          "to": "#bowl-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bone-0",
+          "to": "#bowl-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#bone-1",
+          "to": "#bowl-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "dogs": 2
+      },
+      "ask": "Give each dog one bone.",
+      "goal": "Each of two dogs has one bone.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bone-0",
+          "to": "#bowl-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#bone-1",
+          "to": "#bowl-1"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bone-0",
+          "to": "#bowl-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#bone-1",
+          "to": "#bowl-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "dogs": 3
+      },
+      "ask": "Three dogs! One bone for each dog.",
+      "goal": "Each of three dogs has one bone.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bone-0",
+          "to": "#bowl-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#bone-1",
+          "to": "#bowl-1"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#bone-2",
+          "to": "#bowl-2"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bone-0",
+          "to": "#bowl-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#bone-1",
+          "to": "#bowl-1"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#bone-2",
+          "to": "#bowl-1"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    },
+    {
+      "params": {
+        "dogs": 3,
+        "has": [
+          1
+        ]
+      },
+      "ask": "One dog has a bone. Who needs one?",
+      "goal": "Each of three dogs has one bone; the middle one had its bone already.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bone-1",
+          "to": "#bowl-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#bone-2",
+          "to": "#bowl-2"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bone-1",
+          "to": "#bowl-0"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#bone-2",
+          "to": "#bowl-1"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        },
+        {
+          "do": "drag",
+          "target": "#bone-3",
+          "to": "#bowl-2"
+        },
+        {
+          "do": "wait",
+          "ms": 450
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "one for each",
+    "summary": "Give one bone to each dog, for one, two and three dogs, and stop with one bone left over. One-to-one matching for a three-year-old."
+  }
+}
