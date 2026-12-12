@@ -1,0 +1,331 @@
+{
+  "id": "sock-baskets",
+  "title": "Sock Baskets",
+  "request": {
+    "topic": "Sorting by colour",
+    "grade": "preschool (age 3)",
+    "objective": "Sort things by colour."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "One sock pegged on each basket shows what goes in; no word or label does.",
+    "A basket takes any sock and a sock can be taken out again.",
+    "Problem 3 changes the size and problem 4 the pattern; colour still decides."
+  ],
+  "problems": [
+    {
+      "params": {
+        "baskets": [
+          "red",
+          "blue"
+        ],
+        "socks": [
+          {
+            "colour": "blue"
+          },
+          {
+            "colour": "red"
+          }
+        ]
+      },
+      "ask": "Put each sock with its own colour.",
+      "goal": "Each sock is in the basket of its colour.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sock-0",
+          "to": "#basket-blue"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#sock-1",
+          "to": "#basket-red"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sock-0",
+          "to": "#basket-red"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#sock-1",
+          "to": "#basket-blue"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "baskets": [
+          "yellow",
+          "purple"
+        ],
+        "socks": [
+          {
+            "colour": "yellow"
+          },
+          {
+            "colour": "purple"
+          },
+          {
+            "colour": "yellow"
+          }
+        ]
+      },
+      "ask": "Three socks! Where does each one go?",
+      "goal": "Each sock is in the basket of its colour.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sock-0",
+          "to": "#basket-yellow"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#sock-1",
+          "to": "#basket-purple"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#sock-2",
+          "to": "#basket-yellow"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sock-0",
+          "to": "#basket-yellow"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#sock-1",
+          "to": "#basket-yellow"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#sock-2",
+          "to": "#basket-yellow"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "baskets": [
+          "green",
+          "red"
+        ],
+        "socks": [
+          {
+            "colour": "red",
+            "size": "small"
+          },
+          {
+            "colour": "green",
+            "size": "small"
+          },
+          {
+            "colour": "red",
+            "size": "big"
+          }
+        ]
+      },
+      "ask": "Big and small socks. Sort the colours.",
+      "goal": "Each sock is in the basket of its colour, whatever its size.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sock-0",
+          "to": "#basket-red"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#sock-1",
+          "to": "#basket-green"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#sock-2",
+          "to": "#basket-red"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sock-0",
+          "to": "#basket-green"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#sock-1",
+          "to": "#basket-green"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#sock-2",
+          "to": "#basket-red"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "baskets": [
+          "blue",
+          "orange"
+        ],
+        "socks": [
+          {
+            "colour": "orange",
+            "mark": "dots"
+          },
+          {
+            "colour": "blue",
+            "mark": "dots"
+          },
+          {
+            "colour": "orange",
+            "mark": "bands"
+          }
+        ]
+      },
+      "ask": "Dots and stripes! Sort the colours.",
+      "goal": "Each sock is in the basket of its colour, whatever its pattern.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sock-0",
+          "to": "#basket-orange"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#sock-1",
+          "to": "#basket-blue"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#sock-2",
+          "to": "#basket-orange"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sock-0",
+          "to": "#basket-blue"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#sock-1",
+          "to": "#basket-blue"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#sock-2",
+          "to": "#basket-orange"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "things of one colour go together",
+    "summary": "Sort two or three socks into two baskets by colour, then again when size and pattern differ. First sorting for a three-year-old."
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "id": "find-my-mama",
+  "title": "Find My Mama",
+  "request": {
+    "topic": "Animals: babies and mothers",
+    "grade": "preschool (age 3)",
+    "objective": "Put a baby animal with its own kind."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "A baby stays beside any mother it is left with, and can be moved again.",
+    "The chick looks least like its mother, so it comes after two that look alike.",
+    "Problem 4 has two babies and an extra mother."
+  ],
+  "problems": [
+    {
+      "params": {
+        "mothers": [
+          "cow",
+          "pig",
+          "sheep"
+        ],
+        "babies": [
+          "pig"
+        ]
+      },
+      "ask": "Where is the piglet's mama?",
+      "goal": "The piglet is beside the pig.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#baby-pig",
+          "to": "#mother-pig"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#baby-pig",
+          "to": "#mother-cow"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "mothers": [
+          "dog",
+          "cow",
+          "horse"
+        ],
+        "babies": [
+          "dog"
+        ]
+      },
+      "ask": "This puppy is lost. Find its mama!",
+      "goal": "The puppy is beside the dog.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#baby-dog",
+          "to": "#mother-dog"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#baby-dog",
+          "to": "#mother-horse"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "mothers": [
+          "sheep",
+          "hen",
+          "pig"
+        ],
+        "babies": [
+          "hen"
+        ]
+      },
+      "ask": "Peep, peep! Who is the chick's mama?",
+      "goal": "The chick is beside the hen.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#baby-hen",
+          "to": "#mother-hen"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#baby-hen",
+          "to": "#mother-sheep"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "mothers": [
+          "cow",
+          "sheep",
+          "horse"
+        ],
+        "babies": [
+          "sheep",
+          "cow"
+        ]
+      },
+      "ask": "Two lost babies! Take them to their mamas.",
+      "goal": "The lamb is beside the sheep and the calf is beside the cow.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#baby-sheep",
+          "to": "#mother-sheep"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#baby-cow",
+          "to": "#mother-cow"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#baby-sheep",
+          "to": "#mother-cow"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        },
+        {
+          "do": "drag",
+          "target": "#baby-cow",
+          "to": "#mother-cow"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a baby animal is the same kind as its mother",
+    "summary": "Take a piglet, a puppy, a chick, a lamb and a calf to their mothers. First animal families for a three-year-old."
+  }
+}

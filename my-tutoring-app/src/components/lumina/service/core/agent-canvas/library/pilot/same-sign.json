@@ -1,0 +1,263 @@
+{
+ "id": "same-sign",
+ "title": "Same Sign",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "compare two shapes closely",
+  "summary": "Find the sign that is just the same as the dog is carrying: star, ring, cross, then arrows that differ only in the way they point. The step before telling letters apart."
+ },
+ "request": {
+  "topic": "Looking: just the same",
+  "grade": "preschool (age 3)",
+  "objective": "Find the shape that is just the same."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Same Sign (preschool, age 3): find the shape that is just the same, the first step to telling letters apart. A dog\n  // carries a sign. Three kennels each have a sign over the door. The child taps a kennel and the dog trots to it; another\n  // tap sends it elsewhere. Every kennel takes the dog alike.\n  // params.sign: the dog's sign. params.doors: the three kennels' signs, left to right. params.paint: colour of all signs.\n  // Signs: star, heart, disc, ring, moon, cross, ex, up, down, side.\n  const W = 680, H = 450;\n  const doors = (Array.isArray(params.doors) && params.doors.length === 3 ? params.doors : ['heart', 'star', 'disc']);\n  const sign = params.sign || 'star', paint = params.paint || '#dc2626';\n  const [at, setAt] = useState(null);\n  const X = i => 124 + i * 216;\n  const NAME = { disc: 'filled circle', ring: 'ring', ex: 'slanted cross', cross: 'upright cross', up: 'arrow up', down: 'arrow down', side: 'arrow to the side' };\n\n  useEffect(() => {\n    lumina.goal(at !== null && doors[at] === sign);\n    lumina.scene({ dogsSign: NAME[sign] || sign, kennelSigns: doors.map(d => NAME[d] || d), dogIsAt: at === null ? 'the front, no kennel yet' : `the ${['left', 'middle', 'right'][at]} kennel` });\n  }, [at]);\n\n  // Every sign fits a circle of about 30.\n  const shape = s => {\n    const arrow = 'M 0 -30 L 28 0 H 11 V 29 H -11 V 0 H -28 Z', plus = 'M -10 -30 H 10 V -10 H 30 V 10 H 10 V 30 H -10 V 10 H -30 V -10 H -10 Z';\n    if (s === 'disc') return <circle r=\"28\" fill={paint} />;\n    if (s === 'ring') return <circle r=\"22\" fill=\"none\" stroke={paint} strokeWidth=\"12\" />;\n    if (s === 'heart') return <path d=\"M 0 28 C -14 14 -32 4 -30 -13 C -28 -30 -7 -31 0 -15 C 7 -31 28 -30 30 -13 C 32 4 14 14 0 28 Z\" fill={paint} />;\n    if (s === 'moon') return <path d=\"M 10 -29 A 30 30 0 1 0 10 29 A 23 23 0 1 1 10 -29 Z\" fill={paint} transform=\"translate(6 0)\" />;\n    if (s === 'cross' || s === 'ex') return <path d={plus} fill={paint} transform={s === 'ex' ? 'rotate(45)' : ''} />;\n    if (['up', 'down', 'side'].includes(s)) return <path d={arrow} fill={paint} transform={`rotate(${{ up: 0, down: 180, side: 90 }[s]})`} />;\n    return <path d=\"M 0 -31 L 9 -11 L 30 -9 L 14 6 L 19 27 L 0 16 L -19 27 L -14 6 L -30 -9 L -9 -11 Z\" fill={paint} />;\n  };\n  const board = (s, k) => <g transform={`scale(${k})`}><rect x=\"-43\" y=\"-40\" width=\"90\" height=\"84\" rx=\"10\" fill=\"#000\" opacity=\"0.25\" /><rect x=\"-45\" y=\"-43\" width=\"90\" height=\"84\" rx=\"10\" fill=\"#fffdf5\" stroke=\"#78350f\" strokeWidth=\"4\" /><g transform=\"translate(0 -1)\">{shape(s)}</g></g>;\n\n  return (\n    <Panel>\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"ssSky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#8fd0f5\" /><stop offset=\"1\" stopColor=\"#e6f6ff\" /></linearGradient>\n          <linearGradient id=\"ssGrass\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#8fc46a\" /><stop offset=\"1\" stopColor=\"#4d8a35\" /></linearGradient>\n          <linearGradient id=\"ssWood\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#e0b07a\" /><stop offset=\"1\" stopColor=\"#b5763a\" /></linearGradient>\n        </defs>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" /><rect width={W} height={H} rx=\"14\" fill=\"url(#ssSky)\" />\n          {[[90, 26], [330, 18], [600, 30]].map(([x, y]) => <g key={x} fill=\"#fff\" opacity=\"0.85\"><ellipse cx={x} cy={y} rx=\"34\" ry=\"11\" /><circle cx={x - 6} cy={y - 7} r=\"12\" /></g>)}\n          <path d={`M 0 206 Q 170 186 340 204 T ${W} 200 V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill=\"url(#ssGrass)\" />\n          {[0, 1, 2].map(i => <path key={i} d={`M ${X(i) - 26} 290 H ${X(i) + 26} L ${340 + (i - 1) * 56 + 34} 400 H ${340 + (i - 1) * 56 - 34} Z`} fill=\"#e7d3a8\" opacity=\"0.75\" />)}\n          <ellipse cx=\"340\" cy=\"402\" rx=\"180\" ry=\"36\" fill=\"#e7d3a8\" />\n          {[[40, 340], [84, 416], [600, 352], [648, 420], [560, 424]].map(([x, y]) => <path key={x} d={`M ${x - 8} ${y} l 3 -13 l 5 10 l 4 -14 l 3 17 Z`} fill=\"#3f7a2a\" />)}\n        </g>\n        {doors.map((d, i) => <g key={i} id={'kennel-' + d} onClick={() => setAt(i)} style={{ cursor: 'pointer' }} transform={`translate(${X(i)} 0)`}>\n          <rect x=\"-104\" y=\"36\" width=\"208\" height=\"266\" fill=\"transparent\" />\n          <g style={{ pointerEvents: 'none' }}>\n            <ellipse cy=\"292\" rx=\"96\" ry=\"13\" fill=\"#000\" opacity=\"0.28\" />\n            <rect x=\"-82\" y=\"150\" width=\"164\" height=\"140\" fill=\"url(#ssWood)\" stroke=\"#78350f\" strokeWidth=\"3\" />{[184, 218, 252].map(y => <path key={y} d={`M -82 ${y} H 82`} stroke=\"#78350f\" strokeOpacity=\"0.35\" strokeWidth=\"2\" />)}\n            <path d=\"M -40 290 V 226 Q -40 186 0 186 Q 40 186 40 226 V 290 Z\" fill=\"#2a1506\" stroke=\"#78350f\" strokeWidth=\"4\" />\n            <path d=\"M -104 156 L 0 44 L 104 156 L 88 166 L 0 74 L -88 166 Z\" fill=\"#475569\" stroke=\"#1e293b\" strokeWidth=\"3\" strokeLinejoin=\"round\" /><path d=\"M -82 158 L 0 74 L 82 158 Z\" fill=\"#d29a5b\" />\n            <g transform=\"translate(0 128)\">{board(d, 1)}</g>\n          </g>\n        </g>)}\n        <g style={{ pointerEvents: 'none' }}>\n          <g transform=\"translate(414 366)\"><path d=\"M 0 36 V 64\" stroke=\"#78350f\" strokeWidth=\"9\" strokeLinecap=\"round\" />{board(sign, 1)}</g>\n          <g id=\"dog\" style={{ transform: at === null ? 'translate(282px, 372px)' : `translate(${X(at)}px, 262px)`, transition: 'transform .6s ease-in-out' }}><ellipse cy=\"42\" rx=\"44\" ry=\"8\" fill=\"#000\" opacity=\"0.28\" /><text textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"92\">🐕</text></g>\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "sign": "star",
+    "doors": [
+     "heart",
+     "star",
+     "disc"
+    ],
+    "paint": "#dc2626"
+   },
+   "ask": "Which house has the same sign?",
+   "goal": "The dog is at the kennel with the star.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#kennel-star"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#kennel-heart"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "scene": {
+    "dogsSign": "star",
+    "kennelSigns": [
+     "heart",
+     "star",
+     "filled circle"
+    ],
+    "dogIsAt": "the front, no kennel yet"
+   },
+   "proofScene": {
+    "dogsSign": "star",
+    "kennelSigns": [
+     "heart",
+     "star",
+     "filled circle"
+    ],
+    "dogIsAt": "the middle kennel"
+   },
+   "missScene": {
+    "dogsSign": "star",
+    "kennelSigns": [
+     "heart",
+     "star",
+     "filled circle"
+    ],
+    "dogIsAt": "the left kennel"
+   }
+  },
+  {
+   "params": {
+    "sign": "ring",
+    "doors": [
+     "ring",
+     "disc",
+     "moon"
+    ],
+    "paint": "#2563eb"
+   },
+   "ask": "Look hard! Which sign is the same?",
+   "goal": "The dog is at the kennel with the ring.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#kennel-ring"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#kennel-disc"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "scene": {
+    "dogsSign": "ring",
+    "kennelSigns": [
+     "ring",
+     "filled circle",
+     "moon"
+    ],
+    "dogIsAt": "the front, no kennel yet"
+   },
+   "proofScene": {
+    "dogsSign": "ring",
+    "kennelSigns": [
+     "ring",
+     "filled circle",
+     "moon"
+    ],
+    "dogIsAt": "the left kennel"
+   },
+   "missScene": {
+    "dogsSign": "ring",
+    "kennelSigns": [
+     "ring",
+     "filled circle",
+     "moon"
+    ],
+    "dogIsAt": "the middle kennel"
+   }
+  },
+  {
+   "params": {
+    "sign": "cross",
+    "doors": [
+     "ex",
+     "cross",
+     "star"
+    ],
+    "paint": "#7c3aed"
+   },
+   "ask": "Find the one that is just the same.",
+   "goal": "The dog is at the kennel with the upright cross.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#kennel-cross"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#kennel-ex"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "scene": {
+    "dogsSign": "upright cross",
+    "kennelSigns": [
+     "slanted cross",
+     "upright cross",
+     "star"
+    ],
+    "dogIsAt": "the front, no kennel yet"
+   },
+   "proofScene": {
+    "dogsSign": "upright cross",
+    "kennelSigns": [
+     "slanted cross",
+     "upright cross",
+     "star"
+    ],
+    "dogIsAt": "the middle kennel"
+   },
+   "missScene": {
+    "dogsSign": "upright cross",
+    "kennelSigns": [
+     "slanted cross",
+     "upright cross",
+     "star"
+    ],
+    "dogIsAt": "the left kennel"
+   }
+  },
+  {
+   "params": {
+    "sign": "up",
+    "doors": [
+     "up",
+     "side",
+     "down"
+    ],
+    "paint": "#c2410c"
+   },
+   "ask": "Which arrow is just the same?",
+   "goal": "The dog is at the kennel with the arrow up.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#kennel-up"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#kennel-down"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "scene": {
+    "dogsSign": "arrow up",
+    "kennelSigns": [
+     "arrow up",
+     "arrow to the side",
+     "arrow down"
+    ],
+    "dogIsAt": "the front, no kennel yet"
+   },
+   "proofScene": {
+    "dogsSign": "arrow up",
+    "kennelSigns": [
+     "arrow up",
+     "arrow to the side",
+     "arrow down"
+    ],
+    "dogIsAt": "the left kennel"
+   },
+   "missScene": {
+    "dogsSign": "arrow up",
+    "kennelSigns": [
+     "arrow up",
+     "arrow to the side",
+     "arrow down"
+    ],
+    "dogIsAt": "the right kennel"
+   }
+  }
+ ]
+}

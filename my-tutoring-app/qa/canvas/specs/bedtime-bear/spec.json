@@ -1,0 +1,158 @@
+{
+  "id": "bedtime-bear",
+  "title": "Bedtime Bear",
+  "request": {
+    "topic": "Stories: what comes next at bedtime",
+    "grade": "preschool (age 3)",
+    "objective": "Choose the next step of a routine the child knows."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "Pictures on the wall show what is over; the next frame is empty. Bear's look (muddy, wet, dry, yawning) gives the same clue.",
+    "Bear holds any thing the same way, right or wrong.",
+    "The other two things are real and cheerful, but belong to the daytime."
+  ],
+  "problems": [
+    {
+      "params": {
+        "done": 1,
+        "things": [
+          "boots",
+          "bath",
+          "ball"
+        ]
+      },
+      "ask": "Bear is muddy. What does Bear need?",
+      "goal": "Bear holds the bath.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-bath"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-ball"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "done": 2,
+        "things": [
+          "towel",
+          "ice",
+          "umbrella"
+        ]
+      },
+      "ask": "Now Bear is all wet! What comes next?",
+      "goal": "Bear holds the towel.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-towel"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-umbrella"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "done": 3,
+        "things": [
+          "swing",
+          "pyjamas",
+          "bike"
+        ]
+      },
+      "ask": "Bear is dry. What does Bear put on?",
+      "goal": "Bear holds the pyjamas.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-pyjamas"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-swing"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "done": 4,
+        "things": [
+          "bed",
+          "backpack",
+          "kite"
+        ]
+      },
+      "ask": "Bear is yawning. What comes last?",
+      "goal": "Bear holds the bed.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-bed"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-backpack"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a routine has a next step",
+    "summary": "Follow Bear through supper, bath, towel, pyjamas and bed, and pick what comes next each time. First story order for a three-year-old."
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "id": "same-sign",
+  "title": "Same Sign",
+  "request": {
+    "topic": "Looking: just the same",
+    "grade": "preschool (age 3)",
+    "objective": "Find the shape that is just the same."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "All signs in a problem share one colour and size, so only the shape matches.",
+    "The dog's own sign stays in view after it trots off, so the two can be compared.",
+    "It climbs from shapes that look nothing alike to the same arrow turned another way, the step before letters."
+  ],
+  "problems": [
+    {
+      "params": {
+        "sign": "star",
+        "doors": [
+          "heart",
+          "star",
+          "disc"
+        ],
+        "paint": "#dc2626"
+      },
+      "ask": "Which house has the same sign?",
+      "goal": "The dog is at the kennel with the star.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#kennel-star"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#kennel-heart"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ]
+    },
+    {
+      "params": {
+        "sign": "ring",
+        "doors": [
+          "ring",
+          "disc",
+          "moon"
+        ],
+        "paint": "#2563eb"
+      },
+      "ask": "Look hard! Which sign is the same?",
+      "goal": "The dog is at the kennel with the ring.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#kennel-ring"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#kennel-disc"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ]
+    },
+    {
+      "params": {
+        "sign": "cross",
+        "doors": [
+          "ex",
+          "cross",
+          "star"
+        ],
+        "paint": "#7c3aed"
+      },
+      "ask": "Find the one that is just the same.",
+      "goal": "The dog is at the kennel with the upright cross.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#kennel-cross"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#kennel-ex"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ]
+    },
+    {
+      "params": {
+        "sign": "up",
+        "doors": [
+          "up",
+          "side",
+          "down"
+        ],
+        "paint": "#c2410c"
+      },
+      "ask": "Which arrow is just the same?",
+      "goal": "The dog is at the kennel with the arrow up.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#kennel-up"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#kennel-down"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "compare two shapes closely",
+    "summary": "Find the sign that is just the same as the dog is carrying: star, ring, cross, then arrows that differ only in the way they point. The step before telling letters apart."
+  }
+}
