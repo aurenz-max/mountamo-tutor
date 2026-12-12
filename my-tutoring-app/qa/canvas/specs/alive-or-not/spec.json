@@ -1,0 +1,205 @@
+{
+  "id": "alive-or-not",
+  "title": "Alive or Not",
+  "request": {
+    "topic": "The world: living things and things that are not",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Tell living things from things that are not alive, also when a thing moves or looks like an animal."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A tap says a picture's name and nothing else.",
+    "Problem 2 brings in a plant, which many children leave out because it does not walk. Problem 3 brings in things that move and are not alive.",
+    "The last problem turns the ask round: the toy box takes what is not alive.",
+    "Both places take anything. Nothing shows whether a picture belongs."
+  ],
+  "problems": [
+    {
+      "params": {
+        "things": [
+          "dog",
+          "teddy bear",
+          "ball"
+        ],
+        "place": "garden"
+      },
+      "ask": "Which one is alive? Put it in the garden.",
+      "goal": "The dog is in the garden, nothing else.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "car",
+          "tree",
+          "rock",
+          "bird"
+        ],
+        "place": "garden"
+      },
+      "ask": "Living things drink and grow. Which ones are alive?",
+      "goal": "The tree and the bird are in the garden.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#place"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "robot",
+          "snail",
+          "train",
+          "flower"
+        ],
+        "place": "garden"
+      },
+      "ask": "Some things only move. Find the ones that are alive.",
+      "goal": "The snail and the flower are in the garden; the robot and the train are not.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#place"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#place"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          "butterfly",
+          "kite",
+          "fish",
+          "boat"
+        ],
+        "place": "box"
+      },
+      "ask": "Now find what is not alive. Put it in the box.",
+      "goal": "The kite and the boat are in the toy box.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#place"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "living things eat, drink and grow",
+    "summary": "Put the living things in the garden, plants too, and leave out a robot, a train and a teddy bear. Alive or not alive, ready for kindergarten."
+  }
+}

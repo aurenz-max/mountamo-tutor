@@ -1,0 +1,212 @@
+{
+  "id": "lunch-line",
+  "title": "Lunch Line",
+  "request": {
+    "topic": "Listening: first, second, third and last",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Find the first, last, second or next one in a line, from whichever end the line begins."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "First is the one next to the lunch stand. From problem 3 the stand can be on the other side, so the animal on the left is not always first.",
+    "The food goes to whichever animal it is let go on, and can be moved again.",
+    "The wrong attempt of problem 3 is the leftmost animal, and of problem 5 the one in front in place of the one behind."
+  ],
+  "problems": [
+    {
+      "params": {
+        "line": [
+          "dog",
+          "pig",
+          "cat"
+        ],
+        "give": 0,
+        "food": "apple"
+      },
+      "ask": "Who is first in line? Give that one the apple.",
+      "goal": "The dog, next to the stand, has the apple.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#animal-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#animal-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "line": [
+          "rabbit",
+          "cow",
+          "dog",
+          "cat"
+        ],
+        "give": 3,
+        "food": "banana"
+      },
+      "ask": "Give the banana to the last one in line.",
+      "goal": "The cat, farthest from the stand, has the banana.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#animal-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#animal-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "line": [
+          "pig",
+          "dog",
+          "rabbit",
+          "cow"
+        ],
+        "give": 0,
+        "side": "right",
+        "food": "carrot"
+      },
+      "ask": "Look where the stand is! Who is first now?",
+      "goal": "The pig, next to the stand on the right, has the carrot.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#animal-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#animal-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "line": [
+          "cat",
+          "rabbit",
+          "cow",
+          "pig"
+        ],
+        "give": 1,
+        "food": "sandwich"
+      },
+      "ask": "The sandwich is for the second one in line.",
+      "goal": "The rabbit has the sandwich.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#animal-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#animal-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "line": [
+          "cow",
+          "cat",
+          "dog",
+          "rabbit",
+          "pig"
+        ],
+        "give": 2,
+        "side": "right",
+        "food": "cupcake"
+      },
+      "ask": "Who is just behind the cat? Give them the cupcake.",
+      "goal": "The dog, next after the cat in the line, has the cupcake.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#animal-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#animal-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a line has a front, so places have names",
+    "summary": "Give lunch to the first, the last, the second and the one just behind in a line of animals. Order words, ready for kindergarten."
+  }
+}
