@@ -7,7 +7,7 @@ function Display({ params, lumina }) {
   const W = 680, H = 450;
   const LETTER = ['c', 'o', 'a', 't', 'd'].includes(params.letter) ? params.letter : 'c';
   const FAINT = params.guide === 'faint';
-  const NEAR = 40, AHEAD = 60; // the finger must be within NEAR of the stroke; the bug moves at most AHEAD along it at once
+  const NEAR = 40, AHEAD = 60, END = 20; // the finger must be within NEAR of the stroke; the bug moves at most AHEAD along it at once; within END of the stroke's end the stroke is done
   const TOP = 70, MID = 170, BASE = 390, R = 110, CY = 280; // the writing lines; small letters are a circle between MID and BASE
 
   // Each stroke is points sampled in code, with the distance along the stroke at each point.
@@ -59,7 +59,7 @@ function Display({ params, lumina }) {
     let best = -1, bd = NEAR;
     for (let i = idx; i < cur.pts.length && cur.cum[i] <= prog + AHEAD; i++) { const d = Math.hypot(cur.pts[i][0] - p.x, cur.pts[i][1] - p.y); if (d <= bd) { bd = d; best = i; } }
     if (best < 0 || cur.cum[best] <= prog) return;
-    if (cur.cum[best] >= cur.len - 3) { setDone(n => n + 1); setProg(0); setDrag(null); return; }
+    if (cur.cum[best] >= cur.len - END) { setDone(n => n + 1); setProg(0); setDrag(null); return; }
     setProg(cur.cum[best]);
   };
   const onUp = e => { if (drag && e.pointerId === drag.finger) setDrag(null); };

@@ -45,7 +45,7 @@ function Display({ params, lumina }) {
       const t = ctx.currentTime;
       const big = d === 'big';
       // A drum: a body tone that drops in pitch, plus a short upper partial so small speakers still carry it.
-      [[big ? 170 : 560, big ? 95 : 400, big ? 0.9 : 0.22, big ? 0.42 : 0.18, 'sine'], [big ? 340 : 1120, big ? 190 : 800, big ? 0.35 : 0.08, big ? 0.2 : 0.1, 'triangle']].forEach(([f0, f1, vol, len, type]) => {
+      [[big ? 170 : 560, big ? 95 : 400, big ? 0.6 : 0.22, big ? 0.42 : 0.18, 'sine'], [big ? 340 : 1120, big ? 190 : 800, big ? 0.38 : 0.08, big ? 0.2 : 0.1, 'triangle']].forEach(([f0, f1, vol, len, type]) => {
         const osc = ctx.createOscillator(), gain = ctx.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(f0, t);
