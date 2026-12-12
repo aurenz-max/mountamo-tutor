@@ -111,7 +111,8 @@ const id = arg('spec');
 if (!id || !ID.test(id)) throw new Error('need --spec=<id> or --from=<saved run> --id=<id>');
 const dir = resolve(specsDir, id);
 const spec = JSON.parse(readFileSync(resolve(dir, 'spec.json'), 'utf8'));
-const source = readFileSync(resolve(dir, spec.program ?? 'program.tsx'), 'utf8');
+// A Windows checkout gives the program CRLF line ends; the tier entry holds the source, so it is read with LF either way.
+const source = readFileSync(resolve(dir, spec.program ?? 'program.tsx'), 'utf8').split(String.fromCharCode(13)).join('');
 if (!Array.isArray(spec.problems) || !spec.problems.length) throw new Error('the spec has no problems');
 
 const server = await vite.createServer({ root, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } } });
