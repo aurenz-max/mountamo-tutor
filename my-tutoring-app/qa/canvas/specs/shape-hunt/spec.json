@@ -1,0 +1,277 @@
+{
+  "id": "shape-hunt",
+  "title": "Cookie Shapes",
+  "request": {
+    "topic": "Shape: a shape keeps its name when it is turned, small or thin",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Find every triangle, circle or square, whatever its size or the way it is turned."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A tap puts icing on a cookie and another tap takes it off. Every cookie takes the same icing, so nothing shows which are right.",
+    "Each problem's miss is the child who knows only the usual picture of the shape: flat on its base, middle size.",
+    "No hunt asks for rectangles: a square is one too."
+  ],
+  "problems": [
+    {
+      "params": {
+        "find": "triangle",
+        "cookies": [
+          {
+            "shape": "circle"
+          },
+          {
+            "shape": "triangle"
+          },
+          {
+            "shape": "square"
+          },
+          {
+            "shape": "triangle",
+            "turn": 180
+          },
+          {
+            "shape": "heart"
+          }
+        ]
+      },
+      "ask": "Put icing on every triangle.",
+      "goal": "The two triangles have icing, also the one standing on its point.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cookie-1"
+        },
+        {
+          "do": "click",
+          "target": "#cookie-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cookie-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "find": "circle",
+        "cookies": [
+          {
+            "shape": "circle",
+            "size": 1.15
+          },
+          {
+            "shape": "oval"
+          },
+          {
+            "shape": "circle",
+            "size": 0.7
+          },
+          {
+            "shape": "star"
+          },
+          {
+            "shape": "circle"
+          },
+          {
+            "shape": "oval",
+            "turn": 90
+          }
+        ]
+      },
+      "ask": "Now find every circle. Some are little!",
+      "goal": "The three circles have icing and the two long round ones do not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cookie-0"
+        },
+        {
+          "do": "click",
+          "target": "#cookie-2"
+        },
+        {
+          "do": "click",
+          "target": "#cookie-4"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cookie-0"
+        },
+        {
+          "do": "click",
+          "target": "#cookie-1"
+        },
+        {
+          "do": "click",
+          "target": "#cookie-2"
+        },
+        {
+          "do": "click",
+          "target": "#cookie-4"
+        },
+        {
+          "do": "click",
+          "target": "#cookie-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "find": "square",
+        "cookies": [
+          {
+            "shape": "rectangle"
+          },
+          {
+            "shape": "square"
+          },
+          {
+            "shape": "triangle"
+          },
+          {
+            "shape": "square",
+            "turn": 45
+          },
+          {
+            "shape": "rectangle",
+            "turn": 90
+          },
+          {
+            "shape": "square",
+            "size": 0.7
+          }
+        ]
+      },
+      "ask": "Ice the squares. All the sides are the same.",
+      "goal": "The three squares have icing, also the turned one, and the two rectangles do not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cookie-1"
+        },
+        {
+          "do": "click",
+          "target": "#cookie-3"
+        },
+        {
+          "do": "click",
+          "target": "#cookie-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cookie-1"
+        },
+        {
+          "do": "click",
+          "target": "#cookie-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "find": "triangle",
+        "cookies": [
+          {
+            "shape": "thin"
+          },
+          {
+            "shape": "slice"
+          },
+          {
+            "shape": "corner"
+          },
+          {
+            "shape": "kite"
+          },
+          {
+            "shape": "triangle",
+            "turn": 200,
+            "size": 0.75
+          },
+          {
+            "shape": "square",
+            "turn": 45
+          }
+        ]
+      },
+      "ask": "Triangles again! Look for three straight sides.",
+      "goal": "The thin, the square-cornered and the small turned triangle have icing; the slice with a round side and the kite do not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cookie-0"
+        },
+        {
+          "do": "click",
+          "target": "#cookie-2"
+        },
+        {
+          "do": "click",
+          "target": "#cookie-4"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cookie-1"
+        },
+        {
+          "do": "click",
+          "target": "#cookie-4"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "sides and corners name a shape, not size or turn",
+    "summary": "Put icing on every triangle, circle or square cookie, also the turned, small and thin ones. Shape names, ready for kindergarten."
+  }
+}

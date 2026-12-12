@@ -1,0 +1,288 @@
+{
+  "id": "name-tag",
+  "title": "Name on the Gate",
+  "request": {
+    "topic": "Letters: a name is the same letters in the same order",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Build a short name from its letters, in order from left to right."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A block can go in any place. Nothing shows whether it belongs there.",
+    "In the first two problems each letter hangs right over its place. After that the name is only in a bubble over the pet, so the child works along it from left to right.",
+    "Deb has a big D, a small b and a spare small d: the same shapes turned or sized another way.",
+    "The letters are drawn the way children write them."
+  ],
+  "problems": [
+    {
+      "params": {
+        "name": "Sam",
+        "blocks": [
+          "m",
+          "S",
+          "a"
+        ],
+        "pet": "🐶"
+      },
+      "ask": "This dog is Sam. Put the letters on the gate.",
+      "goal": "S, a, m are on the gate in that order.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "name": "Noah",
+        "blocks": [
+          "o",
+          "h",
+          "N",
+          "a"
+        ],
+        "pet": "🐰"
+      },
+      "ask": "This bunny is Noah. Can you make the name?",
+      "goal": "N, o, a, h are on the gate in that order.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#block-3",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#block-3",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "name": "Deb",
+        "blocks": [
+          "b",
+          "e",
+          "d",
+          "D"
+        ],
+        "pet": "🐱",
+        "plates": false
+      },
+      "ask": "This cat is Deb. Make Deb on the gate.",
+      "goal": "D, e, b are on the gate and the small d is left over.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-3",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-3",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "name": "Holly",
+        "blocks": [
+          "l",
+          "y",
+          "o",
+          "H",
+          "l"
+        ],
+        "pet": "🐸",
+        "plates": false
+      },
+      "ask": "This frog has a long name! Make Holly.",
+      "goal": "H, o, l, l, y are on the gate in that order.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-3",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#block-4",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#place-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-3",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#block-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#block-4",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#place-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build",
+      "order"
+    ],
+    "mechanism": "a name is its letters in one order",
+    "summary": "Build the names Sam, Noah, Deb and Holly from letter blocks, first under each letter, then from a name beside the gate. Letters of a name in order, ready for kindergarten."
+  }
+}
