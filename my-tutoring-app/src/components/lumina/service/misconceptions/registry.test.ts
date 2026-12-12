@@ -27,10 +27,9 @@ describe('misconception registry', () => {
     expect(ALL_MISCONCEPTIONS.filter(m => !used.has(m.id)).map(m => m.id)).toEqual([]);
   });
 
-  it('Grade 1 maths subskill ids exist in the audited curriculum snapshot', () => {
-    const snapshot = JSON.parse(readFileSync(join(process.cwd(), 'qa/curriculum-coverage/math-g1/snapshot.json'), 'utf8'));
-    const live = new Set<string>(snapshot.curriculum.flatMap((u: { skills: { subskills: { id: string }[] }[] }) =>
-      u.skills.flatMap(s => s.subskills.map(ss => ss.id))));
+  it('Grade 1 maths subskill ids exist in the committed list of published subskills', () => {
+    const fixture = JSON.parse(readFileSync(join(__dirname, 'scopes/__fixtures__/math-g1.subskills.json'), 'utf8'));
+    const live = new Set<string>(fixture.subskills.map((s: { id: string }) => s.id));
     const g1 = MISCONCEPTION_SCOPES.find(s => s.subject === 'MATHEMATICS' && s.grade === '1')!;
     expect(Object.keys(g1.bySubskill).filter(id => !live.has(id))).toEqual([]);
   });

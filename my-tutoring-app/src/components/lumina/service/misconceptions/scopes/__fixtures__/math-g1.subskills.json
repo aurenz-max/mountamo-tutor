@@ -1,0 +1,451 @@
+{
+ "subject": "MATHEMATICS",
+ "grade": "1",
+ "source": "GET /api/curriculum/curriculum/MATHEMATICS?grade=1, saved 2026-12-07 as qa/curriculum-coverage/math-g1/snapshot.json",
+ "subskills": [
+  {
+   "id": "OPS001-01-a",
+   "description": "Add two single-digit numbers using digital counters to visualize the sum within 10."
+  },
+  {
+   "id": "OPS001-01-b",
+   "description": "Represent addition equations using ten-frame visualizations to solve for missing sums."
+  },
+  {
+   "id": "OPS001-01-c",
+   "description": "Develop speed and accuracy in recalling addition facts with sums up to 10."
+  },
+  {
+   "id": "OPS001-02-a",
+   "description": "Subtract single-digit numbers by removing objects from a ten-frame."
+  },
+  {
+   "id": "OPS001-02-b",
+   "description": "Use ten-frames to find the difference between two numbers within 10."
+  },
+  {
+   "id": "OPS001-02-c",
+   "description": "Recall subtraction facts within 10 from memory with high fluency."
+  },
+  {
+   "id": "OPS001-03-a",
+   "description": "Add two numbers within 20 by counting on from the larger addend on a number line."
+  },
+  {
+   "id": "OPS001-03-b",
+   "description": "Use the making ten strategy to solve addition problems like 8+5 by partitioning the second addend."
+  },
+  {
+   "id": "OPS001-03-c",
+   "description": "Decompose addends into tens and ones using place value visualization to find sums within 20."
+  },
+  {
+   "id": "OPS001-04-a",
+   "description": "Subtract within 20 by counting back on a digital number line."
+  },
+  {
+   "id": "OPS001-04-b",
+   "description": "Use the decomposing to ten strategy to subtract numbers like 14-6 by breaking 14 into 10 and 4 then subtracting 6."
+  },
+  {
+   "id": "OPS001-04-c",
+   "description": "Solve subtraction equations by comparing the take-away strategy with the thinking-addition strategy, then reflecting on which approach feels most efficient."
+  },
+  {
+   "id": "OPS001-05-a",
+   "description": "Calculate the result of add-to problems where the total is unknown."
+  },
+  {
+   "id": "OPS001-05-b",
+   "description": "Identify the missing change in add-to problems where the starting and final amounts are given."
+  },
+  {
+   "id": "OPS001-05-c",
+   "description": "Solve take-from word problems where the starting amount decreases to an unknown result."
+  },
+  {
+   "id": "OPS001-05-d",
+   "description": "Determine the amount taken away in take-from problems where the initial and final quantities are known."
+  },
+  {
+   "id": "OPS001-06-a",
+   "description": "Solve put-together problems where the total is unknown given two distinct groups."
+  },
+  {
+   "id": "OPS001-06-b",
+   "description": "Find an unknown addend when the total and one group are provided."
+  },
+  {
+   "id": "OPS001-06-c",
+   "description": "Explore different ways to take apart a total into two unknown addends."
+  },
+  {
+   "id": "OPS001-07-a",
+   "description": "Determine the difference between two quantities by comparing two groups side-by-side."
+  },
+  {
+   "id": "OPS001-07-b",
+   "description": "Solve for the larger value given one value and the comparison amount."
+  },
+  {
+   "id": "OPS001-07-c",
+   "description": "Solve for the smaller value given the larger value and the comparative difference."
+  },
+  {
+   "id": "OPS001-08-a",
+   "description": "Add three whole numbers whose total sum is within 20 by grouping sequentially."
+  },
+  {
+   "id": "OPS001-08-b",
+   "description": "Add three numbers by first identifying and combining two numbers that make a ten."
+  },
+  {
+   "id": "OPS001-09-a",
+   "description": "Demonstrate the commutative property of addition by showing that 3+5 and 5+3 result in the same sum."
+  },
+  {
+   "id": "OPS001-09-b",
+   "description": "Explore the associative property by grouping three addends differently while keeping the total constant."
+  },
+  {
+   "id": "OPS001-10-a",
+   "description": "Solve for an unknown subtrahend or minuend by treating the equation as an addition problem."
+  },
+  {
+   "id": "OPS001-10-b",
+   "description": "Write related addition facts for given subtraction equations."
+  },
+  {
+   "id": "OPS001-11-a",
+   "description": "Evaluate equations to determine if they are true or false based on the equality of both sides."
+  },
+  {
+   "id": "OPS001-11-b",
+   "description": "Solve for the unknown value that makes an equation true."
+  },
+  {
+   "id": "OPS001-11-c",
+   "description": "Students determine if addition expressions on both sides of an equal sign represent the same total value by visualizing the equation on a digital balance scale."
+  },
+  {
+   "id": "NBT001-01-a",
+   "description": "Identify missing numbers in a sequence when counting forward from a specific starting point within 120."
+  },
+  {
+   "id": "NBT001-01-b",
+   "description": "Practice counting backward from a given number to a target lower number within 120."
+  },
+  {
+   "id": "NBT001-01-c",
+   "description": "Read and write numerals by locating them on a visual representation of numbers up to 120."
+  },
+  {
+   "id": "NBT001-01-d",
+   "description": "Count collections of objects and represent the total by inputting the corresponding numeral up to 120."
+  },
+  {
+   "id": "NBT001-02-a",
+   "description": "Build two-digit numbers using visual representations of rods for tens and units for ones."
+  },
+  {
+   "id": "NBT001-02-b",
+   "description": "Identify and extract the specific digit values for the tens place and the ones place from a given number."
+  },
+  {
+   "id": "NBT001-02-c",
+   "description": "Place numbers into a structured grid that separates tens and ones columns to confirm understanding of value."
+  },
+  {
+   "id": "NBT001-03-a",
+   "description": "Map multiples of ten to their corresponding number of ten-rods."
+  },
+  {
+   "id": "NBT001-03-b",
+   "description": "Assemble two-digit numbers by combining a set number of tens and ones blocks."
+  },
+  {
+   "id": "NBT001-03-c",
+   "description": "Break apart two-digit numerals into their constituent tens and ones components."
+  },
+  {
+   "id": "NBT001-04-a",
+   "description": "Use comparison symbols to evaluate which of two two-digit numbers is greater or lesser."
+  },
+  {
+   "id": "NBT001-04-b",
+   "description": "Arrange a set of three two-digit numbers in sequence from the smallest value to the largest."
+  },
+  {
+   "id": "NBT001-04-c",
+   "description": "Explain the logic of a comparison by referencing the tens or ones place value."
+  },
+  {
+   "id": "NBT001-05-a",
+   "description": "Sum a two-digit number and a one-digit number where the ones don't exceed ten."
+  },
+  {
+   "id": "NBT001-05-b",
+   "description": "Sum a two-digit number and a one-digit number requiring regrouping of ten ones into a ten."
+  },
+  {
+   "id": "NBT001-05-c",
+   "description": "Add a two-digit number to a multiple of 10 by focusing on changing the tens place."
+  },
+  {
+   "id": "NBT001-05-d",
+   "description": "Combine two two-digit numbers without regrouping across places."
+  },
+  {
+   "id": "NBT001-06-a",
+   "description": "Calculate 10 more than a two-digit number mentally by visualizing the increase."
+  },
+  {
+   "id": "NBT001-06-b",
+   "description": "Calculate 10 less than a two-digit number by mentally removing a set of tens."
+  },
+  {
+   "id": "NBT001-06-c",
+   "description": "Identify the conceptual reason why the tens place changes by 1 while the ones digit stays constant."
+  },
+  {
+   "id": "NBT001-07-a",
+   "description": "Solve subtraction problems where one multiple of 10 is taken from another."
+  },
+  {
+   "id": "NBT001-07-b",
+   "description": "Represent the subtraction of multiples of 10 on a linear number scale."
+  },
+  {
+   "id": "NBT001-07-c",
+   "description": "Relate subtraction to the place-value identity of tens (e.g., 7 tens minus 3 tens is 4 tens)."
+  },
+  {
+   "id": "MEAS001-01-a",
+   "description": "Compare two objects visually to identify which one is longer or shorter than the other."
+  },
+  {
+   "id": "MEAS001-01-b",
+   "description": "Arrange three objects in a sequence from shortest to longest."
+  },
+  {
+   "id": "MEAS001-01-c",
+   "description": "Determine the relative length of two objects by comparing them both to a third common reference object."
+  },
+  {
+   "id": "MEAS001-02-a",
+   "description": "Measure the length of an object by placing multiple same-size non-standard units end-to-end without gaps or overlaps."
+  },
+  {
+   "id": "MEAS001-02-b",
+   "description": "Quantify the length of an object by expressing it as a whole number of non-standard units counted during measurement."
+  },
+  {
+   "id": "MEAS001-02-c",
+   "description": "Demonstrate the necessity of using consistent, same-sized units to accurately measure length across different trials."
+  },
+  {
+   "id": "MEAS001-03-a",
+   "description": "Read and identify the time to the hour on an analog clock by observing the position of the long and short hands."
+  },
+  {
+   "id": "MEAS001-03-b",
+   "description": "Identify the time shown on a digital clock display for whole hours."
+  },
+  {
+   "id": "MEAS001-03-c",
+   "description": "Write and represent the time to the hour using both numeric (3:00) and word-based (3 o'clock) formats."
+  },
+  {
+   "id": "MEAS001-03-d",
+   "description": "Match an analog clock face showing a specific hour to the corresponding digital time display."
+  },
+  {
+   "id": "MEAS001-04-a",
+   "description": "Identify the position of the hands on an analog clock to tell time at the half hour."
+  },
+  {
+   "id": "MEAS001-04-b",
+   "description": "Read and interpret digital time displays showing the half hour."
+  },
+  {
+   "id": "MEAS001-04-c",
+   "description": "Write the time for half-hour increments using the standard digital format (e.g., 7:30)."
+  },
+  {
+   "id": "MEAS001-04-d",
+   "description": "Distinguish between the placement of the hour hand and the minute hand when the time is at the half hour."
+  },
+  {
+   "id": "MEAS001-05-a",
+   "description": "Sort objects into three distinct categories based on shared attributes."
+  },
+  {
+   "id": "MEAS001-05-b",
+   "description": "Count the total number of items in each of the three sorted categories."
+  },
+  {
+   "id": "MEAS001-05-c",
+   "description": "Students select meaningful criteria to categorize a set of diverse items by analyzing their shared and distinct attributes."
+  },
+  {
+   "id": "MEAS001-06-a",
+   "description": "After sorting objects into up to three categories, answer simple how-many questions about each group."
+  },
+  {
+   "id": "MEAS001-06-b",
+   "description": "Use a bar chart showing up to three categories to answer how-many-more or how-many-fewer comparison questions."
+  },
+  {
+   "id": "MEAS001-06-c",
+   "description": "Use a bar chart or picture graph with up to three categories to answer questions about the whole dataset."
+  },
+  {
+   "id": "MEAS001-07-a",
+   "description": "Identify pennies, nickels, dimes, and quarters by their physical appearance."
+  },
+  {
+   "id": "MEAS001-07-b",
+   "description": "Associate each coin with its correct monetary value."
+  },
+  {
+   "id": "MEAS001-07-c",
+   "description": "Count collections of identical coins to determine the total value."
+  },
+  {
+   "id": "GEOM001-01-a",
+   "description": "Identify whether a shape is open or closed by inspecting the continuity of its boundary."
+  },
+  {
+   "id": "GEOM001-01-b",
+   "description": "Count the number of sides and vertices of various 2D shapes to confirm their classification."
+  },
+  {
+   "id": "GEOM001-01-c",
+   "description": "Distinguish between defining attributes like side count and non-defining attributes like color or orientation."
+  },
+  {
+   "id": "GEOM001-02-a",
+   "description": "Identify common 3D shapes by visually selecting them from a group of geometric solids."
+  },
+  {
+   "id": "GEOM001-02-b",
+   "description": "Examine 3D shapes to determine their characteristics such as faces, edges, and vertices."
+  },
+  {
+   "id": "GEOM001-02-c",
+   "description": "Match real-world objects to their corresponding 3D shape equivalents."
+  },
+  {
+   "id": "GEOM001-03-a",
+   "description": "Combine smaller 2D shapes to construct a larger target shape."
+  },
+  {
+   "id": "GEOM001-03-b",
+   "description": "Analyze a composite shape to identify the smaller component shapes used to build it."
+  },
+  {
+   "id": "GEOM001-03-c",
+   "description": "Select and position pattern blocks to create a specific target composite shape."
+  },
+  {
+   "id": "GEOM001-04-a",
+   "description": "Assemble 3D shapes to build a given structure."
+  },
+  {
+   "id": "GEOM001-04-b",
+   "description": "Deconstruct a real-world object model to identify the simple 3D shapes that compose it."
+  },
+  {
+   "id": "GEOM001-04-c",
+   "description": "Students predict the outcome of combining two basic 3D shapes to build a new composite structure by visualizing how they fit together."
+  },
+  {
+   "id": "GEOM001-05-a",
+   "description": "Partition a circle into two equal shares by drawing a line."
+  },
+  {
+   "id": "GEOM001-05-b",
+   "description": "Partition a rectangle into two equal shares."
+  },
+  {
+   "id": "GEOM001-05-c",
+   "description": "Describe each partition as 'half of' the whole shape."
+  },
+  {
+   "id": "GEOM001-05-d",
+   "description": "Recognize that two halves together make a whole."
+  },
+  {
+   "id": "GEOM001-06-a",
+   "description": "Partition a circle into four equal shares."
+  },
+  {
+   "id": "GEOM001-06-b",
+   "description": "Partition a rectangle into four equal shares."
+  },
+  {
+   "id": "GEOM001-06-c",
+   "description": "Describe each partition as 'a fourth of' or 'a quarter of' the whole."
+  },
+  {
+   "id": "GEOM001-06-d",
+   "description": "Compare the relative size of a half to a fourth of the same shape."
+  },
+  {
+   "id": "PTRN001-01-a",
+   "description": "Students identify the core unit of repeating patterns by selecting the repeating set of elements in sequences such as shapes or colors."
+  },
+  {
+   "id": "PTRN001-01-b",
+   "description": "Students extend existing repeating patterns by correctly appending at least three additional elements to complete the sequence."
+  },
+  {
+   "id": "PTRN001-01-c",
+   "description": "Students determine the missing element in a repeating pattern by analyzing the sequence structure and filling the empty slot."
+  },
+  {
+   "id": "PTRN001-02-a",
+   "description": "Students build their own unique repeating patterns using a given core unit such as shape or color groupings."
+  },
+  {
+   "id": "PTRN001-02-b",
+   "description": "Students translate a pattern from one medium to another, such as converting a shape pattern into a color or number pattern."
+  },
+  {
+   "id": "PTRN001-03-a",
+   "description": "Students identify the sequence of a growing pattern by choosing the next increment from visual representations like staircases or dot groups."
+  },
+  {
+   "id": "PTRN001-03-b",
+   "description": "Students extend growing patterns by determining the next two terms in a sequence presented as numerical or visual blocks, using skip-counting to project sequence growth."
+  },
+  {
+   "id": "PTRN001-03-c",
+   "description": "Students describe the rule of simple growing patterns by explaining how the pattern increases in their own words."
+  },
+  {
+   "id": "PTRN001-04-a",
+   "description": "Students identify skip-counting patterns by highlighting sequences of 2s, 5s, or 10s on a hundreds chart."
+  },
+  {
+   "id": "PTRN001-04-b",
+   "description": "Students complete a counting sequence by selecting the next number on a hundreds chart given a specific skip-counting rule."
+  },
+  {
+   "id": "PTRN001-04-c",
+   "description": "Students describe emerging vertical and horizontal patterns on a hundreds chart, such as the constant ones digit in counting by 10s."
+  },
+  {
+   "id": "PTRN001-05-a",
+   "description": "Students identify the pattern that occurs when adding 1 to consecutive numbers, observing that the result increases by 1 each time."
+  },
+  {
+   "id": "PTRN001-05-b",
+   "description": "Students discover the pattern of doubles and doubles-plus-one by calculating related fact pairs."
+  },
+  {
+   "id": "PTRN001-05-c",
+   "description": "Students discover the identity property of addition by experimenting with a function machine that applies the +0 rule, observing that every input produces the same output."
+  }
+ ]
+}
