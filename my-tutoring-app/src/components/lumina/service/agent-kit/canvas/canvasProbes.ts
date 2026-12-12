@@ -267,10 +267,11 @@ export async function shortcuts(stage: CanvasStage, html: string, interactive: s
         }
         await page.waitForTimeout(300);
         const after = await page.evaluate(() => {
-          const l = (window as unknown as { __lumina?: { goal: boolean | null; errors: string[] } }).__lumina;
-          return { goal: l?.goal ?? null, errors: l?.errors ?? [] };
+          const l = (window as unknown as { __lumina?: { goal: boolean | null; errors: string[]; events: { type: string }[] } }).__lumina;
+          return { goal: l?.goal ?? null, errors: l?.errors ?? [], missed: (l?.events ?? []).some(e => e.type === 'wrong-try') };
         });
-        return { met: after.goal === true, errors: [...pageErrors, ...after.errors] };
+        // A play that told the host `wrong-try` is recorded as a wrong first try, so it earns no credit by finishing.
+        return { met: after.goal === true && !after.missed, errors: [...pageErrors, ...after.errors] };
       },
     });
     const results = await Promise.all(Array.from({ length: runs }, (_, k) => monkey(k)));
@@ -288,18 +289,20 @@ export async function shortcuts(stage: CanvasStage, html: string, interactive: s
  * be asked to read, hold and do, written as numbers so every canvas is measured the same way. The numbers are a first
  * setting: move them when the user's "too hard" votes disagree with what they pass.
  */
-export type AgeBand = 'PK' | 'K-1' | '2-3' | '4-5';
+export type AgeBand = 'PK-3' | 'PK' | 'K-1' | '2-3' | '4-5';
 export const AGE_BUDGET: Record<AgeBand, { phases: number; moves: number; askWords: number; kinds: number; jitter: number }> = {
-  // Preschool (USER 2026-12-10): one hand action per canvas and one step per problem.
+  // Age 3 (USER 2026-12-11, the ladder from 3 to kindergarten): the preschool bar with a shorter ask and one kind of thing to touch.
+  'PK-3': { phases: 1, moves: 1, askWords: 9, kinds: 1, jitter: 36 },
+  // Preschool, age 4 (USER 2026-12-10): one hand action per canvas and one step per problem.
   PK: { phases: 1, moves: 1, askWords: 14, kinds: 2, jitter: 28 },
   'K-1': { phases: 3, moves: 2, askWords: 18, kinds: 3, jitter: 20 },
   '2-3': { phases: 5, moves: 3, askWords: 24, kinds: 4, jitter: 16 },
   '4-5': { phases: 7, moves: 4, askWords: 32, kinds: 6, jitter: 12 },
 };
 
-/** The band of the youngest grade a canvas serves: the hardest child to fit. */
-export function bandOf(grades: readonly string[]): AgeBand {
-  if (grades.some(g => /^\s*(pk|pre)/i.test(g))) return 'PK';
+/** The band of the youngest grade a canvas serves: the hardest child to fit. `written` is the spec's own grade line, which tells age 3 from age 4. */
+export function bandOf(grades: readonly string[], written = ''): AgeBand {
+  if (grades.some(g => /^\s*(pk|pre)/i.test(g))) return /\bage 3\b/i.test(written) ? 'PK-3' : 'PK';
   const n = grades.map(g => (/k/i.test(g) ? 0 : parseInt(String(g).replace(/\D/g, ''), 10))).filter(v => Number.isFinite(v));
   const low = n.length ? Math.min(...n) : 4;
   return low <= 1 ? 'K-1' : low <= 3 ? '2-3' : '4-5';
@@ -319,7 +322,7 @@ export function ageFitFindings(band: AgeBand, problem: { ask?: string; proof?: r
   // of move (drag a card to a part), as #thing-tap and #thing-tv are one kind of control (11-22, two batches).
   const family = (sel: string) => sel.replace(/[-_]?\d+\b/g, '').replace(/^([#.]?[A-Za-z]+)[-_][\w-]*$/, '$1');
   const kind = (s: PlayStep) => `${s.do} ${family(s.target ?? s.label ?? '')} ${family(s.to ?? '')}`;
-  const hand = band === 'PK' ? 'major' : 'minor'; // one hand action is the preschool bar itself, not an estimate
+  const hand = band === 'PK' || band === 'PK-3' ? 'major' : 'minor'; // one hand action is the preschool bar itself, not an estimate
   const acts = (problem.proof ?? []).filter(s => s.do !== 'wait').map(kind);
   over(acts.filter((k, i) => k !== acts[i - 1]).length, b.phases, 'age-phases', 'the known solution switches between kinds of move this many times: each switch is a step to plan', hand);
   over(new Set(acts).size, b.moves, 'age-moves', 'the known solution uses this many different kinds of move, each one a thing to work out', hand);
@@ -330,23 +333,26 @@ export function ageFitFindings(band: AgeBand, problem: { ask?: string; proof?: r
 
 /** The preschool bar (USER 2026-12-10): the smallest target, the tallest stage with no scrolling, the largest quantity. */
 export const PRESCHOOL = { target: 64, height: 640, quantity: 5 };
-const NUMBER_WORDS = ['six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+/** Age 3: bigger things to touch, at most three of them to choose from or count. */
+export const AGE_THREE = { target: 80, height: 640, quantity: 3 };
+const NUMBER_WORDS = ['four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
 
 /** What a PK canvas asks of a four-year-old's hands and eyes, from its first screen and its source. Other bands: none. */
 export function preschoolFindings(band: AgeBand, problem: { ask?: string }, rest: Pick<Layout, 'targets' | 'words' | 'rootH' | 'scrollW'>, source = ''): Finding[] {
-  if (band !== 'PK') return [];
+  if (band !== 'PK' && band !== 'PK-3') return [];
+  const bar = band === 'PK-3' ? AGE_THREE : PRESCHOOL;
   const f: Finding[] = [];
   const add = (probe: string, detail: string) => f.push({ severity: 'major', probe, detail });
-  const small = rest.targets.filter(t => Math.min(t.w, t.h) < PRESCHOOL.target);
-  if (small.length) add('pk-touch-target', `under ${PRESCHOOL.target}px: ${small.slice(0, 5).map(t => `${t.id} ${t.w}x${t.h}`).join(', ')}`);
+  const small = rest.targets.filter(t => Math.min(t.w, t.h) < bar.target);
+  if (small.length) add('pk-touch-target', `under ${bar.target}px: ${small.slice(0, 5).map(t => `${t.id} ${t.w}x${t.h}`).join(', ')}`);
   if (rest.rootH > PRESCHOOL.height || rest.scrollW > 724) add('pk-scroll', `the stage is ${rest.scrollW}x${rest.rootH}px, so the child has to scroll; it fits 720x${PRESCHOOL.height}`);
   // A canvas that listens for the wheel zooms, pans or scrolls its own world.
   if (/onWheel|['"]wheel['"]|overflow(-?[xy])?\s*:\s*['"]?(auto|scroll)/i.test(source)) add('pk-camera', 'the program zooms, pans or scrolls');
   const read = rest.words.filter(w => /[a-z]{2,}/i.test(w));
   if (read.length) add('pk-reading', `the first screen shows words: ${read.slice(0, 4).map(w => `"${w}"`).join(', ')}`);
   const said = `${problem.ask ?? ''} ${rest.words.join(' ')}`.toLowerCase();
-  const big = [...(said.match(/\d+/g) ?? []).filter(d => Number(d) > PRESCHOOL.quantity), ...NUMBER_WORDS.filter(w => new RegExp(`\\b${w}\\b`).test(said))];
-  if (big.length) add('pk-quantity', `asks for or shows ${Array.from(new Set(big)).join(', ')}; the most is ${PRESCHOOL.quantity}`);
+  const big = [...(said.match(/\d+/g) ?? []).filter(d => Number(d) > bar.quantity), ...NUMBER_WORDS.filter((w, i) => i + 4 > bar.quantity &&  new RegExp(`\\b${w}\\b`).test(said))];
+  if (big.length) add('pk-quantity', `asks for or shows ${Array.from(new Set(big)).join(', ')}; the most is ${bar.quantity}`);
   return f;
 }
 

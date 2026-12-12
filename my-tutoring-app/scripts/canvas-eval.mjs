@@ -198,7 +198,7 @@ try {
     const spec = JSON.parse(readFileSync(resolve(specsDir, id, 'spec.json'), 'utf8'));
     const source = readFileSync(resolve(specsDir, id, spec.program ?? 'program.tsx'), 'utf8');
     const run = { id, hash, at: now(), gate: null, gateLog: '', problems: [] };
-    const band = probes.bandOf(spec.serves?.grades ?? [String(spec.request?.grade ?? '')]);
+    const band = probes.bandOf(spec.serves?.grades ?? [String(spec.request?.grade ?? '')], String(spec.request?.grade ?? ''));
 
     // 1. The gate, unchanged. It also refreshes the canvas's tier entry on a pass, which releases a canvas the user
     // voted down. So a canvas whose last down vote is newer than its last edit is probed but not gated: it stays held.

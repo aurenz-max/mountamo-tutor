@@ -33,6 +33,10 @@
      {
       "name": "cloud",
       "emoji": "☁️"
+     },
+     {
+      "name": "bird",
+      "emoji": "🐦"
      }
     ]
    },
@@ -71,17 +75,17 @@
    "scene": {
     "pictureOnTheBasket": "sun",
     "inTheBasket": "nothing",
-    "onTheRug": "sock, cloud"
+    "onTheRug": "sock, cloud, bird"
    },
    "proofScene": {
     "pictureOnTheBasket": "sun",
     "inTheBasket": "sock",
-    "onTheRug": "cloud"
+    "onTheRug": "cloud, bird"
    },
    "missScene": {
     "pictureOnTheBasket": "sun",
     "inTheBasket": "cloud",
-    "onTheRug": "sock"
+    "onTheRug": "sock, bird"
    }
   },
   {

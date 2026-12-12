@@ -132,115 +132,6 @@
    "params": {
     "cards": [
      {
-      "pic": "🐕",
-      "pair": "dog",
-      "name": "dog standing"
-     },
-     {
-      "pic": "🐶",
-      "pair": "dogface",
-      "name": "dog face"
-     },
-     {
-      "pic": "🐶",
-      "pair": "dogface",
-      "name": "dog face"
-     },
-     {
-      "pic": "🐕",
-      "pair": "dog",
-      "name": "dog standing"
-     }
-    ],
-    "cols": 2,
-    "back": "#0f766e"
-   },
-   "ask": "These dogs look alike. Find the cards that are just the same.",
-   "goal": "The two standing dogs and the two dog faces are face up.",
-   "proof": [
-    {
-     "do": "click",
-     "target": "#card-0"
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "click",
-     "target": "#card-3"
-    },
-    {
-     "do": "wait",
-     "ms": 400,
-     "shot": "one"
-    },
-    {
-     "do": "click",
-     "target": "#card-1"
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "click",
-     "target": "#card-2"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#card-0"
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "click",
-     "target": "#card-1"
-    },
-    {
-     "do": "wait",
-     "ms": 1500
-    }
-   ],
-   "scene": {
-    "cardsOnTheTable": "two rows of two",
-    "cardsFaceDown": "all of them",
-    "picturesStayingFaceUp": "none",
-    "picturesJustTurned": "none",
-    "cardBacks": "green"
-   },
-   "proofScene": {
-    "cardsOnTheTable": "two rows of two",
-    "cardsFaceDown": "none",
-    "picturesStayingFaceUp": [
-     "dog standing",
-     "dog standing",
-     "dog face",
-     "dog face"
-    ],
-    "picturesJustTurned": "none",
-    "cardBacks": "green"
-   },
-   "missScene": {
-    "cardsOnTheTable": "two rows of two",
-    "cardsFaceDown": "all of them",
-    "picturesStayingFaceUp": "none",
-    "picturesJustTurned": "none",
-    "cardBacks": "green"
-   }
-  },
-  {
-   "params": {
-    "cards": [
-     {
       "pic": "🐘",
       "pair": "elephant",
       "name": "elephant"
@@ -391,6 +282,162 @@
     ],
     "picturesJustTurned": "none",
     "cardBacks": "red"
+   }
+  },
+  {
+   "params": {
+    "cards": [
+     {
+      "pic": "🐕",
+      "pair": "dog",
+      "name": "dog standing"
+     },
+     {
+      "pic": "🐶",
+      "pair": "dogface",
+      "name": "dog face"
+     },
+     {
+      "pic": "🐩",
+      "pair": "poodle",
+      "name": "poodle"
+     },
+     {
+      "pic": "🐶",
+      "pair": "dogface",
+      "name": "dog face"
+     },
+     {
+      "pic": "🐕",
+      "pair": "dog",
+      "name": "dog standing"
+     },
+     {
+      "pic": "🐩",
+      "pair": "poodle",
+      "name": "poodle"
+     }
+    ],
+    "cols": 3,
+    "back": "#0f766e"
+   },
+   "ask": "These dogs look alike. Find the cards that are just the same.",
+   "goal": "All three pairs of dogs are face up, each with its own copy.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-4"
+    },
+    {
+     "do": "wait",
+     "ms": 400,
+     "shot": "one"
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-3"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-5"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-4"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    }
+   ],
+   "scene": {
+    "cardsOnTheTable": "two rows of three",
+    "cardsFaceDown": "all of them",
+    "picturesStayingFaceUp": "none",
+    "picturesJustTurned": "none",
+    "cardBacks": "green"
+   },
+   "proofScene": {
+    "cardsOnTheTable": "two rows of three",
+    "cardsFaceDown": "none",
+    "picturesStayingFaceUp": [
+     "dog standing",
+     "dog standing",
+     "dog face",
+     "dog face",
+     "poodle",
+     "poodle"
+    ],
+    "picturesJustTurned": "none",
+    "cardBacks": "green"
+   },
+   "missScene": {
+    "cardsOnTheTable": "two rows of three",
+    "cardsFaceDown": 4,
+    "picturesStayingFaceUp": [
+     "dog standing",
+     "dog standing"
+    ],
+    "picturesJustTurned": "none",
+    "cardBacks": "green"
    }
   },
   {
