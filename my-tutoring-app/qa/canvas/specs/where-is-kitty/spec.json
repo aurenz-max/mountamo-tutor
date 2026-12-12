@@ -1,0 +1,155 @@
+{
+  "id": "where-is-kitty",
+  "title": "Where Is Kitty?",
+  "request": {
+    "topic": "Place words: in, on, under",
+    "grade": "preschool (age 3)",
+    "objective": "Put a thing in, on or under, as it is said."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "The friend settles wherever it is let go, the same way in every place, and can be moved again.",
+    "Three places, far apart and large: on the bed, under the bed, in the box.",
+    "Problem 4 turns the room round and moves a ball, so under is a place and not a spot on the left."
+  ],
+  "problems": [
+    {
+      "params": {
+        "who": "kitty",
+        "place": "on",
+        "cover": "#f472b6"
+      },
+      "ask": "Put Kitty on the bed.",
+      "goal": "The cat is on the bed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#bed"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#box"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "who": "kitty",
+        "place": "in",
+        "cover": "#818cf8"
+      },
+      "ask": "Put Kitty in the box.",
+      "goal": "The cat is in the box.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#box"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#bed"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "who": "teddy",
+        "place": "under",
+        "cover": "#34d399"
+      },
+      "ask": "Hide Teddy under the bed.",
+      "goal": "The teddy bear is under the bed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#under"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#bed"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "who": "ball",
+        "place": "under",
+        "flip": true,
+        "cover": "#fbbf24"
+      },
+      "ask": "Roll the ball under the bed.",
+      "goal": "The ball is under the bed, with the bed on the other side.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#under"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#box"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a place word tells where to put it",
+    "summary": "Put a cat, a teddy bear or a ball in the box, on the bed or under the bed, as the tutor says. First place words for a three-year-old."
+  }
+}

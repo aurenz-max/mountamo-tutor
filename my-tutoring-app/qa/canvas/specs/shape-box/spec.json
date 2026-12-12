@@ -1,0 +1,227 @@
+{
+  "id": "shape-box",
+  "title": "Shape Box",
+  "request": {
+    "topic": "Shapes: circle, square, triangle",
+    "grade": "preschool (age 3)",
+    "objective": "Match a block to the hole of its own shape."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "A block that fits drops in. One that does not sits on the hole, rocks and slides back, as a real one does.",
+    "The first wrong hole sends wrong-try, so trying every hole is recorded as a first miss.",
+    "Holes have no colour, and the block's colour changes with each problem, so only the shape fits.",
+    "The triangle lies turned on the mat in problem 3 and straightens when it is picked up."
+  ],
+  "problems": [
+    {
+      "params": {
+        "blocks": [
+          {
+            "shape": "circle",
+            "colour": "red"
+          }
+        ],
+        "holes": [
+          "square",
+          "circle",
+          "triangle"
+        ]
+      },
+      "ask": "Put the circle in its hole.",
+      "goal": "The circle is in the box.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#hole-circle"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#hole-square"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "blocks": [
+          {
+            "shape": "square",
+            "colour": "blue"
+          }
+        ],
+        "holes": [
+          "triangle",
+          "circle",
+          "square"
+        ]
+      },
+      "ask": "Where does the square go?",
+      "goal": "The square is in the box.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#hole-square"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#hole-triangle"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "blocks": [
+          {
+            "shape": "triangle",
+            "colour": "green",
+            "turn": 140
+          }
+        ],
+        "holes": [
+          "circle",
+          "triangle",
+          "square"
+        ]
+      },
+      "ask": "The triangle fell over! Where does it go?",
+      "goal": "The triangle is in the box.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#hole-triangle"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#hole-square"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "blocks": [
+          {
+            "shape": "square",
+            "colour": "purple",
+            "turn": 45
+          },
+          {
+            "shape": "circle",
+            "colour": "yellow"
+          }
+        ],
+        "holes": [
+          "circle",
+          "square",
+          "triangle"
+        ]
+      },
+      "ask": "Two shapes! Put them both in the box.",
+      "goal": "The square and the circle are in the box.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#hole-square"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#hole-circle"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#block-0",
+          "to": "#hole-triangle"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "drag",
+          "target": "#block-1",
+          "to": "#hole-circle"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a shape fits only its own hole",
+    "summary": "Post a circle, a square and a turned triangle through the hole of the same shape. First shapes for a three-year-old."
+  }
+}
