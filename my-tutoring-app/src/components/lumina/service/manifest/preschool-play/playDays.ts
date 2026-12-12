@@ -1,5 +1,5 @@
 /**
- * Preschool play days: a month and a bit of short lessons, each three ladder canvases that belong together, so a child
+ * Preschool play days: about two months of short lessons, each three ladder canvases that belong together, so a child
  * who cannot read gets something new every day (USER 2026-12-12). Written by hand, built by code: no curator and no
  * manifest model call.
  *
@@ -37,6 +37,13 @@ const DAYS: Array<[title: string, tier: PlayTier, warmUp: string, think: string,
   ['Put It Together Day', 'age-3', 'pop-the-balloon', 'two-halves', 'sticker-on-teddy'],
   ['Look Quick Day', 'age-3', 'wipe-the-window', 'quick-look', 'who-is-sleeping'],
   ['Round and Round Day', 'age-3', 'ring-around', 'same-sign', 'bedtime-bear'],
+  ['Choo Choo Day', 'age-3', 'string-the-beads', 'mend-the-track', 'where-is-kitty'],
+  ['Sleepy Dinosaur Day', 'age-3', 'who-said-that', 'dino-bedtime', 'wake-the-puppy'],
+  ['Fire Truck Day', 'age-3', 'loud-and-soft', 'fire-truck-each', 'sticker-on-teddy'],
+  ['Under the Sea Day', 'age-3', 'ball-in-the-box', 'same-fish', 'octopus-hide'],
+  ['Rocket Day', 'age-3', 'shape-box', 'build-a-rocket', 'how-does-bear-feel'],
+  ['Shadow Day', 'age-3', 'pop-the-balloon', 'shadow-match', 'who-is-sleeping'],
+  ['Oops Day', 'age-3', 'wipe-the-window', 'oops-move-it', 'wake-the-puppy'],
 
   ['Digger Day', 'age-4', 'press-the-button', 'digger-scoops', 'what-is-it-for'],
   ['Forest Friends Day', 'age-4', 'who-said-that', 'who-lives-here', 'behind-the-tree'],
@@ -53,6 +60,15 @@ const DAYS: Array<[title: string, tier: PlayTier, warmUp: string, think: string,
   ['Find the Pair Day', 'age-4', 'sock-baskets', 'memory-pairs', 'help-a-friend'],
   ['Twins Day', 'age-4', 'echo-drums', 'letter-twins', 'who-is-sleeping'],
   ['Funny One Out Day', 'age-4', 'paint-pots', 'odd-one-out', 'sticker-on-teddy'],
+  ['Ladder Day', 'age-4', 'trace-the-road', 'ladder-up', 'what-is-it-for'],
+  ['All Aboard Day', 'age-4', 'who-said-that', 'front-or-back', 'simon-bear'],
+  ['Dinosaur Dance Day', 'age-4', 'clap-the-word', 'dino-dance', 'three-pigs-next'],
+  ['Fish Tank Day', 'age-4', 'press-the-button', 'more-fish', 'share-the-grapes'],
+  ['Big Crane Day', 'age-4', 'loud-and-soft', 'crane-pull', 'help-a-friend'],
+  ['Blast Off Day', 'age-4', 'echo-drums', 'fuel-the-rocket', 'octopus-hide'],
+  ['Jigsaw Day', 'age-4', 'paint-pots', 'picture-puzzle', 'behind-the-tree'],
+  ['Bunny Maze Day', 'age-4', 'string-the-beads', 'bunny-maze', 'wake-the-puppy'],
+  ['All Gone Day', 'age-4', 'carrots-for-rabbit', 'all-gone', 'how-does-bear-feel'],
 
   ['Duck Pond Day', 'ready-for-k', 'ring-around', 'ducks-in-the-pond', 'first-this-then-that'],
   ['Knock Knock Day', 'ready-for-k', 'digger-scoops', 'number-doors', 'my-turn-your-turn'],
