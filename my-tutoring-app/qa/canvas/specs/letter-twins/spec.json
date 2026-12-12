@@ -1,0 +1,170 @@
+{
+  "id": "letter-twins",
+  "title": "Letter Twins",
+  "request": {
+    "topic": "Letters: just the same",
+    "grade": "preschool (age 4)",
+    "objective": "Find the letter that is just the same as another."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "The letters share one colour and one typeface, so only the letter's shape matches.",
+    "It climbs from letters that look nothing alike to ones that differ by a stroke, then by the way they face. No letter name is needed.",
+    "The bag keeps its letter in view in every cubby, so the two can be compared."
+  ],
+  "problems": [
+    {
+      "params": {
+        "letter": "S",
+        "cubbies": [
+          "T",
+          "S",
+          "O"
+        ],
+        "paint": "#1d4ed8"
+      },
+      "ask": "Find the letter that is just the same.",
+      "goal": "The bag is in the cubby with the S.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bag",
+          "to": "#cubby-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bag",
+          "to": "#cubby-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "E",
+        "cubbies": [
+          "E",
+          "F",
+          "H"
+        ],
+        "paint": "#be123c"
+      },
+      "ask": "Look close! Which cubby has the same letter?",
+      "goal": "The bag is in the cubby with the E.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bag",
+          "to": "#cubby-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bag",
+          "to": "#cubby-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "M",
+        "cubbies": [
+          "N",
+          "M",
+          "W"
+        ],
+        "paint": "#15803d"
+      },
+      "ask": "These letters look alike. Find the one just the same.",
+      "goal": "The bag is in the cubby with the M.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bag",
+          "to": "#cubby-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bag",
+          "to": "#cubby-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "letter": "b",
+        "cubbies": [
+          "b",
+          "d",
+          "h"
+        ],
+        "paint": "#7c3aed"
+      },
+      "ask": "Small letters now. Which one is just the same?",
+      "goal": "The bag is in the cubby with the b.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bag",
+          "to": "#cubby-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bag",
+          "to": "#cubby-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "compare two letters stroke by stroke",
+    "summary": "Hang a school bag in the cubby whose letter is just the same: S, E, M, then a small b beside d and h. Telling letters apart, before naming them, for a four-year-old."
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "id": "three-bears-beds",
+  "title": "Three Bears, Three Beds",
+  "request": {
+    "topic": "Size: small, middle, big",
+    "grade": "preschool (age 4)",
+    "objective": "Match three sizes and find the middle one."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "Any bear gets into any bed: too big a bear hangs over the sides, too small a one is lost in the pillow. Nothing pushes it out.",
+    "The middle bear is asked for with all three beds empty, and the beds change order, so it cannot be found by what is left.",
+    "Covers change colour with each problem."
+  ],
+  "problems": [
+    {
+      "params": {
+        "bears": [
+          "big"
+        ],
+        "beds": [
+          "small",
+          "middle",
+          "big"
+        ],
+        "covers": [
+          "#60a5fa",
+          "#f472b6",
+          "#fbbf24"
+        ]
+      },
+      "ask": "Papa Bear is the biggest. Which bed is his?",
+      "goal": "The big bear is in the big bed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bear-0",
+          "to": "#bed-big"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bear-0",
+          "to": "#bed-middle"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "bears": [
+          "small"
+        ],
+        "beds": [
+          "middle",
+          "small",
+          "big"
+        ],
+        "covers": [
+          "#34d399",
+          "#fb923c",
+          "#a78bfa"
+        ]
+      },
+      "ask": "Baby Bear is sleepy. Which bed fits?",
+      "goal": "The small bear is in the small bed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bear-0",
+          "to": "#bed-small"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bear-0",
+          "to": "#bed-middle"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "bears": [
+          "middle"
+        ],
+        "beds": [
+          "big",
+          "middle",
+          "small"
+        ],
+        "covers": [
+          "#f87171",
+          "#38bdf8",
+          "#a3e635"
+        ]
+      },
+      "ask": "Mama Bear is in the middle. Which bed is hers?",
+      "goal": "The middle bear is in the middle bed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bear-0",
+          "to": "#bed-middle"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bear-0",
+          "to": "#bed-big"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "bears": [
+          "middle",
+          "small",
+          "big"
+        ],
+        "beds": [
+          "big",
+          "small",
+          "middle"
+        ],
+        "covers": [
+          "#818cf8",
+          "#facc15",
+          "#fb7185"
+        ]
+      },
+      "ask": "Put all three bears in their own beds.",
+      "goal": "Each bear is in the bed of its size.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bear-0",
+          "to": "#bed-middle"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#bear-1",
+          "to": "#bed-small"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#bear-2",
+          "to": "#bed-big"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bear-0",
+          "to": "#bed-big"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#bear-1",
+          "to": "#bed-small"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        },
+        {
+          "do": "drag",
+          "target": "#bear-2",
+          "to": "#bed-middle"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "the middle one is bigger than one and smaller than the other",
+    "summary": "Put Papa, Mama and Baby Bear into the bed of their size, with the beds in mixed order. Three sizes for a four-year-old."
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "id": "three-pigs-next",
+  "title": "Three Pigs: What Comes Next?",
+  "request": {
+    "topic": "Stories: what comes next",
+    "grade": "preschool (age 4)",
+    "objective": "Tell what comes next in a story the child knows."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "The left page shows what just happened; the right page is empty. Any picture slides onto it alike.",
+    "The wrong pictures come from the same story, so knowing the story decides, not spotting the odd one out."
+  ],
+  "problems": [
+    {
+      "params": {
+        "now": "strawBlow",
+        "next": "strawDown",
+        "cards": [
+          "sticksDown",
+          "strawDown",
+          "pot"
+        ]
+      },
+      "ask": "The wolf huffs and puffs at the straw house. What comes next?",
+      "goal": "The straw house is down on the right page.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-strawDown"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-pot"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "now": "sticksBlow",
+        "next": "sticksDown",
+        "cards": [
+          "sticksDown",
+          "bricksStand",
+          "strawDown"
+        ]
+      },
+      "ask": "Now he blows at the stick house. What comes next?",
+      "goal": "The stick house is down on the right page.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-sticksDown"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-strawDown"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "now": "bricksBlow",
+        "next": "bricksStand",
+        "cards": [
+          "strawDown",
+          "bricksStand",
+          "sticksDown"
+        ]
+      },
+      "ask": "He huffs and puffs at the bricks! What comes next?",
+      "goal": "The brick house still stands on the right page.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-bricksStand"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-sticksDown"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "params": {
+        "now": "roof",
+        "next": "pot",
+        "cards": [
+          "pot",
+          "sticksDown",
+          "bricksBlow"
+        ]
+      },
+      "ask": "The wolf climbs to the chimney! What comes next?",
+      "goal": "The wolf is in the pot on the right page.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-pot"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-bricksBlow"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a known story goes on in one order",
+    "summary": "Look at a page of The Three Little Pigs and pick the picture that comes next, from the straw house to the pot. Retelling a known story for a four-year-old."
+  }
+}

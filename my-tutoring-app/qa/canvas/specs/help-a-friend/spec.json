@@ -1,0 +1,162 @@
+{
+  "id": "help-a-friend",
+  "title": "Help a Friend",
+  "request": {
+    "topic": "Feelings: helping someone who is sad",
+    "grade": "preschool (age 4)",
+    "objective": "Choose a way to comfort or help a friend."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-11",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "Bear does whatever is tapped, right or wrong, and Bunny's face stays the same: the child decides, then checks.",
+    "Each sad moment has its own cause, so the help has to fit it; a bandage or a hug is not always the answer.",
+    "The unkind choices are things children do see: laughing, walking away, eating it all."
+  ],
+  "problems": [
+    {
+      "params": {
+        "why": "knee",
+        "deeds": [
+          "laugh",
+          "bandage",
+          "leave"
+        ],
+        "helps": "bandage"
+      },
+      "ask": "Bunny fell down and hurt a knee. What can Bear do to help?",
+      "goal": "Bear brings a bandage.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#deed-bandage"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#deed-laugh"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "why": "cookie",
+        "deeds": [
+          "share",
+          "eat",
+          "drum"
+        ],
+        "helps": "share"
+      },
+      "ask": "Bunny's cookie fell in the mud. What can Bear do to help?",
+      "goal": "Bear gives Bunny a cookie.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#deed-share"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#deed-eat"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "why": "tower",
+        "deeds": [
+          "leave",
+          "build",
+          "laugh"
+        ],
+        "helps": "build"
+      },
+      "ask": "Oh no, Bunny's tower fell. What would a good friend do?",
+      "goal": "Bear helps build it again.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#deed-build"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#deed-leave"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "why": "lost",
+        "deeds": [
+          "hug",
+          "drum",
+          "leave"
+        ],
+        "helps": "hug"
+      },
+      "ask": "Mama went to work and Bunny is sad. What might help?",
+      "goal": "Bear gives Bunny a hug.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#deed-hug"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#deed-drum"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "help fits what made the friend sad",
+    "summary": "Bunny is hurt, has lost a cookie, sees a tower fall or misses Mama. Pick what Bear can do to help each time. Comforting a friend, for a four-year-old."
+  }
+}
