@@ -1,0 +1,388 @@
+{
+  "id": "honey-truck",
+  "title": "Honey Truck",
+  "rule": "When a place has too few, open one from the next place: for 52 take away 18, a ten becomes 10 ones, so 12 ones take away 8 leaves 4.",
+  "request": {
+    "topic": "Subtraction with regrouping",
+    "grade": "grade 3",
+    "objective": "Subtract within 1000 where a place has too few, by trading a ten for ones or a hundred for tens (NBT003-04-b, NBT003-04-c)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). A misconception canvas for sub.smaller-digit-from-larger.",
+    "Problems 1 and 5 show the two numbers on a clipboard, one digit over the other, and an empty shelf to fill with what is left. The store is out of sight, so the digits are all the child has, and nothing says that a crate must be opened.",
+    "The wrong build that names the idea is the difference of the digits in every place: 4 crates and 6 jars for 52 and 18. Opening a crate and still counting it gives 4 crates and 4 jars, adding gives 70, and a miscount does not change the crates and the jars in this way. The numbers never have a gap of 5 in the short place, where the first two errors give the same build.",
+    "Problem 2 acts out the same numbers. The truck has 1 crate place and 8 jar places; with the 2 loose jars on board 6 jar places are still empty, so the 6 is what the truck is short of, not what is left.",
+    "Problem 3 takes the marked places away; problem 4 moves the short place to the tens, where a pallet of 100 is opened into 10 crates.",
+    "The program computes the misrules from the digits: smaller from larger in each place, traded but still counted, and added.",
+    "The goal reads amounts, not arrangements: any way of loading the order is right."
+  ],
+  "problems": [
+    {
+      "params": {
+        "store": 52,
+        "takes": 18,
+        "mode": "build"
+      },
+      "ask": "The store had 52 jars of honey. The truck took 18. Fill the shelf with what is left. How many jars are left?",
+      "goal": "The shelf holds 34 jars: 3 crates and 4 jars.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#add-crate"
+        },
+        {
+          "do": "click",
+          "target": "#add-crate"
+        },
+        {
+          "do": "click",
+          "target": "#add-crate"
+        },
+        {
+          "do": "click",
+          "target": "#add-jar"
+        },
+        {
+          "do": "click",
+          "target": "#add-jar"
+        },
+        {
+          "do": "click",
+          "target": "#add-jar"
+        },
+        {
+          "do": "click",
+          "target": "#add-jar",
+          "shot": "built"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#add-crate"
+        },
+        {
+          "do": "click",
+          "target": "#add-crate"
+        },
+        {
+          "do": "click",
+          "target": "#add-crate"
+        },
+        {
+          "do": "click",
+          "target": "#add-crate"
+        },
+        {
+          "do": "click",
+          "target": "#add-jar"
+        },
+        {
+          "do": "click",
+          "target": "#add-jar"
+        },
+        {
+          "do": "click",
+          "target": "#add-jar"
+        },
+        {
+          "do": "click",
+          "target": "#add-jar"
+        },
+        {
+          "do": "click",
+          "target": "#add-jar"
+        },
+        {
+          "do": "click",
+          "target": "#add-jar",
+          "shot": "built"
+        }
+      ],
+      "missId": "sub.smaller-digit-from-larger"
+    },
+    {
+      "params": {
+        "store": 52,
+        "takes": 18,
+        "mode": "load",
+        "places": true
+      },
+      "ask": "This is the store with its 52 jars. Load the truck with its order. How many jars are left in the store?",
+      "goal": "The truck holds 18 jars: a crate was opened, so 3 crates and 4 jars are left in the store.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#store-crate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#store-crate-1",
+          "to": "#bench",
+          "shot": "opened"
+        },
+        {
+          "do": "click",
+          "target": "#store-jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-jar-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#store-crate-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-jar-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "store": 41,
+        "takes": 24,
+        "mode": "load",
+        "places": false
+      },
+      "ask": "A new day, and the store has 41 jars. Load the order onto the truck. How many jars are left in the store?",
+      "goal": "The truck holds 24 jars: a crate was opened, so 1 crate and 7 jars are left.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#store-crate-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-crate-1"
+        },
+        {
+          "do": "drag",
+          "target": "#store-crate-1",
+          "to": "#bench",
+          "shot": "opened"
+        },
+        {
+          "do": "click",
+          "target": "#store-jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-jar-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#store-crate-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-crate-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-jar-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "store": 324,
+        "takes": 140,
+        "mode": "load",
+        "places": false
+      },
+      "ask": "This store has 324 jars, and a pallet holds 100. Load the order onto the truck. How many jars are left in the store?",
+      "goal": "The truck holds 140 jars: a pallet was opened, so 1 pallet, 8 crates and 4 jars are left.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#store-pallet-1"
+        },
+        {
+          "do": "drag",
+          "target": "#store-pallet-1",
+          "to": "#bench",
+          "shot": "opened"
+        },
+        {
+          "do": "click",
+          "target": "#store-crate-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-crate-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-crate-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-crate-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#store-pallet-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-crate-1"
+        },
+        {
+          "do": "click",
+          "target": "#store-crate-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "store": 315,
+        "takes": 142,
+        "mode": "build"
+      },
+      "ask": "The store had 315 jars. The truck took 142. Fill the shelf with what is left. How many jars are left?",
+      "goal": "The shelf holds 173 jars: 1 pallet, 7 crates and 3 jars.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#add-pallet"
+        },
+        {
+          "do": "click",
+          "target": "#add-crate"
+        },
+        {
+          "do": "click",
+          "target": "#add-crate"
+        },
+        {
+          "do": "click",
+          "target": "#add-crate"
+        },
+        {
+          "do": "click",
+          "target": "#add-crate"
+        },
+        {
+          "do": "click",
+          "target": "#add-crate"
+        },
+        {
+          "do": "click",
+          "target": "#add-crate"
+        },
+        {
+          "do": "click",
+          "target": "#add-crate"
+        },
+        {
+          "do": "click",
+          "target": "#add-jar"
+        },
+        {
+          "do": "click",
+          "target": "#add-jar"
+        },
+        {
+          "do": "click",
+          "target": "#add-jar",
+          "shot": "built"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#add-pallet"
+        },
+        {
+          "do": "click",
+          "target": "#add-pallet"
+        },
+        {
+          "do": "click",
+          "target": "#add-crate"
+        },
+        {
+          "do": "click",
+          "target": "#add-crate"
+        },
+        {
+          "do": "click",
+          "target": "#add-crate"
+        },
+        {
+          "do": "click",
+          "target": "#add-jar"
+        },
+        {
+          "do": "click",
+          "target": "#add-jar"
+        },
+        {
+          "do": "click",
+          "target": "#add-jar",
+          "shot": "built"
+        }
+      ],
+      "missId": "sub.smaller-digit-from-larger"
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "open a ten when the ones run short",
+    "summary": "The learner subtracts by building what is left and by loading a truck from a store of jars, crates of 10 and pallets of 100, opening one when a place has too few, which shows subtraction with regrouping.",
+    "targets": [
+      "sub.smaller-digit-from-larger"
+    ]
+  }
+}
