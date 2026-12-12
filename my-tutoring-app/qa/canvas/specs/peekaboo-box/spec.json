@@ -11,7 +11,8 @@
   "polish": [
     "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
     "Whoever is called comes and stands beside the hiding place, so the child can look at the two together.",
-    "It climbs from ears and colour, to one side of a face, to ears and sides that all have one colour."
+    "It climbs from ears and colour, to one side of a face, to ears and sides that all have one colour.",
+    "Cloud gate (12-12): on problem 3 the cat was the last card, so tapping every card once from left to right ended on the answer. The cat is now first; the bear (round ears) is still the near miss."
   ],
   "problems": [
     {
@@ -85,9 +86,9 @@
         "hiding": "cat",
         "place": "box",
         "cards": [
+          "cat",
           "dog",
-          "bear",
-          "cat"
+          "bear"
         ],
         "color": "#7dd3c0"
       },
@@ -96,7 +97,7 @@
       "proof": [
         {
           "do": "click",
-          "target": "#card-2"
+          "target": "#card-0"
         },
         {
           "do": "wait",
@@ -106,7 +107,7 @@
       "miss": [
         {
           "do": "click",
-          "target": "#card-1"
+          "target": "#card-2"
         },
         {
           "do": "wait",
