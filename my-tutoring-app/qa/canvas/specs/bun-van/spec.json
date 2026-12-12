@@ -1,0 +1,334 @@
+{
+  "id": "bun-van",
+  "title": "Bun Van",
+  "rule": "When a factor changes, every group changes: 8 x 7 is 8 x 5 and 2 more for each of the 8 groups, so 16 more.",
+  "request": {
+    "topic": "Using a fact you know to finish a harder one",
+    "grade": "grade 3",
+    "objective": "Break a factor apart to use an easier fact: the part left over is multiplied too, 8 x 7 = 8 x 5 + 8 x 2 (3.OA.B.5)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). Built to find and fix mult.leftover-not-multiplied.",
+    "The rule is carried by the buns the child moves: they are the second part of the split, alone, so the amount on the cart is the leftover part as the child thinks of it.",
+    "At rest the slip and the crate show only the two facts (8 x 7 and 8 x 5). No trays, no totals and no picture of the groups, because a picture of the trays would tell the child that each one is short.",
+    "Misrules are computed: the bare difference of the changed factors (2), and one bun for each tray or one tray only (8). Neither equals the answer in any problem.",
+    "In problems 2 and 3 the baker can open the van: one tray per group, and the cart is dealt tray by tray. Three more buns finish one tray of four; two buns taken off fix one tray of seven and the others still hang over. Problems 1, 4 and 5 have no baker. Check judges the cart only.",
+    "What changes: more in each group, then fewer in each group (from a ten fact), then more groups, then a new fact with no support."
+  ],
+  "problems": [
+    {
+      "params": {
+        "order": [
+          8,
+          7
+        ],
+        "van": [
+          8,
+          5
+        ]
+      },
+      "ask": "The order is 8 × 7 buns. The van has 8 × 5. Load the buns it still needs. How many more is that?",
+      "goal": "16 buns on the cart: 2 more for each of the 8 groups.",
+      "demand": {
+        "support": "partial",
+        "case": "familiar"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        }
+      ],
+      "missId": "mult.leftover-not-multiplied"
+    },
+    {
+      "params": {
+        "order": [
+          4,
+          8
+        ],
+        "van": [
+          4,
+          5
+        ],
+        "baker": true
+      },
+      "ask": "This order is 4 × 8 buns. The van has 4 × 5. Load the buns it still needs. How many more is that?",
+      "goal": "12 buns: 3 more on each of the 4 trays. Three buns finish one tray.",
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#open"
+        },
+        {
+          "do": "wait",
+          "ms": 3000,
+          "shot": "trays"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#open"
+        },
+        {
+          "do": "wait",
+          "ms": 3000,
+          "shot": "trays"
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          7,
+          8
+        ],
+        "van": [
+          7,
+          10
+        ],
+        "baker": true
+      },
+      "ask": "The order is 7 × 8 buns. The van has 7 × 10, too many. Take off the extra buns. How many come off?",
+      "goal": "14 buns come off: 2 from each of the 7 trays. Two buns fix one tray.",
+      "demand": {
+        "support": "shown",
+        "case": "reversed"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#open"
+        },
+        {
+          "do": "wait",
+          "ms": 3000,
+          "shot": "trays"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#open"
+        },
+        {
+          "do": "wait",
+          "ms": 3000,
+          "shot": "trays"
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          7,
+          6
+        ],
+        "van": [
+          5,
+          6
+        ]
+      },
+      "ask": "The van has 5 × 6 buns. The order is 7 × 6. Load the buns it still needs. How many more is that?",
+      "goal": "12 buns: 2 more groups of 6.",
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        }
+      ],
+      "missId": "mult.leftover-not-multiplied"
+    },
+    {
+      "params": {
+        "order": [
+          9,
+          8
+        ],
+        "van": [
+          9,
+          5
+        ]
+      },
+      "ask": "The last order is 9 × 8 buns. The van has 9 × 5. Load the buns it still needs. How many more is that?",
+      "goal": "27 buns: 3 more for each of the 9 groups.",
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#five"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        },
+        {
+          "do": "click",
+          "target": "#one"
+        }
+      ],
+      "missId": "mult.leftover-not-multiplied"
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "the leftover part is multiplied too",
+    "summary": "The learner loads the buns that turn a known fact (8 x 5) into a harder one (8 x 7), which shows that when a factor is split the leftover part belongs to every group and is multiplied too.",
+    "targets": [
+      "mult.leftover-not-multiplied"
+    ]
+  }
+}
