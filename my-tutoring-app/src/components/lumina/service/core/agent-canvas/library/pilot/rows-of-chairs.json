@@ -1,0 +1,488 @@
+{
+ "id": "rows-of-chairs",
+ "title": "Rows of Chairs",
+ "serves": {
+  "grades": [
+   "3"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "rows first, then how many in each row",
+  "summary": "The learner sets out chairs row by row from a description such as 3 rows of 5, which shows that the first number is how many rows and the second is how many are in each row.",
+  "targets": [
+   "array.rows-columns-swapped"
+  ]
+ },
+ "request": {
+  "topic": "Rows and the number in each row",
+  "grade": "grade 3",
+  "objective": "Build an array from its description: the first number of \"3 rows of 5\" is how many rows, the second is how many are in each row (3.OA.A.1)."
+ },
+ "source": "// Rows of chairs (3.OA.A.1; built for array.rows-columns-swapped). A school hall with a stage. Every floor strip is\n// labelled \"Row 1\", \"Row 2\", ... so which way a row runs is never in doubt: what is left to decide is which number of\n// \"3 rows of 5\" is the rows and which is the chairs in a row. The child lays each row by hand. On some problems the\n// doors open and one team walks into each row, so a swapped hall leaves children standing beside empty rows.\n// Check judges the chairs, never the doors.\nfunction Display({ params, lumina }) {\n  const wantRows = Number(params.rows) || 3, wantPer = Number(params.per) || 5;\n  const event = String(params.event || 'Puppet Show');\n  const withTeams = params.teams === true;\n  const start = Array.isArray(params.start) ? params.start : [0, 0]; // chairs left out from before: [rows, chairs in each]\n  const ROWS = 8, COLS = 8, CELL = 46, GX = 92, GY = 100;\n  const [hall, setHall] = useState(() => Array.from({ length: ROWS }, (_, r) => (r < start[0] ? start[1] : 0)));\n  const [drag, setDrag] = useState(null); // { r, col }\n  const [inside, setInside] = useState(-1); // teams inside; -1 while the doors are shut\n  const svgRef = useRef(null);\n\n  const used = hall.map((n, r) => ({ r, n })).filter(x => x.n > 0);\n  const opened = inside >= 0;\n  // Team t takes the t-th laid row; a team with no row waits in the aisle beside a bare strip.\n  const bare = hall.map((n, r) => r).filter(r => !hall[r]);\n  const teams = Array.from({ length: wantRows }, (_, t) => {\n    const row = used[t];\n    return { t, strip: row ? row.r : bare[t - used.length], seated: row ? Math.min(wantPer, row.n) : 0 };\n  });\n  const standing = teams.reduce((s, k) => s + wantPer - k.seated, 0);\n  const emptyChairs = used.reduce((s, x) => s + x.n, 0) - teams.reduce((s, k) => s + k.seated, 0);\n\n  useEffect(() => {\n    if (inside < 0 || inside >= wantRows) return undefined;\n    const id = setTimeout(() => setInside(n => n + 1), 320);\n    return () => clearTimeout(id);\n  }, [inside]);\n  useEffect(() => {\n    lumina.goal(used.length === wantRows && used.every(x => x.n === wantPer));\n    lumina.scene({\n      board: `${event}: ${wantRows} rows of ${wantPer}`,\n      rowsWithChairs: used.length,\n      chairsInEachLaidRow: used.length ? used.map(x => x.n).join(', ') : 'no chairs out',\n      ...(withTeams ? { doors: opened ? 'open' : 'shut' } : {}),\n      ...(withTeams && inside >= wantRows ? { childrenStanding: standing, emptyChairs } : {}),\n    });\n  }, [hall, inside]);\n\n  const put = (r, n) => { setInside(-1); setHall(h => h.map((v, i) => (i === r ? n : v))); };\n  const down = (r, c) => { put(r, hall[r] === c ? c - 1 : c); setDrag({ r, col: c }); };\n  const move = e => {\n    if (!drag) return;\n    const p = svgPoint(svgRef.current, e), c = Math.max(0, Math.min(COLS, Math.floor((p.x - GX) / CELL) + 1));\n    if (c !== drag.col) { put(drag.r, c); setDrag({ ...drag, col: c }); }\n  };\n\n  const SHIRTS = ['#22d3ee', '#fbbf24', '#f472b6', '#818cf8', '#fb7185', '#a3e635'];\n  const HAIR = ['#3f2a1d', '#1c1917', '#78350f', '#a16207', '#292524', '#57534e'];\n  const child = (x, y, t, k) => (\n    <g key={'k' + t + '-' + k} transform={`translate(${x}, ${y})`} pointerEvents=\"none\">\n      <ellipse cx=\"0\" cy=\"17\" rx=\"11\" ry=\"3\" fill=\"#000\" opacity=\"0.3\" />\n      <path d=\"M -11 16 Q -11 3 0 3 Q 11 3 11 16 Z\" fill={SHIRTS[t % 6]} stroke=\"#0f172a\" strokeWidth=\"1\" />\n      <path d=\"M -11 16 Q -11 3 0 3 Q 11 3 11 16 Z\" fill=\"url(#shade)\" />\n      <circle cx=\"0\" cy=\"-5\" r=\"8.5\" fill=\"#e0ac7e\" />\n      <path d=\"M -8.5 -3 Q -10 -15 0 -14.5 Q 10 -15 8.5 -3 Q 5 3 0 3 Q -5 3 -8.5 -3 Z\" fill={HAIR[(t * 2 + k) % 6]} />\n    </g>\n  );\n  // A chair seen from behind: the seat, then whoever sits on it, then the back rest nearest to us.\n  const chair = (r, c, who) => {\n    const x = GX + c * CELL + CELL / 2, y = GY + r * CELL + CELL / 2;\n    return (\n      <g key={'ch' + r + '-' + c} pointerEvents=\"none\">\n        <ellipse cx={x} cy={y + 19} rx=\"17\" ry=\"3.5\" fill=\"#000\" opacity=\"0.35\" />\n        <path d={`M ${x - 13} ${y + 18} V ${y - 6} M ${x + 13} ${y + 18} V ${y - 6}`} stroke=\"#94a3b8\" strokeWidth=\"2.5\" />\n        <path d={`M ${x - 14} ${y + 3} L ${x - 11} ${y - 9} H ${x + 11} L ${x + 14} ${y + 3} Z`} fill=\"#c2410c\" stroke=\"#431407\" strokeWidth=\"1\" />\n        {who}\n        <rect x={x - 15} y={y + 3} width=\"30\" height=\"13\" rx=\"4\" fill=\"#9a3412\" stroke=\"#431407\" strokeWidth=\"1\" />\n        <rect x={x - 15} y={y + 3} width=\"30\" height=\"13\" rx=\"4\" fill=\"url(#shade)\" />\n        <path d={`M ${x - 11} ${y + 5} H ${x + 11}`} stroke=\"#fdba74\" strokeWidth=\"1.5\" opacity=\"0.7\" />\n      </g>\n    );\n  };\n  const floorH = ROWS * CELL;\n  return (\n    <Panel title=\"School Hall\" caption=\"Tap a spot or drag along a row to set out chairs. Tap the last chair to take it away.\">\n      <svg ref={svgRef} viewBox=\"0 0 680 486\" onPointerMove={move} onPointerUp={() => setDrag(null)} onPointerLeave={() => setDrag(null)}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"shade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0.28\" /><stop offset=\"0.45\" stopColor=\"#fff\" stopOpacity=\"0\" /><stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.4\" /></linearGradient>\n          <linearGradient id=\"curtain\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stopColor=\"#000\" stopOpacity=\"0.35\" /><stop offset=\"0.5\" stopColor=\"#fff\" stopOpacity=\"0.16\" /><stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.35\" /></linearGradient>\n        </defs>\n        <rect width=\"680\" height=\"486\" fill=\"#0f172a\" />\n        {/* the stage: curtain folds, the board, the front of the stage */}\n        {Array.from({ length: 17 }, (_, i) => <g key={i}><rect x={i * 40} y=\"0\" width=\"40\" height=\"62\" fill=\"#7f1d1d\" /><rect x={i * 40} y=\"0\" width=\"40\" height=\"62\" fill=\"url(#curtain)\" /></g>)}\n        <polygon points=\"0,62 680,62 680,72 0,72\" fill=\"#b45309\" />\n        <rect x=\"0\" y=\"72\" width=\"680\" height=\"16\" fill=\"#78350f\" />\n        <rect x=\"0\" y=\"72\" width=\"680\" height=\"16\" fill=\"url(#shade)\" />\n        {Array.from({ length: 16 }, (_, i) => <line key={i} x1={42 + i * 42} x2={42 + i * 42} y1=\"72\" y2=\"88\" stroke=\"#451a03\" strokeWidth=\"1.5\" />)}\n        <rect x=\"170\" y=\"5\" width=\"270\" height=\"53\" rx=\"8\" fill=\"#1e293b\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n        <text x=\"305\" y=\"24\" textAnchor=\"middle\" fontSize=\"14\" fill=\"#cbd5e1\">{event}</text>\n        <text x=\"305\" y=\"48\" textAnchor=\"middle\" fontSize=\"20\" fontWeight=\"700\" fill=\"#e2e8f0\">{`${wantRows} rows of ${wantPer}`}</text>\n        {/* the floor: one strip for each row, with its name */}\n        {hall.map((n, r) => (\n          <g key={'s' + r}>\n            <rect x=\"16\" y={GY + r * CELL + 1} width=\"648\" height={CELL - 2} rx=\"6\" fill={r % 2 ? '#3b2f28' : '#44362d'} />\n            <text x=\"28\" y={GY + r * CELL + 29} fontSize=\"15\" fill=\"#e2e8f0\">{`Row ${r + 1}`}</text>\n          </g>\n        ))}\n        <line x1={GX + COLS * CELL + 8} x2={GX + COLS * CELL + 8} y1={GY} y2={GY + floorH} stroke=\"#94a3b8\" strokeWidth=\"2\" strokeDasharray=\"10 8\" opacity=\"0.5\" />\n        {hall.map((n, r) => Array.from({ length: COLS }, (_, c) => (\n          <g key={r + '-' + c} id={`spot-${r + 1}-${c + 1}`} onPointerDown={() => down(r, c + 1)} style={{ cursor: 'pointer' }}>\n            <rect x={GX + c * CELL} y={GY + r * CELL} width={CELL} height={CELL} fill=\"#000\" fillOpacity=\"0\" />\n            {c >= n ? <circle cx={GX + c * CELL + CELL / 2} cy={GY + r * CELL + CELL / 2} r=\"5\" fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"1.5\" strokeDasharray=\"3 3\" opacity=\"0.7\" /> : null}\n          </g>\n        )))}\n        {hall.map((n, r) => {\n          const team = teams.find(k => k.strip === r && k.seated > 0 && k.t < inside);\n          return Array.from({ length: n }, (_, c) => chair(r, c, team && c < team.seated\n            ? child(GX + c * CELL + CELL / 2, GY + r * CELL + CELL / 2 - 4, team.t, c) : null));\n        })}\n        {/* children with no chair stand in the aisle beside their strip */}\n        {teams.filter(k => k.t < inside).map(k => Array.from({ length: wantPer - k.seated }, (_, i) =>\n          child(GX + COLS * CELL + 30 + i * 27, GY + k.strip * CELL + CELL / 2 + 2, k.t, k.seated + i)))}\n        {withTeams ? (\n          <g id=\"doors\" onPointerDown={() => used.length && setInside(0)} style={{ cursor: used.length ? 'pointer' : 'default' }} opacity={used.length ? 1 : 0.4}>\n            <rect x=\"500\" y=\"8\" width=\"164\" height=\"48\" rx=\"10\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n            {opened ? <g><rect x=\"511\" y=\"15\" width=\"32\" height=\"34\" fill=\"#0f172a\" /><polygon points=\"511,15 517,19 517,52 511,49\" fill=\"#a16207\" stroke=\"#451a03\" strokeWidth=\"1\" /><polygon points=\"543,15 537,19 537,52 543,49\" fill=\"#a16207\" stroke=\"#451a03\" strokeWidth=\"1\" /></g>\n              : <g><rect x=\"511\" y=\"15\" width=\"16\" height=\"34\" fill=\"#a16207\" stroke=\"#451a03\" strokeWidth=\"1.5\" /><rect x=\"527\" y=\"15\" width=\"16\" height=\"34\" fill=\"#a16207\" stroke=\"#451a03\" strokeWidth=\"1.5\" /><circle cx=\"523\" cy=\"33\" r=\"1.8\" fill=\"#fde68a\" /><circle cx=\"531\" cy=\"33\" r=\"1.8\" fill=\"#fde68a\" /></g>}\n            <text x=\"553\" y=\"38\" fontSize=\"16\" fill=\"#e2e8f0\">Let teams in</text>\n          </g>\n        ) : null}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "rows": 3,
+    "per": 5,
+    "event": "Puppet Show"
+   },
+   "ask": "Set out 3 rows of 5 chairs.",
+   "goal": "3 rows have chairs and each has 5, on any strips.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#spot-1-5"
+    },
+    {
+     "do": "click",
+     "target": "#spot-2-5"
+    },
+    {
+     "do": "click",
+     "target": "#spot-3-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#spot-1-3"
+    },
+    {
+     "do": "click",
+     "target": "#spot-2-3"
+    },
+    {
+     "do": "click",
+     "target": "#spot-3-3"
+    },
+    {
+     "do": "click",
+     "target": "#spot-4-3"
+    },
+    {
+     "do": "click",
+     "target": "#spot-5-3"
+    }
+   ],
+   "scene": {
+    "board": "Puppet Show: 3 rows of 5",
+    "rowsWithChairs": 0,
+    "chairsInEachLaidRow": "no chairs out"
+   },
+   "proofScene": {
+    "board": "Puppet Show: 3 rows of 5",
+    "rowsWithChairs": 3,
+    "chairsInEachLaidRow": "5, 5, 5"
+   },
+   "missScene": {
+    "board": "Puppet Show: 3 rows of 5",
+    "rowsWithChairs": 5,
+    "chairsInEachLaidRow": "3, 3, 3, 3, 3"
+   },
+   "missId": "array.rows-columns-swapped",
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.9,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": 2,
+    "per": 6,
+    "event": "Team Quiz",
+    "teams": true
+   },
+   "ask": "Set out 2 rows of 6 chairs. Each team will sit in its own row.",
+   "goal": "2 rows of 6: both teams of 6 sit down. Six rows of 2 leave 4 of each team standing.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#spot-1-6"
+    },
+    {
+     "do": "click",
+     "target": "#spot-2-6"
+    },
+    {
+     "do": "click",
+     "target": "#doors"
+    },
+    {
+     "do": "wait",
+     "ms": 3000,
+     "shot": "teams"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#spot-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#spot-2-2"
+    },
+    {
+     "do": "click",
+     "target": "#spot-3-2"
+    },
+    {
+     "do": "click",
+     "target": "#spot-4-2"
+    },
+    {
+     "do": "click",
+     "target": "#spot-5-2"
+    },
+    {
+     "do": "click",
+     "target": "#spot-6-2"
+    },
+    {
+     "do": "click",
+     "target": "#doors"
+    },
+    {
+     "do": "wait",
+     "ms": 3000,
+     "shot": "teams"
+    }
+   ],
+   "scene": {
+    "board": "Team Quiz: 2 rows of 6",
+    "rowsWithChairs": 0,
+    "chairsInEachLaidRow": "no chairs out",
+    "doors": "shut"
+   },
+   "proofScene": {
+    "board": "Team Quiz: 2 rows of 6",
+    "rowsWithChairs": 2,
+    "chairsInEachLaidRow": "6, 6",
+    "doors": "open",
+    "childrenStanding": 0,
+    "emptyChairs": 0
+   },
+   "missScene": {
+    "board": "Team Quiz: 2 rows of 6",
+    "rowsWithChairs": 6,
+    "chairsInEachLaidRow": "2, 2, 2, 2, 2, 2",
+    "doors": "open",
+    "childrenStanding": 8,
+    "emptyChairs": 8
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.3,
+    "reasons": [
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": 6,
+    "per": 2,
+    "event": "Pairs Quiz",
+    "teams": true
+   },
+   "ask": "Now set out 6 rows of 2 chairs. Each pair will sit in its own row.",
+   "goal": "6 rows of 2: the same numbers the other way round make a different hall.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#spot-1-2"
+    },
+    {
+     "do": "click",
+     "target": "#spot-2-2"
+    },
+    {
+     "do": "click",
+     "target": "#spot-3-2"
+    },
+    {
+     "do": "click",
+     "target": "#spot-4-2"
+    },
+    {
+     "do": "click",
+     "target": "#spot-5-2"
+    },
+    {
+     "do": "click",
+     "target": "#spot-6-2"
+    },
+    {
+     "do": "click",
+     "target": "#doors"
+    },
+    {
+     "do": "wait",
+     "ms": 3000,
+     "shot": "teams"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#spot-1-6"
+    },
+    {
+     "do": "click",
+     "target": "#spot-2-6"
+    },
+    {
+     "do": "click",
+     "target": "#doors"
+    },
+    {
+     "do": "wait",
+     "ms": 3000,
+     "shot": "teams"
+    }
+   ],
+   "scene": {
+    "board": "Pairs Quiz: 6 rows of 2",
+    "rowsWithChairs": 0,
+    "chairsInEachLaidRow": "no chairs out",
+    "doors": "shut"
+   },
+   "proofScene": {
+    "board": "Pairs Quiz: 6 rows of 2",
+    "rowsWithChairs": 6,
+    "chairsInEachLaidRow": "2, 2, 2, 2, 2, 2",
+    "doors": "open",
+    "childrenStanding": 0,
+    "emptyChairs": 0
+   },
+   "missScene": {
+    "board": "Pairs Quiz: 6 rows of 2",
+    "rowsWithChairs": 2,
+    "chairsInEachLaidRow": "6, 6",
+    "doors": "open",
+    "childrenStanding": 8,
+    "emptyChairs": 8
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.5,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "7 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": 4,
+    "per": 6,
+    "event": "Spelling Bee",
+    "teams": true,
+    "start": [
+     6,
+     4
+    ]
+   },
+   "ask": "These chairs are from yesterday. Change them to make 4 rows of 6 chairs.",
+   "goal": "4 rows of 6. The hall opens as 6 rows of 4, which has the right number of chairs and is not the plan.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#spot-1-6"
+    },
+    {
+     "do": "click",
+     "target": "#spot-2-6"
+    },
+    {
+     "do": "click",
+     "target": "#spot-3-6"
+    },
+    {
+     "do": "click",
+     "target": "#spot-4-6"
+    },
+    {
+     "do": "click",
+     "target": "#spot-5-1"
+    },
+    {
+     "do": "click",
+     "target": "#spot-5-1"
+    },
+    {
+     "do": "click",
+     "target": "#spot-6-1"
+    },
+    {
+     "do": "click",
+     "target": "#spot-6-1",
+     "shot": "changed"
+    },
+    {
+     "do": "click",
+     "target": "#doors"
+    },
+    {
+     "do": "wait",
+     "ms": 3000,
+     "shot": "teams"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#doors"
+    },
+    {
+     "do": "wait",
+     "ms": 3000,
+     "shot": "teams"
+    }
+   ],
+   "scene": {
+    "board": "Spelling Bee: 4 rows of 6",
+    "rowsWithChairs": 6,
+    "chairsInEachLaidRow": "4, 4, 4, 4, 4, 4",
+    "doors": "shut"
+   },
+   "proofScene": {
+    "board": "Spelling Bee: 4 rows of 6",
+    "rowsWithChairs": 4,
+    "chairsInEachLaidRow": "6, 6, 6, 6",
+    "doors": "open",
+    "childrenStanding": 0,
+    "emptyChairs": 0
+   },
+   "missScene": {
+    "board": "Spelling Bee: 4 rows of 6",
+    "rowsWithChairs": 6,
+    "chairsInEachLaidRow": "4, 4, 4, 4, 4, 4",
+    "doors": "open",
+    "childrenStanding": 8,
+    "emptyChairs": 8
+   },
+   "demand": {
+    "support": "partial",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.5,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "a neighbouring rule fits the screen +1",
+     "9 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "rows": 5,
+    "per": 7,
+    "event": "Band Night"
+   },
+   "ask": "Set out 5 rows of 7 chairs.",
+   "goal": "5 rows have chairs and each has 7, on any strips.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#spot-1-7"
+    },
+    {
+     "do": "click",
+     "target": "#spot-2-7"
+    },
+    {
+     "do": "click",
+     "target": "#spot-3-7"
+    },
+    {
+     "do": "click",
+     "target": "#spot-4-7"
+    },
+    {
+     "do": "click",
+     "target": "#spot-5-7"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#spot-1-5"
+    },
+    {
+     "do": "click",
+     "target": "#spot-2-5"
+    },
+    {
+     "do": "click",
+     "target": "#spot-3-5"
+    },
+    {
+     "do": "click",
+     "target": "#spot-4-5"
+    },
+    {
+     "do": "click",
+     "target": "#spot-5-5"
+    },
+    {
+     "do": "click",
+     "target": "#spot-6-5"
+    },
+    {
+     "do": "click",
+     "target": "#spot-7-5"
+    }
+   ],
+   "scene": {
+    "board": "Band Night: 5 rows of 7",
+    "rowsWithChairs": 0,
+    "chairsInEachLaidRow": "no chairs out"
+   },
+   "proofScene": {
+    "board": "Band Night: 5 rows of 7",
+    "rowsWithChairs": 5,
+    "chairsInEachLaidRow": "7, 7, 7, 7, 7"
+   },
+   "missScene": {
+    "board": "Band Night: 5 rows of 7",
+    "rowsWithChairs": 7,
+    "chairsInEachLaidRow": "5, 5, 5, 5, 5, 5, 5"
+   },
+   "missId": "array.rows-columns-swapped",
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.4,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "5 actions to build the answer +0.6"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,535 @@
+{
+ "id": "bun-van",
+ "title": "Bun Van",
+ "serves": {
+  "grades": [
+   "3"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "the leftover part is multiplied too",
+  "summary": "The learner loads the buns that turn a known fact (8 x 5) into a harder one (8 x 7), which shows that when a factor is split the leftover part belongs to every group and is multiplied too.",
+  "targets": [
+   "mult.leftover-not-multiplied"
+  ]
+ },
+ "request": {
+  "topic": "Using a fact you know to finish a harder one",
+  "grade": "grade 3",
+  "objective": "Break a factor apart to use an easier fact: the part left over is multiplied too, 8 x 7 = 8 x 5 + 8 x 2 (3.OA.B.5)."
+ },
+ "source": "// Bun van (3.OA.B.5; built for mult.leftover-not-multiplied). An order is written as a fact (8 × 7) and the van already\n// holds an easier fact (8 × 5). The child loads only the buns that are missing, or takes off the ones too many. The\n// slip and the van's crate show the two facts and nothing else: no trays and no counts at rest. Where the baker is\n// there, \"Open the van\" lays the van's buns out on one tray for each group and deals the child's buns onto them, so a\n// load of \"2 more\" finishes one tray and leaves the rest short. Check judges the cart, never the opened van.\nfunction Display({ params, lumina }) {\n  const pair = (v, d) => (Array.isArray(v) && v.length === 2 ? v.map(Number) : d);\n  const [orderTrays, orderEach] = pair(params.order, [8, 7]);\n  const [vanTrays, vanEach] = pair(params.van, [8, 5]);\n  const baker = params.baker === true;\n  const need = Math.abs(orderTrays * orderEach - vanTrays * vanEach);\n  const off = orderTrays * orderEach < vanTrays * vanEach; // the van holds too many\n  const MAX = 40;\n  const [cart, setCart] = useState(0);\n  const [dealt, setDealt] = useState(-1); // buns dealt from the cart (or lifted off the trays); -1 while the van is shut\n  const open = dealt >= 0;\n\n  // Where each bun goes: tray by tray, the gaps of the first tray before the second.\n  const trays = Array.from({ length: Math.max(orderTrays, vanTrays) }, (_, t) => {\n    const has = t < vanTrays ? vanEach : 0, want = t < orderTrays ? orderEach : 0;\n    return { has, want, change: Math.abs(want - has) };\n  });\n  let left = Math.max(0, dealt);\n  const now = trays.map(k => { const d = Math.min(k.change, left); left -= d; return off ? k.has - d : k.has + d; });\n  const moves = Math.min(cart, need);\n  const done = open && dealt >= moves;\n\n  useEffect(() => {\n    const perTray = orderEach !== vanEach, gap = Math.abs(orderEach - vanEach) + Math.abs(orderTrays - vanTrays);\n    const misrules = [\n      { says: gap, because: perTray ? `took the ${gap} as ${gap} buns in all, not ${gap} for every group` : `took the ${gap} as ${gap} buns, not ${gap} whole groups` },\n      { says: perTray ? orderTrays : orderEach, because: perTray ? 'changed every group by only one bun' : 'changed the order by only one group' },\n    ].filter((m, i, all) => m.says !== need && all.findIndex(x => x.says === m.says) === i);\n    lumina.answer(need, misrules);\n  }, []);\n  useEffect(() => {\n    if (!open || dealt >= moves) return undefined;\n    const id = setTimeout(() => setDealt(n => n + 1), 90);\n    return () => clearTimeout(id);\n  }, [dealt]);\n  useEffect(() => {\n    lumina.goal(cart === need);\n    lumina.scene({\n      orderSlip: `${orderTrays} × ${orderEach} buns`,\n      crateInTheVan: `${vanTrays} × ${vanEach} buns`,\n      cartIsFor: off ? 'buns taken off the van' : 'buns to add to the van',\n      bunsTheChildMoved: cart,\n      ...(baker ? { van: !open ? 'shut' : done ? 'open, buns laid out on trays' : 'open, buns being moved' } : {}),\n      ...(done ? { bunsOnEachTray: now.join(', '), placesOnEachTray: orderEach } : {}),\n    });\n  }, [cart, dealt]);\n  const change = d => { setDealt(-1); setCart(n => Math.max(0, Math.min(MAX, n + d))); };\n\n  const bun = (x, y, r, k, fresh) => (\n    <g key={k} pointerEvents=\"none\">\n      <ellipse cx={x} cy={y + r * 0.75} rx={r * 0.95} ry={r * 0.3} fill=\"#000\" opacity=\"0.3\" />\n      <ellipse cx={x} cy={y + r * 0.2} rx={r} ry={r * 0.72} fill=\"#fcd9a0\" stroke=\"#78350f\" strokeWidth=\"0.8\" />\n      <path d={`M ${x - r} ${y + r * 0.2} Q ${x - r} ${y - r * 0.85} ${x} ${y - r * 0.85} Q ${x + r} ${y - r * 0.85} ${x + r} ${y + r * 0.2} Z`} fill={fresh ? '#b45309' : '#d97706'} stroke=\"#78350f\" strokeWidth=\"0.8\" />\n      <ellipse cx={x - r * 0.3} cy={y - r * 0.45} rx={r * 0.32} ry={r * 0.15} fill=\"#fff\" opacity=\"0.5\" />\n    </g>\n  );\n  const onCart = off ? cart : cart - (open ? Math.min(dealt, cart) : 0);\n  const at = i => ({ x: 64 + (i % 20) * 27 + Math.floor((i % 20) / 5) * 13, y: i < 20 ? 417 : 452 });\n\n  // The opened van: one tray for each group, as long as the order needs.\n  const rowH = Math.min(50, 296 / trays.length), PX = 36, r = Math.min(13, rowH * 0.34);\n  const top = 26 + (296 - rowH * trays.length) / 2;\n  const tray = (k, t) => {\n    const y = top + t * rowH, n = now[t], x0 = 44, len = orderEach * PX;\n    return (\n      <g key={'t' + t}>\n        <polygon points={`${x0},${y + rowH - 13} ${x0 + 8},${y + 7} ${x0 + len + 8},${y + 7} ${x0 + len},${y + rowH - 13}`} fill=\"#92400e\" stroke=\"#451a03\" strokeWidth=\"1\" />\n        <rect x={x0} y={y + rowH - 13} width={len} height=\"7\" rx=\"1.5\" fill=\"#b45309\" stroke=\"#451a03\" strokeWidth=\"1\" />\n        {Array.from({ length: Math.max(orderEach, n) }, (_, i) => {\n          const x = x0 + PX / 2 + 4 + i * PX, cy = y + rowH / 2 - 3;\n          return i < n ? bun(x, cy, r, i, !off && i >= k.has)\n            : <ellipse key={i} cx={x} cy={cy} rx={r} ry={r * 0.7} fill=\"none\" stroke=\"#fde68a\" strokeWidth=\"1.5\" strokeDasharray=\"4 3\" />;\n        })}\n      </g>\n    );\n  };\n  const wheel = x => (\n    <g key={x}>\n      <circle cx={x} cy=\"304\" r=\"29\" fill=\"#1c1917\" stroke=\"#44403c\" strokeWidth=\"2\" />\n      <circle cx={x} cy=\"304\" r=\"17\" fill=\"#cbd5e1\" /><circle cx={x} cy=\"304\" r=\"17\" fill=\"url(#shade)\" />\n      {[0, 60, 120].map(a => <line key={a} x1={x} y1=\"291\" x2={x} y2=\"317\" stroke=\"#475569\" strokeWidth=\"3\" transform={`rotate(${a} ${x} 304)`} />)}\n      <circle cx={x} cy=\"304\" r=\"5\" fill=\"#475569\" />\n    </g>\n  );\n  const van = (\n    <g>\n      <ellipse cx=\"232\" cy=\"332\" rx=\"212\" ry=\"9\" fill=\"#000\" opacity=\"0.4\" />\n      <polygon points=\"28,70 42,54 334,54 320,70\" fill=\"#f1f5f9\" />\n      <polygon points=\"320,70 334,54 334,120 320,130\" fill=\"#94a3b8\" />\n      <path d=\"M 320 128 L 366 128 Q 382 130 392 152 L 408 196 Q 430 202 432 222 L 432 300 L 320 300 Z\" fill=\"#0e7490\" stroke=\"#083344\" strokeWidth=\"2\" />\n      <path d=\"M 332 142 H 362 Q 372 144 380 160 L 393 194 H 332 Z\" fill=\"#bae6fd\" stroke=\"#083344\" strokeWidth=\"2\" />\n      <path d=\"M 340 190 L 356 146 H 366 L 352 190 Z\" fill=\"#fff\" opacity=\"0.4\" />\n      <rect x=\"28\" y=\"70\" width=\"292\" height=\"230\" rx=\"6\" fill=\"#0891b2\" stroke=\"#083344\" strokeWidth=\"2\" />\n      <rect x=\"28\" y=\"70\" width=\"292\" height=\"230\" rx=\"6\" fill=\"url(#shade)\" />\n      <path d=\"M 320 128 L 366 128 Q 382 130 392 152 L 408 196 Q 430 202 432 222 L 432 300 L 320 300 Z\" fill=\"url(#shade)\" />\n      {[40, 308].map(x => [84, 120, 160, 200, 240, 284].map(y => <circle key={x + '-' + y} cx={x} cy={y} r=\"2\" fill=\"#083344\" />))}\n      <rect x=\"336\" y=\"208\" width=\"18\" height=\"5\" rx=\"2\" fill=\"#e2e8f0\" />\n      <circle cx=\"424\" cy=\"232\" r=\"18\" fill=\"#fde68a\" opacity=\"0.18\" /><circle cx=\"424\" cy=\"232\" r=\"9\" fill=\"#fde68a\" stroke=\"#083344\" strokeWidth=\"2\" />\n      <rect x=\"414\" y=\"276\" width=\"26\" height=\"12\" rx=\"4\" fill=\"#64748b\" />\n      <rect x=\"24\" y=\"286\" width=\"404\" height=\"16\" rx=\"3\" fill=\"#083344\" />\n      {/* the open side of the van, with the shut crate in it */}\n      <rect x=\"56\" y=\"96\" width=\"236\" height=\"166\" rx=\"8\" fill=\"#0f172a\" stroke=\"#083344\" strokeWidth=\"3\" />\n      <polygon points=\"78,142 92,128 284,128 270,142\" fill=\"#d9a066\" stroke=\"#451a03\" strokeWidth=\"1\" />\n      <polygon points=\"270,142 284,128 284,240 270,254\" fill=\"#78350f\" stroke=\"#451a03\" strokeWidth=\"1\" />\n      {[0, 1, 2, 3].map(i => <rect key={i} x=\"78\" y={142 + i * 28} width=\"192\" height=\"28\" fill=\"#a16207\" stroke=\"#451a03\" strokeWidth=\"1\" />)}\n      <rect x=\"78\" y=\"142\" width=\"192\" height=\"112\" fill=\"url(#shade)\" />\n      <rect x=\"102\" y=\"160\" width=\"144\" height=\"74\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#451a03\" strokeWidth=\"1.5\" />\n      <text x=\"174\" y=\"198\" textAnchor=\"middle\" fontSize=\"32\" fontWeight=\"700\" fill=\"#0f172a\">{`${vanTrays} × ${vanEach}`}</text>\n      <text x=\"174\" y=\"222\" textAnchor=\"middle\" fontSize=\"16\" fill=\"#44403c\">buns</text>\n      {[104, 366].map(wheel)}\n    </g>\n  );\n  return (\n    <Panel title=\"Bun Van\" caption={off ? 'Tap the buns on the right to take them off the van. Tap the cart to put one back.' : 'Tap the buns on the right to load the cart. Tap the cart to take one off.'}>\n      <svg viewBox=\"0 0 680 510\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'manipulation', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"shade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0.28\" /><stop offset=\"0.45\" stopColor=\"#fff\" stopOpacity=\"0\" /><stop offset=\"1\" stopColor=\"#000\" stopOpacity=\"0.38\" /></linearGradient>\n        </defs>\n        <rect width=\"680\" height=\"510\" fill=\"#0f172a\" />\n        {open ? <g><rect x=\"20\" y=\"16\" width=\"430\" height=\"316\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />{trays.map(tray)}</g> : van}\n\n        {/* the order slip */}\n        <g>\n          <rect x=\"482\" y=\"14\" width=\"172\" height=\"98\" rx=\"4\" fill=\"#000\" opacity=\"0.35\" transform=\"translate(4 5)\" />\n          <rect x=\"482\" y=\"14\" width=\"172\" height=\"98\" rx=\"4\" fill=\"#fef9c3\" />\n          <text x=\"568\" y=\"40\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#44403c\">Order</text>\n          <text x=\"568\" y=\"78\" textAnchor=\"middle\" fontSize=\"30\" fontWeight=\"700\" fill=\"#0f172a\">{`${orderTrays} × ${orderEach}`}</text>\n          <text x=\"568\" y=\"104\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#44403c\">buns</text>\n          <circle cx=\"568\" cy=\"16\" r=\"6\" fill=\"#dc2626\" stroke=\"#7f1d1d\" strokeWidth=\"1\" />\n        </g>\n        <rect x=\"468\" y=\"122\" width=\"196\" height={baker ? 222 : 160} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <text x=\"566\" y=\"148\" textAnchor=\"middle\" fontSize=\"16\" fill=\"#cbd5e1\">{off ? 'Take off the van' : 'From the shelf'}</text>\n        <g id=\"one\" onPointerDown={() => cart + 1 <= MAX && change(1)} style={{ cursor: 'pointer' }} opacity={cart + 1 <= MAX ? 1 : 0.4}>\n          <rect x=\"480\" y=\"160\" width=\"82\" height=\"108\" rx=\"10\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          {bun(521, 208, 17, 'one')}\n          <text x=\"521\" y=\"257\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#e2e8f0\">1 bun</text>\n        </g>\n        <g id=\"five\" onPointerDown={() => cart + 5 <= MAX && change(5)} style={{ cursor: 'pointer' }} opacity={cart + 5 <= MAX ? 1 : 0.4}>\n          <rect x=\"570\" y=\"160\" width=\"82\" height=\"108\" rx=\"10\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          {[[597, 192], [625, 192], [586, 218], [611, 218], [636, 218]].map(([x, y], i) => bun(x, y, 12, 'f' + i))}\n          <text x=\"611\" y=\"257\" textAnchor=\"middle\" fontSize=\"15\" fill=\"#e2e8f0\">5 buns</text>\n        </g>\n        {baker ? (\n          <g id=\"open\" onPointerDown={() => setDealt(0)} style={{ cursor: 'pointer' }}>\n            <rect x=\"480\" y=\"282\" width=\"172\" height=\"48\" rx=\"10\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n            <text x=\"566\" y=\"312\" textAnchor=\"middle\" fontSize=\"16\" fill=\"#e2e8f0\">Open the van</text>\n          </g>\n        ) : null}\n\n        {/* the cart */}\n        <text x=\"36\" y=\"372\" fontSize=\"16\" fill=\"#cbd5e1\">{off ? 'Buns taken off' : 'Buns to add'}</text>\n        <ellipse cx=\"340\" cy=\"503\" rx=\"300\" ry=\"5\" fill=\"#000\" opacity=\"0.4\" />\n        <polygon points=\"32,396 46,384 654,384 640,396\" fill=\"#94a3b8\" />\n        <rect x=\"32\" y=\"396\" width=\"608\" height=\"78\" fill=\"#334155\" />\n        <polygon points=\"640,396 654,384 654,462 640,474\" fill=\"#475569\" />\n        <g id=\"cart\" onPointerDown={() => onCart > 0 && change(-1)} style={{ cursor: onCart > 0 ? 'pointer' : 'default' }}>\n          {onCart > 0 ? <rect x=\"32\" y=\"396\" width=\"608\" height=\"78\" fill=\"#000\" fillOpacity=\"0\" /> : null}\n          {Array.from({ length: onCart }, (_, i) => bun(at(i).x, at(i).y, 12, 'c' + i, true))}\n        </g>\n        <rect x=\"28\" y=\"472\" width=\"616\" height=\"12\" rx=\"3\" fill=\"#94a3b8\" /><rect x=\"28\" y=\"472\" width=\"616\" height=\"12\" rx=\"3\" fill=\"url(#shade)\" />\n        {[110, 570].map(x => <g key={x}><circle cx={x} cy=\"493\" r=\"10\" fill=\"#1c1917\" stroke=\"#64748b\" strokeWidth=\"2\" /><circle cx={x} cy=\"493\" r=\"3\" fill=\"#94a3b8\" /></g>)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "order": [
+     8,
+     7
+    ],
+    "van": [
+     8,
+     5
+    ]
+   },
+   "ask": "The order is 8 × 7 buns. The van has 8 × 5. Load the buns it still needs. How many more is that?",
+   "goal": "16 buns on the cart: 2 more for each of the 8 groups.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#five"
+    },
+    {
+     "do": "click",
+     "target": "#five"
+    },
+    {
+     "do": "click",
+     "target": "#five"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#one"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    }
+   ],
+   "scene": {
+    "orderSlip": "8 × 7 buns",
+    "crateInTheVan": "8 × 5 buns",
+    "cartIsFor": "buns to add to the van",
+    "bunsTheChildMoved": 0
+   },
+   "proofScene": {
+    "orderSlip": "8 × 7 buns",
+    "crateInTheVan": "8 × 5 buns",
+    "cartIsFor": "buns to add to the van",
+    "bunsTheChildMoved": 16
+   },
+   "missScene": {
+    "orderSlip": "8 × 7 buns",
+    "crateInTheVan": "8 × 5 buns",
+    "cartIsFor": "buns to add to the van",
+    "bunsTheChildMoved": 2
+   },
+   "missId": "mult.leftover-not-multiplied",
+   "spoken": {
+    "answer": 16,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "took the 2 as 2 buns in all, not 2 for every group"
+     },
+     {
+      "says": 8,
+      "because": "changed every group by only one bun"
+     }
+    ]
+   },
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.05,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "order": [
+     4,
+     8
+    ],
+    "van": [
+     4,
+     5
+    ],
+    "baker": true
+   },
+   "ask": "This order is 4 × 8 buns. The van has 4 × 5. Load the buns it still needs. How many more is that?",
+   "goal": "12 buns: 3 more on each of the 4 trays. Three buns finish one tray.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#five"
+    },
+    {
+     "do": "click",
+     "target": "#five"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    },
+    {
+     "do": "click",
+     "target": "#open"
+    },
+    {
+     "do": "wait",
+     "ms": 3000,
+     "shot": "trays"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#one"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    },
+    {
+     "do": "click",
+     "target": "#open"
+    },
+    {
+     "do": "wait",
+     "ms": 3000,
+     "shot": "trays"
+    }
+   ],
+   "scene": {
+    "orderSlip": "4 × 8 buns",
+    "crateInTheVan": "4 × 5 buns",
+    "cartIsFor": "buns to add to the van",
+    "bunsTheChildMoved": 0,
+    "van": "shut"
+   },
+   "proofScene": {
+    "orderSlip": "4 × 8 buns",
+    "crateInTheVan": "4 × 5 buns",
+    "cartIsFor": "buns to add to the van",
+    "bunsTheChildMoved": 12,
+    "van": "open, buns laid out on trays",
+    "bunsOnEachTray": "8, 8, 8, 8",
+    "placesOnEachTray": 8
+   },
+   "missScene": {
+    "orderSlip": "4 × 8 buns",
+    "crateInTheVan": "4 × 5 buns",
+    "cartIsFor": "buns to add to the van",
+    "bunsTheChildMoved": 3,
+    "van": "open, buns laid out on trays",
+    "bunsOnEachTray": "8, 5, 5, 5",
+    "placesOnEachTray": 8
+   },
+   "spoken": {
+    "answer": 12,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "took the 3 as 3 buns in all, not 3 for every group"
+     },
+     {
+      "says": 4,
+      "because": "changed every group by only one bun"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.6,
+    "reasons": [
+     "5 actions to build the answer +0.6"
+    ]
+   }
+  },
+  {
+   "params": {
+    "order": [
+     7,
+     8
+    ],
+    "van": [
+     7,
+     10
+    ],
+    "baker": true
+   },
+   "ask": "The order is 7 × 8 buns. The van has 7 × 10, too many. Take off the extra buns. How many come off?",
+   "goal": "14 buns come off: 2 from each of the 7 trays. Two buns fix one tray.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#five"
+    },
+    {
+     "do": "click",
+     "target": "#five"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    },
+    {
+     "do": "click",
+     "target": "#open"
+    },
+    {
+     "do": "wait",
+     "ms": 3000,
+     "shot": "trays"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#one"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    },
+    {
+     "do": "click",
+     "target": "#open"
+    },
+    {
+     "do": "wait",
+     "ms": 3000,
+     "shot": "trays"
+    }
+   ],
+   "scene": {
+    "orderSlip": "7 × 8 buns",
+    "crateInTheVan": "7 × 10 buns",
+    "cartIsFor": "buns taken off the van",
+    "bunsTheChildMoved": 0,
+    "van": "shut"
+   },
+   "proofScene": {
+    "orderSlip": "7 × 8 buns",
+    "crateInTheVan": "7 × 10 buns",
+    "cartIsFor": "buns taken off the van",
+    "bunsTheChildMoved": 14,
+    "van": "open, buns laid out on trays",
+    "bunsOnEachTray": "8, 8, 8, 8, 8, 8, 8",
+    "placesOnEachTray": 8
+   },
+   "missScene": {
+    "orderSlip": "7 × 8 buns",
+    "crateInTheVan": "7 × 10 buns",
+    "cartIsFor": "buns taken off the van",
+    "bunsTheChildMoved": 2,
+    "van": "open, buns laid out on trays",
+    "bunsOnEachTray": "8, 10, 10, 10, 10, 10, 10",
+    "placesOnEachTray": 8
+   },
+   "spoken": {
+    "answer": 14,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "took the 2 as 2 buns in all, not 2 for every group"
+     },
+     {
+      "says": 7,
+      "because": "changed every group by only one bun"
+     }
+    ]
+   },
+   "demand": {
+    "support": "shown",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.2,
+    "reasons": [
+     "the task runs backwards or is newly arranged +1.3",
+     "7 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "order": [
+     7,
+     6
+    ],
+    "van": [
+     5,
+     6
+    ]
+   },
+   "ask": "The van has 5 × 6 buns. The order is 7 × 6. Load the buns it still needs. How many more is that?",
+   "goal": "12 buns: 2 more groups of 6.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#five"
+    },
+    {
+     "do": "click",
+     "target": "#five"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#one"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    }
+   ],
+   "scene": {
+    "orderSlip": "7 × 6 buns",
+    "crateInTheVan": "5 × 6 buns",
+    "cartIsFor": "buns to add to the van",
+    "bunsTheChildMoved": 0
+   },
+   "proofScene": {
+    "orderSlip": "7 × 6 buns",
+    "crateInTheVan": "5 × 6 buns",
+    "cartIsFor": "buns to add to the van",
+    "bunsTheChildMoved": 12
+   },
+   "missScene": {
+    "orderSlip": "7 × 6 buns",
+    "crateInTheVan": "5 × 6 buns",
+    "cartIsFor": "buns to add to the van",
+    "bunsTheChildMoved": 2
+   },
+   "missId": "mult.leftover-not-multiplied",
+   "spoken": {
+    "answer": 12,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "took the 2 as 2 buns, not 2 whole groups"
+     },
+     {
+      "says": 6,
+      "because": "changed the order by only one group"
+     }
+    ]
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.65,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "order": [
+     9,
+     8
+    ],
+    "van": [
+     9,
+     5
+    ]
+   },
+   "ask": "The last order is 9 × 8 buns. The van has 9 × 5. Load the buns it still needs. How many more is that?",
+   "goal": "27 buns: 3 more for each of the 9 groups.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#five"
+    },
+    {
+     "do": "click",
+     "target": "#five"
+    },
+    {
+     "do": "click",
+     "target": "#five"
+    },
+    {
+     "do": "click",
+     "target": "#five"
+    },
+    {
+     "do": "click",
+     "target": "#five"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#one"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    },
+    {
+     "do": "click",
+     "target": "#one"
+    }
+   ],
+   "scene": {
+    "orderSlip": "9 × 8 buns",
+    "crateInTheVan": "9 × 5 buns",
+    "cartIsFor": "buns to add to the van",
+    "bunsTheChildMoved": 0
+   },
+   "proofScene": {
+    "orderSlip": "9 × 8 buns",
+    "crateInTheVan": "9 × 5 buns",
+    "cartIsFor": "buns to add to the van",
+    "bunsTheChildMoved": 27
+   },
+   "missScene": {
+    "orderSlip": "9 × 8 buns",
+    "crateInTheVan": "9 × 5 buns",
+    "cartIsFor": "buns to add to the van",
+    "bunsTheChildMoved": 3
+   },
+   "missId": "mult.leftover-not-multiplied",
+   "spoken": {
+    "answer": 27,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "took the 3 as 3 buns in all, not 3 for every group"
+     },
+     {
+      "says": 9,
+      "because": "changed every group by only one bun"
+     }
+    ]
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.7,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "7 actions to build the answer +0.9"
+    ]
+   }
+  }
+ ]
+}

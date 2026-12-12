@@ -1,0 +1,359 @@
+{
+  "id": "rows-of-chairs",
+  "title": "Rows of Chairs",
+  "request": {
+    "topic": "Rows and the number in each row",
+    "grade": "grade 3",
+    "objective": "Build an array from its description: the first number of \"3 rows of 5\" is how many rows, the second is how many are in each row (3.OA.A.1)."
+  },
+  "program": "program.tsx",
+  "polish": [
+    "Written by Claude Code (no model call). Built to find and fix array.rows-columns-swapped.",
+    "Every floor strip is named Row 1, Row 2 and so on. A child unsure which way a row runs is told, so five rows of three for \"3 rows of 5\" comes from giving each number the other one's job.",
+    "The child lays each row alone, so an uneven hall or a missing row is possible and looks different from a swapped one. The scene lists the chairs in each laid row in order and leaves out which strips were used.",
+    "Shown only, no said answer: the total is the same for the swapped hall, so a total would hide the idea.",
+    "Problem 1 has no teams and no warning. In 2 to 4 each team takes one row when the doors open: a swapped hall leaves children standing next to empty rows or empty chairs. Problem 5 has no teams.",
+    "Problems 2 and 3 use the same two numbers in both orders. Problem 4 opens with the swapped hall already laid, with the right number of chairs."
+  ],
+  "problems": [
+    {
+      "params": {
+        "rows": 3,
+        "per": 5,
+        "event": "Puppet Show"
+      },
+      "ask": "Set out 3 rows of 5 chairs.",
+      "goal": "3 rows have chairs and each has 5, on any strips.",
+      "demand": {
+        "support": "partial",
+        "case": "familiar"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#spot-1-5"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2-5"
+        },
+        {
+          "do": "click",
+          "target": "#spot-3-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#spot-1-3"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2-3"
+        },
+        {
+          "do": "click",
+          "target": "#spot-3-3"
+        },
+        {
+          "do": "click",
+          "target": "#spot-4-3"
+        },
+        {
+          "do": "click",
+          "target": "#spot-5-3"
+        }
+      ],
+      "missId": "array.rows-columns-swapped"
+    },
+    {
+      "params": {
+        "rows": 2,
+        "per": 6,
+        "event": "Team Quiz",
+        "teams": true
+      },
+      "ask": "Set out 2 rows of 6 chairs. Each team will sit in its own row.",
+      "goal": "2 rows of 6: both teams of 6 sit down. Six rows of 2 leave 4 of each team standing.",
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#spot-1-6"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2-6"
+        },
+        {
+          "do": "click",
+          "target": "#doors"
+        },
+        {
+          "do": "wait",
+          "ms": 3000,
+          "shot": "teams"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#spot-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-3-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-4-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-5-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-6-2"
+        },
+        {
+          "do": "click",
+          "target": "#doors"
+        },
+        {
+          "do": "wait",
+          "ms": 3000,
+          "shot": "teams"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": 6,
+        "per": 2,
+        "event": "Pairs Quiz",
+        "teams": true
+      },
+      "ask": "Now set out 6 rows of 2 chairs. Each pair will sit in its own row.",
+      "goal": "6 rows of 2: the same numbers the other way round make a different hall.",
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#spot-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-3-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-4-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-5-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-6-2"
+        },
+        {
+          "do": "click",
+          "target": "#doors"
+        },
+        {
+          "do": "wait",
+          "ms": 3000,
+          "shot": "teams"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#spot-1-6"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2-6"
+        },
+        {
+          "do": "click",
+          "target": "#doors"
+        },
+        {
+          "do": "wait",
+          "ms": 3000,
+          "shot": "teams"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": 4,
+        "per": 6,
+        "event": "Spelling Bee",
+        "teams": true,
+        "start": [
+          6,
+          4
+        ]
+      },
+      "ask": "These chairs are from yesterday. Change them to make 4 rows of 6 chairs.",
+      "goal": "4 rows of 6. The hall opens as 6 rows of 4, which has the right number of chairs and is not the plan.",
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#spot-1-6"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2-6"
+        },
+        {
+          "do": "click",
+          "target": "#spot-3-6"
+        },
+        {
+          "do": "click",
+          "target": "#spot-4-6"
+        },
+        {
+          "do": "click",
+          "target": "#spot-5-1"
+        },
+        {
+          "do": "click",
+          "target": "#spot-5-1"
+        },
+        {
+          "do": "click",
+          "target": "#spot-6-1"
+        },
+        {
+          "do": "click",
+          "target": "#spot-6-1",
+          "shot": "changed"
+        },
+        {
+          "do": "click",
+          "target": "#doors"
+        },
+        {
+          "do": "wait",
+          "ms": 3000,
+          "shot": "teams"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#doors"
+        },
+        {
+          "do": "wait",
+          "ms": 3000,
+          "shot": "teams"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": 5,
+        "per": 7,
+        "event": "Band Night"
+      },
+      "ask": "Set out 5 rows of 7 chairs.",
+      "goal": "5 rows have chairs and each has 7, on any strips.",
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#spot-1-7"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2-7"
+        },
+        {
+          "do": "click",
+          "target": "#spot-3-7"
+        },
+        {
+          "do": "click",
+          "target": "#spot-4-7"
+        },
+        {
+          "do": "click",
+          "target": "#spot-5-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#spot-1-5"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2-5"
+        },
+        {
+          "do": "click",
+          "target": "#spot-3-5"
+        },
+        {
+          "do": "click",
+          "target": "#spot-4-5"
+        },
+        {
+          "do": "click",
+          "target": "#spot-5-5"
+        },
+        {
+          "do": "click",
+          "target": "#spot-6-5"
+        },
+        {
+          "do": "click",
+          "target": "#spot-7-5"
+        }
+      ],
+      "missId": "array.rows-columns-swapped"
+    }
+  ],
+  "serves": {
+    "grades": [
+      "3"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "rows first, then how many in each row",
+    "summary": "The learner sets out chairs row by row from a description such as 3 rows of 5, which shows that the first number is how many rows and the second is how many are in each row.",
+    "targets": [
+      "array.rows-columns-swapped"
+    ]
+  }
+}
