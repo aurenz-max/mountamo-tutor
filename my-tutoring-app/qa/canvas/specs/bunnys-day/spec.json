@@ -1,0 +1,175 @@
+{
+  "id": "bunnys-day",
+  "title": "Bunny's Day",
+  "request": {
+    "topic": "Stories: what somebody needs next",
+    "grade": "preschool (age 3)",
+    "objective": "Follow a little story and say what comes next."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "The friend does what each place is for, whichever place it is, so no place looks like the answer.",
+    "It climbs from a feeling that shows on the face, to a word, to mud, to the end of a day."
+  ],
+  "problems": [
+    {
+      "params": {
+        "friend": "bunny",
+        "mood": "sleepy",
+        "places": [
+          "table",
+          "bed",
+          "bath"
+        ],
+        "go": "bed"
+      },
+      "ask": "Bunny is so sleepy! Where does Bunny go?",
+      "goal": "Bunny is asleep in the bed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "bear",
+        "mood": "calm",
+        "places": [
+          "bath",
+          "bed",
+          "table"
+        ],
+        "go": "table"
+      },
+      "ask": "Bear's tummy is rumbling! Where does Bear go?",
+      "goal": "Bear is eating at the table.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "dog",
+        "mood": "calm",
+        "places": [
+          "bed",
+          "bath",
+          "table"
+        ],
+        "go": "bath",
+        "mud": true
+      },
+      "ask": "Oh no, Doggy is all muddy! Where now?",
+      "goal": "Doggy is splashing in the bath.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "cat",
+        "mood": "calm",
+        "places": [
+          "table",
+          "bed",
+          "bath"
+        ],
+        "go": "bed",
+        "night": true
+      },
+      "ask": "Kitty had dinner and a bath. What's next?",
+      "goal": "Kitty is asleep in the bed, at the end of the day.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "what happened in the story tells what comes next",
+    "summary": "Take a sleepy bunny, a hungry bear and a muddy dog where they need to go. What comes next in a story, for age 3."
+  }
+}
