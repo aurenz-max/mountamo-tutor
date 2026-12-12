@@ -1,0 +1,326 @@
+{
+  "id": "tell-the-tale",
+  "title": "Tell the Tale",
+  "request": {
+    "topic": "Stories: who, where and what in a story",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Show who was in a story, where it was and what they had."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The sentence is heard once with the ask, and the tutor can say it again.",
+    "Two facts, then three; then the sentence says who it was not, and the last one tells what first.",
+    "Each wrong attempt gets one fact wrong."
+  ],
+  "problems": [
+    {
+      "params": {
+        "want": {
+          "who": "bear",
+          "where": "beach"
+        },
+        "who": [
+          "bear",
+          "cat",
+          "dog"
+        ],
+        "where": [
+          "beach",
+          "woods",
+          "snow"
+        ]
+      },
+      "ask": "Bear went to the beach. Show it on the stage.",
+      "goal": "Bear is on the stage at the beach.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#who-bear"
+        },
+        {
+          "do": "click",
+          "target": "#where-beach"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#who-bear"
+        },
+        {
+          "do": "click",
+          "target": "#where-woods"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": {
+          "who": "bunny",
+          "where": "woods",
+          "what": "apple"
+        },
+        "who": [
+          "frog",
+          "bunny",
+          "lion"
+        ],
+        "where": [
+          "woods",
+          "farm",
+          "beach"
+        ],
+        "what": [
+          "ball",
+          "apple",
+          "hat"
+        ]
+      },
+      "ask": "Bunny found an apple in the woods. Show the story.",
+      "goal": "Bunny is in the woods with an apple.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#who-bunny"
+        },
+        {
+          "do": "click",
+          "target": "#where-woods"
+        },
+        {
+          "do": "click",
+          "target": "#what-apple"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#who-bunny"
+        },
+        {
+          "do": "click",
+          "target": "#where-woods"
+        },
+        {
+          "do": "click",
+          "target": "#what-ball"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": {
+          "who": "dog",
+          "where": "snow",
+          "what": "ball"
+        },
+        "who": [
+          "dog",
+          "bear",
+          "cat"
+        ],
+        "where": [
+          "beach",
+          "snow",
+          "farm"
+        ],
+        "what": [
+          "kite",
+          "ball",
+          "cake"
+        ]
+      },
+      "ask": "Puppy played with a ball in the snow.",
+      "goal": "Puppy is in the snow with a ball.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#who-dog"
+        },
+        {
+          "do": "click",
+          "target": "#where-snow"
+        },
+        {
+          "do": "click",
+          "target": "#what-ball"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#who-dog"
+        },
+        {
+          "do": "click",
+          "target": "#where-farm"
+        },
+        {
+          "do": "click",
+          "target": "#what-ball"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": {
+          "who": "cat",
+          "where": "farm",
+          "what": "cake"
+        },
+        "who": [
+          "lion",
+          "cat",
+          "frog"
+        ],
+        "where": [
+          "farm",
+          "woods",
+          "snow"
+        ],
+        "what": [
+          "cake",
+          "drum",
+          "book"
+        ]
+      },
+      "ask": "It was not Lion. Kitty took a cake to the farm.",
+      "goal": "Kitty is at the farm with a cake.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#who-cat"
+        },
+        {
+          "do": "click",
+          "target": "#where-farm"
+        },
+        {
+          "do": "click",
+          "target": "#what-cake"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#who-lion"
+        },
+        {
+          "do": "click",
+          "target": "#where-farm"
+        },
+        {
+          "do": "click",
+          "target": "#what-cake"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": {
+          "who": "frog",
+          "where": "beach",
+          "what": "shell"
+        },
+        "who": [
+          "bunny",
+          "frog",
+          "bear"
+        ],
+        "where": [
+          "snow",
+          "beach",
+          "woods"
+        ],
+        "what": [
+          "shell",
+          "flower",
+          "kite"
+        ]
+      },
+      "ask": "A shell! Frog found it. Frog was at the beach.",
+      "goal": "Frog is at the beach with a shell.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#what-shell"
+        },
+        {
+          "do": "click",
+          "target": "#who-frog"
+        },
+        {
+          "do": "click",
+          "target": "#where-beach"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#what-shell"
+        },
+        {
+          "do": "click",
+          "target": "#who-bunny"
+        },
+        {
+          "do": "click",
+          "target": "#where-beach"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a story has a who, a where and a what",
+    "summary": "Hear one sentence of a story and put the right friend, place and thing on a little stage. Story details, ready for kindergarten."
+  }
+}
