@@ -1,0 +1,573 @@
+{
+ "source": "backend/reports/curriculum-canonicalize-2026-10-11/backup.json, curriculum_published MATHEMATICS grade 3",
+ "subskills": [
+  {
+   "id": "OPS003-01-a",
+   "description": "Identify products as the total of equal groups by interacting with concrete visual representations."
+  },
+  {
+   "id": "OPS003-01-b",
+   "description": "Translate visual groups into multiplication equations by counting groups and items per group."
+  },
+  {
+   "id": "OPS003-01-c",
+   "description": "Connect repeated addition sentences like 4+4+4 to their multiplication equivalents 3x4."
+  },
+  {
+   "id": "OPS003-01-d",
+   "description": "Use skip-counting sequences to determine the total number of items in equal groups."
+  },
+  {
+   "id": "OPS003-01-e",
+   "description": "Construct equal groups on a workspace to represent a given target product."
+  },
+  {
+   "id": "OPS003-02-a",
+   "description": "Calculate the total number of squares in rectangular arrays by determining row and column counts."
+  },
+  {
+   "id": "OPS003-02-b",
+   "description": "Write multiplication equations to describe given rectangular arrays."
+  },
+  {
+   "id": "OPS003-02-c",
+   "description": "Decompose rectangles into smaller parts to find the area (product) using an area model."
+  },
+  {
+   "id": "OPS003-02-d",
+   "description": "Connect array structures to word problems involving groups of items."
+  },
+  {
+   "id": "OPS003-02-e",
+   "description": "Design an array that represents a given product as an area model."
+  },
+  {
+   "id": "OPS003-03-a",
+   "description": "Partition objects into equal groups to understand sharing (partitive division)."
+  },
+  {
+   "id": "OPS003-03-b",
+   "description": "Group items into equal sets to find how many groups can be formed (quotative division)."
+  },
+  {
+   "id": "OPS003-03-c",
+   "description": "Create a division equation corresponding to a specific fair-sharing story."
+  },
+  {
+   "id": "OPS003-03-d",
+   "description": "Model division using an array by covering or identifying groups of rows/columns."
+  },
+  {
+   "id": "OPS003-03-e",
+   "description": "Solve division word problems within 100 involving equal sharing contexts."
+  },
+  {
+   "id": "OPS003-04-a",
+   "description": "Construct all four related facts in a fact family for a set of three numbers."
+  },
+  {
+   "id": "OPS003-04-b",
+   "description": "Determine the unknown factor in multiplication expressions (e.g., 4 x ? = 24)."
+  },
+  {
+   "id": "OPS003-04-c",
+   "description": "Find an unknown dividend in division equations (e.g., ? / 3 = 6)."
+  },
+  {
+   "id": "OPS003-04-d",
+   "description": "Apply known multiplication facts to solve division problems efficiently."
+  },
+  {
+   "id": "OPS003-04-e",
+   "description": "Identify unknown values in various equation positions across all operations."
+  },
+  {
+   "id": "OPS003-05-a",
+   "description": "Demonstrate that the product remains unchanged regardless of factor order (commutative property)."
+  },
+  {
+   "id": "OPS003-05-b",
+   "description": "Examine how grouping three factors differently results in the same product (associative property)."
+  },
+  {
+   "id": "OPS003-05-c",
+   "description": "Decompose a factor to simplify a multiplication problem (distributive property)."
+  },
+  {
+   "id": "OPS003-05-d",
+   "description": "Represent the distributive property visually using shaded areas of a rectangular grid."
+  },
+  {
+   "id": "OPS003-05-e",
+   "description": "Apply strategic properties to simplify challenging multiplication problems."
+  },
+  {
+   "id": "OPS003-06-a",
+   "description": "Students practice the 2 times table by applying doubling strategies to reach products up to 20."
+  },
+  {
+   "id": "OPS003-06-b",
+   "description": "Students demonstrate recall of the 3 times table through repeated addition and skip-counting patterns."
+  },
+  {
+   "id": "OPS003-06-c",
+   "description": "Students master the 4 times table by connecting these products to doubling the results of the 2 times table."
+  },
+  {
+   "id": "OPS003-06-d",
+   "description": "Students recall the 5 times table efficiently by using clock-face skip-counting and recognizing patterns ending in 0 or 5."
+  },
+  {
+   "id": "OPS003-06-e",
+   "description": "Students fluently recall products within the 6 times table through systematic practice and identification of multiples."
+  },
+  {
+   "id": "OPS003-06-f",
+   "description": "Students practice the 7 times table to overcome its difficulty through consistent recall and visualization."
+  },
+  {
+   "id": "OPS003-06-g",
+   "description": "Students learn the 8 times table by connecting it to the strategy of doubling 4 times table products."
+  },
+  {
+   "id": "OPS003-06-h",
+   "description": "Students apply the finger trick and digit patterns to fluently recall the 9 times table products."
+  },
+  {
+   "id": "OPS003-06-i",
+   "description": "Students master the 10 times table by relating it to base-ten place value concepts."
+  },
+  {
+   "id": "OPS003-06-j",
+   "description": "Students derive harder multiplication facts from known simpler ones using strategies like doubling, make-ten, or near-square mental math."
+  },
+  {
+   "id": "OPS003-06-k",
+   "description": "Students complete a mixed timed fluency drill requiring rapid recall of all single-digit multiplication facts up to 100."
+  },
+  {
+   "id": "OPS003-07-a",
+   "description": "Solve multi-step word problems involving multiplication followed by addition."
+  },
+  {
+   "id": "OPS003-07-b",
+   "description": "Solve multi-step word problems involving division followed by subtraction."
+  },
+  {
+   "id": "OPS003-07-c",
+   "description": "Translate two-step word problems into algebraic equations using variables for unknowns."
+  },
+  {
+   "id": "OPS003-07-d",
+   "description": "Evaluate the reasonableness of solutions for two-step problems using estimation."
+  },
+  {
+   "id": "OPS003-07-e",
+   "description": "Solve mixed two-step problems incorporating any combination of the four operations."
+  },
+  {
+   "id": "OPS003-08-a",
+   "description": "Observe and describe patterns within the multiplication table, such as products of even numbers being even."
+  },
+  {
+   "id": "OPS003-08-b",
+   "description": "Extend number sequences by identifying and applying a consistent rule."
+  },
+  {
+   "id": "OPS003-08-c",
+   "description": "Explain why specific patterns emerge in arithmetic using properties of operations."
+  },
+  {
+   "id": "OPS003-08-d",
+   "description": "Identify skip-counting patterns visualized on a hundreds chart."
+  },
+  {
+   "id": "NF001-01-a",
+   "description": "Identify whether a given shape has been divided into equal or unequal portions by visually comparing the size of the sections."
+  },
+  {
+   "id": "NF001-01-b",
+   "description": "Partition a digital shape into a specific number of equal parts by placing divider lines."
+  },
+  {
+   "id": "NF001-01-c",
+   "description": "Count and name the number of equal parts in a given partitioned whole to describe the shape."
+  },
+  {
+   "id": "NF001-01-d",
+   "description": "Determine how the size of parts changes as a whole is divided into more equal pieces, observing that more parts result in smaller individual sections."
+  },
+  {
+   "id": "NF001-02-a",
+   "description": "Identify the unit fraction represented by a single shaded part of a whole."
+  },
+  {
+   "id": "NF001-02-b",
+   "description": "Name the unit fraction for a given shape that has been divided into a specific number of equal parts, with one part shaded."
+  },
+  {
+   "id": "NF001-02-c",
+   "description": "Build a target unit fraction by shading exactly one part out of the total partitions provided."
+  },
+  {
+   "id": "NF001-02-d",
+   "description": "Connect the denominator of a fraction to the physical number of equal parts present in the whole model."
+  },
+  {
+   "id": "NF001-02-e",
+   "description": "Compare two unit fractions visually to determine which represents a larger portion of the whole."
+  },
+  {
+   "id": "NF001-03-a",
+   "description": "Identify a fraction a/b represented by several shaded parts of an area model."
+  },
+  {
+   "id": "NF001-03-b",
+   "description": "Build a fraction a/b by shading the correct number of parts in an area model."
+  },
+  {
+   "id": "NF001-03-c",
+   "description": "Express a fraction a/b as 'a' copies of the unit fraction 1/b."
+  },
+  {
+   "id": "NF001-03-d",
+   "description": "Represent a given fraction as an area model by partitioning and shading appropriately."
+  },
+  {
+   "id": "NF001-03-e",
+   "description": "Identify fractions equal to one whole, such as 4/4 = 1, by observing fully shaded models."
+  },
+  {
+   "id": "NF001-04-a",
+   "description": "Partition the segment from 0 to 1 on a number line into 'b' equal parts."
+  },
+  {
+   "id": "NF001-04-b",
+   "description": "Place a unit fraction 1/b on a number line by identifying the tick mark one interval away from zero."
+  },
+  {
+   "id": "NF001-04-c",
+   "description": "Place a non-unit fraction a/b on a number line by counting the correct number of intervals."
+  },
+  {
+   "id": "NF001-04-d",
+   "description": "Identify the fraction at a given point on a number line by counting the total parts and the position of the marker."
+  },
+  {
+   "id": "NF001-04-e",
+   "description": "Place fractions greater than 1 on a number line that extends beyond the 0-1 segment."
+  },
+  {
+   "id": "NF001-05-a",
+   "description": "Recognize two fractions as equivalent by visually comparing their shaded areas."
+  },
+  {
+   "id": "NF001-05-b",
+   "description": "Recognize equivalent fractions on a number line by checking if the points align at the same location."
+  },
+  {
+   "id": "NF001-05-c",
+   "description": "Generate an equivalent fraction by splitting existing parts into smaller equal pieces."
+  },
+  {
+   "id": "NF001-05-d",
+   "description": "Express whole numbers as fractions, such as 3 = 3/1, using visual representations."
+  },
+  {
+   "id": "NF001-05-e",
+   "description": "Identify equivalent fractions specifically for halves, thirds, and fourths."
+  },
+  {
+   "id": "NF001-06-a",
+   "description": "Compare two fractions with the same denominator by looking at which one has a larger numerator."
+  },
+  {
+   "id": "NF001-06-b",
+   "description": "Compare two fractions with the same numerator by observing which one has a larger denominator, indicating smaller parts."
+  },
+  {
+   "id": "NF001-06-c",
+   "description": "Justify a comparison between two fractions using <, =, or > with a visual model."
+  },
+  {
+   "id": "NF001-06-d",
+   "description": "Order three fractions that share either a numerator or a denominator."
+  },
+  {
+   "id": "GEOM003-01-a",
+   "description": "Students count the number of sides on various polygons and classify them as quadrilaterals if they have exactly four sides."
+  },
+  {
+   "id": "GEOM003-01-b",
+   "description": "Identify rectangles by checking for four right angles and opposite equal sides."
+  },
+  {
+   "id": "GEOM003-01-c",
+   "description": "Distinguish rhombuses from other quadrilaterals by identifying shapes with four sides of equal length."
+  },
+  {
+   "id": "GEOM003-01-d",
+   "description": "Evaluate shapes to determine if they possess both the four-right-angle attribute of a rectangle and the four-equal-side attribute of a rhombus, thereby classifying them as squares."
+  },
+  {
+   "id": "GEOM003-01-e",
+   "description": "Sort a variety of mixed quadrilaterals into bins labeled by their names based on their attributes."
+  },
+  {
+   "id": "GEOM003-02-a",
+   "description": "Compare two shape categories to determine which geometric attributes, such as number of sides or presence of parallel lines, they share."
+  },
+  {
+   "id": "GEOM003-02-b",
+   "description": "Select which features of a shape are defining attributes versus non-defining, such as color or size."
+  },
+  {
+   "id": "GEOM003-02-c",
+   "description": "Provide a logical justification for why a square is a special type of rectangle by verifying it meets the definition of having four right angles."
+  },
+  {
+   "id": "GEOM003-02-d",
+   "description": "Construct a shape on a grid that satisfies a set of given attributes, such as 'four right angles' or 'parallel sides'."
+  },
+  {
+   "id": "GEOM003-03-a",
+   "description": "Divide rectangles into equal sections using vertical, horizontal, or diagonal lines to show equal area."
+  },
+  {
+   "id": "GEOM003-03-b",
+   "description": "Partition a variety of shapes including squares and circles into a specific number of equal-area parts."
+  },
+  {
+   "id": "GEOM003-03-c",
+   "description": "Check if shapes are divided into equal-area parts by comparing the count of unit squares within each segment."
+  },
+  {
+   "id": "GEOM003-03-d",
+   "description": "Partition the same shape into equal parts using two different methods, such as splitting a rectangle vertically versus diagonally."
+  },
+  {
+   "id": "GEOM003-03-e",
+   "description": "Identify that equal-area partitions do not always need to be congruent in shape, focusing on total area coverage."
+  },
+  {
+   "id": "GEOM003-04-a",
+   "description": "Name each part of a partitioned shape using unit fraction terminology, such as 'one-half' or 'one-fourth'."
+  },
+  {
+   "id": "GEOM003-04-b",
+   "description": "Label a single partitioned area as 1/b of the whole, where b is the total number of parts."
+  },
+  {
+   "id": "GEOM003-04-c",
+   "description": "Connect visual models of partitioned shapes directly to corresponding mathematical fraction models on a number line or area grid."
+  },
+  {
+   "id": "GEOM003-04-d",
+   "description": "Identify the unit fraction represented by shapes partitioned into 2, 3, 4, 6, or 8 segments."
+  },
+  {
+   "id": "NBT003-01-a",
+   "description": "Students locate two-digit numbers on a number line to determine which multiple of ten they are closest to."
+  },
+  {
+   "id": "NBT003-01-b",
+   "description": "Students round three-digit numbers to the nearest ten by analyzing the digit in the ones place."
+  },
+  {
+   "id": "NBT003-01-c",
+   "description": "Students determine which hundred a three-digit number is closest to by observing the tens place."
+  },
+  {
+   "id": "NBT003-01-d",
+   "description": "Students identify the midpoint between two benchmarks and decide whether to round up or down."
+  },
+  {
+   "id": "NBT003-01-e",
+   "description": "Students round numbers to estimate the sum or difference of a problem before solving it."
+  },
+  {
+   "id": "NBT003-02-a",
+   "description": "Students identify the specific value represented by each digit in a three-digit number."
+  },
+  {
+   "id": "NBT003-02-b",
+   "description": "Students build three-digit numbers by manipulating base-ten blocks."
+  },
+  {
+   "id": "NBT003-02-c",
+   "description": "Students break down a three-digit number into its expanded form."
+  },
+  {
+   "id": "NBT003-02-d",
+   "description": "Students compare two three-digit numbers using symbols to indicate greater than, less than, or equal to."
+  },
+  {
+   "id": "NBT003-03-a",
+   "description": "Students perform addition of three-digit numbers that do not require regrouping."
+  },
+  {
+   "id": "NBT003-03-b",
+   "description": "Students add numbers that require regrouping (carrying) specifically in the ones place."
+  },
+  {
+   "id": "NBT003-03-c",
+   "description": "Students add numbers that require regrouping (carrying) specifically in the tens place."
+  },
+  {
+   "id": "NBT003-03-d",
+   "description": "Students add three-digit numbers requiring regrouping in both the ones and tens places."
+  },
+  {
+   "id": "NBT003-03-e",
+   "description": "Students solve real-world word problems requiring the addition of two three-digit numbers."
+  },
+  {
+   "id": "NBT003-04-a",
+   "description": "Students solve subtraction problems within 1000 that do not require regrouping."
+  },
+  {
+   "id": "NBT003-04-b",
+   "description": "Students subtract by regrouping from the tens place."
+  },
+  {
+   "id": "NBT003-04-c",
+   "description": "Students subtract by regrouping from the hundreds place."
+  },
+  {
+   "id": "NBT003-04-d",
+   "description": "Students subtract across a zero, requiring decomposition of the hundreds column."
+  },
+  {
+   "id": "NBT003-04-e",
+   "description": "Students solve real-world word problems requiring the subtraction of three-digit numbers."
+  },
+  {
+   "id": "NBT003-05-a",
+   "description": "Students multiply one-digit numbers by 10 using place value logic."
+  },
+  {
+   "id": "NBT003-05-b",
+   "description": "Students multiply one-digit numbers by multiples of ten up to 90."
+  },
+  {
+   "id": "NBT003-05-c",
+   "description": "Students use visual area models to represent multiplication of one-digit numbers by multiples of ten."
+  },
+  {
+   "id": "NBT003-05-d",
+   "description": "Students use skip counting to find the product of one-digit numbers and multiples of ten."
+  },
+  {
+   "id": "NBT003-05-e",
+   "description": "Students solve word problems involving the multiplication of a one-digit number by a multiple of ten."
+  },
+  {
+   "id": "MEAS003-01-a",
+   "description": "Identify the time on an analog clock face by counting by fives for the minute hand."
+  },
+  {
+   "id": "MEAS003-01-b",
+   "description": "Observe the exact position of the minute hand to determine the time to the nearest minute."
+  },
+  {
+   "id": "MEAS003-01-c",
+   "description": "Manipulate the clock hands to match a given digital time displayed on screen."
+  },
+  {
+   "id": "MEAS003-01-d",
+   "description": "Input the correct digital time after observing the position of hands on a static analog clock image."
+  },
+  {
+   "id": "MEAS003-02-a",
+   "description": "Calculate the difference between two time points that occur within the same hour."
+  },
+  {
+   "id": "MEAS003-02-b",
+   "description": "Determine the future time by adding a specific duration to a given start time."
+  },
+  {
+   "id": "MEAS003-02-c",
+   "description": "Work backwards from an end time to find when an event began given its duration."
+  },
+  {
+   "id": "MEAS003-02-d",
+   "description": "Map word problem steps onto a number line to find unknown time intervals."
+  },
+  {
+   "id": "MEAS003-03-a",
+   "description": "Select the appropriate unit (liters, grams, kilograms) for measuring various common items."
+  },
+  {
+   "id": "MEAS003-03-b",
+   "description": "Interpret readings from a virtual scale or graduated cylinder to determine volume or mass."
+  },
+  {
+   "id": "MEAS003-03-c",
+   "description": "Compare quantities of mass or volume using visual comparison tools or inequality symbols."
+  },
+  {
+   "id": "MEAS003-03-d",
+   "description": "Apply arithmetic to solve one-step word problems involving capacity or weight."
+  },
+  {
+   "id": "MEAS003-04-a",
+   "description": "Analyze a picture graph where symbols represent more than one unit to determine total counts."
+  },
+  {
+   "id": "MEAS003-04-b",
+   "description": "Interpret data from a bar graph where the vertical axis uses intervals greater than one."
+  },
+  {
+   "id": "MEAS003-04-c",
+   "description": "Solve comparison questions about categorical data represented in a scaled graph."
+  },
+  {
+   "id": "MEAS003-04-d",
+   "description": "Construct a scaled bar graph based on a provided frequency table of data."
+  },
+  {
+   "id": "MEAS003-05-a",
+   "description": "Examine the dots on a line plot to report the frequency of specific data points."
+  },
+  {
+   "id": "MEAS003-05-b",
+   "description": "Translate a raw list of measurements into a structured line plot."
+  },
+  {
+   "id": "MEAS003-05-c",
+   "description": "Accurately plot measurement data that includes fractional values like halves and fourths."
+  },
+  {
+   "id": "MEAS003-06-a",
+   "description": "Determine the area of a shape by counting the number of unit squares it covers."
+  },
+  {
+   "id": "MEAS003-06-b",
+   "description": "Calculate the area of rectangular shapes by applying the multiplication of side lengths."
+  },
+  {
+   "id": "MEAS003-06-c",
+   "description": "Use an area model to demonstrate how area relates to the distributive property of multiplication."
+  },
+  {
+   "id": "MEAS003-06-d",
+   "description": "Find the total area of complex rectilinear figures by breaking them into smaller, non-overlapping rectangles."
+  },
+  {
+   "id": "MEAS003-07-a",
+   "description": "Calculate the total distance around a polygon by summing the lengths of all sides."
+  },
+  {
+   "id": "MEAS003-07-b",
+   "description": "Determine an unknown side length of a shape when the perimeter is known."
+  },
+  {
+   "id": "MEAS003-07-c",
+   "description": "Distinguish whether a word problem requires calculating total space inside (area) or total distance around (perimeter)."
+  },
+  {
+   "id": "MEAS003-07-d",
+   "description": "Compare and construct different rectangular shapes that share the same area but have different perimeters."
+  }
+ ]
+}
