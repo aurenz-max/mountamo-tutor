@@ -1,0 +1,245 @@
+{
+  "id": "leave-some",
+  "title": "Leave Some for Bear",
+  "request": {
+    "topic": "Number: take away until a set is left",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Take some away from a set of up to five and stop when the right number is left."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "Food in the bowl can come back, so a child who gave too many can put it right.",
+    "The ask names how many stay, not how many go. The usual mix-up is to give that many away, and that is the wrong attempt.",
+    "The last problem gives no number: the two shares have to be the same."
+  ],
+  "problems": [
+    {
+      "params": {
+        "n": 4,
+        "leave": 3,
+        "food": "apple"
+      },
+      "ask": "Goat is hungry! Give some, but leave three for Bear.",
+      "goal": "Three apples are still on the blanket.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#bowl"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#food-1",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#food-2",
+          "to": "#bowl"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 5,
+        "leave": 2,
+        "food": "carrot"
+      },
+      "ask": "Feed Goat, and leave two carrots for Bear.",
+      "goal": "Two carrots are still on the blanket.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#food-1",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#food-2",
+          "to": "#bowl"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#food-1",
+          "to": "#bowl"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 5,
+        "leave": 1,
+        "food": "cookie"
+      },
+      "ask": "Bear wants just one cookie. Goat gets the rest.",
+      "goal": "One cookie is still on the blanket.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#food-1",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#food-2",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#food-3",
+          "to": "#bowl"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#bowl"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 5,
+        "leave": 4,
+        "food": "banana"
+      },
+      "ask": "Leave four for Bear. What can Goat have?",
+      "goal": "Four bananas are still on the blanket.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#bowl"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#food-1",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#food-2",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#food-3",
+          "to": "#bowl"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 4,
+        "leave": 2,
+        "food": "banana"
+      },
+      "ask": "Now give Goat the same as Bear.",
+      "goal": "Two bananas are in the bowl and two are on the blanket.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#food-1",
+          "to": "#bowl"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#food-0",
+          "to": "#bowl"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "taking away leaves a smaller set",
+    "summary": "Give food from a blanket of up to five to a goat and stop when three, two, one or four are left. Taking away, ready for kindergarten."
+  }
+}

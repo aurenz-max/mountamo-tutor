@@ -1,0 +1,280 @@
+{
+  "id": "butterfly-wings",
+  "title": "Butterfly Wings",
+  "request": {
+    "topic": "Colour, music and making: two sides that match",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Paint one wing of a butterfly so it matches the other like a folded picture."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "Every spot takes every colour, and a new drop paints over the old one. Nothing shows whether it matches.",
+    "The wrong attempt slides the wing across in place of folding it, so near and far are swapped.",
+    "The last problem paints the left wing, so the side is not a habit."
+  ],
+  "problems": [
+    {
+      "params": {
+        "spots": [
+          "red",
+          "blue",
+          null,
+          null
+        ],
+        "paint": [
+          "blue",
+          "red"
+        ],
+        "blank": "right"
+      },
+      "ask": "Paint this wing so both sides match.",
+      "goal": "Red is near the body and blue is far from it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#paint-red",
+          "to": "#spot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-blue",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#paint-blue",
+          "to": "#spot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-red",
+          "to": "#spot-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "spots": [
+          "yellow",
+          "green",
+          "red",
+          null
+        ],
+        "paint": [
+          "green",
+          "red",
+          "yellow"
+        ],
+        "blank": "right"
+      },
+      "ask": "Look from the middle out. Make the wings match.",
+      "goal": "Yellow near and green far at the top, red at the bottom.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#paint-yellow",
+          "to": "#spot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-green",
+          "to": "#spot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-red",
+          "to": "#spot-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#paint-green",
+          "to": "#spot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-yellow",
+          "to": "#spot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-red",
+          "to": "#spot-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "spots": [
+          "blue",
+          "red",
+          "red",
+          "yellow"
+        ],
+        "paint": [
+          "red",
+          "yellow",
+          "blue"
+        ],
+        "blank": "right"
+      },
+      "ask": "More spots! One colour comes two times.",
+      "goal": "Blue and red at the top, red and yellow at the bottom, the near ones near.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#paint-blue",
+          "to": "#spot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-red",
+          "to": "#spot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-red",
+          "to": "#spot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-yellow",
+          "to": "#spot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#paint-red",
+          "to": "#spot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-blue",
+          "to": "#spot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-yellow",
+          "to": "#spot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-red",
+          "to": "#spot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "spots": [
+          "purple",
+          "yellow",
+          "green",
+          "purple"
+        ],
+        "paint": [
+          "yellow",
+          "purple",
+          "green",
+          "red"
+        ],
+        "blank": "left"
+      },
+      "ask": "Now the other wing needs paint. Make it match.",
+      "goal": "Purple near and yellow far at the top, green near and purple far at the bottom.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#paint-purple",
+          "to": "#spot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-yellow",
+          "to": "#spot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-green",
+          "to": "#spot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-purple",
+          "to": "#spot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#paint-yellow",
+          "to": "#spot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-purple",
+          "to": "#spot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-green",
+          "to": "#spot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#paint-purple",
+          "to": "#spot-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "two sides match like a folded picture",
+    "summary": "Paint the spots on one butterfly wing so it matches the other side, near the body and far from it. Matching halves and colours, ready for kindergarten."
+  }
+}

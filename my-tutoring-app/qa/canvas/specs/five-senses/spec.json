@@ -1,0 +1,186 @@
+{
+  "id": "five-senses",
+  "title": "Five Senses",
+  "request": {
+    "topic": "The world: the part of the body that tells us about a thing",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Pick the part of the body that sees, hears, smells, tastes or feels."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A ring marks a picked part, the same for every part. Another tap takes it off.",
+    "The ask says what we do (hear, smell), never the part.",
+    "The last problem needs two parts for one thing.",
+    "Cloud gate (12-12): the nose was 72x64 in the picture, 63px on the stage, under the preschool bar of 64. It is now 80x70, still clear of the eyes and the mouth."
+  ],
+  "problems": [
+    {
+      "params": {
+        "thing": "🔔",
+        "want": [
+          "ears"
+        ]
+      },
+      "ask": "Ding dong! What do we hear a bell with?",
+      "goal": "The ears have a ring.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#part-ear-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#part-eyes"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "🌈",
+        "want": [
+          "eyes"
+        ]
+      },
+      "ask": "A rainbow! What do we see it with?",
+      "goal": "The eyes have a ring.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#part-eyes"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#part-hand-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "🌷",
+        "want": [
+          "nose"
+        ]
+      },
+      "ask": "Mmm, what do we smell a flower with?",
+      "goal": "The nose has a ring.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#part-nose"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#part-mouth"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "🐱",
+        "want": [
+          "hands"
+        ]
+      },
+      "ask": "Kitty is so soft! What do we pet Kitty with?",
+      "goal": "The hands have a ring.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#part-hand-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#part-eyes"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "🍿",
+        "want": [
+          "nose",
+          "mouth"
+        ]
+      },
+      "ask": "Popcorn! Find the part that smells it and the part that tastes it.",
+      "goal": "The nose and the mouth have rings.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#part-nose"
+        },
+        {
+          "do": "click",
+          "target": "#part-mouth"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#part-mouth"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "each sense has its own part of the body",
+    "summary": "Pick the ears for a bell, the eyes for a rainbow, the nose for a flower, the hands for a soft cat, then two parts for popcorn. The five senses, ready for kindergarten."
+  }
+}
