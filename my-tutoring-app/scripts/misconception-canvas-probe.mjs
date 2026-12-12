@@ -1,7 +1,8 @@
 // A child who holds a named misconception: is the canvas built for it offered at lesson launch, shown to the
 // manifest as built for that idea, served with its tagged problems, and read by code on a Check?
 // One flash-lite call (the canvas matcher). No account, no store write.
-// Run from my-tutoring-app: node scripts/misconception-canvas-probe.mjs [misconceptionId] [subskillId] [grade] ["objective text"]
+// Run from my-tutoring-app: node scripts/misconception-canvas-probe.mjs [misconceptionId] [subskillId] [grade] ["objective text"] [studentId]
+// A pilot-tier canvas is offered only to a pilot student (default 1004), so pass that id to see one.
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -21,13 +22,13 @@ const { libraryLesson } = await runner.import(`${L}/service/core/agent-canvas/ag
 const { namedEvidence } = await runner.import(`${L}/primitives/visual-primitives/core/agent-canvas/namedMisconception.ts`);
 
 const [id = 'place.digit-face-value', subskillId = 'NBT003-02-a', grade = '3',
-  text = 'Identify the value represented by each digit in a three-digit number'] = process.argv.slice(2);
+  text = 'Identify the value represented by each digit in a three-digit number', studentId] = process.argv.slice(2);
 const objectives = [{ id: 'obj1', text, grade, subskillId }];
 let failed = 0;
 const say = (ok, line) => { if (!ok) failed++; console.log(`${ok ? 'PASS' : 'FAIL'} ${line}`); };
 
 for (const [label, held] of [['holds the idea', [id]], ['does not hold it', []]]) {
-  const { canvases } = await practiceCandidates({ topic: text, gradeLevel: 'elementary', objectives, misconceptionIds: held });
+  const { canvases } = await practiceCandidates({ topic: text, gradeLevel: 'elementary', objectives, misconceptionIds: held, studentId });
   const targeted = canvases.filter(c => c.targets?.includes(id));
   console.log(`\n== child ${label}: offered ${canvases.map(c => c.entry.id + (c.targets ? ` [built for ${c.targets}]` : '')).join(', ') || 'none'}`);
   if (!held.length) { say(!canvases.some(c => c.targets), 'no canvas is marked as built for this child'); continue; }
