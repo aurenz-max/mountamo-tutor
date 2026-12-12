@@ -1,0 +1,517 @@
+{
+ "source": "backend/reports/curriculum-canonicalize-2026-10-11/backup.json, curriculum_published MATHEMATICS grade 4",
+ "subskills": [
+  {
+   "id": "OPS004-01-a",
+   "description": "Translate verbal statements of comparison into multiplication equations, such as representing '35 is 5 times as many as 7' as '35 = 5 x 7'."
+  },
+  {
+   "id": "OPS004-01-b",
+   "description": "Model situations where one value is 'n times as many' as another using tape diagrams and algebraic variables."
+  },
+  {
+   "id": "OPS004-01-c",
+   "description": "Determine the unknown product or unknown factor in multiplicative comparison word problems."
+  },
+  {
+   "id": "OPS004-01-d",
+   "description": "Distinguish between 'times as many' situations requiring multiplication and 'more than' situations requiring addition."
+  },
+  {
+   "id": "OPS004-02-a",
+   "description": "Solve two-step word problems involving only addition and subtraction of whole numbers."
+  },
+  {
+   "id": "OPS004-02-b",
+   "description": "Solve two-step word problems requiring multiplication and division."
+  },
+  {
+   "id": "OPS004-02-c",
+   "description": "Solve two-step word problems that mix addition, subtraction, multiplication, or division."
+  },
+  {
+   "id": "OPS004-02-d",
+   "description": "Interpret remainders in division problems to decide whether to round up, drop, or share the remainder."
+  },
+  {
+   "id": "OPS004-02-e",
+   "description": "Assess the reasonableness of answers for multi-step problems using estimation and rounding."
+  },
+  {
+   "id": "OPS004-02-f",
+   "description": "Represent multi-step word problems with equations containing letters for unknown values."
+  },
+  {
+   "id": "OPS004-03-a",
+   "description": "Find all factor pairs for whole numbers through 100."
+  },
+  {
+   "id": "OPS004-03-b",
+   "description": "Model factor pairs using rectangular area arrays."
+  },
+  {
+   "id": "OPS004-03-c",
+   "description": "Determine if a single-digit number is a factor of a larger whole number using division or multiplication rules."
+  },
+  {
+   "id": "OPS004-03-d",
+   "description": "List the full set of factors for a given number in ascending order."
+  },
+  {
+   "id": "OPS004-04-a",
+   "description": "Generate a sequence of the first ten multiples for a given single-digit number."
+  },
+  {
+   "id": "OPS004-04-b",
+   "description": "Determine if a given number is a multiple of a specific single-digit number."
+  },
+  {
+   "id": "OPS004-04-c",
+   "description": "Identify common multiples shared by two different single-digit numbers."
+  },
+  {
+   "id": "OPS004-05-a",
+   "description": "Identify prime numbers by confirming they have exactly two factors (1 and themselves)."
+  },
+  {
+   "id": "OPS004-05-b",
+   "description": "Identify composite numbers as those that have more than two factor pairs."
+  },
+  {
+   "id": "OPS004-05-c",
+   "description": "Classify numbers as prime or composite by listing all their factors."
+  },
+  {
+   "id": "OPS004-06-a",
+   "description": "Generate a list of numbers following a given addition or multiplication rule."
+  },
+  {
+   "id": "OPS004-06-b",
+   "description": "Analyze features of a pattern that aren't explicitly in the rule, such as identifying if terms are always even or odd."
+  },
+  {
+   "id": "OPS004-06-c",
+   "description": "Extend growing number patterns to provide the next three terms."
+  },
+  {
+   "id": "OPS004-06-d",
+   "description": "Extend shrinking number patterns by identifying the subtraction or division rule."
+  },
+  {
+   "id": "OPS004-06-e",
+   "description": "Identify and continue repeating or growing shape patterns."
+  },
+  {
+   "id": "OPS004-06-f",
+   "description": "Determine the hidden rule that transforms an input number into an output number."
+  },
+  {
+   "id": "NBT004-01-a",
+   "description": "Recognize that a digit in one place represents ten times what the same digit represents in the place to its right using a visual chart."
+  },
+  {
+   "id": "NBT004-01-b",
+   "description": "Identify the specific place and numeric value of digits in numbers up to one million."
+  },
+  {
+   "id": "NBT004-01-c",
+   "description": "Decompose multi-digit numbers into their expanded form to show total value."
+  },
+  {
+   "id": "NBT004-01-d",
+   "description": "Manipulate virtual blocks to model the regrouping of 10 tens into 1 hundred or 10 hundreds into 1 thousand."
+  },
+  {
+   "id": "NBT004-02-a",
+   "description": "Input and read multi-digit numbers in standard form."
+  },
+  {
+   "id": "NBT004-02-b",
+   "description": "Convert numerical digits into their word name representations."
+  },
+  {
+   "id": "NBT004-02-c",
+   "description": "Switch between standard, expanded, and word forms for a single number."
+  },
+  {
+   "id": "NBT004-02-d",
+   "description": "Construct specific multi-digit numbers using virtual place-value units."
+  },
+  {
+   "id": "NBT004-03-a",
+   "description": "Evaluate and compare two multi-digit numbers using comparison symbols."
+  },
+  {
+   "id": "NBT004-03-b",
+   "description": "Arrange a set of five numbers from least to greatest or greatest to least."
+  },
+  {
+   "id": "NBT004-03-c",
+   "description": "Identify and plot numbers on an empty or marked number line."
+  },
+  {
+   "id": "NBT004-04-a",
+   "description": "Use a number line to round numbers to the nearest ten and hundred."
+  },
+  {
+   "id": "NBT004-04-b",
+   "description": "Round large numbers to any specified place up to the hundred-thousands."
+  },
+  {
+   "id": "NBT004-04-c",
+   "description": "Apply rounding techniques to estimate sums and differences of multi-digit numbers."
+  },
+  {
+   "id": "NBT004-04-d",
+   "description": "Judge the reasonableness of computed results using estimation and rounding checks."
+  },
+  {
+   "id": "NBT004-05-a",
+   "description": "Perform multi-digit addition using the standard algorithm, specifically handling multiple regrouping steps."
+  },
+  {
+   "id": "NBT004-05-b",
+   "description": "Perform multi-digit subtraction using the standard algorithm with regrouping."
+  },
+  {
+   "id": "NBT004-05-c",
+   "description": "Execute subtractions involving zeros, such as 10,000 minus 4,567."
+  },
+  {
+   "id": "NBT004-05-d",
+   "description": "Add three or more multi-digit addends using column alignment."
+  },
+  {
+   "id": "NBT004-05-e",
+   "description": "Solve addition and subtraction word problems by translating text to mathematical operations."
+  },
+  {
+   "id": "NBT004-06-a",
+   "description": "Multiply two-digit numbers by one-digit numbers using visual models."
+  },
+  {
+   "id": "NBT004-06-b",
+   "description": "Multiply three-digit numbers by one-digit numbers via expanded forms."
+  },
+  {
+   "id": "NBT004-06-c",
+   "description": "Multiply four-digit numbers by one-digit numbers using standard or expanded logic."
+  },
+  {
+   "id": "NBT004-06-d",
+   "description": "Multiply two-digit by two-digit numbers using an area model grid."
+  },
+  {
+   "id": "NBT004-06-e",
+   "description": "Use partial products and distributive properties for complex multiplication."
+  },
+  {
+   "id": "NBT004-06-f",
+   "description": "Estimate products and evaluate if calculations are reasonable."
+  },
+  {
+   "id": "NBT004-07-a",
+   "description": "Divide 2-3 digit numbers by 1-digit divisors using tape diagrams to visualize partitioning."
+  },
+  {
+   "id": "NBT004-07-b",
+   "description": "Divide 4-digit numbers by 1-digit divisors using area models."
+  },
+  {
+   "id": "NBT004-07-c",
+   "description": "Find quotients and determine the practical interpretation of remainders."
+  },
+  {
+   "id": "NBT004-07-d",
+   "description": "Estimate quotients by identifying compatible numbers to simplify the division process."
+  },
+  {
+   "id": "NF002-01-a",
+   "description": "Students use area and length models to explore and visually confirm that two different fractions represent the same portion of a whole."
+  },
+  {
+   "id": "NF002-01-b",
+   "description": "Learners generate equivalent fractions by multiplying both the numerator and denominator by the same non-zero whole number."
+  },
+  {
+   "id": "NF002-01-c",
+   "description": "Students simplify fractions by dividing both the numerator and denominator by a common factor to reach an equivalent form."
+  },
+  {
+   "id": "NF002-01-d",
+   "description": "Students explain why (n x a) / (n x b) equals a / b by examining the partitioning of area models."
+  },
+  {
+   "id": "NF002-01-e",
+   "description": "Students identify missing numerators or denominators in equations to complete equivalent fraction sets."
+  },
+  {
+   "id": "NF002-02-a",
+   "description": "Students compare two fractions with the same denominator by identifying which numerator represents a larger part of the whole."
+  },
+  {
+   "id": "NF002-02-b",
+   "description": "Students compare two fractions with the same numerator by reasoning that larger denominators result in smaller unit fractions."
+  },
+  {
+   "id": "NF002-02-c",
+   "description": "Students compare fractions to the benchmark of one-half to determine which is greater."
+  },
+  {
+   "id": "NF002-02-d",
+   "description": "Students compare fractions by finding common denominators and rewriting them for easier comparison."
+  },
+  {
+   "id": "NF002-02-e",
+   "description": "Students record comparisons using inequality symbols (> , < , =) and provide a visual model to justify the answer."
+  },
+  {
+   "id": "NF002-03-a",
+   "description": "Students understand a/b as the sum of a copies of 1/b (e.g., 3/4 is 1/4 + 1/4 + 1/4)."
+  },
+  {
+   "id": "NF002-03-b",
+   "description": "Students decompose fractions into multiple sums of fractions with the same denominator in different ways."
+  },
+  {
+   "id": "NF002-03-c",
+   "description": "Students add two or more fractions that share the same denominator by combining their numerators."
+  },
+  {
+   "id": "NF002-03-d",
+   "description": "Students subtract fractions with like denominators by calculating the difference between numerators."
+  },
+  {
+   "id": "NF002-03-e",
+   "description": "Students add and subtract mixed numbers with like denominators by separating whole numbers and fractional parts."
+  },
+  {
+   "id": "NF002-03-f",
+   "description": "Students translate word problems into fraction expressions to add or subtract quantities with like denominators."
+  },
+  {
+   "id": "NF002-04-a",
+   "description": "Students understand a/b as a multiple of the unit fraction 1/b by visualizing a times 1/b."
+  },
+  {
+   "id": "NF002-04-b",
+   "description": "Students express a multiple of a fraction as a multiple of the unit fraction (e.g., 3 x 2/5 = 6 x 1/5)."
+  },
+  {
+   "id": "NF002-04-c",
+   "description": "Students multiply a fraction by a whole number and interpret the result."
+  },
+  {
+   "id": "NF002-04-d",
+   "description": "Students solve word problems by multiplying a fraction by a whole number."
+  },
+  {
+   "id": "NF002-05-a",
+   "description": "Students convert fractions with a denominator of 10 to equivalent fractions with a denominator of 100."
+  },
+  {
+   "id": "NF002-05-b",
+   "description": "Students add two fractions with denominators of 10 and 100 by converting them to a common denominator of 100."
+  },
+  {
+   "id": "NF002-05-c",
+   "description": "Students write fractions with a denominator of 10 as decimals in the tenths place."
+  },
+  {
+   "id": "NF002-05-d",
+   "description": "Students write fractions with a denominator of 100 as decimals in the hundredths place."
+  },
+  {
+   "id": "NF002-05-e",
+   "description": "Students plot decimals to tenths and hundredths on a number line."
+  },
+  {
+   "id": "NF002-05-f",
+   "description": "Students use grids or bar models to link a fraction to its decimal equivalent."
+  },
+  {
+   "id": "NF002-06-a",
+   "description": "Students compare two decimals to hundredths using visual representations like bars or grids."
+  },
+  {
+   "id": "NF002-06-b",
+   "description": "Students compare decimals by reasoning about the place value of digits in the tenths and hundredths columns."
+  },
+  {
+   "id": "NF002-06-c",
+   "description": "Students record comparisons of decimals using inequality symbols or equalities."
+  },
+  {
+   "id": "NF002-06-d",
+   "description": "Students order a series of decimals from least to greatest using number lines."
+  },
+  {
+   "id": "MEAS004-01-a",
+   "description": "Identify the relative size relationship between metric units of length, mass, and capacity by comparing common objects."
+  },
+  {
+   "id": "MEAS004-01-b",
+   "description": "Compare the relative magnitudes of customary measurement units for length, weight, and volume using visual intuition."
+  },
+  {
+   "id": "MEAS004-01-c",
+   "description": "Evaluate the relative duration of time intervals by comparing seconds, minutes, hours, and days."
+  },
+  {
+   "id": "MEAS004-02-a",
+   "description": "Convert larger metric measurements into smaller units by applying multiplication based on unit scales."
+  },
+  {
+   "id": "MEAS004-02-b",
+   "description": "Transform larger customary units into smaller units for length, weight, and volume using given conversion factors."
+  },
+  {
+   "id": "MEAS004-02-c",
+   "description": "Document and complete two-column conversion tables to show equivalent measurements across different unit systems."
+  },
+  {
+   "id": "MEAS004-02-d",
+   "description": "Convert complex time durations by calculating total minutes from hours and minutes."
+  },
+  {
+   "id": "MEAS004-03-a",
+   "description": "Solve multi-step word problems involving distance and elapsed time using bar models to organize information."
+  },
+  {
+   "id": "MEAS004-03-b",
+   "description": "Analyze liquid volume and mass word problems using tape diagrams to visualize the proportional parts."
+  },
+  {
+   "id": "MEAS004-03-c",
+   "description": "Solve real-world money word problems by creating bar models that represent individual transactions and totals."
+  },
+  {
+   "id": "MEAS004-04-a",
+   "description": "Calculate the area of rectangles using the standard formula (length × width) within a grid-based environment."
+  },
+  {
+   "id": "MEAS004-04-b",
+   "description": "Compute the perimeter of rectangles using the formula (2 × (length + width)) to measure the boundary."
+  },
+  {
+   "id": "MEAS004-04-c",
+   "description": "Determine an unknown side length of a rectangle when given the total area or perimeter using algebraic reasoning."
+  },
+  {
+   "id": "MEAS004-04-d",
+   "description": "Apply knowledge of area and perimeter formulas to solve complex, multi-step real-world geometric problems."
+  },
+  {
+   "id": "MEAS004-05-a",
+   "description": "Construct a line plot to represent datasets involving fractional measurements like 1/2, 1/4, and 1/8."
+  },
+  {
+   "id": "MEAS004-05-b",
+   "description": "Analyze and interpret existing line plots displaying fractional measurements to extract specific data insights."
+  },
+  {
+   "id": "MEAS004-05-c",
+   "description": "Solve addition and subtraction arithmetic problems using values derived from fractional data line plots."
+  },
+  {
+   "id": "MEAS004-06-a",
+   "description": "Visualize an angle as a fraction of a circle's rotation, identifying the relationship between degrees and a full rotation."
+  },
+  {
+   "id": "MEAS004-06-b",
+   "description": "Recognize that a 1-degree angle represents 1/360 of a circle and understand that angle measures are additive."
+  },
+  {
+   "id": "MEAS004-06-c",
+   "description": "Measure various angles with precision using a virtual protractor to find their whole-number degree values."
+  },
+  {
+   "id": "MEAS004-06-d",
+   "description": "Construct specific angles by drawing rays from a vertex to match a requested degree measure using a protractor."
+  },
+  {
+   "id": "MEAS004-06-e",
+   "description": "Identify and classify angles as acute, right, obtuse, or straight based on their measured values in degrees."
+  },
+  {
+   "id": "MEAS004-07-a",
+   "description": "Break down large composite angles into smaller, non-overlapping parts to understand their internal composition."
+  },
+  {
+   "id": "MEAS004-07-b",
+   "description": "Verify that the total measure of an angle is equivalent to the sum of its decomposed segments."
+  },
+  {
+   "id": "MEAS004-07-c",
+   "description": "Calculate missing angle measures within diagrams by performing addition or subtraction based on known segments."
+  },
+  {
+   "id": "MEAS004-07-d",
+   "description": "Formulate and solve addition and subtraction equations to identify unknown angle measures in complex figures."
+  },
+  {
+   "id": "GEOM004-01-a",
+   "description": "Identify and draw geometric elements including points, lines, line segments, and rays by placing markers and connecting them on a grid."
+  },
+  {
+   "id": "GEOM004-01-b",
+   "description": "Manipulate endpoints to construct and identify acute, right, and obtuse angles within various geometric orientations."
+  },
+  {
+   "id": "GEOM004-01-c",
+   "description": "Construct parallel lines within a workspace to understand the concept of lines that never intersect regardless of length."
+  },
+  {
+   "id": "GEOM004-01-d",
+   "description": "Draw pairs of perpendicular lines that intersect at right angles to create perfect corners."
+  },
+  {
+   "id": "GEOM004-02-a",
+   "description": "Classify diverse angles by comparing them to a reference 90-degree gauge."
+  },
+  {
+   "id": "GEOM004-02-b",
+   "description": "Locate and mark right angles found within standard geometric shapes and everyday objects."
+  },
+  {
+   "id": "GEOM004-02-c",
+   "description": "Analyze angles relative to a standard right angle to determine if they are wider or narrower."
+  },
+  {
+   "id": "GEOM004-03-a",
+   "description": "Sort various triangles into bins based on their internal angle measurements."
+  },
+  {
+   "id": "GEOM004-03-b",
+   "description": "Build triangles by adjusting side lengths to differentiate between equilateral, isosceles, and scalene types."
+  },
+  {
+   "id": "GEOM004-03-c",
+   "description": "Categorize quadrilaterals based on parallel side pairs and perpendicular intersections."
+  },
+  {
+   "id": "GEOM004-03-d",
+   "description": "Sketch figures that contain specific geometric properties like parallel lines or right angles."
+  },
+  {
+   "id": "GEOM004-03-e",
+   "description": "Organize a set of complex 2D shapes into a hierarchy based on shared characteristics."
+  },
+  {
+   "id": "GEOM004-04-a",
+   "description": "Experiment with folding shapes by dragging a split-line to see if the two halves mirror each other perfectly."
+  },
+  {
+   "id": "GEOM004-04-b",
+   "description": "Review images of 2D figures and decide if they contain at least one line of symmetry."
+  },
+  {
+   "id": "GEOM004-04-c",
+   "description": "Transform and manipulate figures to draw precise lines of symmetry that divide them exactly in half."
+  },
+  {
+   "id": "GEOM004-04-d",
+   "description": "Analyze regular and irregular figures to count the total number of distinct lines of symmetry."
+  }
+ ]
+}
