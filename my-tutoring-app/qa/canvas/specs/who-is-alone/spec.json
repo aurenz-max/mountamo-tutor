@@ -1,0 +1,199 @@
+{
+  "id": "who-is-alone",
+  "title": "Who Is Alone?",
+  "request": {
+    "topic": "Feelings and friends: see who has nobody",
+    "grade": "preschool (age 3)",
+    "objective": "Notice who is alone and bring them something."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "Whoever gets the ball jumps, so the jump does not say it was the right place.",
+    "It climbs from one beside two pairs, to a bigger group, to one who is alone but asleep."
+  ],
+  "problems": [
+    {
+      "params": {
+        "groups": [
+          [
+            "bear",
+            "cat"
+          ],
+          [
+            "bunny"
+          ],
+          [
+            "dog",
+            "frog"
+          ]
+        ],
+        "alone": 1
+      },
+      "ask": "Who has nobody to play with? Bring the ball!",
+      "goal": "The ball is with Bunny, who is alone.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ball",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ball",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "groups": [
+          [
+            "dog"
+          ],
+          [
+            "cat",
+            "bunny"
+          ],
+          [
+            "lion",
+            "bear"
+          ]
+        ],
+        "alone": 0
+      },
+      "ask": "Look! Who is all alone? Bring the ball!",
+      "goal": "The ball is with Doggy, who is alone.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ball",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ball",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "groups": [
+          [
+            "bunny",
+            "dog",
+            "cat"
+          ],
+          [
+            "frog"
+          ],
+          [
+            "bear",
+            "lion"
+          ]
+        ],
+        "alone": 1,
+        "sky": "evening"
+      },
+      "ask": "Who needs a friend? Bring the ball!",
+      "goal": "The ball is with Froggy, who is alone.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ball",
+          "to": "#place-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ball",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "groups": [
+          [
+            "cat"
+          ],
+          [
+            "dog",
+            "bunny"
+          ],
+          [
+            "bear:zzz"
+          ]
+        ],
+        "alone": 0,
+        "sky": "evening"
+      },
+      "ask": "Who is alone and awake? Bring the ball!",
+      "goal": "The ball is with Kitty, who is alone and awake.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ball",
+          "to": "#place-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ball",
+          "to": "#place-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "one by itself is easy to miss and good to notice",
+    "summary": "See which friend has nobody to play with and bring them the ball. Noticing others, for age 3."
+  }
+}
