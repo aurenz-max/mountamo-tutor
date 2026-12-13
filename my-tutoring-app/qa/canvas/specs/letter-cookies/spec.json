@@ -1,0 +1,169 @@
+{
+  "id": "letter-cookies",
+  "title": "Letter Cookies",
+  "request": {
+    "topic": "Letters: the same letter has the same shape",
+    "grade": "preschool (age 3)",
+    "objective": "Match a letter to the place of the same shape."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "No letter has to be known by name: the child looks at its shape.",
+    "It climbs from letters that look very different to letters that share lines."
+  ],
+  "problems": [
+    {
+      "params": {
+        "cookie": "O",
+        "hollows": [
+          "T",
+          "O",
+          "V"
+        ],
+        "icing": "#f9a8d4"
+      },
+      "ask": "This cookie is round! Where does it go?",
+      "goal": "The O cookie is in the hollow of the same letter.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cookie",
+          "to": "#hollow-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cookie",
+          "to": "#hollow-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "cookie": "S",
+        "hollows": [
+          "S",
+          "T",
+          "O"
+        ],
+        "icing": "#86efac"
+      },
+      "ask": "A wiggly cookie! Where does it fit?",
+      "goal": "The S cookie is in the hollow of the same letter.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cookie",
+          "to": "#hollow-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cookie",
+          "to": "#hollow-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "cookie": "A",
+        "hollows": [
+          "H",
+          "A",
+          "M"
+        ],
+        "icing": "#fde047"
+      },
+      "ask": "Where does this letter cookie fit?",
+      "goal": "The A cookie is in the hollow of the same letter.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cookie",
+          "to": "#hollow-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cookie",
+          "to": "#hollow-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "cookie": "E",
+        "hollows": [
+          "E",
+          "F",
+          "L"
+        ],
+        "icing": "#93c5fd"
+      },
+      "ask": "Look hard! Where does this one fit?",
+      "goal": "The E cookie is in the hollow of the same letter.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cookie",
+          "to": "#hollow-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cookie",
+          "to": "#hollow-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "the same letter has the same shape",
+    "summary": "Put a letter cookie into the tray where it fits. Letter shapes, for age 3."
+  }
+}

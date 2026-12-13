@@ -1,0 +1,185 @@
+{
+  "id": "big-bell-little-bell",
+  "title": "Big Bell, Little Bell",
+  "request": {
+    "topic": "Music: big and little, low and high",
+    "grade": "preschool (age 3)",
+    "objective": "Find the big low bell and the little high one."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "Every bell can be tried as often as the child likes, and the last one rung is the answer.",
+    "It climbs from the size of a bell to how it sounds."
+  ],
+  "problems": [
+    {
+      "params": {
+        "bells": [
+          1,
+          2,
+          0
+        ],
+        "want": 2,
+        "friend": "bear",
+        "colors": [
+          "#facc15",
+          "#f59e0b",
+          "#fde047"
+        ],
+        "sky": "#8fc8f0"
+      },
+      "ask": "Ring the biggest bell! Bong!",
+      "goal": "The big bell was rung last.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bell-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bell-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "bells": [
+          0,
+          2,
+          1
+        ],
+        "want": 0,
+        "friend": "cat",
+        "colors": [
+          "#f472b6",
+          "#c084fc",
+          "#60a5fa"
+        ],
+        "sky": "#f5b8cf"
+      },
+      "ask": "Now ring the tiniest bell! Ding!",
+      "goal": "The little bell was rung last.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bell-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bell-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "bells": [
+          0,
+          1,
+          2
+        ],
+        "want": 0,
+        "friend": "mouse",
+        "colors": [
+          "#4ade80",
+          "#facc15",
+          "#fb923c"
+        ],
+        "sky": "#a5dcb4"
+      },
+      "ask": "Which bell squeaks high, like a mouse? Ring it!",
+      "goal": "The little, high bell was rung last.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bell-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bell-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "bells": [
+          0,
+          2,
+          1
+        ],
+        "want": 2,
+        "friend": "lion",
+        "colors": [
+          "#60a5fa",
+          "#f87171",
+          "#a78bfa"
+        ],
+        "sky": "#c3b5f2"
+      },
+      "ask": "Which bell is low, like a lion? Ring it!",
+      "goal": "The big, low bell was rung last.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#bell-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bell-0"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "experiment"
+    ],
+    "mechanism": "big bells sound low and little bells sound high",
+    "summary": "Ring three bells and find the big low one and the little high one. Music, for age 3."
+  }
+}

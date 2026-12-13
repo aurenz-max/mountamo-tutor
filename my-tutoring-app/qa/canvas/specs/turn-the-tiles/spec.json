@@ -1,0 +1,262 @@
+{
+  "id": "turn-the-tiles",
+  "title": "Turn the Tiles",
+  "request": {
+    "topic": "Shape: the same shape turned another way",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Turn tiles until a picture looks the same as a small one."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-13",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A tap turns one tile a quarter turn, so every tile comes round again and nothing can be lost.",
+    "One tile to turn, then two, then all four, then quarter circles that make one round shape.",
+    "The wrong attempt stops a quarter turn short, or leaves one tile."
+  ],
+  "problems": [
+    {
+      "params": {
+        "want": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "have": [
+          2,
+          3,
+          3,
+          0
+        ],
+        "shape": "corner",
+        "color": "#ef4444"
+      },
+      "ask": "Turn the tiles. Make it look like the little picture.",
+      "goal": "All four triangles point to the middle, as in the small picture.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tile-2"
+        },
+        {
+          "do": "click",
+          "target": "#tile-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tile-2"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "have": [
+          3,
+          1,
+          3,
+          0
+        ],
+        "shape": "corner",
+        "color": "#3b82f6"
+      },
+      "ask": "Two tiles are turned wrong. Can you fix them?",
+      "goal": "The four triangles fill the outside corners.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#tile-3"
+        },
+        {
+          "do": "click",
+          "target": "#tile-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#tile-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "have": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "shape": "corner",
+        "color": "#22c55e"
+      },
+      "ask": "Make all the triangles point the same way as the picture.",
+      "goal": "All four triangles fill the top left corner of their tile.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#tile-1"
+        },
+        {
+          "do": "click",
+          "target": "#tile-1"
+        },
+        {
+          "do": "click",
+          "target": "#tile-1"
+        },
+        {
+          "do": "click",
+          "target": "#tile-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#tile-1"
+        },
+        {
+          "do": "click",
+          "target": "#tile-1"
+        },
+        {
+          "do": "click",
+          "target": "#tile-1"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "have": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "shape": "round",
+        "color": "#f59e0b"
+      },
+      "ask": "These are round parts. Turn them to make the sun.",
+      "goal": "The four quarter circles make one whole circle.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#tile-1"
+        },
+        {
+          "do": "click",
+          "target": "#tile-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#tile-0"
+        },
+        {
+          "do": "click",
+          "target": "#tile-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a turned shape is the same shape",
+    "summary": "Tap tiles to turn them until four triangles or four quarter circles look just like a small picture. Turning shapes, ready for kindergarten."
+  }
+}

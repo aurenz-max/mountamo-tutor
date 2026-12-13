@@ -1,0 +1,216 @@
+{
+  "id": "toy-shelf",
+  "title": "Toy Shelf",
+  "request": {
+    "topic": "Listening: top, next to, between and above",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Put a toy on the shelf in the place the words say."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-13",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "One place fits the words each time: with a whole shelf free, half of the random plays got there.",
+    "One place word at a time, then two facts together with a not.",
+    "The wrong attempts are the opposite shelf, the right shelf but one place too far, below instead of above, and next to the duck."
+  ],
+  "problems": [
+    {
+      "params": {
+        "toy": "ball",
+        "there": {
+          "0-0": "book",
+          "0-2": "hat",
+          "1-1": "bear",
+          "2-0": "drum"
+        },
+        "want": [
+          "0-1"
+        ]
+      },
+      "ask": "Put the ball on the top shelf.",
+      "goal": "The ball is on the top shelf, in its free place.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#spot-0-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#spot-2-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "toy": "car",
+        "there": {
+          "1-0": "bear",
+          "0-2": "book",
+          "2-2": "hat"
+        },
+        "want": [
+          "1-1"
+        ]
+      },
+      "ask": "Put the car next to the bear.",
+      "goal": "The car is beside the bear on the middle shelf.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#spot-1-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#spot-1-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "toy": "duck",
+        "there": {
+          "2-0": "robot",
+          "2-2": "train",
+          "0-1": "drum"
+        },
+        "want": [
+          "2-1"
+        ]
+      },
+      "ask": "The duck goes between the robot and the train.",
+      "goal": "The duck is between the robot and the train.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#spot-2-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#spot-1-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "toy": "kite",
+        "there": {
+          "1-2": "ball",
+          "1-0": "book",
+          "2-1": "robot"
+        },
+        "want": [
+          "0-2"
+        ]
+      },
+      "ask": "Put the kite right above the ball.",
+      "goal": "The kite is on the top shelf over the ball.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#spot-0-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#spot-2-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "toy": "hat",
+        "there": {
+          "2-0": "duck",
+          "1-1": "train",
+          "0-0": "car"
+        },
+        "want": [
+          "2-2"
+        ]
+      },
+      "ask": "Bottom shelf, but not next to the duck.",
+      "goal": "The hat is at the right end of the bottom shelf.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#spot-2-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toy",
+          "to": "#spot-2-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "place words tell where a thing goes",
+    "summary": "Put a toy on the top shelf, next to the bear, between two toys, above the ball, and where two facts meet. Place words, ready for kindergarten."
+  }
+}

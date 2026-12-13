@@ -49,6 +49,7 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['🎩', 'Lost Hat Day', 'age-3', 'what-makes-it-jump', 'lost-hat', 'bunnys-day'],
   ['🍽️', 'Lunch for Friends Day', 'age-3', 'wipe-the-window', 'lunch-for-friends', 'who-is-sleeping'],
   ['📦', 'Peekaboo Box Day', 'age-3', 'pop-the-balloon', 'peekaboo-box', 'open-and-shut'],
+  ['🍩', 'Letter Cookies Day', 'age-3', 'big-bell-little-bell', 'letter-cookies', 'who-needs-it'],
 
   ['🚜', 'Digger Day', 'age-4', 'press-the-button', 'digger-scoops', 'what-is-it-for'],
   ['🦊', 'Forest Friends Day', 'age-4', 'who-said-that', 'who-lives-here', 'behind-the-tree'],
@@ -78,6 +79,7 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['🪺', 'Tower to the Nest Day', 'age-4', 'chalk-shapes', 'tower-to-the-nest', 'simon-bear'],
   ['🔠', 'Letter Maker Day', 'age-4', 'sound-boxes', 'letter-maker', 'the-right-present'],
   ['✏️', 'Is It Writing Day', 'age-4', 'fence-the-sheep', 'is-it-writing', 'what-could-help'],
+  ['🥛', 'Cup Shuffle Day', 'age-4', 'make-a-monster', 'cup-shuffle', 'pack-for-grandma'],
 
   ['🦆', 'Duck Pond Day', 'ready-for-k', 'ring-around', 'ducks-in-the-pond', 'first-this-then-that'],
   ['🚪', 'Knock Knock Day', 'ready-for-k', 'digger-scoops', 'number-doors', 'my-turn-your-turn'],
@@ -112,6 +114,11 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['🎲', 'Domino Day', 'ready-for-k', 'number-roads', 'domino-match', 'balloon-size'],
   ['📏', 'Block Ruler Day', 'ready-for-k', 'drum-machine', 'block-ruler', 'tell-the-tale'],
   ['🛞', 'Roll or Stay Day', 'ready-for-k', 'sound-spy', 'roll-or-stay', 'make-it-right'],
+  ['🐛', 'Alphabet Bug Day', 'ready-for-k', 'word-steps', 'alphabet-bug', 'toy-shelf'],
+  ['🦁', 'Lion Wants More Day', 'ready-for-k', 'rainbow-gap', 'lion-wants-more', 'sandwich-shop'],
+  ['🧩', 'Turn the Tiles Day', 'ready-for-k', 'number-roads', 'turn-the-tiles', 'what-made-that'],
+  ['🎁', 'What Is Inside Day', 'ready-for-k', 'drum-machine', 'what-is-inside', 'story-train'],
+  ['✨', 'Firefly Lights Day', 'ready-for-k', 'sound-spy', 'firefly-lights', 'not-that-one'],
 ];
 
 /** A day is named for its new canvas, so adding a day in the middle renames no day a child has already played. */
