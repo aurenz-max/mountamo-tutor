@@ -26,6 +26,17 @@ from ..shared.question_types import Question, QuestionEvaluation
 from .learner_model.service import first_try_from_response
 from .component_mastery import clean_component_evidence
 
+
+def activity_of(problem: Optional[Dict[str, Any]]) -> Optional[Dict[str, str]]:
+    """What the child played inside a Lumina primitive that hosts many activities (agent-canvas: the canvas's id
+    and title), from the submission's `problem.activity_id` / `activity_title`. None when neither is sent."""
+    out: Dict[str, str] = {}
+    for key in ("id", "title"):
+        value = (problem or {}).get(f"activity_{key}")
+        if isinstance(value, str) and value.strip():
+            out[key] = value.strip()[:120]
+    return out or None
+
 logger = logging.getLogger(__name__)
 
 
@@ -390,6 +401,9 @@ class SubmissionService:
         backend_score = round(frontend_score / 10, 1)  # 0-100 → 0-10
 
         primitive_type = problem.get('primitive_type', 'unknown')
+        # What the child played inside the primitive (agent-canvas: the canvas). Absent on single-activity primitives.
+        activity = activity_of(problem)
+        activity_name = (activity or {}).get('title') or primitive_type
         metrics = primitive_response.get('metrics', {})
         remediation_metadata = problem.get('metadata') or {}
         remediation_primitive_type = remediation_metadata.get('remediation_for_primitive_type')
@@ -613,13 +627,14 @@ class SubmissionService:
             "score": backend_score,
             "correct": is_correct,
             "accuracy_percentage": frontend_score,
-            "question_text": f"{primitive_type} activity",
+            "question_text": f"{activity_name} activity",
             "correct_answer_text": "N/A (interactive primitive)",
             "your_answer_text": submission.student_answer or "primitive_interaction",
             "metadata": {
                 "source": "lumina_primitive",
                 "eval_source": eval_source,  # PRD 6.1: lesson | practice
                 "primitive_type": primitive_type,
+                **({f"activity_{k}": v for k, v in activity.items()} if activity else {}),
                 "metrics": metrics,
                 "duration_ms": primitive_response.get('duration_ms'),
                 "started_at": primitive_response.get('started_at'),
@@ -656,6 +671,7 @@ class SubmissionService:
             first_try=first_try_from_response(primitive_response),
             grade=(ctx.grade_level if ctx else None) or None,
             component_evidence=clean_component_evidence(primitive_response.get('component_evidence')),
+            activity=activity,
         )
 
         # Misconception Loop S6: resolution happens only AFTER the canonical
@@ -882,6 +898,7 @@ class SubmissionService:
         first_try: Optional[list] = None,
         grade: Optional[str] = None,
         component_evidence: Optional[list] = None,
+        activity: Optional[Dict[str, str]] = None,
     ) -> dict:
         """Update student competency and return result"""
         try:
@@ -906,6 +923,7 @@ class SubmissionService:
                 first_try=first_try,
                 grade=grade,
                 component_evidence=component_evidence,
+                activity=activity,
             )
         except Exception as e:
             logger.error(f"Error updating competency: {str(e)}")
