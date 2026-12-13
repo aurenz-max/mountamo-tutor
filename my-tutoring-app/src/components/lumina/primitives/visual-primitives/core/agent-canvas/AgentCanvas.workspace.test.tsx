@@ -15,9 +15,9 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, cleanup } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace, type WorkspaceHarness } from '../../../../components/live-activity/runtime/testing/workspaceHarness';
-import type { AgentCanvasData } from './AgentCanvas';
+import { AUTO_CHECK_MS, type AgentCanvasData } from './AgentCanvas';
 import { agentCanvasBoss, validateAgentCanvasData } from './agentCanvas.boss';
-import type { CanvasChallenge } from './agentCanvasWorkspace';
+import { isPreschoolBand, type CanvasChallenge } from './agentCanvasWorkspace';
 
 // jsdom has no scrollIntoView; the results panel calls it.
 beforeEach(() => { installRuntimeTimers(); Element.prototype.scrollIntoView = () => {}; });
@@ -261,4 +261,76 @@ it('a tapped picture asks the tutor to say its name once, silently and from the 
   post(h, 'say', 'hat');
   expect(sent()).toBe(checked);
   h.close();
+});
+
+// ── Preschool auto-check (2026-12-13): the goal met checks itself ─────────────────
+
+const preschool = (extra: Partial<AgentCanvasData> = {}) => {
+  const h = mountWorkspace({ primitiveId: 'agent-canvas', evalMode: 'canvas', instanceId: 'agent-canvas',
+    data: { ...DATA, gradeBand: 'preschool children (ages 3-5)', ...extra } as never });
+  h.settle(1000);
+  return h;
+};
+const attempts = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts;
+
+it('preschool: the goal met after the child worked checks itself a moment later, with no Check pressed', () => {
+  const h = preschool();
+  post(h, 'goal', false);
+  post(h, 'act', { type: 'drop', id: 'block-0', to: 'hole-circle' });
+  post(h, 'goal', true);
+  h.settle(AUTO_CHECK_MS - 100);
+  expect(attempts(h)).toHaveLength(0);
+  h.settle(200);
+  expect(attempts(h).map(a => a.correct)).toEqual([true]);
+  expect(seam.sound.playCorrect).toHaveBeenCalledOnce();
+  // Check is still there for a grown-up, but quiet.
+  expect(check(h).hasAttribute('data-canvas-auto-check')).toBe(true);
+  h.close();
+});
+
+it('preschool: a wrong canvas never checks itself, a goal met at rest does not either, and a new action restarts the wait', () => {
+  const h = preschool();
+  // Met before the child did anything (the page began there): not the child's work.
+  post(h, 'goal', true);
+  h.settle(3000);
+  expect(attempts(h)).toHaveLength(0);
+  // Unmet: the child keeps trying, nothing is marked wrong.
+  post(h, 'goal', false);
+  h.settle(3000);
+  expect(attempts(h)).toHaveLength(0);
+  expect(seam.sound.playIncorrect).not.toHaveBeenCalled();
+  // Met, then another hand action before the wait ends: the wait starts again.
+  post(h, 'goal', true);
+  h.settle(AUTO_CHECK_MS - 200);
+  post(h, 'act', { type: 'tap', id: 'x' });
+  h.settle(AUTO_CHECK_MS - 200);
+  expect(attempts(h)).toHaveLength(0);
+  h.settle(400);
+  expect(attempts(h).map(a => a.correct)).toEqual([true]);
+  h.close();
+});
+
+it('auto-check is off for an older grade band, and the data can turn it on or off', () => {
+  const older = mount();
+  post(older, 'goal', false); post(older, 'goal', true);
+  older.settle(3000);
+  expect(attempts(older)).toHaveLength(0);
+  older.close();
+  cleanup();
+  const off = preschool({ autoCheck: false });
+  post(off, 'goal', false); post(off, 'goal', true);
+  off.settle(3000);
+  expect(attempts(off)).toHaveLength(0);
+  off.close();
+  cleanup();
+  const on = mountWorkspace({ primitiveId: 'agent-canvas', evalMode: 'canvas', instanceId: 'agent-canvas', data: { ...DATA, autoCheck: true } as never });
+  on.settle(1000);
+  post(on, 'goal', false); post(on, 'goal', true);
+  on.settle(AUTO_CHECK_MS + 100);
+  expect(attempts(on).map(a => a.correct)).toEqual([true]);
+  on.close();
+  expect(isPreschoolBand('preschool children (ages 3-5)')).toBe(true);
+  expect(isPreschoolBand('PK')).toBe(true);
+  expect(isPreschoolBand('Grade 2')).toBe(false);
+  expect(isPreschoolBand('kindergarten')).toBe(false);
 });
