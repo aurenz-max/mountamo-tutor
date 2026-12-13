@@ -24,6 +24,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { NO_USB_SCAN } from '../src/components/lumina/service/agent-kit/testBrowser.mjs';
 
 const ROOT = process.cwd();
 const arg = name => process.argv.find(a => a.startsWith(`--${name}=`))?.split('=').slice(1).join('=');
@@ -71,7 +72,7 @@ const CHROME = process.env.LUMINA_CHROME_PATH ?? 'C:/Users/xbox3/AppData/Local/m
 const URL = process.env.LUMINA_URL ?? 'http://localhost:3000';
 if (!PW || !existsSync(PW)) throw new Error(`playwright-core not found at '${PW}'; set PLAYWRIGHT_CORE`);
 const { chromium } = createRequire(import.meta.url)(PW);
-const browser = await chromium.launch({ executablePath: CHROME, headless: !flag('headed'), args: ['--disable-audio-output', '--mute-audio'] });
+const browser = await chromium.launch({ executablePath: CHROME, headless: !flag('headed'), args: [NO_USB_SCAN, '--disable-audio-output', '--mute-audio'] });
 const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
 page.setDefaultTimeout(8000);
 let stage = '';
