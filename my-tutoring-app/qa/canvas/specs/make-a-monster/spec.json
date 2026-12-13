@@ -1,0 +1,439 @@
+{
+  "id": "make-a-monster",
+  "title": "Make a Monster",
+  "request": {
+    "topic": "Making: build what you hear",
+    "grade": "preschool (age 4)",
+    "objective": "Make a thing with the right number of each part."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "Each tap gives one more, and after the last one the part can be started again.",
+    "It climbs from one part to three parts with their own numbers."
+  ],
+  "problems": [
+    {
+      "params": {
+        "parts": [
+          "eye",
+          "horn"
+        ],
+        "want": {
+          "eye": 2
+        },
+        "color": "#a78bfa",
+        "night": false
+      },
+      "ask": "This monster has no eyes! Give it two eyes.",
+      "goal": "The monster has two eyes.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": [
+          "horn",
+          "eye"
+        ],
+        "want": {
+          "eye": 1,
+          "horn": 2
+        },
+        "color": "#4ade80",
+        "night": true
+      },
+      "ask": "Make a monster with one eye and two horns!",
+      "goal": "The monster has one eye and two horns.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-horn"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-horn"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-horn"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": [
+          "eye",
+          "foot"
+        ],
+        "want": {
+          "eye": 3,
+          "foot": 4
+        },
+        "color": "#fb923c",
+        "night": false
+      },
+      "ask": "Now make one with three eyes and four feet!",
+      "goal": "The monster has three eyes and four feet.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-foot"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-foot"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-foot"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-foot"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-foot"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-foot"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-foot"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": [
+          "foot",
+          "eye",
+          "horn"
+        ],
+        "want": {
+          "eye": 4,
+          "horn": 1,
+          "foot": 2
+        },
+        "color": "#f472b6",
+        "night": true
+      },
+      "ask": "Wow! Four eyes, one horn and two feet, please!",
+      "goal": "The monster has four eyes, one horn and two feet.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-horn"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-foot"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-foot"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-eye"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-horn"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-horn"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-foot"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "click",
+          "target": "#add-foot"
+        },
+        {
+          "do": "wait",
+          "ms": 150
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "count"
+    ],
+    "mechanism": "a number says how many of each part",
+    "summary": "Build a monster with just the eyes, horns and feet you hear. Making and counting, for age 4."
+  }
+}
