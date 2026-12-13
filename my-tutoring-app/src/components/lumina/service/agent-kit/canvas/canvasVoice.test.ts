@@ -17,7 +17,9 @@ describe('voiceLoudness', () => {
 
 describe('heardText', () => {
   it('keeps letters, lower case, and drops anything that could carry markup', () => {
-    expect(heardText('Jump!  <b>Jump</b> 3 times')).toBe('jump b jump b times');
+    expect(heardText('Jump!  <b>Jump</b> 3 times')).toBe('jump b jump b 3 times');
+    // Counting words often reach the transcript as digits (12-13: count-out-loud), so digits stay.
+    expect(heardText('1, 2, 3!')).toBe('1 2 3');
     expect(heardText("It's RED.")).toBe("it's red");
     expect(heardText('x'.repeat(300))).toHaveLength(120);
   });

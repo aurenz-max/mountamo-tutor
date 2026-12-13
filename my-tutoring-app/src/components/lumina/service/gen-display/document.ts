@@ -90,7 +90,7 @@ window.addEventListener('message', function (e) {
     window.__lumina.voice = v;
     window.dispatchEvent(new CustomEvent('lumina-voice', { detail: v }));
   } else if (m.kind === 'heard' && m.data && typeof m.data === 'object') {
-    var h = { text: String(m.data.text || '').replace(/[^A-Za-z' -]/g, ' ').replace(/\\s+/g, ' ').trim().toLowerCase().slice(0, 120), done: m.data.done !== false };
+    var h = { text: String(m.data.text || '').replace(/[^A-Za-z0-9' -]/g, ' ').replace(/\\s+/g, ' ').trim().toLowerCase().slice(0, 120), done: m.data.done !== false };
     if (!h.text) return;
     if (h.done) window.__lumina.heard.push(h.text);
     window.dispatchEvent(new CustomEvent('lumina-heard', { detail: h }));

@@ -1,0 +1,759 @@
+{
+ "id": "draw-a-face",
+ "title": "Draw a Face",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "a face has a head, eyes and a mouth",
+  "summary": "Draw with a finger on a friend with no face: a round head, then two eyes inside it, then a mouth below the eyes, then a whole face. Drawing a person and the parts of a face, for a four-year-old."
+ },
+ "request": {
+  "topic": "Drawing a person: head, eyes and mouth",
+  "grade": "preschool (age 4)",
+  "objective": "Draw a round head on a body, two eyes inside it, a mouth below the eyes, then a whole face."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Draw a Face (preschool, age 4): drawing a person, the way four-year-olds start: a round head, two eyes, a mouth.\n  // A friend's body stands on the paper with no head (or a head with no face yet); the child draws the missing part with\n  // a finger. Whatever is drawn stays as drawn. A round line that closes, dots placed inside it, and a mouth below the\n  // eyes: drawing with a plan, and the parts of a face. The kit's useDraw, shapeOf and encloses read the marks.\n  // params.given: what is drawn already: 'body' | 'head' | 'eyes'. params.want: what makes the picture finished:\n  // 'head' | 'eyes' | 'mouth' | 'face'. params.crayon: the crayon colour.\n  const W = 680, H = 450, HC = { x: 340, y: 160 }, HR = 92, NECK = 262;\n  const given = ['body', 'head', 'eyes'].includes(params.given) ? params.given : 'body';\n  const want = ['head', 'eyes', 'mouth', 'face'].includes(params.want) ? params.want : 'head';\n  const crayon = params.crayon || '#1d4ed8';\n  const svgRef = useRef(null);\n  const draw = useDraw({ svgRef, max: 16 });\n  const done = draw.strokes.filter((s, i) => !(draw.drawing && i === draw.strokes.length - 1));\n  const marks = done.map((s, i) => ({ s, m: shapeOf(s), i }));\n  // The head: the drawn one if a head was given, else the child's biggest round closed line above the neck.\n  const drawnHead = marks.filter(({ m }) => (m.kind === 'circle' || (m.closed && m.kind !== 'dot')) && m.box.w >= 90 && m.box.h >= 80 && m.center.y < NECK && Math.abs(m.center.x - HC.x) < 120)\n    .sort((a, b) => b.m.box.w * b.m.box.h - a.m.box.w * a.m.box.h)[0] || null;\n  const hasHead = given !== 'body' || !!drawnHead;\n  const inHead = p => (given !== 'body' ? Math.hypot(p.x - HC.x, p.y - HC.y) < HR - 6 : drawnHead ? encloses(drawnHead.s, p) : false);\n  const hc = given !== 'body' ? HC : drawnHead ? drawnHead.m.center : HC;\n  const rest = marks.filter(x => !drawnHead || x.i !== drawnHead.i);\n  const eyes = given === 'eyes' ? 2 : rest.filter(({ m }) => (m.kind === 'dot' || (m.box.w < 34 && m.box.h < 34)) && inHead(m.center) && m.center.y <= hc.y + 8).length;\n  const eyeY = given === 'eyes' ? HC.y - 22 : hc.y - 10;\n  const mouth = rest.some(({ m }) => m.kind !== 'dot' && m.box.w >= 28 && m.box.w > m.box.h && inHead(m.center) && m.center.y > eyeY + 18);\n  const met = want === 'head' ? !!drawnHead : want === 'eyes' ? eyes === 2 : want === 'mouth' ? mouth : !!drawnHead && eyes === 2 && mouth;\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({\n      crayon: { '#1d4ed8': 'blue', '#16a34a': 'green', '#dc2626': 'red', '#7c3aed': 'purple' }[crayon] || 'a crayon',\n      onThePaper: given === 'body' ? 'a body with no head' : given === 'head' ? 'a body and a round head with no face' : 'a body and a head with two eyes and no mouth',\n      head: given !== 'body' ? 'drawn already' : drawnHead ? 'the child drew a round head' : 'none yet',\n      eyesInTheHead: given === 'eyes' ? 'two, drawn already' : eyes,\n      mouthBelowTheEyes: mouth ? 'yes' : 'no',\n      otherMarks: Math.max(0, rest.length - (given === 'eyes' ? 0 : eyes) - (mouth ? 1 : 0)),\n    });\n  }, [done.length, draw.drawing]);\n\n  return (\n    <Panel title=\"Draw a Friend\" caption=\"Draw with one finger.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...draw.svg} style={{ ...draw.svg.style, width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect id=\"paper\" x=\"10\" y=\"10\" width={W - 20} height={H - 20} rx=\"12\" fill=\"#fffbeb\" stroke=\"#e7e5e4\" strokeWidth=\"3\" />\n        <g style={{ pointerEvents: 'none' }} fill=\"none\" stroke=\"#57534e\" strokeWidth=\"6\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n          <path d={`M 340 ${NECK} V 274 M 290 274 H 390 L 400 370 H 280 Z M 290 286 L 230 340 M 390 286 L 450 340 M 310 370 V 425 M 370 370 V 425`} fill=\"#fde68a\" />\n          {given !== 'body' && <circle cx={HC.x} cy={HC.y} r={HR} fill=\"#fef3c7\" />}\n          {given === 'eyes' && [-30, 30].map(dx => <circle key={dx} cx={HC.x + dx} cy={HC.y - 22} r=\"7\" fill=\"#57534e\" />)}\n        </g>\n        <g transform=\"translate(590 380) rotate(-35)\" style={{ pointerEvents: 'none' }}><rect x=\"-14\" y=\"-60\" width=\"28\" height=\"100\" rx=\"5\" fill={crayon} stroke=\"#1c1917\" strokeWidth=\"3\" /><path d=\"M -14 -60 L 0 -88 L 14 -60 Z\" fill={crayon} stroke=\"#1c1917\" strokeWidth=\"3\" /><rect x=\"-14\" y=\"-30\" width=\"28\" height=\"30\" fill=\"#fff\" opacity=\"0.35\" /></g>\n        <g style={{ pointerEvents: 'none' }} fill=\"none\" stroke={crayon} strokeWidth=\"9\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n          {draw.strokes.map((s, i) => (s.length < 3 ? <circle key={i} cx={s[0].x} cy={s[0].y} r=\"9\" fill={crayon} /> : <path key={i} d={draw.path(s)} />))}\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "given": "body",
+    "want": "head",
+    "crayon": "#1d4ed8"
+   },
+   "ask": "Draw a big round head for our friend.",
+   "goal": "A round closed line, big enough for a head, above the neck.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       84,
+       -39
+      ],
+      [
+       76,
+       -21
+      ],
+      [
+       64,
+       -5
+      ],
+      [
+       50,
+       8
+      ],
+      [
+       32,
+       17
+      ],
+      [
+       13,
+       22
+      ],
+      [
+       -7,
+       23
+      ],
+      [
+       -26,
+       19
+      ],
+      [
+       -44,
+       11
+      ],
+      [
+       -60,
+       -1
+      ],
+      [
+       -73,
+       -15
+      ],
+      [
+       -82,
+       -33
+      ],
+      [
+       -87,
+       -52
+      ],
+      [
+       -88,
+       -72
+      ],
+      [
+       -84,
+       -91
+      ],
+      [
+       -76,
+       -109
+      ],
+      [
+       -64,
+       -125
+      ],
+      [
+       -50,
+       -138
+      ],
+      [
+       -32,
+       -147
+      ],
+      [
+       -13,
+       -152
+      ],
+      [
+       7,
+       -153
+      ],
+      [
+       26,
+       -149
+      ],
+      [
+       44,
+       -141
+      ],
+      [
+       60,
+       -129
+      ],
+      [
+       73,
+       -115
+      ],
+      [
+       82,
+       -97
+      ],
+      [
+       87,
+       -78
+      ],
+      [
+       88,
+       -58
+      ],
+      [
+       84,
+       -39
+      ],
+      [
+       76,
+       -21
+      ]
+     ],
+     "shot": "head"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       -80,
+       -140
+      ],
+      [
+       80,
+       -140
+      ],
+      [
+       80,
+       10
+      ],
+      [
+       -80,
+       10
+      ]
+     ]
+    }
+   ],
+   "scene": {
+    "crayon": "blue",
+    "onThePaper": "a body with no head",
+    "head": "none yet",
+    "eyesInTheHead": 0,
+    "mouthBelowTheEyes": "no",
+    "otherMarks": 0
+   },
+   "proofScene": {
+    "crayon": "blue",
+    "onThePaper": "a body with no head",
+    "head": "the child drew a round head",
+    "eyesInTheHead": 0,
+    "mouthBelowTheEyes": "no",
+    "otherMarks": 0
+   },
+   "missScene": {
+    "crayon": "blue",
+    "onThePaper": "a body with no head",
+    "head": "none yet",
+    "eyesInTheHead": 0,
+    "mouthBelowTheEyes": "no",
+    "otherMarks": 1
+   }
+  },
+  {
+   "params": {
+    "given": "head",
+    "want": "eyes",
+    "crayon": "#16a34a"
+   },
+   "ask": "Give our friend two eyes.",
+   "goal": "Two dots inside the head, in its top half.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       -30,
+       -85
+      ],
+      [
+       -28,
+       -84
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       30,
+       -85
+      ],
+      [
+       32,
+       -84
+      ]
+     ],
+     "shot": "eyes"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       -30,
+       -85
+      ],
+      [
+       -28,
+       -84
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       150,
+       -85
+      ],
+      [
+       152,
+       -84
+      ]
+     ]
+    }
+   ],
+   "scene": {
+    "crayon": "green",
+    "onThePaper": "a body and a round head with no face",
+    "head": "drawn already",
+    "eyesInTheHead": 0,
+    "mouthBelowTheEyes": "no",
+    "otherMarks": 0
+   },
+   "proofScene": {
+    "crayon": "green",
+    "onThePaper": "a body and a round head with no face",
+    "head": "drawn already",
+    "eyesInTheHead": 2,
+    "mouthBelowTheEyes": "no",
+    "otherMarks": 0
+   },
+   "missScene": {
+    "crayon": "green",
+    "onThePaper": "a body and a round head with no face",
+    "head": "drawn already",
+    "eyesInTheHead": 1,
+    "mouthBelowTheEyes": "no",
+    "otherMarks": 1
+   }
+  },
+  {
+   "params": {
+    "given": "eyes",
+    "want": "mouth",
+    "crayon": "#dc2626"
+   },
+   "ask": "Now draw a smiley mouth.",
+   "goal": "A line wider than tall, inside the head, below the eyes.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       -35,
+       -45
+      ],
+      [
+       -15,
+       -30
+      ],
+      [
+       0,
+       -27
+      ],
+      [
+       15,
+       -30
+      ],
+      [
+       35,
+       -45
+      ]
+     ],
+     "shot": "mouth"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       -35,
+       -125
+      ],
+      [
+       0,
+       -132
+      ],
+      [
+       35,
+       -125
+      ]
+     ]
+    }
+   ],
+   "scene": {
+    "crayon": "red",
+    "onThePaper": "a body and a head with two eyes and no mouth",
+    "head": "drawn already",
+    "eyesInTheHead": "two, drawn already",
+    "mouthBelowTheEyes": "no",
+    "otherMarks": 0
+   },
+   "proofScene": {
+    "crayon": "red",
+    "onThePaper": "a body and a head with two eyes and no mouth",
+    "head": "drawn already",
+    "eyesInTheHead": "two, drawn already",
+    "mouthBelowTheEyes": "yes",
+    "otherMarks": 0
+   },
+   "missScene": {
+    "crayon": "red",
+    "onThePaper": "a body and a head with two eyes and no mouth",
+    "head": "drawn already",
+    "eyesInTheHead": "two, drawn already",
+    "mouthBelowTheEyes": "no",
+    "otherMarks": 1
+   }
+  },
+  {
+   "params": {
+    "given": "body",
+    "want": "face",
+    "crayon": "#7c3aed"
+   },
+   "ask": "Draw a whole face: head, eyes, mouth.",
+   "goal": "A round head with two eyes in it and a mouth below them.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       84,
+       -39
+      ],
+      [
+       76,
+       -21
+      ],
+      [
+       64,
+       -5
+      ],
+      [
+       50,
+       8
+      ],
+      [
+       32,
+       17
+      ],
+      [
+       13,
+       22
+      ],
+      [
+       -7,
+       23
+      ],
+      [
+       -26,
+       19
+      ],
+      [
+       -44,
+       11
+      ],
+      [
+       -60,
+       -1
+      ],
+      [
+       -73,
+       -15
+      ],
+      [
+       -82,
+       -33
+      ],
+      [
+       -87,
+       -52
+      ],
+      [
+       -88,
+       -72
+      ],
+      [
+       -84,
+       -91
+      ],
+      [
+       -76,
+       -109
+      ],
+      [
+       -64,
+       -125
+      ],
+      [
+       -50,
+       -138
+      ],
+      [
+       -32,
+       -147
+      ],
+      [
+       -13,
+       -152
+      ],
+      [
+       7,
+       -153
+      ],
+      [
+       26,
+       -149
+      ],
+      [
+       44,
+       -141
+      ],
+      [
+       60,
+       -129
+      ],
+      [
+       73,
+       -115
+      ],
+      [
+       82,
+       -97
+      ],
+      [
+       87,
+       -78
+      ],
+      [
+       88,
+       -58
+      ],
+      [
+       84,
+       -39
+      ],
+      [
+       76,
+       -21
+      ]
+     ],
+     "shot": "head"
+    },
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       -30,
+       -85
+      ],
+      [
+       -28,
+       -84
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       30,
+       -85
+      ],
+      [
+       32,
+       -84
+      ]
+     ],
+     "shot": "eyes"
+    },
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       -35,
+       -45
+      ],
+      [
+       -15,
+       -30
+      ],
+      [
+       0,
+       -27
+      ],
+      [
+       15,
+       -30
+      ],
+      [
+       35,
+       -45
+      ]
+     ],
+     "shot": "face"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       84,
+       -39
+      ],
+      [
+       76,
+       -21
+      ],
+      [
+       64,
+       -5
+      ],
+      [
+       50,
+       8
+      ],
+      [
+       32,
+       17
+      ],
+      [
+       13,
+       22
+      ],
+      [
+       -7,
+       23
+      ],
+      [
+       -26,
+       19
+      ],
+      [
+       -44,
+       11
+      ],
+      [
+       -60,
+       -1
+      ],
+      [
+       -73,
+       -15
+      ],
+      [
+       -82,
+       -33
+      ],
+      [
+       -87,
+       -52
+      ],
+      [
+       -88,
+       -72
+      ],
+      [
+       -84,
+       -91
+      ],
+      [
+       -76,
+       -109
+      ],
+      [
+       -64,
+       -125
+      ],
+      [
+       -50,
+       -138
+      ],
+      [
+       -32,
+       -147
+      ],
+      [
+       -13,
+       -152
+      ],
+      [
+       7,
+       -153
+      ],
+      [
+       26,
+       -149
+      ],
+      [
+       44,
+       -141
+      ],
+      [
+       60,
+       -129
+      ],
+      [
+       73,
+       -115
+      ],
+      [
+       82,
+       -97
+      ],
+      [
+       87,
+       -78
+      ],
+      [
+       88,
+       -58
+      ],
+      [
+       84,
+       -39
+      ],
+      [
+       76,
+       -21
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       -30,
+       -85
+      ],
+      [
+       -28,
+       -84
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       30,
+       -85
+      ],
+      [
+       32,
+       -84
+      ]
+     ]
+    }
+   ],
+   "scene": {
+    "crayon": "purple",
+    "onThePaper": "a body with no head",
+    "head": "none yet",
+    "eyesInTheHead": 0,
+    "mouthBelowTheEyes": "no",
+    "otherMarks": 0
+   },
+   "proofScene": {
+    "crayon": "purple",
+    "onThePaper": "a body with no head",
+    "head": "the child drew a round head",
+    "eyesInTheHead": 2,
+    "mouthBelowTheEyes": "yes",
+    "otherMarks": 0
+   },
+   "missScene": {
+    "crayon": "purple",
+    "onThePaper": "a body with no head",
+    "head": "the child drew a round head",
+    "eyesInTheHead": 2,
+    "mouthBelowTheEyes": "no",
+    "otherMarks": 0
+   }
+  }
+ ]
+}

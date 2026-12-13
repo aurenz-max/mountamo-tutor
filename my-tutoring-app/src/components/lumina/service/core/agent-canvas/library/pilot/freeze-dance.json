@@ -1,0 +1,699 @@
+{
+ "id": "freeze-dance",
+ "title": "Freeze Dance",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "stop moving when the signal says freeze",
+  "summary": "Tap a mat to dance while music plays and stop when it stops: dance, then dance and freeze, then two freezes, then freeze on a sign while the music goes on. Listening and self-control, for a four-year-old."
+ },
+ "request": {
+  "topic": "Dance to the music and freeze when it stops",
+  "grade": "preschool (age 4)",
+  "objective": "Move while the music plays and stop still when it stops, or when a freeze sign goes up while it plays."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Freeze Dance (preschool, age 4): dance while the music plays and freeze when it stops. Tap the radio to start the\n  // song; tap the dance mat to make your friend dance. When the music stops (or, last, when Bear holds up the freeze\n  // sign while the music goes on) the friend must stand still: a tap then makes the friend wobble. Listening, and\n  // stopping on a signal (self-control); the tutor asks the child to dance and freeze too. The kit's useBeat,\n  // playNote and Buddy.\n  // params.parts: the song, in order: { play: ms } (music on) and { freeze: ms } (music off), or { sign: ms } (music on,\n  // Bear shows the freeze sign). params.need: dance taps wanted in each part with music. params.friend: a Buddy kind.\n  const W = 680, H = 450;\n  const parts = (Array.isArray(params.parts) && params.parts.length ? params.parts : [{ play: 3000 }]).slice(0, 6)\n    .map(p => (p.freeze ? { kind: 'freeze', ms: p.freeze } : p.sign ? { kind: 'sign', ms: p.sign } : { kind: 'play', ms: p.play || 3000 }));\n  const need = Math.max(1, Math.min(6, Number(params.need) || 3));\n  const friend = ['bear', 'cat', 'dog', 'bunny', 'lion', 'frog'].includes(params.friend) ? params.friend : 'cat';\n  const [phase, setPhase] = useState(-1); // -1: not started; parts.length: the song is over\n  const [taps, setTaps] = useState(() => parts.map(() => 0));\n  const [wobbles, setWobbles] = useState(0);\n  const music = phase >= 0 && phase < parts.length && parts[phase].kind !== 'freeze';\n  const still = phase >= 0 && phase < parts.length && parts[phase].kind !== 'play';\n  const beat = useBeat(112, music);\n  const TUNE = ['C4', 'E4', 'G4', 'E4', 'F4', 'A4', 'G4', 'E4'];\n  useEffect(() => { if (music && beat.count) playNote(TUNE[(beat.count - 1) % TUNE.length], { voice: 'xylophone', len: 0.25, loud: 0.5 }); }, [beat.count]);\n  useEffect(() => {\n    if (phase < 0 || phase >= parts.length) return;\n    const t = setTimeout(() => setPhase(p => p + 1), parts[phase].ms);\n    return () => clearTimeout(t);\n  }, [phase]);\n  const start = () => { if (phase >= 0 && phase < parts.length) return; setTaps(parts.map(() => 0)); setWobbles(0); setPhase(0); };\n  const dance = () => {\n    if (phase < 0 || phase >= parts.length) { setTaps(t => t); return; }\n    setTaps(t => t.map((n, i) => (i === phase ? n + 1 : n)));\n    if (still) { setWobbles(w => w + 1); playSound('boing', { loud: 0.4 }); } else playDrum('tap', { loud: 0.4 });\n  };\n  const over = phase >= parts.length;\n  const met = over && parts.every((p, i) => (p.kind === 'play' ? taps[i] >= need : taps[i] === 0));\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({\n      theSongGoes: parts.map(p => (p.kind === 'play' ? 'music' : p.kind === 'freeze' ? 'a stop' : 'music with the freeze sign up')).join(', then '),\n      friend,\n      song: phase < 0 ? 'not started' : over ? 'over' : music ? 'music playing' : 'music stopped',\n      freezeSign: phase >= 0 && !over && parts[phase].kind === 'sign' ? 'Bear is holding up the freeze sign' : 'down',\n      danceTapsWhileTheMusicPlayed: parts.map((p, i) => (p.kind === 'play' ? taps[i] : null)).filter(n => n !== null),\n      tapsWhenItWasTimeToFreeze: wobbles,\n    });\n  }, [phase, taps, wobbles]);\n\n  const showSign = phase >= 0 && !over && parts[phase].kind === 'sign';\n  const n = taps.reduce((a, b) => a + b, 0);\n  return (\n    <Panel title=\"Freeze Dance\" caption=\"Tap the radio to start. Tap the mat to dance.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'manipulation', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect width={W} height={H} rx=\"14\" fill=\"#fbcfe8\" />\n        <rect y=\"330\" width={W} height=\"120\" rx=\"14\" fill=\"#c084fc\" />\n        {music && [0, 1, 2].map(k => <text key={k} x={120 + k * 30} y={80 - ((beat.count + k) % 3) * 14} fontSize=\"30\" fill=\"#7c3aed\" style={{ pointerEvents: 'none' }}>♪</text>)}\n        <g id=\"radio\" onClick={start} style={{ cursor: 'pointer' }}>\n          <rect x=\"40\" y=\"96\" width=\"170\" height=\"120\" rx=\"18\" fill=\"#f97316\" stroke=\"#7c2d12\" strokeWidth=\"5\" />\n          <circle cx=\"90\" cy=\"156\" r=\"34\" fill=\"#1e293b\" /><circle cx=\"90\" cy=\"156\" r={music ? 16 + (beat.count % 2) * 6 : 14} fill=\"#475569\" />\n          <rect x=\"140\" y=\"126\" width=\"50\" height=\"16\" rx=\"6\" fill=\"#fde68a\" /><rect x=\"140\" y=\"160\" width=\"50\" height=\"34\" rx=\"8\" fill=\"#22c55e\" stroke=\"#14532d\" strokeWidth=\"3\" />\n          <path d=\"M 70 96 L 110 60\" stroke=\"#7c2d12\" strokeWidth=\"5\" strokeLinecap=\"round\" />\n        </g>\n        <Buddy kind={friend} x={380} y={330} size={1.1} mood={wobbles && still ? 'surprised' : music ? 'happy' : 'calm'}\n          act={still && wobbles ? 'shake' : music && n ? 'dance' : null} actKey={n} />\n        <g style={{ pointerEvents: 'none', opacity: showSign ? 1 : 0, transition: 'opacity .2s' }}>\n          <Buddy kind=\"bear\" x={590} y={330} size={0.7} mood=\"calm\" />\n          <path d=\"M 548 250 V 170\" stroke=\"#475569\" strokeWidth=\"6\" />\n          <polygon points=\"548,96 572,106 582,130 572,154 548,164 524,154 514,130 524,106\" fill=\"#3b82f6\" stroke=\"#fff\" strokeWidth=\"4\" />\n          <text x=\"548\" y=\"140\" textAnchor=\"middle\" fontSize=\"34\">✋</text>\n        </g>\n        <g id=\"mat\" onClick={dance} style={{ cursor: 'pointer' }}>\n          <rect x=\"250\" y=\"350\" width=\"260\" height=\"88\" rx=\"18\" fill=\"#fde047\" stroke=\"#a16207\" strokeWidth=\"5\" />\n          <text x=\"330\" y=\"410\" fontSize=\"44\" textAnchor=\"middle\" style={{ pointerEvents: 'none' }}>👣</text>\n          <text x=\"430\" y=\"410\" fontSize=\"44\" textAnchor=\"middle\" style={{ pointerEvents: 'none' }}>👣</text>\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "parts": [
+     {
+      "play": 3000
+     }
+    ],
+    "need": 3,
+    "friend": "cat"
+   },
+   "ask": "Start the music and dance!",
+   "goal": "Three or more dance taps while the music played.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#radio"
+    },
+    {
+     "do": "wait",
+     "ms": 300,
+     "shot": "music"
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#radio"
+    },
+    {
+     "do": "wait",
+     "ms": 3500
+    }
+   ],
+   "scene": {
+    "theSongGoes": "music",
+    "friend": "cat",
+    "song": "not started",
+    "freezeSign": "down",
+    "danceTapsWhileTheMusicPlayed": [
+     0
+    ],
+    "tapsWhenItWasTimeToFreeze": 0
+   },
+   "proofScene": {
+    "theSongGoes": "music",
+    "friend": "cat",
+    "song": "over",
+    "freezeSign": "down",
+    "danceTapsWhileTheMusicPlayed": [
+     4
+    ],
+    "tapsWhenItWasTimeToFreeze": 0
+   },
+   "missScene": {
+    "theSongGoes": "music",
+    "friend": "cat",
+    "song": "over",
+    "freezeSign": "down",
+    "danceTapsWhileTheMusicPlayed": [
+     0
+    ],
+    "tapsWhenItWasTimeToFreeze": 0
+   }
+  },
+  {
+   "params": {
+    "parts": [
+     {
+      "play": 3000
+     },
+     {
+      "freeze": 2500
+     }
+    ],
+    "need": 3,
+    "friend": "frog"
+   },
+   "ask": "Dance, and freeze when the music stops.",
+   "goal": "Danced while the music played, still when it stopped, and the song is over.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#radio"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1500,
+     "shot": "freeze"
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#radio"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ],
+   "scene": {
+    "theSongGoes": "music, then a stop",
+    "friend": "frog",
+    "song": "not started",
+    "freezeSign": "down",
+    "danceTapsWhileTheMusicPlayed": [
+     0
+    ],
+    "tapsWhenItWasTimeToFreeze": 0
+   },
+   "proofScene": {
+    "theSongGoes": "music, then a stop",
+    "friend": "frog",
+    "song": "over",
+    "freezeSign": "down",
+    "danceTapsWhileTheMusicPlayed": [
+     4
+    ],
+    "tapsWhenItWasTimeToFreeze": 0
+   },
+   "missScene": {
+    "theSongGoes": "music, then a stop",
+    "friend": "frog",
+    "song": "over",
+    "freezeSign": "down",
+    "danceTapsWhileTheMusicPlayed": [
+     4
+    ],
+    "tapsWhenItWasTimeToFreeze": 1
+   }
+  },
+  {
+   "params": {
+    "parts": [
+     {
+      "play": 2500
+     },
+     {
+      "freeze": 2000
+     },
+     {
+      "play": 2500
+     },
+     {
+      "freeze": 2000
+     }
+    ],
+    "need": 2,
+    "friend": "dog"
+   },
+   "ask": "Dance and freeze, two times!",
+   "goal": "Danced in both music parts and still in both stops.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#radio"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1300,
+     "shot": "first-freeze"
+    },
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "wait",
+     "ms": 2100
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#radio"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 2100
+    }
+   ],
+   "scene": {
+    "theSongGoes": "music, then a stop, then music, then a stop",
+    "friend": "dog",
+    "song": "not started",
+    "freezeSign": "down",
+    "danceTapsWhileTheMusicPlayed": [
+     0,
+     0
+    ],
+    "tapsWhenItWasTimeToFreeze": 0
+   },
+   "proofScene": {
+    "theSongGoes": "music, then a stop, then music, then a stop",
+    "friend": "dog",
+    "song": "over",
+    "freezeSign": "down",
+    "danceTapsWhileTheMusicPlayed": [
+     3,
+     3
+    ],
+    "tapsWhenItWasTimeToFreeze": 0
+   },
+   "missScene": {
+    "theSongGoes": "music, then a stop, then music, then a stop",
+    "friend": "dog",
+    "song": "over",
+    "freezeSign": "down",
+    "danceTapsWhileTheMusicPlayed": [
+     3,
+     3
+    ],
+    "tapsWhenItWasTimeToFreeze": 1
+   }
+  },
+  {
+   "params": {
+    "parts": [
+     {
+      "play": 3000
+     },
+     {
+      "sign": 2500
+     },
+     {
+      "play": 2500
+     }
+    ],
+    "need": 2,
+    "friend": "bunny"
+   },
+   "ask": "Freeze when Bear shows the sign.",
+   "goal": "Danced, still while Bear's sign was up, then danced again.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#radio"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "sign"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#radio"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1700
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    }
+   ],
+   "scene": {
+    "theSongGoes": "music, then music with the freeze sign up, then music",
+    "friend": "bunny",
+    "song": "not started",
+    "freezeSign": "down",
+    "danceTapsWhileTheMusicPlayed": [
+     0,
+     0
+    ],
+    "tapsWhenItWasTimeToFreeze": 0
+   },
+   "proofScene": {
+    "theSongGoes": "music, then music with the freeze sign up, then music",
+    "friend": "bunny",
+    "song": "over",
+    "freezeSign": "down",
+    "danceTapsWhileTheMusicPlayed": [
+     3,
+     3
+    ],
+    "tapsWhenItWasTimeToFreeze": 0
+   },
+   "missScene": {
+    "theSongGoes": "music, then music with the freeze sign up, then music",
+    "friend": "bunny",
+    "song": "over",
+    "freezeSign": "down",
+    "danceTapsWhileTheMusicPlayed": [
+     3,
+     3
+    ],
+    "tapsWhenItWasTimeToFreeze": 3
+   }
+  }
+ ]
+}

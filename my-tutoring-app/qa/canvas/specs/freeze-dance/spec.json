@@ -1,0 +1,580 @@
+{
+ "id": "freeze-dance",
+ "title": "Freeze Dance",
+ "request": {
+  "topic": "Dance to the music and freeze when it stops",
+  "grade": "preschool (age 4)",
+  "objective": "Move while the music plays and stop still when it stops, or when a freeze sign goes up while it plays."
+ },
+ "from": "written by Claude Code (no model call) for the preschool variety push (beat; self-control and moving), USER 2026-12-13",
+ "program": "program.tsx",
+ "polish": [
+  "The game every preschool plays, on the screen: the tutor asks the child to dance and freeze with their whole body too, and the mat is the friend's dance.",
+  "Stopping is the skill: a tap when it is time to freeze makes the friend wobble. Nothing says right or wrong, and the friend dances to any tap while the music plays.",
+  "The song has to finish: Check before the end is not met, because a freeze still to come could be broken.",
+  "The last problem keeps the music on and freezes on Bear's sign instead, so the child stops on what they see, not on silence."
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "stop moving when the signal says freeze",
+  "summary": "Tap a mat to dance while music plays and stop when it stops: dance, then dance and freeze, then two freezes, then freeze on a sign while the music goes on. Listening and self-control, for a four-year-old."
+ },
+ "problems": [
+  {
+   "params": {
+    "parts": [
+     {
+      "play": 3000
+     }
+    ],
+    "need": 3,
+    "friend": "cat"
+   },
+   "ask": "Start the music and dance!",
+   "goal": "Three or more dance taps while the music played.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#radio"
+    },
+    {
+     "do": "wait",
+     "ms": 300,
+     "shot": "music"
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#radio"
+    },
+    {
+     "do": "wait",
+     "ms": 3500
+    }
+   ]
+  },
+  {
+   "params": {
+    "parts": [
+     {
+      "play": 3000
+     },
+     {
+      "freeze": 2500
+     }
+    ],
+    "need": 3,
+    "friend": "frog"
+   },
+   "ask": "Dance, and freeze when the music stops.",
+   "goal": "Danced while the music played, still when it stopped, and the song is over.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#radio"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1500,
+     "shot": "freeze"
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#radio"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ]
+  },
+  {
+   "params": {
+    "parts": [
+     {
+      "play": 2500
+     },
+     {
+      "freeze": 2000
+     },
+     {
+      "play": 2500
+     },
+     {
+      "freeze": 2000
+     }
+    ],
+    "need": 2,
+    "friend": "dog"
+   },
+   "ask": "Dance and freeze, two times!",
+   "goal": "Danced in both music parts and still in both stops.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#radio"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1300,
+     "shot": "first-freeze"
+    },
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "wait",
+     "ms": 2100
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#radio"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 2100
+    }
+   ]
+  },
+  {
+   "params": {
+    "parts": [
+     {
+      "play": 3000
+     },
+     {
+      "sign": 2500
+     },
+     {
+      "play": 2500
+     }
+    ],
+    "need": 2,
+    "friend": "bunny"
+   },
+   "ask": "Freeze when Bear shows the sign.",
+   "goal": "Danced, still while Bear's sign was up, then danced again.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#radio"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "sign"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#radio"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1700
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#mat"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "id": "fill-the-cup",
+ "title": "Fill the Cup",
+ "request": {
+  "topic": "How much a cup holds: fill it to the top or to a line",
+  "grade": "preschool (age 4)",
+  "objective": "Pour until a cup is full, or up to a line, and stop before it spills; a little cup fills sooner than a big one."
+ },
+ "from": "written by Claude Code (no model call) for the preschool variety push (press and hold; measurement), USER 2026-12-13",
+ "program": "program.tsx",
+ "polish": [
+  "One hand action: hold a big purple button (80 px) to pour, let go to stop. Juice keeps what was poured.",
+  "The cup's own rim and a dashed line are the only marks: no number, no 'full' sign, nothing that changes colour when it is right.",
+  "Overfilling spills juice down the side and onto the table, the world's answer to pouring too long.",
+  "A little cup and a big cup under the same flow: the little one is full much sooner, which is the idea of how much a cup holds."
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "measure"
+  ],
+  "mechanism": "a little cup fills sooner than a big one",
+  "summary": "Hold a button to pour juice and let go in time: fill a cup to the top without spilling, fill it to a line, then fill a big and a little cup. Capacity, full and half full, for a four-year-old."
+ },
+ "problems": [
+  {
+   "params": {
+    "cups": [
+     {
+      "size": "big",
+      "want": "full"
+     }
+    ],
+    "drink": "juice"
+   },
+   "ask": "Fill the cup to the top!",
+   "goal": "The cup is full and did not spill.",
+   "proof": [
+    {
+     "do": "hold",
+     "target": "#tap-0",
+     "ms": 3600,
+     "shot": "full"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "hold",
+     "target": "#tap-0",
+     "ms": 1500
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "params": {
+    "cups": [
+     {
+      "size": "big",
+      "want": "line",
+      "line": 0.5
+     }
+    ],
+    "drink": "milk"
+   },
+   "ask": "Pour milk up to the line.",
+   "goal": "The milk is at the line, within a little.",
+   "proof": [
+    {
+     "do": "hold",
+     "target": "#tap-0",
+     "ms": 1900,
+     "shot": "line"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "hold",
+     "target": "#tap-0",
+     "ms": 3600
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "params": {
+    "cups": [
+     {
+      "size": "big",
+      "want": "full"
+     },
+     {
+      "size": "little",
+      "want": "full"
+     }
+    ],
+    "drink": "juice"
+   },
+   "ask": "Fill both cups to the top.",
+   "goal": "Both cups are full and neither spilt.",
+   "proof": [
+    {
+     "do": "hold",
+     "target": "#tap-0",
+     "ms": 3600,
+     "shot": "big"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "hold",
+     "target": "#tap-1",
+     "ms": 1400,
+     "shot": "both"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "hold",
+     "target": "#tap-0",
+     "ms": 3600
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "hold",
+     "target": "#tap-1",
+     "ms": 3600
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "params": {
+    "cups": [
+     {
+      "size": "tall",
+      "want": "line",
+      "line": 0.3
+     },
+     {
+      "size": "little",
+      "want": "full"
+     }
+    ],
+    "drink": "water"
+   },
+   "ask": "Water to the line, and the little cup full.",
+   "goal": "The tall glass is at its low line and the little cup is full.",
+   "proof": [
+    {
+     "do": "hold",
+     "target": "#tap-0",
+     "ms": 850,
+     "shot": "tall"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "hold",
+     "target": "#tap-1",
+     "ms": 1400,
+     "shot": "both"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "hold",
+     "target": "#tap-0",
+     "ms": 3000
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "hold",
+     "target": "#tap-1",
+     "ms": 1400
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  }
+ ]
+}

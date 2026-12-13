@@ -1,0 +1,160 @@
+{
+ "id": "tell-puppy",
+ "title": "Tell Puppy",
+ "request": {
+  "topic": "Saying the names of things out loud",
+  "grade": "preschool (age 3)",
+  "objective": "Name a thing out loud so a friend who cannot see it can bring it; then name a colour and a thing together."
+ },
+ "from": "written by Claude Code (no model call) for the preschool variety push (speaking), USER 2026-12-13",
+ "program": "program.tsx",
+ "polish": [
+  "Age-3 bar: say one word, or tap one of three cards 120 px wide; an ask of nine words or fewer.",
+  "Speaking is the point: Puppy cannot see over the fence, so the child's word is the only way the thing gets brought. Cards are there for a child who does not talk yet, and say the word aloud.",
+  "Puppy brings whatever it is told, right or wrong, and shakes its head at a word it does not know: the world's answer, not a verdict.",
+  "The third problem needs two words, a colour and a thing: 'ball' alone brings nothing more than a ball, and the cards hold a red ball, a blue ball and a red car."
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a word tells someone what you see",
+  "summary": "Say the name of a thing in a window (or tap its picture) so Puppy, who cannot see over the fence, brings it: a ball, a banana among fruit, a red ball among balls and cars, a duck. Naming things out loud for a three-year-old."
+ },
+ "problems": [
+  {
+   "params": {
+    "show": "ball",
+    "cards": [
+     "cup",
+     "ball",
+     "shoe"
+    ]
+   },
+   "ask": "Tell Puppy what is in the window.",
+   "goal": "Puppy brought the ball.",
+   "proof": [
+    {
+     "do": "hear",
+     "text": "a ball!",
+     "shot": "told"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-cup"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  },
+  {
+   "params": {
+    "show": "banana",
+    "cards": [
+     "apple",
+     "hat",
+     "banana"
+    ]
+   },
+   "ask": "What is it? Tell Puppy!",
+   "goal": "Puppy brought the banana.",
+   "proof": [
+    {
+     "do": "hear",
+     "text": "banana"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "hear",
+     "text": "apple"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  },
+  {
+   "params": {
+    "show": "red-ball",
+    "cards": [
+     "blue-ball",
+     "red-car",
+     "red-ball"
+    ]
+   },
+   "ask": "Tell Puppy the colour and the thing.",
+   "goal": "Puppy brought the red ball.",
+   "proof": [
+    {
+     "do": "hear",
+     "text": "the red ball",
+     "shot": "red ball"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "hear",
+     "text": "blue ball"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  },
+  {
+   "params": {
+    "show": "duck",
+    "cards": [
+     "duck",
+     "bear",
+     "spoon"
+    ]
+   },
+   "ask": "Who is in the window? Tell Puppy.",
+   "goal": "Puppy brought the duck.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-duck"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "hear",
+     "text": "teddy"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  }
+ ]
+}
