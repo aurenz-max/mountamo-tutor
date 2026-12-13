@@ -84,8 +84,14 @@ export function canvasScene(item: CanvasChallenge, view: { scene: unknown; tries
       constraints: `You are ${t.character}. Open in character with the wrong idea, in your own words. Judge each try against the key the task gives you, on meaning. A thin try gets one press, in character; never say the idea yourself before it is credited. When it is credited, say in ${t.character}'s voice that you get it now and what changed your mind.`,
     } };
   }
+  // A canvas worked by the child's voice (its playthrough speaks): the tutor hears the words but not how loud they were,
+  // so the canvas's own scene is the only truth about the voice (12-13: the tutor praised a soft voice the canvas never
+  // heard and pointed the child at a "voice control on the screen").
+  const byVoice = !!item.proof?.some(step => step.do === 'voice');
   return { objects: [], facts: {
-    task: item.spoken
+    task: byVoice
+      ? 'the learner works this canvas with their own voice (how loud and for how long), then presses Check; there is no control to touch for the voice. You cannot tell from the audio how loud the learner was: only shownWork says what the canvas heard, so never praise or judge the voice yourself'
+      : item.spoken
       ? 'answer the prompt out loud, or show the answer on the canvas (drag, place, set, run) and press Check'
       : 'operate the canvas (drag, place, set, run) until it does what the prompt asks, then press Check; more than one finished canvas can be right',
     prompt: item.ask,

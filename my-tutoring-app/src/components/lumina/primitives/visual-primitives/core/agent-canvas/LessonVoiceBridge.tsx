@@ -12,7 +12,26 @@ import { learnerUtterances, voiceLoudness, type voiceFeed } from '../../../../se
 export const LessonVoiceBridge: React.FC<{ feed: ReturnType<typeof voiceFeed> }> = ({ feed }) => {
   const ctx = useOptionalLuminaAIContext();
   const subscribeMicLevel = ctx?.subscribeMicLevel;
-  useEffect(() => subscribeMicLevel?.(rms => feed.level(voiceLoudness(rms))), [subscribeMicLevel, feed]);
+  useEffect(() => {
+    if (!subscribeMicLevel) return;
+    // One console line per stretch of voice, so a real play shows the levels a child's soft and loud voices reach on
+    // this mic (the canvas bands are soft 0.12 and loud 0.6 of this scale; `canvasVoice.ts`).
+    let run: { start: number; last: number; peak: number; sum: number; n: number } | null = null;
+    const report = () => {
+      if (run && run.n > 3) console.info(`[canvas-voice] ${((run.last - run.start) / 1000).toFixed(1)}s of voice: average ${(run.sum / run.n).toFixed(2)}, peak ${run.peak.toFixed(2)} (soft from 0.12, loud from 0.60)`);
+      run = null;
+    };
+    const off = subscribeMicLevel(rms => {
+      const v = voiceLoudness(rms), now = Date.now();
+      if (run && now - run.last > 600) report();
+      if (v > 0) {
+        run ??= { start: now, last: now, peak: 0, sum: 0, n: 0 };
+        run.last = now; run.peak = Math.max(run.peak, v); run.sum += v; run.n += 1;
+      }
+      feed.level(v);
+    });
+    return () => { off(); report(); };
+  }, [subscribeMicLevel, feed]);
 
   const conversation = ctx?.conversation;
   /** Messages before this index were there before the canvas opened, or were already passed on. */
