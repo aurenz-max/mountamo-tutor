@@ -20,7 +20,7 @@ export const STAGE_WIDTH = 720;
 
 /** One thing a child does. `target` and `to` are CSS selectors (or Playwright's text=...). */
 export interface PlayStep {
-  do: 'click' | 'drag' | 'set' | 'press' | 'wait' | 'voice' | 'hear' | 'voiceHeard' | 'draw';
+  do: 'click' | 'drag' | 'set' | 'press' | 'wait' | 'voice' | 'hear' | 'voiceHeard' | 'draw' | 'hold';
   target?: string;
   /** drag: where it ends, as an element... */
   to?: string;
@@ -31,7 +31,7 @@ export interface PlayStep {
   /** set: a kit control's label and its new value. */
   label?: string; value?: unknown;
   key?: string;
-  /** wait: how long. voice: how long the child keeps making that sound. */
+  /** wait: how long. voice: how long the child keeps making that sound. hold: how long the finger stays down on `target`. */
   ms?: number;
   /** voice: how loud the child is, 0-1 (the host's scale, `canvasVoice.ts`): about 0.25 is a soft voice, 0.8 a shout. */
   level?: number;
@@ -202,6 +202,13 @@ export class CanvasStage {
       return;
     }
     if (step.do === 'click') { await page.mouse.click(from.x, from.y); return; }
+    if (step.do === 'hold') {
+      await page.mouse.move(from.x, from.y);
+      await page.mouse.down();
+      await page.waitForTimeout(Math.min(MAX_WAIT_MS, Math.max(50, Number(step.ms) || 1000)));
+      await page.mouse.up();
+      return;
+    }
     const end = step.to ? await center(step.to) : { x: from.x + (Number(step.dx) || 0), y: from.y + (Number(step.dy) || 0) };
     const to = { x: end.x + (Number(step.ox) || 0), y: end.y + (Number(step.oy) || 0) };
     await page.mouse.move(from.x, from.y);

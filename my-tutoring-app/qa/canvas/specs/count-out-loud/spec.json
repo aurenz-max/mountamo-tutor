@@ -1,0 +1,187 @@
+{
+ "id": "count-out-loud",
+ "title": "Count Out Loud",
+ "request": {
+  "topic": "Counting out loud: the counting words in order, one for each",
+  "grade": "preschool (ready for kindergarten)",
+  "objective": "Say the counting words in order, one for each frog, and tell how many by the last number said."
+ },
+ "from": "written by Claude Code (no model call) for the preschool variety push (speaking; counting), USER 2026-12-13",
+ "program": "program.tsx",
+ "polish": [
+  "Counting out loud is how a child shows the counting words in order (CDC: counts to 10 at 5). Each number said in order moves one frog, so one word goes with one thing.",
+  "A number out of order, or said twice, and the frogs wait: the world's answer to a skipped or repeated word.",
+  "A child who does not talk taps the frogs; each hop says its number aloud. A tap on a frog in the pond sends it back, so tapping everything does not count them.",
+  "The last two problems also ask how many, with the misrules of counting a frog twice and skipping one."
+ ],
+ "serves": {
+  "grades": [
+   "PK",
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "count"
+  ],
+  "mechanism": "one counting word for each thing, in order",
+  "summary": "Count frogs out loud (or tap them) so each one hops into the pond as its number is said: three, then five, then seven and how many, then nine and how many. Counting words in order and the last number tells how many, ready for kindergarten."
+ },
+ "problems": [
+  {
+   "params": {
+    "n": 3,
+    "howMany": false
+   },
+   "ask": "Count the frogs out loud!",
+   "goal": "All three frogs hopped into the pond.",
+   "proof": [
+    {
+     "do": "hear",
+     "text": "one two three",
+     "shot": "pond"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "hear",
+     "text": "one three"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "n": 5,
+    "howMany": false
+   },
+   "ask": "Count all the frogs into the pond.",
+   "goal": "All five frogs are in the pond.",
+   "proof": [
+    {
+     "do": "hear",
+     "text": "one, two, three"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "hear",
+     "text": "four, five",
+     "shot": "pond"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "hear",
+     "text": "one two three four four"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "n": 7,
+    "howMany": true
+   },
+   "ask": "Count the frogs. How many are there?",
+   "goal": "All seven frogs are in the pond.",
+   "proof": [
+    {
+     "do": "hear",
+     "text": "1 2 3 4 5 6 7",
+     "shot": "pond"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "hear",
+     "text": "one two three four five six"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "n": 9,
+    "howMany": true
+   },
+   "ask": "Count them all. How many frogs?",
+   "goal": "All nine frogs are in the pond.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#frog-0"
+    },
+    {
+     "do": "click",
+     "target": "#frog-1"
+    },
+    {
+     "do": "click",
+     "target": "#frog-2"
+    },
+    {
+     "do": "click",
+     "target": "#frog-3"
+    },
+    {
+     "do": "click",
+     "target": "#frog-4"
+    },
+    {
+     "do": "click",
+     "target": "#frog-5"
+    },
+    {
+     "do": "click",
+     "target": "#frog-6"
+    },
+    {
+     "do": "click",
+     "target": "#frog-7"
+    },
+    {
+     "do": "click",
+     "target": "#frog-8",
+     "shot": "tapped"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "hear",
+     "text": "one two three four five six seven nine"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}

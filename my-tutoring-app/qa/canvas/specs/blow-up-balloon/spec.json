@@ -1,0 +1,205 @@
+{
+ "id": "blow-up-balloon",
+ "title": "Blow Up the Balloon",
+ "request": {
+  "topic": "Big and little: blow up a balloon and stop in time",
+  "grade": "preschool (age 3)",
+  "objective": "Press and hold to make a balloon grow, and let go when it is big or little enough."
+ },
+ "from": "written by Claude Code (no model call) for the preschool variety push (press and hold), USER 2026-12-13",
+ "program": "program.tsx",
+ "polish": [
+  "Age-3 bar: one hand action (press and hold), nothing to read, a pump 124 px wide, an ask of nine words or fewer.",
+  "Holding is the idea: the balloon grows only while the finger stays down, and stays as big as it was when the finger came up.",
+  "Hold too long and it pops, and a flat balloon goes on, so stopping in time is the child's own act and a pop is the world's answer, not a verdict.",
+  "Nothing marks the size wanted: no ring or line to fill to. Bear is big and Bunny is little, the way a child sizes a present."
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "measure"
+  ],
+  "mechanism": "holding longer makes it bigger",
+  "summary": "Press and hold a pump to blow up a balloon and let go in time: any balloon, a big one for Bear, a little one for Bunny, then both. Big and little and stopping in time, for a three-year-old."
+ },
+ "problems": [
+  {
+   "params": {
+    "want": [
+     "any"
+    ],
+    "friends": [
+     "none"
+    ],
+    "colors": [
+     "#ef4444"
+    ]
+   },
+   "ask": "Hold the pump. Blow up the balloon!",
+   "goal": "The balloon is at least middle-sized.",
+   "proof": [
+    {
+     "do": "hold",
+     "target": "#pump-0",
+     "ms": 1800,
+     "shot": "blown"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "hold",
+     "target": "#pump-0",
+     "ms": 200
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "params": {
+    "want": [
+     "big"
+    ],
+    "friends": [
+     "bear"
+    ],
+    "colors": [
+     "#3b82f6"
+    ]
+   },
+   "ask": "Bear wants a big balloon.",
+   "goal": "Bear's balloon is big and did not pop.",
+   "proof": [
+    {
+     "do": "hold",
+     "target": "#pump-0",
+     "ms": 2800,
+     "shot": "big"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "hold",
+     "target": "#pump-0",
+     "ms": 1200
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "params": {
+    "want": [
+     "little"
+    ],
+    "friends": [
+     "bunny"
+    ],
+    "colors": [
+     "#f472b6"
+    ]
+   },
+   "ask": "Bunny wants a little balloon.",
+   "goal": "Bunny's balloon is little, not flat and not big.",
+   "proof": [
+    {
+     "do": "hold",
+     "target": "#pump-0",
+     "ms": 1100,
+     "shot": "little"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "hold",
+     "target": "#pump-0",
+     "ms": 2600
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "params": {
+    "want": [
+     "big",
+     "little"
+    ],
+    "friends": [
+     "bear",
+     "bunny"
+    ],
+    "colors": [
+     "#22c55e",
+     "#facc15"
+    ]
+   },
+   "ask": "A big one for Bear, a little one for Bunny.",
+   "goal": "Bear's balloon is big and Bunny's is little.",
+   "proof": [
+    {
+     "do": "hold",
+     "target": "#pump-0",
+     "ms": 2800,
+     "shot": "bear"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "hold",
+     "target": "#pump-1",
+     "ms": 1100,
+     "shot": "both"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "hold",
+     "target": "#pump-0",
+     "ms": 2500
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "hold",
+     "target": "#pump-1",
+     "ms": 2500
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  }
+ ]
+}

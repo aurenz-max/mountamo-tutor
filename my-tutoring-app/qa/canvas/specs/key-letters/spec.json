@@ -1,0 +1,201 @@
+{
+ "id": "key-letters",
+ "title": "Key Letters",
+ "request": {
+  "topic": "Find letters on a computer keyboard",
+  "grade": "preschool (ready for kindergarten)",
+  "objective": "Find and press a letter's key: from a capital, from a small letter, from its name alone, then type a short word in order."
+ },
+ "from": "written by Claude Code (no model call) for the preschool variety push (keyboard, basic computer skills), USER 2026-12-13",
+ "program": "program.tsx",
+ "polish": [
+  "The keys show capitals in keyboard order, as a real keyboard does, so finding a small letter means knowing its capital.",
+  "The misses are the letter mix-ups of this age: b for d, n for m, z for s, and a word typed out of order.",
+  "Only the child's own letters appear on the strip; nothing marks a right or wrong key. The back key rubs out the last letter.",
+  "Real keys and drawn keys do the same thing, so a tablet child does the same task."
+ ],
+ "serves": {
+  "grades": [
+   "PK",
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose",
+   "order"
+  ],
+  "mechanism": "each letter has its own key",
+  "summary": "Find a letter on a keyboard and press it: from a capital B, from a small m, from the name S alone, then type CAT in order. Letter names, capital and small, and first keyboard skills, ready for kindergarten."
+ },
+ "problems": [
+  {
+   "params": {
+    "card": "B",
+    "small": false,
+    "want": "b"
+   },
+   "ask": "Press the key with this letter.",
+   "goal": "B is on the strip.",
+   "proof": [
+    {
+     "do": "press",
+     "key": "b",
+     "shot": "b"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "press",
+     "key": "d"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  },
+  {
+   "params": {
+    "card": "m",
+    "small": true,
+    "want": "m"
+   },
+   "ask": "This is a small m. Press its key.",
+   "goal": "M is on the strip.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#key-m",
+     "shot": "m"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  },
+  {
+   "params": {
+    "card": "",
+    "small": false,
+    "want": "s"
+   },
+   "ask": "Press the S key.",
+   "goal": "S is on the strip.",
+   "proof": [
+    {
+     "do": "press",
+     "key": "s",
+     "shot": "s"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "press",
+     "key": "z"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  },
+  {
+   "params": {
+    "card": "cat",
+    "small": false,
+    "want": "cat",
+    "pic": "🐱"
+   },
+   "ask": "Type the word on the card.",
+   "goal": "C A T is on the strip, in order.",
+   "proof": [
+    {
+     "do": "press",
+     "key": "c"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "press",
+     "key": "t"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#key-back"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "press",
+     "key": "t",
+     "shot": "cat"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "press",
+     "key": "c"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "press",
+     "key": "t"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "press",
+     "key": "a"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  }
+ ]
+}

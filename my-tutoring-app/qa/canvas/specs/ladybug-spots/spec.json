@@ -1,0 +1,424 @@
+{
+ "id": "ladybug-spots",
+ "title": "Ladybug Spots",
+ "request": {
+  "topic": "Dots on purpose: pre-writing marks",
+  "grade": "preschool (age 3)",
+  "objective": "Make dots with one finger where they are wanted: on a ladybug, not the leaf, one on each wing, and on each ladybug."
+ },
+ "from": "written by Claude Code (no model call) for the preschool variety push (finger drawing at age 3), USER 2026-12-13",
+ "program": "program.tsx",
+ "polish": [
+  "Age-3 bar: one hand action (dab a dot), a ladybug 210 px wide, an ask of nine words or fewer.",
+  "A dot is the first mark a child makes on purpose; the kit's shapeOf tells a dab from a line or a scribble, so scribbling over the bug is not spots.",
+  "Spots stay exactly as dabbed and nothing changes colour when there are enough.",
+  "The misses are the usual ones: a scribble instead of dots, spots on the leaf, all the spots on one wing, all the spots on one ladybug."
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "a dot is a mark made on purpose",
+  "summary": "Dab spots on a ladybug with one finger: three spots, spots on the bug and not the leaf, a spot on each wing, then spots on each of two ladybugs. Making dots on purpose, early pre-writing, for a three-year-old."
+ },
+ "problems": [
+  {
+   "params": {
+    "bugs": 1,
+    "need": 3,
+    "eachWing": false,
+    "leafSpots": true,
+    "color": "red"
+   },
+   "ask": "Give the ladybug her spots!",
+   "goal": "Three or more dots on the ladybug.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -120,
+       10
+      ],
+      [
+       -118,
+       11
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -80,
+       45
+      ],
+      [
+       -78,
+       46
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -50,
+       -5
+      ],
+      [
+       -48,
+       -4
+      ]
+     ],
+     "shot": "spots"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -170,
+       0
+      ],
+      [
+       -20,
+       30
+      ],
+      [
+       -160,
+       50
+      ],
+      [
+       -30,
+       -20
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "bugs": 1,
+    "need": 3,
+    "eachWing": false,
+    "leafSpots": false,
+    "color": "red"
+   },
+   "ask": "Spots on the ladybug, not on the leaf.",
+   "goal": "Three or more dots on the ladybug and no marks on the leaf.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -130,
+       0
+      ],
+      [
+       -128,
+       1
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -90,
+       40
+      ],
+      [
+       -88,
+       41
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -45,
+       10
+      ],
+      [
+       -43,
+       11
+      ]
+     ],
+     "shot": "spots"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -120,
+       10
+      ],
+      [
+       -118,
+       11
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -60,
+       30
+      ],
+      [
+       -58,
+       31
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       210,
+       0
+      ],
+      [
+       212,
+       1
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       230,
+       60
+      ],
+      [
+       232,
+       61
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "bugs": 1,
+    "need": 2,
+    "eachWing": true,
+    "leafSpots": true,
+    "color": "yellow"
+   },
+   "ask": "Give her a spot on each wing.",
+   "goal": "At least one dot on the left wing and one on the right wing.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -140,
+       20
+      ],
+      [
+       -138,
+       21
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -40,
+       30
+      ],
+      [
+       -38,
+       31
+      ]
+     ],
+     "shot": "wings"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -150,
+       0
+      ],
+      [
+       -148,
+       1
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -130,
+       50
+      ],
+      [
+       -128,
+       51
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "bugs": 2,
+    "need": 2,
+    "eachWing": false,
+    "leafSpots": true,
+    "color": "orange"
+   },
+   "ask": "Give each ladybug two spots.",
+   "goal": "Two or more dots on each ladybug.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -170,
+       10
+      ],
+      [
+       -168,
+       11
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -110,
+       40
+      ],
+      [
+       -108,
+       41
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       100,
+       10
+      ],
+      [
+       102,
+       11
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       160,
+       40
+      ],
+      [
+       162,
+       41
+      ]
+     ],
+     "shot": "both"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -170,
+       10
+      ],
+      [
+       -168,
+       11
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -110,
+       40
+      ],
+      [
+       -108,
+       41
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -150,
+       -30
+      ],
+      [
+       -148,
+       -29
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -120,
+       60
+      ],
+      [
+       -118,
+       61
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

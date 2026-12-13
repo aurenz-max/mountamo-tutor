@@ -1,0 +1,313 @@
+{
+ "id": "tell-puppy",
+ "title": "Tell Puppy",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a word tells someone what you see",
+  "summary": "Say the name of a thing in a window (or tap its picture) so Puppy, who cannot see over the fence, brings it: a ball, a banana among fruit, a red ball among balls and cars, a duck. Naming things out loud for a three-year-old."
+ },
+ "request": {
+  "topic": "Saying the names of things out loud",
+  "grade": "preschool (age 3)",
+  "objective": "Name a thing out loud so a friend who cannot see it can bring it; then name a colour and a thing together."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Tell Puppy (preschool, age 3): saying the word. A thing sits in the window of a fence; Puppy is on the other side\n  // and cannot see it. The child tells Puppy what it is, out loud (\"a ball!\"), and Puppy runs to bring that thing. A\n  // child who does not talk taps one of three picture cards, which says its word and sends Puppy the same way. Puppy\n  // brings whatever it was told, right or wrong. Naming things out loud (expressive words), then a colour and a thing.\n  // The kit's useHeard and heardWord (the child's voice), lumina.say (a card's word) and Buddy (Puppy).\n  // params.show: the thing in the window. params.cards: three things on cards, left to right.\n  const W = 680, H = 450;\n  const THINGS = {\n    ball: { words: [['ball']], say: 'ball', pic: '⚽' }, cup: { words: [['cup', 'mug']], say: 'cup', pic: '🥤' }, shoe: { words: [['shoe', 'sneaker', 'boot']], say: 'shoe', pic: '👟' },\n    banana: { words: [['banana']], say: 'banana', pic: '🍌' }, apple: { words: [['apple']], say: 'apple', pic: '🍎' }, hat: { words: [['hat', 'cap']], say: 'hat', pic: '🧢' },\n    'red-ball': { words: [['red'], ['ball']], say: 'red ball', ball: '#ef4444' }, 'blue-ball': { words: [['blue'], ['ball']], say: 'blue ball', ball: '#3b82f6' },\n    'red-car': { words: [['red'], ['car']], say: 'red car', pic: '🚗' }, bear: { words: [['bear', 'teddy']], say: 'teddy bear', pic: '🧸' },\n    duck: { words: [['duck', 'ducky']], say: 'duck', pic: '🦆' }, spoon: { words: [['spoon']], say: 'spoon', pic: '🥄' },\n  };\n  const show = THINGS[params.show] ? params.show : 'ball';\n  const cards = (Array.isArray(params.cards) ? params.cards : ['cup', 'ball', 'shoe']).filter(c => THINGS[c]).slice(0, 3);\n  const [told, setTold] = useState([]);\n  const [puzzled, setPuzzled] = useState(0);\n  // The most specific thing the words name: 'red ball' beats 'ball'. Every word of a thing's name must be heard.\n  const named = text => {\n    let best = null, size = 0;\n    for (const k of Object.keys(THINGS)) {\n      const ws = THINGS[k].words;\n      if (ws.every(alts => heardWord(text, alts)) && ws.length > size) { best = k; size = ws.length; }\n    }\n    return best;\n  };\n  const tell = k => { setTold(t => [...t.slice(-4), k]); playSound('boing', { loud: 0.4 }); };\n  useHeard((text, done) => { if (!done) return; const k = named(text); if (k) tell(k); else setPuzzled(n => n + 1); });\n  const brought = told.length ? told[told.length - 1] : null;\n  useEffect(() => { lumina.answer(THINGS[show].say); }, []);\n  useEffect(() => {\n    lumina.goal(brought === show);\n    lumina.scene({ inTheWindow: THINGS[show].say, cards: cards.map(c => THINGS[c].say), puppyWasTold: told.length ? told.map(k => THINGS[k].say) : 'nothing yet', puppyIsHolding: brought ? THINGS[brought].say : 'nothing', wordsPuppyDidNotKnow: puzzled });\n  }, [told, puzzled]);\n\n  const thing = (k, s) => THINGS[k].ball\n    ? <g transform={`scale(${s})`}><circle r=\"40\" fill={THINGS[k].ball} stroke=\"#0f172a\" strokeWidth=\"4\" /><path d=\"M -38 -6 Q 0 18 38 -6\" fill=\"none\" stroke=\"#fff\" strokeWidth=\"6\" /></g>\n    : <text textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={84 * s}>{THINGS[k].pic}</text>;\n  return (\n    <Panel title=\"Over the Fence\" caption=\"Say what you see, or tap its picture.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect width={W} height={H} rx=\"14\" fill=\"#bae6fd\" />\n        <rect y=\"250\" width={W} height=\"200\" rx=\"14\" fill=\"#86efac\" />\n        <g style={{ pointerEvents: 'none' }}>\n          {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M ${300 + i * 26} 300 V 120 l 12 -16 l 12 16 V 300 Z`} fill=\"#d6a36a\" stroke=\"#7c4a1e\" strokeWidth=\"3\" />)}\n          <rect x=\"296\" y=\"150\" width=\"160\" height=\"14\" fill=\"#b07a45\" /><rect x=\"296\" y=\"250\" width=\"160\" height=\"14\" fill=\"#b07a45\" />\n          <g transform=\"translate(150 170)\"><rect x=\"-80\" y=\"-70\" width=\"160\" height=\"140\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#92400e\" strokeWidth=\"6\" />{thing(show, 1)}</g>\n          <Buddy kind=\"dog\" x={560} y={300} size={0.9} mood={brought ? 'happy' : 'calm'} act={brought ? 'jump' : puzzled ? 'shake' : null} actKey={told.length * 10 + puzzled} />\n          {brought && <g transform=\"translate(615 255)\">{thing(brought, 0.5)}</g>}\n        </g>\n        {cards.map((c, i) => {\n          const x = 190 + i * 150;\n          return <g key={c} id={'card-' + c} onClick={() => { lumina.say(THINGS[c].say); tell(c); }} style={{ cursor: 'pointer' }}>\n            <rect x={x - 60} y=\"320\" width=\"120\" height=\"112\" rx=\"14\" fill=\"#fff\" stroke=\"#475569\" strokeWidth=\"3\" />\n            <g transform={`translate(${x} 376)`} style={{ pointerEvents: 'none' }}>{thing(c, 0.8)}</g>\n          </g>;\n        })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "show": "ball",
+    "cards": [
+     "cup",
+     "ball",
+     "shoe"
+    ]
+   },
+   "ask": "Tell Puppy what is in the window.",
+   "goal": "Puppy brought the ball.",
+   "proof": [
+    {
+     "do": "hear",
+     "text": "a ball!",
+     "shot": "told"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-cup"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "inTheWindow": "ball",
+    "cards": [
+     "cup",
+     "ball",
+     "shoe"
+    ],
+    "puppyWasTold": "nothing yet",
+    "puppyIsHolding": "nothing",
+    "wordsPuppyDidNotKnow": 0
+   },
+   "proofScene": {
+    "inTheWindow": "ball",
+    "cards": [
+     "cup",
+     "ball",
+     "shoe"
+    ],
+    "puppyWasTold": [
+     "ball"
+    ],
+    "puppyIsHolding": "ball",
+    "wordsPuppyDidNotKnow": 0
+   },
+   "missScene": {
+    "inTheWindow": "ball",
+    "cards": [
+     "cup",
+     "ball",
+     "shoe"
+    ],
+    "puppyWasTold": [
+     "cup"
+    ],
+    "puppyIsHolding": "cup",
+    "wordsPuppyDidNotKnow": 0
+   },
+   "spoken": {
+    "answer": "ball"
+   }
+  },
+  {
+   "params": {
+    "show": "banana",
+    "cards": [
+     "apple",
+     "hat",
+     "banana"
+    ]
+   },
+   "ask": "What is it? Tell Puppy!",
+   "goal": "Puppy brought the banana.",
+   "proof": [
+    {
+     "do": "hear",
+     "text": "banana"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "hear",
+     "text": "apple"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "inTheWindow": "banana",
+    "cards": [
+     "apple",
+     "hat",
+     "banana"
+    ],
+    "puppyWasTold": "nothing yet",
+    "puppyIsHolding": "nothing",
+    "wordsPuppyDidNotKnow": 0
+   },
+   "proofScene": {
+    "inTheWindow": "banana",
+    "cards": [
+     "apple",
+     "hat",
+     "banana"
+    ],
+    "puppyWasTold": [
+     "banana"
+    ],
+    "puppyIsHolding": "banana",
+    "wordsPuppyDidNotKnow": 0
+   },
+   "missScene": {
+    "inTheWindow": "banana",
+    "cards": [
+     "apple",
+     "hat",
+     "banana"
+    ],
+    "puppyWasTold": [
+     "apple"
+    ],
+    "puppyIsHolding": "apple",
+    "wordsPuppyDidNotKnow": 0
+   },
+   "spoken": {
+    "answer": "banana"
+   }
+  },
+  {
+   "params": {
+    "show": "red-ball",
+    "cards": [
+     "blue-ball",
+     "red-car",
+     "red-ball"
+    ]
+   },
+   "ask": "Tell Puppy the colour and the thing.",
+   "goal": "Puppy brought the red ball.",
+   "proof": [
+    {
+     "do": "hear",
+     "text": "the red ball",
+     "shot": "red ball"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "hear",
+     "text": "blue ball"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "inTheWindow": "red ball",
+    "cards": [
+     "blue ball",
+     "red car",
+     "red ball"
+    ],
+    "puppyWasTold": "nothing yet",
+    "puppyIsHolding": "nothing",
+    "wordsPuppyDidNotKnow": 0
+   },
+   "proofScene": {
+    "inTheWindow": "red ball",
+    "cards": [
+     "blue ball",
+     "red car",
+     "red ball"
+    ],
+    "puppyWasTold": [
+     "red ball"
+    ],
+    "puppyIsHolding": "red ball",
+    "wordsPuppyDidNotKnow": 0
+   },
+   "missScene": {
+    "inTheWindow": "red ball",
+    "cards": [
+     "blue ball",
+     "red car",
+     "red ball"
+    ],
+    "puppyWasTold": [
+     "blue ball"
+    ],
+    "puppyIsHolding": "blue ball",
+    "wordsPuppyDidNotKnow": 0
+   },
+   "spoken": {
+    "answer": "red ball"
+   }
+  },
+  {
+   "params": {
+    "show": "duck",
+    "cards": [
+     "duck",
+     "bear",
+     "spoon"
+    ]
+   },
+   "ask": "Who is in the window? Tell Puppy.",
+   "goal": "Puppy brought the duck.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-duck"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "hear",
+     "text": "teddy"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "inTheWindow": "duck",
+    "cards": [
+     "duck",
+     "teddy bear",
+     "spoon"
+    ],
+    "puppyWasTold": "nothing yet",
+    "puppyIsHolding": "nothing",
+    "wordsPuppyDidNotKnow": 0
+   },
+   "proofScene": {
+    "inTheWindow": "duck",
+    "cards": [
+     "duck",
+     "teddy bear",
+     "spoon"
+    ],
+    "puppyWasTold": [
+     "duck"
+    ],
+    "puppyIsHolding": "duck",
+    "wordsPuppyDidNotKnow": 0
+   },
+   "missScene": {
+    "inTheWindow": "duck",
+    "cards": [
+     "duck",
+     "teddy bear",
+     "spoon"
+    ],
+    "puppyWasTold": [
+     "teddy bear"
+    ],
+    "puppyIsHolding": "teddy bear",
+    "wordsPuppyDidNotKnow": 0
+   },
+   "spoken": {
+    "answer": "duck"
+   }
+  }
+ ]
+}
