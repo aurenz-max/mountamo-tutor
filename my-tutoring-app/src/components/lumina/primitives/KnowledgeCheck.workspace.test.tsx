@@ -108,3 +108,31 @@ it('a problem the spoken kinds cannot ask is worked on screen, so the set still 
   const judged = render(<KnowledgeCheck data={data(unaskable) as never} />);
   expect(judged.container.querySelector('[data-workspace-unbound]')).not.toBeNull();
 });
+
+const TRACTOR = { ...base, gradeLevel: 'Pre-K', type: 'multiple_choice', id: 'mc3', question: 'Which part helps a tractor roll on the farm?',
+  correctOptionId: 'B', options: [{ id: 'A', text: 'Bucket', emoji: '🪣' }, { id: 'B', text: 'Big wheel', emoji: '🛞' },
+    { id: 'C', text: 'Steering wheel', emoji: '☸️' }] };
+
+it('a spoken menu is also buttons: a touch answers it with no word said (USER 2026-12-13)', () => {
+  const h = mount([TRACTOR]);
+  expect(h.state().task!.demand.response).toBe('speech');
+  const card = document.querySelector('[data-pip-object="option-B"]') as HTMLButtonElement;
+  expect(card.tagName).toBe('BUTTON');
+  expect(card.disabled).toBe(false);
+  fireEvent.click(card);
+  expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: true, source: 'gesture' });
+});
+
+it('a wrong spoken answer never locks the cards: a touch reopens the item and counts', () => {
+  const h = mount([TRACTOR]);
+  h.say('steering wheel'); h.feedback('incorrect'); h.confirmVisible();
+  expect(h.state().task!.phase).toBe('checked');
+  fireEvent.click(document.querySelector('[data-pip-object="option-B"]')!);
+  expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: true, source: 'gesture' });
+});
+
+it('the tutor is told a word shared by two choices picks neither', () => {
+  const h = mount([TRACTOR]);
+  expect(h.state().task!.demand.constraints).toMatch(/touch it on the screen/);
+  expect(h.state().task!.demand.constraints).toMatch(/"wheel" is on more than one choice/);
+});
