@@ -278,9 +278,15 @@ ${feedback}`,
       {
         const shown = {
           ...plan,
+          // An explain hook is never shown as the question: it only names the
+          // concept. Sent as printedText, the reviewer checked "excavator"
+          // against the answer "scoops and dumps" and rejected every
+          // printed-word explain plan (the dump-truck plans, which drew a
+          // picture hook, passed).
           targets: plan.targets.map(({ stimulusText, stimulusEmoji, ...rest }) => ({
             ...rest,
-            ...(stimulusEmoji ? { shownPicture: stimulusEmoji } : { printedText: stimulusText }),
+            ...(plan.task === 'explain_concept' ? { conceptHook: stimulusEmoji || stimulusText }
+              : stimulusEmoji ? { shownPicture: stimulusEmoji } : { printedText: stimulusText }),
           })),
         };
         const review = await ai.models.generateContent({
@@ -288,7 +294,9 @@ ${feedback}`,
           contents: `Independently check this proposed spoken-practice plan against the ORIGINAL context.
 CONTEXT: ${context}
 PLAN: ${JSON.stringify(shown)}
-Each target shows the child EITHER shownPicture (an emoji, no words printed) OR printedText.
+Each naming/reading target shows the child EITHER shownPicture (an emoji, no words printed) OR
+printedText. An explain_concept target instead carries conceptHook: the word or picture that NAMES
+the concept. It is not shown as a question and is never expected to match the answer.
 This is a TASK PLAN, not the generated practice session. Its targets array is ONLY for visual
 naming, explicitly enumerated reading targets, compare_choice — where the targets are the
 required comparison WORDS themselves (the objects each item compares are written later, so their
@@ -309,7 +317,8 @@ writes those items. A numerical range (within five), a phonics pattern, or an ar
 does NOT enumerate a required set. Do not reject a valid open plan for lacking practice items.
 Reject if the task changes the requested learner action, any required named member is missing,
 any target is outside scope, a symbol glyph or picture is wrong/ambiguous, any name/alternate is
-incorrect, or a letter-name task was admitted. Check EVERY displayed stimulus against its answer.
+incorrect, or a letter-name task was admitted. For naming and reading, check EVERY displayed stimulus
+(shownPicture or printedText) against its answer; a conceptHook is not a displayed stimulus.
 A named list must be marked closedSet and fully represented, even if another member dominates the topic.
 Reading must decode the printed text; naming a symbol/picture must retrieve its name without printing it.
 Do not approve merely because quotes occur in the input. Return valid and a short reason.`,
