@@ -227,6 +227,17 @@ it('asks a timed-out reading once more, and only once', async () => {
   expect(s.classify).toHaveBeenCalledTimes(2);
 });
 
+it('the re-ask waits 15 s, so a route that answers late still credits (2026-12-13 "big wheel")', async () => {
+  vi.useFakeTimers();
+  const s = setup(true); let calls = 0;
+  s.classify.mockImplementation((...args: unknown[]) => ++calls === 1 ? hang(args[1] as AbortSignal)
+    : new Promise<DialogueDecision>(r => setTimeout(() => r({ ...success, verdictConfidence: .99 }), 10000)));
+  s.turn(); await vi.advanceTimersByTimeAsync(4000);
+  expect(s.classify).toHaveBeenCalledTimes(2);
+  await vi.advanceTimersByTimeAsync(10000); await settle();
+  expect(s.execute).toHaveBeenCalledOnce();
+});
+
 it('a timed-out reading that then succeeds commits the verdict', async () => {
   vi.useFakeTimers();
   const s = setup(true); let calls = 0;
