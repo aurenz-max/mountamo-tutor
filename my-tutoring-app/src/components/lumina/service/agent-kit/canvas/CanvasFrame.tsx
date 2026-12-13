@@ -12,7 +12,7 @@
  * is given `swap` (`acceptsParams`); an older saved page is reloaded per problem as before.
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { heardText, type CanvasVoiceSource } from './canvasVoice';
+import { heardText, voiceHeard, type CanvasVoiceSource } from './canvasVoice';
 
 /** A tap on a named element or button, or a drag that ended somewhere else. */
 export interface CanvasAct { type: 'tap' | 'drop'; id: string | null; to?: string | null }
@@ -50,12 +50,14 @@ export interface CanvasFrameProps {
    * kit's useVoice and useHeard call), and never while the frame is locked.
    */
   voice?: CanvasVoiceSource;
+  /** The page started or stopped listening, and may act on what it hears (the host asks the decisions model only then). */
+  onHearing?: (on: boolean) => void;
 }
 
 /** At most this often the page is told the child's loudness: ~15 a second is smooth for a picture and cheap. */
 const VOICE_EVERY_MS = 66;
 
-export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, swap, locked, onGoal, onScene, onAct, onWrongTry, onSay, onError, voice }) => {
+export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, swap, locked, onGoal, onScene, onAct, onWrongTry, onSay, onError, voice, onHearing }) => {
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(520);
   const [listening, setListening] = useState(false);
@@ -93,7 +95,7 @@ export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, 
   const hearing = listening && !locked && !!voice;
   useEffect(() => {
     if (!hearing || !voice) return;
-    const post = (kind: 'voice' | 'heard', data: unknown) => frame.current?.contentWindow?.postMessage({ source: PARAMS_MESSAGE, kind, data }, '*');
+    const post = (kind: 'voice' | 'heard' | 'voiceHeard', data: unknown) => frame.current?.contentWindow?.postMessage({ source: PARAMS_MESSAGE, kind, data }, '*');
     let lastAt = 0, lastLevel = 0;
     const offLevel = voice.subscribeLevel(level => {
       const now = Date.now(), v = Math.max(0, Math.min(1, level));
@@ -104,8 +106,12 @@ export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, 
       post('voice', v);
     });
     const offHeard = voice.subscribeHeard(h => { const text = heardText(h.text); if (text) post('heard', { text, done: h.done }); });
-    return () => { offLevel(); offHeard(); if (lastLevel > 0) post('voice', 0); };
+    const offVoice = voice.subscribeVoiceHeard(h => { const v = voiceHeard(h); if (v) post('voiceHeard', v); });
+    return () => { offLevel(); offHeard(); offVoice(); if (lastLevel > 0) post('voice', 0); };
   }, [hearing, voice]);
+  const hearingRef = useRef(onHearing);
+  hearingRef.current = onHearing;
+  useEffect(() => { hearingRef.current?.(hearing); }, [hearing]);
 
   const want = swap ? `${swap.id}#${run}` : null;
   useEffect(() => {

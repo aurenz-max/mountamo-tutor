@@ -37,7 +37,7 @@ All Lumina canvases share one look, so a child moving between them sees one worl
 - A character the child helps, feeds, wakes or tells what to do is the kit's Buddy (a bear, dog, cat, bunny, lion or frog with a mood and a move), so the same friends appear in every canvas. Its mood and moves answer what the child did in the world, the same way for a right and a wrong try: a puppy that was told to sleep sleeps.
 - For a preschool canvas, things the child moves into places use the kit's useDragDrop, so a near miss lands and a tap-then-tap works; finger drawing uses useDraw with shapeOf; blocks that stack use settleStack.
 - Sound comes from the kit: playNote, playDrum and playSound for the world's own sounds, useBeat for a steady beat. Never write an AudioContext.
-- A canvas may be worked by voice (useVoice for how loud, useHeard for the words said). The rest of the screen still works by hand: every word a child can say has a picture to tap, and a loudness canvas draws the child's voice (rings that grow with it) so the child sees they are heard.`;
+- A canvas may be worked by voice (useVoiceHeard for how the child used their voice, soft or loud, as the lesson heard each turn; useVoice only to draw the voice as it happens; useHeard for the words said). The rest of the screen still works by hand: every word a child can say has a picture to tap, and a loudness canvas draws the child's voice (rings that grow with it) so the child sees they are heard.`;
 
 /**
  * How the standard classroom manipulatives are drawn (USER 2026-11-28). The kit's displays (`displays.ts`) drew these

@@ -1,8 +1,10 @@
 function Display({ params, lumina }) {
   // Soft voice, big voice (preschool, age 3): the child uses their own voice, softly or loudly, and the meadow answers.
-  // A bunny hides in its hole and comes out only for a soft voice that keeps going; a shout sends it back down. A lion
-  // sleeps on a rock and wakes only for a big loud voice. Rings round the child's spot at the bottom grow with the voice,
-  // so the child sees they are heard. Worked by voice alone (the kit's useVoice); offline the tester's stand-in plays it.
+  // A bunny hides in its hole and comes out only for a soft voice; a big voice sends it back down. A lion sleeps on a
+  // rock and wakes only for a big loud voice. How the child used their voice is the lesson's reading of each turn
+  // (useVoiceHeard: the decisions model hears the turn's clip), never the mic level, which the mic's gain control
+  // flattens. The level (useVoice) only draws the voice: rings round the child's spot grow with it, and the bunny's ears
+  // come up while it hears something, so the child sees they are heard. Offline the tester's stand-in plays both.
   // params.who: 'bunny' | 'lion' | 'both'. params.sky: 'day' | 'evening'.
   const W = 680, H = 450;
   const who = params.who === 'lion' || params.who === 'both' ? params.who : 'bunny';
@@ -12,29 +14,34 @@ function Display({ params, lumina }) {
   const [bunny, setBunny] = useState('in');
   const [lion, setLion] = useState('asleep');
   const [startled, setStartled] = useState(0);
+  const [lastVoice, setLastVoice] = useState('none yet');
 
-  useEffect(() => {
-    if (v.band === 'soft' && v.ms >= 1500 && bunny !== 'out') setBunny('out');
-    else if (v.band === 'soft' && v.ms >= 500 && bunny === 'in') setBunny('peek');
-    if (v.band === 'loud' && v.ms >= 250) {
-      if (hasBunny && bunny !== 'in') { setBunny('in'); setStartled(n => n + 1); }
-      if (hasLion && lion === 'asleep' && v.ms >= 600) { setLion('awake'); playSound('boing'); }
+  useVoiceHeard((voice) => {
+    if (voice === 'none') return;
+    setLastVoice(voice === 'soft' ? 'a soft voice' : voice === 'loud' ? 'a big loud voice' : 'an ordinary voice');
+    if (voice === 'soft') { if (hasBunny) setBunny('out'); return; }
+    if (voice === 'loud') {
+      if (hasBunny && bunny === 'out') { setBunny('in'); setStartled(n => n + 1); }
+      if (hasLion && lion === 'asleep') { setLion('awake'); playSound('boing'); }
     }
-  }, [v.band, v.ms]);
+    // An ordinary voice: the shy bunny stays down (or goes back down) and the lion sleeps on.
+    if (voice === 'ordinary' && hasBunny) setBunny('in');
+  });
 
   useEffect(() => {
     const goal = who === 'bunny' ? bunny === 'out' : who === 'lion' ? lion === 'awake' : bunny === 'out' && lion === 'asleep';
     lumina.goal(goal);
     lumina.scene({
-      ...(hasBunny ? { bunny: bunny === 'out' ? 'out of its hole' : bunny === 'peek' ? 'peeking out' : 'down in its hole' } : {}),
+      ...(hasBunny ? { bunny: bunny === 'out' ? 'out of its hole' : 'down in its hole' } : {}),
       ...(hasLion ? { lion: lion } : {}),
-      childsVoiceNow: v.band === 'quiet' ? 'quiet' : v.band === 'soft' ? 'a soft voice' : 'a loud voice',
+      childIsTalkingNow: v.band === 'quiet' ? 'no' : 'yes',
+      theLastVoiceTheMeadowHeard: lastVoice,
       timesTheBunnyDuckedBackDown: startled,
     });
-  }, [bunny, lion, v.band, startled]);
+  }, [bunny, lion, v.band === 'quiet', lastVoice, startled]);
 
   const BX = hasLion ? 210 : 340, HOLE = 330;
-  const bunnyY = bunny === 'out' ? 0 : bunny === 'peek' ? 52 : 96;
+  const bunnyY = bunny === 'out' ? 0 : v.band !== 'quiet' ? 52 : 96;
   const ring = Math.round(v.level * 100) / 100;
 
   return (

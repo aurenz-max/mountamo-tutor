@@ -253,9 +253,11 @@ const VoiceStandIn: React.FC = () => {
     const timer = setInterval(() => pretendVoice.level(held), 60);
     return () => { clearInterval(timer); pretendVoice.level(0); };
   }, [held]);
-  const hold = (level: number) => ({
-    onPointerDown: () => setHeld(level), onPointerUp: () => setHeld(null), onPointerLeave: () => setHeld(null), onPointerCancel: () => setHeld(null),
-  });
+  // Letting go ends the child's turn: the decisions model's reading of it (`useVoiceHeard`) is played as that voice.
+  const hold = (level: number) => {
+    const end = () => setHeld(h => { if (h === level) pretendVoice.voiceHeard({ voice: level >= 0.6 ? 'loud' : 'soft', p: 0.9 }); return null; });
+    return { onPointerDown: () => setHeld(level), onPointerUp: end, onPointerLeave: end, onPointerCancel: end };
+  };
   const send = () => { if (said.trim()) pretendVoice.heard({ text: said, done: true }); setSaid(''); };
   return (
     <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300" data-canvas-voice-standin="">
