@@ -1,0 +1,266 @@
+{
+ "id": "count-out-loud",
+ "title": "Count Out Loud",
+ "serves": {
+  "grades": [
+   "PK",
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "count"
+  ],
+  "mechanism": "one counting word for each thing, in order",
+  "summary": "Count frogs out loud (or tap them) so each one hops into the pond as its number is said: three, then five, then seven and how many, then nine and how many. Counting words in order and the last number tells how many, ready for kindergarten."
+ },
+ "request": {
+  "topic": "Counting out loud: the counting words in order, one for each",
+  "grade": "preschool (ready for kindergarten)",
+  "objective": "Say the counting words in order, one for each frog, and tell how many by the last number said."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Count Out Loud (ready for kindergarten): frogs sit on a log. The child counts out loud, \"one, two, three...\", and\n  // each time they say the next number in order the next frog hops into the pond; a number out of order (or said twice)\n  // and the frogs wait. A child who does not talk taps a frog on the log: it hops in and the tutor says its number;\n  // a tap on a frog in the pond sends it back to the log. Then, on the later problems, how many frogs are in the pond:\n  // the last number said. Saying the counting words in order, one for each, and the last number tells how many.\n  // The kit's useHeard (the child's voice), lumina.say and Buddy (the frogs).\n  // params.n: frogs on the log (2-10). params.howMany: true also asks how many are in the pond.\n  const W = 680, H = 450;\n  const n = Math.max(2, Math.min(10, Number(params.n) || 3));\n  const howMany = params.howMany === true;\n  const NUM = { one: 1, won: 1, two: 2, to: 2, too: 2, three: 3, four: 4, for: 4, five: 5, six: 6, seven: 7, eight: 8, ate: 8, nine: 9, ten: 10 };\n  const toNum = t => (NUM[t] != null ? NUM[t] : /^\\d+$/.test(t) ? Number(t) : null);\n  const [inPond, setInPond] = useState([]); // frog indexes, in the order they hopped\n  const [waited, setWaited] = useState(0);\n  const base = useRef(0);\n  const counted = inPond.length;\n  // The numbers said in this breath, in order, from where the count stood when the child began talking.\n  useHeard((text, done) => {\n    const nums = String(text).toLowerCase().split(/[^a-z0-9]+/).map(toNum).filter(v => v != null);\n    let k = base.current;\n    for (const v of nums) { if (v === k + 1 && k < n) k++; else if (v !== k) break; }\n    const want = Math.min(n, k);\n    setInPond(p => (want > p.length ? p.concat(Array.from({ length: n }, (_, i) => i).filter(i => !p.includes(i)).slice(0, want - p.length)) : p));\n    if (done) { if (nums.length && k === base.current) setWaited(w => w + 1); base.current = want; }\n  });\n  useEffect(() => { base.current = inPond.length; }, [inPond.length]);\n  const tap = i => {\n    if (inPond.includes(i)) { setInPond(p => p.filter(x => x !== i)); playSound('splash', { loud: 0.3 }); return; }\n    lumina.say(['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][inPond.length]);\n    setInPond(p => [...p, i]); playSound('splash', { loud: 0.5 });\n  };\n  useEffect(() => { if (howMany) lumina.answer(n, [{ says: n + 1, because: 'counted one frog twice' }, { says: n - 1, because: 'skipped a frog' }]); }, []);\n  useEffect(() => {\n    lumina.goal(counted === n);\n    lumina.scene({ frogsOnTheLog: n - counted, frogsInThePond: counted, timesTheFrogsWaitedForTheRightNumber: waited });\n  }, [counted, waited]);\n\n  const LOG = { x: 40, y: 250, w: 300 };\n  const logX = i => LOG.x + 30 + (i % 5) * 58, logY = i => (i < 5 ? 250 : 150);\n  const pondSpot = k => ({ x: 430 + (k % 4) * 58, y: 330 + Math.floor(k / 4) * 40 });\n  return (\n    <Panel title=\"Frog Pond\" caption=\"Count out loud, or tap a frog.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'manipulation', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect width={W} height={H} rx=\"14\" fill=\"#bbf7d0\" />\n        <ellipse cx=\"520\" cy=\"360\" rx=\"160\" ry=\"80\" fill=\"#38bdf8\" stroke=\"#0369a1\" strokeWidth=\"5\" style={{ pointerEvents: 'none' }} />\n        <rect x={LOG.x} y={LOG.y} width={LOG.w} height=\"44\" rx=\"22\" fill=\"#a16207\" stroke=\"#713f12\" strokeWidth=\"4\" style={{ pointerEvents: 'none' }} />\n        {n > 5 && <rect x={LOG.x} y={LOG.y - 100} width={LOG.w} height=\"40\" rx=\"20\" fill=\"#92400e\" stroke=\"#713f12\" strokeWidth=\"4\" style={{ pointerEvents: 'none' }} />}\n        {Array.from({ length: n }, (_, i) => {\n          const k = inPond.indexOf(i), p = k >= 0 ? pondSpot(k) : { x: logX(i), y: logY(i) };\n          return <g key={i} id={'frog-' + i} onClick={() => tap(i)} style={{ cursor: 'pointer', transform: `translate(${p.x}px, ${p.y}px)`, transition: 'transform .45s ease-out' }}>\n            <rect x=\"-28\" y=\"-62\" width=\"56\" height=\"64\" fill=\"transparent\" />\n            <g style={{ pointerEvents: 'none' }}><Buddy kind=\"frog\" x={0} y={0} size={0.34} mood={k >= 0 ? 'happy' : 'calm'} /></g>\n          </g>;\n        })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "n": 3,
+    "howMany": false
+   },
+   "ask": "Count the frogs out loud!",
+   "goal": "All three frogs hopped into the pond.",
+   "proof": [
+    {
+     "do": "hear",
+     "text": "one two three",
+     "shot": "pond"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "hear",
+     "text": "one three"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "frogsOnTheLog": 3,
+    "frogsInThePond": 0,
+    "timesTheFrogsWaitedForTheRightNumber": 0
+   },
+   "proofScene": {
+    "frogsOnTheLog": 0,
+    "frogsInThePond": 3,
+    "timesTheFrogsWaitedForTheRightNumber": 0
+   },
+   "missScene": {
+    "frogsOnTheLog": 2,
+    "frogsInThePond": 1,
+    "timesTheFrogsWaitedForTheRightNumber": 0
+   }
+  },
+  {
+   "params": {
+    "n": 5,
+    "howMany": false
+   },
+   "ask": "Count all the frogs into the pond.",
+   "goal": "All five frogs are in the pond.",
+   "proof": [
+    {
+     "do": "hear",
+     "text": "one, two, three"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "hear",
+     "text": "four, five",
+     "shot": "pond"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "hear",
+     "text": "one two three four four"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "frogsOnTheLog": 5,
+    "frogsInThePond": 0,
+    "timesTheFrogsWaitedForTheRightNumber": 0
+   },
+   "proofScene": {
+    "frogsOnTheLog": 0,
+    "frogsInThePond": 5,
+    "timesTheFrogsWaitedForTheRightNumber": 0
+   },
+   "missScene": {
+    "frogsOnTheLog": 1,
+    "frogsInThePond": 4,
+    "timesTheFrogsWaitedForTheRightNumber": 0
+   }
+  },
+  {
+   "params": {
+    "n": 7,
+    "howMany": true
+   },
+   "ask": "Count the frogs. How many are there?",
+   "goal": "All seven frogs are in the pond.",
+   "proof": [
+    {
+     "do": "hear",
+     "text": "1 2 3 4 5 6 7",
+     "shot": "pond"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "hear",
+     "text": "one two three four five six"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "frogsOnTheLog": 7,
+    "frogsInThePond": 0,
+    "timesTheFrogsWaitedForTheRightNumber": 0
+   },
+   "proofScene": {
+    "frogsOnTheLog": 0,
+    "frogsInThePond": 7,
+    "timesTheFrogsWaitedForTheRightNumber": 0
+   },
+   "missScene": {
+    "frogsOnTheLog": 1,
+    "frogsInThePond": 6,
+    "timesTheFrogsWaitedForTheRightNumber": 0
+   },
+   "spoken": {
+    "answer": 7,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "counted one frog twice"
+     },
+     {
+      "says": 6,
+      "because": "skipped a frog"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 9,
+    "howMany": true
+   },
+   "ask": "Count them all. How many frogs?",
+   "goal": "All nine frogs are in the pond.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#frog-0"
+    },
+    {
+     "do": "click",
+     "target": "#frog-1"
+    },
+    {
+     "do": "click",
+     "target": "#frog-2"
+    },
+    {
+     "do": "click",
+     "target": "#frog-3"
+    },
+    {
+     "do": "click",
+     "target": "#frog-4"
+    },
+    {
+     "do": "click",
+     "target": "#frog-5"
+    },
+    {
+     "do": "click",
+     "target": "#frog-6"
+    },
+    {
+     "do": "click",
+     "target": "#frog-7"
+    },
+    {
+     "do": "click",
+     "target": "#frog-8",
+     "shot": "tapped"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "hear",
+     "text": "one two three four five six seven nine"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "frogsOnTheLog": 9,
+    "frogsInThePond": 0,
+    "timesTheFrogsWaitedForTheRightNumber": 0
+   },
+   "proofScene": {
+    "frogsOnTheLog": 0,
+    "frogsInThePond": 9,
+    "timesTheFrogsWaitedForTheRightNumber": 0
+   },
+   "missScene": {
+    "frogsOnTheLog": 2,
+    "frogsInThePond": 7,
+    "timesTheFrogsWaitedForTheRightNumber": 0
+   },
+   "spoken": {
+    "answer": 9,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "counted one frog twice"
+     },
+     {
+      "says": 8,
+      "because": "skipped a frog"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+function Display({ params, lumina }) {
+  // Blow Up the Balloon (preschool, age 3): press and hold the pump and the balloon grows; let go and it stays that big.
+  // Hold too long and it pops, and a new flat balloon goes on. Big and little, and stopping in time, with one hand action.
+  // The kit's useHold turns the time held into the balloon; Buddy is the friend each balloon is for.
+  // params.want: one entry per pump, left to right: 'any' | 'big' | 'little'. params.friends: who each balloon is for
+  // ('bear' | 'bunny' | 'none'), same order. params.colors: balloon colours, same order.
+  const W = 680, H = 450, FLAT = 16, POP = 120, RATE = 0.03;
+  const want = (Array.isArray(params.want) && params.want.length ? params.want : ['any']).slice(0, 2);
+  const friends = Array.isArray(params.friends) ? params.friends : [];
+  const colors = Array.isArray(params.colors) && params.colors.length ? params.colors : ['#ef4444', '#3b82f6'];
+  const n = want.length;
+  const X = n === 1 ? [300] : [190, 470];
+  const [base, setBase] = useState(() => want.map(() => FLAT));
+  const [pops, setPops] = useState(0);
+  const [burst, setBurst] = useState(null);
+  const spent = useRef(null);
+  const hold = useHold({
+    max: 8000,
+    onRelease: (id, ms) => {
+      const i = Number(String(id).split('-')[1]);
+      if (spent.current === i) { spent.current = null; return; }
+      setBase(b => b.map((r, k) => (k === i ? Math.min(POP, r + ms * RATE) : r)));
+    },
+  });
+  const heldI = hold.held ? Number(String(hold.held).split('-')[1]) : null;
+  const size = i => (heldI === i && spent.current !== i ? base[i] + hold.ms * RATE : base[i]);
+  useEffect(() => {
+    if (heldI === null || spent.current === heldI) return;
+    if (size(heldI) >= POP) {
+      spent.current = heldI;
+      playSound('pop');
+      setPops(p => p + 1);
+      setBurst({ i: heldI, k: Date.now() });
+      setBase(b => b.map((r, k) => (k === heldI ? FLAT : r)));
+    }
+  }, [hold.ms]);
+  useEffect(() => { if (!burst) return; const t = setTimeout(() => setBurst(null), 700); return () => clearTimeout(t); }, [burst]);
+
+  const fits = (w, r) => (w === 'big' ? r >= 88 : w === 'little' ? r >= 40 && r <= 62 : r >= 55);
+  const word = r => (r < 38 ? 'flat' : r < 63 ? 'little' : r < 88 ? 'middle-sized' : 'big');
+  useEffect(() => {
+    lumina.goal(base.every((r, i) => fits(want[i], r)));
+    lumina.scene({
+      balloons: base.map((r, i) => `${friends[i] && friends[i] !== 'none' ? friends[i] + "'s" : 'the'} balloon is ${word(r)}`),
+      someoneIsPumping: heldI !== null ? 'yes' : 'no',
+      balloonsThatPopped: pops,
+    });
+  }, [base, heldI !== null, pops]);
+
+  const balloon = (i) => {
+    const r = size(i), x = X[i], knotY = 300, cy = knotY - r * 1.15, c = colors[i % colors.length];
+    return <g key={'b' + i} style={{ pointerEvents: 'none' }}>
+      <path d={`M ${x} ${knotY} Q ${x - 10} ${knotY + 20} ${x} ${knotY + 38}`} fill="none" stroke="#e2e8f0" strokeWidth="3" />
+      <ellipse cx={x} cy={cy} rx={r} ry={r * 1.15} fill={c} stroke="#0f172a" strokeOpacity="0.35" strokeWidth="3" />
+      <ellipse cx={x - r * 0.35} cy={cy - r * 0.45} rx={r * 0.18} ry={r * 0.3} fill="#fff" opacity="0.45" transform={`rotate(-25 ${x - r * 0.35} ${cy - r * 0.45})`} />
+      <path d={`M ${x - 7} ${knotY + 4} L ${x} ${knotY - 4} L ${x + 7} ${knotY + 4} Z`} fill={c} />
+      {burst && burst.i === i && <g key={burst.k}>{Array.from({ length: 8 }, (_, k) => { const a = k * Math.PI / 4; return <path key={k} d={`M ${x + Math.cos(a) * 40} ${150 + Math.sin(a) * 40} L ${x + Math.cos(a) * 90} ${150 + Math.sin(a) * 90}`} stroke="#fde047" strokeWidth="6" strokeLinecap="round" />; })}</g>}
+    </g>;
+  };
+  const pump = (i) => {
+    const x = X[i], down = heldI === i;
+    return <g key={'p' + i} {...hold.bind('pump-' + i)} aria-label="pump">
+      <rect x={x - 70} y="330" width="140" height="112" fill="transparent" />
+      <g style={{ pointerEvents: 'none' }}>
+        <rect x={x - 14} y={down ? 352 : 340} width="28" height="40" fill="#94a3b8" />
+        <rect x={x - 62} y={down ? 336 : 322} width="124" height="30" rx="15" fill="#f97316" stroke="#7c2d12" strokeWidth="4" />
+        <rect x={x - 34} y="384" width="68" height="56" rx="8" fill="#64748b" stroke="#1e293b" strokeWidth="4" />
+      </g>
+    </g>;
+  };
+  const friend = (i) => {
+    const f = friends[i];
+    if (!f || f === 'none') return null;
+    const fx = n === 1 ? 500 : X[i] + (i === 0 ? -120 : 120);
+    return <Buddy key={'f' + i} id={'friend-' + i} kind={f} x={Math.max(60, Math.min(620, fx))} y={440} size={f === 'bunny' ? 0.62 : 0.95} mood="calm" />;
+  };
+
+  return (
+    <Panel title="Balloon Day" caption="Hold the orange pump. Let go to stop.">
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
+        <rect width={W} height={H} fill="#0f172a" />
+        <rect width={W} height={H} rx="14" fill="#bae6fd" />
+        <path d={`M 0 400 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#86efac" />
+        {[[80, 70], [560, 50]].map(([x, y]) => <g key={x} fill="#fff" opacity="0.9"><circle cx={x} cy={y} r="18" /><circle cx={x + 24} cy={y - 8} r="22" /><circle cx={x + 50} cy={y} r="16" /></g>)}
+        {want.map((_, i) => friend(i))}
+        {want.map((_, i) => balloon(i))}
+        {want.map((_, i) => pump(i))}
+      </svg>
+    </Panel>
+  );
+}

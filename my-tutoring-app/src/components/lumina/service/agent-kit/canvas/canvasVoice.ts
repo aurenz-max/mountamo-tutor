@@ -30,8 +30,8 @@ export function voiceLoudness(rms: number): number {
   return Math.round(Math.min(1, Math.max(0, v)) * 100) / 100;
 }
 
-/** What the child said, as a canvas may receive it: letters, spaces and apostrophes, lower case, 120 at most. */
-export const heardText = (raw: string): string => raw.replace(/[^A-Za-z' -]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 120);
+/** What the child said, as a canvas may receive it: letters, digits (counting often arrives as 1 2 3), spaces and apostrophes, lower case, 120 at most. */
+export const heardText = (raw: string): string => raw.replace(/[^A-Za-z0-9' -]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 120);
 
 /** A feed of the child's voice: `subscribe` returns its own unsubscribe. */
 export interface CanvasVoiceSource {

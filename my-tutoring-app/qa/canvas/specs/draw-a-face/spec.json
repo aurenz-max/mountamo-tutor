@@ -1,0 +1,670 @@
+{
+ "id": "draw-a-face",
+ "title": "Draw a Face",
+ "request": {
+  "topic": "Drawing a person: head, eyes and mouth",
+  "grade": "preschool (age 4)",
+  "objective": "Draw a round head on a body, two eyes inside it, a mouth below the eyes, then a whole face."
+ },
+ "from": "written by Claude Code (no model call) for the preschool variety push (finger drawing; drawing a person), USER 2026-12-13",
+ "program": "program.tsx",
+ "polish": [
+  "Drawing a person with a few parts is a four-year-old milestone (CDC); the face comes first, in this order.",
+  "The kit's shapeOf and encloses read the marks: a head is a round line that closes, eyes are dots inside it, a mouth is a wider line below the eyes.",
+  "Whatever is drawn stays as drawn, in crayon; nothing straightens it or changes colour when it is right.",
+  "The misses are the usual ones: a head left open, one eye, eyes outside the head, a mouth on the forehead, a face with no mouth."
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "a face has a head, eyes and a mouth",
+  "summary": "Draw with a finger on a friend with no face: a round head, then two eyes inside it, then a mouth below the eyes, then a whole face. Drawing a person and the parts of a face, for a four-year-old."
+ },
+ "problems": [
+  {
+   "params": {
+    "given": "body",
+    "want": "head",
+    "crayon": "#1d4ed8"
+   },
+   "ask": "Draw a big round head for our friend.",
+   "goal": "A round closed line, big enough for a head, above the neck.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       84,
+       -39
+      ],
+      [
+       76,
+       -21
+      ],
+      [
+       64,
+       -5
+      ],
+      [
+       50,
+       8
+      ],
+      [
+       32,
+       17
+      ],
+      [
+       13,
+       22
+      ],
+      [
+       -7,
+       23
+      ],
+      [
+       -26,
+       19
+      ],
+      [
+       -44,
+       11
+      ],
+      [
+       -60,
+       -1
+      ],
+      [
+       -73,
+       -15
+      ],
+      [
+       -82,
+       -33
+      ],
+      [
+       -87,
+       -52
+      ],
+      [
+       -88,
+       -72
+      ],
+      [
+       -84,
+       -91
+      ],
+      [
+       -76,
+       -109
+      ],
+      [
+       -64,
+       -125
+      ],
+      [
+       -50,
+       -138
+      ],
+      [
+       -32,
+       -147
+      ],
+      [
+       -13,
+       -152
+      ],
+      [
+       7,
+       -153
+      ],
+      [
+       26,
+       -149
+      ],
+      [
+       44,
+       -141
+      ],
+      [
+       60,
+       -129
+      ],
+      [
+       73,
+       -115
+      ],
+      [
+       82,
+       -97
+      ],
+      [
+       87,
+       -78
+      ],
+      [
+       88,
+       -58
+      ],
+      [
+       84,
+       -39
+      ],
+      [
+       76,
+       -21
+      ]
+     ],
+     "shot": "head"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       -80,
+       -140
+      ],
+      [
+       80,
+       -140
+      ],
+      [
+       80,
+       10
+      ],
+      [
+       -80,
+       10
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "given": "head",
+    "want": "eyes",
+    "crayon": "#16a34a"
+   },
+   "ask": "Give our friend two eyes.",
+   "goal": "Two dots inside the head, in its top half.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       -30,
+       -85
+      ],
+      [
+       -28,
+       -84
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       30,
+       -85
+      ],
+      [
+       32,
+       -84
+      ]
+     ],
+     "shot": "eyes"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       -30,
+       -85
+      ],
+      [
+       -28,
+       -84
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       150,
+       -85
+      ],
+      [
+       152,
+       -84
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "given": "eyes",
+    "want": "mouth",
+    "crayon": "#dc2626"
+   },
+   "ask": "Now draw a smiley mouth.",
+   "goal": "A line wider than tall, inside the head, below the eyes.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       -35,
+       -45
+      ],
+      [
+       -15,
+       -30
+      ],
+      [
+       0,
+       -27
+      ],
+      [
+       15,
+       -30
+      ],
+      [
+       35,
+       -45
+      ]
+     ],
+     "shot": "mouth"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       -35,
+       -125
+      ],
+      [
+       0,
+       -132
+      ],
+      [
+       35,
+       -125
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "given": "body",
+    "want": "face",
+    "crayon": "#7c3aed"
+   },
+   "ask": "Draw a whole face: head, eyes, mouth.",
+   "goal": "A round head with two eyes in it and a mouth below them.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       84,
+       -39
+      ],
+      [
+       76,
+       -21
+      ],
+      [
+       64,
+       -5
+      ],
+      [
+       50,
+       8
+      ],
+      [
+       32,
+       17
+      ],
+      [
+       13,
+       22
+      ],
+      [
+       -7,
+       23
+      ],
+      [
+       -26,
+       19
+      ],
+      [
+       -44,
+       11
+      ],
+      [
+       -60,
+       -1
+      ],
+      [
+       -73,
+       -15
+      ],
+      [
+       -82,
+       -33
+      ],
+      [
+       -87,
+       -52
+      ],
+      [
+       -88,
+       -72
+      ],
+      [
+       -84,
+       -91
+      ],
+      [
+       -76,
+       -109
+      ],
+      [
+       -64,
+       -125
+      ],
+      [
+       -50,
+       -138
+      ],
+      [
+       -32,
+       -147
+      ],
+      [
+       -13,
+       -152
+      ],
+      [
+       7,
+       -153
+      ],
+      [
+       26,
+       -149
+      ],
+      [
+       44,
+       -141
+      ],
+      [
+       60,
+       -129
+      ],
+      [
+       73,
+       -115
+      ],
+      [
+       82,
+       -97
+      ],
+      [
+       87,
+       -78
+      ],
+      [
+       88,
+       -58
+      ],
+      [
+       84,
+       -39
+      ],
+      [
+       76,
+       -21
+      ]
+     ],
+     "shot": "head"
+    },
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       -30,
+       -85
+      ],
+      [
+       -28,
+       -84
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       30,
+       -85
+      ],
+      [
+       32,
+       -84
+      ]
+     ],
+     "shot": "eyes"
+    },
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       -35,
+       -45
+      ],
+      [
+       -15,
+       -30
+      ],
+      [
+       0,
+       -27
+      ],
+      [
+       15,
+       -30
+      ],
+      [
+       35,
+       -45
+      ]
+     ],
+     "shot": "face"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       84,
+       -39
+      ],
+      [
+       76,
+       -21
+      ],
+      [
+       64,
+       -5
+      ],
+      [
+       50,
+       8
+      ],
+      [
+       32,
+       17
+      ],
+      [
+       13,
+       22
+      ],
+      [
+       -7,
+       23
+      ],
+      [
+       -26,
+       19
+      ],
+      [
+       -44,
+       11
+      ],
+      [
+       -60,
+       -1
+      ],
+      [
+       -73,
+       -15
+      ],
+      [
+       -82,
+       -33
+      ],
+      [
+       -87,
+       -52
+      ],
+      [
+       -88,
+       -72
+      ],
+      [
+       -84,
+       -91
+      ],
+      [
+       -76,
+       -109
+      ],
+      [
+       -64,
+       -125
+      ],
+      [
+       -50,
+       -138
+      ],
+      [
+       -32,
+       -147
+      ],
+      [
+       -13,
+       -152
+      ],
+      [
+       7,
+       -153
+      ],
+      [
+       26,
+       -149
+      ],
+      [
+       44,
+       -141
+      ],
+      [
+       60,
+       -129
+      ],
+      [
+       73,
+       -115
+      ],
+      [
+       82,
+       -97
+      ],
+      [
+       87,
+       -78
+      ],
+      [
+       88,
+       -58
+      ],
+      [
+       84,
+       -39
+      ],
+      [
+       76,
+       -21
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       -30,
+       -85
+      ],
+      [
+       -28,
+       -84
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#paper",
+     "path": [
+      [
+       30,
+       -85
+      ],
+      [
+       32,
+       -84
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

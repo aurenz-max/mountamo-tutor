@@ -97,6 +97,7 @@ function hands(page, touch) {
   };
   return {
     async tap(p) { if (touch) { await t('touchStart', p); await page.waitForTimeout(40); await t('touchEnd'); } else await page.mouse.click(p.x, p.y); },
+    async hold(p, ms) { if (touch) { await t('touchStart', p); await page.waitForTimeout(ms); await t('touchEnd'); } else { await page.mouse.move(p.x, p.y); await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up(); } },
     async stroke(pts) {
       if (touch) { await t('touchStart', pts[0]); for (const p of pts.slice(1)) await t('touchMove', p); await t('touchEnd'); return; }
       await page.mouse.move(pts[0].x, pts[0].y); await page.mouse.down();
@@ -125,6 +126,9 @@ async function playProof(html, proof, { amp = 0, land = 0, lift = 0, touch = fal
         if (step.do === 'wait') { await page.waitForTimeout(Math.min(6000, Number(step.ms) || 300)); continue; }
         if (step.do === 'press') { await page.keyboard.press(String(step.key ?? 'Enter')); continue; }
         if (step.do === 'set') { await page.evaluate(([l, v]) => window.__lumina.controls[l].set(v), [step.label, step.value]); continue; }
+        if (step.do === 'hear') { await page.evaluate(t => window.postMessage({ source: 'lumina-host', kind: 'heard', data: { text: t, done: true } }, '*'), String(step.text ?? '')); await page.waitForTimeout(80); continue; }
+        if (step.do === 'voiceHeard') { await page.evaluate(v => window.postMessage({ source: 'lumina-host', kind: 'voiceHeard', data: { voice: v, p: 0.9 } }, '*'), String(step.voice ?? 'soft')); await page.waitForTimeout(80); continue; }
+        if (step.do === 'voice') { await page.evaluate(([v, ms]) => new Promise(done => { const post = x => window.postMessage({ source: 'lumina-host', kind: 'voice', data: x }, '*'); const t0 = performance.now(); const id = setInterval(() => { if (performance.now() - t0 >= ms) { clearInterval(id); post(0); done(); } else post(v); }, 60); post(v); }), [Number(step.level) || 0, Math.min(6000, Number(step.ms) || 1000)]); continue; }
         const a = await centre(page, step.target);
         if (step.do === 'draw') {
           // One stroke through the path (page pixels from the target's centre): each leg wobbles, and the end lands a little off.
@@ -133,6 +137,7 @@ async function playProof(html, proof, { amp = 0, land = 0, lift = 0, touch = fal
           const path = [pts[0]]; for (let k = 1; k < pts.length; k++) path.push(...fingerPath(pts[k - 1], pts[k], amp, 0, rand).slice(1));
           await h.stroke(path); await page.waitForTimeout(80); continue;
         }
+        if (step.do === 'hold') { await h.hold({ x: a.x + (rand() * 2 - 1) * land * 0.5, y: a.y + (rand() * 2 - 1) * land * 0.5 }, Math.min(6000, Number(step.ms) || 1000)); await page.waitForTimeout(80); continue; }
         if (step.do === 'click') { await h.tap({ x: a.x + (rand() * 2 - 1) * land * 0.5, y: a.y + (rand() * 2 - 1) * land * 0.5 }); }
         else {
           const e = step.to ? await centre(page, step.to) : { x: a.x + (Number(step.dx) || 0), y: a.y + (Number(step.dy) || 0) };
@@ -178,7 +183,7 @@ const liveTargets = (page) => page.evaluate(() => {
  * presses Check. Met when the goal is true then and no wrong-try was reported. `any` also records whether the goal
  * was true at some moment on the way (a child who presses Check after every move).
  */
-async function toddler(html, len, seed) {
+async function toddler(html, len, seed, holds = false) {
   const { context, page, errors } = await open(html);
   const rand = rng(seed), pick = a => a[Math.floor(rand() * a.length)];
   const h = hands(page, false);
@@ -190,7 +195,9 @@ async function toddler(html, len, seed) {
       const pool = live.controls.length ? live.controls : live.named;
       if (!pool.length) break;
       const from = pick(pool), roll = rand(), inBox = p => ({ x: Math.max(live.root.x + 4, Math.min(live.root.x + live.root.w - 4, p.x)), y: Math.max(live.root.y + 4, Math.min(live.root.y + live.root.h - 4, p.y)) });
-      if (roll < 0.55) await h.tap({ x: from.x + (rand() - 0.5) * Math.min(from.w, 40), y: from.y + (rand() - 0.5) * Math.min(from.h, 40) });
+      // On a canvas worked by holding, a child also presses and keeps a finger down for a random while.
+      if (holds && roll < 0.3) await h.hold({ x: from.x + (rand() - 0.5) * Math.min(from.w, 40), y: from.y + (rand() - 0.5) * Math.min(from.h, 40) }, 150 + Math.floor(rand() * 3500));
+      else if (roll < 0.55) await h.tap({ x: from.x + (rand() - 0.5) * Math.min(from.w, 40), y: from.y + (rand() - 0.5) * Math.min(from.h, 40) });
       else if (roll < 0.8 && live.named.length) await h.stroke(fingerPath(from, pick(live.named), 10, 10, rand));
       else {
         // A scribble: back and forth through and around what is on the screen.
@@ -225,9 +232,9 @@ for (const id of ids) {
     const p = spec.problems[i], n = i + 1, proof = p.proof ?? [];
     const html = displayDocument(compiled.js, p.params ?? {});
     const len = Math.max(6, Math.min(30, 3 * proof.filter(s => s.do !== 'wait').length));
-    const tod = await pool(Array.from({ length: process.argv.includes('--no-toddler') ? 0 : RUNS }, (_, k) => k), 8, k => toddler(html, len, 1000 * n + k * 17 + 3));
+    const tod = await pool(Array.from({ length: process.argv.includes('--no-toddler') ? 0 : RUNS }, (_, k) => k), 8, k => toddler(html, len, 1000 * n + k * 17 + 3, proof.some(s => s.do === 'hold')));
     const toddlerRate = tod.filter(r => r.met).length / (tod.length || 1), toddlerAny = tod.filter(r => r.any).length / (tod.length || 1);
-    const drags = proof.some(s => s.do === 'drag' || s.do === 'draw');
+    const drags = proof.some(s => s.do === 'drag' || s.do === 'draw' || s.do === 'hold');
     const wob = {};
     if (drags) for (const amp of WOBBLES) {
       const rs = await pool([0, 1, 2, 3], 4, k => playProof(html, proof, { amp, land: amp * 0.75, lift: 0.5, seed: 77 + k * 31 + amp }));
