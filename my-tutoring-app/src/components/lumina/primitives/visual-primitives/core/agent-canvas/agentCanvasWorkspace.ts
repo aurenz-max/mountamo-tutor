@@ -97,3 +97,6 @@ export function canvasScene(item: CanvasChallenge, view: { scene: unknown; tries
     constraints: 'Check judges the canvas. Say what the canvas shows and what changed when the learner acted; never say what to set, where to put a thing, or which values meet the goal.',
   } };
 }
+
+/** A grade band a preschool child is in (the badge text, e.g. "preschool children (ages 3-5)", or PK). */
+export const isPreschoolBand = (band?: string | null): boolean => /\b(preschool|pre-?k|pk|toddler)/i.test(band ?? '');
