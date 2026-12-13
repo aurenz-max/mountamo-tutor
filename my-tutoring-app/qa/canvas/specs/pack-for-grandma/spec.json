@@ -1,0 +1,320 @@
+{
+  "id": "pack-for-grandma",
+  "title": "Pack for Grandma",
+  "request": {
+    "topic": "Listening: do everything on a short list",
+    "grade": "preschool (age 4)",
+    "objective": "Listen for two or three things and get all of them."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-4 bar: one hand action, nothing to read, five things or fewer, targets of 64 px or more, an ask of fourteen words or fewer.",
+    "The case takes whatever is put in, and anything can come out again.",
+    "It climbs from two things, to three, to a thing told by its colour, to all of one kind."
+  ],
+  "problems": [
+    {
+      "params": {
+        "friend": "bear",
+        "things": [
+          "📕|book",
+          "👟|shoe",
+          "🍎|apple",
+          "⚽|ball"
+        ],
+        "pack": [
+          "book",
+          "shoe"
+        ],
+        "wall": "#fbe3c0",
+        "rug": "#7c9be0"
+      },
+      "ask": "Bear is visiting Grandma! Pack the book and the shoe.",
+      "goal": "The book and the shoe are in the suitcase, and nothing else is.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "cat",
+        "things": [
+          "🎩|hat",
+          "🍌|banana",
+          "⚽|ball",
+          "🎈|balloon",
+          "🍎|apple"
+        ],
+        "pack": [
+          "apple",
+          "ball",
+          "hat"
+        ],
+        "wall": "#cfe8d6",
+        "rug": "#d98aa8"
+      },
+      "ask": "Three things for Kitty: the apple, the ball and the hat!",
+      "goal": "The apple, the ball and the hat are in the suitcase, and nothing else is.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-4",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-4",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "dog",
+        "things": [
+          "📕|red book",
+          "🐥|yellow chick",
+          "📘|blue book",
+          "👟|shoe",
+          "🍌|banana"
+        ],
+        "pack": [
+          "blue book",
+          "yellow chick"
+        ],
+        "wall": "#d8ddf7",
+        "rug": "#6fae84"
+      },
+      "ask": "Listen well! Pack the blue book and the yellow chick.",
+      "goal": "The blue book and the yellow chick are in the suitcase, and nothing else is.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "bunny",
+        "things": [
+          "📗|green book",
+          "⚽|ball",
+          "📕|red book",
+          "🚗|car",
+          "🍎|apple"
+        ],
+        "pack": [
+          "green book",
+          "red book",
+          "car"
+        ],
+        "wall": "#f7d3d3",
+        "rug": "#8d7bd0"
+      },
+      "ask": "Bunny wants both of the books and the car. Pack them!",
+      "goal": "Both books and the car are in the suitcase, and nothing else is.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#case"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 200
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a list is done when every thing on it is done",
+    "summary": "Listen to what a friend wants to bring and pack it all. Following directions, for age 4."
+  }
+}

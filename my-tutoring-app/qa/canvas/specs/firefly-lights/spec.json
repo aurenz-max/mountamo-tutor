@@ -1,0 +1,226 @@
+{
+  "id": "firefly-lights",
+  "title": "Firefly Lights",
+  "request": {
+    "topic": "Memory: the order things lit up",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Watch jars light up and tap them in the same order."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-13",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The order is shown in light and sound, then gone. The moon shows it again as often as the child likes, and clears the taps.",
+    "Two lights, three, three among more jars, then four. The same jar can light twice.",
+    "The wrong attempt has the right jars in another order."
+  ],
+  "problems": [
+    {
+      "params": {
+        "order": [
+          2,
+          0
+        ],
+        "jars": 4,
+        "beat": 950
+      },
+      "ask": "Watch the jars light up. Now tap them the same way.",
+      "goal": "The third jar, then the first.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#jar-2"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#jar-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          1,
+          3,
+          0
+        ],
+        "jars": 4,
+        "beat": 900
+      },
+      "ask": "Three lights this time! Tap them in the same order.",
+      "goal": "The second jar, the fourth, then the first.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#jar-3"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#jar-3"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          4,
+          1,
+          2
+        ],
+        "jars": 5,
+        "beat": 900
+      },
+      "ask": "More jars now. Watch, then tap the same ones.",
+      "goal": "The fifth jar, the second, then the third.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#jar-4"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#jar-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#jar-4"
+        },
+        {
+          "do": "click",
+          "target": "#jar-2"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "jars": 5,
+        "beat": 850
+      },
+      "ask": "One jar lights up two times! Tap all four lights.",
+      "goal": "The first jar, the fourth, the first again, then the third.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#jar-3"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#jar-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#jar-3"
+        },
+        {
+          "do": "click",
+          "target": "#jar-2"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "order"
+    ],
+    "mechanism": "a seen order can be kept in mind",
+    "summary": "Watch firefly jars light up one after another and tap them in the same order, two lights up to four. Memory and attention, ready for kindergarten."
+  }
+}
