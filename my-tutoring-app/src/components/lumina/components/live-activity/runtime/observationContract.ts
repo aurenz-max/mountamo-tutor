@@ -19,6 +19,11 @@ export const sameItemScope = (state: RuntimeSnapshot, scope: ItemScope) => state
 
 /** A model's observation must not outlive the turn it was about. */
 export const OBSERVATION_TIMEOUT_MS = 4000;
+/** The one re-ask of a timed-out tutor-reply reading waits longer. A reading that never answered in 4 s is most often a
+ *  route that did not answer at all (a dev server recompiling or a busy machine), not a slow model: the server cuts the
+ *  model at 3 s and answers with its own timing. 2026-12-13 knowledge-check: "big wheel" was praised and both 4 s
+ *  readings of each reply timed out with no answer from the route, so a right answer was never credited. */
+export const OBSERVATION_RETRY_TIMEOUT_MS = 15000;
 
 /** The client half of an observation route. A refused or failed request abstains. */
 export const postObservation = <Request, Decision>(path: string, abstain: (reason: string) => Decision) =>
