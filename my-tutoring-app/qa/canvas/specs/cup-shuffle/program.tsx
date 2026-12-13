@@ -1,0 +1,40 @@
+function Display({ params, lumina }) {
+  // Cup shuffle (preschool, age 4): keep your eyes on one thing while it moves. A ball lies in front of a cup, the cup
+  // comes down over it, and the cups change places slowly. When they are still the child puts the star on a cup (a tap);
+  // another tap moves it. The round arrow shows the whole thing again. The cups never lift while the star is out, so the
+  // screen does not say where the ball is.
+  // params.start: the place of the ball at first, from 0. params.swaps: [[a, b], ...] places that change, in order.
+  // params.cup: the cups' colour. params.cloth: the table's colour.
+  const W = 680, H = 450, X = [130, 340, 550], start = Number(params.start) || 0, swaps = Array.isArray(params.swaps) ? params.swaps : [];
+  // the film: [ms, where the 3 cups are, how high each is, whether the ball shows]
+  const film = useMemo(() => {
+    const f = [[1500, X.slice(), [0, 1, 2].map(i => (i === start ? -112 : 0)), true], [700, X.slice(), [0, 0, 0], true]]; let at = [0, 1, 2];
+    swaps.forEach(([a, b]) => { const ca = at.indexOf(a), cb = at.indexOf(b), mid = (X[a] + X[b]) / 2; const xs = at.map(p => X[p]), hs = [0, 0, 0]; xs[ca] = mid; xs[cb] = mid; hs[ca] = -46; hs[cb] = 40; f.push([520, xs, hs, false]); at = at.slice(); at[ca] = b; at[cb] = a; f.push([760, at.map(p => X[p]), [0, 0, 0], false]); });
+    f.push([0, at.map(p => X[p]), [0, 0, 0], false, at[start]]); return f;
+  }, [JSON.stringify([start, swaps])]);
+  const [step, setStep] = useState(0), [star, setStar] = useState(-1), done = step === film.length - 1, WHERE = ['the left cup', 'the middle cup', 'the right cup'];
+
+  useEffect(() => { if (done) return; const t = setTimeout(() => setStep(s => Math.min(s + 1, film.length - 1)), film[step][0]); return () => clearTimeout(t); }, [step]);
+  useEffect(() => { lumina.goal(done && star === film[film.length - 1][4]); lumina.scene({ cups: done ? 'still, it is the child\'s turn' : step < 2 ? 'the ball is being covered' : 'changing places', starIs: star < 0 ? 'on the table' : `on ${WHERE[star]}` }); }, [done, star]);
+
+  const pick = i => { if (!done) return; setStar(i); playSound('pop'); };
+  const again = () => { setStar(-1); setStep(0); };
+  const [, xs, hs, ball] = film[step], cup = params.cup || '#ef4444', order = [0, 1, 2].sort((a, b) => hs[a] - hs[b]);
+
+  return (
+    <Panel>
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <defs><linearGradient id="csShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0.45" /><stop offset="0.35" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.3" /></linearGradient><radialGradient id="csBall" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#fef9c3" /><stop offset="1" stopColor="#eab308" /></radialGradient></defs>
+        <g style={{ pointerEvents: 'none' }}>
+          <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="#fbe8c8" />{Array.from({ length: 10 }, (_, i) => <rect key={i} x={i * 72 + 8} width="22" height="210" fill="#fff" opacity="0.45" />)}<path d="M 0 0 H 110 Q 96 120 20 196 H 0 Z M 680 0 H 570 Q 584 120 660 196 H 680 Z" fill="#8b5cf6" stroke="#5b21b6" strokeWidth="4" />
+          <path d={`M 0 196 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill={params.cloth || '#3b82c4'} /><path d="M 0 196 H 680" stroke="#fff" strokeWidth="6" opacity="0.6" />{X.map(x => <ellipse key={x} cx={x} cy="306" rx="84" ry="20" fill="#fff" opacity="0.14" />)}
+          {ball && <g><ellipse cx={X[start]} cy="304" rx="30" ry="7" fill="#000" opacity="0.25" /><circle cx={X[start]} cy="276" r="28" fill="url(#csBall)" stroke="#854d0e" strokeWidth="3" /></g>}
+          {order.map(i => <g key={i} style={{ transform: `translate(${xs[i]}px, ${300 + hs[i]}px)`, transition: 'transform .5s linear' }}>{hs[i] > -100 && <ellipse cy="6" rx="66" ry="11" fill="#000" opacity="0.22" />}<path d="M -42 -122 Q 0 -134 42 -122 L 62 -2 Q 0 16 -62 -2 Z" fill={cup} stroke="#3b1020" strokeWidth="4" strokeLinejoin="round" /><path d="M -42 -122 Q 0 -134 42 -122 L 62 -2 Q 0 16 -62 -2 Z" fill="url(#csShine)" /><path d="M -62 -4 Q 0 14 62 -4 M -59 -18 Q 0 0 59 -18" fill="none" stroke="#fff" strokeWidth="5" opacity="0.75" /></g>)}
+        </g>
+        {X.map((x, i) => <rect key={i} id={'cup-' + i} onClick={() => pick(i)} style={{ cursor: done ? 'pointer' : 'default' }} x={x - 84} y="166" width="168" height="150" fill="#fff" fillOpacity="0.001" />)}
+        <g style={{ pointerEvents: 'none', transform: star < 0 ? 'translate(340px, 384px)' : `translate(${X[star]}px, 146px)`, transition: 'transform .3s ease-out' }}><path d="M 0 -34 L 10 -12 L 34 -10 L 16 6 L 22 30 L 0 17 L -22 30 L -16 6 L -34 -10 L -10 -12 Z" fill="#fde047" stroke="#a16207" strokeWidth="4" strokeLinejoin="round" opacity={done ? 1 : 0.35} /></g>
+        <g id="again" onClick={again} style={{ cursor: 'pointer' }} transform="translate(64 386)"><circle r="38" fill="#fffaf0" stroke="#1e3a5f" strokeWidth="4" /><path d="M 15 -11 A 19 19 0 1 0 19 5" fill="none" stroke="#1e3a5f" strokeWidth="7" strokeLinecap="round" /><path d="M 21 -23 V -5 H 3 Z" fill="#1e3a5f" /></g>
+      </svg>
+    </Panel>
+  );
+}
