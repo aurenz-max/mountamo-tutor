@@ -1,0 +1,272 @@
+{
+  "id": "party-flags",
+  "title": "Party Flags",
+  "request": {
+    "topic": "Pattern: the part that repeats can be three or four long",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Find the part that repeats and hang the flag that is missing."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "Each colour has its own mark, so the pattern can be read without telling colours apart.",
+    "The empty place moves from the end into the middle, then there are two.",
+    "The wrong attempt is the one a child makes who only knows red, blue, red, blue: the other colour from the one beside it."
+  ],
+  "problems": [
+    {
+      "params": {
+        "line": [
+          "r",
+          "r",
+          "b",
+          "r",
+          "r",
+          "b",
+          "r",
+          "_"
+        ],
+        "need": [
+          "r"
+        ],
+        "box": [
+          "b",
+          "y",
+          "r"
+        ]
+      },
+      "ask": "Look at the flags. Which one comes next?",
+      "goal": "The red flag hangs at the end.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#flag-2",
+          "to": "#gap-7"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#flag-0",
+          "to": "#gap-7"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "line": [
+          "g",
+          "y",
+          "y",
+          "g",
+          "y",
+          "y",
+          "g",
+          "_"
+        ],
+        "need": [
+          "y"
+        ],
+        "box": [
+          "g",
+          "y",
+          "p"
+        ]
+      },
+      "ask": "Green, yellow, yellow. Hang the next flag.",
+      "goal": "The yellow flag hangs at the end.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#flag-1",
+          "to": "#gap-7"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#flag-2",
+          "to": "#gap-7"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "line": [
+          "r",
+          "b",
+          "y",
+          "r",
+          "_",
+          "y",
+          "r",
+          "b"
+        ],
+        "need": [
+          "b"
+        ],
+        "box": [
+          "y",
+          "r",
+          "b",
+          "g"
+        ]
+      },
+      "ask": "One flag fell down. Put the right one back.",
+      "goal": "The blue flag hangs in the middle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#flag-2",
+          "to": "#gap-4"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#flag-0",
+          "to": "#gap-4"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "line": [
+          "p",
+          "p",
+          "g",
+          "g",
+          "p",
+          "_",
+          "g",
+          "g"
+        ],
+        "need": [
+          "p"
+        ],
+        "box": [
+          "g",
+          "p",
+          "r"
+        ]
+      },
+      "ask": "The wind took a flag. Which one was it?",
+      "goal": "The purple flag hangs in the middle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#flag-1",
+          "to": "#gap-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#flag-0",
+          "to": "#gap-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "line": [
+          "y",
+          "_",
+          "g",
+          "y",
+          "b",
+          "_",
+          "y",
+          "b"
+        ],
+        "need": [
+          "b",
+          "g"
+        ],
+        "box": [
+          "g",
+          "y",
+          "b"
+        ]
+      },
+      "ask": "Two places are empty! Hang the right flag in each one.",
+      "goal": "The blue flag hangs in the first empty place and the green flag in the second.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#flag-2",
+          "to": "#gap-1"
+        },
+        {
+          "do": "drag",
+          "target": "#flag-0",
+          "to": "#gap-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#flag-0",
+          "to": "#gap-1"
+        },
+        {
+          "do": "drag",
+          "target": "#flag-2",
+          "to": "#gap-5"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a pattern has a part that repeats",
+    "summary": "Hang the missing flag in patterns of three and four, at the end, in the middle, then two at once. Longer patterns, ready for kindergarten."
+  }
+}

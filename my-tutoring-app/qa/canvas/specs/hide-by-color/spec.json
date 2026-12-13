@@ -1,0 +1,170 @@
+{
+  "id": "hide-by-color",
+  "title": "Hide and Seek Colours",
+  "request": {
+    "topic": "Colour: the same colour hides you",
+    "grade": "preschool (age 3)",
+    "objective": "Match a friend to the place that has the same colour."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
+  "program": "program.tsx",
+  "polish": [
+    "Age-3 bar: one hand action, nothing to read, at most three things to choose from, targets of 80 px or more, an ask of nine words or fewer.",
+    "The friend hides in any heap, and the child sees for themself how well it hides.",
+    "It climbs from bright colours, to a pale one, to a friend who is not its usual colour."
+  ],
+  "problems": [
+    {
+      "params": {
+        "friend": "frog",
+        "same": "green",
+        "heaps": [
+          "orange",
+          "green",
+          "red"
+        ]
+      },
+      "ask": "Froggy wants to hide! Which colour hides Froggy?",
+      "goal": "Froggy is in the green leaves.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#heap-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#heap-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "cat",
+        "same": "orange",
+        "heaps": [
+          "orange",
+          "blue",
+          "green"
+        ]
+      },
+      "ask": "Kitty wants to hide! Which colour hides Kitty?",
+      "goal": "Kitty is in the orange pumpkins.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#heap-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#heap-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "bear",
+        "same": "brown",
+        "heaps": [
+          "white",
+          "brown",
+          "yellow"
+        ]
+      },
+      "ask": "Hide, Bear! Which colour looks just like Bear?",
+      "goal": "Bear is in the brown leaves.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#heap-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#heap-2"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "friend": "bunny",
+        "same": "blue",
+        "heaps": [
+          "blue",
+          "white",
+          "red"
+        ],
+        "color": "#60a5fa"
+      },
+      "ask": "Bunny is blue today! Where can Bunny hide?",
+      "goal": "Bunny is in the blue flowers.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#heap-0"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#friend",
+          "to": "#heap-1"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a thing is hard to see on its own colour",
+    "summary": "Hide a green frog, an orange cat and a blue bunny where nobody will see them. Matching colours, for age 3."
+  }
+}

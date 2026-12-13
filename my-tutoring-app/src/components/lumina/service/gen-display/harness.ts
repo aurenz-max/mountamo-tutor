@@ -8,6 +8,7 @@
  */
 import type { Browser } from 'playwright-core';
 import type { DisplayProbe } from './types';
+import { TEST_BROWSER_ARGS } from '../agent-kit/testBrowser.mjs';
 
 const CHROME = process.env.LUMINA_CHROME_PATH ?? 'C:/Users/xbox3/AppData/Local/ms-playwright/chromium-1169/chrome-win/chrome.exe';
 const SETTLE_MS = 250;
@@ -34,7 +35,7 @@ let browser: Promise<Browser> | undefined;
 async function getBrowser(): Promise<Browser> {
   // A variable specifier keeps bundlers from pulling playwright into app code.
   const name = 'playwright-core';
-  browser ??= import(/* @vite-ignore */ name).then((pw: typeof import('playwright-core')) => pw.chromium.launch({ args: ['--disable-audio-output', '--disable-audio-input', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'], executablePath: CHROME, headless: true }));
+  browser ??= import(/* @vite-ignore */ name).then((pw: typeof import('playwright-core')) => pw.chromium.launch({ args: TEST_BROWSER_ARGS, executablePath: CHROME, headless: true }));
   return browser;
 }
 

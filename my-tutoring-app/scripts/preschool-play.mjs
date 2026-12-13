@@ -20,6 +20,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
+import { NO_USB_SCAN } from '../src/components/lumina/service/agent-kit/testBrowser.mjs';
 
 const arg = (name) => process.argv.find(a => a.startsWith(`--${name}=`))?.split('=').slice(1).join('=');
 const root = process.cwd();
@@ -49,7 +50,7 @@ const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: fal
 const { compileDisplay, MAX_SPEC_SOURCE } = await runner.import('/src/components/lumina/service/gen-display/compile.ts');
 const { displayDocument } = await runner.import('/src/components/lumina/service/gen-display/document.ts');
 const { chromium } = await import('playwright-core');
-const browser = await chromium.launch({ executablePath: exe, headless: true, args: ['--disable-audio-output', '--autoplay-policy=no-user-gesture-required'] });
+const browser = await chromium.launch({ executablePath: exe, headless: true, args: [NO_USB_SCAN, '--disable-audio-output', '--autoplay-policy=no-user-gesture-required'] });
 
 const state = (page) => page.evaluate(() => {
   const l = window.__lumina;
@@ -117,12 +118,21 @@ async function playProof(html, proof, { amp = 0, land = 0, lift = 0, touch = fal
       const step = proof[si];
       // A trace is drawn as a chain of drags, each starting where the last ended. Only a trace may be lifted part way:
       // a thing dragged and let go part way falls where it is, and the child picks it up from there.
-      const traced = step.do === 'drag' && ((si > 0 && proof[si - 1].to === step.target) || (proof[si + 1]?.target === step.to && !!step.to));
+      // Three links or more: magnet-then-thing (drag the magnet to the bolt, then the bolt to the box) is two links and no trace.
+      const link = k => k >= 1 && k < proof.length && proof[k].do === 'drag' && !!proof[k - 1].to && proof[k - 1].to === proof[k].target;
+      const traced = step.do === 'drag' && ((link(si) && (link(si - 1) || link(si + 1))) || (link(si + 1) && link(si + 2)));
       try {
         if (step.do === 'wait') { await page.waitForTimeout(Math.min(6000, Number(step.ms) || 300)); continue; }
         if (step.do === 'press') { await page.keyboard.press(String(step.key ?? 'Enter')); continue; }
         if (step.do === 'set') { await page.evaluate(([l, v]) => window.__lumina.controls[l].set(v), [step.label, step.value]); continue; }
         const a = await centre(page, step.target);
+        if (step.do === 'draw') {
+          // One stroke through the path (page pixels from the target's centre): each leg wobbles, and the end lands a little off.
+          const pts = (step.path ?? []).map(([x, y]) => ({ x: a.x + x, y: a.y + y }));
+          if (pts.length) { const k = pts.length - 1; pts[k] = { x: pts[k].x + (rand() * 2 - 1) * land * 0.5, y: pts[k].y + (rand() * 2 - 1) * land * 0.5 }; }
+          const path = [pts[0]]; for (let k = 1; k < pts.length; k++) path.push(...fingerPath(pts[k - 1], pts[k], amp, 0, rand).slice(1));
+          await h.stroke(path); await page.waitForTimeout(80); continue;
+        }
         if (step.do === 'click') { await h.tap({ x: a.x + (rand() * 2 - 1) * land * 0.5, y: a.y + (rand() * 2 - 1) * land * 0.5 }); }
         else {
           const e = step.to ? await centre(page, step.to) : { x: a.x + (Number(step.dx) || 0), y: a.y + (Number(step.dy) || 0) };
@@ -217,7 +227,7 @@ for (const id of ids) {
     const len = Math.max(6, Math.min(30, 3 * proof.filter(s => s.do !== 'wait').length));
     const tod = await pool(Array.from({ length: process.argv.includes('--no-toddler') ? 0 : RUNS }, (_, k) => k), 8, k => toddler(html, len, 1000 * n + k * 17 + 3));
     const toddlerRate = tod.filter(r => r.met).length / (tod.length || 1), toddlerAny = tod.filter(r => r.any).length / (tod.length || 1);
-    const drags = proof.some(s => s.do === 'drag');
+    const drags = proof.some(s => s.do === 'drag' || s.do === 'draw');
     const wob = {};
     if (drags) for (const amp of WOBBLES) {
       const rs = await pool([0, 1, 2, 3], 4, k => playProof(html, proof, { amp, land: amp * 0.75, lift: 0.5, seed: 77 + k * 31 + amp }));
