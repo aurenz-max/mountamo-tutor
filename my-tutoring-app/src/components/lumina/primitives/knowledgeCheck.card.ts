@@ -3,8 +3,9 @@
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `knowledgeCheck.boss.ts`.
  * The four modes are Bloom tiers over the same item kinds, so every mode is wired alike and by STEP: an item is one
  * question, and how it is answered depends on its kind (`knowledgeCheckStep`, published as the scene's `kind`):
- *   - `said`: true or false, a choice from a spoken menu, a partner, a group, a missing word, what a card shows, how
- *     many; the tutor judges the words against the key;
+ *   - `said`: true or false, a missing word, what a card shows, how many; the tutor judges the words against the key;
+ *   - `said_or_touched`: a choice, a partner or a group from a printed menu, said aloud (the tutor judges it) or
+ *     touched (the activity checks the card); a tap is never locked out (USER 2026-12-13);
  *   - `touched`: a menu in symbols, or a sign in a printed number sentence; the activity checks the touch;
  *   - `said_or_worked`: a multiple-choice or true/false problem worked on its own surface, or answered aloud;
  *   - `worked`: a problem that cannot be asked aloud (an ordering), worked on its own surface and checked there.
@@ -31,6 +32,7 @@ const UNANSWERED = ['two_choices', 'said_card_back', 'opposite_verdict', 'sign_t
 const STEPS = {
   said: SPOKEN,
   touched: { ...TAP_ONE, moves: 'touches one choice set in symbols, or one sign in the printed number sentence' },
+  said_or_touched: { ...SAY_OR_SHOW, moves: 'says which choice, partner or group, or touches its card' },
   said_or_worked: { ...SAY_OR_SHOW, moves: 'says the answer, or works the problem on the screen' },
   worked: { answer: 'manipulate', judge: 'activity', flow: 'one-at-a-time',
     moves: 'works the problem on the screen with its own controls (puts cards in order, picks a choice)' },

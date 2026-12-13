@@ -13,7 +13,9 @@ it.each([
   [stars, 'B', undefined], [stars, 'A', 'one_less'], [stars, 'C', 'one_more'], [stars, 'D', 'other_number'],
   [words, 'A', undefined], [words, 'B', 'other_choice'],
   [point, 't4', undefined], [point, 't1', 'sign_token'], [point, 't3', 'sign_token'], [point, 't0', 'other_number_token'],
-  [{ ...stars, kind: 'choice' } as KnowledgeCheckItem, 'A', undefined],
+  // A spoken menu's cards take a touch too (USER 2026-12-13), so a touched spoken choice names its miss the same way.
+  [{ ...stars, kind: 'choice' } as KnowledgeCheckItem, 'A', 'one_less'], [{ ...words, kind: 'match' } as KnowledgeCheckItem, 'B', 'other_choice'],
+  [{ ...point, kind: 'say_it' } as KnowledgeCheckItem, 't1', undefined],
 ] as const)('%#', (item, tapped, miss) => {
   expect(knowledgeCheckMiss(item, tapped)).toBe(miss);
 });
