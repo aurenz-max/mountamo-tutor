@@ -20,7 +20,7 @@ export const STAGE_WIDTH = 720;
 
 /** One thing a child does. `target` and `to` are CSS selectors (or Playwright's text=...). */
 export interface PlayStep {
-  do: 'click' | 'drag' | 'set' | 'press' | 'wait' | 'voice' | 'hear' | 'draw';
+  do: 'click' | 'drag' | 'set' | 'press' | 'wait' | 'voice' | 'hear' | 'voiceHeard' | 'draw';
   target?: string;
   /** drag: where it ends, as an element... */
   to?: string;
@@ -37,6 +37,8 @@ export interface PlayStep {
   level?: number;
   /** hear: what the child says, as the host passes it on once the child stops talking. */
   text?: string;
+  /** voiceHeard: how the decisions model heard the child's last turn ('soft', 'ordinary', 'loud', 'none'). */
+  voice?: string;
   /** draw: one finger stroke through these points, in page pixels from the centre of `target`: [[0, -60], [60, 0], [0, 60]]. */
   path?: Array<[number, number]>;
   /** Screenshot the stage after this step, under this name, so a reviewer sees the screens between rest and the end. */
@@ -167,6 +169,11 @@ export class CanvasStage {
         }, 60);
         post(v);
       }), [level, ms] as [number, number]);
+      return;
+    }
+    if (step.do === 'voiceHeard') {
+      const voice = ['soft', 'ordinary', 'loud', 'none'].includes(String(step.voice)) ? String(step.voice) : 'soft';
+      await page.evaluate(v => { window.postMessage({ source: 'lumina-host', kind: 'voiceHeard', data: { voice: v, p: 0.9 } }, '*'); }, voice);
       return;
     }
     if (step.do === 'hear') {

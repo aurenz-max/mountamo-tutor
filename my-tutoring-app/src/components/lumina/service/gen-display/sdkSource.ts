@@ -181,29 +181,49 @@ function Handle({ id, x, y, r, color, label, onDrag, onDrop, children }) {
 let lxListeners = 0;
 function lxListen(d) { lxListeners += d; if (window.lumina && window.lumina.listen) window.lumina.listen(lxListeners > 0); }
 
-/** How loud the child is now and for how long: { level 0-1, band 'quiet'|'soft'|'loud', ms in this band, softMs, loudMs, reset }. */
+/**
+ * How loud the child is now and for how long: { level 0-1, band 'quiet'|'soft'|'loud', ms in this band, softMs, loudMs, reset }.
+ * Read on a smoothed level, not the raw mic frames (12-13, the first real play): speech is bursts of syllables with gaps
+ * and spikes between them, so a raw band flips quiet and loud many times a second and no band ever lasts. Here the level
+ * rises fast and falls slowly, a short gap between words keeps the band, and a single loud frame (a plosive, a bump of
+ * the mic) does not count as loud: the smoothed level has to stay over the line first.
+ */
 function useVoice(opts) {
   const soft = (opts && opts.soft) || 0.12, loud = (opts && opts.loud) || 0.6;
-  const bandOf = (v) => (v >= loud ? 'loud' : v >= soft ? 'soft' : 'quiet');
+  const TICK = 50, GAP_MS = 450, LOUD_HOLD_MS = 150, STALE_MS = 200;
   const zero = { level: 0, band: 'quiet', ms: 0, softMs: 0, loudMs: 0 };
   const [state, setState] = React.useState(zero);
-  const last = React.useRef(null);
+  const raw = React.useRef({ v: 0, at: 0 });
+  const k = React.useRef({ env: 0, band: 'quiet', ms: 0, softMs: 0, loudMs: 0, below: 0, over: 0, shown: 0 });
   React.useEffect(() => {
     lxListen(1);
-    const on = (e) => {
-      const now = performance.now(), v = Number(e.detail) || 0;
-      const dt = last.current == null ? 0 : Math.min(250, now - last.current);
-      setState((s) => {
-        const band = bandOf(v), was = bandOf(s.level);
-        return { level: v, band, ms: band === s.band ? s.ms + dt : 0,
-          softMs: s.softMs + (was === 'soft' ? dt : 0), loudMs: s.loudMs + (was === 'loud' ? dt : 0) };
-      });
-      last.current = v > 0 ? now : null;
-    };
+    const on = (e) => { raw.current = { v: Number(e.detail) || 0, at: performance.now() }; };
     window.addEventListener('lumina-voice', on);
-    return () => { window.removeEventListener('lumina-voice', on); lxListen(-1); };
+    const timer = setInterval(() => {
+      const s = k.current, r = raw.current;
+      const v = performance.now() - r.at > STALE_MS ? 0 : r.v;
+      s.env += (v - s.env) * (v > s.env ? 0.55 : 0.2);
+      if (s.env < 0.005) s.env = 0;
+      // The band the smoothed level is in now, held through short gaps and spikes.
+      s.over = s.env >= loud ? s.over + TICK : 0;
+      s.below = s.env < soft ? s.below + TICK : 0;
+      let band = s.band;
+      if (s.over >= LOUD_HOLD_MS) band = 'loud';
+      else if (s.env >= soft && s.band !== 'loud') band = 'soft';
+      else if (s.band === 'loud' && s.env < loud * 0.8 && v >= soft && v < loud) band = 'soft';
+      else if (s.below >= GAP_MS) band = 'quiet';
+      s.ms = band === s.band ? s.ms + TICK : 0;
+      // Only time with a voice in it adds up; the held gap after the words does not.
+      if (band === 'soft' && s.env >= soft) s.softMs += TICK;
+      if (band === 'loud' && s.env >= loud * 0.8) s.loudMs += TICK;
+      const changed = band !== s.band || Math.abs(s.env - s.shown) > 0.004 || band !== 'quiet';
+      s.band = band;
+      if (changed) s.shown = s.env;
+      if (changed) setState({ level: Math.round(s.env * 1000) / 1000, band, ms: s.ms, softMs: s.softMs, loudMs: s.loudMs });
+    }, TICK);
+    return () => { clearInterval(timer); window.removeEventListener('lumina-voice', on); lxListen(-1); };
   }, [soft, loud]);
-  return { ...state, reset: () => { last.current = null; setState(zero); } };
+  return { ...state, reset: () => { raw.current = { v: 0, at: 0 }; k.current = { env: 0, band: 'quiet', ms: 0, softMs: 0, loudMs: 0, below: 0, over: 0, shown: 0 }; setState(zero); } };
 }
 
 /** Calls onHeard(text, done) with what the child said, lower case, letters only. done is false while still speaking. */
@@ -215,6 +235,22 @@ function useHeard(onHeard) {
     const on = (e) => { if (fn.current) fn.current(e.detail.text, e.detail.done); };
     window.addEventListener('lumina-heard', on);
     return () => { window.removeEventListener('lumina-heard', on); lxListen(-1); };
+  }, []);
+}
+
+/**
+ * Calls onVoice(voice, p) after each of the child's turns with how they used their voice, as the lesson's decisions
+ * model heard the turn's clip: 'soft', 'ordinary', 'loud' or 'none', and its probability. This, not useVoice's level,
+ * is what a canvas judges a voice on: the mic's gain control makes a soft voice and a loud one about the same level.
+ */
+function useVoiceHeard(onVoice) {
+  const fn = React.useRef(onVoice);
+  fn.current = onVoice;
+  React.useEffect(() => {
+    lxListen(1);
+    const on = (e) => { if (fn.current) fn.current(e.detail.voice, e.detail.p); };
+    window.addEventListener('lumina-voice-heard', on);
+    return () => { window.removeEventListener('lumina-voice-heard', on); lxListen(-1); };
   }, []);
 }
 
@@ -663,12 +699,12 @@ function settleStack(drops, ground) {
   return out;
 }
 
-window.LuminaDisplay = { svgPoint, Handle, Panel, Row, Stack, Text, Slider, Choice, Button, Readout, Plane, NumberLine, Bars, Table, Formula, PALETTE, useVoice, useHeard, heardWord, playNote, playDrum, playSound, useBeat, steadyTaps, Buddy, useDragDrop, useDraw, shapeOf, crossOf, encloses, settleStack };
+window.LuminaDisplay = { svgPoint, Handle, Panel, Row, Stack, Text, Slider, Choice, Button, Readout, Plane, NumberLine, Bars, Table, Formula, PALETTE, useVoice, useHeard, useVoiceHeard, heardWord, playNote, playDrum, playSound, useBeat, steadyTaps, Buddy, useDragDrop, useDraw, shapeOf, crossOf, encloses, settleStack };
 `;
 
 /** The names a display may use without declaring them, in the order the page destructures them. */
 export const SDK_NAMES = ['svgPoint', 'Handle', 'Panel', 'Row', 'Stack', 'Text', 'Slider', 'Choice', 'Button', 'Readout', 'Plane', 'NumberLine', 'Bars', 'Table', 'Formula', 'PALETTE',
-  'useVoice', 'useHeard', 'heardWord', 'playNote', 'playDrum', 'playSound', 'useBeat', 'steadyTaps', 'Buddy',
+  'useVoice', 'useHeard', 'useVoiceHeard', 'heardWord', 'playNote', 'playDrum', 'playSound', 'useBeat', 'steadyTaps', 'Buddy',
   'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack'];
 
 /** What the authoring agent is told about the kit: one line per component. */
@@ -689,7 +725,8 @@ export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame e
 - Buddy({ id, kind: 'bear'|'dog'|'cat'|'bunny'|'lion'|'frog', x, y, size, mood: 'calm'|'happy'|'sad'|'sleepy'|'surprised'|'scared'|'cross', act: 'jump'|'spin'|'dance'|'wave'|'nod'|'shake'|'sleep'|'eat'|'hide', actKey, talking, onClick }): inside an <svg>, an animated animal friend standing on (x, y), about 170 units tall at size 1. Its face shows the mood; act plays once each time actKey changes ('sleep' loops). Use it for a character the child helps, feeds, wakes or tells what to do, instead of drawing your own. Its mood or act is the world's reply to what the child did, never a sign that the child is right.
 - playNote(note, { voice: 'bell'|'xylophone'|'pipe'|'bird', len, loud }): note is 'C4'..'G5', 'low'|'middle'|'high', or hertz. playDrum('big'|'little'|'clap'|'shaker'|'tap', { loud }). playSound('pop'|'boing'|'chime'|'whoosh'|'splash'|'munch'|'snore'). Call them from a tap or an effect; never write your own AudioContext.
 - useBeat(bpm, on, { sound, beats }): a steady beat while on: { count, period, offset(at?) }; with sound, each beat plays that drum; with beats, it stops after that many. steadyTaps(tapTimes, period, tol): how many of the last taps (performance.now() times) keep that beat, each gap within tol (0.3) of the period.
-- useVoice({ soft, loud }): the child's voice, for a canvas worked by speaking up or speaking softly: { level 0-1, band 'quiet'|'soft'|'loud', ms (time in this band now), softMs, loudMs, reset }. The lesson shows the child it is listening while the hook is mounted. Count time in a band (ms, softMs, loudMs), never a single frame.
+- useVoice({ soft, loud }): the child's voice, for a canvas worked by speaking up or speaking softly: { level 0-1, band 'quiet'|'soft'|'loud', ms (time in this band now), softMs, loudMs, reset }. The lesson shows the child it is listening while the hook is mounted. Count time in a band (ms, softMs, loudMs), never a single frame. The level is smoothed and the band holds through the short gaps between words, so a child saying a few words softly is one soft stretch; prefer softMs/loudMs (time added up across tries) over ms for a goal a child reaches by talking.
+- useVoiceHeard((voice, p) => ...): after each of the child's turns, how they used their voice as the lesson's decisions model heard it: voice is 'soft', 'ordinary', 'loud' or 'none'. Judge a soft or loud voice on this, never on useVoice's level (the mic's gain control flattens it); use useVoice only to draw the voice.
 - useHeard((text, done) => ...): what the child said, lower case, while the hook is mounted; done is false while they are still talking. heardWord(text, ['red', 'blue']) is the first of those words said (a plural counts), or null. Every word the child can say also has a picture to tap, so a child who does not talk can still do the task.
 - useDragDrop({ svgRef, zones: { id: { x, y, w, h } }, reach: 40 }): things the child puts into places, for young hands. A drop lands in the zone under it or the nearest within reach; a tap on a thing picks it up and a tap on a zone puts it there. Returns { at: { item: zone|null }, held, hover, item(id), zone(id), svg, pos(id, home), inZone(zone), move }: spread {...dnd.svg} on the <svg ref={svgRef}>, {...dnd.item('apple')} on each thing's <g> (drawn at dnd.pos('apple', home)), {...dnd.zone('basket')} on each zone's shape. Draw a held or picked thing a little bigger; never colour a zone by whether the thing belongs there.
 - useDraw({ svgRef }): finger drawing: { strokes, drawing, svg, path(stroke), clear, undo }; spread {...draw.svg} on the <svg ref={svgRef}> and draw each stroke as <path d={draw.path(s)} />. shapeOf(stroke) names it: { kind: 'dot'|'line'|'circle'|'square'|'triangle'|'zigzag'|'loop'|'scribble', dir: 'down'|'across'|'slant' (a line), closed, corners, box, center, from, to }. crossOf(s1, s2) is the crossing point of a down line and an across line, or null. encloses(stroke, {x, y}) tells whether a closed stroke goes round a point. Judge what was drawn with these in lumina.goal; never redraw the child's line as a perfect shape.
