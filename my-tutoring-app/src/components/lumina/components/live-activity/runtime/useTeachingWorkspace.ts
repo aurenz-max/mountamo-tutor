@@ -527,8 +527,18 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     const open = currentItem();
     if (!mounted.current || !activeRef.current || suspended.current || open.id !== item.id
       || (open.response !== 'gesture' && !open.acceptsGesture)) return;
+    // Read before any reopen: reopening clears the surface's checked placement.
     const correct = checkResponse(response);
-    if (correct === null || !session.submit(`gesture:${++gestureSequence.current}`, response, 'gesture', correct, false, undefined, miss, missedFirst)) return;
+    if (correct === null) return;
+    // A say-or-show item is never locked after a wrong answer waiting on the tutor's retry: the learner's touch is a
+    // new attempt, so the item reopens for it (USER 2026-12-13: a tap must always register). A credited item stays shut.
+    const before = session.getSnapshot();
+    if (open.acceptsGesture && before.phase === 'checked' && before.lastResponse && !before.lastResponse.correct) commit(() => {
+      if (!session.retry()) return false;
+      reset();
+      return true;
+    });
+    if (!session.submit(`gesture:${++gestureSequence.current}`, response, 'gesture', correct, false, undefined, miss, missedFirst)) return;
     // The checked gesture answers the item: speech heard before it no longer waits for a verdict.
     if (open.response === 'speech') rescope();
     const credited = session.getSnapshot();

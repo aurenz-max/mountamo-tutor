@@ -73,7 +73,7 @@ import {
   correctOptionText,
   type KnowledgeCheckItem,
 } from './knowledgeCheckScript';
-import { knowledgeCheckItems, knowledgeCheckMiss, knowledgeCheckScene, onScreenWorkText } from './knowledgeCheckWorkspace';
+import { knowledgeCheckItems, knowledgeCheckMiss, knowledgeCheckScene, onScreenWorkText, tappableMenu } from './knowledgeCheckWorkspace';
 import { CUE_LEVER, DROP_LEVER, KNOWLEDGE_CHECK_LEVERS, NO_LEVERS, SPREAD_LEVER, farChoice, pictureRuns,
   type KnowledgeCheckLeverState } from './knowledgeCheckLevers';
 import { knowledgeCheckBoss } from './knowledgeCheck.boss';
@@ -331,16 +331,22 @@ const KnowledgeCheckJudged: React.FC<JudgedProps> = ({
   const currentItem = runner.currentItem;
   const currentLevers = leversFor(currentItem?.id);
 
+  /** A menu card takes a touch whenever its item is open and not yet credited: while the tutor speaks or listens, and
+   *  after a wrong answer before the tutor reopens it (the runtime reopens it for the touch). USER 2026-12-13. */
+  const menuTapOpen = (item: KnowledgeCheckItem) => runner.running && runner.currentItem?.id === item.id
+    && !runner.currentSolved && !runner.practiceSolved;
   const handleTapChoice = (item: KnowledgeCheckItem, optionId: string) => {
-    if (!runner.canAttempt || item.answerKind !== 'gesture') return;
-    if (runner.isAwaitingGesture()) return;
+    if (item.kind === 'choice_tap') {
+      if (!runner.canAttempt || runner.isAwaitingGesture()) return;
+    } else if (!tappableMenu(item) || !menuTapOpen(item)) return;
     if (leversFor(item.id).dropped.includes(optionId)) return;
-    setTappedId(optionId);
     if (optionId !== item.correctOptionId) updateLevers(item.id, (s) => ({ picked: [...s.picked, optionId] }));
     // The match is CODE-COMPUTED.
     const text = item.options?.find((o) => o.id === optionId)?.text ?? optionId;
     commitGesture(runner, { response: `Touched "${text}".`, correct: optionId === item.correctOptionId, cue: () => '',
       miss: knowledgeCheckMiss(item, optionId) });
+    // After the commit: a touch that reopens a wrong-answered item clears the old selection first.
+    setTappedId(optionId);
   };
 
   /** point_to: the child touched a token of the printed number sentence. */
@@ -384,8 +390,9 @@ const KnowledgeCheckJudged: React.FC<JudgedProps> = ({
   ) => {
     const isTarget = option.id === item.correctOptionId;
     const showAsAnswer = runner.revealHeld && reveal?.itemId === item.id && isTarget;
-    const isTapKind = item.kind === 'choice_tap';
+    const isTapKind = item.kind === 'choice_tap' || tappableMenu(item);
     const tapped = isTapKind && tappedId === option.id;
+    const tapOpen = item.kind === 'choice_tap' ? runner.canAttempt : menuTapOpen(item);
     // drop_far_choice: a greyed-out choice stays in its place (positions the tutor named do not shift).
     const dropped = currentLevers.dropped.includes(option.id);
     const surface = `flex min-h-[6rem] flex-col items-center justify-center gap-2 rounded-xl border-2 p-4
@@ -403,21 +410,21 @@ const KnowledgeCheckJudged: React.FC<JudgedProps> = ({
         <span className={`${preReader ? 'text-lg' : 'text-sm'} text-slate-100`}>{option.text}</span>
       </>
     );
-    // Spoken kinds: the menu is a list to read from, NOT buttons — nothing
-    // here commits an answer (the ruled decodable-reader fork). The one tap
-    // kind commits a POINT.
+    // Every printed menu is buttons: the child may say which one or touch it
+    // (USER 2026-12-13, never locked). Only a credited or greyed-out card
+    // ignores a touch; the touch is checked in code.
     return isTapKind ? (
       <button
         key={option.id}
         data-pip-object={`option-${option.id}`}
         type="button"
-        disabled={!runner.canAttempt || dropped}
+        disabled={item.kind === 'choice_tap' ? !runner.canAttempt || dropped : dropped}
         aria-disabled={dropped || undefined}
         data-dropped={dropped || undefined}
         data-lever={dropped ? 'drop-far-choice' : undefined}
         aria-label={option.text}
         onClick={() => handleTapChoice(item, option.id)}
-        className={`${surface} ${runner.canAttempt ? 'cursor-pointer hover:border-white/25' : 'opacity-80'}`}
+        className={`${surface} ${tapOpen ? 'cursor-pointer hover:border-white/25' : 'opacity-80'}`}
       >
         {inner}
       </button>
@@ -589,8 +596,10 @@ const KnowledgeCheckJudged: React.FC<JudgedProps> = ({
               const isAnswer = runner.revealHeld && reveal?.itemId === item.id
                 && group.id === item.correctOptionId;
               return (
+                <button key={group.id} type="button" data-pip-object={`option-${group.id}`} aria-label={group.text}
+                  onClick={() => handleTapChoice(item, group.id)}
+                  className={`block w-full text-left ${menuTapOpen(item) ? 'cursor-pointer' : ''}`}>
                 <LuminaPanel
-                  key={group.id}
                   className={`min-h-[110px] transition-all duration-200 ${
                     isAnswer ? 'ring-2 ring-emerald-400/40 border-emerald-400/50' : ''
                   }`}
@@ -604,6 +613,7 @@ const KnowledgeCheckJudged: React.FC<JudgedProps> = ({
                     ))}
                   </div>
                 </LuminaPanel>
+                </button>
               );
             })}
           </div>
