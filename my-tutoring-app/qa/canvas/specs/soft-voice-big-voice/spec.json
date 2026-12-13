@@ -9,10 +9,10 @@
   "from": "written by Claude Code (no model call) as the demo of the canvas voice ability (useVoice), USER 2026-12-12",
   "program": "program.tsx",
   "polish": [
-    "Worked by the child's voice alone: the kit's useVoice, fed by the lesson's mic (canvasVoice.ts). Offline, the tester's stand-in buttons play it.",
-    "The voice has to last: the bunny needs about a second of soft voice in all (added up across tries, so a few soft words said twice do it), the lion more than half a second of a loud one, so one bump of the mic does nothing. A shout starts the bunny's count again.",
-    "Rings at the child's spot grow with their voice, so a child sees they are heard. They look the same for a right and a wrong voice.",
-    "The last problem needs both at once: soft enough for the bunny and never loud, since a shout wakes the lion and sends the bunny back down."
+    "Worked by the child's voice alone. How the child used their voice is the lesson's reading of each turn (useVoiceHeard: the decisions model, gemini-decision-1, hears the turn's clip blind and says soft, ordinary, loud or none), never the mic level, which the mic's automatic gain control flattens. Offline, the tester's stand-in buttons play both.",
+    "The mic level only draws the voice: rings at the child's spot grow with it and the bunny's ears come up while it hears something. They look the same for a right and a wrong voice.",
+    "An ordinary voice does nothing: the shy bunny stays down and the lion sleeps on, so the child has to choose soft or loud.",
+    "The last problem needs both at once: a soft voice for the bunny and never a loud one, since a big voice wakes the lion and sends the bunny back down."
   ],
   "problems": [
     {
@@ -21,13 +21,17 @@
         "sky": "day"
       },
       "ask": "Use a soft voice to call Bunny out.",
-      "goal": "A soft voice went on long enough that the bunny came out of its hole.",
+      "goal": "The lesson heard a soft voice and the bunny came out of its hole.",
       "proof": [
         {
           "do": "voice",
           "level": 0.3,
-          "ms": 2200,
+          "ms": 1200,
           "shot": "soft"
+        },
+        {
+          "do": "voiceHeard",
+          "voice": "soft"
         },
         {
           "do": "wait",
@@ -38,7 +42,11 @@
         {
           "do": "voice",
           "level": 0.85,
-          "ms": 2200
+          "ms": 1200
+        },
+        {
+          "do": "voiceHeard",
+          "voice": "loud"
         },
         {
           "do": "wait",
@@ -52,12 +60,16 @@
         "sky": "day"
       },
       "ask": "Use a big loud voice to wake Lion.",
-      "goal": "A loud voice went on long enough that the lion woke.",
+      "goal": "The lesson heard a big loud voice and the lion woke.",
       "proof": [
         {
           "do": "voice",
           "level": 0.85,
           "ms": 1200
+        },
+        {
+          "do": "voiceHeard",
+          "voice": "loud"
         },
         {
           "do": "wait",
@@ -67,8 +79,12 @@
       "miss": [
         {
           "do": "voice",
-          "level": 0.3,
-          "ms": 2200
+          "level": 0.4,
+          "ms": 1200
+        },
+        {
+          "do": "voiceHeard",
+          "voice": "ordinary"
         },
         {
           "do": "wait",
@@ -82,13 +98,17 @@
         "sky": "evening"
       },
       "ask": "Call Bunny softly. Let Lion sleep.",
-      "goal": "The bunny came out to a soft voice and the lion is still asleep.",
+      "goal": "The lesson heard a soft voice, the bunny came out and the lion is still asleep.",
       "proof": [
         {
           "do": "voice",
           "level": 0.28,
-          "ms": 2400,
+          "ms": 1400,
           "shot": "soft"
+        },
+        {
+          "do": "voiceHeard",
+          "voice": "soft"
         },
         {
           "do": "wait",
@@ -102,9 +122,17 @@
           "ms": 1200
         },
         {
+          "do": "voiceHeard",
+          "voice": "loud"
+        },
+        {
           "do": "voice",
           "level": 0.3,
-          "ms": 2400
+          "ms": 1400
+        },
+        {
+          "do": "voiceHeard",
+          "voice": "soft"
         },
         {
           "do": "wait",
