@@ -25,7 +25,7 @@ import PhaseSummaryPanel from '../../../../components/PhaseSummaryPanel';
 import { SoundManager } from '../../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../../pip/WorkspacePip';
 import { CanvasFrame, acceptsParams, type CanvasAct } from '../../../../service/agent-kit/canvas/CanvasFrame';
-import { canvasHearRequest, canvasPage, canvasScene, describeCanvasWork, type CanvasChallenge, type CanvasTry } from './agentCanvasWorkspace';
+import { canvasHearRequest, canvasPage, isPreschoolBand, canvasScene, describeCanvasWork, type CanvasChallenge, type CanvasTry } from './agentCanvasWorkspace';
 import { agentCanvasBoss, agentCanvasLevers } from './agentCanvas.boss';
 import { useAuthoredLevers } from '../../../../service/agent-kit/useAuthoredLevers';
 import { CanvasPilotVote } from './CanvasPilotVote';
@@ -50,6 +50,13 @@ export interface AgentCanvasData {
   agentDebug?: Record<string, unknown>;
   /** The library canvas this lesson serves, when it came from the library or the pilot. */
   canvasId?: string;
+  /**
+   * Check itself when the goal is met (preschool, USER 2026-12-13): a three-year-old who posts the circle is done, and
+   * should not have to find and press Check. A goal that turns true after the child worked on the canvas, and stays true
+   * a moment, is checked as if Check were pressed. A wrong canvas is never checked by itself: the child keeps trying.
+   * Absent: on for a preschool grade band, off otherwise.
+   */
+  autoCheck?: boolean;
   /** A pilot canvas (passed the check, not promoted): the finished lesson asks the pilot student for a vote. */
   pilot?: { studentId: string | null };
 
@@ -74,6 +81,9 @@ const PHASE_TYPE_CONFIG: Record<string, PhaseConfig> = {
 };
 
 const useCanvasProgress = useWorkspaceProgressFor('agent-canvas');
+
+/** How long a met goal must hold before it checks itself: the drop lands, and a goal passed through mid-drag does not count. */
+export const AUTO_CHECK_MS = 900;
 
 const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runtimePlanItemId }) => {
   const { title, description, challenges = [], page, challengeType, gradeBand, instanceId, skillId, subskillId, objectiveId,
@@ -100,7 +110,10 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
   const wrongTries = useRef(new Map<string, string>());
   const finish = useRef<(result: TeachingEvaluationResult) => void>(() => {});
   /** Load the page fresh: nothing it reported before holds. */
-  const reload = () => { setRun(n => n + 1); setGoal(null); setScene(null); setPageError(null); setActs(0); };
+  const reload = () => { setRun(n => n + 1); setGoal(null); setScene(null); setPageError(null); setActs(0); sawUnmet.current = false; };
+  const autoCheck = data.autoCheck ?? isPreschoolBand(gradeBand);
+  /** The page reported the goal unmet on this item: a met goal after it is the child's work, not where the page began. */
+  const sawUnmet = useRef(false);
 
   const progress = useCanvasProgress<CanvasChallenge>({
     challenges, getChallengeId: (ch) => ch.id,
@@ -125,7 +138,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
   useEffect(() => {
     if (shownId.current === current?.id) return;
     shownId.current = current?.id;
-    setGoal(null); setScene(null); setPageError(null); setActs(0);
+    setGoal(null); setScene(null); setPageError(null); setActs(0); sawUnmet.current = false;
   }, [current?.id]);
   // Several problems on one program keep one page: the next problem's params are posted to it (`CanvasFrame` swap),
   // so DI's run of examples does not reload between items. The page is built once, with the first problem shown.
@@ -163,6 +176,15 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
     // The workspace plays the credit sound itself (`useTeachingWorkspace`); a miss is the host's.
     if (!correct) SoundManager.playIncorrect();
   };
+
+  // Auto-check: the goal met after it was unmet, held for a moment with no new hand action, checks itself.
+  if (goal === false) sawUnmet.current = true;
+  const checkNow = useRef(check); checkNow.current = check;
+  useEffect(() => {
+    if (!autoCheck || goal !== true || !sawUnmet.current || locked || explain || pageError) return;
+    const t = setTimeout(() => checkNow.current(), AUTO_CHECK_MS);
+    return () => clearTimeout(t);
+  }, [autoCheck, goal, acts, locked, explain, pageError]);
 
   const onAct = (act: CanvasAct) => {
     if (locked) return;
@@ -252,7 +274,10 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
                 <LuminaButton tone="ghost" onClick={() => { if (!locked) { reload(); setFeedback(null); } }} disabled={locked || (!acts && !pageError)}>Start over</LuminaButton>
                 {explain
                   ? <span className="text-sm text-slate-400" data-canvas-say="">🎤 Say your answer out loud.</span>
-                  : <LuminaActionButton action="check" onClick={check} disabled={locked || !ready}>Check</LuminaActionButton>}
+                  // Auto-check: the canvas moves on by itself; Check stays as a quiet button for a grown-up.
+                  : autoCheck
+                    ? <LuminaButton tone="ghost" data-canvas-auto-check="" onClick={check} disabled={locked || !ready}>Check</LuminaButton>
+                    : <LuminaActionButton action="check" onClick={check} disabled={locked || !ready}>Check</LuminaActionButton>}
               </div>
             </>
           )}

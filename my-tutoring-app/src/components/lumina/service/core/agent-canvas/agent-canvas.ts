@@ -14,7 +14,8 @@ import type { AgentCanvasData } from '../../../primitives/visual-primitives/core
 import { canvasLesson, pickProblems, type CanvasProblem } from './canvasLesson';
 import type { CanvasBand } from '../../agent-kit/canvas/canvasPractice';
 import { CANVAS_LIBRARY, type CanvasLibraryEntry } from './library';
-import { canvasLine, findCanvas, gradesFor } from './canvasCandidates';
+import { canvasLine, findCanvas, gradesFor, isPreschoolCanvas } from './canvasCandidates';
+import { isPreschoolBand } from '../../../primitives/visual-primitives/core/agent-canvas/agentCanvasWorkspace';
 
 /** A lesson shows at most this many problems of one canvas, in the spec's order (its progression). A canvas with more
  *  shows the run nearest the asked difficulty band, when its problems carry a computed difficulty. */
@@ -67,7 +68,9 @@ export async function libraryLesson(entry: CanvasLibraryEntry, grade?: string, o
   const problems = [...built, ...c.problems.filter(p => p.teach).slice(0, (opts.maxProblems ?? MAX_ITEMS) - built.length)];
   const lesson = canvasLesson({ title: c.title, ask: problems[0].ask ?? '', goal: problems[0].goal ?? '', html: '', source: c.source, params: problems[0].params,
     proof: problems[0].proof, scene: null, problems, agentDebug: { library: c.id, ...(opts.pilot ? { pilot: true } : {}) } as never }, { grade });
-  return { ...lesson, canvasId: c.id, ...(opts.pilot ? { pilot: { studentId: opts.studentId ?? null } } : {}) };
+  // A preschool canvas checks itself when the child meets its goal: no Check to find and press (USER 2026-12-13).
+  const autoCheck = isPreschoolCanvas(entry) || isPreschoolBand(grade);
+  return { ...lesson, canvasId: c.id, ...(autoCheck ? { autoCheck: true } : {}), ...(opts.pilot ? { pilot: { studentId: opts.studentId ?? null } } : {}) };
 }
 
 export async function generateAgentCanvas(gctx: GenerationContext): Promise<AgentCanvasData> {
