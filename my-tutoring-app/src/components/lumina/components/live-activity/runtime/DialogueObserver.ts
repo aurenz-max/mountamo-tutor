@@ -1,6 +1,6 @@
 import { POSE_TASK, type RuntimeSnapshot, type TutorCommand } from './contract';
 import { abstain, type DialogueDecision, type DialogueRequest } from './dialogueContract';
-import { OBSERVATION_TIMEOUT_MS, postObservation, sameItemScope, snapshotScopeKey } from './observationContract';
+import { OBSERVATION_RETRY_TIMEOUT_MS, OBSERVATION_TIMEOUT_MS, postObservation, sameItemScope, snapshotScopeKey } from './observationContract';
 
 export type DialogueClassifier = (request: DialogueRequest, signal: AbortSignal) => Promise<DialogueDecision>;
 export const classifyDialogue: DialogueClassifier = postObservation('/api/lumina/observe-dialogue', abstain);
@@ -117,7 +117,7 @@ export class DialogueObserver {
     let timedOut = false;
     this.readings.add(abort);
     this.report({ type: 'dialogue_observation', ...abstain('completed_exchange'), status: 'observing', scope: request.scope, input: request });
-    const timer = setTimeout(() => { timedOut = true; abort.abort(); }, OBSERVATION_TIMEOUT_MS);
+    const timer = setTimeout(() => { timedOut = true; abort.abort(); }, retried ? OBSERVATION_RETRY_TIMEOUT_MS : OBSERVATION_TIMEOUT_MS);
     try {
       const decision = await this.classify(request, abort.signal);
       if (this.closed || abort.signal.aborted) return;
