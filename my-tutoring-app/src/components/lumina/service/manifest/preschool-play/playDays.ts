@@ -112,6 +112,11 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['🎲', 'Domino Day', 'ready-for-k', 'number-roads', 'domino-match', 'balloon-size'],
   ['📏', 'Block Ruler Day', 'ready-for-k', 'drum-machine', 'block-ruler', 'tell-the-tale'],
   ['🛞', 'Roll or Stay Day', 'ready-for-k', 'sound-spy', 'roll-or-stay', 'make-it-right'],
+  ['🐛', 'Alphabet Bug Day', 'ready-for-k', 'word-steps', 'alphabet-bug', 'toy-shelf'],
+  ['🦁', 'Lion Wants More Day', 'ready-for-k', 'rainbow-gap', 'lion-wants-more', 'sandwich-shop'],
+  ['🧩', 'Turn the Tiles Day', 'ready-for-k', 'number-roads', 'turn-the-tiles', 'what-made-that'],
+  ['🎁', 'What Is Inside Day', 'ready-for-k', 'drum-machine', 'what-is-inside', 'story-train'],
+  ['✨', 'Firefly Lights Day', 'ready-for-k', 'sound-spy', 'firefly-lights', 'not-that-one'],
 ];
 
 /** A day is named for its new canvas, so adding a day in the middle renames no day a child has already played. */
