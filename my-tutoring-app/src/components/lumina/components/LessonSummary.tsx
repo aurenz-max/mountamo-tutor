@@ -58,6 +58,11 @@ function humanize(raw: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+/** What a result is called on screen: the activity the child played (a canvas's title), else the primitive's name. */
+function activityLabel(primitiveType: string, activityTitle?: string): string {
+  return activityTitle?.trim() || humanize(primitiveType);
+}
+
 function scoreAccent(score: number): LuminaAccent {
   if (score >= 80) return 'emerald';
   if (score >= 50) return 'amber';
@@ -110,7 +115,7 @@ function isFirstTry(result?: PrimitiveEvaluationResult): boolean {
 
 interface ActivityContribution {
   attemptId: string;
-  primitiveType: string;
+  label: string;
   score: number;
   success: boolean;
   firstTry: boolean;
@@ -135,16 +140,16 @@ interface LessonStats {
   totalTimeMs: number;
 }
 
-/** One row of the bottom "by activity type" rollup. */
+/** One row of the bottom "by activity" rollup. */
 interface PrimitiveBreakdown {
-  primitiveType: string;
+  label: string;
   attempts: number;
   avgScore: number;
   successCount: number;
 }
 
 /**
- * Aggregate the raw submissions by primitive type — the felt "what did I
+ * Aggregate the raw submissions by activity (a canvas by its title, else the primitive) — the felt "what did I
  * actually play with" view, independent of the curriculum mapping. Ordered by
  * volume (most-practiced first); first-seen order breaks ties.
  */
@@ -152,7 +157,7 @@ function computePrimitiveBreakdown(results: PrimitiveEvaluationResult[]): Primit
   const order: string[] = [];
   const byType = new Map<string, { scoreSum: number; attempts: number; successCount: number }>();
   for (const r of results) {
-    const type = r.primitiveType;
+    const type = activityLabel(r.primitiveType, r.activityTitle);
     let agg = byType.get(type);
     if (!agg) {
       agg = { scoreSum: 0, attempts: 0, successCount: 0 };
@@ -164,10 +169,10 @@ function computePrimitiveBreakdown(results: PrimitiveEvaluationResult[]): Primit
     if (r.success) agg.successCount += 1;
   }
   return order
-    .map((primitiveType) => {
-      const agg = byType.get(primitiveType)!;
+    .map((label) => {
+      const agg = byType.get(label)!;
       return {
-        primitiveType,
+        label,
         attempts: agg.attempts,
         avgScore: agg.attempts > 0 ? Math.round(agg.scoreSum / agg.attempts) : 0,
         successCount: agg.successCount,
@@ -227,7 +232,7 @@ function buildSkillGroups(
     if (group.contributions.some((c) => c.attemptId === entry.attemptId)) continue;
     group.contributions.push({
       attemptId: entry.attemptId,
-      primitiveType: entry.primitiveType,
+      label: activityLabel(entry.primitiveType, entry.activityTitle ?? resultByAttempt.get(entry.attemptId)?.activityTitle),
       score: entry.score,
       success: entry.success,
       firstTry: isFirstTry(resultByAttempt.get(entry.attemptId)),
@@ -268,7 +273,7 @@ const StatTile: React.FC<{ value: React.ReactNode; label: string; accent?: Lumin
 
 const ActivityRow: React.FC<{ activity: ActivityContribution }> = ({ activity }) => (
   <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-white/[0.02]">
-    <span className="text-sm text-slate-300 truncate">{humanize(activity.primitiveType)}</span>
+    <span className="text-sm text-slate-300 truncate">{activity.label}</span>
     <div className="flex items-center gap-1.5 flex-shrink-0">
       {activity.firstTry && (
         <span className="text-amber-400 text-sm" title="First try!">
@@ -435,7 +440,7 @@ const NextPickRow: React.FC<{ pick: SessionTargetObjective }> = ({ pick }) => {
 
 const PrimitiveBreakdownRow: React.FC<{ row: PrimitiveBreakdown }> = ({ row }) => (
   <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-white/[0.02]">
-    <span className="text-sm text-slate-300 truncate">{humanize(row.primitiveType)}</span>
+    <span className="text-sm text-slate-300 truncate">{row.label}</span>
     <div className="flex items-center gap-3 flex-shrink-0">
       <span className="text-xs text-slate-500">
         {row.attempts} {row.attempts === 1 ? 'activity' : 'activities'}
@@ -625,7 +630,7 @@ const LessonSummaryModal: React.FC<{
               <LuminaSectionLabel>By activity</LuminaSectionLabel>
               <div className="mt-2 space-y-1">
                 {breakdown.map((row) => (
-                  <PrimitiveBreakdownRow key={row.primitiveType} row={row} />
+                  <PrimitiveBreakdownRow key={row.label} row={row} />
                 ))}
               </div>
             </div>

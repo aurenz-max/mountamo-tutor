@@ -51,6 +51,10 @@ export interface PrimitiveEvaluationResult<TMetrics extends PrimitiveMetrics = P
   primitiveType: ComponentId;
   instanceId: string;
   attemptId: string;
+  /** What the child actually played, when the primitive hosts many activities (agent-canvas: the canvas). Shown in
+   *  place of the primitive's name and stored on the attempt as `activity_id` / `activity_title`. */
+  activityId?: string;
+  activityTitle?: string;
 
   // Timing
   startedAt: string;      // ISO timestamp
@@ -4369,6 +4373,8 @@ export interface CompetencyUpdateSuggestion {
 export interface DemonstratedSkill {
   attemptId: string;
   primitiveType: string;
+  /** The activity's own name (a canvas's title), when the primitive hosts many. */
+  activityTitle?: string;
   subject: string;            // e.g. "LANGUAGE_ARTS"
   /** Parent curriculum unit (Subject > Unit > Skill > Subskill). Present on
    *  retrieval-resolved mappings; empty on the generation/fallback path. */

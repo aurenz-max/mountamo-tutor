@@ -157,6 +157,8 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
   });
   const { submitResult, hasSubmitted, submittedResult, elapsedMs } = usePrimitiveEvaluation<AgentCanvasMetrics>({
     primitiveType: 'agent-canvas', instanceId: resolvedInstanceId, skillId, subskillId, objectiveId, exhibitId,
+    // The canvas the child played: reports show its title, not "Agent Canvas".
+    activity: { id: canvasId, title },
     onSubmit: onEvaluationSubmit as ((result: PrimitiveEvaluationResult) => void) | undefined,
   });
 

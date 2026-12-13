@@ -192,7 +192,7 @@ const HistoryRow: React.FC<{
 
       <div className="flex-1 min-w-0">
         <div className="text-sm font-medium text-slate-200 truncate">
-          {formatPrimitiveType(result.primitiveType)}
+          {result.activityTitle || formatPrimitiveType(result.primitiveType)}
         </div>
         <div className="flex items-center gap-2 text-xs text-slate-500">
           <span>{formatDuration(result.durationMs)}</span>
@@ -324,7 +324,7 @@ export const EvaluationResultsIndicator: React.FC = () => {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-0.5">
                     <span className="text-sm font-semibold text-slate-100 truncate">
-                      {formatPrimitiveType(lastResult.primitiveType)}
+                      {lastResult.activityTitle || formatPrimitiveType(lastResult.primitiveType)}
                     </span>
                     <Badge
                       variant="outline"

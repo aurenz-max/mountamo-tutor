@@ -133,3 +133,13 @@ def test_an_empty_student_gets_a_report():
     assert r["evidence"]["answers"] == 0
     assert r["typical_session_minutes"] is None and r["accuracy_recent_weeks"] is None
     assert len(r["weeks"]) == 16
+
+
+def test_each_canvas_is_its_own_favorite_activity():
+    canvas = lambda ts, title: {**_attempt(ts, "A"), "primitive_type": "agent-canvas", **({"activity_title": title} if title else {})}
+    r = _report(FakeStore([_curriculum("Kindergarten", "Kindergarten", ["A"])], attempts=[
+        canvas("2026-10-03T10:00:00+00:00", "Bedtime Bear"), canvas("2026-10-03T10:02:00+00:00", "Bedtime Bear"),
+        canvas("2026-10-03T10:04:00+00:00", "Shape Box"), canvas("2026-10-03T10:06:00+00:00", None)]))
+    fav = r["favorite_activities"]
+    assert fav[0] == {"primitive_type": "agent-canvas", "title": "Bedtime Bear", "answers": 2, "accuracy": 100}
+    assert {f.get("title") for f in fav} == {"Bedtime Bear", "Shape Box", None}  # an old record keeps the primitive alone

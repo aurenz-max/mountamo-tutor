@@ -156,14 +156,16 @@ class ProgressReportService:
         return index, _CURRICULUM_CACHE["trees"]
 
     def _attempts(self, student_id: int) -> List[Dict[str, Any]]:
-        fields = ["timestamp", "subskill_id", "subject", "score", "primitive_type"]
+        fields = ["timestamp", "subskill_id", "subject", "score", "primitive_type", "activity_title"]
         rows = []
         for doc in self.fs._attempts_subcollection(student_id).select(fields).stream():
             a = doc.to_dict() or {}
             t = _ts(a.get("timestamp"))
             if t:
                 rows.append({"t": t, "sid": a.get("subskill_id") or "", "subject": a.get("subject"),
-                             "score": _num(a.get("score")), "primitive": a.get("primitive_type")})
+                             "score": _num(a.get("score")), "primitive": a.get("primitive_type"),
+                             # What was played inside a many-activity primitive (agent-canvas: the canvas's title).
+                             "activity": a.get("activity_title")})
         rows.sort(key=lambda r: r["t"])
         return rows
 
@@ -399,8 +401,9 @@ class ProgressReportService:
         interest_words = {w.rstrip("s") for i in interests for w in re.findall(r"[a-z]{4,}", i.lower())}
         subject_minutes: Counter = Counter()
         grade_mix: Counter = Counter()
+        # Keyed by (primitive, activity title): each canvas counts as its own activity, not all as "agent-canvas".
         prim_n: Counter = Counter()
-        prim_score: Dict[str, float] = defaultdict(float)
+        prim_score: Dict[Any, float] = defaultdict(float)
         interest_answers = 0
         for s in sessions:
             per = minutes(s) / len(s)
@@ -410,9 +413,10 @@ class ProgressReportService:
                 if m:
                     grade_mix[_grade_code(m.get("grade"))] += 1
                 if a["primitive"]:
-                    prim_n[a["primitive"]] += 1
-                    prim_score[a["primitive"]] += a["score"]
-                hay = f'{a["primitive"] or ""} {m.get("subskill_description") or ""}'.lower()
+                    key = (a["primitive"], a.get("activity"))
+                    prim_n[key] += 1
+                    prim_score[key] += a["score"]
+                hay = f'{a["primitive"] or ""} {a.get("activity") or ""} {m.get("subskill_description") or ""}'.lower()
                 if interest_words and any(w in hay for w in interest_words):
                     interest_answers += 1
 
@@ -468,7 +472,8 @@ class ProgressReportService:
                                  "minutes": round(v)} for k, v in subject_minutes.most_common()],
             "grade_mix": [{"grade": g, "answers": n} for g, n in sorted(
                 grade_mix.items(), key=lambda x: -1 if x[0] in ("PK", "K") else int(x[0]) if x[0].isdigit() else 99)],
-            "favorite_activities": [{"primitive_type": p, "answers": n, "accuracy": round(prim_score[p] / n * 10)}
+            "favorite_activities": [{"primitive_type": p[0], **({"title": p[1]} if p[1] else {}), "answers": n,
+                                     "accuracy": round(prim_score[p] / n * 10)}
                                     for p, n in prim_n.most_common(8)],
             "interest_answers": interest_answers,
             "evidence": {
