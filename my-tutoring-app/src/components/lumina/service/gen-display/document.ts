@@ -61,7 +61,7 @@ const safe = (js: string) => js.replace(/<\/script/gi, '<\\/script');
 
 export function displayDocument(js: string, params: Record<string, unknown>): string {
   const bootstrap = `
-window.__lumina = { errors: [], scene: null, goal: null, answer: null, events: [], says: [], controls: {}, listening: false, voice: 0, heard: [] };
+window.__lumina = { errors: [], scene: null, goal: null, answer: null, events: [], says: [], controls: {}, listening: false, voice: 0, heard: [], voiceHeard: [] };
 function __post(kind, data) {
   try { var s = JSON.stringify(data); if (s.length > 4000) return; parent.postMessage({ source: 'lumina-display', kind: kind, data: data }, '*'); } catch (e) {}
 }
@@ -94,6 +94,12 @@ window.addEventListener('message', function (e) {
     if (!h.text) return;
     if (h.done) window.__lumina.heard.push(h.text);
     window.dispatchEvent(new CustomEvent('lumina-heard', { detail: h }));
+  } else if (m.kind === 'voiceHeard' && m.data && typeof m.data === 'object') {
+    // How the child used their voice on a finished turn, as the decisions model heard it (12-13).
+    var vh = { voice: String(m.data.voice), p: Math.max(0, Math.min(1, Number(m.data.p) || 0)) };
+    if (['soft', 'ordinary', 'loud', 'none'].indexOf(vh.voice) < 0) return;
+    window.__lumina.voiceHeard.push(vh.voice);
+    window.dispatchEvent(new CustomEvent('lumina-voice-heard', { detail: vh }));
   }
 });
 // What the child's hands did, for the host (its sounds and its record of the work): a tap on a named element or a
@@ -132,7 +138,7 @@ window.addEventListener('message', function (e) {
   window.addEventListener('message', function (e) {
     var m = e.data;
     if (e.source !== window.parent || !m || m.source !== 'lumina-host' || m.kind !== 'params') return;
-    window.__lumina.scene = null; window.__lumina.goal = null; window.__lumina.answer = null; window.__lumina.events = []; window.__lumina.says = []; window.__lumina.heard = []; window.__lumina.voice = 0;
+    window.__lumina.scene = null; window.__lumina.goal = null; window.__lumina.answer = null; window.__lumina.events = []; window.__lumina.says = []; window.__lumina.heard = []; window.__lumina.voiceHeard = []; window.__lumina.voice = 0;
     show(m.data && typeof m.data === 'object' ? m.data : {});
   });
   new ResizeObserver(function () { __post('height', document.documentElement.scrollHeight); }).observe(document.body);

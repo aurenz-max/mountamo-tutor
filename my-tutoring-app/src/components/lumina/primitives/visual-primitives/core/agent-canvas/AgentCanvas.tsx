@@ -88,6 +88,8 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
   // What the page last reported. `goal` is null until it reports, so Check waits for a running canvas.
   const [goal, setGoal] = useState<boolean | null>(null);
   const [scene, setScene] = useState<unknown>(null);
+  /** The page listens for the child's voice and the child may act (`CanvasFrame`). */
+  const [hearing, setHearing] = useState(false);
   const [run, setRun] = useState(0);
   const [acts, setActs] = useState(0);
   const [pageError, setPageError] = useState<string | null>(null);
@@ -224,14 +226,15 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
           <LuminaPrompt accent="cyan"><div className="text-base" data-canvas-prompt="">{current.ask}</div></LuminaPrompt>
         )}
 
-        <LessonVoiceBridge feed={lessonVoice} />
+        <LessonVoiceBridge feed={lessonVoice} hearing={hearing}
+          scope={current ? { sessionEpoch: 'canvas-voice', instanceId: resolvedInstanceId, itemId: current.id } : undefined} />
         <PipDock />
         <PipWorkspace className="space-y-3">
           {current && !allChallengesComplete && (
             <>
               <CanvasFrame key={swapPage ? 'one-page' : current.id} html={html} title={current.title} run={run} locked={locked}
                 swap={swapPage && baked.current ? { id: current.id, params: current.params ?? {}, bakedId: baked.current.id } : undefined}
-                onGoal={setGoal} onScene={setScene} onAct={onAct} voice={voice}
+                onGoal={setGoal} onScene={setScene} onAct={onAct} voice={voice} onHearing={setHearing}
                 onSay={word => { if (!locked) progress.requestHear?.(canvasHearRequest(word)); }}
                 onWrongTry={what => { if (!locked && !wrongTries.current.has(current.id)) wrongTries.current.set(current.id, `the first choice on the canvas was wrong: ${what}`); }} onError={setPageError} />
               {pageError && <p className="text-sm text-rose-300">The canvas reported an error. Press Start over.</p>}
