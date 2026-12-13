@@ -1,0 +1,495 @@
+{
+ "id": "ladybug-spots",
+ "title": "Ladybug Spots",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "a dot is a mark made on purpose",
+  "summary": "Dab spots on a ladybug with one finger: three spots, spots on the bug and not the leaf, a spot on each wing, then spots on each of two ladybugs. Making dots on purpose, early pre-writing, for a three-year-old."
+ },
+ "request": {
+  "topic": "Dots on purpose: pre-writing marks",
+  "grade": "preschool (age 3)",
+  "objective": "Make dots with one finger where they are wanted: on a ladybug, not the leaf, one on each wing, and on each ladybug."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Ladybug Spots (preschool, age 3): the first marks a finger makes on purpose are dots. Ladybugs on a leaf have lost\n  // their spots; the child dabs spots on with a finger. The spots stay as dabbed. Dots on purpose, in a place, then on\n  // each side: early pre-writing and the first idea of \"each\". The kit's useDraw keeps the marks and shapeOf reads a dot.\n  // params.bugs: how many ladybugs (1 | 2). params.need: spots on each bug (1-4). params.eachWing: true wants a spot on\n  // each wing. params.color: 'red' | 'yellow' | 'orange'. params.leafSpots: false means the leaf must stay clean (spots only on the bug).\n  const W = 680, H = 450;\n  const bugs = Number(params.bugs) === 2 ? 2 : 1;\n  const need = Math.max(1, Math.min(4, Number(params.need) || 3));\n  const eachWing = params.eachWing === true;\n  const leafClean = params.leafSpots === false;\n  const shell = params.color === 'yellow' ? ['#facc15', '#a16207'] : params.color === 'orange' ? ['#fb923c', '#9a3412'] : ['#ef4444', '#7f1d1d'];\n  const BUG = bugs === 1 ? [{ x: 250, y: 250 }] : [{ x: 200, y: 250 }, { x: 470, y: 250 }];\n  const RX = 105, RY = 90, LEAF = { x: 560, y: 260, rx: 90, ry: 150 };\n  const svgRef = useRef(null);\n  const draw = useDraw({ svgRef, max: 24 });\n  const done = draw.strokes.filter((s, i) => !(draw.drawing && i === draw.strokes.length - 1));\n  const marks = done.map(shapeOf);\n  const onBug = (p, b) => ((p.x - b.x) / RX) ** 2 + ((p.y - b.y) / RY) ** 2 < 1;\n  const onLeaf = p => leafClean && bugs === 1 && ((p.x - LEAF.x) / LEAF.rx) ** 2 + ((p.y - LEAF.y) / LEAF.ry) ** 2 < 1;\n  // A spot is a dab: a dot, or a mark a young finger smudged a little (smaller than a fingertip's wander), never a line.\n  const dab = m => m.kind === 'dot' || (m.box.w < 40 && m.box.h < 40);\n  const dots = marks.filter(dab);\n  const perBug = BUG.map(b => dots.filter(d => onBug(d.center, b)));\n  const lines = marks.filter(m => !dab(m)).length;\n  const leafMarks = marks.filter(m => onLeaf(m.center)).length;\n  const met = () => perBug.every((ds, i) => ds.length >= need && (!eachWing || (ds.some(d => d.center.x < BUG[i].x - 6) && ds.some(d => d.center.x > BUG[i].x + 6))))\n    && (!leafClean || leafMarks === 0);\n  useEffect(() => {\n    lumina.goal(met());\n    lumina.scene({\n      ladybugs: BUG.map((b, i) => `ladybug ${bugs === 2 ? (i ? 'on the right' : 'on the left') : ''} has ${perBug[i].length} spots${eachWing ? ` (${perBug[i].filter(d => d.center.x < b.x).length} on the left wing, ${perBug[i].filter(d => d.center.x >= b.x).length} on the right)` : ''}`.replace('  ', ' ')),\n      ...(leafClean && bugs === 1 ? { marksOnTheLeaf: leafMarks } : {}),\n      linesAndScribbles: lines,\n    });\n  }, [done.length, draw.drawing]);\n\n  const bug = (b, i) => <g key={i} style={{ pointerEvents: 'none' }}>\n    {[-1, 1].map(s => [-40, 0, 40].map(dy => <path key={s + ':' + dy} d={`M ${b.x + s * 80} ${b.y + dy} l ${s * 40} ${dy / 3 + 10}`} stroke=\"#1c1917\" strokeWidth=\"7\" strokeLinecap=\"round\" />))}\n    <circle cx={b.x} cy={b.y - RY + 4} r=\"46\" fill=\"#1c1917\" />\n    {[-1, 1].map(s => <path key={s} d={`M ${b.x + s * 16} ${b.y - RY - 34} q ${s * 10} -26 ${s * 30} -30`} stroke=\"#1c1917\" strokeWidth=\"5\" fill=\"none\" strokeLinecap=\"round\" />)}\n    {[-1, 1].map(s => <circle key={'e' + s} cx={b.x + s * 18} cy={b.y - RY - 10} r=\"9\" fill=\"#fff\" />)}\n    <ellipse cx={b.x} cy={b.y} rx={RX} ry={RY} fill={shell[0]} stroke={shell[1]} strokeWidth=\"5\" />\n    <path d={`M ${b.x} ${b.y - RY} V ${b.y + RY}`} stroke=\"#1c1917\" strokeWidth=\"6\" />\n    <ellipse cx={b.x - 50} cy={b.y - 40} rx=\"22\" ry=\"12\" fill=\"#fff\" opacity=\"0.3\" transform={`rotate(-30 ${b.x - 50} ${b.y - 40})`} />\n  </g>;\n\n  return (\n    <Panel title=\"Ladybug Spots\" caption=\"Tap with one finger to make a spot.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...draw.svg} style={{ ...draw.svg.style, width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect id=\"board\" width={W} height={H} rx=\"14\" fill=\"#bbf7d0\" />\n        {leafClean && bugs === 1 && <g style={{ pointerEvents: 'none' }}><ellipse cx={LEAF.x} cy={LEAF.y} rx={LEAF.rx} ry={LEAF.ry} fill=\"#22c55e\" stroke=\"#15803d\" strokeWidth=\"5\" />\n          <path d={`M ${LEAF.x} ${LEAF.y - LEAF.ry + 10} V ${LEAF.y + LEAF.ry + 30}`} stroke=\"#15803d\" strokeWidth=\"6\" /></g>}\n        {BUG.map(bug)}\n        <g style={{ pointerEvents: 'none' }} fill=\"none\" stroke=\"#1c1917\" strokeWidth=\"22\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n          {draw.strokes.map((s, i) => <path key={i} d={draw.path(s)} />)}\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "bugs": 1,
+    "need": 3,
+    "eachWing": false,
+    "leafSpots": true,
+    "color": "red"
+   },
+   "ask": "Give the ladybug her spots!",
+   "goal": "Three or more dots on the ladybug.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -120,
+       10
+      ],
+      [
+       -118,
+       11
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -80,
+       45
+      ],
+      [
+       -78,
+       46
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -50,
+       -5
+      ],
+      [
+       -48,
+       -4
+      ]
+     ],
+     "shot": "spots"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -170,
+       0
+      ],
+      [
+       -20,
+       30
+      ],
+      [
+       -160,
+       50
+      ],
+      [
+       -30,
+       -20
+      ]
+     ]
+    }
+   ],
+   "scene": {
+    "ladybugs": [
+     "ladybug has 0 spots"
+    ],
+    "linesAndScribbles": 0
+   },
+   "proofScene": {
+    "ladybugs": [
+     "ladybug has 3 spots"
+    ],
+    "linesAndScribbles": 0
+   },
+   "missScene": {
+    "ladybugs": [
+     "ladybug has 0 spots"
+    ],
+    "linesAndScribbles": 1
+   }
+  },
+  {
+   "params": {
+    "bugs": 1,
+    "need": 3,
+    "eachWing": false,
+    "leafSpots": false,
+    "color": "red"
+   },
+   "ask": "Spots on the ladybug, not on the leaf.",
+   "goal": "Three or more dots on the ladybug and no marks on the leaf.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -130,
+       0
+      ],
+      [
+       -128,
+       1
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -90,
+       40
+      ],
+      [
+       -88,
+       41
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -45,
+       10
+      ],
+      [
+       -43,
+       11
+      ]
+     ],
+     "shot": "spots"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -120,
+       10
+      ],
+      [
+       -118,
+       11
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -60,
+       30
+      ],
+      [
+       -58,
+       31
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       210,
+       0
+      ],
+      [
+       212,
+       1
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       230,
+       60
+      ],
+      [
+       232,
+       61
+      ]
+     ]
+    }
+   ],
+   "scene": {
+    "ladybugs": [
+     "ladybug has 0 spots"
+    ],
+    "marksOnTheLeaf": 0,
+    "linesAndScribbles": 0
+   },
+   "proofScene": {
+    "ladybugs": [
+     "ladybug has 3 spots"
+    ],
+    "marksOnTheLeaf": 0,
+    "linesAndScribbles": 0
+   },
+   "missScene": {
+    "ladybugs": [
+     "ladybug has 2 spots"
+    ],
+    "marksOnTheLeaf": 2,
+    "linesAndScribbles": 0
+   }
+  },
+  {
+   "params": {
+    "bugs": 1,
+    "need": 2,
+    "eachWing": true,
+    "leafSpots": true,
+    "color": "yellow"
+   },
+   "ask": "Give her a spot on each wing.",
+   "goal": "At least one dot on the left wing and one on the right wing.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -140,
+       20
+      ],
+      [
+       -138,
+       21
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -40,
+       30
+      ],
+      [
+       -38,
+       31
+      ]
+     ],
+     "shot": "wings"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -150,
+       0
+      ],
+      [
+       -148,
+       1
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -130,
+       50
+      ],
+      [
+       -128,
+       51
+      ]
+     ]
+    }
+   ],
+   "scene": {
+    "ladybugs": [
+     "ladybug has 0 spots (0 on the left wing, 0 on the right)"
+    ],
+    "linesAndScribbles": 0
+   },
+   "proofScene": {
+    "ladybugs": [
+     "ladybug has 2 spots (1 on the left wing, 1 on the right)"
+    ],
+    "linesAndScribbles": 0
+   },
+   "missScene": {
+    "ladybugs": [
+     "ladybug has 2 spots (2 on the left wing, 0 on the right)"
+    ],
+    "linesAndScribbles": 0
+   }
+  },
+  {
+   "params": {
+    "bugs": 2,
+    "need": 2,
+    "eachWing": false,
+    "leafSpots": true,
+    "color": "orange"
+   },
+   "ask": "Give each ladybug two spots.",
+   "goal": "Two or more dots on each ladybug.",
+   "proof": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -170,
+       10
+      ],
+      [
+       -168,
+       11
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -110,
+       40
+      ],
+      [
+       -108,
+       41
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       100,
+       10
+      ],
+      [
+       102,
+       11
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       160,
+       40
+      ],
+      [
+       162,
+       41
+      ]
+     ],
+     "shot": "both"
+    }
+   ],
+   "miss": [
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -170,
+       10
+      ],
+      [
+       -168,
+       11
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -110,
+       40
+      ],
+      [
+       -108,
+       41
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -150,
+       -30
+      ],
+      [
+       -148,
+       -29
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -120,
+       60
+      ],
+      [
+       -118,
+       61
+      ]
+     ]
+    }
+   ],
+   "scene": {
+    "ladybugs": [
+     "ladybug on the left has 0 spots",
+     "ladybug on the right has 0 spots"
+    ],
+    "linesAndScribbles": 0
+   },
+   "proofScene": {
+    "ladybugs": [
+     "ladybug on the left has 2 spots",
+     "ladybug on the right has 2 spots"
+    ],
+    "linesAndScribbles": 0
+   },
+   "missScene": {
+    "ladybugs": [
+     "ladybug on the left has 4 spots",
+     "ladybug on the right has 0 spots"
+    ],
+    "linesAndScribbles": 0
+   }
+  }
+ ]
+}

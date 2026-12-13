@@ -77,7 +77,7 @@ const STEP_SCHEMA = {
   items: {
     type: 'object',
     properties: {
-      do: { type: 'string', enum: ['click', 'drag', 'set', 'press', 'wait', 'voice', 'hear', 'voiceHeard', 'draw'] },
+      do: { type: 'string', enum: ['click', 'drag', 'set', 'press', 'wait', 'voice', 'hear', 'voiceHeard', 'draw', 'hold'] },
       target: { type: 'string', description: 'click and drag: a CSS selector for the element, such as #beam-2 (give your elements ids).' },
       to: { type: 'string', description: 'drag: a CSS selector for where it ends. Or use dx and dy.' },
       dx: { type: 'number', description: 'drag: page pixels moved right from the start.' },
@@ -191,7 +191,7 @@ const readPath = (v: unknown): Array<[number, number]> => (Array.isArray(v) ? v 
 
 function readSteps(v: unknown): PlayStep[] {
   return arr(v).map((s): PlayStep => ({
-    do: (['click', 'drag', 'set', 'press', 'wait', 'voice', 'hear', 'voiceHeard', 'draw'].includes(str(s.do)) ? str(s.do) : 'wait') as PlayStep['do'],
+    do: (['click', 'drag', 'set', 'press', 'wait', 'voice', 'hear', 'voiceHeard', 'draw', 'hold'].includes(str(s.do)) ? str(s.do) : 'wait') as PlayStep['do'],
     ...(str(s.target) ? { target: str(s.target) } : {}), ...(str(s.to) ? { to: str(s.to) } : {}),
     ...(num(s.dx) !== undefined ? { dx: num(s.dx) } : {}), ...(num(s.dy) !== undefined ? { dy: num(s.dy) } : {}),
     ...(str(s.label) ? { label: str(s.label) } : {}), ...(s.valueJson !== undefined ? { value: parseJson(String(s.valueJson)) } : {}),

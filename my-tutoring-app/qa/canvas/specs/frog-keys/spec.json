@@ -1,0 +1,372 @@
+{
+ "id": "frog-keys",
+ "title": "Frog Keys",
+ "request": {
+  "topic": "First keys on a computer keyboard: the space bar and the arrows",
+  "grade": "preschool (age 4)",
+  "objective": "Find and press the long key (space) and the arrow keys on purpose to make a frog jump, hop left and right, and catch flies."
+ },
+ "from": "written by Claude Code (no model call) for the preschool variety push (keyboard, basic computer skills), USER 2026-12-13",
+ "program": "program.tsx",
+ "polish": [
+  "Basic computer skills, after the mouse and the finger: the long key and the arrows are the first keys a child needs (games, videos, the reading app).",
+  "Real keys work, and so do the same keys drawn under the pond, so a tablet child does the same task; the drawn keys sit in the same order as on a keyboard.",
+  "The ask names a key by how it looks (the long key, the arrow keys), never by a word the child would have to read.",
+  "A key that does nothing here makes Frog blink, and a jump with no fly above is a miss of the fly: the world answers, nothing says right or wrong."
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "each key on a keyboard does one job",
+  "summary": "Press the space bar and the arrow keys, on a real keyboard or drawn ones, to make Frog jump, hop to a flower, and catch flies by hopping under one and jumping. First keyboard skills for a four-year-old."
+ },
+ "problems": [
+  {
+   "params": {
+    "pads": 5,
+    "frog": 2,
+    "flies": [],
+    "home": -1,
+    "jumps": 3
+   },
+   "ask": "Press the long key. Make Frog jump!",
+   "goal": "Frog jumped three times.",
+   "proof": [
+    {
+     "do": "press",
+     "key": "Space"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "press",
+     "key": "Space"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#key-space",
+     "shot": "jumps"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    }
+   ],
+   "miss": [
+    {
+     "do": "press",
+     "key": "a"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "press",
+     "key": "s"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    }
+   ]
+  },
+  {
+   "params": {
+    "pads": 5,
+    "frog": 3,
+    "flies": [],
+    "home": 0,
+    "jumps": 0
+   },
+   "ask": "Use the arrow keys. Hop Frog to the flower.",
+   "goal": "Frog is on the flower's pad.",
+   "proof": [
+    {
+     "do": "press",
+     "key": "ArrowLeft"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "press",
+     "key": "ArrowLeft"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#key-left",
+     "shot": "flower"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    }
+   ],
+   "miss": [
+    {
+     "do": "press",
+     "key": "ArrowRight"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "press",
+     "key": "Space"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    }
+   ]
+  },
+  {
+   "params": {
+    "pads": 5,
+    "frog": 0,
+    "flies": [
+     3
+    ],
+    "home": -1,
+    "jumps": 0
+   },
+   "ask": "Hop under the fly, then catch it!",
+   "goal": "Frog caught the fly without a miss.",
+   "proof": [
+    {
+     "do": "press",
+     "key": "ArrowRight"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "press",
+     "key": "ArrowRight"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "press",
+     "key": "ArrowRight"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "press",
+     "key": "Space",
+     "shot": "caught"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    }
+   ],
+   "miss": [
+    {
+     "do": "press",
+     "key": "ArrowRight"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "press",
+     "key": "ArrowRight"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "press",
+     "key": "Space"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    }
+   ]
+  },
+  {
+   "params": {
+    "pads": 6,
+    "frog": 2,
+    "flies": [
+     0,
+     5
+    ],
+    "home": -1,
+    "jumps": 0
+   },
+   "ask": "Catch both flies!",
+   "goal": "Frog caught both flies without a miss.",
+   "proof": [
+    {
+     "do": "press",
+     "key": "ArrowLeft"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "press",
+     "key": "ArrowLeft"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "press",
+     "key": "Space",
+     "shot": "one"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#key-right"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#key-right"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#key-right"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#key-right"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#key-right"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "click",
+     "target": "#key-space",
+     "shot": "both"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    }
+   ],
+   "miss": [
+    {
+     "do": "press",
+     "key": "ArrowLeft"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "press",
+     "key": "ArrowLeft"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "press",
+     "key": "Space"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "press",
+     "key": "ArrowRight"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "press",
+     "key": "ArrowRight"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "press",
+     "key": "ArrowRight"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    },
+    {
+     "do": "press",
+     "key": "Space"
+    },
+    {
+     "do": "wait",
+     "ms": 350
+    }
+   ]
+  }
+ ]
+}

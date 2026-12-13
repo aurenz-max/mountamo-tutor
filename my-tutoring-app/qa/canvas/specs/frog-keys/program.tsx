@@ -1,0 +1,72 @@
+function Display({ params, lumina }) {
+  // Frog Keys (preschool, age 4): a first go at the computer keyboard. Frog sits on a row of lily pads. The long key
+  // (space) makes Frog jump up and catch a fly with its tongue; the arrow keys hop Frog one pad left or right. Keys on
+  // a real keyboard work, and so do the same keys drawn under the pond, for a tablet. A key that does nothing here
+  // makes Frog blink. Finding the space bar and the arrows, and using them on purpose. The kit's useKeys and Buddy.
+  // params.pads: how many lily pads (3-6). params.frog: the pad Frog starts on (0 is the left). params.flies: the pads
+  // with a fly over them. params.home: a pad with a flower Frog should reach (or -1). params.jumps: long-key jumps
+  // wanted when there is no fly and no flower.
+  const W = 680, H = 450;
+  const pads = Math.max(3, Math.min(6, Number(params.pads) || 5));
+  const flies0 = (Array.isArray(params.flies) ? params.flies : []).map(Number).filter(p => p >= 0 && p < pads);
+  const home = Number.isInteger(params.home) && params.home >= 0 && params.home < pads ? params.home : -1;
+  const jumpsWanted = Math.max(0, Number(params.jumps) || 0);
+  const [at, setAt] = useState(() => Math.max(0, Math.min(pads - 1, Number(params.frog) || 0)));
+  const [flies, setFlies] = useState(flies0);
+  const [jumps, setJumps] = useState(0);
+  const [misses, setMisses] = useState(0);
+  const [blinks, setBlinks] = useState(0);
+  const [act, setAct] = useState({ a: null, k: 0 });
+  const keys = useKeys((k) => {
+    if (k === 'space') {
+      setJumps(j => j + 1); setAct(a => ({ a: 'jump', k: a.k + 1 })); playSound('boing', { loud: 0.5 });
+      if (flies.includes(at)) { setFlies(f => f.filter(p => p !== at)); playSound('munch'); } else if (flies.length) setMisses(m => m + 1);
+    } else if (k === 'left' || k === 'right') {
+      const to = Math.max(0, Math.min(pads - 1, at + (k === 'left' ? -1 : 1)));
+      if (to !== at) { setAt(to); playSound('splash', { loud: 0.3 }); } else setBlinks(b => b + 1);
+    } else setBlinks(b => b + 1);
+  });
+  const PX = i => 90 + i * ((W - 180) / (pads - 1));
+  const met = flies0.length ? flies.length === 0 && misses === 0 : home >= 0 ? at === home : jumps >= jumpsWanted;
+  useEffect(() => {
+    lumina.goal(met);
+    lumina.scene({
+      lilyPads: pads, frogIsOnPad: `${at + 1} from the left`,
+      ...(flies0.length ? { fliesLeft: flies.map(p => `over pad ${p + 1}`), tongueMissedAFly: misses } : {}),
+      ...(home >= 0 ? { flowerIsOnPad: `${home + 1} from the left` } : {}),
+      ...(!flies0.length && home < 0 ? { frogJumped: jumps } : {}),
+      keysThatDoNothingHere: blinks,
+    });
+  }, [at, flies, jumps, misses, blinks]);
+
+  const key = (id, x, w, label, name) => {
+    const down = keys.down === name;
+    return <g key={id} id={id} onClick={() => keys.press(name)} style={{ cursor: 'pointer' }}>
+      <rect x={x} y={down ? 374 : 368} width={w} height="62" rx="10" fill={down ? '#cbd5e1' : '#f8fafc'} stroke="#334155" strokeWidth="3" />
+      <rect x={x} y={down ? 374 : 368} width={w} height="62" rx="10" fill="none" stroke="#94a3b8" strokeWidth="1" />
+      {label && <text x={x + w / 2} y={(down ? 374 : 368) + 41} textAnchor="middle" fontSize="28" fontWeight="700" fill="#334155" style={{ pointerEvents: 'none' }}>{label}</text>}
+    </g>;
+  };
+  return (
+    <Panel title="Frog Pond" caption="Use the keys on your keyboard, or tap the keys here.">
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'manipulation', userSelect: 'none' }}>
+        <rect width={W} height={H} fill="#0f172a" />
+        <rect width={W} height={H} rx="14" fill="#7dd3fc" />
+        <rect y="0" width={W} height="90" rx="14" fill="#bae6fd" />
+        {Array.from({ length: pads }, (_, i) => <g key={i} style={{ pointerEvents: 'none' }}>
+          <ellipse cx={PX(i)} cy="300" rx="58" ry="20" fill="#22c55e" stroke="#15803d" strokeWidth="4" />
+          <path d={`M ${PX(i)} 300 L ${PX(i) + 40} 286`} stroke="#7dd3fc" strokeWidth="6" />
+          {home === i && <text x={PX(i) + 30} y="294" fontSize="40" textAnchor="middle">🌸</text>}
+          {flies.includes(i) && <text x={PX(i)} y="200" fontSize="40" textAnchor="middle">🪰</text>}
+        </g>)}
+        <g style={{ transform: `translateX(${PX(at)}px)`, transition: 'transform .3s ease-out', pointerEvents: 'none' }}>
+          <Buddy kind="frog" x={0} y={302} size={0.62} mood="happy" act={act.a} actKey={act.k} />
+        </g>
+        <rect x="16" y="356" width={W - 32} height="86" rx="12" fill="#1e293b" />
+        {key('key-a', 30, 62, 'A', 'a')}{key('key-s', 100, 62, 'S', 's')}
+        {key('key-space', 172, 300, '', 'space')}
+        {key('key-left', 484, 62, '◀', 'left')}{key('key-right', 556, 62, '▶', 'right')}
+      </svg>
+    </Panel>
+  );
+}

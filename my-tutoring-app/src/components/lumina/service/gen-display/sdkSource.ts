@@ -699,13 +699,90 @@ function settleStack(drops, ground) {
   return out;
 }
 
-window.LuminaDisplay = { svgPoint, Handle, Panel, Row, Stack, Text, Slider, Choice, Button, Readout, Plane, NumberLine, Bars, Table, Formula, PALETTE, useVoice, useHeard, useVoiceHeard, heardWord, playNote, playDrum, playSound, useBeat, steadyTaps, Buddy, useDragDrop, useDraw, shapeOf, crossOf, encloses, settleStack };
+// ---------------------------------------------------------------------------------------------------------------
+// Press and hold (12-13): a thing that fills, grows, pours or drives while the child keeps a finger on it, and stops
+// when they let go. The program turns the time held into its world (a balloon's size, juice in a cup, a car's road) and
+// commits it when the finger comes up, so stopping in time is the child's own act. Taps count as very short holds.
+// ---------------------------------------------------------------------------------------------------------------
+function useHold(opts) {
+  const max = (opts && opts.max) || 0, rel = React.useRef(null);
+  rel.current = opts && opts.onRelease;
+  const [held, setHeld] = React.useState(null);
+  const [ms, setMs] = React.useState(0);
+  const [total, setTotal] = React.useState({});
+  const [count, setCount] = React.useState(0);
+  const cur = React.useRef({ id: null, t0: 0, finger: null });
+  React.useEffect(() => {
+    if (held === null) return;
+    let raf = 0;
+    const tick = () => { const t = performance.now() - cur.current.t0; setMs(Math.round(max ? Math.min(max, t) : t)); raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [held]);
+  const end = (e) => {
+    const c = cur.current;
+    if (c.id === null || (e && c.finger != null && e.pointerId !== c.finger)) return;
+    const t = Math.round(max ? Math.min(max, performance.now() - c.t0) : performance.now() - c.t0), id = c.id;
+    cur.current = { id: null, t0: 0, finger: null };
+    setHeld(null); setMs(0); setCount((n) => n + 1);
+    setTotal((o) => Object.assign({}, o, { [id]: (o[id] || 0) + t }));
+    if (rel.current) rel.current(id, t);
+  };
+  const bind = (id) => ({
+    id,
+    style: { cursor: 'pointer', touchAction: 'none', WebkitTouchCallout: 'none', userSelect: 'none' },
+    onPointerDown: (e) => {
+      if (cur.current.id !== null) return;
+      e.preventDefault(); e.stopPropagation();
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) { /* a synthetic event has no pointer to hold */ }
+      cur.current = { id, t0: performance.now(), finger: e.pointerId };
+      setMs(0); setHeld(id);
+    },
+    onPointerUp: end, onPointerCancel: end, onLostPointerCapture: end,
+    onContextMenu: (e) => e.preventDefault(),
+  });
+  return { held, ms, total, count, bind };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Keys (12-13): a first keyboard for a child learning the computer. useKeys calls onKey(name, from) for a key pressed on
+// a real keyboard ('space', 'enter', 'left', 'right', 'up', 'down', or a letter or digit in lower case; from is
+// 'keyboard') and for a key the child taps on a keyboard drawn on the screen (press(name); from is 'screen'), so a
+// tablet child does the same task. down is the key held now, for drawing it pressed.
+// ---------------------------------------------------------------------------------------------------------------
+function keyName(k) {
+  if (k === ' ' || k === 'Spacebar') return 'space';
+  if (/^Arrow/.test(k)) return k.slice(5).toLowerCase();
+  return String(k).toLowerCase();
+}
+function useKeys(onKey) {
+  const cb = React.useRef(onKey);
+  cb.current = onKey;
+  const [down, setDown] = React.useState(null);
+  React.useEffect(() => {
+    try { window.focus(); } catch (e) { /* the frame may not take focus until the child touches it */ }
+    const kd = (e) => {
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      const n = keyName(e.key);
+      if (n === 'space' || ['left', 'right', 'up', 'down'].includes(n)) e.preventDefault();
+      setDown(n);
+      if (cb.current) cb.current(n, 'keyboard');
+    };
+    const ku = () => setDown(null);
+    window.addEventListener('keydown', kd); window.addEventListener('keyup', ku);
+    return () => { window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); };
+  }, []);
+  const press = (n) => { setDown(n); setTimeout(() => setDown((d) => (d === n ? null : d)), 160); if (cb.current) cb.current(n, 'screen'); };
+  return { down, press };
+}
+
+window.LuminaDisplay = { svgPoint, Handle, Panel, Row, Stack, Text, Slider, Choice, Button, Readout, Plane, NumberLine, Bars, Table, Formula, PALETTE, useVoice, useHeard, useVoiceHeard, heardWord, playNote, playDrum, playSound, useBeat, steadyTaps, Buddy, useDragDrop, useDraw, shapeOf, crossOf, encloses, settleStack, useHold, useKeys };
 `;
 
 /** The names a display may use without declaring them, in the order the page destructures them. */
 export const SDK_NAMES = ['svgPoint', 'Handle', 'Panel', 'Row', 'Stack', 'Text', 'Slider', 'Choice', 'Button', 'Readout', 'Plane', 'NumberLine', 'Bars', 'Table', 'Formula', 'PALETTE',
   'useVoice', 'useHeard', 'useVoiceHeard', 'heardWord', 'playNote', 'playDrum', 'playSound', 'useBeat', 'steadyTaps', 'Buddy',
-  'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack'];
+  'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack', 'useHold', 'useKeys'];
 
 /** What the authoring agent is told about the kit: one line per component. */
 export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame every display starts with.
@@ -731,4 +808,6 @@ export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame e
 - useDragDrop({ svgRef, zones: { id: { x, y, w, h } }, reach: 40 }): things the child puts into places, for young hands. A drop lands in the zone under it or the nearest within reach; a tap on a thing picks it up and a tap on a zone puts it there. Returns { at: { item: zone|null }, held, hover, item(id), zone(id), svg, pos(id, home), inZone(zone), move }: spread {...dnd.svg} on the <svg ref={svgRef}>, {...dnd.item('apple')} on each thing's <g> (drawn at dnd.pos('apple', home)), {...dnd.zone('basket')} on each zone's shape. Draw a held or picked thing a little bigger; never colour a zone by whether the thing belongs there.
 - useDraw({ svgRef }): finger drawing: { strokes, drawing, svg, path(stroke), clear, undo }; spread {...draw.svg} on the <svg ref={svgRef}> and draw each stroke as <path d={draw.path(s)} />. shapeOf(stroke) names it: { kind: 'dot'|'line'|'circle'|'square'|'triangle'|'zigzag'|'loop'|'scribble', dir: 'down'|'across'|'slant' (a line), closed, corners, box, center, from, to }. crossOf(s1, s2) is the crossing point of a down line and an across line, or null. encloses(stroke, {x, y}) tells whether a closed stroke goes round a point. Judge what was drawn with these in lumina.goal; never redraw the child's line as a perfect shape.
 - useDragDrop also takes onDrop(item, zone, point): the point where it was let go, for a thing placed anywhere along a line or on a floor.
-- settleStack(drops, groundY): blocks that stand or fall like real ones. drops is [{ id, x (middle), w, h, shape: 'box'|'ball'|'cone' }] in the order the child let them go; it returns where each ends up ({ id, x, y (bottom), w, h, shape, fell, on }) and .height, how high the standing stack reaches. A block lands on what is under it and falls off when its middle is not over what holds it, or when it is put on a ball or a cone. Draw a fallen block lying on its side on the floor.`;
+- settleStack(drops, groundY): blocks that stand or fall like real ones. drops is [{ id, x (middle), w, h, shape: 'box'|'ball'|'cone' }] in the order the child let them go; it returns where each ends up ({ id, x, y (bottom), w, h, shape, fell, on }) and .height, how high the standing stack reaches. A block lands on what is under it and falls off when its middle is not over what holds it, or when it is put on a ball or a cone. Draw a fallen block lying on its side on the floor.
+- useHold({ max, onRelease: (id, ms) => ... }): press and hold, for a thing that fills, grows, pours or moves while the child keeps a finger on it: { held (the id held now, or null), ms (how long it has been held, counting up while held), total: { id: ms }, count (holds so far), bind(id) }. Spread {...hold.bind('pump')} on the thing's <g> (or a button). Turn the time held into the world (size = base + ms * rate) and commit it in onRelease, so letting go in time is the child's own act; the goal reads the committed world, never the finger. The gate plays { "do": "hold", "target": "#pump", "ms": 1500 }.
+- useKeys((key, from) => ...): a real keyboard for a child learning the computer: key is 'space', 'enter', 'left', 'right', 'up', 'down', or a letter or digit in lower case; from is 'keyboard' or 'screen'. Returns { down (the key held now), press(key) }. Always draw the keys the task needs on the screen too, each calling press(key), so a tablet child can do it; the ask names the key by what it looks like ("the long key"). The gate plays { "do": "press", "key": "Space" }.`;
