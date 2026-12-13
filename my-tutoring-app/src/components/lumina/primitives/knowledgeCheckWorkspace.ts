@@ -108,9 +108,13 @@ export function knowledgeCheckGiven(item: KnowledgeCheckItem): string[] {
 }
 
 /** The step an item is (the card's step names, published as the scene's `kind`). */
-export type KnowledgeCheckStep = 'said' | 'touched' | 'said_or_worked' | 'worked';
+export type KnowledgeCheckStep = 'said' | 'touched' | 'said_or_touched' | 'said_or_worked' | 'worked';
+/** A printed menu (a choice, a partner, a group) is answered aloud OR by touching it: a tap is never locked out
+ *  (USER 2026-12-13, a pre-K child said "wheel", the judge never credited "big wheel" and the cards could not be pressed). */
+export const tappableMenu = (item: KnowledgeCheckItem) => item.kind === 'choice' || item.kind === 'match' || item.kind === 'sort';
 export function knowledgeCheckStep(item: KnowledgeCheckItem): KnowledgeCheckStep {
   if (item.kind === 'choice_tap' || item.kind === 'point_to') return 'touched';
+  if (tappableMenu(item)) return 'said_or_touched';
   if (item.kind === 'on_screen') return knowledgeCheckKey(item) ? 'said_or_worked' : 'worked';
   return 'said';
 }
@@ -136,17 +140,18 @@ export function knowledgeCheckMiss(item: KnowledgeCheckItem, tappedId: string): 
     const token = item.stimulus.tokens.find(t => t.id === tappedId);
     return token?.kind === 'operator' ? 'sign_token' : token?.kind === 'number' ? 'other_number_token' : undefined;
   }
-  if (item.kind !== 'choice_tap' || tappedId === item.correctOptionId) return undefined;
+  if ((item.kind !== 'choice_tap' && !tappableMenu(item)) || tappedId === item.correctOptionId) return undefined;
   const text = (id?: string) => item.options?.find(o => o.id === id)?.text;
   const want = asNumber(text(item.correctOptionId)), got = asNumber(text(tappedId));
   if (Number.isNaN(want) || Number.isNaN(got)) return 'other_choice';
   return got === want - 1 ? 'one_less' : got === want + 1 ? 'one_more' : 'other_number';
 }
 
-/** An on_screen item with a spoken key is a spoken item whose problem surface also checks a gesture. */
+/** An on_screen item with a spoken key is a spoken item whose problem surface also checks a gesture; so is a printed
+ *  menu, whose cards are buttons the activity checks. */
 export function knowledgeCheckAssignment(item: KnowledgeCheckItem): TeachingAssignment {
   const k = knowledgeCheckKey(item);
-  return bossAssignment(item.id, ask(item), k, k ? knowledgeCheckSpokenMisses(item) : [], item.kind === 'on_screen');
+  return bossAssignment(item.id, ask(item), k, k ? knowledgeCheckSpokenMisses(item) : [], item.kind === 'on_screen' || tappableMenu(item));
 }
 
 /**
@@ -226,9 +231,22 @@ export function knowledgeCheckScene(item: KnowledgeCheckItem, preReader: boolean
     : item.kind === 'on_screen' ? item.spokenKey
       ? 'The learner may answer out loud or work this problem on the screen; either one answers it. The screen checks the work; an answer said aloud is not marked until it is credited.'
       : 'The learner works this problem on the screen with their hands; the problem checks the work. An answer said out loud is not recorded; only the work on the screen answers it.'
+      : tappableMenu(item)
+        ? 'The learner may say which one out loud or touch it on the screen; either one answers it. The screen checks a touch; '
+          + 'an answer said aloud is not marked until it is credited.' + sharedWordNote(item)
       : 'The learner answers out loud; nothing marks the answer until it is credited.')
     + (preReader ? ' The learner does not read yet: read the question and every choice aloud.' : '');
   return { objects: [], facts };
+}
+
+const SHARED_STOP = new Set(['the', 'and', 'for', 'with', 'one', 'its', "it's", 'are', 'was', 'has', 'not']);
+/** A word printed on more than one choice ("wheel" on "Big wheel" and "Steering wheel") picks none of them alone. */
+function sharedWordNote(item: KnowledgeCheckItem): string {
+  const words = (o: { text: string }) => new Set(stripEnd(o.text).toLowerCase().match(/[a-z']+/g) ?? []);
+  const sets = (item.options ?? []).map(words);
+  const shared = Array.from(new Set(sets.flatMap(s => Array.from(s)))).filter(w => w.length > 2 && !SHARED_STOP.has(w) && sets.filter(s => s.has(w)).length > 1);
+  return shared.length ? ` "${shared[0]}" is on more than one choice: an answer of only "${shared[0]}" picks none of them. `
+    + 'Ask which one, or invite the learner to touch it.' : '';
 }
 
 /** The journey's answers: the pack's right and plainly wrong answers; a touched kind is the label to press. */
