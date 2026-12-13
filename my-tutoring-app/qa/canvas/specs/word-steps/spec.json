@@ -1,0 +1,269 @@
+{
+  "id": "word-steps",
+  "title": "Word Steps",
+  "request": {
+    "topic": "Sounds: a sentence is made of words",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Put down one stone for each word in a short sentence."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-13",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "A tap on the friend asks the tutor to say the sentence again.",
+    "Three words, then four; then two long words, where a child who counts beats puts in too many; then five; then too many stones to start with.",
+    "The wrong attempts leave a small word out, or count the beats of a long word."
+  ],
+  "problems": [
+    {
+      "params": {
+        "sentence": "Bears like honey",
+        "picture": "🍯",
+        "friend": "bear"
+      },
+      "ask": "Put in a stone for each word: Bears like honey.",
+      "goal": "Three stones are in the water.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "sentence": "Bunny has a hat",
+        "picture": "🎩",
+        "friend": "bunny"
+      },
+      "ask": "One stone for each word: Bunny has a hat.",
+      "goal": "Four stones are in the water.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "sentence": "Caterpillars wiggle",
+        "picture": "🐛",
+        "friend": "frog"
+      },
+      "ask": "Long words now! A stone for each word: Caterpillars wiggle.",
+      "goal": "Two stones are in the water.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "sentence": "The moon is very big",
+        "picture": "🌕",
+        "friend": "cat"
+      },
+      "ask": "A stone for each word: The moon is very big.",
+      "goal": "Five stones are in the water.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "sentence": "Elephants eat watermelon",
+        "picture": "🐘",
+        "friend": "lion",
+        "start": 6
+      },
+      "ask": "Too many stones! Leave one for each word: Elephants eat watermelon.",
+      "goal": "Three stones are in the water.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#stones"
+        },
+        {
+          "do": "click",
+          "target": "#stones"
+        },
+        {
+          "do": "click",
+          "target": "#stones"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#stones"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "count",
+      "build"
+    ],
+    "mechanism": "a sentence is made of separate words",
+    "summary": "Hear a short sentence and put one stepping stone in the water for each word, long words too. Hearing the words in a sentence, ready for kindergarten."
+  }
+}

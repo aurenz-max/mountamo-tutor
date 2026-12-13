@@ -1,0 +1,206 @@
+{
+  "id": "what-is-inside",
+  "title": "What Is Inside?",
+  "request": {
+    "topic": "The world: outsides and insides",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Match a fruit or an egg to what it looks like cut open."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-13",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "The rim of a cut fruit is the same colour as its skin, so a child who has never seen it can work it out by looking.",
+    "The inside of a whole one, three times, each less like its outside; then the outside of a cut one.",
+    "The wrong attempts share a colour: a green kiwi inside for the green avocado, a lemon for the orange."
+  ],
+  "problems": [
+    {
+      "params": {
+        "show": "watermelon",
+        "choices": [
+          "orange",
+          "watermelon",
+          "egg"
+        ]
+      },
+      "ask": "If you cut the watermelon open, what is inside?",
+      "goal": "The red inside of the watermelon is beside it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "show": "egg",
+        "choices": [
+          "coconut",
+          "apple",
+          "egg",
+          "orange"
+        ]
+      },
+      "ask": "What will you find inside the egg?",
+      "goal": "The egg with its yellow yolk is beside it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "show": "kiwi",
+        "choices": [
+          "coconut",
+          "kiwi",
+          "avocado",
+          "apple"
+        ]
+      },
+      "ask": "It is brown and fuzzy outside. What is it like inside?",
+      "goal": "The green inside of the kiwi is beside it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "show": "coconut",
+        "cut": true,
+        "choices": [
+          "egg",
+          "kiwi",
+          "apple",
+          "coconut"
+        ]
+      },
+      "ask": "This one is cut open. Which one did it come from?",
+      "goal": "The whole coconut is beside it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "show": "orange",
+        "cut": true,
+        "choices": [
+          "lemon",
+          "orange",
+          "watermelon",
+          "apple"
+        ]
+      },
+      "ask": "Look at the edge. What was this before we cut it?",
+      "goal": "The whole orange is beside it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#place"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "the inside can differ from the outside",
+    "summary": "Match a watermelon, an egg and a kiwi to their insides, then a cut coconut and orange to the whole ones. Looking closely at living things, ready for kindergarten."
+  }
+}

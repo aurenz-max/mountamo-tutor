@@ -1,0 +1,256 @@
+{
+  "id": "rainbow-gap",
+  "title": "From Light to Dark",
+  "request": {
+    "topic": "Colour: light, dark and in between",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Put the shades of one colour in order from light to dark."
+  },
+  "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-13",
+  "program": "program.tsx",
+  "polish": [
+    "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
+    "One colour at a time, so only light and dark can be compared.",
+    "The dark end, then the middle, then stripes that go the other way, then two and three empty stripes.",
+    "The wrong attempts bring a shade that is too light, or swap two neighbours."
+  ],
+  "problems": [
+    {
+      "params": {
+        "hue": 215,
+        "color": "blue",
+        "gaps": [
+          4
+        ],
+        "pots": [
+          1,
+          4,
+          0
+        ]
+      },
+      "ask": "The stripes go from light to dark. Which blue comes last?",
+      "goal": "The darkest blue is at the end.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pot-1",
+          "to": "#gap-4"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pot-0",
+          "to": "#gap-4"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "hue": 5,
+        "color": "red",
+        "gaps": [
+          2
+        ],
+        "pots": [
+          4,
+          0,
+          2
+        ]
+      },
+      "ask": "Which red goes in the middle?",
+      "goal": "The middle red is between the light and the dark.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pot-2",
+          "to": "#gap-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pot-0",
+          "to": "#gap-2"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "hue": 140,
+        "color": "green",
+        "gaps": [
+          1
+        ],
+        "pots": [
+          1,
+          4,
+          3,
+          0
+        ],
+        "darkFirst": true
+      },
+      "ask": "Now it goes from dark to light. Find the missing green.",
+      "goal": "The dark green is after the darkest one.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pot-2",
+          "to": "#gap-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pot-0",
+          "to": "#gap-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "hue": 275,
+        "color": "purple",
+        "gaps": [
+          1,
+          3
+        ],
+        "pots": [
+          3,
+          0,
+          1
+        ]
+      },
+      "ask": "Light to dark again. Two stripes need purple paint.",
+      "goal": "The light purple and the dark purple are in their places.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pot-0",
+          "to": "#gap-3"
+        },
+        {
+          "do": "drag",
+          "target": "#pot-2",
+          "to": "#gap-1"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pot-0",
+          "to": "#gap-1"
+        },
+        {
+          "do": "drag",
+          "target": "#pot-2",
+          "to": "#gap-3"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "hue": 25,
+        "color": "orange",
+        "gaps": [
+          0,
+          2,
+          4
+        ],
+        "pots": [
+          2,
+          4,
+          0
+        ]
+      },
+      "ask": "Paint all the empty stripes, from light to dark.",
+      "goal": "The lightest, the middle and the darkest orange are in order.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pot-0",
+          "to": "#gap-2"
+        },
+        {
+          "do": "drag",
+          "target": "#pot-1",
+          "to": "#gap-4"
+        },
+        {
+          "do": "drag",
+          "target": "#pot-2",
+          "to": "#gap-0"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pot-0",
+          "to": "#gap-2"
+        },
+        {
+          "do": "drag",
+          "target": "#pot-1",
+          "to": "#gap-0"
+        },
+        {
+          "do": "drag",
+          "target": "#pot-2",
+          "to": "#gap-4"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "order",
+      "place"
+    ],
+    "mechanism": "one colour runs from light to dark",
+    "summary": "Put pots of one colour in the empty stripes so they go from light to dark, then dark to light. Ordering shades, ready for kindergarten."
+  }
+}
