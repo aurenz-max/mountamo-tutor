@@ -49,6 +49,9 @@ export interface UsePrimitiveEvaluationOptions<TMetrics extends PrimitiveMetrics
    *  overridden. See BaseProblemData.subject. */
   contentSubject?: string;
 
+  /** What the child played, when the primitive hosts many activities (agent-canvas: the canvas's id and title). */
+  activity?: { id?: string; title?: string };
+
   /** Callback fired when result is submitted */
   onSubmit?: (result: PrimitiveEvaluationResult<TMetrics>) => void;
 
@@ -166,6 +169,7 @@ export function usePrimitiveEvaluation<TMetrics extends PrimitiveMetrics>(
     componentIntent,
     objectiveText,
     contentSubject,
+    activity,
     onSubmit,
     onSubmitSuccess,
     onSubmitError,
@@ -340,6 +344,8 @@ export function usePrimitiveEvaluation<TMetrics extends PrimitiveMetrics>(
       primitiveType,
       instanceId,
       attemptId,
+      ...(activity?.id ? { activityId: activity.id } : {}),
+      ...(activity?.title ? { activityTitle: activity.title } : {}),
       startedAt,
       completedAt,
       durationMs,
@@ -411,6 +417,8 @@ export function usePrimitiveEvaluation<TMetrics extends PrimitiveMetrics>(
   }, [
     primitiveType,
     instanceId,
+    activity?.id,
+    activity?.title,
     attemptId,
     startedAt,
     skillId,

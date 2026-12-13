@@ -114,6 +114,7 @@ function extractDemonstratedSkill(
   return {
     attemptId: result.attemptId,
     primitiveType: result.primitiveType,
+    ...(result.activityTitle ? { activityTitle: result.activityTitle } : {}),
     subject: review.subject || 'general',
     skillId: review.skill_id || result.skillId || result.primitiveType,
     subskillId,
@@ -217,6 +218,9 @@ function convertToProblemSubmission(result: PrimitiveEvaluationResult): {
       problem_type: 'lumina_primitive',
       id: result.attemptId,
       primitive_type: result.primitiveType,
+      // What the child played inside the primitive (a canvas): the backend stores it on the attempt.
+      ...(result.activityId ? { activity_id: result.activityId } : {}),
+      ...(result.activityTitle ? { activity_title: result.activityTitle } : {}),
       skill_id: resolvedSkillId,
       subskill_id: resolvedSubskillId,
       ...buildRemediationProblemMetadata(
@@ -230,7 +234,7 @@ function convertToProblemSubmission(result: PrimitiveEvaluationResult): {
     },
     skill_id: resolvedSkillId,
     subskill_id: resolvedSubskillId,
-    student_answer: `${result.primitiveType} — ${result.score}%`,
+    student_answer: `${result.activityTitle ?? result.primitiveType} — ${result.score}%`,
     canvas_used: false,
     primitive_response: {
       instance_id: result.instanceId,

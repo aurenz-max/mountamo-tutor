@@ -311,6 +311,7 @@ def _last_session_from_attempts(attempts: List[Dict[str, Any]]) -> Optional[Dict
 
     successes = 0
     primitive_types: List[str] = []
+    played_names: List[str] = []
     for a in day_attempts:
         success = a.get("success")
         if success is None:  # legacy fallback (backend 0-10 scale)
@@ -320,10 +321,14 @@ def _last_session_from_attempts(attempts: List[Dict[str, Any]]) -> Optional[Dict
         prim = a.get("primitive_type")
         if prim and prim not in primitive_types:
             primitive_types.append(prim)
+        # A many-activity primitive (agent-canvas) is named by what was played in it: the canvas's title.
+        played = a.get("activity_title") or prim
+        if played and played not in played_names:
+            played_names.append(played)
 
     count = len(day_attempts)
     success_rate = successes / count if count else 0.0
-    prim_text = ", ".join(primitive_types[:4]) if primitive_types else "practice activities"
+    prim_text = ", ".join(played_names[:4]) if played_names else "practice activities"
     summary = (
         f"Last session ({last_day.isoformat()}): {count} activities on {prim_text} "
         f"({successes}/{count} successful)."

@@ -223,8 +223,13 @@ class CompetencyService:
         first_try: Optional[List[bool]] = None,
         grade: Optional[str] = None,
         component_evidence: Optional[List[Dict[str, Any]]] = None,
+        activity: Optional[Dict[str, str]] = None,
     ) -> Dict[str, Any]:
         """Update competency based on problem evaluation.
+
+        `activity` ({"id", "title"}) names what the child played when one primitive
+        hosts many activities (agent-canvas: the canvas); stored on the attempt as
+        `activity_id` / `activity_title` so reports show it, not the primitive.
 
         `component_evidence` (cleaned rows, app/services/component_mastery.py) is
         stored on the attempt; save_attempt folds it into the student's
@@ -347,6 +352,9 @@ class CompetencyService:
                 attempt_extra["lesson_grade"] = grade
             if component_evidence:
                 attempt_extra["component_evidence"] = component_evidence
+            for key in ("id", "title"):
+                if activity and activity.get(key):
+                    attempt_extra[f"activity_{key}"] = activity[key]
 
             # Save the attempt to both CosmosDB and Firestore (dual write)
             logger.info(f"🔍 COMPETENCY_SERVICE: Saving attempt to databases...")
