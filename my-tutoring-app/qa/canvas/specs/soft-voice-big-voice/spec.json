@@ -10,7 +10,7 @@
   "program": "program.tsx",
   "polish": [
     "Worked by the child's voice alone: the kit's useVoice, fed by the lesson's mic (canvasVoice.ts). Offline, the tester's stand-in buttons play it.",
-    "The voice has to last: the bunny needs about a second and a half of soft voice, the lion more than half a second of a loud one, so one bump of the mic does nothing.",
+    "The voice has to last: the bunny needs about a second of soft voice in all (added up across tries, so a few soft words said twice do it), the lion more than half a second of a loud one, so one bump of the mic does nothing. A shout starts the bunny's count again.",
     "Rings at the child's spot grow with their voice, so a child sees they are heard. They look the same for a right and a wrong voice.",
     "The last problem needs both at once: soft enough for the bunny and never loud, since a shout wakes the lion and sends the bunny back down."
   ],

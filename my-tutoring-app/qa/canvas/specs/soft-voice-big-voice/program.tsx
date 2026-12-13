@@ -13,14 +13,20 @@ function Display({ params, lumina }) {
   const [lion, setLion] = useState('asleep');
   const [startled, setStartled] = useState(0);
 
+  // Soft voice adds up across tries (a child says "come out, bunny" softly two or three times), counted from the last
+  // time a shout sent the bunny down. A loud voice has to last a moment to count, so one bump of the mic does nothing.
+  const softFrom = useRef(0);
+  const soft = v.softMs - softFrom.current;
   useEffect(() => {
-    if (v.band === 'soft' && v.ms >= 1500 && bunny !== 'out') setBunny('out');
-    else if (v.band === 'soft' && v.ms >= 500 && bunny === 'in') setBunny('peek');
     if (v.band === 'loud' && v.ms >= 250) {
+      softFrom.current = v.softMs;
       if (hasBunny && bunny !== 'in') { setBunny('in'); setStartled(n => n + 1); }
       if (hasLion && lion === 'asleep' && v.ms >= 600) { setLion('awake'); playSound('boing'); }
+      return;
     }
-  }, [v.band, v.ms]);
+    if (soft >= 1200 && bunny !== 'out') setBunny('out');
+    else if (soft >= 400 && bunny === 'in') setBunny('peek');
+  }, [v.band, v.ms, v.softMs]);
 
   useEffect(() => {
     const goal = who === 'bunny' ? bunny === 'out' : who === 'lion' ? lion === 'awake' : bunny === 'out' && lion === 'asleep';
