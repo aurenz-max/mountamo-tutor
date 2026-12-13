@@ -144,9 +144,12 @@ def _extract_submission_metadata(kwargs: dict, result) -> dict:
         frontend_score = primitive_response.get('score', 0)  # 0-100
         success = bool(primitive_response.get('success', False))
         signals = _first_try_signals(primitive_response)
+        from ...services.submission_service import activity_of
+        activity = activity_of(submission.problem) or {}
         return {
-            "activity_name": f"Completed {primitive_type} primitive",
+            "activity_name": f"Completed {activity.get('title') or primitive_type}",
             "primitive_type": primitive_type,
+            **({f"activity_{k}": v for k, v in activity.items()}),
             "eval_mode": eval_mode,
             "skill_id": submission.skill_id,
             "subskill_id": submission.subskill_id,
