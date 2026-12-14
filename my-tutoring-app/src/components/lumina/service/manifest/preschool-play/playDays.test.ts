@@ -77,7 +77,7 @@ describe('play-day manifest', () => {
     expect(m.layout!.map(i => i.config!.canvasId)).toEqual([...day.canvases]);
     expect(m.layout![0].config).toMatchObject({
       maxProblems: 4, pilotStudentId: '1004', objectiveId: 'obj1', objectiveGrade: 'preschool',
-      ownSkill: { title: 'Ball in the Box', subject: 'LANGUAGE_ARTS' },
+      ownSkill: { title: 'Pop the Bubbles', subject: 'LANGUAGE_ARTS' },
     });
     expect(buildPlayDayBrief(day).objectives.map(o => o.id)).toEqual(m.objectiveBlocks.map(b => b.objectiveId));
   });
