@@ -10,6 +10,7 @@ import { generateComponentContent } from '../../geminiService';
 import { PLAY_CANVASES } from './playCanvases';
 import { PLAY_DAYS, PLAY_PROBLEMS_PER_CANVAS, REST_DAYS, getPlayDay, oneCanvasPlayId, playableCanvases } from './playDays';
 import { buildPlayDayBrief, buildPlayDayManifest } from './play-day-manifest';
+import { BAR, CANVAS_MOTOR, MOTOR_LADDER, type MotorStep } from './playMotor';
 import { finishedPlayDays, localDate, mergeLogs, todaysPlayDay } from './playDayProgress';
 
 const THINKING = ['Number', 'Size, shape and pattern', 'Letters', 'Sorting and the world', 'Memory and attention'];
@@ -66,6 +67,54 @@ describe('play days', () => {
       d.canvases.forEach(id => met.add(id));
     });
     expect(PLAY_PROBLEMS_PER_CANVAS).toBe(PRESCHOOL_LESSON.perCanvas);
+  });
+});
+
+describe('the hand-skill ladder (playMotor.ts)', () => {
+  /** The first mouse week climbs a rung a day; the later rules start after it. */
+  const FIRST_WEEK = 5;
+  /** A move is new until it has been played on this many canvases. */
+  const NEW = 2;
+  /** Days a half-learned move may rest before it must come back. */
+  const FILL_WITHIN = 8;
+
+  it('names the move every play canvas needs, and every move has its easiest canvas', () => {
+    expect(Object.keys(CANVAS_MOTOR).sort()).toEqual(Object.keys(PLAY_CANVASES).sort());
+    for (const [step, rung] of Object.entries(MOTOR_LADDER)) {
+      if (rung.intro) expect(CANVAS_MOTOR[rung.intro], `${step} comes in with ${rung.intro}`).toBe(step);
+      if (rung.after) expect(MOTOR_LADDER[rung.after], step).toBeDefined();
+    }
+  });
+
+  it('brings each move in on its easiest canvas, after the move below it, one new move a day and never on the new idea', () => {
+    const met: Partial<Record<MotorStep, number>> = {};
+    const lastDay: Partial<Record<MotorStep, number>> = {};
+    PLAY_DAYS.forEach((d, i) => {
+      for (const [s, n] of Object.entries(met) as Array<[MotorStep, number]>) {
+        if (MOTOR_LADDER[s].after && n < BAR) expect(i - lastDay[s]!, `${d.title}: ${s} was left half learned`).toBeLessThanOrEqual(FILL_WITHIN);
+      }
+      const before = { ...met };
+      const fresh = new Set<MotorStep>();
+      d.canvases.forEach((id, k) => {
+        const s = CANVAS_MOTOR[id], rung = MOTOR_LADDER[s], seen = met[s] ?? 0;
+        if (!seen && rung.intro) expect(id, `${d.title}: ${s} comes in with ${rung.intro}`).toBe(rung.intro);
+        if (!seen && rung.after) expect(met[rung.after] ?? 0, `${d.title}: ${id} needs ${rung.after} first`).toBeGreaterThanOrEqual(rung.bar!);
+        // After the first week the thinking canvas only uses a move from an earlier day, not one met minutes ago.
+        if (k === 1 && s !== 'tap') expect((i < FIRST_WEEK - 1 ? met[s] : before[s]) ?? 0, `${d.title}: ${s} is new on the new idea`).toBeGreaterThan(0);
+        if (rung.after && seen < NEW) fresh.add(s);
+        met[s] = seen + 1;
+        lastDay[s] = i;
+      });
+      expect(fresh.size, `${d.title}: two new moves in a day`).toBeLessThanOrEqual(1);
+    });
+  });
+
+  it('mixes the hands after the first week', () => {
+    PLAY_DAYS.slice(FIRST_WEEK).forEach(d => {
+      const steps = d.canvases.map(id => CANVAS_MOTOR[id]);
+      expect(new Set(steps).size, `${d.title}: one move three times`).toBeGreaterThan(1);
+      expect(steps.filter(s => MOTOR_LADDER[s].moving).length, `${d.title}: three canvases of holding and moving`).toBeLessThan(3);
+    });
   });
 });
 
