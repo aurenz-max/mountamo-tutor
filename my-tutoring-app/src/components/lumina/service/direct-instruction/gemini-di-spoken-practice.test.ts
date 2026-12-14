@@ -494,6 +494,14 @@ describe('explain_concept — the named-concept session (ah5w)', () => {
     expect(parseSpokenPlan(namedConceptPlan(), sources).conceptStatement).toBe(CONCEPT);
   });
 
+  it('shows the reviewer a named concept as a conceptHook, never as printed text to match the answer', async () => {
+    await explainGen(namedConceptPlan(), [{ items: EQUAL_DRAW, review: conceptReview() }]);
+    const review = (generateContent.mock.calls[1][0] as { contents: string }).contents;
+    const planLine = review.split('\n').find(l => l.startsWith('PLAN:'))!;
+    expect(planLine).toContain('"conceptHook"');
+    expect(planLine).not.toContain('printedText');
+  });
+
   it('refuses a compare_choice PIN over an explain objective — a menu cannot launder a proposition', async () => {
     generateContent.mockResolvedValue(reply(namedConceptPlan()));
     const data = await generateDiSpokenPractice('the equal sign', '1st grade',

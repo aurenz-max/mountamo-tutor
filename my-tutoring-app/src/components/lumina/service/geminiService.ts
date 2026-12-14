@@ -231,6 +231,7 @@ export const generateComponentContent = async (
     if (!objective) return await run([]);
     const canonicalGrade = normalizeObjectiveGrade(config.objectiveGrade) ?? normalizeObjectiveGrade(gradeLevel);
     const { generateWithFitGate } = await import('./fitGate/fitGate');
+    const { hasEmptyTaskList } = await import('./fitGate/activityView');
     const { result, verdict } = await generateWithFitGate({
       componentId: item.componentId,
       evalMode: (config.targetEvalMode as string | undefined) ?? undefined,
@@ -241,6 +242,14 @@ export const generateComponentContent = async (
       subskillId: (config.objectiveId as string | undefined) ?? undefined,
       source: (config.fitSource as string | undefined) ?? undefined,
     }, run);
+    // An activity with no tasks after the redraw (a generator that refused to
+    // invent content) is left out of the lesson instead of shipping an empty
+    // card: the exhibit skips it and the practice hydrator falls back to a
+    // standard problem, the same as a generator that returned nothing.
+    if (result && hasEmptyTaskList(result)) {
+      console.warn(`[FitGate] ${item.componentId} has no tasks after the redraw for "${objective.slice(0, 60)}" — left out of the lesson`);
+      return null;
+    }
     // The verdict rides beside the payload (never inside `data`), so a caller
     // can substitute an activity that still misses after the redraw.
     if (verdict && result && typeof result === 'object') (result as Record<string, unknown>).fitGate = verdict;
