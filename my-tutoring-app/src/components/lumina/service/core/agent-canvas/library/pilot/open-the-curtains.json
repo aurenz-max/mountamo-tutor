@@ -1,0 +1,337 @@
+{
+ "id": "open-the-curtains",
+ "title": "Open the Curtains",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "experiment"
+  ],
+  "mechanism": "hold on while moving",
+  "summary": "Learn to hold and drag: the child presses on a curtain and pulls it open to find a friend, a short pull, a long pull the other way, a blind pulled up, then two curtains parted. The curtain only slides along its rail, so there is nothing to aim at. The step between press and hold and an aimed drag, for a three-year-old."
+ },
+ "request": {
+  "topic": "Press, hold and pull: opening curtains",
+  "grade": "preschool (age 3)",
+  "objective": "Press on a curtain, keep holding and move the hand to pull it open along its rail, with nothing to aim at."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Open the Curtains (preschool, age 3): the third rung of the mouse ladder, press, hold and move. A friend hides\n  // behind a curtain in a window. The child presses anywhere on the curtain and, keeping the finger down, pulls it open.\n  // The curtain only slides one way along its rail, so there is nothing to aim: holding on while moving is the whole\n  // job. Let go half way and the curtain stays there, ready to be pulled again. The kit's Buddy and playSound.\n  // params.curtains: ['right'] | ['left'] | ['up'] | ['left', 'right'], the way each curtain opens (a pair parts in\n  // the middle). params.w, params.h: the window's size, which is how far the child pulls. params.friend: a Buddy kind.\n  const W = 680, H = 440;\n  const ways = (Array.isArray(params.curtains) && params.curtains.length ? params.curtains : ['right']).filter(w => ['left', 'right', 'up'].includes(w)).slice(0, 2);\n  const pair = ways.length === 2;\n  const ww = Math.max(180, Math.min(460, Number(params.w) || 240)), wh = Math.max(200, Math.min(300, Number(params.h) || 260));\n  const friend = ['bear', 'dog', 'cat', 'bunny', 'lion', 'frog'].includes(params.friend) ? params.friend : 'bunny';\n  const L = (W - ww) / 2, T = 36, R = L + ww, B = T + wh;\n  const travel = way => (way === 'up' ? wh : pair ? ww / 2 : ww);\n  const [off, setOff] = useState(() => ways.map(() => 0));\n  const [drag, setDrag] = useState(null); // { i, finger, x0, y0, o0 }\n  const [pulls, setPulls] = useState(0);\n  const svgRef = useRef(null);\n  const OPEN = 0.85;\n  const open = ways.map((w, i) => off[i] >= travel(w) * OPEN);\n  const allOpen = open.every(Boolean);\n\n  useEffect(() => {\n    lumina.goal(allOpen);\n    lumina.scene({ curtains: ways.map((w, i) => `${pair ? (w === 'left' ? 'left curtain' : 'right curtain') : 'curtain'} ${open[i] ? 'open' : Math.round(off[i] / travel(w) * 100) + '% open'}`), pullTo: ways.map(w => (w === 'up' ? 'up' : w)), windowSize: ww >= 380 ? 'big' : 'small', friendBehind: allOpen ? friend : 'someone', pullsSoFar: pulls, pullingNow: drag ? 'yes' : 'no' });\n  }, [off, !!drag]);\n\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = (i, e) => {\n    if (drag || open[i]) return;\n    e.preventDefault(); e.stopPropagation();\n    try { svgRef.current.setPointerCapture(e.pointerId); } catch (err) { /* synthetic */ }\n    const p = point(e);\n    setDrag({ i, finger: e.pointerId, x0: p.x, y0: p.y, o0: off[i] });\n  };\n  const onMove = e => {\n    if (!drag || e.pointerId !== drag.finger) return;\n    const p = point(e), w = ways[drag.i];\n    const d = w === 'right' ? p.x - drag.x0 : w === 'left' ? drag.x0 - p.x : drag.y0 - p.y;\n    const o = Math.max(0, Math.min(travel(w), drag.o0 + d));\n    setOff(a => a.map((v, k) => (k === drag.i ? o : v)));\n  };\n  const onUp = e => {\n    if (!drag || e.pointerId !== drag.finger) return;\n    const i = drag.i, w = ways[i];\n    setDrag(null); setPulls(n => n + 1);\n    if (off[i] >= travel(w) * OPEN) { setOff(a => a.map((v, k) => (k === i ? travel(w) : v))); playSound('whoosh', { loud: 0.4 }); }\n  };\n\n  // A curtain gathers towards the side it opens to; what is left of it is drawn in folds.\n  const rect = (w, i) => {\n    const o = off[i] * 0.86;\n    if (w === 'up') return { x: L, y: T, w: ww, h: Math.max(26, wh - o) };\n    if (pair) return w === 'left' ? { x: L, y: T, w: Math.max(26, ww / 2 - o), h: wh } : { x: L + ww / 2 + Math.min(o, ww / 2 - 26), y: T, w: Math.max(26, ww / 2 - o), h: wh };\n    return w === 'right' ? { x: L + Math.min(o, ww - 26), y: T, w: Math.max(26, ww - o), h: wh } : { x: L, y: T, w: Math.max(26, ww - o), h: wh };\n  };\n  const ringAt = (w, r) => (w === 'up' ? { x: r.x + r.w / 2, y: r.y + r.h - 18 } : (w === 'right' ? { x: r.x + 18, y: r.y + r.h / 2 } : { x: r.x + r.w - 18, y: r.y + r.h / 2 }));\n  const CLOTH = ['#ef4444', '#991b1b'];\n\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs><clipPath id=\"otcWin\"><rect x={L} y={T} width={ww} height={wh} /></clipPath></defs>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" />\n          <rect width={W} height={H} rx=\"14\" fill=\"#fcd9a8\" />\n          {Array.from({ length: 12 }, (_, k) => <rect key={k} x={k * 60 + 14} width=\"22\" height={H} fill=\"#f6c27f\" opacity=\"0.35\" />)}\n          <rect x={L - 14} y={T - 14} width={ww + 28} height={wh + 28} rx=\"10\" fill=\"#92400e\" />\n          <g clipPath=\"url(#otcWin)\">\n            <rect x={L} y={T} width={ww} height={wh} fill=\"#bae6fd\" />\n            <circle cx={R - 40} cy={T + 40} r=\"22\" fill=\"#fde047\" />\n            <rect x={L} y={B - 40} width={ww} height=\"40\" fill=\"#86efac\" />\n            <Buddy id=\"friend\" kind={friend} x={(L + R) / 2} y={B - 8} size={Math.min(1, wh / 230)} mood={allOpen ? 'happy' : 'calm'} act={allOpen ? 'wave' : null} actKey={allOpen ? 1 : 0} />\n          </g>\n          <rect x={L - 20} y={B + 8} width={ww + 40} height=\"16\" rx=\"6\" fill=\"#78350f\" />\n          {ways[0] !== 'up' && <rect x={L - 24} y={T - 26} width={ww + 48} height=\"10\" rx=\"5\" fill=\"#57534e\" />}\n        </g>\n        {ways.map((w, i) => {\n          const r = rect(w, i), ring = ringAt(w, r), folds = Math.max(2, Math.round((w === 'up' ? r.h : r.w) / 34));\n          return <g key={i} id={'curtain-' + i} onPointerDown={e => grab(i, e)} aria-label=\"curtain\" style={{ cursor: open[i] ? 'default' : 'grab', touchAction: 'none' }}>\n            <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={CLOTH[0]} stroke={CLOTH[1]} strokeWidth=\"3\" />\n            {Array.from({ length: folds }, (_, k) => (w === 'up'\n              ? <rect key={k} x={r.x} y={r.y + (k + 0.5) * (r.h / folds) - 3} width={r.w} height=\"6\" fill={CLOTH[1]} opacity=\"0.35\" style={{ pointerEvents: 'none' }} />\n              : <rect key={k} x={r.x + (k + 0.5) * (r.w / folds) - 4} y={r.y} width=\"8\" height={r.h} fill={CLOTH[1]} opacity=\"0.35\" style={{ pointerEvents: 'none' }} />))}\n            {!open[i] && <g id={'ring-' + i} transform={`translate(${ring.x} ${ring.y})`}>\n              <circle r=\"22\" fill=\"#fde047\" stroke=\"#a16207\" strokeWidth=\"5\" />\n              <circle r=\"9\" fill={CLOTH[0]} stroke=\"#a16207\" strokeWidth=\"3\" />\n            </g>}\n          </g>;\n        })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "curtains": [
+     "right"
+    ],
+    "w": 220,
+    "h": 250,
+    "friend": "bunny"
+   },
+   "ask": "Who is hiding? Open the curtain!",
+   "goal": "A short pull to the right opens the curtain.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ring-0",
+     "dx": 230,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#curtain-0"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "curtains": [
+     "curtain 0% open"
+    ],
+    "pullTo": [
+     "right"
+    ],
+    "windowSize": "small",
+    "friendBehind": "someone",
+    "pullsSoFar": 0,
+    "pullingNow": "no"
+   },
+   "proofScene": {
+    "curtains": [
+     "curtain open"
+    ],
+    "pullTo": [
+     "right"
+    ],
+    "windowSize": "small",
+    "friendBehind": "bunny",
+    "pullsSoFar": 1,
+    "pullingNow": "no"
+   },
+   "missScene": {
+    "curtains": [
+     "curtain 0% open"
+    ],
+    "pullTo": [
+     "right"
+    ],
+    "windowSize": "small",
+    "friendBehind": "someone",
+    "pullsSoFar": 1,
+    "pullingNow": "no"
+   }
+  },
+  {
+   "params": {
+    "curtains": [
+     "left"
+    ],
+    "w": 400,
+    "h": 260,
+    "friend": "dog"
+   },
+   "ask": "A big curtain! Pull it all the way open.",
+   "goal": "A long pull to the left opens the curtain.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ring-0",
+     "dx": -400,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#ring-0",
+     "dx": -160,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "curtains": [
+     "curtain 0% open"
+    ],
+    "pullTo": [
+     "left"
+    ],
+    "windowSize": "big",
+    "friendBehind": "someone",
+    "pullsSoFar": 0,
+    "pullingNow": "no"
+   },
+   "proofScene": {
+    "curtains": [
+     "curtain open"
+    ],
+    "pullTo": [
+     "left"
+    ],
+    "windowSize": "big",
+    "friendBehind": "dog",
+    "pullsSoFar": 1,
+    "pullingNow": "no"
+   },
+   "missScene": {
+    "curtains": [
+     "curtain 40% open"
+    ],
+    "pullTo": [
+     "left"
+    ],
+    "windowSize": "big",
+    "friendBehind": "someone",
+    "pullsSoFar": 1,
+    "pullingNow": "no"
+   }
+  },
+  {
+   "params": {
+    "curtains": [
+     "up"
+    ],
+    "w": 320,
+    "h": 260,
+    "friend": "cat"
+   },
+   "ask": "Pull the blind up. Who is there?",
+   "goal": "A pull upwards opens the blind.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ring-0",
+     "dx": 0,
+     "dy": -260
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#ring-0",
+     "dx": 0,
+     "dy": -90
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "curtains": [
+     "curtain 0% open"
+    ],
+    "pullTo": [
+     "up"
+    ],
+    "windowSize": "small",
+    "friendBehind": "someone",
+    "pullsSoFar": 0,
+    "pullingNow": "no"
+   },
+   "proofScene": {
+    "curtains": [
+     "curtain open"
+    ],
+    "pullTo": [
+     "up"
+    ],
+    "windowSize": "small",
+    "friendBehind": "cat",
+    "pullsSoFar": 1,
+    "pullingNow": "no"
+   },
+   "missScene": {
+    "curtains": [
+     "curtain 35% open"
+    ],
+    "pullTo": [
+     "up"
+    ],
+    "windowSize": "small",
+    "friendBehind": "someone",
+    "pullsSoFar": 1,
+    "pullingNow": "no"
+   }
+  },
+  {
+   "params": {
+    "curtains": [
+     "left",
+     "right"
+    ],
+    "w": 440,
+    "h": 260,
+    "friend": "bear"
+   },
+   "ask": "Two curtains! Open them both.",
+   "goal": "The left curtain pulled left and the right one pulled right.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ring-0",
+     "dx": -220,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 400,
+     "shot": "one"
+    },
+    {
+     "do": "drag",
+     "target": "#ring-1",
+     "dx": 220,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#ring-0",
+     "dx": -220,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#ring-1",
+     "dx": -60,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "curtains": [
+     "left curtain 0% open",
+     "right curtain 0% open"
+    ],
+    "pullTo": [
+     "left",
+     "right"
+    ],
+    "windowSize": "big",
+    "friendBehind": "someone",
+    "pullsSoFar": 0,
+    "pullingNow": "no"
+   },
+   "proofScene": {
+    "curtains": [
+     "left curtain open",
+     "right curtain open"
+    ],
+    "pullTo": [
+     "left",
+     "right"
+    ],
+    "windowSize": "big",
+    "friendBehind": "bear",
+    "pullsSoFar": 2,
+    "pullingNow": "no"
+   },
+   "missScene": {
+    "curtains": [
+     "left curtain open",
+     "right curtain 0% open"
+    ],
+    "pullTo": [
+     "left",
+     "right"
+    ],
+    "windowSize": "big",
+    "friendBehind": "someone",
+    "pullsSoFar": 2,
+    "pullingNow": "no"
+   }
+  }
+ ]
+}
