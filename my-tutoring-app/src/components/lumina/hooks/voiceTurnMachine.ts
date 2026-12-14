@@ -19,6 +19,8 @@
  *   it OPENED at (a hum sitting at the threshold flaps micro-brackets
  *   otherwise). Anchoring to the opening bar keeps a barge-in turn's hold
  *   floor above echo even after the interrupted tutor goes quiet.
+ * - Tutor audio raises an open turn's hold floor the same way (2026-12-13): a turn opened into silence holds
+ *   only at the echo bar's hold floor once the tutor starts talking, so her echo cannot keep it open.
  * - App sound effects (a tap, a chime) are output too (`appAudible`, 2026-11-15). While one may be heard, a
  *   turn opens only at the barge-in bar and an open turn holds only at that bar's hold floor, so the echo of
  *   a tap is never a learner turn and taps every half second never keep one open (agent-canvas: a turn held
@@ -222,8 +224,12 @@ export function stepVoiceTurn(
     return { state, event: null };
   }
 
-  // Over a sound effect, only a voice above the echo bar holds the turn.
-  const holdFloor = (frame.appAudible ? Math.max(state.openBar, echoBar) : state.openBar) * config.hysteresisHoldRatio;
+  // Over a sound effect or the tutor's own voice, only a voice above the echo bar holds the turn. A turn opened into
+  // silence used to keep its low silence-bar floor when the tutor started talking, so her echo held it open through
+  // her whole reply: one bracket swallowed the child's chatter, her reply and the answer after it, and the Live model
+  // neither transcribed nor answered it (session 0afc9c86398d, 2026-12-13: a 13 s turn at 190.7 s, "Excavator" lost).
+  const overOutput = tutorAudible || !!frame.appAudible;
+  const holdFloor = (overOutput ? Math.max(state.openBar, echoBar) : state.openBar) * config.hysteresisHoldRatio;
   if (level >= holdFloor) {
     return {
       state: {

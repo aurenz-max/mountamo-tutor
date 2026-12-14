@@ -58,6 +58,28 @@ describe('voiceTurnMachine', () => {
     expect(state.lastAboveAt).toBe(200);
   });
 
+  it('does not let tutor echo hold open a turn that opened into silence (session 0afc9c86398d)', () => {
+    // The child's turn opened in silence; the tutor then started her reply. Echo residual at 0.028 sits above the
+    // silence-bar hold floor (0.015) but below the echo bar's (0.05 * 0.6 = 0.03), so it must not keep the turn open.
+    const { events, state } = run([
+      { level: 0.1, now: 0 },
+      { level: 0.028, tutorAudible: true, now: 300 },
+      { level: 0.028, tutorAudible: true, now: 700 },
+      { level: 0.028, tutorAudible: true, now: 1000 },
+    ]);
+    expect(events.map(event => event.kind)).toEqual(['open', 'close']);
+    expect(state.active).toBe(false);
+
+    // A child still talking over her at barge-in strength keeps the turn.
+    const talking = run([
+      { level: 0.1, now: 0 },
+      { level: 0.08, tutorAudible: true, now: 300 },
+      { level: 0.08, tutorAudible: true, now: 700 },
+      { level: 0.08, tutorAudible: true, now: 1000 },
+    ]);
+    expect(talking.state.active).toBe(true);
+  });
+
   it('anchors a barge-in turn hold floor to the barge-in bar', () => {
     // 0.028 sits between the two hold floors: a silence-opened turn
     // (floor 0.025*0.6=0.015) is sustained by it, a barge-in turn
