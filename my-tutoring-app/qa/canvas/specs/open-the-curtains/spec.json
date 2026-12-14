@@ -1,0 +1,192 @@
+{
+ "id": "open-the-curtains",
+ "title": "Open the Curtains",
+ "request": {
+  "topic": "Press, hold and pull: opening curtains",
+  "grade": "preschool (age 3)",
+  "objective": "Press on a curtain, keep holding and move the hand to pull it open along its rail, with nothing to aim at."
+ },
+ "from": "written by Claude Code (no model call) for the mouse skills ladder: click, then press and hold, then hold and move, then an aimed drag, before the toy box (USER 2026-12-14)",
+ "program": "program.tsx",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "experiment"
+  ],
+  "mechanism": "hold on while moving",
+  "summary": "Learn to hold and drag: the child presses on a curtain and pulls it open to find a friend, a short pull, a long pull the other way, a blind pulled up, then two curtains parted. The curtain only slides along its rail, so there is nothing to aim at. The step between press and hold and an aimed drag, for a three-year-old."
+ },
+ "problems": [
+  {
+   "params": {
+    "curtains": [
+     "right"
+    ],
+    "w": 220,
+    "h": 250,
+    "friend": "bunny"
+   },
+   "ask": "Who is hiding? Open the curtain!",
+   "goal": "A short pull to the right opens the curtain.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ring-0",
+     "dx": 230,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#curtain-0"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "curtains": [
+     "left"
+    ],
+    "w": 400,
+    "h": 260,
+    "friend": "dog"
+   },
+   "ask": "A big curtain! Pull it all the way open.",
+   "goal": "A long pull to the left opens the curtain.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ring-0",
+     "dx": -400,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#ring-0",
+     "dx": -160,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "curtains": [
+     "up"
+    ],
+    "w": 320,
+    "h": 260,
+    "friend": "cat"
+   },
+   "ask": "Pull the blind up. Who is there?",
+   "goal": "A pull upwards opens the blind.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ring-0",
+     "dx": 0,
+     "dy": -260
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#ring-0",
+     "dx": 0,
+     "dy": -90
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "curtains": [
+     "left",
+     "right"
+    ],
+    "w": 440,
+    "h": 260,
+    "friend": "bear"
+   },
+   "ask": "Two curtains! Open them both.",
+   "goal": "The left curtain pulled left and the right one pulled right.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ring-0",
+     "dx": -220,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 400,
+     "shot": "one"
+    },
+    {
+     "do": "drag",
+     "target": "#ring-1",
+     "dx": 220,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#ring-0",
+     "dx": -220,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#ring-1",
+     "dx": -60,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ],
+ "polish": [
+  "Nothing to aim: each curtain moves only along its rail, and any press on the cloth grabs it.",
+  "A curtain let go part way stays there; a pull that gets most of the way snaps open."
+ ]
+}

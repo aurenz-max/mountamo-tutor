@@ -1,0 +1,309 @@
+{
+ "id": "pop-the-bubbles",
+ "title": "Pop the Bubbles",
+ "request": {
+  "topic": "First clicks: popping bubbles",
+  "grade": "preschool (age 3)",
+  "objective": "Put the pointer on a thing and click it, first one giant target, then several smaller ones, then ones that move."
+ },
+ "from": "written by Claude Code (no model call) for the mouse skills ladder: click, then press and hold, then hold and move, then an aimed drag, before the toy box (USER 2026-12-14)",
+ "program": "program.tsx",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "point and click",
+  "summary": "Learn to click: the child pops one giant bubble, then three, then five smaller ones, then bubbles that bob about. The very first mouse and touch skill, before holding or dragging, for a three-year-old new to the computer."
+ },
+ "problems": [
+  {
+   "params": {
+    "bubbles": [
+     {
+      "x": 380,
+      "y": 190,
+      "r": 130
+     }
+    ]
+   },
+   "ask": "Pop the bubble!",
+   "goal": "The one giant bubble is popped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#bubble-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ]
+  },
+  {
+   "params": {
+    "bubbles": [
+     {
+      "x": 250,
+      "y": 150,
+      "r": 80
+     },
+     {
+      "x": 440,
+      "y": 110,
+      "r": 80
+     },
+     {
+      "x": 560,
+      "y": 250,
+      "r": 80
+     }
+    ]
+   },
+   "ask": "Three bubbles! Pop them all.",
+   "goal": "All three bubbles are popped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#bubble-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#bubble-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300,
+     "shot": "two"
+    },
+    {
+     "do": "click",
+     "target": "#bubble-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#bubble-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#bubble-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  },
+  {
+   "params": {
+    "bubbles": [
+     {
+      "x": 210,
+      "y": 110,
+      "r": 56
+     },
+     {
+      "x": 360,
+      "y": 80,
+      "r": 52
+     },
+     {
+      "x": 520,
+      "y": 110,
+      "r": 56
+     },
+     {
+      "x": 300,
+      "y": 240,
+      "r": 52
+     },
+     {
+      "x": 470,
+      "y": 260,
+      "r": 56
+     }
+    ]
+   },
+   "ask": "So many bubbles! Pop every one.",
+   "goal": "All five smaller bubbles are popped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#bubble-0"
+    },
+    {
+     "do": "wait",
+     "ms": 250
+    },
+    {
+     "do": "click",
+     "target": "#bubble-1"
+    },
+    {
+     "do": "wait",
+     "ms": 250
+    },
+    {
+     "do": "click",
+     "target": "#bubble-2"
+    },
+    {
+     "do": "wait",
+     "ms": 250,
+     "shot": "three"
+    },
+    {
+     "do": "click",
+     "target": "#bubble-3"
+    },
+    {
+     "do": "wait",
+     "ms": 250
+    },
+    {
+     "do": "click",
+     "target": "#bubble-4"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#bubble-0"
+    },
+    {
+     "do": "wait",
+     "ms": 250
+    },
+    {
+     "do": "click",
+     "target": "#bubble-2"
+    },
+    {
+     "do": "wait",
+     "ms": 250
+    },
+    {
+     "do": "click",
+     "target": "#bubble-4"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  },
+  {
+   "params": {
+    "bubbles": [
+     {
+      "x": 230,
+      "y": 140,
+      "r": 62
+     },
+     {
+      "x": 420,
+      "y": 100,
+      "r": 62
+     },
+     {
+      "x": 560,
+      "y": 220,
+      "r": 62
+     },
+     {
+      "x": 350,
+      "y": 250,
+      "r": 62
+     }
+    ],
+    "bob": true
+   },
+   "ask": "The bubbles are floating! Pop them all.",
+   "goal": "All four bobbing bubbles are popped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#bubble-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#bubble-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300,
+     "shot": "two"
+    },
+    {
+     "do": "click",
+     "target": "#bubble-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#bubble-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#bubble-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#bubble-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  }
+ ],
+ "polish": [
+  "Preschool bar: one hand action (a click), nothing to read, nothing to choose, large targets that shrink one step a problem.",
+  "A click that misses does nothing, so there is nothing to be wrong about: the only way on is to hit a bubble."
+ ]
+}

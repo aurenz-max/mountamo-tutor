@@ -1,0 +1,221 @@
+{
+ "id": "cookie-for-bear",
+ "title": "Cookie for Bear",
+ "request": {
+  "topic": "First aimed drags: feeding a friend",
+  "grade": "preschool (age 3)",
+  "objective": "Drag a thing and let it go on a big place: close, then far, then up high, then one for each of two friends."
+ },
+ "from": "written by Claude Code (no model call) for the mouse skills ladder: click, then press and hold, then hold and move, then an aimed drag, before the toy box (USER 2026-12-14)",
+ "program": "program.tsx",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "drag and let go on a place",
+  "summary": "Learn to drag and aim: the child drags a cookie to a hungry friend with a big plate, close by, then across the room, then up on a shelf, then a cookie for each of two friends. A near miss still lands. The first aimed drag, before putting toys in a toy box, for a three-year-old."
+ },
+ "problems": [
+  {
+   "params": {
+    "friends": [
+     {
+      "kind": "bear",
+      "x": 470,
+      "y": 330
+     }
+    ],
+    "cookies": [
+     {
+      "x": 270,
+      "y": 370
+     }
+    ]
+   },
+   "ask": "Bear is hungry! Give Bear the cookie.",
+   "goal": "A short drag gets the cookie to Bear.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cookie-0",
+     "to": "#friend-0"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cookie-0"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "friends": [
+     {
+      "kind": "dog",
+      "x": 540,
+      "y": 330
+     }
+    ],
+    "cookies": [
+     {
+      "x": 90,
+      "y": 380
+     }
+    ]
+   },
+   "ask": "The cookie is far away. Bring it to Doggy!",
+   "goal": "A long drag across the room.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cookie-0",
+     "to": "#friend-0"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cookie-0",
+     "dx": 200,
+     "dy": -10
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "friends": [
+     {
+      "kind": "cat",
+      "x": 220,
+      "y": 230
+     }
+    ],
+    "cookies": [
+     {
+      "x": 560,
+      "y": 380
+     }
+    ]
+   },
+   "ask": "Kitty is up on the shelf. Give Kitty the cookie!",
+   "goal": "A drag up and across to a friend up high.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cookie-0",
+     "to": "#friend-0"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cookie-0",
+     "dx": -330,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "friends": [
+     {
+      "kind": "bear",
+      "x": 170,
+      "y": 330
+     },
+     {
+      "kind": "bunny",
+      "x": 510,
+      "y": 330
+     }
+    ],
+    "cookies": [
+     {
+      "x": 300,
+      "y": 390
+     },
+     {
+      "x": 380,
+      "y": 390
+     }
+    ]
+   },
+   "ask": "A cookie for Bear and a cookie for Bunny.",
+   "goal": "Each friend gets one cookie.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cookie-0",
+     "to": "#friend-0"
+    },
+    {
+     "do": "wait",
+     "ms": 400,
+     "shot": "one"
+    },
+    {
+     "do": "drag",
+     "target": "#cookie-1",
+     "to": "#friend-1"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cookie-0",
+     "to": "#friend-1"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "drag",
+     "target": "#cookie-1",
+     "to": "#friend-1"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ],
+ "polish": [
+  "The place to aim at is the whole friend and plate, and a drop within reach of it lands, so the first aimed drag forgives a small hand.",
+  "A cookie let go on the way stays where it fell and can be picked up again."
+ ]
+}
