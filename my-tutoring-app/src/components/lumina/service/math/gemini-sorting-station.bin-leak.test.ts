@@ -8,12 +8,20 @@ import type { GenerationContext } from '../generation/generationContext';
 vi.mock('../geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
 
 import { ai } from '../geminiClient';
-import { binLeak, generateSortingStation } from './gemini-sorting-station';
+import { binLeak, binPicture, generateSortingStation } from './gemini-sorting-station';
 
 const generateContent = vi.mocked(ai.models.generateContent);
 const BINS = [
   { label: 'Food', bucketEmoji: '🍎' }, { label: 'Water', bucketEmoji: '🌊' }, { label: 'Shelter', bucketEmoji: '🏠' },
 ];
+
+describe('binPicture', () => {
+  it('swaps a known picture its bin does not name (Excavator drawn as a tractor, 2026-12-13)', () => {
+    expect(binPicture('Excavator', '🚜')).toBe('🏗️');
+    expect(binPicture('Dump truck', '🚚')).toBe('🚚');
+    expect(binPicture('Need', '🏠')).toBe('🏠');
+  });
+});
 
 describe('binLeak', () => {
   it('catches the saved leaks: a bin word in the label, a bin picture on the card', () => {

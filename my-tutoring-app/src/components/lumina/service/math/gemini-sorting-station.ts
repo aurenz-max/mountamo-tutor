@@ -777,6 +777,8 @@ const CARD_NOUN_PICTURES: Record<string, string[]> = {
   plane: ['✈️'], airplane: ['✈️'], jet: ['✈️'], boat: ['⛵', '🚤'], ship: ['🚢'],
   bike: ['🚲'], bicycle: ['🚲'], rocket: ['🚀'], helicopter: ['🚁'], tractor: ['🚜'],
   ambulance: ['🚑'],
+  // No excavator emoji exists; the construction crane is the digging-machine picture (🚜 is a farm tractor).
+  excavator: ['🏗️'], digger: ['🏗️'], bulldozer: ['🏗️'], crane: ['🏗️'],
   // clothing
   shirt: ['👕'], pants: ['👖'], jeans: ['👖'], dress: ['👗'], coat: ['🧥'],
   jacket: ['🧥'], hat: ['🎩', '👒'], cap: ['🧢'], shoe: ['👟', '👞'], shoes: ['👟', '👞'],
@@ -1011,6 +1013,14 @@ function asSizeAxis(objects: SortingObject[], sortAttr: string): string {
   return 'size';
 }
 
+/** A bin's picture, swapped for the table's own picture when the model drew a known picture that its label does
+ *  not name (an "Excavator" bin drawn with the tractor 🚜, 2026-12-13). Unknown pictures are kept as drawn. */
+export function binPicture(label: string, emoji: string): string {
+  if (!cardPictureFault(label, emoji)) return emoji;
+  const named = labelNouns(label).find(noun => CARD_NOUN_PICTURES[noun]);
+  return named ? CARD_NOUN_PICTURES[named][0] : emoji;
+}
+
 /** Build a lowercased value→emoji map from an LLM `categoryEmojis` array (best-effort). */
 function buildEmojiByValue(
   categoryEmojis?: { value?: string; emoji?: string }[],
@@ -1018,7 +1028,7 @@ function buildEmojiByValue(
   if (!categoryEmojis?.length) return undefined;
   const map = new Map<string, string>();
   for (const ce of categoryEmojis) {
-    if (ce?.value && ce?.emoji) map.set(ce.value.toLowerCase(), ce.emoji);
+    if (ce?.value && ce?.emoji) map.set(ce.value.toLowerCase(), binPicture(ce.value, ce.emoji));
   }
   return map.size ? map : undefined;
 }
