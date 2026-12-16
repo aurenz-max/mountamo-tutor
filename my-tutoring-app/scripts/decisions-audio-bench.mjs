@@ -5,11 +5,11 @@
  * plausible ASR error of what was said and the gold label is the spoken answer. The tutor reply is neutral, so
  * the transcript and the clip are the only evidence. Arms:
  *   jev/text            today: transcript only, Jev
- *   gemini/text         transcript only, gemini-decision-1
- *   gemini/text+audio   transcript + clip
- *   gemini/audio        clip only (no transcript)
+ *   <model>/text        transcript only, per Gemini Decisions model
+ *   <model>/text+audio  transcript + clip
+ *   <model>/audio       clip only (no transcript)
  *
- *   node scripts/decisions-audio-bench.mjs [--runs 2] [out.json]
+ *   node scripts/decisions-audio-bench.mjs [--runs 2] [--models gemini-decision-1,gemini-decision-2] [out.json]
  *
  * Clips: synthetic adult speech from Windows SAPI (scripts/decisions-audio-synth.ps1), two voices, synthesized on
  * first run into qa/typesafe/decisions-audio/. Not child speech: a pass here shows the channel works, not that it
@@ -29,7 +29,7 @@ for (const line of readFileSync(join(ROOT, '.env.local'), 'utf8').split(/\r?\n/)
 }
 const argv = process.argv.slice(2);
 const RUNS = Number(argv.includes('--runs') ? argv[argv.indexOf('--runs') + 1] : 2);
-const OUT = argv.find(a => a.endsWith('.json')) || `qa/typesafe/decisions-audio-bench-${new Date().toISOString().slice(0, 10)}.json`;
+const OUT = argv.find(a => a.endsWith('.json') && !a.startsWith('--')) || `qa/typesafe/decisions-audio-bench-${new Date().toISOString().slice(0, 10)}.json`;
 const DIR = join(ROOT, 'qa/typesafe/decisions-audio');
 
 // ── clips ────────────────────────────────────────────────────────────────
@@ -60,12 +60,13 @@ const { itemScoreKind } = await runner.import('/src/components/lumina/service/ty
 
 const AUDIO_NOTE = 'The attached audio clip is the learner\'s own spoken answer. `learner` is a machine transcript of that clip '
   + 'and may be wrong; where the two disagree, judge what the learner says in the audio.';
-const ARMS = {
-  'jev/text': { model: 'jev-latest', audio: false, transcript: true },
-  'gemini/text': { model: 'gemini-decision-1', audio: false, transcript: true },
-  'gemini/text+audio': { model: 'gemini-decision-1', audio: true, transcript: true },
-  'gemini/audio': { model: 'gemini-decision-1', audio: true, transcript: false },
-};
+const MODELS = (argv.includes('--models') ? argv[argv.indexOf('--models') + 1] : 'gemini-decision-1').split(',');
+const ARMS = { 'jev/text': { model: 'jev-latest', audio: false, transcript: true } };
+for (const m of MODELS) Object.assign(ARMS, {
+  [`${m}/text`]: { model: m, audio: false, transcript: true },
+  [`${m}/text+audio`]: { model: m, audio: true, transcript: true },
+  [`${m}/audio`]: { model: m, audio: true, transcript: false },
+});
 
 async function grade(arm, [name, item, said, transcript], voice) {
   const a = ARMS[arm];
@@ -115,10 +116,10 @@ console.table(summary);
 console.log('\nPer case (mean P(correct) per arm):');
 for (const [name, , , transcript, label] of AUDIO_CASES) {
   const cell = arm => { const ps = rows.filter(r => r.name === name && r.arm === arm && typeof r.p === 'number').map(r => r.p); return ps.length ? mean(ps).toFixed(2) : ' err'; };
-  console.log(`  ${name.padEnd(24)} ${String(label).padEnd(6)} ${Object.keys(ARMS).map(a => `${a.split('/')[1].padEnd(10)} ${cell(a)}`).join('  ')}`);
+  console.log(`  ${name.padEnd(24)} ${String(label).padEnd(6)} ${Object.keys(ARMS).map(a => `${a} ${cell(a)}`).join('  ')}`);
 }
 const errs = rows.filter(r => r.error).slice(0, 4);
 if (errs.length) console.log('\nErrors:', errs.map(r => `${r.arm} ${r.name}: ${r.error}`));
-writeFileSync(OUT, JSON.stringify({ date: new Date().toISOString(), runs: RUNS, summary, rows }, null, 2));
+writeFileSync(OUT, JSON.stringify({ date: new Date().toISOString(), runs: RUNS, models: MODELS, summary, rows }, null, 2));
 console.log(`saved ${OUT}`);
 await server.close();
