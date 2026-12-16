@@ -13,7 +13,8 @@ import type { EvidenceSpec } from '../service/agent-kit/evidence';
 import { buildPulseCheckManifest, buildPulseBrief } from '../service/manifest/pulse-check-manifest';
 import { buildPlayDayManifest, buildPlayDayBrief } from '../service/manifest/preschool-play/play-day-manifest';
 import { getPlayDay } from '../service/manifest/preschool-play/playDays';
-import { recordPlayDay } from '../service/manifest/preschool-play/playDayProgress';
+import { loadPlayProgress, localDate, recordPlayDay } from '../service/manifest/preschool-play/playDayProgress';
+import { planPlayDay } from '../service/manifest/preschool-play/playSets';
 import { exhibitFromPackage, type LessonPackage } from '../service/qa/lessonBench/lessonPackage';
 import { setActiveLessonPackage } from '../service/qa/lessonBench/lessonBenchSession';
 
@@ -216,10 +217,14 @@ export function useExhibitSession(studentId?: string): ExhibitSession {
       try {
         if (!playDay) throw new Error(`unknown play day "${options.playDayId}"`);
         setMessage(`🧸 Getting ${playDay.title} ready…`);
-        const held = await fetchHeldCanvases();
-        const playBrief = buildPlayDayBrief(playDay, held);
+        const [held, progress] = await Promise.all([fetchHeldCanvases(), studentId ? loadPlayProgress(studentId) : null]);
+        // The day branches on how the child played (`playSets.ts`): each canvas's run, and a review after a hard day.
+        const plan = planPlayDay(playDay, progress?.canvases ?? {}, localDate());
+        const today = { ...playDay, canvases: plan.canvases };
+        if (plan.review) console.log(`[play] ${plan.review} comes back as the warm-up: the last number game was hard`);
+        const playBrief = buildPlayDayBrief(today, held);
         setBrief(playBrief);
-        const manifest = buildPlayDayManifest(playDay, { studentId, held });
+        const manifest = buildPlayDayManifest(today, { studentId, held, sets: plan.sets });
         setComponentStatuses(buildingStatuses(manifest.layout));
         const data = await buildCompleteExhibitFromManifestStreaming(manifest, playBrief, {
           onComponentComplete: (event) => {

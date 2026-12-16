@@ -12,7 +12,7 @@ visit so student progress survives navigation.
 """
 
 from fastapi import APIRouter, HTTPException, Path, Query, Depends, BackgroundTasks
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Literal, Optional
 from datetime import date, datetime
 import logging
@@ -210,6 +210,15 @@ class PlayDayEvent(BaseModel):
     date: date  # the child's local calendar day
 
 
+class PlayCanvasResult(BaseModel):
+    """How one play canvas went: the next play day picks the canvas's run from it (playSets.ts)."""
+    date: date  # the child's local calendar day
+    set: Optional[Literal["easy", "normal", "stretch"]] = None
+    of: int = Field(..., ge=0, le=10)
+    solved: int = Field(..., ge=0, le=10)
+    first_try: int = Field(..., ge=0, le=10)
+
+
 def _check_play_access(user_context: dict, student_id: int) -> None:
     if user_context["student_id"] != student_id and not getattr(settings, "ALLOW_ANY_STUDENT_ANALYTICS", False):
         raise HTTPException(status_code=403, detail=f"Access denied to student {student_id}")
@@ -221,10 +230,11 @@ async def get_play_days(
     user_context: dict = Depends(get_user_context),
     service: PlanningService = Depends(get_planning_service),
 ):
-    """{days: {day_id: {started_on?, finished_on?}}}"""
+    """{days: {day_id: {started_on?, finished_on?}}, canvases: {canvas_id: {on, set?, of, solved, firstTry}}}"""
     _check_play_access(user_context, student_id)
     try:
-        return {"student_id": student_id, "days": await service.firestore.get_play_days(student_id)}
+        progress = await service.firestore.get_play_progress(student_id)
+        return {"student_id": student_id, "days": progress.get("days") or {}, "canvases": progress.get("canvases") or {}}
     except Exception as e:
         logger.error(f"Error reading play days for student {student_id}: {e}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -245,6 +255,27 @@ async def record_play_day(
         return {"success": True}
     except Exception as e:
         logger.error(f"Error saving play day {day_id} for student {student_id}: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/play-days/{student_id}/canvases/{canvas_id}")
+async def record_play_canvas(
+    student_id: int,
+    body: PlayCanvasResult,
+    canvas_id: str = Path(..., pattern=r"^[a-z0-9-]{1,60}$"),
+    user_context: dict = Depends(get_user_context),
+    service: PlanningService = Depends(get_planning_service),
+):
+    """Record the latest result of one play canvas. The newest play replaces the last."""
+    _check_play_access(user_context, student_id)
+    try:
+        await service.firestore.record_play_canvas(student_id, canvas_id, {
+            "on": body.date.isoformat(), "set": body.set,
+            "of": body.of, "solved": min(body.solved, body.of), "firstTry": min(body.first_try, body.solved, body.of),
+        })
+        return {"success": True}
+    except Exception as e:
+        logger.error(f"Error saving play canvas {canvas_id} for student {student_id}: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 

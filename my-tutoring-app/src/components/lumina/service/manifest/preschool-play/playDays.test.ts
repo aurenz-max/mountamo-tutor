@@ -11,6 +11,7 @@ import { PLAY_CANVASES } from './playCanvases';
 import { PLAY_DAYS, PLAY_PROBLEMS_PER_CANVAS, REST_DAYS, getPlayDay, oneCanvasPlayId, playableCanvases } from './playDays';
 import { buildPlayDayBrief, buildPlayDayManifest } from './play-day-manifest';
 import { BAR, CANVAS_MOTOR, MOTOR_LADDER, type MotorStep } from './playMotor';
+import { CANVAS_NUMBER, NUMBER_LADDER, type NumberStep } from './playSteps';
 import { finishedPlayDays, localDate, mergeLogs, todaysPlayDay } from './playDayProgress';
 
 const THINKING = ['Number', 'Size, shape and pattern', 'Letters', 'Sorting and the world', 'Memory and attention'];
@@ -118,6 +119,32 @@ describe('the hand-skill ladder (playMotor.ts)', () => {
   });
 });
 
+describe('the number ladder (playSteps.ts)', () => {
+  it('names the step of every age 3 and age 4 Number canvas, and every step builds on a step', () => {
+    const number = Object.entries(PLAY_CANVASES).filter(([, c]) => c.strand === 'Number' && c.tier !== 'ready-for-k').map(([id]) => id);
+    expect(Object.keys(CANVAS_NUMBER).sort()).toEqual(number.sort());
+    for (const [s, rung] of Object.entries(NUMBER_LADDER)) {
+      if (rung.after) expect(NUMBER_LADDER[rung.after], s).toBeDefined();
+      if (rung.review) expect(PLAY_CANVASES[rung.review], `${s} reviews ${rung.review}`).toBeDefined();
+    }
+  });
+
+  it('brings in a step only after the step it builds on, and a review canvas before the step that reviews it', () => {
+    const met = new Map<NumberStep, number>(), seen = new Map<string, number>();
+    PLAY_DAYS.forEach((d, i) => d.canvases.forEach(id => {
+      if (!seen.has(id)) seen.set(id, i);
+      const s = CANVAS_NUMBER[id];
+      if (!s || met.has(s)) return;
+      const after = NUMBER_LADDER[s].after;
+      if (after) expect(met.get(after), `${d.title}: ${id} (${s}) needs ${after} on an earlier day`).toBeLessThan(i);
+      met.set(s, i);
+    }));
+    for (const [s, rung] of Object.entries(NUMBER_LADDER)) {
+      if (rung.review && met.has(s as NumberStep)) expect(seen.get(rung.review)!, `${s} reviews ${rung.review}`).toBeLessThanOrEqual(met.get(s as NumberStep)!);
+    }
+  });
+});
+
 describe('play-day manifest', () => {
   it('lays out one canvas per block, with its own skill and no intro or quiz', () => {
     const day = PLAY_DAYS[0];
@@ -136,6 +163,12 @@ describe('play-day manifest', () => {
     expect(m.topic).toBe('Quick Look');
     expect(m.layout!.map(i => i.config!.canvasId)).toEqual(['quick-look']);
     expect(getPlayDay(oneCanvasPlayId('no-such-canvas'))).toBeUndefined();
+  });
+
+  it('asks each canvas for the run the plan gives it', () => {
+    const day = PLAY_DAYS.find(d => d.canvases[1] === 'feed-the-hippo')!;
+    const m = buildPlayDayManifest(day, { sets: { 'feed-the-hippo': 'easy' } });
+    expect(m.layout!.map(i => i.config!.set)).toEqual([undefined, 'easy', undefined]);
   });
 
   it('leaves out a held canvas, but never empties a day', () => {
