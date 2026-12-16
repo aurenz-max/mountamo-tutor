@@ -16,7 +16,7 @@ import { useReportPracticeCredit } from './practiceCredit';
 import { pinAllowsMissFromWords } from '../pinnedModes';
 import type { ExecutableAffordance, RuntimeMount, WorkspaceLever } from './contract';
 import { latestLearnerClip } from '../../../utils/learnerClip';
-import { abstainSpokenHear, HEAR_FLAG, type HearKey, type SpokenHearDecision, type SpokenHearRequest } from './spokenHearContract';
+import { abstainSpokenHear, DECISIONS_HEAR_MODEL, HEAR_FLAG, type HearKey, type SpokenHearDecision, type SpokenHearRequest } from './spokenHearContract';
 
 export interface TeachingItem {
   id: string;
@@ -490,7 +490,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     hearSpokenAnswer(entry, i, request.scope);
   };
   /**
-   * The primary reading of an item with `hear`: the learner's clip, heard blind by gemini-decision-1. A pick
+   * The primary reading of an item with `hear`: the learner's clip, heard blind by `DECISIONS_HEAR_MODEL`. A pick
    * at the gate sets the miss (null when it heard the right answer), over the transcript reading; below the gate, or
    * with no clip, the transcript reading stands. It names misses only; credit is the tutor's verdict.
    */
@@ -508,7 +508,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
         if (spokenMiss.current !== entry) return;
         if (decision.accepted) { entry.heard = decision; entry.miss = decision.miss; }
         runtime?.trace.record({ stage: 'spoken_audio', status: decision.miss ? 'named' : decision.accepted ? 'unnamed' : 'abstained',
-          reason: `gemini-decision-1 heard a ${(clip.ms / 1000).toFixed(1)} s clip blind: ${decision.reason}`,
+          reason: `${decision.model ?? DECISIONS_HEAR_MODEL} heard a ${(clip.ms / 1000).toFixed(1)} s clip blind: ${decision.reason}`,
           input: { ...input, clipMs: clip.ms }, result: decision });
       })
       .finally(() => clearTimeout(timer));

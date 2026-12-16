@@ -3,11 +3,12 @@ import { systemOne } from '@/components/lumina/service/manifest/typesafe/typesaf
 import { itemScoreKind } from '@/components/lumina/service/typesafe/observeItemScore';
 import { observeSpokenAudio, MAX_AUDIO_BASE64 } from '@/components/lumina/service/typesafe/observeSpokenAudio';
 import { hearBlind } from '@/components/lumina/service/typesafe/hearWordBlind';
+import { DECISIONS_HEAR_MODEL } from '@/components/lumina/components/live-activity/runtime/spokenHearContract';
 import { blindLetterCandidates, blindWordCandidates, letterMisses, letterTask } from '@/components/lumina/service/typesafe/blindWordCandidates';
 import { wordReadingMisses } from '@/components/lumina/primitives/visual-primitives/literacy/spokenReadingMisses';
 
 /**
- * Voice Studio "Hear the word" bench: one learner clip judged by gemini-decision-1 three ways, side by side.
+ * Voice Studio "Hear the word" bench: one learner clip judged by `DECISIONS_HEAR_MODEL` three ways, side by side.
  *   told   — the 11-11 bench shape (`item_score`): task + expected answer, "is the learner right?"
  *   miss   — what the app sends today (`spoken_miss_audio`): task + expected answer + the item's known misses
  *   blind  — no task, no answer: which option was said (`hearBlind`); code reads it as correct or a miss
@@ -43,7 +44,7 @@ export async function POST(request: NextRequest) {
     const req = { scope, attemptIndex: 0, task, expectedAnswer, learner: '(no transcript: listen to the attached audio)',
       tutor: 'Okay, thank you for telling me.' };
     const r = await systemOne({ ...(itemScoreKind.state(req) as Record<string, unknown>), learnerAudio: AUDIO_NOTE }, itemScoreKind.questions as any,
-      { model: 'gemini-decision-1', media, signal: request.signal });
+      { model: DECISIONS_HEAR_MODEL, media, signal: request.signal });
     return itemScoreKind.decide(req, r.answers, r.ms, r.model).learnerCorrect;
   }).then(({ v, ms }) => ({ pRight: v, ms }), e => ({ pRight: null, ms: 0, error: String(e?.message ?? e).slice(0, 200) }));
 

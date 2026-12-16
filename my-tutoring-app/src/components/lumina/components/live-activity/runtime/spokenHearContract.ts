@@ -1,6 +1,6 @@
 /**
  * The wire contract of the `spoken_hear` observation: which of a closed set of answers the learner SAID, from their own
- * audio clip (gemini-decision-1). The model is never told the task or the answer; it picks among options code builds
+ * audio clip (`DECISIONS_HEAR_MODEL`). The model is never told the task or the answer; it picks among options code builds
  * from the item's spoken key and known misses (`hearCandidates`), and code reads the pick as correct, one of the item's
  * known misses, or neither. 11-13 bench (qa/typesafe/decisions-bench-2026-11-12-addendum.md): told the answer, the
  * model credited "hat" for "mat"; asked blind, it heard "hat" (0.95). Blind 27/32 right/wrong on words, 14/14 on letters.
@@ -32,6 +32,10 @@ export interface SpokenHearDecision extends SpokenMissDecision {
   /** The three likeliest options. */
   top: { key: string; p: number }[];
 }
+
+/** The Gemini Decisions model that hears the learner's clip (`spoken_hear`, `spoken_miss_audio`). gemini-decision-2 since
+ *  12-16: half the blind false credit of gemini-decision-1 and none on audio item_score (qa/typesafe/decisions-bench-2026-12-16.md). */
+export const DECISIONS_HEAR_MODEL = 'gemini-decision-2';
 
 /** A pick names a miss (or settles the answer as correct) at this probability. The miss steers the lever, never credit. */
 export const HEAR_GATE = 0.5;

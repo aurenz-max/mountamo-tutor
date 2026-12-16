@@ -3,6 +3,7 @@ import React, { useSyncExternalStore } from 'react';
 import type { LiveLessonRuntime } from './runtime/LiveLessonRuntime';
 import { decisionsAudioEnabled, setDecisionsAudioEnabled, subscribeDecisionsAudio } from '../../utils/learnerClip';
 import { useRuntimeSnapshot } from './runtime/LiveRuntimeContext';
+import { DECISIONS_HEAR_MODEL } from './runtime/spokenHearContract';
 
 export default function JevInspector({ runtime }: { runtime: LiveLessonRuntime }) {
   const entries = useSyncExternalStore(runtime.trace.subscribe, runtime.trace.getSnapshot, runtime.trace.getSnapshot);
@@ -16,7 +17,7 @@ export default function JevInspector({ runtime }: { runtime: LiveLessonRuntime }
     <label className="mt-2 flex items-center gap-2 text-xs text-amber-200" data-testid="decisions-audio-toggle">
       <input type="checkbox" checked={audioShadow}
         onChange={e => setDecisionsAudioEnabled(e.target.checked)} />
-      Hear the learner&apos;s audio (gemini-decision-1, blind): names the miss on items that declare what the answer can be. Starts at the next tutor turn.
+      Hear the learner&apos;s audio ({DECISIONS_HEAR_MODEL}, blind): names the miss on items that declare what the answer can be. Starts at the next tutor turn.
     </label>
     <div className="mt-3 text-sm" aria-live="polite">
       <p>Activity: {state.task?.itemId ?? 'not mounted'} · {state.task?.phase ?? state.status}</p>
@@ -38,7 +39,7 @@ export default function JevInspector({ runtime }: { runtime: LiveLessonRuntime }
         const answers = result?.assessment?.answers as Record<string, any> | undefined;
         const assessed = !['waiting', 'observing', 'skipped', 'cancelled'].includes(entry.status);
         return <li key={entry.id} className="rounded border border-slate-700 p-3">
-          <p className="font-semibold">{entry.stage === 'learner_response' ? 'Learner context' : entry.stage === 'learner_intent' ? 'Observe learner turn' : entry.stage === 'demonstration' ? 'Demonstration diagnosis' : entry.stage === 'spoken_miss' ? 'Name the spoken miss (Jev, transcript)' : entry.stage === 'spoken_audio' ? 'Hear the answer blind (gemini-decision-1, audio)' : entry.stage === 'learner_progress' ? 'Next challenge / Try again' : 'Observe tutor reply'}: {entry.status}</p>
+          <p className="font-semibold">{entry.stage === 'learner_response' ? 'Learner context' : entry.stage === 'learner_intent' ? 'Observe learner turn' : entry.stage === 'demonstration' ? 'Demonstration diagnosis' : entry.stage === 'spoken_miss' ? 'Name the spoken miss (Jev, transcript)' : entry.stage === 'spoken_audio' ? `Hear the answer blind (${DECISIONS_HEAR_MODEL}, audio)` : entry.stage === 'learner_progress' ? 'Next challenge / Try again' : 'Observe tutor reply'}: {entry.status}</p>
           <time className="text-slate-500">{new Date(entry.at).toLocaleTimeString()}</time>
           {(input?.scope?.itemId || result?.scope?.itemId) && <p>Item: {input?.scope?.itemId || result?.scope?.itemId}</p>}
           {entry.reason && <p className="mt-1 break-words">{entry.reason}</p>}
