@@ -3,9 +3,9 @@ import { assertBudget, currentSource, recordCall } from '../../spend/spendMeter'
 import type { Question } from './typesafeClient';
 
 /**
- * Gemini Decisions API (`gemini-decision-1`, launched 2026-11-11) behind the System One call shape, so a
+ * Gemini Decisions API (`gemini-decision-1`, launched 2026-11-11; `gemini-decision-2`, 2026-12) behind the System One call shape, so a
  * JEV observation kind can run on either model with the same questions. Prototype: selected per call
- * with `model: 'gemini-decision-1'` or process-wide with LUMINA_SYSTEM_ONE_MODEL.
+ * with `model: 'gemini-decision-2'` or process-wide with LUMINA_SYSTEM_ONE_MODEL.
  *
  * Differences this adapter closes:
  *   - input is Content, not a JSON `state`: the state is sent as one text block of JSON, followed by any
@@ -15,6 +15,9 @@ import type { Question } from './typesafeClient';
  * Docs: https://aistudio.google.com/docs/decisions-api
  */
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/decisions';
+
+/** The model the audio hearing kinds use; defined client-safe so labels can name it. */
+export { DECISIONS_HEAR_MODEL } from '../../../components/live-activity/runtime/spokenHearContract';
 
 export interface MediaBlock { type: 'audio' | 'image' | 'video' | 'document'; mime_type: string; data: string }
 

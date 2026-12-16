@@ -1,5 +1,5 @@
 /**
- * The learner's last spoken turn as a WAV clip, for the `spoken_hear` observation (gemini-decision-1 hears the clip
+ * The learner's last spoken turn as a WAV clip, for the `spoken_hear` observation (`DECISIONS_HEAR_MODEL` hears the clip
  * blind and names the miss; `spokenHearContract.ts`).
  *
  * The Live mic streams 16 kHz frames to the tutor. While this is enabled, the frames between the end of a tutor

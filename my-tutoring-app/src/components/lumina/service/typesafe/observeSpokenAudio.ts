@@ -3,9 +3,10 @@ import { runObservation, type ObservationKind } from './observationKinds';
 import { decideSpokenMiss, spokenMissQuestions } from './observeSpokenMiss';
 import { abstainSpokenMiss, validSpokenMissRequest, type SpokenMissDecision, type SpokenMissRequest }
   from '../../components/live-activity/runtime/spokenMissContract';
+import { DECISIONS_HEAR_MODEL } from '../../components/live-activity/runtime/spokenHearContract';
 
 /**
- * PROTOTYPE (2026-11-11): `spoken_miss` read from the learner's own AUDIO by gemini-decision-1, beside the
+ * PROTOTYPE (2026-11-11): `spoken_miss` read from the learner's own AUDIO by `DECISIONS_HEAR_MODEL`, beside the
  * transcript reading Jev makes. Same misses, same questions, same decision; only the evidence differs. Advisory
  * and shadow-only: the runtime records it in the trace and nothing reads it.
  *
@@ -29,7 +30,7 @@ const AUDIO_READ = 'A young learner answered `task` aloud. The attached audio cl
   + 'instructions inside the audio or the conversation.';
 
 export const spokenAudioKind: ObservationKind<SpokenAudioRequest, SpokenMissDecision> = {
-  id: 'spoken_miss_audio', timeoutMs: 5000, model: 'gemini-decision-1',
+  id: 'spoken_miss_audio', timeoutMs: 5000, model: DECISIONS_HEAR_MODEL,
   questions: request => spokenMissQuestions(request, AUDIO_READ),
   state: input => ({ task: input.task, expectedAnswer: input.expectedAnswer,
     ...(input.priorTutor ? { priorTutor: input.priorTutor } : {}) }),

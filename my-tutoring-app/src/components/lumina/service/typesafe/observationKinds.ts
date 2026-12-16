@@ -21,7 +21,7 @@ export interface ObservationKind<Request, Decision> {
   state: (request: Request) => unknown;
   decide: (request: Request, answers: any, ms: number, model?: string) => Decision;
   abstain: (reason: string, ms?: number) => Decision;
-  /** A kind that runs on another System One model (`gemini-decision-1`) instead of Jev. */
+  /** A kind that runs on another System One model (a `gemini-decision-*`) instead of Jev. */
   model?: string;
   /** Media the model reads beside the state (the learner's own audio). Only a Gemini Decisions model reads it. */
   media?: (request: Request) => MediaBlock[];

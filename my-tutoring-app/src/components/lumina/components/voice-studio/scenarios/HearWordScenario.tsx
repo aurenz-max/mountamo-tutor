@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Hear-the-word scenario — a bench for judging a spoken answer from AUDIO with gemini-decision-1.
+ * Hear-the-word scenario — a bench for judging a spoken answer from AUDIO with `DECISIONS_HEAR_MODEL`.
  *
  * Three modes: read a printed WORD, say a letter's SOUND, say a letter's NAME. Pick the target, pick what you will
  * actually say (the right answer or a wrong one), and speak. Each clip goes to `/api/lumina/audio-judge-bench`, which
@@ -10,7 +10,7 @@
  *   miss  — the app's `spoken_miss_audio` today: task + answer + the item's known misses
  *   blind — "which of these did the child say?" with no answer given (`hearBlind`); code reads the pick
  * The scoreboard counts each against what you said. Rows stay in this browser; Copy JSON exports them.
- * The studio's Judge Model picker does not apply here: every call is gemini-decision-1.
+ * The studio's Judge Model picker does not apply here: every call is `DECISIONS_HEAR_MODEL`.
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -21,6 +21,7 @@ import { blindLetterCandidates, blindWordCandidates } from '../../../service/typ
 import { childSound, LETTER_NAME } from '../../../primitives/visual-primitives/literacy/spokenReadingMisses';
 import { PRESET_WORDS, type StudioScenarioProps } from '../types';
 import CaptureSurface from '../CaptureSurface';
+import { DECISIONS_HEAR_MODEL } from '../../live-activity/runtime/spokenHearContract';
 
 type Kind = 'word' | 'letter_sound' | 'letter_name';
 const KINDS: { id: Kind; label: string }[] = [
@@ -188,7 +189,7 @@ const HearWordScenario: React.FC<StudioScenarioProps> = ({ config }) => {
   return (
     <div className="space-y-4">
       <LuminaPanel className="space-y-3">
-        <p className="text-xs text-amber-300/80">Every call here is gemini-decision-1; the Judge Model picker above does not apply.</p>
+        <p className="text-xs text-amber-300/80">Every call here is {DECISIONS_HEAR_MODEL}; the Judge Model picker above does not apply.</p>
         <div className="flex flex-wrap gap-2">
           {KINDS.map(k => (
             <button key={k.id} className={chip(kind === k.id, 'cyan')}
