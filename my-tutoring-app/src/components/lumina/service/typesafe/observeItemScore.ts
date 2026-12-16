@@ -1,6 +1,7 @@
 import 'server-only';
 import type { NoulQuestion } from '../manifest/typesafe/typesafeClient';
 import { runObservation, type ObservationKind } from './observationKinds';
+import { DECISIONS_TEXT_MODEL } from '../manifest/typesafe/geminiDecisions';
 import { probability, type ItemScope, type ObservationAssessment } from '../../components/live-activity/runtime/observationContract';
 
 /**
@@ -53,7 +54,7 @@ export function decideItemScore(_input: ItemScoreRequest, answers: any, ms: numb
 }
 
 export const itemScoreKind: ObservationKind<ItemScoreRequest, ItemScoreDecision> = {
-  id: 'item_score', timeoutMs: 4000, questions: ITEM_SCORE_QUESTIONS,
+  id: 'item_score', model: DECISIONS_TEXT_MODEL, timeoutMs: 4000, questions: ITEM_SCORE_QUESTIONS,
   state: input => ({ task: input.task, expectedAnswer: input.expectedAnswer, priorTutor: input.priorTutor,
     learner: input.learner, tutor: input.tutor }),
   decide: decideItemScore, abstain: abstainItemScore,
