@@ -1,6 +1,7 @@
 import 'server-only';
 import type { ChoiceAnswer } from '../manifest/typesafe/typesafeClient';
 import { runObservation, type ObservationKind } from './observationKinds';
+import { DECISIONS_TEXT_MODEL } from '../manifest/typesafe/geminiDecisions';
 import { abstain, type DialogueDecision, type DialogueRequest } from '../../components/live-activity/runtime/dialogueContract';
 import { probability } from '../../components/live-activity/runtime/observationContract';
 
@@ -142,7 +143,7 @@ function observedActivity(input: DialogueRequest, spoken: boolean) {
 }
 
 export const assignmentOutcomeKind: ObservationKind<DialogueRequest, DialogueDecision> = {
-  id: 'assignment_outcome', timeoutMs: 3000, questions: DIALOGUE_QUESTIONS,
+  id: 'assignment_outcome', model: DECISIONS_TEXT_MODEL, timeoutMs: 3000, questions: DIALOGUE_QUESTIONS,
   state: input => {
     const spoken = !!input.pendingResponse && input.activity?.facts.response === 'speech';
     return { assignment: input.task, expectedAnswer: input.expectedAnswer, priorTutor: input.priorTutor,
