@@ -21,6 +21,7 @@ export const spokenVoiceQuestions: Record<string, ChoiceQuestion> = {
 };
 
 export const spokenVoiceKind: ObservationKind<SpokenVoiceRequest, SpokenVoiceDecision> = {
+  // Stays on gemini-decision-1: dec-2 read ordinary speech as soft 12/48 (qa/typesafe/decisions-bench-2026-12-16.md).
   id: 'spoken_voice', timeoutMs: 5000, model: 'gemini-decision-1',
   questions: spokenVoiceQuestions,
   state: () => ({ game: 'voice game: the child may use a soft voice or a big loud voice' }),
