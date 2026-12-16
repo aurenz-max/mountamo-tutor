@@ -1,7 +1,7 @@
 import 'server-only';
 import { hearBlind } from './hearWordBlind';
 import { hearCandidates } from './blindWordCandidates';
-import { abstainSpokenHear, HEAR_GATE, missOfHearing, type SpokenHearDecision, type SpokenHearRequest }
+import { abstainSpokenHear, DECISIONS_HEAR_MODEL, HEAR_GATE, missOfHearing, type SpokenHearDecision, type SpokenHearRequest }
   from '../../components/live-activity/runtime/spokenHearContract';
 
 /** `spoken_hear` (`spokenHearContract.ts`): the blind choice over the item's options, read back by code. */
@@ -14,6 +14,6 @@ export async function observeSpokenHear(input: SpokenHearRequest, signal?: Abort
   const accepted = h.p >= HEAR_GATE;
   const miss = accepted ? missOfHearing(h.reading, h.heard, input.misses) : null;
   const said = candidates.find(c => c.key === h.heard)?.says ?? h.heard;
-  return { miss, reading: h.reading, p: h.p, accepted, heard: h.heard, top: h.top, ms: h.ms, model: 'gemini-decision-1',
+  return { miss, reading: h.reading, p: h.p, accepted, heard: h.heard, top: h.top, ms: h.ms, model: DECISIONS_HEAR_MODEL,
     reason: `Heard "${h.heard}" (${h.p.toFixed(2)}): ${said} Read as ${h.reading}${accepted ? '' : `, below the ${HEAR_GATE} gate`}.` };
 }
