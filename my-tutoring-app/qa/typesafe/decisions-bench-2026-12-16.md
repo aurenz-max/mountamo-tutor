@@ -127,3 +127,11 @@ voice-studio Hear-the-word). `spoken_voice` stays on gemini-decision-1. Jev stay
 Re-run with no model argument (`decisions-hear-bench.mjs --models default --runs 1`): 102/116 heard right, 6 false
 credit (4 above the gate), 0 errors, p50 235 ms — the same as the dec-2 arm above; `observeSpokenHear` reports
 `model: gemini-decision-2`.
+
+## Switched: text kinds (2026-12-16, user choice)
+
+item_score, learner_intent and assignment_outcome now run on `gemini-decision-2` (`DECISIONS_TEXT_MODEL` in
+`geminiDecisions.ts`, set as each kind's `model`). It passes more cases than Jev on two kinds and ties on the third, with no
+unsafe readings and fewer run-to-run flips; Jev is about 35 ms faster at p50 and unmetered. Other System One callers
+(spoken_miss on the transcript, verify, fitGate, knowledge-check review, word-build judge, specialist suggestions) were not
+benched and stay on Jev. Without GEMINI_API_KEY these three kinds abstain `not_configured`, as the audio kinds already do.
