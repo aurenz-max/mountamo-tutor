@@ -19,6 +19,7 @@ import type {
   SessionEngagement,
 } from '../types';
 import { submitEvaluationToBackend } from '../api/evaluationApi';
+import { notePlayCanvasResult } from '../../service/manifest/preschool-play/playDayProgress';
 import { captureMisconception } from '../diagnosis/captureMisconception';
 import { captureLearningObservation } from '../diagnosis/captureLearningObservation';
 import { captureAttemptNote } from '../diagnosis/captureAttemptNote';
@@ -249,6 +250,8 @@ export function EvaluationProvider({
   // =============================================================================
 
   const submitEvaluation = useCallback(async (result: PrimitiveEvaluationResult): Promise<void> => {
+    // A preschool play canvas also keeps its latest result, so the next play day can pick its run (`playSets.ts`).
+    notePlayCanvasResult(studentId, result);
     // LOCAL-ONLY MODE: Skip backend and immediately add to submitted results
     if (localOnly) {
       console.log('[EvaluationContext] Local-only mode - adding result directly to submitted');

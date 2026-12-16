@@ -57,6 +57,8 @@ export interface AgentCanvasData {
    * Absent: on for a preschool grade band, off otherwise.
    */
   autoCheck?: boolean;
+  /** Which run of a long canvas this lesson shows (`pickSet`): a play day asks for it by how the child did last time. */
+  set?: 'easy' | 'normal' | 'stretch';
   /** A pilot canvas (passed the check, not promoted): the finished lesson asks the pilot student for a vote. */
   pilot?: { studentId: string | null };
 
@@ -202,6 +204,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
       type: 'agent-canvas', challengeType, totalChallenges: total, correctCount: result.solvedCount, attemptsCount: result.attemptsCount,
       firstTryCount: result.firstTryCount, hintsViewed: 0, overallAccuracy: result.accuracy,
       averageAttemptsPerChallenge: total ? Math.round((result.attemptsCount / total) * 10) / 10 : 0,
+      ...(data.set ? { set: data.set } : {}),
       // Each problem's own difficulty, for per-problem analysis; the set's score is never stamped on its parts.
       ...(challenges.some(c => c.difficulty) ? { problemDifficulty: challenges.map(c => ({ challengeId: c.id, ...(c.difficulty ? { band: c.difficulty.band, score: c.difficulty.score } : {}), ...(c.teach ? { explain: true } : {}) })) } : {}),
     };
