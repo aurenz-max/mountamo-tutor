@@ -1,0 +1,547 @@
+{
+ "id": "how-many-bugs",
+ "title": "How Many Bugs?",
+ "request": {
+  "topic": "Number: the last number counted tells how many",
+  "grade": "preschool (age 3)",
+  "objective": "Count up to three things, then show how many there are: the last number said."
+ },
+ "from": "written by Claude Code (no model call) for the number ladder, USER 2026-12-16",
+ "program": "program.tsx",
+ "polish": [
+  "Age-3 bar: taps only, nothing to read, at most three things to count, targets of 100 px, an ask of nine words or fewer.",
+  "The same counting world as Count the Chicks, so the only new thing is the question after the count: how many?",
+  "Three hands come up only once every bug is counted (a control shows only when it can act), so the child counts first, then answers.",
+  "The said answer is the number: the tutor can take \"three\" out loud as well as a tapped hand. The misrules are counting one twice and naming the last one touched instead of how many.",
+  "Support comes off in steps: the last bug counted keeps a glow (the last number tells), then counted bugs keep a star, then nothing marks them and they scatter or sit round a pond.",
+  "A wrong hand sends wrong-try, so trying every hand is recorded as a first miss."
+ ],
+ "problems": [
+  {
+   "params": {
+    "n": 2,
+    "who": "bug",
+    "mark": "hop",
+    "lay": "row",
+    "tell": true,
+    "glow": true
+   },
+   "ask": "Count the bugs. How many are there?",
+   "goal": "The bugs are counted and the hand shows 2.",
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#hand-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#hand-3"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "n": 3,
+    "who": "bug",
+    "mark": "hop",
+    "lay": "row",
+    "tell": true,
+    "glow": true
+   },
+   "ask": "Count the bugs, then show how many.",
+   "goal": "The bugs are counted and the hand shows 3.",
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#hand-3"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#hand-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "n": 2,
+    "who": "chick",
+    "mark": "star",
+    "lay": "row",
+    "tell": true,
+    "glow": true
+   },
+   "ask": "How many chicks? Count them first.",
+   "goal": "The chicks are counted and the hand shows 2.",
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#hand-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#hand-3"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "n": 3,
+    "who": "chick",
+    "mark": "star",
+    "lay": "row",
+    "tell": true
+   },
+   "ask": "Count the chicks. Show me how many.",
+   "goal": "The chicks are counted and the hand shows 3.",
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#hand-3"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#hand-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "n": 3,
+    "who": "duck",
+    "mark": "star",
+    "lay": "scatter",
+    "tell": true
+   },
+   "ask": "How many ducks are on the grass?",
+   "goal": "The ducks are counted and the hand shows 3.",
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#hand-3"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#hand-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "n": 2,
+    "who": "bug",
+    "mark": "none",
+    "lay": "scatter",
+    "tell": true
+   },
+   "ask": "Count the ladybugs. How many?",
+   "goal": "The bugs are counted and the hand shows 2.",
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#hand-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#hand-3"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "n": 3,
+    "who": "bug",
+    "mark": "none",
+    "lay": "scatter",
+    "tell": true
+   },
+   "ask": "How many bugs? Count, then show me.",
+   "goal": "The bugs are counted and the hand shows 3.",
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#hand-3"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#hand-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "n": 3,
+    "who": "duck",
+    "mark": "none",
+    "lay": "ring",
+    "tell": true
+   },
+   "ask": "How many ducks are round the pond?",
+   "goal": "The ducks are counted and the hand shows 3.",
+   "demand": {
+    "support": "none",
+    "case": "reversed"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#hand-3"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#hand-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "count"
+  ],
+  "mechanism": "the last number counted is how many",
+  "summary": "Count up to three bugs, then show on a hand how many there are: the last number said tells how many. The step before giving a number of things, for a three-year-old."
+ }
+}

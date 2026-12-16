@@ -56,6 +56,26 @@ export function pickProblems<P extends { difficulty?: CanvasDifficulty }>(proble
   return problems.slice(best, best + max);
 }
 
+/**
+ * A canvas's runs for a child who found the last one hard, about right, or easy (USER 2026-12-16, the number ladder):
+ * easy, normal and stretch. They are positions, not difficulty targets: a short preschool problem cannot reach the
+ * 'hard' band's mean, so the runs are the first, the middle and the last `max` problems of a spec written easiest
+ * first (`canvas-check` holds a spec with more than 6 problems to that order).
+ */
+export const CANVAS_SETS = ['easy', 'normal', 'stretch'] as const;
+export type CanvasSet = typeof CANVAS_SETS[number];
+export const isCanvasSet = (v: unknown): v is CanvasSet => CANVAS_SETS.includes(v as CanvasSet);
+
+export function pickSet<P extends { difficulty?: CanvasDifficulty }>(problems: readonly P[], max: number, set: CanvasSet): P[] {
+  if (problems.length <= max || problems.some(p => !p.difficulty)) return problems.slice(0, max);
+  const last = problems.length - max;
+  const start = set === 'easy' ? 0 : set === 'stretch' ? last : Math.round(last / 2);
+  return problems.slice(start, start + max);
+}
+
+/** A workspace runs at most this many challenges (`validateAgentCanvasData`). */
+export const MAX_CHALLENGES = 6;
+
 /** The wrong attempt a run saved before `miss` shipped keeps in its play log: the last clean one of the last version. */
 export function wrongPlay<P extends { version: number; steps: readonly unknown[]; afterGoal: boolean | null; errors?: readonly string[]; stepErrors?: readonly string[] }>(plays: readonly P[]): P | undefined {
   const lastVersion = Math.max(0, ...plays.map(p => p.version));
@@ -68,10 +88,14 @@ export function wrongPlay<P extends { version: number; steps: readonly unknown[]
  * wrong attempt in the play log: the last clean one of the last version.
  */
 export function canvasLesson(c: Omit<CanvasData, 'miss' | 'proofScene' | 'missScene'> & Partial<Pick<CanvasData, 'miss' | 'proofScene' | 'missScene'>> & { problems?: CanvasProblem[] },
-  opts: { grade?: string; rebuild?: boolean } = {}): AgentCanvasData {
+  opts: { grade?: string; rebuild?: boolean; set?: CanvasSet } = {}): AgentCanvasData {
   const debug = (c.agentDebug ?? {}) as Record<string, unknown> & { playLog?: PlayRecord[] };
   const plays = debug.playLog ?? [];
   if (c.problems?.length) {
+    // A spec with easy, normal and stretch runs holds up to 8 problems; a saved run opened whole shows one run of them.
+    const all = c.problems;
+    if (all.length > MAX_CHALLENGES) c = { ...c, problems: pickSet(all, MAX_CHALLENGES, opts.set ?? 'normal') };
+    const shown = c.problems ?? all;
     // One program, several problems: each is the same source with its own params, played both ways by `canvas-check`.
     const compiled = compileDisplay(c.source, { maxSource: MAX_SPEC_SOURCE });
     if (!compiled.ok) throw new Error(`the saved canvas no longer compiles: ${compiled.errors.join('; ')}`);
@@ -79,7 +103,7 @@ export function canvasLesson(c: Omit<CanvasData, 'miss' | 'proofScene' | 'missSc
       title: c.title, description: '', ...(opts.grade ? { gradeBand: opts.grade } : {}), challengeType: 'canvas',
       // One page for the lesson (a page is 170-430 KB); each challenge carries only its params.
       page: displayDocument(compiled.js, { ...SHARED_PARAMS }),
-      challenges: c.problems.map((p, i) => {
+      challenges: shown.map((p, i) => {
         const id = `canvas-${i + 1}`, ask = p.ask ?? c.ask, goal = p.goal ?? c.goal;
         // The kit's slots (help_1, help_2, simpler_1): each lever's item is this problem with the lever's params.
         const levers = slotLevers<CanvasLever, Challenge>((p.levers ?? []).map(l => ({ kind: l.kind, when: l.when, says: l.says, item: l })),

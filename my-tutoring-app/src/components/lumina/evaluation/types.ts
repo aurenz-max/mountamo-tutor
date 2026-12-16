@@ -3725,6 +3725,8 @@ export interface AgentCanvasMetrics extends BasePrimitiveMetrics {
   /** Each problem's own difficulty as code computed it from the problem's structure (`canvasPractice.ts`), joined to
    *  `challengeResults` by id. Absent on a canvas whose spec states no demand. */
   problemDifficulty?: Array<{ challengeId: string; band?: 'easy' | 'medium' | 'hard'; score?: number; explain?: true }>;
+  /** The run of a long canvas the child played (easy, normal or stretch), when a play day asked for one. */
+  set?: 'easy' | 'normal' | 'stretch';
 }
 
 /** Practice studio: one mode; each item's surface is the agent's choice (recorded in `surfaces`). */
