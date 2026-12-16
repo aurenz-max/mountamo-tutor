@@ -11,7 +11,7 @@ import { Type, type Schema } from '@google/genai';
 import { ai } from '../../geminiClient';
 import type { GenerationContext } from '../../generation/generationContext';
 import type { AgentCanvasData } from '../../../primitives/visual-primitives/core/agent-canvas/AgentCanvas';
-import { canvasLesson, pickProblems, type CanvasProblem } from './canvasLesson';
+import { canvasLesson, isCanvasSet, pickProblems, pickSet, type CanvasProblem, type CanvasSet } from './canvasLesson';
 import type { CanvasBand } from '../../agent-kit/canvas/canvasPractice';
 import { CANVAS_LIBRARY, type CanvasLibraryEntry } from './library';
 import { canvasLine, findCanvas, gradesFor, isPreschoolCanvas } from './canvasCandidates';
@@ -60,17 +60,19 @@ ${library.map(canvasLine).join('\n')}`;
 }
 
 /** A library (or pilot) canvas as a lesson: its program, and its problems in order. */
-export async function libraryLesson(entry: CanvasLibraryEntry, grade?: string, opts: { pilot?: boolean; studentId?: string; difficulty?: CanvasBand; maxProblems?: number } = {}): Promise<AgentCanvasData> {
+export async function libraryLesson(entry: CanvasLibraryEntry, grade?: string, opts: { pilot?: boolean; studentId?: string; difficulty?: CanvasBand; set?: CanvasSet; maxProblems?: number } = {}): Promise<AgentCanvasData> {
   const c = await entry.load() as LibraryCanvas;
   // An explain item is said, not built: it follows the built problems and does not take one of their places.
   const most = opts.maxProblems ?? MAX_PROBLEMS;
-  const built = pickProblems(c.problems.filter(p => !p.teach), most, opts.difficulty);
+  const plain = c.problems.filter(p => !p.teach);
+  // A play day asks for a canvas's easy, normal or stretch run by how the child did last time (`playSets.ts`).
+  const built = opts.set ? pickSet(plain, most, opts.set) : pickProblems(plain, most, opts.difficulty);
   const problems = [...built, ...c.problems.filter(p => p.teach).slice(0, (opts.maxProblems ?? MAX_ITEMS) - built.length)];
   const lesson = canvasLesson({ title: c.title, ask: problems[0].ask ?? '', goal: problems[0].goal ?? '', html: '', source: c.source, params: problems[0].params,
     proof: problems[0].proof, scene: null, problems, agentDebug: { library: c.id, ...(opts.pilot ? { pilot: true } : {}) } as never }, { grade });
   // A preschool canvas checks itself when the child meets its goal: no Check to find and press (USER 2026-12-13).
   const autoCheck = isPreschoolCanvas(entry) || isPreschoolBand(grade);
-  return { ...lesson, canvasId: c.id, ...(autoCheck ? { autoCheck: true } : {}), ...(opts.pilot ? { pilot: { studentId: opts.studentId ?? null } } : {}) };
+  return { ...lesson, canvasId: c.id, ...(autoCheck ? { autoCheck: true } : {}), ...(opts.set && built.length < plain.length ? { set: opts.set } : {}), ...(opts.pilot ? { pilot: { studentId: opts.studentId ?? null } } : {}) };
 }
 
 export async function generateAgentCanvas(gctx: GenerationContext): Promise<AgentCanvasData> {
@@ -82,7 +84,8 @@ export async function generateAgentCanvas(gctx: GenerationContext): Promise<Agen
   const difficulty = asked === 'easy' || asked === 'medium' || asked === 'hard' ? asked : undefined;
   const placed = typeof gctx.raw.canvasId === 'string' ? findCanvas(gctx.raw.canvasId) : null;
   // The child sees this grade as a badge: without a curriculum grade, only the band's name, not its writing advice.
-  if (placed) return libraryLesson(placed.entry, gradeWords(gctx.grade ?? gctx.gradeContext?.split(' - ')[0]), { pilot: placed.pilot, ...(difficulty ? { difficulty } : {}), ...(typeof gctx.raw.maxProblems === 'number' ? { maxProblems: gctx.raw.maxProblems } : {}), ...(typeof gctx.raw.pilotStudentId === 'string' ? { studentId: gctx.raw.pilotStudentId } : {}) });
+  const set = isCanvasSet(gctx.raw.set) ? gctx.raw.set : undefined;
+  if (placed) return libraryLesson(placed.entry, gradeWords(gctx.grade ?? gctx.gradeContext?.split(' - ')[0]), { pilot: placed.pilot, ...(difficulty ? { difficulty } : {}), ...(set ? { set } : {}), ...(typeof gctx.raw.maxProblems === 'number' ? { maxProblems: gctx.raw.maxProblems } : {}), ...(typeof gctx.raw.pilotStudentId === 'string' ? { studentId: gctx.raw.pilotStudentId } : {}) });
   const entry = await pickCanvas({ topic: gctx.topic, grade, objective });
   if (entry) return libraryLesson(entry, grade, difficulty ? { difficulty } : {});
   if (process.env.LUMINA_CANVAS_LIVE === '1') {

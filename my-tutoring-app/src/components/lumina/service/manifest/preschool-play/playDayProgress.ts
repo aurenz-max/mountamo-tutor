@@ -5,6 +5,9 @@
  */
 import { authApi } from '@/lib/authApiClient';
 import { PLAY_DAYS, type PlayDay } from './playDays';
+import { PLAY_CANVASES } from './playCanvases';
+import type { PlayCanvasResult, PlayResults } from './playSets';
+import type { AgentCanvasMetrics, PrimitiveEvaluationResult } from '../../../evaluation/types';
 
 export interface PlayDayRecord { started_on?: string; finished_on?: string }
 /** Keyed by play day id. Dates are the child's local calendar days, YYYY-MM-DD. */
@@ -53,12 +56,52 @@ export function mergeLogs(a: PlayLog, b: PlayLog): PlayLog {
 }
 
 export async function loadPlayLog(studentId: string): Promise<PlayLog> {
-  const local = readLocal(studentId);
+  return (await loadPlayProgress(studentId)).days;
+}
+
+const resultsKey = (studentId: string) => `lumina-play-canvases:${studentId}`;
+
+function readLocalResults(studentId: string): PlayResults {
   try {
-    const { days } = await authApi.get<{ days: PlayLog }>(endpoint(studentId));
-    return mergeLogs(local, days ?? {});
+    const r = JSON.parse(window.localStorage.getItem(resultsKey(studentId)) ?? '{}');
+    return r && typeof r === 'object' && !Array.isArray(r) ? r : {};
   } catch {
-    return local;
+    return {};
+  }
+}
+
+/** Each canvas keeps its latest result: the profile's or this browser's, whichever was played later. */
+export function mergeResults(a: PlayResults, b: PlayResults): PlayResults {
+  const out: PlayResults = { ...a };
+  for (const [id, r] of Object.entries(b)) if (!out[id] || r.on > out[id].on) out[id] = r;
+  return out;
+}
+
+/** The days a child has had and the latest result of each play canvas. */
+export async function loadPlayProgress(studentId: string): Promise<{ days: PlayLog; canvases: PlayResults }> {
+  const local = readLocal(studentId), localResults = readLocalResults(studentId);
+  try {
+    const { days, canvases } = await authApi.get<{ days: PlayLog; canvases?: PlayResults }>(endpoint(studentId));
+    return { days: mergeLogs(local, days ?? {}), canvases: mergeResults(localResults, canvases ?? {}) };
+  } catch {
+    return { days: local, canvases: localResults };
+  }
+}
+
+/**
+ * Save how a play canvas went, wherever it was played: the next play day picks its run from it (`playSets.ts`).
+ * A canvas that is not a play canvas is not saved.
+ */
+export async function recordPlayCanvas(studentId: string, canvasId: string, result: Omit<PlayCanvasResult, 'on'>): Promise<void> {
+  if (!PLAY_CANVASES[canvasId]) return;
+  const entry: PlayCanvasResult = { ...result, on: localDate() };
+  try {
+    window.localStorage.setItem(resultsKey(studentId), JSON.stringify({ ...readLocalResults(studentId), [canvasId]: entry }));
+  } catch { /* storage blocked */ }
+  try {
+    await authApi.post(`${endpoint(studentId)}/canvases/${canvasId}`, { date: entry.on, set: entry.set ?? null, of: entry.of, solved: entry.solved, first_try: entry.firstTry });
+  } catch (e) {
+    console.warn('[play] canvas result not saved to the profile; this browser has it', e);
   }
 }
 
@@ -75,4 +118,12 @@ export async function recordPlayDay(studentId: string, dayId: string, event: 'st
   } catch (e) {
     console.warn('[play] day not saved to the profile; this browser has it', e);
   }
+}
+
+/** A finished play canvas, from the evaluation it submitted (`EvaluationContext`): saved for tomorrow's runs. */
+export function notePlayCanvasResult(studentId: string | undefined, r: Pick<PrimitiveEvaluationResult, 'primitiveType' | 'activityId' | 'metrics'>): void {
+  if (!studentId || r.primitiveType !== 'agent-canvas' || !r.activityId || !PLAY_CANVASES[r.activityId]) return;
+  const m = r.metrics as AgentCanvasMetrics;
+  if (!m.totalChallenges) return;
+  void recordPlayCanvas(studentId, r.activityId, { ...(m.set ? { set: m.set } : {}), of: m.totalChallenges, solved: m.correctCount, firstTry: m.firstTryCount });
 }

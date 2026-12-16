@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { join } from 'node:path';
 import { authorCanvas } from '@/components/lumina/service/agent-kit/canvas/canvasAuthor';
 import { withKitTrace } from '@/components/lumina/service/agent-kit/trace';
-import { canvasLesson, wrongPlay } from '@/components/lumina/service/core/agent-canvas/canvasLesson';
+import { canvasLesson, isCanvasSet, wrongPlay, type CanvasSet } from '@/components/lumina/service/core/agent-canvas/canvasLesson';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -99,7 +99,7 @@ export async function GET(request: NextRequest) {
     if (!NAME.test(name) || !existsSync(file)) return NextResponse.json({ error: 'no such saved canvas' }, { status: 404 });
     // The lesson is rebuilt from the saved source, so an older run plays in the current page shell.
     const saved = JSON.parse(readFileSync(file, 'utf8'));
-    try { return NextResponse.json({ ...saved, lesson: canvasLesson(saved, { grade: saved.request?.grade, rebuild: true }) }); }
+    try { return NextResponse.json({ ...saved, lesson: canvasLesson(saved, { grade: saved.request?.grade, rebuild: true, ...(isCanvasSet(query.get('set')) ? { set: query.get('set') as CanvasSet } : {}) }) }); }
     catch (e) { return NextResponse.json({ ...saved, lessonError: e instanceof Error ? e.message : String(e) }); }
   }
 

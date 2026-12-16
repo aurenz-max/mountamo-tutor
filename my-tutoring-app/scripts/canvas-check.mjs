@@ -254,7 +254,11 @@ try {
       if (scenes.some(sc => sc === 'null' || sc === '{}')) blocking.push('targets: a problem with a missId has no scene after its wrong attempt, so code cannot recognise that attempt');
     }
   }
-  if (problems.length > 6) blocking.push(`spec: ${problems.length} problems; a canvas lesson holds at most 6 (validateAgentCanvasData)`);
+  // A lesson runs at most 6 challenges (validateAgentCanvasData). A canvas with easy, normal and stretch runs (USER
+  // 2026-12-16, the number ladder) may hold up to 8 when every problem carries a computed difficulty, easiest first:
+  // a lesson then shows one run of them (`pickSet`, `pickProblems` in canvasLesson.ts), never all.
+  const scored = problems.every(p => p.difficulty && !p.teach) && problems.every((p, i) => !i || p.difficulty.score >= problems[i - 1].difficulty.score);
+  if (problems.length > 8 || (problems.length > 6 && !scored)) blocking.push(`spec: ${problems.length} problems; a canvas lesson holds at most 6 (validateAgentCanvasData), or 8 when every problem states a demand and they run easiest first`);
   // A spec that states practice (Bloom's Apply) also meets the part of the Apply bar code can check.
   blocking.push(...practiceIssues(spec.practice, problems).map(s => `practice: ${s}`));
   const practice = readPractice(spec.practice);

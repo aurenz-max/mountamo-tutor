@@ -4,6 +4,7 @@
  */
 import type { ExhibitManifest, IntroBriefingData } from '../../../types';
 import { enrichManifestWithLayout } from '../flattenManifest';
+import type { CanvasSet } from '../../core/agent-canvas/canvasLesson';
 import { PLAY_CANVASES } from './playCanvases';
 import { PLAY_PROBLEMS_PER_CANVAS, playableCanvases, type PlayDay } from './playDays';
 
@@ -14,7 +15,7 @@ const playObjectives = (day: PlayDay, held?: readonly string[]) =>
 
 export const buildPlayDayManifest = (
   day: PlayDay,
-  opts: { studentId?: string | null; held?: readonly string[] } = {},
+  opts: { studentId?: string | null; held?: readonly string[]; sets?: Readonly<Record<string, CanvasSet>> } = {},
 ): ExhibitManifest => {
   const objectives = playObjectives(day, opts.held);
   return enrichManifestWithLayout({
@@ -33,6 +34,8 @@ export const buildPlayDayManifest = (
         config: {
           canvasId: o.canvasId,
           maxProblems: PLAY_PROBLEMS_PER_CANVAS,
+          // The run this child plays today (`playSets.ts`): only a canvas written with runs has more than one.
+          ...(opts.sets?.[o.canvasId] ? { set: opts.sets[o.canvasId] } : {}),
           // The canvas's own skill is the evidence; the day is a theme, not an objective (`usePrimitiveEvaluation`).
           ownSkill: { title: o.title, skill: o.skill, subject: o.subject },
           // Whose vote it is when the canvas is still in the pilot (`libraryLesson` reads it only then).
