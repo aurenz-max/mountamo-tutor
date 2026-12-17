@@ -1,7 +1,8 @@
 function Display({ params, lumina }) {
   // What is it for (preschool, age 4): what a thing is used for. One thing lies on the table. Three pictures show three
   // places where something is needed. The child drags the thing to the place where it helps. It stays wherever it is put,
-  // the same way in every picture, and can be moved again.
+  // the same way in every picture, and can be moved again. It stands in the kit's Art.Scene (a room); each drop lands
+  // with the same dust burst and squash, wherever it goes.
   // params.thing: 'umbrella' | 'broom' | 'torch' | 'coat' | 'brush'. params.places: three of 'rain' | 'crumbs' | 'dark' | 'snow' | 'teeth'.
   const W = 680, H = 450;
   const HELPS = { umbrella: 'rain', broom: 'crumbs', torch: 'dark', coat: 'snow', brush: 'teeth' };
@@ -12,6 +13,7 @@ function Display({ params, lumina }) {
   const X = i => 121 + i * 219, HOME = { x: 340, y: 368 };
   const [at, setAt] = useState(-1);
   const [drag, setDrag] = useState(null);
+  const [drops, setDrops] = useState(0);
   const svgRef = useRef(null);
 
   useEffect(() => {
@@ -27,6 +29,7 @@ function Display({ params, lumina }) {
     const p = point(e);
     setDrag(null);
     if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return;
+    setDrops(k => k + 1);
     setAt(p.y > 292 ? -1 : [0, 1, 2].reduce((a, k) => (Math.abs(p.x - X(k)) < Math.abs(p.x - X(a)) ? k : a), 0));
   };
 
@@ -49,21 +52,21 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="wfWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#d6a46c" /><stop offset="1" stopColor="#9a6534" /></linearGradient>
           <clipPath id="wfCard"><rect x="-100" width="200" height="250" rx="12" /></clipPath>
         </defs>
+        <Art.Scene w={W} h={H} place="room" ground={318} window={false} wall="#a7d8d0">
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="#a7d8d0" />
-          {Array.from({ length: 14 }, (_, i) => <path key={i} d={`M ${i * 52 + 10} 0 V 320`} stroke="#fff" strokeOpacity="0.3" strokeWidth="12" />)}
-          <path d={`M 0 318 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="url(#wfWood)" /><rect y="312" width={W} height="11" fill="#e8c08e" />
-          <ellipse cx="340" cy="404" rx="130" ry="30" fill="#f8fafc" /><ellipse cx="340" cy="404" rx="114" ry="23" fill="none" stroke="#94a3b8" strokeWidth="3" strokeDasharray="11 8" />
+          <Art.Shadow x={340} y={412} w={270} />
+          <ellipse cx="340" cy="404" rx="130" ry="30" fill="#f8fafc" /><ellipse cx="340" cy="404" rx="130" ry="30" fill={Art.fill.sheen} /><ellipse cx="340" cy="404" rx="114" ry="23" fill="none" stroke="#94a3b8" strokeWidth="3" strokeDasharray="11 8" />
         </g>
         {places.map((q, i) => <g key={q} id={'place-' + q} style={{ pointerEvents: 'none' }} transform={`translate(${X(i)} 26)`}>
-          <rect x="-104" y="0" width="212" height="260" rx="16" fill="#000" opacity="0.25" /><rect x="-106" y="-6" width="212" height="262" rx="16" fill="#fffdf5" stroke="#92400e" strokeWidth="4" /><g clipPath="url(#wfCard)">{place(q)}</g>
+          <rect x="-104" y="0" width="212" height="260" rx="16" fill="#000" opacity="0.25" /><rect x="-106" y="-6" width="212" height="262" rx="16" fill={Art.fill.woodLight} stroke="#92400e" strokeWidth="4" /><rect x="-102" y="-2" width="204" height="254" rx="14" fill="#fffdf5" /><g clipPath="url(#wfCard)">{place(q)}</g>
         </g>)}
         <g id="thing" onPointerDown={grab} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) scale(${drag ? 1.08 : at >= 0 ? 0.86 : 1})`, transition: drag ? 'none' : 'transform .35s ease-out' }}>
-          <circle r="58" fill="transparent" /><text textAnchor="middle" dominantBaseline="central" fontSize="104" style={{ pointerEvents: 'none' }}>{PIC[thing]}</text>
+          <circle r="58" fill="transparent" /><Art.Bounce play={drops} kind="squash"><text textAnchor="middle" dominantBaseline="central" fontSize="104" style={{ pointerEvents: 'none' }}>{PIC[thing]}</text></Art.Bounce>
         </g>
+        <Art.Burst x={p.x} y={p.y + 40} kind="dust" play={drops} />
+        </Art.Scene>
       </svg>
     </Panel>
   );

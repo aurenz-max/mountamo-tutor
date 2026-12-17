@@ -5,6 +5,8 @@ function Display({ params, lumina }) {
   // and a tap on the bowl tips it out. The world reacts the same to every pot: Check judges the colour shown.
   // params.mode: 'picture' | 'bowl'. params.thing: 'balloon' | 'banana' | 'frog' (picture mode).
   // params.pots: colour names in table order. params.target: the colour the picture or bowl must show.
+  // Stands in the kit's Art.Scene (a room, no window, no loose decorations to confuse a colour); a tapped pot hops and
+  // splashes its own paint (Art.Bounce, Art.Burst), the same for every pot.
   // params.said: true when the ask has a colour the child can say (the target is then the said answer).
   const mode = params.mode === 'bowl' ? 'bowl' : 'picture';
   const thing = ['balloon', 'banana', 'frog'].includes(params.thing) ? params.thing : 'balloon';
@@ -89,7 +91,7 @@ function Display({ params, lumina }) {
 
   const bowl = () => <g id="bowl" onClick={tipBowl} style={{ cursor: 'pointer' }}>
     <rect x="200" y="130" width="280" height="150" fill="transparent" />
-    <ellipse cx="340" cy="282" rx="130" ry="14" fill="#000" opacity="0.3" />
+    <Art.Shadow x={340} y={284} w={270} h={14} opacity={0.4} />
     <g key={tip} className={tip ? 'ppTip' : ''}>
       <path d="M 214 190 Q 222 276 340 280 Q 458 276 466 190 Z" fill="#f8fafc" stroke="#64748b" strokeWidth="3" />
       <path d="M 214 190 Q 222 276 340 280 Q 458 276 466 190 Z" fill="url(#ppShade)" />
@@ -105,7 +107,8 @@ function Display({ params, lumina }) {
     const p = potAt(i), col = PAINT[c] || '#94a3b8';
     return <g key={i} id={'pot-' + c} onClick={() => tapPot(i)} style={{ cursor: 'pointer' }}>
       <rect x={p.x - 50} y={p.y - 52} width="100" height="104" fill="transparent" />
-      <ellipse cx={p.x + 4} cy={p.y + 44} rx="48" ry="8" fill="#000" opacity="0.3" />
+      <Art.Shadow x={p.x + 4} y={p.y + 44} w={104} h={9} opacity={0.4} />
+      <Art.Bounce play={splash && splash.i === i ? splash.k : 0} kind="hop"><g>
       <path d={`M ${p.x - 42} ${p.y - 30} V ${p.y + 34} A 42 10 0 0 0 ${p.x + 42} ${p.y + 34} V ${p.y - 30} Z`} fill="#cbd5e1" />
       <path d={`M ${p.x - 42} ${p.y - 6} H ${p.x + 42} V ${p.y + 22} H ${p.x - 42} Z`} fill={col} />
       <path d={`M ${p.x - 42} ${p.y - 30} V ${p.y + 34} A 42 10 0 0 0 ${p.x + 42} ${p.y + 34} V ${p.y - 30} Z`} fill="url(#ppSide)" />
@@ -113,6 +116,7 @@ function Display({ params, lumina }) {
       <ellipse cx={p.x} cy={p.y - 29} rx="35" ry="8" fill={col} />
       <path d={`M ${p.x + 18} ${p.y - 24} q 4 12 0 20 q -4 6 -6 -2 q -2 -10 0 -16 Z`} fill={col} />
       <ellipse cx={p.x - 12} cy={p.y - 31} rx="10" ry="2.5" fill="#fff" opacity="0.5" />
+      </g></Art.Bounce>
     </g>;
   };
 
@@ -133,17 +137,15 @@ function Display({ params, lumina }) {
           <linearGradient id="ppShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.35" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.3" /></linearGradient>
           <linearGradient id="ppSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" stopOpacity="0.3" /><stop offset="0.3" stopColor="#fff" stopOpacity="0.3" /><stop offset="0.6" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.35" /></linearGradient>
           <radialGradient id="ppBall" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#fff" stopOpacity="0.35" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.3" /></radialGradient>
-          <linearGradient id="ppWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fde9c8" /><stop offset="1" stopColor="#f9d9a6" /></linearGradient>
-          <linearGradient id="ppTable" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#d6a46c" /><stop offset="1" stopColor="#9a6534" /></linearGradient>
           <style>{`.ppFly{animation:ppFly .45s cubic-bezier(.3,.1,.5,1) forwards}@keyframes ppFly{0%{transform:translate(0,0) scale(.6)}50%{transform:translate(calc(var(--dx)*.5),calc(var(--dy)*.5 - 70px)) scale(1.1)}90%{transform:translate(var(--dx),var(--dy)) scale(1.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(2.2);opacity:0}}
 .ppTip{animation:ppTip .7s ease-in-out;transform-box:fill-box;transform-origin:50% 100%}@keyframes ppTip{40%{transform:rotate(-28deg) translateY(-10px)}100%{transform:rotate(0)}}`}</style>
         </defs>
+        <Art.Scene w={W} h={H} place="room" ground={TABLE} wall="#fde9c8" window={false} life={false}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" />
-          <rect width={W} height={H} rx="14" fill="url(#ppWall)" />
           {Array.from({ length: 10 }, (_, i) => <rect key={i} x={i * 70 + 20} width="34" height={TABLE} fill="#f5c98a" opacity="0.28" />)}
           {/* the table */}
-          <path d={`M 0 ${TABLE} H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="url(#ppTable)" />
+          <rect y={TABLE} width={W} height={H - TABLE} fill={Art.fill.wood} />
+          <rect y={TABLE} width={W} height={H - TABLE} fill="#fff" opacity="0.12" />
           <rect y={TABLE - 6} width={W} height="10" fill="#e0b47e" />
           {Array.from({ length: 4 }, (_, i) => <path key={i} d={`M 0 ${TABLE + 30 + i * 34} Q 340 ${TABLE + 22 + i * 34} ${W} ${TABLE + 34 + i * 34}`} fill="none" stroke="#7c4a1e" strokeOpacity="0.25" strokeWidth="2" />)}
           {mode === 'picture' && <g>
@@ -158,6 +160,8 @@ function Display({ params, lumina }) {
         {mode === 'bowl' && bowl()}
         {pots.map(pot)}
         {blob()}
+        {pots.map((c, i) => <Art.Burst key={'s' + i} x={potAt(i).x} y={potAt(i).y - 40} kind="splash" color={PAINT[c] || '#94a3b8'} play={splash && splash.i === i ? splash.k : 0} />)}
+        </Art.Scene>
       </svg>
     </Panel>
   );

@@ -3,6 +3,7 @@ function Display({ params, lumina }) {
   // over and drops one lump in the truck. A tap on the truck tips it out. A card shows how many.
   // params.want: scoops on the card (1-3). params.card: 'lumps' or 'dots' (what the card draws).
   // params.place: 'row' or 'scatter' (how the card lays them out). params.start: lumps already in the truck.
+  // It stands in the kit's Art.Scene (a meadow by day, a patch of dug earth under the machines); every tap puffs dust.
 //ART
   const want = Math.max(1, Math.min(3, Number(params.want) || 2));
   const dots = params.card === 'dots', scatter = params.place === 'scatter';
@@ -15,6 +16,7 @@ function Display({ params, lumina }) {
   const [landed, setLanded] = useState(n); // lumps the digger has dropped in so far; taps ahead of it wait their turn
   const [tipped, setTipped] = useState(false);
   const DUR = { scoop: 1200, spill: 1680, tip: 1300 };
+  const [fx, setFx] = useState({ tap: 0, drop: 0, tip: 0 }); // juice counters: a dig, a lump landing, a tip (the same for any count)
 
   useEffect(() => {
     if (!act) return;
@@ -23,7 +25,7 @@ function Display({ params, lumina }) {
       const t = performance.now();
       setNow(t);
       if (t - act.t0 < DUR[act.kind]) id = requestAnimationFrame(tick);
-      else { setAct(null); if (act.kind === 'scoop') setLanded(k => k + 1); if (act.kind === 'tip') setLanded(0); }
+      else { setAct(null); if (act.kind === 'scoop') { setLanded(k => k + 1); setFx(f => ({ ...f, drop: f.drop + 1 })); } if (act.kind === 'tip') setLanded(0); }
     };
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
@@ -47,11 +49,11 @@ function Display({ params, lumina }) {
   const scoop = () => {
     const t = performance.now();
     if (t - lastTap.current < 180) return; // a double tap by accident is one
-    lastTap.current = t; setTapped(true);
+    lastTap.current = t; setTapped(true); setFx(f => ({ ...f, tap: f.tap + 1 }));
     if (n < ROOM) setN(n + 1);
     else if (!act) begin('spill');
   };
-  const tip = () => { if (act) return; if (n > 0) setTipped(true); setN(0); begin('tip'); };
+  const tip = () => { if (act) return; setFx(f => ({ ...f, tip: f.tip + 1 })); if (n > 0) setTipped(true); setN(0); begin('tip'); };
 
   const W = 680, H = 430, G = 338, S = 1.14, DX = 26; // the digger's place and size
   const TX = 356, BW = 132, TS = 1.12;                // the truck's
@@ -83,8 +85,14 @@ function Display({ params, lumina }) {
   return (
     <Panel>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'manipulation', userSelect: 'none' }}>
+        <Art.Scene w={W} h={H} place="meadow" ground={G} decor={false} sun={{ x: 64, y: 58 }} clouds={2}>
         {MA.defs()}
-        {MA.site(W, H, G)}
+        <g style={{ pointerEvents: 'none' }}>
+          <path d={`M 0 ${G + 14} Q ${W * 0.3} ${G - 4} ${W * 0.55} ${G + 8} T ${W} ${G + 6} V ${H} H 0 Z`} fill="url(#maDirt)" />
+          <path d={`M 0 ${G + 14} Q ${W * 0.3} ${G - 4} ${W * 0.55} ${G + 8} T ${W} ${G + 6} V ${H} H 0 Z`} fill={Art.fill.soil} opacity="0.5" />
+          <path d={`M 0 ${G + 14} Q ${W * 0.3} ${G - 4} ${W * 0.55} ${G + 8} T ${W} ${G + 6}`} fill="none" stroke="#c08a52" strokeWidth="5" />
+          {Array.from({ length: 22 }, (_, i) => <ellipse key={i} cx={(i * 137) % W} cy={G + 30 + ((i * 53) % Math.max(20, H - G - 44))} rx={3 + (i % 3) * 2} ry={2 + (i % 2)} fill={i % 2 ? '#8a5a30' : '#b98351'} opacity="0.8" />)}
+        </g>
         <g id="card" style={{ pointerEvents: 'none' }}>
           <rect x={CX - 88 + 5} y={CY - 46 + 6} width="176" height="92" rx="16" fill="#000" opacity="0.25" />
           <rect x={CX - 88} y={CY - 46} width="176" height="92" rx="16" fill="#fffbeb" stroke="#f59e0b" strokeWidth="5" />
@@ -102,6 +110,10 @@ function Display({ params, lumina }) {
           {Array.from({ length: Math.max(0, n - landed - (act && act.kind === 'scoop' ? 1 : 0)) }, (_, k) => <g key={k} className="maPop"><g transform={`translate(${212 + k * 44} ${G + 54})`}>{MA.lump(20, k * 47)}</g></g>)}
           <g transform={`translate(${DX} ${G + 18}) scale(${S})`} style={{ pointerEvents: 'none' }}>{MA.excavator({ wx: arm[0], wy: arm[1], ba: arm[2], load: loaded, loadR: 21 })}</g>
         </g>
+        <Art.Burst x={268} y={G - 6} kind="dust" play={fx.tap || null} />
+        <Art.Burst x={TX + 74 * TS} y={G + 18 - 82 * TS} kind="dust" play={fx.drop || null} size={0.8} />
+        <Art.Burst x={TX - 10} y={G + 4} kind="dust" play={fx.tip || null} size={1.3} />
+        </Art.Scene>
       </svg>
     </Panel>
   );

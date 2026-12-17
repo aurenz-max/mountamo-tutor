@@ -3,12 +3,15 @@ function Display({ params, lumina }) {
   // in one of three moves and the dinosaur dances the whole strip, so two alike in a row can be seen. Any move goes in, the
   // dance is the same show for each, and a move can be swapped. A tap on the dinosaur dances it again.
   // params.moves: 4-5 of 'stomp' | 'jump' | 'roar' | 'sleep'. params.gap: the empty place, from 0. params.tray: three moves.
+  // It stands in the kit's Art.Scene (a room with a purple wall); a card put down puffs dust and every dance plays notes,
+  // the same for any move.
   const W = 680, H = 470, BEAT = 520;
   const moves = (Array.isArray(params.moves) && params.moves.length > 2 ? params.moves : ['stomp', 'jump', 'stomp', 'jump']).slice(0, 5);
   const gap = Math.max(0, Math.min(moves.length - 1, Number(params.gap) || 0)), tray = (Array.isArray(params.tray) && params.tray.length ? params.tray : ['roar', 'jump', 'stomp']).slice(0, 3);
   const [put, setPut] = useState(-1); // which tray card is in the gap
   const [show, setShow] = useState({ n: 0, step: -1 });
   const [drag, setDrag] = useState(null);
+  const [land, setLand] = useState({ n: 0, x: 0, y: 0 });
   const svgRef = useRef(null);
   const strip = moves.map((m, i) => (i === gap ? (put < 0 ? null : tray[put]) : m));
 
@@ -19,7 +22,7 @@ function Display({ params, lumina }) {
   const point = e => svgPoint(svgRef.current, e);
   const grab = (i, e) => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ i, id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };
   const move = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };
-  const up = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e), i = drag.i; setDrag(null); if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return; if (p.y < 342) { setPut(i); dance(); } else if (put === i) setPut(-1); };
+  const up = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e), i = drag.i; setDrag(null); if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return; setLand(l => ({ n: l.n + 1, x: p.y < 342 ? SX(gap) : p.x, y: p.y < 342 ? SY + 40 : 440 })); if (p.y < 342) { setPut(i); dance(); } else if (put === i) setPut(-1); };
 
   // One dinosaur, drawn facing the child, with its arms and eyes set by the move.
   const dino = m => <g stroke="#14532d" strokeWidth="3" strokeLinejoin="round">
@@ -42,17 +45,20 @@ function Display({ params, lumina }) {
   return (
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <defs><linearGradient id="ddWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5b3f9b" /><stop offset="1" stopColor="#a678d8" /></linearGradient><radialGradient id="ddSpot" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#fff" stopOpacity="0.75" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient></defs>
-        <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="url(#ddWall)" />{[60, 140, 220, 460, 540, 620].map((x, i) => <g key={x}><path d={`M ${x} 0 V ${26 + (i % 3) * 22}`} stroke="#fff" strokeOpacity="0.5" strokeWidth="2" /><circle cx={x} cy={38 + (i % 3) * 22} r="13" fill={['#fde047', '#f472b6', '#67e8f9'][i % 3]} /></g>)}
+        <defs><radialGradient id="ddSpot" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#fff" stopOpacity="0.75" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient></defs>
+        <Art.Scene w={W} h={H} place="room" ground={342} window={false} wall="#7a56bd">
+        <g style={{ pointerEvents: 'none' }}>{[60, 140, 220, 460, 540, 620].map((x, i) => <g key={x}><path d={`M ${x} 0 V ${26 + (i % 3) * 22}`} stroke="#fff" strokeOpacity="0.5" strokeWidth="2" /><circle cx={x} cy={38 + (i % 3) * 22} r="13" fill={['#fde047', '#f472b6', '#67e8f9'][i % 3]} /></g>)}
           <path d="M 300 0 L 190 190 H 490 L 380 0 Z" fill="#fff" opacity="0.13" /><ellipse cx="340" cy="180" rx="170" ry="26" fill="#3b2a68" /><ellipse cx="340" cy="174" rx="170" ry="26" fill="#8b6cc9" /><ellipse cx="340" cy="174" rx="130" ry="18" fill="url(#ddSpot)" />
-          <rect x={SX(0) - 66} y="208" width={(moves.length - 1) * 112 + 132} height="120" rx="22" fill="#3b2a68" /><path d={`M 0 342 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#f0d8a8" />
+          <rect x={SX(0) - 66} y="208" width={(moves.length - 1) * 112 + 132} height="120" rx="22" fill="#3b2a68" /><rect x={SX(0) - 66} y="208" width={(moves.length - 1) * 112 + 132} height="120" rx="22" fill={Art.fill.shade} />
           <rect x={SX(gap) - 48} y={SY - 48} width="96" height="96" rx="13" fill="#6b54a3" stroke="#fff" strokeWidth="4" strokeDasharray="10 9" />
           {moves.map((m, i) => i !== gap && <g key={i} transform={`translate(${SX(i)} ${SY})`}>{card(m, show.step === i)}</g>)}
         </g>
         <g id="dancer" onClick={dance} style={{ cursor: 'pointer' }}><rect x="270" y="20" width="140" height="170" fill="transparent" /><g transform="translate(340 112)"><g style={{ transform: now ? POSE[now] : 'none', transition: 'transform .18s ease-out' }}>{dino(now || 'rest')}</g></g></g>
         <rect id="gap" x={SX(gap) - 8} y={SY - 8} width="16" height="16" fill="#fff" fillOpacity="0.001" style={{ pointerEvents: 'none' }} />
         {all.filter(i => !drag || drag.i !== i).map(option)}{drag && option(drag.i)}
+        <Art.Burst x={340} y={60} kind="notes" play={show.n} />
+        <Art.Burst x={land.x} y={land.y} kind="dust" play={land.n} />
+        </Art.Scene>
       </svg>
     </Panel>
   );
