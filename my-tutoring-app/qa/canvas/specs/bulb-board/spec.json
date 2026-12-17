@@ -1,0 +1,970 @@
+{
+  "id": "bulb-board",
+  "title": "Bulb Board",
+  "request": {
+    "topic": "Electric circuits: lighting bulbs on a breadboard",
+    "grade": "grade 2 to grade 5",
+    "objective": "Build a complete circuit on a grid: bare metal that touches joins, each bulb needs a path from one battery end through it to the other end, rock does not conduct, bulbs on separate branches (parallel) shine brighter than bulbs on one path (series), and a switch controls only the branch it sits in."
+  },
+  "from": "written by Claude Code (no model call) on the open-build kit (useBuild with no gravity), USER 2026-12-17",
+  "program": "program.tsx",
+  "build": "open",
+  "polish": [
+    "An open build on a breadboard: copper wire squares, bulbs and a switch go anywhere on the grid; the battery (and, in problem 2, a lamp and rocks) is fixed. The goal reads what the circuit does, never one layout.",
+    "One physics judges the goal and the Test: touching metal squares join into nodes (union-find), a switch joins its ends when closed, and nodal analysis (3 V battery with 0.5 ohm inside, 6 ohm bulbs, Gaussian elimination) gives each bulb's power. A bulb is bright above 0.6 W (one bulb alone 1.28 W, two in parallel 1.10 W each, two in series 0.35 W each). A wire joining the battery ends leaves every bulb dark and the battery hot.",
+    "Bulbs glow only while Test is on, so the child predicts first; Check judges the build whether or not Test was tapped. Small copper bridges show wherever metal touches, so an accidental join is visible.",
+    "Problem 1: one bulb, a loop. Problem 2: rocks between the battery and a fixed lamp, so the two paths go round separately (rock does not carry electricity). Problem 3: two bulbs that must both shine bright, so series fails and parallel passes. Problem 4: adds a switch that must control one bulb only."
+  ],
+  "serves": {
+    "grades": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "closed loops, series and parallel circuits",
+    "summary": "Build working circuits on a breadboard grid from wire squares, bulbs and a switch: make a closed loop through a bulb, route round rock that does not conduct, wire two bulbs in parallel so both shine bright, and place a switch so it controls only one branch."
+  },
+  "problems": [
+    {
+      "params": {
+        "battery": {
+          "col": 2,
+          "row": 1
+        },
+        "parts": {
+          "wire": 12,
+          "bulb": 1
+        }
+      },
+      "ask": "Light the bulb with the battery.",
+      "goal": "The bulb shines: a closed loop of touching metal runs from the battery's minus end through the bulb to its plus end.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-bulb",
+          "to": "#c2-3",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-1",
+          "shot": "loop"
+        },
+        {
+          "do": "click",
+          "target": "#test"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-bulb",
+            "to": "#c2-2",
+            "ox": 22
+          },
+          {
+            "do": "click",
+            "target": "#test"
+          },
+          {
+            "do": "wait",
+            "ms": 400
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-bulb",
+            "to": "#c4-1",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c6-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c6-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c6-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c5-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c4-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c3-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c2-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c1-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c1-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c1-1"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-bulb",
+          "to": "#c4-3",
+          "ox": 22
+        },
+        {
+          "do": "click",
+          "target": "#test"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "battery": {
+          "col": 3,
+          "row": 2,
+          "upright": true
+        },
+        "lamps": [
+          {
+            "col": 7,
+            "row": 2,
+            "upright": true
+          }
+        ],
+        "rocks": [
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "parts": {
+          "wire": 18,
+          "bulb": 0
+        }
+      },
+      "ask": "The lamp is on the far side of the rocks. Make the lamp shine.",
+      "goal": "The fixed lamp shines: one path of wire from each battery end reaches each lamp end, going round the rocks (rock does not carry electricity) without the two paths touching.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c3-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c3-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c3-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c5-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c6-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c7-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c7-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c7-4",
+          "shot": "over"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c3-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c3-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c6-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c7-1",
+          "shot": "under"
+        },
+        {
+          "do": "click",
+          "target": "#test"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c3-4"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c3-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c3-6"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c4-6"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c5-6"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c6-6"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c7-6"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c7-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c7-4"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c4-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c4-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c4-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c5-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c6-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c6-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c6-2"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c3-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c3-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c3-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c5-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c6-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c7-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c7-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c7-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c3-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c6-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c7-1"
+        },
+        {
+          "do": "click",
+          "target": "#test"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "battery": {
+          "col": 2,
+          "row": 1
+        },
+        "parts": {
+          "wire": 12,
+          "bulb": 2
+        },
+        "lit": 2
+      },
+      "ask": "Make both bulbs shine brightly from the one battery.",
+      "goal": "Both bulbs shine bright: each bulb has its own path from minus end to plus end (side by side, in parallel). Two bulbs on one path (in series) share the push and only glow dim.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-bulb",
+          "to": "#c2-3",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-bulb",
+          "to": "#c2-5",
+          "shot": "ladder",
+          "ox": 22
+        },
+        {
+          "do": "click",
+          "target": "#test"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-bulb",
+            "to": "#c2-2",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-bulb",
+            "to": "#c2-3",
+            "ox": 22
+          },
+          {
+            "do": "click",
+            "target": "#test"
+          },
+          {
+            "do": "wait",
+            "ms": 400
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-bulb",
+          "to": "#c2-3",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-bulb",
+          "to": "#c4-3",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c6-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c6-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c6-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c5-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-1"
+        },
+        {
+          "do": "click",
+          "target": "#test"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "battery": {
+          "col": 2,
+          "row": 1
+        },
+        "parts": {
+          "wire": 16,
+          "bulb": 2,
+          "switch": 1
+        },
+        "lit": 2,
+        "switched": true
+      },
+      "ask": "Build two bright bulbs and a switch: the switch turns one bulb on and off, and the other bulb stays on.",
+      "goal": "With the switch closed both bulbs shine bright; with it open one bulb still shines and the other is dark: the switch sits in one bulb's own branch, not on the shared path.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-bulb",
+          "to": "#c2-3",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-bulb",
+          "to": "#c2-5",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-switch",
+          "to": "#c4-5",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c5-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c6-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c6-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c6-5",
+          "shot": "built"
+        },
+        {
+          "do": "click",
+          "target": "#test"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#lever",
+          "shot": "closed"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#lever"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-bulb",
+            "to": "#c2-2",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c1-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c1-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c1-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c1-4"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-bulb",
+            "to": "#c2-4",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-switch",
+            "to": "#c4-4",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c5-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c5-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c5-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wire",
+            "to": "#c4-1"
+          },
+          {
+            "do": "click",
+            "target": "#lever"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-switch",
+          "to": "#c4-1",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c6-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c6-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c6-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c6-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c6-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c5-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c4-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wire",
+          "to": "#c5-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-bulb",
+          "to": "#c2-3",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-bulb",
+          "to": "#c2-5",
+          "ox": 22
+        },
+        {
+          "do": "click",
+          "target": "#test"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "click",
+          "target": "#lever"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#lever"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ]
+}
