@@ -1,190 +1,191 @@
 {
- "id": "power-up-robot",
- "title": "Power Up Robot",
- "request": {
-  "topic": "Press and hold: filling a bar",
-  "grade": "preschool (age 3)",
-  "objective": "Press and keep holding until a bar is full, longer each time; a bar let go too soon runs back down."
- },
- "from": "written by Claude Code (no model call) for the mouse skills ladder: click, then press and hold, then hold and move, then an aimed drag, before the toy box (USER 2026-12-14)",
- "program": "program.tsx",
- "serves": {
-  "grades": [
-   "PK"
+  "id": "power-up-robot",
+  "title": "Power Up Robot",
+  "request": {
+    "topic": "Press and hold: filling a bar",
+    "grade": "preschool (age 3)",
+    "objective": "Press and keep holding until a bar is full, longer each time; a bar let go too soon runs back down."
+  },
+  "from": "written by Claude Code (no model call) for the mouse skills ladder: click, then press and hold, then hold and move, then an aimed drag, before the toy box (USER 2026-12-14)",
+  "program": "program.tsx",
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "experiment"
+    ],
+    "mechanism": "keep pressing until the bar is full",
+    "summary": "Learn to press and hold: the child keeps a big button pressed while a bar fills to wake a sleeping robot, for one second, then two, then three, then two robots. Letting go too soon makes the bar run down. The step between a click and a drag, for a three-year-old."
+  },
+  "problems": [
+    {
+      "params": {
+        "secs": 1,
+        "robots": 1,
+        "colors": [
+          "blue"
+        ]
+      },
+      "ask": "Hold the button and wake up Robot!",
+      "goal": "The bar fills in a one second hold and the robot wakes.",
+      "proof": [
+        {
+          "do": "hold",
+          "target": "#robot-0",
+          "ms": 2100
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "hold",
+          "target": "#robot-0",
+          "ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "secs": 2,
+        "robots": 1,
+        "colors": [
+          "orange"
+        ]
+      },
+      "ask": "Keep holding! Fill the bar all the way.",
+      "goal": "A two second hold fills the bar.",
+      "proof": [
+        {
+          "do": "hold",
+          "target": "#robot-0",
+          "ms": 3100,
+          "shot": "full"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "hold",
+          "target": "#robot-0",
+          "ms": 800
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "hold",
+          "target": "#robot-0",
+          "ms": 800
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ]
+    },
+    {
+      "params": {
+        "secs": 3,
+        "robots": 1,
+        "colors": [
+          "green"
+        ]
+      },
+      "ask": "A big sleepy robot. Hold on a long time!",
+      "goal": "A three second hold fills the bar.",
+      "proof": [
+        {
+          "do": "hold",
+          "target": "#robot-0",
+          "ms": 4100
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "hold",
+          "target": "#robot-0",
+          "ms": 1500
+        },
+        {
+          "do": "wait",
+          "ms": 3500
+        }
+      ]
+    },
+    {
+      "params": {
+        "secs": 2,
+        "robots": 2,
+        "colors": [
+          "pink",
+          "blue"
+        ]
+      },
+      "ask": "Two robots! Wake them both up.",
+      "goal": "Both bars filled, one hold each.",
+      "proof": [
+        {
+          "do": "hold",
+          "target": "#robot-0",
+          "ms": 3100
+        },
+        {
+          "do": "wait",
+          "ms": 400,
+          "shot": "one"
+        },
+        {
+          "do": "hold",
+          "target": "#robot-1",
+          "ms": 3100
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "hold",
+          "target": "#robot-0",
+          "ms": 2600
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        },
+        {
+          "do": "hold",
+          "target": "#robot-1",
+          "ms": 700
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ]
+    }
   ],
-  "subject": "LANGUAGE_ARTS",
-  "action": [
-   "experiment"
-  ],
-  "mechanism": "keep pressing until the bar is full",
-  "summary": "Learn to press and hold: the child keeps a big button pressed while a bar fills to wake a sleeping robot, for one second, then two, then three, then two robots. Letting go too soon makes the bar run down. The step between a click and a drag, for a three-year-old."
- },
- "problems": [
-  {
-   "params": {
-    "secs": 1,
-    "robots": 1,
-    "colors": [
-     "blue"
-    ]
-   },
-   "ask": "Hold the button and wake up Robot!",
-   "goal": "The bar fills in a one second hold and the robot wakes.",
-   "proof": [
-    {
-     "do": "hold",
-     "target": "#robot-0",
-     "ms": 1500
-    },
-    {
-     "do": "wait",
-     "ms": 600
-    }
-   ],
-   "miss": [
-    {
-     "do": "hold",
-     "target": "#robot-0",
-     "ms": 300
-    },
-    {
-     "do": "wait",
-     "ms": 1200
-    }
-   ]
-  },
-  {
-   "params": {
-    "secs": 2,
-    "robots": 1,
-    "colors": [
-     "orange"
-    ]
-   },
-   "ask": "Keep holding! Fill the bar all the way.",
-   "goal": "A two second hold fills the bar.",
-   "proof": [
-    {
-     "do": "hold",
-     "target": "#robot-0",
-     "ms": 2600,
-     "shot": "full"
-    },
-    {
-     "do": "wait",
-     "ms": 600
-    }
-   ],
-   "miss": [
-    {
-     "do": "hold",
-     "target": "#robot-0",
-     "ms": 800
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "hold",
-     "target": "#robot-0",
-     "ms": 800
-    },
-    {
-     "do": "wait",
-     "ms": 2500
-    }
-   ]
-  },
-  {
-   "params": {
-    "secs": 3,
-    "robots": 1,
-    "colors": [
-     "green"
-    ]
-   },
-   "ask": "A big sleepy robot. Hold on a long time!",
-   "goal": "A three second hold fills the bar.",
-   "proof": [
-    {
-     "do": "hold",
-     "target": "#robot-0",
-     "ms": 3600
-    },
-    {
-     "do": "wait",
-     "ms": 600
-    }
-   ],
-   "miss": [
-    {
-     "do": "hold",
-     "target": "#robot-0",
-     "ms": 1500
-    },
-    {
-     "do": "wait",
-     "ms": 3500
-    }
-   ]
-  },
-  {
-   "params": {
-    "secs": 2,
-    "robots": 2,
-    "colors": [
-     "pink",
-     "blue"
-    ]
-   },
-   "ask": "Two robots! Wake them both up.",
-   "goal": "Both bars filled, one hold each.",
-   "proof": [
-    {
-     "do": "hold",
-     "target": "#robot-0",
-     "ms": 2600
-    },
-    {
-     "do": "wait",
-     "ms": 400,
-     "shot": "one"
-    },
-    {
-     "do": "hold",
-     "target": "#robot-1",
-     "ms": 2600
-    },
-    {
-     "do": "wait",
-     "ms": 600
-    }
-   ],
-   "miss": [
-    {
-     "do": "hold",
-     "target": "#robot-0",
-     "ms": 2600
-    },
-    {
-     "do": "wait",
-     "ms": 400
-    },
-    {
-     "do": "hold",
-     "target": "#robot-1",
-     "ms": 700
-    },
-    {
-     "do": "wait",
-     "ms": 2500
-    }
-   ]
-  }
- ],
- "polish": [
-  "The bar is the hold made visible: it fills only while the finger is down and runs back at half speed when it lets go, so a run of quick taps never fills it.",
-  "The robot, its bar and its button are one big press target; a full bar stays full."
- ]
+  "polish": [
+    "The bar is the hold made visible: it fills only while the finger is down and runs back at half speed when it lets go, so a run of quick taps never fills it.",
+    "The robot, its bar and its button are one big press target; a full bar stays full.",
+    "12-17: the proof holds 1.1 s past the fill time and a slow frame counts up to 250 ms, so a busy machine does not drop the play."
+  ]
 }
