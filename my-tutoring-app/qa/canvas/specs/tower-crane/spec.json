@@ -1,0 +1,344 @@
+{
+  "id": "tower-crane",
+  "title": "Tower Crane",
+  "request": {
+    "topic": "Forces and balance: how a tower crane keeps from tipping",
+    "grade": "grade 3 to grade 5",
+    "objective": "Build the counterweight of a tower crane so it can lift a load and set it down without tipping: a weight turns the crane harder the further out it sits, so the counterweight must be heavy enough and far enough out to hold the load, but not so much that the empty crane tips backward."
+  },
+  "from": "written by Claude Code (no model call) on the open-build kit (useBuild, settleBlocks), USER 2026-12-17",
+  "program": "program.tsx",
+  "build": "open",
+  "polish": [
+    "An open build: concrete blocks of 1, 2 and 3 tonnes go on any square of the counter-jib, stacked if the child likes. The goal reads what the crane does, never one layout.",
+    "One rule of real moments (tonnes x squares, about the edges of a 2-square base) judges the goal and the Lift test: holding the load it tips forward unless the counterweight turns it back harder than the load; after setting the load down it tips backward if the counterweight turns it too hard.",
+    "Lift is a test the child may skip; Check judges the build. The test hoists, holds, sets down and unhooks; the crane swings over the edge the rule says it tips on.",
+    "Squares are numbered out from the mast on both arms and each block and load carries its weight, so a grade 4 child can reason weight x squares; nothing shows a sum.",
+    "Problem 1: a weight equal to the load, next to the mast, tips forward. Problem 2: the load goes further out, so the same block must move out or more weight go close in. Problem 3: a heavy tub and a pile of blocks, so too much counterweight tips the empty crane back. Problem 4: one big block, which holds only in the middle squares: at the very end it tips back."
+  ],
+  "serves": {
+    "grades": [
+      "3",
+      "4",
+      "5"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "counterweight moment balances a crane's load",
+    "summary": "Build a tower crane's counterweight from concrete blocks so it lifts a load and sets it down without tipping: a weight turns the crane more the further from the mast it sits (weight x distance), so the counterweight must outweigh the load's turn but not so much that the empty crane tips backward."
+  },
+  "problems": [
+    {
+      "params": {
+        "load": 2,
+        "out": 5,
+        "kind": "beam"
+      },
+      "ask": "The crane must lift the steel beam and set it down. Build a counterweight so the crane does not tip over.",
+      "goal": "Counterweight turning moment about the front edge beats the 2 t beam at 5 squares out (sum of w x (square+1) + 2 > 8), and the empty crane does not tip back (sum of w x (square-1) <= 12).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-two",
+          "to": "#c3-0",
+          "shot": "counterweight"
+        },
+        {
+          "do": "click",
+          "target": "#lift"
+        },
+        {
+          "do": "wait",
+          "ms": 4000
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-one",
+            "to": "#c0-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-one",
+            "to": "#c2-0"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-two",
+            "to": "#c1-0"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-two",
+          "to": "#c5-0"
+        },
+        {
+          "do": "click",
+          "target": "#lift"
+        },
+        {
+          "do": "wait",
+          "ms": 4000
+        }
+      ]
+    },
+    {
+      "params": {
+        "load": 2,
+        "out": 7,
+        "kind": "beam"
+      },
+      "ask": "Now the steel beam hangs further out on the jib. Build a counterweight so the crane can lift it and set it down without tipping.",
+      "goal": "The same 2 t beam at 7 squares out needs sum of w x (square+1) + 2 > 12: the same block further out, or more weight close in; still sum of w x (square-1) <= 12.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-two",
+          "to": "#c1-0",
+          "shot": "moved-out"
+        },
+        {
+          "do": "click",
+          "target": "#lift"
+        },
+        {
+          "do": "wait",
+          "ms": 4000
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-two",
+            "to": "#c4-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-two",
+            "to": "#c4-1"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-two",
+            "to": "#c0-0"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-two",
+          "to": "#c3-0"
+        },
+        {
+          "do": "click",
+          "target": "#lift"
+        },
+        {
+          "do": "wait",
+          "ms": 4000
+        }
+      ]
+    },
+    {
+      "params": {
+        "load": 4,
+        "out": 5,
+        "kind": "tub",
+        "yard": {
+          "one": 4,
+          "two": 4,
+          "three": 0
+        }
+      },
+      "ask": "A heavy hot tub this time, and the yard has a pile of blocks. Build a counterweight so the crane can lift the tub and set it down without tipping either way.",
+      "goal": "The 4 t tub at 5 squares out needs sum of w x (square+1) + 2 > 16, and once it is set down the empty crane must not tip back: sum of w x (square-1) <= 12. Too much counterweight fails.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-two",
+          "to": "#c3-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-two",
+          "to": "#c3-1",
+          "shot": "counterweight"
+        },
+        {
+          "do": "click",
+          "target": "#lift"
+        },
+        {
+          "do": "wait",
+          "ms": 4000
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-two",
+            "to": "#c0-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-one",
+            "to": "#c5-0"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-one",
+            "to": "#c3-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-one",
+            "to": "#c3-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-two",
+            "to": "#c2-0"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-two",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-two",
+          "to": "#c0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-two",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-two",
+          "to": "#c1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-one",
+          "to": "#c2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-one",
+          "to": "#c2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-one",
+          "to": "#c3-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-one",
+          "to": "#c3-1"
+        },
+        {
+          "do": "click",
+          "target": "#lift"
+        },
+        {
+          "do": "wait",
+          "ms": 4000
+        }
+      ]
+    },
+    {
+      "params": {
+        "load": 3,
+        "out": 6,
+        "kind": "bricks",
+        "yard": {
+          "one": 2,
+          "two": 0,
+          "three": 1
+        }
+      },
+      "ask": "The yard has only one big block and two small ones. Build a counterweight so the crane can lift the bricks and set them down without tipping either way.",
+      "goal": "The 3 t pallet at 6 squares out needs sum of w x (square+1) + 2 > 15 and sum of w x (square-1) <= 12: the 3 t block alone works only on square 4 or 5, or closer with a small block helping.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-three",
+          "to": "#c2-0",
+          "shot": "counterweight"
+        },
+        {
+          "do": "click",
+          "target": "#lift"
+        },
+        {
+          "do": "wait",
+          "ms": 4000
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-three",
+            "to": "#c3-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-one",
+            "to": "#c4-0"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-three",
+            "to": "#c2-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-one",
+            "to": "#c5-0"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-three",
+          "to": "#c0-0"
+        },
+        {
+          "do": "click",
+          "target": "#lift"
+        },
+        {
+          "do": "wait",
+          "ms": 4000
+        }
+      ]
+    }
+  ]
+}
