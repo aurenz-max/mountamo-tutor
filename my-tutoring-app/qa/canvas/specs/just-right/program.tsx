@@ -3,7 +3,8 @@ function Display({ params, lumina }) {
   // three hats, three bowls of soup or three baths. The child taps one and the friend tries it. A hat that is too big
   // falls over the eyes and one that is too small sits on top; hot soup steams, cold soup has ice in it. The friend shows
   // what each one is like, and the child keeps the one that was asked for.
-  // params.what: 'hat' | 'soup' | 'bath'. params.friend: a Buddy kind. params.size: the friend's size, 1 or 0.62.
+  // It stands in the kit's Art.Scene (a kitchen for soup, a room otherwise); each try pops onto the friend with a puff
+  // (a splash for a bath), the same for every one. params.what: 'hat' | 'soup' | 'bath'. params.friend: a Buddy kind. params.size: the friend's size, 1 or 0.62.
   // params.each: hats: 3 sizes; soup and bath: 3 of 'hot' | 'cold' | 'right', left to right.
   const W = 680, H = 470, what = params.what || 'hat', size = Number(params.size) || 1;
   const each = (Array.isArray(params.each) && params.each.length ? params.each : [1.6, 1, 0.55]).slice(0, 3);
@@ -27,17 +28,18 @@ function Display({ params, lumina }) {
   return (
     <Panel>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <defs><linearGradient id="jrWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={{ hat: size < 1 ? '#c4b5f0' : '#f8d49a', soup: '#a9dcc0', bath: '#93cdee' }[what]} /><stop offset="1" stopColor={{ hat: size < 1 ? '#ece6fc' : '#fdf0d8', soup: '#e4f6ea', bath: '#dff2fc' }[what]} /></linearGradient></defs>
+        <Art.Scene w={W} h={H} place={what === 'soup' ? 'kitchen' : size < 1 ? 'bedroom' : 'room'} time="day" ground={256} window={{ x: 54, y: 46, w: 120, h: 100 }}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="url(#jrWall)" />{Array.from({ length: 10 }, (_, i) => <rect key={i} x={i * 72 + 10} width="24" height="256" fill="#fff" opacity="0.25" />)}
-          <rect x="62" y="54" width="104" height="96" rx="8" fill="#bfe6fb" stroke="#fff" strokeWidth="9" /><path d="M 70 142 Q 100 112 126 132 T 160 126 V 142 Z" fill="#8ecb6c" /><path d="M 114 56 V 148" stroke="#fff" strokeWidth="5" /><rect x="520" y="58" width="100" height="84" rx="6" fill="#fff7e6" stroke="#a8682f" strokeWidth="8" /><path d="M 570 116 C 530 92 552 70 570 88 C 588 70 610 92 570 116 Z" fill="#f472b6" />
-          <path d={`M 0 256 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#c08a58" /><path d="M 0 256 H 680" stroke="#fff" strokeWidth="8" /><ellipse cx="340" cy="312" rx="180" ry="26" fill="#e58aa6" /><ellipse cx="340" cy="312" rx="162" ry="18" fill="none" stroke="#fde2ea" strokeWidth="4" strokeDasharray="13 9" />
+          <rect x="526" y="64" width="100" height="84" rx="6" fill="#000" opacity="0.15" /><rect x="520" y="58" width="100" height="84" rx="6" fill="#fff7e6" stroke="#a8682f" strokeWidth="8" /><path d="M 570 116 C 530 92 552 70 570 88 C 588 70 610 92 570 116 Z" fill="#f472b6" />
+          <ellipse cx="340" cy="312" rx="180" ry="26" fill="#e58aa6" /><ellipse cx="340" cy="312" rx="180" ry="26" fill={Art.fill.shade} /><ellipse cx="340" cy="312" rx="162" ry="18" fill="none" stroke="#fde2ea" strokeWidth="4" strokeDasharray="13 9" />
           <Buddy kind={params.friend} x={FX} y={bath && it ? FY - 14 : FY} size={size} mood={mood} act={act} actKey={go.n} />
-          {it !== null && what === 'hat' && <g transform={`translate(${FX} ${it > size ? headTop + 46 * size : it < size ? headTop - 4 : headTop}) scale(${it})`}>{hat(C[go.i])}</g>}
-          {it !== null && what === 'soup' && <g transform={`translate(${FX} ${FY - 34})`}>{bowl(C[go.i], it)}</g>}
+          {it !== null && what === 'hat' && <g transform={`translate(${FX} ${it > size ? headTop + 46 * size : it < size ? headTop - 4 : headTop}) scale(${it})`}><Art.Bounce key={go.n} play={go.n} kind="pop-in">{hat(C[go.i])}</Art.Bounce></g>}
+          {it !== null && what === 'soup' && <g transform={`translate(${FX} ${FY - 34})`}><Art.Bounce key={go.n} play={go.n} kind="pop-in">{bowl(C[go.i], it)}</Art.Bounce></g>}
           {it !== null && bath && <g transform={`translate(${FX} ${FY - 34})`}><g transform="scale(1.15)">{tub(C[go.i])}</g>{it === 'hot' && <g><g transform="translate(-70 -32)">{steam}</g><g transform="translate(72 -32)">{steam}</g></g>}{it === 'cold' && <g><g transform="translate(-62 -24)">{ice}</g><g transform="translate(64 -24)">{ice}</g></g>}{it === 'right' && [[-84, 13], [-60, 17], [-36, 12], [40, 14], [64, 18], [88, 12]].map(([x, r]) => <circle key={x} cx={x} cy={-28} r={r} fill="#f0f9ff" stroke="#93c5e8" strokeWidth="2.5" />)}</g>}
+          <Art.Burst x={FX} y={what === 'hat' ? headTop : FY - 40} kind={bath ? 'splash' : 'pop'} play={go.n} color={bath ? undefined : '#fde68a'} />
         </g>
-        {each.map((_, i) => <g key={i} id={'try-' + i} onClick={() => trying(i)} style={{ cursor: 'pointer' }} transform={`translate(${X[i]} 402)`}><rect x="-92" y="-56" width="184" height="112" fill="transparent" /><ellipse cy="34" rx="80" ry="14" fill="#000" opacity="0.13" /><g opacity={go.i === i ? 0.25 : 1}>{ITEM[what](i)}</g></g>)}
+        {each.map((_, i) => <g key={i} id={'try-' + i} onClick={() => trying(i)} style={{ cursor: 'pointer' }} transform={`translate(${X[i]} 402)`}><rect x="-92" y="-56" width="184" height="112" fill="transparent" />{what === 'soup' && <Art.Rug x={0} y={30} rx={84} ry={22} color="#fef3c7" />}<Art.Shadow x={0} y={36} w={170} h={9} /><g opacity={go.i === i ? 0.25 : 1}>{ITEM[what](i)}</g></g>)}
+        </Art.Scene>
       </svg>
     </Panel>
   );

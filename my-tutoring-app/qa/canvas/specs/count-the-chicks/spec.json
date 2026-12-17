@@ -14,7 +14,8 @@
   "Problems are ordered easiest first and carry a demand, so a play day can show the easy, normal or stretch run of four.",
   "Support comes off in steps: a counted chick hops into the nest (only uncounted ones are left), then it stays and gets a star, then nothing marks it.",
   "With no mark, touching a chick twice counts it again. Counting past the last chick is shown (they all hop and the count starts over) and sends wrong-try, so the double count is recorded as a first miss.",
-  "The stretch problems scatter the chicks, then set them round a pond, where there is no end to start counting from."
+  "The stretch problems scatter the chicks, then set them round a pond, where there is no end to start counting from.",
+  "12-17: restyled onto the art kit (Art.Scene farm with life off, so nothing extra to count; a touched one hops (Art.Bounce) in an Art.Burst of dust on every touch); goals and plays unchanged."
  ],
  "problems": [
   {

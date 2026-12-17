@@ -4,9 +4,11 @@ function Display({ params, lumina }) {
   // heap (or taps the friend, then the heap). The friend hides there, whichever it is, and can be seen a little or a lot.
   // params.friend: a Buddy kind. params.color: the friend's colour, if not its own. params.heaps: 3 of 'green' | 'orange' |
   // 'brown' | 'white' | 'red' | 'blue' | 'yellow', left to right. params.same: the colour that is the friend's.
+  // It stands in the kit's Art.Scene garden (no loose flowers); a heap the friend jumps into wobbles and throws up bits.
   const W = 680, H = 460, heaps = (Array.isArray(params.heaps) && params.heaps.length ? params.heaps : ['orange', 'green', 'red']).slice(0, 3);
+  const [dives, setDives] = useState({ n: 0, i: -1 });
   const svgRef = useRef(null), X = [124, 340, 556], TOP = 72;
-  const dnd = useDragDrop({ svgRef, zones: Object.fromEntries(heaps.map((_, i) => ['heap-' + i, { x: X[i] - 96, y: TOP, w: 192, h: 200 }])), reach: 40, onDrop: (_, z) => { if (z) playSound('whoosh'); } });
+  const dnd = useDragDrop({ svgRef, zones: Object.fromEntries(heaps.map((_, i) => ['heap-' + i, { x: X[i] - 96, y: TOP, w: 192, h: 200 }])), reach: 40, onDrop: (_, z) => { if (z) { playSound('whoosh'); setDives(d => ({ n: d.n + 1, i: Number(z.slice(5)) })); } } });
   const zone = dnd.at.friend, at = zone ? Number(zone.slice(5)) : -1;
   const HEAP = { green: ['#4ade80', '#16803c', 'green leaves'], orange: ['#f59e0b', '#a3560a', 'orange pumpkins'], brown: ['#b87a45', '#6b3d1a', 'brown leaves'], white: ['#e2e8f0', '#94a3b8', 'white snow'], red: ['#ef4444', '#8f1f1a', 'red roses'], blue: ['#60a5fa', '#1e4fa3', 'blue flowers'], yellow: ['#fde047', '#a67c0a', 'yellow flowers'] };
 
@@ -24,17 +26,18 @@ function Display({ params, lumina }) {
   return (
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...dnd.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <defs><linearGradient id="hcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8fd0f5" /><stop offset="1" stopColor="#e8f7ff" /></linearGradient></defs>
+        <Art.Scene w={W} h={H} place="garden" ground={214} decor={false} sun={false} clouds={2}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="url(#hcSky)" /><circle cx="628" cy="42" r="22" fill="#fde047" /><path d="M 210 46 q -4 -20 17 -18 q 7 -20 27 -12 q 22 -5 24 15 q 17 2 12 15 Z" fill="#fff" />
-          {Array.from({ length: 14 }, (_, i) => <path key={i} d={`M ${i * 52 - 6} 214 V 138 L ${i * 52 + 14} 122 L ${i * 52 + 34} 138 V 214 Z`} fill="#fdf6e7" stroke="#cbb892" strokeWidth="3" />)}<path d="M 0 158 H 680 M 0 194 H 680" stroke="#cbb892" strokeWidth="8" />
-          <path d={`M 0 206 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#a9d38a" /><path d="M 0 372 Q 170 350 340 366 T 680 360 V 430 Q 510 424 340 436 T 0 434 Z" fill="#ecd9ac" />
-          {X.map(x => <ellipse key={x} cx={x} cy={TOP + 168} rx="108" ry="14" fill="#000" opacity="0.14" />)}
+          <path d="M 0 372 Q 170 350 340 366 T 680 360 V 430 Q 510 424 340 436 T 0 434 Z" fill="#ecd9ac" /><path d="M 0 372 Q 170 350 340 366 T 680 360 V 430 Q 510 424 340 436 T 0 434 Z" fill={Art.fill.soil} opacity="0.2" />
+          {X.map(x => <Art.Shadow key={x} x={x} y={TOP + 166} w={220} />)}
+          {at < 0 && !dnd.dragging && <Art.Shadow x={340} y={430} w={100} />}
         </g>
-        {heaps.map((_, i) => <g key={i} {...dnd.zone('heap-' + i)} transform={`translate(${X[i]} ${TOP + 26})`} style={{ cursor: dnd.picked ? 'pointer' : 'default' }}><rect x="-96" y="-26" width="192" height="200" fill="transparent" /><path d="M -92 158 Q -88 84 -44 34 Q 0 -24 44 34 Q 88 84 92 158 Z" fill={(HEAP[heaps[i]] || HEAP.green)[1]} />{heap(i, BACK)}{at !== i && heap(i, FRONT)}</g>)}
+        {heaps.map((_, i) => <g key={i} {...dnd.zone('heap-' + i)} transform={`translate(${X[i]} ${TOP + 26})`} style={{ cursor: dnd.picked ? 'pointer' : 'default' }}><rect x="-96" y="-26" width="192" height="200" fill="transparent" /><Art.Bounce play={dives.i === i ? dives.n : null} kind="wobble"><path d="M -92 158 Q -88 84 -44 34 Q 0 -24 44 34 Q 88 84 92 158 Z" fill={(HEAP[heaps[i]] || HEAP.green)[1]} />{heap(i, BACK)}{at !== i && heap(i, FRONT)}</Art.Bounce></g>)}
         {at >= 0 && !dnd.dragging && friend}
         {at >= 0 && <g transform={`translate(${X[at]} ${TOP + 26})`} style={{ pointerEvents: 'none' }}>{heap(at, FRONT)}</g>}
         {(at < 0 || dnd.dragging) && friend}
+        {dives.i >= 0 && <Art.Burst x={X[dives.i]} y={TOP + 40} kind="leaves" color={(HEAP[heaps[dives.i]] || HEAP.green)[0]} play={dives.n} />}
+        </Art.Scene>
       </svg>
     </Panel>
   );

@@ -5,6 +5,7 @@ function Display({ params, lumina }) {
   // job. Let go half way and the curtain stays there, ready to be pulled again. The kit's Buddy and playSound.
   // params.curtains: ['right'] | ['left'] | ['up'] | ['left', 'right'], the way each curtain opens (a pair parts in
   // the middle). params.w, params.h: the window's size, which is how far the child pulls. params.friend: a Buddy kind.
+  // It stands in the kit's Art.Scene (a room by day, with the canvas's own window); each let-go puffs dust at the curtain's edge.
   const W = 680, H = 440;
   const ways = (Array.isArray(params.curtains) && params.curtains.length ? params.curtains : ['right']).filter(w => ['left', 'right', 'up'].includes(w)).slice(0, 2);
   const pair = ways.length === 2;
@@ -15,6 +16,7 @@ function Display({ params, lumina }) {
   const [off, setOff] = useState(() => ways.map(() => 0));
   const [drag, setDrag] = useState(null); // { i, finger, x0, y0, o0 }
   const [pulls, setPulls] = useState(0);
+  const [lastI, setLastI] = useState(0);
   const svgRef = useRef(null);
   const OPEN = 0.85;
   const open = ways.map((w, i) => off[i] >= travel(w) * OPEN);
@@ -43,7 +45,7 @@ function Display({ params, lumina }) {
   const onUp = e => {
     if (!drag || e.pointerId !== drag.finger) return;
     const i = drag.i, w = ways[i];
-    setDrag(null); setPulls(n => n + 1);
+    setDrag(null); setPulls(n => n + 1); setLastI(i);
     if (off[i] >= travel(w) * OPEN) { setOff(a => a.map((v, k) => (k === i ? travel(w) : v))); playSound('whoosh', { loud: 0.4 }); }
   };
 
@@ -62,33 +64,38 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs><clipPath id="otcWin"><rect x={L} y={T} width={ww} height={wh} /></clipPath></defs>
+        <Art.Scene w={W} h={H} place="room" ground={384} window={false}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" />
-          <rect width={W} height={H} rx="14" fill="#fcd9a8" />
-          {Array.from({ length: 12 }, (_, k) => <rect key={k} x={k * 60 + 14} width="22" height={H} fill="#f6c27f" opacity="0.35" />)}
-          <rect x={L - 14} y={T - 14} width={ww + 28} height={wh + 28} rx="10" fill="#92400e" />
+          <rect x={L - 14} y={T - 14} width={ww + 28} height={wh + 28} rx="10" fill="#92400e" /><rect x={L - 14} y={T - 14} width={ww + 28} height={wh + 28} rx="10" fill={Art.fill.wood} />
           <g clipPath="url(#otcWin)">
-            <rect x={L} y={T} width={ww} height={wh} fill="#bae6fd" />
-            <circle cx={R - 40} cy={T + 40} r="22" fill="#fde047" />
+            <Art.Sky w={W} h={H} time="day" />
+            <Art.Cloud x={L + 50} y={T + 50} s={0.6} />
+            <circle cx={R - 40} cy={T + 40} r="22" fill="#fde047" /><circle cx={R - 40} cy={T + 40} r="22" fill={Art.fill.sheen} />
+            <Art.Hills y={B - 70} w={W} h={H} color="#a7f3d0" amp={18} n={3} />
             <rect x={L} y={B - 40} width={ww} height="40" fill="#86efac" />
+            <rect x={L} y={B - 40} width={ww} height="4" fill="#bbf7d0" />
             <Buddy id="friend" kind={friend} x={(L + R) / 2} y={B - 8} size={Math.min(1, wh / 230)} mood={allOpen ? 'happy' : 'calm'} act={allOpen ? 'wave' : null} actKey={allOpen ? 1 : 0} />
           </g>
-          <rect x={L - 20} y={B + 8} width={ww + 40} height="16" rx="6" fill="#78350f" />
-          {ways[0] !== 'up' && <rect x={L - 24} y={T - 26} width={ww + 48} height="10" rx="5" fill="#57534e" />}
+          <rect x={L - 20} y={B + 8} width={ww + 40} height="16" rx="6" fill="#78350f" /><rect x={L - 20} y={B + 8} width={ww + 40} height="16" rx="6" fill={Art.fill.wood} />
+          {ways[0] !== 'up' && <g><rect x={L - 24} y={T - 26} width={ww + 48} height="10" rx="5" fill="#57534e" /><rect x={L - 24} y={T - 26} width={ww + 48} height="10" rx="5" fill={Art.fill.metal} /></g>}
         </g>
         {ways.map((w, i) => {
           const r = rect(w, i), ring = ringAt(w, r), folds = Math.max(2, Math.round((w === 'up' ? r.h : r.w) / 34));
           return <g key={i} id={'curtain-' + i} onPointerDown={e => grab(i, e)} aria-label="curtain" style={{ cursor: open[i] ? 'default' : 'grab', touchAction: 'none' }}>
             <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={CLOTH[0]} stroke={CLOTH[1]} strokeWidth="3" />
+            <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={Art.fill.shade} style={{ pointerEvents: 'none' }} />
             {Array.from({ length: folds }, (_, k) => (w === 'up'
               ? <rect key={k} x={r.x} y={r.y + (k + 0.5) * (r.h / folds) - 3} width={r.w} height="6" fill={CLOTH[1]} opacity="0.35" style={{ pointerEvents: 'none' }} />
               : <rect key={k} x={r.x + (k + 0.5) * (r.w / folds) - 4} y={r.y} width="8" height={r.h} fill={CLOTH[1]} opacity="0.35" style={{ pointerEvents: 'none' }} />))}
             {!open[i] && <g id={'ring-' + i} transform={`translate(${ring.x} ${ring.y})`}>
               <circle r="22" fill="#fde047" stroke="#a16207" strokeWidth="5" />
+              <circle r="22" fill={Art.fill.sheen} />
               <circle r="9" fill={CLOTH[0]} stroke="#a16207" strokeWidth="3" />
             </g>}
           </g>;
         })}
+        {(() => { const r = rect(ways[lastI] || ways[0], lastI), at = ringAt(ways[lastI] || ways[0], r); return <Art.Burst x={at.x} y={at.y} kind="dust" play={pulls} />; })()}
+        </Art.Scene>
       </svg>
     </Panel>
   );
