@@ -1,0 +1,223 @@
+{
+  "id": "bear-senses",
+  "title": "Bear's Senses",
+  "request": {
+    "topic": "The five senses: which part of the body sees, hears, smells and feels",
+    "grade": "preschool (ready for kindergarten)",
+    "objective": "Put covers on Bear's eyes, ears, nose and paws, or take them off, so that he notices some things in his room and not others, and tell which part he hears with."
+  },
+  "from": "written by Claude Code (no model call) for Chris's young-learner biology series, USER 2026-12-17",
+  "program": "program.tsx",
+  "polish": [
+    "The child works the senses instead of naming them: a cover over a body part stops that sense, and Bear's thought cloud shows only what he can still notice. Five Senses (the nearest canvas) has the child pick a part; here the part is switched off and on and the effect is seen.",
+    "Things keep happening whether or not Bear notices them: the bell swings and rings, the oven steams, the kitty rubs and purrs. So the child sees that the world did not change, only what Bear takes in.",
+    "The goal is computed from the covers Bear wears (what he can and cannot notice), never from a test tap; many cover sets can be right.",
+    "Each miss is a sense mix-up a five-year-old makes: take off the mask to hear, cover the ears to stop seeing, take off the mask to smell, uncover the wrong part when three things matter.",
+    "Eval heal: no words on the first screen for a reader before kindergarten; every worn cover is 64px or more to grab (the mittens are two paw-sized handles); problem 3 adds a drum to keep out, so one cover comes off and another goes on, and tapping every cover once no longer meets it."
+  ],
+  "serves": {
+    "grades": [
+      "PK",
+      "K"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "experiment",
+      "place"
+    ],
+    "mechanism": "each sense comes through one body part",
+    "summary": "Put a sleep mask, earmuffs, a nose peg and mittens on Bear or take them off, so he hears a bell, cannot see a surprise but can hear a song, smells cookies in a shut oven, and feels a kitty and smells soup without hearing a loud drum. The five senses and the body parts they come through, ready for kindergarten."
+  },
+  "problems": [
+    {
+      "params": {
+        "on": [
+          "mask",
+          "muffs"
+        ],
+        "things": [
+          "bell"
+        ],
+        "notice": [
+          "bell"
+        ],
+        "say": true
+      },
+      "ask": "Bear can't hear the bell! What does he hear with: eyes, ears, nose or paws? Help him hear it.",
+      "goal": "Bear's ears are uncovered, so the bell is in his thought cloud.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cover-muffs",
+          "to": "#shelf",
+          "shot": "hears"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cover-mask",
+          "to": "#shelf"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "on": [],
+        "things": [
+          "present",
+          "song"
+        ],
+        "notice": [
+          "song"
+        ],
+        "avoid": [
+          "present"
+        ]
+      },
+      "ask": "Bunny has a surprise present for Bear. Make sure he can't see it, but can still hear Bunny's song.",
+      "goal": "Bear wears the sleep mask and not the earmuffs: he hears the song and does not see the present.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cover-mask",
+          "to": "#bear",
+          "shot": "masked"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cover-muffs",
+          "to": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "on": [
+          "mask",
+          "peg"
+        ],
+        "things": [
+          "cookies",
+          "drum"
+        ],
+        "notice": [
+          "cookies"
+        ],
+        "avoid": [
+          "drum"
+        ]
+      },
+      "ask": "Cookies are baking. Help Bear know they are there, but keep out the noisy drum.",
+      "goal": "The peg is off Bear's nose and the earmuffs are on: he smells the cookies and does not hear the drum.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cover-peg",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#cover-muffs",
+          "to": "#bear",
+          "shot": "smells"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cover-mask",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#cover-muffs",
+          "to": "#bear"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "on": [
+          "mask",
+          "muffs",
+          "peg",
+          "mitts"
+        ],
+        "things": [
+          "soup",
+          "drum",
+          "kitty"
+        ],
+        "notice": [
+          "kitty",
+          "soup"
+        ],
+        "avoid": [
+          "drum"
+        ]
+      },
+      "ask": "Bear wants to feel the soft kitty and smell the soup, but the drum is too loud for him.",
+      "goal": "Mittens and peg off, earmuffs on: Bear feels the kitty and smells the soup but does not hear the drum.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cover-mitts",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#cover-peg",
+          "to": "#shelf",
+          "shot": "chosen"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cover-mask",
+          "to": "#shelf"
+        },
+        {
+          "do": "drag",
+          "target": "#cover-peg",
+          "to": "#shelf"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ]
+}
