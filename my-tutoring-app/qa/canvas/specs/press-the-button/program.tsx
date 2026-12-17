@@ -1,6 +1,8 @@
 function Display({ params, lumina }) {
   // Preschool starter: finish, then press Check. A snowman has lost one thing. The child drags it to him. Once he has it,
   // he looks down and points down, and his red bird flies to the bottom edge, over the place Check is, and pecks.
+  // Stands in the kit's Art.Scene (snow, falling flakes, the cabin and pines drawn here); the lost thing let go lands with
+  // a squash and a puff of snow, wherever it goes.
   // params.lost: 'hat' or 'nose'. params.who: where it is, 'snow' (on the ground), 'cat' (on the cat) or 'rabbit' (by the rabbit).
   const W = 680, H = 452, G = 400, SX = 236;
   const nose = params.lost === 'nose', who = ['snow', 'cat', 'rabbit'].includes(params.who) ? params.who : 'snow';
@@ -10,6 +12,7 @@ function Display({ params, lumina }) {
   const [on, setOn] = useState(false);
   const [at, setAt] = useState(start);
   const [drag, setDrag] = useState(null);
+  const [lands, setLands] = useState({ n: 0, x: 0, y: 0 });
   const svgRef = useRef(null);
 
   const onAnimal = who === 'cat' && (at.x === start.x && at.y === start.y);
@@ -26,6 +29,7 @@ function Display({ params, lumina }) {
     const p = point(e), moved = Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0);
     setDrag(null);
     if (moved < 12) return;
+    setLands(q => ({ n: q.n + 1, x: p.x, y: p.y }));
     if (Math.abs(p.x - SX) < 118) { setOn(true); return; }
     setOn(false);
     // let go over the cat or the rabbit, it goes back to them: the cat wears the hat again
@@ -50,23 +54,18 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={e => { if (drag && e.pointerId === drag.finger) setDrag(null); }}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="pbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3b82c4" /><stop offset="1" stopColor="#dbeefb" /></linearGradient>
-          <linearGradient id="pbGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f8fcff" /><stop offset="1" stopColor="#c7dcee" /></linearGradient>
           <radialGradient id="pbSnow" cx="0.36" cy="0.28" r="0.85"><stop offset="0" stopColor="#fff" /><stop offset="0.55" stopColor="#eef5fb" /><stop offset="1" stopColor="#a5c3de" /></radialGradient>
           <linearGradient id="pbSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0.28" /><stop offset="0.4" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.4" /></linearGradient>
           <style>{`.pbFall{animation:pbFall 9s linear infinite}@keyframes pbFall{from{transform:translateY(-60px)}to{transform:translateY(440px)}}.pbPeck{animation:pbPeck .7s ease-in-out infinite}@keyframes pbPeck{0%,60%,100%{transform:rotate(0)}30%{transform:rotate(38deg)}}.pbTail{animation:pbTail 2.4s ease-in-out infinite;transform-origin:34px -10px}@keyframes pbTail{50%{transform:rotate(14deg)}}.pbWave{animation:pbWave .7s ease-in-out infinite alternate}@keyframes pbWave{to{transform:rotate(9deg)}}`}</style>
         </defs>
+        <Art.Scene w={W} h={H} place="snow" ground={330} sun={{ x: 590, y: 60 }} clouds={1}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="url(#pbSky)" />
-          <circle cx="590" cy="60" r="26" fill="#fef3c7" /><circle cx="590" cy="60" r="42" fill="#fef3c7" opacity="0.3" />
-          <path d="M 0 290 L 90 176 L 150 246 L 240 152 L 350 270 L 440 190 L 540 262 L 620 200 L 680 260 V 340 H 0 Z" fill="#9db9d6" /><path d="M 90 176 L 112 202 L 92 210 L 70 202 Z M 240 152 L 270 184 L 244 196 L 212 184 Z M 440 190 L 464 210 L 440 216 L 416 210 Z" fill="#fff" />
-          <path d="M 0 310 Q 130 250 300 296 T 680 280 V 452 H 0 Z" fill="#e3eff9" />
+          <Art.Shadow x={598} y={302} w={120} h={7} />
           <g transform="translate(598 300)"><rect x="-46" y="-56" width="92" height="56" fill="#a0522d" /><rect x="-46" y="-56" width="92" height="56" fill="url(#pbSide)" /><path d="M -60 -54 L 0 -104 L 60 -54 Z" fill="#7f1d1d" /><path d="M -62 -50 L 0 -108 L 62 -50 Q 40 -66 0 -92 Q -40 -62 -62 -50 Z" fill="#fff" /><rect x="-32" y="-40" width="24" height="22" fill="#fde68a" stroke="#fff" strokeWidth="3" /><rect x="8" y="-38" width="24" height="38" fill="#713f12" /><rect x="24" y="-112" width="14" height="32" fill="#92400e" /></g>
           {[[40, 326, 1], [96, 312, 0.7], [470, 300, 0.75], [652, 340, 0.8]].map(([x, y, s]) => pine(x, y, s))}
-          <path d={`M 0 346 Q 200 318 380 346 T 680 340 V ${H - 14} Q 680 ${H} 666 ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="url(#pbGround)" />
           {[[420, 418], [330, 430], [60, 420], [620, 426]].map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="50" ry="7" fill="#b9d2e8" opacity="0.6" />)}
         </g>
-        <ellipse cx={SX + 14} cy={G} rx="112" ry="16" fill="#6b8fb3" opacity="0.45" />
+        <Art.Shadow x={SX + 14} y={G} w={230} h={16} opacity={0.35} />
         <g id="snowman" transform={`translate(${SX} 0)`}>
           <path d="M 50 226 L 128 196 M 108 204 L 118 178 M 112 202 L 134 208" stroke="#5b3a1c" strokeWidth="7" strokeLinecap="round" fill="none" />
           {on
@@ -93,7 +92,6 @@ function Display({ params, lumina }) {
           {[[-14, -8], [18, 10]].map(([x, r]) => <g key={x} transform={`rotate(${r} ${x} -130)`}><ellipse cx={x} cy="-164" rx="13" ry="40" fill="#b8a48c" stroke="#6b5a45" strokeWidth="2" /><ellipse cx={x} cy="-162" rx="6" ry="30" fill="#fda4af" /></g>)}
           <ellipse cy="-104" rx="38" ry="35" fill="#b8a48c" stroke="#6b5a45" strokeWidth="2" /><ellipse cx="-4" cy="-90" rx="20" ry="15" fill="#efe4d2" />{[-20, 12].map(x => <g key={x}><circle cx={x} cy="-110" r="7.5" fill="#111827" /><circle cx={x - 2} cy="-113" r="2.5" fill="#fff" /></g>)}<ellipse cx="-4" cy="-97" rx="6" ry="4" fill="#e11d48" /><path d="M -9 -86 v 10 h 10 v -10 Z" fill="#fff" stroke="#8b7d6b" strokeWidth="1" />
         </g>}
-        <g style={{ pointerEvents: 'none' }}>{Array.from({ length: 16 }, (_, i) => <circle key={i} className="pbFall" style={{ animationDelay: `${-i * 1.3}s`, animationDuration: `${8 + (i % 4) * 2}s` }} cx={(i * 91) % W} cy="0" r={2 + (i % 3)} fill="#fff" opacity="0.85" />)}</g>
         {/* the bird: on his arm, or at the bottom edge pecking down at Check */}
         <g style={{ pointerEvents: 'none', transform: on ? 'translate(128px, 436px)' : `translate(${SX + 126}px, 194px)`, transition: 'transform 1.1s ease-in-out' }}>
           <g className={on ? 'pbPeck' : ''} style={{ transformOrigin: '0px -4px' }}><path d="M -22 -14 L -42 -24 L -40 -12 Z" fill="#991b1b" /><ellipse cx="-4" cy="-18" rx="21" ry="17" fill="#dc2626" stroke="#7f1d1d" strokeWidth="1.5" /><ellipse cx="2" cy="-13" rx="12" ry="11" fill="#fee2e2" /><path d="M -20 -22 Q -6 -30 2 -16 Q -12 -8 -20 -22 Z" fill="#991b1b" /><circle cx="10" cy="-32" r="13" fill="#dc2626" stroke="#7f1d1d" strokeWidth="1.5" /><path d="M 4 -43 L 6 -54 L 13 -44 Z" fill="#b91c1c" /><circle cx="13" cy="-34" r="3.4" fill="#111827" /><circle cx="14" cy="-35" r="1.2" fill="#fff" /><path d="M 21 -35 L 35 -30 L 21 -26 Z" fill="#f59e0b" /></g>
@@ -102,8 +100,10 @@ function Display({ params, lumina }) {
         <g id="lost" onPointerDown={grab} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${pos.x}px, ${pos.y}px)`, transition: drag ? 'none' : 'transform .3s cubic-bezier(.4,1.4,.6,1)' }}>
           <rect x={nose ? -30 : -64} y={nose ? -44 : -62} width={nose ? 116 : 128} height={nose ? 88 : 104} fill="transparent" />
           {!drag && !on && !onAnimal && <ellipse cx={nose ? 26 : 0} cy={nose ? 18 : 32} rx={nose ? 46 : 62} ry="9" fill="#6b8fb3" opacity="0.45" />}
-          <g transform={drag ? 'scale(1.08)' : on && nose ? 'scale(.8)' : nose ? 'scale(1.25)' : ''}>{body}</g>
+          <Art.Bounce play={lands.n} kind="squash"><g transform={drag ? 'scale(1.08)' : on && nose ? 'scale(.8)' : nose ? 'scale(1.25)' : ''}>{body}</g></Art.Bounce>
         </g>
+        <Art.Burst x={lands.x} y={lands.y} kind="dust" color="#f8fafc" play={lands.n} />
+        </Art.Scene>
       </svg>
     </Panel>
   );
