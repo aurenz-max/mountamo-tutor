@@ -4,7 +4,7 @@ function Display({ params, lumina }) {
   // and Puppy does it. Puppy knows six moves, so a child who says a move with no card still sees it done.
   // The kit's Buddy (both friends), useHeard and heardWord (the child's voice), and lumina.say (a card's word).
   // params.show: the move or moves Kitty shows, in order. params.cards: the three moves on cards, left to right.
-  // params.place: 'room' | 'garden'.
+  // params.place: 'room' | 'garden'. It stands in the kit's Art.Scene (that room or garden); a tapped card hops and pops.
   const W = 680, H = 450;
   const MOVES = { jump: ['jump', 'hop'], spin: ['spin', 'turn'], wave: ['wave'], sleep: ['sleep', 'nap'], dance: ['dance'], eat: ['eat', 'munch'] };
   const ICON = { jump: '⤴️', spin: '🔄', wave: '👋', sleep: '😴', dance: '💃', eat: '🍪' };
@@ -15,6 +15,7 @@ function Display({ params, lumina }) {
   const [shows, setShows] = useState(0);
   const [puppy, setPuppy] = useState([]);
   const timers = useRef([]);
+  const [tap, setTap] = useState({ m: null, n: 0 });
 
   const demo = () => {
     timers.current.forEach(clearTimeout);
@@ -25,7 +26,7 @@ function Display({ params, lumina }) {
   useEffect(() => { demo(); return () => timers.current.forEach(clearTimeout); }, []);
 
   const doMove = m => { setPuppy(p => [...p.slice(-5), m]); if (m === 'eat') playSound('munch'); else if (m === 'jump') playSound('boing'); };
-  const tapCard = m => { lumina.say(m); doMove(m); };
+  const tapCard = m => { setTap(t => ({ m, n: t.n + 1 })); lumina.say(m); doMove(m); };
   useHeard((text, done) => {
     if (!done) return;
     for (const m of Object.keys(MOVES)) if (heardWord(text, MOVES[m])) { doMove(m); return; }
@@ -43,20 +44,8 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Copy Kitty" caption="Tap Kitty to see again. Say a move, or tap a card.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'manipulation', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
-        {garden ? <g>
-          <rect width={W} height={H} rx="14" fill="#bae6fd" />
-          <path d="M 0 210 Q 200 170 380 200 T 680 196 V 450 H 0 Z" fill="#86efac" />
-          {[60, 620].map(x => <g key={x}><rect x={x - 6} y="120" width="12" height="90" fill="#92400e" /><circle cx={x} cy="110" r="44" fill="#4d9a3a" /></g>)}
-          {[150, 250, 430, 540].map((x, i) => <g key={x}><path d={`M ${x} 232 v -24`} stroke="#15803d" strokeWidth="4" /><circle cx={x} cy="204" r="9" fill={['#f472b6', '#fbbf24', '#a78bfa', '#fb7185'][i]} /></g>)}
-        </g> : <g>
-          <rect width={W} height={H} rx="14" fill="#fde9c8" />
-          {Array.from({ length: 10 }, (_, i) => <rect key={i} x={i * 70 + 16} width="32" height="230" fill="#f5c98a" opacity="0.3" />)}
-          <rect x="270" y="40" width="140" height="110" rx="6" fill="#fff" /><rect x="280" y="50" width="120" height="90" fill="#93c5fd" /><path d="M 340 50 V 140 M 280 95 H 400" stroke="#fff" strokeWidth="5" />
-          <path d={`M 0 230 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#c08552" />
-          <ellipse cx="340" cy="300" rx="300" ry="40" fill="#b45309" opacity="0.25" />
-        </g>}
-
+        <Art.Scene w={W} h={H} place={garden ? 'garden' : 'room'} ground={230} sun={{ x: 600, y: 64 }}>
+        {[170, 510].map(x => <Art.Shadow key={x} x={x} y={298} w={130} />)}
         <g id="kitty" onClick={demo}>
           <Buddy kind="cat" x={170} y={296} size={0.9} mood={kitty.act === 'sleep' ? 'sleepy' : 'happy'} act={kitty.act} actKey={kitty.k} onClick={demo} />
         </g>
@@ -65,10 +54,15 @@ function Display({ params, lumina }) {
         {cards.map((m, i) => {
           const x = 340 + (i - (cards.length - 1) / 2) * 120;
           return <g key={m} id={'card-' + m} onClick={() => tapCard(m)} style={{ cursor: 'pointer' }} transform={`translate(${x} 372)`}>
-            <rect x="-50" y="-46" width="100" height="92" rx="14" fill="#1e293b" stroke="#64748b" strokeWidth="3" />
-            <text y="18" textAnchor="middle" fontSize="48">{ICON[m]}</text>
+            <Art.Bounce play={tap.m === m ? tap.n : 0} kind="hop">
+              <rect x="-50" y="-46" width="100" height="92" rx="14" fill="#1e293b" stroke="#64748b" strokeWidth="3" />
+              <rect x="-50" y="-46" width="100" height="92" rx="14" fill={Art.fill.shade} style={{ pointerEvents: 'none' }} />
+              <text y="18" textAnchor="middle" fontSize="48">{ICON[m]}</text>
+            </Art.Bounce>
           </g>;
         })}
+        <Art.Burst x={340 + (cards.indexOf(tap.m) - (cards.length - 1) / 2) * 120} y={340} kind="pop" play={tap.n || null} />
+        </Art.Scene>
       </svg>
     </Panel>
   );
