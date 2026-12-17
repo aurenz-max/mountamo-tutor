@@ -33,6 +33,7 @@ const ART_CSS = ''
   + '.lxaBird{animation:lxaBird 26s linear infinite}@keyframes lxaBird{from{transform:translateX(-120px)}to{transform:translateX(820px)}}'
   + '.lxaFlapV{transform-box:fill-box;transform-origin:50% 50%;animation:lxaFlapV .5s ease-in-out infinite alternate}@keyframes lxaFlapV{to{transform:scaleY(-.6)}}'
   + '.lxaSnow{animation:lxaSnow 9s linear infinite}@keyframes lxaSnow{from{transform:translate(0,-40px)}to{transform:translate(30px,480px)}}'
+  + '.lxaBubble{animation:lxaBubble 7s linear infinite}@keyframes lxaBubble{from{transform:translate(0,0);opacity:.8}to{transform:translate(12px,-460px);opacity:0}}'
   + '.lxaRain{animation:lxaRain .7s linear infinite}@keyframes lxaRain{from{transform:translate(0,-60px)}to{transform:translate(-14px,60px)}}'
   + '.lxaFirefly{animation:lxaFirefly 5s ease-in-out infinite alternate}@keyframes lxaFirefly{0%{opacity:.1;transform:translate(0,0)}50%{opacity:1}100%{opacity:.2;transform:translate(26px,-18px)}}'
   + '.lxaWave{animation:lxaWave 3.2s ease-in-out infinite alternate}@keyframes lxaWave{to{transform:translateX(-24px)}}'
@@ -43,7 +44,7 @@ const ART_CSS = ''
   + '.lxaArc{animation:lxaArc .8s cubic-bezier(.3,.6,.6,1) forwards}@keyframes lxaArc{0%{transform:translate(0,0) scale(.5);opacity:1}45%{transform:translate(calc(var(--dx) * .6),var(--dy)) scale(1)}100%{transform:translate(var(--dx),calc(var(--dy) * -.3 + 24px)) scale(.8);opacity:0}}'
   + '.lxaUp{animation:lxaUp 1.3s ease-out forwards}@keyframes lxaUp{0%{transform:translate(0,0) scale(.3);opacity:0}20%{opacity:1;transform:translate(calc(var(--dx) * .2),-10px) scale(1)}100%{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}'
   + '.lxaRing{transform-box:fill-box;transform-origin:50% 50%;animation:lxaRing .55s ease-out forwards}@keyframes lxaRing{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.5);opacity:0}}'
-  + '@media (prefers-reduced-motion: reduce){.lxaSpin,.lxaDrift,.lxaFly,.lxaBird,.lxaSnow,.lxaWave,.lxaMote,.lxaFloat,.lxaSway,.lxaTwinkle,.lxaFirefly,.lxaPulse,.lxaRain{animation:none!important}}';
+  + '@media (prefers-reduced-motion: reduce){.lxaSpin,.lxaDrift,.lxaFly,.lxaBird,.lxaSnow,.lxaWave,.lxaMote,.lxaFloat,.lxaSway,.lxaTwinkle,.lxaFirefly,.lxaPulse,.lxaRain,.lxaBubble{animation:none!important}}';
 
 const lxaNone = { pointerEvents: 'none' };
 /** A seeded random number, so a scene looks the same on every render and every play. */
@@ -365,6 +366,20 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
           {decorOn && [[0.04, 0.08], [0.95, 0.1], [0.06, 0.92], [0.93, 0.9], [0.5, 0.05]].map(([fx, fy], i) => <g key={'d' + i} transform={'translate(' + (W * fx) + ' ' + (H * fy) + ')'}>{Array.from({ length: 6 }, (_, k) => <ellipse key={k} cx="0" cy="-6" rx="3.5" ry="6" fill="#fff" transform={'rotate(' + (k * 60) + ')'} />)}<circle r="3.5" fill="#fde047" /></g>)}
           <ellipse cx={W * 0.35} cy={H * 0.25} rx={W * 0.5} ry={H * 0.45} fill="#fff" opacity="0.07" />
         </g>;
+  } else if (P === 'underwater') {
+    // Under the sea: light from the surface, rays, a sand floor at ground, weed that sways, bubbles that rise.
+    back = (
+      <g style={lxaNone}>
+        <defs><linearGradient id="lxaDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7dd3fc" /><stop offset="0.5" stopColor="#0ea5e9" /><stop offset="1" stopColor="#075985" /></linearGradient></defs>
+        <rect width={W} height={H} fill="url(#lxaDeep)" />
+        <path d={'M 0 10 Q ' + (W * 0.25) + ' 0 ' + (W * 0.5) + ' 10 T ' + W + ' 10 V 0 H 0 Z'} fill="#e0f2fe" opacity="0.6" />
+        <g className="lxaPulse">{[0.12, 0.3, 0.52, 0.74, 0.9].map((f, i) => <path key={f} d={'M ' + (W * f) + ' 0 L ' + (W * f + 40 + i * 6) + ' 0 L ' + (W * f + 120) + ' ' + G + ' L ' + (W * f + 60) + ' ' + G + ' Z'} fill="#fff" opacity={0.08 + (i % 2) * 0.04} />)}</g>
+        <path d={'M 0 ' + G + ' Q ' + (W * 0.3) + ' ' + (G - 14) + ' ' + (W * 0.6) + ' ' + G + ' T ' + W + ' ' + (G - 4) + ' V ' + H + ' H 0 Z'} fill="url(#lxaSand)" />
+        {[0.08, 0.2, 0.62, 0.93].map((f, i) => <ArtRock key={f} x={W * f} y={G + 16 + (i % 2) * 10} s={0.5 + (i % 2) * 0.2} color="#a8a29e" />)}
+        {decorOn && [0.04, 0.15, 0.27, 0.71, 0.84, 0.96].map((f, i) => <g key={'w' + f} className="lxaSway" style={{ '--lxa-deg': '6deg', animationDuration: (2.6 + i * 0.4) + 's' }}><path d={'M ' + (W * f) + ' ' + (G + 12) + ' q -14 -30 0 -60 q 14 -30 0 -' + (40 + (i % 3) * 18)} stroke={i % 2 ? '#16a34a' : '#22c55e'} strokeWidth="8" fill="none" strokeLinecap="round" /></g>)}
+        {showLife && Array.from({ length: 10 }, (_, i) => <circle key={'b' + i} className="lxaBubble" style={{ animationDelay: (-rnd() * 6).toFixed(2) + 's', animationDuration: (5 + rnd() * 4).toFixed(1) + 's' }} cx={rnd() * W} cy={G} r={3 + rnd() * 5} fill="none" stroke="#e0f2fe" strokeWidth="2" opacity="0.8" />)}
+      </g>
+    );
   } else if (P === 'space') {
     back = (
       <g style={lxaNone}>
@@ -385,8 +400,9 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
         {T === 'night' && <ArtStars w={W} h={G - 60} seed={seed || 5} />}
         {T === 'night' ? (moon !== false && <ArtMoon x={(moon && moon.x) || W - 90} y={(moon && moon.y) || 70} />)
           : showSun && <ArtSun x={sunAt.x} y={sunAt.y} r={T === 'dusk' ? 40 : 34} />}
-        {rain && <rect width={W} height={H} fill="#64748b" opacity="0.38" />}
-        {Array.from({ length: cloudN }, (_, i) => <ArtCloud key={i} x={70 + ((i * 0.37 + rnd() * 0.2) % 1) * (W - 260)} y={46 + (i % 2) * 34} s={0.8 + (i % 2) * 0.25} opacity={T === 'night' ? 0.25 : 0.95} tint={T === 'dusk' ? '#f9a8d4' : rain ? '#94a3b8' : undefined} />)}
+        {rain && <rect width={W} height={H} fill="#334155" opacity="0.5" />}
+        {!rain && Array.from({ length: cloudN }, (_, i) => <ArtCloud key={i} x={70 + ((i * 0.37 + rnd() * 0.2) % 1) * (W - 260)} y={46 + (i % 2) * 34} s={0.8 + (i % 2) * 0.25} opacity={T === 'night' ? 0.25 : 0.95} tint={T === 'dusk' ? '#f9a8d4' : rain ? '#64748b' : undefined} />)}
+        {rain && Array.from({ length: 3 }, (_, i) => <g key={'rc' + i} transform={'translate(' + (W * (0.12 + i * 0.36)) + ' ' + (30 + (i % 2) * 18) + ') scale(1.4)'} opacity="0.95"><circle cx="-26" cy="6" r="20" fill="#64748b" /><circle cx="0" cy="-6" r="28" fill="#64748b" /><circle cx="28" cy="4" r="22" fill="#64748b" /><rect x="-46" y="4" width="96" height="22" rx="11" fill="#475569" /></g>)}
         {showLife && T === 'day' && P !== 'snow' && !rain && <g className="lxaBird" style={{ animationDuration: '30s' }}>{[0, 1].map(i => <path key={i} className="lxaFlapV" d={'M ' + (i * 26) + ' ' + (110 + i * 12) + ' q 6 -7 12 0 q 6 -7 12 0'} stroke="#334155" strokeWidth="2.5" fill="none" strokeLinecap="round" />)}</g>}
         {P === 'beach'
           ? <g>
@@ -429,7 +445,7 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
         {children}
         {rain && <g style={lxaNone}>{Array.from({ length: 46 }, (_, i) => <path key={i} className="lxaRain" style={{ animationDelay: (-rnd()).toFixed(2) + 's' }} d={'M ' + (rnd() * (W + 40)) + ' ' + (rnd() * H) + ' l -5 16'} stroke="#e0f2fe" strokeOpacity="0.7" strokeWidth="2.2" strokeLinecap="round" />)}</g>}
         {snowing && <g style={lxaNone}>{Array.from({ length: 22 }, (_, i) => <circle key={i} className="lxaSnow" style={{ animationDelay: (-rnd() * 9).toFixed(2) + 's', animationDuration: (7 + rnd() * 5).toFixed(1) + 's' }} cx={rnd() * W} cy="0" r={2 + rnd() * 2.5} fill="#fff" opacity="0.9" />)}</g>}
-        {front && !indoor && !flat && P !== 'snow' && P !== 'beach' && P !== 'space' && <ArtGrass x={-6} y={H + 2} w={W + 12} n={Math.round(W / 14)} color={pal.tuft} seed={(seed || 1) + 4} />}
+        {front && !indoor && !flat && P !== 'underwater' && P !== 'snow' && P !== 'beach' && P !== 'space' && <ArtGrass x={-6} y={H + 2} w={W + 12} n={Math.round(W / 14)} color={pal.tuft} seed={(seed || 1) + 4} />}
         {vignette !== false && <rect width={W} height={H} fill="url(#lxaVignette)" style={lxaNone} />}
       </g>
     </g>
@@ -518,13 +534,13 @@ const Art = {
   Rock: ArtRock, Butterfly: ArtButterfly, Window: ArtWindow, Rug: ArtRug,
   Burst: ArtBurst, Bounce: ArtBounce, Float: ArtFloat, Sway: ArtSway,
   fill: ART_FILL, filter: ART_FILTER,
-  places: ['meadow', 'garden', 'farm', 'forest', 'park', 'beach', 'snow', 'space', 'room', 'bedroom', 'kitchen', 'table', 'lawn'],
+  places: ['meadow', 'garden', 'farm', 'forest', 'park', 'beach', 'snow', 'space', 'room', 'bedroom', 'kitchen', 'table', 'lawn', 'underwater'],
 };
 `;
 
 /** What the authoring agent is told about the art kit (appended to SDK_REFERENCE). */
 export const ART_REFERENCE = `- Art: the painted world every canvas can stand in, so all canvases share one sky, one light and one set of places. Use it inside an <svg>; nothing in it takes a tap.
-- Art.Scene({ w, h, place, time, ground, sun, moon, clouds, life, window, rug, front, children }): a whole place in layers, filling the svg (draw it as the svg's first child and put your own things inside it as children; it draws the dark stage rect and rounds the corners for you). place: 'meadow' | 'garden' (picket fence) | 'farm' (barn, wooden fence) | 'forest' (trees on the hills) | 'park' (two trees at the sides) | 'beach' (sea and sand) | 'snow' (falling snow) | 'space' (stars, a planet, moon ground) | 'room' | 'bedroom' | 'kitchen' (indoors: wall, window with the sky outside, light from it, wooden or tiled floor) | 'table' | 'lawn' (seen from above: a wooden tabletop or a grass lawn filling the svg, no sky, for things laid out on it: beads, puzzles, bugs). time: 'day' | 'dusk' | 'night' (stars, moon, fireflies; a bedroom is night unless you say day). ground: the y where the ground or floor starts (default 72% down outdoors, 60% indoors): stand your things on it. sun: false or { x, y }; clouds: how many (default 2); life: false stops the butterfly, birds, fireflies and snow; decor: false leaves out the place's loose flowers and the butterfly (use it when the child must count, find or match colours); weather: 'rain' (grey sky, no sun, falling rain) or 'snow'; wall: a colour for an indoor wall; window: false, an x for its middle, or { x, y, w, h }; rug: true or a colour (indoors); front: true adds grass tufts over the bottom edge.
+- Art.Scene({ w, h, place, time, ground, sun, moon, clouds, life, window, rug, front, children }): a whole place in layers, filling the svg (draw it as the svg's first child and put your own things inside it as children; it draws the dark stage rect and rounds the corners for you). place: 'meadow' | 'garden' (picket fence) | 'farm' (barn, wooden fence) | 'forest' (trees on the hills) | 'park' (two trees at the sides) | 'beach' (sea and sand) | 'snow' (falling snow) | 'space' (stars, a planet, moon ground) | 'room' | 'bedroom' | 'kitchen' (indoors: wall, window with the sky outside, light from it, wooden or tiled floor) | 'underwater' (sea with light rays, sand floor at ground, swaying weed, rising bubbles) | 'table' | 'lawn' (seen from above: a wooden tabletop or a grass lawn filling the svg, no sky, for things laid out on it: beads, puzzles, bugs). time: 'day' | 'dusk' | 'night' (stars, moon, fireflies; a bedroom is night unless you say day). ground: the y where the ground or floor starts (default 72% down outdoors, 60% indoors): stand your things on it. sun: false or { x, y }; clouds: how many (default 2); life: false stops the butterfly, birds, fireflies and snow; decor: false leaves out the place's loose flowers and the butterfly (use it when the child must count, find or match colours); weather: 'rain' (grey sky, no sun, falling rain) or 'snow'; wall: a colour for an indoor wall; window: false, an x for its middle, or { x, y, w, h }; rug: true or a colour (indoors); front: true adds grass tufts over the bottom edge.
 - Pieces for drawing a place yourself: Art.Sky({ w, h, time }), Art.Sun({ x, y, r }) (glow and turning rays), Art.Moon({ x, y, r }), Art.Stars({ w, h, n }), Art.Cloud({ x, y, s, drift }), Art.Hills({ y, w, h, color, amp, n, haze }), Art.Grass({ x, y, w, color }), Art.Tree({ x, y, s, kind: 'round'|'pine'|'apple' }) (stands on x, y), Art.Bush({ x, y, s, color, berries }), Art.Flower({ x, y, s, color, kind: 'daisy'|'tulip' }), Art.Fence({ x, y, w, h, color }), Art.Rock({ x, y, s }), Art.Window({ x, y, w, h, time, curtains }), Art.Rug({ x, y, rx, ry, color }), Art.Shadow({ x, y, w }) (a soft shadow on the ground under a thing), Art.Glow({ x, y, r, color }) (soft light: a lamp, a torch, a firefly), Art.Butterfly({ x, y, color }). Without an Art.Scene, draw <Art.Defs /> once first.
 - Materials, for things you draw: fill={Art.fill.shade} over a flat shape gives it light on top and dark below (draw the shape twice: its colour, then the shade); Art.fill.sheen for a round thing (a ball, a bubble, a fruit), Art.fill.cylinder for a pipe, trunk or can, and Art.fill.wood, woodLight, clay, metal, glass, water, soil, gold, glow and beam as materials; filter={Art.filter.soft} blurs a shadow. Give every solid thing a soft Art.Shadow where it meets the ground.
 - Juice, the world's reply to what the child did, the same for a right and a wrong try (never a sign of being right): Art.Burst({ x, y, kind: 'pop'|'sparkle'|'dust'|'splash'|'hearts'|'notes'|'leaves', play, color, size }) plays once each time play changes (pass a count or Date.now() from the tap; null shows nothing): a bubble pops, a block lands in dust, water splashes, a fed friend shows hearts. Art.Bounce({ play, kind: 'squash'|'hop'|'wobble'|'pop-in'|'shake', children }) moves what it wraps once when play changes (a thing that lands squashes, a toy that is tapped hops); its children keep their state. Art.Float({ amp, s, children }) bobs gently forever (a balloon, a boat); Art.Sway({ deg, s, children }) sways from the bottom (a plant, a flag).`;
