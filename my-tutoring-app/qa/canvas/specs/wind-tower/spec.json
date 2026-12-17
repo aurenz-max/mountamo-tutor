@@ -1,0 +1,455 @@
+{
+  "id": "wind-tower",
+  "title": "Wind Tower",
+  "request": {
+    "topic": "Engineering design: towers that stand in the wind",
+    "grade": "grade 1 to grade 5",
+    "objective": "Build a tower that reaches a set height and stays standing in the wind: loose blocks tip over at any joint, so every level must be wide, tied together by beams, or held down by weight."
+  },
+  "from": "written by Claude Code (no model call) on the open-build kit (useBuild, settleBlocks, buildTop), USER 2026-12-17",
+  "program": "program.tsx",
+  "build": "open",
+  "polish": [
+    "An open build: wood blocks, wood beams and heavy stones, any layout. The goal reads what the tower does in the wind, never one layout.",
+    "One wind rule judges the goal and the Blow test: at every joint, the wind's push on each row above it (stronger higher up) times its height above the joint must be less than the weight above it times how far it sits upwind of the edge it tips over. Stone weighs three times wood.",
+    "Blow the wind is a test the child may skip; Check judges the build. A part that fails swings over the edge it tips on, so the child sees which joint was weak.",
+    "Problem 1: a skinny stack tips, a wide foot or two tied posts hold. Problem 2: a higher flag and stronger wind, so a wide base under a thin stem still tips at the top joint; tying posts with beams holds. Problem 3: a few pieces and very strong wind, so a heavy stone stem still tips; stone in tied posts, high or low, holds."
+  ],
+  "serves": {
+    "grades": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "wind tips a narrow tower at its joints",
+    "summary": "Build any tower from wood blocks, beams and heavy stones that reaches a flag and stays standing when the wind blows: a narrow stack tips at its weakest joint, so the tower needs a wide footprint at every level, posts tied together with beams, or weight where it holds."
+  },
+  "problems": [
+    {
+      "params": {
+        "height": 4,
+        "wind": 1
+      },
+      "ask": "Build a lookout tower that reaches the flag and stays up when the wind blows.",
+      "goal": "A tower at least 4 squares tall whose every joint holds against a light wind from the left.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-beam",
+          "to": "#c6-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c6-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c6-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c6-3",
+          "shot": "tower"
+        },
+        {
+          "do": "click",
+          "target": "#blow"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-block",
+            "to": "#c5-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-block",
+            "to": "#c5-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-block",
+            "to": "#c5-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-block",
+            "to": "#c7-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-block",
+            "to": "#c7-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-block",
+            "to": "#c7-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-beam",
+            "to": "#c6-3"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c6-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c6-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c6-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c6-3"
+        },
+        {
+          "do": "click",
+          "target": "#blow"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ]
+    },
+    {
+      "params": {
+        "height": 6,
+        "wind": 2
+      },
+      "ask": "The wind is stronger now and the flag is higher. Build a tower that reaches it and stays up.",
+      "goal": "A tower at least 6 squares tall whose every joint holds against a strong wind, so the narrow top is tied in or widened.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c5-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c7-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-beam",
+          "to": "#c6-2",
+          "shot": "first-floor"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c5-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c5-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c7-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c7-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-beam",
+          "to": "#c6-5"
+        },
+        {
+          "do": "click",
+          "target": "#blow"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-beam",
+            "to": "#c6-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-beam",
+            "to": "#c6-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-beam",
+            "to": "#c6-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-beam",
+            "to": "#c6-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-beam",
+            "to": "#c6-4"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-beam",
+            "to": "#c6-5"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-beam",
+          "to": "#c6-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c6-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c6-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c6-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c6-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c6-5"
+        },
+        {
+          "do": "click",
+          "target": "#blow"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ]
+    },
+    {
+      "params": {
+        "height": 6,
+        "wind": 3,
+        "parts": {
+          "block": 6,
+          "beam": 2,
+          "stone": 4
+        }
+      },
+      "ask": "A very strong wind is coming, and the yard has only a few pieces. Build a tower that reaches the flag and stays up.",
+      "goal": "A tower at least 6 squares tall from the yard's few pieces that holds against a very strong wind: heavy stone alone does not save a narrow tower.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-stone",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-stone",
+          "to": "#c5-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-stone",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-stone",
+          "to": "#c7-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-beam",
+          "to": "#c6-2",
+          "shot": "stone-floor"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c5-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c5-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c7-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c7-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-beam",
+          "to": "#c6-5"
+        },
+        {
+          "do": "click",
+          "target": "#blow"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-block",
+            "to": "#c5-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-block",
+            "to": "#c5-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-block",
+            "to": "#c7-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-block",
+            "to": "#c7-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-beam",
+            "to": "#c6-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-stone",
+            "to": "#c5-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-stone",
+            "to": "#c5-4"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-stone",
+            "to": "#c7-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-stone",
+            "to": "#c7-4"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-beam",
+            "to": "#c6-5"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-stone",
+          "to": "#c6-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-stone",
+          "to": "#c6-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-stone",
+          "to": "#c6-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-stone",
+          "to": "#c6-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c6-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-block",
+          "to": "#c6-5"
+        },
+        {
+          "do": "click",
+          "target": "#blow"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ]
+    }
+  ]
+}

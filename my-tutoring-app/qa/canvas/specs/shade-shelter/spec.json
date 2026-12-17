@@ -1,0 +1,444 @@
+{
+  "id": "shade-shelter",
+  "title": "Shade Shelter",
+  "request": {
+    "topic": "Light and shadow: building shade",
+    "grade": "grade 1 to grade 3",
+    "objective": "Build a structure that keeps a spot in the shade (K-PS3-2): light travels in straight lines from the sun, so an object that blocks it makes a shadow on the side away from the sun, and the shadow moves as the sun moves across the sky (1-PS4-3)."
+  },
+  "from": "written by Claude Code (no model call) on the open-build kit (useBuild, settleBlocks), USER 2026-12-17",
+  "program": "program.tsx",
+  "build": "open",
+  "polish": [
+    "An open build: posts and boards, any layout. The goal reads whether the bed is in shade under straight-line sunlight for every listed time of day, never one layout.",
+    "One light rule draws the shadows and judges the goal: parallel rays at the sun's slant, a ground point is shaded when its ray toward the sun passes through a board. Boards reach across the whole bed so they make a shadow band; posts are thin poles whose shadow is a thin line.",
+    "Shadows are drawn live (on the ground and as a soft shape in the air) because seeing where a shadow falls is the lesson; Buddy sleeps the same way in sun or shade, so nothing on screen is a verdict. Tapping the sun shows its rays; Move the sun steps through the listed times. Check judges every listed time whether or not the child moved the sun.",
+    "Problem 1: noon, a roof over the bed (miss: posts alone). Problem 2: a low morning sun, so the shadow shifts right and the noon roof leaves half the bed in sun; a roof moved toward the sun or a wall on the sunny side works. Problem 3: morning and afternoon, so shade is needed on both sides (miss: the morning build). Problem 4: all day, so walls alone leave the bed sunny at noon; a hut of two walls and a roof works."
+  ],
+  "serves": {
+    "grades": [
+      "1",
+      "2",
+      "3"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "straight-line light makes shadows that move",
+    "summary": "Build any shelter from posts and boards that keeps a puppy's bed in shade when the sun is overhead, low in the morning and low in the afternoon: light travels in straight lines, so a board shades the ground on the side away from the sun and the shadow moves as the sun moves."
+  },
+  "problems": [
+    {
+      "params": {
+        "times": [
+          "noon"
+        ]
+      },
+      "ask": "It is noon and the sun is hot. Build a shelter that keeps Buddy's bed in the shade.",
+      "goal": "At noon, with the sun straight overhead, a board covers the whole bed and nothing stands on the bed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-post2",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-post2",
+          "to": "#c8-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-board4",
+          "to": "#c6-2",
+          "ox": 22,
+          "shot": "roof"
+        },
+        {
+          "do": "click",
+          "target": "#sun"
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-post3",
+            "to": "#c5-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-post3",
+            "to": "#c8-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-board4",
+            "to": "#c6-3",
+            "ox": 22
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-post2",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-post2",
+          "to": "#c8-0"
+        },
+        {
+          "do": "click",
+          "target": "#sun"
+        }
+      ]
+    },
+    {
+      "params": {
+        "times": [
+          "morning"
+        ]
+      },
+      "ask": "Now it is morning and the sun is low. Build a shelter that keeps Buddy's bed in the shade.",
+      "goal": "With the morning sun low on the left, the shadow falls to the right of what makes it, so the shade must come from a board moved toward the sun or a wall on the sunny side.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-post2",
+          "to": "#c2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-post2",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-board4",
+          "to": "#c3-2",
+          "ox": 22,
+          "shot": "roof"
+        },
+        {
+          "do": "click",
+          "target": "#sun"
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-board3",
+            "to": "#c6-0"
+          },
+          {
+            "do": "click",
+            "target": "#p0"
+          },
+          {
+            "do": "click",
+            "target": "#sun"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-post2",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-post2",
+          "to": "#c8-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-board4",
+          "to": "#c6-2",
+          "ox": 22
+        },
+        {
+          "do": "click",
+          "target": "#sun"
+        }
+      ]
+    },
+    {
+      "params": {
+        "times": [
+          "morning",
+          "afternoon"
+        ]
+      },
+      "ask": "Buddy naps all morning and all afternoon. Build a shelter that keeps the bed in the shade the whole time.",
+      "goal": "The bed is in shade with the sun low on the left and again with it low on the right: shade on both sides of the bed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-post2",
+          "to": "#c2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-post2",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-board4",
+          "to": "#c3-2",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-post2",
+          "to": "#c8-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-post2",
+          "to": "#c11-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-board4",
+          "to": "#c9-2",
+          "ox": 22,
+          "shot": "two-roofs"
+        },
+        {
+          "do": "click",
+          "target": "#move-sun"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-board3",
+            "to": "#c6-0"
+          },
+          {
+            "do": "click",
+            "target": "#p0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-board3",
+            "to": "#c9-0"
+          },
+          {
+            "do": "click",
+            "target": "#p1"
+          },
+          {
+            "do": "click",
+            "target": "#move-sun"
+          },
+          {
+            "do": "wait",
+            "ms": 300
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-board3",
+            "to": "#c6-0"
+          },
+          {
+            "do": "click",
+            "target": "#p0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-board3",
+            "to": "#c9-0"
+          },
+          {
+            "do": "click",
+            "target": "#p1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-board4",
+            "to": "#c6-3",
+            "ox": 22
+          },
+          {
+            "do": "click",
+            "target": "#move-sun"
+          },
+          {
+            "do": "wait",
+            "ms": 300
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-post2",
+          "to": "#c2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-post2",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-board4",
+          "to": "#c3-2",
+          "ox": 22
+        },
+        {
+          "do": "click",
+          "target": "#move-sun"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "times": [
+          "morning",
+          "noon",
+          "afternoon"
+        ]
+      },
+      "ask": "Buddy sleeps from morning to afternoon. Build a shelter that keeps the bed in the shade all day.",
+      "goal": "The bed is in shade with the morning sun, the noon sun overhead and the afternoon sun: something over the bed and something on each low-sun side.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-board3",
+          "to": "#c6-0"
+        },
+        {
+          "do": "click",
+          "target": "#p0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-board3",
+          "to": "#c9-0"
+        },
+        {
+          "do": "click",
+          "target": "#p1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-board4",
+          "to": "#c6-3",
+          "ox": 22,
+          "shot": "hut"
+        },
+        {
+          "do": "click",
+          "target": "#move-sun"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        },
+        {
+          "do": "click",
+          "target": "#move-sun"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-board3",
+            "to": "#c5-0"
+          },
+          {
+            "do": "click",
+            "target": "#p0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-board3",
+            "to": "#c10-0"
+          },
+          {
+            "do": "click",
+            "target": "#p1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-post2",
+            "to": "#c5-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-post2",
+            "to": "#c8-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-board4",
+            "to": "#c6-2",
+            "ox": 22
+          },
+          {
+            "do": "click",
+            "target": "#move-sun"
+          },
+          {
+            "do": "wait",
+            "ms": 300
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-board3",
+          "to": "#c6-0"
+        },
+        {
+          "do": "click",
+          "target": "#p0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-board3",
+          "to": "#c9-0"
+        },
+        {
+          "do": "click",
+          "target": "#p1"
+        },
+        {
+          "do": "click",
+          "target": "#move-sun"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ]
+}
