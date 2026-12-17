@@ -419,4 +419,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Build a shade from blocks that keeps sunlight off a snowman: a roof for a high sun, a wall on the sun's side for a low sun, both for a sun that moves all day. Sunlight and shade, ready for kindergarten." },
   "river-bridge": { title: "River Bridge", subject: "SCIENCE", strand: "Building", tier: "ready-for-k",
     skill: "Build any bridge from wooden blocks that gets a car across a river and lets the fish and a boat through; a block with nothing under one end falls in. Bridges, ready for kindergarten." },
+  "chick-pen": { title: "Pen for the Chicks", subject: "MATHEMATICS", strand: "Building", tier: "age-4",
+    skill: "Build a fence from posts and rails, seen from above, all the way round one chick, three chicks, then a chick by a pond so the fox cannot get in. A closed shape has an inside, for age 4." },
+  "marble-run": { title: "Marble Run", subject: "SCIENCE", strand: "Building", tier: "ready-for-k",
+    skill: "Build a run from blocks that takes a marble from a shelf into a cup on the floor, on a stool, and past a toy box: a marble drops down steps but never rolls up. Ramps, ready for kindergarten." },
 };
