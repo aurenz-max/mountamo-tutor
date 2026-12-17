@@ -4,6 +4,7 @@ function Display({ params, lumina }) {
   // settles on the bottom by its own nature. A card can be dragged to the other mat; the toy in the tub stays put.
   // params.toys: [{ kind, size }] where kind is one of the TOYS below and size 'big' | 'small' (optional). params.floats
   // can override a toy's truth: { kind: true | false }. params.tiles: the wall tile colour.
+  // It stands in the kit's Art.Scene (a room with a tiled wall); a toy that drops in splashes, a card that lands puffs.
   const W = 680, H = 450;
   const TOYS = {
     duck: { pic: '🦆', name: 'duck', floats: true }, leaf: { pic: '🍁', name: 'leaf', floats: true }, log: { pic: '🪵', name: 'log', floats: true },
@@ -27,6 +28,7 @@ function Display({ params, lumina }) {
   const [mat, setMat] = useState(() => toys.map(() => null)); // 'float' | 'sink' | null (still on the shelf)
   const [drag, setDrag] = useState(null); // { what: 'toy' | 'card', i, x, y, x0, y0, finger }
   const [hop, setHop] = useState(null);
+  const [splash, setSplash] = useState({ n: 0, x: 0 }), [puff, setPuff] = useState({ n: 0, x: 0, y: 0 });
   const told = useRef(false);
   const svgRef = useRef(null);
 
@@ -56,6 +58,8 @@ function Display({ params, lumina }) {
     if (what === 'toy' && !mat[i]) {
       if (!told.current && z !== (toys[i].floats ? 'float' : 'sink')) { told.current = true; lumina.event('wrong-try', `${toys[i].name} on the ${z} mat`); }
     }
+    if (what === 'toy' && !mat[i]) setTimeout(() => setSplash(q => ({ n: q.n + 1, x: tubX(i) })), 380);
+    else { const M = MAT[z]; setPuff(q => ({ n: q.n + 1, x: M.x + M.w / 2, y: M.y + M.h - 40 })); }
     setMat(m => m.map((v, k) => (k === i ? z : v)));
   };
 
@@ -118,28 +122,23 @@ function Display({ params, lumina }) {
 .sfBobSlow{animation:sfB 2.2s ease-in-out 1.4s infinite}@keyframes sfB{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(5px) rotate(4deg)}}
 .sfBob{animation:sfB 2.2s ease-in-out infinite}`}</style>
         </defs>
+        <Art.Scene w={W} h={H} place="room" ground={300} wall={tiles} window={false}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" />
-          <rect width={W} height={H} rx="14" fill={tiles} />
           {Array.from({ length: 10 }, (_, r) => Array.from({ length: 15 }, (_, c) => <rect key={r + '-' + c} x={c * 48 - (r % 2) * 24 + 2} y={r * 30 + 2} width="44" height="26" rx="3" fill="#fff" opacity="0.35" />))}
-          {/* the floor */}
-          <path d={`M 0 300 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="url(#sfFloor)" />
-          {Array.from({ length: 8 }, (_, i) => <path key={i} d={`M ${i * 97} 300 L ${(i - 3.5) * 140 + 340} ${H}`} stroke="#475569" strokeOpacity="0.5" strokeWidth="2" />)}
-          <path d={`M 0 360 H ${W}`} stroke="#475569" strokeOpacity="0.5" strokeWidth="2" />
           {/* the shelf */}
           <rect x="120" y="98" width="440" height="14" rx="4" fill="#000" opacity="0.18" transform="translate(4 6)" />
           <path d="M 120 98 l 10 -8 h 440 l -10 8 Z" fill="#d9a066" /><rect x="120" y="98" width="440" height="14" rx="3" fill="#b5763a" /><rect x="120" y="98" width="440" height="14" rx="3" fill="url(#sfShade)" />
           {[150, 530].map(x => <path key={x} d={`M ${x} 112 v 18 h 14`} fill="none" stroke="#78350f" strokeWidth="5" strokeLinecap="round" />)}
           {/* the mats */}
           {['float', 'sink'].map(k => { const M = MAT[k]; return <g key={k}>
-            <rect x={M.x + 4} y={M.y + 6} width={M.w} height={M.h} rx="18" fill="#000" opacity="0.2" />
+            <Art.Shadow x={M.x + M.w / 2} y={M.y + M.h + 2} w={M.w + 20} />
             <rect id={'mat-' + k} x={M.x} y={M.y} width={M.w} height={M.h} rx="18" fill="#c2410c" />
             <rect x={M.x} y={M.y} width={M.w} height={M.h} rx="18" fill="url(#sfShade)" opacity="0.5" />
             <rect x={M.x + 10} y={M.y + 10} width={M.w - 20} height={M.h - 20} rx="12" fill="none" stroke="#fed7aa" strokeOpacity="0.7" strokeWidth="3" strokeDasharray="10 8" />
             <g transform={`translate(${M.x + M.w / 2} ${M.y + 52})`}>{matIcon(k)}</g>
           </g>; })}
           {/* the tub: back wall and water */}
-          <ellipse cx={TUB.x + TUB.w / 2} cy={TUB.y + TUB.h + 4} rx={TUB.w * 0.58} ry="12" fill="#000" opacity="0.3" />
+          <Art.Shadow x={TUB.x + TUB.w / 2} y={TUB.y + TUB.h + 4} w={TUB.w * 1.2} />
           <rect x={TUB.x} y={TUB.y} width={TUB.w} height={TUB.h} rx="14" fill="#e0f2fe" opacity="0.35" stroke="#94a3b8" strokeWidth="3" />
           <rect x={TUB.x + 4} y={SURF} width={TUB.w - 8} height={TUB.y + TUB.h - SURF - 4} rx="10" fill="#7dd3fc" opacity="0.45" />
           <rect x={TUB.x + 6} y={FLOOR + 4} width={TUB.w - 12} height="8" rx="4" fill="#cbd5e1" opacity="0.6" />
@@ -153,8 +152,11 @@ function Display({ params, lumina }) {
           <rect x={TUB.x - 4} y={TUB.y - 6} width={TUB.w + 8} height="12" rx="6" fill="#cbd5e1" stroke="#64748b" strokeWidth="2" />
           <path d={`M ${TUB.x + 16} ${TUB.y + 20} V ${TUB.y + TUB.h - 30}`} stroke="#fff" strokeOpacity="0.5" strokeWidth="5" strokeLinecap="round" />
         </g>
+        <Art.Burst x={splash.x} y={SURF} kind="splash" play={splash.n || null} />
+        <Art.Burst x={puff.x} y={puff.y} kind="dust" play={puff.n || null} />
         {toys.map(card)}
         {toys.map(shelfToy)}
+        </Art.Scene>
       </svg>
     </Panel>
   );
