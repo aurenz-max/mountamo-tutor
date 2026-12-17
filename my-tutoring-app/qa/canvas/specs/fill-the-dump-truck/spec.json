@@ -17,7 +17,8 @@
     "The machine art comes from digger-scoops/machine-art.tsx through inline-art.mjs; edit body.tsx, not program.tsx.",
     "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
     "The last problem has two lumps in each truck and one full, so the number of lumps does not give the answer: full is about the space left.",
-    "The truck with space is the blue left one in problem 4 and the red right one in problem 5."
+    "The truck with space is the blue left one in problem 4 and the red right one in problem 5.",
+    "12-17: restyled onto the art kit (Art.Scene meadow by day with a dug-earth patch, written in body.tsx; dust puffs at every drop); goals and plays unchanged."
   ],
   "problems": [
     {
