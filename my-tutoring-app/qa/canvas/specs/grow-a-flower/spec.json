@@ -1,0 +1,235 @@
+{
+ "id": "grow-a-flower",
+ "title": "Grow a Flower",
+ "request": {
+  "topic": "What a plant needs to grow: water and sunlight",
+  "grade": "preschool (age 3)",
+  "objective": "Give a plant what it needs to grow: water it (not too much) and move it out of the dark into the sun, and tell which one a sad plant is missing."
+ },
+ "from": "written by Claude Code (no model call) for Chris's young-learner biology ask, USER 2026-12-17",
+ "program": "program.tsx",
+ "polish": [
+  "Two hand actions the child already has: hold a watering can to pour (let go to stop) and drag a pot between a dark shed and a sunny garden.",
+  "The plant answers what it gets, live and by the same rules on every problem: dry droops it brown, the dark grows it thin, pale and leaning, too much water drowns it yellow in a puddle, water and sun open its flower. Cause and effect is the lesson, so the world shows it; no word, tick or colour outside the plant changes.",
+  "Strong look (USER 2026-12-17 asked for it): layered sky, turning sun with light beams on the garden, hazy hills, picket fence, a plank shed with a dark inside, clay pots with a rim and shade, metal-spouted cans that tilt and pour drops.",
+  "Every miss is the common idea a young child holds: a few drops are enough, a plant in the dark only needs more water, and more water is always better."
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "place"
+  ],
+  "mechanism": "plants need water and sunlight",
+  "summary": "Hold a watering can and drag flower pots out of a dark shed into the sun until each plant grows tall and opens its flower: water a thirsty flower, bring a pale one into the light, give a sunflower both, water a little pot without flooding it, then work out what each of two plants is missing. What plants need to grow, for a three-year-old."
+ },
+ "problems": [
+  {
+   "params": {
+    "pots": [
+     {
+      "at": "sun",
+      "water": 0,
+      "plant": "daisy"
+     }
+    ]
+   },
+   "ask": "The flower is thirsty! Give it a drink.",
+   "goal": "The daisy's soil is damp, not dry and not flooded, and it stands in the sun.",
+   "proof": [
+    {
+     "do": "hold",
+     "target": "#can-0",
+     "ms": 2400,
+     "shot": "watered"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "hold",
+     "target": "#can-0",
+     "ms": 500
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "pots": [
+     {
+      "at": "shed",
+      "water": 0.6,
+      "plant": "tulip"
+     }
+    ],
+    "say": true
+   },
+   "ask": "This tulip lives in the dark shed. Does it need water or sun? Help it grow.",
+   "goal": "The tulip is moved out of the shed into the sunny garden, its soil still damp.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pot-0",
+     "to": "#garden",
+     "shot": "in-the-sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "hold",
+     "target": "#can-0",
+     "ms": 1000
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "pots": [
+     {
+      "at": "shed",
+      "water": 0,
+      "plant": "sunflower"
+     }
+    ]
+   },
+   "ask": "Grow a big sunflower!",
+   "goal": "The sunflower is in the sunny garden and its soil is damp: it needs both.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pot-0",
+     "to": "#garden",
+     "shot": "moved"
+    },
+    {
+     "do": "hold",
+     "target": "#can-0",
+     "ms": 2400,
+     "shot": "watered"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "hold",
+     "target": "#can-0",
+     "ms": 2400
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "pots": [
+     {
+      "at": "sun",
+      "water": 0,
+      "size": "little",
+      "plant": "daisy"
+     }
+    ]
+   },
+   "ask": "Water the little flower. Not too much!",
+   "goal": "The little pot's soil is damp and no water spilled out.",
+   "proof": [
+    {
+     "do": "hold",
+     "target": "#can-0",
+     "ms": 1200,
+     "shot": "watered"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "hold",
+     "target": "#can-0",
+     "ms": 3600
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "pots": [
+     {
+      "at": "sun",
+      "water": 0,
+      "plant": "tulip"
+     },
+     {
+      "at": "shed",
+      "water": 0.6,
+      "plant": "daisy"
+     }
+    ]
+   },
+   "ask": "Help both flowers grow.",
+   "goal": "Both pots stand in the sunny garden with damp soil: the tulip watered, the daisy moved out of the shed.",
+   "proof": [
+    {
+     "do": "hold",
+     "target": "#can-0",
+     "ms": 2400,
+     "shot": "tulip-watered"
+    },
+    {
+     "do": "drag",
+     "target": "#pot-1",
+     "to": "#garden",
+     "shot": "daisy-moved"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "hold",
+     "target": "#can-0",
+     "ms": 2400
+    },
+    {
+     "do": "hold",
+     "target": "#can-1",
+     "ms": 1000
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  }
+ ]
+}
