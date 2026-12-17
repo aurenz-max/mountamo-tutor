@@ -3,7 +3,8 @@ function Display({ params, lumina }) {
   // Whichever car goes in, it couples and the cars hop in turn behind the engine, one kind high and the other low, each
   // with a puff of its own colour: the pattern, or the break in it, can be seen. It can be swapped until Check.
   // params.cars: the train from the engine back, with '?' at the gap. params.siding: the two loose cars.
-  // Kinds: 'red', 'blue', 'yellow', 'green', 'coal', 'logs'.
+  // Kinds: 'red', 'blue', 'yellow', 'green', 'coal', 'logs'. It runs through the kit's Art.Scene (a meadow by day); every
+  // car put down lands in a puff of dust, wherever it goes.
   const W = 680, H = 448, RAIL = 238, SIDE = 400, CW = 94, PITCH = 99, EW = 156;
   const COLOUR = { red: '#dc2626', blue: '#2563eb', yellow: '#facc15', green: '#16a34a', coal: '#44403c', logs: '#a9713f' };
   const NAMES = { red: 'red car', blue: 'blue car', yellow: 'yellow car', green: 'green car', coal: 'coal car', logs: 'log car' };
@@ -14,6 +15,7 @@ function Display({ params, lumina }) {
   const [drag, setDrag] = useState(null);
   const [go, setGo] = useState(null); // performance time the last car coupled
   const [now, setNow] = useState(0);
+  const [land, setLand] = useState({ n: 0, x: 0, y: 0 });
   const svgRef = useRef(null), BEAT = 400, RUN = cars.length * BEAT + 1500;
 
   useEffect(() => {
@@ -38,6 +40,7 @@ function Display({ params, lumina }) {
     const p = point(e), k = drag.k;
     setDrag(null);
     if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return;
+    setLand(l => ({ n: l.n + 1, x: p.x, y: p.y < 292 && Math.abs(p.x - carX(gap) - CW / 2) < 130 ? RAIL : on === k ? SIDE : p.y + 36 }));
     if (p.y < 292 && Math.abs(p.x - carX(gap) - CW / 2) < 130) { setOn(k); const n = performance.now(); setNow(n); setGo(n); }
     else if (on === k) { setOn(null); setGo(null); }
   };
@@ -68,7 +71,6 @@ function Display({ params, lumina }) {
     {wheel(34, 13, roll)}{wheel(74, 21, roll)}{wheel(120, 21, roll)}{(() => { const a = roll * Math.PI / 180, dx = Math.cos(a) * 11, dy = Math.sin(a) * 11; return <g><rect x={70 + dx} y={-25 + dy} width="56" height="7" rx="3" fill="#d4d4d8" stroke={dark} />{[74, 120].map(x => <circle key={x} cx={x + dx} cy={-21.5 + dy} r="4" fill="#71717a" stroke={dark} />)}</g>; })()}
   </g>;
   const track = (x1, x2, y) => <g><path d={`M ${x1} ${y + 18} L ${x1 + 8} ${y + 2} H ${x2 - 8} L ${x2} ${y + 18} Z`} fill="#6b625a" />{Array.from({ length: Math.floor((x2 - x1) / 24) }, (_, i) => <g key={i}><rect x={x1 + 6 + i * 24} y={y + 5} width="13" height="7" rx="1" fill="#5b3a1c" /><rect x={x1 + 6 + i * 24} y={y + 4} width="13" height="2" fill="#9a6a3c" /></g>)}<rect x={x1} y={y} width={x2 - x1} height="5" fill="#52525b" /><rect x={x1} y={y - 1} width={x2 - x1} height="2" fill="#f4f4f5" /></g>;
-  const pine = (x, y, s) => <g key={x} transform={`translate(${x} ${y}) scale(${s})`}><rect x="-4" y="-10" width="8" height="14" fill="#6b4423" />{[0, 1, 2].map(k => <path key={k} d={`M ${-30 + k * 7} ${-8 - k * 20} L 0 ${-46 - k * 20} L ${30 - k * 7} ${-8 - k * 20} Z`} fill={['#166534', '#15803d', '#22a04f'][k]} />)}</g>;
   const hopY = i => { const u = (t - 200 - i * BEAT) / BEAT; return u > 0 && u < 1 ? -Math.sin(u * Math.PI) * ((cars[i] === '?' ? on : cars[i]) === first ? 30 : 9) : 0; };
   const jolt = t >= 0 && t < 260 ? Math.sin(t / 260 * Math.PI) * 6 : 0;
   const looseEl = k => {
@@ -86,16 +88,12 @@ function Display({ params, lumina }) {
           <linearGradient id="ntBoiler" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity="0.2" /><stop offset="0.22" stopColor="#fff" stopOpacity="0.55" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.55" /></linearGradient>
           <linearGradient id="ntBark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.28" /><stop offset="0.4" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.5" /></linearGradient>
           <linearGradient id="ntSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0.4" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.4" /></linearGradient>
-          <linearGradient id="ntSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6db8e8" /><stop offset="0.5" stopColor="#fde7c3" /><stop offset="0.7" stopColor="#fbc9a0" /></linearGradient>
-          <linearGradient id="ntGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#86b85a" /><stop offset="1" stopColor="#4f8a3c" /></linearGradient>
           <radialGradient id="ntGlow"><stop offset="0" stopColor="#fef9c3" /><stop offset="1" stopColor="#fde047" stopOpacity="0" /></radialGradient>
           <style>{`.ntPuff{animation:ntPuff 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes ntPuff{0%{transform:scale(.4);opacity:.85}100%{transform:translate(34px,-54px) scale(2);opacity:0}}`}</style>
         </defs>
+        <Art.Scene w={W} h={H} place="meadow" ground={RAIL - 16} decor={false} front>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="url(#ntSky)" /><circle cx="600" cy="70" r="30" fill="#fff3c4" /><circle cx="600" cy="70" r="52" fill="#fff3c4" opacity="0.3" />
-          <path d="M 0 206 L 70 106 L 130 166 L 220 70 L 320 180 L 400 116 L 480 176 L 560 110 L 680 206 Z" fill="#8e9cc0" /><path d="M 220 70 L 320 180 H 236 Z M 70 106 L 130 166 L 88 180 Z M 560 110 L 680 206 H 590 Z" fill="#6f7ea6" /><path d="M 220 70 L 250 103 L 230 98 L 216 110 L 198 94 Z M 70 106 L 92 128 L 74 124 L 54 130 Z M 560 110 L 588 133 L 566 128 L 538 134 Z" fill="#fff" />
-          <path d="M 0 214 Q 120 160 270 200 T 520 190 T 680 198 V 270 H 0 Z" fill="#a7cf7c" /><path d={`M 0 ${RAIL - 16} H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="url(#ntGrass)" />
-          {[[22, 212, 0.8], [66, 206, 0.55], [470, 200, 0.6], [640, 212, 0.9], [596, 206, 0.55]].map(([x, y, s]) => pine(x, y, s))}
+          {[[24, 0.42], [58, 0.32], [656, 0.4]].map(([x, k]) => <Art.Tree key={x} x={x} y={RAIL - 14} s={k} kind="pine" />)}
           <path d={`M 0 ${RAIL + 46} H ${W}`} stroke="#fdf6e3" strokeWidth="5" opacity="0.85" />{Array.from({ length: 23 }, (_, i) => <rect key={i} x={i * 30 + 6} y={RAIL + 34} width="7" height="30" rx="2" fill="#fdf6e3" stroke="#a8a29e" strokeWidth="0.8" />)}
           {Array.from({ length: 18 }, (_, i) => <g key={i} transform={`translate(${(i * 113 + 20) % W} ${RAIL + 78 + (i * 37) % 34})`}><path d="M 0 0 v 8" stroke="#3f6212" strokeWidth="2" /><circle r="3.5" fill={['#f472b6', '#fde047', '#fff'][i % 3]} /></g>)}
           {track(0, W, RAIL)}{track(110, W - 110, SIDE)}
@@ -110,6 +108,8 @@ function Display({ params, lumina }) {
         <g id="gap" style={{ pointerEvents: 'none' }}><rect x={carX(gap)} y={RAIL - 78} width={CW} height="76" rx="10" fill={on ? 'transparent' : '#fff'} fillOpacity="0.22" stroke={on ? 'transparent' : '#334155'} strokeWidth="3.5" strokeDasharray="10 8" /></g>
         {siding.filter(k => !(drag && drag.k === k)).map(looseEl)}
         {drag && looseEl(drag.k)}
+        <Art.Burst x={land.x} y={land.y} kind="dust" play={land.n} />
+        </Art.Scene>
       </svg>
     </Panel>
   );
