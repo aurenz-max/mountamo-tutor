@@ -25,7 +25,7 @@ from ...core.config import settings
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
-MODEL = os.environ.get("LUMINA_LIVE_MODEL") or "gemini-3.8-live"
+MODEL = os.environ.get("LUMINA_LIVE_MODEL") or "gemini-4-live"
 VOICE = "Leda"
 
 client = genai.Client(api_key=settings.GEMINI_API_KEY, http_options={"api_version": "v1beta"})

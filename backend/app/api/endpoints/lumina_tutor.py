@@ -46,10 +46,11 @@ client = genai.Client(
 
 DEFAULT_VOICE = "Leda"
 # LUMINA_LIVE_MODEL (process env) overrides the Live model for A/B drives.
-# Default flipped to gemini-3.8-live on the user's 2026-09-15 ruling (A/B report:
+# Default flipped to gemini-4-live on the user's 2026-12-15 request (hands-on trial).
+# Before that, gemini-3.8-live from the user's 2026-09-15 ruling (A/B report:
 # qa/tutor-reports/live-model-ab-gemini-3.8-live-2026-09-15.md). Rollback = the
-# previous default, "gemini-3.1-flash-live-preview", here or via the env override.
-MODEL = os.environ.get("LUMINA_LIVE_MODEL") or "gemini-3.8-live"
+# 3.8 default, "gemini-3.8-live" (or 3.1: "gemini-3.1-flash-live-preview"), here or via the env override.
+MODEL = os.environ.get("LUMINA_LIVE_MODEL") or "gemini-4-live"
 # Live speech language. Unset, the model infers the language from the audio and
 # the prompt, and gemini-3.8-live drifts into Spanish mid-session.
 # LUMINA_LIVE_LANGUAGE (process env) overrides it for non-English drives.
