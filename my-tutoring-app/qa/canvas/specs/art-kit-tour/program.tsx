@@ -4,23 +4,23 @@ function Display({ params, lumina }) {
   // author can copy the idioms. params.place, params.time: the Art.Scene place and time. params.taps: taps wanted.
   // params.burst: the burst a tap plays.
   const W = 680, H = 440;
-  const place = String(params.place || 'meadow'), time = String(params.time || 'day');
+  const place = String(params.place || 'meadow'), time = String(params.time || 'day'), weather = params.weather ? String(params.weather) : undefined;
   const taps = Number(params.taps) || 1, burst = String(params.burst || 'sparkle');
   const indoor = place === 'room' || place === 'bedroom' || place === 'kitchen';
   const G = indoor ? 264 : 317;
   const [n, setN] = useState(0);
   useEffect(() => {
     lumina.goal(n >= taps);
-    lumina.scene({ place, time, ballTaps: n });
+    lumina.scene({ place, time, weather: weather || 'clear', ballTaps: n });
   }, [n]);
   const tap = () => { playSound('boing'); setN(k => k + 1); };
   const bx = W / 2, by = G + 70;
   return (
     <Panel title="Art Kit Tour" caption="Tap the ball.">
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <Art.Scene w={W} h={H} place={place} time={time} ground={G} rug={indoor} front={!indoor}>
-          {!indoor && <Art.Tree x={92} y={G + 40} s={0.9} kind={place === 'snow' ? 'pine' : 'apple'} />}
-          {!indoor && <Art.Bush x={W - 110} y={G + 50} s={0.9} berries={place === 'farm'} />}
+        <Art.Scene w={W} h={H} place={place} time={time} weather={weather} ground={G} rug={indoor} front={!indoor}>
+          {!indoor && place !== 'underwater' && <Art.Tree x={92} y={G + 40} s={0.9} kind={place === 'snow' ? 'pine' : 'apple'} />}
+          {!indoor && place !== 'underwater' && <Art.Bush x={W - 110} y={G + 50} s={0.9} berries={place === 'farm'} />}
           {!indoor && <Art.Rock x={W - 210} y={G + 96} s={0.8} />}
           <Art.Shadow x={bx} y={by} w={110} />
           <g id="ball" onClick={tap} style={{ cursor: 'pointer' }} transform={'translate(' + bx + ' ' + by + ')'}>
