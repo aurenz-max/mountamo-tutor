@@ -1,0 +1,203 @@
+{
+  "id": "art-kit-tour",
+  "title": "Art Kit Tour",
+  "request": {
+    "topic": "The art kit's places and juice",
+    "grade": "preschool (age 3)",
+    "objective": "Tap the ball."
+  },
+  "from": "written by Claude Code (no model call) as the model for the kit's Art, USER 2026-12-17",
+  "program": "program.tsx",
+  "polish": [
+    "A reference spec, not a lesson: it has no serves, so no lesson is offered it. It shows every Art.Scene place and time and every burst.",
+    "Six problems (a lesson's limit): the other places (garden, forest, park, space, room) and times take the same params."
+  ],
+  "problems": [
+    {
+      "params": {
+        "place": "meadow",
+        "time": "day",
+        "burst": "sparkle",
+        "taps": 1
+      },
+      "ask": "Tap the ball once in the meadow.",
+      "goal": "The ball was tapped 1 time(s).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#ball"
+        },
+        {
+          "do": "wait",
+          "ms": 250,
+          "shot": "burst"
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "place": "farm",
+        "time": "dusk",
+        "burst": "dust",
+        "taps": 3
+      },
+      "ask": "Tap the ball three times in the farm.",
+      "goal": "The ball was tapped 3 time(s).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#ball"
+        },
+        {
+          "do": "click",
+          "target": "#ball"
+        },
+        {
+          "do": "click",
+          "target": "#ball"
+        },
+        {
+          "do": "wait",
+          "ms": 250,
+          "shot": "burst"
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "place": "beach",
+        "time": "day",
+        "burst": "splash",
+        "taps": 2
+      },
+      "ask": "Tap the ball two times in the beach.",
+      "goal": "The ball was tapped 2 time(s).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#ball"
+        },
+        {
+          "do": "click",
+          "target": "#ball"
+        },
+        {
+          "do": "wait",
+          "ms": 250,
+          "shot": "burst"
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "place": "snow",
+        "time": "day",
+        "burst": "pop",
+        "taps": 3
+      },
+      "ask": "Tap the ball three times in the snow.",
+      "goal": "The ball was tapped 3 time(s).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#ball"
+        },
+        {
+          "do": "click",
+          "target": "#ball"
+        },
+        {
+          "do": "click",
+          "target": "#ball"
+        },
+        {
+          "do": "wait",
+          "ms": 250,
+          "shot": "burst"
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "place": "bedroom",
+        "time": "night",
+        "burst": "hearts",
+        "taps": 1
+      },
+      "ask": "Tap the ball once in the bedroom.",
+      "goal": "The ball was tapped 1 time(s).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#ball"
+        },
+        {
+          "do": "wait",
+          "ms": 250,
+          "shot": "burst"
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "place": "kitchen",
+        "time": "day",
+        "burst": "pop",
+        "taps": 2
+      },
+      "ask": "Tap the ball two times in the kitchen.",
+      "goal": "The ball was tapped 2 time(s).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#ball"
+        },
+        {
+          "do": "click",
+          "target": "#ball"
+        },
+        {
+          "do": "wait",
+          "ms": 250,
+          "shot": "burst"
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ]
+}
