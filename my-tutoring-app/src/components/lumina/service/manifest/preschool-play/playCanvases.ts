@@ -408,4 +408,15 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Build a monster with just the eyes, horns and feet you hear. Making and counting, for age 4." },
   "freeze-dance": { title: "Freeze Dance", subject: "SOCIAL_STUDIES", strand: "Colour, music and making", tier: "age-4",
     skill: "Tap a mat to dance while music plays and stop when it stops: dance, then dance and freeze, then two freezes, then freeze on a sign while the music goes on. Listening and self-control, for a four-year-old." },
+  "puppy-house": { title: "Puppy's Rain House", subject: "SCIENCE", strand: "Colour, music and making", tier: "age-4",
+    skill: "Build any house from blocks that keeps a puppy, then a big dog, then two puppies dry in the rain: a roof over them, held up at both ends, with room under it. Making a shelter, for age 4." },
+  // Building (USER 2026-12-17): open builds, where the child makes something and many builds are right
+  "turtle-steps": { title: "Steps for Turtle", subject: "MATHEMATICS", strand: "Building", tier: "age-4",
+    skill: "Build steps from blocks so a turtle that climbs one block at a time reaches a strawberry on a rock two, three and four blocks high, then gets down to a pond. Heights going up by one, for age 4." },
+  "teddy-raft": { title: "A Raft for Teddy", subject: "SCIENCE", strand: "Building", tier: "age-4",
+    skill: "Build a raft of logs that carries a teddy, then an elephant, then both across a pond: stones sink, a heavier load needs a bigger raft, two riders need room on top. Sink and float, for age 4." },
+  "snowman-shade": { title: "Shade for the Snowman", subject: "SCIENCE", strand: "Building", tier: "ready-for-k",
+    skill: "Build a shade from blocks that keeps sunlight off a snowman: a roof for a high sun, a wall on the sun's side for a low sun, both for a sun that moves all day. Sunlight and shade, ready for kindergarten." },
+  "river-bridge": { title: "River Bridge", subject: "SCIENCE", strand: "Building", tier: "ready-for-k",
+    skill: "Build any bridge from wooden blocks that gets a car across a river and lets the fish and a boat through; a block with nothing under one end falls in. Bridges, ready for kindergarten." },
 };

@@ -89,7 +89,11 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['🔠', 'Letter Maker Day', 'age-4', 'sound-boxes', 'letter-maker', 'smell-the-flower'],
   ['✏️', 'Is It Writing Day', 'age-4', 'fence-the-sheep', 'is-it-writing', 'what-could-help'],
   ['🥛', 'Cup Shuffle Day', 'age-4', 'make-a-monster', 'cup-shuffle', 'pack-for-grandma'],
-  ['🧃', 'Juice Machine Day', 'age-4', 'frog-keys', 'fill-the-cup', 'stop-and-go'],
+  // Building (USER 2026-12-17): the open-build move comes in on a warm-up (Puppy's Rain House), then the build worlds
+  // are the day's new idea, each on the day after a build was played.
+  ['🧃', 'Juice Machine Day', 'age-4', 'puppy-house', 'fill-the-cup', 'stop-and-go'],
+  ['🐢', 'Turtle Day', 'age-4', 'paint-pots', 'turtle-steps', 'help-a-friend'],
+  ['⛵', 'Raft Day', 'age-4', 'echo-drums', 'teddy-raft', 'what-is-it-for'],
 
   ['🦆', 'Duck Pond Day', 'ready-for-k', 'rhyme-pairs', 'ducks-in-the-pond', 'first-this-then-that'],
   ['🚪', 'Knock Knock Day', 'ready-for-k', 'letter-trails', 'number-doors', 'my-turn-your-turn'],
@@ -131,6 +135,8 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['🧩', 'Turn the Tiles Day', 'ready-for-k', 'number-roads', 'turn-the-tiles', 'what-made-that'],
   ['🎁', 'What Is Inside Day', 'ready-for-k', 'drum-machine', 'what-is-inside', 'story-train'],
   ['✨', 'Firefly Lights Day', 'ready-for-k', 'sound-spy', 'firefly-lights', 'not-that-one'],
+  ['⛄', 'Sunny Snowman Day', 'ready-for-k', 'copy-the-tune', 'snowman-shade', 'first-this-then-that'],
+  ['🌉', 'Bridge Day', 'ready-for-k', 'robot-talk', 'river-bridge', 'faces-for-friends'],
 ];
 
 /** A day is named for its new canvas, so adding a day in the middle renames no day a child has already played. */

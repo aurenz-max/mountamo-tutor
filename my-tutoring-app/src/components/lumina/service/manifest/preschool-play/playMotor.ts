@@ -16,7 +16,7 @@
 export type MotorStep =
   | 'tap' | 'hold' | 'pull' | 'drag-to-one' | 'drag-to-choice' | 'fit'
   | 'dab' | 'draw' | 'trace'
-  | 'tap-in-time' | 'keys' | 'speak';
+  | 'tap-in-time' | 'keys' | 'speak' | 'build';
 
 export interface MotorRung {
   /** What the child does, in Chris's words for the ladder. */
@@ -45,6 +45,8 @@ export const MOTOR_LADDER: Record<MotorStep, MotorRung> = {
   // Sorting a few things into two or three baskets is this same move, more times.
   'drag-to-choice': { does: 'drag a thing to the right one of a few places', after: 'drag-to-one', bar: BAR, moving: true, intro: 'puddle-jump' },
   fit: { does: 'drag a piece into a gap, a hole, a slot or a line that only it fits', after: 'drag-to-choice', bar: BAR, moving: true, intro: 'string-the-beads' },
+  // An open build (USER 2026-12-17): many pieces, each dragged anywhere, moved again or given back, until the thing works.
+  build: { does: 'put blocks anywhere to make something, move them and take them back', after: 'fit', bar: BAR, moving: true, intro: 'puppy-house' },
   // Drawing
   dab: { does: 'press to make a dot where it is wanted', after: 'tap', bar: BAR, intro: 'ladybug-spots' },
   draw: { does: 'draw a line, a ring or a shape freehand', after: 'pull', bar: BAR, moving: true, intro: 'ring-around' },
@@ -111,6 +113,8 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'two-halves': 'fit', 'next-train-car': 'fit', 'build-the-house': 'fit', 'longer-snake': 'fit',
   'copy-the-tower': 'fit', 'tower-to-the-nest': 'fit', 'party-flags': 'fit', 'how-it-grows': 'fit',
   'make-a-snowman': 'fit', 'butterfly-wings': 'fit', 'rainbow-gap': 'fit',
+  // build: blocks anywhere, many builds right
+  'puppy-house': 'build', 'turtle-steps': 'build', 'teddy-raft': 'build', 'snowman-shade': 'build', 'river-bridge': 'build',
   // drawing
   'ladybug-spots': 'dab',
   'ring-around': 'draw', 'chalk-shapes': 'draw', 'fence-the-lambs': 'draw', 'fence-the-sheep': 'draw', 'draw-a-face': 'draw',
