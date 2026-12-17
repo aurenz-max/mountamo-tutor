@@ -115,6 +115,7 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'make-a-snowman': 'fit', 'butterfly-wings': 'fit', 'rainbow-gap': 'fit',
   // build: blocks anywhere, many builds right
   'puppy-house': 'build', 'turtle-steps': 'build', 'teddy-raft': 'build', 'snowman-shade': 'build', 'river-bridge': 'build',
+  'chick-pen': 'build', 'marble-run': 'build',
   // drawing
   'ladybug-spots': 'dab',
   'ring-around': 'draw', 'chalk-shapes': 'draw', 'fence-the-lambs': 'draw', 'fence-the-sheep': 'draw', 'draw-a-face': 'draw',
