@@ -84,6 +84,7 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'leave-some': 'drag-to-one', 'fill-the-dump-truck': 'drag-to-one', 'pack-for-grandma': 'drag-to-one',
   'load-the-truck': 'drag-to-one', 'silly-soup': 'drag-to-one',
   // drag to the right one of a few places
+  'ice-pops': 'drag-to-choice', 'tree-through-the-year': 'drag-to-choice',
   'hungry-chicks': 'drag-to-choice', 'puppy-needs': 'drag-to-choice', 'bear-senses': 'drag-to-one',
   'puddle-jump': 'drag-to-choice', 'octopus-hide': 'drag-to-choice', 'where-is-kitty': 'drag-to-choice',
   'behind-the-tree': 'drag-to-choice', 'lunch-line': 'drag-to-choice', 'up-and-down': 'drag-to-choice',
