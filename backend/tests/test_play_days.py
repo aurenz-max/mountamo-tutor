@@ -71,3 +71,23 @@ def test_another_childs_log_is_refused(client):
 def test_bad_saves_are_refused(client, day, body):
     assert client.post(f"/play-days/7/{day}", json=body).status_code == 422
     assert client.get("/play-days/7").json()["days"] == {}
+
+
+def test_a_canvas_keeps_its_latest_result_beside_the_days(client):
+    client.post("/play-days/7/play-shape-box", json={"event": "started", "date": "2026-12-12"})
+    body = {"date": "2026-12-15", "set": "normal", "of": 4, "solved": 4, "first_try": 2}
+    assert client.post("/play-days/7/canvases/how-many-bugs", json=body).status_code == 200
+    assert client.post("/play-days/7/canvases/how-many-bugs", json={**body, "date": "2026-12-16", "set": "easy", "first_try": 4}).status_code == 200
+    got = client.get("/play-days/7").json()
+    assert got["canvases"] == {"how-many-bugs": {"on": "2026-12-16", "set": "easy", "of": 4, "solved": 4, "firstTry": 4}}
+    assert got["days"] == {"play-shape-box": {"started_on": "2026-12-12"}}
+
+
+@pytest.mark.parametrize("canvas,body", [
+    ("How_Many", {"date": "2026-12-15", "of": 4, "solved": 4, "first_try": 4}),
+    ("how-many-bugs", {"date": "2026-12-15", "set": "hardest", "of": 4, "solved": 4, "first_try": 4}),
+    ("how-many-bugs", {"date": "2026-12-15", "of": 40, "solved": 4, "first_try": 4}),
+])
+def test_bad_canvas_results_are_refused(client, canvas, body):
+    assert client.post(f"/play-days/7/canvases/{canvas}", json=body).status_code == 422
+    assert client.get("/play-days/7").json()["canvases"] == {}

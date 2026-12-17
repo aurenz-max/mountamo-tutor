@@ -70,7 +70,7 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'memory-pairs': 'tap', 'odd-one-out': 'tap', 'what-is-missing': 'tap', 'little-shop': 'tap', 'lost-hat': 'tap',
   'follow-the-arrows': 'tap', 'peekaboo-box': 'tap', 'firefly-lights': 'tap', 'cup-shuffle': 'tap',
   'pop-the-balloon': 'tap', 'loud-and-soft': 'tap', 'paint-pots': 'tap', 'copy-the-tune': 'tap', 'drum-machine': 'tap',
-  'big-bell-little-bell': 'tap', 'make-a-monster': 'tap',
+  'big-bell-little-bell': 'tap', 'make-a-monster': 'tap', 'count-the-chicks': 'tap', 'how-many-bugs': 'tap',
   // tap in time
   'simon-bear': 'tap-in-time', 'echo-drums': 'tap-in-time', 'march-with-the-band': 'tap-in-time',
   'freeze-dance': 'tap-in-time', 'my-turn-your-turn': 'tap-in-time',

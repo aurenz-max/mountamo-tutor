@@ -640,6 +640,22 @@ class FirestoreService:
         doc = self._play_days_doc(student_id).get()
         return ((doc.to_dict() or {}) if doc.exists else {}).get("days") or {}
 
+    async def get_play_progress(self, student_id: int) -> Dict[str, Any]:
+        """{days: {day_id: {...}}, canvases: {canvas_id: {on, set?, of, solved, firstTry}}}."""
+        doc = self._play_days_doc(student_id).get()
+        return (doc.to_dict() or {}) if doc.exists else {}
+
+    async def record_play_canvas(self, student_id: int, canvas_id: str, result: Dict[str, Any]) -> None:
+        """Replace one canvas's latest result; the days and the other canvases are kept."""
+        self._play_days_doc(student_id).set(
+            {
+                "student_id": student_id,
+                "canvases": {canvas_id: result},
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+            },
+            merge=True,
+        )
+
     async def record_play_day(self, student_id: int, day_id: str, event: str, date: str) -> None:
         """Merge one date onto the day, so saves from two devices compose."""
         self._play_days_doc(student_id).set(

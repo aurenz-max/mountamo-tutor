@@ -18,6 +18,9 @@ const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/decisions';
 
 /** The model the audio hearing kinds use; defined client-safe so labels can name it. */
 export { DECISIONS_HEAR_MODEL } from '../../../components/live-activity/runtime/spokenHearContract';
+/** The JEV text kinds (item_score, learner_intent, assignment_outcome) run here instead of Jev: better or equal on every
+ * case set, no unsafe readings (qa/typesafe/decisions-bench-2026-12-16.md, user choice 2026-12-16). */
+export const DECISIONS_TEXT_MODEL = 'gemini-decision-2';
 
 export interface MediaBlock { type: 'audio' | 'image' | 'video' | 'document'; mime_type: string; data: string }
 

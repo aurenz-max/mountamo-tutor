@@ -327,6 +327,17 @@ export interface ManifestPromptOptions {
   canvasOffers?: CanvasOffer[];
 }
 
+/**
+ * The catalog a lesson at this level may choose from. A toddler or preschool lesson loses every `scene3d` primitive
+ * (orbit, pan or steer a 3D camera): a 3-5 year old cannot operate one, and a topic match (the construction-site
+ * diorama for "Excavators and dump trucks") otherwise pulls it in after the pre-K canvases.
+ */
+export const catalogForGradeLevel = <T extends { scene3d?: true }>(
+  catalog: readonly T[],
+  gradeLevel?: string | null,
+  objectives?: ReadonlyArray<{ grade?: string }>,
+): T[] => (isPreschoolLesson(gradeLevel, objectives) ? catalog.filter(c => !c.scene3d) : [...catalog]);
+
 /** The catalog id the curator sees for one canvas. The manifest's pick is mapped back by `applyCanvasPicks`. */
 export const CANVAS_ENTRY_PREFIX = 'canvas:';
 
@@ -481,7 +492,8 @@ export const generateExhibitManifestStreaming = async (
       canvasOffers = (await practiceCandidates({ topic, gradeLevel, objectives, studentId: promptOptions?.studentId, several: true, misconceptionIds })).canvases;
     }
     const preschool = isPreschoolLesson(gradeLevel, objectives);
-    const { catalogContext, affordanceLegend } = buildCatalogContext(affordanceTags, withCanvasOffers(UNIVERSAL_CATALOG, canvasOffers, objectives, preschool));
+    const lessonCatalog = catalogForGradeLevel(UNIVERSAL_CATALOG, gradeLevel, objectives);
+    const { catalogContext, affordanceLegend } = buildCatalogContext(affordanceTags, withCanvasOffers(lessonCatalog, canvasOffers, objectives, preschool));
 
     // Within-block ordering rule: the Introduce / Visualize / Apply phase ladder.
     //
@@ -520,6 +532,11 @@ ${objectives.map((obj, i) => `${i + 1}. ${obj.text} [${obj.verb}]${obj.grade ? `
         if (run.error) console.warn(`[manifest] specialist suggestions skipped: ${run.error}`);
         specialistSuggestions = run.perObjective;
       }
+    }
+    // A suggestion names only what this lesson's catalog still holds (no 3D scene for pre-K).
+    if (specialistSuggestions?.length && lessonCatalog.length < UNIVERSAL_CATALOG.length) {
+      const shown = new Set<string>(lessonCatalog.map(c => c.id));
+      specialistSuggestions = specialistSuggestions.map(s => ({ ...s, candidates: s.candidates.filter(c => shown.has(c.id)) }));
     }
     const suggestionsBlock = buildSpecialistSuggestionsBlock(objectives, specialistSuggestions);
 

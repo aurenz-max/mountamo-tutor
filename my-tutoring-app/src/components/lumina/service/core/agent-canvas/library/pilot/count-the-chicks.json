@@ -1,0 +1,609 @@
+{
+ "id": "count-the-chicks",
+ "title": "Count the Chicks",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "count"
+  ],
+  "mechanism": "one number word for each thing",
+  "summary": "Touch each chick once and hear its number word, up to three, with less help each time. Learning to count things one by one, for a three-year-old."
+ },
+ "request": {
+  "topic": "Number: counting things one by one",
+  "grade": "preschool (age 3)",
+  "objective": "Touch each thing once while counting, up to three, none skipped and none twice."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Count the chicks (preschool, age 3): touch each one once and hear its number. The step between seeing a few at a\n  // glance and making a set: one number word for each thing, none skipped and none twice. A tapped chick says its\n  // number in the tutor's voice. How much the screen helps is a param:\n  //   params.mark 'hop'  a counted chick hops into the nest, so only the uncounted ones are left to touch;\n  //               'star' a counted chick stays and gets a star, so the child can see which are done;\n  //               'none' a counted chick stays as it was, and touching it again counts it again. Counting past the\n  //                      last chick is shown: they all hop up and the count starts over (wrong-try).\n  // params.n: how many (1-3). params.who: 'chick' | 'duck' | 'bug' | 'fish'. params.lay: 'row' | 'scatter' | 'ring'.\n  // params.tell: after counting, three hands (one, two, three fingers) come up and the child shows how many.\n  // params.glow: the last chick counted keeps a glow, so \"the last number tells how many\" can be seen.\n  const W = 680, H = 460;\n  const n = Math.max(1, Math.min(3, Number(params.n) || 2));\n  const PIC = { chick: '🐤', duck: '🦆', bug: '🐞', fish: '🐟' };\n  const who = PIC[params.who] ? params.who : 'chick';\n  const mark = ['hop', 'star', 'none'].includes(params.mark) ? params.mark : 'hop';\n  const lay = ['row', 'scatter', 'ring'].includes(params.lay) ? params.lay : 'row';\n  const tell = !!params.tell, glow = !!params.glow;\n  const WORDS = ['', 'one', 'two', 'three', 'four'];\n  const [order, setOrder] = useState([]); // the chick each number word went to, in order\n  const [shake, setShake] = useState(0);\n  const [hand, setHand] = useState(null);\n  const missed = useRef(false);\n  const count = order.length;\n  const done = new Set(order).size === n && count === n;\n\n  useEffect(() => {\n    lumina.goal(done && (!tell || hand === n));\n    lumina.scene({\n      [`${who}s`]: n,\n      numberWordsSaid: count ? WORDS.slice(1, count + 1).join(', ') : 'none yet',\n      aCountedOne: mark === 'hop' ? 'hops into the nest' : mark === 'star' ? 'stays and gets a star' : 'stays as it was',\n      standing: lay === 'row' ? 'in a row' : lay === 'scatter' ? 'here and there on the grass' : 'round a pond',\n      ...(tell ? { hands: done ? 'three hands are up, with one, two and three fingers' : 'not up yet', handPicked: hand ? `${hand} finger${hand > 1 ? 's' : ''}` : 'none' } : {}),\n    });\n  }, [order, hand]);\n  // The ask can be answered out loud once the counting is done: the last number said.\n  useEffect(() => { if (tell) lumina.answer(n, [{ says: n + 1, because: 'counted one twice' }, ...(n > 1 ? [{ says: 1, because: 'says the number of the last one touched, not how many' }] : [])].slice(0, 2)); }, []);\n\n  const tap = i => {\n    if (done) return;\n    if (mark !== 'none' && order.includes(i)) return;\n    const next = [...order, i];\n    lumina.say(WORDS[next.length]);\n    if (next.length > n) {\n      if (!missed.current) { missed.current = true; lumina.event('wrong-try', 'counted one twice'); }\n      setOrder(next); setShake(s => s + 1);\n      setTimeout(() => setOrder([]), 900);\n      return;\n    }\n    setOrder(next);\n  };\n  const pick = k => {\n    if (!done || hand === n) return;\n    if (k !== n && !missed.current) { missed.current = true; lumina.event('wrong-try', `showed ${k} finger${k > 1 ? 's' : ''}`); }\n    setHand(k);\n  };\n\n  // Where the chicks stand. Row: evenly spaced. Scatter: loose, no line to follow. Ring: round a pond, no end to start from.\n  const SCATTER = [[160, 250], [480, 240], [330, 165]];\n  const home = i => lay === 'row' ? { x: 340 + (i - (n - 1) / 2) * 170, y: 220 }\n    : lay === 'scatter' ? { x: SCATTER[i][0], y: SCATTER[i][1] }\n    : { x: 340 + 150 * Math.cos(-Math.PI / 2 + (i * 2 * Math.PI) / n), y: 210 + 85 * Math.sin(-Math.PI / 2 + (i * 2 * Math.PI) / n) };\n  const NEST = { x: 590, y: 380 };\n  const spot = i => {\n    const k = order.indexOf(i);\n    if (mark === 'hop' && k >= 0 && count <= n) return { x: NEST.x - 46 + k * 46, y: NEST.y - 26, s: 0.62 };\n    return { ...home(i), s: 1 };\n  };\n  const tellUp = tell && done;\n  const lastOne = glow && count ? order[count - 1] : null;\n\n  const fingers = k => <g key={k} id={'hand-' + k} onClick={() => pick(k)} style={{ cursor: 'pointer', transform: `translate(${120 + (k - 1) * 140}px, ${hand === k ? 370 : 384}px)`, transition: 'transform .25s ease-out' }}>\n    <rect x=\"-56\" y=\"-70\" width=\"112\" height=\"140\" rx=\"22\" fill={hand === k ? '#fef3c7' : '#ffffff'} stroke=\"#f59e0b\" strokeWidth=\"4\" />\n    <g fill=\"#fcd9b6\" stroke=\"#b45309\" strokeWidth=\"2.5\" strokeLinejoin=\"round\">\n      {[0, 1, 2, 3].map(f => <rect key={f} x={-30 + f * 15} y={f < k ? -52 : -14} width=\"13\" height={f < k ? 52 : 18} rx=\"6.5\" />)}\n      <rect x=\"-34\" y=\"-6\" width=\"64\" height=\"52\" rx=\"18\" />\n      {/* the thumb folded across the palm, so only the raised fingers stand up */}\n      <rect x=\"-26\" y=\"14\" width=\"46\" height=\"14\" rx=\"7\" />\n    </g>\n  </g>;\n\n  return (\n    <Panel>\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <defs>\n          <linearGradient id=\"ccSky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#bae6fd\" /><stop offset=\"1\" stopColor=\"#f0f9ff\" /></linearGradient>\n          <radialGradient id=\"ccGlow\"><stop offset=\"0\" stopColor=\"#fde68a\" stopOpacity=\"0.95\" /><stop offset=\"1\" stopColor=\"#fde68a\" stopOpacity=\"0\" /></radialGradient>\n          <style>{`.ccShake{animation:ccShake .5s ease-in-out 2}@keyframes ccShake{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}`}</style>\n        </defs>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} fill=\"#0f172a\" /><rect width={W} height={H} rx=\"14\" fill=\"url(#ccSky)\" />\n          <path d={`M 0 130 Q 180 100 340 126 T ${W} 120 V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill={who === 'fish' ? '#7dd3fc' : '#a7d08c'} />\n          {lay === 'ring' && <ellipse cx=\"340\" cy=\"210\" rx=\"96\" ry=\"44\" fill={who === 'fish' ? '#38bdf8' : '#93c5fd'} stroke=\"#0369a1\" strokeWidth=\"3\" opacity=\"0.8\" />}\n          {mark === 'hop' && <g transform={`translate(${NEST.x} ${NEST.y})`}><ellipse cy=\"22\" rx=\"92\" ry=\"14\" fill=\"#000\" opacity=\"0.2\" /><path d=\"M -90 -8 Q -84 34 0 34 Q 84 34 90 -8 Z\" fill=\"#a16207\" stroke=\"#713f12\" strokeWidth=\"3\" /><path d=\"M -90 -8 Q 0 8 90 -8\" fill=\"none\" stroke=\"#713f12\" strokeWidth=\"3\" />{[-60, -30, 0, 30, 60].map(x => <path key={x} d={`M ${x - 12} 2 l 24 20`} stroke=\"#713f12\" strokeWidth=\"2\" opacity=\"0.6\" />)}</g>}\n        </g>\n        <g key={shake} className={shake ? 'ccShake' : ''}>\n          {Array.from({ length: n }, (_, i) => {\n            const p = spot(i), touched = order.includes(i);\n            return <g key={i} id={'thing-' + i} onClick={() => tap(i)} style={{ cursor: 'pointer', transform: `translate(${p.x}px, ${p.y}px) scale(${p.s})`, transition: 'transform .45s ease-in-out' }}>\n              <rect x=\"-50\" y=\"-50\" width=\"100\" height=\"100\" fill=\"transparent\" />\n              {lastOne === i && <circle r=\"62\" fill=\"url(#ccGlow)\" style={{ pointerEvents: 'none' }} />}\n              <ellipse cy=\"40\" rx=\"34\" ry=\"7\" fill=\"#000\" opacity=\"0.2\" style={{ pointerEvents: 'none' }} />\n              <text textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"80\" style={{ pointerEvents: 'none' }}>{PIC[who]}</text>\n              {mark === 'star' && touched && <text x=\"30\" y=\"-42\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"34\" style={{ pointerEvents: 'none' }}>⭐</text>}\n            </g>;\n          })}\n        </g>\n        {tellUp && <g>{[1, 2, 3].map(fingers)}</g>}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "n": 2,
+    "who": "chick",
+    "mark": "hop",
+    "lay": "row"
+   },
+   "ask": "Touch each chick to count it.",
+   "goal": "Each of the 2 chicks is counted once.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "scene": {
+    "chicks": 2,
+    "numberWordsSaid": "none yet",
+    "aCountedOne": "hops into the nest",
+    "standing": "in a row"
+   },
+   "proofScene": {
+    "chicks": 2,
+    "numberWordsSaid": "one, two",
+    "aCountedOne": "hops into the nest",
+    "standing": "in a row"
+   },
+   "missScene": {
+    "chicks": 2,
+    "numberWordsSaid": "one",
+    "aCountedOne": "hops into the nest",
+    "standing": "in a row"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.15,
+    "reasons": [
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 3,
+    "who": "chick",
+    "mark": "hop",
+    "lay": "row"
+   },
+   "ask": "Count the chicks into the nest.",
+   "goal": "Each of the 3 chicks is counted once.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "scene": {
+    "chicks": 3,
+    "numberWordsSaid": "none yet",
+    "aCountedOne": "hops into the nest",
+    "standing": "in a row"
+   },
+   "proofScene": {
+    "chicks": 3,
+    "numberWordsSaid": "one, two, three",
+    "aCountedOne": "hops into the nest",
+    "standing": "in a row"
+   },
+   "missScene": {
+    "chicks": 3,
+    "numberWordsSaid": "one, two",
+    "aCountedOne": "hops into the nest",
+    "standing": "in a row"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.3,
+    "reasons": [
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 3,
+    "who": "chick",
+    "mark": "star",
+    "lay": "row"
+   },
+   "ask": "Count the chicks. Give each one a star.",
+   "goal": "Each of the 3 chicks is counted once.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "scene": {
+    "chicks": 3,
+    "numberWordsSaid": "none yet",
+    "aCountedOne": "stays and gets a star",
+    "standing": "in a row"
+   },
+   "proofScene": {
+    "chicks": 3,
+    "numberWordsSaid": "one, two, three",
+    "aCountedOne": "stays and gets a star",
+    "standing": "in a row"
+   },
+   "missScene": {
+    "chicks": 3,
+    "numberWordsSaid": "one, two",
+    "aCountedOne": "stays and gets a star",
+    "standing": "in a row"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.9,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 2,
+    "who": "duck",
+    "mark": "star",
+    "lay": "scatter"
+   },
+   "ask": "Now count the ducks.",
+   "goal": "Each of the 2 ducks is counted once.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "scene": {
+    "ducks": 2,
+    "numberWordsSaid": "none yet",
+    "aCountedOne": "stays and gets a star",
+    "standing": "here and there on the grass"
+   },
+   "proofScene": {
+    "ducks": 2,
+    "numberWordsSaid": "one, two",
+    "aCountedOne": "stays and gets a star",
+    "standing": "here and there on the grass"
+   },
+   "missScene": {
+    "ducks": 2,
+    "numberWordsSaid": "one",
+    "aCountedOne": "stays and gets a star",
+    "standing": "here and there on the grass"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.35,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 3,
+    "who": "duck",
+    "mark": "star",
+    "lay": "scatter"
+   },
+   "ask": "Count all the ducks, each one once.",
+   "goal": "Each of the 3 ducks is counted once.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "scene": {
+    "ducks": 3,
+    "numberWordsSaid": "none yet",
+    "aCountedOne": "stays and gets a star",
+    "standing": "here and there on the grass"
+   },
+   "proofScene": {
+    "ducks": 3,
+    "numberWordsSaid": "one, two, three",
+    "aCountedOne": "stays and gets a star",
+    "standing": "here and there on the grass"
+   },
+   "missScene": {
+    "ducks": 3,
+    "numberWordsSaid": "one, two",
+    "aCountedOne": "stays and gets a star",
+    "standing": "here and there on the grass"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.5,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 3,
+    "who": "chick",
+    "mark": "none",
+    "lay": "row"
+   },
+   "ask": "Count the chicks. Touch each one once.",
+   "goal": "Each of the 3 chicks is counted once.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "scene": {
+    "chicks": 3,
+    "numberWordsSaid": "none yet",
+    "aCountedOne": "stays as it was",
+    "standing": "in a row"
+   },
+   "proofScene": {
+    "chicks": 3,
+    "numberWordsSaid": "one, two, three",
+    "aCountedOne": "stays as it was",
+    "standing": "in a row"
+   },
+   "missScene": {
+    "chicks": 3,
+    "numberWordsSaid": "none yet",
+    "aCountedOne": "stays as it was",
+    "standing": "in a row"
+   },
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.5,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 3,
+    "who": "bug",
+    "mark": "none",
+    "lay": "scatter"
+   },
+   "ask": "Count the bugs. Do not miss one!",
+   "goal": "Each of the 3 bugs is counted once.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "scene": {
+    "bugs": 3,
+    "numberWordsSaid": "none yet",
+    "aCountedOne": "stays as it was",
+    "standing": "here and there on the grass"
+   },
+   "proofScene": {
+    "bugs": 3,
+    "numberWordsSaid": "one, two, three",
+    "aCountedOne": "stays as it was",
+    "standing": "here and there on the grass"
+   },
+   "missScene": {
+    "bugs": 3,
+    "numberWordsSaid": "none yet",
+    "aCountedOne": "stays as it was",
+    "standing": "here and there on the grass"
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.1,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "n": 3,
+    "who": "duck",
+    "mark": "none",
+    "lay": "ring"
+   },
+   "ask": "Count the ducks round the pond.",
+   "goal": "Each of the 3 ducks is counted once.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#thing-0"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-1"
+    },
+    {
+     "do": "click",
+     "target": "#thing-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "scene": {
+    "ducks": 3,
+    "numberWordsSaid": "none yet",
+    "aCountedOne": "stays as it was",
+    "standing": "round a pond"
+   },
+   "proofScene": {
+    "ducks": 3,
+    "numberWordsSaid": "one, two, three",
+    "aCountedOne": "stays as it was",
+    "standing": "round a pond"
+   },
+   "missScene": {
+    "ducks": 3,
+    "numberWordsSaid": "none yet",
+    "aCountedOne": "stays as it was",
+    "standing": "round a pond"
+   },
+   "demand": {
+    "support": "none",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.8,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the task runs backwards or is newly arranged +1.3",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  }
+ ]
+}

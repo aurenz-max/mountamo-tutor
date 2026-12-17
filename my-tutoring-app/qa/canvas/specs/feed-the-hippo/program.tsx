@@ -5,12 +5,15 @@ function Display({ params, lumina }) {
   const W = 680, H = 460;
   const eater = ['hippo', 'bunny', 'bear'].includes(params.eater) ? params.eater : 'hippo';
   const out = Math.max(2, Math.min(4, Number(params.out) || 3)), want = Number(params.want) || 1;
-  const [on, setOn] = useState(() => Array(out).fill(false));
+  // params.rings: a dashed ring on the plate for each one wanted (the easy run), so the child fills rings until none is
+  // empty. params.has: how many are on the plate already (the stretch run starts with too many, to take one back).
+  const rings = !!params.rings, has = Math.max(0, Math.min(out, Number(params.has) || 0));
+  const [on, setOn] = useState(() => Array.from({ length: out }, (_, i) => i < has));
   const [drag, setDrag] = useState(null);
   const svgRef = useRef(null);
   const n = on.filter(Boolean).length;
 
-  useEffect(() => { lumina.goal(n === want); lumina.scene({ eater, foodOnThePlate: n, foodOnTheCloth: out - n }); }, [on]);
+  useEffect(() => { lumina.goal(n === want); lumina.scene({ eater, foodOnThePlate: n, foodOnTheCloth: out - n, ...(rings ? { ringsOnThePlate: want } : {}) }); }, [on]);
 
   const point = e => svgPoint(svgRef.current, e);
   const grab = (i, e) => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ i, id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };
@@ -21,7 +24,7 @@ function Display({ params, lumina }) {
     if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return;
     setOn(o => o.map((v, j) => (j === i ? p.y < 318 : v)));
   };
-  const spot = i => { if (!on[i]) return { x: 340 + (i - (out - 1) / 2) * 132, y: 388 }; const k = on.slice(0, i).filter(Boolean).length; return { x: 340 + (k - (n - 1) / 2) * 88, y: 246 }; };
+  const spot = i => { if (!on[i]) return { x: 340 + (i - (out - 1) / 2) * 132, y: 388 }; const k = on.slice(0, i).filter(Boolean).length, m = rings && n <= want ? want : n; return { x: 340 + (k - (m - 1) / 2) * 88, y: 246 }; };
   const C = { hippo: ['#94a3b8', '#e2b6c6', '#475569'], bunny: ['#e7e5e4', '#fbcfe8', '#78716c'], bear: ['#b7791f', '#e7c78f', '#713f12'] }[eater];
   const food = i => { const held = drag && drag.i === i, p = held ? drag : spot(i); return <g key={i} id={'food-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .3s ease-out' }}><rect x="-43" y="-43" width="86" height="86" fill="transparent" /><ellipse cy="36" rx="30" ry="6" fill="#000" opacity="0.2" /><text textAnchor="middle" dominantBaseline="central" fontSize="74">{params.food || '🍎'}</text></g>; };
   const all = on.map((_, i) => i);
@@ -46,7 +49,7 @@ function Display({ params, lumina }) {
             {[-26, 26].map(x => <g key={x} stroke="none"><circle cx={x} cy="-30" r="9" fill="#1c1917" /><circle cx={x + 3} cy="-34" r="3" fill="#fff" /></g>)}
           </g>
         </g>
-        <g id="plate" style={{ pointerEvents: 'none' }}><ellipse cx="340" cy="268" rx="206" ry="46" fill="#000" opacity="0.2" /><ellipse cx="340" cy="260" rx="206" ry="46" fill="#fff" stroke="#94a3b8" strokeWidth="3" /><ellipse cx="340" cy="256" rx="156" ry="31" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="3" /></g>
+        <g id="plate" style={{ pointerEvents: 'none' }}><ellipse cx="340" cy="268" rx="206" ry="46" fill="#000" opacity="0.2" /><ellipse cx="340" cy="260" rx="206" ry="46" fill="#fff" stroke="#94a3b8" strokeWidth="3" /><ellipse cx="340" cy="256" rx="156" ry="31" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="3" />{rings && Array.from({ length: want }, (_, k) => <circle key={k} cx={340 + (k - (want - 1) / 2) * 88} cy="252" r="36" fill="none" stroke="#f59e0b" strokeWidth="4" strokeDasharray="10 7" />)}</g>
         <g style={{ pointerEvents: 'none' }}><path d="M 60 338 H 620 L 654 442 H 26 Z" fill="#fef3c7" stroke="#ea580c" strokeWidth="4" strokeLinejoin="round" /><path d="M 78 352 H 602 L 628 428 H 52 Z" fill="none" stroke="#fb923c" strokeWidth="3" strokeDasharray="12 8" /></g>
         {all.filter(i => !drag || drag.i !== i).map(food)}{drag && food(drag.i)}
       </svg>
