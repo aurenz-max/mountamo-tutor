@@ -33,6 +33,7 @@ const ART_CSS = ''
   + '.lxaBird{animation:lxaBird 26s linear infinite}@keyframes lxaBird{from{transform:translateX(-120px)}to{transform:translateX(820px)}}'
   + '.lxaFlapV{transform-box:fill-box;transform-origin:50% 50%;animation:lxaFlapV .5s ease-in-out infinite alternate}@keyframes lxaFlapV{to{transform:scaleY(-.6)}}'
   + '.lxaSnow{animation:lxaSnow 9s linear infinite}@keyframes lxaSnow{from{transform:translate(0,-40px)}to{transform:translate(30px,480px)}}'
+  + '.lxaRain{animation:lxaRain .7s linear infinite}@keyframes lxaRain{from{transform:translate(0,-60px)}to{transform:translate(-14px,60px)}}'
   + '.lxaFirefly{animation:lxaFirefly 5s ease-in-out infinite alternate}@keyframes lxaFirefly{0%{opacity:.1;transform:translate(0,0)}50%{opacity:1}100%{opacity:.2;transform:translate(26px,-18px)}}'
   + '.lxaWave{animation:lxaWave 3.2s ease-in-out infinite alternate}@keyframes lxaWave{to{transform:translateX(-24px)}}'
   + '.lxaMote{animation:lxaMote 7s ease-in-out infinite alternate}@keyframes lxaMote{0%{opacity:0;transform:translate(0,0)}50%{opacity:.9}100%{opacity:0;transform:translate(18px,40px)}}'
@@ -42,7 +43,7 @@ const ART_CSS = ''
   + '.lxaArc{animation:lxaArc .8s cubic-bezier(.3,.6,.6,1) forwards}@keyframes lxaArc{0%{transform:translate(0,0) scale(.5);opacity:1}45%{transform:translate(calc(var(--dx) * .6),var(--dy)) scale(1)}100%{transform:translate(var(--dx),calc(var(--dy) * -.3 + 24px)) scale(.8);opacity:0}}'
   + '.lxaUp{animation:lxaUp 1.3s ease-out forwards}@keyframes lxaUp{0%{transform:translate(0,0) scale(.3);opacity:0}20%{opacity:1;transform:translate(calc(var(--dx) * .2),-10px) scale(1)}100%{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}'
   + '.lxaRing{transform-box:fill-box;transform-origin:50% 50%;animation:lxaRing .55s ease-out forwards}@keyframes lxaRing{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.5);opacity:0}}'
-  + '@media (prefers-reduced-motion: reduce){.lxaSpin,.lxaDrift,.lxaFly,.lxaBird,.lxaSnow,.lxaWave,.lxaMote,.lxaFloat,.lxaSway,.lxaTwinkle,.lxaFirefly,.lxaPulse{animation:none!important}}';
+  + '@media (prefers-reduced-motion: reduce){.lxaSpin,.lxaDrift,.lxaFly,.lxaBird,.lxaSnow,.lxaWave,.lxaMote,.lxaFloat,.lxaSway,.lxaTwinkle,.lxaFirefly,.lxaPulse,.lxaRain{animation:none!important}}';
 
 const lxaNone = { pointerEvents: 'none' };
 /** A seeded random number, so a scene looks the same on every render and every play. */
@@ -299,28 +300,32 @@ const ART_INDOOR = { room: 1, bedroom: 1, kitchen: 1 };
 
 /**
  * A whole place, in layers, filling the svg. Children are drawn on the ground, above the scenery and below the vignette.
- * Art.Scene({ w, h, place, time, ground, sun, moon, clouds, life, window, rug, front, children })
+ * Art.Scene({ w, h, place, time, ground, sun, moon, clouds, life, decor, weather, wall, window, rug, front, children })
  */
-function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, window: win, rug, front, vignette, seed, children }) {
-  const W = w || 680, H = h || 440, P = place || 'meadow', indoor = !!ART_INDOOR[P];
+function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, weather, wall: wallColor, window: win, rug, front, vignette, seed, children }) {
+  const W = w || 680, H = h || 440, P = place || 'meadow', indoor = !!ART_INDOOR[P], flat = P === 'table' || P === 'lawn';
+  const rain = weather === 'rain' && !indoor && !flat, snowing = (P === 'snow' || weather === 'snow') && !indoor && !flat;
+  const decorOn = decor !== false;
   const T = P === 'space' ? 'night' : (time || (P === 'bedroom' ? 'night' : 'day')), pal = ART_TIME[T] || ART_TIME.day;
   const G = ground == null ? Math.round(H * (indoor ? 0.6 : 0.72)) : ground;
   const tn = T === 'night' ? 'Night' : T === 'dusk' ? 'Dusk' : 'Day';
   const rnd = lxaRand(seed || (W + H));
   const clip = 'lxaClip' + W + 'x' + H;
   const showLife = life !== false;
+  const showSun = sun !== false && !rain;
   const sunAt = sun && typeof sun === 'object' ? sun : { x: W - 82, y: 68 };
   const cloudN = clouds == null ? 2 : Number(clouds) || 0;
 
   let back;
   if (indoor) {
-    const wall = P === 'kitchen' ? (T === 'night' ? ['#6b6aa8', '#55548f'] : ['#fff7d6', '#fde9b0']) : P === 'bedroom' ? (T === 'day' ? ['#c7d2fe', '#a5b4fc'] : ['#4c4f8f', '#363a75']) : pal.wall;
+    const wall = wallColor ? [wallColor, wallColor] : P === 'kitchen' ? (T === 'night' ? ['#6b6aa8', '#55548f'] : ['#fff7d6', '#fde9b0']) : P === 'bedroom' ? (T === 'day' ? ['#c7d2fe', '#a5b4fc'] : ['#4c4f8f', '#363a75']) : pal.wall;
     const winAt = win === false ? null : (win && typeof win === 'object' ? win : { x: (typeof win === 'number' ? win : W / 2) - 70, y: 26, w: 140, h: 104 });
     const vpX = W / 2, vpY = G - 260;
     back = (
       <g style={lxaNone}>
         <defs><linearGradient id={'lxaWall' + P} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={wall[0]} /><stop offset="1" stopColor={wall[1]} /></linearGradient></defs>
         <rect width={W} height={G} fill={'url(#lxaWall' + P + ')'} />
+        {wallColor && <rect width={W} height={G} fill="url(#lxaShade)" opacity="0.5" />}
         {P === 'kitchen'
           ? <g>
               <rect y={G - 84} width={W} height="84" fill="#ccfbf1" />
@@ -344,6 +349,22 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, window: 
         {rug && <ArtRug x={W / 2} y={G + (H - G) * 0.55} rx={W * 0.36} ry={(H - G) * 0.3} color={typeof rug === 'string' ? rug : (P === 'bedroom' ? '#c4b5fd' : '#fda4af')} />}
       </g>
     );
+  } else if (flat) {
+    // Seen from above: a wooden tabletop, or a lawn. No sky; things lie anywhere on it.
+    back = P === 'table'
+      ? <g style={lxaNone}>
+          <rect width={W} height={H} fill="#c98b52" />
+          {Array.from({ length: Math.ceil(H / 56) }, (_, i) => <g key={i}><rect y={i * 56} width={W} height="56" fill={i % 2 ? '#c4844a' : '#cf9459'} /><path d={'M 0 ' + (i * 56 + 20) + ' Q ' + (W * 0.3) + ' ' + (i * 56 + 12 + (i % 3) * 6) + ' ' + (W * 0.6) + ' ' + (i * 56 + 24) + ' T ' + W + ' ' + (i * 56 + 18)} stroke="#9a5b2a" strokeOpacity="0.28" strokeWidth="2" fill="none" /><rect y={i * 56 + 54} width={W} height="2" fill="#7c4a1e" opacity="0.35" /></g>)}
+          {[[0.18, 0.3], [0.72, 0.68]].map(([fx, fy]) => <ellipse key={fx} cx={W * fx} cy={H * fy} rx="26" ry="9" fill="none" stroke="#8a4f22" strokeOpacity="0.3" strokeWidth="2" />)}
+          <ellipse cx={W * 0.3} cy={H * 0.2} rx={W * 0.45} ry={H * 0.4} fill="#fff" opacity="0.08" />
+        </g>
+      : <g style={lxaNone}>
+          <rect width={W} height={H} fill="url(#lxaGroundDay)" />
+          {Array.from({ length: 90 }, (_, i) => { const x = rnd() * W, y = rnd() * H; return <path key={i} d={'M ' + x + ' ' + y + ' l 3 -9 l 3 9 l 3 -7 l 2 7'} fill="#15803d" opacity="0.55" />; })}
+          {Array.from({ length: 12 }, (_, i) => <ellipse key={'p' + i} cx={rnd() * W} cy={rnd() * H} rx={30 + rnd() * 40} ry={14 + rnd() * 16} fill="#86efac" opacity="0.18" />)}
+          {decorOn && [[0.04, 0.08], [0.95, 0.1], [0.06, 0.92], [0.93, 0.9], [0.5, 0.05]].map(([fx, fy], i) => <g key={'d' + i} transform={'translate(' + (W * fx) + ' ' + (H * fy) + ')'}>{Array.from({ length: 6 }, (_, k) => <ellipse key={k} cx="0" cy="-6" rx="3.5" ry="6" fill="#fff" transform={'rotate(' + (k * 60) + ')'} />)}<circle r="3.5" fill="#fde047" /></g>)}
+          <ellipse cx={W * 0.35} cy={H * 0.25} rx={W * 0.5} ry={H * 0.45} fill="#fff" opacity="0.07" />
+        </g>;
   } else if (P === 'space') {
     back = (
       <g style={lxaNone}>
@@ -363,9 +384,10 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, window: 
         <ArtSky w={W} h={H} time={T} />
         {T === 'night' && <ArtStars w={W} h={G - 60} seed={seed || 5} />}
         {T === 'night' ? (moon !== false && <ArtMoon x={(moon && moon.x) || W - 90} y={(moon && moon.y) || 70} />)
-          : sun !== false && <ArtSun x={sunAt.x} y={sunAt.y} r={T === 'dusk' ? 40 : 34} />}
-        {Array.from({ length: cloudN }, (_, i) => <ArtCloud key={i} x={70 + ((i * 0.37 + rnd() * 0.2) % 1) * (W - 260)} y={46 + (i % 2) * 34} s={0.8 + (i % 2) * 0.25} opacity={T === 'night' ? 0.25 : 0.95} tint={T === 'dusk' ? '#f9a8d4' : undefined} />)}
-        {showLife && T === 'day' && P !== 'snow' && <g className="lxaBird" style={{ animationDuration: '30s' }}>{[0, 1].map(i => <path key={i} className="lxaFlapV" d={'M ' + (i * 26) + ' ' + (110 + i * 12) + ' q 6 -7 12 0 q 6 -7 12 0'} stroke="#334155" strokeWidth="2.5" fill="none" strokeLinecap="round" />)}</g>}
+          : showSun && <ArtSun x={sunAt.x} y={sunAt.y} r={T === 'dusk' ? 40 : 34} />}
+        {rain && <rect width={W} height={H} fill="#64748b" opacity="0.38" />}
+        {Array.from({ length: cloudN }, (_, i) => <ArtCloud key={i} x={70 + ((i * 0.37 + rnd() * 0.2) % 1) * (W - 260)} y={46 + (i % 2) * 34} s={0.8 + (i % 2) * 0.25} opacity={T === 'night' ? 0.25 : 0.95} tint={T === 'dusk' ? '#f9a8d4' : rain ? '#94a3b8' : undefined} />)}
+        {showLife && T === 'day' && P !== 'snow' && !rain && <g className="lxaBird" style={{ animationDuration: '30s' }}>{[0, 1].map(i => <path key={i} className="lxaFlapV" d={'M ' + (i * 26) + ' ' + (110 + i * 12) + ' q 6 -7 12 0 q 6 -7 12 0'} stroke="#334155" strokeWidth="2.5" fill="none" strokeLinecap="round" />)}</g>}
         {P === 'beach'
           ? <g>
               <rect y={G - 46} width={W} height="50" fill="url(#lxaSea)" />
@@ -389,9 +411,9 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, window: 
         {P === 'garden' && <ArtFence x={W * 0.04} y={G + 2} w={W * 0.92} />}
         <path d={'M 0 ' + G + ' Q ' + (W * 0.25) + ' ' + (G - 8) + ' ' + (W * 0.5) + ' ' + G + ' T ' + W + ' ' + G + ' V ' + H + ' H 0 Z'} fill={groundFill} />
         <path d={'M 0 ' + G + ' Q ' + (W * 0.25) + ' ' + (G - 8) + ' ' + (W * 0.5) + ' ' + G + ' T ' + W + ' ' + G + ' V ' + (G + 10) + ' Q ' + (W * 0.75) + ' ' + (G + 2) + ' ' + (W * 0.5) + ' ' + (G + 10) + ' T 0 ' + (G + 10) + ' Z'} fill={P === 'snow' ? '#fff' : P === 'beach' ? '#fef3c7' : pal.lip} opacity="0.8" />
-        {(P === 'meadow' || P === 'garden' || P === 'park') && [0.05, 0.16, 0.85, 0.95].map((f, i) => <ArtFlower key={f} x={W * f} y={G + 22 + (i % 2) * 14} s={0.7} color={['#f472b6', '#fde047', '#c084fc', '#fb7185'][i]} kind={i % 2 ? 'tulip' : 'daisy'} />)}
+        {decorOn && (P === 'meadow' || P === 'garden' || P === 'park') && [0.05, 0.16, 0.85, 0.95].map((f, i) => <ArtFlower key={f} x={W * f} y={G + 22 + (i % 2) * 14} s={0.7} color={['#f472b6', '#fde047', '#c084fc', '#fb7185'][i]} kind={i % 2 ? 'tulip' : 'daisy'} />)}
         {P !== 'snow' && P !== 'beach' && <ArtGrass x={0} y={H - 4} w={W} n={Math.round(W / 20)} color={pal.tuft} seed={seed || 9} />}
-        {showLife && T === 'day' && P !== 'snow' && P !== 'beach' && <ArtButterfly x={W * 0.7} y={G - 90} />}
+        {showLife && decorOn && T === 'day' && P !== 'snow' && P !== 'beach' && !rain && <ArtButterfly x={W * 0.7} y={G - 90} />}
         {showLife && T === 'night' && Array.from({ length: 7 }, (_, i) => <circle key={i} className="lxaFirefly" style={{ animationDelay: (i * 0.7) + 's' }} cx={40 + rnd() * (W - 80)} cy={G - 40 + rnd() * 80} r="3" fill="#fef08a" />)}
       </g>
     );
@@ -405,8 +427,9 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, window: 
       <g clipPath={'url(#' + clip + ')'}>
         {back}
         {children}
-        {showLife && P === 'snow' && <g style={lxaNone}>{Array.from({ length: 22 }, (_, i) => <circle key={i} className="lxaSnow" style={{ animationDelay: (-rnd() * 9).toFixed(2) + 's', animationDuration: (7 + rnd() * 5).toFixed(1) + 's' }} cx={rnd() * W} cy="0" r={2 + rnd() * 2.5} fill="#fff" opacity="0.9" />)}</g>}
-        {front && !indoor && P !== 'snow' && P !== 'beach' && P !== 'space' && <ArtGrass x={-6} y={H + 2} w={W + 12} n={Math.round(W / 14)} color={pal.tuft} seed={(seed || 1) + 4} />}
+        {rain && <g style={lxaNone}>{Array.from({ length: 46 }, (_, i) => <path key={i} className="lxaRain" style={{ animationDelay: (-rnd()).toFixed(2) + 's' }} d={'M ' + (rnd() * (W + 40)) + ' ' + (rnd() * H) + ' l -5 16'} stroke="#e0f2fe" strokeOpacity="0.7" strokeWidth="2.2" strokeLinecap="round" />)}</g>}
+        {snowing && <g style={lxaNone}>{Array.from({ length: 22 }, (_, i) => <circle key={i} className="lxaSnow" style={{ animationDelay: (-rnd() * 9).toFixed(2) + 's', animationDuration: (7 + rnd() * 5).toFixed(1) + 's' }} cx={rnd() * W} cy="0" r={2 + rnd() * 2.5} fill="#fff" opacity="0.9" />)}</g>}
+        {front && !indoor && !flat && P !== 'snow' && P !== 'beach' && P !== 'space' && <ArtGrass x={-6} y={H + 2} w={W + 12} n={Math.round(W / 14)} color={pal.tuft} seed={(seed || 1) + 4} />}
         {vignette !== false && <rect width={W} height={H} fill="url(#lxaVignette)" style={lxaNone} />}
       </g>
     </g>
@@ -495,13 +518,13 @@ const Art = {
   Rock: ArtRock, Butterfly: ArtButterfly, Window: ArtWindow, Rug: ArtRug,
   Burst: ArtBurst, Bounce: ArtBounce, Float: ArtFloat, Sway: ArtSway,
   fill: ART_FILL, filter: ART_FILTER,
-  places: ['meadow', 'garden', 'farm', 'forest', 'park', 'beach', 'snow', 'space', 'room', 'bedroom', 'kitchen'],
+  places: ['meadow', 'garden', 'farm', 'forest', 'park', 'beach', 'snow', 'space', 'room', 'bedroom', 'kitchen', 'table', 'lawn'],
 };
 `;
 
 /** What the authoring agent is told about the art kit (appended to SDK_REFERENCE). */
 export const ART_REFERENCE = `- Art: the painted world every canvas can stand in, so all canvases share one sky, one light and one set of places. Use it inside an <svg>; nothing in it takes a tap.
-- Art.Scene({ w, h, place, time, ground, sun, moon, clouds, life, window, rug, front, children }): a whole place in layers, filling the svg (draw it as the svg's first child and put your own things inside it as children; it draws the dark stage rect and rounds the corners for you). place: 'meadow' | 'garden' (picket fence) | 'farm' (barn, wooden fence) | 'forest' (trees on the hills) | 'park' (two trees at the sides) | 'beach' (sea and sand) | 'snow' (falling snow) | 'space' (stars, a planet, moon ground) | 'room' | 'bedroom' | 'kitchen' (indoors: wall, window with the sky outside, light from it, wooden or tiled floor). time: 'day' | 'dusk' | 'night' (stars, moon, fireflies; a bedroom is night unless you say day). ground: the y where the ground or floor starts (default 72% down outdoors, 60% indoors): stand your things on it. sun: false or { x, y }; clouds: how many (default 2); life: false stops the butterfly, birds, fireflies and snow; window: false, an x for its middle, or { x, y, w, h }; rug: true or a colour (indoors); front: true adds grass tufts over the bottom edge.
+- Art.Scene({ w, h, place, time, ground, sun, moon, clouds, life, window, rug, front, children }): a whole place in layers, filling the svg (draw it as the svg's first child and put your own things inside it as children; it draws the dark stage rect and rounds the corners for you). place: 'meadow' | 'garden' (picket fence) | 'farm' (barn, wooden fence) | 'forest' (trees on the hills) | 'park' (two trees at the sides) | 'beach' (sea and sand) | 'snow' (falling snow) | 'space' (stars, a planet, moon ground) | 'room' | 'bedroom' | 'kitchen' (indoors: wall, window with the sky outside, light from it, wooden or tiled floor) | 'table' | 'lawn' (seen from above: a wooden tabletop or a grass lawn filling the svg, no sky, for things laid out on it: beads, puzzles, bugs). time: 'day' | 'dusk' | 'night' (stars, moon, fireflies; a bedroom is night unless you say day). ground: the y where the ground or floor starts (default 72% down outdoors, 60% indoors): stand your things on it. sun: false or { x, y }; clouds: how many (default 2); life: false stops the butterfly, birds, fireflies and snow; decor: false leaves out the place's loose flowers and the butterfly (use it when the child must count, find or match colours); weather: 'rain' (grey sky, no sun, falling rain) or 'snow'; wall: a colour for an indoor wall; window: false, an x for its middle, or { x, y, w, h }; rug: true or a colour (indoors); front: true adds grass tufts over the bottom edge.
 - Pieces for drawing a place yourself: Art.Sky({ w, h, time }), Art.Sun({ x, y, r }) (glow and turning rays), Art.Moon({ x, y, r }), Art.Stars({ w, h, n }), Art.Cloud({ x, y, s, drift }), Art.Hills({ y, w, h, color, amp, n, haze }), Art.Grass({ x, y, w, color }), Art.Tree({ x, y, s, kind: 'round'|'pine'|'apple' }) (stands on x, y), Art.Bush({ x, y, s, color, berries }), Art.Flower({ x, y, s, color, kind: 'daisy'|'tulip' }), Art.Fence({ x, y, w, h, color }), Art.Rock({ x, y, s }), Art.Window({ x, y, w, h, time, curtains }), Art.Rug({ x, y, rx, ry, color }), Art.Shadow({ x, y, w }) (a soft shadow on the ground under a thing), Art.Glow({ x, y, r, color }) (soft light: a lamp, a torch, a firefly), Art.Butterfly({ x, y, color }). Without an Art.Scene, draw <Art.Defs /> once first.
 - Materials, for things you draw: fill={Art.fill.shade} over a flat shape gives it light on top and dark below (draw the shape twice: its colour, then the shade); Art.fill.sheen for a round thing (a ball, a bubble, a fruit), Art.fill.cylinder for a pipe, trunk or can, and Art.fill.wood, woodLight, clay, metal, glass, water, soil, gold, glow and beam as materials; filter={Art.filter.soft} blurs a shadow. Give every solid thing a soft Art.Shadow where it meets the ground.
 - Juice, the world's reply to what the child did, the same for a right and a wrong try (never a sign of being right): Art.Burst({ x, y, kind: 'pop'|'sparkle'|'dust'|'splash'|'hearts'|'notes'|'leaves', play, color, size }) plays once each time play changes (pass a count or Date.now() from the tap; null shows nothing): a bubble pops, a block lands in dust, water splashes, a fed friend shows hearts. Art.Bounce({ play, kind: 'squash'|'hop'|'wobble'|'pop-in'|'shake', children }) moves what it wraps once when play changes (a thing that lands squashes, a toy that is tapped hops); its children keep their state. Art.Float({ amp, s, children }) bobs gently forever (a balloon, a boat); Art.Sway({ deg, s, children }) sways from the bottom (a plant, a flag).`;
