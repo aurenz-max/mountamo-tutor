@@ -776,13 +776,205 @@ function useKeys(onKey) {
   return { down, press };
 }
 
-window.LuminaDisplay = { svgPoint, Handle, Panel, Row, Stack, Text, Slider, Choice, Button, Readout, Plane, NumberLine, Bars, Table, Formula, PALETTE, useVoice, useHeard, useVoiceHeard, heardWord, playNote, playDrum, playSound, useBeat, steadyTaps, Buddy, useDragDrop, useDraw, shapeOf, crossOf, encloses, settleStack, useHold, useKeys };
+// ---------------------------------------------------------------------------------------------------------------
+// Building (12-17): an open build. The child takes as many parts as the bin allows, puts each anywhere on a grid board,
+// moves it, turns it, or drags it off the board to give it back. Many builds can be right; the program judges what was
+// built (its shape, what it holds up, what it lets through), never one layout. settleBlocks is the world's gravity:
+// pure, so the program, the gate and tests read the same build. Board cells count from the bottom left: row 0 is the
+// bottom row. Positions in px are the svg's viewBox units.
+// ---------------------------------------------------------------------------------------------------------------
+function lxGroundAt(g, c) { return Array.isArray(g) ? (g[c] || 0) : (g || 0); }
+function lxOverlap(a, b) { return a.col < b.col + b.w && b.col < a.col + a.w && a.row < b.row + b.h && b.row < a.row + a.h; }
+
+/**
+ * settleBlocks(pieces, { ground }) with pieces [{ id, col, row, w, h, cap, round }] and ground the solid height of each
+ * column (a number for flat ground, or an array per column; a river is low columns between high banks). Each piece
+ * drops from where it was put until it rests on the ground or on a standing piece. It stays when its middle is over
+ * what holds it (a plank on two banks stays; a plank with one end on a bank falls in) and falls when what holds it is a
+ * cap (a roof, a cone) or round (a wheel, a ball). Returns the pieces in the same order with row, fell, on (ids) and
+ * side (-1 or 1, the way a fallen piece fell); a fallen piece lies on the ground beside where it fell and holds nothing up.
+ */
+function settleBlocks(pieces, opts) {
+  const g = opts && opts.ground, cols = (opts && opts.cols) || 0;
+  const list = (pieces || []).map((p, i) => ({ p, i }));
+  list.sort((a, b) => (a.p.fell ? 1 : 0) - (b.p.fell ? 1 : 0) || a.p.row - b.p.row || a.i - b.i);
+  const standing = [], out = new Array(list.length);
+  for (const { p, i } of list) {
+    if (p.fell) { out[i] = Object.assign({}, p, { on: [] }); continue; }
+    let row = 0;
+    for (let c = p.col; c < p.col + p.w; c++) {
+      row = Math.max(row, lxGroundAt(g, c));
+      for (const q of standing) if (c >= q.col && c < q.col + q.w && q.row + q.h <= p.row) row = Math.max(row, q.row + q.h);
+    }
+    const held = [], holders = [];
+    for (let c = p.col; c < p.col + p.w; c++) {
+      if (lxGroundAt(g, c) === row) held.push(c);
+      for (const q of standing) if (c >= q.col && c < q.col + q.w && q.row + q.h === row) { held.push(c); if (!holders.includes(q)) holders.push(q); }
+    }
+    const lo = Math.min(...held), hi = Math.max(...held) + 1, mid = p.col + p.w / 2;
+    const tips = !held.length || mid <= lo || mid >= hi;
+    if (tips || holders.some((q) => q.cap || q.round)) {
+      const side = held.length && mid < (lo + hi) / 2 ? -1 : 1;
+      let col = held.length ? (side < 0 ? lo - p.w : hi) : p.col;
+      if (cols) col = Math.max(0, Math.min(cols - p.w, col));
+      let floor = 0;
+      for (let c = col; c < col + p.w; c++) floor = Math.max(floor, lxGroundAt(g, c));
+      out[i] = Object.assign({}, p, { col, row: floor, fell: true, side, on: [] });
+    } else {
+      const s = Object.assign({}, p, { row, fell: false, on: holders.map((q) => q.id) });
+      standing.push(s);
+      out[i] = s;
+    }
+  }
+  return out;
+}
+
+/**
+ * What a build looks like from above, for judging it: buildTop(pieces, { ground, cols }) gives { top: [height of the
+ * highest solid cell + 1 in each column, ground included], built: [height built above the ground in each column],
+ * height (the highest top of any standing piece), filled(col, row) (a standing piece or the ground is there),
+ * open(col, fromRow, toRow) (nothing in that column between those rows), path(fromCol, toCol, step) (a thing can roll
+ * along the tops from one column to the other, never climbing or dropping more than step at a time) }.
+ */
+function buildTop(pieces, opts) {
+  const g = opts && opts.ground, cols = (opts && opts.cols) || 0;
+  const up = (pieces || []).filter((p) => !p.fell);
+  const top = [], built = [];
+  for (let c = 0; c < cols; c++) {
+    let t = lxGroundAt(g, c);
+    for (const p of up) if (c >= p.col && c < p.col + p.w) t = Math.max(t, p.row + p.h);
+    top.push(t); built.push(t - lxGroundAt(g, c));
+  }
+  const filled = (c, r) => r < lxGroundAt(g, c) || up.some((p) => c >= p.col && c < p.col + p.w && r >= p.row && r < p.row + p.h);
+  const open = (c, from, to) => { for (let r = from; r < to; r++) if (filled(c, r)) return false; return true; };
+  const path = (a, b, step) => {
+    const s = step == null ? 1 : step, d = a <= b ? 1 : -1;
+    for (let c = a; c !== b; c += d) if (Math.abs(top[c + d] - top[c]) > s) return false;
+    return true;
+  };
+  const height = up.reduce((m, p) => Math.max(m, p.row + p.h), 0);
+  return { top, built, height, filled, open, path };
+}
+
+/**
+ * useBuild({ svgRef, board: { x, y, cols, rows, cell }, parts: { kind: { w, h, count, turn, cap, round } }, ground,
+ *   settle, start, max, reach }) : an open build board with a bin of parts.
+ * parts: the kinds in the bin; count is how many the child may take (leave it out for as many as they like); turn lets a
+ *   tap on a placed piece turn it (w and h swap). max caps the pieces on the board in all. ground (as in settleBlocks)
+ *   is solid: nothing is put inside it. settle(pieces) runs after every change, usually
+ *   (ps) => settleBlocks(ps, { ground, cols }), so the board holds where pieces end up, not where they were let go.
+ * A near miss lands: a drop goes to the nearest free place within reach cells (1.5) of where it was let go. A tap on a
+ * kind in the bin picks it up and a tap on the board puts it there, for a child who cannot hold a drag. A piece dragged
+ * off the board goes back to the bin.
+ * Returns { pieces (every piece, fallen ones too), standing, held ({ kind, id, x, y, w, h } while dragging, for drawing
+ *   it under the finger), ghost (where the held piece would come to rest, { col, row, w, h }, or null; whether it then stands is the world's to show), picked (a kind
+ *   picked by a tap), left(kind), used, rect(piece) -> { x, y, w, h } on the board, svg (spread on the <svg ref>),
+ *   board() (spread on a rect covering the board), bin(kind) (spread on the kind's picture in the bin), piece(id)
+ *   (spread on a placed piece's <g>), remove(id), undo() }.
+ */
+function useBuild(opts) {
+  const o = opts || {}, B = o.board, kinds = o.parts || {}, svgRef = o.svgRef, reach = o.reach == null ? 1.5 : o.reach;
+  const settle = o.settle || ((ps) => ps);
+  const seq = React.useRef(0);
+  const make = (kind, col, row, turned) => {
+    const k = kinds[kind] || { w: 1, h: 1 };
+    seq.current += 1;
+    return { id: kind + '-' + seq.current, kind, col, row, w: turned ? k.h : k.w, h: turned ? k.w : k.h, cap: !!k.cap, round: !!k.round, fell: false };
+  };
+  const [pieces, setPieces] = React.useState(() => settle((o.start || []).map((s) => make(s.kind, s.col, s.row, s.turned))));
+  const history = React.useRef([]);
+  const [drag, setDrag] = React.useState(null);
+  const [picked, setPicked] = React.useState(null);
+  const commit = (next) => { history.current = history.current.concat([pieces]).slice(-30); setPieces(settle(next)); };
+  const left = (kind) => { const k = kinds[kind]; if (!k || k.count == null) return Infinity; return Math.max(0, k.count - pieces.filter((p) => p.kind === kind).length); };
+  const room = () => (o.max == null ? Infinity : Math.max(0, o.max - pieces.length));
+  const bottom = () => B.y + B.rows * B.cell;
+  const rect = (p) => ({ x: B.x + p.col * B.cell, y: bottom() - (p.row + p.h) * B.cell, w: p.w * B.cell, h: p.h * B.cell });
+  const fits = (list, cand, skip) => {
+    if (cand.col < 0 || cand.row < 0 || cand.col + cand.w > B.cols || cand.row + cand.h > B.rows) return false;
+    for (let c = cand.col; c < cand.col + cand.w; c++) if (cand.row < lxGroundAt(o.ground, c)) return false;
+    return !list.some((q) => q.id !== skip && !q.fell && lxOverlap(q, cand));
+  };
+  // The nearest free place for a w x h piece whose middle is at (x, y), or null when the point is off the board.
+  const spot = (x, y, w, h, skip) => {
+    const fc = (x - B.x) / B.cell - w / 2, fr = (bottom() - y) / B.cell - h / 2;
+    if (fc < -reach - w / 2 || fc > B.cols - w / 2 + reach || fr < -reach - h / 2 || fr > B.rows - h / 2 + reach) return null;
+    const c0 = Math.round(fc), r0 = Math.round(fr), R = Math.ceil(reach) + 1, cands = [];
+    for (let dc = -R; dc <= R; dc++) for (let dr = -R; dr <= R; dr++) cands.push({ col: c0 + dc, row: r0 + dr, d: Math.hypot(c0 + dc - fc, r0 + dr - fr) });
+    cands.sort((a, b) => a.d - b.d);
+    for (const k of cands) { if (k.d > reach + 0.75) break; const cand = { col: k.col, row: k.row, w, h }; if (fits(pieces, cand, skip)) return cand; }
+    return null;
+  };
+  // Where a piece put at cand comes to rest when it drops straight down (before it can tip): the ghost the child sees.
+  const drop = (cand, skip) => { const c = Object.assign({}, cand); while (c.row > 0 && fits(pieces, Object.assign({}, c, { row: c.row - 1 }), skip)) c.row -= 1; return c; };
+  const point = (e) => svgPoint(svgRef.current, e);
+  const place = (kind, cand, moving) => {
+    if (moving) commit(pieces.map((p) => (p.id === moving ? Object.assign({}, p, { col: cand.col, row: cand.row, fell: false }) : p)));
+    else {
+      const k = kinds[kind] || {}, n = make(kind, cand.col, cand.row, cand.w !== (k.w || 1));
+      commit(pieces.concat([n]));
+    }
+  };
+  const grab = (e, d) => { e.preventDefault(); e.stopPropagation(); if (svgRef.current) svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag(Object.assign(d, { finger: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y })); };
+  const bin = (kind) => ({
+    id: 'bin-' + kind,
+    style: { cursor: left(kind) > 0 && room() > 0 ? 'grab' : 'default', touchAction: 'none' },
+    onPointerDown: (e) => { if (drag || left(kind) <= 0 || room() <= 0) return; const k = kinds[kind] || { w: 1, h: 1 }; grab(e, { kind, id: null, w: k.w, h: k.h }); },
+  });
+  const piece = (id) => ({
+    id,
+    style: { cursor: 'grab', touchAction: 'none' },
+    onPointerDown: (e) => { if (drag) return; const p = pieces.find((q) => q.id === id); if (!p) return; grab(e, { kind: p.kind, id, w: p.w, h: p.h }); },
+  });
+  const board = () => ({
+    id: 'board',
+    onClick: (e) => {
+      if (!picked) return;
+      const k = kinds[picked] || { w: 1, h: 1 }, pt = point(e), cand = spot(pt.x, pt.y, k.w, k.h, null);
+      if (cand && left(picked) > 0 && room() > 0) place(picked, cand, null);
+      setPicked(null);
+    },
+  });
+  const svg = {
+    onPointerMove: (e) => { if (!drag || e.pointerId !== drag.finger) return; const p = point(e); setDrag((d) => (d ? Object.assign({}, d, { x: p.x, y: p.y }) : null)); },
+    onPointerUp: (e) => {
+      if (!drag || e.pointerId !== drag.finger) return;
+      const p = point(e), d = drag;
+      setDrag(null);
+      if (Math.abs(p.x - d.x0) + Math.abs(p.y - d.y0) < 12) {
+        if (d.id === null) { setPicked((k) => (k === d.kind ? null : d.kind)); return; }
+        const cur = pieces.find((q) => q.id === d.id), k = kinds[d.kind] || {};
+        if (picked && cur) { const kk = kinds[picked] || { w: 1, h: 1 }, cand = spot(p.x, p.y - B.cell, kk.w, kk.h, null); if (cand && left(picked) > 0 && room() > 0) place(picked, cand, null); setPicked(null); return; }
+        if (cur && k.turn && !cur.fell && cur.w !== cur.h) {
+          const t = { col: cur.col, row: cur.row, w: cur.h, h: cur.w };
+          if (fits(pieces, t, cur.id)) commit(pieces.map((q) => (q.id === cur.id ? Object.assign({}, q, { w: t.w, h: t.h }) : q)));
+        }
+        return;
+      }
+      const cand = spot(p.x, p.y, d.w, d.h, d.id);
+      if (cand) place(d.kind, cand, d.id);
+      else if (d.id) commit(pieces.filter((q) => q.id !== d.id));
+    },
+    onPointerCancel: () => setDrag(null),
+  };
+  const cand = drag ? spot(drag.x, drag.y, drag.w, drag.h, drag.id) : null;
+  const ghost = cand ? (o.settle ? drop(cand, drag.id) : cand) : null;
+  return {
+    pieces, standing: pieces.filter((p) => !p.fell), picked, ghost, used: pieces.length,
+    held: drag ? { kind: drag.kind, id: drag.id, x: drag.x, y: drag.y, w: drag.w * B.cell, h: drag.h * B.cell } : null,
+    left, rect, svg, board, bin, piece,
+    remove: (id) => commit(pieces.filter((q) => q.id !== id)),
+    undo: () => { const h = history.current; if (!h.length) return; history.current = h.slice(0, -1); setPieces(h[h.length - 1]); },
+  };
+}
+
+window.LuminaDisplay = { svgPoint, Handle, Panel, Row, Stack, Text, Slider, Choice, Button, Readout, Plane, NumberLine, Bars, Table, Formula, PALETTE, useVoice, useHeard, useVoiceHeard, heardWord, playNote, playDrum, playSound, useBeat, steadyTaps, Buddy, useDragDrop, useDraw, shapeOf, crossOf, encloses, settleStack, useHold, useKeys, settleBlocks, buildTop, useBuild };
 `;
 
 /** The names a display may use without declaring them, in the order the page destructures them. */
 export const SDK_NAMES = ['svgPoint', 'Handle', 'Panel', 'Row', 'Stack', 'Text', 'Slider', 'Choice', 'Button', 'Readout', 'Plane', 'NumberLine', 'Bars', 'Table', 'Formula', 'PALETTE',
   'useVoice', 'useHeard', 'useVoiceHeard', 'heardWord', 'playNote', 'playDrum', 'playSound', 'useBeat', 'steadyTaps', 'Buddy',
-  'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack', 'useHold', 'useKeys'];
+  'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack', 'useHold', 'useKeys', 'settleBlocks', 'buildTop', 'useBuild'];
 
 /** What the authoring agent is told about the kit: one line per component. */
 export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame every display starts with.
@@ -810,4 +1002,7 @@ export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame e
 - useDragDrop also takes onDrop(item, zone, point): the point where it was let go, for a thing placed anywhere along a line or on a floor.
 - settleStack(drops, groundY): blocks that stand or fall like real ones. drops is [{ id, x (middle), w, h, shape: 'box'|'ball'|'cone' }] in the order the child let them go; it returns where each ends up ({ id, x, y (bottom), w, h, shape, fell, on }) and .height, how high the standing stack reaches. A block lands on what is under it and falls off when its middle is not over what holds it, or when it is put on a ball or a cone. Draw a fallen block lying on its side on the floor.
 - useHold({ max, onRelease: (id, ms) => ... }): press and hold, for a thing that fills, grows, pours or moves while the child keeps a finger on it: { held (the id held now, or null), ms (how long it has been held, counting up while held), total: { id: ms }, count (holds so far), bind(id) }. Spread {...hold.bind('pump')} on the thing's <g> (or a button). Turn the time held into the world (size = base + ms * rate) and commit it in onRelease, so letting go in time is the child's own act; the goal reads the committed world, never the finger. The gate plays { "do": "hold", "target": "#pump", "ms": 1500 }.
+- useBuild({ svgRef, board: { x, y, cols, rows, cell }, parts: { kind: { w, h, count, turn, cap, round } }, ground, settle, max }): an open build, for a canvas where the child MAKES something and many builds are right (a bridge, a house, a wall, a tower, a ramp). The child drags as many of each kind from the bin as count allows (leave count out for no limit), drops it anywhere on the board (a near miss lands in the nearest free place), drags a piece again to move it, drags it off the board to give it back, and taps a turnable piece to turn it; a tap on a kind and then on the board works for small hands. Board cells count from the bottom left (row 0 is the bottom). ground is solid height per column (a number, or an array: a river is low columns between high banks). Pass settle: (ps) => settleBlocks(ps, { ground, cols }) for a world with gravity. Returns { pieces, standing, held, ghost, picked, left(kind), used, rect(piece) -> { x, y, w, h }, svg, board(), bin(kind), piece(id), remove(id), undo() }: spread {...b.svg} on the <svg ref={svgRef}>, {...b.board()} on a rect covering the board (drawn under the pieces), {...b.bin('plank')} on each kind's picture in the bin, {...b.piece(p.id)} on each piece's <g> drawn at b.rect(p); draw b.held under the finger and b.ghost as a dashed outline where it will land. Draw a fallen piece (p.fell) tipped over where it lies.
+- settleBlocks(pieces, { ground, cols }): gravity for a build. Each piece drops until it rests on the ground or a standing piece; it stays when its middle is over what holds it (a plank on two banks stays, a plank with one end on a bank falls in) and falls when what holds it is a cap or round. Returns the pieces with row, fell, on (ids under it), side.
+- buildTop(pieces, { ground, cols }): what a build does, to judge it in lumina.goal: { top (solid height per column), built (height built above the ground per column), height, filled(col, row), open(col, fromRow, toRow) (nothing there: water still flows, a boat gets under), path(fromCol, toCol, step) (a car rolls across along the tops, never climbing more than step) }. Judge what the build does (the car gets across and the fish swim under), never one layout, so every build that does the job is met.
 - useKeys((key, from) => ...): a real keyboard for a child learning the computer: key is 'space', 'enter', 'left', 'right', 'up', 'down', or a letter or digit in lower case; from is 'keyboard' or 'screen'. Returns { down (the key held now), press(key) }. Always draw the keys the task needs on the screen too, each calling press(key), so a tablet child can do it; the ask names the key by what it looks like ("the long key"). The gate plays { "do": "press", "key": "Space" }.`;

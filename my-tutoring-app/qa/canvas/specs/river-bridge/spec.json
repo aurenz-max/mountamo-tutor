@@ -1,0 +1,268 @@
+{
+  "id": "river-bridge",
+  "title": "River Bridge",
+  "request": {
+    "topic": "Engineering design: bridges",
+    "grade": "kindergarten to grade 2",
+    "objective": "Build a bridge that gets the car across the river and still lets the water through: a span needs support under both ends, a wide river needs a pier, and a tall boat needs a high deck with ramps up to it."
+  },
+  "from": "written by Claude Code (no model call) as the pilot of the open-build modality for canvases (useBuild, settleBlocks, buildTop), USER 2026-12-17",
+  "program": "program.tsx",
+  "build": "open",
+  "polish": [
+    "An open build: blocks come from a bin with no limit, go anywhere, and many bridges are right. The goal reads what the build does (the car can roll from bank to bank, a river square stays open for the fish, the boat has room), never one layout.",
+    "Gravity is the kit's settleBlocks: a block stays when its middle is over what holds it, so a plank with only one end on a bank falls in. That is the misconception each miss plays.",
+    "Drive is a test the child may skip: Check judges the build, not the drive.",
+    "Problem 1 spans with one block; problem 2 is wider than the longest block, so the bridge needs a pier; problem 3 adds a boat, so the deck goes up and ramps go to it."
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1",
+      "2"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "a span needs support under both ends",
+    "summary": "Build any bridge from wooden blocks that gets a car across a river and still lets the water and a boat through; blocks without support under them fall in."
+  },
+  "problems": [
+    {
+      "params": {
+        "gap": 2
+      },
+      "ask": "Build a bridge so the car can get to the house. Leave room for the fish to swim.",
+      "goal": "A crossing the car can roll over from bank to bank with a river square left open.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-long",
+          "to": "#c6-3",
+          "ox": 22,
+          "shot": "bridge"
+        },
+        {
+          "do": "click",
+          "target": "#drive"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c6-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c6-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c6-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-long",
+            "to": "#c7-3",
+            "ox": 22
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-plank",
+          "to": "#c5-3",
+          "ox": 22
+        },
+        {
+          "do": "click",
+          "target": "#drive"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ]
+    },
+    {
+      "params": {
+        "gap": 6
+      },
+      "ask": "This river is wider. Build a bridge so the car can get to the house. Leave room for the fish.",
+      "goal": "A crossing over a river wider than the longest block, so it rests on at least one pier.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c6-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c6-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c7-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-long",
+          "to": "#c4-3",
+          "ox": 22,
+          "shot": "left-half"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-long",
+          "to": "#c8-3",
+          "ox": 22
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c5-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c5-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c8-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c8-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-long",
+            "to": "#c4-3",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-long",
+            "to": "#c8-3",
+            "ox": 22
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-long",
+          "to": "#c4-3",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-long",
+          "to": "#c8-3",
+          "ox": 22
+        }
+      ]
+    },
+    {
+      "params": {
+        "gap": 2,
+        "boat": 2
+      },
+      "ask": "A tall boat sails on this river. Build a bridge the car can cross and the boat can go under.",
+      "goal": "A deck at least two squares above the water, held at both ends, with steps the car can climb.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c5-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c8-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-long",
+          "to": "#c6-4",
+          "ox": 22,
+          "shot": "deck"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c4-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c9-3"
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c5-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c8-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-long",
+            "to": "#c6-4",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-plank",
+            "to": "#c3-3",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-plank",
+            "to": "#c9-3",
+            "ox": 22
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-long",
+          "to": "#c6-3",
+          "ox": 22
+        }
+      ]
+    }
+  ]
+}

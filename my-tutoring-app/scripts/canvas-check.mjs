@@ -166,6 +166,22 @@ try {
       if (!(p.miss ?? []).length) { if (!teach) issues.push('no miss steps'); }
       else if (miss.stepErrors.length || miss.after.errors.length) issues.push(`the miss did not run: ${[...miss.stepErrors, ...miss.after.errors].slice(0, 2).join('; ')}`);
       else if (miss.after.goal !== false) issues.push('the wrong attempt meets the goal');
+      // Open build (USER 2026-12-17): `also` holds other right builds, each a list of steps. Each must meet the goal and
+      // end on a scene unlike the proof's and the other builds', so the gate shows the problem has more than one right
+      // answer and the scene tells the tutor which build the child made. A spec with `"build": "open"` needs one per problem.
+      const also = Array.isArray(p.also) ? p.also : [];
+      if (spec.build === 'open' && !teach && !also.length) issues.push('an open build needs at least one other right build in "also"');
+      const endScenes = [JSON.stringify(proof.after.scene)];
+      for (const [k, steps] of also.entries()) {
+        const run = await stage.play(html, Array.isArray(steps) ? steps : []);
+        writeFileSync(resolve(plays, `${n}-also-${k + 1}.png`), run.png);
+        const sc = JSON.stringify(run.after.scene);
+        if (!Array.isArray(steps) || !steps.length) issues.push(`also ${k + 1}: no steps`);
+        else if (run.stepErrors.length || run.after.errors.length) issues.push(`also ${k + 1}: did not run: ${[...run.stepErrors, ...run.after.errors].slice(0, 2).join('; ')}`);
+        else if (run.after.goal !== true) issues.push(`also ${k + 1}: this other build ends with the goal unmet (scene ${sc.slice(0, 200)})`);
+        else if (endScenes.includes(sc)) issues.push(`also ${k + 1}: ends on the same scene as an earlier build, so the scene cannot tell the two apart`);
+        endScenes.push(sc);
+      }
       if (!p.ask && spec.problems.length > 1) issues.push('each problem needs its own ask');
       // Say and show: a problem whose page reports lumina.answer can be answered out loud (the Gemini author's rules).
       // An explain item is judged on meaning, so the page's one-value answer is not its key.
