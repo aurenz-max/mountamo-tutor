@@ -1,0 +1,172 @@
+{
+  "id": "puppy-needs",
+  "title": "Look After Puppy",
+  "request": {
+    "topic": "What animals need: food, water and a warm home",
+    "grade": "preschool (age 4)",
+    "objective": "Look after a puppy: read what it needs from how it looks (a rumbling tummy, panting in the heat, shivering in the snow) and give it food, water or a warm home."
+  },
+  "from": "written by Claude Code (no model call) for Chris's young-learner biology series, USER 2026-12-17",
+  "program": "program.tsx",
+  "polish": [
+    "The puppy shows its need and never says it: it stares at its empty bowl with a rumbling tummy, pants with its tongue out under a hot orange sun, or shivers in falling snow. The child reads the animal, the skill of the objective.",
+    "Three hand actions the child has met: drag the food sack to the bowl, hold the tap to pour (let go to stop), drag the puppy into its kennel.",
+    "Only the thing it needs helps, by the same rules on every problem: food does not stop thirst, water does not warm it, and a full puppy leaves its food. The puppy wags its tail or curls up warm when nothing is missing, the same way whether or not the child is right about why.",
+    "Each miss is the common idea: give food whatever is wrong, feed a cold puppy instead of sheltering it, fix only the first need of two (feed it, then give water it did not need, and leave it in the snow).",
+    "Eval heal: no title or caption words for a reader of four; the kennel's name plate is a bone picture; problem 4 uses one kind of move (two drags) instead of a drag and a hold."
+  ],
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "experiment",
+      "choose"
+    ],
+    "mechanism": "animals need food, water and shelter",
+    "summary": "Look after a puppy in its yard: feed it when its tummy rumbles, fill its water bowl from a tap when it pants on a hot day, bring it into its kennel when it shivers in the snow, and feed a hungry puppy and shelter it on a snowy day. What animals need, read from how the animal looks, for a four-year-old."
+  },
+  "problems": [
+    {
+      "params": {
+        "weather": "mild",
+        "hungry": true
+      },
+      "ask": "Puppy looks sad. Help Puppy!",
+      "goal": "The puppy's bowl is filled and it has eaten.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sack",
+          "to": "#bowl",
+          "shot": "fed"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "hold",
+          "target": "#tap",
+          "ms": 1800
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    },
+    {
+      "params": {
+        "weather": "hot",
+        "thirsty": true,
+        "say": true
+      },
+      "ask": "It is a hot day. What does Puppy need: food, water or a home? Give it to Puppy.",
+      "goal": "The water bowl is filled from the tap and the puppy has drunk.",
+      "proof": [
+        {
+          "do": "hold",
+          "target": "#tap",
+          "ms": 1700,
+          "shot": "poured"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sack",
+          "to": "#bowl"
+        },
+        {
+          "do": "hold",
+          "target": "#tap",
+          "ms": 400
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    },
+    {
+      "params": {
+        "weather": "snow"
+      },
+      "ask": "Brr! Snow is falling. Help Puppy.",
+      "goal": "The puppy is in its kennel, out of the snow.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#puppy",
+          "to": "#kennel",
+          "shot": "warm"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sack",
+          "to": "#bowl"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    },
+    {
+      "params": {
+        "weather": "snow",
+        "hungry": true
+      },
+      "ask": "Snow is falling, and Puppy missed lunch. Look after Puppy.",
+      "goal": "The puppy has eaten and is in its warm kennel, out of the snow.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sack",
+          "to": "#bowl",
+          "shot": "fed"
+        },
+        {
+          "do": "drag",
+          "target": "#puppy",
+          "to": "#kennel",
+          "shot": "both"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sack",
+          "to": "#bowl"
+        },
+        {
+          "do": "hold",
+          "target": "#tap",
+          "ms": 1700
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    }
+  ]
+}
