@@ -1,0 +1,425 @@
+{
+ "id": "where-can-it-live",
+ "title": "Where Can It Live?",
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "place",
+   "experiment"
+  ],
+  "mechanism": "animals live where their bodies fit",
+  "summary": "Drag animals into the ice, the desert, the ocean or the jungle and watch how each one fares there: a polar bear pants in the desert, a fish gasps on land, a camel shivers on the ice. Find a home each animal can live in, including animals with two homes, and say where a camel lives. Animal habitats and how bodies fit them."
+ },
+ "request": {
+  "topic": "Animals and their habitats: ice, desert, ocean and jungle",
+  "grade": "kindergarten",
+  "objective": "Find a place each animal can live: the ice, the desert, the ocean or the jungle, by how its body fits the place, knowing some animals can live in more than one."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Where Can It Live? (kindergarten, grade 1): four places side by side, the ice, the desert, the ocean and the jungle,\n  // and animals waiting below. The child drags each animal into a place, and the animal answers the place at once, by\n  // one rule for all: a sea animal out of the water flops and gasps, a land animal in the ocean splashes and sinks, an\n  // animal of the ice pants and drips in the heat, a warm-land animal shivers on the ice, a jungle animal droops in the\n  // dry desert, and an animal in a place it can live is content. Some animals can live in two places. Animals live\n  // where their bodies fit the place.\n  // params.places: which places show, left to right (2-4): 'ice' | 'desert' | 'ocean' | 'jungle'.\n  // params.animals: the animals waiting (2-4): 'polarbear' | 'penguin' | 'camel' | 'lizard' | 'fish' | 'octopus' | 'seal' | 'monkey' | 'parrot' | 'frog'.\n  // params.say: true asks where the first animal can live (it must have one place).\n  const W = 680, H = 460;\n  const ALL = ['ice', 'desert', 'ocean', 'jungle'];\n  const places = (Array.isArray(params.places) ? params.places.filter(p => ALL.includes(p)) : []).slice(0, 4);\n  const shown = places.length >= 2 ? places : ['ice', 'desert'];\n  const A = {\n    polarbear: { e: '🐻‍❄️', name: 'polar bear', lives: ['ice'], kind: 'cold' },\n    penguin: { e: '🐧', name: 'penguin', lives: ['ice'], kind: 'cold' },\n    camel: { e: '🐪', name: 'camel', lives: ['desert'], kind: 'warm' },\n    lizard: { e: '🦎', name: 'lizard', lives: ['desert', 'jungle'], kind: 'warm' },\n    fish: { e: '🐠', name: 'fish', lives: ['ocean'], kind: 'sea' },\n    octopus: { e: '🐙', name: 'octopus', lives: ['ocean'], kind: 'sea' },\n    seal: { e: '🦭', name: 'seal', lives: ['ice', 'ocean'], kind: 'cold' },\n    monkey: { e: '🐒', name: 'monkey', lives: ['jungle'], kind: 'wet' },\n    parrot: { e: '🦜', name: 'parrot', lives: ['jungle'], kind: 'wet' },\n    frog: { e: '🐸', name: 'frog', lives: ['jungle'], kind: 'wet' },\n  };\n  const animals = (Array.isArray(params.animals) ? params.animals.filter(a => A[a]) : []).slice(0, 4);\n  const list = animals.length ? animals : ['polarbear', 'camel'];\n\n  const COL = (W - 40) / shown.length, TOP = 18, BOTTOM = 318;\n  const colX = i => 20 + i * COL;\n  const svgRef = useRef(null);\n  const ZONES = Object.fromEntries(shown.map((p, i) => [p, { x: colX(i) + 4, y: TOP, w: COL - 8, h: BOTTOM - TOP }]));\n  const dnd = useDragDrop({ svgRef, zones: ZONES, reach: 20, onDrop: (item, zone) => { if (zone) playSound(zone === 'ocean' ? 'splash' : 'pop', { loud: 0.4 }); } });\n\n  // How an animal fares in a place: the same rule for every animal.\n  const fare = (a, p) => {\n    const k = A[a].kind;\n    if (A[a].lives.includes(p)) return 'home';\n    if (k === 'sea') return 'gasp';\n    if (p === 'ocean') return 'sink';\n    if (k === 'cold') return 'hot';\n    if (p === 'ice') return 'cold';\n    return 'dry';\n  };\n  const FARE_WORDS = { home: 'content and at ease', gasp: 'flopping and gasping out of the water', sink: 'splashing and sinking in the deep water', hot: 'panting and dripping in the heat', cold: 'shivering with frost on it', dry: 'drooping and thirsty in the dry heat' };\n  const placed = list.map(a => dnd.at[a] && dnd.held !== a ? dnd.at[a] : null);\n\n  const key = params.say && A[list[0]].lives.length === 1 ? A[list[0]].lives[0] : null;\n  const WORD = { ice: 'ice', desert: 'desert', ocean: 'ocean', jungle: 'jungle' };\n  useEffect(() => {\n    if (!key) return;\n    const other = { ice: { says: 'ocean', because: 'thinks any cold place with water is the same home' }, desert: { says: 'jungle', because: 'thinks any hot place suits a desert animal' },\n      ocean: { says: 'jungle', because: 'thinks a water animal can live anywhere wet' }, jungle: { says: 'desert', because: 'thinks any hot place suits a jungle animal' } }[key];\n    lumina.answer(WORD[key], [other], shown.map(p => WORD[p]));\n  }, []);\n\n  useEffect(() => {\n    lumina.goal(list.every((a, i) => placed[i] && A[a].lives.includes(placed[i])));\n    lumina.scene({\n      places: shown.map(p => ({ ice: 'the icy snowy north', desert: 'the hot dry desert', ocean: 'the deep salty ocean', jungle: 'the warm rainy jungle' }[p])),\n      animals: list.map((a, i) => placed[i] ? `the ${A[a].name} is in the ${placed[i]}, ${FARE_WORDS[fare(a, placed[i])]}` : `the ${A[a].name} is still waiting`),\n    });\n  }, [placed.join()]);\n\n  // Each place drawn as its own world, clipped to its column.\n  const world = (p, i) => {\n    const x = colX(i), w = COL, cx = x + w / 2;\n    let art;\n    if (p === 'ice') art = <g>\n      <rect x={x} y={TOP} width={w} height={BOTTOM - TOP} fill=\"url(#wlIce)\" />\n      <path d={`M ${x - 10} 200 L ${x + w * 0.3} 90 L ${x + w * 0.55} 170 L ${x + w * 0.8} 110 L ${x + w + 10} 200 Z`} fill=\"#e0f2fe\" />\n      <path d={`M ${x + w * 0.3} 90 L ${x + w * 0.22} 120 L ${x + w * 0.38} 118 Z M ${x + w * 0.8} 110 L ${x + w * 0.72} 136 L ${x + w * 0.88} 134 Z`} fill=\"#fff\" />\n      <rect x={x} y=\"200\" width={w} height=\"40\" fill=\"#38bdf8\" />\n      <path d={`M ${x} 236 Q ${cx} 222 ${x + w} 236 V ${BOTTOM} H ${x} Z`} fill=\"#f8fafc\" />\n      <path d={`M ${x + 10} 260 h ${w * 0.4} M ${x + w * 0.5} 288 h ${w * 0.35}`} stroke=\"#bae6fd\" strokeWidth=\"3\" />\n      {Array.from({ length: 10 }, (_, k) => <circle key={k} className=\"wlSnow\" cx={x + ((k * 37) % w)} cy={TOP} r={2 + (k % 3)} fill=\"#fff\" style={{ animationDelay: `-${(k * 0.6) % 5}s` }} />)}\n    </g>;\n    if (p === 'desert') art = <g>\n      <rect x={x} y={TOP} width={w} height={BOTTOM - TOP} fill=\"url(#wlDesert)\" />\n      <circle cx={x + w * 0.7} cy=\"70\" r=\"30\" fill=\"#fef08a\" /><circle cx={x + w * 0.7} cy=\"70\" r=\"46\" fill=\"#fef08a\" opacity=\"0.35\" />\n      <path d={`M ${x - 10} 220 Q ${x + w * 0.35} 170 ${x + w * 0.7} 214 T ${x + w + 10} 200 V ${BOTTOM} H ${x - 10} Z`} fill=\"#fbbf24\" />\n      <path d={`M ${x - 10} 260 Q ${x + w * 0.45} 226 ${x + w + 10} 262 V ${BOTTOM} H ${x - 10} Z`} fill=\"#f59e0b\" />\n      <g transform={`translate(${x + w * 0.22} 226)`}><rect x=\"-7\" y=\"-50\" width=\"14\" height=\"56\" rx=\"7\" fill=\"#15803d\" /><path d=\"M -7 -20 h -12 v -18\" stroke=\"#15803d\" strokeWidth=\"11\" fill=\"none\" strokeLinecap=\"round\" /><path d=\"M 7 -30 h 11 v -14\" stroke=\"#15803d\" strokeWidth=\"11\" fill=\"none\" strokeLinecap=\"round\" /></g>\n      <g className=\"wlHeat\" stroke=\"#fff7ed\" strokeWidth=\"2.5\" fill=\"none\" opacity=\"0.7\">{[0.3, 0.6].map(f => <path key={f} d={`M ${x + w * f} 190 q 6 -8 0 -16 q -6 -8 0 -16`} />)}</g>\n    </g>;\n    if (p === 'ocean') art = <g>\n      <rect x={x} y={TOP} width={w} height={BOTTOM - TOP} fill=\"url(#wlSea)\" />\n      <path d={`M ${x} ${TOP + 26} q 20 -8 40 0 t 40 0 t 40 0 t 40 0 t 40 0`} stroke=\"#bae6fd\" strokeWidth=\"4\" fill=\"none\" />\n      {[0.25, 0.55, 0.8].map(f => <path key={f} d={`M ${x + w * f} ${TOP} L ${x + w * f - 26} ${BOTTOM} H ${x + w * f - 6} Z`} fill=\"#e0f2fe\" opacity=\"0.12\" />)}\n      <path d={`M ${x} 290 Q ${cx} 276 ${x + w} 292 V ${BOTTOM} H ${x} Z`} fill=\"#fcd34d\" />\n      <g transform={`translate(${x + w * 0.2} 292)`}><path d=\"M 0 0 v -40 M 0 -24 l -14 -12 M 0 -16 l 12 -14 M 0 -34 l 8 -10\" stroke=\"#fb7185\" strokeWidth=\"7\" strokeLinecap=\"round\" /></g>\n      <g className=\"wlKelp\" style={{ transformOrigin: `${x + w * 0.85}px 292px` }}><path d={`M ${x + w * 0.85} 292 q -12 -30 0 -60 q 12 -30 0 -60`} stroke=\"#16a34a\" strokeWidth=\"8\" fill=\"none\" strokeLinecap=\"round\" /></g>\n      {Array.from({ length: 6 }, (_, k) => <circle key={k} className=\"wlBubble\" cx={x + 20 + ((k * 41) % (w - 40))} cy={BOTTOM} r={3 + (k % 3) * 2} fill=\"none\" stroke=\"#e0f2fe\" strokeWidth=\"2\" style={{ animationDelay: `-${k * 0.7}s` }} />)}\n    </g>;\n    if (p === 'jungle') art = <g>\n      <rect x={x} y={TOP} width={w} height={BOTTOM - TOP} fill=\"url(#wlJungle)\" />\n      <rect x={x + w * 0.62} y={TOP} width=\"20\" height={BOTTOM - TOP} fill=\"#78350f\" />\n      {[[0.1, 40, 50], [0.5, 20, 56], [0.9, 50, 48], [0.3, 100, 40], [0.75, 120, 44]].map(([f, y, r], k) => <circle key={k} cx={x + w * f} cy={TOP + y} r={r} fill={k % 2 ? '#15803d' : '#166534'} />)}\n      {[0.2, 0.45, 0.85].map((f, k) => <path key={k} className=\"wlVine\" style={{ animationDelay: `${k * 0.6}s`, transformOrigin: `${x + w * f}px ${TOP + 60}px` }} d={`M ${x + w * f} ${TOP + 60} q 8 50 0 110`} stroke=\"#4d7c0f\" strokeWidth=\"4\" fill=\"none\" />)}\n      <path d={`M ${x} 270 Q ${cx} 254 ${x + w} 270 V ${BOTTOM} H ${x} Z`} fill=\"#166534\" />\n      {[0.12, 0.4, 0.88].map((f, k) => <path key={k} d={`M ${x + w * f} 276 q -26 -40 -6 -70 q 10 30 6 70 q 26 -40 6 -70 q -12 30 -6 70`} fill=\"#22c55e\" stroke=\"#14532d\" strokeWidth=\"1.5\" />)}\n      {Array.from({ length: 8 }, (_, k) => <path key={k} className=\"wlRain\" d={`M ${x + ((k * 29) % w)} ${TOP} l -4 14`} stroke=\"#bfdbfe\" strokeWidth=\"2\" opacity=\"0.7\" style={{ animationDelay: `-${k * 0.3}s` }} />)}\n    </g>;\n    return <g key={p}>\n      <clipPath id={'wlClip' + i}><rect x={x + 4} y={TOP} width={w - 8} height={BOTTOM - TOP} rx=\"14\" /></clipPath>\n      <g clipPath={`url(#wlClip${i})`} style={{ pointerEvents: 'none' }}>{art}</g>\n      <rect x={x + 4} y={TOP} width={w - 8} height={BOTTOM - TOP} rx=\"14\" fill=\"none\" stroke={dnd.hover === p ? '#e2e8f0' : '#475569'} strokeWidth={dnd.hover === p ? 4 : 2} style={{ pointerEvents: 'none' }} />\n      <rect {...dnd.zone(p)} x={x + 4} y={TOP} width={w - 8} height={BOTTOM - TOP} fill=\"transparent\" />\n      <g style={{ pointerEvents: 'none' }}><rect x={cx - 40} y={TOP + 8} width=\"80\" height=\"24\" rx=\"12\" fill=\"#0f172a\" opacity=\"0.7\" /><text x={cx} y={TOP + 25} textAnchor=\"middle\" fontSize=\"15\" fontWeight=\"700\" fill=\"#e2e8f0\">{{ ice: 'Ice', desert: 'Desert', ocean: 'Ocean', jungle: 'Jungle' }[p]}</text></g>\n    </g>;\n  };\n\n  // Where an animal stands: in its place, or waiting in the row below.\n  const homeOf = (a, i) => {\n    const z = placed[i];\n    if (!z) { const n = list.length; return { x: W / 2 + (i - (n - 1) / 2) * 120, y: 390 }; }\n    const here = dnd.inZone(z).filter(id => dnd.held !== id), k = Math.max(0, here.indexOf(a)), c = shown.indexOf(z), cx = colX(c) + COL / 2;\n    const spots = [[0, 250], [-COL * 0.25, 170], [COL * 0.25, 190], [0, 110]];\n    const [dx, y] = spots[k % 4];\n    return { x: cx + dx, y };\n  };\n  const animal = (a, i) => {\n    const p = dnd.pos(a, homeOf(a, i)), held = dnd.held === a, f = placed[i] ? fare(a, placed[i]) : null;\n    return <g key={a} {...dnd.item(a)} transform={`translate(${p.x} ${p.y})`} aria-label={A[a].name}>\n      {!placed[i] && !held && <rect x=\"-46\" y=\"-40\" width=\"92\" height=\"80\" rx=\"16\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />}\n      <rect x=\"-46\" y=\"-40\" width=\"92\" height=\"80\" fill=\"transparent\" />\n      <g style={{ pointerEvents: 'none' }}>\n        <ellipse cx=\"0\" cy=\"30\" rx=\"28\" ry=\"6\" fill=\"#000\" opacity={placed[i] ? 0.25 : 0} />\n        <g className={held ? '' : { home: 'wlHappy', gasp: 'wlFlop', sink: 'wlSink', hot: '', cold: 'wlShiver', dry: 'wlDroop' }[f] || ''}>\n          <text y=\"22\" textAnchor=\"middle\" fontSize={held ? 68 : 62}>{A[a].e}</text>\n        </g>\n        {f === 'hot' && <g fill=\"#7dd3fc\" stroke=\"#0369a1\" strokeWidth=\"1.2\" className=\"wlDrip\"><path d=\"M 26 -22 q 5 8 0 12 q -5 -4 0 -12 Z\" /><path d=\"M -28 -12 q 5 8 0 12 q -5 -4 0 -12 Z\" /><path d=\"M 18 -34 q 4 7 0 10 q -4 -3 0 -10 Z\" /></g>}\n        {f === 'cold' && <g stroke=\"#e0f2fe\" strokeWidth=\"3\" strokeLinecap=\"round\"><path d=\"M -34 -24 l -8 -6 M -36 -12 l -10 0 M 34 -24 l 8 -6 M 36 -12 l 10 0\" /><path d=\"M -20 -30 q 20 -10 40 0\" stroke=\"#fff\" strokeWidth=\"6\" /></g>}\n        {f === 'gasp' && <g fill=\"none\" stroke=\"#f8fafc\" strokeWidth=\"2.5\"><circle cx=\"30\" cy=\"-26\" r=\"5\" /><circle cx=\"38\" cy=\"-40\" r=\"7\" /></g>}\n        {f === 'sink' && <g fill=\"#e0f2fe\" opacity=\"0.9\"><ellipse cx=\"0\" cy=\"22\" rx=\"40\" ry=\"7\" /><circle cx=\"-34\" cy=\"10\" r=\"5\" /><circle cx=\"34\" cy=\"6\" r=\"6\" /><circle cx=\"22\" cy=\"-8\" r=\"4\" /></g>}\n        {f === 'dry' && <g stroke=\"#fef3c7\" strokeWidth=\"3\" strokeLinecap=\"round\" fill=\"none\"><path d=\"M -30 -30 q 6 6 0 12\" /><path d=\"M 30 -30 q -6 6 0 12\" /></g>}\n        {f === 'home' && <g className=\"wlSpark\" fill=\"#fef9c3\"><circle cx=\"-32\" cy=\"-26\" r=\"3\" /><circle cx=\"34\" cy=\"-18\" r=\"2.5\" /></g>}\n      </g>\n    </g>;\n  };\n\n  return (\n    <Panel title=\"Animal Homes\" caption=\"Drag each animal into a place. Drag it again to move it.\">\n      <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>\n        <defs>\n          <linearGradient id=\"wlIce\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#bae6fd\" /><stop offset=\"1\" stopColor=\"#e0f2fe\" /></linearGradient>\n          <linearGradient id=\"wlDesert\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#fb923c\" /><stop offset=\"1\" stopColor=\"#fde68a\" /></linearGradient>\n          <linearGradient id=\"wlSea\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#0ea5e9\" /><stop offset=\"1\" stopColor=\"#1e3a8a\" /></linearGradient>\n          <linearGradient id=\"wlJungle\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#14532d\" /><stop offset=\"1\" stopColor=\"#16a34a\" /></linearGradient>\n        </defs>\n        <style>{`.wlSnow{animation:wlSnow 5s linear infinite}@keyframes wlSnow{to{transform:translateY(300px)}}\n.wlBubble{animation:wlBub 4s linear infinite}@keyframes wlBub{to{transform:translateY(-280px);opacity:0}}\n.wlRain{animation:wlRain 1.2s linear infinite}@keyframes wlRain{to{transform:translateY(300px)}}\n.wlKelp{animation:wlKelp 3s ease-in-out infinite alternate}@keyframes wlKelp{to{transform:rotate(6deg)}}\n.wlVine{animation:wlKelp 4s ease-in-out infinite alternate}\n.wlHeat{animation:wlHeat 1.6s ease-in-out infinite alternate}@keyframes wlHeat{to{transform:translateY(-6px);opacity:.2}}\n.wlHappy{animation:wlHappy 1.4s ease-in-out infinite alternate}@keyframes wlHappy{to{transform:translateY(-6px)}}\n.wlFlop{animation:wlFlop .5s ease-in-out infinite alternate}@keyframes wlFlop{from{transform:rotate(-24deg)}to{transform:rotate(24deg) translateY(-8px)}}\n.wlSink{animation:wlSink 1.2s ease-in-out infinite alternate}@keyframes wlSink{to{transform:translateY(14px)}}\n.wlShiver{animation:wlShiver .1s linear infinite alternate}@keyframes wlShiver{from{transform:translateX(-2px)}to{transform:translateX(2px)}}\n.wlDroop{transform-box:fill-box;transform-origin:50% 100%;animation:wlDroop 2s ease-in-out infinite alternate}@keyframes wlDroop{to{transform:rotate(14deg) scaleY(.92)}}\n.wlDrip{animation:wlDrip 1s ease-in infinite}@keyframes wlDrip{to{transform:translateY(10px);opacity:.3}}\n.wlSpark{animation:wlSpark 1.2s ease-in-out infinite alternate}@keyframes wlSpark{from{opacity:.2}}`}</style>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {shown.map(world)}\n        <rect x=\"20\" y=\"338\" width={W - 40} height=\"104\" rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" style={{ pointerEvents: 'none' }} />\n        {list.map((a, i) => (dnd.held === a ? null : animal(a, i)))}\n        {list.map((a, i) => (dnd.held === a ? animal(a, i) : null))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "places": [
+     "ice",
+     "desert"
+    ],
+    "animals": [
+     "polarbear",
+     "camel"
+    ]
+   },
+   "ask": "Help each animal find a home where it can live.",
+   "goal": "The polar bear is on the ice and the camel in the desert.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#polarbear",
+     "to": "#ice"
+    },
+    {
+     "do": "drag",
+     "target": "#camel",
+     "to": "#desert",
+     "shot": "homes"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#polarbear",
+     "to": "#desert"
+    },
+    {
+     "do": "drag",
+     "target": "#camel",
+     "to": "#ice"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "scene": {
+    "places": [
+     "the icy snowy north",
+     "the hot dry desert"
+    ],
+    "animals": [
+     "the polar bear is still waiting",
+     "the camel is still waiting"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "the icy snowy north",
+     "the hot dry desert"
+    ],
+    "animals": [
+     "the polar bear is in the ice, content and at ease",
+     "the camel is in the desert, content and at ease"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "the icy snowy north",
+     "the hot dry desert"
+    ],
+    "animals": [
+     "the polar bear is in the desert, panting and dripping in the heat",
+     "the camel is in the ice, shivering with frost on it"
+    ]
+   }
+  },
+  {
+   "params": {
+    "places": [
+     "ice",
+     "ocean",
+     "jungle"
+    ],
+    "animals": [
+     "fish",
+     "monkey",
+     "penguin"
+    ]
+   },
+   "ask": "Three animals need homes. Where can each one live?",
+   "goal": "Fish in the ocean, monkey in the jungle, penguin on the ice.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#fish",
+     "to": "#ocean"
+    },
+    {
+     "do": "drag",
+     "target": "#monkey",
+     "to": "#jungle"
+    },
+    {
+     "do": "drag",
+     "target": "#penguin",
+     "to": "#ice",
+     "shot": "homes"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#fish",
+     "to": "#jungle"
+    },
+    {
+     "do": "drag",
+     "target": "#monkey",
+     "to": "#ice"
+    },
+    {
+     "do": "drag",
+     "target": "#penguin",
+     "to": "#ocean"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "scene": {
+    "places": [
+     "the icy snowy north",
+     "the deep salty ocean",
+     "the warm rainy jungle"
+    ],
+    "animals": [
+     "the fish is still waiting",
+     "the monkey is still waiting",
+     "the penguin is still waiting"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "the icy snowy north",
+     "the deep salty ocean",
+     "the warm rainy jungle"
+    ],
+    "animals": [
+     "the fish is in the ocean, content and at ease",
+     "the monkey is in the jungle, content and at ease",
+     "the penguin is in the ice, content and at ease"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "the icy snowy north",
+     "the deep salty ocean",
+     "the warm rainy jungle"
+    ],
+    "animals": [
+     "the fish is in the jungle, flopping and gasping out of the water",
+     "the monkey is in the ice, shivering with frost on it",
+     "the penguin is in the ocean, splashing and sinking in the deep water"
+    ]
+   }
+  },
+  {
+   "params": {
+    "places": [
+     "ice",
+     "desert",
+     "ocean",
+     "jungle"
+    ],
+    "animals": [
+     "lizard",
+     "seal",
+     "frog"
+    ]
+   },
+   "ask": "Find a home for each animal. Some can live in more than one place.",
+   "goal": "Each animal is in a place it can live: the lizard in the desert or jungle, the seal on the ice or in the ocean, the frog in the jungle.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#lizard",
+     "to": "#desert"
+    },
+    {
+     "do": "drag",
+     "target": "#seal",
+     "to": "#ocean"
+    },
+    {
+     "do": "drag",
+     "target": "#frog",
+     "to": "#jungle",
+     "shot": "homes"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#lizard",
+     "to": "#jungle"
+    },
+    {
+     "do": "drag",
+     "target": "#seal",
+     "to": "#ice"
+    },
+    {
+     "do": "drag",
+     "target": "#frog",
+     "to": "#desert"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "scene": {
+    "places": [
+     "the icy snowy north",
+     "the hot dry desert",
+     "the deep salty ocean",
+     "the warm rainy jungle"
+    ],
+    "animals": [
+     "the lizard is still waiting",
+     "the seal is still waiting",
+     "the frog is still waiting"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "the icy snowy north",
+     "the hot dry desert",
+     "the deep salty ocean",
+     "the warm rainy jungle"
+    ],
+    "animals": [
+     "the lizard is in the desert, content and at ease",
+     "the seal is in the ocean, content and at ease",
+     "the frog is in the jungle, content and at ease"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "the icy snowy north",
+     "the hot dry desert",
+     "the deep salty ocean",
+     "the warm rainy jungle"
+    ],
+    "animals": [
+     "the lizard is in the jungle, content and at ease",
+     "the seal is in the ice, content and at ease",
+     "the frog is in the desert, drooping and thirsty in the dry heat"
+    ]
+   }
+  },
+  {
+   "params": {
+    "places": [
+     "ice",
+     "desert",
+     "ocean",
+     "jungle"
+    ],
+    "animals": [
+     "camel",
+     "octopus",
+     "parrot",
+     "polarbear"
+    ],
+    "say": true
+   },
+   "ask": "Where does the camel live: the ice, the desert, the ocean or the jungle? Then find homes for all four animals.",
+   "goal": "Camel in the desert, octopus in the ocean, parrot in the jungle, polar bear on the ice.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#camel",
+     "to": "#desert"
+    },
+    {
+     "do": "drag",
+     "target": "#octopus",
+     "to": "#ocean"
+    },
+    {
+     "do": "drag",
+     "target": "#parrot",
+     "to": "#jungle"
+    },
+    {
+     "do": "drag",
+     "target": "#polarbear",
+     "to": "#ice",
+     "shot": "homes"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#camel",
+     "to": "#jungle"
+    },
+    {
+     "do": "drag",
+     "target": "#octopus",
+     "to": "#ocean"
+    },
+    {
+     "do": "drag",
+     "target": "#parrot",
+     "to": "#jungle"
+    },
+    {
+     "do": "drag",
+     "target": "#polarbear",
+     "to": "#ice"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "scene": {
+    "places": [
+     "the icy snowy north",
+     "the hot dry desert",
+     "the deep salty ocean",
+     "the warm rainy jungle"
+    ],
+    "animals": [
+     "the camel is still waiting",
+     "the octopus is still waiting",
+     "the parrot is still waiting",
+     "the polar bear is still waiting"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "the icy snowy north",
+     "the hot dry desert",
+     "the deep salty ocean",
+     "the warm rainy jungle"
+    ],
+    "animals": [
+     "the camel is in the desert, content and at ease",
+     "the octopus is in the ocean, content and at ease",
+     "the parrot is in the jungle, content and at ease",
+     "the polar bear is in the ice, content and at ease"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "the icy snowy north",
+     "the hot dry desert",
+     "the deep salty ocean",
+     "the warm rainy jungle"
+    ],
+    "animals": [
+     "the camel is in the jungle, drooping and thirsty in the dry heat",
+     "the octopus is in the ocean, content and at ease",
+     "the parrot is in the jungle, content and at ease",
+     "the polar bear is in the ice, content and at ease"
+    ]
+   },
+   "spoken": {
+    "answer": "desert",
+    "misrules": [
+     {
+      "says": "jungle",
+      "because": "thinks any hot place suits a desert animal"
+     }
+    ],
+    "choices": [
+     "ice",
+     "desert",
+     "ocean",
+     "jungle"
+    ]
+   }
+  }
+ ]
+}

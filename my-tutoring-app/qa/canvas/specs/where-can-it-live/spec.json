@@ -1,0 +1,270 @@
+{
+ "id": "where-can-it-live",
+ "title": "Where Can It Live?",
+ "request": {
+  "topic": "Animals and their habitats: ice, desert, ocean and jungle",
+  "grade": "kindergarten",
+  "objective": "Find a place each animal can live: the ice, the desert, the ocean or the jungle, by how its body fits the place, knowing some animals can live in more than one."
+ },
+ "from": "written by Claude Code (no model call) for Chris's young-learner biology series, USER 2026-12-17",
+ "program": "program.tsx",
+ "polish": [
+  "The animal answers the place it is put in, live and by one rule for every animal: out of the water a sea animal flops and gasps, a land animal in the ocean splashes and sinks, an animal of the ice pants and drips in the heat, a warm-land animal shivers with frost, a jungle animal droops in the desert. A content animal bobs gently. Who Lives Here (the nearest canvas) sorts animals to homes with no effect; here the place acts on the body.",
+  "Four places drawn as worlds that move: snow falling on the ice, heat rising in the desert, bubbles and kelp in the ocean, rain and vines in the jungle.",
+  "Problem 3 has animals with two right places (a lizard in the desert or the jungle, a seal on the ice or in the ocean), so the goal judges each animal's place against its own needs, never one layout.",
+  "Each miss is a real idea: animals swapped by the look of the place, a fish in any wet green place, a frog in the sunny desert because frogs like warmth."
+ ],
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "place",
+   "experiment"
+  ],
+  "mechanism": "animals live where their bodies fit",
+  "summary": "Drag animals into the ice, the desert, the ocean or the jungle and watch how each one fares there: a polar bear pants in the desert, a fish gasps on land, a camel shivers on the ice. Find a home each animal can live in, including animals with two homes, and say where a camel lives. Animal habitats and how bodies fit them."
+ },
+ "problems": [
+  {
+   "params": {
+    "places": [
+     "ice",
+     "desert"
+    ],
+    "animals": [
+     "polarbear",
+     "camel"
+    ]
+   },
+   "ask": "Help each animal find a home where it can live.",
+   "goal": "The polar bear is on the ice and the camel in the desert.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#polarbear",
+     "to": "#ice"
+    },
+    {
+     "do": "drag",
+     "target": "#camel",
+     "to": "#desert",
+     "shot": "homes"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#polarbear",
+     "to": "#desert"
+    },
+    {
+     "do": "drag",
+     "target": "#camel",
+     "to": "#ice"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ]
+  },
+  {
+   "params": {
+    "places": [
+     "ice",
+     "ocean",
+     "jungle"
+    ],
+    "animals": [
+     "fish",
+     "monkey",
+     "penguin"
+    ]
+   },
+   "ask": "Three animals need homes. Where can each one live?",
+   "goal": "Fish in the ocean, monkey in the jungle, penguin on the ice.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#fish",
+     "to": "#ocean"
+    },
+    {
+     "do": "drag",
+     "target": "#monkey",
+     "to": "#jungle"
+    },
+    {
+     "do": "drag",
+     "target": "#penguin",
+     "to": "#ice",
+     "shot": "homes"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#fish",
+     "to": "#jungle"
+    },
+    {
+     "do": "drag",
+     "target": "#monkey",
+     "to": "#ice"
+    },
+    {
+     "do": "drag",
+     "target": "#penguin",
+     "to": "#ocean"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ]
+  },
+  {
+   "params": {
+    "places": [
+     "ice",
+     "desert",
+     "ocean",
+     "jungle"
+    ],
+    "animals": [
+     "lizard",
+     "seal",
+     "frog"
+    ]
+   },
+   "ask": "Find a home for each animal. Some can live in more than one place.",
+   "goal": "Each animal is in a place it can live: the lizard in the desert or jungle, the seal on the ice or in the ocean, the frog in the jungle.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#lizard",
+     "to": "#desert"
+    },
+    {
+     "do": "drag",
+     "target": "#seal",
+     "to": "#ocean"
+    },
+    {
+     "do": "drag",
+     "target": "#frog",
+     "to": "#jungle",
+     "shot": "homes"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#lizard",
+     "to": "#jungle"
+    },
+    {
+     "do": "drag",
+     "target": "#seal",
+     "to": "#ice"
+    },
+    {
+     "do": "drag",
+     "target": "#frog",
+     "to": "#desert"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ]
+  },
+  {
+   "params": {
+    "places": [
+     "ice",
+     "desert",
+     "ocean",
+     "jungle"
+    ],
+    "animals": [
+     "camel",
+     "octopus",
+     "parrot",
+     "polarbear"
+    ],
+    "say": true
+   },
+   "ask": "Where does the camel live: the ice, the desert, the ocean or the jungle? Then find homes for all four animals.",
+   "goal": "Camel in the desert, octopus in the ocean, parrot in the jungle, polar bear on the ice.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#camel",
+     "to": "#desert"
+    },
+    {
+     "do": "drag",
+     "target": "#octopus",
+     "to": "#ocean"
+    },
+    {
+     "do": "drag",
+     "target": "#parrot",
+     "to": "#jungle"
+    },
+    {
+     "do": "drag",
+     "target": "#polarbear",
+     "to": "#ice",
+     "shot": "homes"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#camel",
+     "to": "#jungle"
+    },
+    {
+     "do": "drag",
+     "target": "#octopus",
+     "to": "#ocean"
+    },
+    {
+     "do": "drag",
+     "target": "#parrot",
+     "to": "#jungle"
+    },
+    {
+     "do": "drag",
+     "target": "#polarbear",
+     "to": "#ice"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ]
+  }
+ ]
+}
