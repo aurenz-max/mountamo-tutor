@@ -1,0 +1,328 @@
+{
+ "id": "butterfly-life",
+ "title": "Caterpillar to Butterfly",
+ "request": {
+  "topic": "The life cycle of a butterfly: egg, caterpillar, chrysalis, butterfly",
+  "grade": "kindergarten",
+  "objective": "Raise a monarch butterfly through its life cycle: give the caterpillar the plant it eats, give the big caterpillar a twig to hang from, let the days pass, and bring the butterfly to the milkweed to lay its eggs."
+ },
+ "from": "written by Claude Code (no model call) for Chris's young-learner biology series, USER 2026-12-17",
+ "program": "program.tsx",
+ "polish": [
+  "The child runs the life cycle instead of ordering pictures of it (How It Grows, the nearest canvas, puts stages in a row). Tapping the sun lets a day go by, with a short night, and the world does what a monarch does that day.",
+  "Each stage needs its own thing, and the world shows when it does not get it: a caterpillar on the rose or the twig eats nothing and stays small; a big caterpillar on the milkweed keeps eating and never changes; a butterfly on the rose drinks nectar and lays no eggs.",
+  "The milkweed leaves show bites where the caterpillar ate, so the cause of its growth stays on screen.",
+  "Each miss is a real idea: any leaf will do, a caterpillar grows wings by eating more, a butterfly lays eggs on the prettiest flower."
+ ],
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "order"
+  ],
+  "mechanism": "a butterfly's life cycle and what each stage needs",
+  "summary": "Let days go by in a butterfly garden and move a monarch to what it needs: a tiny caterpillar to the milkweed it eats, a big caterpillar to a twig where it becomes a chrysalis and then a butterfly, and the butterfly to the milkweed to lay eggs, then the whole cycle from an egg. The butterfly life cycle and what each stage needs."
+ },
+ "problems": [
+  {
+   "params": {
+    "start": "caterpillar",
+    "size": 1,
+    "at": "rose",
+    "want": "big"
+   },
+   "ask": "This tiny caterpillar is hungry. Help it grow big.",
+   "goal": "The caterpillar is big: it was moved to the milkweed and ate there for two days.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#milkweed",
+     "shot": "on-milkweed"
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun",
+     "shot": "grown"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  },
+  {
+   "params": {
+    "start": "caterpillar",
+    "size": 3,
+    "at": "milkweed",
+    "want": "butterfly",
+    "say": true
+   },
+   "ask": "This caterpillar is big now. What will it turn into next: an egg, a chrysalis or a butterfly? Help it become a butterfly.",
+   "goal": "A butterfly has come out: the caterpillar hung from the twig, became a chrysalis, and two days went by.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#twig"
+    },
+    {
+     "do": "click",
+     "target": "#sun",
+     "shot": "chrysalis"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun",
+     "shot": "butterfly"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  },
+  {
+   "params": {
+    "start": "butterfly",
+    "at": "rose",
+    "want": "eggs"
+   },
+   "ask": "The butterfly wants to lay eggs where its babies will find food. Help it.",
+   "goal": "The butterfly is on the milkweed and has laid eggs there.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#milkweed"
+    },
+    {
+     "do": "click",
+     "target": "#sun",
+     "shot": "eggs"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  },
+  {
+   "params": {
+    "start": "egg",
+    "at": "milkweed",
+    "want": "eggs"
+   },
+   "ask": "Start with one tiny egg. Help it grow all the way into a butterfly that lays eggs of its own.",
+   "goal": "The whole cycle ran: egg, caterpillar grown on milkweed, chrysalis on the twig, butterfly, and new eggs on the milkweed.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun",
+     "shot": "big-caterpillar"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#twig"
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun",
+     "shot": "butterfly"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#milkweed"
+    },
+    {
+     "do": "click",
+     "target": "#sun",
+     "shot": "new-eggs"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  }
+ ]
+}

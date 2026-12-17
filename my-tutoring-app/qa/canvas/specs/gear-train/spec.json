@@ -1,0 +1,459 @@
+{
+  "id": "gear-train",
+  "title": "Gear Train",
+  "request": {
+    "topic": "Gear trains: direction and speed",
+    "grade": "grade 3 to grade 5",
+    "objective": "Build a gear train on a pegboard from a motor to an output: gears turn each other only where their rims touch, each mesh reverses the direction, and the output's speed is the motor's teeth over the output's teeth, whatever idlers sit between."
+  },
+  "from": "written by Claude Code (no model call), own pegboard drag (circle overlap rule), USER 2026-12-17",
+  "program": "program.tsx",
+  "build": "open",
+  "polish": [
+    "An open build on a pegboard: small (8 teeth, radius 1 peg), medium (16, radius 2) and large (24, radius 3) gears on any peg. Many trains are right; the goal reads what the train does.",
+    "One rule judges the goal and the Run test: gears mesh when their centres are exactly the sum of their radii apart (along a row, a column or a 3-4-5 slant), closer is refused as an overlap; turning spreads from the motor and each mesh flips it; a loop that asks a gear to turn both ways jams the whole train; speed = motor teeth / output teeth.",
+    "Run spins every joined gear at its computed speed with its teeth kept in mesh, and the machine through a belt; a jammed train only shudders. Check judges the build, never whether Run was tapped.",
+    "Own pegboard rather than useBuild: useBuild's square overlap refuses touching circles on a slant and cannot centre gears of odd and even size on the same row.",
+    "Problem 1: any connection (miss: a gear in the middle that touches neither). Problem 2: same direction (miss: two big gears, an even count, turns it backwards). Problem 3: the child picks the output gear and it must be faster (miss: a row of small idlers to a big output gear: idlers do not add speed). Problem 4: exactly twice as fast with a new motor (miss: the bigger output gear, which is slower)."
+  ],
+  "serves": {
+    "grades": [
+      "3",
+      "4",
+      "5"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "meshing gears reverse direction and trade speed",
+    "summary": "Build a gear train on a pegboard from a motor to a machine: gears turn each other only where their rims touch, each meshing gear turns the other way, and the output's speed is the motor gear's teeth over the output gear's teeth, so idlers set the direction and a smaller output gear turns faster."
+  },
+  "problems": [
+    {
+      "params": {
+        "motor": "medium",
+        "motorPeg": [
+          3,
+          5
+        ],
+        "output": "medium",
+        "outPeg": [
+          19,
+          5
+        ],
+        "machine": "fan",
+        "dir": "any",
+        "speed": "any"
+      },
+      "ask": "The motor is running but the fan is still. Put gears on the board so the motor turns the fan.",
+      "goal": "An unbroken chain of meshing gears (rims touching: centres exactly the sum of the radii apart) from the motor gear to the output gear, with no jam.",
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-large",
+          "to": "#c8-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-large",
+          "to": "#c14-5",
+          "shot": "train"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-medium",
+            "to": "#c7-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-medium",
+            "to": "#c11-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-medium",
+            "to": "#c15-5"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c6-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-medium",
+            "to": "#c9-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-large",
+            "to": "#c14-5"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-large",
+          "to": "#c11-5"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "motor": "medium",
+        "motorPeg": [
+          3,
+          5
+        ],
+        "output": "medium",
+        "outPeg": [
+          19,
+          5
+        ],
+        "machine": "carousel",
+        "dir": "same",
+        "speed": "any"
+      },
+      "ask": "The merry-go-round must turn the same way as the motor, clockwise. Build a gear train that does it.",
+      "goal": "A chain from motor to output with an odd number of gears between them (each mesh flips the direction), so the output turns clockwise like the motor.",
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-medium",
+          "to": "#c7-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-medium",
+          "to": "#c11-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-medium",
+          "to": "#c15-5",
+          "shot": "train"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-large",
+            "to": "#c8-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-medium",
+            "to": "#c13-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c16-5"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c6-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-medium",
+            "to": "#c9-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-large",
+            "to": "#c14-5"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-large",
+          "to": "#c8-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-large",
+          "to": "#c14-5"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "motor": "large",
+        "motorPeg": [
+          3,
+          5
+        ],
+        "outPeg": [
+          19,
+          5
+        ],
+        "machine": "saw",
+        "dir": "same",
+        "speed": "faster"
+      },
+      "ask": "The saw must spin faster than the motor and the same way, clockwise. Put a gear on the output shaft and build the train.",
+      "goal": "The output gear has fewer teeth than the 24-tooth motor gear (speed = motor teeth / output teeth; the gears between change only the direction), and an odd number of gears sits between them.",
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-medium",
+          "to": "#c8-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-medium",
+          "to": "#c12-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-medium",
+          "to": "#c16-5",
+          "shot": "train"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c19-5"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-large",
+            "to": "#c9-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-medium",
+            "to": "#c14-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c17-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c19-5"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c7-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c9-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c11-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c13-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c15-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-large",
+          "to": "#c19-5"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "motor": "medium",
+        "motorPeg": [
+          3,
+          5
+        ],
+        "outPeg": [
+          18,
+          5
+        ],
+        "machine": "fan",
+        "dir": "same",
+        "speed": 2
+      },
+      "ask": "Make the fan spin exactly twice as fast as the motor, and the same way, clockwise.",
+      "goal": "The output gear has half the motor gear's 16 teeth (an 8-tooth gear), joined by an odd number of gears between, so it turns clockwise at twice the motor's speed.",
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c6-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-medium",
+          "to": "#c9-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-large",
+          "to": "#c14-5",
+          "shot": "train"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c18-5"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-medium",
+            "to": "#c7-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-medium",
+            "to": "#c11-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-medium",
+            "to": "#c15-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c18-5"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-medium",
+          "to": "#c7-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-medium",
+          "to": "#c11-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c14-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-large",
+          "to": "#c18-5"
+        },
+        {
+          "do": "click",
+          "target": "#run"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    }
+  ]
+}
