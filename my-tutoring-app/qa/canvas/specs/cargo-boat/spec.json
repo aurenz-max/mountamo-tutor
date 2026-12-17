@@ -1,0 +1,830 @@
+{
+  "id": "cargo-boat",
+  "title": "Cargo Boat",
+  "request": {
+    "topic": "Floating and sinking: build a boat that carries cargo",
+    "grade": "grade 2 to grade 5",
+    "objective": "Build a boat that carries a load without sinking or tipping: a boat floats when the water it pushes aside weighs as much as the boat and its load, so heavy materials float only when shaped around air, and the load must be balanced over the hull."
+  },
+  "from": "written by Claude Code (no model call) on the open-build kit (useBuild, settleBlocks), USER 2026-12-17",
+  "program": "program.tsx",
+  "build": "open",
+  "polish": [
+    "An open build in a dry dock: air boxes, wood planks, steel plates and the cargo, any layout. The goal reads what the boat does when the dock floods, never one layout.",
+    "One float rule judges the goal and the Launch test: the boat settles until the water it pushes aside (its hull, closed-in air and any cargo below the waterline) weighs as much as the boat; it sinks if that needs the water within a quarter square of the top of its lowest side; it tips if the centre of its weight is not over the middle third of its bottom.",
+    "Launch is a test the child may skip; Check judges the build. The dock fills, a boat that sinks stays on the floor under the water, one that tips rolls onto its heavy side, one that floats level sails to the quay.",
+    "Problem 1: a raft just the size of the cargo sinks; a longer raft or a deeper hull floats. Problem 2: no air boxes and a heavy engine: a solid steel raft sinks, steel shaped round air floats. Problem 3: a crane fixed at the left end: a raft big enough still tips when the crates go next to the crane; crates at the far end or a longer hull balance it.",
+    "Problem 4: only four air boxes for three crates: a flat raft of every air box sinks; a plank deck wider than the boxes, a wider raft with planks, or a steel hull carries it."
+  ],
+  "serves": {
+    "grades": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "water pushed aside holds a boat up",
+    "summary": "Build any boat from air boxes, wood planks and steel plates that carries a cargo load to the quay without sinking or tipping: a boat floats when the water it pushes aside weighs as much as the boat and its load, so it needs enough hull under the load, heavy steel floats only when shaped round air, and the load must be balanced over the middle of the hull."
+  },
+  "problems": [
+    {
+      "params": {
+        "cargo": {
+          "crate": 2
+        }
+      },
+      "ask": "Build a boat that carries both crates to the quay without sinking or tipping over.",
+      "goal": "One boat holding both crates whose air boxes push aside water as heavy as the whole boat with the water still below its sides, and whose weight sits over the middle third of its bottom.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c4-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c6-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c8-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-crate",
+          "to": "#c5-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-crate",
+          "to": "#c7-1",
+          "shot": "raft"
+        },
+        {
+          "do": "click",
+          "target": "#launch"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c5-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c6-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c5-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c6-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-crate",
+            "to": "#c5-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-crate",
+            "to": "#c6-2"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c2-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c3-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c4-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c5-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c6-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c7-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c8-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c9-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-crate",
+            "to": "#c4-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-crate",
+            "to": "#c7-1"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c6-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-crate",
+          "to": "#c5-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-crate",
+          "to": "#c6-1"
+        },
+        {
+          "do": "click",
+          "target": "#launch"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ]
+    },
+    {
+      "params": {
+        "cargo": {
+          "engine": 1
+        },
+        "parts": {
+          "hull": 0,
+          "plank": 1
+        }
+      },
+      "ask": "No air boxes today. Build a boat that carries the heavy engine to the quay.",
+      "goal": "A boat for the engine that floats with its sides above the water: steel (heavier than water) works only when it is shaped round air, as a hollow hull.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-steel",
+          "to": "#c3-0"
+        },
+        {
+          "do": "click",
+          "target": "#steel-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-steel",
+          "to": "#c10-0"
+        },
+        {
+          "do": "click",
+          "target": "#steel-2",
+          "shot": "sides"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-steel",
+          "to": "#c4-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-steel",
+          "to": "#c7-0",
+          "shot": "hull"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-engine",
+          "to": "#c5-1",
+          "ox": 22
+        },
+        {
+          "do": "click",
+          "target": "#launch"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-steel",
+            "to": "#c3-0"
+          },
+          {
+            "do": "click",
+            "target": "#steel-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-steel",
+            "to": "#c10-0"
+          },
+          {
+            "do": "click",
+            "target": "#steel-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-steel",
+            "to": "#c4-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-plank",
+            "to": "#c7-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-engine",
+            "to": "#c5-1",
+            "ox": 22
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-steel",
+            "to": "#c1-0"
+          },
+          {
+            "do": "click",
+            "target": "#steel-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-steel",
+            "to": "#c10-0"
+          },
+          {
+            "do": "click",
+            "target": "#steel-2"
+          },
+          {
+            "do": "drag",
+            "target": "#steel-2",
+            "to": "#c10-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-steel",
+            "to": "#c2-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-steel",
+            "to": "#c5-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-steel",
+            "to": "#c8-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-engine",
+            "to": "#c4-1",
+            "ox": 22
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-steel",
+          "to": "#c4-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-steel",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-engine",
+          "to": "#c5-1",
+          "ox": 22
+        },
+        {
+          "do": "click",
+          "target": "#launch"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ]
+    },
+    {
+      "params": {
+        "cargo": {
+          "crate": 2
+        },
+        "fixed": [
+          {
+            "kind": "base",
+            "col": 0
+          },
+          {
+            "kind": "base",
+            "col": 1
+          },
+          {
+            "kind": "crane",
+            "col": 0,
+            "row": 1
+          }
+        ]
+      },
+      "ask": "A crane is bolted to the left end of this barge. Finish the boat so it carries the crane and both crates to the quay without sinking or tipping.",
+      "goal": "One boat with the crane and both crates that floats with its sides above the water and whose weight sits over the middle third of its bottom: the crane's weight on one end is balanced by where the crates go or by a longer hull.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c3-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c4-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c6-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c8-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-crate",
+          "to": "#c7-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-crate",
+          "to": "#c8-1",
+          "shot": "loaded"
+        },
+        {
+          "do": "click",
+          "target": "#launch"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c2-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c3-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c4-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c5-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c6-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c7-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c8-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c9-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c10-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c11-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-crate",
+            "to": "#c6-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-crate",
+            "to": "#c7-1"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c2-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c3-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c4-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c5-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c6-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c7-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c8-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-crate",
+            "to": "#c8-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-crate",
+            "to": "#c8-2"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c3-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c4-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c6-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c8-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-crate",
+          "to": "#c1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-crate",
+          "to": "#c2-1"
+        },
+        {
+          "do": "click",
+          "target": "#launch"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ]
+    },
+    {
+      "params": {
+        "cargo": {
+          "crate": 3
+        },
+        "parts": {
+          "hull": 4,
+          "plank": 2
+        }
+      },
+      "ask": "Three crates to carry, and the yard has only four air boxes and two planks. Build a boat that gets all three crates to the quay.",
+      "goal": "One boat holding all three crates that floats with its sides above the water and its weight over the middle third of its bottom, though four air boxes alone cannot carry the load: planks widen it or steel is shaped round air.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c3-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c4-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c6-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-plank",
+          "to": "#c3-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-plank",
+          "to": "#c6-1",
+          "shot": "deck"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-crate",
+          "to": "#c3-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-crate",
+          "to": "#c4-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-crate",
+          "to": "#c5-2"
+        },
+        {
+          "do": "click",
+          "target": "#launch"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-steel",
+            "to": "#c3-0"
+          },
+          {
+            "do": "click",
+            "target": "#steel-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-steel",
+            "to": "#c10-0"
+          },
+          {
+            "do": "click",
+            "target": "#steel-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-steel",
+            "to": "#c4-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-steel",
+            "to": "#c7-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-crate",
+            "to": "#c4-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-crate",
+            "to": "#c5-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-crate",
+            "to": "#c6-1"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c3-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c4-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c5-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-hull",
+            "to": "#c6-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-plank",
+            "to": "#c1-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-plank",
+            "to": "#c8-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-crate",
+            "to": "#c3-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-crate",
+            "to": "#c4-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-crate",
+            "to": "#c5-1"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c4-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c6-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-hull",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-crate",
+          "to": "#c4-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-crate",
+          "to": "#c5-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-crate",
+          "to": "#c6-1"
+        },
+        {
+          "do": "click",
+          "target": "#launch"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ]
+    }
+  ]
+}
