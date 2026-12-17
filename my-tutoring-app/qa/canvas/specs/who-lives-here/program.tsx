@@ -1,6 +1,7 @@
 function Display({ params, lumina }) {
   // Who lives here? (preschool, age 4): animals and their homes. Three homes stand in a meadow; three animals wait below.
   // The child drags each animal to a home. A home takes any animal, and an animal can be moved again.
+  // Stands in the kit's Art.Scene (a meadow); an animal that is let go lands with a squash and a puff of dust.
   // params.homes: three of HOME's names, left to right. params.animals: three of ANIMAL's names, left to right.
   const W = 680, H = 460;
   const ANIMAL = { bird: ['🐦', 'nest'], bee: ['🐝', 'hive'], fish: ['🐟', 'pond'], dog: ['🐶', 'kennel'], rabbit: ['🐰', 'burrow'], cow: ['🐮', 'barn'], spider: ['🕷️', 'web'], frog: ['🐸', 'pond'], ant: ['🐜', 'hill'] };
@@ -9,6 +10,8 @@ function Display({ params, lumina }) {
   const X = i => 340 + (i - 1) * 220;
   const [at, setAt] = useState(() => animals.map(() => -1));
   const [drag, setDrag] = useState(null);
+  const [lands, setLands] = useState(() => animals.map(() => 0));
+  const [puff, setPuff] = useState({ n: 0, i: 0 });
   const svgRef = useRef(null);
 
   useEffect(() => { lumina.goal(animals.every((a, i) => at[i] >= 0 && homes[at[i]] === ANIMAL[a][1])); lumina.scene({ homes, waiting: animals.filter((a, i) => at[i] < 0), atHome: homes.map((h, k) => ({ home: h, animals: animals.filter((a, i) => at[i] === k) })) }); }, [at]);
@@ -16,7 +19,7 @@ function Display({ params, lumina }) {
   const point = e => svgPoint(svgRef.current, e);
   const grab = (i, e) => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ i, id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };
   const move = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };
-  const up = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e), i = drag.i; setDrag(null); if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return; setAt(a => a.map((v, j) => (j === i ? (p.y > 330 ? -1 : Math.max(0, Math.min(2, Math.round((p.x - 340) / 220) + 1))) : v))); };
+  const up = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e), i = drag.i; setDrag(null); if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return; setLands(l => l.map((v, j) => (j === i ? v + 1 : v))); setPuff(q => ({ n: q.n + 1, i })); setAt(a => a.map((v, j) => (j === i ? (p.y > 330 ? -1 : Math.max(0, Math.min(2, Math.round((p.x - 340) / 220) + 1))) : v))); };
 
   const L = { stroke: '#1e293b', strokeOpacity: 0.55, strokeWidth: 2.5, strokeLinejoin: 'round' };
   // Each home is drawn around the place its animal settles, 190 wide.
@@ -32,22 +35,25 @@ function Display({ params, lumina }) {
   })[h];
   const HY = 196;
   const spot = i => { const same = at.map((v, j) => (v === at[i] ? j : -1)).filter(j => j >= 0), k = same.indexOf(i), n = same.length; return { x: X(at[i]) + (k - (n - 1) / 2) * 66, y: HY + 14 }; };
-  const animal = i => { const held = drag && drag.i === i, p = held ? drag : at[i] >= 0 ? spot(i) : { x: X(i), y: 388 }; return <g key={i} id={'animal-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .3s ease-out' }}><circle r="46" fill="transparent" /><text textAnchor="middle" dominantBaseline="central" fontSize={at[i] >= 0 ? 72 : 88}>{ANIMAL[animals[i]][0]}</text></g>; };
+  const animal = i => { const held = drag && drag.i === i, p = held ? drag : at[i] >= 0 ? spot(i) : { x: X(i), y: 388 }; return <g key={i} id={'animal-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .3s ease-out' }}><circle r="46" fill="transparent" /><Art.Bounce play={lands[i]} kind="squash"><text textAnchor="middle" dominantBaseline="central" fontSize={at[i] >= 0 ? 72 : 88}>{ANIMAL[animals[i]][0]}</text></Art.Bounce></g>; };
+  const puffAt = puff.n ? (at[puff.i] >= 0 ? spot(puff.i) : { x: X(puff.i), y: 388 }) : { x: 0, y: 0 };
   const all = animals.map((_, i) => i);
 
   return (
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <defs><linearGradient id="wlSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7cc4f2" /><stop offset="1" stopColor="#dff2fd" /></linearGradient><linearGradient id="wlGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a6d17f" /><stop offset="1" stopColor="#7db35a" /></linearGradient></defs>
+        <Art.Scene w={W} h={H} place="meadow" ground={214} decor={false} sun={{ x: 450, y: 44 }} clouds={1}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="url(#wlSky)" />
-          {[[230, 40], [470, 52]].map(([x, y]) => <g key={x} transform={`translate(${x} ${y})`} fill="#fff" opacity="0.9"><ellipse rx="42" ry="11" cy="6" /><circle cx="-14" r="14" /><circle cx="10" cy="-5" r="18" /></g>)}
-          <path d="M 0 214 Q 170 186 340 208 T 680 202 V 330 H 0 Z" fill="url(#wlGrass)" /><path d={`M 0 318 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#eacb93" /><path d="M 0 318 H 680" stroke="#b98d4c" strokeWidth="5" />
-          {homes.map((h, i) => <g key={i} transform={`translate(${X(i)} ${HY})`}>{!['nest', 'hive', 'web'].includes(h) && <ellipse cy="68" rx="106" ry="11" fill="#000" opacity="0.16" />}{home(h)}</g>)}
-          {all.filter(i => at[i] < 0).map(i => <ellipse key={i} cx={X(i)} cy="434" rx="38" ry="7" fill="#000" opacity="0.18" />)}
+          <rect y="318" width={W} height={H - 318} fill="#eacb93" /><rect y="318" width={W} height={H - 318} fill={Art.fill.shade} opacity="0.6" />
+          <path d="M 0 318 H 680" stroke="#b98d4c" strokeWidth="5" />
+          {[[60, 350], [250, 420], [470, 346], [640, 410]].map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="9" ry="4" fill="#b98d4c" opacity="0.45" />)}
+          {homes.map((h, i) => <g key={i} transform={`translate(${X(i)} ${HY})`}>{!['nest', 'hive', 'web'].includes(h) && <Art.Shadow x={0} y={68} w={220} h={10} />}{home(h)}</g>)}
+          {all.filter(i => at[i] < 0).map(i => <Art.Shadow key={i} x={X(i)} y={434} w={84} h={7} />)}
         </g>
         {homes.map((h, i) => <rect key={i} id={'home-' + h} x={X(i) - 8} y={HY - 8} width="16" height="16" fill="#fff" fillOpacity="0.001" style={{ pointerEvents: 'none' }} />)}
         {all.filter(i => !drag || drag.i !== i).map(animal)}{drag && animal(drag.i)}
+        <Art.Burst x={puffAt.x} y={puffAt.y + 34} kind="dust" play={puff.n} />
+        </Art.Scene>
       </svg>
     </Panel>
   );

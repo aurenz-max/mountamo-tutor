@@ -4,14 +4,16 @@ function Display({ params, lumina }) {
   // feelings. The child taps one and the friend makes that face, whichever it is; another tap changes it.
   // params.friend: a Buddy kind. params.what: 'present' | 'dropped' | 'thunder' | 'tower'. params.faces: 3 moods, left
   // to right, each 'happy' | 'sad' | 'scared' | 'cross' | 'sleepy'. params.feels: the mood that fits.
+  // It stands in the kit's Art.Scene (a room, or a park for the ice cream); each card tap makes the friend wobble and
+  // the card pop, the same for any card.
   const W = 680, H = 460, faces = (Array.isArray(params.faces) && params.faces.length ? params.faces : ['happy', 'sad', 'scared']).slice(0, 3);
-  const [pick, setPick] = useState(-1);
+  const [pick, setPick] = useState(-1), [taps, setTaps] = useState(0);
   const what = params.what || 'present', storm = what === 'thunder';
   const SEEN = { present: 'a big present and balloons have come', dropped: 'the ice cream has fallen on the ground', thunder: 'there is lightning and thunder outside', tower: 'a kitten has knocked the block tower down' };
 
   useEffect(() => { lumina.goal(faces[pick] === params.feels); lumina.scene({ friend: params.friend, whatHappened: SEEN[what], faceCards: faces, friendsFace: pick < 0 ? 'plain, waiting' : faces[pick] }); }, [pick]);
 
-  const choose = i => { setPick(i); playSound('pop'); };
+  const choose = i => { setPick(i); setTaps(n => n + 1); playSound('pop'); };
   const block = (x, y, a, c) => <g key={x + ',' + y} transform={`translate(${x} ${y}) rotate(${a})`}><rect x="-23" y="-23" width="46" height="46" rx="6" fill={c} stroke="#1e293b" strokeWidth="3.5" /><rect x="-13" y="-13" width="26" height="26" rx="4" fill="#fff" opacity="0.35" /></g>;
   const PROP = {
     present: <g><path d="M 590 190 Q 576 130 560 108 M 590 190 Q 600 130 616 96 M 590 190 Q 590 110 588 70" fill="none" stroke="#64748b" strokeWidth="3" />{[[556, 80, '#ef4444'], [620, 70, '#3b82f6'], [588, 44, '#facc15']].map(([x, y, c]) => <g key={x}><ellipse cx={x} cy={y} rx="27" ry="32" fill={c} stroke="#334155" strokeWidth="3" /><ellipse cx={x - 9} cy={y - 12} rx="6" ry="9" fill="#fff" opacity="0.6" /></g>)}<ellipse cx="482" cy="306" rx="98" ry="11" fill="#000" opacity="0.2" /><rect x="400" y="200" width="164" height="104" rx="6" fill="#a855f7" stroke="#581c87" strokeWidth="4" /><rect x="390" y="172" width="184" height="38" rx="6" fill="#c084fc" stroke="#581c87" strokeWidth="4" /><path d="M 482 172 V 304" stroke="#fde047" strokeWidth="24" /><path d="M 482 170 Q 430 120 424 152 Q 424 172 482 172 Q 540 172 540 152 Q 534 120 482 170 Z" fill="#fde047" stroke="#a16207" strokeWidth="4" strokeLinejoin="round" /></g>,
@@ -23,15 +25,15 @@ function Display({ params, lumina }) {
   return (
     <Panel>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <defs><linearGradient id="hfWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={storm ? '#5b6390' : what === 'dropped' ? '#8fd0f5' : '#fbd9a0'} /><stop offset="1" stopColor={storm ? '#8d94bd' : what === 'dropped' ? '#e4f5fe' : '#fdf1d9'} /></linearGradient></defs>
+        <Art.Scene w={W} h={H} place={what === 'dropped' ? 'park' : 'room'} time={storm ? 'dusk' : 'day'} wall={storm ? '#6b739e' : undefined} ground={262} window={storm || what === 'dropped' ? false : { x: 296, y: 28, w: 96, h: 84 }} decor={false} life={false}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="url(#hfWall)" />{what === 'dropped' ? <g><circle cx="618" cy="56" r="28" fill="#fde047" /><path d="M 360 84 q -4 -24 20 -22 q 8 -24 32 -14 q 26 -6 28 18 q 20 2 14 18 Z" fill="#fff" /></g> : Array.from({ length: 10 }, (_, i) => <rect key={i} x={i * 72 + 10} width="24" height="262" fill="#fff" opacity={storm ? 0.06 : 0.3} />)}
-          <path d="M 0 262 H 680 V 340 H 0 Z" fill={what === 'dropped' ? '#8ecb6c' : storm ? '#7b5f58' : '#c9935c'} /><path d="M 0 262 H 680" stroke={what === 'dropped' ? '#6cad4b' : '#fff'} strokeWidth="7" opacity="0.7" />
+          <Art.Shadow x={196} y={314} w={190} />
           {PROP[what] || PROP.present}
-          <Buddy kind={params.friend} x={196} y={312} size={1.34} mood={pick < 0 ? 'calm' : faces[pick]} />
-          <path d={`M 0 334 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#4c5fa8" /><path d={`M 0 334 H ${W}`} stroke="#2e3c78" strokeWidth="5" />
+          <Art.Bounce play={taps} kind="wobble"><Buddy kind={params.friend} x={196} y={312} size={1.34} mood={pick < 0 ? 'calm' : faces[pick]} /></Art.Bounce>
+          <path d={`M 0 334 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#4c5fa8" /><rect y="334" width={W} height={H - 334} fill={Art.fill.shade} /><path d={`M 0 334 H ${W}`} stroke="#2e3c78" strokeWidth="5" />
         </g>
-        {faces.map((f, i) => <g key={i} transform={`translate(${W / 2 + (i - (faces.length - 1) / 2) * 184} 397)`}><rect x="-66" y="-54" width="132" height="108" rx="18" fill="#000" opacity="0.25" /><rect id={'face-' + i} onClick={() => choose(i)} style={{ cursor: 'pointer' }} x="-66" y="-58" width="132" height="108" rx="18" fill="#fffaf0" stroke={pick === i ? '#f1f5f9' : '#a9b4d6'} strokeWidth={pick === i ? 8 : 4} /><svg x="-50" y="-54" width="100" height="100" viewBox="-56 -170 112 112" style={{ pointerEvents: 'none' }}><Buddy kind={params.friend} x={0} y={0} size={1} mood={f} /></svg></g>)}
+        {faces.map((f, i) => <g key={i} transform={`translate(${W / 2 + (i - (faces.length - 1) / 2) * 184} 397)`}><rect x="-66" y="-54" width="132" height="108" rx="18" fill="#000" opacity="0.25" /><Art.Bounce play={pick === i ? taps : 0} kind="pop-in"><rect id={'face-' + i} onClick={() => choose(i)} style={{ cursor: 'pointer' }} x="-66" y="-58" width="132" height="108" rx="18" fill="#fffaf0" stroke={pick === i ? '#f1f5f9' : '#a9b4d6'} strokeWidth={pick === i ? 8 : 4} /><svg x="-50" y="-54" width="100" height="100" viewBox="-56 -170 112 112" style={{ pointerEvents: 'none' }}><Buddy kind={params.friend} x={0} y={0} size={1} mood={f} /></svg></Art.Bounce></g>)}
+        </Art.Scene>
       </svg>
     </Panel>
   );
