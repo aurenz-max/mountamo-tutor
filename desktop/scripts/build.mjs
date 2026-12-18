@@ -58,9 +58,11 @@ function stageWeb() {
 
 function buildBackend() {
   const python = join(backend, 'venv', 'Scripts', 'python.exe');
-  // PyInstaller lives in desktop/.tools, so the dev venv is not changed.
+  // PyInstaller lives in desktop/.tools, so the dev venv is not changed. --no-deps: its own setuptools and packaging
+  // would shadow the venv's, and the frozen backend then fails on pkg_resources.
   const tools = join(desktop, '.tools', 'pyinstaller');
-  if (!existsSync(join(tools, 'PyInstaller'))) run('Install PyInstaller', python, ['-m', 'pip', 'install', '--target', tools, 'pyinstaller']);
+  if (!existsSync(join(tools, 'PyInstaller'))) run('Install PyInstaller', python, ['-m', 'pip', 'install', '--no-deps', '--target', tools,
+    'pyinstaller', 'pyinstaller-hooks-contrib', 'altgraph', 'pefile', 'pywin32-ctypes']);
   run('Backend build', python, ['-m', 'PyInstaller', '--noconfirm', '--log-level', 'WARN',
     '--distpath', join(work, 'dist'), '--workpath', join(work, 'pyinstaller'), join(desktop, 'backend', 'lumina-backend.spec')],
   // Run from the backend: importing app modules reads its .env.
