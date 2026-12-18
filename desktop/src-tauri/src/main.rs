@@ -1,5 +1,5 @@
-//! The Lumina window. Starts the Python backend and the Next server (both in `payload/`), shows a splash until they
-//! answer, then opens the app. Both helpers are in a job object, so Windows stops them when this process ends, even
+//! The Lumina window. Starts the Python backend and the Next server (both in `payload/`), shows a splash until the server
+//! answers, then opens the app. Both helpers are in a job object, so Windows stops them when this process ends, even
 //! after a crash.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
@@ -46,12 +46,11 @@ fn main() {
         .setup(|app| {
             let window = open_window(app.handle())?;
             let app = app.handle().clone();
-            std::thread::spawn(move || match start(&app) {
-                Ok(()) => {
-                    let _ = window.navigate(Url::parse(&format!("http://localhost:{WEB_PORT}/lumina")).unwrap());
-                }
-                Err(message) => {
-                    let _ = window.eval(format!("window.luminaFailed({message:?})"));
+            std::thread::spawn(move || {
+                if let Err(message) = start(&app, &window) {
+                    let mut page = Url::parse("http://tauri.localhost/index.html").unwrap();
+                    page.set_fragment(Some(&message.replace('%', "%25")));
+                    let _ = window.navigate(page);
                 }
             });
             Ok(())
@@ -95,7 +94,7 @@ fn open_in_browser(app: &AppHandle, url: &Url) {
     }
 }
 
-fn start(app: &AppHandle) -> Result<(), String> {
+fn start(app: &AppHandle, window: &WebviewWindow) -> Result<(), String> {
     let config = app.path().app_config_dir().map_err(|e| e.to_string())?;
     let payload = app.path().resource_dir().map_err(|e| e.to_string())?.join("payload");
     // Node cannot load a script from a `\\?\` path.
@@ -148,8 +147,11 @@ fn start(app: &AppHandle) -> Result<(), String> {
     let mut web = spawn(&mut web, &job, &logs.join("frontend.log"))?;
     app.manage(Helpers(job));
 
-    wait_until_up("backend", &mut api, API_PORT, "/health", &logs)?;
-    wait_until_up("frontend", &mut web, WEB_PORT, "/login", &logs)
+    // The backend takes a few seconds longer, but it listens from the start (desktop_server.py), so the page's first
+    // requests wait for it and the window does not have to.
+    wait_until_up("frontend", &mut web, WEB_PORT, "/login", &logs)?;
+    let _ = window.navigate(Url::parse(&format!("http://localhost:{WEB_PORT}/lumina")).unwrap());
+    wait_until_up("backend", &mut api, API_PORT, "/health", &logs)
 }
 
 fn spawn(command: &mut Command, job: &Job, log: &Path) -> Result<Child, String> {

@@ -118,5 +118,8 @@ run(`Installer ${version}`, process.execPath, [cli, 'build', '--config', JSON.st
 const installer = join(desktop, 'src-tauri', 'target', 'release', 'bundle', 'nsis', `Lumina_${version}_x64-setup.exe`);
 console.log(`\nInstaller: ${installer} (${Math.round(statSync(installer).size / 1e6)} MB)`);
 
-// /P: progress bar only. /R: start the app afterwards.
-if (has('--install')) run('Install', installer, ['/P', '/R']);
+if (has('--install')) {
+  run('Install', installer, ['/P']); // a progress bar, no questions
+  // Started by Explorer, so closing this terminal does not close the app. Explorer's exit code means nothing.
+  spawnSync('explorer.exe', [join(process.env.LOCALAPPDATA, 'Lumina', 'lumina.exe')]);
+}
