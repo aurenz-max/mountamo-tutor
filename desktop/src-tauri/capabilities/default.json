@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "No page gets Tauri commands: the window only shows the splash page and the local Lumina server.",
+  "windows": ["main"],
+  "permissions": []
+}
