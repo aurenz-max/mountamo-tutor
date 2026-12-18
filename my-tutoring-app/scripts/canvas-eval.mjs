@@ -14,7 +14,7 @@
 //   node scripts/canvas-eval.mjs --heal=<id> --notes="..."                               record a heal (one line per change)
 //   node scripts/canvas-eval.mjs --play=<id> --problem=2 --steps='[{"do":"click","target":"#a"}]'   one play: goal, scene, boxes, screenshot
 //   node scripts/canvas-eval.mjs --blind=<id> --problem=2 [--steps='[...]'] [--check]   blind play: the ask, the screen and what can be touched; never the goal, scene, proof or program. --check gives the verdict the child would get
-//   node scripts/canvas-eval.mjs --blind-result=<id> --json='{"problems":[{"n":1,"solved":true,"actions":4,"wrongTries":0,"fit":"right","note":""}],"notes":""}'   record a blind player's run (fit: easy | right | hard | too-hard)
+//   node scripts/canvas-eval.mjs --blind-result=<id> --json='{"problems":[{"n":1,"solved":true,"actions":4,"wrongTries":0,"fit":"right","said":"3","alsoRight":[],"givenAway":"","note":""}],"notes":""}'   record a blind player's run (fit: easy | right | hard | too-hard). said/alsoRight/givenAway answer the said question of a problem whose --blind output has `say`; code checks said against the key the gate recorded
 //   node scripts/canvas-eval.mjs --judge=<id> --verdict=ready|heal|reject --fit=right|hard|too-hard --notes="..."   record the independent judge's read
 //   node scripts/canvas-eval.mjs --promote-cleared [--yes]     list (or, with --yes, promote to the library) every cleared canvas
 //   add --no-gate to skip canvas-check (probes only), --runs=N for random plays per problem (default 8)
@@ -48,6 +48,16 @@ const saveRow = (id) => {
   writeFileSync(ledgerPath, JSON.stringify(Object.fromEntries(Object.entries(disk).sort()), null, 2));
 };
 const now = () => new Date().toISOString();
+/** One TS module through vite, for a path that starts no browser. */
+const importTs = async (path) => {
+  const server = await vite.createServer({ root, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } } });
+  try { return await vite.createServerModuleRunner(server.environments.ssr, { hmr: false }).import(path); } finally { await server.close(); }
+};
+/** Each problem's said key (`spoken`) as the gate recorded it from the page, in spec order; null when the gate never passed. */
+const spokenKeysOf = async (id) => {
+  const file = [resolve(root, 'qa/canvas', `${id}.json`), resolve(libDir, 'pilot', `${id}.json`), resolve(libDir, `${id}.json`)].find(f => existsSync(f));
+  return file ? JSON.parse(readFileSync(file, 'utf8')).problems.map(p => p.spoken ?? null) : null;
+};
 
 const allIds = readdirSync(specsDir).filter(d => existsSync(resolve(specsDir, d, 'spec.json'))).sort();
 // The hash is what the child meets: the program and every spec field but `serves` (USER 11-23). `serves` is lesson
@@ -104,7 +114,18 @@ if (arg('blind-result') || arg('judge')) {
     // problems the child builds are counted.
     const built = JSON.parse(readFileSync(resolve(specsDir, id, 'spec.json'), 'utf8')).problems.filter(p => p.teach == null).length;
     if (problems.length !== built) throw new Error(`${id} has ${built} problems to play; the result has ${problems.length}`);
-    const pass = problems.every(p => p.solved === true && p.fit !== 'too-hard');
+    // The blind answer (USER 12-18): a problem whose page reported lumina.answer has a said question. The player answered
+    // it without the key; code checks that answer against the key the gate recorded, so no model call and no judge.
+    const keys = await spokenKeysOf(id);
+    const { blindSaidIssues } = await importTs('/src/components/lumina/service/agent-kit/canvas/canvasSpoken.ts');
+    for (const p of problems) {
+      const key = keys?.[Number(p.n) - 1];
+      if (key) Object.assign(p, { sayCheck: blindSaidIssues(key, p) });
+      else delete p.sayCheck;
+    }
+    if (!keys && problems.some(p => p.said != null)) console.log(`${id}: no gate record (qa/canvas/${id}.json or a tier entry) to check the said answers against: run --spec=${id}`);
+    for (const p of problems) for (const issue of p.sayCheck?.issues ?? []) console.log(`problem ${p.n}: ${issue}`);
+    const pass = problems.every(p => p.solved === true && p.fit !== 'too-hard' && !(p.sayCheck?.issues.length));
     row.blind = { pass, problems, notes: r.notes ?? '', hash: row.hash, at: now() };
   }
   saveRow(id); buildSheet();
@@ -161,7 +182,12 @@ if (arg('play') || arg('blind')) {
       writeFileSync(png, r.png);
       if (blind) {
         // Only what a child has: the grade, the ask, the words on screen and what can be touched. --check is the lesson's Check.
-        console.log(JSON.stringify({ grades: spec.serves?.grades ?? spec.request?.grade, problem: n, of: spec.problems.length, ask: spec.problems[n - 1].ask, onScreen: r.after.text.slice(0, 600), canTouch: r.boxes, stepErrors: r.stepErrors, ...(flag('check') ? { check: r.after.goal === true ? 'right' : 'not yet' } : {}) }, null, 1));
+        // A said question (lumina.answer): the player is told there is one, and the choices when the ask offers them
+        // (the ask says every choice anyway). Never the answer or the misrules.
+        const { readSpoken } = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasSpoken.ts');
+        const spoken = readSpoken(r.rest?.answer ?? r.after.answer);
+        const say = !spoken ? undefined : spoken.open ? ('use' in spoken.open ? 'a sentence' : 'any word that fits the ask') : spoken.choices?.length ? { choices: spoken.choices } : 'one number or a few words';
+        console.log(JSON.stringify({ grades: spec.serves?.grades ?? spec.request?.grade, problem: n, of: spec.problems.length, ask: spec.problems[n - 1].ask, ...(say ? { say } : {}), onScreen: r.after.text.slice(0, 600), canTouch: r.boxes, stepErrors: r.stepErrors, ...(flag('check') ? { check: r.after.goal === true ? 'right' : 'not yet' } : {}) }, null, 1));
         console.log(`screenshot: ${png}`);
         process.exit(0);
       }
@@ -272,7 +298,7 @@ function buildSheet() {
     const shots = existsSync(plays) ? readdirSync(plays).filter(f => /^\d+-(rest|proof|miss)\.png$/.test(f)).sort((a, b) => parseInt(a) - parseInt(b) || ['rest', 'proof', 'miss'].indexOf(a.split('-')[1].replace('.png', '')) - ['rest', 'proof', 'miss'].indexOf(b.split('-')[1].replace('.png', ''))) : [];
     const vs = (v[r.id] ?? []).map(x => `${x.vote === 'up' ? '👍' : '👎'} ${esc((x.reasons ?? []).join(', '))} ${esc(x.note ?? '')}`).join('<br>');
     return `<section class="card ${r.status}"><header><h3>${esc(r.title)} <code>${esc(r.id)}</code></h3><span class="pill">${esc(r.status)}</span><span class="meta">${esc(r.tier ?? '')} · grades ${esc((r.grades ?? []).join(', '))} · ${r.problems ?? '?'} problems · gate ${esc(r.gate ?? '-')}${r.counts ? ` · ${r.counts.blocking}/${r.counts.major}/${r.counts.minor} b/M/m` : ''}</span></header>
-${r.top?.length ? `<ul class="find">${r.top.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${r.read ? `<p class="read"><b>read ${esc(r.read.verdict)}</b> ${esc(r.read.notes)}</p>` : ''}${r.blind ? `<p class="read"><b>blind ${r.blind.pass ? 'pass' : 'fail'}</b> ${r.blind.problems.map(p => `p${p.n} ${p.solved ? 'solved' : 'stuck'} in ${p.actions} (${esc(p.fit)})${p.note ? ' ' + esc(p.note) : ''}`).join(' · ')} ${esc(r.blind.notes)}</p>` : ''}${r.judge ? `<p class="read"><b>judge ${esc(r.judge.verdict)}, fit ${esc(r.judge.fit)}</b> ${esc(r.judge.notes)}</p>` : ''}${r.heals?.length ? `<p class="heal"><b>heals</b> ${r.heals.map(h => esc(h.notes)).join(' · ')}</p>` : ''}${vs ? `<p class="votes">${vs}</p>` : ''}
+${r.top?.length ? `<ul class="find">${r.top.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${r.read ? `<p class="read"><b>read ${esc(r.read.verdict)}</b> ${esc(r.read.notes)}</p>` : ''}${r.blind ? `<p class="read"><b>blind ${r.blind.pass ? 'pass' : 'fail'}</b> ${r.blind.problems.map(p => `p${p.n} ${p.solved ? 'solved' : 'stuck'} in ${p.actions} (${esc(p.fit)})${p.sayCheck ? ` said ${esc(p.said ?? '-')} (${esc(p.sayCheck.verdict)})${p.sayCheck.issues.length ? ': ' + esc(p.sayCheck.issues.join('; ')) : ''}` : ''}${p.note ? ' ' + esc(p.note) : ''}`).join(' · ')} ${esc(r.blind.notes)}</p>` : ''}${r.judge ? `<p class="read"><b>judge ${esc(r.judge.verdict)}, fit ${esc(r.judge.fit)}</b> ${esc(r.judge.notes)}</p>` : ''}${r.heals?.length ? `<p class="heal"><b>heals</b> ${r.heals.map(h => esc(h.notes)).join(' · ')}</p>` : ''}${vs ? `<p class="votes">${vs}</p>` : ''}
 <div class="shots">${shots.map(f => `<figure><a href="../specs/${r.id}/plays/${f}" target="_blank"><img loading="lazy" src="../specs/${r.id}/plays/${f}"></a><figcaption>${f.replace('.png', '')}</figcaption></figure>`).join('')}</div></section>`;
   };
   const html = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canvas QA sheet</title>
