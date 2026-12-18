@@ -5,14 +5,40 @@ from azure.cosmos.exceptions import CosmosResourceExistsError, CosmosResourceNot
 from datetime import datetime
 from typing import Dict, List, Any, Optional
 import os
+import threading
 import uuid
 from ..core.config import settings
 import logging
 
 logger = logging.getLogger(__name__)
 
+_connection: Dict[str, Any] = {}
+_connection_lock = threading.Lock()
+
+
 class CosmosDBService:
-    def __init__(self):
+    """Every instance shares one connection, opened the first time a client, database or container is used.
+
+    Connecting takes about a second, and modules create an instance at import, so connecting in __init__ added
+    several seconds to every backend start.
+    """
+
+    def __getattr__(self, name: str) -> Any:
+        # Runs only for names not found the normal way: the attributes _connect() sets.
+        if name.startswith("__"):
+            raise AttributeError(name)
+        with _connection_lock:
+            if not _connection:
+                opened = object.__new__(CosmosDBService)
+                opened._connect()
+                _connection.update(vars(opened))
+        self.__dict__.update({k: v for k, v in _connection.items() if k not in self.__dict__})
+        try:
+            return self.__dict__[name]
+        except KeyError:
+            raise AttributeError(f"{type(self).__name__!r} object has no attribute {name!r}") from None
+
+    def _connect(self) -> None:
         endpoint = settings.COSMOS_ENDPOINT
         key = settings.COSMOS_KEY
         database_name = settings.COSMOS_DATABASE

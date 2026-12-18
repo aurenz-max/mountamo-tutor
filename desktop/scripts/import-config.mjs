@@ -27,7 +27,9 @@ for (const key of ['GOOGLE_APPLICATION_CREDENTIALS', 'FIREBASE_ADMIN_CREDENTIALS
 // NEXT_PUBLIC_* is built into the pages, and the app sets its own backend address.
 const server = readFileSync(join(web, '.env.local'), 'utf8').split(/\r?\n/)
   .filter(l => !/^\s*(#\s*)?(NEXT_PUBLIC_|LUMINA_BACKEND_URL)/.test(l)).join('\n');
-put(join(config, 'frontend.env'), f => writeFileSync(f, server));
+// The canvas screen lists the canvases of this checkout, so new ones show up without a rebuild.
+const canvases = `LUMINA_CANVAS_DIR="${join(web, 'qa', 'canvas').replaceAll('\\', '/')}"`;
+put(join(config, 'frontend.env'), f => writeFileSync(f, `${server}\n${canvases}\n`));
 
 const displays = join(web, 'data', 'gen-display');
 if (existsSync(displays)) put(join(config, 'data', 'gen-display'), f => cpSync(displays, f, { recursive: true }));
