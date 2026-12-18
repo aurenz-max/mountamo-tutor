@@ -12,7 +12,10 @@
 </style>
 <body><i></i><p id="status">Starting Lumina…</p></body>
 <script>
-  // Called by src-tauri/src/main.rs.
-  window.luminaFailed = (text) => { document.body.className = 'failed'; document.getElementById('status').textContent = text; };
+  // src-tauri/src/main.rs opens this page with the reason after # when something did not start.
+  if (location.hash) {
+    document.body.className = 'failed';
+    document.getElementById('status').textContent = decodeURIComponent(location.hash.slice(1));
+  }
 </script>
 </html>

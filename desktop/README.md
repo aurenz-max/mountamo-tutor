@@ -12,6 +12,9 @@ FastAPI dev server or the Vercel build.
 Settings, keys and logs are in `%APPDATA%\com.lumina.desktop`, never in the installer. The build stops if it finds a key
 from the dev settings in the bundle.
 
+The canvas screen reads the saved canvases of this checkout (`LUMINA_CANVAS_DIR` in `frontend.env`), so moving the repo
+means running the config step again with `--force`.
+
 ## First time
 
 1. Install Rust (`rustup`, MSVC toolchain).

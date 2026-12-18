@@ -4,8 +4,11 @@ The working directory is the app's config folder: settings read `.env` from ther
 resolved against it. Nothing secret is in the bundle.
 """
 import argparse
+import logging
 import os
+import socket
 import sys
+import threading
 from pathlib import Path
 
 # The only keys of .env that app code reads from the process environment instead of from settings.
@@ -18,6 +21,11 @@ def main() -> None:
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--config", type=Path, required=True)
     args = parser.parse_args()
+
+    # Listen before the slow imports: the window opens right away, and its first requests wait here instead of failing.
+    listener = socket.socket()
+    listener.bind(("127.0.0.1", args.port))
+    listener.listen(256)
 
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
@@ -36,7 +44,18 @@ def main() -> None:
     import uvicorn
     from app.main import app
 
-    uvicorn.run(app, host="127.0.0.1", port=args.port, log_config=None)
+    threading.Thread(target=connect_cosmos, daemon=True).start()
+    uvicorn.Server(uvicorn.Config(app, log_config=None)).run(sockets=[listener])
+
+
+def connect_cosmos() -> None:
+    """Open the shared connection now, so the first profile request does not wait for it."""
+    from app.db.cosmos_db import CosmosDBService
+
+    try:
+        CosmosDBService().client
+    except Exception:
+        logging.getLogger(__name__).exception("Cosmos did not connect; the next use tries again")
 
 
 if __name__ == "__main__":

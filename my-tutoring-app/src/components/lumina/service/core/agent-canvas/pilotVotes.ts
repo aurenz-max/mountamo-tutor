@@ -9,7 +9,8 @@ import 'server-only';
  * which only a process on the developer's machine can do. Move them to Firestore when more than one student votes.
  */
 import { appendFileSync, existsSync, readFileSync, statSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { join } from 'node:path';
+import { canvasDir } from './canvasDir';
 
 export interface CanvasVote {
   canvasId: string;
@@ -26,7 +27,7 @@ export interface CanvasVote {
   promote?: { ok: boolean; log: string };
 }
 
-export const VOTES_FILE = resolve(process.cwd(), 'qa/canvas/votes.jsonl');
+export const VOTES_FILE = join(canvasDir(), 'votes.jsonl');
 
 /** Students who are offered pilot canvases. `LUMINA_CANVAS_PILOT_STUDENTS` (comma list) overrides the default. */
 export function isPilotStudent(studentId: unknown): boolean {
@@ -71,7 +72,7 @@ export function heldCanvasIds(): Set<string> {
 /** When `canvas-check` last passed this spec (its saved run), or null. */
 function checkedAt(id: string): number | null {
   try {
-    const f = resolve(process.cwd(), 'qa/canvas', `${id}.json`);
+    const f = join(canvasDir(), `${id}.json`);
     return existsSync(f) ? statSync(f).mtimeMs : null;
   } catch {
     return null;
