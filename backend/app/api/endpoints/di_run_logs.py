@@ -12,6 +12,7 @@ nothing here feeds any student-facing behavior.
 
 import json
 import logging
+import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -25,7 +26,8 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 # app/api/endpoints/di_run_logs.py -> backend/
-RUN_LOG_DIR = Path(__file__).resolve().parents[3] / "logs" / "di-runs"
+# LUMINA_LOG_DIR (process env) moves it: the Windows app keeps logs outside its install folder.
+RUN_LOG_DIR = Path(os.environ.get("LUMINA_LOG_DIR") or Path(__file__).resolve().parents[3] / "logs") / "di-runs"
 
 MAX_BYTES = 2_000_000  # a full 600-event run is ~100 KB; 2 MB is generous
 
