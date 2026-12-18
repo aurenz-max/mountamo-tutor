@@ -1,14 +1,16 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, BarChart3, LogOut, Flame } from 'lucide-react';
+import Link from 'next/link';
+import { ChevronDown, BarChart3, LogIn, LogOut, Flame } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useStudent } from '../contexts/StudentContext';
 
 // ═══════════════════════════════════════════════════════════════════════
 // StudentBadge — the header user menu. Shows who is signed in and, on click,
 // opens a dropdown with a quick glance at progression (level / XP / streak),
-// a link into the full activity panel, and sign-out.
+// a link into the full activity panel, and sign-out. Signed out, it is the link to /login
+// (the Windows app opens on /lumina, so this is its only way in).
 //
 // Identity comes from two places:
 //   - useAuth().userProfile  → the authenticated Firebase user (+ their
@@ -63,10 +65,13 @@ export const StudentBadge: React.FC<StudentBadgeProps> = ({ onOpenActivity }) =>
 
   if (!user) {
     return (
-      <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
-        <div className="w-2 h-2 rounded-full bg-slate-600" />
-        <span className="text-xs text-slate-500">Not signed in</span>
-      </div>
+      <Link
+        href="/login"
+        className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-medium text-slate-100 transition-colors hover:bg-white/20"
+      >
+        <LogIn className="w-3.5 h-3.5" />
+        Sign in
+      </Link>
     );
   }
 
