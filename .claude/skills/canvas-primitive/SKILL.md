@@ -212,7 +212,10 @@ blocked check is fixed in the spec or the program, never by loosening the script
 
 Then run `/canvas-eval <id>`: it adds the function and look probes (tap-all and random-play shortcuts, small or
 overlapping words, touch targets, a success colour only the proof shows), records your screenshot read, and puts the
-canvas on the contact sheet the user plays from.
+canvas on the contact sheet the user plays from. Its blind player (a fresh subagent that never sees the spec or the
+key) also answers every said question (`lumina.answer`) from the ask and the first screen, and code checks that
+answer against the key the gate recorded: a wrong answer, a second right answer or an answer the screen states fails
+the canvas back to heal (`/canvas-eval`, "The blind answer"). Write the ask so a stranger reaches the key.
 
 ### 6. The user plays it
 
