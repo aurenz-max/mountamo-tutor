@@ -10,7 +10,8 @@
   "program": "program.tsx",
   "polish": [
     "A reference spec, not a lesson: it has no serves, so no lesson is offered it. It shows every Art.Scene place and time and every burst.",
-    "Six problems (a lesson's limit): the other places (garden, forest, park, space, room) and times take the same params."
+    "Six problems (a lesson's limit): the other places (garden, forest, park, space, room) and times take the same params.",
+    "12-17: problems show the underwater place and the park in the rain."
   ],
   "problems": [
     {
@@ -42,12 +43,12 @@
     },
     {
       "params": {
-        "place": "farm",
-        "time": "dusk",
-        "burst": "dust",
+        "place": "underwater",
+        "time": "day",
+        "burst": "splash",
         "taps": 3
       },
-      "ask": "Tap the ball three times in the farm.",
+      "ask": "Tap the ball three times under the sea.",
       "goal": "The ball was tapped 3 time(s).",
       "proof": [
         {
@@ -82,7 +83,7 @@
         "burst": "splash",
         "taps": 2
       },
-      "ask": "Tap the ball two times in the beach.",
+      "ask": "Tap the ball two times on the beach.",
       "goal": "The ball was tapped 2 time(s).",
       "proof": [
         {
@@ -108,12 +109,13 @@
     },
     {
       "params": {
-        "place": "snow",
+        "place": "park",
         "time": "day",
-        "burst": "pop",
-        "taps": 3
+        "burst": "splash",
+        "taps": 3,
+        "weather": "rain"
       },
-      "ask": "Tap the ball three times in the snow.",
+      "ask": "Tap the ball three times in the rain.",
       "goal": "The ball was tapped 3 time(s).",
       "proof": [
         {
