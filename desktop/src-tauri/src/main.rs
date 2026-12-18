@@ -12,7 +12,10 @@ use std::{
     process::{Child, Command, Stdio},
     time::{Duration, Instant},
 };
-use tauri::{webview::NewWindowResponse, AppHandle, Manager, Url, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
+use tauri::{
+    webview::{NewWindowResponse, PermissionKind, PermissionResponse},
+    AppHandle, Manager, Url, WebviewUrl, WebviewWindow, WebviewWindowBuilder,
+};
 use tauri_plugin_opener::OpenerExt;
 use win32job::{ExtendedLimitInfo, Job};
 
@@ -58,21 +61,38 @@ fn main() {
 }
 
 fn open_window(app: &AppHandle) -> tauri::Result<WebviewWindow> {
-    let links = app.clone();
+    let (links, popups) = (app.clone(), app.clone());
     let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
         .title("Lumina")
         .inner_size(1440.0, 900.0)
         .min_inner_size(900.0, 600.0)
         .additional_browser_args(BROWSER_ARGS)
+        // The tutor's microphone, without a prompt. Safe because on_navigation keeps every other site out of the window.
+        .on_permission_request(|_, kind| match kind {
+            PermissionKind::Microphone => PermissionResponse::Allow,
+            _ => PermissionResponse::Default,
+        })
         // Outside links open in the default browser.
-        .on_new_window(move |url, _| {
-            if matches!(url.scheme(), "http" | "https") {
-                let _ = links.opener().open_url(url.as_str(), None::<&str>);
+        .on_navigation(move |url| {
+            let own = matches!(url.host_str(), Some("localhost" | "tauri.localhost"));
+            if matches!(url.scheme(), "http" | "https") && !own {
+                open_in_browser(&links, url);
+                return false;
             }
+            true
+        })
+        .on_new_window(move |url, _| {
+            open_in_browser(&popups, &url);
             NewWindowResponse::Deny
         })
         .build()?;
     Ok(window)
+}
+
+fn open_in_browser(app: &AppHandle, url: &Url) {
+    if matches!(url.scheme(), "http" | "https") {
+        let _ = app.opener().open_url(url.as_str(), None::<&str>);
+    }
 }
 
 fn start(app: &AppHandle) -> Result<(), String> {
