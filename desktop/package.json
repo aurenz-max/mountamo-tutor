@@ -1,0 +1,14 @@
+{
+  "name": "lumina-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lumina as a Windows app: a Tauri window plus the Next server and the FastAPI backend as bundled helpers.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "config": "node scripts/import-config.mjs",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

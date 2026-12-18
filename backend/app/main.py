@@ -38,6 +38,7 @@ from .core.config import settings
 from .core.middleware import get_user_context
 
 import logging
+import os
 
 # Configure root logging.
 # force=True is load-bearing: endpoint modules imported above call basicConfig
@@ -66,6 +67,8 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:3000",  # Local development
         "https://*.vercel.app",    # Vercel preview/production deployments
+        # The Windows app serves the frontend on its own port (desktop/backend/desktop_server.py).
+        *filter(None, os.environ.get("LUMINA_EXTRA_ORIGINS", "").split(",")),
     ],
     allow_credentials=True,
     allow_methods=["*"],

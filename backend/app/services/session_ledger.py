@@ -14,6 +14,7 @@ machine; it does not replace it.
 
 import json
 import logging
+import os
 import re
 import time
 import uuid
@@ -24,7 +25,8 @@ from typing import Any, Optional
 logger = logging.getLogger(__name__)
 
 # app/services/session_ledger.py -> backend/
-LEDGER_DIR = Path(__file__).resolve().parents[2] / "logs" / "lumina-sessions"
+# LUMINA_LOG_DIR (process env) moves it: the Windows app keeps logs outside its install folder.
+LEDGER_DIR = Path(os.environ.get("LUMINA_LOG_DIR") or Path(__file__).resolve().parents[2] / "logs") / "lumina-sessions"
 
 # ANY leading [TAG] marks a message as a system cue rather than something the
 # student wrote. This was a hardcoded roster of six tags until 2026-08-08. The
