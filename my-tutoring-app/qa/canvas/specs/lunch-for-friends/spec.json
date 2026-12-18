@@ -12,7 +12,8 @@
     "Built on the kit's useDragDrop: a drop lands on the plate under it or the nearest plate within reach, so a near miss counts; a tap on a food and then a plate does the same for a child who cannot hold a drag.",
     "A friend munches whatever it is given, right or wrong; the plate outline lights only while a food is held over it.",
     "Problem 1 has two friends, problem 2 three, problem 3 has two foods for one friend and is played by taps.",
-    "The proof of problem 2 drops one food short of its plate, the way a three-year-old lets go."
+    "The proof of problem 2 drops one food short of its plate, the way a three-year-old lets go.",
+    "12-17: restyled onto the art kit (Art.Scene kitchen with a wooden table, Art.Burst hearts on every munch, whatever the food); goals and plays unchanged."
   ],
   "problems": [
     {

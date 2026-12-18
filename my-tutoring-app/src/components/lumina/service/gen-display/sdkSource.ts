@@ -439,13 +439,16 @@ function Buddy({ id, kind, x, y, size, mood, act, actKey, talking, color, onClic
   return (
     <g id={id} transform={'translate(' + x + ' ' + y + ') scale(' + s + ')'} onClick={onClick} style={{ cursor: onClick ? 'pointer' : 'default' }} aria-label={label || kind || 'bear'}>
       <style>{BUDDY_CSS}</style>
+      <defs><radialGradient id="lxbSheen" cx="0.36" cy="0.26" r="0.85"><stop offset="0" stopColor="#fff" stopOpacity="0.38" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.24" /></radialGradient></defs>
       <rect x="-60" y="-200" width="120" height="206" fill="transparent" />
-      <ellipse cx="0" cy="2" rx="48" ry="8" fill="#000" opacity="0.22" />
+      <ellipse cx="0" cy="2" rx="50" ry="9" fill="#000" opacity="0.2" />
+      <ellipse cx="0" cy="2" rx="34" ry="5" fill="#000" opacity="0.14" />
       <g style={{ pointerEvents: 'none' }}>
         <g key={(act || 'still') + ':' + (actKey == null ? '' : actKey)} className={'lxb' + (act ? ' lxb-' + act : '') + (talking ? ' lxb-talk' : '')}>
           {[-20, 20].map((fx) => <ellipse key={fx} cx={fx} cy={-8} rx="16" ry="10" fill={fur} stroke={ink} strokeWidth="3" />)}
           <ellipse cx="0" cy="-50" rx="40" ry="44" fill={fur} stroke={ink} strokeWidth="3" />
           <ellipse cx="0" cy="-44" rx="25" ry="29" fill={k.belly} />
+          <ellipse cx="0" cy="-50" rx="40" ry="44" fill="url(#lxbSheen)" />
           <ellipse cx="-40" cy="-54" rx="10" ry="22" fill={fur} stroke={ink} strokeWidth="3" transform="rotate(18 -40 -54)" />
           {act === 'wave'
             ? <g className="lxb-arm"><ellipse cx="58" cy="-98" rx="10" ry="26" fill={fur} stroke={ink} strokeWidth="3" transform="rotate(28 58 -98)" /></g>
@@ -455,6 +458,7 @@ function Buddy({ id, kind, x, y, size, mood, act, actKey, talking, color, onClic
             {ears}
             {k.frog && [-1, 1].map((d) => <circle key={d} cx={d * 20} cy={-138} r="16" fill={fur} stroke={ink} strokeWidth="3" />)}
             <ellipse cx="0" cy="-112" rx={k.frog ? 46 : 40} ry={k.frog ? 34 : 38} fill={fur} stroke={ink} strokeWidth="3" />
+            <ellipse cx="0" cy="-112" rx={k.frog ? 46 : 40} ry={k.frog ? 34 : 38} fill="url(#lxbSheen)" />
             {k.snout && <ellipse cx="0" cy="-99" rx="17" ry="13" fill={k.belly} />}
             {k.frog ? [-20, 20].map((ex) => <g key={ex}><circle cx={ex} cy={-138} r="9" fill="#fff" />{(m === 'sleepy' || act === 'sleep' || m === 'happy') ? <path d={'M ' + (ex - 6) + ' -138 q 6 ' + (m === 'happy' ? -7 : 5) + ' 12 0'} fill="none" stroke={ink} strokeWidth="3.5" strokeLinecap="round" /> : <circle cx={ex} cy={-137} r={m === 'scared' ? 3 : 5} fill={ink} />}</g>)
               : <g>{eye(-14)}{eye(14)}{brow(-14, -1)}{brow(14, 1)}</g>}
