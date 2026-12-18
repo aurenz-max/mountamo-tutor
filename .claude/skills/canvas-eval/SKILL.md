@@ -31,8 +31,8 @@ All from `my-tutoring-app/` with an absolute `cd`.
 | `node scripts/canvas-eval.mjs --play=<id> --problem=N --steps='[...]'` | One play: goal, scene, element boxes, a screenshot at `qa/canvas/eval/runs/<id>-play.png`. Use it to aim drags and to try a second correct solution |
 | `node scripts/canvas-eval.mjs --read=<id> --verdict=ready\|heal\|reject --notes="..."` | Record your screenshot read. Refused if the canvas changed since its sweep |
 | `node scripts/canvas-eval.mjs --heal=<id> --notes="..."` | Record a heal, one line per change |
-| `node scripts/canvas-eval.mjs --blind=<id> --problem=N [--steps='[...]'] [--check]` | Blind play: prints only the ask, the words on screen, what can be touched and a screenshot. Never the goal, scene, proof or program. `--check` adds the verdict the child would get |
-| `node scripts/canvas-eval.mjs --blind-result=<id> --json='{...}'` (or `--file=<path>`) | Record a blind player's report |
+| `node scripts/canvas-eval.mjs --blind=<id> --problem=N [--steps='[...]'] [--check]` | Blind play: prints only the ask, the words on screen, what can be touched and a screenshot, plus `say` when the problem has a said question (`lumina.answer`): its choices, or what kind of answer. Never the goal, scene, proof, program, answer or misrules. `--check` adds the verdict the child would get |
+| `node scripts/canvas-eval.mjs --blind-result=<id> --json='{...}'` (or `--file=<path>`) | Record a blind player's report. Code checks each `said` against the key the gate recorded and prints why a said answer fails |
 | `node scripts/canvas-eval.mjs --judge=<id> --verdict=ready\|heal\|reject --fit=right\|hard\|too-hard --notes="..."` | Record the independent judge's read |
 | `node scripts/canvas-eval.mjs --promote-cleared [--yes]` | List the cleared canvases not yet in the library; with `--yes`, promote them |
 | `node scripts/canvas-eval.mjs --sheet` | Rebuild `qa/canvas/eval/sheet.html` |
@@ -62,7 +62,7 @@ replaced by three checks that look for that, and the user audits a sample:
    the youngest grade served: `AGE_BUDGET` in `canvasProbes.ts`.
 2. **A blind player** (a fresh subagent per canvas): sees only what `--blind` prints. It plays each problem as a
    child of the youngest grade served, with at most 3 Checks, and reports solved, actions, wrong tries, fit and what
-   that child would struggle with.
+   that child would struggle with. Where a problem has a said question, it first answers that question blind (below).
 3. **An independent judge** (a fresh subagent that did not write or heal the canvas): reads the spec, the program,
    the screenshots, the probe findings and the blind report against the bar in `/canvas-primitive`, and gives a
    verdict and an age fit.
@@ -151,9 +151,34 @@ Start one fresh subagent per canvas, several in parallel. The brief gives the id
 youngest grade served and its age, the `--blind` command with the step format, and these rules: read nothing under
 `qa/canvas/specs/`, `qa/canvas/*.json`, `qa/canvas/eval/runs/`, the ledger or `src/`; play as a thoughtful child of
 that age would from the ask and the picture; at most 3 Checks a problem; no brute force, and say so when a solve came
-from trial and error. It returns JSON: `{ problems: [{ n, solved, actions, wrongTries, fit, said, note }], notes }`,
+from trial and error. It returns JSON: `{ problems: [{ n, solved, actions, wrongTries, fit, said, alsoRight, givenAway, note }], notes }`,
 `fit` one of `easy | right | hard | too-hard` for the youngest grade. Record it with `--blind-result`. The blind
-player passes when every problem is solved and none is `too-hard`.
+player passes when every problem is solved, none is `too-hard`, and every said answer checks (below).
+
+**The blind answer (USER 2026-12-18, from Speedrun's blind solver).** A problem whose page reports `lumina.answer`
+has a question the child can answer out loud, often from choices. Code already checks the key is well formed and that
+the ask does not say it; nothing checked that someone who never saw the key arrives at it. The blind player is that
+someone, so this costs no extra subagent and no API call. Add to the brief, word for word:
+
+> When the `--blind` output of a problem has `say`, answer that question first, from the ask and the rest screenshot
+> alone, before any step: as the child would, out loud. Write it as `said` (one of `say.choices` when it lists
+> choices; otherwise the number or the few words). Then write `alsoRight`: every other answer you think is also right
+> as the ask is worded (empty when only one is). Then write `givenAway`: what in the ask or on the first screen states
+> the answer outright, so the child need not think (empty when nothing does; a picture the child must count, compare
+> or read is the task, not a giveaway). Do not change `said` after you play: the canvas is allowed to show the answer
+> once the child acts.
+
+Never put the answer, the misrules, `spec.json` or the gate's record in the brief. `--blind-result` reads the key
+from `qa/canvas/<id>.json` (or the tier entry), checks `said` in any form a child says it ("three fourths" for 3/4,
+6/8 for 3/4, "Second." for second), and fails the blind play when `said` is missing, is a misrule's wrong answer (it
+names the misrule), or is any other wrong answer, when `alsoRight` holds an answer the key does not accept (the
+question reads two ways), or when `givenAway` is not empty. An open answer (any word that rhymes) is checked against
+the library's examples only; another word, and a sentence judged on meaning, are `not-compared` and the judge reads
+them. The sheet shows each said answer and its verdict.
+
+A failed said answer is a heal in the ask or the picture: reword an ask that reads two ways, make the asked
+quantity visible, remove a label that states the result. Never edit the key to match the blind answer: the program
+computes it, and a key changed to fit one wrong reading is a wrong key.
 
 A blind player is an adult model, so `solved` is weak evidence that a child can do it and strong evidence when it
 fails. Read its notes for what it had to work out: an unlabelled control, a step the screen does not suggest, a wrong
