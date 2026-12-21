@@ -1,0 +1,551 @@
+{
+ "id": "join-the-clauses",
+ "title": "Clause Train",
+ "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build",
+   "choose"
+  ],
+  "mechanism": "link words and commas join clauses",
+  "grades": [
+   "3",
+   "4",
+   "5"
+  ],
+  "summary": "The child couples two complete thoughts on a train track with a link word (and, but, so, because) and a comma where one belongs, so the sentence says how the thoughts relate and is punctuated right, and fixes a run-on two different ways, which shows they can form compound and complex sentences."
+ },
+ "request": {
+  "topic": "Compound and complex sentences",
+  "grade": "4",
+  "objective": "Join two complete thoughts into one sentence with the link word that tells how they relate (and, but, so, because), put a comma before and, but and so but not before because in the middle, and fix a run-on."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Clause Train: two complete thoughts are two train cars. A linking word between them couples them into one\n  // sentence and says how they relate: and adds, but contrasts, so gives a result, because gives a reason. With and,\n  // but and so, a comma goes before the link; with because in the middle, no comma. Two cars touching with nothing\n  // between them is a run-on. Each row's gap has a comma hook and a coupler hook. The child taps a tile in the tray\n  // (a link word or the comma; tiles are never used up) and then a hook; tapping a filled hook with no tile picked\n  // empties it. Tapping a car reads the row's sentence as it stands.\n  // params.rows: [{ id, a, b, accept: [[comma (true|false), link]] }], up to 3; accept is read by the goal only.\n  // params.links: the coupler tiles offered. params.distinct: true when every row must be joined a different way.\n  const rows = (Array.isArray(params.rows) && params.rows.length ? params.rows : [\n    { id: 'a', a: 'I fed the cat', b: 'I gave it water', accept: [[true, 'and']] },\n  ]).slice(0, 3);\n  const links = Array.isArray(params.links) && params.links.length ? params.links : ['and', 'but', 'so', 'because'];\n\n  const [joint, setJoint] = useState(() => Object.fromEntries(rows.map(r => [r.id, { comma: false, link: '' }])));\n  const [pick, setPick] = useState(null);\n  const picked = useRef(null);\n  const choose = t => { picked.current = t; setPick(t); };\n\n  const okRow = r => (r.accept || []).some(([c, l]) => joint[r.id].comma === c && joint[r.id].link === l);\n  const keys = rows.map(r => (joint[r.id].comma ? ',' : '') + joint[r.id].link);\n  const goalMet = rows.every(okRow) && (!params.distinct || new Set(keys).size === rows.length);\n  const sentence = r => r.a + (joint[r.id].comma ? ',' : '') + (joint[r.id].link ? ' ' + joint[r.id].link : '') + ' ' + r.b + '.';\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      rows: rows.map((r, i) => `row ${i + 1}: \"${sentence(r)}\"${joint[r.id].link ? '' : ' (no link yet)'}`).join('; '),\n      tilePicked: pick === null ? 'none' : pick,\n      ...(params.distinct ? { mustDiffer: 'each row joined a different way' } : {}),\n    });\n  }, [joint, pick, goalMet]);\n\n  const tapTile = t => { if (t !== ',') lumina.say(t); choose(picked.current === t ? null : t); };\n  const tapHook = (id, kind) => {\n    const t = picked.current;\n    if (t === null) { setJoint(o => ({ ...o, [id]: kind === 'comma' ? { ...o[id], comma: false } : { ...o[id], link: '' } })); return; }\n    if ((kind === 'comma') !== (t === ',')) return;\n    setJoint(o => ({ ...o, [id]: kind === 'comma' ? { ...o[id], comma: true } : { ...o[id], link: t } }));\n  };\n\n  const W = 700, RH = 120, TOP = 12, FS = 21;\n  const H = TOP + rows.length * RH + 96;\n  const carW = t => Math.max(120, t.length * FS * 0.55 + 30);\n  const car = (x, y, w, text, id, fill) => <g onClick={() => lumina.say(sentence(rows.find(r => r.id === id)))} style={{ cursor: 'pointer' }}>\n    <rect x={x} y={y} width={w} height=\"54\" rx=\"8\" fill={fill} stroke=\"#0f172a\" strokeWidth=\"2\" />\n    <circle cx={x + 24} cy={y + 60} r=\"9\" fill=\"#334155\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n    <circle cx={x + w - 24} cy={y + 60} r=\"9\" fill=\"#334155\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n    <text x={x + w / 2} y={y + 29} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={FS} fontWeight=\"700\" fill=\"#0f172a\">{text}</text>\n  </g>;\n\n  return (\n    <Panel title=\"Clause Train\" caption=\"Tap a tile, then a hook between the cars. Tap a car to hear the sentence.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {rows.map((r, i) => {\n          const y = TOP + i * RH + 30, wa = carW(r.a), wb = carW(r.b + '.');\n          const gap = 156, total = wa + gap + wb, sc = Math.min(1, (W - 20) / total);\n          const j = joint[r.id];\n          return <g key={r.id} transform={`translate(${(W - total * sc) / 2}, ${y * (1 - sc)}) scale(${sc})`}>\n            <line x1=\"0\" y1={y + 72} x2={total} y2={y + 72} stroke=\"#475569\" strokeWidth=\"4\" />\n            {car(0, y, wa, r.a, r.id, '#bae6fd')}\n            <g id={'comma-' + r.id} onClick={() => tapHook(r.id, 'comma')} style={{ cursor: 'pointer' }}>\n              <rect x={wa + 6} y={y + 6} width=\"36\" height=\"42\" rx=\"8\" fill={j.comma ? '#fde68a' : '#0f172a'} stroke={j.comma ? '#b45309' : '#64748b'}\n                strokeWidth=\"2.5\" strokeDasharray={j.comma ? '' : '6 5'} />\n              {j.comma ? <text x={wa + 24} y={y + 32} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"34\" fontWeight=\"800\" fill=\"#422006\">,</text> : null}\n            </g>\n            <g id={'link-' + r.id} onClick={() => tapHook(r.id, 'link')} style={{ cursor: 'pointer' }}>\n              <rect x={wa + 48} y={y + 6} width=\"102\" height=\"42\" rx=\"21\" fill={j.link ? '#fde68a' : '#0f172a'} stroke={j.link ? '#b45309' : '#64748b'}\n                strokeWidth=\"2.5\" strokeDasharray={j.link ? '' : '6 5'} />\n              {j.link ? <text x={wa + 99} y={y + 28} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={j.link.length > 5 ? 18 : 22} fontWeight=\"800\" fill=\"#422006\">{j.link}</text> : null}\n            </g>\n            {car(wa + gap, y, wb, r.b + '.', r.id, '#bbf7d0')}\n          </g>;\n        })}\n        {[...links, ','].map((t, k) => {\n          const n = links.length + 1, tw = 108, x = (W - n * (tw + 12)) / 2 + k * (tw + 12), y = H - 78, on = pick === t;\n          return <g key={t} id={t === ',' ? 'tile-comma' : 'tile-' + t} onClick={() => tapTile(t)} style={{ cursor: 'pointer' }}>\n            <rect x={x} y={y} width={tw} height=\"56\" rx=\"28\" fill=\"#fde68a\" stroke={on ? '#38bdf8' : '#b45309'} strokeWidth={on ? 5 : 2} />\n            <text x={x + tw / 2} y={y + (t === ',' ? 24 : 30)} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={t === ',' ? 40 : 22} fontWeight=\"800\" fill=\"#422006\">{t}</text>\n          </g>;\n        })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "rows": [
+     {
+      "id": "a",
+      "a": "I fed the cat",
+      "b": "I gave it water",
+      "accept": [
+       [
+        true,
+        "and"
+       ]
+      ]
+     }
+    ],
+    "links": [
+     "and",
+     "but",
+     "so",
+     "because"
+    ]
+   },
+   "ask": "Join the two thoughts into one sentence that adds one thing to another. Put a comma where it belongs.",
+   "goal": "I fed the cat, and I gave it water. But says the second thought goes against the first, so it is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-comma"
+    },
+    {
+     "do": "click",
+     "target": "#comma-a"
+    },
+    {
+     "do": "click",
+     "target": "#tile-and"
+    },
+    {
+     "do": "click",
+     "target": "#link-a"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tile-comma"
+    },
+    {
+     "do": "click",
+     "target": "#comma-a"
+    },
+    {
+     "do": "click",
+     "target": "#tile-but"
+    },
+    {
+     "do": "click",
+     "target": "#link-a"
+    }
+   ],
+   "scene": {
+    "rows": "row 1: \"I fed the cat I gave it water.\" (no link yet)",
+    "tilePicked": "none"
+   },
+   "proofScene": {
+    "rows": "row 1: \"I fed the cat, and I gave it water.\"",
+    "tilePicked": "and"
+   },
+   "missScene": {
+    "rows": "row 1: \"I fed the cat, but I gave it water.\"",
+    "tilePicked": "but"
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "id": "a",
+      "a": "It was very cold",
+      "b": "we played outside",
+      "accept": [
+       [
+        true,
+        "but"
+       ]
+      ]
+     }
+    ],
+    "links": [
+     "and",
+     "but",
+     "so",
+     "because"
+    ]
+   },
+   "ask": "Join the thoughts so the sentence shows the second is a surprise after the first.",
+   "goal": "It was very cold, but we played outside. Using and for every pair is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-comma"
+    },
+    {
+     "do": "click",
+     "target": "#comma-a"
+    },
+    {
+     "do": "click",
+     "target": "#tile-but"
+    },
+    {
+     "do": "click",
+     "target": "#link-a"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tile-comma"
+    },
+    {
+     "do": "click",
+     "target": "#comma-a"
+    },
+    {
+     "do": "click",
+     "target": "#tile-and"
+    },
+    {
+     "do": "click",
+     "target": "#link-a"
+    }
+   ],
+   "scene": {
+    "rows": "row 1: \"It was very cold we played outside.\" (no link yet)",
+    "tilePicked": "none"
+   },
+   "proofScene": {
+    "rows": "row 1: \"It was very cold, but we played outside.\"",
+    "tilePicked": "but"
+   },
+   "missScene": {
+    "rows": "row 1: \"It was very cold, and we played outside.\"",
+    "tilePicked": "and"
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "id": "a",
+      "a": "It rained all day",
+      "b": "we stayed inside",
+      "accept": [
+       [
+        true,
+        "so"
+       ]
+      ]
+     },
+     {
+      "id": "b",
+      "a": "We stayed inside",
+      "b": "it rained all day",
+      "accept": [
+       [
+        false,
+        "because"
+       ]
+      ]
+     }
+    ],
+    "links": [
+     "and",
+     "but",
+     "so",
+     "because"
+    ]
+   },
+   "ask": "The same two thoughts, in two orders. Join each so it tells cause and result, and use the comma only where it belongs.",
+   "goal": "It rained all day, so we stayed inside. We stayed inside because it rained all day. A comma before because is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-comma"
+    },
+    {
+     "do": "click",
+     "target": "#comma-a"
+    },
+    {
+     "do": "click",
+     "target": "#tile-so"
+    },
+    {
+     "do": "click",
+     "target": "#link-a"
+    },
+    {
+     "do": "click",
+     "target": "#tile-because"
+    },
+    {
+     "do": "click",
+     "target": "#link-b"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tile-comma"
+    },
+    {
+     "do": "click",
+     "target": "#comma-a"
+    },
+    {
+     "do": "click",
+     "target": "#tile-so"
+    },
+    {
+     "do": "click",
+     "target": "#link-a"
+    },
+    {
+     "do": "click",
+     "target": "#tile-comma"
+    },
+    {
+     "do": "click",
+     "target": "#comma-b"
+    },
+    {
+     "do": "click",
+     "target": "#tile-because"
+    },
+    {
+     "do": "click",
+     "target": "#link-b"
+    }
+   ],
+   "scene": {
+    "rows": "row 1: \"It rained all day we stayed inside.\" (no link yet); row 2: \"We stayed inside it rained all day.\" (no link yet)",
+    "tilePicked": "none"
+   },
+   "proofScene": {
+    "rows": "row 1: \"It rained all day, so we stayed inside.\"; row 2: \"We stayed inside because it rained all day.\"",
+    "tilePicked": "because"
+   },
+   "missScene": {
+    "rows": "row 1: \"It rained all day, so we stayed inside.\"; row 2: \"We stayed inside, because it rained all day.\"",
+    "tilePicked": "because"
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "id": "a",
+      "a": "The bell rang",
+      "b": "we ran to class",
+      "accept": [
+       [
+        true,
+        "so"
+       ],
+       [
+        true,
+        "and"
+       ]
+      ]
+     },
+     {
+      "id": "b",
+      "a": "The bell rang",
+      "b": "we ran to class",
+      "accept": [
+       [
+        true,
+        "so"
+       ],
+       [
+        true,
+        "and"
+       ]
+      ]
+     }
+    ],
+    "links": [
+     "and",
+     "but",
+     "so",
+     "because"
+    ],
+    "distinct": true
+   },
+   "ask": "The bell rang we ran to class is a run-on. Fix it two different ways, one on each track.",
+   "goal": "One track says The bell rang, so we ran to class and the other The bell rang, and we ran to class. A comma with no link word (The bell rang, we ran to class) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-comma"
+    },
+    {
+     "do": "click",
+     "target": "#comma-a"
+    },
+    {
+     "do": "click",
+     "target": "#tile-so"
+    },
+    {
+     "do": "click",
+     "target": "#link-a"
+    },
+    {
+     "do": "click",
+     "target": "#tile-comma"
+    },
+    {
+     "do": "click",
+     "target": "#comma-b"
+    },
+    {
+     "do": "click",
+     "target": "#tile-and"
+    },
+    {
+     "do": "click",
+     "target": "#link-b"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tile-comma"
+    },
+    {
+     "do": "click",
+     "target": "#comma-a"
+    },
+    {
+     "do": "click",
+     "target": "#tile-comma"
+    },
+    {
+     "do": "click",
+     "target": "#comma-b"
+    },
+    {
+     "do": "click",
+     "target": "#tile-so"
+    },
+    {
+     "do": "click",
+     "target": "#link-b"
+    }
+   ],
+   "scene": {
+    "rows": "row 1: \"The bell rang we ran to class.\" (no link yet); row 2: \"The bell rang we ran to class.\" (no link yet)",
+    "tilePicked": "none",
+    "mustDiffer": "each row joined a different way"
+   },
+   "proofScene": {
+    "rows": "row 1: \"The bell rang, so we ran to class.\"; row 2: \"The bell rang, and we ran to class.\"",
+    "tilePicked": "and",
+    "mustDiffer": "each row joined a different way"
+   },
+   "missScene": {
+    "rows": "row 1: \"The bell rang, we ran to class.\" (no link yet); row 2: \"The bell rang so we ran to class.\"",
+    "tilePicked": "so",
+    "mustDiffer": "each row joined a different way"
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "id": "a",
+      "a": "Sam was tired",
+      "b": "he kept running",
+      "accept": [
+       [
+        true,
+        "but"
+       ]
+      ]
+     },
+     {
+      "id": "b",
+      "a": "Mia smiled",
+      "b": "she won the race",
+      "accept": [
+       [
+        false,
+        "because"
+       ]
+      ]
+     },
+     {
+      "id": "c",
+      "a": "We packed snacks",
+      "b": "we packed water",
+      "accept": [
+       [
+        true,
+        "and"
+       ]
+      ]
+     }
+    ],
+    "links": [
+     "and",
+     "but",
+     "so",
+     "because"
+    ]
+   },
+   "ask": "Join each pair with the link word that tells how the thoughts go together.",
+   "goal": "Sam was tired, but he kept running. Mia smiled because she won the race. We packed snacks, and we packed water. Joining all three with and is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-comma"
+    },
+    {
+     "do": "click",
+     "target": "#comma-a"
+    },
+    {
+     "do": "click",
+     "target": "#tile-but"
+    },
+    {
+     "do": "click",
+     "target": "#link-a"
+    },
+    {
+     "do": "click",
+     "target": "#tile-because"
+    },
+    {
+     "do": "click",
+     "target": "#link-b"
+    },
+    {
+     "do": "click",
+     "target": "#tile-comma"
+    },
+    {
+     "do": "click",
+     "target": "#comma-c"
+    },
+    {
+     "do": "click",
+     "target": "#tile-and"
+    },
+    {
+     "do": "click",
+     "target": "#link-c"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tile-comma"
+    },
+    {
+     "do": "click",
+     "target": "#comma-a"
+    },
+    {
+     "do": "click",
+     "target": "#tile-and"
+    },
+    {
+     "do": "click",
+     "target": "#link-a"
+    },
+    {
+     "do": "click",
+     "target": "#tile-comma"
+    },
+    {
+     "do": "click",
+     "target": "#comma-b"
+    },
+    {
+     "do": "click",
+     "target": "#tile-and"
+    },
+    {
+     "do": "click",
+     "target": "#link-b"
+    },
+    {
+     "do": "click",
+     "target": "#tile-comma"
+    },
+    {
+     "do": "click",
+     "target": "#comma-c"
+    },
+    {
+     "do": "click",
+     "target": "#tile-and"
+    },
+    {
+     "do": "click",
+     "target": "#link-c"
+    }
+   ],
+   "scene": {
+    "rows": "row 1: \"Sam was tired he kept running.\" (no link yet); row 2: \"Mia smiled she won the race.\" (no link yet); row 3: \"We packed snacks we packed water.\" (no link yet)",
+    "tilePicked": "none"
+   },
+   "proofScene": {
+    "rows": "row 1: \"Sam was tired, but he kept running.\"; row 2: \"Mia smiled because she won the race.\"; row 3: \"We packed snacks, and we packed water.\"",
+    "tilePicked": "and"
+   },
+   "missScene": {
+    "rows": "row 1: \"Sam was tired, and he kept running.\"; row 2: \"Mia smiled, and she won the race.\"; row 3: \"We packed snacks, and we packed water.\"",
+    "tilePicked": "and"
+   }
+  }
+ ]
+}

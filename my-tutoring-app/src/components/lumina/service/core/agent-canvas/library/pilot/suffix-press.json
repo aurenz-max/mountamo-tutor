@@ -1,0 +1,347 @@
+{
+ "id": "suffix-press",
+ "title": "Ending Press",
+ "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build",
+   "choose"
+  ],
+  "mechanism": "spelling changes when adding endings",
+  "grades": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "summary": "The child pulls a lever on a word press (drop the e, double the last letter, change y to i) or none, so a base word plus an ending comes out spelled right (jumping, hoping, hopping, happiness, played, careful, biggest), which shows they know when an ending changes a base word's spelling and when it does not."
+ },
+ "request": {
+  "topic": "Spelling words with endings",
+  "grade": "3",
+  "objective": "Add endings to base words using the spelling rules: drop a final silent e before a vowel ending, double the last consonant after one short vowel, change y to i after a consonant (not before -ing), and change nothing when the ending starts with a consonant."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Ending Press: adding an ending follows a rule set by how the base word ends and how the ending starts. Before an\n  // ending that starts with a vowel (-ing, -ed, -er, -est), a final silent e drops (hope, hoping) and a last consonant\n  // after one short vowel doubles (hop, hopping); before any ending but -ing, a y after a consonant changes to i\n  // (happy, happiness). Otherwise nothing changes (jump, jumping; care, careful). Each row holds a base word and an\n  // ending; three levers sit beside it: drop the e, double the last letter, change y to i. The child pulls one lever\n  // or none, and the row shows the word the press makes. The levers act on the last letter whatever it is (drop e on jump\n  // makes juming), so a lever pulled where no rule calls for it shows a wrong spelling. Tap the made word to hear it.\n  // params.rows: [{ id, base, end (without the dash) }], up to 4. params.levers: optional override per row id\n  //   ('none' | 'drop' | 'double' | 'yi') for a word the rule below does not fit. The rule is code's, not drawn.\n  const rows = (Array.isArray(params.rows) && params.rows.length ? params.rows : [\n    { id: 'a', base: 'jump', end: 'ing' }, { id: 'b', base: 'hope', end: 'ing' },\n  ]).slice(0, 4);\n  const V = 'aeiou';\n  const ruleOf = r => {\n    if (params.levers && params.levers[r.id]) return params.levers[r.id];\n    const b = r.base, e = r.end, last = b[b.length - 1], prev = b[b.length - 2], vowelEnd = V.includes(e[0]);\n    if (vowelEnd && last === 'e' && !V.includes(prev)) return 'drop';\n    if (last === 'y' && !V.includes(prev) && e !== 'ing') return 'yi';\n    const vowels = b.split('').filter(c => V.includes(c)).length;\n    if (vowelEnd && vowels === 1 && V.includes(prev) && !V.includes(b[b.length - 3] || 'x') && !'wxy'.includes(last) && !V.includes(last)) return 'double';\n    return 'none';\n  };\n  const make = (r, lv) => {\n    const b = r.base, e = r.end;\n    if (lv === 'drop') return b.slice(0, -1) + e;\n    if (lv === 'double') return b + b[b.length - 1] + e;\n    if (lv === 'yi') return b.slice(0, -1) + 'i' + e;\n    return b + e;\n  };\n  const LEVERS = [{ k: 'drop', label: 'drop e', icon: '✂️' }, { k: 'double', label: 'double', icon: '➕' }, { k: 'yi', label: 'y → i', icon: '🔁' }];\n\n  const [lever, setLever] = useState(() => Object.fromEntries(rows.map(r => [r.id, 'none'])));\n  const goalMet = rows.every(r => make(r, lever[r.id]) === make(r, ruleOf(r)));\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      rows: rows.map(r => `${r.base} + -${r.end}: lever ${lever[r.id] === 'none' ? 'none pulled' : LEVERS.find(l => l.k === lever[r.id]).label}, makes \"${make(r, lever[r.id])}\"`).join('; '),\n    });\n  }, [lever, goalMet]);\n\n  const pull = (id, k) => {\n    const r = rows.find(x => x.id === id);\n    const next = lever[id] === k ? 'none' : k;\n    setLever(o => ({ ...o, [id]: next }));\n    lumina.say(make(r, next));\n  };\n\n  const W = 680, RH = 96, TOP = 14, FS = 28;\n  const H = TOP + rows.length * RH + 10;\n  return (\n    <Panel title=\"Ending Press\" caption=\"Pull one lever, or none, so the press spells the word right. Pull a lever again to let it go. Tap a made word to hear it.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {rows.map((r, i) => {\n          const y = TOP + i * RH, cy = y + RH / 2 - 4, out = make(r, lever[r.id]);\n          const bfs = Math.min(FS, 108 / (r.base.length * 0.6));\n          const ofs = Math.min(FS, 142 / (out.length * 0.6));\n          return <g key={r.id}>\n            <rect x=\"10\" y={y + 4} width={W - 20} height={RH - 12} rx=\"14\" fill=\"#1e293b\" stroke=\"#334155\" strokeWidth=\"2\" />\n            <rect x=\"20\" y={cy - 26} width=\"112\" height=\"52\" rx=\"10\" fill=\"#e2e8f0\" />\n            <text x=\"76\" y={cy + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={bfs} fontWeight=\"800\" fill=\"#0f172a\">{r.base}</text>\n            <text x=\"146\" y={cy + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"28\" fontWeight=\"800\" fill=\"#94a3b8\">+</text>\n            <rect x=\"160\" y={cy - 26} width=\"84\" height=\"52\" rx=\"10\" fill=\"#fde68a\" />\n            <text x=\"202\" y={cy + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={Math.min(FS, 74 / ((r.end.length + 1) * 0.6))} fontWeight=\"800\" fill=\"#422006\">{'-' + r.end}</text>\n            {LEVERS.map((l, k) => {\n              const x = 256 + k * 84, onL = lever[r.id] === l.k;\n              return <g key={l.k} id={`lever-${r.id}-${l.k}`} onClick={() => pull(r.id, l.k)} style={{ cursor: 'pointer' }}>\n                <rect x={x} y={cy - 34} width=\"78\" height=\"68\" rx=\"12\" fill={onL ? '#1d4ed8' : '#0f172a'} stroke={onL ? '#93c5fd' : '#64748b'} strokeWidth={onL ? 3.5 : 2} />\n                <line x1={x + 39} y1={cy - 22} x2={x + 39 + (onL ? 14 : -14)} y2={cy - 6} stroke={onL ? '#bfdbfe' : '#94a3b8'} strokeWidth=\"5\" strokeLinecap=\"round\" />\n                <circle cx={x + 39 + (onL ? 14 : -14)} cy={cy - 6} r=\"6\" fill={onL ? '#bfdbfe' : '#94a3b8'} />\n                <text x={x + 39} y={cy + 20} textAnchor=\"middle\" fontSize=\"17\" fontWeight=\"700\" fill=\"#f1f5f9\">{l.label}</text>\n              </g>;\n            })}\n            <text x=\"520\" y={cy + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"28\" fill=\"#94a3b8\">→</text>\n            <g id={'out-' + r.id} onClick={() => lumina.say(out)} style={{ cursor: 'pointer' }}>\n              <rect x=\"536\" y={cy - 28} width=\"130\" height=\"56\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#94a3b8\" strokeWidth=\"2\" />\n              <text x=\"601\" y={cy + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={Math.min(ofs, 122 / (out.length * 0.6))} fontWeight=\"800\" fill=\"#0f172a\">{out}</text>\n            </g>\n          </g>;\n        })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "rows": [
+     {
+      "id": "r0",
+      "base": "jump",
+      "end": "ing"
+     },
+     {
+      "id": "r1",
+      "base": "help",
+      "end": "er"
+     },
+     {
+      "id": "r2",
+      "base": "hope",
+      "end": "ing"
+     },
+     {
+      "id": "r3",
+      "base": "kick",
+      "end": "ed"
+     }
+    ]
+   },
+   "ask": "Each word gets its ending. Pull a lever only where the spelling needs one.",
+   "goal": "jumping, helper, hoping, kicked: only hope needs a lever (drop the e). Pulling drop e on every row is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#lever-r2-drop"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#lever-r0-drop"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r1-drop"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r2-drop"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r3-drop"
+    }
+   ],
+   "scene": {
+    "rows": "jump + -ing: lever none pulled, makes \"jumping\"; help + -er: lever none pulled, makes \"helper\"; hope + -ing: lever none pulled, makes \"hopeing\"; kick + -ed: lever none pulled, makes \"kicked\""
+   },
+   "proofScene": {
+    "rows": "jump + -ing: lever none pulled, makes \"jumping\"; help + -er: lever none pulled, makes \"helper\"; hope + -ing: lever drop e, makes \"hoping\"; kick + -ed: lever none pulled, makes \"kicked\""
+   },
+   "missScene": {
+    "rows": "jump + -ing: lever drop e, makes \"juming\"; help + -er: lever drop e, makes \"heler\"; hope + -ing: lever drop e, makes \"hoping\"; kick + -ed: lever drop e, makes \"kiced\""
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "id": "r0",
+      "base": "hop",
+      "end": "ing"
+     },
+     {
+      "id": "r1",
+      "base": "hope",
+      "end": "ing"
+     },
+     {
+      "id": "r2",
+      "base": "rain",
+      "end": "ing"
+     }
+    ]
+   },
+   "ask": "Make hopping, hoping and raining. Watch how each base word ends.",
+   "goal": "hop doubles (hopping), hope drops its e (hoping), rain needs nothing. Doubling after two vowels (rainning) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#lever-r0-double"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r1-drop"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#lever-r0-double"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r1-drop"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r2-double"
+    }
+   ],
+   "scene": {
+    "rows": "hop + -ing: lever none pulled, makes \"hoping\"; hope + -ing: lever none pulled, makes \"hopeing\"; rain + -ing: lever none pulled, makes \"raining\""
+   },
+   "proofScene": {
+    "rows": "hop + -ing: lever double, makes \"hopping\"; hope + -ing: lever drop e, makes \"hoping\"; rain + -ing: lever none pulled, makes \"raining\""
+   },
+   "missScene": {
+    "rows": "hop + -ing: lever double, makes \"hopping\"; hope + -ing: lever drop e, makes \"hoping\"; rain + -ing: lever double, makes \"rainning\""
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "id": "r0",
+      "base": "happy",
+      "end": "ness"
+     },
+     {
+      "id": "r1",
+      "base": "play",
+      "end": "ed"
+     },
+     {
+      "id": "r2",
+      "base": "cry",
+      "end": "ed"
+     },
+     {
+      "id": "r3",
+      "base": "cry",
+      "end": "ing"
+     }
+    ]
+   },
+   "ask": "Add the endings. Some y words change and some do not.",
+   "goal": "happiness and cried change y to i; played keeps its y (a vowel before it) and crying keeps it before -ing. Changing every y is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#lever-r0-yi"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r2-yi"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#lever-r0-yi"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r1-yi"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r2-yi"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r3-yi"
+    }
+   ],
+   "scene": {
+    "rows": "happy + -ness: lever none pulled, makes \"happyness\"; play + -ed: lever none pulled, makes \"played\"; cry + -ed: lever none pulled, makes \"cryed\"; cry + -ing: lever none pulled, makes \"crying\""
+   },
+   "proofScene": {
+    "rows": "happy + -ness: lever y → i, makes \"happiness\"; play + -ed: lever none pulled, makes \"played\"; cry + -ed: lever y → i, makes \"cried\"; cry + -ing: lever none pulled, makes \"crying\""
+   },
+   "missScene": {
+    "rows": "happy + -ness: lever y → i, makes \"happiness\"; play + -ed: lever y → i, makes \"plaied\"; cry + -ed: lever y → i, makes \"cried\"; cry + -ing: lever y → i, makes \"criing\""
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "id": "r0",
+      "base": "care",
+      "end": "ful"
+     },
+     {
+      "id": "r1",
+      "base": "bake",
+      "end": "er"
+     },
+     {
+      "id": "r2",
+      "base": "sad",
+      "end": "ness"
+     },
+     {
+      "id": "r3",
+      "base": "big",
+      "end": "est"
+     }
+    ]
+   },
+   "ask": "Add the endings. Check whether each ending starts with a vowel or a consonant.",
+   "goal": "careful and sadness need no lever (the ending starts with a consonant); baker drops the e; biggest doubles. Dropping the e in careful (carful) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#lever-r1-drop"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r3-double"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#lever-r0-drop"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r1-drop"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r2-double"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r3-double"
+    }
+   ],
+   "scene": {
+    "rows": "care + -ful: lever none pulled, makes \"careful\"; bake + -er: lever none pulled, makes \"bakeer\"; sad + -ness: lever none pulled, makes \"sadness\"; big + -est: lever none pulled, makes \"bigest\""
+   },
+   "proofScene": {
+    "rows": "care + -ful: lever none pulled, makes \"careful\"; bake + -er: lever drop e, makes \"baker\"; sad + -ness: lever none pulled, makes \"sadness\"; big + -est: lever double, makes \"biggest\""
+   },
+   "missScene": {
+    "rows": "care + -ful: lever drop e, makes \"carful\"; bake + -er: lever drop e, makes \"baker\"; sad + -ness: lever double, makes \"saddness\"; big + -est: lever double, makes \"biggest\""
+   }
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "id": "r0",
+      "base": "run",
+      "end": "ing"
+     },
+     {
+      "id": "r1",
+      "base": "make",
+      "end": "ing"
+     },
+     {
+      "id": "r2",
+      "base": "swim",
+      "end": "er"
+     },
+     {
+      "id": "r3",
+      "base": "shine",
+      "end": "ing"
+     }
+    ]
+   },
+   "ask": "The press made runing, makeing, swimer and shineing. Pull the lever each word was missing.",
+   "goal": "running and swimmer double, making and shining drop the e. Pulling double on make (makking) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#lever-r0-double"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r1-drop"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r2-double"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r3-drop"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#lever-r0-double"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r1-double"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r2-double"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r3-drop"
+    }
+   ],
+   "scene": {
+    "rows": "run + -ing: lever none pulled, makes \"runing\"; make + -ing: lever none pulled, makes \"makeing\"; swim + -er: lever none pulled, makes \"swimer\"; shine + -ing: lever none pulled, makes \"shineing\""
+   },
+   "proofScene": {
+    "rows": "run + -ing: lever double, makes \"running\"; make + -ing: lever drop e, makes \"making\"; swim + -er: lever double, makes \"swimmer\"; shine + -ing: lever drop e, makes \"shining\""
+   },
+   "missScene": {
+    "rows": "run + -ing: lever double, makes \"running\"; make + -ing: lever double, makes \"makeeing\"; swim + -er: lever double, makes \"swimmer\"; shine + -ing: lever drop e, makes \"shining\""
+   }
+  }
+ ]
+}
